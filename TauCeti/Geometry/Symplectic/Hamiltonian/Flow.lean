@@ -11,34 +11,39 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Autonomous Hamiltonian flows
 
-A globally Lipschitz Hamiltonian vector field on a finite-dimensional symplectic vector space
-has a canonical global flow. This applies in particular to every `C²` Hamiltonian with compact
-support (`TauCeti.SymplecticForm.exists_lipschitzWith_hamiltonianVectorField`). The Hamiltonian
-is constant along each orbit. The rest points of the flow are the critical points of the
-Hamiltonian, and the flow only sees the Hamiltonian near the orbit: two Hamiltonians that agree
-near an orbit segment of one of them move its initial point to the same place. In particular the
-time maps are the identity near every point outside the support of the Hamiltonian, so they map
-every set containing the support into itself (`TauCeti.SymplecticForm.mapsTo_hamiltonianFlow`).
-They translate a point by `t • c` when the vector field is the constant `c` along the segment of
-that translation. A bound `M` on the vector field bounds the displacement of the time-`t` map by
-`M |t|`, and for a `C²` Hamiltonian a Lipschitz constant `K` of the vector field bounds the
-distance of the derivative of the time-`t` map from the identity by `exp (K |t|) - 1`. For a `C²`
-Hamiltonian, every time map preserves the symplectic form on tangent vectors: differentiating the
-pairing of two variations and using symmetry of the Hessian gives zero. Preserving the symplectic
-form on tangent vectors is stable under composition and iteration of differentiable maps
-(`TauCeti.SymplecticForm.apply_fderiv_comp`, `TauCeti.SymplecticForm.apply_fderiv_iterate`). A
-linear symplectomorphism `e` conjugates the flow of `G ∘ e` to the flow of `G`
-(`TauCeti.SymplecticForm.IsSymplectomorphism.map_hamiltonianFlow`), and so their linearizations
-(`TauCeti.SymplecticForm.IsSymplectomorphism.fderiv_hamiltonianFlow`); in a frame `b` and its image
-`b.map e` the two linearized flows have the same matrix
-(`TauCeti.SymplecticForm.IsSymplectomorphism.toMatrix_fderiv_hamiltonianFlow`).
+A globally Lipschitz Hamiltonian vector field on a finite-dimensional symplectic vector space has a
+canonical global flow. This applies in particular to every $`C^2` Hamiltonian with compact support
+({name}`TauCeti.SymplecticForm.exists_lipschitzWith_hamiltonianVectorField`). The Hamiltonian is
+constant along each orbit. The rest points of the flow are the critical points of the Hamiltonian,
+and the flow only sees the Hamiltonian near the orbit: two Hamiltonians that agree near an orbit
+segment of one of them move its initial point to the same place. In particular the time maps are the
+identity near every point outside the support of the Hamiltonian, so they map every set containing
+the support into itself ({forward}`TauCeti.SymplecticForm.mapsTo_hamiltonianFlow`). They translate a
+point by $`t \cdot c` when the vector field is the constant $`c` along the segment of that
+translation. A bound $`M` on the vector field bounds the displacement of the time-$`t` map by
+$`M |t|`, and for a $`C^2` Hamiltonian a Lipschitz constant $`K` of the vector field bounds the
+distance of the derivative of the time-$`t` map from the identity by $`\exp(K |t|) - 1`. For a
+$`C^2` Hamiltonian, every time map preserves the symplectic form on tangent vectors: differentiating
+the pairing of two variations and using symmetry of the Hessian gives zero. Preserving the
+symplectic form on tangent vectors is stable under composition and iteration of differentiable maps
+({forward}`TauCeti.SymplecticForm.apply_fderiv_comp`,
+{forward}`TauCeti.SymplecticForm.apply_fderiv_iterate`). A linear symplectomorphism $`e` conjugates
+the flow of $`G \circ e` to the flow of $`G`
+({forward}`TauCeti.SymplecticForm.IsSymplectomorphism.map_hamiltonianFlow`), and so their
+linearizations ({forward}`TauCeti.SymplecticForm.IsSymplectomorphism.fderiv_hamiltonianFlow`); in a
+frame $`b` and its image {name}`Module.Basis.map` of $`b` along $`e` the two linearized flows have
+the same matrix
+({forward}`TauCeti.SymplecticForm.IsSymplectomorphism.toMatrix_fderiv_hamiltonianFlow`).
 
-The construction and variational equation reuse `TauCeti.flowOfLipschitz`.
-See McDuff--Salamon, *Introduction to Symplectic Topology*, Hamiltonian flows.
+The construction and variational equation reuse {name}`TauCeti.flowOfLipschitz`.
+See McDuff--Salamon, _Introduction to Symplectic Topology_, Hamiltonian flows.
 -/
 
 public section
@@ -67,16 +72,17 @@ theorem hasDerivAt_hamiltonianFlow (hX : LipschitzWith K (ω.hamiltonianVectorFi
       (ω.hamiltonianVectorField H (ω.hamiltonianFlow H hX t x)) t :=
   hasDerivAt_flowOfLipschitz hX x t
 
-/-- **The rest points of a Hamiltonian flow are the critical points of the Hamiltonian**: `x` is
-fixed by every time map exactly when `fderiv ℝ H x = 0`. -/
+/-- *The rest points of a Hamiltonian flow are the critical points of the Hamiltonian*: {lean}`x` is
+fixed by every time map exactly when {lean}`fderiv ℝ H x = 0`. -/
 theorem forall_hamiltonianFlow_apply_eq_self_iff
     (hX : LipschitzWith K (ω.hamiltonianVectorField H)) (x : V) :
     (∀ t, ω.hamiltonianFlow H hX t x = x) ↔ fderiv ℝ H x = 0 := by
   rw [hamiltonianFlow_eq, forall_flowOfLipschitz_eq_self_iff, hamiltonianVectorField_eq_zero_iff]
 
-/-- **Hamiltonian flows agree where the Hamiltonians agree locally.** If `H` agrees with `H'` near
-every point of the orbit segment `{ψ'_τ x | τ ∈ [[0, t]]}` of the flow `ψ'` of `H'`, then the
-flow of `H` sends `x` at time `t` to the same point as `ψ'`. -/
+/-- *Hamiltonian flows agree where the Hamiltonians agree locally.* If {lean}`H` agrees with
+{lean}`H'` near every point of the orbit segment $`\{\psi'_\tau(x) \mid \tau \in [[0, t]]\}` of the
+flow $`\psi'` of {lean}`H'`, then the flow of {lean}`H` sends {lean}`x` at time {lean}`t` to the
+same point as $`\psi'`. -/
 theorem hamiltonianFlow_apply_eq_of_eventuallyEq {H' : V → ℝ} {K' : ℝ≥0}
     (hX : LipschitzWith K (ω.hamiltonianVectorField H))
     (hX' : LipschitzWith K' (ω.hamiltonianVectorField H')) {x : V} {t : ℝ}
@@ -85,7 +91,7 @@ theorem hamiltonianFlow_apply_eq_of_eventuallyEq {H' : V → ℝ} {K' : ℝ≥0}
   flowOfLipschitz_apply_eq_of_eqOn hX hX' fun τ hτ ↦
     ω.hamiltonianVectorField_congr_of_eventuallyEq (h τ hτ)
 
-/-- **Hamiltonian flows fix the points outside the support.** Every time map of the flow is the
+/-- *Hamiltonian flows fix the points outside the support.* Every time map of the flow is the
 identity near each point outside the closed support of the Hamiltonian, where the Hamiltonian
 vector field vanishes. -/
 theorem hamiltonianFlow_eventuallyEq_id_of_notMem_tsupport
@@ -95,8 +101,8 @@ theorem hamiltonianFlow_eventuallyEq_id_of_notMem_tsupport
   exact (ω.forall_hamiltonianFlow_apply_eq_self_iff H hX z).2
     (((notMem_tsupport_iff_eventuallyEq.1 hz).fderiv_eq).trans (fderiv_const_apply 0)) t
 
-/-- **Hamiltonian flows preserve every set containing the support.** Every time map of the flow
-maps a set `T` containing the closed support of the Hamiltonian into itself: the flow fixes the
+/-- *Hamiltonian flows preserve every set containing the support.* Every time map of the flow maps a
+set {lean}`T` containing the closed support of the Hamiltonian into itself: the flow fixes the
 points outside the support, so no orbit can leave it. -/
 theorem mapsTo_hamiltonianFlow (hX : LipschitzWith K (ω.hamiltonianVectorField H)) {T : Set V}
     (hT : tsupport H ⊆ T) (t : ℝ) : Set.MapsTo (ω.hamiltonianFlow H hX t) T T :=
@@ -104,23 +110,24 @@ theorem mapsTo_hamiltonianFlow (hX : LipschitzWith K (ω.hamiltonianVectorField 
     (fun _ hp ↦ (ω.hamiltonianFlow_eventuallyEq_id_of_notMem_tsupport H hX hp t).eq_of_nhds)
     hT z).2 hz
 
-/-- **Displacement bound.** If the Hamiltonian vector field is bounded by `M`, the time-`t` map
-moves no point by more than `M |t|`. -/
+/-- *Displacement bound.* If the Hamiltonian vector field is bounded by {lean}`M`, the
+time-{lean}`t` map moves no point by more than $`M |t|`. -/
 theorem norm_hamiltonianFlow_sub_le (hX : LipschitzWith K (ω.hamiltonianVectorField H)) {M : ℝ}
     (hM : ∀ z, ‖ω.hamiltonianVectorField H z‖ ≤ M) (t : ℝ) (x : V) :
     ‖ω.hamiltonianFlow H hX t x - x‖ ≤ M * |t| := by
   rw [hamiltonianFlow_eq]
   exact norm_flowOfLipschitz_sub_le hX hM t x
 
-/-- **Flow along a constant field.** If the Hamiltonian vector field equals `c` along the segment
-`{x + τ • c | τ ∈ [[0, t]]}`, then the time-`t` map sends `x` to `x + t • c`. -/
+/-- *Flow along a constant field.* If the Hamiltonian vector field equals {lean}`c` along the
+segment $`\{x + \tau \cdot c \mid \tau \in [[0, t]]\}`, then the time-{lean}`t` map sends {lean}`x`
+to $`x + t \cdot c`. -/
 theorem hamiltonianFlow_apply_eq_add_smul (hX : LipschitzWith K (ω.hamiltonianVectorField H))
     {x c : V} {t : ℝ} (hc : ∀ τ ∈ Set.uIcc 0 t, ω.hamiltonianVectorField H (x + τ • c) = c) :
     ω.hamiltonianFlow H hX t x = x + t • c := by
   rw [hamiltonianFlow_eq]
   exact flowOfLipschitz_apply_eq_add_smul hX hc
 
-/-- An autonomous Hamiltonian is conserved by its flow. Where `H` is not differentiable, its
+/-- An autonomous Hamiltonian is conserved by its flow. Where {lean}`H` is not differentiable, its
 Hamiltonian vector field vanishes by convention, so the orbit is a rest point. -/
 theorem hamiltonianFlow_conserves (hX : LipschitzWith K (ω.hamiltonianVectorField H))
     (t : ℝ) (x : V) : H (ω.hamiltonianFlow H hX t x) = H x := by
@@ -143,8 +150,8 @@ theorem hamiltonianFlow_conserves (hX : LipschitzWith K (ω.hamiltonianVectorFie
       (fun s ↦ (hd s).deriv) t 0
     simpa using hc
 
-/-- The time maps of a globally Lipschitz Hamiltonian flow are `C^(n+1)` when the
-Hamiltonian is `C^(n+2)`. -/
+/-- The time maps of a globally Lipschitz Hamiltonian flow are $`C^{n+1}` when the
+Hamiltonian is $`C^{n+2}`. -/
 theorem contDiff_hamiltonianFlow_apply (n : ℕ)
     (hX : LipschitzWith K (ω.hamiltonianVectorField H)) (hH : ContDiff ℝ (n + 2) H)
     (t : ℝ) : ContDiff ℝ (n + 1) (ω.hamiltonianFlow H hX t) :=
@@ -152,7 +159,7 @@ theorem contDiff_hamiltonianFlow_apply (n : ℕ)
     (ω.contDiff_hamiltonianVectorField
       (by simpa only [add_assoc, one_add_one_eq_two] using hH)) t
 
-/-- Each time map of a `C²` Hamiltonian flow preserves the symplectic form on tangent
+/-- Each time map of a $`C^2` Hamiltonian flow preserves the symplectic form on tangent
 vectors. No nondegeneracy of the Hessian is required. -/
 @[simp]
 theorem apply_fderiv_hamiltonianFlow (hX : LipschitzWith K (ω.hamiltonianVectorField H))
@@ -179,9 +186,9 @@ theorem apply_fderiv_hamiltonianFlow (hX : LipschitzWith K (ω.hamiltonianVector
   simpa using hc
 
 omit [FiniteDimensional ℝ V] in
-/-- **Preserving `ω` on tangent vectors is stable under composition.** If `ψ` is differentiable
-at `x` and `g` at `ψ x`, and their derivatives at these points preserve `ω`, so does the
-derivative of `g ∘ ψ` at `x`. -/
+/-- *Preserving {lean}`ω` on tangent vectors is stable under composition.* If {lean}`ψ` is
+differentiable at {lean}`x` and {lean}`g` at {lean}`ψ x`, and their derivatives at these points
+preserve {lean}`ω`, so does the derivative of $`g \circ \psi` at {lean}`x`. -/
 theorem apply_fderiv_comp {g ψ : V → V} {x : V} (hg : DifferentiableAt ℝ g (ψ x))
     (hψ : DifferentiableAt ℝ ψ x)
     (hgω : ∀ u v, ω (fderiv ℝ g (ψ x) u) (fderiv ℝ g (ψ x) v) = ω u v)
@@ -191,9 +198,9 @@ theorem apply_fderiv_comp {g ψ : V → V} {x : V} (hg : DifferentiableAt ℝ g 
   simp [hgω, hψω]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Preserving `ω` on tangent vectors is stable under iteration.** If the derivative of a
-differentiable map `g` preserves `ω` at every point, so do the derivatives of all iterates
-`g^[m]`. -/
+/-- *Preserving {lean}`ω` on tangent vectors is stable under iteration.* If the derivative of a
+differentiable map {lean}`g` preserves {lean}`ω` at every point, so do the derivatives of all
+iterates $`g^m`. -/
 theorem apply_fderiv_iterate {g : V → V} (hg : Differentiable ℝ g)
     (hgω : ∀ x u v, ω (fderiv ℝ g x u) (fderiv ℝ g x v) = ω u v) (m : ℕ) (x u v : V) :
     ω (fderiv ℝ g^[m] x u) (fderiv ℝ g^[m] x v) = ω u v := by
@@ -210,11 +217,11 @@ theorem hamiltonianFlow_congr {K' : ℝ≥0} (hX : LipschitzWith K (ω.hamiltoni
     ω.hamiltonianFlow H hX = ω.hamiltonianFlow H hX' :=
   flowOfLipschitz_congr hX hX'
 
-/-- **The linearized flow of a `C²` Hamiltonian is close to the identity.** If the Hamiltonian
-vector field is `K`-Lipschitz, the derivative of the time-`t` map differs from the identity by at
-most `exp (K |t|) - 1` in operator norm. Since the flow does not depend on the Lipschitz constant
-(`TauCeti.SymplecticForm.hamiltonianFlow_congr`), any Lipschitz constant of the field bounds the
-derivative of the time-`t` map. -/
+/-- *The linearized flow of a $`C^2` Hamiltonian is close to the identity.* If the Hamiltonian
+vector field is {lean}`K`-Lipschitz, the derivative of the time-{lean}`t` map differs from the
+identity by at most $`\exp(K |t|) - 1` in operator norm. Since the flow does not depend on the
+Lipschitz constant ({name}`TauCeti.SymplecticForm.hamiltonianFlow_congr`), any Lipschitz constant of
+the field bounds the derivative of the time-{lean}`t` map. -/
 theorem norm_fderiv_hamiltonianFlow_sub_id_le
     (hX : LipschitzWith K (ω.hamiltonianVectorField H)) (hH : ContDiff ℝ 2 H) (t : ℝ) (x : V) :
     ‖fderiv ℝ (ω.hamiltonianFlow H hX t) x - ContinuousLinearMap.id ℝ V‖ ≤
@@ -223,9 +230,10 @@ theorem norm_fderiv_hamiltonianFlow_sub_id_le
     ((ω.contDiff_hamiltonianFlow_apply H 0 hX (by simpa using hH) t).differentiable
       (by simp) x)
 
-/-- **Linear symplectomorphisms conjugate Hamiltonian flows.** If `e : (V, ω₁) → (W, ω₂)` is a
-linear symplectomorphism, then `e` carries the flow of `G ∘ e` for `ω₁` to the flow of `G` for
-`ω₂`: `e (φ^{G ∘ e}_t x) = φ^G_t (e x)`. -/
+/-- *Linear symplectomorphisms conjugate Hamiltonian flows.* If
+$`e : (V, \omega_1) \to (W, \omega_2)` is a linear symplectomorphism, then {lean}`e` carries the
+flow of $`G \circ e` for {lean}`ω₁` to the flow of {lean}`G` for {lean}`ω₂`:
+$`e(\varphi^{G \circ e}_t(x)) = \varphi^G_t(e(x))`. -/
 theorem IsSymplectomorphism.map_hamiltonianFlow {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [FiniteDimensional ℝ W] {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W}
     {e : V ≃ₗ[ℝ] W} (he : IsSymplectomorphism ω₁ ω₂ e) (G : W → ℝ) {K₁ K₂ : ℝ≥0}
@@ -241,10 +249,11 @@ theorem IsSymplectomorphism.map_hamiltonianFlow {W : Type*} [NormedAddCommGroup 
   have h := eq_flowOfLipschitz hX₂ hγ t
   simpa [hamiltonianFlow_eq] using h
 
-/-- **Linear symplectomorphisms conjugate linearized Hamiltonian flows.** If
-`e : (V, ω₁) → (W, ω₂)` is a linear symplectomorphism, the linearized flow of `G` for `ω₂` at
-`e x` is the conjugate `e ∘ dφ^{G ∘ e}_t(x) ∘ e⁻¹` of the linearized flow of `G ∘ e` for `ω₁`
-at `x`. -/
+/-- *Linear symplectomorphisms conjugate linearized Hamiltonian flows.* If
+$`e : (V, \omega_1) \to (W, \omega_2)` is a linear symplectomorphism, the linearized flow of
+{lean}`G` for {lean}`ω₂` at {lean}`e x` is the conjugate
+$`e \circ d\varphi^{G \circ e}_t(x) \circ e^{-1}` of the linearized flow of $`G \circ e` for
+{lean}`ω₁` at {lean}`x`. -/
 theorem IsSymplectomorphism.fderiv_hamiltonianFlow {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [FiniteDimensional ℝ W] {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W}
     {e : V ≃ₗ[ℝ] W} (he : IsSymplectomorphism ω₁ ω₂ e) (G : W → ℝ) {K₁ K₂ : ℝ≥0}
@@ -262,10 +271,10 @@ theorem IsSymplectomorphism.fderiv_hamiltonianFlow {W : Type*} [NormedAddCommGro
   rw [h, e.toContinuousLinearEquiv.comp_fderiv, e.toContinuousLinearEquiv.symm.comp_right_fderiv]
   simp
 
-/-- **Linearized Hamiltonian flows in transported frames.** If `e : (V, ω₁) → (W, ω₂)` is a
-linear symplectomorphism and `b` is a basis of `V`, the linearized flow of `G` for `ω₂` at `e x`
-has in the frame `b.map e` the same matrix as the linearized flow of `G ∘ e` for `ω₁` at `x` in
-the frame `b`. -/
+/-- *Linearized Hamiltonian flows in transported frames.* If $`e : (V, \omega_1) \to (W, \omega_2)`
+is a linear symplectomorphism and {lean}`b` is a basis of {lean}`V`, the linearized flow of
+{lean}`G` for {lean}`ω₂` at {lean}`e x` has in the frame {lean}`b.map e` the same matrix as the
+linearized flow of $`G \circ e` for {lean}`ω₁` at {lean}`x` in the frame {lean}`b`. -/
 theorem IsSymplectomorphism.toMatrix_fderiv_hamiltonianFlow {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [FiniteDimensional ℝ W] {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W}
     {e : V ≃ₗ[ℝ] W} (he : IsSymplectomorphism ω₁ ω₂ e) {ι : Type*} [Fintype ι] [DecidableEq ι]

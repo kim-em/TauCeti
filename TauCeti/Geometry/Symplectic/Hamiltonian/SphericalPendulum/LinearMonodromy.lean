@@ -14,84 +14,96 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear monodromy of the spherical pendulum
 
-Let `F = (H, J)` be the energy–momentum map of the spherical pendulum and let `U` be an open set of
-regular values of `F`, so that over `U` the map `F` is a regular Lagrangian torus fibration
-(`TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`). Its period lattices
-`Λ_b ⊆ T*_b U` form a covering space of `U`
-(`IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice`), and lifting loops to it is
-the **linear monodromy** `π₁(U, x₀) → GL(Λ_(x₀))` of the fibration (`TauCeti.latticeMonodromyHom`).
-This file computes it around the focus–focus value `(1, 0)` of `F`.
+Let $`F = (H, J)` be the energy–momentum map of the spherical pendulum and let $`U` be an open set
+of regular values of $`F`, so that over $`U` the map $`F` is a regular Lagrangian torus fibration
+({name}`TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`). Its period
+lattices $`\Lambda_b \subseteq T^*_b U` form a covering space of $`U`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice)}`IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice`),
+and lifting loops to it is the *linear monodromy*
+$`\pi_1(U, x_0) \to \operatorname{GL}(\Lambda_{x_0})` of the fibration
+({name}`TauCeti.latticeMonodromyHom`). This file computes it around the focus–focus value $`(1, 0)`
+of $`F`.
 
-In the coordinates of the plane, the covector `w ↦ v ⬝ᵥ w` is a period exactly when `v` is a period
-of the flow action of `F`
-(`TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice`). Write
+In the coordinates of the plane, the covector $`w \mapsto v \cdot w` is a period exactly when $`v`
+is a period of the flow action of $`F`
+({forward}`TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice`). Write
 
-* `γ_J` for the covector `w ↦ (0, 2π) ⬝ᵥ w`, the full turn of the rotation flow, a period over
-  every regular value (`TauCeti.mem_periodLattice_sphericalPendulum_rotation`);
-* `γ₂` for the covector `w ↦ (T(h, j), -Θ(h, j)) ⬝ᵥ w` at a regular value `(h, j)` with `j ≠ 0`,
-  the energy flow for the period `T` of the height closed by the rotation flow backwards through
-  the rotation angle `Θ` (`TauCeti.mem_periodLattice_sphericalPendulum_period`).
+* $`\gamma_J` for the covector $`w \mapsto (0, 2\pi) \cdot w`, the full turn of the rotation flow, a
+  period over every regular value ({forward}`TauCeti.mem_periodLattice_sphericalPendulum_rotation`);
+* $`\gamma_2` for the covector $`w \mapsto (T(h, j), -\Theta(h, j)) \cdot w` at a regular value
+  $`(h, j)` with $`j \ne 0`, the energy flow for the period $`T` of the height closed by the
+  rotation flow backwards through the rotation angle $`\Theta`
+  ({forward}`TauCeti.mem_periodLattice_sphericalPendulum_period`).
 
-Let `γ(t) = (1 + r cos t, r sin t)` be the counterclockwise circle of radius `r > 0` about `(1, 0)`,
-lying in `U`, and let `ℓ` be the loop at `x₀ = γ(π/2) = (1, r)` that runs once around it
-(`TauCeti.sphericalPendulumCircleLoop`). At `x₀`, `γ₂` is a period and `γ_J ≠ 0`
-(`TauCeti.exists_mem_periodLattice_sphericalPendulum_period_and_ne_zero`). Then
-transport around `ℓ` fixes `γ_J` and sends `γ₂` to `γ₂ + γ_J`
-(`TauCeti.latticeMonodromy_sphericalPendulum_rotation`,
-`TauCeti.latticeMonodromy_sphericalPendulum_period`): in the basis `(γ_J, γ₂)` the monodromy is
-the matrix `[[1, 1], [0, 1]]`, whose columns are the transported basis. In particular the linear
-monodromy of the pendulum is nontrivial
-(`TauCeti.latticeMonodromyHom_sphericalPendulum_ne_one`).
+Let $`\gamma(t) = (1 + r \cos t, r \sin t)` be the counterclockwise circle of radius $`r > 0` about
+$`(1, 0)`, lying in $`U`, and let $`\mathcal{l}` be the loop at $`x_0 = \gamma(\pi/2) = (1, r)` that
+runs once around it ({forward}`TauCeti.sphericalPendulumCircleLoop`). At $`x_0`, $`\gamma_2` is a
+period and $`\gamma_J \ne 0`
+({forward}`TauCeti.exists_mem_periodLattice_sphericalPendulum_period_and_ne_zero`). Then transport
+around $`\mathcal{l}` fixes $`\gamma_J` and sends $`\gamma_2` to $`\gamma_2 + \gamma_J`
+({forward}`TauCeti.latticeMonodromy_sphericalPendulum_rotation`,
+{forward}`TauCeti.latticeMonodromy_sphericalPendulum_period`): in the basis $`(\gamma_J, \gamma_2)`
+the monodromy is the matrix $`[[1, 1], [0, 1]]`, whose columns are the transported basis. In
+particular the linear monodromy of the pendulum is nontrivial
+({forward}`TauCeti.latticeMonodromyHom_sphericalPendulum_ne_one`).
 
-The constant covector `γ_J` is a period over every regular value and the differential of a linear
-function, so it is transported to itself along every path
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromy_mk_mvfderiv`).
+The constant covector $`\gamma_J` is a period over every regular value and the differential of a
+linear function, so it is transported to itself along every path
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromy_mk_mvfderiv`).
 A continuous family of vectors along a path whose covectors are periods is a continuous lift of the
-path to the period lattice bundle, so transport carries its covector at the start to its covector
-at the end (`TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`).
-Off the axis `j = 0` the period `T` and the rotation angle `Θ` are continuous, so `γ₂` is a
-continuous section of the period lattices there, and it is transported to itself along every path
-which stays off the axis (`TauCeti.latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero`).
-For `γ₂`, the section `b(t) = (T(γ(t)), -L(t))` along the circle, for a continuous lift `L` of
-the rotation angle, is continuous and lies in the period lattices off the axis `j = 0`, and it
-returns as `b(2π) = b(0) + (0, 2π)`
-(`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`).
-The period lattices are known explicitly only off the axis. At the two crossings `(1 ± r, 0)` of
-the axis, `b` still takes values in them: a limit of periods of states over `γ(t)` is a period of
-some state over the limit of the `γ(t)`, since the flow action is jointly continuous and `F` is
-proper (`TauCeti.mem_periodLattice_sphericalPendulum_circle`). So the covectors of `b` along the
-loop form a continuous lift of `ℓ` to the period lattice bundle, which transports `γ₂` to
-`γ₂ + γ_J` (`TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`).
+path to the period lattice bundle, so transport carries its covector at the start to its covector at
+the end ({forward}`TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`). Off the axis $`j = 0`
+the period $`T` and the rotation angle $`\Theta` are continuous, so $`\gamma_2` is a continuous
+section of the period lattices there, and it is transported to itself along every path which stays
+off the axis ({forward}`TauCeti.latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero`). For
+$`\gamma_2`, the section $`b(t) = (T(\gamma(t)), -L(t))` along the circle, for a continuous lift
+$`L` of the rotation angle, is continuous and lies in the period lattices off the axis $`j = 0`, and
+it returns as $`b(2\pi) = b(0) + (0, 2\pi)`
+({name}`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`).
+The period lattices are known explicitly only off the axis. At the two crossings $`(1 \pm r, 0)` of
+the axis, $`b` still takes values in them: a limit of periods of states over $`\gamma(t)` is a
+period of some state over the limit of the $`\gamma(t)`, since the flow action is jointly continuous
+and $`F` is proper ({forward}`TauCeti.mem_periodLattice_sphericalPendulum_circle`). So the covectors
+of $`b` along the loop form a continuous lift of $`\mathcal{l}` to the period lattice bundle, which
+transports $`\gamma_2` to $`\gamma_2 + \gamma_J`
+({forward}`TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`).
 
 ## Main results
 
-* `TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice`: the period
-  lattices over `U`, in the coordinates of the plane, are the stabilizers of the flow action.
-* `TauCeti.mem_periodLattice_sphericalPendulum_iff_of_le`: the period lattices do not depend on the
-  open set of regular values.
-* `TauCeti.mem_periodLattice_sphericalPendulum_rotation`,
-  `TauCeti.mem_periodLattice_sphericalPendulum_period`: `γ_J` and `γ₂` are periods.
-* `TauCeti.mem_periodLattice_sphericalPendulum_circle`: a continuous family of vectors along the
-  circle which are periods off the axis are periods on the axis too.
-* `TauCeti.latticeMonodromy_sphericalPendulum_rotation`: transport fixes `γ_J`.
-* `TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`: transport follows continuous families
-  of periods.
-* `TauCeti.latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero`: transport along a path
-  off the axis carries `γ₂` to `γ₂`.
-* `TauCeti.latticeMonodromy_sphericalPendulum_period`: transport around the focus–focus value
-  sends `γ₂` to `γ₂ + γ_J`.
-* `TauCeti.sphericalPendulumCircleLoop`: the loop running once around the circle from `(1, r)`.
-* `TauCeti.latticeMonodromyHom_sphericalPendulum_ne_one`: the linear monodromy is nontrivial.
+* {forward}`TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice`: the
+  period lattices over $`U`, in the coordinates of the plane, are the stabilizers of the flow
+  action.
+* {forward}`TauCeti.mem_periodLattice_sphericalPendulum_iff_of_le`: the period lattices do not
+  depend on the open set of regular values.
+* {forward}`TauCeti.mem_periodLattice_sphericalPendulum_rotation`,
+  {forward}`TauCeti.mem_periodLattice_sphericalPendulum_period`: $`\gamma_J` and $`\gamma_2` are
+  periods.
+* {forward}`TauCeti.mem_periodLattice_sphericalPendulum_circle`: a continuous family of vectors
+  along the circle which are periods off the axis are periods on the axis too.
+* {forward}`TauCeti.latticeMonodromy_sphericalPendulum_rotation`: transport fixes $`\gamma_J`.
+* {forward}`TauCeti.latticeMonodromy_sphericalPendulum_of_continuous`: transport follows continuous
+  families of periods.
+* {forward}`TauCeti.latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero`: transport along a
+  path off the axis carries $`\gamma_2` to $`\gamma_2`.
+* {forward}`TauCeti.latticeMonodromy_sphericalPendulum_period`: transport around the focus–focus
+  value sends $`\gamma_2` to $`\gamma_2 + \gamma_J`.
+* {forward}`TauCeti.sphericalPendulumCircleLoop`: the loop running once around the circle from
+  $`(1, r)`.
+* {forward}`TauCeti.latticeMonodromyHom_sphericalPendulum_ne_one`: the linear monodromy is
+  nontrivial.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 3 (the spherical pendulum).
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum and its monodromy).
 * K. Efstathiou, A. Giacobbe, P. Mardešić and D. Sugny, *Rotation forms and local Hamiltonian
   monodromy*, arXiv:1608.01579, Section III.
@@ -107,12 +119,12 @@ namespace TauCeti
 
 variable {U : Opens (Fin 2 → ℝ)} {r : ℝ}
 
-/-- **The period lattices over an open set of regular values, in the coordinates of the plane.**
-Let `U` be an open set of regular values of the energy–momentum map `![H, J]` of the spherical
-pendulum, and `y` a state over `b ∈ U`. A vector `v` of the plane is a period of `y`, that is it
-lies in the stabilizer of `y` under the Hamiltonian flow action of `![H, J]`, exactly when the
-covector `w ↦ v ⬝ᵥ w` at `b` lies in the period lattice of the Lagrangian torus fibration over
-`U`. -/
+/-- *The period lattices over an open set of regular values, in the coordinates of the plane.* Let
+{lean}`U` be an open set of regular values of the energy–momentum map {forward_lean}`![H, J]` of the
+spherical pendulum, and {lean}`y` a state over $`b \in U`. A vector {lean}`v` of the plane is a
+period of {lean}`y`, that is it lies in the stabilizer of {lean}`y` under the Hamiltonian flow
+action of {forward_lean}`![H, J]`, exactly when the covector $`w \mapsto v \cdot w` at $`b` lies in
+the period lattice of the Lagrangian torus fibration over {lean}`U`. -/
 theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice
     (hU : U ≤ sphericalPendulumRegularValues)
     (y : U.comap ⟨_, isIntegrableSystem_sphericalPendulumEnergyMomentumMapVec.contMDiff.continuous⟩)
@@ -146,11 +158,11 @@ theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice
       (h.poissonBracket_comp_apply_eq_zero_of_mdifferentiable (hκ.mdifferentiable (by simp)))
       (h.isCompleteVectorField_hamiltonianVectorField_comp_apply (hκ.of_le (by simp))) y) v).symm
 
-/-- **The period lattices do not depend on the open set of regular values.** If `U ⊆ V` are open
-sets of regular values of the energy–momentum map of the spherical pendulum, then at every
-`b ∈ U` the period lattice of the Lagrangian torus fibration over `U` and that of the fibration
-over `V` consist of the same covectors of the plane: both are the covectors `w ↦ v ⬝ᵥ w` for the
-periods `v` of the states over `b`. -/
+/-- *The period lattices do not depend on the open set of regular values.* If $`U \subseteq V` are
+open sets of regular values of the energy–momentum map of the spherical pendulum, then at every
+$`b \in U` the period lattice of the Lagrangian torus fibration over {lean}`U` and that of the
+fibration over {lean}`V` consist of the same covectors of the plane: both are the covectors
+$`w \mapsto v \cdot w` for the periods $`v` of the states over {lean}`b`. -/
 theorem mem_periodLattice_sphericalPendulum_iff_of_le {V : Opens (Fin 2 → ℝ)} (hUV : U ≤ V)
     (hV : V ≤ sphericalPendulumRegularValues) (b : U) {α : (Fin 2 → ℝ) →L[ℝ] ℝ} :
     α ∈ (isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec
@@ -170,8 +182,8 @@ theorem mem_periodLattice_sphericalPendulum_iff_of_le {V : Opens (Fin 2 → ℝ)
       (mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice hV
         ⟨y, hUV y.property⟩ hα)
 
-/-- A circle of regular values about `(1, 0)` runs above the curve of relative equilibria off the
-axis `j = 0`. -/
+/-- A circle of regular values about $`(1, 0)` runs above the curve of relative equilibria off the
+axis $`j = 0`. -/
 theorem mem_sphericalPendulumTurningPointDomain_circle (hr : 0 < r)
     (hU : U ≤ sphericalPendulumRegularValues) (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U)
     {t : ℝ} (hs : sin t ≠ 0) :
@@ -179,7 +191,7 @@ theorem mem_sphericalPendulumTurningPointDomain_circle (hr : 0 < r)
   simpa using mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues
     (hU (hγU t)) (by simpa using mul_ne_zero hr.ne' hs)
 
-/-- The period of a state `y` over `b ∈ U`, read as a covector at `b`. -/
+/-- The period of a state {lean}`y` over $`b \in U`, read as a covector at {lean}`b`. -/
 private theorem mem_periodLattice_of_mem_hamiltonianFlowStabilizer
     (hU : U ≤ sphericalPendulumRegularValues) {b : U} {y : sphericalPendulumPhaseSpace}
     (hy : sphericalPendulumEnergyMomentumMapVec y = b) {v : Fin 2 → ℝ}
@@ -195,9 +207,9 @@ private theorem mem_periodLattice_of_mem_hamiltonianFlowStabilizer
   exact hb ▸ (mem_hamiltonianFlowStabilizer_sphericalPendulum_iff_mem_periodLattice hU
     ⟨y, hyU⟩ hα).1 hv
 
-/-- **The full turn of the rotation flow is a period.** Over every regular value `b`, the covector
-`γ_J : w ↦ (0, 2π) ⬝ᵥ w` lies in the period lattice, since the rotation flow, the flow of `J`, has
-period `2π`. -/
+/-- *The full turn of the rotation flow is a period.* Over every regular value {lean}`b`, the
+covector $`\gamma_J : w \mapsto (0, 2\pi) \cdot w` lies in the period lattice, since the rotation
+flow, the flow of $`J`, has period $`2\pi`. -/
 theorem mem_periodLattice_sphericalPendulum_rotation (hU : U ≤ sphericalPendulumRegularValues)
     (b : U) {α : (Fin 2 → ℝ) →L[ℝ] ℝ} (hα : ∀ w, α w = ![0, 2 * π] ⬝ᵥ w) :
     α ∈ (isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec hU).periodLattice
@@ -206,10 +218,10 @@ theorem mem_periodLattice_sphericalPendulum_rotation (hU : U ≤ sphericalPendul
   exact mem_periodLattice_of_mem_hamiltonianFlowStabilizer hU hy
     (mem_hamiltonianFlowStabilizer_sphericalPendulum_rotation y) hα
 
-/-- **The period lattice off the axis.** At a regular value `b = (h, j)` with `j ≠ 0`, the
-covector `γ₂ : w ↦ (T(h, j), -Θ(h, j)) ⬝ᵥ w` lies in the period lattice: the energy flow for the
-period `T` of the height, followed by the rotation flow backwards through the rotation angle `Θ`,
-returns every state over `b` to itself. -/
+/-- *The period lattice off the axis.* At a regular value $`b = (h, j)` with $`j \ne 0`, the
+covector $`\gamma_2 : w \mapsto (T(h, j), -\Theta(h, j)) \cdot w` lies in the period lattice: the
+energy flow for the period $`T` of the height, followed by the rotation flow backwards through the
+rotation angle $`\Theta`, returns every state over {lean}`b` to itself. -/
 theorem mem_periodLattice_sphericalPendulum_period (hU : U ≤ sphericalPendulumRegularValues)
     {b : U} (hb : (b : Fin 2 → ℝ) 1 ≠ 0)
     {α : (Fin 2 → ℝ) →L[ℝ] ℝ}
@@ -223,11 +235,11 @@ theorem mem_periodLattice_sphericalPendulum_period (hU : U ≤ sphericalPendulum
       (mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues
         (hU b.property) hb) ((sphericalPendulumEnergyMomentumMapVec_eq_iff y _).1 hy)) hα
 
-/-- **Periods pass to limits.** Let `v t` be a period of a state `y t` of the spherical pendulum,
-eventually along a nontrivial filter, with `v t → v₀` and `F (y t) → c₀`. Then `v₀` is a period
-of some state over `c₀`: the states `y t` accumulate at a state over `c₀` because `F` is proper,
-and the pairs of a state and one of its periods form a closed set because the flow action is
-jointly continuous. -/
+/-- *Periods pass to limits.* Let $`v(t)` be a period of a state $`y(t)` of the spherical pendulum,
+eventually along a nontrivial filter, with $`v t \to v_0` and $`F(y(t)) \to c_0`. Then {lean}`v₀` is
+a period of some state over {lean}`c₀`: the states $`y(t)` accumulate at a state over {lean}`c₀`
+because $`F` is proper, and the pairs of a state and one of its periods form a closed set because
+the flow action is jointly continuous. -/
 private theorem exists_mem_hamiltonianFlowStabilizer_of_tendsto {ι : Type*} {l : Filter ι}
     [l.NeBot] {v : ι → Fin 2 → ℝ} {y : ι → sphericalPendulumPhaseSpace} {v₀ c₀ : Fin 2 → ℝ}
     (hv : Tendsto v l (𝓝 v₀)) (hc : Tendsto (sphericalPendulumEnergyMomentumMapVec ∘ y) l (𝓝 c₀))
@@ -260,11 +272,12 @@ private theorem exists_mem_hamiltonianFlowStabilizer_of_tendsto {ι : Type*} {l 
   exact hC.closure_subset (mem_closure_iff_clusterPt.2 (hcl.mono (tendsto_principal.2
     (hvy.mono fun t ht ↦ by rwa [SmoothTwoForm.IsSymplectic.mem_hamiltonianFlowStabilizer] at ht))))
 
-/-- **Periods along the circle extend across the axis.** Let `γ(t) = (1 + r cos t, r sin t)`, with
-`r > 0`, be a circle of regular values in `U` about the focus–focus value `(1, 0)`, and let `W` be
-continuous on an open interval of times, with `W t` in the period lattice `ℤ (T, -Θ) + ℤ (0, 2π)`
-at `γ(t)` whenever `γ(t)` is off the axis `j = 0`. Then at every time `t` of the interval, also
-where `γ` crosses the axis, the covector `w ↦ W t ⬝ᵥ w` is a period at `γ(t)`. -/
+/-- *Periods along the circle extend across the axis.* Let $`\gamma(t) = (1 + r \cos t, r \sin t)`,
+with $`r > 0`, be a circle of regular values in {lean}`U` about the focus–focus value $`(1, 0)`, and
+let {lean}`W` be continuous on an open interval of times, with $`W(t)` in the period lattice
+$`\mathbb{Z} (T, -\Theta) + \mathbb{Z} (0, 2\pi)` at $`\gamma(t)` whenever $`\gamma(t)` is off the
+axis $`j = 0`. Then at every time {lean}`t` of the interval, also where $`\gamma` crosses the axis,
+the covector $`w \mapsto W(t) \cdot w` is a period at $`\gamma(t)`. -/
 theorem mem_periodLattice_sphericalPendulum_circle (hr : 0 < r)
     (hU : U ≤ sphericalPendulumRegularValues) (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U)
     {a b : ℝ} {W : ℝ → Fin 2 → ℝ} (hW : ContinuousOn W (Ioo a b))
@@ -307,9 +320,10 @@ theorem mem_periodLattice_sphericalPendulum_circle (hr : 0 < r)
       exact hoff s hs hsin)
   exact mem_periodLattice_of_mem_hamiltonianFlowStabilizer hU (b := ⟨_, hγU t⟩) hy₀ hW₀ hα
 
-/-- **Transport fixes `γ_J`.** Along every path in an open set `U` of regular values of the
-spherical pendulum, transport of periods fixes the full turn `γ_J : w ↦ (0, 2π) ⬝ᵥ w` of the
-rotation flow, a period over every point of `U`. -/
+/-- *Transport fixes $`\gamma_J`.* Along every path in an open set {lean}`U` of regular values of
+the spherical pendulum, transport of periods fixes the full turn
+$`\gamma_J : w \mapsto (0, 2\pi) \cdot w` of the rotation flow, a period over every point of
+{lean}`U`. -/
 theorem latticeMonodromy_sphericalPendulum_rotation (hU : U ≤ sphericalPendulumRegularValues)
     {x y : U} (ℓ : Path x y) {α : (Fin 2 → ℝ) →L[ℝ] ℝ} (hα : ∀ w, α w = ![0, 2 * π] ⬝ᵥ w) :
     latticeMonodromy
@@ -335,10 +349,11 @@ theorem latticeMonodromy_sphericalPendulum_rotation (hU : U ≤ sphericalPendulu
     (fun _ ↦ trivial)
   simpa only [hd] using h
 
-/-- **Transport follows continuous families of periods.** Let `p` be a path in an open set `U` of
-regular values of the spherical pendulum, and let `V` be a continuous family of vectors along it
-such that the covector `w ↦ V s ⬝ᵥ w` is a period at `p s` for every time `s`. Then transport of
-periods along `p` sends the covector of `V 0` to the covector of `V 1`. -/
+/-- *Transport follows continuous families of periods.* Let {lean}`p` be a path in an open set
+{lean}`U` of regular values of the spherical pendulum, and let {lean}`V` be a continuous family of
+vectors along it such that the covector $`w \mapsto V(s) \cdot w` is a period at $`p(s)` for every
+time $`s`. Then transport of periods along {lean}`p` sends the covector of {lean}`V 0` to the
+covector of {lean}`V 1`. -/
 theorem latticeMonodromy_sphericalPendulum_of_continuous (hU : U ≤ sphericalPendulumRegularValues)
     {x y : U} (p : Path x y) {V : unitInterval → Fin 2 → ℝ} (hV : Continuous V)
     (hVΛ : ∀ s {α : (Fin 2 → ℝ) →L[ℝ] ℝ}, (∀ w, α w = V s ⬝ᵥ w) →
@@ -375,11 +390,11 @@ theorem latticeMonodromy_sphericalPendulum_of_continuous (hU : U ≤ sphericalPe
     ext w
     rw [hδ, hαy]
 
-/-- **Transport off the axis fixes `γ₂`.** Along every path in an open set `U` of regular values of
-the spherical pendulum which stays off the axis `j = 0`, transport of periods sends the period
-`γ₂ : w ↦ (T(h, j), -Θ(h, j)) ⬝ᵥ w` at the start of the path to the period `γ₂` at its end. Off the
-axis the period `T` of the height and the rotation angle `Θ` are continuous, so `γ₂` is a
-continuous section of the period lattices there. -/
+/-- *Transport off the axis fixes $`\gamma_2`.* Along every path in an open set {lean}`U` of regular
+values of the spherical pendulum which stays off the axis $`j = 0`, transport of periods sends the
+period $`\gamma_2 : w \mapsto (T(h, j), -\Theta(h, j)) \cdot w` at the start of the path to the
+period $`\gamma_2` at its end. Off the axis the period $`T` of the height and the rotation angle
+$`\Theta` are continuous, so $`\gamma_2` is a continuous section of the period lattices there. -/
 theorem latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero
     (hU : U ≤ sphericalPendulumRegularValues) {x y : U} (p : Path x y)
     (hp : ∀ t, (p t : Fin 2 → ℝ) 1 ≠ 0) {αx αy : (Fin 2 → ℝ) →L[ℝ] ℝ}
@@ -412,13 +427,15 @@ theorem latticeMonodromy_sphericalPendulum_period_of_forall_ne_zero
     (fun t _ hα ↦ mem_periodLattice_sphericalPendulum_period hU (hp t) hα)
     (by rw [p.source]; exact hαx) (by rw [p.target]; exact hαy) hx
 
-/-- **The transported period `γ₂` along the circle.** Along the circle
-`γ(t) = (1 + r cos t, r sin t)` about `(1, 0)`, there is a continuous `W : ℝ → ℝ²` with `W t` in the
-period lattice `ℤ γ₂(γ(t)) + ℤ (0, 2π)` at every time `t ∈ (0, 4π)` off the axis, starting from
-`W(π/2) = γ₂(1, r)` and arriving at `W(π/2 + 2π) = γ₂(1, r) + (0, 2π)` after one turn. It is the
-section `b(t) = (T(γ(t)), -L(t))` of
-`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add` on
-`[0, 2π]`, continued by `b(t - 2π) + (0, 2π)`. -/
+/-- *The transported period $`\gamma_2` along the circle.* Along the circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)` about $`(1, 0)`, there is a continuous
+$`W : \mathbb{R} \to \mathbb{R}^2` with $`W(t)` in the period lattice
+$`\mathbb{Z} \gamma_2(\gamma(t)) + \mathbb{Z} (0, 2\pi)` at every time $`t \in (0, 4\pi)` off the
+axis, starting from $`W(\pi/2) = \gamma_2(1, r)` and arriving at
+$`W(\pi/2 + 2\pi) = \gamma_2(1, r) + (0, 2\pi)` after one turn. It is the section
+$`b(t) = (T(\gamma(t)), -L(t))` of
+{name}`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add` on
+$`[0, 2\pi]`, continued by $`b(t - 2\pi) + (0, 2\pi)`. -/
 private theorem exists_continuous_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hU : U ≤ sphericalPendulumRegularValues) (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U) :
     ∃ W : ℝ → Fin 2 → ℝ, Continuous W ∧
@@ -467,14 +484,15 @@ private theorem exists_continuous_mem_closure_sphericalPendulumPeriod (hr : 0 < 
   · have hgt : ¬ π / 2 + 2 * π ≤ 2 * π := by linarith [pi_pos]
     simp only [W, ite_eq_right hgt, add_sub_cancel_right, hb' hπ2, hb₂π2]
 
-/-- **The monodromy of the spherical pendulum sends `γ₂` to `γ₂ + γ_J`.** Let
-`γ(t) = (1 + r cos t, r sin t)` be the counterclockwise circle of radius `r > 0` about the
-focus–focus value `(1, 0)`, lying in an open set `U` of regular values of the energy–momentum map,
-and let `ℓ` be the loop in `U` running once around it from `x₀ = γ(π/2) = (1, r)`,
-`ℓ(s) = γ(π/2 + 2πs)`. Transport of periods around `ℓ` sends
-`γ₂ : w ↦ (T(1, r), -Θ(1, r)) ⬝ᵥ w` to `γ₂ + γ_J`, where `γ_J : w ↦ (0, 2π) ⬝ᵥ w`. Together with
-`TauCeti.latticeMonodromy_sphericalPendulum_rotation`, the monodromy around `ℓ` is the matrix
-`[[1, 1], [0, 1]]` in the basis `(γ_J, γ₂)`. -/
+/-- *The monodromy of the spherical pendulum sends $`\gamma_2` to $`\gamma_2 + \gamma_J`.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)` be the counterclockwise circle of radius $`r > 0` about the
+focus–focus value $`(1, 0)`, lying in an open set {lean}`U` of regular values of the energy–momentum
+map, and let {lean}`ℓ` be the loop in {lean}`U` running once around it from
+$`x_0 = \gamma(\pi/2) = (1, r)`, $`\ell(s) = \gamma(\pi/2 + 2\pi s)`. Transport of periods around
+{lean}`ℓ` sends $`\gamma_2 : w \mapsto (T(1, r), -\Theta(1, r)) \cdot w` to $`\gamma_2 + \gamma_J`,
+where $`\gamma_J : w \mapsto (0, 2\pi) \cdot w`. Together with
+{name}`TauCeti.latticeMonodromy_sphericalPendulum_rotation`, the monodromy around {lean}`ℓ` is the
+matrix $`[[1, 1], [0, 1]]` in the basis $`(\gamma_J, \gamma_2)`. -/
 theorem latticeMonodromy_sphericalPendulum_period (hr : 0 < r)
     (hU : U ≤ sphericalPendulumRegularValues) (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U)
     {x₀ : U} (ℓ : Path x₀ x₀)
@@ -514,9 +532,9 @@ theorem latticeMonodromy_sphericalPendulum_period (hr : 0 < r)
       simpa [τ] using hW1
     rw [add_apply, Function.comp_apply, hW1', add_dotProduct, hα₂, hαJ]
 
-/-- The loop `s ↦ (1 + r cos (π/2 + 2πs), r sin (π/2 + 2πs))` in an open set `U` containing the
-circle `γ(t) = (1 + r cos t, r sin t)`, running once counterclockwise around it from
-`x₀ = γ(π/2) = (1, r)`. -/
+/-- The loop $`s \mapsto (1 + r \cos(\pi/2 + 2\pi s), r \sin(\pi/2 + 2\pi s))` in an open set
+{lean}`U` containing the circle $`\gamma(t) = (1 + r \cos t, r \sin t)`, running once
+counterclockwise around it from $`x_0 = \gamma(\pi/2) = (1, r)`. -/
 noncomputable def sphericalPendulumCircleLoop (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U)
     {x₀ : U} (hx₀ : (x₀ : Fin 2 → ℝ) = ![1, r]) : Path x₀ x₀ where
   toFun s := ⟨_, hγU (π / 2 + 2 * π * s)⟩
@@ -531,9 +549,11 @@ theorem coe_sphericalPendulumCircleLoop_apply (hγU : ∀ t, ![1 + r * cos t, r 
       ![1 + r * cos (π / 2 + 2 * π * s), r * sin (π / 2 + 2 * π * s)] :=
   (rfl)
 
-/-- **The periods `γ₂` and `γ_J` at `(1, r)`.** At the point `x₀ = (1, r)`, `r ≠ 0`, of an open set
-`U` of regular values, there are covectors `γ₂ : w ↦ (T(1, r), -Θ(1, r)) ⬝ᵥ w` and
-`γ_J : w ↦ (0, 2π) ⬝ᵥ w`; the first is a period at `x₀` and the second is not zero. -/
+/-- *The periods $`\gamma_2` and $`\gamma_J` at $`(1, r)`.* At the point $`x_0 = (1, r)`,
+$`r \ne 0`, of an open set {lean}`U` of regular values, there are covectors
+$`\gamma_2 : w \mapsto (T(1, r), -\Theta(1, r)) \cdot w` and
+$`\gamma_J : w \mapsto (0, 2\pi) \cdot w`; the first is a period at {lean}`x₀` and the second is not
+zero. -/
 theorem exists_mem_periodLattice_sphericalPendulum_period_and_ne_zero (hr : r ≠ 0)
     (hU : U ≤ sphericalPendulumRegularValues) {x₀ : U} (hx₀ : (x₀ : Fin 2 → ℝ) = ![1, r]) :
     ∃ α₂ αJ : (Fin 2 → ℝ) →L[ℝ] ℝ,
@@ -552,11 +572,12 @@ theorem exists_mem_periodLattice_sphericalPendulum_period_and_ne_zero (hr : r �
   have h0 := congrArg (fun a : (Fin 2 → ℝ) →L[ℝ] ℝ ↦ a ![0, 1]) h
   simp [hα, dotProduct, Fin.sum_univ_two, pi_ne_zero] at h0
 
-/-- **The linear monodromy of the spherical pendulum is nontrivial.** Let `U` be an open set of
+/-- *The linear monodromy of the spherical pendulum is nontrivial.* Let {lean}`U` be an open set of
 regular values of the energy–momentum map of the spherical pendulum containing a circle
-`γ(t) = (1 + r cos t, r sin t)` of radius `r > 0` about the focus–focus value `(1, 0)`. Then the
-linear monodromy of the Lagrangian torus fibration over `U`, at the point `(1, r)` of the circle,
-is not trivial: transport around the circle sends `γ₂` to `γ₂ + γ_J ≠ γ₂`. -/
+$`\gamma(t) = (1 + r \cos t, r \sin t)` of radius $`r > 0` about the focus–focus value $`(1, 0)`.
+Then the linear monodromy of the Lagrangian torus fibration over {lean}`U`, at the point $`(1, r)`
+of the circle, is not trivial: transport around the circle sends $`\gamma_2` to
+$`\gamma_2 + \gamma_J \ne \gamma_2`. -/
 theorem latticeMonodromyHom_sphericalPendulum_ne_one (hr : 0 < r)
     (hU : U ≤ sphericalPendulumRegularValues) (hγU : ∀ t, ![1 + r * cos t, r * sin t] ∈ U)
     (x₀ : U) (hx₀ : (x₀ : Fin 2 → ℝ) = ![1, r]) :

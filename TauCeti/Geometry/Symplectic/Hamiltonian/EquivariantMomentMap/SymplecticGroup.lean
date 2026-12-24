@@ -8,54 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Instances.SymplecticGroup
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linear
 public import TauCeti.Geometry.Symplectic.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of the linear symplectic group
 
-The real symplectic group `Sp(2n, ℝ) = Matrix.symplecticGroup (Fin n) ℝ` is a Lie group
-(`TauCeti.Lie.symplecticGroup_lieGroup`), and it acts linearly on `V = Fin n ⊕ Fin n → ℝ` by
-`g • v = g *ᵥ v`, preserving the standard symplectic form `ω(u, w) = u ⬝ᵥ J w`
-(`TauCeti.stdSumSymplecticForm`). This file computes the moment map of this action and proves that
-it is coadjoint-equivariant at group level.
+The real symplectic group $`\operatorname{Sp}(2n, \mathbb{R})` =
+{forward_lean (ns := TauCeti)}`Matrix.symplecticGroup (Fin n) ℝ` is a Lie group
+({name}`TauCeti.Lie.symplecticGroup_lieGroup`), and it acts linearly on $`V` =
+{forward_lean (ns := TauCeti)}`Fin n ⊕ Fin n → ℝ` by $`g \cdot v = g v` (the matrix–vector product),
+preserving the standard symplectic form $`\omega(u, w) = u \cdot J w`
+({name}`TauCeti.stdSumSymplecticForm`). This file computes the moment map of this action and proves
+that it is coadjoint-equivariant at group level.
 
-* **Smooth action.** The action is smooth, as a bilinear map composed with the smooth inclusion
-  `ι : Sp(2n, ℝ) → Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ`
-  (`TauCeti.Lie.contMDiff_val_symplecticGroup`).
-* **Fundamental vector fields.** The fundamental vector field of `ξ` in the Lie algebra is the
-  linear vector field `v ↦ A v` of the matrix `A = dι(ξ)`
-  (`TauCeti.fundamentalLinearMap_symplecticGroup`), and `A` lies in the symplectic Lie algebra
-  `sp (Fin n) ℝ` (`TauCeti.mvfderiv_val_symplecticGroup_mem_sp`).
-* **The moment map.** The quadratic moment map of the action
-  (`TauCeti.SymplecticForm.linearActionMomentMap`) is
+* *Smooth action.* The action is smooth, as a bilinear map composed with the smooth inclusion
+  $`\iota : \operatorname{Sp}(2n, \mathbb{R}) \to \operatorname{Matrix}(\operatorname{Fin} n \oplus \operatorname{Fin} n, \operatorname{Fin} n \oplus \operatorname{Fin} n, \mathbb{R})`
+  ({name}`TauCeti.Lie.contMDiff_val_symplecticGroup`).
+* *Fundamental vector fields.* The fundamental vector field of $`\xi` in the Lie algebra is the
+  linear vector field $`v \mapsto A v` of the matrix $`A = d\iota(\xi)`
+  ({forward}`TauCeti.fundamentalLinearMap_symplecticGroup`), and $`A` lies in the symplectic Lie
+  algebra {forward_lean (ns := TauCeti)}`LieAlgebra.Symplectic.sp (Fin n) ℝ`
+  ({forward}`TauCeti.mvfderiv_val_symplecticGroup_mem_sp`).
+* *The moment map.* The quadratic moment map of the action
+  ({name}`TauCeti.SymplecticForm.linearActionMomentMap`) is
 
-  `μ(v)(ξ) = ½ ω(A v, v)`, `A = dι(ξ)`
+  $`\mu(v)(\xi) = \frac{1}{2} \omega(A v, v)`, $`A = d\iota(\xi)`
 
-  (`TauCeti.linearActionMomentMap_symplecticGroup_apply`): the moment map `μ_A(v) = ½ ω(A v, v)`
-  of the symplectic Lie algebra, read on the Lie algebra of the group. It is a
-  coadjoint-equivariant group-level moment map
-  (`TauCeti.isEquivariantMomentMap_linearActionMomentMap_symplecticGroup`).
-* **Equivariance in matrices.** Under `dι` the adjoint action is conjugation,
-  `dι(Ad_g ξ) = g A g⁻¹` (`TauCeti.Lie.mvfderiv_val_symplecticGroup_adjointContinuousLinearMap`), so
-  coadjoint equivariance `μ(g v) = Ad*_g μ(v)` reads
+  ({forward}`TauCeti.linearActionMomentMap_symplecticGroup_apply`): the moment map
+  $`\mu_A(v) = \frac{1}{2} \omega(A v, v)` of the symplectic Lie algebra, read on the Lie algebra of
+  the group. It is a coadjoint-equivariant group-level moment map
+  ({forward}`TauCeti.isEquivariantMomentMap_linearActionMomentMap_symplecticGroup`).
+* *Equivariance in matrices.* Under $`d\iota` the adjoint action is conjugation,
+  $`d\iota(\operatorname{Ad}_g \xi) = g A g^{-1}`
+  ({name}`TauCeti.Lie.mvfderiv_val_symplecticGroup_adjointContinuousLinearMap`), so coadjoint
+  equivariance $`\mu(g v) = \operatorname{Ad}^*_g \mu(v)` reads
 
-  `μ(g v)(A) = μ(v)(g⁻¹ A g)`
+  $`\mu(g v)(A) = \mu(v)(g^{-1} A g)`
 
-  (`TauCeti.linearActionMomentMap_symplecticGroup_smul_apply`), which also follows directly from
-  `ω(g x, g y) = ω(x, y)`.
+  ({forward}`TauCeti.linearActionMomentMap_symplecticGroup_smul_apply`), which also follows directly
+  from $`\omega(g x, g y) = \omega(x, y)`.
 
 ## Main results
 
-* `TauCeti.isEquivariantMomentMap_linearActionMomentMap_symplecticGroup`: the moment map of the
-  linear action of `Sp(2n, ℝ)` on `(Fin n ⊕ Fin n → ℝ, ω)` is coadjoint-equivariant.
-* `TauCeti.linearActionMomentMap_symplecticGroup_apply`,
-  `TauCeti.linearActionMomentMap_symplecticGroup_smul_apply`: the formulas `½ ω(A v, v)` and
-  `μ(g v)(A) = μ(v)(g⁻¹ A g)`.
+* {forward}`TauCeti.isEquivariantMomentMap_linearActionMomentMap_symplecticGroup`: the moment map of
+  the linear action of $`\operatorname{Sp}(2n, \mathbb{R})` on
+  {forward_lean}`(Fin n ⊕ Fin n → ℝ, ω)` is coadjoint-equivariant.
+* {forward}`TauCeti.linearActionMomentMap_symplecticGroup_apply`,
+  {forward}`TauCeti.linearActionMomentMap_symplecticGroup_smul_apply`: the formulas
+  $`\frac{1}{2} \omega(A v, v)` and $`\mu(g v)(A) = \mu(v)(g^{-1} A g)`.
 
 ## References
 
-* E. Meinrenken, *Symplectic Geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic Geometry_, lecture notes, University of Toronto, 2000,
   Proposition 7.20 (the moment map of the linear symplectic group).
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (the moment map of a linear symplectic action).
 -/
 
@@ -73,9 +81,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The fundamental vector fields of the symplectic group are linear.** The fundamental vector
-field of `ξ` in the Lie algebra of `Sp(2n, ℝ)`, acting on `Fin n ⊕ Fin n → ℝ`, is `v ↦ A v` for
-the matrix `A = dι(ξ)`, the differential at `1` of the inclusion `ι` into the matrices. -/
+/-- *The fundamental vector fields of the symplectic group are linear.* The fundamental vector field
+of {lean}`ξ` in the Lie algebra of $`\operatorname{Sp}(2n, \mathbb{R})`, acting on
+{lean}`Fin n ⊕ Fin n → ℝ`, is $`v \mapsto A v` for the matrix $`A = d\iota(\xi)`, the differential
+at $`1` of the inclusion $`\iota` into the matrices. -/
 theorem fundamentalLinearMap_symplecticGroup
     (ξ : GroupLieAlgebra 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ) (symplecticGroup (Fin n) ℝ)) :
     fundamentalLinearMap 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ) (symplecticGroup (Fin n) ℝ)
@@ -99,8 +108,9 @@ theorem fundamentalLinearMap_symplecticGroup
   rfl
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- The differential at `1` of the inclusion of `Sp(2n, ℝ)` into the matrices takes values in the
-symplectic Lie algebra `sp (Fin n) ℝ`. -/
+/-- The differential at $`1` of the inclusion of $`\operatorname{Sp}(2n, \mathbb{R})` into the
+matrices takes values in the symplectic Lie algebra
+{forward_lean (ns := TauCeti)}`LieAlgebra.Symplectic.sp (Fin n) ℝ`. -/
 theorem mvfderiv_val_symplecticGroup_mem_sp
     (ξ : GroupLieAlgebra 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ) (symplecticGroup (Fin n) ℝ)) :
     mvfderiv 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ)
@@ -111,9 +121,10 @@ theorem mvfderiv_val_symplecticGroup_mem_sp
   exact (stdSumSymplecticForm n).fundamentalLinearMap_mem_skewAdjointLieSubalgebra
     stdSumSymplecticForm_smul_smul ξ
 
-/-- **The moment map of the linear symplectic group.** For the linear action of `Sp(2n, ℝ)` on
-`(Fin n ⊕ Fin n → ℝ, ω)`, the quadratic moment map is `μ(v)(ξ) = ½ ω(A v, v)` for the matrix
-`A = dι(ξ) ∈ sp (Fin n) ℝ`. -/
+/-- *The moment map of the linear symplectic group.* For the linear action of
+$`\operatorname{Sp}(2n, \mathbb{R})` on {lean}`(Fin n ⊕ Fin n → ℝ, ω)`, the quadratic moment map is
+$`\mu(v)(\xi) = \frac{1}{2} \omega(A v, v)` for the matrix $`A = d\iota(\xi) \in`
+{lean}`LieAlgebra.Symplectic.sp (Fin n) ℝ`. -/
 theorem linearActionMomentMap_symplecticGroup_apply (v : Fin n ⊕ Fin n → ℝ)
     (ξ : GroupLieAlgebra 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ) (symplecticGroup (Fin n) ℝ)) :
     (stdSumSymplecticForm n).linearActionMomentMap 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ)
@@ -125,9 +136,10 @@ theorem linearActionMomentMap_symplecticGroup_apply (v : Fin n ⊕ Fin n → ℝ
     Matrix.toLin'_apply', Matrix.mulVecLin_apply]
 
 variable (n) in
-/-- **The moment map of the linear symplectic group is equivariant.** The quadratic moment map
-`μ(v)(ξ) = ½ ω(dι(ξ) v, v)` of the linear action of `Sp(2n, ℝ)` on `(Fin n ⊕ Fin n → ℝ, ω)` is a
-coadjoint-equivariant group-level moment map: `μ(g v) = Ad*_g μ(v)`. -/
+/-- *The moment map of the linear symplectic group is equivariant.* The quadratic moment map
+$`\mu(v)(\xi) = \frac{1}{2} \omega(d\iota(\xi) v, v)` of the linear action of
+$`\operatorname{Sp}(2n, \mathbb{R})` on {lean}`(Fin n ⊕ Fin n → ℝ, ω)` is a coadjoint-equivariant
+group-level moment map: $`\mu(g v) = \operatorname{Ad}^*_g \mu(v)`. -/
 theorem isEquivariantMomentMap_linearActionMomentMap_symplecticGroup :
     (stdSumSymplecticForm n).constSmooth.IsEquivariantMomentMap
       ((stdSumSymplecticForm n).linearActionMomentMap 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ)
@@ -135,9 +147,11 @@ theorem isEquivariantMomentMap_linearActionMomentMap_symplecticGroup :
   (stdSumSymplecticForm n).isEquivariantMomentMap_linearActionMomentMap
     stdSumSymplecticForm_smul_smul
 
-/-- **Coadjoint equivariance in matrices.** For the linear action of `Sp(2n, ℝ)` on
-`(Fin n ⊕ Fin n → ℝ, ω)`, the moment map satisfies `μ(g v)(A) = μ(v)(g⁻¹ A g)` for `A = dι(ξ)`:
-`½ ω(A g v, g v) = ½ ω(g⁻¹ A g v, v)`, because `g` preserves `ω`. -/
+/-- *Coadjoint equivariance in matrices.* For the linear action of
+$`\operatorname{Sp}(2n, \mathbb{R})` on {lean}`(Fin n ⊕ Fin n → ℝ, ω)`, the moment map satisfies
+$`\mu(g v)(A) = \mu(v)(g^{-1} A g)` for $`A = d\iota(\xi)`:
+$`\frac{1}{2} \omega(A g v, g v) = \frac{1}{2} \omega(g^{-1} A g v, v)`, because {lean}`g` preserves
+$`\omega`. -/
 theorem linearActionMomentMap_symplecticGroup_smul_apply (g : symplecticGroup (Fin n) ℝ)
     (v : Fin n ⊕ Fin n → ℝ)
     (ξ : GroupLieAlgebra 𝓘(ℝ, Lie.SymplecticGroupModel (Fin n) ℝ) (symplecticGroup (Fin n) ℝ)) :

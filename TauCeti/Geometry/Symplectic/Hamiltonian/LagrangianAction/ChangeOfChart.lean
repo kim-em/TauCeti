@@ -9,76 +9,84 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction.FirstVari
 import TauCeti.Geometry.Symplectic.Hamiltonian.EulerLagrange.Covariance
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Lagrange covector in an arbitrary chart
 
-Let `M` be a smooth manifold without boundary, `L : ℝ → TM → ℝ` a possibly time-dependent
-Lagrangian and `γ : ℝ → M` a curve. The Euler–Lagrange covector of `γ` at time `t`
-(`TauCeti.Manifold.eulerLagrangeCovector`) is defined in the charts of `M` and `TM` at the point
-`γ t` itself. This file reads it in any other chart.
+Let $`M` be a smooth manifold without boundary, $`L : \mathbb{R} \to TM \to \mathbb{R}` a possibly
+time-dependent Lagrangian and $`\gamma : \mathbb{R} \to M` a curve. The Euler–Lagrange covector of
+$`\gamma` at time $`t` ({name}`TauCeti.Manifold.eulerLagrangeCovector`) is defined in the charts of
+$`M` and $`TM` at the point $`\gamma t` itself. This file reads it in any other chart.
 
-For a point `w₀` of `TM`, let `ψ₀` be the extended chart of `M` at `w₀.proj` and `Φ₀` the
-tangent-bundle chart at `w₀`, so that `γ` reads as the chart curve `q = ψ₀ ∘ γ` and `L` as the
-local Lagrangian `ℓ(r, y, u) = L(r, Φ₀⁻¹(y, u))`. The **Euler–Lagrange expression of `γ` in the
-chart at `w₀`** is the covector on the model space
+For a point $`w_0` of $`TM`, let $`\psi_0` be the extended chart of $`M` at the projection of $`w_0`
+to $`M` and $`\Phi_0` the tangent-bundle chart at $`w_0`, so that $`\gamma` reads as the chart curve
+$`q = \psi_0 \circ \gamma` and $`L` as the local Lagrangian
+$`\mathcal{l}(r, y, u) = L(r, \Phi_0^{-1}(y, u))`. The *Euler–Lagrange expression of $`\gamma` in
+the chart at $`w_0`* is the covector on the model space
 
-`EL_{w₀}(t) = ∂_y ℓ(t, q(t), q'(t)) - d/dr ∂_u ℓ(r, q(r), q'(r))|_{r = t}`
+$`\operatorname{EL}_{w_0}(t) = \partial_y \ell(t, q(t), q'(t)) - \frac{d}{dr} \partial_u \ell(r, q(r), q'(r))\Big|_{r = t}`
 
-(`TauCeti.Manifold.chartEulerLagrangeCovector`). The Euler–Lagrange covector of `γ` at `t` is its
-value in the chart at the zero vector at `γ t`
-(`TauCeti.Manifold.eulerLagrangeCovector_eq_chartEulerLagrangeCovector`).
+({forward}`TauCeti.Manifold.chartEulerLagrangeCovector`). The Euler–Lagrange covector of $`\gamma`
+at $`t` is its value in the chart at the zero vector at $`\gamma t`
+({forward}`TauCeti.Manifold.eulerLagrangeCovector_eq_chartEulerLagrangeCovector`).
 
-**The change of chart formula.** Let `γ` be `C²` at `t` and `L` jointly `C²` at `(t, γ'(t))`. If
-`γ t` lies in the sources of the extended charts at `w₀.proj` and `w₁.proj`, with change of charts
-`φ = ψ₁ ∘ ψ₀⁻¹`, then the expressions in the two charts are related by the derivative of `φ`,
+*The change of chart formula.* Let $`\gamma` be $`C^2` at $`t` and $`L` jointly $`C^2` at
+$`(t, \gamma'(t))`. If $`\gamma t` lies in the sources of the extended charts at the projection of
+$`w_0` to $`M` and the projection of $`w_1` to $`M`, with change of charts
+$`\varphi = \psi_1 \circ \psi_0^{-1}`, then the expressions in the two charts are related by the
+derivative of $`\varphi`,
 
-`EL_{w₀}(t) = EL_{w₁}(t) ∘ Dφ_{q(t)}`
+$`\operatorname{EL}_{w_0}(t) = \operatorname{EL}_{w_1}(t) \circ D\varphi_{q(t)}`
 
-(`TauCeti.Manifold.chartEulerLagrangeCovector_eq_comp`). This is the covariance of the
-Euler–Lagrange expression under changes of coordinates (`TauCeti.hasDerivAt_momentum_of_comp`),
-applied to the change of charts, whose tangent map relates the two local Lagrangians. Both sides
-take the time derivative of a momentum; the regularity hypotheses make both momenta
-differentiable at `t`, which the formula needs. For the Euler–Lagrange covector this says
+({forward}`TauCeti.Manifold.chartEulerLagrangeCovector_eq_comp`). This is the covariance of the
+Euler–Lagrange expression under changes of coordinates
+({name}`TauCeti.hasDerivAt_momentum_of_comp`), applied to the change of charts, whose tangent map
+relates the two local Lagrangians. Both sides take the time derivative of a momentum; the regularity
+hypotheses make both momenta differentiable at $`t`, which the formula needs. For the Euler–Lagrange
+covector this says
 
-`EL(t)(v) = EL_{w₁}(t)(v₁)`
+$`\operatorname{EL}(t)(v) = \operatorname{EL}_{w_1}(t)(v_1)`
 
-for every tangent vector `v` at `γ t`, where `v₁` is the fibre coordinate of `v` in the chart at
-`w₁` (`TauCeti.Manifold.eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector`).
+for every tangent vector $`v` at $`\gamma t`, where $`v_1` is the fibre coordinate of $`v` in the
+chart at $`w_1`
+({forward}`TauCeti.Manifold.eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector`).
 
 Consequently the expression vanishes in one chart exactly when it vanishes in another
-(`TauCeti.Manifold.chartEulerLagrangeCovector_eq_zero_iff`). Its vanishing in the chart at `w₀`
-is the Euler–Lagrange equation `d/dt ∂_u ℓ = ∂_y ℓ` of the chart curve there
-(`TauCeti.Manifold.chartEulerLagrangeCovector_eq_zero_iff_hasDerivAt`), so the Euler–Lagrange
-covector of `γ` vanishes at `t` exactly when `γ` solves the Euler–Lagrange equations at `t` in any
-one chart around `γ t`
-(`TauCeti.Manifold.eulerLagrangeCovector_eq_zero_iff_hasDerivAt`). With Hamilton's principle
-(`TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`), a `C²` curve is a
-stationary point of the action exactly when, at each time, it solves the Euler–Lagrange equations
-in one chart of our choice around its position
-(`TauCeti.Manifold.isActionStationary_iff_eulerLagrange_extChartAt_of_forall_mem`).
+({forward}`TauCeti.Manifold.chartEulerLagrangeCovector_eq_zero_iff`). Its vanishing in the chart at
+$`w_0` is the Euler–Lagrange equation $`\frac{d}{dt} \partial_u \ell = \partial_y \ell` of the chart
+curve there ({forward}`TauCeti.Manifold.chartEulerLagrangeCovector_eq_zero_iff_hasDerivAt`), so the
+Euler–Lagrange covector of $`\gamma` vanishes at $`t` exactly when $`\gamma` solves the
+Euler–Lagrange equations at $`t` in any one chart around $`\gamma t`
+({forward}`TauCeti.Manifold.eulerLagrangeCovector_eq_zero_iff_hasDerivAt`). With Hamilton's
+principle ({name}`TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`), a $`C^2`
+curve is a stationary point of the action exactly when, at each time, it solves the Euler–Lagrange
+equations in one chart of our choice around its position
+({forward}`TauCeti.Manifold.isActionStationary_iff_eulerLagrange_extChartAt_of_forall_mem`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.chartEulerLagrangeCovector I L γ w₀ t`: the Euler–Lagrange expression of `γ`
-  at `t` in the chart at `w₀`.
+* {forward}`TauCeti.Manifold.chartEulerLagrangeCovector` applied to I, L, γ, w₀ and t: the
+  Euler–Lagrange expression of $`\gamma` at $`t` in the chart at $`w_0`.
 
 ## Main results
 
-* `TauCeti.Manifold.chartEulerLagrangeCovector_eq_comp`: the change of chart formula.
-* `TauCeti.Manifold.eulerLagrangeCovector_eq_comp`,
-  `TauCeti.Manifold.eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector`: the
+* {forward}`TauCeti.Manifold.chartEulerLagrangeCovector_eq_comp`: the change of chart formula.
+* {forward}`TauCeti.Manifold.eulerLagrangeCovector_eq_comp`,
+  {forward}`TauCeti.Manifold.eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector`: the
   Euler–Lagrange covector read in an arbitrary chart.
-* `TauCeti.Manifold.eulerLagrangeCovector_eq_zero_iff_hasDerivAt`: the Euler–Lagrange covector
-  vanishes exactly when the Euler–Lagrange equations hold in a chart.
-* `TauCeti.Manifold.isActionStationary_iff_eulerLagrange_extChartAt_of_forall_mem`: Hamilton's
-  principle with the Euler–Lagrange equations checked in one chart at each time.
+* {forward}`TauCeti.Manifold.eulerLagrangeCovector_eq_zero_iff_hasDerivAt`: the Euler–Lagrange
+  covector vanishes exactly when the Euler–Lagrange equations hold in a chart.
+* {forward}`TauCeti.Manifold.isActionStationary_iff_eulerLagrange_extChartAt_of_forall_mem`:
+  Hamilton's principle with the Euler–Lagrange equations checked in one chart at each time.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 12.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 7.1 and 8.1.
 -/
 
@@ -99,15 +107,15 @@ variable
 /-! ### The Euler–Lagrange expression in a chart -/
 
 variable (I) in
-/-- The **Euler–Lagrange expression** of a curve `γ` at time `t` in the chart at `w₀ ∈ TM`, for
-a time-dependent Lagrangian `L : ℝ → TM → ℝ`: the covector
+/-- The *Euler–Lagrange expression* of a curve {lean}`γ` at time {lean}`t` in the chart at
+$`w_0 \in TM`, for a time-dependent Lagrangian $`L : \mathbb{R} \to TM \to \mathbb{R}`: the covector
 
-`∂_y ℓ(t, q(t), q'(t)) - d/dr ∂_u ℓ(r, q(r), q'(r))|_{r = t}`
+$`\partial_y \ell(t, q(t), q'(t)) - \frac{d}{dr} \partial_u \ell(r, q(r), q'(r))\Big|_{r = t}`
 
-on the model space, for the chart curve `q = ψ ∘ γ` and the local Lagrangian
-`ℓ(r, y, u) = L(r, Φ⁻¹(y, u))`, where `ψ` is the extended chart of `M` at `w₀.proj` and `Φ` the
-tangent-bundle chart at `w₀`. In the chart at the zero vector at `γ t` it is the Euler–Lagrange
-covector `TauCeti.Manifold.eulerLagrangeCovector`. -/
+on the model space, for the chart curve $`q = \psi \circ \gamma` and the local Lagrangian
+$`\mathcal{l}(r, y, u) = L(r, \Phi^{-1}(y, u))`, where $`\psi` is the extended chart of {lean}`M` at
+{lean}`w₀.proj` and $`\Phi` the tangent-bundle chart at {lean}`w₀`. In the chart at the zero vector
+at {lean}`γ t` it is the Euler–Lagrange covector {name}`TauCeti.Manifold.eulerLagrangeCovector`. -/
 def chartEulerLagrangeCovector [IsManifold I 1 M] (L : ℝ → TangentBundle I M → ℝ) (γ : ℝ → M)
     (w₀ : TangentBundle I M) (t : ℝ) : E →L[ℝ] ℝ :=
   fderiv ℝ (fun y ↦ L t ((extChartAt I.tangent w₀).symm
@@ -115,7 +123,7 @@ def chartEulerLagrangeCovector [IsManifold I 1 M] (L : ℝ → TangentBundle I M
     deriv (fun r ↦ fderiv ℝ (fun u ↦ L r ((extChartAt I.tangent w₀).symm
       (extChartAt I w₀.proj (γ r), u))) (deriv (extChartAt I w₀.proj ∘ γ) r)) t
 
-/-- The defining formula of the Euler–Lagrange expression in the chart at `w₀`. -/
+/-- The defining formula of the Euler–Lagrange expression in the chart at {lean}`w₀`. -/
 theorem chartEulerLagrangeCovector_def [IsManifold I 1 M] (L : ℝ → TangentBundle I M → ℝ)
     (γ : ℝ → M) (w₀ : TangentBundle I M) (t : ℝ) :
     chartEulerLagrangeCovector I L γ w₀ t =
@@ -125,8 +133,8 @@ theorem chartEulerLagrangeCovector_def [IsManifold I 1 M] (L : ℝ → TangentBu
           (extChartAt I w₀.proj (γ r), u))) (deriv (extChartAt I w₀.proj ∘ γ) r)) t :=
   (rfl)
 
-/-- The Euler–Lagrange covector of `γ` at `t` is its Euler–Lagrange expression in the chart at the
-zero vector at `γ t`. -/
+/-- The Euler–Lagrange covector of {lean}`γ` at {lean}`t` is its Euler–Lagrange expression in the
+chart at the zero vector at {lean}`γ t`. -/
 theorem eulerLagrangeCovector_eq_chartEulerLagrangeCovector [IsManifold I 1 M]
     (L : ℝ → TangentBundle I M → ℝ) (γ : ℝ → M) (t : ℝ) :
     eulerLagrangeCovector I L γ t = chartEulerLagrangeCovector I L γ ⟨γ t, 0⟩ t := by
@@ -138,9 +146,10 @@ section Boundaryless
 
 variable [I.Boundaryless] [IsManifold I ∞ M] {L : ℝ → TangentBundle I M → ℝ} {γ : ℝ → M} {t : ℝ}
 
-/-- Near `t`, the local Lagrangian `ℓ(s, y) = L(s, Φ⁻¹ y)` of the tangent-bundle chart `Φ` at `w₀`
-is differentiable in `y` at the reading `(q(s), q'(s))` of the velocity of `γ`, for the chart curve
-`q = ψ ∘ γ` in the extended chart `ψ` at `w₀.proj`. -/
+/-- Near {lean}`t`, the local Lagrangian $`\mathcal{l}(s, y) = L(s, \Phi^{-1} y)` of the
+tangent-bundle chart $`\Phi` at {lean}`w₀` is differentiable in $`y` at the reading $`(q(s), q'(s))`
+of the velocity of {lean}`γ`, for the chart curve $`q = \psi \circ \gamma` in the extended chart
+$`\psi` at {lean}`w₀.proj`. -/
 private theorem eventually_differentiableAt_localLagrangian (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -159,10 +168,12 @@ private theorem eventually_differentiableAt_localLagrangian (hγ : ContMDiffAt �
     ((differentiableAt_const s).prodMk differentiableAt_id)
 
 omit [IsManifold I ∞ M] in
-/-- Near `t`, a curve `γ`, `C¹` at `t` with `γ t` in the sources of the extended charts `ψ₀` at
-`w₀.proj` and `ψ₁` at `w₁.proj`, stays in both sources. Its velocity lift reads as `(q, q')` in the
-tangent-bundle chart at `w₀`, for `q = ψ₀ ∘ γ`, and its chart curve `ψ₁ ∘ γ` and velocity there are
-`φ ∘ q` and `Dφ_q q'`, for the change of charts `φ = ψ₁ ∘ ψ₀⁻¹`. -/
+/-- Near {lean}`t`, a curve {lean}`γ`, $`C^1` at {lean}`t` with {lean}`γ t` in the sources of the
+extended charts $`\psi_0` at {lean}`w₀.proj` and $`\psi_1` at {lean}`w₁.proj`, stays in both
+sources. Its velocity lift reads as $`(q, q')` in the tangent-bundle chart at {lean}`w₀`, for
+$`q = \psi_0 \circ \gamma`, and its chart curve $`\psi_1 \circ \gamma` and velocity there are
+$`\varphi \circ q` and $`D\varphi_q(q')`, for the change of charts
+$`\varphi = \psi_1 \circ \psi_0^{-1}`. -/
 private theorem eventually_extChartAt_tangent_curveVelocityLift [IsManifold I 1 M]
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t) {w₀ w₁ : TangentBundle I M}
     (h₀ : γ t ∈ (extChartAt I w₀.proj).source) (h₁ : γ t ∈ (extChartAt I w₁.proj).source) :
@@ -184,12 +195,13 @@ private theorem eventually_extChartAt_tangent_curveVelocityLift [IsManifold I 1 
   rw [hΦ₀] at hT
   exact ⟨hs₀, hs₁, hΦ₀, (extChartAt_tangent_curveVelocityLift hd w₁ hs₁).symm.trans hT⟩
 
-/-- **The change of chart formula for the Euler–Lagrange expression.** Let `γ` be `C²` at `t` and
-`L` jointly `C²` at `(t, γ'(t))`, and let `γ t` lie in the sources of the extended charts `ψ₀` at
-`w₀.proj` and `ψ₁` at `w₁.proj`. Then the Euler–Lagrange expressions of `γ` at `t` in the charts
-at `w₀` and `w₁` are related by the derivative of the change of charts `φ = ψ₁ ∘ ψ₀⁻¹`:
+/-- *The change of chart formula for the Euler–Lagrange expression.* Let {lean}`γ` be $`C^2` at
+{lean}`t` and {lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`, and let {lean}`γ t` lie in the sources
+of the extended charts $`\psi_0` at {lean}`w₀.proj` and $`\psi_1` at {lean}`w₁.proj`. Then the
+Euler–Lagrange expressions of {lean}`γ` at {lean}`t` in the charts at {lean}`w₀` and {lean}`w₁` are
+related by the derivative of the change of charts $`\varphi = \psi_1 \circ \psi_0^{-1}`:
 
-`EL_{w₀}(t) = EL_{w₁}(t) ∘ Dφ_{ψ₀(γ t)}`. -/
+$`\operatorname{EL}_{w_0}(t) = \operatorname{EL}_{w_1}(t) \circ D\varphi_{\psi_0(\gamma(t))}`. -/
 theorem chartEulerLagrangeCovector_eq_comp (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -244,11 +256,12 @@ theorem chartEulerLagrangeCovector_eq_comp (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2
   simp only [ContinuousLinearMap.sub_comp]
   abel
 
-/-- **The Euler–Lagrange covector in an arbitrary chart.** Let `γ` be `C²` at `t` and `L` jointly
-`C²` at `(t, γ'(t))`, and let `γ t` lie in the source of the extended chart `ψ₁` at `w₁.proj`. Then
-the Euler–Lagrange covector of `γ` at `t` is the Euler–Lagrange expression of `γ` in the chart at
-`w₁` composed with the derivative of the change of charts `ψ₁ ∘ ψ⁻¹` from the extended chart `ψ`
-at `γ t`. -/
+/-- *The Euler–Lagrange covector in an arbitrary chart.* Let {lean}`γ` be $`C^2` at {lean}`t` and
+{lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`, and let {lean}`γ t` lie in the source of the
+extended chart $`\psi_1` at {lean}`w₁.proj`. Then the Euler–Lagrange covector of {lean}`γ` at
+{lean}`t` is the Euler–Lagrange expression of {lean}`γ` in the chart at {lean}`w₁` composed with the
+derivative of the change of charts $`\psi_1 \circ \psi^{-1}` from the extended chart $`\psi` at
+{lean}`γ t`. -/
 theorem eulerLagrangeCovector_eq_comp (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -260,11 +273,13 @@ theorem eulerLagrangeCovector_eq_comp (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t
   rw [eulerLagrangeCovector_eq_chartEulerLagrangeCovector]
   exact chartEulerLagrangeCovector_eq_comp hγ hL (w₀ := ⟨γ t, 0⟩) (mem_extChartAt_source (γ t)) h₁
 
-/-- **The Euler–Lagrange covector evaluated in an arbitrary chart.** Let `γ` be `C²` at `t` and `L`
-jointly `C²` at `(t, γ'(t))`, and let `γ t` lie in the source of the extended chart at `w₁.proj`.
-Then the Euler–Lagrange covector of `γ` at `t` takes the value `EL_{w₁}(t)(v₁)` on a tangent
-vector `v` at `γ t`, where `EL_{w₁}` is the Euler–Lagrange expression of `γ` in the chart at `w₁`
-and `v₁` is the fibre coordinate of `v` in the tangent-bundle chart at `w₁`. -/
+/-- *The Euler–Lagrange covector evaluated in an arbitrary chart.* Let {lean}`γ` be $`C^2` at
+{lean}`t` and {lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`, and let {lean}`γ t` lie in the source
+of the extended chart at {lean}`w₁.proj`. Then the Euler–Lagrange covector of {lean}`γ` at {lean}`t`
+takes the value $`\operatorname{EL}_{w_1}(t)(v_1)` on a tangent vector {lean}`v` at {lean}`γ t`,
+where $`\operatorname{EL}_{w_1}` is the Euler–Lagrange expression of {lean}`γ` in the chart at
+{lean}`w₁` and $`v_1` is the fibre coordinate of {lean}`v` in the tangent-bundle chart at
+{lean}`w₁`. -/
 theorem eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -290,10 +305,11 @@ theorem eulerLagrangeCovector_apply_eq_chartEulerLagrangeCovector
   -- The right side is the second component of a pair, whose base point `⟨γ t, 0⟩.proj` is `γ t`.
   rfl
 
-/-- **The Euler–Lagrange expression vanishes in every chart or in none.** Let `γ` be `C²` at `t`
-and `L` jointly `C²` at `(t, γ'(t))`. If `γ t` lies in the sources of the extended charts at
-`w₀.proj` and `w₁.proj`, the Euler–Lagrange expression of `γ` at `t` vanishes in the chart at `w₀`
-exactly when it vanishes in the chart at `w₁`. -/
+/-- *The Euler–Lagrange expression vanishes in every chart or in none.* Let {lean}`γ` be $`C^2` at
+{lean}`t` and {lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`. If {lean}`γ t` lies in the sources of
+the extended charts at {lean}`w₀.proj` and {lean}`w₁.proj`, the Euler–Lagrange expression of
+{lean}`γ` at {lean}`t` vanishes in the chart at {lean}`w₀` exactly when it vanishes in the chart at
+{lean}`w₁`. -/
 theorem chartEulerLagrangeCovector_eq_zero_iff (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -304,12 +320,14 @@ theorem chartEulerLagrangeCovector_eq_zero_iff (hγ : ContMDiffAt 𝓘(ℝ, ℝ)
   · rw [chartEulerLagrangeCovector_eq_comp hγ hL h₁ h₀, h, ContinuousLinearMap.zero_comp]
   · rw [chartEulerLagrangeCovector_eq_comp hγ hL h₀ h₁, h, ContinuousLinearMap.zero_comp]
 
-/-- **The Euler–Lagrange expression vanishes exactly on solutions.** Let `γ` be `C²` at `t` and `L`
-jointly `C²` at `(t, γ'(t))`, and let `γ t` lie in the source of the extended chart `ψ` at
-`w₀.proj`. Then the Euler–Lagrange expression of `γ` at `t` in the chart at `w₀` vanishes exactly
-when the chart curve `q = ψ ∘ γ` solves the Euler–Lagrange equation
-`d/dt ∂_u ℓ(t, q, q') = ∂_y ℓ(t, q, q')` at `t`, for the local Lagrangian
-`ℓ(t, y, u) = L(t, Φ⁻¹(y, u))` of the tangent-bundle chart `Φ` at `w₀`. -/
+/-- *The Euler–Lagrange expression vanishes exactly on solutions.* Let {lean}`γ` be $`C^2` at
+{lean}`t` and {lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`, and let {lean}`γ t` lie in the source
+of the extended chart $`\psi` at {lean}`w₀.proj`. Then the Euler–Lagrange expression of {lean}`γ` at
+{lean}`t` in the chart at {lean}`w₀` vanishes exactly when the chart curve $`q = \psi \circ \gamma`
+solves the Euler–Lagrange equation
+$`\frac{d}{dt} \partial_u \ell(t, q, q') = \partial_y \ell(t, q, q')` at {lean}`t`, for the local
+Lagrangian $`\mathcal{l}(t, y, u) = L(t, \Phi^{-1}(y, u))` of the tangent-bundle chart $`\Phi` at
+{lean}`w₀`. -/
 theorem chartEulerLagrangeCovector_eq_zero_iff_hasDerivAt (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -328,12 +346,13 @@ theorem chartEulerLagrangeCovector_eq_zero_iff_hasDerivAt (hγ : ContMDiffAt �
   rw [chartEulerLagrangeCovector_def, sub_eq_zero, eq_comm]
   exact ⟨fun h ↦ h ▸ hd.hasDerivAt, HasDerivAt.deriv⟩
 
-/-- **The Euler–Lagrange covector vanishes exactly on solutions, in any chart.** Let `γ` be `C²` at
-`t` and `L` jointly `C²` at `(t, γ'(t))`, and let `γ t` lie in the source of the extended chart `ψ`
-at `w₀.proj`. Then the Euler–Lagrange covector of `γ` vanishes at `t` exactly when the chart curve
-`q = ψ ∘ γ` solves the Euler–Lagrange equation `d/dt ∂_u ℓ(t, q, q') = ∂_y ℓ(t, q, q')` at `t`,
-for the local Lagrangian `ℓ(t, y, u) = L(t, Φ⁻¹(y, u))` of the tangent-bundle chart `Φ` at
-`w₀`. -/
+/-- *The Euler–Lagrange covector vanishes exactly on solutions, in any chart.* Let {lean}`γ` be
+$`C^2` at {lean}`t` and {lean}`L` jointly $`C^2` at $`(t, \gamma'(t))`, and let {lean}`γ t` lie in
+the source of the extended chart $`\psi` at {lean}`w₀.proj`. Then the Euler–Lagrange covector of
+{lean}`γ` vanishes at {lean}`t` exactly when the chart curve $`q = \psi \circ \gamma` solves the
+Euler–Lagrange equation $`\frac{d}{dt} \partial_u \ell(t, q, q') = \partial_y \ell(t, q, q')` at
+{lean}`t`, for the local Lagrangian $`\mathcal{l}(t, y, u) = L(t, \Phi^{-1}(y, u))` of the
+tangent-bundle chart $`\Phi` at {lean}`w₀`. -/
 theorem eulerLagrangeCovector_eq_zero_iff_hasDerivAt (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
       (t, curveVelocityLift I γ t))
@@ -348,12 +367,13 @@ theorem eulerLagrangeCovector_eq_zero_iff_hasDerivAt (hγ : ContMDiffAt 𝓘(ℝ
     (mem_extChartAt_source (γ t)) h₀).trans
       (chartEulerLagrangeCovector_eq_zero_iff_hasDerivAt hγ hL h₀)
 
-/-- **Hamilton's principle, one chart at each time.** For `2 ≤ n ≤ ∞`, let `γ` be `C^n` at every
-point of `[a, b]` and let `L` be jointly `C²` at `(t, γ'(t))` for every `t ∈ [a, b]`. Choose, for
-every time `t` strictly between `a` and `b`, a point `w t` of `TM` such that `γ t` lies in the
-source of the extended chart at `(w t).proj`. Then `γ` is a stationary point of the action of `L`
-among `C^n` variations with fixed endpoints between `a` and `b` exactly when, at every such `t`, it
-solves the Euler–Lagrange equations in the chart at `w t`. -/
+/-- *Hamilton's principle, one chart at each time.* For $`2 \le n \le \infty`, let {lean}`γ` be
+$`C^n` at every point of $`[a, b]` and let {lean}`L` be jointly $`C^2` at $`(t, \gamma'(t))` for
+every $`t \in [a, b]`. Choose, for every time $`t` strictly between {lean}`a` and {lean}`b`, a point
+$`w(t)` of $`TM` such that $`\gamma t` lies in the source of the extended chart at the projection of
+$`w(t)` to $`M`. Then {lean}`γ` is a stationary point of the action of {lean}`L` among $`C^n`
+variations with fixed endpoints between {lean}`a` and {lean}`b` exactly when, at every such $`t`, it
+solves the Euler–Lagrange equations in the chart at $`w(t)`. -/
 theorem isActionStationary_iff_eulerLagrange_extChartAt_of_forall_mem {n : WithTop ℕ∞}
     (hn : 2 ≤ n) (hn' : n ≤ ∞) {a b : ℝ}
     (hL : ∀ t ∈ uIcc a b,

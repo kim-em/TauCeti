@@ -11,63 +11,75 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.RegularValue.Section
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Angle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic local sections of a Liouville integrable system
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, and let `F : M → (ι → ℝ)` be a smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Their flows generate an action
-`v • y` of `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`) preserving
-the levels of `F`.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, and let
+$`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions with
+complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`)
+preserving the levels of $`F`.
 
-A local section `s` of `F`, with `F (s c) = c`, is **isotropic** when `s^* σ = 0`. This file shows
-that every smooth section over an open star-convex set `t` can be made isotropic by moving it along
-the flow action. Moving `s` by `h : (ι → ℝ) → (ι → ℝ)` changes `s^* σ` by `∑ᵢ dhᵢ ∧ dcᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). The two-form
-`s^* σ` on `t` is closed, because `σ` is, so by the Poincaré lemma it is `dβ` for a one-form
-`β = ∑ᵢ βᵢ dcᵢ` on `t`. Since `dβ = ∑ᵢ dβᵢ ∧ dcᵢ`, the choice `hᵢ = -βᵢ` gives `(h • s)^* σ = 0`
-(`IsSymplectic.exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`).
-The primitive may be chosen to vanish at a given centre `c₀` of `t`, and then `h • s` agrees with
-`s` at `c₀`.
+A local section $`s` of $`F`, with $`F(s(c)) = c`, is *isotropic* when $`s^* \sigma = 0`. This file
+shows that every smooth section over an open star-convex set $`t` can be made isotropic by moving it
+along the flow action. Moving $`s` by $`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})`
+changes $`s^* \sigma` by $`\sum_i dh_i \wedge dc_i`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). The
+two-form $`s^* \sigma` on $`t` is closed, because $`\sigma` is, so by the Poincaré lemma it is
+$`d\beta` for a one-form $`\beta = \sum_i \beta_i \, dc_i` on $`t`. Since
+$`d\beta = \sum_i d\beta_i \wedge dc_i`, the choice $`h_i = -\beta_i` gives
+$`(h \cdot s)^* \sigma = 0`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero)}`IsSymplectic.exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`).
+The primitive may be chosen to vanish at a given centre $`c_0` of $`t`, and then $`h \cdot s` agrees
+with $`s` at $`c_0`.
 
 Combined with the existence of smooth local sections through regular points
-(`TauCeti.IsRegularPoint.exists_contMDiffOn_section`), every regular point `x` of `F` lies on an
-isotropic smooth local section of `F` through `x`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`).
+({name}`TauCeti.IsRegularPoint.exists_contMDiffOn_section`), every regular point $`x` of $`F` lies
+on an isotropic smooth local section of $`F` through $`x`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`).
 
 Near a compact connected component of a level consisting of regular points, on a manifold of
-dimension `2 |ι|`, take such an isotropic section together with the periods `λ⁽ⁱ⁾` along it and the
-action variables `A` (`IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
-Then the angle map `Ψ(θ, c) = (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) pulls `σ` back to the standard form
+dimension $`2 |\iota|`, take such an isotropic section together with the periods $`\lambda^{(i)}`
+along it and the action variables $`A`
+({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact)}`IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
+Then the angle map
+$`\Psi(\theta, c) = \left(\sum_i \frac{\theta_i}{2\pi} \lambda^{(i)}(c)\right) \cdot s(c)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) pulls $`\sigma` back to the standard form
 
-`Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ`
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i`
 
-for all values `c` near `F x`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_eval₂_mfderiv_angleMap_eq_of_isCompact`). In particular
-the term `s^* σ` of the general formula `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ + s^* σ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`) can always be removed by the choice of
-section.
+for all values $`c` near $`F(x)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_eval₂_mfderiv_angleMap_eq_of_isCompact`). In
+particular the term $`s^* \sigma` of the general formula
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i + s^* \sigma`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`) can always be removed by the
+choice of section.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`: a smooth section over an
-  open star-convex set, moved by a suitable smooth `h` vanishing at the centre, is isotropic.
-* `exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`: every regular point of `F` lies on an
-  isotropic smooth local section.
-* `exists_eval₂_mfderiv_angleMap_eq_of_isCompact`: near a compact regular component of a level,
-  there is an isotropic smooth local section whose angle map pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero)}`exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`:
+  a smooth section over an open star-convex set, moved by a suitable smooth $`h` vanishing at the
+  centre, is isotropic.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contMDiffOn_section_eval₂_mfderiv_eq_zero)}`exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`:
+  every regular point of $`F` lies on an isotropic smooth local section.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eval₂_mfderiv_angleMap_eq_of_isCompact)}`exists_eval₂_mfderiv_angleMap_eq_of_isCompact`:
+  near a compact regular component of a level, there is an isotropic smooth local section whose
+  angle map pulls $`\sigma` back to $`\sum_i d\theta_i \wedge dA_i`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (Lagrangian sections and the symplectic form in action-angle coordinates).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -94,11 +106,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 include hσ hF hcomm hc
 
-/-- **Making a section isotropic.** Let `s` be a smooth section of `F` over an open set `t`,
-star-convex with respect to `c₀`. Then there is a smooth map `h : (ι → ℝ) → (ι → ℝ)` on `t`,
-vanishing at `c₀`, such that the section `c ↦ h c • s c` of `F` is isotropic:
+/-- *Making a section isotropic.* Let {lean}`s` be a smooth section of {lean}`F` over an open set
+{lean}`t`, star-convex with respect to {lean}`c₀`. Then there is a smooth map
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` on {lean}`t`, vanishing at {lean}`c₀`, such
+that the section $`c \mapsto h c \cdot s c` of {lean}`F` is isotropic:
 
-`(h • s)^* σ = 0` on `t`. -/
+$`(h \cdot s)^* \sigma = 0` on {lean}`t`. -/
 theorem exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero
     {t : Set (ι → ℝ)} {c₀ : ι → ℝ} (ht : IsOpen t) (htc : StarConvex ℝ c₀ t)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c) :
@@ -153,9 +166,9 @@ theorem exists_contDiffOn_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero
   rw [h1, extDeriv_apply_pair_eq_sum hβd, hd.fderiv]
   simp [dotProduct, Finset.sum_sub_distrib, mul_comm]
 
-/-- **Isotropic sections through regular points.** Every regular point `x` of `F` lies on an
-isotropic smooth local section of `F`: there are an open set `t ∋ F x` and a smooth section `s` of
-`F` over `t` with `s (F x) = x` and `s^* σ = 0` on `t`. -/
+/-- *Isotropic sections through regular points.* Every regular point {lean}`x` of {lean}`F` lies on
+an isotropic smooth local section of {lean}`F`: there are an open set $`t \ni F x` and a smooth
+section $`s` of {lean}`F` over $`t` with $`s(F(x)) = x` and $`s^* \sigma = 0` on $`t`. -/
 theorem exists_contMDiffOn_section_eval₂_mfderiv_eq_zero {x : M}
     (hreg : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) :
     ∃ t : Set (ι → ℝ), IsOpen t ∧ F x ∈ t ∧ ∃ s : (ι → ℝ) → M, s (F x) = x ∧
@@ -177,21 +190,24 @@ theorem exists_contMDiffOn_section_eval₂_mfderiv_eq_zero {x : M}
       ((contMDiffOn_iff_contDiffOn.2 hh).prodMk (hs₀.mono hball))
   · rw [hσ.apply_hamiltonianFlowAction hF hcomm hc, hFs₀ c (hball hct)]
 
-/-- **The symplectic form in action-angle variables of an isotropic section.** On a manifold of
-dimension `2 · |ι|`, let the connected component of `x` in its level `F⁻¹(F x)` be compact and
-consist of regular points of `F`. Then there are a local section `s` of `F` through `x`, functions
-`λ⁽ⁱ⁾` and a map `A : (ι → ℝ) → (ι → ℝ)`, a local diffeomorphism at `F x`, such that for every `c`
-near `F x`:
+/-- *The symplectic form in action-angle variables of an isotropic section.* On a manifold of
+dimension $`2 \cdot |\iota|`, let the connected component of {lean}`x` in its level $`F^{-1}(F x)`
+be compact and consist of regular points of {lean}`F`. Then there are a local section $`s` of
+{lean}`F` through {lean}`x`, functions $`\lambda^{(i)}` and a map
+$`A : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})`, a local diffeomorphism at {lean}`F x`,
+such that for every $`c` near {lean}`F x`:
 
-* `s` is smooth at `c` and isotropic there, `s^* σ = 0`;
-* the functions `λ⁽ⁱ⁾` are smooth at `c`;
-* the vectors `λ⁽ⁱ⁾ c` are linearly independent and generate the period lattice of `s c`;
-* the differential of `Aᵢ` at `c` is `(2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ(c) dcⱼ`;
-* the period lattice of `s c` is the transpose lattice `2π (DA_c)ᵀ ℤⁿ`
-  (`ContinuousLinearMap.transposeLattice`): a vector `v` is a period of `s c` exactly when
-  `v ⬝ᵥ dc = 2π ∑ᵢ nᵢ dAᵢ` for some integers `nᵢ`;
-* the angle map `Ψ(θ, c) = (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)` pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ` at
-  `(θ, c)`, for every `θ`. -/
+* $`s` is smooth at $`c` and isotropic there, $`s^* \sigma = 0`;
+* the functions $`\lambda^{(i)}` are smooth at $`c`;
+* the vectors $`\lambda^{(i)}(c)` are linearly independent and generate the period lattice of
+  $`s(c)`;
+* the differential of $`A_i` at $`c` is $`(2\pi)^{-1} \sum_j \lambda^{(i)}_j(c) \, dc_j`;
+* the period lattice of $`s(c)` is the transpose lattice $`2\pi (DA_c)^{T} \mathbb{Z}^n`
+  ({name}`ContinuousLinearMap.transposeLattice`): a vector $`v` is a period of $`s(c)` exactly when
+  $`v \cdot dc = 2\pi \sum_i n_i \, dA_i` for some integers $`n_i`;
+* the angle map
+  $`\Psi(\theta, c) = \left(\sum_i \frac{\theta_i}{2\pi} \lambda^{(i)}(c)\right) \cdot s(c)` pulls
+  {lean}`σ` back to $`\sum_i d\theta_i \wedge dA_i` at $`(\theta, c)`, for every $`\theta`. -/
 theorem exists_eval₂_mfderiv_angleMap_eq_of_isCompact (hdim : 2 * Fintype.card ι = finrank ℝ E)
     {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)

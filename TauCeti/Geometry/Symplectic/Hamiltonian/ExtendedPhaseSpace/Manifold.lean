@@ -11,66 +11,74 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended phase space of a time-dependent Hamiltonian on a manifold
 
-Let `(M, σ)` be a manifold with a two-form, symplectic in the main results, and let
-`H : ℝ → M → ℝ` be a time-dependent Hamiltonian, with the conventions `ι_{X_f} σ = df` and
-`{f, g} = σ(X_f, X_g) = df(X_g)`. The **extended phase space** of `M` is `M × T*ℝ`, where the
-cotangent bundle `T*ℝ = ℝ × ℝ` of the time axis has coordinates the time `t` and its conjugate
-momentum `e` and carries the form `dt ∧ de`. Its two-form is the product
-`σ ⊕ (dt ∧ de)` (`TauCeti.SmoothTwoForm.extended`), which is symplectic when `σ` is. For the
-cotangent bundle `M = T*Q` of a configuration manifold this is the phase space `T*(Q × ℝ)` of
-time-dependent mechanics: `TauCeti.CotangentBundle.prodDiffeomorph` splits `T*(Q × ℝ)`
-symplectically as `T*Q × T*ℝ`, and here `T*ℝ` is written in its global coordinates `(t, e)`. The
-resulting symplectomorphism `T*(Q × ℝ) ≃ T*Q × (ℝ × ℝ)` is
-`TauCeti.CotangentBundle.prodRealDiffeomorph`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Cotangent`. This file is the manifold
-version of the linear model `TauCeti.SymplecticForm.extended` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace`.
+Let $`(M, \sigma)` be a manifold with a two-form, symplectic in the main results, and let
+$`H : \mathbb{R} \to M \to \mathbb{R}` be a time-dependent Hamiltonian, with the conventions
+$`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. The *extended phase space*
+of $`M` is $`M \times T\cdot\mathbb{R}`, where the cotangent bundle
+$`T\cdot\mathbb{R} = \mathbb{R} \times \mathbb{R}` of the time axis has coordinates the time $`t`
+and its conjugate momentum $`e` and carries the form $`dt \land de`. Its two-form is the product
+$`\sigma \oplus (dt \land de)` ({forward}`TauCeti.SmoothTwoForm.extended`), which is symplectic when
+$`\sigma` is. For the cotangent bundle $`M = T\cdot Q` of a configuration manifold this is the phase
+space $`T\cdot(Q \times \mathbb{R})` of time-dependent mechanics:
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Prod")}`TauCeti.CotangentBundle.prodDiffeomorph`
+splits $`T\cdot(Q \times \mathbb{R})` symplectically as $`T\cdot Q \times T\cdot\mathbb{R}`, and
+here $`T\cdot\mathbb{R}` is written in its global coordinates $`(t, e)`. The resulting
+symplectomorphism
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times (\mathbb{R} \times \mathbb{R})` is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Cotangent")}`TauCeti.CotangentBundle.prodRealDiffeomorph`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Cotangent`. This
+file is the manifold version of the linear model {name}`TauCeti.SymplecticForm.extended` of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace`.
 
-The **extended Hamiltonian** `K(x, t, e) = e + H(t, x)` (`TauCeti.extendedHamiltonian`) is
-autonomous. Its differential is `dK = de + ∂_t H dt + d(H t)`
-(`TauCeti.mvfderiv_extendedHamiltonian_apply`), so if each `X t` is a Hamiltonian vector field of
-`H t`, then
+The *extended Hamiltonian* $`K(x, t, e) = e + H(t, x)` ({name}`TauCeti.extendedHamiltonian`) is
+autonomous. Its differential is $`dK = de + \partial_t H \, dt + d(H(t))`
+({forward}`TauCeti.mvfderiv_extendedHamiltonian_apply`), so if each $`X(t)` is a Hamiltonian vector
+field of $`H(t)`, then
 
-`X_K(x, t, e) = (X t x, 1, -∂_t H(t, x))`
+$`X_K(x, t, e) = (X(t, x), 1, -\partial_t H(t, x))`
 
-(`TauCeti.extendedVectorField`) is a Hamiltonian vector field of `K`
-(`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.extended`). For nondegenerate `σ` on a
-finite-dimensional manifold it is the Hamiltonian vector field of `K`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_extendedHamiltonian`). Along the flow
-of `K` the time advances at unit speed, the point of `M` moves by the time-dependent Hamiltonian
-vector field, and the momentum `e` of the time absorbs the change of energy:
+({forward}`TauCeti.extendedVectorField`) is a Hamiltonian vector field of $`K`
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.extended`). For nondegenerate $`\sigma` on
+a finite-dimensional manifold it is the Hamiltonian vector field of $`K`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_extendedHamiltonian`). Along
+the flow of $`K` the time advances at unit speed, the point of $`M` moves by the time-dependent
+Hamiltonian vector field, and the momentum $`e` of the time absorbs the change of energy:
 
-* every solution `γ` of the nonautonomous equation `γ' = X_{H_u}(γ)` lifts to the integral curve
-  `u ↦ (γ u, u, c - H(u, γ u))` of `X_K`, on which `K` has the constant value `c`
-  (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.hasMFDerivAt_extended_of_hasMFDerivAt`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.isMIntegralCurve_extended`); the
-  energy `H(u, γ u)` changes at the rate `∂_t H`
-  (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.hasDerivAt_apply_self_of_hasMFDerivAt`);
-* conversely, along an integral curve of `X_K` the time runs at unit speed and the point of `M`
+* every solution $`\gamma` of the nonautonomous equation $`\gamma' = X_{H_u}(\gamma)` lifts to the
+  integral curve $`u \mapsto (\gamma u, u, c - H(u, \gamma u))` of $`X_K`, on which $`K` has the
+  constant value $`c`
+  ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.hasMFDerivAt_extended_of_hasMFDerivAt`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.isMIntegralCurve_extended`); the energy
+  $`H(u, \gamma u)` changes at the rate $`\partial_t H`
+  ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.hasDerivAt_apply_self_of_hasMFDerivAt`);
+* conversely, along an integral curve of $`X_K` the time runs at unit speed and the point of $`M`
   solves the nonautonomous equation
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasMFDerivAt_fst_of_hasMFDerivAt_extended`).
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasMFDerivAt_fst_of_hasMFDerivAt_extended`).
 
-A time-dependent function `F(t, x)` is an autonomous function on the extended phase space, and its
-Poisson bracket with `K` there is `∂_t F + {F_t, H_t}`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_extendedHamiltonian`). This is the rate of
-change of `F` along every solution of the nonautonomous equation
-(`TauCeti.SmoothTwoForm.hasDerivAt_apply_of_hasMFDerivAt`). On a Hausdorff
-boundaryless finite-dimensional manifold, for a jointly `C²` Hamiltonian, it characterises the
-conserved quantities of the maximal time-dependent Hamiltonian flow
-`TauCeti.timeDependentFlowOf`: `F` is constant along the flow wherever the flow is defined exactly
-when `∂_t F + {F_t, H_t} = 0`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_timeDependentFlowOf_eq_iff`). No completeness
-of the flow is assumed.
+A time-dependent function $`F(t, x)` is an autonomous function on the extended phase space, and its
+Poisson bracket with $`K` there is $`\partial_t F + \{F_t, H_t\}`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_extendedHamiltonian`). This is the
+rate of change of $`F` along every solution of the nonautonomous equation
+({forward}`TauCeti.SmoothTwoForm.hasDerivAt_apply_of_hasMFDerivAt`). On a Hausdorff boundaryless
+finite-dimensional manifold, for a jointly $`C^2` Hamiltonian, it characterises the conserved
+quantities of the maximal time-dependent Hamiltonian flow {name}`TauCeti.timeDependentFlowOf`: $`F`
+is constant along the flow wherever the flow is defined exactly when
+$`\partial_t F + \{F_t, H_t\} = 0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_timeDependentFlowOf_eq_iff`). No
+completeness of the flow is assumed.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 45.
-* J. E. Marsden and T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in
+* J. E. Marsden and T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in
   Applied Mathematics 17, Springer, 1999, Sections 5.5 and 8.1.
 -/
 
@@ -99,8 +107,10 @@ theorem mdifferentiableAt_extendedHamiltonian {H : ℝ → M → ℝ} {t e : ℝ
   rw [hK]
   exact henergy.add (hH.comp (x, (t, e)) (htime.prodMk mdifferentiableAt_fst))
 
-/-- **The differential of the extended Hamiltonian** `K(x, t, e) = e + H(t, x)` on the extended
-phase space `M × T*ℝ`: `dK(δx, δt, δe) = δe + ∂_t H(t, x) δt + d(H t)(δx)`. -/
+/-- *The differential of the extended Hamiltonian* $`K(x, t, e) = e + H(t, x)` on the extended phase
+space $`M \times T\cdot\mathbb{R}`:
+$`dK(\delta x, \delta t, \delta e) = \delta e + \partial_t H(t, x) \, \delta t + d(H(t))(\delta x)`.
+-/
 theorem mvfderiv_extendedHamiltonian_apply {H : ℝ → M → ℝ} {t e : ℝ} {x : M}
     (hH : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H) (t, x))
     (w : TangentSpace (I.prod 𝓘(ℝ, ℝ × ℝ)) (x, (t, e))) :
@@ -141,27 +151,28 @@ theorem mvfderiv_extendedHamiltonian_apply {H : ℝ → M → ℝ} {t e : ℝ} {
   exact ((mdifferentiableAt_extendedHamiltonian hH).mvfderiv_prod_eq_add_apply w).trans
     ((congrArg₂ (· + ·) (hM w.1) (hT w.2)).trans (by ring))
 
-/-- The vector field `(x, t, e) ↦ (X t x, 1, -∂_t H(t, x))` on the extended phase space `M × T*ℝ`,
-built from a time-dependent vector field `X` and a time-dependent Hamiltonian `H`. When each `X t`
-is a Hamiltonian vector field of `H t`, it is a Hamiltonian vector field of the extended
-Hamiltonian (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.extended`). -/
+/-- The vector field $`(x, t, e) \mapsto (X(t, x), 1, -\partial_t H(t, x))` on the extended phase
+space $`M \times T\cdot\mathbb{R}`, built from a time-dependent vector field {lean}`X` and a
+time-dependent Hamiltonian {lean}`H`. When each $`X(t)` is a Hamiltonian vector field of $`H(t)`, it
+is a Hamiltonian vector field of the extended Hamiltonian
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.extended`). -/
 noncomputable def extendedVectorField (H : ℝ → M → ℝ) (X : ℝ → (x : M) → TangentSpace I x) :
     (y : M × (ℝ × ℝ)) → TangentSpace (I.prod 𝓘(ℝ, ℝ × ℝ)) y :=
   fun y ↦ (X y.2.1 y.1, (1, -deriv (fun s ↦ H s y.1) y.2.1))
 
-/-- The component of the extended vector field along `M` is `X t x`. -/
+/-- The component of the extended vector field along {lean}`M` is $`X(t, x)`. -/
 @[simp]
 theorem extendedVectorField_fst (H : ℝ → M → ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (y : M × (ℝ × ℝ)) : (extendedVectorField H X y).1 = X y.2.1 y.1 :=
   (rfl)
 
-/-- The time component of the extended vector field is `1`. -/
+/-- The time component of the extended vector field is $`1`. -/
 @[simp]
 theorem extendedVectorField_snd_fst (H : ℝ → M → ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (y : M × (ℝ × ℝ)) : (extendedVectorField H X y).2.1 = 1 :=
   (rfl)
 
-/-- The momentum component of the extended vector field is `-∂_t H(t, x)`. -/
+/-- The momentum component of the extended vector field is $`-\partial_t H(t, x)`. -/
 @[simp]
 theorem extendedVectorField_snd_snd (H : ℝ → M → ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     (y : M × (ℝ × ℝ)) : (extendedVectorField H X y).2.2 = -deriv (fun s ↦ H s y.1) y.2.1 :=
@@ -187,20 +198,21 @@ namespace SmoothTwoForm
 
 variable [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
 
-/-- The two-form `σ ⊕ (dt ∧ de)` of the **extended phase space** `M × T*ℝ` of `(M, σ)`, where the
-coordinates `(t, e)` of `T*ℝ = ℝ × ℝ` are the time and its conjugate momentum. -/
+/-- The two-form $`\sigma \oplus (dt \land de)` of the *extended phase space*
+$`M \times T\cdot\mathbb{R}` of $`(M, \sigma)`, where the coordinates $`(t, e)` of
+$`T\cdot\mathbb{R} = \mathbb{R} \times \mathbb{R}` are the time and its conjugate momentum. -/
 noncomputable def extended (σ : SmoothTwoForm I M) :
     SmoothTwoForm (I.prod 𝓘(ℝ, ℝ × ℝ)) (M × (ℝ × ℝ)) :=
   σ.prod (stdSymplecticForm (V := ℝ)).constSmooth
 
-/-- The form of the extended phase space is the product of `σ` with the standard symplectic form
-of the plane of the time and its conjugate momentum. -/
+/-- The form of the extended phase space is the product of {lean}`σ` with the standard symplectic
+form of the plane of the time and its conjugate momentum. -/
 theorem extended_def (σ : SmoothTwoForm I M) :
     σ.extended = σ.prod (stdSymplecticForm (V := ℝ)).constSmooth :=
   (rfl)
 
 /-- The form of the extended phase space evaluates on the components of tangent vectors as
-`σ(v₁, w₁) + (δt_v δe_w - δe_v δt_w)`. -/
+$`\sigma(v_1, w_1) + (\delta t_v \, \delta e_w - \delta e_v \, \delta t_w)`. -/
 theorem eval₂_extended (σ : SmoothTwoForm I M) (p : M × (ℝ × ℝ))
     (v w : TangentSpace (I.prod 𝓘(ℝ, ℝ × ℝ)) p) :
     σ.extended.eval₂ p v w = σ.eval₂ p.1 v.1 w.1 + (v.2.1 * w.2.2 - v.2.2 * w.2.1) := by
@@ -215,16 +227,16 @@ theorem eval₂_extended (σ : SmoothTwoForm I M) (p : M × (ℝ × ℝ))
 theorem IsNondegenerate.extended (hσ : σ.IsNondegenerate) : σ.extended.IsNondegenerate :=
   hσ.prod (SymplecticForm.isNondegenerate_constSmooth _)
 
-/-- **The extended phase space of a symplectic manifold is symplectic.** -/
+/-- *The extended phase space of a symplectic manifold is symplectic.* -/
 theorem IsSymplectic.extended (hσ : σ.IsSymplectic) : σ.extended.IsSymplectic :=
   hσ.prod (SymplecticForm.isSymplectic_constSmooth _)
 
 /-! ### The extended Hamiltonian vector field -/
 
-/-- **The extended Hamiltonian vector field.** If each `X t` is a Hamiltonian vector field of
-`H t` and `H` is jointly differentiable, then `(x, t, e) ↦ (X t x, 1, -∂_t H(t, x))` is a
-Hamiltonian vector field of the extended Hamiltonian `K(x, t, e) = e + H(t, x)`. No
-nondegeneracy is needed. -/
+/-- *The extended Hamiltonian vector field.* If each $`X(t)` is a Hamiltonian vector field of
+$`H(t)` and {lean}`H` is jointly differentiable, then
+$`(x, t, e) \mapsto (X(t, x), 1, -\partial_t H(t, x))` is a Hamiltonian vector field of the extended
+Hamiltonian $`K(x, t, e) = e + H(t, x)`. No nondegeneracy is needed. -/
 theorem IsHamiltonianVectorField.extended {H : ℝ → M → ℝ} {X : ℝ → (x : M) → TangentSpace I x}
     (hX : ∀ t, σ.IsHamiltonianVectorField (H t) (X t))
     (hH : MDifferentiable (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H)) :
@@ -236,9 +248,9 @@ theorem IsHamiltonianVectorField.extended {H : ℝ → M → ℝ} {X : ℝ → (
   simp only [extendedVectorField_fst, extendedVectorField_snd_fst, extendedVectorField_snd_snd]
   linear_combination isHamiltonianVectorField_iff.1 (hX t) x w.1
 
-/-- **The Hamiltonian vector field of the extended Hamiltonian.** For a nondegenerate form on a
-finite-dimensional manifold, where `H` is differentiable, the Hamiltonian vector field of
-`K(x, t, e) = e + H(t, x)` is `X_K(x, t, e) = (X_{H_t}(x), 1, -∂_t H(t, x))`. -/
+/-- *The Hamiltonian vector field of the extended Hamiltonian.* For a nondegenerate form on a
+finite-dimensional manifold, where {lean}`H` is differentiable, the Hamiltonian vector field of
+$`K(x, t, e) = e + H(t, x)` is $`X_K(x, t, e) = (X_{H_t}(x), 1, -\partial_t H(t, x))`. -/
 theorem IsNondegenerate.hamiltonianVectorField_extendedHamiltonian [FiniteDimensional ℝ E]
     (hσ : σ.IsNondegenerate) {H : ℝ → M → ℝ} {p : M × (ℝ × ℝ)}
     (hH : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H) (p.2.1, p.1)) :
@@ -255,9 +267,11 @@ theorem IsNondegenerate.hamiltonianVectorField_extendedHamiltonian [FiniteDimens
 
 /-! ### Integral curves -/
 
-/-- **The energy along a solution changes at the rate `∂_t H`.** If `X s` is a Hamiltonian vector
-field of `H s` and the curve `γ` solves `γ' = X_s(γ)` at time `s`, then the energy
-`u ↦ H(u, γ u)` has derivative `∂_t H(s, γ s)` at `s`. -/
+/-- *The energy along a solution changes at the rate $`\partial_t H`.* If {lean}`X s` is a
+Hamiltonian vector field of {lean}`H s` and the curve {lean}`γ` solves $`\gamma' = X_s(\gamma)` at
+time {lean}`s`, then the energy $`u \mapsto H(u, \gamma u)` has derivative
+$`\partial_t H(s, \gamma s)` at {lean}`s`.
+-/
 theorem IsHamiltonianVectorField.hasDerivAt_apply_self_of_hasMFDerivAt {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} {γ : ℝ → M} {s : ℝ}
     (hX : σ.IsHamiltonianVectorField (H s) (X s))
@@ -266,11 +280,12 @@ theorem IsHamiltonianVectorField.hasDerivAt_apply_self_of_hasMFDerivAt {H : ℝ 
     HasDerivAt (fun u ↦ H u (γ u)) (deriv (fun u ↦ H u (γ s)) s) s := by
   simpa only [hX.mvfderiv_apply_self, add_zero] using hγ.hasDerivAt_comp_graph hH
 
-/-- **Solutions of the nonautonomous equation lift to the extended phase space.** Let `X s` be a
-Hamiltonian vector field of `H s`. If the curve `γ` solves `γ' = X_s(γ)` at time `s`, then the
-curve `u ↦ (γ u, u, c - H(u, γ u))`, on which the extended Hamiltonian has the constant value
-`c`, has velocity `(X_s(γ s), 1, -∂_t H(s, γ s))` at `s`: it is an integral curve at `s` of the
-extended vector field. -/
+/-- *Solutions of the nonautonomous equation lift to the extended phase space.* Let {lean}`X s` be a
+Hamiltonian vector field of {lean}`H s`. If the curve {lean}`γ` solves $`\gamma' = X_s(\gamma)` at
+time {lean}`s`, then the curve $`u \mapsto (\gamma u, u, c - H(u, \gamma u))`, on which the extended
+Hamiltonian has the constant value {lean}`c`, has velocity
+$`(X_s(\gamma s), 1, -\partial_t H(s, \gamma s))` at {lean}`s`: it is an integral curve at {lean}`s`
+of the extended vector field. -/
 theorem IsHamiltonianVectorField.hasMFDerivAt_extended_of_hasMFDerivAt {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} {γ : ℝ → M} {s : ℝ}
     (hX : σ.IsHamiltonianVectorField (H s) (X s))
@@ -287,10 +302,11 @@ theorem IsHamiltonianVectorField.hasMFDerivAt_extended_of_hasMFDerivAt {H : ℝ 
   -- Both derivatives send `r` to `(r • X s (γ s), r • (1, -∂_t H))`.
   exact (hγ.prodMk hT).congr_mfderiv (ContinuousLinearMap.ext fun _ ↦ rfl)
 
-/-- **Solutions of the nonautonomous equation are integral curves of the extended vector field.**
-If each `X u` is a Hamiltonian vector field of `H u`, `H` is jointly differentiable and `γ` solves
-`γ' = X_u(γ)` at all times, then `u ↦ (γ u, u, c - H(u, γ u))` is an integral curve of the
-extended vector field `(x, t, e) ↦ (X t x, 1, -∂_t H(t, x))`. -/
+/-- *Solutions of the nonautonomous equation are integral curves of the extended vector field.* If
+each $`X(u)` is a Hamiltonian vector field of $`H(u)`, {lean}`H` is jointly differentiable and
+{lean}`γ` solves $`\gamma' = X_u(\gamma)` at all times, then
+$`u \mapsto (\gamma u, u, c - H(u, \gamma u))` is an integral curve of the extended vector field
+$`(x, t, e) \mapsto (X(t, x), 1, -\partial_t H(t, x))`. -/
 theorem IsHamiltonianVectorField.isMIntegralCurve_extended {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} {γ : ℝ → M}
     (hX : ∀ u, σ.IsHamiltonianVectorField (H u) (X u))
@@ -299,9 +315,10 @@ theorem IsHamiltonianVectorField.isMIntegralCurve_extended {H : ℝ → M → �
     IsMIntegralCurve (fun u ↦ (γ u, (u, c - H u (γ u)))) (extendedVectorField H X) :=
   fun u ↦ (hX u).hasMFDerivAt_extended_of_hasMFDerivAt (hH _) (hγ u) c
 
-/-- **The rate of change of a time-dependent function along a solution.** If the curve `γ` solves
-the nonautonomous equation `γ' = X_{H_s}(γ)` at time `s` and `F` is differentiable at
-`(s, γ s)`, then `u ↦ F(u, γ u)` has derivative `∂_t F + {F_s, H_s}` at `s`. -/
+/-- *The rate of change of a time-dependent function along a solution.* If the curve {lean}`γ`
+solves the nonautonomous equation $`\gamma' = X_{H_s}(\gamma)` at time {lean}`s` and {lean}`F` is
+differentiable at {lean}`(s, γ s)`, then $`u \mapsto F(u, \gamma u)` has derivative
+$`\partial_t F + \{F_s, H_s\}` at {lean}`s`. -/
 theorem hasDerivAt_apply_of_hasMFDerivAt {F H : ℝ → M → ℝ} {γ : ℝ → M} {s : ℝ}
     (hF : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry F) (s, γ s))
     (hγ : HasMFDerivAt 𝓘(ℝ) I γ s
@@ -316,10 +333,11 @@ namespace IsNondegenerate
 variable [FiniteDimensional ℝ E] (hσ : σ.IsNondegenerate)
 include hσ
 
-/-- **Integral curves of the extended Hamiltonian solve the nonautonomous equation.** If `y` is an
-integral curve at `s` of the Hamiltonian vector field of the extended Hamiltonian, and `H` is
-differentiable at its time and point, then its point `u ↦ (y u).1` solves the nonautonomous
-equation `γ' = X_{H_t}(γ)` at `s`, where `t = (y s).2.1` is the time of `y s`. -/
+/-- *Integral curves of the extended Hamiltonian solve the nonautonomous equation.* If {lean}`y` is
+an integral curve at {lean}`s` of the Hamiltonian vector field of the extended Hamiltonian, and
+{lean}`H` is differentiable at its time and point, then its point {lean}`fun u ↦ (y u).1` solves the
+nonautonomous equation $`\gamma' = X_{H_t}(\gamma)` at {lean}`s`, where $`t` = {lean}`(y s).2.1` is
+the time of {lean}`y s`. -/
 theorem hasMFDerivAt_fst_of_hasMFDerivAt_extended {H : ℝ → M → ℝ} {y : ℝ → M × (ℝ × ℝ)} {s : ℝ}
     (hH : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H) ((y s).2.1, (y s).1))
     (hy : HasMFDerivAt 𝓘(ℝ) (I.prod 𝓘(ℝ, ℝ × ℝ)) y s ((1 : ℝ →L[ℝ] ℝ).smulRight
@@ -329,8 +347,8 @@ theorem hasMFDerivAt_fst_of_hasMFDerivAt_extended {H : ℝ → M → ℝ} {y : �
   rw [hσ.hamiltonianVectorField_extendedHamiltonian hH] at hy
   exact hy.fst_curve
 
-/-- **The clock of the extended Hamiltonian runs at unit speed.** Along an integral curve of the
-Hamiltonian vector field of the extended Hamiltonian, the time coordinate has derivative `1`. -/
+/-- *The clock of the extended Hamiltonian runs at unit speed.* Along an integral curve of the
+Hamiltonian vector field of the extended Hamiltonian, the time coordinate has derivative $`1`. -/
 theorem hasDerivAt_time_of_hasMFDerivAt_extended {H : ℝ → M → ℝ} {y : ℝ → M × (ℝ × ℝ)} {s : ℝ}
     (hH : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H) ((y s).2.1, (y s).1))
     (hy : HasMFDerivAt 𝓘(ℝ) (I.prod 𝓘(ℝ, ℝ × ℝ)) y s ((1 : ℝ →L[ℝ] ℝ).smulRight
@@ -344,9 +362,10 @@ theorem hasDerivAt_time_of_hasMFDerivAt_extended {H : ℝ → M → ℝ} {y : �
 
 /-! ### Time-dependent functions and conserved quantities -/
 
-/-- **The Poisson bracket with the extended Hamiltonian.** A time-dependent function `F(t, x)`,
-read as the function `(x, t, e) ↦ F(t, x)` on the extended phase space, has Poisson bracket
-`∂_t F + {F_t, H_t}` with the extended Hamiltonian, where `F` and `H` are differentiable. -/
+/-- *The Poisson bracket with the extended Hamiltonian.* A time-dependent function $`F(t, x)`, read
+as the function $`(x, t, e) \mapsto F(t, x)` on the extended phase space, has Poisson bracket
+$`\partial_t F + \{F_t, H_t\}` with the extended Hamiltonian, where {lean}`F` and {lean}`H` are
+differentiable. -/
 theorem poissonBracket_extendedHamiltonian {F H : ℝ → M → ℝ} {t : ℝ} {x : M}
     (hF : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry F) (t, x))
     (hH : MDifferentiableAt (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry H) (t, x)) (e : ℝ) :
@@ -365,11 +384,12 @@ theorem poissonBracket_extendedHamiltonian {F H : ℝ → M → ℝ} {t : ℝ} {
     extendedVectorField_snd_snd]
   ring
 
-/-- **Conserved quantities of a time-dependent Hamiltonian flow.** On a Hausdorff boundaryless
-finite-dimensional manifold with a nondegenerate form, let `H` be a jointly `C²` time-dependent
-Hamiltonian, with maximal time-dependent flow `φ_{s,t}` of `X_{H_t}`, and let `F` be a jointly
-differentiable time-dependent function. Then `F(t, φ_{s,t} x) = F(s, x)` wherever the flow is
-defined exactly when `∂_t F + {F_t, H_t} = 0`. -/
+/-- *Conserved quantities of a time-dependent Hamiltonian flow.* On a Hausdorff boundaryless
+finite-dimensional manifold with a nondegenerate form, let {lean}`H` be a jointly $`C^2`
+time-dependent Hamiltonian, with maximal time-dependent flow $`\varphi_{s,t}` of $`X_{H_t}`, and let
+{lean}`F` be a jointly differentiable time-dependent function. Then
+$`F(t, \varphi_{s,t} x) = F(s, x)` wherever the flow is defined exactly when
+$`\partial_t F + \{F_t, H_t\} = 0`. -/
 theorem forall_apply_timeDependentFlowOf_eq_iff [T2Space M] [BoundarylessManifold I M]
     {F H : ℝ → M → ℝ} (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hF : MDifferentiable (𝓘(ℝ).prod I) 𝓘(ℝ) (uncurry F)) :

@@ -20,94 +20,119 @@ import TauCeti.Geometry.Manifold.Instances.PUnit
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marsden–Weinstein–Meyer reduced space
 
-Let a Lie group `G` act smoothly and properly by symplectomorphisms on a symplectic manifold
-`(M, σ)`, with coadjoint-equivariant moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Write `G_c` for the coadjoint stabilizer of
-`c ∈ 𝔤*`, with Lie algebra `𝔤_c = {ξ | ⁅ξ, c⁆ = 0}`, and let `c` be a regular value of `μ` such
-that `G_c` acts freely on the level `Z = μ⁻¹(c)`. The **Marsden–Weinstein–Meyer theorem** says
-that the reduced space `Z / G_c` is a smooth manifold, of dimension `dim M - dim 𝔤 - dim 𝔤_c` when
-`Z` is nonempty, carrying a unique symplectic form `ω_red` with
+Let a Lie group $`G` act smoothly and properly by symplectomorphisms on a symplectic manifold
+$`(M, \sigma)`, with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Write $`G_c` for the coadjoint stabilizer of
+$`c \in \mathfrak{g}^*`, with Lie algebra $`\mathfrak{g}_c = \{\xi \mid [\xi, c] = 0\}`, and let
+$`c` be a regular value of $`\mu` such that $`G_c` acts freely on the level $`Z = \mu^{-1}(c)`. The
+*Marsden–Weinstein–Meyer theorem* says that the reduced space $`Z / G_c` is a smooth manifold, of
+dimension $`\dim M - \dim \mathfrak{g} - \dim \mathfrak{g}_c` when $`Z` is nonempty, carrying a
+unique symplectic form $`\omega_{\mathrm{red}}` with
 
-`π^* ω_red = i^* σ`,
+$`\pi^* \omega_{\mathrm{red}} = i^* \sigma`,
 
-for the orbit projection `π : Z → Z / G_c` and the inclusion `i : Z → M`. This file assembles it:
+for the orbit projection $`\pi : Z \to Z / G_c` and the inclusion $`i : Z \to M`. This file
+assembles it:
 
-* If `G` acts freely at every point of `Z`, then `c` is a regular value
-  (`forall_differential_surjective_of_stabilizer_eq_bot`) and `G_c` acts freely on `Z`
-  (`isCancelSMul_levelSubMulAction`).
-* As `c` is a regular value, `Z` is an embedded submanifold of `M` with tangent spaces `ker dμ`.
-  Its regular-level atlas (`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`) is carried to
-  the `G_c`-space `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`).
-* Give `G_c` an embedded Lie subgroup structure `d`, for instance that of the closed-subgroup
-  theorem (`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed` with
-  `TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`). Then `G_c` acts smoothly, properly and
-  freely on `Z`, and the quotient manifold theorem (`ProperSMul.instIsManifoldOrbitRelQuotient`)
-  makes `Z / G_c` a smooth manifold
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitRelQuotient`) for which `π` is a
-  submersion
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_levelSubMulAction`).
-* The kernel of `dπ_z` is the orbit tangent space of `G_c` at `z`. The inclusion is
-  `G_c`-equivariant and the differential of `G_c → G` maps `Lie(G_c)` onto `𝔤_c`, so the
-  inclusion carries this orbit tangent space injectively onto `𝔤_c · z`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_mfderiv_coe_orbitTangent_levelSubMulAction`).
-  So **the vertical vectors of `π` are those that `di` sends into `𝔤_c · z`**
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_mfderiv_quotientMk_levelSubMulAction`).
+* If $`G` acts freely at every point of $`Z`, then $`c` is a regular value
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_stabilizer_eq_bot)}`forall_differential_surjective_of_stabilizer_eq_bot`)
+  and $`G_c` acts freely on $`Z`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction)}`isCancelSMul_levelSubMulAction`).
+* As $`c` is a regular value, $`Z` is an embedded submanifold of $`M` with tangent spaces
+  $`\ker d\mu`. Its regular-level atlas
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`) is carried to the $`G_c`-space
+  {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`).
+* Give $`G_c` an embedded Lie subgroup structure $`d`, for instance that of the closed-subgroup
+  theorem ({name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed` with
+  {name}`TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`). Then $`G_c` acts smoothly,
+  properly and freely on $`Z`, and the quotient manifold theorem
+  ({name}`ProperSMul.instIsManifoldOrbitRelQuotient`) makes $`Z / G_c` a smooth manifold
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitRelQuotient`) for which
+  $`\pi` is a submersion
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_levelSubMulAction`).
+* The kernel of $`d\pi_z` is the orbit tangent space of $`G_c` at $`z`. The inclusion is
+  $`G_c`-equivariant and the differential of $`G_c \to G` maps $`\operatorname{Lie}(G_c)` onto
+  $`\mathfrak{g}_c`, so the inclusion carries this orbit tangent space injectively onto
+  $`\mathfrak{g}_c \cdot z`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_mfderiv_coe_orbitTangent_levelSubMulAction`).
+  So *the vertical vectors of $`\pi` are those that $`di` sends into $`\mathfrak{g}_c \cdot z`*
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_mfderiv_quotientMk_levelSubMulAction`).
 
-These are the level data of `existsUnique_isSymplectic_mpullback_eq_mpullback`
-(`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ReducedForm`), which descends `i^* σ` to the
-reduced symplectic form.
+These are the level data of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ReducedForm")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`
+({module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ReducedForm`), which descends
+$`i^* \sigma` to the reduced symplectic form.
 
 ## Main results
 
 All declarations except the last are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `levelSubMulActionChartedSpace`, `isManifold_levelSubMulAction`,
-  `isSmoothEmbedding_coe_levelSubMulAction`, `range_mfderiv_coe_levelSubMulAction`: the regular
-  level `μ⁻¹(c)`, as a `G_c`-space, is an embedded submanifold with tangent spaces `ker dμ`.
-* `contMDiff_levelSubMulActionSubtype`: its `G_c`-equivariant inclusion into `M` is smooth.
-* `isSubmersion_levelSubMulAction_punit`: the map from the regular level to the point is a
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace)}`levelSubMulActionChartedSpace`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_levelSubMulAction)}`isManifold_levelSubMulAction`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSmoothEmbedding_coe_levelSubMulAction)}`isSmoothEmbedding_coe_levelSubMulAction`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_coe_levelSubMulAction)}`range_mfderiv_coe_levelSubMulAction`:
+  the regular level $`\mu^{-1}(c)`, as a $`G_c`-space, is an embedded submanifold with tangent
+  spaces $`\ker d\mu`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiff_levelSubMulActionSubtype)}`contMDiff_levelSubMulActionSubtype`:
+  its $`G_c`-equivariant inclusion into $`M` is smooth.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_levelSubMulAction_punit)}`isSubmersion_levelSubMulAction_punit`:
+  the map from the regular level to the point is a submersion.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace)}`orbitRelQuotientChartedSpace`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitRelQuotient)}`isManifold_orbitRelQuotient`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_levelSubMulAction)}`isSubmersion_quotientMk_levelSubMulAction`:
+  the reduced space $`\mu^{-1}(c) / G_c` is a smooth manifold and the orbit projection is a
   submersion.
-* `orbitRelQuotientChartedSpace`, `isManifold_orbitRelQuotient`,
-  `isSubmersion_quotientMk_levelSubMulAction`: the reduced space `μ⁻¹(c) / G_c` is a smooth
-  manifold and the orbit projection is a submersion.
-* `diffeomorphOfOrbitSubmersion`, `diffeomorphOfOrbitSubmersion_mk`: a surjective submersion out
-  of the level whose fibres are the `G_c`-orbits descends to a diffeomorphism of the reduced space.
-* `map_mfderiv_coe_orbitTangent_levelSubMulAction`: the inclusion carries the orbit directions
-  of `G_c` on the level onto `𝔤_c · z`.
-* `ker_bilinFormAt_mpullback_coe_levelSubMulAction`: where `σ` is nondegenerate, the null
-  directions of the level form are the orbit directions of `G_c`.
-* `mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent`,
-  `mpullback_smul_mpullback_coe_levelSubMulAction`: the level form vanishes on the orbit directions
-  of `G_c`, for any `σ`, and is invariant under `G_c` when `G` preserves `σ`.
-* `mpullback_mpullback_eq_of_eventually_smul_eq`: maps into the level related by a varying element
-  of `G_c`, such as the transitions between slices, pull the level form back to the same form.
-* `ker_mfderiv_quotientMk_levelSubMulAction`: the vertical directions of the orbit projection.
-* `contMDiffSMul_orbitRelQuotient`, `contMDiffConstSMul_orbitRelQuotient`: a smooth action on the
-  level commuting with `G_c`, or an action by smooth maps commuting with it, descends to one on the
-  reduced space.
-* `existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`: **the Marsden–Weinstein–Meyer
-  theorem**, the unique reduced symplectic form.
-* `mpullback_quotientMk_comp_eq`: a map into the level, read in the reduced space, pulls a
-  two-form `τ` with `π^* τ = i^* σ`, such as the reduced form, back to the pullback of `σ`.
-* `finrank_quotientModelSpace_add_finrank_add_finrank_lieAnnihilator`: when the level is nonempty,
-  the reduced space has dimension `dim M - dim 𝔤 - dim 𝔤_c`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.mpullback_apply_eq_zero_of_mem_orbitTangent`: more generally,
-  for the whole group `G` and a moment map `μ` that need not be equivariant, the pullback of `σ`
-  along any smooth `G`-equivariant map into a level vanishes on the orbit directions.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.diffeomorphOfOrbitSubmersion)}`diffeomorphOfOrbitSubmersion`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.diffeomorphOfOrbitSubmersion_mk)}`diffeomorphOfOrbitSubmersion_mk`:
+  a surjective submersion out of the level whose fibres are the $`G_c`-orbits descends to a
+  diffeomorphism of the reduced space.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_mfderiv_coe_orbitTangent_levelSubMulAction)}`map_mfderiv_coe_orbitTangent_levelSubMulAction`:
+  the inclusion carries the orbit directions of $`G_c` on the level onto $`\mathfrak{g}_c \cdot z`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_bilinFormAt_mpullback_coe_levelSubMulAction)}`ker_bilinFormAt_mpullback_coe_levelSubMulAction`:
+  where $`\sigma` is nondegenerate, the null directions of the level form are the orbit directions
+  of $`G_c`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent)}`mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_mpullback_coe_levelSubMulAction)}`mpullback_smul_mpullback_coe_levelSubMulAction`:
+  the level form vanishes on the orbit directions of $`G_c`, for any $`\sigma`, and is invariant
+  under $`G_c` when $`G` preserves $`\sigma`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_mpullback_eq_of_eventually_smul_eq)}`mpullback_mpullback_eq_of_eventually_smul_eq`:
+  maps into the level related by a varying element of $`G_c`, such as the transitions between
+  slices, pull the level form back to the same form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_mfderiv_quotientMk_levelSubMulAction)}`ker_mfderiv_quotientMk_levelSubMulAction`:
+  the vertical directions of the orbit projection.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitRelQuotient)}`contMDiffSMul_orbitRelQuotient`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffConstSMul_orbitRelQuotient)}`contMDiffConstSMul_orbitRelQuotient`:
+  a smooth action on the level commuting with $`G_c`, or an action by smooth maps commuting with it,
+  descends to one on the reduced space.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`:
+  *the Marsden–Weinstein–Meyer theorem*, the unique reduced symplectic form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_comp_eq)}`mpullback_quotientMk_comp_eq`:
+  a map into the level, read in the reduced space, pulls a two-form $`\tau` with
+  $`\pi^* \tau = i^* \sigma`, such as the reduced form, back to the pullback of $`\sigma`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finrank_quotientModelSpace_add_finrank_add_finrank_lieAnnihilator)}`finrank_quotientModelSpace_add_finrank_add_finrank_lieAnnihilator`:
+  when the level is nonempty, the reduced space has dimension
+  $`\dim M - \dim \mathfrak{g} - \dim \mathfrak{g}_c`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_apply_eq_zero_of_mem_orbitTangent`: more
+  generally, for the whole group $`G` and a moment map $`\mu` that need not be equivariant, the
+  pullback of $`\sigma` along any smooth $`G`-equivariant map into a level vanishes on the orbit
+  directions.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* K. Meyer, *Symmetries and integrals in mechanics*, in *Dynamical Systems* (M. Peixoto, ed.),
+* K. Meyer, _Symmetries and integrals in mechanics_, in _Dynamical Systems_ (M. Peixoto, ed.),
   Academic Press, 1973, 259–273.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23 (the proof of the Marsden–Weinstein–Meyer theorem).
 -/
 
@@ -140,7 +165,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The level as a manifold -/
 
-/-- The points of the `G_c`-space `μ⁻¹(c)` are those of the subtype `{x // μ x = c}`. -/
+/-- The points of the $`G_c`-space $`\mu^{-1}(c)` are those of the subtype {lean}`{x // μ x = c}`.
+-/
 private def levelSubMulActionHomeomorph (h : σ.IsEquivariantMomentMap μ) :
     h.levelSubMulAction c ≃ₜ {x : M // μ x = c} :=
   (Homeomorph.refl M).subtype fun _ ↦ h.mem_levelSubMulAction
@@ -151,10 +177,11 @@ private theorem coe_levelSubMulActionHomeomorph (h : σ.IsEquivariantMomentMap �
   (rfl)
 
 variable (c) in
-/-- **The atlas of the level `μ⁻¹(c)` as a `G_c`-space.** The regular-level atlas
-`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`, modelled on `Fin n → ℝ` for
-`n = dim M - dim 𝔤`, carried to the `G_c`-space
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction` along the identity of points. -/
+/-- *The atlas of the level $`\mu^{-1}(c)` as a $`G_c`-space.* The regular-level atlas
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`, modelled on {lean}`Fin n → ℝ` for
+$`n = \dim M - \dim \mathfrak{g}`, carried to the $`G_c`-space
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction` along the identity of points.
+-/
 @[instance_reducible]
 def levelSubMulActionChartedSpace (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -189,8 +216,8 @@ private theorem coe_comp_levelSubMulActionDiffeomorph :
   rw [Function.comp_apply, levelSubMulActionDiffeomorph, Homeomorph.coe_pullbackDiffeomorph,
     coe_levelSubMulActionHomeomorph]
 
-/-- **A regular level is a smooth manifold**, as a `G_c`-space, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. -/
+/-- *A regular level is a smooth manifold*, as a $`G_c`-space, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. -/
 theorem isManifold_levelSubMulAction :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     IsManifold 𝓘(ℝ, Fin n → ℝ) ∞ (h.levelSubMulAction c) :=
@@ -198,8 +225,8 @@ theorem isManifold_levelSubMulAction :
   letI := h.toIsMomentMap.isManifold_level hreg hn
   (levelSubMulActionHomeomorph h).pullback_isManifold _ _
 
-/-- **A regular level is an embedded submanifold**, as a `G_c`-space: its inclusion into `M` is a
-smooth embedding. -/
+/-- *A regular level is an embedded submanifold*, as a $`G_c`-space: its inclusion into {lean}`M` is
+a smooth embedding. -/
 theorem isSmoothEmbedding_coe_levelSubMulAction :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin n → ℝ) I' ∞
@@ -211,8 +238,8 @@ theorem isSmoothEmbedding_coe_levelSubMulAction :
   exact isSmoothEmbedding_comp_diffeomorph _
     (h.toIsMomentMap.isSmoothEmbedding_coe_level hreg hn)
 
-/-- **The inclusion of a regular level is smooth**, as the `G_c`-equivariant map
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionSubtype`. -/
+/-- *The inclusion of a regular level is smooth*, as the $`G_c`-equivariant map
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionSubtype`. -/
 theorem contMDiff_levelSubMulActionSubtype :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     ContMDiff 𝓘(ℝ, Fin n → ℝ) I' ∞ (h.levelSubMulActionSubtype c) := by
@@ -220,8 +247,8 @@ theorem contMDiff_levelSubMulActionSubtype :
   rw [coe_levelSubMulActionSubtype]
   exact (h.isSmoothEmbedding_coe_levelSubMulAction hreg hn).contMDiff
 
-/-- **The tangent space of a regular level is the kernel of `dμ`**, for the level as a
-`G_c`-space: at `z`, the differential of the inclusion has range `ker dμ_z`. -/
+/-- *The tangent space of a regular level is the kernel of $`d\mu`*, for the level as a
+$`G_c`-space: at {lean}`z`, the differential of the inclusion has range $`\ker d\mu_z`. -/
 theorem range_mfderiv_coe_levelSubMulAction (z : h.levelSubMulAction c) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     LinearMap.range
@@ -233,9 +260,9 @@ theorem range_mfderiv_coe_levelSubMulAction (z : h.levelSubMulAction c) :
     ((h.levelSubMulActionDiffeomorph hreg hn).isLocalDiffeomorph _).range_mfderiv_comp (by simp)]
   exact h.toIsMomentMap.range_mfderiv_coe_level hreg hn _
 
-/-- **The map from a regular level to the point is a submersion**, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. When the level is a
-single orbit, this map presents the reduced space as a point. -/
+/-- *The map from a regular level to the point is a submersion*, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. When the level
+is a single orbit, this map presents the reduced space as a point. -/
 theorem isSubmersion_levelSubMulAction_punit :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     Manifold.IsSubmersion 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, PUnit.{u + 1}) ∞
@@ -259,8 +286,8 @@ variable [ProperSMul G M]
 
 omit [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- The hypotheses of the quotient manifold theorem for the action of `G_c`, with the Lie group
-structure `d`, on the regular level `μ⁻¹(c)`, other than freeness. -/
+/-- The hypotheses of the quotient manifold theorem for the action of $`G_c`, with the Lie group
+structure {lean}`d`, on the regular level $`\mu^{-1}(c)`, other than freeness. -/
 private theorem quotient_hypotheses :
     letI := d.chartedSpace
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -277,13 +304,13 @@ private theorem quotient_hypotheses :
     h.properSMul_levelSubMulAction⟩
 
 variable (c) in
-/-- **The atlas of the reduced space** `μ⁻¹(c) / G_c`: the slice charts of the quotient manifold
-theorem `ProperSMul.orbitRelQuotientChartedSpace`, for the free and proper action of the coadjoint
-stabilizer `G_c`, with the Lie group structure `d`, on the regular level `μ⁻¹(c)`. If `G` acts
-freely on the level, then `c` is a regular value
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_stabilizer_eq_bot`)
-and `G_c` acts freely on the level
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction`). -/
+/-- *The atlas of the reduced space* $`\mu^{-1}(c) / G_c`: the slice charts of the quotient manifold
+theorem {name}`ProperSMul.orbitRelQuotientChartedSpace`, for the free and proper action of the
+coadjoint stabilizer $`G_c`, with the Lie group structure {lean}`d`, on the regular level
+$`\mu^{-1}(c)`. If {lean}`G` acts freely on the level, then {lean}`c` is a regular value
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_stabilizer_eq_bot`)
+and $`G_c` acts freely on the level
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction`). -/
 @[instance_reducible]
 def orbitRelQuotientChartedSpace :
     ChartedSpace (ProperSMul.QuotientModelSpace F (Fin n → ℝ))
@@ -298,8 +325,8 @@ def orbitRelQuotientChartedSpace :
   ProperSMul.orbitRelQuotientChartedSpace 𝓘(ℝ, F)
     ((Lie.coadjointRepresentation ℝ I G).stabilizer c) 𝓘(ℝ, Fin n → ℝ) (h.levelSubMulAction c)
 
-/-- **The reduced space is a smooth manifold** `μ⁻¹(c) / G_c`, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
+/-- *The reduced space is a smooth manifold* $`\mu^{-1}(c) / G_c`, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
 theorem isManifold_orbitRelQuotient :
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
     IsManifold 𝓘(ℝ, ProperSMul.QuotientModelSpace F (Fin n → ℝ)) ∞
@@ -310,9 +337,9 @@ theorem isManifold_orbitRelQuotient :
   obtain ⟨_, _, _, _⟩ := h.quotient_hypotheses hreg hn d
   exact ProperSMul.instIsManifoldOrbitRelQuotient
 
-/-- **Commuting actions descend smoothly to the reduced space.** A smooth action of `L` on the
-regular level `μ⁻¹(c)` commuting with that of `G_c` induces a smooth action `l • [z] = [l • z]` on
-the reduced space `μ⁻¹(c) / G_c`. -/
+/-- *Commuting actions descend smoothly to the reduced space.* A smooth action of {lean}`L` on the
+regular level $`\mu^{-1}(c)` commuting with that of $`G_c` induces a smooth action
+$`l \cdot [z] = [l \cdot z]` on the reduced space $`\mu^{-1}(c) / G_c`. -/
 theorem contMDiffSMul_orbitRelQuotient {EL HL L : Type*} [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [TopologicalSpace HL] {IL : ModelWithCorners ℝ EL HL}
     [TopologicalSpace L] [ChartedSpace HL L]
@@ -330,9 +357,9 @@ theorem contMDiffSMul_orbitRelQuotient {EL HL L : Type*} [NormedAddCommGroup EL]
   intro
   exact ProperSMul.contMDiffSMul_orbitRelQuotient le_rfl
 
-/-- **Commuting actions by smooth maps descend to the reduced space.** An action of `L` on the
-regular level `μ⁻¹(c)` by smooth maps commuting with that of `G_c` induces an action
-`l • [z] = [l • z]` on the reduced space `μ⁻¹(c) / G_c` by smooth maps. -/
+/-- *Commuting actions by smooth maps descend to the reduced space.* An action of {lean}`L` on the
+regular level $`\mu^{-1}(c)` by smooth maps commuting with that of $`G_c` induces an action
+$`l \cdot [z] = [l \cdot z]` on the reduced space $`\mu^{-1}(c) / G_c` by smooth maps. -/
 theorem contMDiffConstSMul_orbitRelQuotient {L : Type*} [SMul L (h.levelSubMulAction c)]
     [SMulCommClass L ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -347,7 +374,7 @@ theorem contMDiffConstSMul_orbitRelQuotient {L : Type*} [SMul L (h.levelSubMulAc
   intro
   exact ProperSMul.contMDiffConstSMul_orbitRelQuotient le_rfl
 
-/-- **The orbit projection onto the reduced space is a smooth submersion.** -/
+/-- *The orbit projection onto the reduced space is a smooth submersion.* -/
 theorem isSubmersion_quotientMk_levelSubMulAction :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
@@ -360,11 +387,11 @@ theorem isSubmersion_quotientMk_levelSubMulAction :
   exact ProperSMul.isSubmersion_quotientMk
 
 variable (c) in
-/-- **The reduced space is the target of any orbit submersion.** If `p : μ⁻¹(c) → Q` is a
-surjective smooth submersion whose fibres are the orbits of the coadjoint stabilizer `G_c`, then `p`
-descends to a diffeomorphism `μ⁻¹(c) / G_c ≃ Q` sending `[z]` to `p z`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.diffeomorphOfOrbitSubmersion_mk`): this is
-`ProperSMul.diffeomorphOfOrbitSubmersion` for the reduced space. -/
+/-- *The reduced space is the target of any orbit submersion.* If $`p : \mu^{-1}(c) \to Q` is a
+surjective smooth submersion whose fibres are the orbits of the coadjoint stabilizer $`G_c`, then
+{lean}`p` descends to a diffeomorphism $`\mu^{-1}(c) / G_c \simeq Q` sending $`[z]` to $`p(z)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.diffeomorphOfOrbitSubmersion_mk`): this is
+{name}`ProperSMul.diffeomorphOfOrbitSubmersion` for the reduced space. -/
 def diffeomorphOfOrbitSubmersion
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -386,8 +413,8 @@ def diffeomorphOfOrbitSubmersion
   letI := h.orbitRelQuotientChartedSpace c hreg hn d
   ProperSMul.diffeomorphOfOrbitSubmersion 𝓘(ℝ, F) le_rfl p hp hp_surj hfib
 
-/-- The diffeomorphism of the reduced space induced by an orbit submersion `p` sends the orbit
-`[z]` to `p z`. -/
+/-- The diffeomorphism of the reduced space induced by an orbit submersion {lean}`p` sends the orbit
+$`[z]` to {lean}`p z`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -406,8 +433,8 @@ theorem diffeomorphOfOrbitSubmersion_mk
   obtain ⟨_, _, _, _⟩ := h.quotient_hypotheses hreg hn d
   exact ProperSMul.diffeomorphOfOrbitSubmersion_mk 𝓘(ℝ, F) le_rfl p hp hp_surj hfib z
 
-/-- Composing the diffeomorphism of the reduced space induced by an orbit submersion `p` with the
-orbit projection recovers `p`. -/
+/-- Composing the diffeomorphism of the reduced space induced by an orbit submersion {lean}`p` with
+the orbit projection recovers {lean}`p`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_comp_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -427,8 +454,8 @@ theorem diffeomorphOfOrbitSubmersion_comp_mk
   obtain ⟨_, _, _, _⟩ := h.quotient_hypotheses hreg hn d
   exact ProperSMul.diffeomorphOfOrbitSubmersion_comp_mk 𝓘(ℝ, F) le_rfl p hp hp_surj hfib
 
-/-- The inverse of the diffeomorphism of the reduced space induced by an orbit submersion `p`
-sends `p z` back to the orbit `[z]`. -/
+/-- The inverse of the diffeomorphism of the reduced space induced by an orbit submersion {lean}`p`
+sends {lean}`p z` back to the orbit $`[z]`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_symm_apply
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -450,10 +477,11 @@ theorem diffeomorphOfOrbitSubmersion_symm_apply
 
 omit [ProperSMul G M] [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The orbit directions of the stabilizer on the level.** At a point `z` of the level
-`μ⁻¹(c)`, the differential of the inclusion `i` of the level carries the orbit tangent space of
-the coadjoint stabilizer `G_c`, with the Lie group structure `d`, onto `𝔤_c · z`: the inclusion
-is `G_c`-equivariant, and the differential of `G_c → G` maps `Lie(G_c)` onto `𝔤_c`. -/
+/-- *The orbit directions of the stabilizer on the level.* At a point {lean}`z` of the level
+$`\mu^{-1}(c)`, the differential of the inclusion $`i` of the level carries the orbit tangent space
+of the coadjoint stabilizer $`G_c`, with the Lie group structure {lean}`d`, onto
+$`\mathfrak{g}_c \cdot z`: the inclusion is $`G_c`-equivariant, and the differential of $`G_c \to G`
+maps $`\operatorname{Lie}(G_c)` onto $`\mathfrak{g}_c`. -/
 theorem map_mfderiv_coe_orbitTangent_levelSubMulAction (z : h.levelSubMulAction c) :
     letI := d.chartedSpace
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -508,10 +536,10 @@ theorem map_mfderiv_coe_orbitTangent_levelSubMulAction (z : h.levelSubMulAction 
 
 omit [ProperSMul G M] [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The null directions of the level form are the stabilizer orbit directions.** At a point
-`z` of the regular level `μ⁻¹(c)` where `σ` is nondegenerate, the kernel of the level form
-`i^* σ` at `z` is the orbit tangent space of the coadjoint stabilizer `G_c`, with the Lie group
-structure `d`. Here `i` is the inclusion of the level. -/
+/-- *The null directions of the level form are the stabilizer orbit directions.* At a point
+{lean}`z` of the regular level $`\mu^{-1}(c)` where {lean}`σ` is nondegenerate, the kernel of the
+level form $`i^* \sigma` at {lean}`z` is the orbit tangent space of the coadjoint stabilizer $`G_c`,
+with the Lie group structure {lean}`d`. Here $`i` is the inclusion of the level. -/
 theorem ker_bilinFormAt_mpullback_coe_levelSubMulAction (z : h.levelSubMulAction c)
     (hσz : (σ.bilinFormAt (z : M)).Nondegenerate) :
     letI := d.chartedSpace
@@ -543,13 +571,14 @@ theorem ker_bilinFormAt_mpullback_coe_levelSubMulAction (z : h.levelSubMulAction
 
 omit [ProperSMul G M] [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The level form vanishes on the stabilizer orbit directions.** At a point `z` of the regular
-level `μ⁻¹(c)`, the level form `i^* σ` vanishes as soon as one of its arguments lies in the orbit
-tangent space of the coadjoint stabilizer `G_c`, with the Lie group structure `d`: the inclusion
-`i` carries such a vector to `ξ_M(z)` with `ξ ∈ 𝔤_c`, and `σ(ξ_M, di w) = ⟨dμ (di w), ξ⟩ = 0`
-since `di w` is tangent to the level. Unlike
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_bilinFormAt_mpullback_coe_levelSubMulAction`,
-this needs no nondegeneracy of `σ`. -/
+/-- *The level form vanishes on the stabilizer orbit directions.* At a point {lean}`z` of the
+regular level $`\mu^{-1}(c)`, the level form $`i^* \sigma` vanishes as soon as one of its arguments
+lies in the orbit tangent space of the coadjoint stabilizer $`G_c`, with the Lie group structure
+{lean}`d`: the inclusion $`i` carries such a vector to $`\xi_M(z)` with $`\xi \in \mathfrak{g}_c`,
+and $`\sigma(\xi_M, di(w)) = \langle d\mu(di(w)), \xi \rangle = 0` since $`\operatorname{di}(w)` is
+tangent to the level. Unlike
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_bilinFormAt_mpullback_coe_levelSubMulAction`,
+this needs no nondegeneracy of {lean}`σ`. -/
 theorem mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent
     (z : h.levelSubMulAction c) :
     letI := d.chartedSpace
@@ -590,9 +619,10 @@ theorem mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent
 
 omit [ProperSMul G M] [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The level form is invariant under the stabilizer.** If `G` preserves `σ`, then every element
-`k` of the coadjoint stabilizer `G_c`, with the Lie group structure `d`, preserves the level form
-`i^* σ` on `μ⁻¹(c)`, since the inclusion `i` intertwines the actions of `k`. -/
+/-- *The level form is invariant under the stabilizer.* If {lean}`G` preserves {lean}`σ`, then every
+element {lean}`k` of the coadjoint stabilizer $`G_c`, with the Lie group structure {lean}`d`,
+preserves the level form $`i^* \sigma` on $`\mu^{-1}(c)`, since the inclusion $`i` intertwines the
+actions of {lean}`k`. -/
 theorem mpullback_smul_mpullback_coe_levelSubMulAction
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)
@@ -624,14 +654,15 @@ theorem mpullback_smul_mpullback_coe_levelSubMulAction
 
 omit [ProperSMul G M] [FiniteDimensional ℝ F]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The slice forms agree along the transitions between slices.** Let `s₁ : P → μ⁻¹(c)` and
-`s₂ : S → μ⁻¹(c)` be maps into the regular level, such as two slices, and let a map `γ` to the
-coadjoint stabilizer `G_c` and a map `φ : P → S` satisfy `γ v • s₁ v = s₂ (φ v)` for `v` near
-`v₁`, with `γ`, `s₁` and `φ` differentiable at `v₁` and `s₂` differentiable at `φ v₁`. Then `φ`
-pulls the form `(i ∘ s₂)^* σ` back to `(i ∘ s₁)^* σ` at `v₁`, for the inclusion `i` of the level:
-the level form is `G_c`-invariant and vanishes on the orbit directions of `G_c`, so the varying
-group element `γ v` is invisible to it. The group `G` only has to preserve `σ`; no nondegeneracy
-is needed. -/
+/-- *The slice forms agree along the transitions between slices.* Let $`s_1 : P \to \mu^{-1}(c)` and
+$`s_2 : S \to \mu^{-1}(c)` be maps into the regular level, such as two slices, and let a map
+{lean}`γ` to the coadjoint stabilizer $`G_c` and a map $`\varphi : P \to S` satisfy
+$`\gamma(v) \cdot s_1(v) = s_2(\varphi(v))` for $`v` near {lean}`v₁`, with {lean}`γ`, {lean}`s₁` and
+{lean}`φ` differentiable at {lean}`v₁` and {lean}`s₂` differentiable at {lean}`φ v₁`. Then {lean}`φ`
+pulls the form $`(i \circ s_2)^* \sigma` back to $`(i \circ s_1)^* \sigma` at {lean}`v₁`, for the
+inclusion $`i` of the level: the level form is $`G_c`-invariant and vanishes on the orbit directions
+of $`G_c`, so the varying group element $`\gamma v` is invisible to it. The group {lean}`G` only has
+to preserve {lean}`σ`; no nondegeneracy is needed. -/
 theorem mpullback_mpullback_eq_of_eventually_smul_eq
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)
@@ -685,10 +716,10 @@ theorem mpullback_mpullback_eq_of_eventually_smul_eq
           (TauCeti.mpullback 𝓘(ℝ, Fin n → ℝ) I' Subtype.val σ.val) v₁ := hβ
     _ = TauCeti.mpullback J I' (Subtype.val ∘ s₁) σ.val v₁ := (mpullback_comp_at hs₁ (hi _) _).symm
 
-/-- **The vertical directions of the reduced space are the stabilizer orbit directions.** At a
-point `z` of the level, a tangent vector is in the kernel of the differential of the orbit
-projection `μ⁻¹(c) → μ⁻¹(c) / G_c` exactly when the differential of the inclusion `i` sends it
-into `𝔤_c · z`. -/
+/-- *The vertical directions of the reduced space are the stabilizer orbit directions.* At a point
+{lean}`z` of the level, a tangent vector is in the kernel of the differential of the orbit
+projection $`\mu^{-1}(c) \to \mu^{-1}(c) / G_c` exactly when the differential of the inclusion $`i`
+sends it into $`\mathfrak{g}_c \cdot z`. -/
 theorem ker_mfderiv_quotientMk_levelSubMulAction (z : h.levelSubMulAction c) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
@@ -709,12 +740,13 @@ theorem ker_mfderiv_quotientMk_levelSubMulAction (z : h.levelSubMulAction c) :
     ← h.map_mfderiv_coe_orbitTangent_levelSubMulAction hreg hn d z,
     Submodule.comap_map_eq_of_injective hdi]
 
-/-- **The Marsden–Weinstein–Meyer theorem.** Let a Lie group `G` act smoothly and properly by
-symplectomorphisms on a symplectic manifold `(M, σ)`, with coadjoint-equivariant moment map `μ`,
-let `c` be a regular value of `μ`, and let the coadjoint stabilizer `G_c` act freely on the level
-`μ⁻¹(c)`. Then the reduced space `μ⁻¹(c) / G_c`, the orbit space of `G_c` acting on the level,
-carries a unique symplectic form `ω_red` with `π^* ω_red = i^* σ`, for the orbit projection
-`π : μ⁻¹(c) → μ⁻¹(c) / G_c` and the inclusion `i : μ⁻¹(c) → M`. -/
+/-- *The Marsden–Weinstein–Meyer theorem.* Let a Lie group {lean}`G` act smoothly and properly by
+symplectomorphisms on a symplectic manifold $`(M, \sigma)`, with coadjoint-equivariant moment map
+{lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and let the coadjoint stabilizer $`G_c`
+act freely on the level $`\mu^{-1}(c)`. Then the reduced space $`\mu^{-1}(c) / G_c`, the orbit space
+of $`G_c` acting on the level, carries a unique symplectic form $`\omega_{\mathrm{red}}` with
+$`\pi^* \omega_{\mathrm{red}} = i^* \sigma`, for the orbit projection
+$`\pi : \mu^{-1}(c) \to \mu^{-1}(c) / G_c` and the inclusion $`i : \mu^{-1}(c) \to M`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -749,10 +781,11 @@ theorem existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback (hσ : σ.Is
       MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 (Quotient.exact hzz'.symm)))
     Subtype.val fun k z ↦ SubMulAction.val_smul k z
 
-/-- **Maps into the level, read in the reduced space.** Let `τ` be a two-form on the reduced
-space `μ⁻¹(c) / G_c` with `π^* τ = i^* σ`, such as the reduced symplectic form. For a map `t` from
-a manifold `X` into the level `μ⁻¹(c)`, smooth at `x` as a map into `M`, the map `π ∘ t` into the
-reduced space pulls `τ` back to the pullback of `σ` along `i ∘ t` at `x`. -/
+/-- *Maps into the level, read in the reduced space.* Let {lean}`τ` be a two-form on the reduced
+space $`\mu^{-1}(c) / G_c` with $`\pi^* \tau = i^* \sigma`, such as the reduced symplectic form. For
+a map {lean}`t` from a manifold {lean}`X` into the level $`\mu^{-1}(c)`, smooth at {lean}`x` as a
+map into {lean}`M`, the map $`\pi \circ t` into the reduced space pulls {lean}`τ` back to the
+pullback of {lean}`σ` along $`i \circ t` at {lean}`x`. -/
 theorem mpullback_quotientMk_comp_eq
     {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
     {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X]
@@ -789,10 +822,11 @@ theorem mpullback_quotientMk_comp_eq
     ← mpullback_comp_at htZ ((hemb.contMDiff _).mdifferentiableAt (by simp))]
 
 include hreg hn d in
-/-- **The dimension of the reduced space.** If the form is nondegenerate and the level `μ⁻¹(c)` is
-nonempty, the reduced space `μ⁻¹(c) / G_c` has dimension `dim M - dim 𝔤 - dim 𝔤_c`: its model
-space `ProperSMul.QuotientModelSpace F (Fin n → ℝ)` satisfies
-`dim (μ⁻¹(c) / G_c) + dim 𝔤 + dim 𝔤_c = dim M`. -/
+/-- *The dimension of the reduced space.* If the form is nondegenerate and the level $`\mu^{-1}(c)`
+is nonempty, the reduced space $`\mu^{-1}(c) / G_c` has dimension
+$`\dim M - \dim \mathfrak{g} - \dim \mathfrak{g}_c`: its model space
+{lean}`ProperSMul.QuotientModelSpace F (Fin n → ℝ)` satisfies
+$`\dim (\mu^{-1}(c) / G_c) + \dim \mathfrak{g} + \dim \mathfrak{g}_c = \dim M`. -/
 theorem finrank_quotientModelSpace_add_finrank_add_finrank_lieAnnihilator
     (hσ : σ.IsNondegenerate) (z : h.levelSubMulAction c) :
     finrank ℝ (ProperSMul.QuotientModelSpace F (Fin n → ℝ)) + finrank ℝ (GroupLieAlgebra I G) +
@@ -835,11 +869,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {σ : SmoothTwoForm J M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} {f : P → M}
   {c : Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **A form pulled back into a level vanishes on the orbit directions.** Let `μ` be a moment map
-for the fundamental vector fields of `G` on `M`, and let `f : P → M` be a smooth `G`-equivariant
-map into the level `μ⁻¹(c)`, such as the inclusion of a level. Then `f^* σ` vanishes at `z` as soon
-as one of its arguments lies in the orbit tangent space `𝔤 · z` of `P`: `df` carries `ξ_P(z)` to
-`ξ_M(f z)`, and `σ(ξ_M, df w) = d μ_ξ (df w)` is the derivative of the constant `μ_ξ ∘ f`. -/
+/-- *A form pulled back into a level vanishes on the orbit directions.* Let {lean}`μ` be a moment
+map for the fundamental vector fields of {lean}`G` on {lean}`M`, and let $`f : P \to M` be a smooth
+{lean}`G`-equivariant map into the level $`\mu^{-1}(c)`, such as the inclusion of a level. Then
+$`f^* \sigma` vanishes at {lean}`z` as soon as one of its arguments lies in the orbit tangent space
+$`\mathfrak{g} \cdot z` of {lean}`P`: $`df` carries $`\xi_P(z)` to $`\xi_M(f z)`, and
+$`\sigma(\xi_M, df(w)) = d\mu_{\xi}(df(w))` is the derivative of the constant $`\mu_{\xi} \circ f`.
+-/
 theorem mpullback_apply_eq_zero_of_mem_orbitTangent
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hf : ContMDiff I' J ∞ f)
     (hfG : ∀ (g : G) (z : P), f (g • z) = g • f z) (hμf : ∀ z, μ (f z) = c) (z : P)

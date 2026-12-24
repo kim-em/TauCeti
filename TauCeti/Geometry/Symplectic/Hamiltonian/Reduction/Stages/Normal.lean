@@ -9,86 +9,101 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restr
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at zero by a normal subgroup
 
-Let a Lie group `G` act on a symplectic manifold `(M, σ)` with a coadjoint-equivariant moment map
-`μ : M → 𝔤*`. Reduction in stages by a normal subgroup `N ⊲ G` first reduces by `N` and then by
-the residual group `G ⧸ N`. This file proves it for a pair of homomorphisms of Lie groups
+Let a Lie group $`G` act on a symplectic manifold $`(M, \sigma)` with a coadjoint-equivariant moment
+map $`\mu : M \to \mathfrak{g}^*`. Reduction in stages by a normal subgroup $`N \trianglelefteq G`
+first reduces by $`N` and then by the residual group $`G / N`. This file proves it for a pair of
+homomorphisms of Lie groups
 
-`K →ι G →p R`,
+$`K \to\iota G \to p R`,
 
-where `K` acts on `M` through `ι` and `R` is the residual group: `p` is surjective, its
-differential `dp : 𝔤 → 𝔯` at the identity is surjective, and `ker dp ≤ range dι`. No exactness
-of the groups themselves is needed. For a closed normal subgroup `N`, the intended instance is
-`K = N` with its inclusion and `R = G ⧸ N` with the projection; the Lie-algebra conditions are
-then the exactness of `𝔫 → 𝔤 → Lie(G ⧸ N)` of the differentials `dι` and `dp` at the identity
-(`Subgroup.ker_groupLieAlgebraMap_mk'` and `Subgroup.surjective_groupLieAlgebraMap_mk'`). The
-two reductions at zero are:
+where $`K` acts on $`M` through $`\iota` and $`R` is the residual group: $`p` is surjective, its
+differential $`dp : \mathfrak{g} \to \mathfrak{r}` at the identity is surjective, and
+$`\ker dp \le \operatorname{range} d\iota`. No exactness of the groups themselves is needed. For a
+closed normal subgroup $`N`, the intended instance is $`K = N` with its inclusion and $`R = G / N`
+with the projection; the Lie-algebra conditions are then the exactness of
+$`\mathfrak{n} \to \mathfrak{g} \to \operatorname{Lie}(G / N)` of the differentials $`d\iota` and
+$`dp` at the identity
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.NormalQuotient")}`Subgroup.ker_groupLieAlgebraMap_mk'`
+and
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.NormalQuotient")}`Subgroup.surjective_groupLieAlgebraMap_mk'`).
+The two reductions at zero are:
 
-* **directly**, by `G` acting on the level `Z = μ⁻¹(0)`, with orbit projection `π : Z → Q`;
-* **in stages**, first by `K` acting on the level `Z₁ = μ_K⁻¹(0)` of the restricted moment map
-  `μ_K = μ ∘ dι` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`), with projection
-  `π₁ : Z₁ → Q₁` and reduced form `η₁`, on which `R` acts with a moment map `μ₁ : Q₁ → 𝔯*`
-  satisfying `μ₁ (π₁ z) ∘ dp = μ z`; then by `R` acting on the level `Z₂ = μ₁⁻¹(0)` of `Q₁`, with
-  projection `π₂ : Z₂ → Q₂` and reduced form `η₂`.
+* *directly*, by $`G` acting on the level $`Z = \mu^{-1}(0)`, with orbit projection
+  $`\pi : Z \to Q`;
+* *in stages*, first by $`K` acting on the level $`Z_1 = \mu_K^{-1}(0)` of the restricted moment map
+  $`\mu_K = \mu \circ d\iota` ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`),
+  with projection $`\pi_1 : Z_1 \to Q_1` and reduced form $`\eta_1`, on which $`R` acts with a
+  moment map $`\mu_1 : Q_1 \to \mathfrak{r}^*` satisfying $`\mu_1(\pi_1(z)) \circ dp = \mu(z)`; then
+  by $`R` acting on the level $`Z_2 = \mu_1^{-1}(0)` of $`Q_1`, with projection
+  $`\pi_2 : Z_2 \to Q_2` and reduced form $`\eta_2`.
 
-**Reduction in stages** says that the two results agree: there is a diffeomorphism `Φ : Q → Q₂`
-with `Φ [z] = [[z]]` pulling `η₂` back to the direct reduced form `η`
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`).
+*Reduction in stages* says that the two results agree: there is a diffeomorphism $`\Phi : Q \to Q_2`
+with $`\Phi [z] = [[z]]` pulling $`\eta_2` back to the direct reduced form $`\eta`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`).
 
 As in the reduction in stages for a product group
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`), the
-theorem is stated for arbitrary presentations of the three reduced spaces: `π`, `π₁` and `π₂` are
-surjective submersions out of the regular levels, with the submanifold structures of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, whose fibres are the
-orbits of `G`, of `K` and of `R`, and the forms are related by `π^* η = i^* σ`, `π₁^* η₁ = i₁^* σ`
-and `π₂^* η₂ = i₂^* η₁` for the inclusions `i`, `i₁`, `i₂` of the levels. The first-stage moment
-map `μ₁` and the action of `R` on `Q₁` are data of the statement, required to be compatible with
-`π₁`. When `p ∘ ι = 1`, there is a unique `μ₁` with `μ₁ (π₁ z) ∘ dp = μ z`, and it is a
-coadjoint-equivariant moment map of the action of `R`
-(`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Residual`). Regularity is assumed only
-at the two stages: regularity of `0` for `μ` follows
-(`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`).
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`),
+the theorem is stated for arbitrary presentations of the three reduced spaces: $`\pi`, $`\pi_1` and
+$`\pi_2` are surjective submersions out of the regular levels, with the submanifold structures of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, whose fibres are
+the orbits of $`G`, of $`K` and of $`R`, and the forms are related by $`\pi^* \eta = i^* \sigma`,
+$`\pi_1^* \eta_1 = i_1^* \sigma` and $`\pi_2^* \eta_2 = i_2^* \eta_1` for the inclusions $`i`,
+$`i_1`, $`i_2` of the levels. The first-stage moment map $`\mu_1` and the action of $`R` on $`Q_1`
+are data of the statement, required to be compatible with $`\pi_1`. When $`p \circ \iota = 1`, there
+is a unique $`\mu_1` with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)`, and it is a coadjoint-equivariant
+moment map of the action of $`R`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Residual")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Residual`). Regularity
+is assumed only at the two stages: regularity of $`0` for $`\mu` follows
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range)}`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`).
 
-The proof compares the two presentations through the map `Z → Z₂`, `z ↦ π₁ z`. It is well
-defined: `μ z = 0` gives `μ_K z = μ z ∘ dι = 0`, and `μ₁ (π₁ z) ∘ dp = μ z = 0` gives
-`μ₁ (π₁ z) = 0` because `dp` is surjective. Its composite `Ψ : Z → Q₂` with `π₂` is surjective,
-since `μ₁ (π₁ z) = 0` gives `μ z = 0`, and has the fibres of `π`: `[[z]] = [[z']]` exactly when
-`p g • [z'] = [z]` for some `g : G`, as `p` is surjective, that is when `ι k • g • z' = z`. It
-pulls `η₂` back to `i^* σ` and is a submersion: a tangent vector of `Z₂` lifts along `dπ₁` to a
-tangent vector `v` of `Z₁` with `dμ v = dμ₁ (dπ₁ v) ∘ dp = 0`, so `v` is tangent to `Z`. The
-diffeomorphism and the comparison of the forms then follow as for a product group
-(`TauCeti.SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`).
+The proof compares the two presentations through the map $`Z \to Z_2`, $`z \mapsto \pi_1 z`. It is
+well defined: $`\mu z = 0` gives $`\mu_K(z) = \mu(z) \circ d\iota = 0`, and
+$`\mu_1(\pi_1(z)) \circ dp = \mu(z) = 0` gives $`\mu_1(\pi_1(z)) = 0` because $`dp` is surjective.
+Its composite $`\Psi : Z \to Q_2` with $`\pi_2` is surjective, since $`\mu_1(\pi_1(z)) = 0` gives
+$`\mu z = 0`, and has the fibres of $`\pi`: $`[[z]] = [[z']]` exactly when $`p g \cdot [z'] = [z]`
+for some $`g : G`, as $`p` is surjective, that is when $`\iota k \cdot g \cdot z' = z`. It pulls
+$`\eta_2` back to $`i^* \sigma` and is a submersion: a tangent vector of $`Z_2` lifts along
+$`d\pi_1` to a tangent vector $`v` of $`Z_1` with $`d\mu(v) = d\mu_1(d\pi_1(v)) \circ dp = 0`, so
+$`v` is tangent to $`Z`. The diffeomorphism and the comparison of the forms then follow as for a
+product group ({name}`TauCeti.SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`).
 
-Regularity of `0` for `μ` is where `ker dp ≤ range dι` enters. Given `λ ∈ 𝔤*`, pick `w` with
-`dμ_K w = λ ∘ dι`. Then `λ - dμ w` vanishes on `range dι`, hence on `ker dp`, so it is `λ' ∘ dp`
-for some `λ' ∈ 𝔯*` (`LinearMap.range_dualMap_eq_dualAnnihilator_ker`), and a tangent vector `v`
-of `Z₁` with `dμ₁ (dπ₁ v) = λ'` gives `dμ (w + v) = λ`.
+Regularity of $`0` for $`\mu` is where $`\ker dp \le \operatorname{range} d\iota` enters. Given
+$`\lambda \in \mathfrak{g}^*`, pick $`w` with $`d\mu_K(w) = \lambda \circ d\iota`. Then
+$`\lambda - d\mu(w)` vanishes on $`\operatorname{range} d\iota`, hence on $`\ker dp`, so it is
+$`\lambda' \circ dp` for some $`\lambda' \in \mathfrak{r}^*`
+({name}`LinearMap.range_dualMap_eq_dualAnnihilator_ker`), and a tangent vector $`v` of $`Z_1` with
+$`d\mu_1(d\pi_1(v)) = \lambda'` gives $`d\mu(w + v) = \lambda`.
 
-Conversely, when `p ∘ ι = 1`, regularity of `0` for `μ` and for `μ_K` gives regularity of `0` for
-`μ₁` (`IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`).
-Given `λ' ∈ 𝔯*` and `z ∈ Z` with `μ₁ (π₁ z) = 0`, pick `w` with `dμ w = λ' ∘ dp`. Since
-`dp ∘ dι = 0`, `dμ_K w = 0`, so `w` is tangent to `Z₁`, and its image `dπ₁ w` has
-`dμ₁ (dπ₁ w) = λ'`.
+Conversely, when $`p \circ \iota = 1`, regularity of $`0` for $`\mu` and for $`\mu_K` gives
+regularity of $`0` for $`\mu_1`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one)}`IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`).
+Given $`\lambda' \in \mathfrak{r}^*` and $`z \in Z` with $`\mu_1(\pi_1(z)) = 0`, pick $`w` with
+$`d\mu(w) = \lambda' \circ dp`. Since $`dp \circ d\iota = 0`, $`d\mu_K(w) = 0`, so $`w` is tangent
+to $`Z_1`, and its image $`d\pi_1(w)` has $`d\mu_1(d\pi_1(w)) = \lambda'`.
 
 ## Main results
 
-* `IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`:
-  regularity at both stages gives regularity of `0` for `μ`.
-* `IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`:
-  regularity of `0` for `μ` and for `μ_K` gives regularity of `0` for `μ₁`.
-* `IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`:
-  **reduction in stages** by a normal subgroup.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range)}`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`:
+  regularity at both stages gives regularity of $`0` for $`\mu`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one)}`IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`:
+  regularity of $`0` for $`\mu` and for $`\mu_K` gives regularity of $`0` for $`\mu_1`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`:
+  *reduction in stages* by a normal subgroup.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for a
-  normal subgroup, and the induced moment map `μ₁` of the residual group).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+  normal subgroup, and the induced moment map $`\mu_1` of the residual group).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -135,14 +150,15 @@ variable (hμ : σ.IsEquivariantMomentMap μ) (hι : MDifferentiableAt IK I ι 1
   (hsmul : ∀ (k : K) (x : M), k • x = ι k • x)
 
 omit [I'.Boundaryless] in
-/-- The level `μ⁻¹(0)` lies in the level `μ_K⁻¹(0)` of the restricted moment map `μ_K = μ ∘ dι`. -/
+/-- The level $`\mu^{-1}(0)` lies in the level $`\mu_K^{-1}(0)` of the restricted moment map
+$`\mu_K = \mu \circ d\iota`. -/
 private theorem mem_levelSubMulAction_comp_monoidHom {x : M}
     (hx : x ∈ hμ.levelSubMulAction 0) :
     x ∈ (hμ.comp_monoidHom ι hι hsmul).levelSubMulAction 0 := by
   rw [mem_levelSubMulAction] at hx ⊢
   rw [hx, LinearMap.zero_comp]
 
-/-- The inclusion of the level `μ⁻¹(0)` into the level `μ_K⁻¹(0)`. -/
+/-- The inclusion of the level $`\mu^{-1}(0)` into the level $`\mu_K^{-1}(0)`. -/
 private abbrev levelToLevelComp (z : hμ.levelSubMulAction 0) :
     (hμ.comp_monoidHom ι hι hsmul).levelSubMulAction 0 :=
   ⟨z, mem_levelSubMulAction_comp_monoidHom hμ hι hsmul z.property⟩
@@ -153,16 +169,16 @@ variable {η₁ : SmoothTwoForm IQ₁ Q₁} {μ₁ : Q₁ → Module.Dual ℝ (G
 
 omit [FiniteDimensional ℝ ER] [LieGroup IR ∞ R] [I'.Boundaryless] [TopologicalSpace Q₁]
   [MulAction R Q₁] in
-/-- On the first-stage level, `μ₁ (π₁ z) = 0` exactly when `μ z = 0`, since
-`μ₁ (π₁ z) ∘ dp = μ z` and `dp` is surjective. -/
+/-- On the first-stage level, {lean}`μ₁ (π₁ z) = 0` exactly when {lean}`μ z = 0`, since
+$`\mu_1(\pi_1(z)) \circ dp = \mu(z)` and $`dp` is surjective. -/
 private theorem apply_eq_zero_iff (hdp : Surjective (p.groupLieAlgebraMap I IR))
     (hμ₁ : ∀ z, (μ₁ (π₁ z)).comp (p.groupLieAlgebraMap I IR).toLinearMap = μ z) (z) :
     μ₁ (π₁ z) = 0 ↔ μ z = 0 := by
   rw [← hμ₁ z, ← LinearMap.zero_comp (p.groupLieAlgebraMap I IR).toLinearMap]
   exact (LinearMap.cancel_right hdp).symm
 
-/-- The map from the level `μ⁻¹(0)` to the level of `μ₁` at `0` in the first-stage reduced space,
-`z ↦ π₁ z`. -/
+/-- The map from the level $`\mu^{-1}(0)` to the level of {lean}`μ₁` at $`0` in the first-stage
+reduced space, $`z \mapsto \pi_1 z`. -/
 private abbrev levelToLevelSnd (hdp : Surjective (p.groupLieAlgebraMap I IR))
     (hμ₁ : ∀ z, (μ₁ (π₁ z)).comp (p.groupLieAlgebraMap I IR).toLinearMap = μ z)
     (z : hμ.levelSubMulAction 0) : h₁.levelSubMulAction 0 :=
@@ -170,7 +186,8 @@ private abbrev levelToLevelSnd (hdp : Surjective (p.groupLieAlgebraMap I IR))
     ((apply_eq_zero_iff hμ hι hsmul hdp hμ₁ _).2 (hμ.mem_levelSubMulAction.1 z.property))⟩
 
 omit [I'.Boundaryless] [IQ₁.Boundaryless] [TopologicalSpace Q₂] in
-/-- Every point of the second-stage reduced space is the image of a point of the level `μ⁻¹(0)`. -/
+/-- Every point of the second-stage reduced space is the image of a point of the level
+$`\mu^{-1}(0)`. -/
 private theorem surjective_comp_levelToLevelSnd {π₂ : h₁.levelSubMulAction 0 → Q₂}
     (hdp : Surjective (p.groupLieAlgebraMap I IR))
     (hμ₁ : ∀ z, (μ₁ (π₁ z)).comp (p.groupLieAlgebraMap I IR).toLinearMap = μ z)
@@ -184,9 +201,10 @@ private theorem surjective_comp_levelToLevelSnd {π₂ : h₁.levelSubMulAction 
   exact ⟨⟨z₁, hμ.mem_levelSubMulAction.2 h0⟩, congrArg π₂ (Subtype.ext hz₁)⟩
 
 omit [I'.Boundaryless] [IQ₁.Boundaryless] [TopologicalSpace Q₂] in
-/-- Two points of the level `μ⁻¹(0)` have the same image in the second-stage reduced space exactly
-when they lie in the same orbit of `G`: `[[z]] = [[z']]` exactly when `p g • [z'] = [z]` for some
-`g : G`, that is when `ι k • g • z' = z` for some `k : K`. -/
+/-- Two points of the level $`\mu^{-1}(0)` have the same image in the second-stage reduced space
+exactly when they lie in the same orbit of {lean}`G`: $`[[z]] = [[z']]` exactly when
+$`p g \cdot [z'] = [z]` for some $`g : G`, that is when $`\iota k \cdot g \cdot z' = z` for some
+$`k : K`. -/
 private theorem comp_levelToLevelSnd_eq_iff {π₂ : h₁.levelSubMulAction 0 → Q₂}
     (hp : Surjective p) (hdp : Surjective (p.groupLieAlgebraMap I IR))
     (hμ₁ : ∀ z, (μ₁ (π₁ z)).comp (p.groupLieAlgebraMap I IR).toLinearMap = μ z)
@@ -213,8 +231,9 @@ private theorem comp_levelToLevelSnd_eq_iff {π₂ : h₁.levelSubMulAction 0 �
 end Level
 
 omit [I'.Boundaryless] [IQ₁.Boundaryless] in
-/-- Differentiating `μ₁ (π₁ z) ∘ dp = μ z` along the first-stage level: for a tangent vector `v`
-of the level, `dμ₁ (dπ₁ v) (dp ξ) = dμ (di₁ v) ξ`, where `i₁` is the inclusion of the level. -/
+/-- Differentiating $`\mu_1(\pi_1(z)) \circ dp = \mu(z)` along the first-stage level: for a tangent
+vector {lean}`v` of the level, $`d\mu_1(d\pi_1(v))(dp(\xi)) = d\mu(di_1(v))(\xi)`, where {lean}`i₁`
+is the inclusion of the level. -/
 private theorem differential_mfderiv_apply_eq {N : Type*} [TopologicalSpace N]
     [ChartedSpace (Fin n₁ → ℝ) N] {i₁ : N → M} {η₁ : SmoothTwoForm IQ₁ Q₁}
     {μ₁ : Q₁ → Module.Dual ℝ (GroupLieAlgebra IR R)} (hμ : σ.IsEquivariantMomentMap μ)
@@ -233,11 +252,12 @@ private theorem differential_mfderiv_apply_eq {N : Type*} [TopologicalSpace N]
     mvfderiv_comp_apply z (hμ.mdifferentiableAt ξ (i₁ z)) hi]
 
 omit [IQ₁.Boundaryless] in
-/-- **Regularity in stages gives regularity at zero.** Let `K` act on `M` through `ι : K →* G`,
-let `0` be a regular value of the restricted moment map `μ_K = μ ∘ dι`, let `π₁ : μ_K⁻¹(0) → Q₁`
-be a submersion out of the level with its submanifold structure, and let `μ₁` be a moment map of
-an action of `R` on `Q₁` with `μ₁ (π₁ z) ∘ dp = μ z` having `0` as a regular value. If
-`ker dp ≤ range dι`, then `0` is a regular value of `μ`. -/
+/-- *Regularity in stages gives regularity at zero.* Let {lean}`K` act on {lean}`M` through
+{lean}`ι : K →* G`, let $`0` be a regular value of the restricted moment map
+$`\mu_K = \mu \circ d\iota`, let $`\pi_1 : \mu_K^{-1}(0) \to Q_1` be a submersion out of the level
+with its submanifold structure, and let {lean}`μ₁` be a moment map of an action of {lean}`R` on
+{lean}`Q₁` with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)` having $`0` as a regular value. If
+$`\ker dp \le \operatorname{range} d\iota`, then $`0` is a regular value of {lean}`μ`. -/
 theorem forall_differential_surjective_of_isSubmersion_of_ker_le_range
     (hμ : σ.IsEquivariantMomentMap μ) (hι : MDifferentiableAt IK I ι 1)
     (hsmul : ∀ (k : K) (x : M), k • x = ι k • x) (hdp : Surjective (p.groupLieAlgebraMap I IR))
@@ -288,12 +308,13 @@ theorem forall_differential_surjective_of_isSubmersion_of_ker_le_range
   rw [hφξ, add_sub_cancel]
 
 omit [IQ₁.Boundaryless] in
-/-- **Regularity at zero gives regularity of the residual moment map.** Let `K` act on `M` through
-`ι : K →* G` with `p ∘ ι = 1`, let `0` be a regular value of the restricted moment map
-`μ_K = μ ∘ dι`, let `π₁ : μ_K⁻¹(0) → Q₁` be a surjective map out of the level with its submanifold
-structure, and let `μ₁` be a moment map of an action of `R` on `Q₁` with `μ₁ (π₁ z) ∘ dp = μ z`. If
-`π₁` is differentiable, `dp` is surjective and `0` is a regular value of `μ`, then `0` is a regular
-value of `μ₁`. -/
+/-- *Regularity at zero gives regularity of the residual moment map.* Let {lean}`K` act on {lean}`M`
+through {lean}`ι : K →* G` with $`p \circ \iota = 1`, let $`0` be a regular value of the restricted
+moment map $`\mu_K = \mu \circ d\iota`, let $`\pi_1 : \mu_K^{-1}(0) \to Q_1` be a surjective map out
+of the level with its submanifold structure, and let {lean}`μ₁` be a moment map of an action of
+{lean}`R` on {lean}`Q₁` with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)`. If {lean}`π₁` is differentiable,
+$`dp` is surjective and $`0` is a regular value of {lean}`μ`, then $`0` is a regular value of
+{lean}`μ₁`. -/
 theorem forall_differential_surjective_of_mdifferentiable_of_comp_eq_one
     (hμ : σ.IsEquivariantMomentMap μ) (hι : MDifferentiableAt IK I ι 1)
     (hsmul : ∀ (k : K) (x : M), k • x = ι k • x) (hpι : p.comp ι = 1)
@@ -337,27 +358,31 @@ theorem forall_differential_surjective_of_mdifferentiable_of_comp_eq_one
         (by simp)) (hπ₁ z) u ξ]
   exact LinearMap.congr_fun hw ξ
 
-/-- **Reduction in stages by a normal subgroup.** Let `G` act on `(M, σ)` with a
-coadjoint-equivariant moment map `μ`, let `K` act on `M` through a homomorphism `ι : K →* G`,
-`k • x = ι k • x`, with the restricted moment map `μ_K = μ ∘ dι`, and let `p : G →* R` be a
-surjective homomorphism whose differential `dp` at the identity is surjective with
-`ker dp ≤ range dι`; for a closed normal subgroup `N ⊲ G`, these are `K = N` and `R = G ⧸ N`.
+/-- *Reduction in stages by a normal subgroup.* Let {lean}`G` act on $`(M, \sigma)` with a
+coadjoint-equivariant moment map {lean}`μ`, let {lean}`K` act on {lean}`M` through a homomorphism
+{lean}`ι : K →* G`, $`k \cdot x = \iota k \cdot x`, with the restricted moment map
+$`\mu_K = \mu \circ d\iota`, and let {lean}`p : G →* R` be a surjective homomorphism whose
+differential $`dp` at the identity is surjective with $`\ker dp \le \operatorname{range} d\iota`;
+for a closed normal subgroup $`N \trianglelefteq G`, these are $`K = N` and $`R = G / N`.
 
-* Let `0` be a regular value of `μ_K`, with the level `Z₁ = μ_K⁻¹(0)` carrying its submanifold
-  structure, and let `π₁ : Z₁ → Q₁` be a surjective submersion onto a manifold with an action of
-  `R`, whose fibres are the `K`-orbits, with `π₁ (g • z) = p g • π₁ z`, carrying a form `η₁` with
-  `π₁^* η₁ = i₁^* σ` and a coadjoint-equivariant moment map `μ₁` of `R` with
-  `μ₁ (π₁ z) ∘ dp = μ z`. This is the first stage of the reduction, by `K` at `0`.
-* Let `0` be a regular value of `μ₁`, and `π₂ : Z₂ → Q₂` a surjective submersion out of the level
-  `Z₂ = μ₁⁻¹(0)` whose fibres are the `R`-orbits, carrying a form `η₂` with `π₂^* η₂ = i₂^* η₁`.
-  This is the second stage, by `R` at `0`.
-* Then `0` is a regular value of `μ`
-  (`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`),
-  so the level `Z = μ⁻¹(0)` carries its submanifold structure. Let `π : Z → Q` be a surjective
-  submersion whose fibres are the `G`-orbits, carrying a form `η` with `π^* η = i^* σ`. This is the
-  direct reduction by `G` at `0`.
+* Let $`0` be a regular value of $`\mu_K`, with the level $`Z_1 = \mu_K^{-1}(0)` carrying its
+  submanifold structure, and let $`\pi_1 : Z_1 \to Q_1` be a surjective submersion onto a manifold
+  with an action of {lean}`R`, whose fibres are the {lean}`K`-orbits, with
+  $`\pi_1 (g \cdot z) = p g \cdot \pi_1 z`, carrying a form {lean}`η₁` with
+  $`\pi_1^* \eta_1 = i_1^* \sigma` and a coadjoint-equivariant moment map {lean}`μ₁` of {lean}`R`
+  with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)`. This is the first stage of the reduction, by {lean}`K`
+  at $`0`.
+* Let $`0` be a regular value of {lean}`μ₁`, and $`\pi_2 : Z_2 \to Q_2` a surjective submersion out
+  of the level $`Z_2 = \mu_1^{-1}(0)` whose fibres are the {lean}`R`-orbits, carrying a form
+  {lean}`η₂` with $`\pi_2^* \eta_2 = i_2^* \eta_1`. This is the second stage, by {lean}`R` at $`0`.
+* Then $`0` is a regular value of {lean}`μ`
+  ({name}`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`),
+  so the level $`Z = \mu^{-1}(0)` carries its submanifold structure. Let $`\pi : Z \to Q` be a
+  surjective submersion whose fibres are the {lean}`G`-orbits, carrying a form {lean}`η` with
+  $`\pi^* \eta = i^* \sigma`. This is the direct reduction by {lean}`G` at $`0`.
 
-Then there is a diffeomorphism `Φ : Q → Q₂` with `Φ [z] = [[z]]` and `Φ^* η₂ = η`. -/
+Then there is a diffeomorphism $`\Phi : Q \to Q_2` with $`\Phi [z] = [[z]]` and
+$`\Phi^* \eta_2 = \eta`. -/
 theorem exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range
     (hμ : σ.IsEquivariantMomentMap μ) (hι : MDifferentiableAt IK I ι 1)
     (hsmul : ∀ (k : K) (x : M), k • x = ι k • x) (hp : Surjective p)

@@ -9,67 +9,75 @@ public import TauCeti.Geometry.Manifold.Etale.Proper.Slice
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.OrbitPreimage
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbifold presentation of a locally free reduced space
 
-Let a second countable Lie group `G` act smoothly and properly by symplectomorphisms on a second
-countable symplectic manifold `(M, σ)`, with coadjoint-equivariant moment map
-`μ : M → 𝔤*`, and let `c` be a regular value of `μ`. The coadjoint stabilizer `G_c` then acts on
-the level `Z = μ⁻¹(c)` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`) locally
-freely, with finite but possibly nontrivial and possibly ineffective stabilizers, so the reduced
-space `Z / G_c` is an orbifold. This file assembles its presentation by a proper étale Lie groupoid.
+Let a second countable Lie group $`G` act smoothly and properly by symplectomorphisms on a second
+countable symplectic manifold $`(M, \sigma)`, with coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*`, and let $`c` be a regular value of $`\mu`. The coadjoint stabilizer
+$`G_c` then acts on the level $`Z = \mu^{-1}(c)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`) locally freely, with finite
+but possibly nontrivial and possibly ineffective stabilizers, so the reduced space $`Z / G_c` is an
+orbifold. This file assembles its presentation by a proper étale Lie groupoid.
 
-For a map `s : X → Z` whose slice map `(g, x) ↦ g • s x` is a local homeomorphism `G_c × X → Z`,
-the pullback of the action groupoid `G_c ⋉ Z` along `s`,
-`CategoryTheory.InducedCategory (ActionCategory G_c Z) s`, has the points of `X` as objects and
-all the elements `g ∈ G_c` with `g • s x = s y` as arrows from `x` to `y`.
+For a map $`s : X \to Z` whose slice map $`(g, x) \mapsto g \cdot s x` is a local homeomorphism
+$`G_c \times X \to Z`, the pullback of the action groupoid $`G_c \ltimes Z` along $`s`,
+$`\operatorname{InducedCategory}(\operatorname{ActionCategory}(G_c, Z), s)`, has the points of $`X`
+as objects and all the elements $`g \in G_c` with $`g \cdot s x = s y` as arrows from $`x` to $`y`.
 
-* **The coarse space is the reduced space.** When every orbit of `G_c` meets the image of `s`,
-  the coarse space of this groupoid, its space of isomorphism classes, is homeomorphic to `Z / G_c`
-  by the map sending the class of `x` to the orbit of `s x`
-  (`CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`). Through
-  orbit reduction (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`)
-  it is therefore also homeomorphic to the orbit reduced space `μ⁻¹(O) / G` at the coadjoint orbit
-  `O` of `c` when `O` is locally closed
-  (`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction`), as it is for every compact
-  group (`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace`).
-* **The presentation.** Countably many slices `s : Σ z : S, U z → Z` sweep out the level, and the
-  pullback groupoid along them is a proper étale Lie groupoid with coarse space `Z / G_c`, carrying
-  the level form pulled back to the slices as an invariant symplectic form
-  (`exists_isProperEtaleGroupoid_slice`). Local freeness is not a separate hypothesis: at a point
-  of a regular level of a symplectic form the stabilizer is discrete
-  (`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff_discreteTopology_stabilizer`).
+* *The coarse space is the reduced space.* When every orbit of $`G_c` meets the image of $`s`, the
+  coarse space of this groupoid, its space of isomorphism classes, is homeomorphic to $`Z / G_c` by
+  the map sending the class of $`x` to the orbit of $`s(x)`
+  ({name}`CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`). Through
+  orbit reduction
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`) it is
+  therefore also homeomorphic to the orbit reduced space $`\mu^{-1}(O) / G` at the coadjoint orbit
+  $`O` of $`c` when $`O` is locally closed
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction)}`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction`),
+  as it is for every compact group
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace)}`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace`).
+* *The presentation.* Countably many slices $`s : \Sigma z : S, U z \to Z` sweep out the level, and
+  the pullback groupoid along them is a proper étale Lie groupoid with coarse space $`Z / G_c`,
+  carrying the level form pulled back to the slices as an invariant symplectic form
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isProperEtaleGroupoid_slice)}`exists_isProperEtaleGroupoid_slice`).
+  Local freeness is not a separate hypothesis: at a point of a regular level of a symplectic form
+  the stabilizer is discrete
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff_discreteTopology_stabilizer`).
 
-Every element of `G_c` carrying one slice point to another is an arrow, including those acting
-trivially on the slices, so the isotropy groups of the presentation are the full stabilizers of
-the points of the level. For instance, for the circle acting on `ℂ²` with weights `(2, 2)` they
-are all `ℤ / 2`. No freeness of the action and no quotient manifold is used. The Delzant quotient
-of a simple polytope is the toric instance (`TauCeti.Toric.exists_isProperEtaleGroupoid_slice`).
+Every element of $`G_c` carrying one slice point to another is an arrow, including those acting
+trivially on the slices, so the isotropy groups of the presentation are the full stabilizers of the
+points of the level. For instance, for the circle acting on $`\mathbb{C}^2` with weights $`(2, 2)`
+they are all $`\mathbb{Z} / 2`. No freeness of the action and no quotient manifold is used. The
+Delzant quotient of a simple polytope is the toric instance
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.SlicePresentation")}`TauCeti.Toric.exists_isProperEtaleGroupoid_slice`).
 
-The slices are modelled on a space `F'` in the universe of `M`, so that the coarse space of the
+The slices are modelled on a space $`F'` in the universe of $`M`, so that the coarse space of the
 pullback groupoid, a quotient of its objects, can be compared with the orbit space of the level.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction`,
-  `exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace`: the coarse
-  space of the slice presentation of a level is the orbit reduced space `μ⁻¹(O) / G` for a
-  locally closed coadjoint orbit `O`, in particular for a compact group.
-* `exists_isProperEtaleGroupoid_slice`: the reduced space of a regular level of a proper
-  Hamiltonian action is presented by a proper étale Lie groupoid with coarse space `μ⁻¹(c) / G_c`
-  and an invariant symplectic form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction)}`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace)}`exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace`:
+  the coarse space of the slice presentation of a level is the orbit reduced space
+  $`\mu^{-1}(O) / G` for a locally closed coadjoint orbit $`O`, in particular for a compact group.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isProperEtaleGroupoid_slice)}`exists_isProperEtaleGroupoid_slice`:
+  the reduced space of a regular level of a proper Hamiltonian action is presented by a proper étale
+  Lie groupoid with coarse space $`\mu^{-1}(c) / G_c` and an invariant symplectic form.
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, Section 2 (symplectic reduction at
   values where the action is locally free).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.5 (reduction at values with finite stabilizers, and orbifolds).
 -/
 
@@ -106,12 +114,15 @@ section Coarse
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- **The coarse space of the slice presentation is the orbit reduced space.** Let `G` be a
-σ-compact Lie group, let the coadjoint orbit `O` of `c` be locally closed in `𝔤*`, and let
-`s : X → μ⁻¹(c)` be a map into the level whose slice map `(g, x) ↦ g • s x` is a local
-homeomorphism `G_c × X → μ⁻¹(c)` and whose image meets every orbit of `G_c`. Then the coarse space
-of the pullback of the action groupoid `G_c ⋉ μ⁻¹(c)` along `s` is homeomorphic to the orbit reduced
-space `μ⁻¹(O) / G`, by the homeomorphism sending the class of `x` to the `G`-orbit of `s x`. -/
+/-- *The coarse space of the slice presentation is the orbit reduced space.* Let {lean}`G` be a
+σ-compact Lie group, let the coadjoint orbit $`O` of {lean}`c` be locally closed in
+$`\mathfrak{g}^*`, and let $`s : X \to \mu^{-1}(c)` be a map into the level whose slice map
+$`(g, x) \mapsto g \cdot s x` is a local homeomorphism $`G_c \times X \to \mu^{-1}(c)` and whose
+image meets every orbit of $`G_c`. Then the coarse space of the pullback of the action groupoid
+$`G_c \ltimes \mu^{-1}(c)` along {lean}`s` is homeomorphic to the orbit reduced space
+$`\mu^{-1}(O) / G`, by the homeomorphism sending the class of $`x` to the {lean}`G`-orbit of
+$`s(x)`.
+-/
 theorem exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction
     [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))] [SigmaCompactSpace G]
@@ -134,12 +145,13 @@ theorem exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction
   exact ⟨e.trans (h.levelOrbitRelQuotientHomeomorph c hO), fun x ↦ by
     rw [Homeomorph.trans_apply, he, levelOrbitRelQuotientHomeomorph_mk]⟩
 
-/-- **The coarse space of the slice presentation for a compact group.** Let `G` be a compact Lie
-group and let `s : X → μ⁻¹(c)` be a map into the level whose slice map `(g, x) ↦ g • s x` is a local
-homeomorphism `G_c × X → μ⁻¹(c)` and whose image meets every orbit of `G_c`. Then the coarse space
-of the pullback of the action groupoid `G_c ⋉ μ⁻¹(c)` along `s` is homeomorphic to the orbit reduced
-space `μ⁻¹(O) / G` at the coadjoint orbit `O` of `c`, by the homeomorphism sending the class of `x`
-to the `G`-orbit of `s x`. The coadjoint orbit `O` is compact, hence closed. -/
+/-- *The coarse space of the slice presentation for a compact group.* Let {lean}`G` be a compact Lie
+group and let $`s : X \to \mu^{-1}(c)` be a map into the level whose slice map
+$`(g, x) \mapsto g \cdot s x` is a local homeomorphism $`G_c \times X \to \mu^{-1}(c)` and whose
+image meets every orbit of $`G_c`. Then the coarse space of the pullback of the action groupoid
+$`G_c \ltimes \mu^{-1}(c)` along {lean}`s` is homeomorphic to the orbit reduced space
+$`\mu^{-1}(O) / G` at the coadjoint orbit $`O` of {lean}`c`, by the homeomorphism sending the class
+of $`x` to the {lean}`G`-orbit of $`s(x)`. The coadjoint orbit $`O` is compact, hence closed. -/
 theorem exists_homeomorph_isomorphismClasses_orbitPreimageSubMulAction_of_compactSpace
     [CompactSpace G] (h : σ.IsEquivariantMomentMap μ)
     {s : X → h.levelSubMulAction c}
@@ -170,25 +182,28 @@ variable [I'.Boundaryless] {n : ℕ}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
 
-/-- **The reduced space of a regular level is presented as a symplectic orbifold.** Let a second
-countable Lie group `G` act smoothly and properly on a second countable manifold `M` (which is
-then Hausdorff), preserving a symplectic form `σ`, with equivariant moment map `μ`, let `c` be a
-regular value of `μ`, and give the coadjoint stabilizer `G_c` the Lie group structure `d`. For any
-model space `F'` in the universe of `M` with `dim F' + dim G_c = dim μ⁻¹(c)` there are countably
-many slices `s : Σ z : S, U z → μ⁻¹(c)`, modelled on open subsets of `F'`, whose slice map
-`(g, x) ↦ g • s x` is a smooth local diffeomorphism `G_c × (Σ z : S, U z) → μ⁻¹(c)`, such that the
-pullback of the action groupoid `G_c ⋉ μ⁻¹(c)` along `s`, with the charts of the objects pulled
-back to its arrows along the source,
+/-- *The reduced space of a regular level is presented as a symplectic orbifold.* Let a second
+countable Lie group {lean}`G` act smoothly and properly on a second countable manifold {lean}`M`
+(which is then Hausdorff), preserving a symplectic form {lean}`σ`, with equivariant moment map
+{lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and give the coadjoint stabilizer $`G_c`
+the Lie group structure {lean}`d`. For any model space {lean}`F'` in the universe of {lean}`M` with
+$`\dim F' + \dim G_c = \dim \mu^{-1}(c)` there are countably many slices
+$`s : \Sigma z : S, U z \to \mu^{-1}(c)`, modelled on open subsets of {lean}`F'`, whose slice map
+$`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`G_c \times (\Sigma z : S, U z) \to \mu^{-1}(c)`, such that the pullback of the action groupoid
+$`G_c \ltimes \mu^{-1}(c)` along $`s`, with the charts of the objects pulled back to its arrows
+along the source,
 
 * is a proper étale Lie groupoid;
-* has coarse space homeomorphic to the reduced space `μ⁻¹(c) / G_c`, by the map sending the class
-  of `x` to the orbit of `s x`;
-* carries the level form pulled back to the slices, `(i ∘ s)^* σ` for the inclusion `i` of the
-  level, as an invariant form;
-* and `(i ∘ s)^* σ` is a symplectic form on the space of objects.
+* has coarse space homeomorphic to the reduced space $`\mu^{-1}(c) / G_c`, by the map sending the
+  class of $`x` to the orbit of $`s(x)`;
+* carries the level form pulled back to the slices, $`(i \circ s)^* \sigma` for the inclusion $`i`
+  of the level, as an invariant form;
+* and $`(i \circ s)^* \sigma` is a symplectic form on the space of objects.
 
-Its arrows from `x` to `y` are all the elements `g ∈ G_c` with `g • s x = s y`, so its isotropy
-groups are the stabilizers of the points of the level, which are finite since `c` is regular. -/
+Its arrows from $`x` to $`y` are all the elements $`g \in G_c` with $`g \cdot s x = s y`, so its
+isotropy groups are the stabilizers of the points of the level, which are finite since {lean}`c` is
+regular. -/
 theorem exists_isProperEtaleGroupoid_slice [SecondCountableTopology G]
     [SecondCountableTopology M] [ProperSMul G M] (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

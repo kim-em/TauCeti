@@ -13,60 +13,69 @@ public import TauCeti.Topology.Algebra.ProperAction.Submodule
 import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.LinearAlgebra.Pi.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction of a vector space by translations along a subspace
 
-Let `V` be a finite-dimensional real normed space and `W ≤ V` a linear subspace. The Lie group
-`Multiplicative W` acts on `V` by translations, `g • x = toAdd g + x`, smoothly, freely and
-properly (`Submodule.properVAdd`), and the fundamental vector field of `ξ ∈ W` is the constant
-vector field `ξ` (`TauCeti.fundamentalVectorField_multiplicative_submodule`). So the moment map
-of the cotangent-lifted action on `T*V` is the restriction of the covector to `W`,
-`⟨μ(q, p), ξ⟩ = p(ξ)`, and its zero level consists of the covectors vanishing on `W`
-(`TauCeti.CotangentBundle.momentMap_multiplicative_submodule_eq_zero_iff`).
+Let $`V` be a finite-dimensional real normed space and $`W \le V` a linear subspace. The Lie group
+{forward_lean}`Multiplicative W` acts on $`V` by translations,
+$`g \cdot x = \operatorname{toAdd}(g) + x`, smoothly, freely and properly
+({name}`Submodule.properVAdd`), and the fundamental vector field of $`\xi \in W` is the constant
+vector field $`\xi` ({name}`TauCeti.fundamentalVectorField_multiplicative_submodule`). So the moment
+map of the cotangent-lifted action on $`T\cdot V` is the restriction of the covector to $`W`,
+$`\langle\mu(q, p), \xi\rangle = p(\xi)`, and its zero level consists of the covectors vanishing on
+$`W` ({forward}`TauCeti.CotangentBundle.momentMap_multiplicative_submodule_eq_zero_iff`).
 
-Let `ρ : V →L[ℝ] B` be a surjective continuous linear map with kernel `W`, for instance the
-projection onto a complement of `W` or the quotient map `V → V ⧸ W`. Its fibres are the
-`W`-orbits (`LinearMap.apply_eq_apply_iff_exists_smul_eq`), and it is a submersion, so it identifies
-the orbit space `V ⧸ W` of the quotient manifold theorem with `B`
-(`ProperSMul.diffeomorphOfOrbitSubmersion`). Cotangent reduction at zero along this orbit
-submersion (`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`) gives the
-symplectomorphism of the Marsden–Weinstein–Meyer reduced space
+Let $`\rho : V \to B` be a surjective continuous linear map with kernel $`W`, for instance the
+projection onto a complement of $`W` or the quotient map $`V \to V / W`. Its fibres are the
+$`W`-orbits ({name}`LinearMap.apply_eq_apply_iff_exists_smul_eq`), and it is a submersion, so it
+identifies the orbit space $`V / W` of the quotient manifold theorem with $`B`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion")}`ProperSMul.diffeomorphOfOrbitSubmersion`).
+Cotangent reduction at zero along this orbit submersion
+({name}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`) gives the symplectomorphism
+of the Marsden–Weinstein–Meyer reduced space
 
-`T*V //₀ W = μ⁻¹(0) / W ≅ T*B`
+$`T^*V /\!\!/_0 W = \mu^{-1}(0) / W \cong T^*B`
 
-(`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph`), which sends the orbit of a covector
-`p` at `q`, vanishing on `W`, to the covector `p'` at `ρ q` with `p' ∘ ρ = p`
-(`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph_mk_snd_apply`). It carries the reduced
-symplectic form to the canonical symplectic form of `T*B`
-(`TauCeti.CotangentBundle.mpullback_translationReducedSpaceDiffeomorph_symplecticForm`) and the
-restriction of the Liouville form of `T*V` to the Liouville form of `T*B`.
+({forward}`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph`), which sends the orbit of a
+covector $`p` at $`q`, vanishing on $`W`, to the covector $`p'` at $`\rho q` with
+$`p' \circ \rho = p`
+({forward}`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph_mk_snd_apply`). It carries the
+reduced symplectic form to the canonical symplectic form of $`T\cdot B`
+({forward}`TauCeti.CotangentBundle.mpullback_translationReducedSpaceDiffeomorph_symplecticForm`) and
+the restriction of the Liouville form of $`T\cdot V` to the Liouville form of $`T\cdot B`.
 
-For `V = ℝⁿ⁺¹ = Fin (n + 1) → ℝ`, `W = ℝ e₀` and `ρ` forgetting the first coordinate, this is the
-reduction `T*ℝⁿ⁺¹ //₀ ℝ ≅ T*ℝⁿ` by translations along the first coordinate axis
-(`exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq`, in the
-namespace `TauCeti.CotangentBundle`).
+For $`V = \mathbb{R}^{n+1}` = {forward_lean}`Fin (n + 1) → ℝ`, $`W = \mathbb{R} e_0` and $`\rho`
+forgetting the first coordinate, this is the reduction
+$`T^*\mathbb{R}^{n+1} /\!\!/_0 \mathbb{R} \cong T^*\mathbb{R}^n` by translations along the first
+coordinate axis
+({forward (full := TauCeti.CotangentBundle.exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq)}`exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq`,
+in the namespace {name}`TauCeti.CotangentBundle`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph`: the diffeomorphism
-  `T*V //₀ W ≅ T*B`.
+* {forward}`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph`: the diffeomorphism
+  $`T^*V /\!\!/_0 W \cong T^*B`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.momentMap_multiplicative_submodule_eq_zero_iff`: the zero level of the
-  translation action consists of the covectors vanishing on `W`.
-* `TauCeti.CotangentBundle.mpullback_translationReducedSpaceDiffeomorph_symplecticForm`:
-  `T*V //₀ W ≅ T*B` is a symplectomorphism.
-* `exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq`, in the
-  namespace `TauCeti.CotangentBundle`: `T*ℝⁿ⁺¹ //₀ ℝ ≅ T*ℝⁿ`.
+* {forward}`TauCeti.CotangentBundle.momentMap_multiplicative_submodule_eq_zero_iff`: the zero level
+  of the translation action consists of the covectors vanishing on $`W`.
+* {forward}`TauCeti.CotangentBundle.mpullback_translationReducedSpaceDiffeomorph_symplecticForm`:
+  $`T^*V /\!\!/_0 W \cong T^*B` is a symplectomorphism.
+* {forward (full := TauCeti.CotangentBundle.exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq)}`exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq`,
+  in the namespace {name}`TauCeti.CotangentBundle`:
+  $`T^*\mathbb{R}^{n+1} /\!\!/_0 \mathbb{R} \cong T^*\mathbb{R}^n`.
 
 ## References
 
 * Jerrold Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
   (cotangent bundle reduction at zero).
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23.
 -/
 
@@ -85,8 +94,8 @@ variable (W : Submodule ℝ V)
 
 namespace CotangentBundle
 
-/-- **The zero level of translations along a subspace** consists of the covectors vanishing on
-`W`. -/
+/-- *The zero level of translations along a subspace* consists of the covectors vanishing on
+{lean}`W`. -/
 theorem momentMap_multiplicative_submodule_eq_zero_iff {z : CotangentBundle 𝓘(ℝ, V) V} :
     momentMap 𝓘(ℝ, W) (Multiplicative W) z = 0 ↔ ∀ w ∈ W, z.snd w = 0 := by
   refine ⟨fun h w hw ↦ ?_, fun h ↦ LinearMap.ext fun ξ ↦ ?_⟩
@@ -118,17 +127,18 @@ variable [FiniteDimensional ℝ V]
     ((Lie.coadjointRepresentation ℝ 𝓘(ℝ, W) (Multiplicative W)).stabilizer 0) F)
 
 variable (h) in
-/-- **Cotangent reduction by translations.** Let `W ≤ V` act on `V` by translations and let
-`ρ : V →L[ℝ] B` be surjective with kernel `W`. The Marsden–Weinstein–Meyer reduced space
-`T*V //₀ W = μ⁻¹(0) / W`, with the atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic
-to `T*B`: the orbit of a covector `p` at `q`, vanishing on `W`, goes to the covector `p'` at `ρ q`
-with `p' ∘ ρ = p` (`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph_mk_snd_apply`). It
-is cotangent reduction at zero along the orbit submersion `ρ`
-(`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`).
+/-- *Cotangent reduction by translations.* Let $`W \le V` act on {lean}`V` by translations and let
+{lean}`ρ : V →L[ℝ] B` be surjective with kernel {lean}`W`. The Marsden–Weinstein–Meyer reduced space
+$`T^*V /\!\!/_0 W = \mu^{-1}(0) / W`, with the atlas of the Marsden–Weinstein–Meyer theorem, is
+diffeomorphic to $`T\cdot B`: the orbit of a covector $`p` at $`q`, vanishing on {lean}`W`, goes to
+the covector $`p'` at $`\rho q` with $`p' \circ \rho = p`
+({forward}`TauCeti.CotangentBundle.translationReducedSpaceDiffeomorph_mk_snd_apply`). It is
+cotangent reduction at zero along the orbit submersion {lean}`ρ`
+({name}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`).
 
-The hypotheses `h` and `hreg` are those of the atlas: they hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
+The hypotheses {lean}`h` and {lean}`hreg` are those of the atlas: they hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
 def translationReducedSpaceDiffeomorph (hρ : Surjective ρ) (hker : ρ.ker = W) :
     haveI := properSMul (IG := 𝓘(ℝ, W)) (G := Multiplicative W) (I := 𝓘(ℝ, V)) (M := V)
     letI := h.orbitRelQuotientChartedSpace 0 hreg hn d
@@ -139,8 +149,8 @@ def translationReducedSpaceDiffeomorph (hρ : Surjective ρ) (hker : ρ.ker = W)
   orbitSubmersionReducedSpaceDiffeomorph h hreg hn d (ρ.isSubmersion_of_surjective hρ (by simp)) hρ
     ((ρ : V →ₗ[ℝ] B).apply_eq_apply_iff_exists_smul_eq hker)
 
-/-- `translationReducedSpaceDiffeomorph` sends the orbit of a covector at `q` to a covector at
-`ρ q`. -/
+/-- {name}`translationReducedSpaceDiffeomorph` sends the orbit of a covector at $`q` to a covector
+at $`\rho q`. -/
 @[simp]
 theorem proj_translationReducedSpaceDiffeomorph_mk (hρ : Surjective ρ) (hker : ρ.ker = W)
     (z : h.levelSubMulAction 0) :
@@ -153,9 +163,9 @@ theorem proj_translationReducedSpaceDiffeomorph_mk (hρ : Surjective ρ) (hker :
   rw [translationReducedSpaceDiffeomorph, orbitSubmersionReducedSpaceDiffeomorph_mk,
     proj_reductionMap]
 
-/-- **The reduced covector.** `translationReducedSpaceDiffeomorph` sends the orbit of a covector
-`p` at `q`, vanishing on `W`, to the covector `p'` at `ρ q` with `p'(ρ v) = p(v)`. Since `ρ` is
-onto, this determines `p'`. -/
+/-- *The reduced covector.* {name}`translationReducedSpaceDiffeomorph` sends the orbit of a covector
+$`p` at $`q`, vanishing on {lean}`W`, to the covector $`p'` at $`\rho q` with $`p'(\rho v) = p(v)`.
+Since {lean}`ρ` is onto, this determines $`p'`. -/
 theorem translationReducedSpaceDiffeomorph_mk_snd_apply (hρ : Surjective ρ) (hker : ρ.ker = W)
     (z : h.levelSubMulAction 0) (v : V) :
     haveI := properSMul (IG := 𝓘(ℝ, W)) (G := Multiplicative W) (I := 𝓘(ℝ, V)) (M := V)
@@ -170,10 +180,11 @@ theorem translationReducedSpaceDiffeomorph_mk_snd_apply (hρ : Surjective ρ) (h
     ((ρ : V →ₗ[ℝ] B).apply_eq_apply_iff_exists_smul_eq hker) z v
   rwa [ContinuousLinearMap.mfderiv_eq] at this
 
-/-- **Cotangent reduction by translations: the symplectic forms.** The diffeomorphism
-`T*V //₀ W ≅ T*B` pulls the canonical symplectic form of `T*B` back to the reduced symplectic form
-`η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with `π^* η = i^* ω` for
-the orbit projection `π` and the inclusion `i` of the zero level into `T*V`. -/
+/-- *Cotangent reduction by translations: the symplectic forms.* The diffeomorphism
+$`T^*V /\!\!/_0 W \cong T^*B` pulls the canonical symplectic form of $`T\cdot B` back to the reduced
+symplectic form {lean}`η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
+$`\pi^* \eta = i^* \omega` for the orbit projection $`\pi` and the inclusion $`i` of the zero level
+into $`T\cdot V`. -/
 theorem mpullback_translationReducedSpaceDiffeomorph_symplecticForm (hρ : Surjective ρ)
     (hker : ρ.ker = W) :
     haveI := properSMul (IG := 𝓘(ℝ, W)) (G := Multiplicative W) (I := 𝓘(ℝ, V)) (M := V)
@@ -194,9 +205,10 @@ theorem mpullback_translationReducedSpaceDiffeomorph_symplecticForm (hρ : Surje
             (symplecticForm 𝓘(ℝ, B) B) = η :=
   mpullback_orbitSubmersionReducedSpaceDiffeomorph_symplecticForm hreg hn d _ _ _
 
-/-- **Cotangent reduction by translations: the tautological forms.** Along the orbit projection
-`π : μ⁻¹(0) → T*V //₀ W`, the diffeomorphism `T*V //₀ W ≅ T*B` pulls the Liouville form of `T*B`
-back to the restriction of the Liouville form of `T*V` to the zero level. -/
+/-- *Cotangent reduction by translations: the tautological forms.* Along the orbit projection
+$`\pi : \mu^{-1}(0) \to T^*V /\!\!/_0 W`, the diffeomorphism $`T^*V /\!\!/_0 W \cong T^*B` pulls the
+Liouville form of $`T\cdot B` back to the restriction of the Liouville form of $`T\cdot V` to the
+zero level. -/
 theorem mpullback_quotientMk_mpullback_translationReducedSpaceDiffeomorph_liouvilleForm
     (hρ : Surjective ρ) (hker : ρ.ker = W) :
     haveI := properSMul (IG := 𝓘(ℝ, W)) (G := Multiplicative W) (I := 𝓘(ℝ, V)) (M := V)
@@ -215,7 +227,7 @@ theorem mpullback_quotientMk_mpullback_translationReducedSpaceDiffeomorph_liouvi
 
 end ReducedSpace
 
-/-! ### Translations along the first coordinate axis of `ℝⁿ⁺¹` -/
+/-! ### Translations along the first coordinate axis of $`\mathbb{R}^{n+1}` -/
 
 section Coordinate
 
@@ -236,11 +248,12 @@ variable {n m : ℕ}
     ((Lie.coadjointRepresentation ℝ 𝓘(ℝ, ℝ ∙ (Pi.single 0 1 : Fin (n + 1) → ℝ))
       (Multiplicative (ℝ ∙ (Pi.single 0 1 : Fin (n + 1) → ℝ)))).stabilizer 0) F)
 
-/-- **`T*ℝⁿ⁺¹ //₀ ℝ ≅ T*ℝⁿ`.** For the line `ℝ e₀` acting on `ℝⁿ⁺¹ = Fin (n + 1) → ℝ` by
-translations along the first coordinate axis, the Marsden–Weinstein–Meyer reduced space at zero
-is symplectomorphic to `T*ℝⁿ`, by a diffeomorphism lying over the projection `Fin.tail` that
-forgets the first coordinate, and sending the orbit of a covector `p` to the covector `p'` with
-`p'(Fin.tail v) = p(v)`. -/
+/-- *$`T^*\mathbb{R}^{n+1} /\!\!/_0 \mathbb{R} \cong T^*\mathbb{R}^n`.* For the line
+$`\mathbb{R} e_0` acting on $`\mathbb{R}^{n+1}` = {lean}`Fin (n + 1) → ℝ` by translations along the
+first coordinate axis, the Marsden–Weinstein–Meyer reduced space at zero is symplectomorphic to
+$`T\cdot\mathbb{R}^n`, by a diffeomorphism lying over the projection {name}`Fin.tail` that forgets
+the first coordinate, and sending the orbit of a covector $`p` to the covector $`p'` with
+$`p'(\operatorname{tail}(v)) = p(v)`, where $`\operatorname{tail}` is {name}`Fin.tail`. -/
 theorem exists_diffeomorph_proj_eq_tail_and_snd_apply_tail_and_mpullback_symplecticForm_eq :
     haveI := properSMul (IG := 𝓘(ℝ, ℝ ∙ (Pi.single 0 1 : Fin (n + 1) → ℝ)))
       (G := Multiplicative (ℝ ∙ (Pi.single 0 1 : Fin (n + 1) → ℝ)))

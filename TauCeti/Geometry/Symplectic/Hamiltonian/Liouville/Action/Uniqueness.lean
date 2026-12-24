@@ -8,65 +8,77 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Angle
 public import TauCeti.Analysis.Calculus.FDeriv.Matrix
 public import TauCeti.LinearAlgebra.Matrix.TransposeLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of action variables up to integral affine changes
 
-Let `Λ c ⊆ ℝ^ι` be a family of lattices depending on `c` in an open set `D ⊆ ℝ^ι`. A map
-`A : ℝ^ι → ℝ^ι` is a system of **action variables** for it on `D` when `Λ c = 2π (DA_c)ᵀ ℤ^ι` for
-every `c ∈ D`, the transpose lattice of `2π DA_c` (`ContinuousLinearMap.transposeLattice`): a
-vector `v` lies in `Λ c` exactly when the one-form `v ⬝ᵥ dc` is `2π ∑ᵢ nᵢ dAᵢ` for some integers
-`nᵢ`. The action variables of a Liouville integrable system near a compact
-regular level component have this property for the period lattices along a section
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
+Let $`\Lambda c \subseteq \mathbb{R}^{\iota}` be a family of lattices depending on $`c` in an open
+set $`D \subseteq \mathbb{R}^{\iota}`. A map $`A : \mathbb{R}^{\iota} \to \mathbb{R}^{\iota}` is a
+system of *action variables* for it on $`D` when $`\Lambda c = 2\pi (DA_c)^T \mathbb{Z}^{\iota}` for
+every $`c \in D`, the transpose lattice of $`2\pi DA_c`
+({name}`ContinuousLinearMap.transposeLattice`): a vector $`v` lies in $`\Lambda c` exactly when the
+one-form $`v \cdot dc` is $`2\pi \sum_i n_i \, dA_i` for some integers $`n_i`. The action variables
+of a Liouville integrable system near a compact regular level component have this property for the
+period lattices along a section
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
 
-This file proves that action variables are unique up to integral affine changes. If `A` and `A'`
-are `C¹` action variables for the same lattices on an open preconnected set `D`, and the derivative
-of `A` is injective, then
+This file proves that action variables are unique up to integral affine changes. If $`A` and $`A'`
+are $`C^1` action variables for the same lattices on an open preconnected set $`D`, and the
+derivative of $`A` is injective, then
 
-`A' = M A + b` on `D`, for some `M ∈ GL(ι, ℤ)` and `b : ι → ℝ`
+$`A' = M A + b` on $`D`, for some $`M \in \operatorname{GL}(\iota, \mathbb{Z})` and
+$`b : \iota \to \mathbb{R}`
 
-(`TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`). At each point the rows of `DA`
-and `DA'` are two bases of the same lattice, so `DA' = M_c DA` with `M_c ∈ GL(ι, ℤ)`
-(`ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq`). The matrix
-`M_c = DA'(c) DA(c)⁻¹` depends continuously on `c` and has integer entries, so it is constant on
-the preconnected set `D`, and then `A' - M A` has zero derivative
-(`TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`). Conversely, every integral affine
+({forward}`TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`). At each point the rows of
+$`DA` and $`DA'` are two bases of the same lattice, so $`DA' = M_c DA` with
+$`M_c \in \operatorname{GL}(\iota, \mathbb{Z})`
+({name}`ContinuousLinearMap.exists_generalLinearGroup_mulVec_eq_of_transposeLattice_eq`). The matrix
+$`M_c = DA'(c) DA(c)^{-1}` depends continuously on $`c` and has integer entries, so it is constant
+on the preconnected set $`D`, and then $`A' - M A` has zero derivative
+({name}`TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`). Conversely, every integral affine
 change of action variables is again a system of action variables
-(`TauCeti.forall_eq_transposeLattice_of_eq_mulVec_add`).
+({forward}`TauCeti.forall_eq_transposeLattice_of_eq_mulVec_add`).
 
-For a Liouville integrable system, let `λ⁽ⁱ⁾` and `λ'⁽ⁱ⁾` be two families of periods along one
-section `s`, with action variables `A` and `A'` describing the period lattices, and with angle maps
-`Ψ` and `Ψ'` (`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`). Then a single `P ∈ GL(ι, ℤ)` relates
-all three: `A' = P A + b`, `λ'⁽ⁱ⁾ = ∑ₖ Pᵢₖ λ⁽ᵏ⁾` and `Ψ'(θ, c) = Ψ(θ P, c)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`). In action-angle
-coordinates `(θ, I)` this is the change `(θ, I) ↦ (P⁻ᵀ θ, P I + b)`, which is the integral affine
-change `TauCeti.CotangentBundle.integralAffineDiffeomorph` of the model `T*Tⁿ` with matrix `P⁻ᵀ`;
-that change preserves the symplectic form `∑ᵢ dθᵢ ∧ dIᵢ`.
+For a Liouville integrable system, let $`\lambda^{(i)}` and $`\lambda'^{(i)}` be two families of
+periods along one section $`s`, with action variables $`A` and $`A'` describing the period lattices,
+and with angle maps $`\Psi` and $`\Psi'` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`). Then
+a single $`P \in \operatorname{GL}(\iota, \mathbb{Z})` relates all three: $`A' = P A + b`,
+$`\lambda'^{(i)} = \sum_k P_{ik} \lambda^{(k)}` and $`\Psi'(\theta, c) = \Psi(\theta P, c)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`). In
+action-angle coordinates $`(\theta, I)` this is the change
+$`(\theta, I) \mapsto (P^{-T} \theta, P I + b)`, which is the integral affine change
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.IntegralAffine")}`TauCeti.CotangentBundle.integralAffineDiffeomorph`
+of the model $`T\cdot T^n` with matrix $`P^{-T}`; that change preserves the symplectic form
+$`\sum_i d\theta_i \wedge dI_i`.
 
 Global action coordinates need more than exact period forms. On the strip
-`B = (1, 2) × (0, 3π)`, the lattices `2π (Da)ᵀ ℤ²` of the polar map `a(r, φ) = (r cos φ, r sin φ)`
-admit no injective action variables (`TauCeti.not_injOn_of_forall_transposeLattice_eq_polar`):
-every choice is `M a + b`, and `a(r, φ) = a(r, φ + 2π)`.
+$`B = (1, 2) \times (0, 3\pi)`, the lattices $`2\pi (Da)^T \mathbb{Z}^2` of the polar map
+$`a(r, \varphi) = (r \cos \varphi, r \sin \varphi)` admit no injective action variables
+({forward}`TauCeti.not_injOn_of_forall_transposeLattice_eq_polar`): every choice is $`M a + b`, and
+$`a(r, \varphi) = a(r, \varphi + 2\pi)`.
 
 ## Main results
 
-* `TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`: action variables are unique up to
-  integral affine changes.
-* `TauCeti.forall_eq_transposeLattice_of_eq_mulVec_add`: integral affine changes of action
+* {forward}`TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`: action variables are unique
+  up to integral affine changes.
+* {forward}`TauCeti.forall_eq_transposeLattice_of_eq_mulVec_add`: integral affine changes of action
   variables are action variables.
-* `TauCeti.SmoothTwoForm.IsSymplectic.angleMap_sum_smul`: changing the basis of periods by a matrix
-  `P` changes the angles by `θ ↦ θ P`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`: along a fixed section,
-  action-angle data of a Liouville integrable system are unique up to integral affine changes.
-* `TauCeti.not_injOn_of_forall_transposeLattice_eq_polar`: the polar lattices on
-  `(1, 2) × (0, 3π)` have no injective action variables.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_sum_smul`: changing the basis of periods by
+  a matrix $`P` changes the angles by $`\theta \mapsto \theta P`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`: along a fixed
+  section, action-angle data of a Liouville integrable system are unique up to integral affine
+  changes.
+* {forward}`TauCeti.not_injOn_of_forall_transposeLattice_eq_polar`: the polar lattices on
+  $`(1, 2) \times (0, 3\pi)` have no injective action variables.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Sections 1–2 (the integral affine structure of the action variables, and the
   obstructions to global action-angle coordinates).
 -/
@@ -85,12 +97,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {D : Set (ι → ℝ)} {A A'
 
 variable {Λ : (ι → ℝ) → AddSubgroup (ι → ℝ)}
 
-/-- **Action variables are unique up to integral affine changes.** Let `Λ c` be a family of
-lattices over an open preconnected set `D`, and let `A` and `A'` be two `C¹` maps on `D` that are
-action variables for it: for every `c ∈ D`, `Λ c = 2π (DA_c)ᵀ ℤ^ι`, that is, a vector `v` lies in
-`Λ c` exactly when the one-form `v ⬝ᵥ dc` is `2π ∑ᵢ nᵢ dAᵢ` for some integers `nᵢ`, and likewise
-for `A'`. If the derivative of `A` is injective on `D`, then `A' = M A + b` on `D` for some
-`M ∈ GL(ι, ℤ)` and `b : ι → ℝ`. -/
+/-- *Action variables are unique up to integral affine changes.* Let $`\Lambda c` be a family of
+lattices over an open preconnected set {lean}`D`, and let {lean}`A` and {lean}`A'` be two $`C^1`
+maps on {lean}`D` that are action variables for it: for every $`c \in D`,
+$`\Lambda c = 2\pi (DA_c)^T \mathbb{Z}^{\iota}`, that is, a vector $`v` lies in $`\Lambda c` exactly
+when the one-form $`v \cdot dc` is $`2\pi \sum_i n_i \, dA_i` for some integers $`n_i`, and likewise
+for {lean}`A'`. If the derivative of {lean}`A` is injective on {lean}`D`, then $`A' = M A + b` on
+{lean}`D` for some $`M \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b : \iota \to \mathbb{R}`. -/
 theorem exists_eq_mulVec_add_of_forall_eq_transposeLattice (hDo : IsOpen D)
     (hD : IsPreconnected D) (hA : ContDiffOn ℝ 1 A D) (hA' : ContDiffOn ℝ 1 A' D)
     (hinj : ∀ c ∈ D, Injective (fderiv ℝ A c))
@@ -124,9 +137,10 @@ theorem exists_eq_mulVec_add_of_forall_eq_transposeLattice (hDo : IsOpen D)
     simp [← hM₀, hd.fderiv]
   exact ⟨M₀, b, hMM₀ ▸ hMb⟩
 
-/-- **Integral affine changes of action variables are action variables.** If `A` are action
-variables for a family of lattices `Λ c` over an open set `D`, that is, `Λ c = 2π (DA_c)ᵀ ℤ^ι` for
-every `c ∈ D`, then so are `A' = M A + b` for every `M ∈ GL(ι, ℤ)` and `b : ι → ℝ`. -/
+/-- *Integral affine changes of action variables are action variables.* If {lean}`A` are action
+variables for a family of lattices {lean}`Λ c` over an open set {lean}`D`, that is,
+$`\Lambda c = 2\pi (DA_c)^T \mathbb{Z}^{\iota}` for every $`c \in D`, then so are $`A' = M A + b`
+for every $`M \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b : \iota \to \mathbb{R}`. -/
 theorem forall_eq_transposeLattice_of_eq_mulVec_add (hDo : IsOpen D)
     (hA : DifferentiableOn ℝ A D)
     (hΛ : ∀ c ∈ D, Λ c = ((2 * π) • fderiv ℝ A c).transposeLattice)
@@ -141,7 +155,7 @@ theorem forall_eq_transposeLattice_of_eq_mulVec_add (hDo : IsOpen D)
 
 /-! ### Polar coordinates: action variables need not be injective -/
 
-/-- The polar map `a(r, φ) = (r cos φ, r sin φ)` is smooth. -/
+/-- The polar map $`a(r, \varphi) = (r \cos \varphi, r \sin \varphi)` is smooth. -/
 private theorem contDiff_polar :
     ContDiff ℝ 1 fun c : Fin 2 → ℝ ↦ ![c 0 * cos (c 1), c 0 * sin (c 1)] := by
   refine contDiff_pi.2 fun i ↦ ?_
@@ -151,7 +165,8 @@ private theorem contDiff_polar :
   · simpa using (contDiff_apply ℝ (fun _ : Fin 2 ↦ ℝ) 0).mul
       (contDiff_apply ℝ (fun _ : Fin 2 ↦ ℝ) 1).sin
 
-/-- The polar map `a(r, φ) = (r cos φ, r sin φ)` has injective derivative wherever `r ≠ 0`. -/
+/-- The polar map $`a(r, \varphi) = (r \cos \varphi, r \sin \varphi)` has injective derivative
+wherever $`r \ne 0`. -/
 private theorem injective_fderiv_polar {c : Fin 2 → ℝ} (hc : c 0 ≠ 0) :
     Injective (fderiv ℝ (fun c : Fin 2 → ℝ ↦ ![c 0 * cos (c 1), c 0 * sin (c 1)]) c) := by
   have hd := (contDiff_polar.differentiable one_ne_zero) c
@@ -178,13 +193,14 @@ private theorem injective_fderiv_polar {c : Fin 2 → ℝ} (hc : c 0 ≠ 0) :
   · exact hw0
   · exact (mul_eq_zero.1 hw1).resolve_left hc
 
-/-- **No injective action variables for the polar lattices.** On the strip
-`B = (1, 2) × (0, 3π)` of the `(r, φ)`-plane, consider the lattices `2π (Da)ᵀ ℤ²` of the polar map
-`a(r, φ) = (r cos φ, r sin φ)`, spanned by the exact one-forms `2π da₁` and `2π da₂`. Every `C¹`
-map `A` on `B` with the same lattices, that is, every choice of action variables for them, fails to
-be injective on `B`: by uniqueness of action variables `A = M a + b` for some `M ∈ GL(2, ℤ)`, and
-`a` takes the same value at `(r, φ)` and `(r, φ + 2π)`. So no action variables map `B` injectively
-into `ℝ²`. -/
+/-- *No injective action variables for the polar lattices.* On the strip
+$`B = (1, 2) \times (0, 3\pi)` of the $`(r, \varphi)`-plane, consider the lattices
+$`2\pi (Da)^T \mathbb{Z}^2` of the polar map $`a(r, \varphi) = (r \cos \varphi, r \sin \varphi)`,
+spanned by the exact one-forms $`2\pi da_1` and $`2\pi da_2`. Every $`C^1` map {lean}`A` on $`B`
+with the same lattices, that is, every choice of action variables for them, fails to be injective on
+$`B`: by uniqueness of action variables $`A = M a + b` for some
+$`M \in \operatorname{GL}(2, \mathbb{Z})`, and $`a` takes the same value at $`(r, \varphi)` and
+$`(r, \varphi + 2\pi)`. So no action variables map $`B` injectively into $`\mathbb{R}^2`. -/
 theorem not_injOn_of_forall_transposeLattice_eq_polar {A : (Fin 2 → ℝ) → Fin 2 → ℝ}
     (hA : ContDiffOn ℝ 1 A {c | c 0 ∈ Ioo 1 2 ∧ c 1 ∈ Ioo 0 (3 * π)})
     (hΛ : ∀ c ∈ {c : Fin 2 → ℝ | c 0 ∈ Ioo 1 2 ∧ c 1 ∈ Ioo 0 (3 * π)},
@@ -232,10 +248,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 include hσ hF hcomm hc
 
 omit [DecidableEq ι] in
-/-- **Changing the basis of periods reparametrizes the angles.** If the periods are replaced by
-the combinations `λ'⁽ⁱ⁾ = ∑ₖ Pᵢₖ λ⁽ᵏ⁾`, the angle map `Ψ'` of the new periods is the angle map `Ψ`
-of the old ones precomposed with the linear change of angles `θ ↦ θ P`:
-`Ψ'(θ, c) = Ψ(θ P, c)`. -/
+/-- *Changing the basis of periods reparametrizes the angles.* If the periods are replaced by the
+combinations $`\lambda'^{(i)} = \sum_k P_{ik} \lambda^{(k)}`, the angle map $`\Psi'` of the new
+periods is the angle map $`\Psi` of the old ones precomposed with the linear change of angles
+$`\theta \mapsto \theta P`: $`\Psi'(\theta, c) = \Psi(\theta P, c)`. -/
 theorem angleMap_sum_smul (P : Matrix ι ι ℝ) (θ c : ι → ℝ) :
     hσ.angleMap hF hcomm hc s (fun i c ↦ ∑ k, P i k • p k c) (θ, c) =
       hσ.angleMap hF hcomm hc s p (θ ᵥ* P, c) := by
@@ -246,18 +262,22 @@ theorem angleMap_sum_smul (P : Matrix ι ι ℝ) (θ c : ι → ℝ) :
     exact Finset.sum_comm
   rw [angleMap_apply, angleMap_apply, hsum]
 
-/-- **Along a fixed section, action-angle data are unique up to integral affine changes.** Let `s`
-be a section of `F` over an open preconnected set `D`. Let `λ⁽ⁱ⁾` and `λ'⁽ⁱ⁾` be two continuous
-families of vectors on `D`, the `λ⁽ⁱ⁾(c)` linearly independent, with action variables `A` and `A'`:
-`dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` and `dA'ᵢ = (2π)⁻¹ ∑ⱼ λ'⁽ⁱ⁾ⱼ dcⱼ`. Suppose both describe the period
-lattice: for every `c ∈ D`, the periods of `s c` form the transpose lattice `2π (DA_c)ᵀ ℤ^ι`, so
-`v` is a period of `s c` exactly when `v ⬝ᵥ dc = 2π ∑ᵢ nᵢ dAᵢ` for some integers `nᵢ`, and likewise
-for `A'`. Then there are `P ∈ GL(ι, ℤ)` and `b : ι → ℝ` such
-that on `D`
+/-- *Along a fixed section, action-angle data are unique up to integral affine changes.* Let
+{lean}`s` be a section of {lean}`F` over an open preconnected set {lean}`D`. Let $`\lambda^{(i)}`
+and $`\lambda'^{(i)}` be two continuous families of vectors on {lean}`D`, the $`\lambda^{(i)}(c)`
+linearly independent, with action variables {lean}`A` and {lean}`A'`:
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` and
+$`dA'_i = (2\pi)^{-1} \sum_j \lambda'^{(i)}_j \, dc_j`. Suppose both describe the period lattice:
+for every $`c \in D`, the periods of $`s(c)` form the transpose lattice
+$`2\pi (DA_c)^T \mathbb{Z}^{\iota}`, so $`v` is a period of $`s(c)` exactly when
+$`v \cdot dc = 2\pi \sum_i n_i \, dA_i` for some integers $`n_i`, and likewise for {lean}`A'`. Then
+there are $`P \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b : \iota \to \mathbb{R}` such that on
+{lean}`D`
 
-* the actions change by the integral affine map `A' = P A + b`;
-* the periods change by `λ'⁽ⁱ⁾ = ∑ₖ Pᵢₖ λ⁽ᵏ⁾`;
-* the angle maps change by the linear change of angles `θ ↦ θ P`: `Ψ'(θ, c) = Ψ(θ P, c)`. -/
+* the actions change by the integral affine map $`A' = P A + b`;
+* the periods change by $`\lambda'^{(i)} = \sum_k P_{ik} \lambda^{(k)}`;
+* the angle maps change by the linear change of angles $`\theta \mapsto \theta P`:
+  $`\Psi'(\theta, c) = \Psi(\theta P, c)`. -/
 theorem exists_eq_mulVec_add_and_angleMap_eq (hDo : IsOpen D) (hD : IsPreconnected D)
     (hp : ∀ i, ContinuousOn (p i) D) (hp' : ∀ i, ContinuousOn (p' i) D)
     (hli : ∀ c ∈ D, LinearIndependent ℝ fun i ↦ p i c)

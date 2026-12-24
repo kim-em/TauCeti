@@ -15,73 +15,84 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Dynamics.Flow.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent Hamiltonian flows on symplectic vector spaces
 
-For a time-dependent Hamiltonian `H : ℝ → V → ℝ`, the associated nonautonomous vector
-field is `X_H(t, x) = X_{H_t}(x)`, with the convention
-`ω(X_H(t, x), v) = fderiv ℝ (H t) x v`; when `H t` is differentiable at `x`, this is its
-differential there.  Suspending this field by the clock equation and assuming that the resulting
-field on `ℝ × V` is globally Lipschitz produces a global two-time Hamiltonian evolution.
+For a time-dependent Hamiltonian $`H : \mathbb{R} \to V \to \mathbb{R}`, the associated
+nonautonomous vector field is $`X_H(t, x) = X_{H_t}(x)`, with the convention
+$`\omega(X_H(t, x), v) = \operatorname{fderiv}(\mathbb{R}, H(t), x, v)`; when $`H(t)` is
+differentiable at $`x`, this is its differential there. Suspending this field by the clock equation
+and assuming that the resulting field on $`\mathbb{R} \times V` is globally Lipschitz produces a
+global two-time Hamiltonian evolution.
 
-The flow solves the evolution equation for this `fderiv`-defined vector field, starts at the
+The flow solves the evolution equation for this {name}`fderiv`-defined vector field, starts at the
 prescribed point, is jointly continuous, and satisfies the composition law through intermediate
-times. If `H` is jointly `C²`, every evolution map preserves the symplectic form on tangent vectors.
-For an autonomous Hamiltonian the construction recovers the existing Hamiltonian flow at elapsed
-time `t - s`; the required Lipschitz hypothesis on the suspension follows directly from the one on
-the autonomous Hamiltonian vector field.
+times. If $`H` is jointly $`C^2`, every evolution map preserves the symplectic form on tangent
+vectors. For an autonomous Hamiltonian the construction recovers the existing Hamiltonian flow at
+elapsed time $`t - s`; the required Lipschitz hypothesis on the suspension follows directly from the
+one on the autonomous Hamiltonian vector field.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.timeDependentHamiltonianSuspension`: the suspended Hamiltonian field.
-* `TauCeti.SymplecticForm.timeDependentHamiltonianFlow`: its global two-time evolution.
-* `TauCeti.SymplecticForm.hasDerivAt_timeDependentHamiltonianFlow`: the evolution equation.
-* `TauCeti.SymplecticForm.eq_timeDependentHamiltonianFlow`: uniqueness of solutions.
-* `TauCeti.SymplecticForm.hamiltonianVectorField_eq_inverse_spatialFDeriv`: the fixed-time
-  Hamiltonian field in terms of the spatial Jacobian of `H`.
-* `TauCeti.SymplecticForm.contDiff_timeDependentHamiltonianSuspension`: smoothness of the
+* {forward}`TauCeti.SymplecticForm.timeDependentHamiltonianSuspension`: the suspended Hamiltonian
+  field.
+* {forward}`TauCeti.SymplecticForm.timeDependentHamiltonianFlow`: its global two-time evolution.
+* {forward}`TauCeti.SymplecticForm.hasDerivAt_timeDependentHamiltonianFlow`: the evolution equation.
+* {forward}`TauCeti.SymplecticForm.eq_timeDependentHamiltonianFlow`: uniqueness of solutions.
+* {forward}`TauCeti.SymplecticForm.hamiltonianVectorField_eq_inverse_spatialFDeriv`: the fixed-time
+  Hamiltonian field in terms of the spatial Jacobian of $`H`.
+* {forward}`TauCeti.SymplecticForm.contDiff_timeDependentHamiltonianSuspension`: smoothness of the
   suspended Hamiltonian field.
-* `TauCeti.SymplecticForm.apply_fderiv_timeDependentHamiltonianFlow`: time-dependent Hamiltonian
-  evolution preserves the symplectic form.
-* `TauCeti.SymplecticForm.apply_fderiv_timeDependentHamiltonianFlow_of_contDiff_suspension`: the
-  same under a `C¹` suspended field and `C²` fixed-time Hamiltonians.
-* `TauCeti.SymplecticForm.differentiable_timeDependentHamiltonianFlow` and
-  `TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`: the evolution
-  maps are differentiable, and along an orbit `x` the derivative of the evolution is the
-  propagator `TauCeti.dysonSeriesLeft` of the linearized equation `ζ' = dX_{H_t}(x(t)) ζ`.
-* `TauCeti.SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField`: the propagator
-  of the linearized Hamiltonian equation along any continuous path is symplectic.
-* `TauCeti.SymplecticForm.timeDependentHamiltonianFlow_const`: recovery of the autonomous flow.
-* `TauCeti.SymplecticForm.hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField`: a
-  time-dependent function `F` changes along a solution at the rate `∂_t F + {F_t, H_t}`; in
-  particular (`..._self`) the energy changes at the rate `∂_t H`.
-* `TauCeti.SymplecticForm.forall_apply_timeDependentHamiltonianFlow_eq_iff`: a differentiable
-  `F` is conserved by the evolution exactly when `∂_t F + {F_t, H_t} = 0`.
-* `TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_neg`: reversing
-  time turns a solution of `y' = X_{-G}(y)` into a solution of `x' = X_G(x)`; for instance a
-  solution for the reversed Hamiltonian `-H_{-t}` into a solution for `H_t`
-  (`TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse`).
-* `TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt` and
-  `TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_apply_eq_self`: a one-periodic orbit `x` with
-  `x(0)` a nondegenerate fixed point of the time-one map is isolated among the one-periodic orbits,
-  and the return map `Ψ(1)` of its linearized equation fixes no nonzero vector. The `_reverse`
-  variants state the same for the reversed Hamiltonian `-H_{-t}`, whose one-periodic orbits are
-  those of `H_t` traversed backwards, and
-  `TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_comp_add_right_apply_eq_self` states it for
-  the Hamiltonian `t ↦ H (t + a)` along the rotated orbit `t ↦ x (t + a)`.
-* `TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_reverse` and
-  `TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse`: the
-  reversed Hamiltonian `-H_{-t}` has a Lipschitz suspension when `H` does, and its one-periodic
-  orbits are nondegenerate when the corresponding orbits of `H` are.
-* `TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right` and
-  `TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_comp_add_right`: the
-  same for the Hamiltonian `H_a(t) = H(t + a)` whose time origin is moved by `a`, along the
-  rotated orbit `x_a(t) = x(t + a)`.
-* `TauCeti.SymplecticForm.finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt`: if all
-  one-periodic orbits with values in a compact set are nondegenerate, there are finitely many.
+* {forward}`TauCeti.SymplecticForm.apply_fderiv_timeDependentHamiltonianFlow`: time-dependent
+  Hamiltonian evolution preserves the symplectic form.
+* {forward}`TauCeti.SymplecticForm.apply_fderiv_timeDependentHamiltonianFlow_of_contDiff_suspension`:
+  the same under a $`C^1` suspended field and $`C^2` fixed-time Hamiltonians.
+* {forward}`TauCeti.SymplecticForm.differentiable_timeDependentHamiltonianFlow` and
+  {forward}`TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`: the
+  evolution maps are differentiable, and along an orbit $`x` the derivative of the evolution is the
+  propagator {name}`TauCeti.dysonSeriesLeft` of the linearized equation
+  $`\zeta' = dX_{H_t}(x(t)) \zeta`.
+* {forward}`TauCeti.SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField`: the
+  propagator of the linearized Hamiltonian equation along any continuous path is symplectic.
+* {forward}`TauCeti.SymplecticForm.timeDependentHamiltonianFlow_const`: recovery of the autonomous
+  flow.
+* {forward}`TauCeti.SymplecticForm.hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField`: a
+  time-dependent function $`F` changes along a solution at the rate $`\partial_t F + \{F_t, H_t\}`;
+  in particular ({name}`TauCeti.SymplecticForm`) the energy changes at the rate $`\partial_t H`.
+* {forward}`TauCeti.SymplecticForm.forall_apply_timeDependentHamiltonianFlow_eq_iff`: a
+  differentiable $`F` is conserved by the evolution exactly when $`\partial_t F + \{F_t, H_t\} = 0`.
+* {forward}`TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_neg`:
+  reversing time turns a solution of $`y' = X_{-G}(y)` into a solution of $`x' = X_G(x)`; for
+  instance a solution for the reversed Hamiltonian $`-H_{-t}` into a solution for $`H_t`
+  ({forward}`TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse`).
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt` and
+  {forward}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_apply_eq_self`: a one-periodic orbit
+  $`x` with $`x(0)` a nondegenerate fixed point of the time-one map is isolated among the
+  one-periodic orbits, and the return map $`\Psi(1)` of its linearized equation fixes no nonzero
+  vector.
+  {forward}`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt_reverse` and
+  {forward}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self` state the
+  same for the reversed Hamiltonian $`-H_{-t}`, whose one-periodic orbits are those of $`H_t`
+  traversed backwards, and
+  {forward}`TauCeti.SymplecticForm.eq_zero_of_dysonSeriesLeft_comp_add_right_apply_eq_self` states
+  it for the Hamiltonian $`t \mapsto H (t + a)` along the rotated orbit $`t \mapsto x (t + a)`.
+* {forward}`TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_reverse` and
+  {forward}`TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse`: the
+  reversed Hamiltonian $`-H_{-t}` has a Lipschitz suspension when $`H` does, and its one-periodic
+  orbits are nondegenerate when the corresponding orbits of $`H` are.
+* {forward}`TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right`
+  and
+  {forward}`TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_comp_add_right`:
+  the same for the Hamiltonian $`H_a(t) = H(t + a)` whose time origin is moved by $`a`, along the
+  rotated orbit $`x_a(t) = x(t + a)`.
+* {forward}`TauCeti.SymplecticForm.finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt`: if
+  all one-periodic orbits with values in a compact set are nondegenerate, there are finitely many.
 
-See McDuff--Salamon, *Introduction to Symplectic Topology*, the discussion of time-dependent
+See McDuff--Salamon, _Introduction to Symplectic Topology_, the discussion of time-dependent
 Hamiltonian vector fields and flows.
 -/
 
@@ -95,7 +106,7 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- The autonomous suspension of the time-dependent Hamiltonian vector field: the clock advances
-at speed one and the spatial component is `X_{H_t}`. -/
+at speed one and the spatial component is $`X_{H_t}`. -/
 noncomputable def timeDependentHamiltonianSuspension (omega : SymplecticForm V)
     (H : ℝ → V → ℝ) :
     ℝ × V → ℝ × V :=
@@ -114,7 +125,7 @@ theorem timeDependentHamiltonianSuspension_apply (omega : SymplecticForm V)
       (1, omega.hamiltonianVectorField (H t) x) :=
   by rw [timeDependentHamiltonianSuspension, timeDependentSuspension_apply]
 
-/-- The global time-dependent Hamiltonian evolution from time `s` to time `t`. -/
+/-- The global time-dependent Hamiltonian evolution from time {lean}`s` to time {lean}`t`. -/
 noncomputable def timeDependentHamiltonianFlow (omega : SymplecticForm V) (H : ℝ → V → ℝ)
     {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (s t : ℝ) (x : V) : V :=
@@ -160,8 +171,8 @@ theorem continuous_timeDependentHamiltonianFlow (omega : SymplecticForm V)
       omega.timeDependentHamiltonianFlow H hX p.1.1 p.1.2 p.2 :=
   continuous_timeDependentFlow _ hX
 
-/-- At a point where `H` is jointly differentiable, the Hamiltonian vector field of the
-fixed-time Hamiltonian `H t` is the contraction-dual of the spatial Jacobian of `H`. -/
+/-- At a point where {lean}`H` is jointly differentiable, the Hamiltonian vector field of the
+fixed-time Hamiltonian {lean}`H t` is the contraction-dual of the spatial Jacobian of {lean}`H`. -/
 theorem hamiltonianVectorField_eq_inverse_spatialFDeriv (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {t : ℝ} {x : V} (hH : DifferentiableAt ℝ (Function.uncurry H) (t, x)) :
     omega.hamiltonianVectorField (H t) x =
@@ -171,7 +182,7 @@ theorem hamiltonianVectorField_eq_inverse_spatialFDeriv (omega : SymplecticForm 
   exact fun w ↦ congrArg (fun L : V →L[ℝ] ℝ ↦ L w)
     (omega.isInvertible_toContinuousBilinearMap.self_apply_inverse _)
 
-/-- A jointly `C^(n+2)` time-dependent Hamiltonian has a `C^(n+1)` suspended Hamiltonian vector
+/-- A jointly $`C^{n+2}` time-dependent Hamiltonian has a $`C^{n+1}` suspended Hamiltonian vector
 field. -/
 theorem contDiff_timeDependentHamiltonianSuspension (omega : SymplecticForm V) (n : ℕ)
     {H : ℝ → V → ℝ} (hH : ContDiff ℝ (n + 2) (Function.uncurry H)) :
@@ -188,8 +199,8 @@ theorem contDiff_timeDependentHamiltonianSuspension (omega : SymplecticForm V) (
     ((hH.fderiv_right (m := n + 1) (by norm_cast)).clm_comp contDiff_const))
 
 /-- Each evolution map of a time-dependent Hamiltonian preserves the symplectic form on tangent
-vectors, provided the suspended Hamiltonian field is `C¹` and each fixed-time Hamiltonian is
-`C²`. -/
+vectors, provided the suspended Hamiltonian field is $`C^1` and each fixed-time Hamiltonian is
+$`C^2`. -/
 theorem apply_fderiv_timeDependentHamiltonianFlow_of_contDiff_suspension
     (omega : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
@@ -210,7 +221,7 @@ theorem apply_fderiv_timeDependentHamiltonianFlow_of_contDiff_suspension
       (by fun_prop : Continuous fun r : ℝ ↦ ((s, r), x)))) le_rfl).continuous.comp
     (continuous_const.add continuous_id)
 
-/-- Each evolution map of a jointly `C²` time-dependent Hamiltonian preserves the symplectic
+/-- Each evolution map of a jointly $`C^2` time-dependent Hamiltonian preserves the symplectic
 form on tangent vectors. -/
 @[simp]
 theorem apply_fderiv_timeDependentHamiltonianFlow (omega : SymplecticForm V)
@@ -232,7 +243,7 @@ theorem timeDependentHamiltonianFlow_congr (omega : SymplecticForm V) {H H' : �
   subst h
   exact timeDependentFlow_congr _ hX hX'
 
-/-- Orbits solve the evolution equation for the `fderiv`-defined Hamiltonian vector field. -/
+/-- Orbits solve the evolution equation for the {name}`fderiv`-defined Hamiltonian vector field. -/
 theorem hasDerivAt_timeDependentHamiltonianFlow (omega : SymplecticForm V)
     (H : ℝ → V → ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
@@ -242,8 +253,8 @@ theorem hasDerivAt_timeDependentHamiltonianFlow (omega : SymplecticForm V)
         (omega.timeDependentHamiltonianFlow H hX s t x)) t :=
   hasDerivAt_timeDependentFlow _ hX s t x
 
-/-- **Uniqueness of the time-dependent Hamiltonian evolution.** A global solution of
-`y' = X_{H_t}(y)` is the time-dependent Hamiltonian evolution through its value at any chosen
+/-- *Uniqueness of the time-dependent Hamiltonian evolution.* A global solution of
+$`y' = X_{H_t}(y)` is the time-dependent Hamiltonian evolution through its value at any chosen
 initial time. -/
 theorem eq_timeDependentHamiltonianFlow (omega : SymplecticForm V) (H : ℝ → V → ℝ)
     {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H)) {y : ℝ → V}
@@ -251,7 +262,7 @@ theorem eq_timeDependentHamiltonianFlow (omega : SymplecticForm V) (H : ℝ → 
     y t = omega.timeDependentHamiltonianFlow H hX s t (y s) :=
   eq_timeDependentFlow _ hX hy s t
 
-/-- Each evolution map of a jointly `C²` time-dependent Hamiltonian is differentiable. -/
+/-- Each evolution map of a jointly $`C^2` time-dependent Hamiltonian is differentiable. -/
 theorem differentiable_timeDependentHamiltonianFlow (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (s t : ℝ) :
@@ -260,13 +271,13 @@ theorem differentiable_timeDependentHamiltonianFlow (omega : SymplecticForm V)
   exact differentiable_timeDependentFlow _
     (omega.contDiff_hamiltonianVectorField_uncurry (n := 1) hH) s t
 
-/-- **The linearized evolution along an orbit.** Let `x` be an orbit of a jointly `C²`
-time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz,
-`x' = X_{H_t}(x)`. Then the derivative at `x(s)` of the evolution from time `s` to time `t` is
-the propagator from `0` to `t - s` of the linearized Hamiltonian equation `ζ' = S_r ζ` along `x`,
-with `S_r = dX_{H_{s + r}}(x(s + r))`. For a one-periodic orbit and `s = 0`, the return map
-`Ψ(1)` of `ζ' = dX_{H_r}(x(r)) ζ` is thus the derivative of the time-one map at its fixed point
-`x(0)`. -/
+/-- *The linearized evolution along an orbit.* Let {lean}`x` be an orbit of a jointly $`C^2`
+time-dependent Hamiltonian {lean}`H` whose suspended vector field is globally Lipschitz,
+$`x' = X_{H_t}(x)`. Then the derivative at $`x(s)` of the evolution from time {lean}`s` to time
+{lean}`t` is the propagator from $`0` to $`t - s` of the linearized Hamiltonian equation
+$`\zeta' = S_r \zeta` along {lean}`x`, with $`S_r = dX_{H_{s + r}}(x(s + r))`. For a one-periodic
+orbit and $`s = 0`, the return map $`\Psi(1)` of $`\zeta' = dX_{H_r}(x(r)) \zeta` is thus the
+derivative of the time-one map at its fixed point $`x(0)`. -/
 theorem fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V}
@@ -280,11 +291,11 @@ theorem fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft (omega : Symplect
     (omega.contDiff_hamiltonianVectorField_uncurry (n := 1) hH)]
   simp only [horbit]
 
-/-- **The propagator of the linearized Hamiltonian equation is symplectic.** Along a continuous
-path `x` and for a jointly `C²` time-dependent Hamiltonian, the propagator of `ζ' = S_r ζ`, with
-`S_r = dX_{H_{s + r}}(x(s + r))`, preserves `ω`. By
-`fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`, along an orbit this propagator is the
-derivative of the evolution. -/
+/-- *The propagator of the linearized Hamiltonian equation is symplectic.* Along a continuous path
+{lean}`x` and for a jointly $`C^2` time-dependent Hamiltonian, the propagator of
+$`\zeta' = S_r \zeta`, with $`S_r = dX_{H_{s + r}}(x(s + r))`, preserves $`\omega`. By
+{name}`fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`, along an orbit this propagator is
+the derivative of the evolution. -/
 theorem apply_dysonSeriesLeft_fderiv_hamiltonianVectorField (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V} (hx : Continuous x)
     (s t : ℝ) (u v : V) :
@@ -314,7 +325,7 @@ theorem lipschitzWith_timeDependentHamiltonianSuspension_const (omega : Symplect
   simp
 
 /-- For an autonomous Hamiltonian, the time-dependent evolution is the ordinary Hamiltonian flow
-at the elapsed time `t - s`. -/
+at the elapsed time $`t - s`. -/
 theorem timeDependentHamiltonianFlow_const (omega : SymplecticForm V) (H : V → ℝ)
     {K : ℝ≥0} (hX : LipschitzWith K (omega.hamiltonianVectorField H)) (s t : ℝ) (x : V) :
     omega.timeDependentHamiltonianFlow (fun _ ↦ H)
@@ -326,9 +337,9 @@ theorem timeDependentHamiltonianFlow_const (omega : SymplecticForm V) (H : V →
       (y := fun u ↦ omega.hamiltonianFlow H hX (u - s) x)
       (fun u ↦ (omega.hasDerivAt_hamiltonianFlow H hX x (u - s)).comp_sub_const u s) s t
 
-/-- **The derivative of a time-dependent function along a solution.** If `x` solves the
-nonautonomous equation `x' = X_{H_t}(x)` at `t` and `F` is differentiable at `(t, x t)`, then
-`d/dt F(t, x(t)) = ∂_t F(t, x(t)) + {F_t, H_t}(x(t))`. -/
+/-- *The derivative of a time-dependent function along a solution.* If {lean}`x` solves the
+nonautonomous equation $`x' = X_{H_t}(x)` at {lean}`t` and {lean}`F` is differentiable at
+{lean}`(t, x t)`, then $`\frac{d}{dt} F(t, x(t)) = \partial_t F(t, x(t)) + \{F_t, H_t\}(x(t))`. -/
 theorem hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField (omega : SymplecticForm V)
     {F H : ℝ → V → ℝ} {x : ℝ → V} {t : ℝ} (hF : DifferentiableAt ℝ (uncurry F) (t, x t))
     (hx : HasDerivAt x (omega.hamiltonianVectorField (H t) (x t)) t) :
@@ -339,8 +350,8 @@ theorem hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField (omega : Symplecti
   rw [poissonBracket_eq_fderiv, ← hspatial]
   exact hasDerivAt_comp_prodMk (F := uncurry F) hF hx
 
-/-- **The energy changes at the rate `∂_t H`.** Along a solution `x` of the nonautonomous
-equation `x' = X_{H_t}(x)`, `d/dt H(t, x(t)) = ∂_t H(t, x(t))`. -/
+/-- *The energy changes at the rate $`\partial_t H`.* Along a solution {lean}`x` of the
+nonautonomous equation $`x' = X_{H_t}(x)`, $`\frac{d}{dt} H(t, x(t)) = \partial_t H(t, x(t))`. -/
 theorem hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField_self (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {x : ℝ → V} {t : ℝ}
     (hH : DifferentiableAt ℝ (uncurry H) (t, x t))
@@ -348,10 +359,10 @@ theorem hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField_self (omega : Symp
     HasDerivAt (fun s ↦ H s (x s)) (timeFDeriv (uncurry H) t (x t)) t := by
   simpa using omega.hasDerivAt_apply_of_hasDerivAt_hamiltonianVectorField hH hx
 
-/-- **Time reversal of Hamiltonian trajectories.** If `y` solves `y' = X_{-G}(y)` at `-t`, then
-`t ↦ y(-t)` solves `x' = X_G(x)` at `t`: both the time and the Hamiltonian vector field change
-sign. Taking `G = H_t` at each time, reversing time turns a solution for the reversed Hamiltonian
-`-H_{-t}` into a solution for `H_t`. -/
+/-- *Time reversal of Hamiltonian trajectories.* If {lean}`y` solves $`y' = X_{-G}(y)` at $`-t`,
+then $`t \mapsto y(-t)` solves $`x' = X_G(x)` at {lean}`t`: both the time and the Hamiltonian vector
+field change sign. Taking $`G = H_t` at each time, reversing time turns a solution for the reversed
+Hamiltonian $`-H_{-t}` into a solution for $`H_t`. -/
 theorem hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_neg (omega : SymplecticForm V)
     {G : V → ℝ} {y : ℝ → V} {t : ℝ}
     (hy : HasDerivAt y (omega.hamiltonianVectorField (-G) (y (-t))) (-t)) :
@@ -360,8 +371,8 @@ theorem hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_neg (omega : Sy
   rw [hamiltonianVectorField_neg, neg_one_smul, neg_neg] at h
   exact h
 
-/-- **Time reversal of Hamiltonian orbits.** Reversing time, `t ↦ x(-t)`, turns an orbit `x` of
-the reversed Hamiltonian `-H_{-t}` into an orbit of `H_t`. -/
+/-- *Time reversal of Hamiltonian orbits.* Reversing time, $`t \mapsto x(-t)`, turns an orbit
+{lean}`x` of the reversed Hamiltonian $`-H_{-t}` into an orbit of $`H_t`. -/
 theorem hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse
     (omega : SymplecticForm V) {H : ℝ → V → ℝ} {x : ℝ → V}
     (hx : ∀ t, HasDerivAt x (omega.hamiltonianVectorField (fun y ↦ -H (-t) y) (x t)) t) (t : ℝ) :
@@ -369,14 +380,14 @@ theorem hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse
   omega.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_neg
     (by simpa only [neg_neg, Pi.neg_def] using hx (-t))
 
-/-- **The Hamiltonian vector field of the reversed Hamiltonian.** At each time `t`, the
-Hamiltonian vector field of the reversed Hamiltonian `-H_{-t}` is `-X_{H_{-t}}`. -/
+/-- *The Hamiltonian vector field of the reversed Hamiltonian.* At each time {lean}`t`, the
+Hamiltonian vector field of the reversed Hamiltonian $`-H_{-t}` is $`-X_{H_{-t}}`. -/
 theorem hamiltonianVectorField_reverse (omega : SymplecticForm V) (H : ℝ → V → ℝ) (t : ℝ) :
     omega.hamiltonianVectorField (fun y ↦ -H (-t) y) = -omega.hamiltonianVectorField (H (-t)) :=
   funext fun y ↦ omega.hamiltonianVectorField_neg (H (-t)) y
 
-/-- **The suspension of the reversed Hamiltonian is Lipschitz.** If the suspended vector field of
-`H` is `K`-Lipschitz, so is that of the reversed Hamiltonian `-H_{-t}`. -/
+/-- *The suspension of the reversed Hamiltonian is Lipschitz.* If the suspended vector field of
+{lean}`H` is {lean}`K`-Lipschitz, so is that of the reversed Hamiltonian $`-H_{-t}`. -/
 theorem lipschitzWith_timeDependentHamiltonianSuspension_reverse (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H)) :
     LipschitzWith K (omega.timeDependentHamiltonianSuspension fun t y ↦ -H (-t) y) := by
@@ -385,10 +396,10 @@ theorem lipschitzWith_timeDependentHamiltonianSuspension_reverse (omega : Symple
   simp only [timeDependentHamiltonianSuspension_apply, Prod.dist_eq, dist_neg_neg] at h ⊢
   simpa only [hamiltonianVectorField_reverse, Pi.neg_apply, dist_neg_neg] using h
 
-/-- **The rotated Hamiltonian has a Lipschitz suspension.** If the suspended vector field of a
-time-dependent Hamiltonian `H` is `K`-Lipschitz, so is that of the Hamiltonian `t ↦ H (t + a)`
-whose time origin is moved by `a`: it is the suspended field of `H` after the translation
-`(t, y) ↦ (t + a, y)`, an isometry. -/
+/-- *The rotated Hamiltonian has a Lipschitz suspension.* If the suspended vector field of a
+time-dependent Hamiltonian {lean}`H` is {lean}`K`-Lipschitz, so is that of the Hamiltonian
+$`t \mapsto H (t + a)` whose time origin is moved by {lean}`a`: it is the suspended field of
+{lean}`H` after the translation $`(t, y) \mapsto (t + a, y)`, an isometry. -/
 theorem lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (a : ℝ) : LipschitzWith K (omega.timeDependentHamiltonianSuspension fun t ↦ H (t + a)) := by
@@ -397,9 +408,10 @@ theorem lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right (omega :
   simp only [timeDependentHamiltonianSuspension_apply, Prod.dist_eq, dist_add_right] at h ⊢
   exact h
 
-/-- **Conserved quantities of a time-dependent Hamiltonian.** For a time-dependent Hamiltonian
-whose suspended vector field is Lipschitz, a differentiable time-dependent function `F` is constant
-along its evolution, `F(t, Φ_{s,t} x) = F(s, x)`, exactly when `∂_t F + {F_t, H_t} = 0`. -/
+/-- *Conserved quantities of a time-dependent Hamiltonian.* For a time-dependent Hamiltonian whose
+suspended vector field is Lipschitz, a differentiable time-dependent function {lean}`F` is constant
+along its evolution, $`F(t, \Phi_{s,t} x) = F(s, x)`, exactly when
+$`\partial_t F + \{F_t, H_t\} = 0`. -/
 theorem forall_apply_timeDependentHamiltonianFlow_eq_iff (omega : SymplecticForm V)
     {F H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hF : Differentiable ℝ (uncurry F)) :
@@ -429,8 +441,9 @@ section Nondegenerate
 
 /-! ### Nondegenerate one-periodic orbits -/
 
-/-- **Nondegenerate orbits are isolated.** A one-periodic orbit `x` of `H` such that `x(0)` is a
-nondegenerate fixed point of the time-one map is isolated among the one-periodic orbits of `H`. -/
+/-- *Nondegenerate orbits are isolated.* A one-periodic orbit {lean}`x` of {lean}`H` such that
+$`x(0)` is a nondegenerate fixed point of the time-one map is isolated among the one-periodic orbits
+of {lean}`H`. -/
 theorem exists_pos_forall_eq_of_isNondegenerateFixedPt (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     {x : ℝ → V} (hx : ∀ t, HasDerivAt x (omega.hamiltonianVectorField (H t) (x t)) t)
@@ -443,9 +456,9 @@ theorem exists_pos_forall_eq_of_isNondegenerateFixedPt (omega : SymplecticForm V
   obtain ⟨ε, hε, h⟩ := exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt _ hx hiso
   exact ⟨ε, hε, fun y hyper hy hyx ↦ h y hy hyper hyx⟩
 
-/-- **Nondegenerate orbits of the reversed Hamiltonian are isolated.** A one-periodic orbit `x` of
-the reversed Hamiltonian `-H_{-t}`, such that `x(0)` is a nondegenerate fixed point of the time-one
-map of `H`, is isolated among the one-periodic orbits of `-H_{-t}`. -/
+/-- *Nondegenerate orbits of the reversed Hamiltonian are isolated.* A one-periodic orbit {lean}`x`
+of the reversed Hamiltonian $`-H_{-t}`, such that $`x(0)` is a nondegenerate fixed point of the
+time-one map of {lean}`H`, is isolated among the one-periodic orbits of $`-H_{-t}`. -/
 theorem exists_pos_forall_eq_of_isNondegenerateFixedPt_reverse (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     {x : ℝ → V} (hx : ∀ t, HasDerivAt x (omega.hamiltonianVectorField (fun y ↦ -H (-t) y) (x t)) t)
@@ -462,9 +475,9 @@ theorem exists_pos_forall_eq_of_isNondegenerateFixedPt_reverse (omega : Symplect
     (by simpa only [neg_zero] using hyx)) (-t)
   simpa only [neg_neg] using hxy
 
-/-- **Finitely many nondegenerate orbits in a compact set.** If every one-periodic orbit of `H`
-with values in a compact set `C` starts at a nondegenerate fixed point of the time-one map, then
-there are only finitely many one-periodic orbits with values in `C`. -/
+/-- *Finitely many nondegenerate orbits in a compact set.* If every one-periodic orbit of {lean}`H`
+with values in a compact set {lean}`C` starts at a nondegenerate fixed point of the time-one map,
+then there are only finitely many one-periodic orbits with values in {lean}`C`. -/
 theorem finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     {C : Set V} (hC : IsCompact C)
@@ -507,12 +520,12 @@ theorem finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt (omega : Symp
   · rintro _ ⟨x, hx, rfl⟩
     exact hnd x hx.1 hx.2.1 hx.2.2
 
-/-- **The return map at a nondegenerate orbit fixes no nonzero vector.** Let `x` be an orbit of
-a jointly `C²` time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz,
-with `x(0)` a nondegenerate fixed point of the time-one map. Then the return map `Ψ(1)` of the
-linearized Hamiltonian equation `ζ' = S_t ζ`, with `S_t = dX_{H_t}(x(t))`, fixes no nonzero
-vector: it is the derivative of the time-one map at `x(0)`
-(`fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`). -/
+/-- *The return map at a nondegenerate orbit fixes no nonzero vector.* Let {lean}`x` be an orbit of
+a jointly $`C^2` time-dependent Hamiltonian {lean}`H` whose suspended vector field is globally
+Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map. Then the return map
+$`\Psi(1)` of the linearized Hamiltonian equation $`\zeta' = S_t \zeta`, with
+$`S_t = dX_{H_t}(x(t))`, fixes no nonzero vector: it is the derivative of the time-one map at
+$`x(0)` ({name}`fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`). -/
 theorem eq_zero_of_dysonSeriesLeft_apply_eq_self (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) {x : ℝ → V}
@@ -528,14 +541,14 @@ theorem eq_zero_of_dysonSeriesLeft_apply_eq_self (omega : SymplecticForm V)
   simp only [zero_add, sub_zero]
   exact hv
 
-/-- **The return map at a nondegenerate orbit of the reversed Hamiltonian fixes no nonzero
-vector.** Let `x` be a
-one-periodic orbit of the reversed Hamiltonian `-H_{-t}` of a one-periodic, jointly `C²`
-Hamiltonian `H` whose suspended vector field is globally Lipschitz, such that `x(0)` is a
-nondegenerate fixed point of the time-one map of `H`. Then the return map of the linearized
-equation of `-H_{-t}` along `x` fixes no nonzero vector. Its linearization is
-`S'_t = -S_{-t}`, where `S_t` is that of `H` along the orbit `t ↦ x(-t)`, so `t ↦ ζ(-t)` turns a
-periodic solution of `ζ' = S'_t ζ` into one of `ζ' = S_t ζ`. -/
+/-- *The return map at a nondegenerate orbit of the reversed Hamiltonian fixes no nonzero vector.*
+Let {lean}`x` be a one-periodic orbit of the reversed Hamiltonian $`-H_{-t}` of a one-periodic,
+jointly $`C^2` Hamiltonian {lean}`H` whose suspended vector field is globally Lipschitz, such that
+$`x(0)` is a nondegenerate fixed point of the time-one map of {lean}`H`. Then the return map of the
+linearized equation of $`-H_{-t}` along {lean}`x` fixes no nonzero vector. Its linearization is
+$`S'_t = -S_{-t}`, where $`S_t` is that of {lean}`H` along the orbit $`t \mapsto x(-t)`, so
+$`t \mapsto \zeta(-t)` turns a periodic solution of $`\zeta' = S'_t \zeta` into one of
+$`\zeta' = S_t \zeta`. -/
 theorem eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → V} (hxp : Periodic x 1)
@@ -571,13 +584,13 @@ theorem eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self (omega : SymplecticForm
     (by simpa only [neg_zero] using hnd) ?_
   rw [← hζ0, ← eq_dysonSeriesLeft_apply hSc hζ, ← zero_add (1 : ℝ), hζp 0]
 
-/-- **The return map along a rotated nondegenerate orbit fixes no nonzero vector.** Let `x` be a
-one-periodic orbit of a one-periodic, jointly `C²` Hamiltonian `H` whose suspended vector field is
-globally Lipschitz, with `x(0)` a nondegenerate fixed point of the time-one map. Then for every
-`a`, the return map of the linearized equation of `t ↦ H (t + a)` along the rotated orbit
-`t ↦ x (t + a)` fixes no nonzero vector. That return map is `Ψ(a) Ψ(1) Ψ(a)⁻¹`, for the propagator
-`Ψ` of the linearized equation along `x`
-(`TauCeti.dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic`). -/
+/-- *The return map along a rotated nondegenerate orbit fixes no nonzero vector.* Let {lean}`x` be a
+one-periodic orbit of a one-periodic, jointly $`C^2` Hamiltonian {lean}`H` whose suspended vector
+field is globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map. Then for
+every {lean}`a`, the return map of the linearized equation of $`t \mapsto H (t + a)` along the
+rotated orbit $`t \mapsto x (t + a)` fixes no nonzero vector. That return map is
+$`\Psi(a) \Psi(1) \Psi(a)^{-1}`, for the propagator $`\Psi` of the linearized equation along
+{lean}`x` ({name}`TauCeti.dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic`). -/
 theorem eq_zero_of_dysonSeriesLeft_comp_add_right_apply_eq_self (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → V} (hxp : Periodic x 1)
@@ -598,12 +611,13 @@ theorem eq_zero_of_dysonSeriesLeft_comp_add_right_apply_eq_self (omega : Symplec
   -- Then `v = Ψ(a) Ψ(a)⁻¹ v = 0`.
   rw [← dysonSeriesLeft_apply_dysonSeries_neg_apply hSc a v, h0, map_zero]
 
-/-- **Orbits of the reversed Hamiltonian are nondegenerate.** Let `x` be a one-periodic orbit of
-the reversed Hamiltonian `-H_{-t}` of a one-periodic, jointly `C²` Hamiltonian `H` whose
-suspended vector field is globally Lipschitz, such that `x(0)` is a nondegenerate fixed point of
-the time-one map of `H`, as it is when the orbit `t ↦ x(-t)` of `H` is nondegenerate. Then `x(0)`
-is a nondegenerate fixed point of the time-one map of `-H_{-t}`, for any Lipschitz witness of its
-suspension (for instance `lipschitzWith_timeDependentHamiltonianSuspension_reverse`). -/
+/-- *Orbits of the reversed Hamiltonian are nondegenerate.* Let {lean}`x` be a one-periodic orbit of
+the reversed Hamiltonian $`-H_{-t}` of a one-periodic, jointly $`C^2` Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, such that $`x(0)` is a nondegenerate fixed point of
+the time-one map of {lean}`H`, as it is when the orbit $`t \mapsto x(-t)` of {lean}`H` is
+nondegenerate. Then $`x(0)` is a nondegenerate fixed point of the time-one map of $`-H_{-t}`, for
+any Lipschitz witness of its suspension (for instance
+{name}`lipschitzWith_timeDependentHamiltonianSuspension_reverse`). -/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse (omega : SymplecticForm V)
     {H : ℝ → V → ℝ} {K K' : ℝ≥0}
     (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H))
@@ -624,14 +638,15 @@ theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse (omega : Sym
     simp only [zero_add, sub_zero] at hv
     exact omega.eq_zero_of_dysonSeriesLeft_reverse_apply_eq_self hX hH hHp hxp hx hnd hv
 
-/-- **Rotated nondegenerate orbits are nondegenerate.** Let `x` be a one-periodic orbit of a
-jointly `C²` Hamiltonian `H` of period one in time, whose suspended vector field is Lipschitz,
-with `x(0)` a nondegenerate fixed point of the time-one map. Then for every `a`, the point `x(a)`
-is a nondegenerate fixed point of the time-one map of the Hamiltonian `t ↦ H (t + a)`, for any
-Lipschitz witness of its suspension (for instance
-`lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right`): the rotated orbit
-`t ↦ x (t + a)` is nondegenerate. Along it the derivative of the time-one map is
-`Ψ(a) Ψ(1) Ψ(a)⁻¹`, for the propagator `Ψ` of the linearized equation along `x`. -/
+/-- *Rotated nondegenerate orbits are nondegenerate.* Let {lean}`x` be a one-periodic orbit of a
+jointly $`C^2` Hamiltonian {lean}`H` of period one in time, whose suspended vector field is
+Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map. Then for every {lean}`a`,
+the point $`x(a)` is a nondegenerate fixed point of the time-one map of the Hamiltonian
+$`t \mapsto H (t + a)`, for any Lipschitz witness of its suspension (for instance
+{name}`lipschitzWith_timeDependentHamiltonianSuspension_comp_add_right`): the rotated orbit
+$`t \mapsto x (t + a)` is nondegenerate. Along it the derivative of the time-one map is
+$`\Psi(a) \Psi(1) \Psi(a)^{-1}`, for the propagator $`\Psi` of the linearized equation along
+{lean}`x`. -/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_comp_add_right
     (omega : SymplecticForm V) {H : ℝ → V → ℝ} {x : ℝ → V} {K K' : ℝ≥0}
     (hX : LipschitzWith K (omega.timeDependentHamiltonianSuspension H)) {a : ℝ}

@@ -13,59 +13,65 @@ import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
 import TauCeti.Geometry.Manifold.RegularValue.Section
 import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive
 import TauCeti.LinearAlgebra.LinearIndependent.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian flow action on a regular level: the topological Liouville–Arnold theorem
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` of dimension `2n`, and let
-`F : M → (ι → ℝ)`, `|ι| = n`, be a smooth family of pairwise Poisson-commuting functions with
-complete Hamiltonian vector fields `X_{Fᵢ}`. Their flows generate an action `v • y` of the vector
-group `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`) preserving `F`.
-This file proves that the action is transitive on every connected component `L` of a level
-`F⁻¹(c)` consisting of regular points of `F`, with discrete stabilizer `Λ`, and that the orbit map
-`v ↦ v • x` descends to a homeomorphism `(ι → ℝ) ⧸ Λ ≃ₜ L`. When `L` is compact, `Λ` is therefore
-cocompact: `L` is the torus `ℝⁿ/Λ` of the Liouville–Arnold theorem. For a proper map `F` every
-component of a level is compact, and every `X_{Fᵢ}` is complete when `F` is an integrable system
-(`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`).
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` of dimension $`2n`, and let
+$`F : M \to (\iota \to \mathbb{R})`, $`|\iota| = n`, be a smooth family of pairwise
+Poisson-commuting functions with complete Hamiltonian vector fields $`X_{F_i}`. Their flows generate
+an action $`v \cdot y` of the vector group $`\iota \to \mathbb{R}` on $`M`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`) preserving $`F`. This file proves
+that the action is transitive on every connected component $`L` of a level $`F^{-1}(c)` consisting
+of regular points of $`F`, with discrete stabilizer $`\Lambda`, and that the orbit map
+$`v \mapsto v \cdot x` descends to a homeomorphism $`(\iota \to \mathbb{R}) / \Lambda \simeq_{t} L`.
+When $`L` is compact, $`\Lambda` is therefore cocompact: $`L` is the torus $`\mathbb{R}^n/\Lambda`
+of the Liouville–Arnold theorem. For a proper map $`F` every component of a level is compact, and
+every $`X_{F_i}` is complete when $`F` is an integrable system
+({name (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap)}`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_hamiltonianFlowAction_section`: sweeping
-  a local section of `F` through a regular point by the action is a local diffeomorphism.
-* `TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphOn_hamiltonianFlowAction_section`:
-  sweeping a local section of `F` by the action is a local diffeomorphism wherever it is defined.
-* `TauCeti.SmoothTwoForm.IsSymplectic.eventually_exists_hamiltonianFlowAction_apply_eq`: small
-  elements of the action reach every nearby point of a regular level.
-* `TauCeti.SmoothTwoForm.IsSymplectic.range_hamiltonianFlowAction_apply`: the orbit of `x` is
-  the connected component of `x` in its level, when that component is regular.
-* `TauCeti.SmoothTwoForm.IsSymplectic.injective_mfderiv_hamiltonianFlowAction_apply`: the orbit
-  map has injective derivative at every vector carrying `x` to a regular point.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.discreteTopology_hamiltonianFlowStabilizer`: the stabilizer
-  of a regular point is discrete.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_eq_iff`: two vectors act alike
-  on `x` exactly when they differ by an element of its stabilizer.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_hamiltonianFlowAction_apply`: the
-  points of an orbit have the same stabilizer.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_eq_comap_of_eq_mulVec`: the
-  stabilizer for a linear recombination `A F` is the preimage of the stabilizer for `F` under
-  `w ↦ w A`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_mpullback_subtype_val`: restricting
-  the family to an open subset where its flows stay complete does not change the stabilizers.
-* `eval₂_mfderiv_hamiltonianFlowAction_of_mem_hamiltonianFlowStabilizer`, in the namespace
-  `TauCeti.SmoothTwoForm.IsSymplectic`: the derivative of the action of an element of the
-  stabilizer of `y` at `y` is a linear symplectic map of `T_y M`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.quotientHamiltonianFlowStabilizerHomeomorph`: the regular
-  component is homeomorphic to `(ι → ℝ) ⧸ Λ`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.compactSpace_quotient_hamiltonianFlowStabilizer`: the
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_hamiltonianFlowAction_section`:
+  sweeping a local section of $`F` through a regular point by the action is a local diffeomorphism.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphOn_hamiltonianFlowAction_section`:
+  sweeping a local section of $`F` by the action is a local diffeomorphism wherever it is defined.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.eventually_exists_hamiltonianFlowAction_apply_eq`:
+  small elements of the action reach every nearby point of a regular level.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.range_hamiltonianFlowAction_apply`: the orbit of $`x`
+  is the connected component of $`x` in its level, when that component is regular.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.injective_mfderiv_hamiltonianFlowAction_apply`: the
+  orbit map has injective derivative at every vector carrying $`x` to a regular point.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.discreteTopology_hamiltonianFlowStabilizer`: the
+  stabilizer of a regular point is discrete.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_eq_iff`: two vectors act
+  alike on $`x` exactly when they differ by an element of its stabilizer.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_hamiltonianFlowAction_apply`:
+  the points of an orbit have the same stabilizer.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_eq_comap_of_eq_mulVec`: the
+  stabilizer for a linear recombination $`A F` is the preimage of the stabilizer for $`F` under
+  $`w \mapsto w A`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer_mpullback_subtype_val`:
+  restricting the family to an open subset where its flows stay complete does not change the
+  stabilizers.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_of_mem_hamiltonianFlowStabilizer)}`eval₂_mfderiv_hamiltonianFlowAction_of_mem_hamiltonianFlowStabilizer`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`: the derivative of the action of an
+  element of the stabilizer of $`y` at $`y` is a linear symplectic map of $`T_y M`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.quotientHamiltonianFlowStabilizerHomeomorph`: the
+  regular component is homeomorphic to $`(\iota \to \mathbb{R}) / \Lambda`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.compactSpace_quotient_hamiltonianFlowStabilizer`: the
   stabilizer of a point of a compact regular component is cocompact.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49 (the action of commuting flows on a level and its
   stabilizer).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4 (the Arnold–Liouville theorem).
 -/
 
@@ -102,10 +108,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 include hσ hF hcomm hc
 
-/-- **Sweeping a section through a regular point is a local diffeomorphism.** Let `s` be a smooth
-local section of `F` through a regular point `x`, defined on an open set `t`. Sweeping it by the
-Hamiltonian flow action, `(v, c) ↦ v • s c`, is a smooth local diffeomorphism at `(0, F x)` when
-`dim M = 2 · |ι|`. -/
+/-- *Sweeping a section through a regular point is a local diffeomorphism.* Let {lean}`s` be a
+smooth local section of {lean}`F` through a regular point {lean}`x`, defined on an open set
+{lean}`t`. Sweeping it by the Hamiltonian flow action, $`(v, c) \mapsto v \cdot s c`, is a smooth
+local diffeomorphism at {lean}`(0, F x)` when $`\dim M = 2 \cdot |\iota|`. -/
 theorem isLocalDiffeomorphAt_hamiltonianFlowAction_section
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) {t : Set (ι → ℝ)} (ht : IsOpen t) (hxt : F x ∈ t)
@@ -178,9 +184,10 @@ theorem isLocalDiffeomorphAt_hamiltonianFlowAction_section
   exact isLocalDiffeomorphAt_of_injective_mfderiv hPs hopen hmem
     BoundarylessManifold.isInteriorPoint (by simp) hinj hfin
 
-/-- **Sweeping a section is a local diffeomorphism.** Let `s` be a smooth local section of `F`,
-defined on an open set `t`. When `dim M = 2 · |ι|`, sweeping it by the Hamiltonian flow action,
-`(v, c) ↦ v • s c`, is a smooth local diffeomorphism on `ℝ^ι × t`. -/
+/-- *Sweeping a section is a local diffeomorphism.* Let {lean}`s` be a smooth local section of
+{lean}`F`, defined on an open set {lean}`t`. When $`\dim M = 2 \cdot |\iota|`, sweeping it by the
+Hamiltonian flow action, $`(v, c) \mapsto v \cdot s c`, is a smooth local diffeomorphism on
+$`\mathbb{R}^{\iota} \times t`. -/
 theorem isLocalDiffeomorphOn_hamiltonianFlowAction_section
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {t : Set (ι → ℝ)} (ht : IsOpen t)
     {s : (ι → ℝ) → M} (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c) :
@@ -219,9 +226,10 @@ theorem isLocalDiffeomorphOn_hamiltonianFlowAction_section
   exact (htr.comp (hg := h0')).comp
     (hg := (hσ.hamiltonianFlowAction hF hcomm hc v).toMul.isLocalDiffeomorph _)
 
-/-- **Small elements of the Hamiltonian flow action reach every nearby point of a regular level.**
-Let `x` be a regular point of `F` on a manifold of dimension `2 · |ι|`. For every neighbourhood
-`V` of `0` in `ι → ℝ`, every point `y` near `x` with `F y = F x` is `v • x` for some `v ∈ V`. -/
+/-- *Small elements of the Hamiltonian flow action reach every nearby point of a regular level.* Let
+{lean}`x` be a regular point of {lean}`F` on a manifold of dimension $`2 \cdot |\iota|`. For every
+neighbourhood {lean}`V` of $`0` in $`\iota \to \mathbb{R}`, every point $`y` near {lean}`x` with
+$`F(y) = F(x)` is $`v \cdot x` for some $`v \in V`. -/
 theorem eventually_exists_hamiltonianFlowAction_apply_eq
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M} (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x)
     {V : Set (ι → ℝ)} (hV : V ∈ 𝓝 0) :
@@ -253,8 +261,8 @@ theorem eventually_exists_hamiltonianFlowAction_apply_eq
         rw [← hF2, hFy, hsx]
     _ = y := hPy
 
-/-- **The Hamiltonian flow action preserves the connected components of the level sets of `F`.**
-Every `v • x` lies in the connected component of `x` in its level `F⁻¹(F x)`. -/
+/-- *The Hamiltonian flow action preserves the connected components of the level sets of {lean}`F`.*
+Every $`v \cdot x` lies in the connected component of {lean}`x` in its level $`F^{-1}(F x)`. -/
 theorem hamiltonianFlowAction_apply_mem_connectedComponentIn (x : M) (v : ι → ℝ) :
     (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x ∈ connectedComponentIn (F ⁻¹' {F x}) x :=
   (isPreconnected_range
@@ -262,10 +270,10 @@ theorem hamiltonianFlowAction_apply_mem_connectedComponentIn (x : M) (v : ι →
     ⟨0, by simp⟩ (by rintro _ ⟨w, rfl⟩; exact hσ.apply_hamiltonianFlowAction hF hcomm hc w x)
     ⟨v, rfl⟩
 
-/-- **The Hamiltonian flow action is transitive on a regular connected component of a level.**
-On a manifold of dimension `2 · |ι|`, if every point of the connected component `L` of `x` in its
-level `F⁻¹(F x)` is a regular point of `F`, then every point of `L` is `v • x` for some
-`v : ι → ℝ`. -/
+/-- *The Hamiltonian flow action is transitive on a regular connected component of a level.* On a
+manifold of dimension $`2 \cdot |\iota|`, if every point of the connected component $`L` of
+{lean}`x` in its level $`F^{-1}(F x)` is a regular point of {lean}`F`, then every point of $`L` is
+$`v \cdot x` for some $`v : \iota \to \mathbb{R}`. -/
 theorem exists_hamiltonianFlowAction_apply_eq (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     {y : M} (hy : y ∈ connectedComponentIn (F ⁻¹' {F x}) x) :
@@ -309,10 +317,10 @@ theorem exists_hamiltonianFlowAction_apply_eq (hdim : 2 * Fintype.card ι = finr
   · exact (h hy).self_of_nhds (hFC hy)
   · exact ((h hxC).self_of_nhds rfl hxO).elim
 
-/-- **The orbit of a point with regular connected level component is that component.** On a
-manifold of dimension `2 · |ι|`, if every point of the connected component of `x` in its level
-`F⁻¹(F x)` is a regular point of `F`, then this component is the orbit of `x` under the
-Hamiltonian flow action. -/
+/-- *The orbit of a point with regular connected level component is that component.* On a manifold
+of dimension $`2 \cdot |\iota|`, if every point of the connected component of {lean}`x` in its level
+$`F^{-1}(F x)` is a regular point of {lean}`F`, then this component is the orbit of {lean}`x` under
+the Hamiltonian flow action. -/
 theorem range_hamiltonianFlowAction_apply (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y) :
     range (fun v ↦ (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x) =
@@ -324,12 +332,12 @@ theorem range_hamiltonianFlowAction_apply (hdim : 2 * Fintype.card ι = finrank 
 
 /-! ### The stabilizer and the quotient description of a regular component -/
 
-/-- The **stabilizer** of `x` for the Hamiltonian flow action: the subgroup of the vectors
-`v : ι → ℝ` with `v • x = x`. It is discrete when `x` is a regular point of `F`
-(`discreteTopology_hamiltonianFlowStabilizer`). On a manifold of dimension `2 · |ι|`, it is
-cocompact when moreover the connected component of `x` in its level is compact and regular
-(`compactSpace_quotient_hamiltonianFlowStabilizer`); it is then the period lattice of the
-Liouville torus. -/
+/-- The *stabilizer* of {lean}`x` for the Hamiltonian flow action: the subgroup of the vectors
+$`v : \iota \to \mathbb{R}` with $`v \cdot x = x`. It is discrete when {lean}`x` is a regular point
+of {lean}`F` ({forward}`discreteTopology_hamiltonianFlowStabilizer`). On a manifold of dimension
+$`2 \cdot |\iota|`, it is cocompact when moreover the connected component of {lean}`x` in its level
+is compact and regular ({forward}`compactSpace_quotient_hamiltonianFlowStabilizer`); it is then the
+period lattice of the Liouville torus. -/
 def hamiltonianFlowStabilizer (x : M) : AddSubgroup (ι → ℝ) :=
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   AddAction.stabilizer (ι → ℝ) x
@@ -340,7 +348,7 @@ theorem mem_hamiltonianFlowStabilizer {x : M} {v : ι → ℝ} :
       (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x = x :=
   Iff.rfl
 
-/-- Two vectors act alike on `x` exactly when they differ by an element of the stabilizer. -/
+/-- Two vectors act alike on {lean}`x` exactly when they differ by an element of the stabilizer. -/
 theorem hamiltonianFlowAction_apply_eq_iff {x : M} {v w : ι → ℝ} :
     (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x =
         (hσ.hamiltonianFlowAction hF hcomm hc w).toMul x ↔
@@ -349,9 +357,9 @@ theorem hamiltonianFlowAction_apply_eq_iff {x : M} {v w : ι → ℝ} :
   (AddAction.injective_ofQuotientStabilizer (ι → ℝ) x).eq_iff
     (a := (v : (ι → ℝ) ⧸ AddAction.stabilizer (ι → ℝ) x)) (b := w) |>.trans QuotientAddGroup.eq
 
-/-- **Points of one orbit have the same stabilizer.** Since `ι → ℝ` is commutative, `v • x` and
-`x` have the same stabilizer: the Liouville tori carry a single period lattice. This is Mathlib's
-`AddAction.stabilizer_vadd_eq_right` for the flow action. -/
+/-- *Points of one orbit have the same stabilizer.* Since $`\iota \to \mathbb{R}` is commutative,
+$`v \cdot x` and {lean}`x` have the same stabilizer: the Liouville tori carry a single period
+lattice. This is Mathlib's {name}`AddAction.stabilizer_vadd_eq_right` for the flow action. -/
 @[simp]
 theorem hamiltonianFlowStabilizer_hamiltonianFlowAction_apply (v : ι → ℝ) (x : M) :
     hσ.hamiltonianFlowStabilizer hF hcomm hc ((hσ.hamiltonianFlowAction hF hcomm hc v).toMul x) =
@@ -359,9 +367,10 @@ theorem hamiltonianFlowStabilizer_hamiltonianFlowAction_apply (v : ι → ℝ) (
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   AddAction.stabilizer_vadd_eq_right v x
 
-/-- **The stabilizer of a linear recombination of the functions.** If `G = A F` for a matrix `A`,
-then `w` stabilizes `x` for the flow action of `G` exactly when `w A`, the vector `Aᵀ w`, stabilizes
-it for that of `F`: the period lattice of `G` is the preimage of that of `F` under `w ↦ w A`. -/
+/-- *The stabilizer of a linear recombination of the functions.* If $`G = A F` for a matrix
+{lean}`A`, then $`w` stabilizes {lean}`x` for the flow action of {lean}`G` exactly when $`w A`, the
+vector $`A^T w`, stabilizes it for that of {lean}`F`: the period lattice of {lean}`G` is the
+preimage of that of {lean}`F` under $`w \mapsto w A`. -/
 theorem hamiltonianFlowStabilizer_eq_comap_of_eq_mulVec {κ : Type*} [Fintype κ] {G : M → κ → ℝ}
     (hG : ContMDiff I 𝓘(ℝ, κ → ℝ) ∞ G) (hcommG : ∀ i j x, σ.poissonBracket (G · i) (G · j) x = 0)
     (hcG : ∀ i, IsCompleteVectorField (σ.hamiltonianVectorField (G · i))) (A : Matrix κ ι ℝ)
@@ -373,11 +382,11 @@ theorem hamiltonianFlowStabilizer_eq_comap_of_eq_mulVec {κ : Type*} [Fintype κ
     hσ.hamiltonianFlowAction_apply_of_eq_mulVec hF hcomm hc hG hcommG hcG A hGF,
     LinearMap.toAddMonoidHom_coe, Matrix.vecMulLinear_apply]
 
-/-- **Stabilizers on open subsets.** Let `V` be an open subset of `M` on which the restrictions of
-the `Fᵢ` have complete Hamiltonian vector fields for the restriction of `σ`, as when `V` is a union
-of level sets of `F`. Then the stabilizer of a point of `V` for the flow action of the restricted
-family is its stabilizer for the flow action of `F`: the period lattices of the Liouville tori in
-`V` are those of `M`. -/
+/-- *Stabilizers on open subsets.* Let {lean}`V` be an open subset of {lean}`M` on which the
+restrictions of the $`F_i` have complete Hamiltonian vector fields for the restriction of {lean}`σ`,
+as when {lean}`V` is a union of level sets of {lean}`F`. Then the stabilizer of a point of {lean}`V`
+for the flow action of the restricted family is its stabilizer for the flow action of {lean}`F`: the
+period lattices of the Liouville tori in {lean}`V` are those of {lean}`M`. -/
 theorem hamiltonianFlowStabilizer_mpullback_subtype_val {V : TopologicalSpace.Opens M}
     (hF' : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ (F ∘ Subtype.val : V → ι → ℝ))
     (hcomm' : ∀ i j x, poissonBracket (SmoothForm.mpullback (Subtype.val : V → M)
@@ -391,8 +400,9 @@ theorem hamiltonianFlowStabilizer_mpullback_subtype_val {V : TopologicalSpace.Op
   rw [mem_hamiltonianFlowStabilizer, mem_hamiltonianFlowStabilizer, ← Subtype.val_injective.eq_iff,
     hσ.coe_hamiltonianFlowAction_mpullback_subtype_val_apply hF hcomm hc hF' hcomm' hc']
 
-/-- **The linearized return map of a period is symplectic.** If `v` is a period of `y`, the action
-of `v` fixes `y`, and its derivative at `y` is a linear symplectic map of `T_y M`. -/
+/-- *The linearized return map of a period is symplectic.* If {lean}`v` is a period of {lean}`y`,
+the action of {lean}`v` fixes {lean}`y`, and its derivative at {lean}`y` is a linear symplectic map
+of $`T_y M`. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_of_mem_hamiltonianFlowStabilizer {y : M}
     {v : ι → ℝ} (hv : v ∈ hσ.hamiltonianFlowStabilizer hF hcomm hc y) (a b : TangentSpace I y) :
     SmoothBundleForm.eval₂ σ y
@@ -407,9 +417,10 @@ theorem eval₂_mfderiv_hamiltonianFlowAction_of_mem_hamiltonianFlowStabilizer {
   exact (SmoothForm.eval₂_congr_basePoint σ
     ((hσ.mem_hamiltonianFlowStabilizer hF hcomm hc).1 hv) _ _).symm
 
-/-- **The orbit map has injective derivative at regular points.** If `v • x` is a regular point of
-`F`, the derivative `w ↦ ∑ i, wᵢ X_{Fᵢ}(v • x)` of the orbit map `v ↦ v • x` at `v` is injective,
-since the `X_{Fᵢ}(v • x)` are linearly independent. -/
+/-- *The orbit map has injective derivative at regular points.* If $`v \cdot x` is a regular point
+of {lean}`F`, the derivative $`w \mapsto \sum_i w_i X_{F_i}(v \cdot x)` of the orbit map
+$`v \mapsto v \cdot x` at {lean}`v` is injective, since the $`X_{F_i}(v \cdot x)` are linearly
+independent. -/
 theorem injective_mfderiv_hamiltonianFlowAction_apply {x : M} {v : ι → ℝ}
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F ((hσ.hamiltonianFlowAction hF hcomm hc v).toMul x)) :
     Injective
@@ -418,8 +429,8 @@ theorem injective_mfderiv_hamiltonianFlowAction_apply {x : M} {v : ι → ℝ}
     (hσ.isNondegenerate.linearIndependent_hamiltonianVectorField hx) w <|
       (hσ.mfderiv_hamiltonianFlowAction_apply hF hcomm hc x v w).symm.trans hw
 
-/-- **The orbit map is injective near `0` at a regular point.** If `x` is a regular point of `F`,
-then no vector near `0` other than `0` fixes `x`. -/
+/-- *The orbit map is injective near $`0` at a regular point.* If {lean}`x` is a regular point of
+{lean}`F`, then no vector near $`0` other than $`0` fixes {lean}`x`. -/
 theorem eventually_eq_zero_of_hamiltonianFlowAction_apply_eq {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) :
     ∀ᶠ v in 𝓝 (0 : ι → ℝ), (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x = x → v = 0 := by
@@ -434,8 +445,8 @@ theorem eventually_eq_zero_of_hamiltonianFlowAction_apply_eq {x : M}
   filter_upwards [ht] with v hv hvx
   exact hinjt hv (mem_of_mem_nhds ht) (hvx.trans ho0.symm)
 
-/-- **The stabilizer of a regular point is discrete.** The stabilizer of a regular point of `F`
-is a discrete subgroup of `ι → ℝ`. -/
+/-- *The stabilizer of a regular point is discrete.* The stabilizer of a regular point of {lean}`F`
+is a discrete subgroup of $`\iota \to \mathbb{R}`. -/
 theorem discreteTopology_hamiltonianFlowStabilizer {x : M}
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) :
     DiscreteTopology (hσ.hamiltonianFlowStabilizer hF hcomm hc x) := by
@@ -474,10 +485,11 @@ private theorem isOpenMap_hamiltonianFlowAction_apply (hdim : 2 * Fintype.card �
   rw [hσ.hamiltonianFlowAction_add_apply hF hcomm hc]
   exact huy
 
-/-- **A regular connected component of a level is the quotient of `ι → ℝ` by the stabilizer.** On
-a manifold of dimension `2 · |ι|`, if every point of the connected component `L` of `x` in its
-level `F⁻¹(F x)` is a regular point of `F`, the orbit map `v ↦ v • x` descends to a
-homeomorphism from `(ι → ℝ) ⧸ Λ` onto `L`, where `Λ` is the stabilizer of `x`. -/
+/-- *A regular connected component of a level is the quotient of $`\iota \to \mathbb{R}` by the
+stabilizer.* On a manifold of dimension $`2 \cdot |\iota|`, if every point of the connected
+component $`L` of {lean}`x` in its level $`F^{-1}(F x)` is a regular point of {lean}`F`, the orbit
+map $`v \mapsto v \cdot x` descends to a homeomorphism from $`(\iota \to \mathbb{R}) / \Lambda` onto
+$`L`, where $`\Lambda` is the stabilizer of {lean}`x`. -/
 def quotientHamiltonianFlowStabilizerHomeomorph (hdim : 2 * Fintype.card ι = finrank ℝ E)
     {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y) :
@@ -506,9 +518,10 @@ theorem coe_quotientHamiltonianFlowStabilizerHomeomorph_mk
       (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x :=
   (rfl)
 
-/-- **The stabilizer of a compact regular component is cocompact.** On a manifold of dimension
-`2 · |ι|`, if the connected component `L` of `x` in its level `F⁻¹(F x)` is compact and consists
-of regular points of `F`, the quotient of `ι → ℝ` by the stabilizer of `x` is compact. -/
+/-- *The stabilizer of a compact regular component is cocompact.* On a manifold of dimension
+$`2 \cdot |\iota|`, if the connected component $`L` of {lean}`x` in its level $`F^{-1}(F x)` is
+compact and consists of regular points of {lean}`F`, the quotient of $`\iota \to \mathbb{R}` by the
+stabilizer of {lean}`x` is compact. -/
 theorem compactSpace_quotient_hamiltonianFlowStabilizer (hdim : 2 * Fintype.card ι = finrank ℝ E)
     {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)

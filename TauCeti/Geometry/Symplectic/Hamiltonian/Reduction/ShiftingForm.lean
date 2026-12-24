@@ -10,79 +10,92 @@ public import TauCeti.Geometry.Symplectic.Coadjoint.Orbit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The shifting identity on `G × μ⁻¹(c)` and on `G ×_{G_c} μ⁻¹(c)`
+# The shifting identity on $`G \times \mu^{-1}(c)` and on $`G \times_{G_c} \mu^{-1}(c)`
 
-Let a Lie group `G` act smoothly by symplectomorphisms on `(M, σ)`, with coadjoint-equivariant
-moment map `μ : M → 𝔤*`, and fix `c ∈ 𝔤*`. In orbit reduction one compares the level
-`Z = μ⁻¹(c)` with the preimage `μ⁻¹(O)` of the coadjoint orbit `O = G · c` through the action
-map
+Let a Lie group $`G` act smoothly by symplectomorphisms on $`(M, \sigma)`, with
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and fix $`c \in \mathfrak{g}^*`. In
+orbit reduction one compares the level $`Z = \mu^{-1}(c)` with the preimage $`\mu^{-1}(O)` of the
+coadjoint orbit $`O = G \cdot c` through the action map
 
-`a : G × Z → M`, `a(g, z) = g • z`,
+$`a : G \times Z \to M`, $`a(g, z) = g \cdot z`,
 
-whose image is `μ⁻¹(O)`. The coadjoint orbit carries the Kirillov–Kostant–Souriau form `ω_KKS`,
-and its pullback along the orbit map `g ↦ Ad*_g c` is the left-invariant Kirillov form `σ_c` of
-`c` on `G` (`Module.Dual.leftInvariantKirillovForm`), which pairs the left-invariant vector fields
-of `ξ` and `η` to `c ⁅ξ, η⁆`. This file proves the **shifting identity**
+whose image is $`\mu^{-1}(O)`. The coadjoint orbit carries the Kirillov–Kostant–Souriau form
+$`\omega_{KKS}`, and its pullback along the orbit map $`g \mapsto \operatorname{Ad}^*_g c` is the
+left-invariant Kirillov form $`\sigma_c` of $`c` on $`G`
+({name}`Module.Dual.leftInvariantKirillovForm`), which pairs the left-invariant vector fields of
+$`\xi` and $`\eta` to $`c([\xi, \eta])`. This file proves the *shifting identity*
 
-`a^* σ = pr_G^* σ_c + pr_Z^* (i^* σ)`
+$`a^* \sigma = \operatorname{pr}_G^* \sigma_c + \operatorname{pr}_Z^* (i^* \sigma)`
 
-on `G × Z`, for the inclusion `i : Z → M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`).
-It is stated for any smooth map `i : Z → M` from a manifold into the level, so it applies to the
-regular level `μ⁻¹(c)` with its submanifold atlas, and needs neither a regular value nor
-nondegeneracy of `σ`. Instead of equivariance of `μ` it only assumes that the moment cocycle
-vanishes on the image of `i`, which holds for a coadjoint-equivariant moment map
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`).
+on $`G \times Z`, for the inclusion $`i : Z \to M`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`). It
+is stated for any smooth map $`i : Z \to M` from a manifold into the level, so it applies to the
+regular level $`\mu^{-1}(c)` with its submanifold atlas, and needs neither a regular value nor
+nondegeneracy of $`\sigma`. Instead of equivariance of $`\mu` it only assumes that the moment
+cocycle vanishes on the image of $`i`, which holds for a coadjoint-equivariant moment map
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`).
 
-The computation is pointwise. A tangent vector of `G × Z` at `(g, z)` is a pair of the left
-translate of some `ξ ∈ 𝔤` and a tangent vector `v` of `Z`, and the action map sends it to
-`d(g •)(ξ_M + v)`, where `v` is read in `T_z M`
-(`TauCeti.mfderiv_smul_mulInvariantVectorField`). As `g` preserves `σ`,
+The computation is pointwise. A tangent vector of $`G \times Z` at $`(g, z)` is a pair of the left
+translate of some $`\xi \in \mathfrak{g}` and a tangent vector $`v` of $`Z`, and the action map
+sends it to $`d(g \cdot)(\xi_M + v)`, where $`v` is read in $`T_z M`
+({name}`TauCeti.mfderiv_smul_mulInvariantVectorField`). As $`g` preserves $`\sigma`,
 
-`σ(d(g •)(ξ_M + v), d(g •)(η_M + w)) = σ(ξ_M, η_M) + σ(ξ_M, w) - σ(η_M, v) + σ(v, w)`.
+$`\sigma(d(g \cdot)(\xi_M + v), d(g \cdot)(\eta_M + w)) = \sigma(\xi_M, \eta_M) + \sigma(\xi_M, w) - \sigma(\eta_M, v) + \sigma(v, w)`.
 
-The moment map identity `σ(ξ_M, w) = ⟨dμ(w), ξ⟩` and infinitesimal equivariance
-`σ(ξ_M, η_M) = μ(z) ⁅ξ, η⁆` evaluate the right-hand side for all `v` and `w`
-(`TauCeti.SmoothTwoForm.IsMomentMap.eval₂_mfderiv_smul_add_fundamentalVectorField`). When `v` and
-`w` are tangent to the level, the two cross terms vanish and `μ(z) ⁅ξ, η⁆ = c ⁅ξ, η⁆`.
+The moment map identity $`\sigma(\xi_M, w) = \langle d\mu(w), \xi \rangle` and infinitesimal
+equivariance $`\sigma(\xi_M, \eta_M) = \mu(z)([\xi, \eta])` evaluate the right-hand side for all
+$`v` and $`w`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.eval₂_mfderiv_smul_add_fundamentalVectorField`). When $`v`
+and $`w` are tangent to the level, the two cross terms vanish and
+$`\mu(z)([\xi, \eta]) = c([\xi, \eta])`.
 
-The quotient `Y_O = G ×_{G_c} Z` of `G × Z` by `h · (g, z) = (g h⁻¹, h • z)` maps to the reduced
-space `Q = Z / G_c` by `q_Y [g, z] = [z]`, to `M` by `i_Y [g, z] = g • z` and to `O` by
-`pr_Y [g, z] = [g]`. When `G_c` acts freely and properly on `Z`, the balanced product `Y_O` and the
-quotient `Q` are smooth manifolds (`TauCeti.BalancedProduct.rightTranslationChartedSpace` and
-`ProperSMul.orbitRelQuotientChartedSpace`), and for the reduced form, characterized by
-`π^* ω_red = i^* σ`, the shifting identity descends to
+The quotient $`Y_O = G \times_{G_c} Z` of $`G \times Z` by $`h \cdot (g, z) = (g h^{-1}, h \cdot z)`
+maps to the reduced space $`Q = Z / G_c` by $`q_Y [g, z] = [z]`, to $`M` by
+$`i_Y [g, z] = g \cdot z` and to $`O` by $`pr_Y [g, z] = [g]`. When $`G_c` acts freely and properly
+on $`Z`, the balanced product $`Y_O` and the quotient $`Q` are smooth manifolds
+({name}`TauCeti.BalancedProduct.rightTranslationChartedSpace` and
+{name}`ProperSMul.orbitRelQuotientChartedSpace`), and for the reduced form, characterized by
+$`\pi^* \omega_{red} = i^* \sigma`, the shifting identity descends to
 
-`q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS`
+$`q_Y^* \omega_{red} = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`
 
-on `Y_O` (`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_orbitProj_eq_sub_coadjointOrbitForm`).
-Indeed, pulled back along the quotient map `G × Z → Y_O`, both sides become the two sides of the
-shifting identity on `G × Z`, with `ω_KKS` pulled back to `σ_c` along `G → G ⧸ G_c`
-(`Module.Dual.mpullback_quotientMk_coadjointOrbitForm`), and pullback along this surjective
-submersion is injective.
+on $`Y_O`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_orbitProj_eq_sub_coadjointOrbitForm`).
+Indeed, pulled back along the quotient map $`G \times Z \to Y_O`, both sides become the two sides of
+the shifting identity on $`G \times Z`, with $`\omega_{KKS}` pulled back to $`\sigma_c` along
+$`G \to G / G_c` ({name}`Module.Dual.mpullback_quotientMk_coadjointOrbitForm`), and pullback along
+this surjective submersion is injective.
 
 ## Main results
 
-All results are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All results are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `mpullback_smul_eq_prod_leftInvariantKirillovForm`: the shifting identity
-  `a^* σ = pr_G^* σ_c + pr_Z^* (i^* σ)` on `G × Z`.
-* `mpullback_smul_prodMk_prod_neg_leftInvariantKirillovForm`: equivalently, the map
-  `(g, z) ↦ (g • i z, g)` pulls `pr_M^* σ - pr_G^* σ_c` on `M × G` back to `pr_Z^* (i^* σ)`, the
-  form of the shifting construction on `M × O⁻` read on `G × Z`.
-* `mpullback_orbitProj_eq_sub_coadjointOrbitForm`: the shifting identity
-  `q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS` on `Y_O = G ×_{G_c} Z`, for any two-form `ω_red` on
-  `Z / G_c` with `π^* ω_red = i^* σ`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm)}`mpullback_smul_eq_prod_leftInvariantKirillovForm`:
+  the shifting identity
+  $`a^* \sigma = \operatorname{pr}_G^* \sigma_c + \operatorname{pr}_Z^* (i^* \sigma)` on
+  $`G \times Z`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_prodMk_prod_neg_leftInvariantKirillovForm)}`mpullback_smul_prodMk_prod_neg_leftInvariantKirillovForm`:
+  equivalently, the map $`(g, z) \mapsto (g \cdot i z, g)` pulls
+  $`\operatorname{pr}_M^* \sigma - \operatorname{pr}_G^* \sigma_c` on $`M \times G` back to
+  $`\operatorname{pr}_Z^* (i^* \sigma)`, the form of the shifting construction on $`M \times O^-`
+  read on $`G \times Z`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_orbitProj_eq_sub_coadjointOrbitForm)}`mpullback_orbitProj_eq_sub_coadjointOrbitForm`:
+  the shifting identity $`q_Y^* \omega_{red} = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` on
+  $`Y_O = G \times_{G_c} Z`, for any two-form $`\omega_{red}` on $`Z / G_c` with
+  $`\pi^* \omega_{red} = i^* \sigma`.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (the shifting trick).
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (orbit reduction).
 -/
 
@@ -113,13 +126,14 @@ variable {EZ HZ : Type*} [NormedAddCommGroup EZ] [NormedSpace ℝ EZ] [Topologic
   {IZ : ModelWithCorners ℝ EZ HZ} {Z : Type*} [TopologicalSpace Z] [ChartedSpace HZ Z]
   [IsManifold IZ ∞ Z] {i : Z → M}
 
-/-- **The shifting identity.** Let `G` act by symplectomorphisms of `(M, σ)` with moment map `μ`,
-and let `i : Z → M` be a smooth map into the level `μ⁻¹(c)`, such as the inclusion of a regular
-level, on whose image the moment cocycle vanishes, as it does everywhere for a
-coadjoint-equivariant moment map. The action map `a(g, z) = g • i z` on `G × Z` pulls `σ` back to
-`pr_G^* σ_c + pr_Z^* (i^* σ)`, where `σ_c` is the left-invariant Kirillov form of `c`, the
-pullback of the Kirillov–Kostant–Souriau form of the coadjoint orbit of `c` along
-`g ↦ Ad*_g c`. -/
+/-- *The shifting identity.* Let {lean}`G` act by symplectomorphisms of $`(M, \sigma)` with moment
+map {lean}`μ`, and let $`i : Z \to M` be a smooth map into the level $`\mu^{-1}(c)`, such as the
+inclusion of a regular level, on whose image the moment cocycle vanishes, as it does everywhere for
+a coadjoint-equivariant moment map. The action map $`a(g, z) = g \cdot i z` on $`G \times Z` pulls
+{lean}`σ` back to $`\operatorname{pr}_G^* \sigma_c + \operatorname{pr}_Z^* (i^* \sigma)`, where
+$`\sigma_c` is the left-invariant Kirillov form of {lean}`c`, the pullback of the
+Kirillov–Kostant–Souriau form of the coadjoint orbit of {lean}`c` along
+$`g \mapsto \operatorname{Ad}^*_g c`. -/
 theorem mpullback_smul_eq_prod_leftInvariantKirillovForm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -158,12 +172,16 @@ theorem mpullback_smul_eq_prod_leftInvariantKirillovForm
     Manifold.tangentSpaceProdEquiv_apply, ← hξ, ← hη,
     c.eval₂_leftInvariantKirillovForm_mulInvariantVectorField]
 
-/-- **The shifting identity on `M × G`.** With the hypotheses of
-`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`,
-the map `(g, z) ↦ (g • i z, g)` from `G × Z` to `M × G` pulls the product form
-`pr_M^* σ - pr_G^* σ_c` back to `pr_Z^* (i^* σ)`. When `μ` is moreover coadjoint-equivariant,
-its image lies over the zero level of the shifting moment map `(x, g) ↦ μ x - Ad*_g c`, and on
-`M × O⁻` this is the identity `q_O^* ω_red = pr_M^* σ - pr_O^* ω_KKS` read on `G × Z`. -/
+/-- *The shifting identity on $`M \times G`.* With the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`, the map
+$`(g, z) \mapsto (g \cdot i z, g)` from $`G \times Z` to $`M \times G` pulls the product form
+$`\operatorname{pr}_M^* \sigma - \operatorname{pr}_G^* \sigma_c` back to
+$`\operatorname{pr}_Z^* (i^* \sigma)`. When {lean}`μ` is moreover coadjoint-equivariant, its image
+lies over the zero level of the shifting moment map
+$`(x, g) \mapsto \mu(x) - \operatorname{Ad}^*_g c`, and on $`M \times O^-` this is the identity
+$`q_O^* \omega_{red} = \operatorname{pr}_M^* \sigma - \operatorname{pr}_O^* \omega_{KKS}` read on
+$`G \times Z`.
+-/
 theorem mpullback_smul_prodMk_prod_neg_leftInvariantKirillovForm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -188,7 +206,7 @@ theorem mpullback_smul_prodMk_prod_neg_leftInvariantKirillovForm
   rw [prod_def, map_add, map_neg, map_neg, hM, hK,
     h.mpullback_smul_eq_prod_leftInvariantKirillovForm hG hi hic hc, prod_def, add_neg_cancel_comm]
 
-/-! ### The shifting identity on `G ×_{G_c} Z` -/
+/-! ### The shifting identity on $`G \times_{G_c} Z` -/
 
 section BalancedProduct
 
@@ -207,18 +225,18 @@ variable [I.Boundaryless] [FiniteDimensional ℝ EZ] [IZ.Boundaryless] [T2Space 
   [ProperSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) Z]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) Z]
 
-/-- **The shifting identity on `Y_O = G ×_{G_c} Z`.** Let `G` act by symplectomorphisms of
-`(M, σ)` with moment map `μ`, let the coadjoint stabilizer `G_c` act freely and properly on a
-manifold `Z`, and let `ι : Z → M` be a smooth `G_c`-equivariant map into the level `μ⁻¹(c)`, on
-whose image the moment cocycle vanishes, such as the inclusion of a regular level. If a two-form
-`η` on the quotient `Q = Z ⧸ G_c` satisfies `π^* η = ι^* σ`, as the reduced form does, then on the
-balanced product `Y_O`
+/-- *The shifting identity on $`Y_O = G \times_{G_c} Z`.* Let {lean}`G` act by symplectomorphisms of
+$`(M, \sigma)` with moment map {lean}`μ`, let the coadjoint stabilizer $`G_c` act freely and
+properly on a manifold {lean}`Z`, and let $`\iota : Z \to M` be a smooth $`G_c`-equivariant map into
+the level $`\mu^{-1}(c)`, on whose image the moment cocycle vanishes, such as the inclusion of a
+regular level. If a two-form {lean}`η` on the quotient $`Q = Z / G_c` satisfies
+$`\pi^* \eta = \iota^* \sigma`, as the reduced form does, then on the balanced product $`Y_O`
 
-`q_Y^* η = i_Y^* σ - pr_Y^* ω_KKS`,
+$`q_Y^* \eta = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`,
 
-where `q_Y [g, z] = [z]` maps to `Q`, `i_Y [g, z] = g • ι z` maps to `M`, and
-`pr_Y [g, z] = g G_c` maps to the coadjoint orbit `G ⧸ G_c` with its Kirillov–Kostant–Souriau form
-`ω_KKS`. -/
+where $`q_Y [g, z] = [z]` maps to $`Q`, $`i_Y [g, z] = g \cdot \iota z` maps to {lean}`M`, and
+$`pr_Y [g, z] = g G_c` maps to the coadjoint orbit $`G / G_c` with its Kirillov–Kostant–Souriau form
+$`\omega_{KKS}`. -/
 theorem mpullback_orbitProj_eq_sub_coadjointOrbitForm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

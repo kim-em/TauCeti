@@ -14,76 +14,86 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Nonabelian
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Hessian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal degeneracy of the norm square of a nonabelian moment map at central values
 
-Let a compact Lie group `G`, not necessarily commutative or connected, act smoothly on a
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `K : 𝔤* → 𝔤` be symmetric, positive definite
-and `Ad`-equivariant, such as the inverse of an `Ad`-invariant inner product on `𝔤`. Kirwan showed
-that the norm square `f = ‖μ‖² = ⟨μ, K μ⟩` (`TauCeti.momentNormSq`) is *minimally degenerate*:
-near each critical point it attains its minimum on a submanifold `Σ` exactly along the critical
-set, and the tangent spaces of `Σ` there are maximal subspaces on which the Hessian of `f` is
-positive semidefinite. For a torus this is
-`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq`. This file proves the
-nonabelian statement at the critical points `x₀` whose moment value `β = μ x₀` is fixed by the
-coadjoint action (`exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`, in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Its local form
-(`exists_minimizingManifold_momentNormSq_of_adjoint_eq`) only needs `K β` to be fixed by the
-adjoint action, and `K` need not be `Ad`-equivariant there. Central values are the local case of
-Kirwan's argument: at a critical point with value `β`, the symplectic cross-section along the
-image of `ad β` is a Hamiltonian space of the stabilizer `G_β`, on which the restriction of `β` to
-the Lie algebra of `G_β` is fixed by the coadjoint action of `G_β`.
+Let a compact Lie group $`G`, not necessarily commutative or connected, act smoothly on a
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and
+{name}`TauCeti.Lie.Ad`-equivariant, such as the inverse of an {name}`TauCeti.Lie.Ad`-invariant inner
+product on $`\mathfrak{g}`. Kirwan showed that the norm square
+$`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` ({name}`TauCeti.momentNormSq`) is _minimally
+degenerate_: near each critical point it attains its minimum on a submanifold $`\Sigma` exactly
+along the critical set, and the tangent spaces of $`\Sigma` there are maximal subspaces on which the
+Hessian of $`f` is positive semidefinite. For a torus this is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.MinimalDegeneracy")}`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq`.
+This file proves the nonabelian statement at the critical points $`x_0` whose moment value
+$`\beta = \mu x_0` is fixed by the coadjoint action
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace)}`exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Its local form
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_minimizingManifold_momentNormSq_of_adjoint_eq)}`exists_minimizingManifold_momentNormSq_of_adjoint_eq`)
+only needs $`K \beta` to be fixed by the adjoint action, and $`K` need not be
+{name}`TauCeti.Lie.Ad`-equivariant there. Central values are the local case of Kirwan's argument: at
+a critical point with value $`\beta`, the symplectic cross-section along the image of $`ad \beta` is
+a Hamiltonian space of the stabilizer $`G_{\beta}`, on which the restriction of $`\beta` to the Lie
+algebra of $`G_{\beta}` is fixed by the coadjoint action of $`G_{\beta}`.
 
 ## The central torus and its weight chart
 
-Since `β` is fixed by the coadjoint action and `K` is equivariant, `ξ = K β` is fixed by the
-adjoint action, so its closed one-parameter subgroup `T_ξ` lies in the centre of `G`: the
-adjoint stabilizer of `ξ` is the centralizer of `T_ξ`
-(`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup`). It is
-a torus, and it fixes `x₀`, where `ξ_M` vanishes because `x₀` is critical. In its weight chart at
-`x₀`, with coordinates `z_k = (q_k, p_k)`, the component `μ^ξ` is `μ^ξ(x₀) - ½ Σ_k a_k |z_k|²` for
-real weights `a_k`, and the elements of `T_ξ` act by rotations of the planes `z_k` with speeds
-`a_k`. Let `Σ` be the set of points whose
-coordinates of positive weight vanish.
+Since $`\beta` is fixed by the coadjoint action and $`K` is equivariant, $`\xi = K \beta` is fixed
+by the adjoint action, so its closed one-parameter subgroup $`T_{\xi}` lies in the centre of $`G`:
+the adjoint stabilizer of $`\xi` is the centralizer of $`T_{\xi}`
+({name}`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup`). It
+is a torus, and it fixes $`x_0`, where $`\xi_M` vanishes because $`x_0` is critical. In its weight
+chart at $`x_0`, with coordinates $`z_k = (q_k, p_k)`, the component $`\mu^{\xi}` is
+$`\mu^{\xi}(x_0) - \tfrac{1}{2} \sum_k a_k |z_k|^2` for real weights $`a_k`, and the elements of
+$`T_{\xi}` act by rotations of the planes $`z_k` with speeds $`a_k`. Let $`\Sigma` be the set of
+points whose coordinates of positive weight vanish.
 
-* **The minimum on `Σ`.** Expanding, `f = ‖μ - β‖² + 2 μ^ξ - ‖β‖²`, with `‖μ - β‖² ≥ 0`, and
-  `μ^ξ ≥ μ^ξ(x₀)` on `Σ`. So `f ≥ f(x₀)` on `Σ`, with equality exactly when `μ = β` and the
-  coordinates of nonzero weight vanish, that is, when `μ = β` and `ξ_M = 0`: these are the critical
-  points of `f` with moment value `β`.
-* **The Hessian.** As `T_ξ` is central, `μ` is invariant under it. At a critical point `y` with
-  `μ y = β`, which `T_ξ` fixes, the half-turn of a plane of nonzero weight then shows that the
-  derivative of `μ` vanishes on that plane. The Hessian of `f` at `y` is
-  `w ↦ 2 ⟨dμ w, K dμ w⟩ + 2 Hess μ^ξ (w)`, positive semidefinite on the tangent space of `Σ` and
-  negative definite on the planes of positive weight. These two subspaces are complementary, so
-  the tangent space of `Σ` has dimension `dim M - ind_y f`.
+* *The minimum on $`\Sigma`.* Expanding, $`f = \|\mu - \beta\|^2 + 2 \mu^{\xi} - \|\beta\|^2`, with
+  $`\|\mu - \beta\|^2 \ge 0`, and $`\mu^{\xi} \ge \mu^{\xi}(x_0)` on $`\Sigma`. So $`f \ge f(x_0)`
+  on $`\Sigma`, with equality exactly when $`\mu = \beta` and the coordinates of nonzero weight
+  vanish, that is, when $`\mu = \beta` and $`\xi_M = 0`: these are the critical points of $`f` with
+  moment value $`\beta`.
+* *The Hessian.* As $`T_{\xi}` is central, $`\mu` is invariant under it. At a critical point $`y`
+  with $`\mu y = \beta`, which $`T_{\xi}` fixes, the half-turn of a plane of nonzero weight then
+  shows that the derivative of $`\mu` vanishes on that plane. The Hessian of $`f` at $`y` is
+  $`w \mapsto 2 \langle d\mu(w), K\, d\mu(w) \rangle + 2 \operatorname{Hess} \mu^{\xi}(w)`, positive
+  semidefinite on the tangent space of $`\Sigma` and negative definite on the planes of positive
+  weight. These two subspaces are complementary, so the tangent space of $`\Sigma` has dimension
+  $`\dim M - \operatorname{ind}_y f`.
 
-The critical points of `f` near `x₀` must also have moment value `β`. This is a hypothesis of the
-main theorem, which holds on a compact manifold
-(`eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`): the
-function `ν ↦ ‖ν - β‖²` is invariant under the coadjoint action, so by Kirwan's finiteness theorem
-(`finite_image_mk_orbitRel_criticalPoints_momentNormSq`) it takes finitely many values on the
-critical set, and it vanishes only at `β`.
+The critical points of $`f` near $`x_0` must also have moment value $`\beta`. This is a hypothesis
+of the main theorem, which holds on a compact manifold
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq)}`eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`):
+the function $`\nu \mapsto \|\nu - \beta\|^2` is invariant under the coadjoint action, so by
+Kirwan's finiteness theorem
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq)}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`)
+it takes finitely many values on the critical set, and it vanishes only at $`\beta`.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `exists_minimizingManifold_momentNormSq_of_adjoint_eq`: minimal degeneracy of `‖μ‖²` at a
-  critical point `x₀` with `K (μ x₀)` fixed by the adjoint action, whose nearby critical points
-  share its moment value.
-* `eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`: on a compact manifold,
-  the critical points near such a point share its moment value.
-* `exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`: minimal degeneracy at a
-  critical point with central value, on a compact manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_minimizingManifold_momentNormSq_of_adjoint_eq)}`exists_minimizingManifold_momentNormSq_of_adjoint_eq`:
+  minimal degeneracy of $`\|\mu\|^2` at a critical point $`x_0` with $`K(\mu(x_0))` fixed by the
+  adjoint action, whose nearby critical points share its moment value.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq)}`eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`:
+  on a compact manifold, the critical points near such a point share its moment value.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace)}`exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`:
+  minimal degeneracy at a critical point with central value, on a compact manifold.
 
 ## References
 
-* F. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984, Sections 3, 4 and 10 (minimal degeneracy of the norm
   square of a moment map, and the reduction to the stabilizer of a critical value).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568.
 -/
 
@@ -112,9 +122,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- A central element of `G` acting in a chart `ψ` by a rotation realizes that rotation by points
-with the same value of `μ`, since a coadjoint-equivariant moment map is invariant under the
-centre. -/
+/-- A central element of {lean}`G` acting in a chart {lean}`ψ` by a rotation realizes that rotation
+by points with the same value of {lean}`μ`, since a coadjoint-equivariant moment map is invariant
+under the centre. -/
 private theorem exists_mem_source_of_mem_center (h : σ.IsEquivariantMomentMap μ) {g : G}
     (hg : g ∈ Subgroup.center G) {n : ℕ}
     {ψ : PartialDiffeomorph I' 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) M
@@ -127,12 +137,13 @@ private theorem exists_mem_source_of_mem_center (h : σ.IsEquivariantMomentMap �
     rw [coadjointRepresentation_apply, adjointContinuousLinearMap_eq_id_of_mem_center
       (inv_mem hg), ContinuousLinearMap.id_apply]⟩
 
-/-- **The weight chart of a central torus.** Let `ξ ∈ 𝔤` be fixed by the adjoint action and let
-`ξ_M` vanish at `x₀`. The closed one-parameter subgroup `T_ξ` is a central torus fixing `x₀`, and
-its weight chart at `x₀` reads the component `μ^ξ` as `μ^ξ(x₀)` plus a weight-model quadratic form
-with real weights `α_k(1)`. For each nonzero weight `α_k(1)`, some element of `T_ξ` acts in the
-chart by a rotation that is the half-turn in the coordinate `k` and fixes the coordinates of weight
-zero; since `T_ξ` is central, it preserves `μ`. -/
+/-- *The weight chart of a central torus.* Let $`\xi \in \mathfrak{g}` be fixed by the adjoint
+action and let $`\xi_M` vanish at {lean}`x₀`. The closed one-parameter subgroup $`T_{\xi}` is a
+central torus fixing {lean}`x₀`, and its weight chart at {lean}`x₀` reads the component $`\mu^{\xi}`
+as $`\mu^{\xi}(x_0)` plus a weight-model quadratic form with real weights $`\alpha_k(1)`. For each
+nonzero weight $`\alpha_k(1)`, some element of $`T_{\xi}` acts in the chart by a rotation that is
+the half-turn in the coordinate $`k` and fixes the coordinates of weight zero; since $`T_{\xi}` is
+central, it preserves {lean}`μ`. -/
 private theorem exists_weightChart_of_adjoint_eq (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -216,9 +227,9 @@ private theorem exists_weightChart_of_adjoint_eq (h : σ.IsEquivariantMomentMap 
     simp only [hχg, hj, mul_zero, Circle.exp_zero, Circle.coe_one, Complex.arg_one]
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- **Criticality in a weight chart.** In a chart reading `μ^ξ` as `μ^ξ(x₀)` plus the weight model
-`μ_α^1`, the fundamental vector field `ξ_M` vanishes at `y` exactly when the coordinates of `ψ y` of
-nonzero weight vanish. -/
+/-- *Criticality in a weight chart.* In a chart reading $`\mu^{\xi}` as $`\mu^{\xi}(x_0)` plus the
+weight model $`\mu_{\alpha}^1`, the fundamental vector field $`\xi_M` vanishes at {lean}`y` exactly
+when the coordinates of {lean}`ψ y` of nonzero weight vanish. -/
 private theorem fundamental_eq_zero_iff_mem_coordSubmodule (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsNondegenerate) {ξ : GroupLieAlgebra I G} {x₀ : M} {n : ℕ}
     {ψ : PartialDiffeomorph I' 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) M
@@ -242,8 +253,8 @@ private theorem fundamental_eq_zero_iff_mem_coordSubmodule (h : σ.IsEquivariant
   tauto
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- The moment map read in a chart `ψ` onto a normed space, as a map into the continuous dual, is
-smooth on the target of `ψ`. -/
+/-- The moment map read in a chart {lean}`ψ` onto a normed space, as a map into the continuous dual,
+is smooth on the target of {lean}`ψ`. -/
 private theorem contDiffAt_toContinuousLinearMap_comp_symm (h : σ.IsEquivariantMomentMap μ)
     {N : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N] {ψ : PartialDiffeomorph I' 𝓘(ℝ, N) M N ∞}
     {z : N} (hz : z ∈ ψ.target) :
@@ -253,11 +264,12 @@ private theorem contDiffAt_toContinuousLinearMap_comp_symm (h : σ.IsEquivariant
     ψ.symm.contMDiffOn_toFun)).contDiffAt (ψ.open_target.mem_nhds hz)
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- **The moment map is stationary in the directions of nonzero weight.** Suppose that, for each
-nonzero weight `α_k(1)`, a rotation fixing the coordinates of weight zero and acting as the
-half-turn on the coordinate `k` is realized in the chart `ψ` by points with the same value of `μ`.
-At a point `z` of the chart whose coordinates of nonzero weight vanish, the derivative of
-`μ ∘ ψ⁻¹` then vanishes on every vector supported on the coordinates of nonzero weight. -/
+/-- *The moment map is stationary in the directions of nonzero weight.* Suppose that, for each
+nonzero weight $`\alpha_k(1)`, a rotation fixing the coordinates of weight zero and acting as the
+half-turn on the coordinate $`k` is realized in the chart {lean}`ψ` by points with the same value of
+{lean}`μ`. At a point {lean}`z` of the chart whose coordinates of nonzero weight vanish, the
+derivative of $`\mu \circ \psi^{-1}` then vanishes on every vector supported on the coordinates of
+nonzero weight. -/
 private theorem fderiv_eq_zero_of_mem_coordSubmodule (h : σ.IsEquivariantMomentMap μ) {n : ℕ}
     {ψ : PartialDiffeomorph I' 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) M
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ∞} {α : Fin n → StrongDual ℝ ℝ}
@@ -312,10 +324,12 @@ private theorem fderiv_eq_zero_of_mem_coordSubmodule (h : σ.IsEquivariantMoment
   exact (smul_eq_zero.1 h').resolve_left two_ne_zero
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- **The Hessian of `‖μ‖²` in a central weight chart.** In a chart reading the component
-`μ^{K β}`, for `β = μ x₀`, as `μ^{K β}(x₀)` plus the weight model `μ_α^1`, the Hessian of
-`‖μ‖² = ⟨μ, K μ⟩` at a point `y` with `μ y = β` is `w ↦ 2 ⟨D, K D⟩ + 2 μ_α^1''(w)`, where
-`D = d(μ ∘ ψ⁻¹)(w)` and `μ_α^1''(w) = -Σ_k α_k(1) (w_{q,k}² + w_{p,k}²)`. -/
+/-- *The Hessian of $`\|\mu\|^2` in a central weight chart.* In a chart reading the component
+$`\mu^{K \beta}`, for $`\beta = \mu x_0`, as $`\mu^{K \beta}(x_0)` plus the weight model
+$`\mu_{\alpha}^1`, the Hessian of $`\|\mu\|^2 = \langle \mu, K \mu \rangle` at a point {lean}`y`
+with $`\mu y = \beta` is $`w \mapsto 2 \langle D, K D \rangle + 2 \mu_{\alpha}^{1\prime\prime}(w)`,
+where $`D = d(\mu \circ \psi^{-1})(w)` and
+$`\mu_{\alpha}^{1\prime\prime}(w) = -\sum_k \alpha_k(1) (w_{q,k}^2 + w_{p,k}^2)`. -/
 private theorem hessianQuadraticForm_momentNormSq_comp_symm (h : σ.IsEquivariantMomentMap μ)
     {K : Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν)) {x₀ : M} {n : ℕ}
@@ -375,11 +389,13 @@ private theorem hessianQuadraticForm_momentNormSq_comp_symm (h : σ.IsEquivarian
     (fderiv ℝ m (ψ y) w : E →ₗ[ℝ] ℝ)
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- **The minimum property in a central weight chart.** In a chart reading `μ^{K β}`, for
-`β = μ x₀`, as `μ^{K β}(x₀)` plus the weight model `μ_α^1`, let `Σ` be the set of points whose
-coordinates of positive weight vanish. At a point `y` of the chart, `‖μ‖²` is at least `‖μ‖²(x₀)`
-when `ψ y ∈ Σ`; and if `μ y = β` whenever `y` is critical, then `y` is critical exactly when
-`ψ y ∈ Σ` and `‖μ‖²(y) = ‖μ‖²(x₀)`. -/
+/-- *The minimum property in a central weight chart.* In a chart reading $`\mu^{K \beta}`, for
+$`\beta = \mu x_0`, as $`\mu^{K \beta}(x_0)` plus the weight model $`\mu_{\alpha}^1`, let $`\Sigma`
+be the set of points whose coordinates of positive weight vanish. At a point {lean}`y` of the chart,
+$`\|\mu\|^2` is at least $`\|\mu\|^2(x_0)` when $`\psi y \in \Sigma`; and if $`\mu y = \beta`
+whenever {lean}`y` is critical, then {lean}`y` is critical exactly when $`\psi y \in \Sigma` and
+$`\|\mu\|^2(y) = \|\mu\|^2(x_0)`.
+-/
 private theorem le_momentNormSq_and_mvfderiv_eq_zero_iff (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsNondegenerate) {K : Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν))
@@ -430,8 +446,9 @@ private theorem le_momentNormSq_and_mvfderiv_eq_zero_iff (h : σ.IsEquivariantMo
     exact hfund.2 (hw.1 (by linarith))
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- In a central weight chart, at a point `y` with `μ y = μ x₀`, the Hessian of `‖μ‖² ∘ ψ⁻¹` is
-positive semidefinite on the vectors whose coordinates of positive weight vanish. -/
+/-- In a central weight chart, at a point {lean}`y` with {lean}`μ y = μ x₀`, the Hessian of
+$`\|\mu\|^2 \circ \psi^{-1}` is positive semidefinite on the vectors whose coordinates of positive
+weight vanish. -/
 private theorem hessianQuadraticForm_nonneg_of_mem_coordSubmodule (h : σ.IsEquivariantMomentMap μ)
     {K : Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν))
@@ -461,10 +478,10 @@ private theorem hessianQuadraticForm_nonneg_of_mem_coordSubmodule (h : σ.IsEqui
   linarith
 
 omit [I'.Boundaryless] [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- In a central weight chart with rotations as in `fderiv_eq_zero_of_mem_coordSubmodule`, at a
-point `y` with `μ y = μ x₀` whose coordinates of nonzero weight vanish, the Hessian of
-`‖μ‖² ∘ ψ⁻¹` is negative definite on the vectors supported on the coordinates of positive
-weight. -/
+/-- In a central weight chart with rotations as in {name}`fderiv_eq_zero_of_mem_coordSubmodule`, at
+a point {lean}`y` with {lean}`μ y = μ x₀` whose coordinates of nonzero weight vanish, the Hessian of
+$`\|\mu\|^2 \circ \psi^{-1}` is negative definite on the vectors supported on the coordinates of
+positive weight. -/
 private theorem posDef_restrict_neg_hessianQuadraticForm (h : σ.IsEquivariantMomentMap μ)
     {K : Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν))
@@ -508,11 +525,12 @@ private theorem posDef_restrict_neg_hessianQuadraticForm (h : σ.IsEquivariantMo
   linarith
 
 omit [T2Space M] [I.Boundaryless] [CompactSpace G] [T2Space G] in
-/-- **The Hessian at the critical points of a central weight chart.** In a chart reading
-`μ^{K β}`, for `β = μ x₀`, as `μ^{K β}(x₀)` plus the weight model `μ_α^1`, with rotations as in
-`fderiv_eq_zero_of_mem_coordSubmodule`, let `y` be a critical point of `‖μ‖²` in the chart with
-`μ y = β`. The critical Hessian at `y` is positive semidefinite on the preimage `K_y` under `dψ_y`
-of the vectors whose coordinates of positive weight vanish, and `dim K_y + ind_y ‖μ‖² = dim M`. -/
+/-- *The Hessian at the critical points of a central weight chart.* In a chart reading
+$`\mu^{K \beta}`, for $`\beta = \mu x_0`, as $`\mu^{K \beta}(x_0)` plus the weight model
+$`\mu_{\alpha}^1`, with rotations as in {name}`fderiv_eq_zero_of_mem_coordSubmodule`, let {lean}`y`
+be a critical point of $`\|\mu\|^2` in the chart with $`\mu y = \beta`. The critical Hessian at
+{lean}`y` is positive semidefinite on the preimage $`K_y` under $`d\psi_y` of the vectors whose
+coordinates of positive weight vanish, and $`\dim K_y + \operatorname{ind}_y \|\mu\|^2 = \dim M`. -/
 private theorem criticalHessian_nonneg_and_finrank_add_manifoldMorseIndex
     (hσ : σ.IsNondegenerate) (h : σ.IsEquivariantMomentMap μ)
     {K : Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
@@ -561,26 +579,31 @@ private theorem criticalHessian_nonneg_and_finrank_add_manifoldMorseIndex
     Submodule.finrank_add_eq_of_isCompl (isCompl_coordSubmodule {k | ¬0 < α k 1})]
   exact Lψ.finrank_eq.symm
 
-/-- **Minimal degeneracy of the norm square of a nonabelian moment map at a central value.** Let a
-compact Lie group `G` act smoothly on a finite-dimensional symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with coadjoint-equivariant moment map `μ`, and let `K : 𝔤* → 𝔤` be
-symmetric and positive definite. Let `x₀` be a critical point of `f = ‖μ‖² = ⟨μ, K μ⟩` whose
-value `β = μ x₀` has `K β` fixed by the adjoint action (as when `β` is fixed by the coadjoint
-action and `K` is `Ad`-equivariant), and suppose that the critical points of `f` near `x₀` have
-moment value `β` (in that equivariant case on a compact manifold this is automatic:
-`exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`). Then there are a map
-`Ψ` from `M` to a Euclidean space and a linear subspace `S` such that `Ψ` is smooth at `x₀` and has
-surjective differential at every point near `x₀`, so that near `x₀` the set `Σ = Ψ⁻¹ S` is a
-submanifold, with tangent space `(dΨ_y)⁻¹ S` at `y`, and:
-* near `x₀`, `f` is bounded below by `f x₀` on `Σ`;
-* near `x₀`, the critical points of `f` are exactly the points of `Σ` where `f = f x₀`;
-* at every critical point `y` of `f` near `x₀`, the critical Hessian of `f` is positive
-  semidefinite on the tangent space `K_y = (dΨ_y)⁻¹ S` of `Σ`, and `dim K_y + ind_y f = dim M`,
-  so that `K_y` is a maximal subspace on which the critical Hessian is positive semidefinite
-  (`TauCeti.finrank_add_morseIndex_le`, read in a chart).
+/-- *Minimal degeneracy of the norm square of a nonabelian moment map at a central value.* Let a
+compact Lie group {lean}`G` act smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with coadjoint-equivariant moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric and positive definite. Let {lean}`x₀` be a
+critical point of $`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` whose value $`\beta = \mu x_0` has
+$`K \beta` fixed by the adjoint action (as when $`\beta` is fixed by the coadjoint action and
+{lean}`K` is {name}`Ad`-equivariant), and suppose that the critical points of $`f` near {lean}`x₀`
+have moment value $`\beta` (in that equivariant case on a compact manifold this is automatic:
+{forward}`exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace`). Then there are a
+map $`\Psi` from {lean}`M` to a Euclidean space and a linear subspace $`S` such that $`\Psi` is
+smooth at {lean}`x₀` and has surjective differential at every point near {lean}`x₀`, so that near
+{lean}`x₀` the set $`\Sigma = \Psi^{-1} S` is a submanifold, with tangent space $`(d\Psi_y)^{-1} S`
+at $`y`, and:
+* near {lean}`x₀`, $`f` is bounded below by $`f x_0` on $`\Sigma`;
+* near {lean}`x₀`, the critical points of $`f` are exactly the points of $`\Sigma` where
+  $`f = f x_0`;
+* at every critical point $`y` of $`f` near {lean}`x₀`, the critical Hessian of $`f` is positive
+  semidefinite on the tangent space $`K_y = (d\Psi_y)^{-1} S` of $`\Sigma`, and
+  $`\dim K_y + \operatorname{ind}_y f = \dim M`, so that $`K_y` is a maximal subspace on which the
+  critical Hessian is positive semidefinite ({name}`TauCeti.finrank_add_morseIndex_le`, read in a
+  chart).
 
-This is Kirwan's minimal degeneracy near `x₀`, in the form of
-`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq` for torus actions. -/
+This is Kirwan's minimal degeneracy near {lean}`x₀`, in the form of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.MinimalDegeneracy")}`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq`
+for torus actions. -/
 theorem exists_minimizingManifold_momentNormSq_of_adjoint_eq (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -643,12 +666,13 @@ theorem exists_minimizingManifold_momentNormSq_of_adjoint_eq (h : σ.IsEquivaria
     rw [hKy]
     exact h2
 
-/-- **Near a central critical value, critical points keep the moment value.** On a compact manifold,
-let `x₀` be a critical point of `‖μ‖² = ⟨μ, K μ⟩` whose value `β = μ x₀` is fixed by the coadjoint
-action. Then every critical point near `x₀` has moment value `β`. Indeed `ν ↦ ⟨ν - β, K (ν - β)⟩` is
-invariant under the coadjoint action, so by Kirwan's finiteness theorem
-(`finite_image_mk_orbitRel_criticalPoints_momentNormSq`, in this namespace) it takes finitely many
-values on the critical set, and it vanishes exactly at `β`. -/
+/-- *Near a central critical value, critical points keep the moment value.* On a compact manifold,
+let {lean}`x₀` be a critical point of $`\|\mu\|^2 = \langle \mu, K \mu \rangle` whose value
+$`\beta = \mu x_0` is fixed by the coadjoint action. Then every critical point near {lean}`x₀` has
+moment value $`\beta`. Indeed $`\nu \mapsto \langle\nu - \beta, K (\nu - \beta)\rangle` is invariant
+under the coadjoint action, so by Kirwan's finiteness theorem
+({name}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`, in this namespace) it takes finitely
+many values on the critical set, and it vanishes exactly at $`\beta`. -/
 theorem eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq [CompactSpace M]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -700,12 +724,12 @@ theorem eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq [Co
   by_contra hne
   exact (hKpos _ (sub_ne_zero.2 hne)).ne' hφy
 
-/-- **Minimal degeneracy of the norm square of a nonabelian moment map at a central value, on a
-compact manifold.** Let `K` be `Ad`-equivariant and `β = μ x₀` be fixed by the coadjoint action,
-so that `K β` is fixed by the adjoint action. Then the conclusion of
-`exists_minimizingManifold_momentNormSq_of_adjoint_eq`, in this namespace, holds without its
+/-- *Minimal degeneracy of the norm square of a nonabelian moment map at a central value, on a
+compact manifold.* Let {lean}`K` be {name}`Ad`-equivariant and $`\beta = \mu x_0` be fixed by the
+coadjoint action, so that $`K \beta` is fixed by the adjoint action. Then the conclusion of
+{name}`exists_minimizingManifold_momentNormSq_of_adjoint_eq`, in this namespace, holds without its
 condition on nearby critical points, which holds on a compact manifold by
-`eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`. -/
+{name}`eventually_apply_eq_of_mvfderiv_momentNormSq_eq_zero_of_coadjoint_eq`. -/
 theorem exists_minimizingManifold_momentNormSq_of_coadjoint_eq_of_compactSpace [CompactSpace M]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

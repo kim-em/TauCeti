@@ -17,82 +17,93 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Quadratic.Symplectomorphism
 import TauCeti.Geometry.Symplectic.Plane
 import TauCeti.LinearAlgebra.End.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate rank-zero points of integrable systems
 
-Let `F = (F₁, …, Fₙ)` be an integrable system on a `2n`-dimensional symplectic manifold. A point
-where all differentials `dFᵢ` vanish is a singular point of rank zero. There the linearizations of
-the Hamiltonian vector fields `X_{Fᵢ}` are the Hamiltonian endomorphisms `A_{½ Hess Fᵢ}` of the
-quadratic Taylor terms (`TauCeti.SymplecticForm.fderiv_hamiltonianVectorField`), elements of the
-symplectic Lie algebra `sp(V, ω)` of the tangent space. They pairwise commute when the `Fᵢ`
-Poisson-commute (`TauCeti.SymplecticForm.commute_fderiv_hamiltonianVectorField`). Following
-Williamson and Eliasson, the singular point is **nondegenerate** when they span a Cartan subalgebra
-of `sp(V, ω)`. Williamson's theorem then classifies such subalgebras into elliptic, hyperbolic and
-focus-focus blocks.
+Let $`F = (F_1, \ldots, F_n)` be an integrable system on a $`2n`-dimensional symplectic manifold. A
+point where all differentials $`dF_i` vanish is a singular point of rank zero. There the
+linearizations of the Hamiltonian vector fields $`X_{F_i}` are the Hamiltonian endomorphisms
+$`A_{\frac{1}{2} \operatorname{Hess} F_i}` of the quadratic Taylor terms
+({name}`TauCeti.SymplecticForm.fderiv_hamiltonianVectorField`), elements of the symplectic Lie
+algebra $`sp(V, \omega)` of the tangent space. They pairwise commute when the $`F_i` Poisson-commute
+({name}`TauCeti.SymplecticForm.commute_fderiv_hamiltonianVectorField`). Following Williamson and
+Eliasson, the singular point is *nondegenerate* when they span a Cartan subalgebra of
+$`sp(V, \omega)`. Williamson's theorem then classifies such subalgebras into elliptic, hyperbolic
+and focus-focus blocks.
 
 This file sets up this notion on a symplectic vector space, the local model of the tangent space.
 
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily ω Q`: the Hamiltonian endomorphisms of a
-  family `Q` of quadratic forms generate a Cartan subalgebra of `sp(V, ω)`. This depends only on
-  the linear span of the family (`isNondegenerateQuadraticFamily_iff_of_span_eq`), and is
-  invariant under linear symplectomorphisms (`isNondegenerateQuadraticFamily_comp_iff`); a family
-  of multiples `c j • Q`, not all zero, is nondegenerate exactly when `Q` is
-  (`isNondegenerateQuadraticFamily_smul_iff`). In
-  particular, forms on `V` and the forms they induce on the reduced space of `⊤` are nondegenerate
-  together (`isNondegenerateQuadraticFamily_reduction_iff_of_eq_top`), and reduced forms may be
-  tested on any symplectic slice of the reduced space
-  (`isNondegenerateQuadraticFamily_reduction_iff_of_slice`). By
-  Mathlib's `LieSubalgebra.normalizer_eq_self_of_engel_le`, a Poisson-commuting family is
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily` applied to ω and Q: the
+  Hamiltonian endomorphisms of a family $`Q` of quadratic forms generate a Cartan subalgebra of
+  $`sp(V, \omega)`. This depends only on the linear span of the family
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_of_span_eq)}`isNondegenerateQuadraticFamily_iff_of_span_eq`),
+  and is invariant under linear symplectomorphisms
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_comp_iff)}`isNondegenerateQuadraticFamily_comp_iff`);
+  a family of multiples $`c j \cdot Q`, not all zero, is nondegenerate exactly when $`Q` is
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_smul_iff)}`isNondegenerateQuadraticFamily_smul_iff`).
+  In particular, forms on $`V` and the forms they induce on the reduced space of $`\top` are
+  nondegenerate together
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_reduction_iff_of_eq_top)}`isNondegenerateQuadraticFamily_reduction_iff_of_eq_top`),
+  and reduced forms may be tested on any symplectic slice of the reduced space
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_reduction_iff_of_slice)}`isNondegenerateQuadraticFamily_reduction_iff_of_slice`).
+  By Mathlib's {name}`LieSubalgebra.normalizer_eq_self_of_engel_le`, a Poisson-commuting family is
   nondegenerate as soon as it contains the Engel subalgebra of one Hamiltonian endomorphism
-  (`isNondegenerateQuadraticFamily_of_engel_le`).
-* `TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint ω F x`: `x` is a `C²` critical point of
-  `F : E → G` at which the Hessians of the functions `ℓ ∘ F`, `ℓ` a linear functional on `G`, form
-  a nondegenerate family. For `G = ℝⁿ` these may be replaced by the Hessians of the components
-  (`isNondegenerateRankZeroPoint_pi_iff`).
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_engel_le)}`isNondegenerateQuadraticFamily_of_engel_le`).
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint` applied to ω, F and x: $`x` is a
+  $`C^2` critical point of $`F : E \to G` at which the Hessians of the functions
+  $`\mathcal{l} \circ F`, $`\mathcal{l}` a linear functional on $`G`, form a nondegenerate family.
+  For $`G = \mathbb{R}^n` these may be replaced by the Hessians of the components
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_pi_iff)}`isNondegenerateRankZeroPoint_pi_iff`).
 
 In dimension two the notion reduces to Morse theory: a single quadratic form is a nondegenerate
 family exactly when it is a nondegenerate quadratic form
-(`isNondegenerateQuadraticFamily_const_iff`), so a nondegenerate rank-zero point of one Hamiltonian
-on a symplectic plane is exactly a nondegenerate critical point
-(`isNondegenerateRankZeroPoint_iff_isNondegenerateCriticalPoint`). A degenerate form on the plane
-is `0` or a multiple of the square of a linear form; its Hamiltonian endomorphism `A` satisfies
-`A² = 0`, and the line it spans is strictly smaller than its normalizer in `sp(V, ω)`. The linear
-algebra of `sp(V, ω)` on a symplectic plane used here lives in
-`TauCeti.Geometry.Symplectic.Plane`.
+({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_const_iff)}`isNondegenerateQuadraticFamily_const_iff`),
+so a nondegenerate rank-zero point of one Hamiltonian on a symplectic plane is exactly a
+nondegenerate critical point
+({forward (full := TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_iff_isNondegenerateCriticalPoint)}`isNondegenerateRankZeroPoint_iff_isNondegenerateCriticalPoint`).
+A degenerate form on the plane is $`0` or a multiple of the square of a linear form; its Hamiltonian
+endomorphism $`A` satisfies $`A^2 = 0`, and the line it spans is strictly smaller than its
+normalizer in $`sp(V, \omega)`. The linear algebra of $`sp(V, \omega)` on a symplectic plane used
+here lives in {module}`TauCeti.Geometry.Symplectic.Plane`.
 
-For a Poisson-commuting family, the generated Lie subalgebra of `sp(V, ω)` is the image of its
+For a Poisson-commuting family, the generated Lie subalgebra of $`sp(V, \omega)` is the image of its
 span, so nondegeneracy says exactly that this span is its own Poisson normalizer: every form whose
 Poisson brackets with the members of the family lie in the span lies in the span itself
-(`isNondegenerateQuadraticFamily_iff_forall_mem_span`).
+({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span)}`isNondegenerateQuadraticFamily_iff_forall_mem_span`).
 
-Nondegeneracy is usually checked through a regular semisimple element. If some form `P` has
-semisimple Hamiltonian endomorphism and every form Poisson-commuting with `P`, in particular `P`
+Nondegeneracy is usually checked through a regular semisimple element. If some form $`P` has
+semisimple Hamiltonian endomorphism and every form Poisson-commuting with $`P`, in particular $`P`
 itself, lies in the span of a Poisson-commuting family, then the family is nondegenerate
-(`isNondegenerateQuadraticFamily_of_isSemisimple`): the Engel subalgebra of a semisimple element
-is its centralizer. These hypotheses pass to direct sums. On `(V₁ × V₂, ω₁ ⊕ ω₂)`, if `P₁` and
-`P₂` satisfy them for families `Q₁` and `Q₂` and the minimal polynomials of `A_{P₁}` and `A_{P₂}`
-are coprime, then every form Poisson-commuting with `P₁ ⊕ P₂` is a direct sum, and lies in the span
-of the two families extended by zero
-(`mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero`). A nondegenerate form on a
-symplectic plane satisfies the hypotheses for the family it spans
-(`isSemisimple_hamiltonianEnd_of_finrank_eq_two`,
-`mem_span_singleton_of_quadraticPoissonBracket_eq_zero`). Direct sums of arbitrary nondegenerate
-families are treated in `TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Splitting`.
+({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_isSemisimple)}`isNondegenerateQuadraticFamily_of_isSemisimple`):
+the Engel subalgebra of a semisimple element is its centralizer. These hypotheses pass to direct
+sums. On $`(V_1 \times V_2, \omega_1 \oplus \omega_2)`, if $`P_1` and $`P_2` satisfy them for
+families $`Q_1` and $`Q_2` and the minimal polynomials of $`A_{P_1}` and $`A_{P_2}` are coprime,
+then every form Poisson-commuting with $`P_1 \oplus P_2` is a direct sum, and lies in the span of
+the two families extended by zero
+({forward (full := TauCeti.SymplecticForm.mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero)}`mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero`).
+A nondegenerate form on a symplectic plane satisfies the hypotheses for the family it spans
+({forward (full := TauCeti.SymplecticForm.isSemisimple_hamiltonianEnd_of_finrank_eq_two)}`isSemisimple_hamiltonianEnd_of_finrank_eq_two`,
+{forward (full := TauCeti.SymplecticForm.mem_span_singleton_of_quadraticPoissonBracket_eq_zero)}`mem_span_singleton_of_quadraticPoissonBracket_eq_zero`).
+Direct sums of arbitrary nondegenerate families are treated in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Splitting`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span`: a
+* {forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span`: a
   Poisson-commuting family is nondegenerate exactly when its span is its own Poisson normalizer.
-* `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_isSemisimple`: a Poisson-commuting
-  family is nondegenerate if the forms Poisson-commuting with a form `P` with semisimple
-  Hamiltonian endomorphism all lie in its span.
-* `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero`:
+* {forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_isSemisimple`: a
+  Poisson-commuting family is nondegenerate if the forms Poisson-commuting with a form $`P` with
+  semisimple Hamiltonian endomorphism all lie in its span.
+* {forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero`:
   a Poisson-commuting family of forms with semisimple Hamiltonian endomorphisms is nondegenerate if
   every form Poisson-commuting with all of them lies in its span.
-* `TauCeti.SymplecticForm.mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero`: the forms on
-  a direct sum Poisson-commuting with `P₁ ⊕ P₂` lie in the span of the two families extended by
-  zero, when the minimal polynomials of `A_{P₁}` and `A_{P₂}` are coprime.
+* {forward}`TauCeti.SymplecticForm.mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero`: the
+  forms on a direct sum Poisson-commuting with $`P_1 \oplus P_2` lie in the span of the two families
+  extended by zero, when the minimal polynomials of $`A_{P_1}` and $`A_{P_2}` are coprime.
 
 ## References
 
@@ -124,14 +135,14 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {
 /-! ### Nondegenerate families of quadratic forms -/
 
 variable (ω) in
-/-- A family `Q` of quadratic forms on a symplectic vector space `(V, ω)` is **nondegenerate** when
-the Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra of the symplectic Lie algebra
-`sp(V, ω)`. -/
+/-- A family {lean}`Q` of quadratic forms on a symplectic vector space $`(V, \omega)` is
+*nondegenerate* when the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra of the
+symplectic Lie algebra $`sp(V, \omega)`. -/
 def IsNondegenerateQuadraticFamily (Q : ι → QuadraticForm ℝ V) : Prop :=
   (lieSpan ℝ (skewAdjointLieSubalgebra ω.toBilinForm)
     (Set.range fun i ↦ ω.hamiltonianEndEquiv (Q i))).IsCartanSubalgebra
 
-/-- Unfolding `IsNondegenerateQuadraticFamily`. -/
+/-- Unfolding {name}`IsNondegenerateQuadraticFamily`. -/
 theorem isNondegenerateQuadraticFamily_iff (Q : ι → QuadraticForm ℝ V) :
     ω.IsNondegenerateQuadraticFamily Q ↔
       (lieSpan ℝ (skewAdjointLieSubalgebra ω.toBilinForm)
@@ -151,7 +162,7 @@ private theorem lieSpan_range_hamiltonianEndEquiv (Q : ι → QuadraticForm ℝ 
   exact submodule_span_le_lieSpan
 
 /-- The Hamiltonian endomorphism of a form in the span of a family lies in the Lie subalgebra of
-`sp(V, ω)` generated by the Hamiltonian endomorphisms of the family. -/
+$`sp(V, \omega)` generated by the Hamiltonian endomorphisms of the family. -/
 theorem hamiltonianEndEquiv_mem_lieSpan_of_mem_span {Q : ι → QuadraticForm ℝ V}
     {R : QuadraticForm ℝ V} (hR : R ∈ Submodule.span ℝ (Set.range Q)) :
     ω.hamiltonianEndEquiv R ∈ lieSpan ℝ (skewAdjointLieSubalgebra ω.toBilinForm)
@@ -160,7 +171,7 @@ theorem hamiltonianEndEquiv_mem_lieSpan_of_mem_span {Q : ι → QuadraticForm �
   have h := Submodule.mem_map_of_mem (f := ω.hamiltonianEndEquiv.toLinearMap) hR
   rwa [Submodule.map_span, ← Set.range_comp] at h
 
-/-- The Lie subalgebra of `sp(V, ω)` generated by the Hamiltonian endomorphisms of a
+/-- The Lie subalgebra of $`sp(V, \omega)` generated by the Hamiltonian endomorphisms of a
 Poisson-commuting family is abelian. -/
 theorem isLieAbelian_lieSpan_hamiltonianEndEquiv {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) :
@@ -170,9 +181,10 @@ theorem isLieAbelian_lieSpan_hamiltonianEndEquiv {Q : ι → QuadraticForm ℝ V
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
   rw [← hamiltonianEndEquiv_quadraticPoissonBracket, hQ, map_zero]
 
-/-- For a Poisson-commuting family `Q`, the Hamiltonian endomorphism of a form `R` lies in the Lie
-subalgebra of `sp(V, ω)` generated by the Hamiltonian endomorphisms of `Q` exactly when `R` lies
-in the span of `Q`: that Lie subalgebra is abelian, hence is their linear span. -/
+/-- For a Poisson-commuting family {lean}`Q`, the Hamiltonian endomorphism of a form {lean}`R` lies
+in the Lie subalgebra of $`sp(V, \omega)` generated by the Hamiltonian endomorphisms of {lean}`Q`
+exactly when {lean}`R` lies in the span of {lean}`Q`: that Lie subalgebra is abelian, hence is their
+linear span. -/
 theorem hamiltonianEndEquiv_mem_lieSpan_iff {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) {R : QuadraticForm ℝ V} :
     ω.hamiltonianEndEquiv R ∈ lieSpan ℝ (skewAdjointLieSubalgebra ω.toBilinForm)
@@ -195,7 +207,7 @@ theorem isNondegenerateQuadraticFamily_iff_of_span_eq {Q : ι → QuadraticForm 
 
 /-! ### The normalizer criterion -/
 
-/-- The Lie subalgebra of `sp(V, ω)` generated by the Hamiltonian endomorphisms of a
+/-- The Lie subalgebra of $`sp(V, \omega)` generated by the Hamiltonian endomorphisms of a
 Poisson-commuting family is the image of the linear span of the family. -/
 private theorem toSubmodule_lieSpan_eq_map_span {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) :
@@ -207,9 +219,9 @@ private theorem toSubmodule_lieSpan_eq_map_span {Q : ι → QuadraticForm ℝ V}
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
   rw [← hamiltonianEndEquiv_quadraticPoissonBracket, hQ, map_zero]
 
-/-- **Nondegeneracy through the normalizer.** A Poisson-commuting family is nondegenerate as soon
-as every quadratic form whose Poisson brackets with the members of the family lie in its span
-lies in that span itself. The converse is `isNondegenerateQuadraticFamily_iff_forall_mem_span`. -/
+/-- *Nondegeneracy through the normalizer.* A Poisson-commuting family is nondegenerate as soon as
+every quadratic form whose Poisson brackets with the members of the family lie in its span lies in
+that span itself. The converse is {forward}`isNondegenerateQuadraticFamily_iff_forall_mem_span`. -/
 theorem isNondegenerateQuadraticFamily_of_forall_mem_span {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0)
     (hR : ∀ R, (∀ i, ω.quadraticPoissonBracket R (Q i) ∈ Submodule.span ℝ (Set.range Q)) →
@@ -231,7 +243,7 @@ theorem isNondegenerateQuadraticFamily_of_forall_mem_span {Q : ι → QuadraticF
   rw [← hamiltonianEndEquiv_quadraticPoissonBracket, ← mem_toSubmodule, hspan] at hi
   simpa using (Submodule.mem_map_equiv _).1 hi
 
-/-- **Nondegeneracy through the normalizer.** A Poisson-commuting family is nondegenerate exactly
+/-- *Nondegeneracy through the normalizer.* A Poisson-commuting family is nondegenerate exactly
 when every quadratic form whose Poisson brackets with the members of the family lie in its span
 lies in that span itself: the Cartan subalgebra it generates is self-normalizing. -/
 theorem isNondegenerateQuadraticFamily_iff_forall_mem_span {Q : ι → QuadraticForm ℝ V}
@@ -260,10 +272,11 @@ theorem isNondegenerateQuadraticFamily_iff_forall_mem_span {Q : ι → Quadratic
   rw [← mem_toSubmodule, hspan] at hmem
   simpa using (Submodule.mem_map_equiv _).1 hmem
 
-/-- **Invariance under linear symplectomorphisms.** If `e : V ≃ V'` carries `ω` to `ω'`, a family
-`Q` of quadratic forms on `V'` is nondegenerate for `ω'` exactly when its pullback `Q ∘ e` is
-nondegenerate for `ω`: conjugation by `e` is a Lie algebra isomorphism `sp(V, ω) ≃ sp(V', ω')`
-carrying `A_{Q ∘ e}` to `A_Q`. -/
+/-- *Invariance under linear symplectomorphisms.* If $`e : V \simeq V'` carries {lean}`ω` to
+{lean}`ω'`, a family {lean}`Q` of quadratic forms on {lean}`V'` is nondegenerate for {lean}`ω'`
+exactly when its pullback $`Q \circ e` is nondegenerate for {lean}`ω`: conjugation by {lean}`e` is a
+Lie algebra isomorphism $`sp(V, \omega) \simeq sp(V', \omega')` carrying $`A_{Q \circ e}` to $`A_Q`.
+-/
 theorem isNondegenerateQuadraticFamily_comp_iff {V' : Type*} [AddCommGroup V'] [Module ℝ V']
     [FiniteDimensional ℝ V'] {ω' : SymplecticForm V'} {e : V ≃ₗ[ℝ] V'}
     (he : IsSymplectomorphism ω ω' e) (Q : ι → QuadraticForm ℝ V') :
@@ -317,8 +330,8 @@ theorem isNondegenerateQuadraticFamily_reduction_iff_of_eq_top {U : Submodule �
   ext v
   simp
 
-/-- A family of multiples `c i • Q` of a single quadratic form, not all zero, is nondegenerate
-exactly when `Q` alone is: both span the line of `Q`. -/
+/-- A family of multiples {lean}`c i • Q` of a single quadratic form, not all zero, is nondegenerate
+exactly when {lean}`Q` alone is: both span the line of {lean}`Q`. -/
 theorem isNondegenerateQuadraticFamily_smul_iff {c : ι → ℝ} {i : ι} (hi : c i ≠ 0)
     (Q : QuadraticForm ℝ V) :
     ω.IsNondegenerateQuadraticFamily (fun j ↦ c j • Q) ↔
@@ -332,10 +345,10 @@ theorem isNondegenerateQuadraticFamily_smul_iff {c : ι → ℝ} {i : ι} (hi : 
       c i • Q ∈ Submodule.span ℝ (Set.range fun j ↦ c j • Q))
     rwa [smul_smul, inv_mul_cancel₀ hi, one_smul] at h
 
-/-- **Reduced families in the coordinates of a symplectic slice.** If `j : V₀ → V` has image in
-`U`, pulls `ω` back to the symplectic form `ω₀` and `V₀` has the dimension of the reduced space of
-`U`, then a family of reduced quadratic forms is nondegenerate exactly when the pullbacks `Q i ∘ j`
-of the original forms are nondegenerate for `ω₀`. -/
+/-- *Reduced families in the coordinates of a symplectic slice.* If $`j : V_0 \to V` has image in
+{lean}`U`, pulls {lean}`ω` back to the symplectic form {lean}`ω₀` and {lean}`V₀` has the dimension
+of the reduced space of {lean}`U`, then a family of reduced quadratic forms is nondegenerate exactly
+when the pullbacks $`Q i \circ j` of the original forms are nondegenerate for {lean}`ω₀`. -/
 theorem isNondegenerateQuadraticFamily_reduction_iff_of_slice {V₀ : Type*} [AddCommGroup V₀]
     [Module ℝ V₀] [FiniteDimensional ℝ V₀] {ω₀ : SymplecticForm V₀} {U : Submodule ℝ V}
     {j : V₀ →ₗ[ℝ] V} (hjU : ∀ a, j a ∈ U) (hjω : ∀ a b, ω (j a) (j b) = ω₀ a b)
@@ -350,9 +363,9 @@ theorem isNondegenerateQuadraticFamily_reduction_iff_of_slice {V₀ : Type*} [Ad
   ext a
   simp
 
-/-- **Regular elements give Cartan subalgebras.** A family of pairwise Poisson-commuting quadratic
+/-- *Regular elements give Cartan subalgebras.* A family of pairwise Poisson-commuting quadratic
 forms is nondegenerate as soon as the Engel subalgebra of the Hamiltonian endomorphism of some
-quadratic form `P` is contained in the Lie subalgebra the family generates. -/
+quadratic form {lean}`P` is contained in the Lie subalgebra the family generates. -/
 theorem isNondegenerateQuadraticFamily_of_engel_le
     {Q : ι → QuadraticForm ℝ V} (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0)
     (P : QuadraticForm ℝ V)
@@ -380,7 +393,7 @@ theorem exists_hamiltonianEnd_mul_self_eq_smul_one (hV : finrank ℝ V = 2) {Q :
   refine hv ((hinj.comp hinj) ?_)
   simpa [hc0] using LinearMap.congr_fun hc v
 
-/-- **Rank-zero nondegeneracy in dimension two.** On a two-dimensional symplectic vector space, a
+/-- *Rank-zero nondegeneracy in dimension two.* On a two-dimensional symplectic vector space, a
 single quadratic form is a nondegenerate family exactly when it is nondegenerate as a quadratic
 form. Such forms are the elliptic (definite) and hyperbolic (indefinite) ones. -/
 theorem isNondegenerateQuadraticFamily_const_iff [Nonempty ι] (hV : finrank ℝ V = 2)
@@ -416,10 +429,10 @@ end TwoDim
 
 /-! ### Regular semisimple elements -/
 
-/-- **The Engel subalgebra of a semisimple element is its centralizer.** If `P` has semisimple
-Hamiltonian endomorphism `A_P`, every quadratic form `R` with `A_R` in the Engel subalgebra of
-`A_P` in `sp(V, ω)` Poisson-commutes with `P`: `ad A_P` is semisimple on `sp(V, ω)`, so its
-generalized kernel is its kernel. -/
+/-- *The Engel subalgebra of a semisimple element is its centralizer.* If {lean}`P` has semisimple
+Hamiltonian endomorphism $`A_P`, every quadratic form {lean}`R` with $`A_R` in the Engel subalgebra
+of $`A_P` in $`sp(V, \omega)` Poisson-commutes with {lean}`P`: $`ad A_P` is semisimple on
+$`sp(V, \omega)`, so its generalized kernel is its kernel. -/
 theorem quadraticPoissonBracket_eq_zero_of_mem_engel {P R : QuadraticForm ℝ V}
     (hP : (ω.hamiltonianEnd P).IsSemisimple)
     (hR : ω.hamiltonianEndEquiv R ∈ engel ℝ (ω.hamiltonianEndEquiv P)) :
@@ -432,9 +445,10 @@ theorem quadraticPoissonBracket_eq_zero_of_mem_engel {P R : QuadraticForm ℝ V}
     ← hamiltonianEndEquiv_quadraticPoissonBracket, LinearEquiv.map_eq_zero_iff,
     ← neg_quadraticPoissonBracket, neg_eq_zero] at hR
 
-/-- **Regular semisimple elements give Cartan subalgebras.** A family of pairwise Poisson-commuting
-quadratic forms is nondegenerate as soon as some quadratic form `P` has semisimple Hamiltonian
-endomorphism and every quadratic form Poisson-commuting with `P` lies in the span of the family.
+/-- *Regular semisimple elements give Cartan subalgebras.* A family of pairwise Poisson-commuting
+quadratic forms is nondegenerate as soon as some quadratic form {lean}`P` has semisimple Hamiltonian
+endomorphism and every quadratic form Poisson-commuting with {lean}`P` lies in the span of the
+family.
 -/
 theorem isNondegenerateQuadraticFamily_of_isSemisimple {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) {P : QuadraticForm ℝ V}
@@ -446,13 +460,13 @@ theorem isNondegenerateQuadraticFamily_of_isSemisimple {Q : ι → QuadraticForm
   exact hamiltonianEndEquiv_mem_lieSpan_of_mem_span
     (hPQ R (quadraticPoissonBracket_eq_zero_of_mem_engel hP hX))
 
-/-- **Toral families spanning their centralizer are nondegenerate.** A family of pairwise
-Poisson-commuting quadratic forms whose Hamiltonian endomorphisms are semisimple is nondegenerate
-as soon as every quadratic form Poisson-commuting with all members of the family lies in its span:
-the abelian subalgebra of `sp(V, ω)` the family generates consists of semisimple elements, so its
+/-- *Toral families spanning their centralizer are nondegenerate.* A family of pairwise
+Poisson-commuting quadratic forms whose Hamiltonian endomorphisms are semisimple is nondegenerate as
+soon as every quadratic form Poisson-commuting with all members of the family lies in its span: the
+abelian subalgebra of $`sp(V, \omega)` the family generates consists of semisimple elements, so its
 normalizer is its centralizer. The converse is
-`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral`. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral")}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral`. -/
 theorem isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero
     {Q : ι → QuadraticForm ℝ V} (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0)
     (hs : ∀ i, (ω.hamiltonianEnd (Q i)).IsSemisimple)
@@ -485,9 +499,9 @@ variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [FiniteDimens
   {ω₁ : SymplecticForm V₁} {ω₂ : SymplecticForm V₂}
   {Q₁ : ι → QuadraticForm ℝ V₁} {Q₂ : κ → QuadraticForm ℝ V₂}
 
-/-- Two families of pairwise Poisson-commuting quadratic forms on `V₁` and `V₂`, extended by zero
-to the direct sum `V₁ × V₂`, form a family of pairwise Poisson-commuting quadratic forms for the
-direct-sum symplectic form. -/
+/-- Two families of pairwise Poisson-commuting quadratic forms on {lean}`V₁` and {lean}`V₂`,
+extended by zero to the direct sum $`V_1 \times V_2`, form a family of pairwise Poisson-commuting
+quadratic forms for the direct-sum symplectic form. -/
 theorem quadraticPoissonBracket_sumElim_prod_eq_zero
     (hQ₁ : ∀ i j, ω₁.quadraticPoissonBracket (Q₁ i) (Q₁ j) = 0)
     (hQ₂ : ∀ i j, ω₂.quadraticPoissonBracket (Q₂ i) (Q₂ j) = 0) (i j : ι ⊕ κ) :
@@ -498,10 +512,11 @@ theorem quadraticPoissonBracket_sumElim_prod_eq_zero
   rcases i with i | i <;> rcases j with j | j <;> ext <;>
     simp [quadraticPoissonBracket_prod, hQ₁, hQ₂]
 
-/-- **Centralizers in a direct sum.** Let `P₁` and `P₂` be quadratic forms on `V₁` and `V₂` whose
-Hamiltonian endomorphisms have coprime minimal polynomials, such that every quadratic form
-Poisson-commuting with `Pₖ` lies in the span of the family `Qₖ`. Then every quadratic form on
-`V₁ × V₂` Poisson-commuting with `P₁ ⊕ P₂` lies in the span of the two families extended by zero.
+/-- *Centralizers in a direct sum.* Let {lean}`P₁` and {lean}`P₂` be quadratic forms on {lean}`V₁`
+and {lean}`V₂` whose Hamiltonian endomorphisms have coprime minimal polynomials, such that every
+quadratic form Poisson-commuting with $`P_k` lies in the span of the family $`Q_k`. Then every
+quadratic form on $`V_1 \times V_2` Poisson-commuting with $`P_1 \oplus P_2` lies in the span of the
+two families extended by zero.
 -/
 theorem mem_span_sumElim_prod_of_quadraticPoissonBracket_eq_zero {P₁ : QuadraticForm ℝ V₁}
     {P₂ : QuadraticForm ℝ V₂}
@@ -552,7 +567,7 @@ theorem isSemisimple_hamiltonianEnd_of_finrank_eq_two (hV : finrank ℝ V = 2)
   simp [sq, hc, Algebra.algebraMap_eq_smul_one]
 
 /-- On a symplectic plane, every quadratic form Poisson-commuting with a nondegenerate quadratic
-form `Q` is a multiple of `Q`. -/
+form {lean}`Q` is a multiple of {lean}`Q`. -/
 theorem mem_span_singleton_of_quadraticPoissonBracket_eq_zero (hV : finrank ℝ V = 2)
     (hQ : Q.Nondegenerate) {R : QuadraticForm ℝ V} (hR : ω.quadraticPoissonBracket R Q = 0) :
     R ∈ ℝ ∙ Q := by
@@ -583,19 +598,20 @@ variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   (ω : SymplecticForm E)
 
-/-- A point `x` is a **nondegenerate rank-zero point** of a `C²` map `F : E → G` on a symplectic
-vector space `(E, ω)` when the differential of `F` vanishes at `x` and the Hessians at `x` of the
-functions `ℓ ∘ F`, for `ℓ` a linear functional on `G`, form a nondegenerate family: their
-Hamiltonian endomorphisms generate a Cartan subalgebra of `sp(E, ω)`. For `G = ℝⁿ` these are the
-Hessians of the components of `F` (`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_pi_iff`).
+/-- A point {lean}`x` is a *nondegenerate rank-zero point* of a $`C^2` map $`F : E \to G` on a
+symplectic vector space $`(E, \omega)` when the differential of {lean}`F` vanishes at {lean}`x` and
+the Hessians at {lean}`x` of the functions $`\mathcal{l} \circ F`, for $`\mathcal{l}` a linear
+functional on {lean}`G`, form a nondegenerate family: their Hamiltonian endomorphisms generate a
+Cartan subalgebra of $`sp(E, \omega)`. For $`G = \mathbb{R}^n` these are the Hessians of the
+components of {lean}`F` ({forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_pi_iff`).
 -/
 @[mk_iff]
 structure IsNondegenerateRankZeroPoint (F : E → G) (x : E) : Prop where
-  /-- The map is `C²` at the point. -/
+  /-- The map is $`C^2` at the point. -/
   contDiffAt : ContDiffAt ℝ 2 F x
   /-- The differential vanishes at the point. -/
   fderiv_eq_zero : fderiv ℝ F x = 0
-  /-- The Hessians of the functions `ℓ ∘ F` form a nondegenerate family. -/
+  /-- The Hessians of the functions $`\mathcal{l} \circ F` form a nondegenerate family. -/
   isNondegenerateQuadraticFamily :
     ω.IsNondegenerateQuadraticFamily fun ℓ : G →L[ℝ] ℝ ↦ hessianQuadraticForm (ℓ ∘ F) x
 
@@ -610,8 +626,8 @@ theorem IsNondegenerateRankZeroPoint.congr_of_eventuallyEq {F' : E → G}
   convert h.isNondegenerateQuadraticFamily using 2 with ℓ
   exact hessianQuadraticForm_congr_of_eventuallyEq (hF.fun_comp ℓ).symm
 
-/-- A nondegenerate rank-zero point may be tested on any family of quadratic forms that, at a `C²`
-critical point, spans the same space as the Hessians of the functions `ℓ ∘ F`. -/
+/-- A nondegenerate rank-zero point may be tested on any family of quadratic forms that, at a $`C^2`
+critical point, spans the same space as the Hessians of the functions $`\mathcal{l} \circ F`. -/
 theorem isNondegenerateRankZeroPoint_iff_of_span_eq {κ : Type*} {Q : κ → QuadraticForm ℝ E}
     (h : ContDiffAt ℝ 2 F x → fderiv ℝ F x = 0 →
       Submodule.span ℝ (Set.range fun ℓ : G →L[ℝ] ℝ ↦ hessianQuadraticForm (ℓ ∘ F) x) =
@@ -622,17 +638,18 @@ theorem isNondegenerateRankZeroPoint_iff_of_span_eq {κ : Type*} {Q : κ → Qua
       (h hx.contDiffAt hx.fderiv_eq_zero)).1 hx.isNondegenerateQuadraticFamily⟩,
     fun ⟨hF, h0, hQ⟩ ↦ ⟨hF, h0, (isNondegenerateQuadraticFamily_iff_of_span_eq (h hF h0)).2 hQ⟩⟩
 
-/-- **Nondegenerate rank-zero points in coordinates.** For `F = (F₁, …, Fₙ) : E → ℝⁿ`, a point is a
-nondegenerate rank-zero point exactly when it is a `C²` critical point of `F` at which the Hessians
-of the components `Fᵢ` form a nondegenerate family. -/
+/-- *Nondegenerate rank-zero points in coordinates.* For
+$`F = (F_1, \ldots, F_n) : E \to \mathbb{R}^n`, a point is a nondegenerate rank-zero point exactly
+when it is a $`C^2` critical point of {lean}`F` at which the Hessians of the components $`F_i` form
+a nondegenerate family. -/
 theorem isNondegenerateRankZeroPoint_pi_iff {ι : Type*} [Fintype ι] {F : E → ι → ℝ} :
     ω.IsNondegenerateRankZeroPoint F x ↔ ContDiffAt ℝ 2 F x ∧ fderiv ℝ F x = 0 ∧
       ω.IsNondegenerateQuadraticFamily fun i ↦ hessianQuadraticForm (fun y ↦ F y i) x :=
   isNondegenerateRankZeroPoint_iff_of_span_eq fun hF _ ↦ span_range_hessianQuadraticForm_pi hF
 
-/-- **Nondegenerate rank-zero points of one Hamiltonian on a symplectic plane.** On a
-two-dimensional symplectic vector space, a point is a nondegenerate rank-zero point of a function
-`H` exactly when it is a nondegenerate critical point of `H` in the sense of Morse theory. -/
+/-- *Nondegenerate rank-zero points of one Hamiltonian on a symplectic plane.* On a two-dimensional
+symplectic vector space, a point is a nondegenerate rank-zero point of a function {lean}`H` exactly
+when it is a nondegenerate critical point of {lean}`H` in the sense of Morse theory. -/
 theorem isNondegenerateRankZeroPoint_iff_isNondegenerateCriticalPoint (hE : finrank ℝ E = 2)
     {H : E → ℝ} : ω.IsNondegenerateRankZeroPoint H x ↔ IsNondegenerateCriticalPoint H x := by
   rw [isNondegenerateCriticalPoint_iff_hessianQuadraticForm_nondegenerate,

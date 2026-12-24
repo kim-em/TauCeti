@@ -15,112 +15,128 @@ import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Slice.MomentMap
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of a moment map are Morse–Bott
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ`, with moment
-map `μ : M → 𝔤*`, and let `ξ ∈ 𝔤`. Write `T_ξ` for the closure of `{exp (t ξ) | t ∈ ℝ}`
-(`TauCeti.Lie.closedOneParameterSubgroup ξ`). The critical set of the component `μ^ξ = ⟨μ, ξ⟩` is
-the fixed-point set `M^{T_ξ}` (`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints`),
-and at a critical point `p` the null space of the Hessian of `μ^ξ` is the space of tangent vectors
-fixed by the differentials of all elements of `T_ξ`
-(`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_zero_iff`), the fixed tangent subspace
-`TauCeti.fixedTangentSubspace`. This file proves that `μ^ξ` is a **Morse–Bott function** when
-`T_ξ` preserves a smooth Riemannian metric, for instance when `G` is compact and `M` is σ-compact:
-for manifolds modelled on a finite-dimensional real vector space (model `𝓘(ℝ, E')`), its critical
-set is a disjoint union of embedded submanifolds, along each of which the null space of the Hessian
-is exactly the tangent space. Unqualified names below are in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`.
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma`, with
+moment map $`\mu : M \to \mathfrak{g}^*`, and let $`\xi \in \mathfrak{g}`. Write $`T_{\xi}` for the
+closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` ({name}`TauCeti.Lie.closedOneParameterSubgroup`
+applied to ξ). The critical set of the component $`\mu^{\xi} = \langle\mu, \xi\rangle` is the
+fixed-point set $`M^{T_{\xi}}`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints`), and at a critical point
+$`p` the null space of the Hessian of $`\mu^{\xi}` is the space of tangent vectors fixed by the
+differentials of all elements of $`T_{\xi}`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_zero_iff`), the fixed tangent
+subspace {name}`TauCeti.fixedTangentSubspace`. This file proves that $`\mu^{\xi}` is a *Morse–Bott
+function* when $`T_{\xi}` preserves a smooth Riemannian metric, for instance when $`G` is compact
+and $`M` is σ-compact: for manifolds modelled on a finite-dimensional real vector space (model
+$`\mathcal{I}(\mathbb{R}, E')`), its critical set is a disjoint union of embedded submanifolds,
+along each of which the null space of the Hessian is exactly the tangent space. Unqualified names
+below are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-The submanifolds come from the fixed locus of a group of isometries. When `T_ξ` preserves a smooth
-Riemannian metric, the points of `M^{T_ξ}` whose fixed tangent subspace has dimension `d` form an
-embedded submanifold `M^{T_ξ}_d` whose tangent space at each point is that fixed tangent subspace
-(`TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`), and these sets partition `M^{T_ξ}`
-(`TauCeti.iUnion_fixedPointsOfFinrank`, `TauCeti.pairwise_disjoint_fixedPointsOfFinrank`).
-Comparing the two descriptions of the fixed tangent subspace, each `M^{T_ξ}_d` is a nondegenerate
-critical submanifold of `μ^ξ` (`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank`),
-and so is every subset of `M^{T_ξ}_d` which is open in `M^{T_ξ}`, such as a connected component of
-the critical set or a union of orbits of a group commuting with `T_ξ` that is open in `M^{T_ξ}`
-(`exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank`).
-The comparison itself holds for every smooth embedding into `M^{T_ξ}` whose tangent images contain
-the fixed tangent subspaces (`isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le`).
+The submanifolds come from the fixed locus of a group of isometries. When $`T_{\xi}` preserves a
+smooth Riemannian metric, the points of $`M^{T_{\xi}}` whose fixed tangent subspace has dimension
+$`d` form an embedded submanifold $`M^{T_{\xi}}_d` whose tangent space at each point is that fixed
+tangent subspace ({name}`TauCeti.exists_isSmoothEmbedding_fixedPointsOfFinrank`), and these sets
+partition $`M^{T_{\xi}}` ({name}`TauCeti.iUnion_fixedPointsOfFinrank`,
+{name}`TauCeti.pairwise_disjoint_fixedPointsOfFinrank`). Comparing the two descriptions of the fixed
+tangent subspace, each $`M^{T_{\xi}}_d` is a nondegenerate critical submanifold of $`\mu^{\xi}`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank)}`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank`),
+and so is every subset of $`M^{T_{\xi}}_d` which is open in $`M^{T_{\xi}}`, such as a connected
+component of the critical set or a union of orbits of a group commuting with $`T_{\xi}` that is open
+in $`M^{T_{\xi}}`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank)}`exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank`).
+The comparison itself holds for every smooth embedding into $`M^{T_{\xi}}` whose tangent images
+contain the fixed tangent subspaces
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le)}`isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le`).
 
-For a compact group `G` acting on a σ-compact manifold, averaging a Riemannian metric over `G`
-gives an invariant one (`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`), so no metric
-needs to be supplied: every component of the moment map of a compact symplectic action, in
+For a compact group $`G` acting on a σ-compact manifold, averaging a Riemannian metric over $`G`
+gives an invariant one ({name}`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`), so no
+metric needs to be supplied: every component of the moment map of a compact symplectic action, in
 particular of a Hamiltonian torus action, is Morse–Bott
-(`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace`). Since the sets
-`M^{T_ξ}_d` partition the critical set, every critical point lies on one of these critical
-submanifolds, so `μ^ξ` is then a Morse–Bott function in the intrinsic sense of
-`TauCeti.IsMorseBott` (`isMorseBott`): near each critical point a smooth chart flattens the critical
-set onto a linear subspace, whose preimage under the derivative of the chart is the kernel of the
-Hessian. By `TauCeti.IsMorseBott.exists_isMorseBottFamily`, the connected components of
-`M^{T_ξ}` then form a Morse–Bott family of `μ^ξ`, to which the Morse–Bott inequalities and the
-Euler characteristic formula apply. For a torus
-`T` and a generic `ξ`, `T_ξ = T`; when `T_ξ = G`, the critical submanifolds are the sets `M^G_d`,
-the unions of the `d`-dimensional components of the fixed-point set `M^G`.
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace)}`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace`).
+Since the sets $`M^{T_{\xi}}_d` partition the critical set, every critical point lies on one of
+these critical submanifolds, so $`\mu^{\xi}` is then a Morse–Bott function in the intrinsic sense of
+{name}`TauCeti.IsMorseBott`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isMorseBott)}`isMorseBott`): near each critical
+point a smooth chart flattens the critical set onto a linear subspace, whose preimage under the
+derivative of the chart is the kernel of the Hessian. By
+{name}`TauCeti.IsMorseBott.exists_isMorseBottFamily`, the connected components of $`M^{T_{\xi}}`
+then form a Morse–Bott family of $`\mu^{\xi}`, to which the Morse–Bott inequalities and the Euler
+characteristic formula apply. For a torus $`T` and a generic $`\xi`, $`T_{\xi} = T`; when
+$`T_{\xi} = G`, the critical submanifolds are the sets $`M^G_d`, the unions of the $`d`-dimensional
+components of the fixed-point set $`M^G`.
 
 For a compact group acting by symplectomorphisms on a σ-compact manifold, the Morse index and the
-coindex of `μ^ξ` at every critical point `p` are even (`even_manifoldMorseIndex`,
-`even_manifoldMorseIndex_neg`). The Hessian at `p` is `σ_p(A v, w)` for the infinitesimal isotropy
-action `A` of `ξ` on `T_p M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_eval₂_deriv`). Being the derivative of
-a curve of symplectic maps commuting with an invariant compatible complex structure `J_p`, `A` lies
-in `sp(T_p M, σ_p)` and is complex linear for `J_p`, as is the linearized action of every element
-of the isotropy algebra of `p`
-(`exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), so it rotates the planes of a Darboux basis
-and its quadratic Hamiltonian has indices of inertia twice the numbers of its negative and
-positive rotation frequencies (`TauCeti.SymplecticForm.even_sigNeg_hamiltonianEndEquiv_symm`).
+coindex of $`\mu^{\xi}` at every critical point $`p` are even
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex)}`even_manifoldMorseIndex`,
+{forward (full := TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex_neg)}`even_manifoldMorseIndex_neg`).
+The Hessian at $`p` is $`\sigma_p(A v, w)` for the infinitesimal isotropy action $`A` of $`\xi` on
+$`T_p M` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_eval₂_deriv`). Being the
+derivative of a curve of symplectic maps commuting with an invariant compatible complex structure
+$`J_p`, $`A` lies in $`sp(T_p M, \sigma_p)` and is complex linear for $`J_p`, as is the linearized
+action of every element of the isotropy algebra of $`p`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap)}`exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), so it rotates the planes of a
+Darboux basis and its quadratic Hamiltonian has indices of inertia twice the numbers of its negative
+and positive rotation frequencies
+({name}`TauCeti.SymplecticForm.even_sigNeg_hamiltonianEndEquiv_symm`).
 
-The critical submanifolds `M^{T_ξ}_d` can be refined by a symmetry. A closed subgroup `Z` of a
-compact `G` commuting with `T_ξ` maps each `M^{T_ξ}_d` to itself
-(`TauCeti.smul_mem_fixedPointsOfFinrank_iff`), and its orbits are compact. If it has finitely many
-orbits on the critical set, each of them is therefore open in the part `M^{T_ξ}_d` containing it,
-so it is again a Morse–Bott critical submanifold of `μ^ξ`
-(`exists_isNondegenerateCriticalSubmanifold_orbit`). On a coadjoint orbit this applies to the
-adjoint stabilizer of `ξ` and the orbits of critical points of a height.
+The critical submanifolds $`M^{T_{\xi}}_d` can be refined by a symmetry. A closed subgroup $`Z` of a
+compact $`G` commuting with $`T_{\xi}` maps each $`M^{T_{\xi}}_d` to itself
+({name}`TauCeti.smul_mem_fixedPointsOfFinrank_iff`), and its orbits are compact. If it has finitely
+many orbits on the critical set, each of them is therefore open in the part $`M^{T_{\xi}}_d`
+containing it, so it is again a Morse–Bott critical submanifold of $`\mu^{\xi}`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_orbit)}`exists_isNondegenerateCriticalSubmanifold_orbit`).
+On a coadjoint orbit this applies to the adjoint stabilizer of $`\xi` and the orbits of critical
+points of a height.
 
-Neither closedness of `σ`, equivariance of `μ` nor compactness of `M` is used.
+Neither closedness of $`\sigma`, equivariance of $`\mu` nor compactness of $`M` is used.
 
 ## Main results
 
-Unless otherwise noted, declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+Unless otherwise noted, declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le`: a smooth embedding into
-  `M^{T_ξ}` whose tangent images contain the fixed tangent subspaces of `T_ξ` is a Morse–Bott
-  critical submanifold of `μ^ξ`.
-* `criticalPoints_eq_iUnion_fixedPointsOfFinrank`: the critical set of `μ^ξ` is the union of the
-  sets `M^{T_ξ}_d`.
-* `exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank`: if `T_ξ` acts by
-  isometries of a smooth metric, each subset of `M^{T_ξ}_d` open in `M^{T_ξ}` is a Morse–Bott
-  critical submanifold of `μ^ξ`, with tangent spaces the fixed tangent subspaces.
-* `exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank`: in particular so is each
-  `M^{T_ξ}_d`.
-* `exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank_of_compactSpace`,
-  `exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace`: the same for
-  a compact group acting on a σ-compact manifold, without a metric.
-* `isMorseBott`: for a compact group acting on a σ-compact manifold modelled on a
-  finite-dimensional space, every component `μ^ξ` is a Morse–Bott function.
-* `exists_isNondegenerateCriticalSubmanifold_orbit`: if a closed subgroup commuting with `T_ξ` has
-  finitely many orbits on the critical set of `μ^ξ`, each of these orbits is a Morse–Bott critical
-  submanifold of `μ^ξ`.
-* `even_manifoldMorseIndex`, `even_manifoldMorseIndex_neg`: for a compact group acting by
-  symplectomorphisms on a σ-compact manifold, the index and the coindex of `μ^ξ` at every critical
-  point are even.
-* `exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: for a compact group preserving `σ`, the linearized
-  isotropy action at `p` lies in `sp(T_p M, σ_p)` and is complex linear for a complex structure
-  compatible with `σ_p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le)}`isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le`:
+  a smooth embedding into $`M^{T_{\xi}}` whose tangent images contain the fixed tangent subspaces of
+  $`T_{\xi}` is a Morse–Bott critical submanifold of $`\mu^{\xi}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_iUnion_fixedPointsOfFinrank)}`criticalPoints_eq_iUnion_fixedPointsOfFinrank`:
+  the critical set of $`\mu^{\xi}` is the union of the sets $`M^{T_{\xi}}_d`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank)}`exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank`:
+  if $`T_{\xi}` acts by isometries of a smooth metric, each subset of $`M^{T_{\xi}}_d` open in
+  $`M^{T_{\xi}}` is a Morse–Bott critical submanifold of $`\mu^{\xi}`, with tangent spaces the fixed
+  tangent subspaces.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank)}`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank`:
+  in particular so is each $`M^{T_{\xi}}_d`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank_of_compactSpace)}`exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank_of_compactSpace`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace)}`exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace`:
+  the same for a compact group acting on a σ-compact manifold, without a metric.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isMorseBott)}`isMorseBott`: for a compact
+  group acting on a σ-compact manifold modelled on a finite-dimensional space, every component
+  $`\mu^{\xi}` is a Morse–Bott function.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_orbit)}`exists_isNondegenerateCriticalSubmanifold_orbit`:
+  if a closed subgroup commuting with $`T_{\xi}` has finitely many orbits on the critical set of
+  $`\mu^{\xi}`, each of these orbits is a Morse–Bott critical submanifold of $`\mu^{\xi}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex)}`even_manifoldMorseIndex`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex_neg)}`even_manifoldMorseIndex_neg`:
+  for a compact group acting by symplectomorphisms on a σ-compact manifold, the index and the
+  coindex of $`\mu^{\xi}` at every critical point are even.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap)}`exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: for a compact group preserving
+  $`\sigma`, the linearized isotropy action at $`p` lies in $`sp(T_p M, \sigma_p)` and is complex
+  linear for a complex structure compatible with $`\sigma_p`.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the components of the moment map are Morse–Bott functions).
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, § 3.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -144,12 +160,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [T2Space M] [SigmaCompactSpace M] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
   {σ : SmoothTwoForm I' M}
 
-/-- **The linearized isotropy action is complex linear for an invariant complex structure.** Let a
-compact group act on a σ-compact manifold, preserving a nondegenerate two-form `σ`. Then `T_p M`
-has a complex structure `J`, compatible with `σ_p`, such that for every `ξ` in the isotropy algebra
-of `p` the linearized isotropy action `A_ξ` (`TauCeti.isotropyLinearization`) lies in
-`sp(T_p M, σ_p)` and is complex linear for `J`. Here `J` is the value at `p` of an invariant
-compatible almost complex structure. -/
+/-- *The linearized isotropy action is complex linear for an invariant complex structure.* Let a
+compact group act on a σ-compact manifold, preserving a nondegenerate two-form {lean}`σ`. Then
+$`T_p M` has a complex structure $`J`, compatible with $`\sigma_p`, such that for every $`\xi` in
+the isotropy algebra of {lean}`p` the linearized isotropy action $`A_{\xi}`
+({name}`TauCeti.isotropyLinearization`) lies in $`sp(T_p M, \sigma_p)` and is complex linear for
+$`J`. Here $`J` is the value at {lean}`p` of an invariant compatible almost complex structure. -/
 theorem exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap
     (hσ : σ.IsNondegenerate)
     (hσG : ∀ (a : G) (x : M) (u v : TangentSpace I' x),
@@ -196,17 +212,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ξ : GroupLieAlgebra I G}
 
 omit [T2Space G] [IsTopologicalGroup G] [I'.Boundaryless] [T2Space M] in
-/-- At a critical point of `μ^ξ`, the fundamental vector field `ξ_M` vanishes. -/
+/-- At a critical point of $`\mu^{\xi}`, the fundamental vector field $`\xi_M` vanishes. -/
 private theorem fundamentalVectorField_eq_zero_of_mem_criticalPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     {p : M} (hp : p ∈ criticalPoints I' fun y ↦ μ y ξ) : fundamentalVectorField I' ξ p = 0 := by
   rw [← InfinitesimalAction.fundamental_apply]
   exact (h.mem_criticalPoints_iff (hσ.nondegenerate_bilinFormAt _) ξ).1 hp
 
-/-- **A moment map component is Morse–Bott along the fixed submanifolds of `T_ξ`.** Let `i` be a
-smooth embedding whose points are fixed by the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}`, and whose
-tangent image at each point contains the tangent vectors fixed by the differentials of all
-elements of `T_ξ`. Then `i` is a nondegenerate critical submanifold of the component `μ^ξ`. -/
+/-- *A moment map component is Morse–Bott along the fixed submanifolds of $`T_{\xi}`.* Let {lean}`i`
+be a smooth embedding whose points are fixed by the closure $`T_{\xi}` of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, and whose tangent image at each point contains the tangent
+vectors fixed by the differentials of all elements of $`T_{\xi}`. Then {lean}`i` is a nondegenerate
+critical submanifold of the component $`\mu^{\xi}`. -/
 theorem isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hσ : σ.IsNondegenerate) {E'' H'' S : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
@@ -224,9 +241,9 @@ theorem isNondegenerateCriticalSubmanifold_of_fixedTangentSubspace_le
   exact fun g ↦ (h.criticalHessian_apply_eq_zero_iff hσ
     (h.fundamentalVectorField_eq_zero_of_mem_criticalPoints hσ (hcrit s)) v).1 hv g g.property
 
-/-- **The critical set of `μ^ξ` is the union of the fixed sets `M^{T_ξ}_d`**, the points fixed by
-the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}` at which the fixed tangent subspace of `T_ξ` has
-dimension `d`. -/
+/-- *The critical set of $`\mu^{\xi}` is the union of the fixed sets $`M^{T_{\xi}}_d`*, the points
+fixed by the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` at which the fixed
+tangent subspace of $`T_{\xi}` has dimension $`d`. -/
 theorem criticalPoints_eq_iUnion_fixedPointsOfFinrank
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hσ : σ.IsNondegenerate) (ξ : GroupLieAlgebra I G) :
@@ -238,11 +255,11 @@ section Index
 
 variable [CompactSpace G] [SigmaCompactSpace M]
 
-/-- At a critical point `p` of `μ^ξ`, for a compact group acting by symplectomorphisms on a
-σ-compact manifold, the Hessian of `μ^ξ` is twice the quadratic Hamiltonian of an element `A` of
-`sp(T_p M, σ_p)` which is complex linear for a complex structure compatible with `σ_p`. Here `A` is
-the infinitesimal isotropy action of `ξ` at `p`, and the complex structure is the value at `p` of an
-invariant compatible one. -/
+/-- At a critical point {lean}`p` of $`\mu^{\xi}`, for a compact group acting by symplectomorphisms
+on a σ-compact manifold, the Hessian of $`\mu^{\xi}` is twice the quadratic Hamiltonian of an
+element $`A` of $`sp(T_p M, \sigma_p)` which is complex linear for a complex structure compatible
+with $`\sigma_p`. Here $`A` is the infinitesimal isotropy action of {lean}`ξ` at {lean}`p`, and the
+complex structure is the value at {lean}`p` of an invariant compatible one. -/
 private theorem exists_toQuadraticMap_criticalHessian_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ (a : G) (x : M) (u v : TangentSpace I' x),
@@ -276,9 +293,9 @@ private theorem exists_toQuadraticMap_criticalHessian_eq
   exact congrArg (σ.eval₂ p · v)
     (congrFun (ContinuousLinearMap.coe_coe (isotropyLinearization I' p ⟨ξ, hξ⟩)) v).symm
 
-/-- **Moment map components have even Morse index.** For a compact Lie group acting smoothly by
-symplectomorphisms of a σ-compact manifold, with moment map `μ`, the Morse index of the component
-`μ^ξ` at every critical point is even. -/
+/-- *Moment map components have even Morse index.* For a compact Lie group acting smoothly by
+symplectomorphisms of a σ-compact manifold, with moment map {lean}`μ`, the Morse index of the
+component $`\mu^{\xi}` at every critical point is even. -/
 theorem even_manifoldMorseIndex
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ (a : G) (x : M) (u v : TangentSpace I' x),
@@ -290,9 +307,9 @@ theorem even_manifoldMorseIndex
     QuadraticForm.sigNeg_smul_of_pos _ two_pos]
   exact SymplecticForm.even_sigNeg_hamiltonianEndEquiv_symm hJ A hA
 
-/-- **Moment map components have even coindex.** For a compact Lie group acting smoothly by
-symplectomorphisms of a σ-compact manifold, with moment map `μ`, the Morse index of `-μ^ξ`, the
-coindex of `μ^ξ`, at every critical point is even. -/
+/-- *Moment map components have even coindex.* For a compact Lie group acting smoothly by
+symplectomorphisms of a σ-compact manifold, with moment map {lean}`μ`, the Morse index of
+$`-\mu^{\xi}`, the coindex of $`\mu^{\xi}`, at every critical point is even. -/
 theorem even_manifoldMorseIndex_neg
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ (a : G) (x : M) (u v : TangentSpace I' x),
@@ -320,13 +337,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {ξ : GroupLieAlgebra I G}
 
-/-- **Open parts of the critical set of a single dimension are Morse–Bott.** Suppose that the
-closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}` acts by isometries of a smooth Riemannian metric. Let `s` be
-a subset of the fixed set `M^{T_ξ}`, the critical set of `μ^ξ`, which is open in it and at whose
-points the fixed tangent subspace of `T_ξ` has dimension `d`. For every subspace `L` of the model of
-dimension `d`, `s` is a smooth manifold modelled on `L` whose inclusion into `M` is a smooth
-embedding and a nondegenerate critical submanifold of the component `μ^ξ`, with tangent image at
-each point the fixed tangent subspace of `T_ξ`. -/
+/-- *Open parts of the critical set of a single dimension are Morse–Bott.* Suppose that the closure
+$`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` acts by isometries of a smooth Riemannian
+metric. Let {lean}`s` be a subset of the fixed set $`M^{T_{\xi}}`, the critical set of $`\mu^{\xi}`,
+which is open in it and at whose points the fixed tangent subspace of $`T_{\xi}` has dimension
+{lean}`d`. For every subspace {lean}`L` of the model of dimension {lean}`d`, {lean}`s` is a smooth
+manifold modelled on {lean}`L` whose inclusion into {lean}`M` is a smooth embedding and a
+nondegenerate critical submanifold of the component $`\mu^{\xi}`, with tangent image at each point
+the fixed tangent subspace of $`T_{\xi}`. -/
 theorem exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E') x)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E') ∞ E' (fun x : M ↦ TangentSpace 𝓘(ℝ, E') x)]
@@ -355,13 +373,14 @@ theorem exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank
   · exact (mem_fixedPointsOfFinrank.1 (hsd y.property)).1
   · exact (hrange y).ge
 
-/-- **The components of a moment map are Morse–Bott.** Suppose that the closure `T_ξ` of
-`{exp (t ξ) | t ∈ ℝ}` acts by isometries of a smooth Riemannian metric. For every subspace `L` of
-the model of dimension `d`, the set `M^{T_ξ}_d` of points fixed by `T_ξ` whose fixed tangent
-subspace has dimension `d` is a smooth manifold modelled on `L` whose inclusion into `M` is a
-smooth embedding and a nondegenerate critical submanifold of the component `μ^ξ`, with tangent
-image at each point the fixed tangent subspace of `T_ξ`. These sets cover the critical set of `μ^ξ`
-(`criticalPoints_eq_iUnion_fixedPointsOfFinrank`). -/
+/-- *The components of a moment map are Morse–Bott.* Suppose that the closure $`T_{\xi}` of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` acts by isometries of a smooth Riemannian metric. For every
+subspace {lean}`L` of the model of dimension {lean}`d`, the set $`M^{T_{\xi}}_d` of points fixed by
+$`T_{\xi}` whose fixed tangent subspace has dimension {lean}`d` is a smooth manifold modelled on
+{lean}`L` whose inclusion into {lean}`M` is a smooth embedding and a nondegenerate critical
+submanifold of the component $`\mu^{\xi}`, with tangent image at each point the fixed tangent
+subspace of $`T_{\xi}`. These sets cover the critical set of $`\mu^{\xi}`
+({name}`criticalPoints_eq_iUnion_fixedPointsOfFinrank`). -/
 theorem exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E') x)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E') ∞ E' (fun x : M ↦ TangentSpace 𝓘(ℝ, E') x)]
@@ -388,14 +407,16 @@ theorem exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank
     (isOpen_preimage_val_fixedPointsOfFinrank (K := Lie.closedOneParameterSubgroup ξ)
       (fun g ↦ hK g g.property) d)
 
-/-- **Open parts of the critical set of a compact group action are Morse–Bott.** For a compact Lie
-group `G` acting smoothly on a σ-compact manifold with a nondegenerate two-form `σ` and moment map
-`μ`, let `s` be a subset of the fixed set `M^{T_ξ}` of the closure `T_ξ` of
-`{exp (t ξ) | t ∈ ℝ}`, the critical set of `μ^ξ`, which is open in it and at whose points the fixed
-tangent subspace of `T_ξ` has dimension `d`. For every subspace `L` of the model of dimension `d`,
-`s` is a smooth manifold modelled on `L` whose inclusion into `M` is a smooth embedding and a
-nondegenerate critical submanifold of the component `μ^ξ`, with tangent image at each point the
-fixed tangent subspace of `T_ξ`. -/
+/-- *Open parts of the critical set of a compact group action are Morse–Bott.* For a compact Lie
+group {lean}`G` acting smoothly on a σ-compact manifold with a nondegenerate two-form {lean}`σ` and
+moment map {lean}`μ`, let {lean}`s` be a subset of the fixed set $`M^{T_{\xi}}` of the closure
+$`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, the critical set of $`\mu^{\xi}`, which is
+open in it and at whose points the fixed tangent subspace of $`T_{\xi}` has dimension {lean}`d`. For
+every subspace {lean}`L` of the model of dimension {lean}`d`, {lean}`s` is a smooth manifold
+modelled on {lean}`L` whose inclusion into {lean}`M` is a smooth embedding and a nondegenerate
+critical submanifold of the component $`\mu^{\xi}`, with tangent image at each point the fixed
+tangent subspace of $`T_{\xi}`.
+-/
 theorem exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank_of_compactSpace
     [CompactSpace G] [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -414,13 +435,14 @@ theorem exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank
     h.exists_isNondegenerateCriticalSubmanifold_of_subset_fixedPointsOfFinrank hσ
       (fun a _ ↦ hG a) hL hsd hs
 
-/-- **The components of the moment map of a compact group action are Morse–Bott.** For a compact
-Lie group `G` acting smoothly on a σ-compact manifold with a nondegenerate two-form `σ` and moment
-map `μ`, and for every `ξ` in the Lie algebra and every subspace `L` of the model of dimension
-`d`, the set `M^{T_ξ}_d` of points fixed by the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}` whose
-fixed tangent subspace has dimension `d` is a smooth manifold modelled on `L` whose inclusion into
-`M` is a smooth embedding and a nondegenerate critical submanifold of the component `μ^ξ`, with
-tangent image at each point the fixed tangent subspace of `T_ξ`. -/
+/-- *The components of the moment map of a compact group action are Morse–Bott.* For a compact Lie
+group {lean}`G` acting smoothly on a σ-compact manifold with a nondegenerate two-form {lean}`σ` and
+moment map {lean}`μ`, and for every {lean}`ξ` in the Lie algebra and every subspace {lean}`L` of the
+model of dimension {lean}`d`, the set $`M^{T_{\xi}}_d` of points fixed by the closure $`T_{\xi}` of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` whose fixed tangent subspace has dimension {lean}`d` is a
+smooth manifold modelled on {lean}`L` whose inclusion into {lean}`M` is a smooth embedding and a
+nondegenerate critical submanifold of the component $`\mu^{\xi}`, with tangent image at each point
+the fixed tangent subspace of $`T_{\xi}`. -/
 theorem exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace
     [CompactSpace G] [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -440,12 +462,13 @@ theorem exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compac
   of_forall_riemannianBundle_inner_mfderiv I G fun hG ↦
     h.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank hσ (fun a _ ↦ hG a) hL
 
-/-- **The components of the moment map of a compact group action are Morse–Bott functions.** For
-a compact Lie group `G` acting smoothly on a σ-compact manifold with a nondegenerate two-form `σ`
-and moment map `μ`, and for every `ξ` in the Lie algebra, the component `μ^ξ` is a Morse–Bott
-function: near each critical point a smooth chart flattens the critical set, the fixed set of the
-closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}`, onto a linear subspace whose preimage under the derivative
-of the chart is the kernel of the Hessian of `μ^ξ` at each critical point of the chart. -/
+/-- *The components of the moment map of a compact group action are Morse–Bott functions.* For a
+compact Lie group {lean}`G` acting smoothly on a σ-compact manifold with a nondegenerate two-form
+{lean}`σ` and moment map {lean}`μ`, and for every {lean}`ξ` in the Lie algebra, the component
+$`\mu^{\xi}` is a Morse–Bott function: near each critical point a smooth chart flattens the critical
+set, the fixed set of the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, onto a
+linear subspace whose preimage under the derivative of the chart is the kernel of the Hessian of
+$`\mu^{\xi}` at each critical point of the chart. -/
 theorem isMorseBott [CompactSpace G] [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate) (ξ : GroupLieAlgebra I G) :
@@ -466,15 +489,17 @@ theorem isMorseBott [CompactSpace G] [SigmaCompactSpace M]
   simpa only [SmoothEmbedding.coe_ofIsSmoothEmbedding] using
     hcrit.exists_sliceChart le_rfl ⟨x, hd⟩
 
-/-- **Orbits of a centralizing subgroup on the critical set are Morse–Bott.** Let a compact Lie
-group `G` act smoothly on a σ-compact manifold with a nondegenerate two-form `σ` and moment map
-`μ`, let `ξ` be in the Lie algebra, and let `Z` be a closed subgroup commuting with the closure
-`T_ξ` of `{exp (t ξ) | t ∈ ℝ}` and having finitely many orbits on the critical set of `μ^ξ`. Let `p`
-be a critical point, `d` the dimension of the space of tangent vectors at `p` fixed by `T_ξ`, and
-`L` a subspace of the model of dimension `d`. Then `M^{T_ξ}_d` is a smooth manifold modelled on `L`
-whose inclusion into `M` is a smooth embedding, the `Z`-orbit of `p` is an open subset `U` of
-`M^{T_ξ}_d`, and the inclusion of `U` into `M` is a nondegenerate critical submanifold of `μ^ξ`,
-whose tangent space at each point is the space of tangent vectors fixed by `T_ξ`. -/
+/-- *Orbits of a centralizing subgroup on the critical set are Morse–Bott.* Let a compact Lie group
+{lean}`G` act smoothly on a σ-compact manifold with a nondegenerate two-form {lean}`σ` and moment
+map {lean}`μ`, let {lean}`ξ` be in the Lie algebra, and let {lean}`Z` be a closed subgroup commuting
+with the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` and having finitely many
+orbits on the critical set of $`\mu^{\xi}`. Let {lean}`p` be a critical point, {lean}`d` the
+dimension of the space of tangent vectors at {lean}`p` fixed by $`T_{\xi}`, and {lean}`L` a subspace
+of the model of dimension {lean}`d`. Then $`M^{T_{\xi}}_d` is a smooth manifold modelled on
+{lean}`L` whose inclusion into {lean}`M` is a smooth embedding, the {lean}`Z`-orbit of {lean}`p` is
+an open subset $`U` of $`M^{T_{\xi}}_d`, and the inclusion of $`U` into {lean}`M` is a nondegenerate
+critical submanifold of $`\mu^{\xi}`, whose tangent space at each point is the space of tangent
+vectors fixed by $`T_{\xi}`. -/
 theorem exists_isNondegenerateCriticalSubmanifold_orbit [CompactSpace G] [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate) {Z : Subgroup G} (hZc : IsClosed (Z : Set G))

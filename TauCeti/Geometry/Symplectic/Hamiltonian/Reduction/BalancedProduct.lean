@@ -9,82 +9,98 @@ public import TauCeti.Geometry.Lie.Subgroup.BalancedProduct
 public import TauCeti.Geometry.Symplectic.Coadjoint.Orbit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ShiftingForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orbit-reduction identity on `G ×_{G_c} Z`
+# The orbit-reduction identity on $`G \times_{G_c} Z`
 
-Let a Lie group `G` act smoothly by symplectomorphisms on `(M, σ)`, with moment map
-`μ : M → 𝔤*`, and fix `c ∈ 𝔤*` with coadjoint stabilizer `G_c` and coadjoint orbit `O = G ⧸ G_c`,
-carrying the Kirillov–Kostant–Souriau form `ω_KKS` (`Module.Dual.coadjointOrbitForm`). Let `Z` be
-a manifold on which `G_c` acts smoothly, with a smooth `G_c`-equivariant map `ι : Z → M` into the
-level `μ⁻¹(c)` along which the moment cocycle vanishes, and give the orbit space `Z / G_c` charts
-for which the orbit projection `π : Z → Z / G_c` is smooth. The motivating case is the regular
-level `μ⁻¹(c)` of a coadjoint-equivariant moment map, with its submanifold atlas and inclusion,
-acted on freely by `G_c`, and the reduced space `Q = μ⁻¹(c) / G_c` with the charts of the quotient
-manifold theorem. The balanced product
+Let a Lie group $`G` act smoothly by symplectomorphisms on $`(M, \sigma)`, with moment map
+$`\mu : M \to \mathfrak{g}^*`, and fix $`c \in \mathfrak{g}^*` with coadjoint stabilizer $`G_c` and
+coadjoint orbit $`O = G / G_c`, carrying the Kirillov–Kostant–Souriau form $`\omega_{KKS}`
+({name}`Module.Dual.coadjointOrbitForm`). Let $`Z` be a manifold on which $`G_c` acts smoothly, with
+a smooth $`G_c`-equivariant map $`\iota : Z \to M` into the level $`\mu^{-1}(c)` along which the
+moment cocycle vanishes, and give the orbit space $`Z / G_c` charts for which the orbit projection
+$`\pi : Z \to Z / G_c` is smooth. The motivating case is the regular level $`\mu^{-1}(c)` of a
+coadjoint-equivariant moment map, with its submanifold atlas and inclusion, acted on freely by
+$`G_c`, and the reduced space $`Q = \mu^{-1}(c) / G_c` with the charts of the quotient manifold
+theorem. The balanced product
 
-`Y_O = G ×_{G_c} Z`, the quotient of `G × Z` by `(g, z) ∼ (g h, h⁻¹ • z)` for `h ∈ G_c`,
+$`Y_O = G \times_{G_c} Z`, the quotient of $`G \times Z` by $`(g, z) \sim (g h, h^{-1} \cdot z)` for
+$`h \in G_c`,
 
-(`TauCeti.BalancedProduct.rightTranslationChartedSpace`) carries three smooth maps:
+({name}`TauCeti.BalancedProduct.rightTranslationChartedSpace`) carries three smooth maps:
 
-* `q_Y : Y_O → Z / G_c`, `[g, z] ↦ [z]` (`TauCeti.BalancedProduct.orbitProj`), a surjective
-  submersion when `π` is one (`TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`),
-  whose fibres are the `G`-orbits (`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`);
-* `i_Y : Y_O → M`, `[g, z] ↦ g • ι z` (`TauCeti.BalancedProduct.liftRightTranslation`);
-* `pr_Y : Y_O → O`, `[g, z] ↦ g G_c` (`TauCeti.BalancedProduct.proj`).
+* $`q_Y : Y_O \to Z / G_c`, $`[g, z] \mapsto [z]` ({name}`TauCeti.BalancedProduct.orbitProj`), a
+  surjective submersion when $`\pi` is one
+  ({name}`TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`), whose fibres are the
+  $`G`-orbits ({name}`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`);
+* $`i_Y : Y_O \to M`, $`[g, z] \mapsto g \cdot \iota z`
+  ({name}`TauCeti.BalancedProduct.liftRightTranslation`);
+* $`pr_Y : Y_O \to O`, $`[g, z] \mapsto g G_c` ({name}`TauCeti.BalancedProduct.proj`).
 
-The main result of this file is the **orbit-reduction identity**: a two-form `η` on `Z / G_c` is
-a reduced form, `π^* η = ι^* σ`, exactly when
+The main result of this file is the *orbit-reduction identity*: a two-form $`\eta` on $`Z / G_c` is
+a reduced form, $`\pi^* \eta = \iota^* \sigma`, exactly when
 
-`q_Y^* η = i_Y^* σ - pr_Y^* ω_KKS`
+$`q_Y^* \eta = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub`).
-Both sides are compared on `G × Z`, after pulling back along the submersion `(g, z) ↦ [g, z]`.
-There `q_Y^* η` becomes `pr_Z^* (π^* η)`, while `i_Y^* σ - pr_Y^* ω_KKS` becomes `pr_Z^* (ι^* σ)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_liftRightTranslation_sub_proj`): by the
-shifting identity `a^* σ = pr_G^* σ_c + pr_Z^* (ι^* σ)` for the action map `a(g, z) = g • ι z`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`), since
-`ω_KKS` pulls back to the left-invariant Kirillov form `σ_c` on `G`. Pullback along `pr_Z` is
-injective as `G` is nonempty.
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub`).
+Both sides are compared on $`G \times Z`, after pulling back along the submersion
+$`(g, z) \mapsto [g, z]`. There $`q_Y^* \eta` becomes $`\operatorname{pr}_Z^* (\pi^* \eta)`, while
+$`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` becomes
+$`\operatorname{pr}_Z^* (\iota^* \sigma)`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_liftRightTranslation_sub_proj`):
+by the shifting identity
+$`a^* \sigma = \operatorname{pr}_G^* \sigma_c + \operatorname{pr}_Z^* (\iota^* \sigma)` for the
+action map $`a(g, z) = g \cdot \iota z`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_eq_prod_leftInvariantKirillovForm`), since
+$`\omega_{KKS}` pulls back to the left-invariant Kirillov form $`\sigma_c` on $`G`. Pullback along
+$`pr_Z` is injective as $`G` is nonempty.
 
-For a coadjoint-equivariant moment map with `c` a regular value and `G_c` acting freely on the
-level, the Marsden–Weinstein–Meyer theorem then says that `Q` carries a unique symplectic form
-`ω_red` with `q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS`
-(`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`). Consequently the
-two-form `i_Y^* σ - pr_Y^* ω_KKS` on `Y_O` is closed, and its null space at each point is the
-kernel of the differential of `q_Y`
-(`IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv`), so the null spaces of
-this form are the tangent spaces to the fibres of `q_Y`, the `G`-orbits. The identity compares
-reduction at `c` with the form `pr_M^* σ - pr_O^* ω_KKS` of the shifting construction on `M × O⁻`,
-read on `Y_O` through `[g, z] ↦ (g • ι z, [g])`.
+For a coadjoint-equivariant moment map with $`c` a regular value and $`G_c` acting freely on the
+level, the Marsden–Weinstein–Meyer theorem then says that $`Q` carries a unique symplectic form
+$`\omega_{red}` with $`q_Y^* \omega_{red} = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`).
+Consequently the two-form $`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` on $`Y_O` is closed,
+and its null space at each point is the kernel of the differential of $`q_Y`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv)}`IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv`),
+so the null spaces of this form are the tangent spaces to the fibres of $`q_Y`, the $`G`-orbits. The
+identity compares reduction at $`c` with the form
+$`\operatorname{pr}_M^* \sigma - \operatorname{pr}_O^* \omega_{KKS}` of the shifting construction on
+$`M \times O^-`, read on $`Y_O` through $`[g, z] \mapsto (g \cdot \iota z, [g])`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
-* `IsMomentMap.mpullback_quotientMk_liftRightTranslation_sub_proj`: the form
-  `i_Y^* σ - pr_Y^* ω_KKS` pulls back to `pr_Z^* (ι^* σ)` on `G × Z`.
-* `IsMomentMap.mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub`:
-  `π^* η = ι^* σ` exactly when `q_Y^* η = i_Y^* σ - pr_Y^* ω_KKS`.
-* `IsEquivariantMomentMap.mpullback_orbitProj_eq_sub`: the orbit-reduction identity for a reduced
-  form, for a coadjoint-equivariant moment map.
-* `IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`: on the regular
-  level `μ⁻¹(c)`, the reduced space carries a unique symplectic form `ω_red` with
-  `q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS`, the Marsden–Weinstein–Meyer reduced form.
-* `IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv`:
-  `i_Y^* σ - pr_Y^* ω_KKS` is closed, with null spaces the kernels of `d q_Y`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_liftRightTranslation_sub_proj)}`IsMomentMap.mpullback_quotientMk_liftRightTranslation_sub_proj`:
+  the form $`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` pulls back to
+  $`\operatorname{pr}_Z^* (\iota^* \sigma)` on $`G \times Z`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub)}`IsMomentMap.mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub`:
+  $`\pi^* \eta = \iota^* \sigma` exactly when
+  $`q_Y^* \eta = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitProj_eq_sub)}`IsEquivariantMomentMap.mpullback_orbitProj_eq_sub`:
+  the orbit-reduction identity for a reduced form, for a coadjoint-equivariant moment map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`:
+  on the regular level $`\mu^{-1}(c)`, the reduced space carries a unique symplectic form
+  $`\omega_{red}` with $`q_Y^* \omega_{red} = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`,
+  the Marsden–Weinstein–Meyer reduced form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv)}`IsEquivariantMomentMap.isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv`:
+  $`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` is closed, with null spaces the kernels of
+  $`d q_Y`.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (the shifting trick).
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Sections 6.1 and 6.4 (orbit reduction and the shifting theorem).
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Section 1.2 (orbit reduction
-  through `G ×_{G_c} μ⁻¹(c)`).
+  through $`G \times_{G_c} \mu^{-1}(c)`).
 -/
 
 public section
@@ -132,12 +148,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 namespace IsMomentMap
 
-/-- **The shifting identity on the balanced product, read on `G × Z`.** Let `G` act by
-symplectomorphisms of `(M, σ)` with moment map `μ`, and let `ι : Z → M` be a smooth
-`G_c`-equivariant map into the level `μ⁻¹(c)` along which the moment cocycle vanishes. On
-`Y_O = G ×_{G_c} Z`, the form `i_Y^* σ - pr_Y^* ω_KKS`, for `i_Y [g, z] = g • ι z` and the
-projection `pr_Y [g, z] = g G_c` onto the coadjoint orbit, pulls back along `(g, z) ↦ [g, z]` to
-`pr_Z^* (ι^* σ)`. -/
+/-- *The shifting identity on the balanced product, read on $`G \times Z`.* Let {lean}`G` act by
+symplectomorphisms of $`(M, \sigma)` with moment map {lean}`μ`, and let $`\iota : Z \to M` be a
+smooth $`G_c`-equivariant map into the level $`\mu^{-1}(c)` along which the moment cocycle vanishes.
+On $`Y_O = G \times_{G_c} Z`, the form $`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`, for
+$`i_Y [g, z] = g \cdot \iota z` and the projection $`pr_Y [g, z] = g G_c` onto the coadjoint orbit,
+pulls back along $`(g, z) \mapsto [g, z]` to $`\operatorname{pr}_Z^* (\iota^* \sigma)`. -/
 theorem mpullback_quotientMk_liftRightTranslation_sub_proj
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -204,18 +220,18 @@ theorem mpullback_quotientMk_liftRightTranslation_sub_proj
         rfl), Module.Dual.mpullback_quotientMk_coadjointOrbitForm]
   rw [map_sub, hi, hp, add_sub_cancel_left]
 
-/-- **The orbit-reduction identity characterizes reduced forms.** Let `G` act by
-symplectomorphisms of `(M, σ)` with moment map `μ`, and let `ι : Z → M` be a smooth
-`G_c`-equivariant map into the level `μ⁻¹(c)` along which the moment cocycle vanishes. Give
-`Z ⧸ G_c` charts for which the orbit projection `π : Z → Z ⧸ G_c` is smooth, such as the charts
-of the quotient manifold theorem when `G_c` acts freely and properly on `Z`. A two-form `η` on
-`Z ⧸ G_c` descends `ι^* σ`, that is `π^* η = ι^* σ`, exactly when on `Y_O = G ×_{G_c} Z` it
-satisfies
+/-- *The orbit-reduction identity characterizes reduced forms.* Let {lean}`G` act by
+symplectomorphisms of $`(M, \sigma)` with moment map {lean}`μ`, and let $`\iota : Z \to M` be a
+smooth $`G_c`-equivariant map into the level $`\mu^{-1}(c)` along which the moment cocycle vanishes.
+Give $`Z / G_c` charts for which the orbit projection $`\pi : Z \to Z / G_c` is smooth, such as the
+charts of the quotient manifold theorem when $`G_c` acts freely and properly on {lean}`Z`. A
+two-form {lean}`η` on $`Z / G_c` descends $`\iota^* \sigma`, that is $`\pi^* \eta = \iota^* \sigma`,
+exactly when on $`Y_O = G \times_{G_c} Z` it satisfies
 
-`q_Y^* η = i_Y^* σ - pr_Y^* ω_KKS`,
+$`q_Y^* \eta = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`,
 
-for `q_Y [g, z] = [z]`, `i_Y [g, z] = g • ι z` and the projection `pr_Y [g, z] = g G_c` onto the
-coadjoint orbit with its Kirillov–Kostant–Souriau form. -/
+for $`q_Y [g, z] = [z]`, $`i_Y [g, z] = g \cdot \iota z` and the projection $`pr_Y [g, z] = g G_c`
+onto the coadjoint orbit with its Kirillov–Kostant–Souriau form. -/
 theorem mpullback_quotientMk_eq_iff_mpullback_orbitProj_eq_sub
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -266,10 +282,11 @@ end IsMomentMap
 
 namespace IsEquivariantMomentMap
 
-/-- **The orbit-reduction identity.** For a coadjoint-equivariant moment map, if a two-form `η`
-on `Z / G_c` is a reduced form, `π^* η = ι^* σ`, then `q_Y^* η = i_Y^* σ - pr_Y^* ω_KKS` on
-`G ×_{G_c} Z`, where `q_Y [g, z] = [z]`, `i_Y [g, z] = g • ι z`, `pr_Y [g, z] = g G_c`, and
-`ω_KKS` is the Kirillov–Kostant–Souriau form on the coadjoint orbit `G ⧸ G_c`. -/
+/-- *The orbit-reduction identity.* For a coadjoint-equivariant moment map, if a two-form {lean}`η`
+on $`Z / G_c` is a reduced form, $`\pi^* \eta = \iota^* \sigma`, then
+$`q_Y^* \eta = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` on $`G \times_{G_c} Z`, where
+$`q_Y [g, z] = [z]`, $`i_Y [g, z] = g \cdot \iota z`, $`pr_Y [g, z] = g G_c`, and $`\omega_{KKS}` is
+the Kirillov–Kostant–Souriau form on the coadjoint orbit $`G / G_c`. -/
 theorem mpullback_orbitProj_eq_sub (h : σ.IsEquivariantMomentMap μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)
@@ -312,18 +329,19 @@ variable [I'.Boundaryless] [FiniteDimensional ℝ E'] [ProperSMul G M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
 
-/-- **The Marsden–Weinstein–Meyer reduced form on the balanced product.** Let a Lie group `G` act
-smoothly and properly by symplectomorphisms on a symplectic manifold `(M, σ)`, with
-coadjoint-equivariant moment map `μ`, let `c` be a regular value of `μ`, and let the coadjoint
-stabilizer `G_c`, with the Lie group structure `d`, act freely on the level `μ⁻¹(c)`. Then the
-reduced space `Q = μ⁻¹(c) ⧸ G_c` carries a unique symplectic form `ω_red` with
+/-- *The Marsden–Weinstein–Meyer reduced form on the balanced product.* Let a Lie group {lean}`G`
+act smoothly and properly by symplectomorphisms on a symplectic manifold $`(M, \sigma)`, with
+coadjoint-equivariant moment map {lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and let
+the coadjoint stabilizer $`G_c`, with the Lie group structure {lean}`d`, act freely on the level
+$`\mu^{-1}(c)`. Then the reduced space $`Q = \mu^{-1}(c) / G_c` carries a unique symplectic form
+$`\omega_{red}` with
 
-`q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS`
+$`q_Y^* \omega_{red} = i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`
 
-on `Y_O = G ×_{G_c} μ⁻¹(c)`, for `q_Y [g, z] = [z]`, `i_Y [g, z] = g • z` and the projection
-`pr_Y [g, z] = g G_c` onto the coadjoint orbit with its Kirillov–Kostant–Souriau form. It is the
-reduced form `π^* ω_red = i^* σ` of
-`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`. -/
+on $`Y_O = G \times_{G_c} \mu^{-1}(c)`, for $`q_Y [g, z] = [z]`, $`i_Y [g, z] = g \cdot z` and the
+projection $`pr_Y [g, z] = g G_c` onto the coadjoint orbit with its Kirillov–Kostant–Souriau form.
+It is the reduced form $`\pi^* \omega_{red} = i^* \sigma` of
+{name}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`. -/
 theorem existsUnique_isSymplectic_mpullback_orbitProj_eq_sub (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -382,13 +400,14 @@ theorem existsUnique_isSymplectic_mpullback_orbitProj_eq_sub (hσ : σ.IsSymplec
   simpa only [coe_levelSubMulActionSubtype] using
     h.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback hreg hn d hσ hG
 
-/-- **The null foliation of `i_Y^* σ - pr_Y^* ω_KKS`.** With the hypotheses of the
-Marsden–Weinstein–Meyer theorem, the two-form `i_Y^* σ - pr_Y^* ω_KKS` on
-`Y_O = G ×_{G_c} μ⁻¹(c)`, for `i_Y [g, z] = g • z` and the projection `pr_Y [g, z] = g G_c` onto
-the coadjoint orbit, is closed, and its null space at each point is the kernel of the differential
-of `q_Y : Y_O → μ⁻¹(c) ⧸ G_c`, `[g, z] ↦ [z]`. So the null distribution of this form is the
-vertical bundle `ker d q_Y`, and the fibres of `q_Y`, the `G`-orbits
-(`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`), are unions of its null leaves. -/
+/-- *The null foliation of $`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}`.* With the
+hypotheses of the Marsden–Weinstein–Meyer theorem, the two-form
+$`i_Y^* \sigma - \operatorname{pr}_Y^* \omega_{KKS}` on $`Y_O = G \times_{G_c} \mu^{-1}(c)`, for
+$`i_Y [g, z] = g \cdot z` and the projection $`pr_Y [g, z] = g G_c` onto the coadjoint orbit, is
+closed, and its null space at each point is the kernel of the differential of
+$`q_Y : Y_O \to \mu^{-1}(c) / G_c`, $`[g, z] \mapsto [z]`. So the null distribution of this form is
+the vertical bundle $`\ker d q_Y`, and the fibres of $`q_Y`, the {lean}`G`-orbits
+({name}`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`), are unions of its null leaves. -/
 theorem isClosed_and_ker_bilinFormAt_sub_eq_ker_mfderiv (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :

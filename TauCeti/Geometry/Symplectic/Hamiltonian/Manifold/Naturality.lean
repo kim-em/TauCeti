@@ -13,6 +13,9 @@ public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Symplectic.Manifold.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality, restrictions, and constant-form comparison for Hamiltonian vector fields
@@ -20,65 +23,70 @@ import TauCeti.Geometry.Symplectic.Manifold.Opens
 This file develops functoriality and comparison results for Hamiltonian vector fields and Poisson
 brackets on symplectic manifolds:
 
-* **Pullbacks and products.** If a smooth map `φ` carries a vector field `X` to a Hamiltonian
-  vector field of `g`, then `X` is a Hamiltonian vector field of `g ∘ φ` for the pulled-back form
-  (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback`). On a product `M × M₂` with the
-  product form, the product of Hamiltonian vector fields of `f` and `g` is a Hamiltonian vector
-  field of `(x, y) ↦ f x + g y` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.prod`).
-* **Naturality under symplectic maps.** Pointwise, if a linear map `D : T_x M → T_y M₂` satisfies
-  `σ₂_y(D u, D v) = σ_x(u, v)` and `dg_y ∘ D = df_x` where the flat maps are invertible, and
-  `X_g(y)` lies in the range of `D`, then `D` carries `X_f(x)` to `X_g(y)`
-  (`TauCeti.SmoothTwoForm.map_hamiltonianVectorField_of_eval₂_of_isInvertible`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.map_hamiltonianVectorField_of_eval₂`). Hence a smooth map
-  `φ` pulling a nondegenerate form `σ₂` back to `σ` carries `X_{g ∘ φ}` to `X_g`, preserves
-  Poisson brackets, and maps integral curves of `X_{g ∘ φ}` to integral curves of `X_g`, wherever
-  `X_g` is tangent to `φ` (in particular wherever `dφ` is surjective).
-* **Naturality in a symplectic chart.** Pointwise, a map `φ : M → V` into a vector space with a
-  constant symplectic form `ω₀` that pulls `ω₀` back to a nondegenerate `σ` at `x` with surjective
-  differential carries `X_{g ∘ φ}(x)` to `X_g(φ x)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`).
-* **Restriction to open submanifolds.** Hamiltonian vector fields, Poisson brackets, and integral
+* *Pullbacks and products.* If a smooth map $`\varphi` carries a vector field $`X` to a Hamiltonian
+  vector field of $`g`, then $`X` is a Hamiltonian vector field of $`g \circ \varphi` for the
+  pulled-back form ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback`). On a
+  product $`M \times M_2` with the product form, the product of Hamiltonian vector fields of $`f`
+  and $`g` is a Hamiltonian vector field of $`(x, y) \mapsto f x + g y`
+  ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.prod`).
+* *Naturality under symplectic maps.* Pointwise, if a linear map $`D : T_x M \to T_y M_2` satisfies
+  $`{\sigma_2}_y(D u, D v) = \sigma_x(u, v)` and $`dg_y \circ D = df_x` where the flat maps are
+  invertible, and $`X_g(y)` lies in the range of $`D`, then $`D` carries $`X_f(x)` to $`X_g(y)`
+  ({forward}`TauCeti.SmoothTwoForm.map_hamiltonianVectorField_of_eval₂_of_isInvertible`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.map_hamiltonianVectorField_of_eval₂`). Hence a
+  smooth map $`\varphi` pulling a nondegenerate form $`\sigma_2` back to $`\sigma` carries
+  $`X_{g \circ \varphi}` to $`X_g`, preserves Poisson brackets, and maps integral curves of
+  $`X_{g \circ \varphi}` to integral curves of $`X_g`, wherever $`X_g` is tangent to $`\varphi` (in
+  particular wherever $`d\varphi` is surjective).
+* *Naturality in a symplectic chart.* Pointwise, a map $`\varphi : M \to V` into a vector space with
+  a constant symplectic form $`\omega_0` that pulls $`\omega_0` back to a nondegenerate $`\sigma` at
+  $`x` with surjective differential carries $`X_{g \circ \varphi}(x)` to $`X_g(\varphi x)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`).
+* *Restriction to open submanifolds.* Hamiltonian vector fields, Poisson brackets, and integral
   curves restrict cleanly to open submanifolds for any form
-  (`TauCeti.SmoothTwoForm.hamiltonianVectorField_comp_subtype_val`,
-  `TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`,
-  `IsMIntegralCurveOn.coe_of_hamiltonianVectorField_mpullback_subtype_val`).
-* **Constant symplectic forms.** For a constant symplectic form on a finite-dimensional vector
-  space, the manifold Hamiltonian vector field and Poisson bracket agree with those of the linear
-  theory (`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`,
-  `TauCeti.SymplecticForm.poissonBracket_constSmooth`), and integral curves / complete flows on an
-  open subset give solutions of Hamilton's equations in the linear theory
-  (`TauCeti.SymplecticForm.hasDerivAt_coe_of_isMIntegralCurve`,
-  `TauCeti.SymplecticForm.exists_forall_hasDerivAt_of_isCompleteVectorField`).
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_comp_subtype_val`,
+  {forward}`TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`,
+  {forward}`IsMIntegralCurveOn.coe_of_hamiltonianVectorField_mpullback_subtype_val`).
+* *Constant symplectic forms.* For a constant symplectic form on a finite-dimensional vector space,
+  the manifold Hamiltonian vector field and Poisson bracket agree with those of the linear theory
+  ({forward}`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`,
+  {forward}`TauCeti.SymplecticForm.poissonBracket_constSmooth`), and integral curves / complete
+  flows on an open subset give solutions of Hamilton's equations in the linear theory
+  ({forward}`TauCeti.SymplecticForm.hasDerivAt_coe_of_isMIntegralCurve`,
+  {forward}`TauCeti.SymplecticForm.exists_forall_hasDerivAt_of_isCompleteVectorField`).
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.prod`: Hamiltonian vector fields under pullback
-  along related fields and on products.
-* `TauCeti.SmoothTwoForm.map_hamiltonianVectorField_of_eval₂_of_isInvertible`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.map_hamiltonianVectorField_of_eval₂`: pointwise linear
-  naturality of Hamiltonian vectors.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_hamiltonianVectorField`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp` (and `_of_mem_range` variants):
-  naturality under maps pulling one nondegenerate form back to another.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`: pointwise
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.prod`: Hamiltonian vector fields under
+  pullback along related fields and on products.
+* {forward}`TauCeti.SmoothTwoForm.map_hamiltonianVectorField_of_eval₂_of_isInvertible`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.map_hamiltonianVectorField_of_eval₂`: pointwise
+  linear naturality of Hamiltonian vectors.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_hamiltonianVectorField`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp`, and their variants
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp_of_mem_range`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_hamiltonianVectorField_of_mem_range`
+  and {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_of_mem_range`: naturality
+  under maps pulling one nondegenerate form back to another.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`: pointwise
   naturality in a symplectic chart into a vector space.
-* `TauCeti.SmoothTwoForm.hamiltonianVectorField_comp_subtype_val`,
-  `TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`,
-  `IsMIntegralCurveOn.coe_of_hamiltonianVectorField_mpullback_subtype_val`: restriction to open
-  submanifolds.
-* `TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`,
-  `TauCeti.SymplecticForm.poissonBracket_constSmooth`,
-  `TauCeti.SymplecticForm.hasDerivAt_coe_of_isMIntegralCurve`,
-  `TauCeti.SymplecticForm.exists_forall_hasDerivAt_of_isCompleteVectorField`: comparison with the
-  vector-space theory for constant symplectic forms.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_comp_subtype_val`,
+  {forward}`TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`,
+  {forward}`IsMIntegralCurveOn.coe_of_hamiltonianVectorField_mpullback_subtype_val`: restriction to
+  open submanifolds.
+* {forward}`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`,
+  {forward}`TauCeti.SymplecticForm.poissonBracket_constSmooth`,
+  {forward}`TauCeti.SymplecticForm.hasDerivAt_coe_of_isMIntegralCurve`,
+  {forward}`TauCeti.SymplecticForm.exists_forall_hasDerivAt_of_isCompleteVectorField`: comparison
+  with the vector-space theory for constant symplectic forms.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1 (Hamiltonian vector fields on symplectic manifolds).
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 1.
 -/
 
@@ -105,10 +113,11 @@ variable {E₂ H₂ M₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E�
   {σ₂ : SmoothTwoForm I₂ M₂} {g : M₂ → ℝ} {X : (x : M) → TangentSpace I x}
   {Y : (y : M₂) → TangentSpace I₂ y}
 
-/-- **Hamiltonian vector fields pull back along related fields.** Let `Y` be a Hamiltonian vector
-field of `g` for `σ₂` and let a smooth map `φ` carry a vector field `X` to `Y`, that is
-`dφ (X x) = Y (φ x)`. Then `X` is a Hamiltonian vector field of `g ∘ φ` for the pullback `φ^* σ₂`.
-No nondegeneracy is needed. -/
+/-- *Hamiltonian vector fields pull back along related fields.* Let {lean}`Y` be a Hamiltonian
+vector field of {lean}`g` for {lean}`σ₂` and let a smooth map {lean}`φ` carry a vector field
+{lean}`X` to {lean}`Y`, that is $`d\varphi(X(x)) = Y(\varphi(x))`. Then {lean}`X` is a Hamiltonian
+vector field of $`g \circ \varphi` for the pullback $`\varphi^* \sigma_2`. No nondegeneracy is
+needed. -/
 theorem IsHamiltonianVectorField.mpullback (hY : σ₂.IsHamiltonianVectorField g Y) {φ : M → M₂}
     (hφ : ContMDiff I I₂ ∞ φ) (hg : ∀ x, MDifferentiableAt I₂ 𝓘(ℝ) g (φ x))
     (hXY : ∀ x, mfderiv I I₂ φ x (X x) = Y (φ x)) :
@@ -117,9 +126,10 @@ theorem IsHamiltonianVectorField.mpullback (hY : σ₂.IsHamiltonianVectorField 
     rw [SmoothForm.eval₂_mpullback, hXY, isHamiltonianVectorField_iff.1 hY,
       mvfderiv_comp_apply x (hg x) ((hφ x).mdifferentiableAt (by simp))]
 
-/-- **Hamiltonian vector fields of products.** If `X` is a Hamiltonian vector field of `f` for
-`σ` on `M` and `Y` one of `g` for `σ₂` on `M₂`, then the product field `(X, Y)` is a Hamiltonian
-vector field of `(x, y) ↦ f x + g y` for the product form `pr₁^* σ + pr₂^* σ₂` on `M × M₂`. -/
+/-- *Hamiltonian vector fields of products.* If {lean}`X` is a Hamiltonian vector field of {lean}`f`
+for {lean}`σ` on {lean}`M` and {lean}`Y` one of {lean}`g` for {lean}`σ₂` on {lean}`M₂`, then the
+product field $`(X, Y)` is a Hamiltonian vector field of $`(x, y) \mapsto f x + g y` for the product
+form $`\operatorname{pr}_1^* \sigma + \operatorname{pr}_2^* \sigma_2` on $`M \times M_2`. -/
 theorem IsHamiltonianVectorField.prod (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ₂.IsHamiltonianVectorField g Y) (hf : MDifferentiable I 𝓘(ℝ) f)
     (hg : MDifferentiable I₂ 𝓘(ℝ) g) :
@@ -146,11 +156,11 @@ variable {E₂ H₂ M₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E�
   {I₂ : ModelWithCorners ℝ E₂ H₂} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
   {σ₂ : SmoothTwoForm I₂ M₂} {φ : M → M₂} {x : M}
 
-/-- **Linear maps preserving forms carry Hamiltonian vectors.** Let `D` be a linear map from the
-tangent space of `M` at `x` to the tangent space of `M₂` at `y` with
-`σ₂_y(D u, D v) = σ_x(u, v)` and `dg_y ∘ D = df_x`, where the flat maps of `σ` at `x` and of `σ₂`
-at `y` are invertible. If `X_g(y)` lies in the range of `D`, then `D` carries `X_f(x)` to
-`X_g(y)`. -/
+/-- *Linear maps preserving forms carry Hamiltonian vectors.* Let {lean}`D` be a linear map from the
+tangent space of {lean}`M` at {lean}`x` to the tangent space of {lean}`M₂` at {lean}`y` with
+$`{\sigma_2}_y(D u, D v) = \sigma_x(u, v)` and $`dg_y \circ D = df_x`, where the flat maps of
+{lean}`σ` at {lean}`x` and of {lean}`σ₂` at {lean}`y` are invertible. If $`X_g(y)` lies in the range
+of {lean}`D`, then {lean}`D` carries $`X_f(x)` to $`X_g(y)`. -/
 theorem map_hamiltonianVectorField_of_eval₂_of_isInvertible (hσ : (σ.flat x).IsInvertible)
     {y : M₂} (hσ₂ : (σ₂.flat y).IsInvertible) {D : TangentSpace I x →L[ℝ] TangentSpace I₂ y}
     {f : M → ℝ} {g : M₂ → ℝ} (hDg : σ₂.hamiltonianVectorField g y ∈ D.range)
@@ -168,10 +178,10 @@ namespace IsNondegenerate
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E₂]
 
-/-- **Linear maps preserving nondegenerate forms carry Hamiltonian vectors.** Let `D` be a
-linear map from the tangent space of `M` at `x` to the tangent space of `M₂` at `y` with
-`σ₂_y(D u, D v) = σ_x(u, v)` and `dg_y ∘ D = df_x`. If `X_g(y)` lies in the range of `D`, then
-`D` carries `X_f(x)` to `X_g(y)`. -/
+/-- *Linear maps preserving nondegenerate forms carry Hamiltonian vectors.* Let {lean}`D` be a
+linear map from the tangent space of {lean}`M` at {lean}`x` to the tangent space of {lean}`M₂` at
+{lean}`y` with $`{\sigma_2}_y(D u, D v) = \sigma_x(u, v)` and $`dg_y \circ D = df_x`. If $`X_g(y)`
+lies in the range of {lean}`D`, then {lean}`D` carries $`X_f(x)` to $`X_g(y)`. -/
 theorem map_hamiltonianVectorField_of_eval₂ (hσ : σ.IsNondegenerate) (hσ₂ : σ₂.IsNondegenerate)
     {y : M₂} {D : TangentSpace I x →L[ℝ] TangentSpace I₂ y} {f : M → ℝ} {g : M₂ → ℝ}
     (hDg : σ₂.hamiltonianVectorField g y ∈ D.range)
@@ -185,12 +195,13 @@ variable (hσ : σ.IsNondegenerate) (hσ₂ : σ₂.IsNondegenerate) (hφ : Cont
   (hφσ : SmoothForm.mpullback φ hφ σ₂ = σ)
 include hσ hσ₂ hφσ
 
-/-- **Hamiltonian vector fields tangent to a map are natural.** Let a smooth map `φ` pull a
-nondegenerate form `σ₂` back to a nondegenerate form `σ`. If the Hamiltonian vector of `g` at `φ x`
-is tangent to `φ`, that is in the range of the differential of `φ` at `x`, then this differential
-carries the Hamiltonian vector of `g ∘ φ` at `x` to it. For the inclusion of a symplectic
-submanifold, this computes the Hamiltonian vector fields of the restrictions of the ambient
-functions whose Hamiltonian vector fields are tangent to the submanifold. -/
+/-- *Hamiltonian vector fields tangent to a map are natural.* Let a smooth map {lean}`φ` pull a
+nondegenerate form {lean}`σ₂` back to a nondegenerate form {lean}`σ`. If the Hamiltonian vector of
+{lean}`g` at {lean}`φ x` is tangent to {lean}`φ`, that is in the range of the differential of
+{lean}`φ` at {lean}`x`, then this differential carries the Hamiltonian vector of $`g \circ \varphi`
+at {lean}`x` to it. For the inclusion of a symplectic submanifold, this computes the Hamiltonian
+vector fields of the restrictions of the ambient functions whose Hamiltonian vector fields are
+tangent to the submanifold. -/
 theorem mfderiv_hamiltonianVectorField_comp_of_mem_range {g : M₂ → ℝ}
     (hg : MDifferentiableAt I₂ 𝓘(ℝ) g (φ x))
     (hgx : σ₂.hamiltonianVectorField g (φ x) ∈ (mfderiv I I₂ φ x).range) :
@@ -199,19 +210,21 @@ theorem mfderiv_hamiltonianVectorField_comp_of_mem_range {g : M₂ → ℝ}
     (fun u v ↦ by rw [← hφσ, SmoothForm.eval₂_mpullback φ hφ])
     fun u ↦ (mvfderiv_comp_apply x hg ((hφ x).mdifferentiableAt (by simp)) u).symm
 
-/-- **Hamiltonian vector fields are natural.** Let a smooth map `φ` pull a nondegenerate form `σ₂`
-back to a nondegenerate form `σ`. At a point where the differential of `φ` is surjective, it carries
-the Hamiltonian vector field of `g ∘ φ` to the Hamiltonian vector field of `g`. -/
+/-- *Hamiltonian vector fields are natural.* Let a smooth map {lean}`φ` pull a nondegenerate form
+{lean}`σ₂` back to a nondegenerate form {lean}`σ`. At a point where the differential of {lean}`φ` is
+surjective, it carries the Hamiltonian vector field of $`g \circ \varphi` to the Hamiltonian vector
+field of {lean}`g`. -/
 theorem mfderiv_hamiltonianVectorField_comp (hx : Function.Surjective (mfderiv I I₂ φ x))
     {g : M₂ → ℝ} (hg : MDifferentiableAt I₂ 𝓘(ℝ) g (φ x)) :
     mfderiv I I₂ φ x (σ.hamiltonianVectorField (g ∘ φ) x) = σ₂.hamiltonianVectorField g (φ x) :=
   hσ.mfderiv_hamiltonianVectorField_comp_of_mem_range hσ₂ hφ hφσ hg (hx _)
 
-/-- **Poisson brackets with a Hamiltonian tangent to a map are natural.** Let a smooth map `φ` pull
-a nondegenerate form `σ₂` back to a nondegenerate form `σ`. If the Hamiltonian vector of `k` at
-`φ x` is in the range of the differential of `φ` at `x`, then the Poisson bracket of `g ∘ φ` and
-`k ∘ φ` at `x` is the Poisson bracket of `g` and `k` at `φ x`. No condition is imposed on `g`
-beyond differentiability. -/
+/-- *Poisson brackets with a Hamiltonian tangent to a map are natural.* Let a smooth map {lean}`φ`
+pull a nondegenerate form {lean}`σ₂` back to a nondegenerate form {lean}`σ`. If the Hamiltonian
+vector of {lean}`k` at {lean}`φ x` is in the range of the differential of {lean}`φ` at {lean}`x`,
+then the Poisson bracket of $`g \circ \varphi` and $`k \circ \varphi` at {lean}`x` is the Poisson
+bracket of {lean}`g` and {lean}`k` at {lean}`φ x`. No condition is imposed on {lean}`g` beyond
+differentiability. -/
 theorem poissonBracket_comp_of_mem_range {g k : M₂ → ℝ}
     (hg : MDifferentiableAt I₂ 𝓘(ℝ) g (φ x)) (hk : MDifferentiableAt I₂ 𝓘(ℝ) k (φ x))
     (hkx : σ₂.hamiltonianVectorField k (φ x) ∈ (mfderiv I I₂ φ x).range) :
@@ -220,19 +233,21 @@ theorem poissonBracket_comp_of_mem_range {g k : M₂ → ℝ}
     mvfderiv_comp_apply x hg ((hφ x).mdifferentiableAt (by simp)),
     hσ.mfderiv_hamiltonianVectorField_comp_of_mem_range hσ₂ hφ hφσ hk hkx]
 
-/-- **Poisson brackets are natural.** Let a smooth map `φ` pull a nondegenerate form `σ₂` back to a
-nondegenerate form `σ`. At a point where the differential of `φ` is surjective, the Poisson
-bracket of `g ∘ φ` and `k ∘ φ` is the Poisson bracket of `g` and `k` at the image point. -/
+/-- *Poisson brackets are natural.* Let a smooth map {lean}`φ` pull a nondegenerate form {lean}`σ₂`
+back to a nondegenerate form {lean}`σ`. At a point where the differential of {lean}`φ` is
+surjective, the Poisson bracket of $`g \circ \varphi` and $`k \circ \varphi` is the Poisson bracket
+of {lean}`g` and {lean}`k` at the image point. -/
 theorem poissonBracket_comp (hx : Function.Surjective (mfderiv I I₂ φ x)) {g k : M₂ → ℝ}
     (hg : MDifferentiableAt I₂ 𝓘(ℝ) g (φ x)) (hk : MDifferentiableAt I₂ 𝓘(ℝ) k (φ x)) :
     σ.poissonBracket (g ∘ φ) (k ∘ φ) x = σ₂.poissonBracket g k (φ x) :=
   hσ.poissonBracket_comp_of_mem_range hσ₂ hφ hφσ hg hk (hx _)
 
-/-- **Hamiltonian integral curves tangent to a map are natural.** Let a smooth map `φ` pull a
-nondegenerate form `σ₂` back to a nondegenerate form `σ`. If `γ` is an integral curve of the
-Hamiltonian vector field of `g ∘ φ`, and at every point `φ (γ t)` the function `g` is
-differentiable with Hamiltonian vector in the range of the differential of `φ` at `γ t`, then
-`φ ∘ γ` is an integral curve of the Hamiltonian vector field of `g`. -/
+/-- *Hamiltonian integral curves tangent to a map are natural.* Let a smooth map {lean}`φ` pull a
+nondegenerate form {lean}`σ₂` back to a nondegenerate form {lean}`σ`. If {lean}`γ` is an integral
+curve of the Hamiltonian vector field of $`g \circ \varphi`, and at every point {lean}`φ (γ t)` the
+function {lean}`g` is differentiable with Hamiltonian vector in the range of the differential of
+{lean}`φ` at {lean}`γ t`, then $`\varphi \circ \gamma` is an integral curve of the Hamiltonian
+vector field of {lean}`g`. -/
 theorem isMIntegralCurve_comp_hamiltonianVectorField_of_mem_range {g : M₂ → ℝ} {γ : ℝ → M}
     (hgγ : ∀ t, σ₂.hamiltonianVectorField g (φ (γ t)) ∈ (mfderiv I I₂ φ (γ t)).range)
     (hg : ∀ t, MDifferentiableAt I₂ 𝓘(ℝ) g (φ (γ t)))
@@ -242,10 +257,11 @@ theorem isMIntegralCurve_comp_hamiltonianVectorField_of_mem_range {g : M₂ → 
   exact hγ.map_of_mfderiv_eq (fun t _ ↦ (hφ (γ t)).mdifferentiableAt (by simp))
     fun t _ ↦ hσ.mfderiv_hamiltonianVectorField_comp_of_mem_range hσ₂ hφ hφσ (hg t) (hgγ t)
 
-/-- **Hamiltonian integral curves are natural.** Let a smooth map `φ` pull a nondegenerate form
-`σ₂` back to a nondegenerate form `σ`. If `γ` is an integral curve of the Hamiltonian vector field
-of `g ∘ φ`, along which the differential of `φ` is surjective and `g` is differentiable at the
-image points, then `φ ∘ γ` is an integral curve of the Hamiltonian vector field of `g`. -/
+/-- *Hamiltonian integral curves are natural.* Let a smooth map {lean}`φ` pull a nondegenerate form
+{lean}`σ₂` back to a nondegenerate form {lean}`σ`. If {lean}`γ` is an integral curve of the
+Hamiltonian vector field of $`g \circ \varphi`, along which the differential of {lean}`φ` is
+surjective and {lean}`g` is differentiable at the image points, then $`\varphi \circ \gamma` is an
+integral curve of the Hamiltonian vector field of {lean}`g`. -/
 theorem isMIntegralCurve_comp_hamiltonianVectorField {g : M₂ → ℝ} {γ : ℝ → M}
     (hsurj : ∀ t, Function.Surjective (mfderiv I I₂ φ (γ t)))
     (hg : ∀ t, MDifferentiableAt I₂ 𝓘(ℝ) g (φ (γ t)))
@@ -268,13 +284,13 @@ namespace IsNondegenerate
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
 
-/-- **Hamiltonian vector fields in a symplectic chart.** Let `φ` be differentiable at `x`, with
-surjective differential there, and pull the symplectic form `ω₀` back to the nondegenerate form
-`σ` at `x`. For a function `g` differentiable at `φ x`, the differential of `φ` carries the
-Hamiltonian vector field of `g ∘ φ` at `x` to the Hamiltonian vector field of `g` for `ω₀` at
-`φ x`. This is a pointwise form of
-`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`, which asks for a
-globally defined smooth map pulling one form back to the other. -/
+/-- *Hamiltonian vector fields in a symplectic chart.* Let {lean}`φ` be differentiable at {lean}`x`,
+with surjective differential there, and pull the symplectic form {lean}`ω₀` back to the
+nondegenerate form {lean}`σ` at {lean}`x`. For a function {lean}`g` differentiable at {lean}`φ x`,
+the differential of {lean}`φ` carries the Hamiltonian vector field of $`g \circ \varphi` at
+{lean}`x` to the Hamiltonian vector field of {lean}`g` for {lean}`ω₀` at {lean}`φ x`. This is a
+pointwise form of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`,
+which asks for a globally defined smooth map pulling one form back to the other. -/
 theorem mvfderiv_hamiltonianVectorField_comp (hσ : σ.IsNondegenerate)
     (hφ : MDifferentiableAt I 𝓘(ℝ, V) φ x) (hsurj : Function.Surjective (mvfderiv I φ x))
     (hform : ∀ v w : TangentSpace I x, σ.eval₂ x v w = ω₀ (mvfderiv I φ x v) (mvfderiv I φ x w))
@@ -293,10 +309,11 @@ end Chart
 
 section Opens
 
-/-- **Hamiltonian vector fields restrict to open submanifolds.** For an open set `U`, the
-Hamiltonian vector field of the restriction of `f` to `U`, for the restriction of `σ` to `U`, is
-the Hamiltonian vector field of `f`, read in the tangent space of `U`. No nondegeneracy or
-differentiability is needed: both sides are computed from the same form and differential. -/
+/-- *Hamiltonian vector fields restrict to open submanifolds.* For an open set {lean}`U`, the
+Hamiltonian vector field of the restriction of {lean}`f` to {lean}`U`, for the restriction of
+{lean}`σ` to {lean}`U`, is the Hamiltonian vector field of {lean}`f`, read in the tangent space of
+{lean}`U`. No nondegeneracy or differentiability is needed: both sides are computed from the same
+form and differential. -/
 @[simp]
 theorem hamiltonianVectorField_comp_subtype_val (σ : SmoothTwoForm I M)
     {U : TopologicalSpace.Opens M} (f : M → ℝ) (x : U) :
@@ -316,9 +333,9 @@ theorem hamiltonianVectorField_comp_subtype_val (σ : SmoothTwoForm I M)
   -- The tangent spaces at `x` in `U` and at `(x : M)` in `M` are both the model space `E`.
   exact (rfl)
 
-/-- **Poisson brackets restrict to open submanifolds.** For an open set `U`, the Poisson bracket
-of the restrictions of `f` and `g` to `U`, for the restriction of `σ` to `U`, is the restriction of
-their Poisson bracket. -/
+/-- *Poisson brackets restrict to open submanifolds.* For an open set {lean}`U`, the Poisson bracket
+of the restrictions of {lean}`f` and {lean}`g` to {lean}`U`, for the restriction of {lean}`σ` to
+{lean}`U`, is the restriction of their Poisson bracket. -/
 @[simp]
 theorem poissonBracket_comp_subtype_val (σ : SmoothTwoForm I M)
     {U : TopologicalSpace.Opens M} (f g : M → ℝ) (x : U) :
@@ -330,9 +347,10 @@ theorem poissonBracket_comp_subtype_val (σ : SmoothTwoForm I M)
     Manifold.mfderiv_subtype_val]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **Integral curves of restricted Hamiltonian vector fields.** For an open set `U`, an integral
-curve in `U` of the Hamiltonian vector field of the restriction of `f` to `U`, for the restriction
-of `σ` to `U`, is, read in `M`, an integral curve of the Hamiltonian vector field of `f`. -/
+/-- *Integral curves of restricted Hamiltonian vector fields.* For an open set {lean}`U`, an
+integral curve in {lean}`U` of the Hamiltonian vector field of the restriction of {lean}`f` to
+{lean}`U`, for the restriction of {lean}`σ` to {lean}`U`, is, read in {lean}`M`, an integral curve
+of the Hamiltonian vector field of {lean}`f`. -/
 theorem _root_.IsMIntegralCurveOn.coe_of_hamiltonianVectorField_mpullback_subtype_val
     {U : TopologicalSpace.Opens M} {γ : ℝ → U} {s : Set ℝ}
     (hγ : IsMIntegralCurveOn γ (SmoothTwoForm.hamiltonianVectorField
@@ -375,10 +393,11 @@ theorem poissonBracket_constSmooth (omegaForm : SymplecticForm V) (f g : V → �
   -- `NormedSpace.fromTangentSpace`.
   exact fromTangentSpace_constSmooth_apply omegaForm x _ _
 
-/-- **Integral curves on an open subset solve Hamilton's equations.** For a constant symplectic
-form `ω` on `V` and an open set `U ⊆ V`, a global integral curve in `U` of the Hamiltonian vector
-field of `f ∘ val` for the restriction of `ω` to `U` is, read in `V`, a solution of Hamilton's
-equations `x' = X_f(x)` of the linear theory. -/
+/-- *Integral curves on an open subset solve Hamilton's equations.* For a constant symplectic form
+$`\omega` on {lean}`V` and an open set $`U \subseteq V`, a global integral curve in {lean}`U` of the
+Hamiltonian vector field of {lean}`f ∘ (Subtype.val : U → V)` for the restriction of $`\omega` to
+{lean}`U` is, read in {lean}`V`, a solution of Hamilton's equations $`x' = X_f(x)` of the linear
+theory. -/
 theorem hasDerivAt_coe_of_isMIntegralCurve (omegaForm : SymplecticForm V)
     {U : TopologicalSpace.Opens V} {f : V → ℝ} {γ : ℝ → U}
     (hγ : IsMIntegralCurve γ (SmoothTwoForm.hamiltonianVectorField
@@ -391,11 +410,12 @@ theorem hasDerivAt_coe_of_isMIntegralCurve (omegaForm : SymplecticForm V)
     Filter.univ_mem
   simpa [Function.comp_def, hamiltonianVectorField_constSmooth] using h'
 
-/-- **Complete Hamiltonian flows on an open subset give global motions.** For a constant symplectic
-form `ω` on `V`, an open set `U ⊆ V` and a function `f` that is `C²` on `U`, if the Hamiltonian
-vector field of `f ∘ val` for the restriction of `ω` to `U` is complete, then through every
-`x ∈ U` passes a solution `γ : ℝ → V` of Hamilton's equations `γ' = X_f(γ)` of the linear theory,
-defined and staying in `U` at all times. -/
+/-- *Complete Hamiltonian flows on an open subset give global motions.* For a constant symplectic
+form $`\omega` on {lean}`V`, an open set $`U \subseteq V` and a function {lean}`f` that is $`C^2` on
+{lean}`U`, if the Hamiltonian vector field of {lean}`f ∘ (Subtype.val : U → V)` for the restriction
+of $`\omega` to {lean}`U` is complete, then through every $`x \in U` passes a solution
+$`\gamma : \mathbb{R} \to V` of Hamilton's equations $`\gamma' = X_f(\gamma)` of the linear theory,
+defined and staying in {lean}`U` at all times. -/
 theorem exists_forall_hasDerivAt_of_isCompleteVectorField (omegaForm : SymplecticForm V)
     {U : TopologicalSpace.Opens V} {f : V → ℝ}
     (hf : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ) 2 (f ∘ (Subtype.val : U → V)))

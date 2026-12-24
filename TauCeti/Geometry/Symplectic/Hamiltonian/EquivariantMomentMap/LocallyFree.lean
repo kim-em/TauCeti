@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Geometry.Manifold.GroupAction.LocallyFree
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment maps of effective actions of compact commutative Lie groups
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly and effectively on a
-connected Hausdorff manifold `M` without boundary, carrying a nondegenerate two-form `σ`. The
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly and effectively on a
+connected Hausdorff manifold $`M` without boundary, carrying a nondegenerate two-form $`\sigma`. The
 action is locally free on a dense open set of points
-(`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`). Where the form is nondegenerate, a
-moment map `μ : M → 𝔤*` has surjective differential exactly at the points where the action is
-locally free (`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff`). Hence:
+({name}`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`). Where the form is nondegenerate, a
+moment map $`\mu : M \to \mathfrak{g}^*` has surjective differential exactly at the points where the
+action is locally free ({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff`).
+Hence:
 
-* the regular points of `μ` contain a dense open set
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_isOpen_dense_forall_differential_surjective`);
-* if `M` is nonempty and `μ` is a group-level moment map, then the orbits are isotropic and some
-  orbit has the dimension of `G`, so `2 dim G ≤ dim M`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.two_mul_finrank_le_of_faithfulSMul`). This is the
-  bound `dim T ≤ ½ dim M` for effective Hamiltonian torus actions, with equality for symplectic
-  toric manifolds.
+* the regular points of $`\mu` contain a dense open set
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isOpen_dense_forall_differential_surjective`);
+* if $`M` is nonempty and $`\mu` is a group-level moment map, then the orbits are isotropic and some
+  orbit has the dimension of $`G`, so $`2 \dim G \le \dim M`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.two_mul_finrank_le_of_faithfulSMul`). This
+  is the bound $`\dim T \le \tfrac{1}{2} \dim M` for effective Hamiltonian torus actions, with
+  equality for symplectic toric manifolds.
 
-Neither closedness of `σ` nor compactness of `M` is used.
+Neither closedness of $`\sigma` nor compactness of $`M` is used.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 27 (effective torus actions and the bound `dim T ≤ ½ dim M`).
-* V. Guillemin, S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 27 (effective torus actions and the bound
+  $`\dim T \le \tfrac{1}{2} \dim M`).
+* V. Guillemin, S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -56,9 +61,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [PreconnectedSpace M] [MulAction G M] [ContMDiffSMul I I' ∞ G M] [FaithfulSMul G M]
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The regular points of a moment map of an effective torus action are dense.** For a moment
-map of an effective smooth action of a compact commutative Lie group on a connected manifold with
-a nondegenerate two-form, the differential of `μ` is surjective on a dense open set of points. -/
+/-- *The regular points of a moment map of an effective torus action are dense.* For a moment map of
+an effective smooth action of a compact commutative Lie group on a connected manifold with a
+nondegenerate two-form, the differential of {lean}`μ` is surjective on a dense open set of points.
+-/
 theorem IsMomentMap.exists_isOpen_dense_forall_differential_surjective
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate) :
     ∃ U : Set M, IsOpen U ∧ Dense U ∧ ∀ x ∈ U, Function.Surjective (h.differential x) := by
@@ -68,9 +74,9 @@ theorem IsMomentMap.exists_isOpen_dense_forall_differential_surjective
   exact ⟨U, hUo, hUd, fun x hx ↦
     (h.differential_surjective_iff (hσ.nondegenerate_bilinFormAt x)).2 (hU x hx)⟩
 
-/-- **The dimension bound for effective torus actions.** If a compact commutative Lie group, such
+/-- *The dimension bound for effective torus actions.* If a compact commutative Lie group, such
 as a torus, acts effectively on a nonempty connected manifold with a nondegenerate two-form and has
-a group-level moment map, then it has at most half the dimension of `M`. -/
+a group-level moment map, then it has at most half the dimension of {lean}`M`. -/
 theorem IsEquivariantMomentMap.two_mul_finrank_le_of_faithfulSMul [Nonempty M]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsNondegenerate) :
     2 * finrank ℝ (GroupLieAlgebra I G) ≤ finrank ℝ E' := by

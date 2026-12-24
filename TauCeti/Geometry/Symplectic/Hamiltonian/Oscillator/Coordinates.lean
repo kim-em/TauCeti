@@ -12,22 +12,24 @@ import TauCeti.Geometry.Manifold.MFDeriv.Opens
 public import TauCeti.Geometry.Symplectic.Manifold.Opens
 public import TauCeti.Geometry.Manifold.DifferentialForm.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Smooth oscillator action–angle coordinates
 
-For positive mass and frequency, the positive-action cylinder is diffeomorphic to the
-punctured phase plane. The angular coordinate is the actual circle `AddCircle (2 * π)`, with its
-quotient smooth structure; it is not a choice of a discontinuous real argument.
-The diffeomorphism pulls `dq ∧ dp` back to `dθ ∧ dI`, with `dθ` the time form of the
-period-`2π` circle, and carries the Hamiltonian to `ν I`. Its inverse is the circle-valued angle
-and the positive action `H / ν`.
+For positive mass and frequency, the positive-action cylinder is diffeomorphic to the punctured
+phase plane. The angular coordinate is the actual circle $`\operatorname{AddCircle}(2\pi)`, with its
+quotient smooth structure; it is not a choice of a discontinuous real argument. The diffeomorphism
+pulls $`dq \land dp` back to $`d\theta \land dI`, with $`d\theta` the time form of the
+period-$`2\pi` circle, and carries the Hamiltonian to $`\nu I`. Its inverse is the circle-valued
+angle and the positive action $`H / \nu`.
 
 The construction uses the action–angle formulas and inverse identities of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.ActionAngle`.
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.ActionAngle`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, §50.
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, §50.
 -/
 
 public noncomputable section
@@ -39,7 +41,7 @@ namespace TauCeti
 
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The cylinder of angles modulo `2π` and strictly positive actions. -/
+/-- The cylinder of angles modulo $`2\pi` and strictly positive actions. -/
 def oscillatorActionCylinder : TopologicalSpace.Opens (AddCircle (2 * π) × ℝ) :=
   ⟨{y | 0 < y.2}, isOpen_lt continuous_const continuous_snd⟩
 
@@ -149,7 +151,7 @@ private def oscillatorCoordinates (hm : 0 < m) (hν : 0 < ν)
 private theorem coe_oscillatorCoordinates (hm : 0 < m) (hν : 0 < ν) (y : oscillatorActionCylinder) :
     (oscillatorCoordinates hm hν y : ℝ × ℝ) = oscillatorCylinderMap m ν y := (rfl)
 
-/-- The coordinate map is bijective, with inverse given by the angle and the action `H / ν`. -/
+/-- The coordinate map is bijective, with inverse given by the angle and the action $`H / \nu`. -/
 private theorem bijective_oscillatorCoordinates (hm : 0 < m) (hν : 0 < ν) :
     Bijective (oscillatorCoordinates hm hν) := by
   constructor
@@ -214,7 +216,7 @@ theorem oscillatorActionAngleDiffeomorph_symm_apply (hm : 0 < m) (hν : 0 < ν)
     exact oscillatorCylinderMap_angle_action hm hν x
   exact congrArg Subtype.val (heq ▸ h)
 
-/-- The Hamiltonian in these global coordinates is `ν` times the action coordinate. -/
+/-- The Hamiltonian in these global coordinates is {lean}`ν` times the action coordinate. -/
 theorem oscillatorHamiltonian_oscillatorActionAngleDiffeomorph (hm : 0 < m) (hν : 0 < ν)
     (y : oscillatorActionCylinder) :
     oscillatorHamiltonian m ν (oscillatorActionAngleDiffeomorph hm hν y) = ν * y.val.2 := by
@@ -263,8 +265,8 @@ private theorem mfderiv_oscillatorCoordinates_apply (θ J : ℝ) (hJ : 0 < J)
   exact (Manifold.mfderiv_comp_subtype_val_apply v).trans
     (DFunLike.congr_fun (mfderiv_oscillatorCylinderMap_coe (m := m) (ν := ν) θ J hJ) v)
 
-/-- On the positive-action cylinder the oscillator map pulls `dq ∧ dp` back to `dθ ∧ dI`,
-where `dθ` is the time form of the period-`2π` circle. -/
+/-- On the positive-action cylinder the oscillator map pulls $`dq \land dp` back to
+$`d\theta \land dI`, where $`d\theta` is the time form of the period-$`2\pi` circle. -/
 private theorem eval₂_mpullback_oscillatorCylinderMap (hm : 0 < m) (hν : 0 < ν)
     {y : AddCircle (2 * π) × ℝ} (hy : y ∈ oscillatorActionCylinder)
     (v w : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) (⟨y, hy⟩ : oscillatorActionCylinder)) :

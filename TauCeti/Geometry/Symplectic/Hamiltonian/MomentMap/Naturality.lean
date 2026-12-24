@@ -9,59 +9,70 @@ public import TauCeti.Geometry.Lie.Tangent.Prod
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RankTwo
 public import TauCeti.GroupTheory.GroupAction.FixedPoints
 public import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment polytopes under subtori, translations, equivariant maps and products
 
-Let a torus `G` act on a compact manifold `M` with a nondegenerate two-form `σ` and moment map
-`μ : M → 𝔤*`, and write `M^G` for the fixed-point set. The convexity theorem of Atiyah and
-Guillemin–Sternberg says that the image `μ(M)` is the polytope `conv μ(M^G)`; the inclusion
-`μ(M) ⊆ conv μ(M^G)` holds in general
-(`TauCeti.SmoothTwoForm.IsMomentMap.range_subset_convexHull_image_fixedPoints`), and the equality
-is known for tori of dimension at most two and for actions that are locally free off their fixed
-points. This file records how the polytope and the equality behave under the standard operations
-on Hamiltonian torus actions.
+Let a torus $`G` act on a compact manifold $`M` with a nondegenerate two-form $`\sigma` and moment
+map $`\mu : M \to \mathfrak{g}^*`, and write $`M^G` for the fixed-point set. The convexity theorem
+of Atiyah and Guillemin–Sternberg says that the image $`\mu(M)` is the polytope
+$`\operatorname{conv} \mu(M^G)`; the inclusion $`\mu(M) \subseteq \operatorname{conv} \mu(M^G)`
+holds in general
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.range_subset_convexHull_image_fixedPoints`), and the
+equality is known for tori of dimension at most two and for actions that are locally free off their
+fixed points. This file records how the polytope and the equality behave under the standard
+operations on Hamiltonian torus actions.
 
-* **Subtori.** A homomorphism `φ : K →* G` restricts the action to `K`, with moment map
-  `x ↦ μ x ∘ dφ` (`TauCeti.SmoothTwoForm.HamiltonianTorusData.comp_monoidHom`). For any linear map
-  `L` into `𝔤`, the image of `x ↦ μ x ∘ L` lies in the convex hull of its values at the points
-  fixed by the whole torus `G`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.range_comp_subset_convexHull_image_fixedPoints`), so the
-  polytope of a subtorus is the projection of the polytope of `G`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.convexHull_range_comp_eq_convexHull_image_fixedPoints`). If
-  `μ(M) = conv μ(M^G)`, then also `μ_K(M) = conv μ_K(M^K)` for every `K` acting through `G`
-  (`TauCeti.range_comp_eq_convexHull_image_fixedPoints_of_smul_eq`).
-* **Translations.** The equality `μ(M) = conv μ(M^G)` holds for `μ + ν` exactly when it holds for
-  `μ` (`TauCeti.range_add_const_eq_convexHull_image_fixedPoints_iff`).
-* **Naturality.** Along an equivariant bijection `f : N → M`, such as an equivariant
-  symplectomorphism, it holds for `μ ∘ f` exactly when it holds for `μ`
-  (`TauCeti.range_comp_eq_convexHull_image_fixedPoints_iff`).
-* **Products.** Let `G` act on `M` with moment map `μ` and `G₂` act on `N` with moment map `ν`,
-  and let `G × G₂` act on `M × N` componentwise, with moment map `(x, y) ↦ e (μ x, ν y)`, where
-  `e : 𝔤* × 𝔤₂* ≃ Lie(G × G₂)*` is `TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.prodMap`). The fixed points of the product action
-  are the pairs of fixed points, so the polytope of the product is the product of the polytopes,
-  `e (conv μ(M^G) × conv ν(N^G₂))`
-  (`TauCeti.convexHull_image_fixedPoints_prod`). If `μ(M) = conv μ(M^G)`
-  and `ν(N) = conv ν(N^G₂)`, the product satisfies the same equality
-  (`TauCeti.range_prod_eq_convexHull_image_fixedPoints`), and if the
-  fibres of `μ` and `ν` are connected, so are those of the product moment map
-  (`TauCeti.isPreconnected_preimage_singleton_prod`).
+* *Subtori.* A homomorphism $`\varphi` from $`K` to $`G` restricts the action to $`K`, with moment
+  map $`x \mapsto \mu x \circ d\varphi`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.comp_monoidHom`).
+  For any linear map $`L` into $`\mathfrak{g}`, the image of $`x \mapsto \mu x \circ L` lies in the
+  convex hull of its values at the points fixed by the whole torus $`G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.range_comp_subset_convexHull_image_fixedPoints`), so
+  the polytope of a subtorus is the projection of the polytope of $`G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.convexHull_range_comp_eq_convexHull_image_fixedPoints`).
+  If $`\mu(M) = \operatorname{conv} \mu(M^G)`, then also
+  $`\mu_K(M) = \operatorname{conv} \mu_K(M^K)` for every $`K` acting through $`G`
+  ({forward}`TauCeti.range_comp_eq_convexHull_image_fixedPoints_of_smul_eq`).
+* *Translations.* The equality $`\mu(M) = \operatorname{conv} \mu(M^G)` holds for $`\mu + \nu`
+  exactly when it holds for $`\mu`
+  ({forward}`TauCeti.range_add_const_eq_convexHull_image_fixedPoints_iff`).
+* *Naturality.* Along an equivariant bijection $`f : N \to M`, such as an equivariant
+  symplectomorphism, it holds for $`\mu \circ f` exactly when it holds for $`\mu`
+  ({forward}`TauCeti.range_comp_eq_convexHull_image_fixedPoints_iff`).
+* *Products.* Let $`G` act on $`M` with moment map $`\mu` and $`G_2` act on $`N` with moment map
+  $`\nu`, and let $`G \times G_2` act on $`M \times N` componentwise, with moment map
+  $`(x, y) \mapsto e(\mu(x), \nu(y))`, where
+  $`e : \mathfrak{g}^* \times \mathfrak{g}_2^* \simeq \operatorname{Lie}(G \times G_2)^*` is
+  {name}`TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.prodMap`).
+  The fixed points of the product action are the pairs of fixed points, so the polytope of the
+  product is the product of the polytopes,
+  $`e(\operatorname{conv} \mu(M^G) \times \operatorname{conv} \nu(N^{G_2}))`
+  ({forward}`TauCeti.convexHull_image_fixedPoints_prod`). If
+  $`\mu(M) = \operatorname{conv} \mu(M^G)` and $`\nu(N) = \operatorname{conv} \nu(N^{G_2})`, the
+  product satisfies the same equality
+  ({forward}`TauCeti.range_prod_eq_convexHull_image_fixedPoints`), and if the fibres of $`\mu` and
+  $`\nu` are connected, so are those of the product moment map
+  ({forward}`TauCeti.isPreconnected_preimage_singleton_prod`).
 
 Combined with the convexity theorem for tori of dimension at most two, the product statement gives
-`μ(M × N) = conv μ((M × N)^(G × G₂))` for the product of two such actions, a torus of dimension up
-to four
-(`TauCeti.SmoothTwoForm.IsMomentMap.range_prod_eq_convexHull_image_fixedPoints_of_finrank_le_two`).
+$`\mu(M \times N) = \operatorname{conv} \mu((M \times N)^{G \times G_2})` for the product of two
+such actions, a torus of dimension up to four
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.range_prod_eq_convexHull_image_fixedPoints_of_finrank_le_two`).
 When the product has dimension more than two, neither of those convexity theorems applies to it
-directly: its isotropy algebra at a point `(x, y)` with `x` fixed and `y` free is the Lie algebra of
-the first factor, neither `0` nor everything.
+directly: its isotropy algebra at a point $`(x, y)` with $`x` fixed and $`y` free is the Lie algebra
+of the first factor, neither $`0` nor everything.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 27.
 -/
 
@@ -79,10 +90,11 @@ section Transfer
 variable {𝔤 : Type*} [AddCommGroup 𝔤] [Module ℝ 𝔤] {G : Type*} [Monoid G]
   {M : Type*} [MulAction G M] {μ : M → Module.Dual ℝ 𝔤}
 
-/-- **The convexity theorem passes to subtori.** If a moment map `μ` of an action of `G` on `M`
-satisfies `μ(M) = conv μ(M^G)`, and `K` acts on `M` through a map `f : K → G`, then for every
-linear map `L : V → 𝔤`, such as the differential of a homomorphism `K →* G`, the map
-`μ_K = (x ↦ μ x ∘ L)` satisfies `μ_K(M) = conv μ_K(M^K)`. -/
+/-- *The convexity theorem passes to subtori.* If a moment map {lean}`μ` of an action of {lean}`G`
+on {lean}`M` satisfies $`\mu(M) = \operatorname{conv} \mu(M^G)`, and {lean}`K` acts on {lean}`M`
+through a map $`f : K \to G`, then for every linear map $`L : V \to \mathfrak{g}`, such as the
+differential of a homomorphism {lean}`K →* G`, the map $`\mu_K = (x \mapsto \mu x \circ L)`
+satisfies $`\mu_K(M) = \operatorname{conv} \mu_K(M^K)`. -/
 theorem range_comp_eq_convexHull_image_fixedPoints_of_smul_eq
     (hμ : range μ = convexHull ℝ (μ '' MulAction.fixedPoints G M))
     {V : Type*} [AddCommGroup V] [Module ℝ V] (L : V →ₗ[ℝ] 𝔤) {K : Type*} [Monoid K]
@@ -101,8 +113,9 @@ theorem range_comp_eq_convexHull_image_fixedPoints_of_smul_eq
   · rw [hG]
     exact convexHull_min ((image_subset_range _ _).trans hG.le) (convex_convexHull ℝ _)
 
-/-- **The convexity theorem is invariant under translation.** For `ν ∈ 𝔤*`, the shifted moment
-map `μ + ν` satisfies `(μ + ν)(M) = conv (μ + ν)(M^G)` exactly when `μ(M) = conv μ(M^G)`. -/
+/-- *The convexity theorem is invariant under translation.* For $`\nu \in \mathfrak{g}^*`, the
+shifted moment map $`\mu + \nu` satisfies $`(\mu + \nu)(M) = \operatorname{conv} (\mu + \nu)(M^G)`
+exactly when $`\mu(M) = \operatorname{conv} \mu(M^G)`. -/
 theorem range_add_const_eq_convexHull_image_fixedPoints_iff (ν : Module.Dual ℝ 𝔤) :
     (range fun x ↦ μ x + ν) = convexHull ℝ ((fun x ↦ μ x + ν) '' MulAction.fixedPoints G M) ↔
       range μ = convexHull ℝ (μ '' MulAction.fixedPoints G M) := by
@@ -112,9 +125,10 @@ theorem range_add_const_eq_convexHull_image_fixedPoints_iff (ν : Module.Dual �
   rw [hA, range_comp, image_comp, image_vadd, image_vadd, convexHull_vadd]
   exact (AddAction.injective ν).eq_iff
 
-/-- **Naturality of the convexity theorem.** If `f : N → M` is a `G`-equivariant bijection, for
-instance an equivariant symplectomorphism, then `μ ∘ f` satisfies
-`(μ ∘ f)(N) = conv (μ ∘ f)(N^G)` exactly when `μ(M) = conv μ(M^G)`. -/
+/-- *Naturality of the convexity theorem.* If $`f : N \to M` is a {lean}`G`-equivariant bijection,
+for instance an equivariant symplectomorphism, then $`\mu \circ f` satisfies
+$`(\mu \circ f)(N) = \operatorname{conv} (\mu \circ f)(N^G)` exactly when
+$`\mu(M) = \operatorname{conv} \mu(M^G)`. -/
 theorem range_comp_eq_convexHull_image_fixedPoints_iff {N : Type*} [MulAction G N] {f : N → M}
     (hf : Function.Bijective f) (hfg : ∀ (g : G) (y : N), f (g • y) = g • f y) :
     range (μ ∘ f) = convexHull ℝ ((μ ∘ f) '' MulAction.fixedPoints G N) ↔
@@ -126,13 +140,14 @@ variable {E₂ : Type*} [AddCommGroup E₂] [Module ℝ E₂] {G₂ : Type*} [Mo
   {N : Type*} [MulAction G₂ N] {ν : N → Module.Dual ℝ E₂}
   {W : Type*} [AddCommGroup W] [Module ℝ W] (e : (Module.Dual ℝ 𝔤 × Module.Dual ℝ E₂) ≃ₗ[ℝ] W)
 
-/-- The product moment map `(x, y) ↦ e (μ x, ν y)` is `e ∘ Prod.map μ ν`. -/
+/-- The product moment map $`(x, y) \mapsto e(\mu(x), \nu(y))` is {lean}`e ∘ Prod.map μ ν`. -/
 private theorem comp_prodMap_eq :
     e ∘ Prod.map μ ν = fun p : M × N ↦ e (μ p.1, ν p.2) :=
   funext fun p ↦ by rw [Function.comp_apply, Prod.map_apply]
 
 /-- The image of the points fixed by a componentwise product action under a product moment map
-`(x, y) ↦ e (μ x, ν y)` is the image under `e` of the product of the fixed-point images. -/
+$`(x, y) \mapsto e(\mu(x), \nu(y))` is the image under {lean}`e` of the product of the fixed-point
+images. -/
 theorem image_fixedPoints_prod [MulAction (G × G₂) (M × N)]
     (hsmul : ∀ (g : G × G₂) (p : M × N), g • p = (g.1 • p.1, g.2 • p.2)) :
     (fun p : M × N ↦ e (μ p.1, ν p.2)) '' MulAction.fixedPoints (G × G₂) (M × N) =
@@ -140,9 +155,9 @@ theorem image_fixedPoints_prod [MulAction (G × G₂) (M × N)]
   rw [fixedPoints_prod_of_smul_eq hsmul, ← prodMap_image_prod, ← image_comp,
     comp_prodMap_eq e]
 
-/-- **The product polytope.** For a componentwise product action with product moment map
-`(x, y) ↦ e (μ x, ν y)`, the convex hull of the images of the fixed points is the image under `e`
-of the product of the convex hulls of the fixed-point images of the factors. -/
+/-- *The product polytope.* For a componentwise product action with product moment map
+$`(x, y) \mapsto e(\mu(x), \nu(y))`, the convex hull of the images of the fixed points is the image
+under {lean}`e` of the product of the convex hulls of the fixed-point images of the factors. -/
 theorem convexHull_image_fixedPoints_prod [MulAction (G × G₂) (M × N)]
     (hsmul : ∀ (g : G × G₂) (p : M × N), g • p = (g.1 • p.1, g.2 • p.2)) :
     convexHull ℝ ((fun p : M × N ↦ e (μ p.1, ν p.2)) ''
@@ -154,10 +169,11 @@ theorem convexHull_image_fixedPoints_prod [MulAction (G × G₂) (M × N)]
   rw [LinearEquiv.coe_toLinearMap] at he
   rw [image_fixedPoints_prod e hsmul, ← he, convexHull_prod]
 
-/-- **The convexity theorem passes to products.** If `μ(M) = conv μ(M^G)` and
-`ν(N) = conv ν(N^G₂)`, then the product moment map `(x, y) ↦ e (μ x, ν y)` of the componentwise
-action of `G × G₂` on `M × N` satisfies the same equality, and its image is the product polytope
-`e (conv μ(M^G) × conv ν(N^G₂))`. -/
+/-- *The convexity theorem passes to products.* If $`\mu(M) = \operatorname{conv} \mu(M^G)` and
+$`\nu(N) = \operatorname{conv} \nu(N^{G_2})`, then the product moment map
+$`(x, y) \mapsto e(\mu(x), \nu(y))` of the componentwise action of $`G \times G_2` on $`M \times N`
+satisfies the same equality, and its image is the product polytope
+$`e(\operatorname{conv} \mu(M^G) \times \operatorname{conv} \nu(N^{G_2}))`. -/
 theorem range_prod_eq_convexHull_image_fixedPoints [MulAction (G × G₂) (M × N)]
     (hμ : range μ = convexHull ℝ (μ '' MulAction.fixedPoints G M))
     (hν : range ν = convexHull ℝ (ν '' MulAction.fixedPoints G₂ N))
@@ -168,8 +184,9 @@ theorem range_prod_eq_convexHull_image_fixedPoints [MulAction (G × G₂) (M × 
   rw [convexHull_image_fixedPoints_prod e hsmul, ← hμ, ← hν, ← range_prodMap, ← range_comp,
     comp_prodMap_eq e]
 
-/-- **Connected fibres pass to products.** If every fibre of `μ` and every fibre of `ν` is
-preconnected, then so is every fibre of the product moment map `(x, y) ↦ e (μ x, ν y)`. -/
+/-- *Connected fibres pass to products.* If every fibre of {lean}`μ` and every fibre of {lean}`ν` is
+preconnected, then so is every fibre of the product moment map $`(x, y) \mapsto e(\mu(x), \nu(y))`.
+-/
 theorem isPreconnected_preimage_singleton_prod [TopologicalSpace M] [TopologicalSpace N]
     (hμ : ∀ a, IsPreconnected (μ ⁻¹' {a})) (hν : ∀ b, IsPreconnected (ν ⁻¹' {b})) (c : W) :
     IsPreconnected ((fun p : M × N ↦ e (μ p.1, ν p.2)) ⁻¹' {c}) := by
@@ -205,11 +222,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **The polytope of a subtorus is the projection of the polytope of the torus.** Let `μ` be a
-moment map of a smooth action of a compact connected commutative Lie group `G` on a compact
-boundaryless manifold `M` with a nondegenerate two-form, and let `L : V → 𝔤` be linear, for
-instance the differential of a homomorphism `K →* G`. Then the convex hull of the image of
-`x ↦ μ x ∘ L` is spanned by its values at the points fixed by all of `G`. -/
+/-- *The polytope of a subtorus is the projection of the polytope of the torus.* Let {lean}`μ` be a
+moment map of a smooth action of a compact connected commutative Lie group {lean}`G` on a compact
+boundaryless manifold {lean}`M` with a nondegenerate two-form, and let $`L : V \to \mathfrak{g}` be
+linear, for instance the differential of a homomorphism from $`K` to $`G`. Then the convex hull of
+the image of $`x \mapsto \mu x \circ L` is spanned by its values at the points fixed by all of
+{lean}`G`. -/
 theorem convexHull_range_comp_eq_convexHull_image_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (L : V →ₗ[ℝ] GroupLieAlgebra I G) :
@@ -219,11 +237,12 @@ theorem convexHull_range_comp_eq_convexHull_image_fixedPoints
   rw [hL, range_comp, image_comp, ← L.dualMap.image_convexHull, ← L.dualMap.image_convexHull,
     h.convexHull_range_eq_convexHull_image_fixedPoints hσ]
 
-/-- **The image of a subtorus moment map lies in the projected polytope.** Let `μ` be a moment map
-of a smooth action of a compact connected commutative Lie group `G` on a compact boundaryless
-manifold `M` with a nondegenerate two-form, and let `L : V → 𝔤` be linear, for instance the
-differential of a homomorphism `K →* G`. Then the image of `x ↦ μ x ∘ L` lies in the convex hull
-of its values at the points fixed by all of `G`. -/
+/-- *The image of a subtorus moment map lies in the projected polytope.* Let {lean}`μ` be a moment
+map of a smooth action of a compact connected commutative Lie group {lean}`G` on a compact
+boundaryless manifold {lean}`M` with a nondegenerate two-form, and let $`L : V \to \mathfrak{g}` be
+linear, for instance the differential of a homomorphism from $`K` to $`G`. Then the image of
+$`x \mapsto \mu x \circ L` lies in the convex hull of its values at the points fixed by all of
+{lean}`G`. -/
 theorem range_comp_subset_convexHull_image_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (L : V →ₗ[ℝ] GroupLieAlgebra I G) :
@@ -255,12 +274,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace N] [PreconnectedSpace N] [MulAction G₂ N] [ContMDiffSMul I₂ 𝓘(ℝ, F) ∞ G₂ N]
   {τ : SmoothTwoForm 𝓘(ℝ, F) N} {ν : N → Module.Dual ℝ (GroupLieAlgebra I₂ G₂)}
 
-/-- **The convexity theorem for products of tori of dimension at most two.** Let tori `G` and
-`G₂` of dimension at most two act smoothly on compact connected boundaryless finite-dimensional
-manifolds `M` and `N`, preserving nondegenerate two-forms, with moment maps `μ` and `ν`. Then the
-product moment map `(x, y) ↦ (μ x, ν y)` of the componentwise action of `G × G₂` on `M × N`, read
-in the dual of the Lie algebra of `G × G₂`, has image the convex hull of its values at the fixed
-points. -/
+/-- *The convexity theorem for products of tori of dimension at most two.* Let tori {lean}`G` and
+{lean}`G₂` of dimension at most two act smoothly on compact connected boundaryless
+finite-dimensional manifolds {lean}`M` and {lean}`N`, preserving nondegenerate two-forms, with
+moment maps {lean}`μ` and {lean}`ν`. Then the product moment map $`(x, y) \mapsto (\mu x, \nu y)` of
+the componentwise action of $`G \times G_2` on $`M \times N`, read in the dual of the Lie algebra of
+$`G \times G_2`, has image the convex hull of its values at the fixed points. -/
 theorem range_prod_eq_convexHull_image_fixedPoints_of_finrank_le_two
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate)

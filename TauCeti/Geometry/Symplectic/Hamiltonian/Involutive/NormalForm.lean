@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive.Darboux
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Carathéodory–Jacobi–Lie theorem
 
-Let `σ` be a symplectic form on a manifold `M` of dimension `2n`, with the conventions
-`ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. The **Carathéodory–Jacobi–Lie theorem**
-says that any `k ≤ n` smooth functions `F₁, …, F_k` which Poisson-commute near a point `x` and have
-independent differentials at `x` are the first `k` momenta of Darboux coordinates `(q, p)` near
-`x`, in which `σ = ∑ᵢ dqᵢ ∧ dpᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`). The dimension is
-written `2 (k + m)`, and the momenta `F` are indexed by `Fin.castAdd m`, so that the remaining `m`
-momenta and all `k + m` positions are supplied by the theorem.
+Let $`\sigma` be a symplectic form on a manifold $`M` of dimension $`2n`, with the conventions
+$`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. The
+*Carathéodory–Jacobi–Lie theorem* says that any $`k \le n` smooth functions $`F_1, \ldots, F_k`
+which Poisson-commute near a point $`x` and have independent differentials at $`x` are the first
+$`k` momenta of Darboux coordinates $`(q, p)` near $`x`, in which
+$`\sigma = \sum_i dq_i \wedge dp_i`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`). The dimension is
+written $`2(k + m)`, and the momenta $`F` are indexed by {forward_lean}`Fin.castAdd m`, so that the
+remaining $`m` momenta and all $`k + m` positions are supplied by the theorem.
 
-The proof extends `F` by `m` further functions to an involutive family of `k + m` independent
-functions (`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`) and takes the
+The proof extends $`F` by $`m` further functions to an involutive family of $`k + m` independent
+functions ({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`) and takes the
 Darboux chart whose momenta are that family
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_eq`).
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_eq`).
 
 The positions of every Darboux chart are canonical conjugate variables of its momenta
-(`TauCeti/Geometry/Symplectic/Hamiltonian/DarbouxChart.lean`). Applied to the chart of the
-Carathéodory–Jacobi–Lie theorem with the function `Fᵢ`, which equals the momentum
-`p_(Fin.castAdd m i)` on the source, this says that the Hamiltonian vector field of `Fᵢ` is
-`∂/∂q_(Fin.castAdd m i)`
-(`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`), that
-`{q_(Fin.castAdd m i), Fⱼ} = δᵢⱼ`
-(`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`), and that
-the flow of `Fᵢ` is translation in `q_(Fin.castAdd m i)` (`TauCeti.SmoothTwoForm.IsDarbouxChart.`
-`apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField`).
-No compactness of the levels of `F` and no completeness of the Hamiltonian vector fields is needed.
+({module}`TauCeti.Geometry.Symplectic.Hamiltonian.DarbouxChart`). Applied to the chart of the
+Carathéodory–Jacobi–Lie theorem with the function $`F_i`, which equals the momentum
+$`p_{\operatorname{Fin.castAdd}(m, i)}` on the source, this says that the Hamiltonian
+vector field of $`F_i` is $`\partial/\partial q_{\operatorname{Fin.castAdd}(m, i)}`
+({name}`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`), that
+$`\{q_{\operatorname{Fin.castAdd}(m, i)}, F_j\} = \delta_{ij}`
+({name}`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`), and
+that the flow of $`F_i` is translation in $`q_{\operatorname{Fin.castAdd}(m, i)}`
+({name}`TauCeti.SmoothTwoForm.IsDarbouxChart`.
+{name (full := TauCeti.SmoothTwoForm.IsDarbouxChart.apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField)}`apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField`).
+No compactness of the levels of $`F` and no completeness of the Hamiltonian vector fields is needed.
 
 ## References
 
-* P. Libermann and C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, Mathematics and
+* P. Libermann and C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, Mathematics and
   its Applications 35, D. Reidel, 1987, Chapter III (the Carathéodory–Jacobi–Lie theorem).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -63,15 +68,16 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   {σ : SmoothTwoForm I M} {x : M}
 
-/-- **The Carathéodory–Jacobi–Lie theorem.** On a boundaryless Hausdorff symplectic manifold of
-dimension `2 (k + m)`, let `F : M → (Fin k → ℝ)` be smooth, with components Poisson-commuting near
-`x` and with independent differentials at `x`. Then the `Fᵢ` are momenta of Darboux coordinates
-near `x`: there is a smooth partial diffeomorphism `chart` from `M` to
-`(Fin (k + m) → ℝ) × (Fin (k + m) → ℝ)` whose source contains `x`, with positions `0` at `x` and
-momenta `p_(Fin.castAdd m i) = Fᵢ`, pulling the standard form `∑ⱼ dqⱼ ∧ dpⱼ` back to `σ`
-(`TauCeti.SmoothTwoForm.IsDarbouxChart`). Its positions `q_(Fin.castAdd m i)` are conjugate to the
-`Fᵢ`, by
-`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`. -/
+/-- *The Carathéodory–Jacobi–Lie theorem.* On a boundaryless Hausdorff symplectic manifold of
+dimension $`2(k + m)`, let {lean}`F : M → (Fin k → ℝ)` be smooth, with components Poisson-commuting
+near {lean}`x` and with independent differentials at {lean}`x`. Then the $`F_i` are momenta of
+Darboux coordinates near {lean}`x`: there is a smooth partial diffeomorphism $`\operatorname{chart}`
+from {lean}`M` to {lean}`(Fin (k + m) → ℝ) × (Fin (k + m) → ℝ)` whose source contains {lean}`x`,
+with positions $`0` at {lean}`x` and momenta $`p_{\operatorname{Fin.castAdd}(m, i)} = F_i`,
+pulling the standard form
+$`\sum_j dq_j \wedge dp_j` back to {lean}`σ` ({name}`TauCeti.SmoothTwoForm.IsDarbouxChart`). Its
+positions $`q_{\operatorname{Fin.castAdd}(m, i)}` are conjugate to the $`F_i`, by
+{name}`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`. -/
 theorem exists_darbouxChart_snd_castAdd_eq (hσ : σ.IsSymplectic) {k m : ℕ}
     (hdim : 2 * (k + m) = finrank ℝ E) {F : M → Fin k → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ F)

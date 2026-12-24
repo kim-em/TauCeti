@@ -12,49 +12,57 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical conjugate variables in a Darboux chart
 
-Let `σ` be a smooth two-form on a manifold `M`, with the conventions `ι_{X_f} σ = df` and
-`{f, g} = σ(X_f, X_g) = df(X_g)`. A **Darboux chart** (`TauCeti.SmoothTwoForm.IsDarbouxChart`) is
-a partial diffeomorphism `chart` from `M` to `(ι → ℝ) × (ι → ℝ)`, with coordinates `(q, p)`,
-pulling `∑ᵢ dqᵢ ∧ dpᵢ` back to `σ` on its source. The positions `q` of a Darboux chart are
-**canonical conjugate variables** of its momenta `p`. On the source of the chart:
+Let $`\sigma` be a smooth two-form on a manifold $`M`, with the conventions
+$`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. A *Darboux chart*
+({forward}`TauCeti.SmoothTwoForm.IsDarbouxChart`) is a partial diffeomorphism
+$`\operatorname{chart}` from $`M` to $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`, with
+coordinates $`(q, p)`, pulling $`\sum_i dq_i \wedge dp_i` back to $`\sigma` on its source. The
+positions $`q` of a Darboux chart are *canonical conjugate variables* of its momenta $`p`. On the
+source of the chart:
 
-* `σ` is nondegenerate (`TauCeti.SmoothTwoForm.IsDarbouxChart.isInvertible_flat`);
-* the Hamiltonian vector field of a function equal to the momentum `pᵢ` is the coordinate field
-  `∂/∂qᵢ`, and that of a function equal to the position `qᵢ` is `-∂/∂pᵢ`
-  (`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`,
-  `TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_fst`);
-* the coordinates satisfy the canonical relations `{qᵢ, pⱼ} = δᵢⱼ`, `{qᵢ, qⱼ} = 0` and
-  `{pᵢ, pⱼ} = 0`
-  (`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`,
-  `TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_zero_of_eqOn_fst`,
-  `TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_zero_of_eqOn_snd`);
-* the Hamiltonian flow of the momentum `pᵢ` translates the position `qᵢ` at unit speed and fixes
-  the other coordinates, as long as it stays in the chart (`TauCeti.SmoothTwoForm.IsDarbouxChart.`
-  `apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField`).
+* $`\sigma` is nondegenerate ({forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.isInvertible_flat`);
+* the Hamiltonian vector field of a function equal to the momentum $`p_i` is the coordinate field
+  $`\partial/\partial q_i`, and that of a function equal to the position $`q_i` is
+  $`-\partial/\partial p_i`
+  ({forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd`,
+  {forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.mvfderiv_hamiltonianVectorField_eq_of_eqOn_fst`);
+* the coordinates satisfy the canonical relations $`\{q_i, p_j\} = \delta_{ij}`, $`\{q_i, q_j\} = 0`
+  and $`\{p_i, p_j\} = 0`
+  ({forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd`,
+  {forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_zero_of_eqOn_fst`,
+  {forward}`TauCeti.SmoothTwoForm.IsDarbouxChart.poissonBracket_eq_zero_of_eqOn_snd`);
+* the Hamiltonian flow of the momentum $`p_i` translates the position $`q_i` at unit speed and fixes
+  the other coordinates, as long as it stays in the chart
+  ({forward}`TauCeti.SmoothTwoForm.IsDarbouxChart`
+  {forward (full := TauCeti.SmoothTwoForm.IsDarbouxChart.apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField)}`apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField`).
 
 These are stated for any function agreeing with a coordinate on the source, so that they apply to
 functions that are only known to be coordinates of some Darboux chart, such as the commuting
 functions of the Carathéodory–Jacobi–Lie theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`). No completeness of the
-Hamiltonian vector fields is needed.
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Involutive.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_castAdd_eq`).
+No completeness of the Hamiltonian vector fields is needed.
 
-More generally, in any partial diffeomorphism `κ` to a vector space pulling a constant symplectic
-form `ω₀` back to `σ`, such as the charts of
-`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`, the Poisson bracket of two functions is
-the Poisson bracket for `ω₀` of their coordinate expressions
-(`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm`), so functions which
-Poisson-commute near a point have coordinate expressions which Poisson-commute for `ω₀` near its
-image (`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm_eventuallyEq_zero`).
+More generally, in any partial diffeomorphism $`\kappa` to a vector space pulling a constant
+symplectic form $`\omega_0` back to $`\sigma`, such as the charts of
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`,
+the Poisson bracket of two functions is the Poisson bracket for $`\omega_0` of their coordinate
+expressions ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm`), so
+functions which Poisson-commute near a point have coordinate expressions which Poisson-commute for
+$`\omega_0` near its image
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm_eventuallyEq_zero`).
 
 ## References
 
-* P. Libermann and C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, Mathematics and
+* P. Libermann and C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, Mathematics and
   its Applications 35, D. Reidel, 1987, Chapter III.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -73,11 +81,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {chart : PartialDiffeomorph I 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) M ((ι → ℝ) × (ι → ℝ)) ∞} {y : M}
 
 variable (σ chart) in
-/-- A **Darboux chart** for a two-form `σ`: a partial diffeomorphism `chart` from `M` to
-`(ι → ℝ) × (ι → ℝ)`, with coordinates `(q, p)`, pulling the standard form `∑ᵢ dqᵢ ∧ dpᵢ` back to
-`σ` on its source. -/
+/-- A *Darboux chart* for a two-form {lean}`σ`: a partial diffeomorphism {lean}`chart` from
+{lean}`M` to $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`, with coordinates $`(q, p)`,
+pulling the standard form $`\sum_i dq_i \wedge dp_i` back to {lean}`σ` on its source. -/
 structure IsDarbouxChart : Prop where
-  /-- On the source, `σ(v, w) = ∑ᵢ (dqᵢ(v) dpᵢ(w) - dqᵢ(w) dpᵢ(v))`. -/
+  /-- On the source, $`\sigma(v, w) = \sum_i (dq_i(v)\, dp_i(w) - dq_i(w)\, dp_i(v))`. -/
   eval₂_eq : ∀ y ∈ chart.source, ∀ v w : TangentSpace I y, SmoothBundleForm.eval₂ σ y v w =
     ∑ i, ((mvfderiv I chart y v).1 i * (mvfderiv I chart y w).2 i -
       (mvfderiv I chart y w).1 i * (mvfderiv I chart y v).2 i)
@@ -88,9 +96,10 @@ variable (hform : σ.IsDarbouxChart chart)
 
 include hform
 
-/-- **A two-form with a Darboux chart is nondegenerate on its source.** If a partial
-diffeomorphism to `(ι → ℝ) × (ι → ℝ)` pulls `∑ᵢ dqᵢ ∧ dpᵢ` back to `σ` on its source, then the flat
-map of `σ` is invertible at every point of that source. -/
+/-- *A two-form with a Darboux chart is nondegenerate on its source.* If a partial diffeomorphism to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` pulls $`\sum_i dq_i \wedge dp_i` back to
+{lean}`σ` on its source, then the flat map of {lean}`σ` is invertible at every point of that source.
+-/
 theorem isInvertible_flat (hy : y ∈ chart.source) : (σ.flat y).IsInvertible := by
   classical
   have hbij := chart.bijective_mvfderiv (by simp) hy
@@ -112,9 +121,10 @@ theorem isInvertible_flat (hy : y ∈ chart.source) : (σ.flat y).IsInvertible :
     rw [SmoothForm.bilinFormAt_apply, hform.eval₂_eq y hy, hw] at h
     simpa [Pi.single_apply] using h
 
-/-- **The Hamiltonian vector field of a momentum is the conjugate position field.** In a Darboux
-chart, if `f` equals the momentum `pᵢ` on the source, then at every point of the source the chart
-sends the Hamiltonian vector field of `f` to `(eᵢ, 0)`: `X_f = ∂/∂qᵢ`. -/
+/-- *The Hamiltonian vector field of a momentum is the conjugate position field.* In a Darboux
+chart, if {lean}`f` equals the momentum $`p_i` on the source, then at every point of the source the
+chart sends the Hamiltonian vector field of {lean}`f` to $`(e_i, 0)`:
+$`X_f = \partial/\partial q_i`. -/
 theorem mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd [DecidableEq ι] {f : M → ℝ} {i : ι}
     (hf : EqOn f (fun z ↦ (chart z).2 i) chart.source) (hy : y ∈ chart.source) :
     mvfderiv I chart y (σ.hamiltonianVectorField f y) = (Pi.single i 1, 0) := by
@@ -128,9 +138,10 @@ theorem mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd [DecidableEq ι] {f : M �
     hd.mvfderiv_snd_apply, hform.eval₂_eq y hy, hv]
   simp [Pi.single_apply]
 
-/-- **The Hamiltonian vector field of a position is minus the conjugate momentum field.** In a
-Darboux chart, if `f` equals the position `qᵢ` on the source, then at every point of the source the
-chart sends the Hamiltonian vector field of `f` to `(0, -eᵢ)`: `X_f = -∂/∂pᵢ`. -/
+/-- *The Hamiltonian vector field of a position is minus the conjugate momentum field.* In a Darboux
+chart, if {lean}`f` equals the position $`q_i` on the source, then at every point of the source the
+chart sends the Hamiltonian vector field of {lean}`f` to $`(0, -e_i)`:
+$`X_f = -\partial/\partial p_i`. -/
 theorem mvfderiv_hamiltonianVectorField_eq_of_eqOn_fst [DecidableEq ι] {f : M → ℝ} {i : ι}
     (hf : EqOn f (fun z ↦ (chart z).1 i) chart.source) (hy : y ∈ chart.source) :
     mvfderiv I chart y (σ.hamiltonianVectorField f y) = (0, -Pi.single i 1) := by
@@ -144,9 +155,9 @@ theorem mvfderiv_hamiltonianVectorField_eq_of_eqOn_fst [DecidableEq ι] {f : M �
     hd.mvfderiv_fst_apply, hform.eval₂_eq y hy, hv]
   simp [Pi.single_apply]
 
-/-- **The canonical relation `{qᵢ, pⱼ} = δᵢⱼ`.** In a Darboux chart, if `f` equals the position `qᵢ`
-and `g` the momentum `pⱼ` on the source, then their Poisson bracket at every point of the source
-is `1` when `i = j` and `0` otherwise. -/
+/-- *The canonical relation $`\{q_i, p_j\} = \delta_{ij}`.* In a Darboux chart, if {lean}`f` equals
+the position $`q_i` and {lean}`g` the momentum $`p_j` on the source, then their Poisson bracket at
+every point of the source is $`1` when $`i = j` and $`0` otherwise. -/
 theorem poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd [DecidableEq ι] {f g : M → ℝ} {i j : ι}
     (hf : EqOn f (fun z ↦ (chart z).1 i) chart.source)
     (hg : EqOn g (fun z ↦ (chart z).2 j) chart.source) (hy : y ∈ chart.source) :
@@ -156,8 +167,8 @@ theorem poissonBracket_eq_ite_of_eqOn_fst_of_eqOn_snd [DecidableEq ι] {f g : M 
     hform.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd hg hy]
   simp [Pi.single_apply]
 
-/-- **The canonical relation `{qᵢ, qⱼ} = 0`.** In a Darboux chart, functions equal on the source to
-positions Poisson-commute at every point of the source. -/
+/-- *The canonical relation $`\{q_i, q_j\} = 0`.* In a Darboux chart, functions equal on the source
+to positions Poisson-commute at every point of the source. -/
 theorem poissonBracket_eq_zero_of_eqOn_fst {f g : M → ℝ} {i j : ι}
     (hf : EqOn f (fun z ↦ (chart z).1 i) chart.source)
     (hg : EqOn g (fun z ↦ (chart z).1 j) chart.source) (hy : y ∈ chart.source) :
@@ -168,8 +179,8 @@ theorem poissonBracket_eq_zero_of_eqOn_fst {f g : M → ℝ} {i j : ι}
     hform.mvfderiv_hamiltonianVectorField_eq_of_eqOn_fst hg hy]
   simp
 
-/-- **The canonical relation `{pᵢ, pⱼ} = 0`.** In a Darboux chart, functions equal on the source to
-momenta Poisson-commute at every point of the source. -/
+/-- *The canonical relation $`\{p_i, p_j\} = 0`.* In a Darboux chart, functions equal on the source
+to momenta Poisson-commute at every point of the source. -/
 theorem poissonBracket_eq_zero_of_eqOn_snd {f g : M → ℝ} {i j : ι}
     (hf : EqOn f (fun z ↦ (chart z).2 i) chart.source)
     (hg : EqOn g (fun z ↦ (chart z).2 j) chart.source) (hy : y ∈ chart.source) :
@@ -180,11 +191,12 @@ theorem poissonBracket_eq_zero_of_eqOn_snd {f g : M → ℝ} {i j : ι}
     hform.mvfderiv_hamiltonianVectorField_eq_of_eqOn_snd hg hy]
   simp
 
-/-- **The Hamiltonian flow of a momentum translates its conjugate position.** In a Darboux chart,
-let `f` equal the momentum `pᵢ` on the source, and let `γ` be an integral curve of the Hamiltonian
-vector field of `f` on a preconnected set of times `s`, such as an interval, staying in the source.
-Then in the chart `γ` moves along the `qᵢ`-axis at unit speed:
-`chart (γ t) = chart (γ t₀) + (t - t₀) • (eᵢ, 0)`. -/
+/-- *The Hamiltonian flow of a momentum translates its conjugate position.* In a Darboux chart, let
+{lean}`f` equal the momentum $`p_i` on the source, and let {lean}`γ` be an integral curve of the
+Hamiltonian vector field of {lean}`f` on a preconnected set of times {lean}`s`, such as an interval,
+staying in the source. Then in the chart {lean}`γ` moves along the $`q_i`-axis at unit speed:
+$`\operatorname{chart}(\gamma(t)) = \operatorname{chart}(\gamma(t_0)) + (t - t_0) \cdot (e_i, 0)`.
+-/
 theorem apply_eq_add_smul_single_of_isMIntegralCurveOn_hamiltonianVectorField
     [DecidableEq ι] {f : M → ℝ} {i : ι}
     (hf : EqOn f (fun z ↦ (chart z).2 i) chart.source) {γ : ℝ → M} {s : Set ℝ}
@@ -204,11 +216,12 @@ namespace IsNondegenerate
 variable [FiniteDimensional ℝ E] {n : WithTop ℕ∞} {κ : PartialDiffeomorph I 𝓘(ℝ, E) M E n}
   {ω₀ : SymplecticForm E}
 
-/-- **Poisson brackets in a chart pulling a constant form back.** Let `κ` be a partial
-diffeomorphism from `M` to `E`, of nonzero regularity, pulling a constant symplectic form `ω₀`
-back to a nondegenerate form `σ` on its source, as a Darboux chart does. At a point `z` of its
-target, the Poisson bracket for `ω₀` of the coordinate expressions `f ∘ κ⁻¹` and `g ∘ κ⁻¹` is the
-Poisson bracket of `f` and `g` at `κ⁻¹ z`. -/
+/-- *Poisson brackets in a chart pulling a constant form back.* Let {lean}`κ` be a partial
+diffeomorphism from {lean}`M` to {lean}`E`, of nonzero regularity, pulling a constant symplectic
+form {lean}`ω₀` back to a nondegenerate form {lean}`σ` on its source, as a Darboux chart does. At a
+point {lean}`z` of its target, the Poisson bracket for {lean}`ω₀` of the coordinate expressions
+$`f \circ \kappa^{-1}` and $`g \circ \kappa^{-1}` is the Poisson bracket of {lean}`f` and {lean}`g`
+at $`\kappa^{-1} z`. -/
 theorem poissonBracket_comp_symm (hσ : σ.IsNondegenerate) (hn : n ≠ 0)
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,
       σ.eval₂ y v w = ω₀ (mvfderiv I κ y v) (mvfderiv I κ y w))
@@ -234,11 +247,12 @@ theorem poissonBracket_comp_symm (hσ : σ.IsNondegenerate) (hn : n ≠ 0)
   rw [← SymplecticForm.poissonBracket_constSmooth, poissonBracket_eq_mvfderiv,
     mvfderiv_comp_apply z hf hφ, hX, poissonBracket_eq_mvfderiv]
 
-/-- **Poisson-commuting functions in a chart pulling a constant form back.** Let `κ` be a partial
-diffeomorphism from `M` to `E`, of nonzero regularity, pulling a constant symplectic form `ω₀`
-back to a nondegenerate form `σ` on its source. If `f` and `g` are differentiable near a point `x`
-of the source and Poisson-commute near `x`, their coordinate expressions `f ∘ κ⁻¹` and `g ∘ κ⁻¹`
-Poisson-commute for `ω₀` near `κ x`. -/
+/-- *Poisson-commuting functions in a chart pulling a constant form back.* Let {lean}`κ` be a
+partial diffeomorphism from {lean}`M` to {lean}`E`, of nonzero regularity, pulling a constant
+symplectic form {lean}`ω₀` back to a nondegenerate form {lean}`σ` on its source. If {lean}`f` and
+{lean}`g` are differentiable near a point {lean}`x` of the source and Poisson-commute near
+{lean}`x`, their coordinate expressions $`f \circ \kappa^{-1}` and $`g \circ \kappa^{-1}`
+Poisson-commute for {lean}`ω₀` near {lean}`κ x`. -/
 theorem poissonBracket_comp_symm_eventuallyEq_zero (hσ : σ.IsNondegenerate) (hn : n ≠ 0)
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,
       σ.eval₂ y v w = ω₀ (mvfderiv I κ y v) (mvfderiv I κ y w))

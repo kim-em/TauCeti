@@ -10,14 +10,16 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.EulerLagrange.Covariance
 import TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 
+set_option doc.verso true
+
 /-!
 # Pullback of the Euler covector under a configuration map
 
-For a `C²` map `f` between real normed spaces the Euler covector of the image curve
+For a $`C^2` map $`f` between real normed spaces the Euler covector of the image curve
 pulls back to the Euler expression of the pulled-back Lagrangian. The relation between
-the Lagrangians need only hold locally along the lifted curve. No inverse of `f` is
-needed. The momentum transformation law `TauCeti.hasDerivAt_momentum_of_comp` accounts
-for the second derivatives of `f` in the differentiated momentum.
+the Lagrangians need only hold locally along the lifted curve. No inverse of $`f` is
+needed. The momentum transformation law {name}`TauCeti.hasDerivAt_momentum_of_comp` accounts
+for the second derivatives of $`f` in the differentiated momentum.
 -/
 
 public section
@@ -29,9 +31,10 @@ namespace TauCeti.JetAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {t : ℝ}
 
-/-- Pull back the second-jet Euler covector of `B` along `f`. When `A` agrees with the
-tangent pullback of `B` near the velocity of `x` at each nearby time, the result is
-the Euler expression of `A` along `x`. Only the image curve `y` needs a smooth jet. -/
+/-- Pull back the second-jet Euler covector of {lean}`B` along {lean}`f`. When {lean}`A` agrees with
+the tangent pullback of {lean}`B` near the velocity of {lean}`x` at each nearby time, the result is
+the Euler expression of {lean}`A` along {lean}`x`. Only the image curve {lean}`y` needs a smooth
+jet. -/
 theorem eulerCovector_comp_fderiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : ℝ → E × E → ℝ) (B : ℝ → F × F → ℝ) (x : ℝ → E) (y : ℝ → F) (f : E → F)
     (hx : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ x s) (hy : ContDiffAt ℝ ∞ y t)

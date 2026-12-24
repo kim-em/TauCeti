@@ -6,51 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of cross-sections of moment maps
 
-Let `μ : M → 𝔤*` be a moment map of an infinitesimal action of a finite-dimensional Lie algebra `𝔤`
-on a finite-dimensional boundaryless manifold `M` with a two-form `σ`, let `S` be a subspace of `𝔤`
-and `U` an open subset of `M`. When `v ↦ dμ_x(v)|_S` is surjective at every point of the
-cross-section `Y = {x ∈ U | μ(x) ∈ S°}`, the cross-section is an embedded submanifold of `M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`), and a symplectic one under the
-hypotheses of `TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection`.
+Let $`\mu : M \to \mathfrak{g}^*` be a moment map of an infinitesimal action of a finite-dimensional
+Lie algebra $`\mathfrak{g}` on a finite-dimensional boundaryless manifold $`M` with a two-form
+$`\sigma`, let $`S` be a subspace of $`\mathfrak{g}` and $`U` an open subset of $`M`. When
+$`v \mapsto d\mu_x(v)|_S` is surjective at every point of the cross-section
+$`Y = \{x \in U \mid \mu(x) \in S^\circ\}`, the cross-section is an embedded submanifold of $`M`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Submanifold")}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`),
+and a symplectic one under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Submanifold")}`TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection`.
 This file shows that these cross-sections are compatible with equivariant diffeomorphisms and with
 products of Hamiltonian actions.
 
-* **Transport.** Let `φ : M' → M` be a diffeomorphism and `μ' = μ ∘ φ`, for instance the
-  moment map transported along an equivariant symplectomorphism
-  (`TauCeti.SmoothTwoForm.IsMomentMap.mpullback`). Then `dμ'_x = dμ_{φ x} ∘ dφ_x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.differential_mfderiv_eq_of_comp_eq`), so the
-  regularity hypothesis is transported: `v ↦ dμ'_x(v)|_S` is surjective wherever
-  `v ↦ dμ_{φ x}(v)|_S` is (`surjective_dualRestrict_comp_differential_of_surjective_mfderiv`, in
-  the namespace `TauCeti.SmoothTwoForm.IsMomentMap`), and the cross-section of `μ'` in `φ⁻¹(U)` is
-  regular when that of `μ` in `U` is
-  (`forall_surjective_dualRestrict_comp_differential_of_surjective_mfderiv`, in the same
-  namespace); this only needs `φ` to be a submersion mapping the first open set into the second.
-  The two cross-sections then carry their submanifold structures, `φ` maps the first onto the
-  second, and `Diffeomorph.subtypeOfIsSmoothEmbedding` restricts `φ` to a diffeomorphism between
-  them, which transports the restricted forms
-  (`Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`).
-* **Products.** Let `G × K` act factorwise on `M × M'`, with moment map `(x, y) ↦ (μ x, ν y)`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.prodMap`), and let `S ⊕ S'` be the sum of the images of
-  subspaces `S ⊆ 𝔤` and `S' ⊆ 𝔨` in the Lie algebra of `G × K`. A point of `U × U'` lies in the
-  cross-section of the product along `S ⊕ S'` exactly when its two components lie in the
-  cross-sections of `μ` along `S` and of `ν` along `S'`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.mem_crossSection_prodMap_iff`), and the product
+* *Transport.* Let $`\varphi : M' \to M` be a diffeomorphism and $`\mu' = \mu \circ \varphi`, for
+  instance the moment map transported along an equivariant symplectomorphism
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback`). Then
+  $`d\mu'_x = d\mu_{\varphi(x)} \circ d\varphi_x`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_mfderiv_eq_of_comp_eq`), so the regularity
+  hypothesis is transported: $`v \mapsto d\mu'_x(v)|_S` is surjective wherever
+  $`v \mapsto d\mu_{\varphi(x)}(v)|_S` is
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.surjective_dualRestrict_comp_differential_of_surjective_mfderiv)}`surjective_dualRestrict_comp_differential_of_surjective_mfderiv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), and the cross-section of $`\mu'` in
+  $`\varphi^{-1}(U)` is regular when that of $`\mu` in $`U` is
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.forall_surjective_dualRestrict_comp_differential_of_surjective_mfderiv)}`forall_surjective_dualRestrict_comp_differential_of_surjective_mfderiv`,
+  in the same namespace); this only needs $`\varphi` to be a submersion mapping the first open set
+  into the second. The two cross-sections then carry their submanifold structures, $`\varphi` maps
+  the first onto the second, and
+  {name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Subtype")}`Diffeomorph.subtypeOfIsSmoothEmbedding`
+  restricts $`\varphi` to a diffeomorphism between them, which transports the restricted forms
+  ({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Subtype")}`Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`).
+* *Products.* Let $`G \times K` act factorwise on $`M \times M'`, with moment map
+  $`(x, y) \mapsto (\mu x, \nu y)` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.prodMap`), and let
+  $`S \oplus S'` be the sum of the images of subspaces $`S \subseteq \mathfrak{g}` and
+  $`S' \subseteq \mathfrak{k}` in the Lie algebra of $`G \times K`. A point of $`U \times U'` lies
+  in the cross-section of the product along $`S \oplus S'` exactly when its two components lie in
+  the cross-sections of $`\mu` along $`S` and of $`\nu` along $`S'`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_crossSection_prodMap_iff`), and the product
   cross-section is regular when both factors are
-  (`TauCeti.SmoothTwoForm.IsMomentMap.forall_surjective_dualRestrict_comp_differential_prodMap`).
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.forall_surjective_dualRestrict_comp_differential_prodMap`).
   So the product cross-section is diffeomorphic to the product of the cross-sections of the factors
-  (`Diffeomorph.subtypeProdOfIsSmoothEmbedding`), compatibly with the restricted product forms.
+  ({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Subtype")}`Diffeomorph.subtypeProdOfIsSmoothEmbedding`),
+  compatibly with the restricted product forms.
 
 No closedness or nondegeneracy of the forms, and no compactness, is needed.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
 -/
 
@@ -78,8 +88,9 @@ section Transport
 variable {σ' : SmoothTwoForm I' M'} {a' : InfinitesimalAction 𝔤 I' M'} {μ' : M' → Dual ℝ 𝔤}
   {φ : M' → M}
 
-/-- **Transversality is transported.** If `μ' = μ ∘ φ` and the differential of `φ` at `x` is
-surjective, then `v ↦ dμ'_x(v)|_S` is surjective as soon as `v ↦ dμ_{φ x}(v)|_S` is. -/
+/-- *Transversality is transported.* If $`\mu' = \mu \circ \varphi` and the differential of
+{lean}`φ` at {lean}`x` is surjective, then $`v \mapsto d\mu'_x(v)|_S` is surjective as soon as
+$`v \mapsto d\mu_{\varphi(x)}(v)|_S` is. -/
 theorem surjective_dualRestrict_comp_differential_of_surjective_mfderiv
     (h : σ.IsMomentMap a μ) (h' : σ'.IsMomentMap a' μ') (hμ : ∀ y, μ' y = μ (φ y)) {x : M'}
     (hdφ : Surjective (mfderiv I' I φ x))
@@ -98,11 +109,12 @@ theorem surjective_dualRestrict_comp_differential_of_surjective_mfderiv
   · -- Otherwise `dφ_x = 0`, so both sides vanish.
     exact ⟨0, by simp [mfderiv_zero_of_not_mdifferentiableAt hφ]⟩
 
-/-- **Regular cross-sections are transported by submersions.** Let `φ : M' → M` map `U'` into `U`,
-with surjective differential at every point of `U'`, such as a diffeomorphism with
-`U' = φ⁻¹(U)`, and let `μ' = μ ∘ φ`. If `v ↦ dμ_x(v)|_S` is surjective at every point of the
-cross-section `{x ∈ U | μ(x) ∈ S°}`, then `v ↦ dμ'_x(v)|_S` is surjective at every point of the
-cross-section `{x ∈ U' | μ'(x) ∈ S°}`. -/
+/-- *Regular cross-sections are transported by submersions.* Let $`\varphi : M' \to M` map
+{lean}`U'` into {lean}`U`, with surjective differential at every point of {lean}`U'`, such as a
+diffeomorphism with $`U' = \varphi^{-1}(U)`, and let $`\mu' = \mu \circ \varphi`. If
+$`v \mapsto d\mu_x(v)|_S` is surjective at every point of the cross-section
+$`\{x \in U \mid \mu(x) \in S^\circ\}`, then $`v \mapsto d\mu'_x(v)|_S` is surjective at every point
+of the cross-section $`\{x \in U' \mid \mu'(x) \in S^\circ\}`. -/
 theorem forall_surjective_dualRestrict_comp_differential_of_surjective_mfderiv
     (h : σ.IsMomentMap a μ) (h' : σ'.IsMomentMap a' μ') (hμ : ∀ y, μ' y = μ (φ y))
     {U' : TopologicalSpace.Opens M'} (hU : ∀ x ∈ U', φ x ∈ U)
@@ -143,13 +155,15 @@ attribute [local instance] lieGroupOne
 
 omit [CompleteSpace EG] [LieGroup IG (minSmoothness ℝ 3) G] [CompleteSpace EK]
   [LieGroup IK (minSmoothness ℝ 3) K] [MulAction G M] [MulAction K M'] in
-/-- **Cross-sections of a product action.** Let `G × K` act on `M × M'` factorwise, with moment map
-`(x, y) ↦ (μ x, ν y)`, the dual of the Lie algebra of `G × K` being identified with `𝔤* × 𝔨*`
-(`TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`). For subspaces `S ⊆ 𝔤` and `S' ⊆ 𝔨`, let
-`S ⊕ S'` be the sum of their images under the differentials of the inclusions of `G` and `K` in
-`G × K`. If `W = U × U'`, then a point `z` lies in the cross-section of the product along
-`S ⊕ S'` in `W` exactly when `z.1` lies in the cross-section of `μ` along `S` in `U` and `z.2` in
-that of `ν` along `S'` in `U'`. -/
+/-- *Cross-sections of a product action.* Let $`G \times K` act on $`M \times M'` factorwise, with
+moment map $`(x, y) \mapsto (\mu x, \nu y)`, the dual of the Lie algebra of $`G \times K` being
+identified with $`\mathfrak{g}^* \times \mathfrak{k}^*`
+({name}`TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`). For subspaces
+$`S \subseteq \mathfrak{g}` and $`S' \subseteq \mathfrak{k}`, let $`S \oplus S'` be the sum of their
+images under the differentials of the inclusions of {lean}`G` and {lean}`K` in $`G \times K`. If
+$`W = U \times U'`, then a point {lean}`z` lies in the cross-section of the product along
+$`S \oplus S'` in {lean}`W` exactly when {lean}`z.1` lies in the cross-section of {lean}`μ` along
+{lean}`S` in {lean}`U` and {lean}`z.2` in that of {lean}`ν` along {lean}`S'` in {lean}`U'`. -/
 theorem mem_crossSection_prodMap_iff (hW : ∀ z, z ∈ W ↔ z.1 ∈ U ∧ z.2 ∈ U') (z : M × M') :
     z ∈ W ∧ Lie.groupLieAlgebraDualProdDualEquivDual ℝ IG G IK K (μ z.1, ν z.2) ∈
         (S.map ((MonoidHom.inl G K).groupLieAlgebraMap IG (IG.prod IK)).toLinearMap ⊔
@@ -159,16 +173,17 @@ theorem mem_crossSection_prodMap_iff (hW : ∀ z, z ∈ W ↔ z.1 ∈ U ∧ z.2 
   rw [hW, Lie.groupLieAlgebraDualProdDualEquivDual_mem_dualAnnihilator_sup_map_iff]
   exact and_and_and_comm
 
-/-- **Regular cross-sections of a product action.** Let `G × K` act on `M × M'` factorwise, with
-moment map `(x, y) ↦ (μ x, ν y)`, and let `W ⊆ U × U'`. If `v ↦ dμ_x(v)|_S` is surjective at every
-point of the cross-section of `μ` along `S` in `U`, and `v ↦ dν_y(v)|_{S'}` at every point of the
-cross-section of `ν` along `S'` in `U'`, then the differential of the product moment map,
-restricted to `S ⊕ S'`, is surjective at every point of the cross-section of the product along
-`S ⊕ S'` in `W`. So the product cross-section carries the submanifold structure
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`; for `W = U × U'`,
-`TauCeti.SmoothTwoForm.IsMomentMap.mem_crossSection_prodMap_iff` and
-`Diffeomorph.subtypeProdOfIsSmoothEmbedding` then make it diffeomorphic to the product of the two
-cross-sections. -/
+/-- *Regular cross-sections of a product action.* Let $`G \times K` act on $`M \times M'`
+factorwise, with moment map $`(x, y) \mapsto (\mu x, \nu y)`, and let $`W \subseteq U \times U'`. If
+$`v \mapsto d\mu_x(v)|_S` is surjective at every point of the cross-section of {lean}`μ` along
+{lean}`S` in {lean}`U`, and $`v \mapsto d\nu_y(v)|_{S'}` at every point of the cross-section of
+{lean}`ν` along {lean}`S'` in {lean}`U'`, then the differential of the product moment map,
+restricted to $`S \oplus S'`, is surjective at every point of the cross-section of the product along
+$`S \oplus S'` in {lean}`W`. So the product cross-section carries the submanifold structure
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Submanifold")}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`;
+for $`W = U \times U'`, {name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_crossSection_prodMap_iff` and
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Subtype")}`Diffeomorph.subtypeProdOfIsSmoothEmbedding`
+then make it diffeomorphic to the product of the two cross-sections. -/
 theorem forall_surjective_dualRestrict_comp_differential_prodMap
     [MulAction (G × K) (M × M')] [ContMDiffSMul (IG.prod IK) (I.prod I') ∞ (G × K) (M × M')]
     {σ : SmoothTwoForm I M} {τ : SmoothTwoForm I' M'}

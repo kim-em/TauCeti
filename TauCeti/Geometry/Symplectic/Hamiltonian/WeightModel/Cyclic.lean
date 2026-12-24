@@ -12,40 +12,45 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
 import Mathlib.Topology.Instances.AddCircle.Defs
 import TauCeti.NumberTheory.Real.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclic groups of rotations of `ℂ^ι` and their fixed loci
+# Cyclic groups of rotations of $`\mathbb{C}^{\iota}` and their fixed loci
 
-A single rotation `R = TauCeti.weightRotation θ`, `z_i ↦ exp(i θ_i) z_i`, of `ℂ^ι` generates the
-cyclic group of rotations `R^n = weightRotation (n • θ)`, `n : ℤ`, which preserve the standard
-symplectic form (`TauCeti.stdSymplecticForm_weightRotation`) and the Euclidean metric. This file
-computes its fixed locus and characterizes when it has infinite order.
+A single rotation $`R = \operatorname{weightRotation}(\theta)`, $`z_i \mapsto \exp(i \theta_i) z_i`,
+of $`\mathbb{C}^{\iota}` generates the cyclic group of rotations
+$`R^n = \operatorname{weightRotation}(n \cdot \theta)`, $`n : \mathbb{Z}`, which preserve the
+standard symplectic form ({name}`TauCeti.stdSymplecticForm_weightRotation`) and the Euclidean
+metric. This file computes its fixed locus and characterizes when it has infinite order.
 
-* A point is fixed by every `R^n` exactly when it is fixed by `R`
-  (`TauCeti.forall_weightRotation_zsmul_apply_eq_self_iff`), exactly when it vanishes in every
-  coordinate `i` whose angle `θ_i` is not in `2πℤ`
-  (`TauCeti.mem_fixedSubmodule_weightRotation_iff`). The fixed locus is a complex subspace, of real
-  dimension twice the number of angles in `2πℤ`
-  (`TauCeti.finrank_fixedSubmodule_weightRotation`).
-* The fixed locus is a symplectic subspace (`TauCeti.isSymplectic_fixedSubmodule_weightRotation`):
-  the rotation commutes with the complex structure `J(q, p) = (-p, q)`, multiplication by `i`
-  (`TauCeti.weightRotation_product_apply`), so `J` preserves the fixed locus, and `ω` tames `J`
-  (`TauCeti.stdSymplecticForm_tames_product`).
-* The group is infinite cyclic, that is `n ↦ R^n` is injective, exactly when some `θ_i / 2π` is
-  irrational (`TauCeti.weightRotation_zsmul_injective_iff`).
+* A point is fixed by every $`R^n` exactly when it is fixed by $`R`
+  ({forward}`TauCeti.forall_weightRotation_zsmul_apply_eq_self_iff`), exactly when it vanishes in
+  every coordinate $`i` whose angle $`\theta_i` is not in $`2\pi\mathbb{Z}`
+  ({forward}`TauCeti.mem_fixedSubmodule_weightRotation_iff`). The fixed locus is a complex subspace,
+  of real dimension twice the number of angles in $`2\pi\mathbb{Z}`
+  ({forward}`TauCeti.finrank_fixedSubmodule_weightRotation`).
+* The fixed locus is a symplectic subspace
+  ({forward}`TauCeti.isSymplectic_fixedSubmodule_weightRotation`): the rotation commutes with the
+  complex structure $`J(q, p) = (-p, q)`, multiplication by $`i`
+  ({name}`TauCeti.weightRotation_product_apply`), so $`J` preserves the fixed locus, and $`\omega`
+  tames $`J` ({name}`TauCeti.stdSymplecticForm_tames_product`).
+* The group is infinite cyclic, that is $`n \mapsto R^n` is injective, exactly when some
+  $`\theta_i / 2\pi` is irrational ({forward}`TauCeti.weightRotation_zsmul_injective_iff`).
 
-For an irrational `a`, the rotation `(z₁, z₂) ↦ (exp(2πia) z₁, z₂)` of `ℂ²` thus generates an
-infinite cyclic group of symplectic isometries, dense in a circle but not closed, whose fixed locus
-is the complex line `{0} × ℂ`, of real dimension `2`
-(`TauCeti.weightRotation_zsmul_injective_of_irrational`,
-`TauCeti.forall_weightRotation_zsmul_apply_eq_self_iff_of_irrational`,
-`TauCeti.finrank_fixedSubmodule_weightRotation_of_irrational`). This is the standard example for
-fixed loci of groups of symplectomorphisms preserving a metric, a theorem that needs no
+For an irrational $`a`, the rotation $`(z_1, z_2) \mapsto (\exp(2\pi i a) z_1, z_2)` of
+$`\mathbb{C}^2` thus generates an infinite cyclic group of symplectic isometries, dense in a circle
+but not closed, whose fixed locus is the complex line $`\{0\} \times \mathbb{C}`, of real dimension
+$`2` ({forward}`TauCeti.weightRotation_zsmul_injective_of_irrational`,
+{forward}`TauCeti.forall_weightRotation_zsmul_apply_eq_self_iff_of_irrational`,
+{forward}`TauCeti.finrank_fixedSubmodule_weightRotation_of_irrational`). This is the standard
+example for fixed loci of groups of symplectomorphisms preserving a metric, a theorem that needs no
 compactness or topology on the group.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2 (fixed loci of groups of symplectomorphisms preserving
   a metric).
 -/
@@ -60,8 +65,8 @@ open Real
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A point of `ℂ^ι` is fixed by the rotation by `θ` exactly when its coordinates vanish wherever
-the angle `θ_i` is not a multiple of `2π`. -/
+/-- A point of $`\mathbb{C}^{\iota}` is fixed by the rotation by {lean}`θ` exactly when its
+coordinates vanish wherever the angle $`\theta_i` is not a multiple of $`2\pi`. -/
 theorem mem_fixedSubmodule_weightRotation_iff (θ : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     x ∈ LinearMap.fixedSubmodule (weightRotation θ).toLinearMap ↔
@@ -70,15 +75,15 @@ theorem mem_fixedSubmodule_weightRotation_iff (θ : ι → ℝ)
     weightRotation_apply_eq_self_iff]
   exact forall_congr' fun i ↦ by tauto
 
-/-- **The dimension of the fixed locus of a rotation.** The fixed subspace of the rotation by `θ`
-has real dimension twice the number of angles `θ_i` in `2πℤ`. -/
+/-- *The dimension of the fixed locus of a rotation.* The fixed subspace of the rotation by
+{lean}`θ` has real dimension twice the number of angles $`\theta_i` in $`2\pi\mathbb{Z}`. -/
 theorem finrank_fixedSubmodule_weightRotation (θ : ι → ℝ) :
     Module.finrank ℝ (LinearMap.fixedSubmodule (weightRotation θ).toLinearMap) =
       2 * {i | ∃ k : ℤ, k * (2 * π) = θ i}.ncard :=
   finrank_eq_two_mul_ncard_of_mem_iff _ fun x ↦ by
     simpa only [Set.mem_ofPred_eq] using mem_fixedSubmodule_weightRotation_iff θ x
 
-/-- **The fixed locus of a rotation is symplectic** for the standard symplectic form. -/
+/-- *The fixed locus of a rotation is symplectic* for the standard symplectic form. -/
 theorem isSymplectic_fixedSubmodule_weightRotation (θ : ι → ℝ) :
     (stdSymplecticForm (V := EuclideanSpace ℝ ι)).IsSymplectic
       (LinearMap.fixedSubmodule (weightRotation θ).toLinearMap) :=
@@ -98,8 +103,9 @@ theorem forall_weightRotation_zsmul_apply_eq_self_iff (θ : ι → ℝ)
   obtain ⟨k, hk⟩ := h i hi
   exact ⟨n * k, by simp [← hk]; ring⟩
 
-/-- **When a rotation has infinite order.** The powers `weightRotation (n • θ)`, `n : ℤ`, of the
-rotation by `θ` are pairwise distinct exactly when some `θ_i / 2π` is irrational. -/
+/-- *When a rotation has infinite order.* The powers
+$`\operatorname{weightRotation}(n \cdot \theta)`, $`n : \mathbb{Z}`, of the rotation by {lean}`θ`
+are pairwise distinct exactly when some $`\theta_i / 2\pi` is irrational. -/
 theorem weightRotation_zsmul_injective_iff (θ : ι → ℝ) :
     Function.Injective (fun n : ℤ ↦ weightRotation (n • θ)) ↔
       ∃ i, Irrational (θ i / (2 * π)) := by
@@ -132,14 +138,14 @@ theorem weightRotation_zsmul_injective_iff (θ : ι → ℝ) :
   · obtain ⟨q, hq⟩ := AddCircle.isOfFinAddOrder_iff_exists_rat_eq_div.1 (h.apply i)
     exact hi ⟨q, hq⟩
 
-/-! ### An irrational rotation of the first factor of `ℂ²` -/
+/-! ### An irrational rotation of the first factor of $`\mathbb{C}^2` -/
 
 section Irrational
 
 variable {a : ℝ}
 
-/-- An irrational rotation `(z₁, z₂) ↦ (exp(2πia) z₁, z₂)` of `ℂ²` generates an infinite cyclic
-group. -/
+/-- An irrational rotation $`(z_1, z_2) \mapsto (\exp(2\pi i a) z_1, z_2)` of $`\mathbb{C}^2`
+generates an infinite cyclic group. -/
 theorem weightRotation_zsmul_injective_of_irrational (ha : Irrational a) :
     Function.Injective (fun n : ℤ ↦ weightRotation (n • ![2 * π * a, 0])) :=
   (weightRotation_zsmul_injective_iff _).2 ⟨0, by
@@ -147,7 +153,8 @@ theorem weightRotation_zsmul_injective_of_irrational (ha : Irrational a) :
     exact ha⟩
 
 /-- The common fixed locus of the infinite cyclic group generated by the irrational rotation
-`(z₁, z₂) ↦ (exp(2πia) z₁, z₂)` of `ℂ²` is the complex line `{0} × ℂ`. -/
+$`(z_1, z_2) \mapsto (\exp(2\pi i a) z_1, z_2)` of $`\mathbb{C}^2` is the complex line
+$`\{0\} \times \mathbb{C}`. -/
 theorem forall_weightRotation_zsmul_apply_eq_self_iff_of_irrational (ha : Irrational a)
     (x : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :
     (∀ n : ℤ, weightRotation (n • ![2 * π * a, 0]) x = x) ↔ x.1 0 = 0 ∧ x.2 0 = 0 := by
@@ -157,8 +164,8 @@ theorem forall_weightRotation_zsmul_apply_eq_self_iff_of_irrational (ha : Irrati
   exact ⟨fun h ↦ h.1 (not_exists.2 (ha.intCast_mul_ne_mul two_pi_pos.ne')),
     fun h ↦ ⟨fun _ ↦ h, fun h0 ↦ (h0 ⟨0, by simp⟩).elim⟩⟩
 
-/-- The fixed locus `{0} × ℂ` of an irrational rotation of the first factor of `ℂ²` has real
-dimension `2`. -/
+/-- The fixed locus $`\{0\} \times \mathbb{C}` of an irrational rotation of the first factor of
+$`\mathbb{C}^2` has real dimension $`2`. -/
 theorem finrank_fixedSubmodule_weightRotation_of_irrational (ha : Irrational a) :
     Module.finrank ℝ
       (LinearMap.fixedSubmodule (weightRotation ![2 * π * a, 0]).toLinearMap) = 2 := by

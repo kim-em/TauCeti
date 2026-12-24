@@ -14,79 +14,88 @@ import TauCeti.Analysis.Calculus.Sard.EqualDimension
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making periodic points nondegenerate by Hamiltonian translations
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, for instance a chart of a surface
-with its area form, and let `φ` be a self-map of `V`. A point `x` of period `k` is *nondegenerate*
-when the linearized return map `d(φ^[k])_x` does not have `1` as an eigenvalue
-(`TauCeti.IsNondegenerateFixedPt`). This file shows that an arbitrarily small Hamiltonian
-perturbation `ψ`, supported in a prescribed open set `W`, makes every point `x` of a compact set
-`K ⊆ W` with `(φ ∘ ψ)^[k] x = x` a nondegenerate fixed point of `(φ ∘ ψ)^[k]`, provided every
-orbit of `φ` starting in `W` leaves `W` until time `k`: `φ^[j] y ∉ W` for `y ∈ W` and `0 < j < k`
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`). For `k = 1` the
-orbit condition is empty, so the fixed points in `K` become nondegenerate, and therefore finite
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_finite_fixedPoints`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, for instance a chart of a
+surface with its area form, and let $`\varphi` be a self-map of $`V`. A point $`x` of period $`k` is
+_nondegenerate_ when the linearized return map $`d(\varphi^k)_x` does not have $`1` as an eigenvalue
+({name}`TauCeti.IsNondegenerateFixedPt`). This file shows that an arbitrarily small Hamiltonian
+perturbation $`\psi`, supported in a prescribed open set $`W`, makes every point $`x` of a compact
+set $`K \subseteq W` with $`(\varphi \circ \psi)^k x = x` a nondegenerate fixed point of
+$`(\varphi \circ \psi)^k`, provided every orbit of $`\varphi` starting in $`W` leaves $`W` until
+time $`k`: $`\varphi^j y \notin W` for $`y \in W` and $`0 < j < k`
+({forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`). For
+$`k = 1` the orbit condition is empty, so the fixed points in $`K` become nondegenerate, and
+therefore finite ({forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_finite_fixedPoints`).
 
-The perturbation is a localized translation. For a compact `K ⊆ W` and a vector `c`, the
-Hamiltonian `H(w) = ω(c, χ(w) w)` with a smooth cutoff `χ`, equal to `1` near a neighbourhood of
-`K` and supported in `W`, has Hamiltonian vector field `c` where `χ = 1`. So for small `c` its
-time-one map `ψ` agrees near `K` with the translation `w ↦ w + c`, it is the identity near every
-point outside `W`, and it moves no point by more than a constant `C` times `‖c‖`
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_eventuallyEq_add`). It is also `C¹`-close to the
-identity: the vector field of `H` depends linearly on `c` and is Lipschitz with constant at most
-`C ‖c‖`, so the derivative of `ψ` is within `exp (C ‖c‖) - 1` of the identity
-(`TauCeti.SymplecticForm.norm_fderiv_hamiltonianFlow_sub_id_le`). Since `ψ` is a Hamiltonian
-time map it preserves `ω` (`TauCeti.SymplecticForm.apply_fderiv_hamiltonianFlow`), so `φ ∘ ψ` is
-symplectic whenever `φ` is.
+The perturbation is a localized translation. For a compact $`K \subseteq W` and a vector $`c`, the
+Hamiltonian $`H(w) = \omega(c, \chi(w) w)` with a smooth cutoff $`\chi`, equal to $`1` near a
+neighbourhood of $`K` and supported in $`W`, has Hamiltonian vector field $`c` where $`\chi = 1`. So
+for small $`c` its time-one map $`\psi` agrees near $`K` with the translation $`w \mapsto w + c`, it
+is the identity near every point outside $`W`, and it moves no point by more than a constant $`C`
+times $`\|c\|` ({forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_eventuallyEq_add`). It is
+also $`C^1`-close to the identity: the vector field of $`H` depends linearly on $`c` and is
+Lipschitz with constant at most $`C \|c\|`, so the derivative of $`\psi` is within
+$`\exp (C \|c\|) - 1` of the identity
+({name}`TauCeti.SymplecticForm.norm_fderiv_hamiltonianFlow_sub_id_le`). Since $`\psi` is a
+Hamiltonian time map it preserves $`\omega`
+({name}`TauCeti.SymplecticForm.apply_fderiv_hamiltonianFlow`), so $`\varphi \circ \psi` is
+symplectic whenever $`\varphi` is.
 
-The choice of `c` is Sard's lemma. Near a point `x ∈ K` the `k`-th iterate of `φ ∘ ψ` is
-`w ↦ φ^[k] (w + c)`, because `ψ` is the identity near the later points of the orbit of `x + c`
-(`Function.iterate_comp_eventuallyEq_iterate_comp`). So `x` has period `k` exactly when
-`y = x + c` solves `g(y) = c` for `g(y) = y - φ^[k](y)`, and `x` is nondegenerate exactly when
-the derivative `1 - d(φ^[k])_y` of `g` at `y` is invertible. The critical values of `g` have
-measure zero, so its regular values are dense (`TauCeti.dense_setOf_forall_surjective_fderiv`):
-arbitrarily small regular values `c` exist, and for them every such `x` is nondegenerate.
+The choice of $`c` is Sard's lemma. Near a point $`x \in K` the $`k`-th iterate of
+$`\varphi \circ \psi` is $`w \mapsto \varphi^k (w + c)`, because $`\psi` is the identity near the
+later points of the orbit of $`x + c` ({name}`Function.iterate_comp_eventuallyEq_iterate_comp`). So
+$`x` has period $`k` exactly when $`y = x + c` solves $`g(y) = c` for $`g(y) = y - \varphi^k(y)`,
+and $`x` is nondegenerate exactly when the derivative $`1 - d(\varphi^k)_y` of $`g` at $`y` is
+invertible. The critical values of $`g` have measure zero, so its regular values are dense
+({name}`TauCeti.dense_setOf_forall_surjective_fderiv`): arbitrarily small regular values $`c` exist,
+and for them every such $`x` is nondegenerate.
 
 This is meant as the transversality step for making all periodic points of an area-preserving
 surface map of period at most a cutoff nondegenerate. The orbit condition holds near a point of
-least period `k` once `W` is a small enough ball. The perturbations are arbitrarily small in
-`C¹`, not only in `C⁰`, so they can be combined with the stability of nondegeneracy under small
-`C¹` perturbations (`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`). An
-induction over the periods would then use finitely many such steps to make the points of period
-`k` away from the points of smaller period nondegenerate, and the localized twists of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation` to make the resulting finitely
-many orbits nondegenerate in all iterates.
+least period $`k` once $`W` is a small enough ball. The perturbations are arbitrarily small in
+$`C^1`, not only in $`C^0`, so they can be combined with the stability of nondegeneracy under small
+$`C^1` perturbations
+({name (scope := "TauCeti.Dynamics.PeriodicPts.Persistence")}`TauCeti.IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`).
+An induction over the periods would then use finitely many such steps to make the points of period
+$`k` away from the points of smaller period nondegenerate, and the localized twists of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation` to make the
+resulting finitely many orbits nondegenerate in all iterates.
 
-The perturbation also counts degenerate periodic points. If the points of period `k` of `φ` in an
-open set `U ⊆ W` form a compact set, possibly degenerate, then near that set the perturbed map has
-finitely many points of period `k`, all nondegenerate, and their signed count
-`∑ sign det (1 - d((φ ∘ ψ)^[k])_x)` is the fixed-point index of `φ^[k]` on `U`
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_sum_sign_det_eq_fixedPointIndex`). Every other
-small perturbation of this kind gives the same count
-(`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`).
+The perturbation also counts degenerate periodic points. If the points of period $`k` of $`\varphi`
+in an open set $`U \subseteq W` form a compact set, possibly degenerate, then near that set the
+perturbed map has finitely many points of period $`k`, all nondegenerate, and their signed count
+$`\sum \operatorname{sign} \det(1 - d((\varphi \circ \psi)^k)_x)` is the fixed-point index of
+$`\varphi^k` on $`U`
+({forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_sum_sign_det_eq_fixedPointIndex`). Every
+other small perturbation of this kind gives the same count
+({name}`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_hamiltonianFlow_eventuallyEq_add`: localized Hamiltonian
+* {forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_eventuallyEq_add`: localized Hamiltonian
   translations.
-* `TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`: if every orbit
-  starting in `W` leaves `W` until time `k`, an arbitrarily small Hamiltonian translation localized
-  in `W` makes the points of period `k` of the perturbed map in a compact set `K ⊆ W`
-  nondegenerate.
-* `TauCeti.SymplecticForm.exists_hamiltonianFlow_finite_fixedPoints`: the case `k = 1`, in which
-  the fixed points in the compact set become nondegenerate and finite.
-* `TauCeti.SymplecticForm.exists_hamiltonianFlow_sum_sign_det_eq_fixedPointIndex`: such a
-  perturbation of a map with a compact, possibly degenerate, set of points of period `k` has
+* {forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`: if every
+  orbit starting in $`W` leaves $`W` until time $`k`, an arbitrarily small Hamiltonian translation
+  localized in $`W` makes the points of period $`k` of the perturbed map in a compact set
+  $`K \subseteq W` nondegenerate.
+* {forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_finite_fixedPoints`: the case $`k = 1`, in
+  which the fixed points in the compact set become nondegenerate and finite.
+* {forward}`TauCeti.SymplecticForm.exists_hamiltonianFlow_sum_sign_det_eq_fixedPointIndex`: such a
+  perturbation of a map with a compact, possibly degenerate, set of points of period $`k` has
   nondegenerate periodic points near that set, whose signed count is the fixed-point index.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the local perturbations making periodic points of conservative maps
   nondegenerate.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893, for the role of nondegenerate periodic orbits.
 -/
 
@@ -102,8 +111,9 @@ open scoped Manifold NNReal
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- If the Hamiltonian vector field is the constant `c` on the `2r`-neighbourhood of `K` and
-`‖c‖ < r`, the time-one map agrees near every point of `K` with the translation by `c`. -/
+/-- If the Hamiltonian vector field is the constant {lean}`c` on the $`2r`-neighbourhood of
+{lean}`K` and $`\|c\| < r`, the time-one map agrees near every point of {lean}`K` with the
+translation by {lean}`c`. -/
 private theorem hamiltonianFlow_eventuallyEq_add_of_forall {H : V → ℝ} {L : ℝ≥0}
     (hX : LipschitzWith L (ω.hamiltonianVectorField H)) {K : Set V} {r : ℝ} {c : V}
     (hfield : ∀ z ∈ thickening (r + r) K, ω.hamiltonianVectorField H z = c) (hc : ‖c‖ < r)
@@ -118,8 +128,9 @@ private theorem hamiltonianFlow_eventuallyEq_add_of_forall {H : V → ℝ} {L : 
     abs_of_nonneg hτ.1]
   exact (mul_le_of_le_one_left (norm_nonneg c) hτ.2).trans_lt hc
 
-/-- The Hamiltonian `w ↦ ω(c, F(w))` has vector field `B⁻¹ (ω(c, ·) ∘ dF)`, where `B` is `ω` seen
-as a continuous map from `V` to its dual. -/
+/-- The Hamiltonian $`w \mapsto \omega(c, F(w))` has vector field
+$`B^{-1}(\omega(c, \cdot) \circ dF)`, where $`B` is {lean}`ω` seen as a continuous map from
+{lean}`V` to its dual. -/
 private theorem hamiltonianVectorField_comp_apply {F : V → V} {z : V}
     (hF : DifferentiableAt ℝ F z) (c : V) :
     ω.hamiltonianVectorField (fun w ↦ ω.toBilinForm.toContinuousBilinearMap c (F w)) z =
@@ -130,8 +141,8 @@ private theorem hamiltonianVectorField_comp_apply {F : V → V} {z : V}
     (B c).hasFDerivAt.comp z hF.hasFDerivAt
   rw [hamiltonianVectorField_def, hd.fderiv]
 
-/-- The operator-norm estimate for the vector field of `hamiltonianVectorField_comp_apply`, with an
-arbitrary operator `T` in place of `dF`. -/
+/-- The operator-norm estimate for the vector field of {name}`hamiltonianVectorField_comp_apply`,
+with an arbitrary operator {lean}`T` in place of $`dF`. -/
 private theorem norm_inverse_comp_le (c : V) (T : V →L[ℝ] V) :
     ‖ω.toBilinForm.toContinuousBilinearMap.inverse
         ((ω.toBilinForm.toContinuousBilinearMap c).comp T)‖ ≤
@@ -144,8 +155,8 @@ private theorem norm_inverse_comp_le (c : V) (T : V →L[ℝ] V) :
     _ ≤ ‖B‖ * ‖c‖ * ‖T‖ := by gcongr; exact B.le_opNorm c
     _ = ‖B‖ * (‖c‖ * ‖T‖) := mul_assoc _ _ _
 
-/-- The Hamiltonian `w ↦ ω(c, F(w))` has vector field bounded by a constant, depending only on
-`ω`, times `‖c‖ ‖dF‖`. -/
+/-- The Hamiltonian $`w \mapsto \omega(c, F(w))` has vector field bounded by a constant, depending
+only on {lean}`ω`, times $`\|c\| \, \|dF\|`. -/
 private theorem norm_hamiltonianVectorField_comp_le {F : V → V} {z : V}
     (hF : DifferentiableAt ℝ F z) (c : V) :
     ‖ω.hamiltonianVectorField (fun w ↦ ω.toBilinForm.toContinuousBilinearMap c (F w)) z‖ ≤
@@ -154,8 +165,8 @@ private theorem norm_hamiltonianVectorField_comp_le {F : V → V} {z : V}
   rw [hamiltonianVectorField_comp_apply ω hF]
   exact norm_inverse_comp_le ω c _
 
-/-- The Hamiltonian `w ↦ ω(c, F(w))` has a Lipschitz vector field, with constant a constant
-depending only on `ω`, times `‖c‖` and a Lipschitz constant of `dF`. -/
+/-- The Hamiltonian $`w \mapsto \omega(c, F(w))` has a Lipschitz vector field, with constant a
+constant depending only on {lean}`ω`, times $`\|c\|` and a Lipschitz constant of $`dF`. -/
 private theorem lipschitzWith_hamiltonianVectorField_comp {F : V → V} (hF : Differentiable ℝ F)
     {M : ℝ≥0} (hM : LipschitzWith M (fderiv ℝ F)) (c : V) :
     LipschitzWith (‖ω.toBilinForm.toContinuousBilinearMap.inverse‖₊ *
@@ -170,17 +181,18 @@ private theorem lipschitzWith_hamiltonianVectorField_comp {F : V → V} (hF : Di
   push_cast
   exact le_of_eq (by ring)
 
-/-- **Localized Hamiltonian translations.** Let `K` be a compact subset of an open set `W` of a
-finite-dimensional symplectic vector space. There are `δ > 0` and `C` such that every vector `c`
-gives a smooth Hamiltonian `H`, with compact support inside `W`, whose time-one map `ψ` agrees
-near every point of `K` with the translation `w ↦ w + c` when `‖c‖ < δ`, is the identity near
-every point outside `W`, moves no point by more than `C ‖c‖`, and has derivative within
-`exp (C ‖c‖) - 1` of the identity everywhere. So `ψ` tends to the identity in `C¹` as `c → 0`. The
-conclusions hold for every Lipschitz constant of the Hamiltonian vector field, one of which
-exists.
+/-- *Localized Hamiltonian translations.* Let {lean}`K` be a compact subset of an open set {lean}`W`
+of a finite-dimensional symplectic vector space. There are $`\delta > 0` and $`C` such that every
+vector $`c` gives a smooth Hamiltonian $`H`, with compact support inside {lean}`W`, whose time-one
+map $`\psi` agrees near every point of {lean}`K` with the translation $`w \mapsto w + c` when
+$`\|c\| < \delta`, is the identity near every point outside {lean}`W`, moves no point by more than
+$`C \|c\|`, and has derivative within $`\exp (C \|c\|) - 1` of the identity everywhere. So $`\psi`
+tends to the identity in $`C^1` as $`c \to 0`. The conclusions hold for every Lipschitz constant of
+the Hamiltonian vector field, one of which exists.
 
-The Hamiltonian is `H(w) = ω(c, χ(w) w)` for a smooth cutoff `χ` equal to `1` near `K`, so that
-`H = ω(c, ·)` and the Hamiltonian vector field is `c` where `χ = 1`. -/
+The Hamiltonian is $`H(w) = \omega(c, \chi(w) w)` for a smooth cutoff $`\chi` equal to $`1` near
+{lean}`K`, so that $`H = \omega(c, \cdot)` and the Hamiltonian vector field is $`c` where
+$`\chi = 1`. -/
 theorem exists_hamiltonianFlow_eventuallyEq_add {K W : Set V} (hK : IsCompact K) (hW : IsOpen W)
     (hKW : K ⊆ W) :
     ∃ δ > 0, ∃ C, ∀ c : V, ∃ H : V → ℝ, ContDiff ℝ (⊤ : ℕ∞) H ∧ HasCompactSupport H ∧
@@ -236,16 +248,17 @@ theorem exists_hamiltonianFlow_eventuallyEq_add {K W : Set V} (hK : IsCompact K)
     gcongr
     exact le_max_right _ _
 
-/-- **Hamiltonian translations make the periodic points through a compact set nondegenerate.**
-Let `K` be a compact subset of an open set `W` of a finite-dimensional symplectic vector space,
-let `k > 0`, and let `φ` be a self-map that is differentiable along the first `k` points of the
-orbit of every point of `W`, and whose orbits starting in `W` leave `W` until time `k`:
-`φ^[j] y ∉ W` for `y ∈ W` and `0 < j < k`. For every `ε > 0` there is a smooth Hamiltonian `H`
-with compact support inside `W` whose time-one map `ψ` maps `K` into `W`, is the identity near
-every point outside `W`, moves no point by more than `ε`, has derivative within `ε` of the identity
-everywhere, and makes every point `x ∈ K` with
-`(φ ∘ ψ)^[k] x = x` a nondegenerate fixed point of `(φ ∘ ψ)^[k]`. The conclusions hold for every
-Lipschitz constant of the Hamiltonian vector field, one of which exists. -/
+/-- *Hamiltonian translations make the periodic points through a compact set nondegenerate.* Let
+{lean}`K` be a compact subset of an open set {lean}`W` of a finite-dimensional symplectic vector
+space, let $`k > 0`, and let {lean}`φ` be a self-map that is differentiable along the first
+{lean}`k` points of the orbit of every point of {lean}`W`, and whose orbits starting in {lean}`W`
+leave {lean}`W` until time {lean}`k`: $`\varphi^j y \notin W` for $`y \in W` and $`0 < j < k`. For
+every $`\varepsilon > 0` there is a smooth Hamiltonian $`H` with compact support inside {lean}`W`
+whose time-one map $`\psi` maps {lean}`K` into {lean}`W`, is the identity near every point outside
+{lean}`W`, moves no point by more than {lean}`ε`, has derivative within {lean}`ε` of the identity
+everywhere, and makes every point $`x \in K` with $`(\varphi \circ \psi)^k x = x` a nondegenerate
+fixed point of $`(\varphi \circ \psi)^k`. The conclusions hold for every Lipschitz constant of the
+Hamiltonian vector field, one of which exists. -/
 theorem exists_hamiltonianFlow_isNondegenerateFixedPt_iterate {φ : V → V} {k : ℕ} (hk : 0 < k)
     {K W : Set V} (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W)
     (hφ : ∀ y ∈ W, ∀ j < k, DifferentiableAt ℝ φ (φ^[j] y))
@@ -307,14 +320,15 @@ theorem exists_hamiltonianFlow_isNondegenerateFixedPt_iterate {φ : V → V} {k 
   exact (hD.isNondegenerateFixedPt_iff_injective_id_sub hfix).2 ((LinearMap.injective_iff_surjective
     (f := (ContinuousLinearMap.id ℝ V - fderiv ℝ φ^[k] y : V →ₗ[ℝ] V))).2 hsurj)
 
-/-- **Hamiltonian translations make the fixed points in a compact set nondegenerate.** Let `K` be
-a compact subset of an open set `W` of a finite-dimensional symplectic vector space, and let `φ`
-be a self-map that is differentiable on `W`. For every `ε > 0` there is a smooth Hamiltonian `H`
-with compact support inside `W` whose time-one map `ψ` is the identity near every point outside
-`W`, moves no point by more than `ε`, has derivative within `ε` of the identity everywhere, and
-makes every fixed point of `φ ∘ ψ` in `K` nondegenerate. In particular `φ ∘ ψ` has only finitely
-many fixed points in `K`. The conclusions hold for every Lipschitz constant of the Hamiltonian
-vector field, one of which exists. -/
+/-- *Hamiltonian translations make the fixed points in a compact set nondegenerate.* Let {lean}`K`
+be a compact subset of an open set {lean}`W` of a finite-dimensional symplectic vector space, and
+let {lean}`φ` be a self-map that is differentiable on {lean}`W`. For every $`\varepsilon > 0` there
+is a smooth Hamiltonian $`H` with compact support inside {lean}`W` whose time-one map $`\psi` is the
+identity near every point outside {lean}`W`, moves no point by more than {lean}`ε`, has derivative
+within {lean}`ε` of the identity everywhere, and makes every fixed point of $`\varphi \circ \psi` in
+{lean}`K` nondegenerate. In particular $`\varphi \circ \psi` has only finitely many fixed points in
+{lean}`K`. The conclusions hold for every Lipschitz constant of the Hamiltonian vector field, one of
+which exists. -/
 theorem exists_hamiltonianFlow_finite_fixedPoints {φ : V → V} {K W : Set V} (hK : IsCompact K)
     (hW : IsOpen W) (hKW : K ⊆ W) (hφ : ∀ y ∈ W, DifferentiableAt ℝ φ y) {ε : ℝ} (hε : 0 < ε) :
     ∃ H : V → ℝ, ContDiff ℝ (⊤ : ℕ∞) H ∧ HasCompactSupport H ∧ tsupport H ⊆ W ∧
@@ -364,19 +378,21 @@ open scoped Manifold NNReal
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- **Hamiltonian translations count degenerate periodic points by the fixed-point index.** Let
-`W` be an open subset of a finite-dimensional symplectic vector space such that every orbit of `φ`
-starting in `W` leaves `W` until time `k > 0`, with `φ` differentiable along these orbits. Let
-`f : U → V` be `φ^[k]` on an open set `U ⊆ W`, with compact, possibly degenerate, fixed set. There
-is an open neighbourhood `U' ⊆ U` of this fixed set such that, for every `ε > 0`, some smooth
-Hamiltonian `H` with compact support inside `W` has a time-one map `ψ` moving no point by more
-than `ε` and with derivative within `ε` of the identity everywhere, for which the fixed points of
-`(φ ∘ ψ)^[k]` in `U'` are nondegenerate, finitely many, and have signed count
-`∑ sign det (1 - d((φ ∘ ψ)^[k])_x)` equal to the fixed-point index of `f`. The conclusions hold
-for every Lipschitz constant of the Hamiltonian vector field, one of which exists.
+/-- *Hamiltonian translations count degenerate periodic points by the fixed-point index.* Let
+{lean}`W` be an open subset of a finite-dimensional symplectic vector space such that every orbit of
+{lean}`φ` starting in {lean}`W` leaves {lean}`W` until time $`k > 0`, with {lean}`φ` differentiable
+along these orbits. Let $`f : U \to V` be $`\varphi^k` on an open set $`U \subseteq W`, with
+compact, possibly degenerate, fixed set. There is an open neighbourhood $`U' \subseteq U` of this
+fixed set such that, for every $`\varepsilon > 0`, some smooth Hamiltonian $`H` with compact support
+inside {lean}`W` has a time-one map $`\psi` moving no point by more than $`\varepsilon` and with
+derivative within $`\varepsilon` of the identity everywhere, for which the fixed points of
+$`(\varphi \circ \psi)^k` in $`U'` are nondegenerate, finitely many, and have signed count
+$`\sum \operatorname{sign} \det(1 - d((\varphi \circ \psi)^k)_x)` equal to the fixed-point index of
+{lean}`f`. The conclusions hold for every Lipschitz constant of the Hamiltonian vector field, one of
+which exists.
 
 The signed count is the same for every small perturbation with nondegenerate periodic points in
-`U'` (`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`); this theorem
+$`U'` ({name}`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`); this theorem
 shows that Hamiltonian ones exist. -/
 theorem exists_hamiltonianFlow_sum_sign_det_eq_fixedPointIndex {φ : V → V} {k : ℕ} (hk : 0 < k)
     {W : Set V} (hW : IsOpen W) (hφ : ∀ y ∈ W, ∀ j < k, DifferentiableAt ℝ φ (φ^[j] y))

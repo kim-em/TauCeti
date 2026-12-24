@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.MorseBott
 import TauCeti.Geometry.Manifold.Morse.Bott.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected levels of the components of a moment map
 
-Let a compact Lie group `G` act smoothly on a compact connected manifold `M`, preserving a
-nondegenerate two-form `σ`, with moment map `μ : M → 𝔤*`. For `ξ ∈ 𝔤` the component
-`μ^ξ = ⟨μ, ξ⟩` is a Morse–Bott function whose critical submanifolds are the fixed sets
-`M^{T_ξ}_d` of the closure `T_ξ` of `{exp (t ξ)}`
-(`IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace` in
-the namespace `TauCeti.SmoothTwoForm`), and its Morse index and coindex at every critical point are
-even (`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`,
-`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex_neg`), so never one. Hence every critical
-point lies in a convexity chart of `μ^ξ`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`), and **every
-level set of `μ^ξ` is connected**, critical levels included
-(`TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_setOf_apply_eq`). This holds for irrational as
-well as rational directions `ξ`, and neither closedness of `σ` nor equivariance of `μ` is used.
-The same convexity charts show that a critical point at which `μ^ξ` has Morse index zero, a local
-minimum by the Morse–Bott lemma, is a global minimum
-(`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`).
+Let a compact Lie group $`G` act smoothly on a compact connected manifold $`M`, preserving a
+nondegenerate two-form $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`. For
+$`\xi \in \mathfrak{g}` the component $`\mu^{\xi} = \langle\mu, \xi\rangle` is a Morse–Bott function
+whose critical submanifolds are the fixed sets $`M^{T_{\xi}}_d` of the closure $`T_{\xi}` of
+$`\{\exp(t\xi)\}`
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace)}`IsMomentMap.exists_isNondegenerateCriticalSubmanifold_fixedPointsOfFinrank_of_compactSpace`
+in the namespace {name}`TauCeti.SmoothTwoForm`), and its Morse index and coindex at every critical
+point are even ({name}`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`,
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex_neg`), so never one. Hence every
+critical point lies in a convexity chart of $`\mu^{\xi}`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`), and
+*every level set of $`\mu^{\xi}` is connected*, critical levels included
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_setOf_apply_eq`). This holds for
+irrational as well as rational directions $`\xi`, and neither closedness of $`\sigma` nor
+equivariance of $`\mu` is used. The same convexity charts show that a critical point at which
+$`\mu^{\xi}` has Morse index zero, a local minimum by the Morse–Bott lemma, is a global minimum
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_setOf_apply_eq`: the levels of the components
-  of the moment map of a compact group action on a compact connected manifold are preconnected.
-* `TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`: a critical point of
-  Morse index zero of such a component, for instance one with positive semidefinite Hessian, is a
-  global minimum.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_setOf_apply_eq`: the levels of the
+  components of the moment map of a compact group action on a compact connected manifold are
+  preconnected.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`: a critical
+  point of Morse index zero of such a component, for instance one with positive semidefinite
+  Hessian, is a global minimum.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the levels of the components of a moment map are connected).
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, § 3.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -66,9 +71,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
 omit [PreconnectedSpace M] in
-/-- At a critical point `x` of a moment map component `μ^ξ`, which lies on one of the Morse–Bott
-critical submanifolds `M^{T_ξ}_d`, the component has a convexity chart, and a local minimum if its
-Morse index at `x` is zero. -/
+/-- At a critical point {lean}`x` of a moment map component $`\mu^{\xi}`, which lies on one of the
+Morse–Bott critical submanifolds $`M^{T_{\xi}}_d`, the component has a convexity chart, and a local
+minimum if its Morse index at {lean}`x` is zero. -/
 private theorem exists_isConvexChart_and_isLocalMin
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate)
@@ -105,10 +110,11 @@ private theorem exists_isConvexChart_and_isLocalMin
       (by rw [hix]; exact h0)
     rwa [hix] at this
 
-/-- **The levels of a moment map component are connected.** Let a compact Lie group `G` act
-smoothly on a compact connected boundaryless finite-dimensional manifold `M`, preserving a
-nondegenerate two-form `σ`, with moment map `μ`. Then for every `ξ` in the Lie algebra of `G` and
-every `c`, the level set `{x | ⟨μ x, ξ⟩ = c}` is preconnected, so connected when nonempty. -/
+/-- *The levels of a moment map component are connected.* Let a compact Lie group {lean}`G` act
+smoothly on a compact connected boundaryless finite-dimensional manifold {lean}`M`, preserving a
+nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`. Then for every {lean}`ξ` in the Lie
+algebra of {lean}`G` and every {lean}`c`, the level set $`\{x \mid \langle\mu(x), \xi\rangle = c\}`
+is preconnected, so connected when nonempty. -/
 theorem isPreconnected_setOf_apply_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate)
@@ -121,11 +127,11 @@ theorem isPreconnected_setOf_apply_eq
     ((h.contMDiff ξ).of_le (by simp))
     (fun _ hx ↦ (h.exists_isConvexChart_and_isLocalMin hσ hσG ξ hx).1) c
 
-/-- **A critical point of index zero of a moment map component is a global minimum.** Let a compact
-Lie group `G` act smoothly on a compact connected boundaryless finite-dimensional manifold `M`,
-preserving a nondegenerate two-form `σ`, with moment map `μ`. If `x` is a critical point of a
-component `μ^ξ` at which its Morse index is zero, for instance one at which its Hessian is positive
-semidefinite, then `μ^ξ` attains its minimum at `x`. -/
+/-- *A critical point of index zero of a moment map component is a global minimum.* Let a compact
+Lie group {lean}`G` act smoothly on a compact connected boundaryless finite-dimensional manifold
+{lean}`M`, preserving a nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`. If {lean}`x` is
+a critical point of a component $`\mu^{\xi}` at which its Morse index is zero, for instance one at
+which its Hessian is positive semidefinite, then $`\mu^{\xi}` attains its minimum at {lean}`x`. -/
 theorem isMinOn_of_manifoldMorseIndex_eq_zero
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate)

@@ -12,50 +12,55 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics are the motions of the kinetic Lagrangian
 
-Let `g : E → E →L[ℝ] E →L[ℝ] ℝ` be a field of symmetric nondegenerate bilinear forms on a
-finite-dimensional real normed space `E`, as a (pseudo-)Riemannian metric reads in a chart, and
-let `Γ` be its Christoffel symbols of the second kind (`TauCeti.Manifold.christoffelSecondKind`).
-The **kinetic Lagrangian** of `g` (`TauCeti.kineticLagrangian`) is
+Let $`g` (a map from $`E` to continuous $`\mathbb{R}`-bilinear forms on $`E`) be a field of
+symmetric nondegenerate bilinear forms on a finite-dimensional real normed space $`E`, as a
+(pseudo-)Riemannian metric reads in a chart, and let $`\Gamma` be its Christoffel symbols of the
+second kind ({name}`TauCeti.Manifold.christoffelSecondKind`). The *kinetic Lagrangian* of $`g`
+({forward}`TauCeti.kineticLagrangian`) is
 
-`L(q, v) = g_q(v, v) / 2`.
+$`L(q, v) = g_q(v, v) / 2`.
 
-Its momentum is the covector `∂_v L(q, v) = g_q(v, ·)`
-(`TauCeti.fderiv_kineticLagrangian_snd`), and its derivative in the position is
-`∂_q L(q, v)(u) = Dg_q(u)(v, v) / 2` (`TauCeti.fderiv_kineticLagrangian_fst`). Along a curve `q`
-with velocity `v` and acceleration `a`, the momentum changes at the rate
-`Dg_q(v)(v, ·) + g_q(a, ·)`, and `Dg_q(v)(v, ·) - ∂_q L` is the Christoffel symbol of the first
-kind `Γ₁(v, v)`. So, by nondegeneracy of `g`, **the Euler–Lagrange equation of `L` is the geodesic
-equation**
+Its momentum is the covector $`\partial_v L(q, v) = g_q(v, \cdot)`
+({forward}`TauCeti.fderiv_kineticLagrangian_snd`), and its derivative in the position is
+$`\partial_q L(q, v)(u) = Dg_q(u)(v, v) / 2` ({forward}`TauCeti.fderiv_kineticLagrangian_fst`).
+Along a curve $`q` with velocity $`v` and acceleration $`a`, the momentum changes at the rate
+$`Dg_q(v)(v, \cdot) + g_q(a, \cdot)`, and $`Dg_q(v)(v, \cdot) - \partial_q L` is the Christoffel
+symbol of the first kind $`\Gamma_1(v, v)`. So, by nondegeneracy of $`g`, *the Euler–Lagrange
+equation of $`L` is the geodesic equation*
 
-`a = -Γ(v, v)` (`TauCeti.eulerLagrange_kineticLagrangian_iff`).
+$`a = -\Gamma(v, v)` ({forward}`TauCeti.eulerLagrange_kineticLagrangian_iff`).
 
-In the same way a vector `X = (v, a)` at `(q, v)` solving the Lagrangian equation
-`ω(dFL X, dFL W) = dE_L(W)` for every `W` has `a = -Γ(v, v)`
-(`TauCeti.snd_eq_neg_christoffelSecondKind_of_symplecticForm`): this is the coordinate form of the
-Lagrangian vector field of `L`, which is therefore the geodesic spray.
+In the same way a vector $`X = (v, a)` at $`(q, v)` solving the Lagrangian equation
+$`\omega(dFL(X), dFL(W)) = dE_L(W)` for every $`W` has $`a = -\Gamma(v, v)`
+({forward}`TauCeti.snd_eq_neg_christoffelSecondKind_of_symplecticForm`): this is the coordinate form
+of the Lagrangian vector field of $`L`, which is therefore the geodesic spray.
 
-With the inverse `w(q, p) = g_q⁻¹ p` of the Legendre map, the Hamiltonian of `L` is the kinetic
-energy of covectors `H(q, p) = p(g_q⁻¹ p) / 2`
-(`TauCeti.legendreHamiltonian_kineticLagrangian`), and the Euler–Lagrange equations are Hamilton's
-equations for `H` (`TauCeti.hasDerivAt_linearLegendreMap_iff`). Hence **the Legendre lift
-`s ↦ (q s, g_(q s)(v s, ·))` of a curve solves Hamilton's equations for the kinetic Hamiltonian
-exactly when `q` solves the geodesic equation `q'' = -Γ(q', q')`**
-(`TauCeti.hasDerivAt_linearLegendreMap_kineticLagrangian_iff`): in coordinates, at each time, the
-geodesic equation is Hamilton's equation for the kinetic energy, transported by the Legendre map.
+With the inverse $`w(q, p) = g_q^{-1} p` of the Legendre map, the Hamiltonian of $`L` is the kinetic
+energy of covectors $`H(q, p) = p(g_q^{-1} p) / 2`
+({forward}`TauCeti.legendreHamiltonian_kineticLagrangian`), and the Euler–Lagrange equations are
+Hamilton's equations for $`H` ({name}`TauCeti.hasDerivAt_linearLegendreMap_iff`). Hence *the
+Legendre lift $`s \mapsto (q s, g_{q s}(v s, \cdot))` of a curve solves Hamilton's equations for the
+kinetic Hamiltonian exactly when $`q` solves the geodesic equation $`q'' = -\Gamma(q', q')`*
+({forward}`TauCeti.hasDerivAt_linearLegendreMap_kineticLagrangian_iff`): in coordinates, at each
+time, the geodesic equation is Hamilton's equation for the kinetic energy, transported by the
+Legendre map.
 
-The Euler–Lagrange and Hamilton statements are pointwise along the curve: they assume `E`
+The Euler–Lagrange and Hamilton statements are pointwise along the curve: they assume $`E`
 finite-dimensional and the metric differentiable at the current position, symmetric near it and
 nondegenerate there. No positivity is assumed, so pseudo-Riemannian metrics are included.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 45 (geodesics as motions of a free particle).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 7.5 (the geodesic spray of a metric Lagrangian).
 -/
 
@@ -69,18 +74,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : E → E →
 
 /-! ### The kinetic Lagrangian and its derivatives -/
 
-/-- The **kinetic Lagrangian** `L(q, v) = g_q(v, v) / 2` of a field `g` of bilinear forms on `E`,
-as a function on positions and velocities `E × E`. -/
+/-- The *kinetic Lagrangian* $`L(q, v) = g_q(v, v) / 2` of a field {lean}`g` of bilinear forms on
+{lean}`E`, as a function on positions and velocities $`E \times E`. -/
 noncomputable def kineticLagrangian (g : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E × E) : ℝ :=
   g x.1 x.2 x.2 / 2
 
-/-- The kinetic Lagrangian is half the quadratic form of `g_q` at `v`. -/
+/-- The kinetic Lagrangian is half the quadratic form of $`g_q` at $`v`. -/
 theorem kineticLagrangian_apply (g : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E × E) :
     kineticLagrangian g x = g x.1 x.2 x.2 / 2 :=
   (rfl)
 
-/-- The momentum of the kinetic Lagrangian `L(q, v) = g_q(v, v) / 2` of a symmetric bilinear form
-`g_q` is the covector `g_q(v, ·)`. -/
+/-- The momentum of the kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2` of a symmetric bilinear form
+$`g_q` is the covector $`g_q(v, \cdot)`. -/
 @[simp]
 theorem fderiv_kineticLagrangian_snd {q : E} (hsymm : (g q).toBilinForm.IsSymm) (v : E) :
     fderiv ℝ (fun u ↦ kineticLagrangian g (q, u)) v = g q v := by
@@ -90,8 +95,8 @@ theorem fderiv_kineticLagrangian_snd {q : E} (hsymm : (g q).toBilinForm.IsSymm) 
   simp [isSymm_toBilinForm_iff.1 hsymm w v]
   ring
 
-/-- The derivative in the position of the kinetic Lagrangian `L(q, v) = g_q(v, v) / 2` is
-`u ↦ Dg_q(u)(v, v) / 2`. -/
+/-- The derivative in the position of the kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2` is
+$`u \mapsto Dg_q(u)(v, v) / 2`. -/
 @[simp]
 theorem fderiv_kineticLagrangian_fst {q : E} (hg : DifferentiableAt ℝ g q) (v u : E) :
     fderiv ℝ (fun y ↦ kineticLagrangian g (y, v)) q u = fderiv ℝ g q u v v / 2 := by
@@ -100,7 +105,7 @@ theorem fderiv_kineticLagrangian_fst {q : E} (hg : DifferentiableAt ℝ g q) (v 
     (differentiableAt_const v)), smul_apply, fderiv_clm_apply_const_apply₂ hg, smul_eq_mul,
     mul_comm]
 
-/-- The kinetic Lagrangian `L(q, v) = g_q(v, v) / 2` is differentiable wherever `g` is
+/-- The kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2` is differentiable wherever {lean}`g` is
 differentiable at the position. -/
 theorem _root_.DifferentiableAt.kineticLagrangian {x : E × E} (hg : DifferentiableAt ℝ g x.1) :
     DifferentiableAt ℝ (kineticLagrangian g) x := by
@@ -108,8 +113,8 @@ theorem _root_.DifferentiableAt.kineticLagrangian {x : E × E} (hg : Differentia
   have h : DifferentiableAt ℝ (fun y : E × E ↦ g y.1) x := hg.comp x differentiableAt_fst
   exact ((h.clm_apply differentiableAt_snd).clm_apply differentiableAt_snd).mul_const _
 
-/-- The Legendre map of the kinetic Lagrangian `L(q, v) = g_q(v, v) / 2` of a symmetric bilinear
-form `g_q` sends `(q, v)` to `(q, g_q(v, ·))`. -/
+/-- The Legendre map of the kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2` of a symmetric bilinear
+form $`g_q` sends $`(q, v)` to $`(q, g_q(v, \cdot))`. -/
 @[simp]
 theorem linearLegendreMap_kineticLagrangian {q : E} (hsymm : (g q).toBilinForm.IsSymm) (v : E) :
     linearLegendreMap (kineticLagrangian g) (q, v) = (q, g q v) :=
@@ -120,11 +125,11 @@ theorem linearLegendreMap_kineticLagrangian {q : E} (hsymm : (g q).toBilinForm.I
 
 variable {q v : ℝ → E} {t : ℝ} {a : E}
 
-/-- **The Euler–Lagrange equation of the kinetic Lagrangian is the geodesic equation.** Let `q` be
-a curve with velocity `v` and acceleration `a` at time `t`, and let `g` be differentiable at
-`q t`, symmetric near `q t` and nondegenerate at `q t`. Then the Euler–Lagrange equation
-`d/dt ∂_v L(q, v) = ∂_q L(q, v)` of `L(q, v) = g_q(v, v) / 2` holds at `t` exactly when
-`a = -Γ(v, v)`. -/
+/-- *The Euler–Lagrange equation of the kinetic Lagrangian is the geodesic equation.* Let {lean}`q`
+be a curve with velocity {lean}`v` and acceleration {lean}`a` at time {lean}`t`, and let {lean}`g`
+be differentiable at {lean}`q t`, symmetric near {lean}`q t` and nondegenerate at {lean}`q t`. Then
+the Euler–Lagrange equation $`\frac{d}{dt} \partial_v L(q, v) = \partial_q L(q, v)` of
+$`L(q, v) = g_q(v, v) / 2` holds at {lean}`t` exactly when $`a = -\Gamma(v, v)`. -/
 theorem eulerLagrange_kineticLagrangian_iff [FiniteDimensional ℝ E]
     (hsymm : ∀ᶠ y in 𝓝 (q t), (g y).toBilinForm.IsSymm)
     (hnd : (g (q t)).toBilinForm.Nondegenerate) (hg : DifferentiableAt ℝ g (q t))
@@ -152,11 +157,11 @@ theorem eulerLagrange_kineticLagrangian_iff [FiniteDimensional ℝ E]
       apply_christoffelSecondKind hnd, christoffelFirstKind_apply]
     ring
 
-/-- **The Lagrangian vector field of the kinetic Lagrangian, pointwise.** Let `g` be `C²` at `q`,
-symmetric near `q` and nondegenerate at `q`, and let `X` be a vector at `x = (q, v)` with base
-component `X.1 = v` solving the Lagrangian equation `ω(dFL X, dFL W) = dE_L(W)` for every `W`, for
-the kinetic Lagrangian `L(q, v) = g_q(v, v) / 2`. Then its velocity component is given by the
-geodesic equation: `X.2 = -Γ(v, v)`. -/
+/-- *The Lagrangian vector field of the kinetic Lagrangian, pointwise.* Let {lean}`g` be $`C^2` at
+$`q`, symmetric near $`q` and nondegenerate at $`q`, and let {lean}`X` be a vector at $`x = (q, v)`
+with base component $`X_1 = v` solving the Lagrangian equation $`\omega(dFL(X), dFL(W)) = dE_L(W)`
+for every $`W`, for the kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2`. Then its velocity component
+is given by the geodesic equation: $`X_2 = -\Gamma(v, v)`. -/
 theorem snd_eq_neg_christoffelSecondKind_of_symplecticForm [FiniteDimensional ℝ E] {x X : E × E}
     (hsymm : ∀ᶠ y in 𝓝 x.1, (g y).toBilinForm.IsSymm) (hnd : (g x.1).toBilinForm.Nondegenerate)
     (hg : ContDiffAt ℝ 2 g x.1) (hX₁ : X.1 = x.2)
@@ -190,10 +195,10 @@ theorem snd_eq_neg_christoffelSecondKind_of_symplecticForm [FiniteDimensional �
 
 /-! ### The kinetic Hamiltonian -/
 
-/-- With the velocity recovered from the momentum by `w(q, p) = g_q⁻¹ p`, the Hamiltonian of the
-kinetic Lagrangian `L(q, v) = g_q(v, v) / 2` is the kinetic energy of covectors
-`H(q, p) = p(g_q⁻¹ p) / 2`. Where `g_q` is not invertible both sides vanish, since the inverse is
-then zero by convention. -/
+/-- With the velocity recovered from the momentum by $`w(q, p) = g_q^{-1} p`, the Hamiltonian of the
+kinetic Lagrangian $`L(q, v) = g_q(v, v) / 2` is the kinetic energy of covectors
+$`H(q, p) = p(g_q^{-1} p) / 2`. Where $`g_q` is not invertible both sides vanish, since the inverse
+is then zero by convention. -/
 @[simp]
 theorem legendreHamiltonian_kineticLagrangian (z : E × StrongDual ℝ E) :
     legendreHamiltonian (kineticLagrangian g) (fun z ↦ (g z.1).inverse z.2) z =
@@ -204,12 +209,12 @@ theorem legendreHamiltonian_kineticLagrangian (z : E × StrongDual ℝ E) :
     ring
   · simp [inverse_of_not_isInvertible h]
 
-/-- **The geodesic equation is Hamilton's equation for the kinetic energy.** Let `q` be a curve,
-`v` a velocity field with derivative `a` at time `t`, and let `g` be differentiable at `q t`,
-symmetric near `q t` and nondegenerate at `q t`. Then the Legendre lift
-`s ↦ (q s, g_(q s)(v s, ·))` solves Hamilton's equations for the kinetic Hamiltonian
-`H(q, p) = p(g_q⁻¹ p) / 2` at `t` exactly when `v` is the velocity of `q` at `t` and the geodesic
-equation `a = -Γ(v, v)` holds there. -/
+/-- *The geodesic equation is Hamilton's equation for the kinetic energy.* Let {lean}`q` be a curve,
+{lean}`v` a velocity field with derivative {lean}`a` at time {lean}`t`, and let {lean}`g` be
+differentiable at {lean}`q t`, symmetric near {lean}`q t` and nondegenerate at {lean}`q t`. Then the
+Legendre lift $`s \mapsto (q s, g_{q s}(v s, \cdot))` solves Hamilton's equations for the kinetic
+Hamiltonian $`H(q, p) = p(g_q^{-1} p) / 2` at {lean}`t` exactly when {lean}`v` is the velocity of
+{lean}`q` at {lean}`t` and the geodesic equation $`a = -\Gamma(v, v)` holds there. -/
 theorem hasDerivAt_linearLegendreMap_kineticLagrangian_iff [FiniteDimensional ℝ E]
     (hsymm : ∀ᶠ y in 𝓝 (q t), (g y).toBilinForm.IsSymm)
     (hnd : (g (q t)).toBilinForm.Nondegenerate) (hg : DifferentiableAt ℝ g (q t))

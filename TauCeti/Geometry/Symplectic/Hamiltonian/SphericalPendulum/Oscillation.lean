@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Motion
 import TauCeti.Analysis.Calculus.Deriv.TurningPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oscillation of the height of the spherical pendulum
 
-Along a motion of the spherical pendulum defined at all times, with energy `h` and vertical
-angular momentum `j` such that `(h, j)` lies strictly above the curve of relative equilibria
-(`j ≠ 0` and `h` above the minimum of the effective potential), the height `z = q₃` stays between
-the turning points `z₋ < z₊`, and the vertical momentum `p₃` vanishes exactly at them
-(`TauCeti.snd_two_ne_zero_iff_apply_two_mem_Ioo_of_mem_sphericalPendulumPhaseSpace`). While
-`p₃ ≠ 0` the height is monotone
-(`TauCeti.strictMonoOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`,
-`TauCeti.strictAntiOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`), so such a passage
-lasts at most `∫_{z₋}^{z₊} dz / √(2 (h - z) (1 - z²) - j²)`, which is finite because `z₋` and `z₊`
-are simple roots of the radicand
-(`TauCeti.intervalIntegrable_inv_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`). At a turning point
-`p₃' = 3 z² - 2 h z - 1` does not vanish, so `p₃` changes sign there. Hence, by the oscillation
-between two turning points of `TauCeti.Analysis.Calculus.Deriv.TurningPoint`, every motion reaches
-`z₋`, and from `z₋` the height rises to `z₊` and falls back to `z₋` in exactly the period
-`T(h, j)`.
+Along a motion of the spherical pendulum defined at all times, with energy $`h` and vertical angular
+momentum $`j` such that $`(h, j)` lies strictly above the curve of relative equilibria ($`j \ne 0`
+and $`h` above the minimum of the effective potential), the height $`z = q_3` stays between the
+turning points $`z_- < z_+`, and the vertical momentum $`p_3` vanishes exactly at them
+({name}`TauCeti.snd_two_ne_zero_iff_apply_two_mem_Ioo_of_mem_sphericalPendulumPhaseSpace`). While
+$`p_3 \ne 0` the height is monotone
+({name}`TauCeti.strictMonoOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`,
+{name}`TauCeti.strictAntiOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`), so such a
+passage lasts at most $`\int_{z_-}^{z_+} \frac{dz}{\sqrt{2 (h - z) (1 - z^2) - j^2}}`, which is
+finite because $`z_-` and $`z_+` are simple roots of the radicand
+({name}`TauCeti.intervalIntegrable_inv_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`). At a turning point
+$`p_3' = 3 z^2 - 2 h z - 1` does not vanish, so $`p_3` changes sign there. Hence, by the oscillation
+between two turning points of {module}`TauCeti.Analysis.Calculus.Deriv.TurningPoint`, every motion
+reaches $`z_-`, and from $`z_-` the height rises to $`z_+` and falls back to $`z_-` in exactly the
+period $`T(h, j)`.
 
 ## Main results
 
-* `TauCeti.exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCurve`: every
-  motion reaches the lower turning point.
-* `TauCeti.exists_mem_Ioo_apply_two_eq_sphericalPendulumUpperTurningPoint_of_isMIntegralCurve`:
-  one oscillation of the height takes the period `T(h, j)`.
+* {forward}`TauCeti.exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCurve`:
+  every motion reaches the lower turning point.
+* {forward}`TauCeti.exists_mem_Ioo_apply_two_eq_sphericalPendulumUpperTurningPoint_of_isMIntegralCurve`:
+  one oscillation of the height takes the period $`T(h, j)`.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum).
 -/
 
@@ -56,7 +59,8 @@ variable {h j z₀ : ℝ} {γ : ℝ → sphericalPendulumPhaseSpace} {t₀ : ℝ
   (hF : sphericalPendulumEnergyMomentumMap (γ t₀) = (h, j))
 
 include hγ hF in
-/-- A motion defined at all times stays in the fibre `F⁻¹(h, j)` through its value at one time. -/
+/-- A motion defined at all times stays in the fibre $`F^{-1}(h, j)` through its value at one time.
+-/
 private theorem energyMomentum_eq (t : ℝ) : sphericalPendulumEnergyMomentumMap (γ t) = (h, j) :=
   (sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn isPreconnected_univ
     (hγ.isMIntegralCurveOn univ) (mem_univ t₀) (mem_univ t)).trans hF
@@ -79,8 +83,8 @@ private theorem momentum_ne_zero_iff (t : ℝ) :
     (γ t).property (energyMomentum_eq hγ hF t)
 
 include hγ in
-/-- Along a motion defined at all times, the height `q₃` moves with velocity `p₃`, written as
-`1 * p₃` to match the velocity `c p` of the oscillation between two turning points. -/
+/-- Along a motion defined at all times, the height $`q_3` moves with velocity $`p_3`, written as
+$`1 \cdot p_3` to match the velocity $`c \cdot p` of the oscillation between two turning points. -/
 private theorem hasDerivAt_height (t : ℝ) :
     HasDerivAt (fun t ↦ (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2)
       (1 * (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2) t :=
@@ -88,9 +92,9 @@ private theorem hasDerivAt_height (t : ℝ) :
     (hγ.isMIntegralCurveOn univ) (mem_univ t)).congr_deriv (one_mul _).symm
 
 include hγ hF in
-/-- Along a motion of energy `h` defined at all times, the vertical momentum `p₃` moves with
-velocity `3 q₃² - 2 h q₃ - 1`, half the derivative of the radicand `2 (h - z) (1 - z²) - j²` at the
-height `z = q₃`. -/
+/-- Along a motion of energy {lean}`h` defined at all times, the vertical momentum $`p_3` moves with
+velocity $`3 q_3^2 - 2 h q_3 - 1`, half the derivative of the radicand $`2 (h - z) (1 - z^2) - j^2`
+at the height $`z = q_3`. -/
 private theorem hasDerivAt_momentum (t : ℝ) :
     HasDerivAt (fun t ↦ (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2)
       (3 * (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2 ^ 2 -
@@ -107,7 +111,8 @@ private theorem hasDerivAt_momentum (t : ℝ) :
   linear_combination (-2 * (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2) * hH
 
 include hγ hF in
-/-- Along a motion of energy `h` defined at all times, the vertical momentum `p₃` is continuous. -/
+/-- Along a motion of energy {lean}`h` defined at all times, the vertical momentum $`p_3` is
+continuous. -/
 private theorem continuous_momentum :
     Continuous fun t ↦ (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2 :=
   continuous_iff_continuousAt.2 fun t ↦ (hasDerivAt_momentum hγ hF t).continuousAt
@@ -134,9 +139,9 @@ private theorem exists_hasDerivAt_momentum_neg {t : ℝ}
 
 include hj hz₀ hV hγ hF
 
-/-- **Time along a rising stretch.** While the vertical momentum of a motion is positive on
-`(s, t)`, the elapsed time is the quadrature
-`t - s = ∫_{z(s)}^{z(t)} dz / √(2 (h - z) (1 - z²) - j²)`. -/
+/-- *Time along a rising stretch.* While the vertical momentum of a motion is positive on
+$`(s, t)`, the elapsed time is the quadrature
+$`t - s = \int_{z(s)}^{z(t)} \frac{dz}{\sqrt{2 (h - z) (1 - z^2) - j^2}}`. -/
 private theorem sub_eq_integral_of_pos {s t : ℝ} (hst : s ≤ t)
     (hp : ∀ u ∈ Ioo s t, 0 < (γ u : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2) :
     t - s = ∫ z in (γ s : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2..
@@ -152,9 +157,9 @@ private theorem sub_eq_integral_of_pos {s t : ℝ} (hst : s ≤ t)
     (Or.inl ⟨rfl, rfl⟩) fun u hu ↦ ⟨hmono ⟨le_rfl, hst⟩ (Ioo_subset_Icc_self hu) hu.1,
       hmono (Ioo_subset_Icc_self hu) ⟨hst, le_rfl⟩ hu.2⟩
 
-/-- **Time along a falling stretch.** While the vertical momentum of a motion is negative on
-`(s, t)`, the elapsed time is the quadrature
-`t - s = ∫_{z(t)}^{z(s)} dz / √(2 (h - z) (1 - z²) - j²)`. -/
+/-- *Time along a falling stretch.* While the vertical momentum of a motion is negative on
+$`(s, t)`, the elapsed time is the quadrature
+$`t - s = \int_{z(t)}^{z(s)} \frac{dz}{\sqrt{2 (h - z) (1 - z^2) - j^2}}`. -/
 private theorem sub_eq_integral_of_neg {s t : ℝ} (hst : s ≤ t)
     (hp : ∀ u ∈ Ioo s t, (γ u : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2 < 0) :
     t - s = ∫ z in (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2..
@@ -170,9 +175,9 @@ private theorem sub_eq_integral_of_neg {s t : ℝ} (hst : s ≤ t)
     (Or.inr ⟨rfl, rfl⟩) fun u hu ↦ ⟨hanti (Ioo_subset_Icc_self hu) ⟨hst, le_rfl⟩ hu.2,
       hanti ⟨le_rfl, hst⟩ (Ioo_subset_Icc_self hu) hu.1⟩
 
-/-- **Passages are short.** During a time interval on which the vertical momentum of a motion does
+/-- *Passages are short.* During a time interval on which the vertical momentum of a motion does
 not vanish, its height runs monotonically between the turning points, so the length of the interval
-is at most the half period `∫_{z₋}^{z₊} dz / √(2 (h - z) (1 - z²) - j²)`. -/
+is at most the half period $`\int_{z_-}^{z_+} \frac{dz}{\sqrt{2 (h - z) (1 - z^2) - j^2}}`. -/
 private theorem sub_le_integral {s t : ℝ} (hst : s ≤ t)
     (hp : ∀ u ∈ Ioo s t, (γ u : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).2 2 ≠ 0) :
     t - s ≤ ∫ z in (sphericalPendulumLowerTurningPoint h j)..
@@ -184,9 +189,9 @@ private theorem sub_le_integral {s t : ℝ} (hst : s ≤ t)
     (fun _ _ ↦ sub_eq_integral_of_pos hj hz₀ hV hγ hF)
     (fun _ _ ↦ sub_eq_integral_of_neg hj hz₀ hV hγ hF) hst hp
 
-/-- **Every motion reaches the lower turning point.** Above the curve of relative equilibria, a
+/-- *Every motion reaches the lower turning point.* Above the curve of relative equilibria, a
 motion of the spherical pendulum defined at all times has a time at which its height is the lower
-turning point `z₋`. -/
+turning point $`z_-`. -/
 theorem exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCurve :
     ∃ t, (γ t : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2 =
       sphericalPendulumLowerTurningPoint h j :=
@@ -197,11 +202,11 @@ theorem exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCur
     (fun _ _ ↦ sub_le_integral hj hz₀ hV hγ hF) t₀
   ⟨s, hs⟩
 
-/-- **One oscillation of the height.** Above the curve of relative equilibria, let a motion of the
-spherical pendulum defined at all times have its height at the lower turning point `z₋` at time
-`t₁`. Then the height rises to the upper turning point `z₊` at a time `t₂` with
-`t₁ < t₂ < t₁ + T(h, j)`, with positive vertical momentum `p₃` in between, and falls back to `z₋`
-at time `t₁ + T(h, j)`, with negative `p₃` in between. -/
+/-- *One oscillation of the height.* Above the curve of relative equilibria, let a motion of the
+spherical pendulum defined at all times have its height at the lower turning point $`z_-` at time
+{lean}`t₁`. Then the height rises to the upper turning point $`z_+` at a time $`t_2` with
+$`t_1 < t_2 < t_1 + T(h, j)`, with positive vertical momentum $`p_3` in between, and falls back to
+$`z_-` at time $`t_1 + T(h, j)`, with negative $`p_3` in between. -/
 theorem exists_mem_Ioo_apply_two_eq_sphericalPendulumUpperTurningPoint_of_isMIntegralCurve
     {t₁ : ℝ} (h₁ : (γ t₁ : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)).1 2 =
       sphericalPendulumLowerTurningPoint h j) :

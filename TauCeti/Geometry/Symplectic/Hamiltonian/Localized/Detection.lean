@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.Manifold
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Detecting covectors by localized Hamiltonian variations
 
@@ -25,11 +27,12 @@ These results supply the Hamiltonian-direction detection argument for inhomogene
 operators; they do not assert Fredholmness, unique continuation, or universal regularity.
 
 The proof combines the intrinsic first-jet realization
-`SmoothTwoForm.exists_contMDiff_hamiltonianVectorField_eq` with a nonnegative parameter bump.
+{name (full := TauCeti.SmoothTwoForm.exists_contMDiff_hamiltonianVectorField_eq)}`SmoothTwoForm.exists_contMDiff_hamiltonianVectorField_eq`
+with a nonnegative parameter bump.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   on localized Hamiltonian variations in the universal Cauchy–Riemann operator.
 -/
 
@@ -55,7 +58,7 @@ include hσ hη
 
 omit [T2Space M] [FiniteDimensional ℝ Q] [T2Space P] [IsManifold J ∞ P] in
 /-- A continuous covector along a continuous map pairs continuously with the Hamiltonian
-vector field of a jointly `C¹` family. -/
+vector field of a jointly $`C^1` family. -/
 theorem IsNondegenerate.continuous_apply_hamiltonianVectorField [IsManifold J 1 P]
     {K : P → M → ℝ} (hK : ContMDiff (J.prod I) 𝓘(ℝ) 1 (Function.uncurry K)) :
     Continuous (fun p ↦ η p (σ.hamiltonianVectorField (K p) (u p))) := by

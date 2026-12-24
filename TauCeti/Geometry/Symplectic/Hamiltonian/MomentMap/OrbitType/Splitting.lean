@@ -10,68 +10,74 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linea
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.OrbitPreimage
 public import TauCeti.Geometry.Symplectic.Invariants
 public import TauCeti.Topology.Algebra.GroupAction.FixedSummand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced space of a linear symplectic representation splits off its fixed vectors
 
-Let a Lie group `K` act smoothly and linearly on a finite-dimensional real symplectic vector space
-`(V, ω)` by linear symplectomorphisms, with quadratic moment map `μ(v)(ξ) = ½ ω(ξ_V v, v)`
-(`TauCeti.SymplecticForm.linearActionMomentMap`). Its reduced space at `0` is the orbit space
-`μ⁻¹(0) / K`, written as the orbit space of the preimage of the coadjoint orbit `{0}`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`). This is the local model
-of singular symplectic reduction: near the orbit of a point `p` with stabilizer `K`, the singular
-reduced space of a proper Hamiltonian action is modelled on the reduced space of the symplectic
-slice `V` at `p`.
+Let a Lie group $`K` act smoothly and linearly on a finite-dimensional real symplectic vector space
+$`(V, \omega)` by linear symplectomorphisms, with quadratic moment map
+$`\mu(v)(\xi) = \frac{1}{2} \omega(\xi_V(v), v)`
+({name}`TauCeti.SymplecticForm.linearActionMomentMap`). Its reduced space at $`0` is the orbit space
+$`\mu^{-1}(0) / K`, written as the orbit space of the preimage of the coadjoint orbit $`\{0\}`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`). This is the local
+model of singular symplectic reduction: near the orbit of a point $`p` with stabilizer $`K`, the
+singular reduced space of a proper Hamiltonian action is modelled on the reduced space of the
+symplectic slice $`V` at $`p`.
 
-Suppose that the fixed vectors `V^K` form a symplectic subspace, as they do for a compact group
-(`TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`), and let `W = (V^K)^ω` be
-their symplectic complement, on which `K` acts by the normal representation
-(`TauCeti.SymplecticForm.normalSubrepresentation`). Then `V = V^K ⊕ W`, the momentum map does not
-change under translation by fixed vectors, `μ(u + w) = μ(w)`, and `k • (u + w) = u + k • w`. Hence
-the reduced space is the product
+Suppose that the fixed vectors $`V^K` form a symplectic subspace, as they do for a compact group
+({name}`TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`), and let
+$`W = (V^K)^{\omega}` be their symplectic complement, on which $`K` acts by the normal
+representation ({name}`TauCeti.SymplecticForm.normalSubrepresentation`). Then $`V = V^K \oplus W`,
+the momentum map does not change under translation by fixed vectors, $`\mu(u + w) = \mu(w)`, and
+$`k \cdot (u + w) = u + k \cdot w`. Hence the reduced space is the product
 
-`μ⁻¹(0) / K ≃ₜ V^K × (μ⁻¹(0) ∩ W) / K`,  `[u + w] ↦ (u, [w])`
+$`\mu^{-1}(0) / K \simeq_{t} V^K \times (\mu^{-1}(0) \cap W) / K`,  $`[u + w] \mapsto (u, [w])`
 
-(`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd`), where `μ⁻¹(0) ∩ W` is the zero
-level of the momentum map restricted to `W` (`TauCeti.SymplecticForm.normalZeroLevel`). The
-homeomorphism preserves orbit types, since `K_{u + w} = K_w`
-(`MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`). The orbit `[0]` of the second factor is
-its only point of orbit type `K`, because `W` has no nonzero fixed vector
-(`TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`), so the most singular
-stratum `V^K` of the reduced space is `V^K × {[0]}`.
+({forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd`), where $`\mu^{-1}(0) \cap W`
+is the zero level of the momentum map restricted to $`W`
+({forward}`TauCeti.SymplecticForm.normalZeroLevel`). The homeomorphism preserves orbit types, since
+$`K_{u + w} = K_w`
+({name (scope := "TauCeti.GroupTheory.GroupAction.Stabilizer.DistribMulAction")}`MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`).
+The orbit $`[0]` of the second factor is its only point of orbit type $`K`, because $`W` has no
+nonzero fixed vector
+({name}`TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`), so the most
+singular stratum $`V^K` of the reduced space is $`V^K \times \{[0]\}`.
 
-The momentum map is homogeneous of degree two, so the real dilations preserve `μ⁻¹(0) ∩ W` and,
-commuting with `K`, descend to its orbit space; as the dilation factor goes from `1` to `0` they
-contract the orbit space onto `[0]`. So the reduced space of the normal representation is
-contractible (`TauCeti.SymplecticForm.contractibleSpace_orbitRelQuotient_normalZeroLevel`). This
-file proves only the contractibility; that the second factor is a cone with vertex `[0]` is the
-statement of Sjamaar–Lerman, Section 2, which is not formalised here.
+The momentum map is homogeneous of degree two, so the real dilations preserve $`\mu^{-1}(0) \cap W`
+and, commuting with $`K`, descend to its orbit space; as the dilation factor goes from $`1` to $`0`
+they contract the orbit space onto $`[0]`. So the reduced space of the normal representation is
+contractible ({forward}`TauCeti.SymplecticForm.contractibleSpace_orbitRelQuotient_normalZeroLevel`).
+This file proves only the contractibility; that the second factor is a cone with vertex $`[0]` is
+the statement of Sjamaar–Lerman, Section 2, which is not formalised here.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.normalZeroLevel`: the zero level of the quadratic momentum map inside
-  the symplectic complement of the fixed vectors, as a `K`-invariant subset of `V`.
-* `TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd`: the homeomorphism
-  `μ⁻¹(0) / K ≃ₜ V^K × (μ⁻¹(0) ∩ W) / K`.
+* {forward}`TauCeti.SymplecticForm.normalZeroLevel`: the zero level of the quadratic momentum map
+  inside the symplectic complement of the fixed vectors, as a $`K`-invariant subset of $`V`.
+* {forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd`: the homeomorphism
+  $`\mu^{-1}(0) / K \simeq_{t} V^K \times (\mu^{-1}(0) \cap W) / K`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd_mk_add`,
-  `TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd_symm_mk`: the homeomorphism on orbits,
-  `[u + w] ↔ (u, [w])`.
-* `TauCeti.SymplecticForm.fst_linearActionZeroLevelHomeomorphProd_mk`,
-  `TauCeti.SymplecticForm.snd_linearActionZeroLevelHomeomorphProd_mk`: the two components of the
-  image of an arbitrary orbit `[v]`, the projections of `v` onto `V^K` and onto `W`.
-* `TauCeti.SymplecticForm.contractibleSpace_orbitRelQuotient_normalZeroLevel`: the reduced space
-  of the normal representation is contractible, by the radial dilations.
+* {forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd_mk_add`,
+  {forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphProd_symm_mk`: the homeomorphism
+  on orbits, $`[u + w] \leftrightarrow (u, [w])`.
+* {forward}`TauCeti.SymplecticForm.fst_linearActionZeroLevelHomeomorphProd_mk`,
+  {forward}`TauCeti.SymplecticForm.snd_linearActionZeroLevelHomeomorphProd_mk`: the two components
+  of the image of an arbitrary orbit $`[v]`, the projections of $`v` onto $`V^K` and onto $`W`.
+* {forward}`TauCeti.SymplecticForm.contractibleSpace_orbitRelQuotient_normalZeroLevel`: the reduced
+  space of the normal representation is contractible, by the radial dilations.
 
 ## References
 
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Theorem 15 and the proof of Corollary 14 (the reduced space of the
   symplectic slice is the product of the fixed vectors and the reduced space of their symplectic
   complement, a cone).
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2 (the local model and its conical structure).
 -/
 
@@ -99,9 +105,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 variable (I) in
 include hω in
-/-- The **zero level of the normal representation**: the vectors of the symplectic complement
-`(V^K)^ω` of the fixed vectors at which the quadratic momentum map
-`μ(v)(ξ) = ½ ω(ξ_V v, v)` vanishes, as a `K`-invariant subset of `V`. -/
+/-- The *zero level of the normal representation*: the vectors of the symplectic complement
+$`(V^K)^{\omega}` of the fixed vectors at which the quadratic momentum map
+$`\mu(v)(\xi) = \frac{1}{2} \omega(\xi_V(v), v)` vanishes, as a {lean}`K`-invariant subset of
+{lean}`V`. -/
 def normalZeroLevel : SubMulAction K V where
   carrier := {v | linearActionMomentMap I K ω v = 0 ∧
     v ∈ ω.orthogonal (Representation.ofDistribMulAction ℝ K V).invariants}
@@ -111,7 +118,7 @@ def normalZeroLevel : SubMulAction K V where
     rw [(ω.isEquivariantMomentMap_linearActionMomentMap hω).apply_smul, hv.1, map_zero]
 
 /-- A vector lies in the zero level of the normal representation exactly when the momentum map
-vanishes there and it is `ω`-orthogonal to every fixed vector. -/
+vanishes there and it is {lean}`ω`-orthogonal to every fixed vector. -/
 @[simp]
 theorem mem_normalZeroLevel {v : V} :
     v ∈ normalZeroLevel I hω ↔ linearActionMomentMap I K ω v = 0 ∧
@@ -134,8 +141,8 @@ variable (I K V) in
 include I in
 omit [FiniteDimensional ℝ E] [LieGroup I (⊤ : ℕ∞) K] [FiniteDimensional ℝ V]
   [SMulCommClass K ℝ V] in
-/-- The smooth action is continuous; the instance cannot be found by search, since the model `I`
-does not appear in `ContinuousSMul K V`. -/
+/-- The smooth action is continuous; the instance cannot be found by search, since the model
+{lean}`I` does not appear in {lean}`ContinuousSMul K V`. -/
 private theorem continuousSMul_of_contMDiffSMul : ContinuousSMul K V :=
   ContMDiffSMul.continuousSMul (I := I) (I' := 𝓘(ℝ, V)) (⊤ : ℕ∞)
 
@@ -153,11 +160,11 @@ private theorem add_mem_orbitPreimageSubMulAction_zero {u : V}
   simpa only [SmoothTwoForm.IsEquivariantMomentMap.mem_orbitPreimageSubMulAction_zero, h] using hv
 
 variable (I) in
-/-- **The reduced space of a linear symplectic representation splits off its fixed vectors.** If
-the fixed vectors `V^K` form a symplectic subspace, for instance for a compact group
-(`TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`), the reduced space
-`μ⁻¹(0) / K` is homeomorphic to `V^K` times the reduced space `(μ⁻¹(0) ∩ W) / K` of the
-symplectic complement `W = (V^K)^ω`, by `[u + w] ↦ (u, [w])`. -/
+/-- *The reduced space of a linear symplectic representation splits off its fixed vectors.* If the
+fixed vectors $`V^K` form a symplectic subspace, for instance for a compact group
+({name}`TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`), the reduced space
+$`\mu^{-1}(0) / K` is homeomorphic to $`V^K` times the reduced space $`(\mu^{-1}(0) \cap W) / K` of
+the symplectic complement $`W = (V^K)^{\omega}`, by $`[u + w] \mapsto (u, [w])`. -/
 def linearActionZeroLevelHomeomorphProd
     (hfix : ω.IsSymplectic (Representation.ofDistribMulAction ℝ K V).invariants) :
     orbitRel.Quotient K
@@ -173,7 +180,7 @@ def linearActionZeroLevelHomeomorphProd
       rw [mem_normalZeroLevel,
         SmoothTwoForm.IsEquivariantMomentMap.mem_orbitPreimageSubMulAction_zero])
 
-/-- The inverse homeomorphism sends `(u, [w])` to `[u + w]`. -/
+/-- The inverse homeomorphism sends $`(u, [w])` to $`[u + w]`. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphProd_symm_mk
     (hfix : ω.IsSymplectic (Representation.ofDistribMulAction ℝ K V).invariants)
@@ -185,7 +192,7 @@ theorem linearActionZeroLevelHomeomorphProd_symm_mk
   have := continuousSMul_of_contMDiffSMul I K V
   exact MulAction.orbitRelQuotientHomeomorphProdOfIsCompl_symm_mk _ _ _ _ u w _
 
-/-- The homeomorphism sends `[u + w]` to `(u, [w])`. -/
+/-- The homeomorphism sends $`[u + w]` to $`(u, [w])`. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphProd_mk_add
     (hfix : ω.IsSymplectic (Representation.ofDistribMulAction ℝ K V).invariants)
@@ -198,8 +205,8 @@ theorem linearActionZeroLevelHomeomorphProd_mk_add
   have := continuousSMul_of_contMDiffSMul I K V
   exact MulAction.orbitRelQuotientHomeomorphProdOfIsCompl_mk_add _ _ _ _ u w _
 
-/-- The `V^K`-component of the image of the orbit of `v` is the projection of `v` onto the fixed
-vectors along their symplectic complement. -/
+/-- The $`V^K`-component of the image of the orbit of {lean}`v` is the projection of {lean}`v` onto
+the fixed vectors along their symplectic complement. -/
 @[simp]
 theorem fst_linearActionZeroLevelHomeomorphProd_mk
     (hfix : ω.IsSymplectic (Representation.ofDistribMulAction ℝ K V).invariants)
@@ -209,8 +216,8 @@ theorem fst_linearActionZeroLevelHomeomorphProd_mk
   have := continuousSMul_of_contMDiffSMul I K V
   exact MulAction.fst_orbitRelQuotientHomeomorphProdOfIsCompl_mk _ _ _ _ v
 
-/-- The second component of the image of the orbit of `v` is the orbit of the projection of `v`
-onto the symplectic complement `W = (V^K)^ω` along the fixed vectors. -/
+/-- The second component of the image of the orbit of {lean}`v` is the orbit of the projection of
+{lean}`v` onto the symplectic complement $`W = (V^K)^{\omega}` along the fixed vectors. -/
 theorem snd_linearActionZeroLevelHomeomorphProd_mk
     (hfix : ω.IsSymplectic (Representation.ofDistribMulAction ℝ K V).invariants)
     (v : (ω.isEquivariantMomentMap_linearActionMomentMap (I := I) hω).orbitPreimageSubMulAction 0)
@@ -222,8 +229,8 @@ theorem snd_linearActionZeroLevelHomeomorphProd_mk
 
 /-! ### The reduced space of the normal representation is contractible -/
 
-/-- The dilation `[w] ↦ [t • w]` of the reduced space of the normal representation, jointly in
-the factor `t` and the orbit. -/
+/-- The dilation $`[w] \mapsto [t \cdot w]` of the reduced space of the normal representation,
+jointly in the factor $`t` and the orbit. -/
 private def dilate (p : ℝ × orbitRel.Quotient K (normalZeroLevel I hω)) :
     orbitRel.Quotient K (normalZeroLevel I hω) :=
   Quotient.lift (s := orbitRel K (normalZeroLevel I hω))
@@ -232,7 +239,8 @@ private def dilate (p : ℝ × orbitRel.Quotient K (normalZeroLevel I hω)) :
       obtain ⟨k, rfl⟩ := h
       exact Quotient.sound ⟨k, Subtype.ext (smul_comm k p.1 (w : V))⟩) p.2
 
-/-- `dilate` on an orbit `[w]` is the orbit `[t • w]`; it unfolds the `Quotient.lift`. -/
+/-- {name}`dilate` on an orbit $`[w]` is the orbit $`[t \cdot w]`; it unfolds the
+{name}`Quotient.lift`. -/
 private theorem dilate_mk (t : ℝ) (w : normalZeroLevel I hω) :
     dilate hω (t, Quotient.mk _ w) =
       Quotient.mk _ ⟨t • (w : V), smul_mem_normalZeroLevel hω t w.property⟩ :=
@@ -246,9 +254,9 @@ private theorem continuous_dilate : Continuous (dilate (I := I) hω) := by
     ((continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _)).congr
     fun p ↦ (dilate_mk hω p.1 p.2).symm
 
-/-- **The reduced space of the normal representation is contractible.** The real dilations
-`[w] ↦ [t • w]`, `t ∈ [0, 1]`, contract the orbit space of the zero level `μ⁻¹(0) ∩ (V^K)^ω` onto
-the orbit of `0`. -/
+/-- *The reduced space of the normal representation is contractible.* The real dilations
+$`[w] \mapsto [t \cdot w]`, $`t \in [0, 1]`, contract the orbit space of the zero level
+$`\mu^{-1}(0) \cap (V^K)^{\omega}` onto the orbit of $`0`. -/
 theorem contractibleSpace_orbitRelQuotient_normalZeroLevel :
     ContractibleSpace (orbitRel.Quotient K (normalZeroLevel I hω)) := by
   refine (contractible_iff_id_nullhomotopic _).2

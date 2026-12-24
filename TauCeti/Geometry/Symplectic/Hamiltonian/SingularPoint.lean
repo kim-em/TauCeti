@@ -13,119 +13,131 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Comp
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate points of positive rank
 
-Let `F : E → G` be a `C²` map on a finite-dimensional symplectic vector space `(E, ω)`, the local
-model of an integrable system near a point `x`. Write `U = ker dF_x` and `W = U^ω` for its
-symplectic complement. The Hamiltonian vectors `X_{ℓ ∘ F}(x)`, for linear functionals `ℓ` on `G`,
-span `W` (`TauCeti.SymplecticForm.orthogonal_ker_fderiv`), so `U` is coisotropic, `W ⊆ U`,
-exactly when the functions `ℓ ∘ F` Poisson-commute at `x`
-(`TauCeti.SymplecticForm.isCoisotropic_ker_fderiv_iff`). The **transversal space** at `x` is then
-the reduced space `U ⧸ W` of linear symplectic reduction (`TauCeti.SymplecticForm.ReducedSpace`).
-If `dF_x` has rank `r` and `dim E = 2 n`, it is a symplectic vector space of dimension
-`2 (n - r)` (`TauCeti.SymplecticForm.finrank_reducedSpace_ker_fderiv`).
+Let $`F : E \to G` be a $`C^2` map on a finite-dimensional symplectic vector space $`(E, \omega)`,
+the local model of an integrable system near a point $`x`. Write $`U = \ker dF_x` and
+$`W = U^{\omega}` for its symplectic complement. The Hamiltonian vectors
+$`X_{\mathcal{l} \circ F}(x)`, for linear functionals $`\mathcal{l}` on $`G`, span $`W`
+({forward}`TauCeti.SymplecticForm.orthogonal_ker_fderiv`), so $`U` is coisotropic, $`W \subseteq U`,
+exactly when the functions $`\mathcal{l} \circ F` Poisson-commute at $`x`
+({forward}`TauCeti.SymplecticForm.isCoisotropic_ker_fderiv_iff`). The *transversal space* at $`x` is
+then the reduced space $`U / W` of linear symplectic reduction
+({name}`TauCeti.SymplecticForm.ReducedSpace`). If $`dF_x` has rank $`r` and $`\dim E = 2n`, it is a
+symplectic vector space of dimension $`2(n - r)`
+({forward}`TauCeti.SymplecticForm.finrank_reducedSpace_ker_fderiv`).
 
-For `ℓ` vanishing on the image of `dF_x`, the function `ℓ ∘ F` is critical at `x`, so its Hessian
-is a well-defined quadratic form on `E`. When the functions `ℓ' ∘ F` Poisson-commute with `ℓ ∘ F`
-on a neighbourhood of `x`, the derivative of `d(ℓ ∘ F)(X_{ℓ' ∘ F}) = 0` at `x` shows that the
-vectors `X_{ℓ' ∘ F}(x)` lie in the radical of that Hessian
-(`TauCeti.SymplecticForm.polar_hessianQuadraticForm_hamiltonianVectorField_eq_zero`). Hence the
-whole of `W` does (`TauCeti.SymplecticForm.polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal`),
-and the restriction of the Hessian to `U` descends to a quadratic form on the transversal space
-(`TauCeti.SymplecticForm.reducedQuadraticForm`). These transversal Hessians are the rank-zero data
-of the singular point in the directions transverse to the orbit of the local Hamiltonian action.
-Like the Hessians at a critical point, they Poisson-commute, now for the reduced symplectic form
-(`quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero`, in the namespace
-`TauCeti.SymplecticForm`): the Hessians Poisson-commute on `E`, the Hamiltonian endomorphism of
-each preserves `U` and `W` and induces that of its transversal Hessian, and reduction commutes
-with the Poisson bracket. So their Hamiltonian endomorphisms commute
-(`TauCeti.SymplecticForm.commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm`), with
-no nondegeneracy assumed.
+For $`\mathcal{l}` vanishing on the image of $`dF_x`, the function $`\mathcal{l} \circ F` is
+critical at $`x`, so its Hessian is a well-defined quadratic form on $`E`. When the functions
+$`\mathcal{l}' \circ F` Poisson-commute with $`\mathcal{l} \circ F` on a neighbourhood of $`x`, the
+derivative of $`d(\mathcal{l} \circ F)(X_{\mathcal{l}' \circ F}) = 0` at $`x` shows that the vectors
+$`X_{\mathcal{l}' \circ F}(x)` lie in the radical of that Hessian
+({name}`TauCeti.SymplecticForm.polar_hessianQuadraticForm_hamiltonianVectorField_eq_zero`). Hence
+the whole of $`W` does
+({forward}`TauCeti.SymplecticForm.polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal`), and the
+restriction of the Hessian to $`U` descends to a quadratic form on the transversal space
+({name}`TauCeti.SymplecticForm.reducedQuadraticForm`). These transversal Hessians are the rank-zero
+data of the singular point in the directions transverse to the orbit of the local Hamiltonian
+action. Like the Hessians at a critical point, they Poisson-commute, now for the reduced symplectic
+form
+({forward (full := TauCeti.SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero)}`quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`): the Hessians Poisson-commute on $`E`, the
+Hamiltonian endomorphism of each preserves $`U` and $`W` and induces that of its transversal
+Hessian, and reduction commutes with the Poisson bracket. So their Hamiltonian endomorphisms commute
+({forward}`TauCeti.SymplecticForm.commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm`),
+with no nondegeneracy assumed.
 
-Following Eliasson and Bolsinov–Fomenko, `x` is a **nondegenerate point** of `F`
-(`TauCeti.SymplecticForm.IsNondegeneratePoint`) when the transversal Hessians form a nondegenerate
-family on the transversal space, that is, their Hamiltonian endomorphisms generate a Cartan
-subalgebra of `sp(U ⧸ W)`. The definition records the descent of the Hessians as a field, which
-holds automatically for Poisson-commuting components
-(`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_poissonBracket`). It extends the rank-zero
-notion: at a critical point the transversal space is `E` itself and the definition agrees with
-`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint`
-(`TauCeti.SymplecticForm.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`). At a regular
-point of a Poisson-commuting family of maximal rank `n` the transversal space is zero and the
-point is nondegenerate (`TauCeti.SymplecticForm.isNondegeneratePoint_of_two_mul_finrank_range`).
-Williamson's classification of the rank-zero data on the transversal space into elliptic,
-hyperbolic and focus-focus blocks is thereby the classification of nondegenerate points of rank
-`r`.
+Following Eliasson and Bolsinov–Fomenko, $`x` is a *nondegenerate point* of $`F`
+({forward}`TauCeti.SymplecticForm.IsNondegeneratePoint`) when the transversal Hessians form a
+nondegenerate family on the transversal space, that is, their Hamiltonian endomorphisms generate a
+Cartan subalgebra of $`sp(U / W)`. The definition records the descent of the Hessians as a field,
+which holds automatically for Poisson-commuting components
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_poissonBracket`). It extends the
+rank-zero notion: at a critical point the transversal space is $`E` itself and the definition agrees
+with {name}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint`
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`). At a
+regular point of a Poisson-commuting family of maximal rank $`n` the transversal space is zero and
+the point is nondegenerate
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_of_two_mul_finrank_range`). Williamson's
+classification of the rank-zero data on the transversal space into elliptic, hyperbolic and
+focus-focus blocks is thereby the classification of nondegenerate points of rank $`r`.
 
-Nondegeneracy is a property of the singular point, not of the chosen coordinates on the source
-or target. Composing `F` with a `C²` map `g` whose differential at `F x` has a continuous linear
-left inverse changes neither `ker dF_x` nor, on it, the Hessians of the critical functions
-(`ContinuousLinearMap.hessianQuadraticForm_comp_comp_apply_of_fderiv_apply_eq_zero`), so `x` is a
-nondegenerate point of `g ∘ F` exactly when it is one of `F`
-(`TauCeti.SymplecticForm.isNondegeneratePoint_comp_iff`), and at a critical point the same holds
-for nondegenerate rank-zero points
-(`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_iff`). Precomposing with a `C²` map
-`φ` whose differential at `y` is a linear symplectomorphism, for instance a canonical
-transformation, pulls the Hessians of the critical functions back along `dφ_y`, and `dφ_y`
-induces a symplectomorphism of transversal spaces carrying one family of transversal Hessians to
-the other (`TauCeti.SymplecticForm.isTransversallyNondegenerate_comp_iff`). So `y` is a
-nondegenerate point of `F ∘ φ` exactly when `φ y` is one of `F`
-(`TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism`). Since
-`dφ_y` is invertible, `y` is a critical point of `F ∘ φ` exactly when `φ y` is one of `F`, so the
-rank-zero version follows
-(`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff_of_isSymplectomorphism`).
+Nondegeneracy is a property of the singular point, not of the chosen coordinates on the source or
+target. Composing $`F` with a $`C^2` map $`g` whose differential at $`F(x)` has a continuous linear
+left inverse changes neither $`\ker dF_x` nor, on it, the Hessians of the critical functions
+({name}`ContinuousLinearMap.hessianQuadraticForm_comp_comp_apply_of_fderiv_apply_eq_zero`), so $`x`
+is a nondegenerate point of $`g \circ F` exactly when it is one of $`F`
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_comp_iff`), and at a critical point the same
+holds for nondegenerate rank-zero points
+({forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_iff`). Precomposing with a
+$`C^2` map $`\varphi` whose differential at $`y` is a linear symplectomorphism, for instance a
+canonical transformation, pulls the Hessians of the critical functions back along $`d\varphi_y`, and
+$`d\varphi_y` induces a symplectomorphism of transversal spaces carrying one family of transversal
+Hessians to the other ({forward}`TauCeti.SymplecticForm.isTransversallyNondegenerate_comp_iff`). So
+$`y` is a nondegenerate point of $`F \circ \varphi` exactly when $`\varphi y` is one of $`F`
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism`).
+Since $`d\varphi_y` is invertible, $`y` is a critical point of $`F \circ \varphi` exactly when
+$`\varphi y` is one of $`F`, so the rank-zero version follows
+({forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff_of_isSymplectomorphism`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.IsNondegeneratePoint ω F x`: the transversal Hessians of `F` at `x`
-  form a nondegenerate family on the transversal space.
-* `TauCeti.SymplecticForm.IsTransversallyNondegenerate ω T Q`: the unbundled content of this
-  notion for a linear map `T` and a family of quadratic forms `Q`, shared with the manifold notion.
+* {forward}`TauCeti.SymplecticForm.IsNondegeneratePoint` ω F x: the transversal Hessians of $`F` at
+  $`x` form a nondegenerate family on the transversal space.
+* {forward}`TauCeti.SymplecticForm.IsTransversallyNondegenerate` ω T Q: the unbundled content of
+  this notion for a linear map $`T` and a family of quadratic forms $`Q`, shared with the manifold
+  notion.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.orthogonal_ker_fderiv`: `(ker dF_x)^ω` is spanned by the vectors
-  `X_{ℓ ∘ F}(x)`.
-* `TauCeti.SymplecticForm.isCoisotropic_ker_fderiv_iff`: `ker dF_x` is coisotropic exactly when
-  the functions `ℓ ∘ F` Poisson-commute at `x`.
-* `TauCeti.SymplecticForm.poissonBracket_comp_eq_zero`,
-  `TauCeti.SymplecticForm.poissonBracket_comp_eventuallyEq_zero`: if the components of
-  `F : E → (ι → ℝ)` Poisson-commute, so do all functions `ℓ ∘ F`.
-* `TauCeti.SymplecticForm.finrank_reducedSpace_ker_fderiv`: the transversal space has dimension
-  `dim E - 2 rank dF_x`.
-* `TauCeti.SymplecticForm.polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal`: the Hessians of
-  critical functions `ℓ ∘ F` vanish on `(ker dF_x)^ω` for Poisson-commuting components.
-* `SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero`,
-  `TauCeti.SymplecticForm.commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm`: for
-  Poisson-commuting components the transversal Hessians Poisson-commute, and their Hamiltonian
+* {forward}`TauCeti.SymplecticForm.orthogonal_ker_fderiv`: $`(\ker dF_x)^{\omega}` is spanned by the
+  vectors $`X_{\mathcal{l} \circ F}(x)`.
+* {forward}`TauCeti.SymplecticForm.isCoisotropic_ker_fderiv_iff`: $`\ker dF_x` is coisotropic
+  exactly when the functions $`\mathcal{l} \circ F` Poisson-commute at $`x`.
+* {forward}`TauCeti.SymplecticForm.poissonBracket_comp_eq_zero`,
+  {forward}`TauCeti.SymplecticForm.poissonBracket_comp_eventuallyEq_zero`: if the components of
+  $`F : E \to (\iota \to \mathbb{R})` Poisson-commute, so do all functions $`\mathcal{l} \circ F`.
+* {forward}`TauCeti.SymplecticForm.finrank_reducedSpace_ker_fderiv`: the transversal space has
+  dimension $`\dim E - 2 \operatorname{rank} dF_x`.
+* {forward}`TauCeti.SymplecticForm.polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal`: the
+  Hessians of critical functions $`\mathcal{l} \circ F` vanish on $`(\ker dF_x)^{\omega}` for
+  Poisson-commuting components.
+* {forward (full := TauCeti.SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero)}`SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero`,
+  {forward}`TauCeti.SymplecticForm.commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm`:
+  for Poisson-commuting components the transversal Hessians Poisson-commute, and their Hamiltonian
   endomorphisms commute.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_iff_forall_mem_span`: for Poisson-commuting
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_forall_mem_span`: for Poisson-commuting
   components, nondegeneracy is self-normalization of the span of the transversal Hessians.
-* `TauCeti.SymplecticForm.span_range_hessianQuadraticForm_of_fderiv_eq_zero`: at a critical point
-  the Hessians of the critical functions `ℓ ∘ F` span the same space as those of all `ℓ ∘ F`.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`: at a critical
-  point, nondegeneracy is rank-zero nondegeneracy.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_quadraticForm_iff`: a critical point of a quadratic
-  form `Q` is nondegenerate exactly when the line of `Q` is a nondegenerate family.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_of_two_mul_finrank_range`: regular points of
+* {forward}`TauCeti.SymplecticForm.span_range_hessianQuadraticForm_of_fderiv_eq_zero`: at a critical
+  point the Hessians of the critical functions $`\mathcal{l} \circ F` span the same space as those
+  of all $`\mathcal{l} \circ F`.
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`: at a
+  critical point, nondegeneracy is rank-zero nondegeneracy.
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_quadraticForm_iff`: a critical point of a
+  quadratic form $`Q` is nondegenerate exactly when the line of $`Q` is a nondegenerate family.
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_of_two_mul_finrank_range`: regular points of
   maximal rank are nondegenerate.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_range_reducedQuadraticForm_eq`,
-  `TauCeti.SymplecticForm.isTransversallyNondegenerate_comp_iff`: along a linear
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_range_reducedQuadraticForm_eq`,
+  {forward}`TauCeti.SymplecticForm.isTransversallyNondegenerate_comp_iff`: along a linear
   symplectomorphism the transversal forms correspond through a symplectomorphism of reduced
   spaces, so transversal nondegeneracy is invariant under linear symplectomorphisms.
-* `TauCeti.SymplecticForm.forall_polar_hessianQuadraticForm_comp_eq_zero_iff`,
-  `TauCeti.SymplecticForm.span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq`: under
-  reparametrization of the values, the transversal Hessians of `g ∘ F` descend exactly when those
-  of `F` do, and then span the same space.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_comp_iff`,
-  `TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_iff`: invariance under
+* {forward}`TauCeti.SymplecticForm.forall_polar_hessianQuadraticForm_comp_eq_zero_iff`,
+  {forward}`TauCeti.SymplecticForm.span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq`:
+  under reparametrization of the values, the transversal Hessians of $`g \circ F` descend exactly
+  when those of $`F` do, and then span the same space.
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_comp_iff`,
+  {forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_iff`: invariance under
   reparametrization of the values.
-* `TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism`: invariance
-  under maps whose differential is a linear symplectomorphism, such as canonical transformations.
-* `TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff_of_isSymplectomorphism`: the
-  same invariance for nondegenerate rank-zero points.
+* {forward}`TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism`:
+  invariance under maps whose differential is a linear symplectomorphism, such as canonical
+  transformations.
+* {forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff_of_isSymplectomorphism`:
+  the same invariance for nondegenerate rank-zero points.
 
 ## References
 
@@ -143,21 +155,22 @@ open Module Filter Topology
 
 namespace TauCeti.SymplecticForm
 
-/-! ### The symplectic complement of `ker dF_x` -/
+/-! ### The symplectic complement of $`\ker dF_x` -/
 
 section Kernel
 
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G] (ω : SymplecticForm E) {F : E → G} {x : E}
 
-/-- The Hamiltonian vector `X_{ℓ ∘ F}(x)` pairs with `v` to `ℓ (dF_x v)`. -/
+/-- The Hamiltonian vector $`X_{\mathcal{l} \circ F}(x)` pairs with {lean}`v` to
+$`\mathcal{l}(dF_x(v))`. -/
 theorem apply_hamiltonianVectorField_comp (ℓ : G →L[ℝ] ℝ) (hF : DifferentiableAt ℝ F x) (v : E) :
     ω (ω.hamiltonianVectorField (ℓ ∘ F) x) v = ℓ (fderiv ℝ F x v) := by
   rw [apply_hamiltonianVectorField, fderiv_comp x ℓ.differentiableAt hF, ContinuousLinearMap.fderiv,
     ContinuousLinearMap.comp_apply]
 
-/-- The symplectic complement of the span of the Hamiltonian vectors `X_{ℓ ∘ F}(x)` is the kernel
-of `dF_x`. -/
+/-- The symplectic complement of the span of the Hamiltonian vectors $`X_{\mathcal{l} \circ F}(x)`
+is the kernel of $`dF_x`. -/
 theorem orthogonal_span_hamiltonianVectorField_comp (hF : DifferentiableAt ℝ F x) :
     ω.orthogonal (Submodule.span ℝ
         (Set.range fun ℓ : G →L[ℝ] ℝ ↦ ω.hamiltonianVectorField (ℓ ∘ F) x)) =
@@ -168,14 +181,16 @@ theorem orthogonal_span_hamiltonianVectorField_comp (hF : DifferentiableAt ℝ F
   simp only [apply_hamiltonianVectorField_comp ω _ hF]
   exact ⟨SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ), fun h ℓ ↦ by rw [h, map_zero]⟩
 
-/-- **The symplectic complement of `ker dF_x`** is spanned by the Hamiltonian vectors
-`X_{ℓ ∘ F}(x)` of the functions `ℓ ∘ F`, for `ℓ` a continuous linear functional on `G`. -/
+/-- *The symplectic complement of $`\ker dF_x`* is spanned by the Hamiltonian vectors
+$`X_{\mathcal{l} \circ F}(x)` of the functions $`\mathcal{l} \circ F`, for $`\mathcal{l}` a
+continuous linear functional on {lean}`G`. -/
 theorem orthogonal_ker_fderiv (hF : DifferentiableAt ℝ F x) :
     ω.orthogonal ((fderiv ℝ F x).ker) =
       Submodule.span ℝ (Set.range fun ℓ : G →L[ℝ] ℝ ↦ ω.hamiltonianVectorField (ℓ ∘ F) x) := by
   rw [← orthogonal_span_hamiltonianVectorField_comp ω hF, orthogonal_orthogonal]
 
-/-- **`ker dF_x` is coisotropic exactly when the functions `ℓ ∘ F` Poisson-commute at `x`.** -/
+/-- *$`\ker dF_x` is coisotropic exactly when the functions $`\mathcal{l} \circ F` Poisson-commute
+at {lean}`x`.* -/
 theorem isCoisotropic_ker_fderiv_iff (hF : DifferentiableAt ℝ F x) :
     ω.IsCoisotropic ((fderiv ℝ F x).ker) ↔
       ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) x = 0 := by
@@ -189,9 +204,10 @@ theorem isCoisotropic_ker_fderiv_iff (hF : DifferentiableAt ℝ F x) :
   simp only [hbr, neg_eq_zero]
   exact ⟨fun h ℓ ↦ by rw [h, map_zero], SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ)⟩
 
-/-- **Functions of Poisson-commuting components Poisson-commute.** If the components `F_i` of
-`F : E → (ι → ℝ)` pairwise Poisson-commute at a point where `F` is differentiable, then so do all
-functions `ℓ ∘ F`, for `ℓ` a continuous linear functional on `ι → ℝ`. -/
+/-- *Functions of Poisson-commuting components Poisson-commute.* If the components $`F_i` of
+$`F : E \to (\iota \to \mathbb{R})` pairwise Poisson-commute at a point where {lean}`F` is
+differentiable, then so do all functions $`\mathcal{l} \circ F`, for {lean}`ℓ` a continuous linear
+functional on $`\iota \to \mathbb{R}`. -/
 theorem poissonBracket_comp_eq_zero {ι : Type*} [Finite ι] {F : E → ι → ℝ}
     (hF : DifferentiableAt ℝ F x) (hcomm : ∀ i j, ω.poissonBracket (F · i) (F · j) x = 0)
     (ℓ ℓ' : (ι → ℝ) →L[ℝ] ℝ) : ω.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) x = 0 := by
@@ -213,9 +229,10 @@ theorem poissonBracket_comp_eq_zero {ι : Type*} [Finite ι] {F : E → ι → �
       apply_hamiltonianVectorField_comp ω _ hF, hXj, map_zero, neg_zero, Pi.zero_apply]
   rw [poissonBracket_def, apply_hamiltonianVectorField_comp ω _ hF, hX, map_zero]
 
-/-- **Functions of Poisson-commuting components Poisson-commute near a point.** If `F : E → (ι → ℝ)`
-is differentiable near `x` and its components `F_i` pairwise Poisson-commute near `x`, then so do
-all functions `ℓ ∘ F`, for `ℓ` a continuous linear functional on `ι → ℝ`. -/
+/-- *Functions of Poisson-commuting components Poisson-commute near a point.* If
+$`F : E \to (\iota \to \mathbb{R})` is differentiable near {lean}`x` and its components $`F_i`
+pairwise Poisson-commute near {lean}`x`, then so do all functions $`\mathcal{l} \circ F`, for
+{lean}`ℓ` a continuous linear functional on $`\iota \to \mathbb{R}`. -/
 theorem poissonBracket_comp_eventuallyEq_zero {ι : Type*} [Finite ι] {F : E → ι → ℝ}
     (hF : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ F y)
     (hcomm : ∀ i j, ω.poissonBracket (F · i) (F · j) =ᶠ[𝓝 x] 0) (ℓ ℓ' : (ι → ℝ) →L[ℝ] ℝ) :
@@ -223,9 +240,9 @@ theorem poissonBracket_comp_eventuallyEq_zero {ι : Type*} [Finite ι] {F : E �
   filter_upwards [hF, eventually_all.2 fun i ↦ eventually_all.2 (hcomm i)] with y hy hc
   exact ω.poissonBracket_comp_eq_zero hy hc ℓ ℓ'
 
-/-- **The dimension of the transversal space.** If the functions `ℓ ∘ F` Poisson-commute at `x`,
-the reduced space of `ker dF_x` has dimension `dim E - 2 rank dF_x`; for `dim E = 2 n` and rank
-`r` this is `2 (n - r)`. -/
+/-- *The dimension of the transversal space.* If the functions $`\mathcal{l} \circ F`
+Poisson-commute at {lean}`x`, the reduced space of $`\ker dF_x` has dimension
+$`\dim E - 2 \operatorname{rank} dF_x`; for $`\dim E = 2n` and rank $`r` this is $`2(n - r)`. -/
 theorem finrank_reducedSpace_ker_fderiv (hF : DifferentiableAt ℝ F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) x = 0) :
     finrank ℝ (ω.ReducedSpace ((fderiv ℝ F x).ker)) +
@@ -243,10 +260,11 @@ section Hessian
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G] (ω : SymplecticForm E) {F : E → G} {x : E}
 
-/-- **Hessians of critical components vanish on `(ker dF_x)^ω`.** Let `F` be `C²` at `x` and let
-`ℓ` vanish on the image of `dF_x`. If every function `ℓ' ∘ F` Poisson-commutes with `ℓ ∘ F` on a
-neighbourhood of `x`, then the Hessian of `ℓ ∘ F` at `x` pairs every vector of the symplectic
-complement of `ker dF_x` with every vector to zero. -/
+/-- *Hessians of critical components vanish on $`(\ker dF_x)^{\omega}`.* Let {lean}`F` be $`C^2` at
+{lean}`x` and let {lean}`ℓ` vanish on the image of $`dF_x`. If every function
+$`\mathcal{l}' \circ F` Poisson-commutes with $`\mathcal{l} \circ F` on a neighbourhood of
+{lean}`x`, then the Hessian of $`\mathcal{l} \circ F` at {lean}`x` pairs every vector of the
+symplectic complement of $`\ker dF_x` with every vector to zero. -/
 theorem polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal (hF : ContDiffAt ℝ 2 F x)
     {ℓ : G →L[ℝ] ℝ} (hℓ : ℓ.comp (fderiv ℝ F x) = 0)
     (hcomm : ∀ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ' ∘ F) (ℓ ∘ F) =ᶠ[𝓝 x] 0) {w : E}
@@ -276,26 +294,30 @@ variable {V V' G : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [FiniteDimensional ℝ V'] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 /-- The common content of the linear and the manifold notion of a nondegenerate point, for the
-differential `T` of the map and the Hessians `Q ℓ` of the functions `ℓ ∘ F`: the forms `Q ℓ` with
-`ℓ ∘ T = 0` descend to the reduced space of `ker T` and form a nondegenerate family there. -/
+differential {lean}`T` of the map and the Hessians $`Q \mathcal{l}` of the functions
+$`\mathcal{l} \circ F`: the forms $`Q \mathcal{l}` with $`\mathcal{l} \circ T = 0` descend to the
+reduced space of $`\ker T` and form a nondegenerate family there. -/
 structure IsTransversallyNondegenerate (ω₁ : SymplecticForm V) (T : V →L[ℝ] G)
     (Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V) : Prop where
-  /-- The forms `Q ℓ` with `ℓ ∘ T = 0` vanish on `(U ∩ U^ω₁) × U` for `U = ker T`, so they
-  descend to the reduced space of `U`. -/
+  /-- The forms {lean}`Q ℓ` with $`\mathcal{l} \circ T = 0` vanish on
+  $`(U \cap U^{\omega}_1) \times U` for $`U = \ker T`, so they descend to the reduced space of $`U`.
+-/
   polar_eq_zero : ∀ ℓ : G →L[ℝ] ℝ, ℓ.comp T = 0 → ∀ w ∈ T.ker ⊓ ω₁.orthogonal T.ker,
     ∀ u ∈ T.ker, QuadraticMap.polar (Q ℓ) w u = 0
-  /-- The descended forms form a nondegenerate family on the reduced space of `ker T`. -/
+  /-- The descended forms form a nondegenerate family on the reduced space of $`\ker T`. -/
   isNondegenerateQuadraticFamily : (ω₁.reduction T.ker).IsNondegenerateQuadraticFamily
     fun ℓ : {ℓ : G →L[ℝ] ℝ // ℓ.comp T = 0} ↦
       ω₁.reducedQuadraticForm _ (Q ℓ.val) (polar_eq_zero ℓ.val ℓ.property)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ V'] in
-/-- **The transversal forms along a linear symplectomorphism.** Let `e : V ≃ V'` carry `ω₁` to
-`ω₂`, let `T : V' → G` be linear, and let the forms `Q' ℓ` on `V` be the pullbacks along `e` of the
-forms `Q ℓ` on `V'` whenever `ℓ ∘ T = 0`. If both families descend, to the reduced spaces of
-`ker (T ∘ e)` and of `ker T`, then some linear symplectomorphism `c` between these reduced spaces
-(the one induced by `e`, `TauCeti.SymplecticForm.reducedSpaceCongr`) carries the descended forms
-`Q ℓ` to the descended forms `Q' ℓ`: both families have the same range up to `c`. -/
+/-- *The transversal forms along a linear symplectomorphism.* Let $`e : V \simeq V'` carry
+{lean}`ω₁` to {lean}`ω₂`, let $`T : V' \to G` be linear, and let the forms $`Q' \mathcal{l}` on
+{lean}`V` be the pullbacks along {lean}`e` of the forms $`Q \mathcal{l}` on {lean}`V'` whenever
+$`\mathcal{l} \circ T = 0`. If both families descend, to the reduced spaces of $`\ker (T \circ e)`
+and of $`\ker T`, then some linear symplectomorphism $`c` between these reduced spaces (the one
+induced by {lean}`e`, {name}`TauCeti.SymplecticForm.reducedSpaceCongr`) carries the descended forms
+$`Q \mathcal{l}` to the descended forms $`Q' \mathcal{l}`: both families have the same range up to
+$`c`. -/
 theorem exists_isSymplectomorphism_range_reducedQuadraticForm_eq {ω₁ : SymplecticForm V}
     {ω₂ : SymplecticForm V'} (e : V ≃L[ℝ] V') (he : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv)
     (T : V' →L[ℝ] G) {Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V'}
@@ -330,12 +352,13 @@ theorem exists_isSymplectomorphism_range_reducedQuadraticForm_eq {ω₁ : Symple
   congr 1
   exact hQ ℓ.val ℓ.property
 
-/-- **Transport of transversal nondegeneracy along a linear symplectomorphism.** Let
-`e : V ≃ V'` carry `ω₁` to `ω₂` and let `T : V' → G` be linear. If the forms `Q' ℓ` on `V` are the
-pullbacks along `e` of the forms `Q ℓ` on `V'` whenever `ℓ ∘ T = 0`, then `(T ∘ e, Q')` is
-transversally nondegenerate for `ω₁` exactly when `(T, Q)` is for `ω₂`: `e` carries `ker (T ∘ e)`
-onto `ker T` and induces a symplectomorphism of the reduced spaces through which the reduced
-forms correspond. -/
+/-- *Transport of transversal nondegeneracy along a linear symplectomorphism.* Let
+$`e : V \simeq V'` carry {lean}`ω₁` to {lean}`ω₂` and let $`T : V' \to G` be linear. If the forms
+$`Q' \mathcal{l}` on {lean}`V` are the pullbacks along {lean}`e` of the forms $`Q \mathcal{l}` on
+{lean}`V'` whenever $`\mathcal{l} \circ T = 0`, then $`(T \circ e, Q')` is transversally
+nondegenerate for {lean}`ω₁` exactly when $`(T, Q)` is for {lean}`ω₂`: {lean}`e` carries
+$`\ker (T \circ e)` onto $`\ker T` and induces a symplectomorphism of the reduced spaces through
+which the reduced forms correspond. -/
 theorem isTransversallyNondegenerate_comp_iff {ω₁ : SymplecticForm V}
     {ω₂ : SymplecticForm V'} (e : V ≃L[ℝ] V') (he : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv)
     (T : V' →L[ℝ] G) {Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V'}
@@ -373,8 +396,8 @@ theorem isTransversallyNondegenerate_comp_iff {ω₁ : SymplecticForm V}
   exact ⟨fun ⟨h₁, h₂⟩ ↦ ⟨hdesc.1 h₁, (key (hdesc.1 h₁)).1 h₂⟩,
     fun ⟨h₁, h₂⟩ ↦ ⟨hdesc.2 h₁, (key h₁).2 h₂⟩⟩
 
-/-- Unbundled form of `IsTransversallyNondegenerate`, with the kernel of `T` replaced by any `U`
-equal to it. -/
+/-- Unbundled form of {name}`IsTransversallyNondegenerate`, with the kernel of {lean}`T` replaced by
+any {lean}`U` equal to it. -/
 private theorem isTransversallyNondegenerate_iff_of_ker_eq {ω₁ : SymplecticForm V}
     {T : V →L[ℝ] G} {Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V} {U : Submodule ℝ V} (hU : T.ker = U) :
     IsTransversallyNondegenerate ω₁ T Q ↔
@@ -395,18 +418,19 @@ section Nondegenerate
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G] (ω : SymplecticForm E)
 
-/-- A point `x` is a **nondegenerate point** of a `C²` map `F : E → G` on a symplectic vector space
-`(E, ω)` when, writing `U = ker dF_x`, the Hessians at `x` of the critical functions `ℓ ∘ F`, for
-`ℓ` vanishing on the image of `dF_x`, descend to the transversal space `U ⧸ (U ∩ U^ω)` and form a
-nondegenerate family there: their Hamiltonian endomorphisms generate a Cartan subalgebra of its
-symplectic Lie algebra. The descent holds automatically when the functions `ℓ ∘ F`
-Poisson-commute near `x` (`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_poissonBracket`).
-At a critical point of `F` this is `TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint`. -/
+/-- A point {lean}`x` is a *nondegenerate point* of a $`C^2` map $`F : E \to G` on a symplectic
+vector space $`(E, \omega)` when, writing $`U = \ker dF_x`, the Hessians at {lean}`x` of the
+critical functions $`\mathcal{l} \circ F`, for $`\mathcal{l}` vanishing on the image of $`dF_x`,
+descend to the transversal space $`U / (U \cap U^{\omega})` and form a nondegenerate family there:
+their Hamiltonian endomorphisms generate a Cartan subalgebra of its symplectic Lie algebra. The
+descent holds automatically when the functions $`\mathcal{l} \circ F` Poisson-commute near {lean}`x`
+({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_poissonBracket`). At a critical point
+of {lean}`F` this is {name}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint`. -/
 structure IsNondegeneratePoint (F : E → G) (x : E) : Prop where
-  /-- The map is `C²` at the point. -/
+  /-- The map is $`C^2` at the point. -/
   contDiffAt : ContDiffAt ℝ 2 F x
-  /-- The Hessians of the critical functions `ℓ ∘ F` vanish on
-  `(U ∩ U^ω) × U` for `U = ker dF_x`, so they descend to the transversal space. -/
+  /-- The Hessians of the critical functions $`\mathcal{l} \circ F` vanish on
+  $`(U \cap U^{\omega}) \times U` for $`U = \ker dF_x`, so they descend to the transversal space. -/
   polar_hessianQuadraticForm_eq_zero : ∀ ℓ : G →L[ℝ] ℝ, ℓ.comp (fderiv ℝ F x) = 0 →
     ∀ w ∈ (fderiv ℝ F x).ker ⊓ ω.orthogonal ((fderiv ℝ F x).ker),
       ∀ u ∈ (fderiv ℝ F x).ker,
@@ -420,9 +444,9 @@ structure IsNondegeneratePoint (F : E → G) (x : E) : Prop where
 
 variable {ω} {F : E → G} {x : E}
 
-/-- Unbundled form of `IsNondegeneratePoint`, with the derivative `dF_x` replaced by any `T`
-equal to it: `F` is `C²` at `x` and `(T, Q)` is transversally nondegenerate for the Hessians
-`Q ℓ` of the functions `ℓ ∘ F`. -/
+/-- Unbundled form of {name}`IsNondegeneratePoint`, with the derivative $`dF_x` replaced by any
+{lean}`T` equal to it: {lean}`F` is $`C^2` at {lean}`x` and $`(T, Q)` is transversally nondegenerate
+for the Hessians $`Q \mathcal{l}` of the functions $`\mathcal{l} \circ F`. -/
 theorem isNondegeneratePoint_iff_of_fderiv_eq {T : E →L[ℝ] G} (hT : fderiv ℝ F x = T) :
     ω.IsNondegeneratePoint F x ↔ ContDiffAt ℝ 2 F x ∧
       IsTransversallyNondegenerate ω T fun ℓ : G →L[ℝ] ℝ ↦ hessianQuadraticForm (ℓ ∘ F) x := by
@@ -441,9 +465,10 @@ theorem IsNondegeneratePoint.congr_of_eventuallyEq {F' : E → G}
   exact (isNondegeneratePoint_iff_of_fderiv_eq hF.fderiv_eq.symm).2
     ⟨h₁.congr_of_eventuallyEq hF.symm, h₂⟩
 
-/-- **Nondegeneracy for Poisson-commuting components.** When the functions `ℓ ∘ F` pairwise
-Poisson-commute near `x`, the transversal Hessians descend automatically, and `x` is a
-nondegenerate point exactly when they form a nondegenerate family on the transversal space. -/
+/-- *Nondegeneracy for Poisson-commuting components.* When the functions $`\mathcal{l} \circ F`
+pairwise Poisson-commute near {lean}`x`, the transversal Hessians descend automatically, and
+{lean}`x` is a nondegenerate point exactly when they form a nondegenerate family on the transversal
+space. -/
 theorem isNondegeneratePoint_iff_of_poissonBracket (hF : ContDiffAt ℝ 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ' ∘ F) (ℓ ∘ F) =ᶠ[𝓝 x] 0) :
     ω.IsNondegeneratePoint F x ↔
@@ -455,14 +480,15 @@ theorem isNondegeneratePoint_iff_of_poissonBracket (hF : ContDiffAt ℝ 2 F x)
   ⟨fun h ↦ h.isNondegenerateQuadraticFamily, fun h ↦ ⟨hF, fun ℓ hℓ _ hw _ _ ↦
     ω.polar_hessianQuadraticForm_eq_zero_of_mem_orthogonal hF hℓ (hcomm ℓ) hw.2 _, h⟩⟩
 
-/-- **The transversal Hessians Poisson-commute.** Let the functions `ℓ ∘ F` pairwise
-Poisson-commute near `x`, and let `ℓ` and `ℓ'` vanish on the image of `dF_x`. Then the
-transversal Hessians of `ℓ ∘ F` and `ℓ' ∘ F`, their Hessians at `x` descended to the transversal
-space `U ⧸ U^ω` of `U = ker dF_x`, Poisson-commute for the reduced symplectic form. Indeed `U` is
-coisotropic, the Hessians themselves Poisson-commute on `E`
-(`TauCeti.SymplecticForm.quadraticPoissonBracket_hessianQuadraticForm_eq_zero`), and reduction
+/-- *The transversal Hessians Poisson-commute.* Let the functions $`\mathcal{l} \circ F` pairwise
+Poisson-commute near {lean}`x`, and let {lean}`ℓ` and {lean}`ℓ'` vanish on the image of $`dF_x`.
+Then the transversal Hessians of $`\mathcal{l} \circ F` and $`\mathcal{l}' \circ F`, their Hessians
+at {lean}`x` descended to the transversal space $`U / U^{\omega}` of $`U = \ker dF_x`,
+Poisson-commute for the reduced symplectic form. Indeed $`U` is coisotropic, the Hessians themselves
+Poisson-commute on {lean}`E`
+({name}`TauCeti.SymplecticForm.quadraticPoissonBracket_hessianQuadraticForm_eq_zero`), and reduction
 commutes with the Poisson bracket
-(`TauCeti.SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm`). No nondegeneracy is
+({name}`TauCeti.SymplecticForm.quadraticPoissonBracket_reducedQuadraticForm`). No nondegeneracy is
 assumed. -/
 theorem quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero
     (hF : ContDiffAt ℝ 2 F x)
@@ -489,12 +515,13 @@ theorem quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zer
   exact ω.quadraticPoissonBracket_reducedQuadraticForm_eq_zero hU hQ hQ'
     (h.resolve_left (by norm_num))
 
-/-- **The transversal Hamiltonian endomorphisms commute.** Let the functions `ℓ ∘ F` pairwise
-Poisson-commute near `x`, and let `ℓ` and `ℓ'` vanish on the image of `dF_x`. Then the
-Hamiltonian endomorphisms of the transversal Hessians of `ℓ ∘ F` and `ℓ' ∘ F`, endomorphisms of the
-transversal space `U ⧸ U^ω` of `U = ker dF_x` lying in its symplectic Lie algebra, commute. So the
-transversal Hessians at any point of rank `r` generate an abelian subalgebra, which a
-nondegenerate point requires to be a Cartan subalgebra. -/
+/-- *The transversal Hamiltonian endomorphisms commute.* Let the functions $`\mathcal{l} \circ F`
+pairwise Poisson-commute near {lean}`x`, and let {lean}`ℓ` and {lean}`ℓ'` vanish on the image of
+$`dF_x`. Then the Hamiltonian endomorphisms of the transversal Hessians of $`\mathcal{l} \circ F`
+and $`\mathcal{l}' \circ F`, endomorphisms of the transversal space $`U / U^{\omega}` of
+$`U = \ker dF_x` lying in its symplectic Lie algebra, commute. So the transversal Hessians at any
+point of rank $`r` generate an abelian subalgebra, which a nondegenerate point requires to be a
+Cartan subalgebra. -/
 theorem commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm
     (hF : ContDiffAt ℝ 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ' ∘ F) (ℓ ∘ F) =ᶠ[𝓝 x] 0)
@@ -512,11 +539,12 @@ theorem commute_hamiltonianEnd_reducedQuadraticForm_hessianQuadraticForm
     (quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero hF hcomm hℓ hℓ'
       hQ hQ')
 
-/-- **Nondegeneracy at positive rank through the normalizer.** When the functions `ℓ ∘ F`
-pairwise Poisson-commute near `x`, the transversal Hessians Poisson-commute, so the Lie
-subalgebra their Hamiltonian endomorphisms generate is their linear span. Hence `x` is a
-nondegenerate point exactly when every quadratic form `R` on the transversal space whose Poisson
-brackets with the transversal Hessians lie in their span lies in that span itself. -/
+/-- *Nondegeneracy at positive rank through the normalizer.* When the functions
+$`\mathcal{l} \circ F` pairwise Poisson-commute near {lean}`x`, the transversal Hessians
+Poisson-commute, so the Lie subalgebra their Hamiltonian endomorphisms generate is their linear
+span. Hence {lean}`x` is a nondegenerate point exactly when every quadratic form $`R` on the
+transversal space whose Poisson brackets with the transversal Hessians lie in their span lies in
+that span itself. -/
 theorem isNondegeneratePoint_iff_forall_mem_span (hF : ContDiffAt ℝ 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ' ∘ F) (ℓ ∘ F) =ᶠ[𝓝 x] 0) :
     ω.IsNondegeneratePoint F x ↔
@@ -539,9 +567,9 @@ theorem isNondegeneratePoint_iff_forall_mem_span (hF : ContDiffAt ℝ 2 F x)
     quadraticPoissonBracket_reducedQuadraticForm_hessianQuadraticForm_eq_zero hF hcomm
       ℓ.property ℓ'.property _ _
 
-/-- **Regular points of maximal rank are nondegenerate.** If the functions `ℓ ∘ F` Poisson-commute
-near `x` and `dF_x` has rank `n` on a `2 n`-dimensional space, the transversal space is zero and
-`x` is a nondegenerate point. -/
+/-- *Regular points of maximal rank are nondegenerate.* If the functions $`\mathcal{l} \circ F`
+Poisson-commute near {lean}`x` and $`dF_x` has rank $`n` on a $`2n`-dimensional space, the
+transversal space is zero and {lean}`x` is a nondegenerate point. -/
 theorem isNondegeneratePoint_of_two_mul_finrank_range (hF : ContDiffAt ℝ 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ' ∘ F) (ℓ ∘ F) =ᶠ[𝓝 x] 0)
     (h : 2 * finrank ℝ (fderiv ℝ F x).range = finrank ℝ E) : ω.IsNondegeneratePoint F x := by
@@ -553,9 +581,9 @@ theorem isNondegeneratePoint_of_two_mul_finrank_range (hF : ContDiffAt ℝ 2 F x
     (isNondegenerateQuadraticFamily_of_subsingleton _)
 
 omit [FiniteDimensional ℝ E] in
-/-- At a critical point of `F` every functional `ℓ` on `G` vanishes on the image of `dF_x`, so the
-Hessians of the critical functions `ℓ ∘ F` are those of all functions `ℓ ∘ F`, and both families
-span the same space. -/
+/-- At a critical point of {lean}`F` every functional $`\mathcal{l}` on {lean}`G` vanishes on the
+image of $`dF_x`, so the Hessians of the critical functions $`\mathcal{l} \circ F` are those of all
+functions $`\mathcal{l} \circ F`, and both families span the same space. -/
 theorem span_range_hessianQuadraticForm_of_fderiv_eq_zero (h : fderiv ℝ F x = 0) :
     Submodule.span ℝ (Set.range fun ℓ : {ℓ : G →L[ℝ] ℝ // ℓ.comp (fderiv ℝ F x) = 0} ↦
       hessianQuadraticForm (ℓ.val ∘ F) x) =
@@ -565,8 +593,9 @@ theorem span_range_hessianQuadraticForm_of_fderiv_eq_zero (h : fderiv ℝ F x = 
   exact ⟨fun ⟨ℓ, hℓ⟩ ↦ ⟨ℓ.val, hℓ⟩,
     fun ⟨ℓ, hℓ⟩ ↦ ⟨⟨ℓ, by rw [h, ContinuousLinearMap.comp_zero]⟩, hℓ⟩⟩
 
-/-- **Comparison with rank zero.** At a critical point of `F`, the transversal space is the whole
-space and `x` is a nondegenerate point exactly when it is a nondegenerate rank-zero point. -/
+/-- *Comparison with rank zero.* At a critical point of {lean}`F`, the transversal space is the
+whole space and {lean}`x` is a nondegenerate point exactly when it is a nondegenerate rank-zero
+point. -/
 theorem isNondegeneratePoint_iff_isNondegenerateRankZeroPoint (h : fderiv ℝ F x = 0) :
     ω.IsNondegeneratePoint F x ↔ ω.IsNondegenerateRankZeroPoint F x := by
   have hker : (fderiv ℝ F x).ker = ⊤ := by
@@ -586,9 +615,9 @@ theorem isNondegeneratePoint_iff_isNondegenerateRankZeroPoint (h : fderiv ℝ F 
   exact ⟨fun hx ↦ ⟨hx.contDiffAt, h, key.1 hx.isNondegenerateQuadraticFamily⟩,
     fun hx ↦ ⟨hx.contDiffAt, fun ℓ _ ↦ hpolar ℓ, key.2 hx.isNondegenerateQuadraticFamily⟩⟩
 
-/-- **Quadratic forms.** A critical point `x` of a quadratic form `Q` is a nondegenerate point of
-`Q` exactly when the line of `Q` is a nondegenerate family, since the Hessian of `Q` is `2 Q` at
-every point. -/
+/-- *Quadratic forms.* A critical point {lean}`x` of a quadratic form {lean}`Q` is a nondegenerate
+point of {lean}`Q` exactly when the line of {lean}`Q` is a nondegenerate family, since the Hessian
+of {lean}`Q` is $`2Q` at every point. -/
 theorem isNondegeneratePoint_quadraticForm_iff {Q : QuadraticForm ℝ E} (h : fderiv ℝ Q x = 0) :
     ω.IsNondegeneratePoint Q x ↔ ω.IsNondegenerateQuadraticFamily fun _ : Unit ↦ Q := by
   rw [isNondegeneratePoint_iff_isNondegenerateRankZeroPoint h,
@@ -597,11 +626,13 @@ theorem isNondegeneratePoint_quadraticForm_iff {Q : QuadraticForm ℝ E} (h : fd
   exact ⟨fun hx ↦ hx.isNondegenerateQuadraticFamily, fun hQ ↦ ⟨Q.contDiff.contDiffAt, h, hQ⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **Descent of the transversal Hessians under reparametrization of the values.** Let `g` be `C²`
-at `F x` with differential `Dg` having a continuous linear left inverse, and `U = ker dF_x`. The
-Hessians of the critical functions `ℓ' ∘ g ∘ F` vanish on `(U ∩ U^ω) × U` exactly when those of
-the critical functions `ℓ ∘ F` do: on `U` the former are the latter for `ℓ = ℓ' ∘ Dg`, and every
-`ℓ` is of this form. -/
+/-- *Descent of the transversal Hessians under reparametrization of the values.* Let {lean}`g` be
+$`C^2` at {lean}`F x` with differential $`Dg` having a continuous linear left inverse, and
+$`U = \ker dF_x`. The Hessians of the critical functions $`\mathcal{l}' \circ g \circ F` vanish on
+$`(U \cap U^{\omega}) \times U` exactly when those of the critical functions $`\mathcal{l} \circ F`
+do: on $`U` the former are the latter for $`\mathcal{l} = \mathcal{l}' \circ Dg`, and every
+$`\mathcal{l}` is of this form.
+-/
 theorem forall_polar_hessianQuadraticForm_comp_eq_zero_iff {G' : Type*} [NormedAddCommGroup G']
     [NormedSpace ℝ G'] {g : G → G'} (hg : ContDiffAt ℝ 2 g (F x))
     (hD : (fderiv ℝ g (F x)).HasLeftInverse) (hF : ContDiffAt ℝ 2 F x) :
@@ -628,11 +659,12 @@ theorem forall_polar_hessianQuadraticForm_comp_eq_zero_iff {G' : Type*} [NormedA
     exact hQ _ (by rwa [ContinuousLinearMap.comp_assoc]) w hw u hu
 
 omit [FiniteDimensional ℝ E] in
-/-- **The transversal Hessians under reparametrization of the values.** Let `g` be `C²` at `F x`
-with differential `Dg` having a continuous linear left inverse, and `U = ker dF_x`. Descended to
-the reduced space of `U`, the Hessians of the critical functions `ℓ' ∘ g ∘ F` span the same space
-as those of the critical functions `ℓ ∘ F`: they are the latter reindexed along the surjection
-`ℓ' ↦ ℓ' ∘ Dg`. -/
+/-- *The transversal Hessians under reparametrization of the values.* Let {lean}`g` be $`C^2` at
+{lean}`F x` with differential $`Dg` having a continuous linear left inverse, and $`U = \ker dF_x`.
+Descended to the reduced space of $`U`, the Hessians of the critical functions
+$`\mathcal{l}' \circ g \circ F` span the same space as those of the critical functions
+$`\mathcal{l} \circ F`: they are the latter reindexed along the surjection
+$`\mathcal{l}' \mapsto \mathcal{l}' \circ Dg`. -/
 theorem span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq {G' : Type*}
     [NormedAddCommGroup G'] [NormedSpace ℝ G'] {g : G → G'} (hg : ContDiffAt ℝ 2 g (F x))
     (hD : (fderiv ℝ g (F x)).HasLeftInverse) (hF : ContDiffAt ℝ 2 F x)
@@ -662,10 +694,10 @@ theorem span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq {G' : Type*
   exact congrArg Set.range (funext fun ℓ' ↦ reducedQuadraticForm_congr _ _ _ _ fun _ hu ↦
     ℓ'.val.hessianQuadraticForm_comp_comp_apply_of_fderiv_apply_eq_zero hg hF hu)
 
-/-- **Invariance under reparametrization of the values.** Composing `F` with a `C²` map `g` whose
-differential `Dg` at `F x` has a continuous linear left inverse preserves and reflects
-nondegenerate points: the kernel of the differential, and hence the transversal space, does not
-change, and the transversal Hessians of `g ∘ F` are those of `F`. -/
+/-- *Invariance under reparametrization of the values.* Composing {lean}`F` with a $`C^2` map
+{lean}`g` whose differential $`Dg` at {lean}`F x` has a continuous linear left inverse preserves and
+reflects nondegenerate points: the kernel of the differential, and hence the transversal space, does
+not change, and the transversal Hessians of $`g \circ F` are those of {lean}`F`. -/
 theorem isNondegeneratePoint_comp_iff {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G']
     {g : G → G'} (hg : ContDiffAt ℝ 2 g (F x)) (hD : (fderiv ℝ g (F x)).HasLeftInverse)
     (hF : ContDiffAt ℝ 2 F x) :
@@ -679,10 +711,10 @@ theorem isNondegeneratePoint_comp_iff {G' : Type*} [NormedAddCommGroup G'] [Norm
       fun hQ' ↦ isNondegenerateQuadraticFamily_iff_of_span_eq
         (span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq hg hD hF hQ' _))
 
-/-- **Invariance of rank-zero points under reparametrization of the values.** Composing `F` with a
-`C²` map `g` whose differential at `F x` has a continuous linear left inverse preserves and
-reflects nondegenerate rank-zero points: `x` is a critical point of `g ∘ F` exactly when it is
-one of `F`, and there both notions agree with nondegenerate points. -/
+/-- *Invariance of rank-zero points under reparametrization of the values.* Composing {lean}`F` with
+a $`C^2` map {lean}`g` whose differential at {lean}`F x` has a continuous linear left inverse
+preserves and reflects nondegenerate rank-zero points: {lean}`x` is a critical point of $`g \circ F`
+exactly when it is one of {lean}`F`, and there both notions agree with nondegenerate points. -/
 theorem isNondegenerateRankZeroPoint_comp_iff {G' : Type*} [NormedAddCommGroup G']
     [NormedSpace ℝ G'] {g : G → G'} (hg : ContDiffAt ℝ 2 g (F x))
     (hD : (fderiv ℝ g (F x)).HasLeftInverse) (hF : ContDiffAt ℝ 2 F x) :
@@ -698,11 +730,13 @@ theorem isNondegenerateRankZeroPoint_comp_iff {G' : Type*} [NormedAddCommGroup G
   · exact iff_of_false (fun h ↦ hc (h0.1 h.fderiv_eq_zero)) fun h ↦ hc h.fderiv_eq_zero
 
 omit [FiniteDimensional ℝ E] in
-/-- The common core of the invariance theorems under canonical transformations: if `φ : E' → E` is
-`C²` at `y`, with differential at `y` a linear symplectomorphism `e` from `(E', ω')` to `(E, ω)`,
-and `F` is `C²` at `φ y`, then `e` is a continuous linear symplectomorphism through which the
-differential of `F ∘ φ` at `y` is that of `F` at `φ y`, and the Hessians of the functions
-`ℓ ∘ F ∘ φ` with `ℓ ∘ dF_{φ y} = 0` are those of the functions `ℓ ∘ F` pulled back along `e`. -/
+/-- The common core of the invariance theorems under canonical transformations: if
+$`\varphi : E' \to E` is $`C^2` at {lean}`y`, with differential at {lean}`y` a linear
+symplectomorphism {lean}`e` from $`(E', \omega')` to $`(E, \omega)`, and {lean}`F` is $`C^2` at
+{lean}`φ y`, then {lean}`e` is a continuous linear symplectomorphism through which the differential
+of $`F \circ \varphi` at {lean}`y` is that of {lean}`F` at {lean}`φ y`, and the Hessians of the
+functions $`\mathcal{l} \circ F \circ \varphi` with $`\mathcal{l} \circ dF_{\varphi(y)} = 0` are
+those of the functions $`\mathcal{l} \circ F` pulled back along {lean}`e`. -/
 theorem exists_isSymplectomorphism_of_comp_right {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {ω' : SymplecticForm E'} {φ : E' → E} {y : E'}
     {e : E' ≃ₗ[ℝ] E} (he : IsSymplectomorphism ω' ω e) (hφ : ContDiffAt ℝ 2 φ y)
@@ -721,13 +755,14 @@ theorem exists_isSymplectomorphism_of_comp_right {E' : Type*} [NormedAddCommGrou
   rw [ℓ.hessianQuadraticForm_comp_comp_of_comp_fderiv_eq_zero hF hφ hℓ, hD,
     ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
-/-- **Invariance under canonical transformations.** Let `φ : E' → E` be `C²` at `y`, with
-differential at `y` a linear symplectomorphism `e` from `(E', ω')` to `(E, ω)`. Then `y` is a
-nondegenerate point of `F ∘ φ` for `ω'` exactly when `φ y` is a nondegenerate point of `F` for
-`ω`: `e` carries the kernel of the differential of `F ∘ φ` onto that of `F`, and the transversal
-Hessians of `F ∘ φ` are those of `F` pulled back along the induced symplectomorphism of
-transversal spaces. Only the differential of `φ` at `y` enters, so this applies in particular to a
-`C²` canonical transformation `φ`. -/
+/-- *Invariance under canonical transformations.* Let $`\varphi : E' \to E` be $`C^2` at {lean}`y`,
+with differential at {lean}`y` a linear symplectomorphism {lean}`e` from $`(E', \omega')` to
+$`(E, \omega)`. Then {lean}`y` is a nondegenerate point of $`F \circ \varphi` for {lean}`ω'` exactly
+when {lean}`φ y` is a nondegenerate point of {lean}`F` for {lean}`ω`: {lean}`e` carries the kernel
+of the differential of $`F \circ \varphi` onto that of {lean}`F`, and the transversal Hessians of
+$`F \circ \varphi` are those of {lean}`F` pulled back along the induced symplectomorphism of
+transversal spaces. Only the differential of {lean}`φ` at {lean}`y` enters, so this applies in
+particular to a $`C^2` canonical transformation {lean}`φ`. -/
 theorem isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {ω' : SymplecticForm E'}
     {φ : E' → E} {y : E'} {e : E' ≃ₗ[ℝ] E} (he : IsSymplectomorphism ω' ω e)
@@ -745,11 +780,12 @@ theorem isNondegeneratePoint_comp_right_iff_of_isSymplectomorphism {E' : Type*}
     isTransversallyNondegenerate_comp_iff e' he' _ hQ]
   exact and_congr_left' (iff_of_true (hF.comp y hφ) hF)
 
-/-- **Invariance of rank-zero points under canonical transformations.** If `φ : E' → E` is `C²` at
-`y`, with differential at `y` a linear symplectomorphism `e` from `(E', ω')` to `(E, ω)`, then `y`
-is a nondegenerate rank-zero point of `F ∘ φ` for `ω'` exactly when `φ y` is a nondegenerate
-rank-zero point of `F` for `ω`. Only the differential of `φ` at `y` enters, so this applies in
-particular to a `C²` canonical transformation `φ`. -/
+/-- *Invariance of rank-zero points under canonical transformations.* If $`\varphi : E' \to E` is
+$`C^2` at {lean}`y`, with differential at {lean}`y` a linear symplectomorphism {lean}`e` from
+$`(E', \omega')` to $`(E, \omega)`, then {lean}`y` is a nondegenerate rank-zero point of
+$`F \circ \varphi` for {lean}`ω'` exactly when {lean}`φ y` is a nondegenerate rank-zero point of
+{lean}`F` for {lean}`ω`. Only the differential of {lean}`φ` at {lean}`y` enters, so this applies in
+particular to a $`C^2` canonical transformation {lean}`φ`. -/
 theorem isNondegenerateRankZeroPoint_comp_right_iff_of_isSymplectomorphism {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {ω' : SymplecticForm E'}
     {φ : E' → E} {y : E'} {e : E' ≃ₗ[ℝ] E} (he : IsSymplectomorphism ω' ω e)

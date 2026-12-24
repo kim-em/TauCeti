@@ -15,66 +15,72 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.DarbouxChart
 import TauCeti.Geometry.Symplectic.Hamiltonian.Quadratic.Symplectomorphism
 import TauCeti.Geometry.Symplectic.Manifold.StronglyNondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular points of Poisson-commuting maps on symplectic manifolds
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional boundaryless manifold `M` and let
-`F : M → G` be a `C²` map into a normed space whose components Poisson-commute near a point `x`,
-in the sense that the functions `ℓ ∘ F`, for `ℓ` a continuous linear functional on `G`, pairwise
-Poisson-commute near `x`. This holds for the momentum map `F = (F₁, …, Fₙ)` of an integrable
-system, whose components Poisson-commute everywhere
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.poissonBracket_comp_eq_zero`). Write `U = ker dF_x`.
-This file proves, on the manifold, what `TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint`
-proves for a constant symplectic form on a vector space: the transversal Hessians of `F` at `x`
-exist and Poisson-commute.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless manifold $`M` and let
+$`F : M \to G` be a $`C^2` map into a normed space whose components Poisson-commute near a point
+$`x`, in the sense that the functions $`\mathcal{l} \circ F`, for $`\mathcal{l}` a continuous linear
+functional on $`G`, pairwise Poisson-commute near $`x`. This holds for the momentum map
+$`F = (F_1, \ldots, F_n)` of an integrable system, whose components Poisson-commute everywhere
+({name}`TauCeti.SmoothTwoForm.IsIntegrableSystem.poissonBracket_comp_eq_zero`). Write
+$`U = \ker dF_x`. This file proves, on the manifold, what
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint` proves for a constant symplectic
+form on a vector space: the transversal Hessians of $`F` at $`x` exist and Poisson-commute.
 
-* **The symplectic complement of `U`** is spanned by the Hamiltonian vectors `X_{ℓ ∘ F}(x)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.orthogonal_ker_mvfderiv`, in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.Involutive`), so `U` is coisotropic exactly when the
-  functions `ℓ ∘ F` Poisson-commute at `x`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropic_ker_mvfderiv_iff`).
-* **The Hessians descend.** If `f` is critical at `x` and `g` Poisson-commutes with `f` near `x`,
-  then `X_g(x)` lies in the radical of the critical Hessian of `f`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_hamiltonianVectorField_eq_zero`): the
-  function `df(X_g) = {f, g}` vanishes near `x`, and its derivative at `x` is
-  `v ↦ Hess f(v, X_g(x))` because `df_x = 0`. Hence, for `ℓ` vanishing on the image of `dF_x`, the
-  critical Hessian of `ℓ ∘ F` vanishes on `U^σ` and descends to the transversal space
-  `U ⧸ U^σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.polar_criticalHessian_eq_zero_of_mem_orthogonal`), in
-  the form required of a nondegenerate point when the functions `ℓ ∘ F` Poisson-commute
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.polar_criticalHessian_eq_zero_of_poissonBracket`). So
-  `x` is a nondegenerate point exactly when the transversal Hessians form a nondegenerate family
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_of_poissonBracket`), and a
-  point at which `dF_x` has rank `n` on a manifold of dimension `2 n` is nondegenerate
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_of_two_mul_finrank_range`).
-* **The Hessians Poisson-commute.** For a symplectic form, if `f` and `g` are critical at `x` and
-  Poisson-commute near `x`, their critical Hessians Poisson-commute for `σ_x`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.quadraticPoissonBracket_criticalHessian_eq_zero`), so their
-  Hamiltonian endomorphisms in `sp(T_x M, σ_x)` commute
-  (`TauCeti.SmoothTwoForm.IsSymplectic.commute_hamiltonianEnd_criticalHessian`). The proof reads
-  `f` and `g` in a Darboux chart `κ` at `x`: there the Poisson bracket is that of the constant form
-  `ω₀` of the chart (`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm`), the linear
-  statement `TauCeti.SymplecticForm.quadraticPoissonBracket_hessianQuadraticForm_eq_zero` applies,
-  and the differential of `κ` at `x` is a linear symplectomorphism carrying the critical Hessians
+* *The symplectic complement of $`U`* is spanned by the Hamiltonian vectors
+  $`X_{\mathcal{l} \circ F}(x)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.orthogonal_ker_mvfderiv`, in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Involutive`), so $`U` is coisotropic exactly when
+  the functions $`\mathcal{l} \circ F` Poisson-commute at $`x`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropic_ker_mvfderiv_iff`).
+* *The Hessians descend.* If $`f` is critical at $`x` and $`g` Poisson-commutes with $`f` near $`x`,
+  then $`X_g(x)` lies in the radical of the critical Hessian of $`f`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_hamiltonianVectorField_eq_zero`):
+  the function $`df(X_g) = \{f, g\}` vanishes near $`x`, and its derivative at $`x` is
+  $`v \mapsto \operatorname{Hess} f(v, X_g(x))` because $`df_x = 0`. Hence, for $`\mathcal{l}`
+  vanishing on the image of $`dF_x`, the critical Hessian of $`\mathcal{l} \circ F` vanishes on
+  $`U^{\sigma}` and descends to the transversal space $`U / U^{\sigma}`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.polar_criticalHessian_eq_zero_of_mem_orthogonal`),
+  in the form required of a nondegenerate point when the functions $`\mathcal{l} \circ F`
+  Poisson-commute
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.polar_criticalHessian_eq_zero_of_poissonBracket`).
+  So $`x` is a nondegenerate point exactly when the transversal Hessians form a nondegenerate family
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_of_poissonBracket`), and
+  a point at which $`dF_x` has rank $`n` on a manifold of dimension $`2 n` is nondegenerate
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_of_two_mul_finrank_range`).
+* *The Hessians Poisson-commute.* For a symplectic form, if $`f` and $`g` are critical at $`x` and
+  Poisson-commute near $`x`, their critical Hessians Poisson-commute for $`\sigma_x`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.quadraticPoissonBracket_criticalHessian_eq_zero`),
+  so their Hamiltonian endomorphisms in $`sp(T_x M, \sigma_x)` commute
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.commute_hamiltonianEnd_criticalHessian`). The proof
+  reads $`f` and $`g` in a Darboux chart $`\kappa` at $`x`: there the Poisson bracket is that of the
+  constant form $`\omega_0` of the chart
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_comp_symm`), the linear statement
+  {name}`TauCeti.SymplecticForm.quadraticPoissonBracket_hessianQuadraticForm_eq_zero` applies, and
+  the differential of $`\kappa` at $`x` is a linear symplectomorphism carrying the critical Hessians
   to the coordinate Hessians
-  (`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`), along which
-  the quadratic Poisson bracket is natural
-  (`TauCeti.SymplecticForm.IsSymplectomorphism.quadraticPoissonBracket_comp`). Since `U` is
+  ({name}`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`), along
+  which the quadratic Poisson bracket is natural
+  ({name}`TauCeti.SymplecticForm.IsSymplectomorphism.quadraticPoissonBracket_comp`). Since $`U` is
   coisotropic and reduction commutes with the Poisson bracket, the transversal Hessians
   Poisson-commute for the reduced form and their Hamiltonian endomorphisms commute
-  (`IsSymplectic.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian`, in the namespace
-  `TauCeti.SmoothTwoForm`). Closedness of `σ` enters only through the Darboux chart.
-  The span of the transversal Hessians is then a Lie subalgebra, and `x` is nondegenerate exactly
-  when it is self-normalizing
-  (`TauCeti.SmoothTwoForm.IsSymplectic.isNondegeneratePoint_iff_forall_mem_span`).
+  ({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian)}`IsSymplectic.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`). Closedness of $`\sigma` enters only through the
+  Darboux chart. The span of the transversal Hessians is then a Lie subalgebra, and $`x` is
+  nondegenerate exactly when it is self-normalizing
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.isNondegeneratePoint_iff_forall_mem_span`).
 
-For an integrable system these give the descent and commutation of the transversal Hessians at
-every point (`TauCeti.SmoothTwoForm.IsIntegrableSystem.polar_criticalHessian_eq_zero`,
-`TauCeti.SmoothTwoForm.IsIntegrableSystem.isNondegeneratePoint_iff` and
-`IsIntegrableSystem.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian`, in the namespace
-`TauCeti.SmoothTwoForm`), and every regular point is nondegenerate
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.isNondegeneratePoint_of_isRegularPoint`).
+For an integrable system these give the descent and commutation of the transversal Hessians at every
+point ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.polar_criticalHessian_eq_zero`,
+{forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isNondegeneratePoint_iff` and
+{forward (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian)}`IsIntegrableSystem.commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), and every regular point is nondegenerate
+({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isNondegeneratePoint_of_isRegularPoint`).
 
 ## References
 
@@ -114,10 +120,10 @@ section Boundaryless
 variable [I.Boundaryless]
 
 include hσ in
-/-- **The Hamiltonian vector of a commuting function lies in the radical of the critical
-Hessian.** If `f` is `C²` and critical at `x`, and `g` is `C²` at `x` and Poisson-commutes with `f`
-on a neighbourhood of `x`, then the critical Hessian of `f` at `x` pairs every vector with
-`X_g(x)` to zero. -/
+/-- *The Hamiltonian vector of a commuting function lies in the radical of the critical Hessian.* If
+{lean}`f` is $`C^2` and critical at {lean}`x`, and {lean}`g` is $`C^2` at {lean}`x` and
+Poisson-commutes with {lean}`f` on a neighbourhood of {lean}`x`, then the critical Hessian of
+{lean}`f` at {lean}`x` pairs every vector with $`X_g(x)` to zero. -/
 theorem criticalHessian_hamiltonianVectorField_eq_zero {f g : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hfx : mvfderiv I f x = 0) (hg : ContMDiffAt I 𝓘(ℝ) 2 g x)
     (hfg : σ.poissonBracket f g =ᶠ[𝓝 x] 0) (v : TangentSpace I x) :
@@ -139,10 +145,11 @@ theorem criticalHessian_hamiltonianVectorField_eq_zero {f g : M → ℝ}
     rw [← poissonBracket_eq_mvfderiv, hy, Pi.zero_apply]
   rw [h0.mvfderiv_eq, mvfderiv_const, zero_apply]
 
-/-- **Critical Hessians of the components vanish on `(ker dF_x)^σ`.** Let `F` be `C²` at `x` and let
-`ℓ` vanish on the image of `dF_x`. If every function `ℓ' ∘ F` Poisson-commutes with `ℓ ∘ F` on a
-neighbourhood of `x`, then the critical Hessian of `ℓ ∘ F` at `x` pairs every vector of the
-symplectic complement of `ker dF_x` with every vector to zero. -/
+/-- *Critical Hessians of the components vanish on $`(\ker dF_x)^{\sigma}`.* Let {lean}`F` be $`C^2`
+at {lean}`x` and let {lean}`ℓ` vanish on the image of $`dF_x`. If every function
+$`\mathcal{l}' \circ F` Poisson-commutes with $`\mathcal{l} \circ F` on a neighbourhood of
+{lean}`x`, then the critical Hessian of $`\mathcal{l} \circ F` at {lean}`x` pairs every vector of
+the symplectic complement of $`\ker dF_x` with every vector to zero. -/
 theorem polar_criticalHessian_eq_zero_of_mem_orthogonal (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     {ℓ : G →L[ℝ] ℝ} (hℓ : ℓ.comp (mvfderiv I F x) = 0)
     (hcomm : ∀ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0)
@@ -164,11 +171,11 @@ theorem polar_criticalHessian_eq_zero_of_mem_orthogonal (hF : ContMDiffAt I 𝓘
   | add y z _ _ hy hz => rw [QuadraticMap.polar_add_left, hy, hz, add_zero]
   | smul c y _ hy => rw [QuadraticMap.polar_smul_left, hy, smul_zero]
 
-/-- **The transversal Hessians of Poisson-commuting components descend.** When the functions
-`ℓ ∘ F` pairwise Poisson-commute near `x`, the critical Hessian of every `ℓ ∘ F` with
-`ℓ ∘ dF_x = 0` vanishes on `(U ∩ U^σ) × U` for `U = ker dF_x`, so it descends to the transversal
-space. This is the descent condition of
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint`. -/
+/-- *The transversal Hessians of Poisson-commuting components descend.* When the functions
+$`\mathcal{l} \circ F` pairwise Poisson-commute near {lean}`x`, the critical Hessian of every
+$`\mathcal{l} \circ F` with $`\mathcal{l} \circ dF_x = 0` vanishes on
+$`(U \cap U^{\sigma}) \times U` for $`U = \ker dF_x`, so it descends to the transversal space. This
+is the descent condition of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint`. -/
 theorem polar_criticalHessian_eq_zero_of_poissonBracket (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0)
     (ℓ : G →L[ℝ] ℝ) (hℓ : ℓ.comp (mvfderiv I F x) = 0) :
@@ -177,9 +184,10 @@ theorem polar_criticalHessian_eq_zero_of_poissonBracket (hF : ContMDiffAt I 𝓘
         QuadraticMap.polar (criticalHessian I (ℓ ∘ F) x).toBilinForm.toQuadraticMap w u = 0 :=
   fun _ hw _ _ ↦ hσ.polar_criticalHessian_eq_zero_of_mem_orthogonal hF hℓ (hcomm ℓ) hw.2 _
 
-/-- **Nondegeneracy for Poisson-commuting components.** When the functions `ℓ ∘ F` pairwise
-Poisson-commute near `x`, the transversal Hessians descend automatically, and `x` is a
-nondegenerate point exactly when they form a nondegenerate family on the transversal space. -/
+/-- *Nondegeneracy for Poisson-commuting components.* When the functions $`\mathcal{l} \circ F`
+pairwise Poisson-commute near {lean}`x`, the transversal Hessians descend automatically, and
+{lean}`x` is a nondegenerate point exactly when they form a nondegenerate family on the transversal
+space. -/
 theorem isNondegeneratePoint_iff_of_poissonBracket (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0) :
     hσ.IsNondegeneratePoint F x ↔
@@ -191,9 +199,9 @@ theorem isNondegeneratePoint_iff_of_poissonBracket (hF : ContMDiffAt I 𝓘(ℝ,
   ⟨fun h ↦ h.isNondegenerateQuadraticFamily, fun h ↦
     ⟨hF, hσ.polar_criticalHessian_eq_zero_of_poissonBracket hF hcomm, h⟩⟩
 
-/-- **Points where `dF_x` has half-maximal rank are nondegenerate.** If the functions `ℓ ∘ F`
-Poisson-commute near `x` and `dF_x` has rank `n` on a manifold of dimension `2 n`, the transversal
-space is zero and `x` is a nondegenerate point. -/
+/-- *Points where $`dF_x` has half-maximal rank are nondegenerate.* If the functions
+$`\mathcal{l} \circ F` Poisson-commute near {lean}`x` and $`dF_x` has rank $`n` on a manifold of
+dimension $`2 n`, the transversal space is zero and {lean}`x` is a nondegenerate point. -/
 theorem isNondegeneratePoint_of_two_mul_finrank_range (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0)
     (h : 2 * finrank ℝ (mvfderiv I F x).range = finrank ℝ E) : hσ.IsNondegeneratePoint F x := by
@@ -218,10 +226,10 @@ namespace IsSymplectic
 
 variable [I.Boundaryless] (hσ : σ.IsSymplectic)
 
-/-- **Critical Hessians of Poisson-commuting functions Poisson-commute.** For a symplectic form
-`σ`, if `f` and `g` are `C²` and critical at `x` and Poisson-commute on a neighbourhood of `x`,
-then their critical Hessians at `x` Poisson-commute for the symplectic form `σ_x` of the tangent
-space. -/
+/-- *Critical Hessians of Poisson-commuting functions Poisson-commute.* For a symplectic form
+{lean}`σ`, if {lean}`f` and {lean}`g` are $`C^2` and critical at {lean}`x` and Poisson-commute on a
+neighbourhood of {lean}`x`, then their critical Hessians at {lean}`x` Poisson-commute for the
+symplectic form $`\sigma_x` of the tangent space. -/
 theorem quadraticPoissonBracket_criticalHessian_eq_zero {f g : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hg : ContMDiffAt I 𝓘(ℝ) 2 g x) (hfx : mvfderiv I f x = 0)
     (hgx : mvfderiv I g x = 0) (hfg : σ.poissonBracket f g =ᶠ[𝓝 x] 0) :
@@ -262,9 +270,10 @@ theorem quadraticPoissonBracket_criticalHessian_eq_zero {f g : M → ℝ}
   ext v
   simp
 
-/-- **Hamiltonian endomorphisms of Poisson-commuting critical Hessians commute.** For a symplectic
-form, if `f` and `g` are `C²` and critical at `x` and Poisson-commute on a neighbourhood of `x`,
-then the Hamiltonian endomorphisms in `sp(T_x M, σ_x)` of their critical Hessians commute. -/
+/-- *Hamiltonian endomorphisms of Poisson-commuting critical Hessians commute.* For a symplectic
+form, if {lean}`f` and {lean}`g` are $`C^2` and critical at {lean}`x` and Poisson-commute on a
+neighbourhood of {lean}`x`, then the Hamiltonian endomorphisms in $`sp(T_x M, \sigma_x)` of their
+critical Hessians commute. -/
 theorem commute_hamiltonianEnd_criticalHessian {f g : M → ℝ} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hg : ContMDiffAt I 𝓘(ℝ) 2 g x) (hfx : mvfderiv I f x = 0) (hgx : mvfderiv I g x = 0)
     (hfg : σ.poissonBracket f g =ᶠ[𝓝 x] 0) :
@@ -276,10 +285,11 @@ theorem commute_hamiltonianEnd_criticalHessian {f g : M → ℝ} (hf : ContMDiff
   (SymplecticForm.quadraticPoissonBracket_eq_zero_iff _).1
     (hσ.quadraticPoissonBracket_criticalHessian_eq_zero hf hg hfx hgx hfg)
 
-/-- **The transversal Hessians Poisson-commute.** For a symplectic form, let the functions `ℓ ∘ F`
-pairwise Poisson-commute near `x`, and let `ℓ` and `ℓ'` vanish on the image of `dF_x`. Then the
-transversal Hessians of `ℓ ∘ F` and `ℓ' ∘ F`, their critical Hessians at `x` descended to the
-transversal space `U ⧸ U^σ` of `U = ker dF_x`, Poisson-commute for the reduced symplectic form. -/
+/-- *The transversal Hessians Poisson-commute.* For a symplectic form, let the functions
+$`\mathcal{l} \circ F` pairwise Poisson-commute near {lean}`x`, and let {lean}`ℓ` and {lean}`ℓ'`
+vanish on the image of $`dF_x`. Then the transversal Hessians of $`\mathcal{l} \circ F` and
+$`\mathcal{l}' \circ F`, their critical Hessians at {lean}`x` descended to the transversal space
+$`U / U^{\sigma}` of $`U = \ker dF_x`, Poisson-commute for the reduced symplectic form. -/
 theorem quadraticPoissonBracket_reducedQuadraticForm_criticalHessian_eq_zero
     (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0)
@@ -306,11 +316,11 @@ theorem quadraticPoissonBracket_reducedQuadraticForm_criticalHessian_eq_zero
       (ℓ.contMDiff.contMDiffAt.comp x hF) (ℓ'.contMDiff.contMDiffAt.comp x hF)
       ((ℓ.mvfderiv_comp hd).trans hℓ) ((ℓ'.mvfderiv_comp hd).trans hℓ') (hcomm ℓ ℓ'))
 
-/-- **The transversal Hamiltonian endomorphisms commute.** For a symplectic form, let the functions
-`ℓ ∘ F` pairwise Poisson-commute near `x`, and let `ℓ` and `ℓ'` vanish on the image of `dF_x`.
-Then the Hamiltonian endomorphisms of the transversal Hessians of `ℓ ∘ F` and `ℓ' ∘ F`,
-endomorphisms of the transversal space `U ⧸ U^σ` of `U = ker dF_x` lying in its symplectic Lie
-algebra, commute. -/
+/-- *The transversal Hamiltonian endomorphisms commute.* For a symplectic form, let the functions
+$`\mathcal{l} \circ F` pairwise Poisson-commute near {lean}`x`, and let {lean}`ℓ` and {lean}`ℓ'`
+vanish on the image of $`dF_x`. Then the Hamiltonian endomorphisms of the transversal Hessians of
+$`\mathcal{l} \circ F` and $`\mathcal{l}' \circ F`, endomorphisms of the transversal space
+$`U / U^{\sigma}` of $`U = \ker dF_x` lying in its symplectic Lie algebra, commute. -/
 theorem commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian
     (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0)
@@ -333,11 +343,12 @@ theorem commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian
   (SymplecticForm.quadraticPoissonBracket_eq_zero_iff _).1
     (hσ.quadraticPoissonBracket_reducedQuadraticForm_criticalHessian_eq_zero hF hcomm hℓ hℓ' hQ hQ')
 
-/-- **Nondegeneracy through the normalizer.** For a symplectic form, when the functions `ℓ ∘ F`
-pairwise Poisson-commute near `x`, the transversal Hessians Poisson-commute, so the Lie subalgebra
-their Hamiltonian endomorphisms generate is their linear span. Hence `x` is a nondegenerate point
-exactly when every quadratic form `R` on the transversal space whose Poisson brackets with the
-transversal Hessians lie in their span lies in that span itself. -/
+/-- *Nondegeneracy through the normalizer.* For a symplectic form, when the functions
+$`\mathcal{l} \circ F` pairwise Poisson-commute near {lean}`x`, the transversal Hessians
+Poisson-commute, so the Lie subalgebra their Hamiltonian endomorphisms generate is their linear
+span. Hence {lean}`x` is a nondegenerate point exactly when every quadratic form $`R` on the
+transversal space whose Poisson brackets with the transversal Hessians lie in their span lies in
+that span itself. -/
 theorem isNondegeneratePoint_iff_forall_mem_span (hF : ContMDiffAt I 𝓘(ℝ, G) 2 F x)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) =ᶠ[𝓝 x] 0) :
     hσ.isNondegenerate.IsNondegeneratePoint F x ↔
@@ -375,9 +386,10 @@ variable {ι : Type*} [Fintype ι] {F : M → ι → ℝ}
 
 variable [I.Boundaryless]
 
-/-- **The transversal Hessians of an integrable system descend.** At every point `x` of an
-integrable system, the critical Hessian of every `ℓ ∘ F` with `ℓ ∘ dF_x = 0` vanishes on
-`(U ∩ U^σ) × U` for `U = ker dF_x`, so it descends to the transversal space. -/
+/-- *The transversal Hessians of an integrable system descend.* At every point {lean}`x` of an
+integrable system, the critical Hessian of every $`\mathcal{l} \circ F` with
+$`\mathcal{l} \circ dF_x = 0` vanishes on $`(U \cap U^{\sigma}) \times U` for $`U = \ker dF_x`, so
+it descends to the transversal space. -/
 theorem polar_criticalHessian_eq_zero (h : σ.IsIntegrableSystem F) (hσ : σ.IsNondegenerate)
     (x : M) (ℓ : (ι → ℝ) →L[ℝ] ℝ) (hℓ : ℓ.comp (mvfderiv I F x) = 0) :
     ∀ w ∈ (mvfderiv I F x).ker ⊓ (hσ.symplecticFormAt x).orthogonal (mvfderiv I F x).ker,
@@ -386,9 +398,10 @@ theorem polar_criticalHessian_eq_zero (h : σ.IsIntegrableSystem F) (hσ : σ.Is
   hσ.polar_criticalHessian_eq_zero_of_poissonBracket ((h.contMDiff x).of_le (by simp))
     (fun ℓ ℓ' ↦ Eventually.of_forall (h.poissonBracket_comp_eq_zero ℓ ℓ')) ℓ hℓ
 
-/-- **Nondegenerate points of an integrable system.** At every point `x` of an integrable system,
-the critical Hessians of the functions `ℓ ∘ F` with `ℓ ∘ dF_x = 0` descend to the transversal
-space, and `x` is a nondegenerate point exactly when they form a nondegenerate family there. -/
+/-- *Nondegenerate points of an integrable system.* At every point {lean}`x` of an integrable
+system, the critical Hessians of the functions $`\mathcal{l} \circ F` with
+$`\mathcal{l} \circ dF_x = 0` descend to the transversal space, and {lean}`x` is a nondegenerate
+point exactly when they form a nondegenerate family there. -/
 theorem isNondegeneratePoint_iff (h : σ.IsIntegrableSystem F) (hσ : σ.IsNondegenerate) (x : M) :
     hσ.IsNondegeneratePoint F x ↔
       ((hσ.symplecticFormAt x).reduction (mvfderiv I F x).ker).IsNondegenerateQuadraticFamily
@@ -399,7 +412,7 @@ theorem isNondegeneratePoint_iff (h : σ.IsIntegrableSystem F) (hσ : σ.IsNonde
   hσ.isNondegeneratePoint_iff_of_poissonBracket ((h.contMDiff x).of_le (by simp))
     fun ℓ ℓ' ↦ Eventually.of_forall (h.poissonBracket_comp_eq_zero ℓ ℓ')
 
-/-- **Regular points of an integrable system are nondegenerate.** -/
+/-- *Regular points of an integrable system are nondegenerate.* -/
 theorem isNondegeneratePoint_of_isRegularPoint (h : σ.IsIntegrableSystem F)
     (hσ : σ.IsNondegenerate) {x : M} (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) :
     hσ.IsNondegeneratePoint F x := by
@@ -410,9 +423,10 @@ theorem isNondegeneratePoint_of_isRegularPoint (h : σ.IsIntegrableSystem F)
     LinearMap.range_eq_top.2 (isRegularPoint_iff_surjective_mvfderiv.1 hx)
   rw [hr, finrank_top, Module.finrank_fintype_fun_eq_card, h.two_mul_card_eq_finrank]
 
-/-- **The transversal Hamiltonian endomorphisms of an integrable system commute.** At every point
-`x` of an integrable system on a symplectic manifold, for `ℓ` and `ℓ'` vanishing on the image of
-`dF_x`, the Hamiltonian endomorphisms of the transversal Hessians of `ℓ ∘ F` and `ℓ' ∘ F` commute.
+/-- *The transversal Hamiltonian endomorphisms of an integrable system commute.* At every point
+{lean}`x` of an integrable system on a symplectic manifold, for {lean}`ℓ` and {lean}`ℓ'` vanishing
+on the image of $`dF_x`, the Hamiltonian endomorphisms of the transversal Hessians of
+$`\mathcal{l} \circ F` and $`\mathcal{l}' \circ F` commute.
 -/
 theorem commute_hamiltonianEnd_reducedQuadraticForm_criticalHessian
     (h : σ.IsIntegrableSystem F) (hσ : σ.IsSymplectic) (x : M) {ℓ ℓ' : (ι → ℝ) →L[ℝ] ℝ}

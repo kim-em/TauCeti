@@ -9,40 +9,44 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.Analysis.InnerProductSpace.Dual
 public import TauCeti.Geometry.Symplectic.Cotangent.StrongDual
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free particle
 
-A free particle of mass `m` moving in a real Hilbert space `E` has phase space the linear
-cotangent space `E × E'`, with `E'` the continuous dual, positions `q` and momenta `p`, and the
-canonical symplectic form `ω((v, α), (w, β)) = β(v) - α(w)`
-(`TauCeti.strongDualCotangentSymplecticForm`). Its Hamiltonian is the kinetic energy
+A free particle of mass $`m` moving in a real Hilbert space $`E` has phase space the linear
+cotangent space $`E \times E'`, with $`E'` the continuous dual, positions $`q` and momenta $`p`, and
+the canonical symplectic form $`\omega((v, \alpha), (w, \beta)) = \beta(v) - \alpha(w)`
+({name}`TauCeti.strongDualCotangentSymplecticForm`). Its Hamiltonian is the kinetic energy
 
-`H(q, p) = ‖p‖² / (2m)`
+$`H(q, p) = \|p\|^2 / (2m)`
 
-(`TauCeti.freeParticleHamiltonian`), where `‖p‖` is the dual norm, equal to the norm of the
-Riesz representative `p♯ ∈ E` of `p`. With the convention `ι_(X_H) ω = dH`, Hamilton's equations
-are `q' = p♯ / m`, `p' = 0`: the Hamiltonian vector field is the linear field
-`(q, p) ↦ (p♯ / m, 0)` (`TauCeti.freeParticleVelocity`), see
-`TauCeti.hamiltonianVectorField_freeParticleHamiltonian`. Its flow is the linear free motion
+({forward}`TauCeti.freeParticleHamiltonian`), where $`\|p\|` is the dual norm, equal to the norm of
+the Riesz representative $`p^\sharp \in E` of $`p`. With the convention $`\iota_{X_H} \omega = dH`,
+Hamilton's equations are $`q' = p^\sharp / m`, $`p' = 0`: the Hamiltonian vector field is the linear
+field $`(q, p) \mapsto (p^\sharp / m, 0)` ({forward}`TauCeti.freeParticleVelocity`), see
+{forward}`TauCeti.hamiltonianVectorField_freeParticleHamiltonian`. Its flow is the linear free
+motion
 
-`(q, p) ↦ (q + (t / m) p♯, p)`
+$`(q, p) \mapsto (q + (t / m) p^\sharp, p)`
 
-(`TauCeti.freeParticleEvolution`), defined for every real time: it satisfies the flow law,
+({forward}`TauCeti.freeParticleEvolution`), defined for every real time: it satisfies the flow law,
 preserves the symplectic form and the energy, and its orbits solve Hamilton's equations. On a
-finite-dimensional space it is the Hamiltonian flow `TauCeti.SymplecticForm.hamiltonianFlow` of
-`H` (`TauCeti.hamiltonianFlow_freeParticleHamiltonian`).
+finite-dimensional space it is the Hamiltonian flow {name}`TauCeti.SymplecticForm.hamiltonianFlow`
+of $`H` ({forward}`TauCeti.hamiltonianFlow_freeParticleHamiltonian`).
 
 The physical mass is positive; the definitions use Lean's total division, so all identities
-below hold for every real `m`, with `m = 0` giving the zero Hamiltonian and the identity flow.
+below hold for every real $`m`, with $`m = 0` giving the zero Hamiltonian and the identity flow.
 
-The generating functions of this motion, of the first kind `-m‖q - Q‖² / (2t)` and of the second
-kind `P(q) + t‖P‖² / (2m)`, are in
-`TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.FreeParticle`.
+The generating functions of this motion, of the first kind $`-m\|q - Q\|^2 / (2t)` and of the second
+kind $`P(q) + t\|P\|^2 / (2m)`, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.GeneratingFunction.FreeParticle`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   §§15 and 40.
 -/
 
@@ -61,8 +65,8 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- The Hamiltonian vector field `(q, p) ↦ (p♯ / m, 0)` of a free particle of mass `m`, where
-`p♯` is the Riesz representative of the covector `p`. -/
+/-- The Hamiltonian vector field $`(q, p) \mapsto (p^\sharp / m, 0)` of a free particle of mass
+{lean}`m`, where $`p^\sharp` is the Riesz representative of the covector $`p`. -/
 def freeParticleVelocity (m : ℝ) : (E × StrongDual ℝ E) →L[ℝ] E × StrongDual ℝ E :=
   (m⁻¹ • toDualSymmL.comp (snd ℝ E (StrongDual ℝ E))).prod 0
 
@@ -71,7 +75,8 @@ theorem freeParticleVelocity_apply (m : ℝ) (x : E × StrongDual ℝ E) :
     freeParticleVelocity m x = (m⁻¹ • (toDual ℝ E).symm x.2, 0) := by
   simp [freeParticleVelocity]
 
-/-- The time-`t` evolution `(q, p) ↦ (q + (t / m) p♯, p)` of a free particle of mass `m`. -/
+/-- The time-{lean}`t` evolution $`(q, p) \mapsto (q + (t / m) p^\sharp, p)` of a free particle of
+mass {lean}`m`. -/
 def freeParticleEvolution (m t : ℝ) : (E × StrongDual ℝ E) →L[ℝ] E × StrongDual ℝ E :=
   (fst ℝ E (StrongDual ℝ E) + (t / m) • toDualSymmL.comp (snd ℝ E (StrongDual ℝ E))).prod
     (snd ℝ E (StrongDual ℝ E))
@@ -96,7 +101,7 @@ theorem freeParticleEvolution_zero (m : ℝ) :
     freeParticleEvolution (E := E) m 0 = ContinuousLinearMap.id ℝ _ := by
   ext x <;> simp [freeParticleEvolution_apply]
 
-/-- **The flow law.** Free motion for successive times is free motion for their sum. -/
+/-- *The flow law.* Free motion for successive times is free motion for their sum. -/
 theorem freeParticleEvolution_add (m s t : ℝ) :
     freeParticleEvolution (E := E) m (s + t) =
       (freeParticleEvolution m s).comp (freeParticleEvolution m t) := by
@@ -138,8 +143,8 @@ theorem strongDualCotangentSymplecticForm_freeParticleEvolution (m t : ℝ)
 
 end CompleteSpace
 
-/-- The kinetic energy `H(q, p) = ‖p‖² / (2m)` of a free particle of mass `m`, the norm being
-the dual norm of the covector `p`. -/
+/-- The kinetic energy $`H(q, p) = \|p\|^2 / (2m)` of a free particle of mass {lean}`m`, the norm
+being the dual norm of the covector $`p`. -/
 def freeParticleHamiltonian (m : ℝ) (x : E × StrongDual ℝ E) : ℝ :=
   ‖x.2‖ ^ 2 / (2 * m)
 
@@ -151,13 +156,14 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- **Conservation of energy** for the free particle. -/
+/-- *Conservation of energy* for the free particle. -/
 @[simp]
 theorem freeParticleHamiltonian_freeParticleEvolution (m t : ℝ) (x : E × StrongDual ℝ E) :
     freeParticleHamiltonian m (freeParticleEvolution m t x) = freeParticleHamiltonian m x := by
   simp [freeParticleHamiltonian_apply]
 
-/-- The derivative of the kinetic energy at `(q, p)` is `(δq, δp) ↦ δp(p♯) / m`. -/
+/-- The derivative of the kinetic energy at $`(q, p)` is
+$`(\delta q, \delta p) \mapsto \delta p(p^\sharp) / m`. -/
 theorem hasFDerivAt_freeParticleHamiltonian (m : ℝ) (x : E × StrongDual ℝ E) :
     HasFDerivAt (freeParticleHamiltonian m)
       (m⁻¹ • (ContinuousLinearMap.apply ℝ ℝ ((toDual ℝ E).symm x.2)).comp
@@ -183,7 +189,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Hamilton's equations** of the free particle: `q' = p♯ / m`, `p' = 0`. -/
+/-- *Hamilton's equations* of the free particle: $`q' = p^\sharp / m`, $`p' = 0`. -/
 theorem hamiltonianVectorField_freeParticleHamiltonian (m : ℝ) :
     (strongDualCotangentSymplecticForm (V := E)).hamiltonianVectorField
         (freeParticleHamiltonian m) =
@@ -202,7 +208,7 @@ theorem lipschitzWith_hamiltonianVectorField_freeParticleHamiltonian (m : ℝ) :
   rw [hamiltonianVectorField_freeParticleHamiltonian]
   exact ContinuousLinearMap.lipschitzWith _
 
-/-- The Hamiltonian flow of the kinetic energy `‖p‖² / (2m)` is free motion. -/
+/-- The Hamiltonian flow of the kinetic energy $`\|p\|^2 / (2m)` is free motion. -/
 theorem hamiltonianFlow_freeParticleHamiltonian (m : ℝ) {K : NNReal}
     (hX : LipschitzWith K
       ((strongDualCotangentSymplecticForm (V := E)).hamiltonianVectorField

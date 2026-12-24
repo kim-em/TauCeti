@@ -9,59 +9,70 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ModelSpace
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Prod
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Manifold
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended phase space as the cotangent bundle of `Q × ℝ`
+# The extended phase space as the cotangent bundle of $`Q \times \mathbb{R}`
 
-Let `Q` be a configuration manifold. The phase space of time-dependent mechanics on `Q` is the
-cotangent bundle `T*(Q × ℝ)` of the extended configuration space, with its canonical symplectic
-form `ω = -dλ`. A covector `z` at `(q, t)` has a component `z|_Q` along `Q` and the momentum
-`p_t = z(0, ∂_t)` conjugate to the time. This file identifies it with the model
-`T*Q × T*ℝ = T*Q × (ℝ × ℝ)` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Manifold`, whose last two coordinates
-are the time `t` and its conjugate momentum `e`, with the form `ω_Q ⊕ (dt ∧ de)`
-(`TauCeti.SmoothTwoForm.extended`).
+Let $`Q` be a configuration manifold. The phase space of time-dependent mechanics on $`Q` is the
+cotangent bundle $`T\cdot(Q \times \mathbb{R})` of the extended configuration space, with its
+canonical symplectic form $`\omega = -d\lambda`. A covector $`z` at $`(q, t)` has a component
+$`z|_Q` along $`Q` and the momentum $`p_t = z(0, \partial_t)` conjugate to the time. This file
+identifies it with the model
+$`T\cdot Q \times T\cdot\mathbb{R} = T\cdot Q \times (\mathbb{R} \times \mathbb{R})` of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.ExtendedPhaseSpace.Manifold`, whose last two
+coordinates are the time $`t` and its conjugate momentum $`e`, with the form
+$`\omega_Q \oplus (dt \land de)` ({name}`TauCeti.SmoothTwoForm.extended`).
 
 The diffeomorphism
 
-`Ψ : T*(Q × ℝ) ≃ T*Q × (ℝ × ℝ)`, `z ↦ (z|_Q, t, p_t)`
+$`\Psi : T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times (\mathbb{R} \times \mathbb{R})`,
+$`z \mapsto (z|_Q, t, p_t)`
 
-(`TauCeti.CotangentBundle.prodRealDiffeomorph`) is the splitting
-`T*(Q × ℝ) ≃ T*Q × T*ℝ` of `TauCeti.CotangentBundle.prodDiffeomorph` followed by the global
-coordinates `T*ℝ ≃ ℝ × ℝ`, `(t, p) ↦ (t, p 1)` (`TauCeti.CotangentBundle.lineDiffeomorph`). It is
-a symplectomorphism: it pulls `ω_Q ⊕ (dt ∧ de)` back to the canonical symplectic form of
-`T*(Q × ℝ)` (`TauCeti.CotangentBundle.mpullback_prodRealDiffeomorph_extended`). So no sign or
+({forward}`TauCeti.CotangentBundle.prodRealDiffeomorph`) is the splitting
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times T\cdot\mathbb{R}` of
+{name}`TauCeti.CotangentBundle.prodDiffeomorph` followed by the global coordinates
+$`T\cdot\mathbb{R} \simeq \mathbb{R} \times \mathbb{R}`, $`(t, p) \mapsto (t, p 1)`
+({name}`TauCeti.CotangentBundle.lineDiffeomorph`). It is a symplectomorphism: it pulls
+$`\omega_Q \oplus (dt \land de)` back to the canonical symplectic form of
+$`T\cdot(Q \times \mathbb{R})`
+({forward}`TauCeti.CotangentBundle.mpullback_prodRealDiffeomorph_extended`). So no sign or
 normalisation changes between the coordinate model and the intrinsic phase space.
 
-Under `Ψ`, the extended Hamiltonian `K(x, t, e) = e + H(t, x)` of a time-dependent Hamiltonian
-`H : ℝ → T*Q → ℝ` (`TauCeti.extendedHamiltonian`) becomes the function
+Under $`\Psi`, the extended Hamiltonian $`K(x, t, e) = e + H(t, x)` of a time-dependent Hamiltonian
+$`H : \mathbb{R} \to T\cdot Q \to \mathbb{R}` ({name}`TauCeti.extendedHamiltonian`) becomes the
+function
 
-`p_t + H(t, q, p)`
+$`p_t + H(t, q, p)`
 
-on `T*(Q × ℝ)` (`TauCeti.CotangentBundle.extendedHamiltonian_prodRealDiffeomorph`). Hence:
+on $`T\cdot(Q \times \mathbb{R})`
+({forward}`TauCeti.CotangentBundle.extendedHamiltonian_prodRealDiffeomorph`). Hence:
 
-* the Hamiltonian vector field of `p_t + H` is carried by `Ψ` to `(X_{H_t}, 1, -∂_t H)`
-  (`TauCeti.CotangentBundle.mfderiv_prodRealDiffeomorph_hamiltonianVectorField`): these are the
-  nonautonomous Hamilton equations, in which the time advances at unit speed and `p_t` absorbs the
-  change of energy;
-* a time-dependent function `F(t, q, p)` on `T*Q`, read on `T*(Q × ℝ)`, has Poisson bracket
-  `∂_t F + {F_t, H_t}` with `p_t + H`
-  (`TauCeti.CotangentBundle.poissonBracket_extendedHamiltonian_prodRealDiffeomorph`), the
+* the Hamiltonian vector field of $`p_t + H` is carried by $`\Psi` to $`(X_{H_t}, 1, -\partial_t H)`
+  ({forward}`TauCeti.CotangentBundle.mfderiv_prodRealDiffeomorph_hamiltonianVectorField`): these are
+  the nonautonomous Hamilton equations, in which the time advances at unit speed and $`p_t` absorbs
+  the change of energy;
+* a time-dependent function $`F(t, q, p)` on $`T\cdot Q`, read on $`T\cdot(Q \times \mathbb{R})`,
+  has Poisson bracket $`\partial_t F + \{F_t, H_t\}` with $`p_t + H`
+  ({forward}`TauCeti.CotangentBundle.poissonBracket_extendedHamiltonian_prodRealDiffeomorph`), the
   quantity whose vanishing characterises the conserved quantities of the time-dependent flow
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_timeDependentFlowOf_eq_iff`);
-* every solution `γ` of the nonautonomous equation `γ' = X_{H_u}(γ)` on `T*Q` lifts, for every
-  constant `c`, to the integral curve `u ↦ Ψ⁻¹(γ u, u, c - H(u, γ u))` of the Hamiltonian vector
-  field of `p_t + H` (`TauCeti.CotangentBundle.isMIntegralCurve_prodRealDiffeomorph_symm`).
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_timeDependentFlowOf_eq_iff`);
+* every solution $`\gamma` of the nonautonomous equation $`\gamma' = X_{H_u}(\gamma)` on $`T\cdot Q`
+  lifts, for every constant $`c`, to the integral curve
+  $`u \mapsto \Psi^{-1}(\gamma u, u, c - H(u, \gamma u))` of the Hamiltonian vector field of
+  $`p_t + H` ({forward}`TauCeti.CotangentBundle.isMIntegralCurve_prodRealDiffeomorph_symm`).
 
-The base `Q` may have boundary or corners and be infinite-dimensional for the identification of
+The base $`Q` may have boundary or corners and be infinite-dimensional for the identification of
 the forms; the statements about Hamiltonian dynamics need its model space to be
 finite-dimensional.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 45.
-* J. E. Marsden and T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in
+* J. E. Marsden and T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in
   Applied Mathematics 17, Springer, 1999, Section 8.1.
 -/
 
@@ -79,9 +90,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsManifold I ∞ Q]
 
 variable (I Q) in
-/-- **The extended phase space.** The smooth diffeomorphism `T*(Q × ℝ) ≃ T*Q × (ℝ × ℝ)` sending a
-covector `z` at `(q, t)` to its restriction `z|_Q` to `Q`, the time `t` and the momentum
-`p_t = z(0, 1)` conjugate to the time. -/
+/-- *The extended phase space.* The smooth diffeomorphism
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times (\mathbb{R} \times \mathbb{R})` sending a
+covector $`z` at $`(q, t)` to its restriction $`z|_Q` to {lean}`Q`, the time $`t` and the momentum
+$`p_t = z(0, 1)` conjugate to the time. -/
 def prodRealDiffeomorph :
     CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ) ≃ₘ⟮(I.prod 𝓘(ℝ)).prod 𝓘(ℝ, E × ℝ →L[ℝ] ℝ),
       (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ, ℝ × ℝ)⟯ CotangentBundle I Q × (ℝ × ℝ) where
@@ -94,33 +106,37 @@ def prodRealDiffeomorph :
   contMDiff_invFun := (prodDiffeomorph I 𝓘(ℝ) Q ℝ).symm.contMDiff.comp
     (contMDiff_id.prodMap (lineDiffeomorph ℝ).symm.contMDiff)
 
-/-- `prodRealDiffeomorph` is the splitting `T*(Q × ℝ) ≃ T*Q × T*ℝ` followed by the global
-coordinates of `T*ℝ`. -/
+/-- {name}`prodRealDiffeomorph` is the splitting
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times T\cdot\mathbb{R}` followed by the global
+coordinates of $`T\cdot\mathbb{R}`. -/
 theorem coe_prodRealDiffeomorph :
     ⇑(prodRealDiffeomorph I Q) = Prod.map id (lineDiffeomorph ℝ) ∘ prodDiffeomorph I 𝓘(ℝ) Q ℝ :=
   (rfl)
 
-/-- `prodRealDiffeomorph` keeps the `T*Q` component of the splitting `T*(Q × ℝ) ≃ T*Q × T*ℝ` and
-reads its `T*ℝ` component in the global coordinates of `T*ℝ`. -/
+/-- {name}`prodRealDiffeomorph` keeps the $`T\cdot Q` component of the splitting
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times T\cdot\mathbb{R}` and reads its
+$`T\cdot\mathbb{R}` component in the global coordinates of $`T\cdot\mathbb{R}`. -/
 theorem prodRealDiffeomorph_apply (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     prodRealDiffeomorph I Q z =
       ((prodDiffeomorph I 𝓘(ℝ) Q ℝ z).1, lineDiffeomorph ℝ (prodDiffeomorph I 𝓘(ℝ) Q ℝ z).2) :=
   (rfl)
 
-/-- The component of `prodRealDiffeomorph z` in `T*Q` is the restriction of `z` to `Q`. -/
+/-- The component of {lean}`prodRealDiffeomorph I Q z` in $`T\cdot Q` is the restriction of
+{lean}`z` to {lean}`Q`. -/
 @[simp]
 theorem prodRealDiffeomorph_fst (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     (prodRealDiffeomorph I Q z).1 = (prodDiffeomorph I 𝓘(ℝ) Q ℝ z).1 := by
   rw [prodRealDiffeomorph_apply]
 
-/-- The time coordinate of `prodRealDiffeomorph z` is the time of the base point of `z`. -/
+/-- The time coordinate of {lean}`prodRealDiffeomorph I Q z` is the time of the base point of
+{lean}`z`. -/
 @[simp]
 theorem prodRealDiffeomorph_snd_fst (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     (prodRealDiffeomorph I Q z).2.1 = z.proj.2 := by
   rw [prodRealDiffeomorph_apply, lineDiffeomorph_apply, proj_prodDiffeomorph_snd]
 
-/-- The momentum coordinate of `prodRealDiffeomorph z` is the value `p_t = z(0, 1)` of `z` on the
-unit time vector. -/
+/-- The momentum coordinate of {lean}`prodRealDiffeomorph I Q z` is the value $`p_t = z(0, 1)` of
+{lean}`z` on the unit time vector. -/
 @[simp]
 theorem prodRealDiffeomorph_snd_snd (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     (prodRealDiffeomorph I Q z).2.2 = z.snd ((0, 1) : E × ℝ) := by
@@ -132,37 +148,40 @@ theorem prodRealDiffeomorph_snd_snd (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q �
   rw [prodRealDiffeomorph_apply, lineDiffeomorph_apply]
   exact (prodDiffeomorph_snd_snd_apply z (1 : ℝ)).trans (congrArg z.snd h)
 
-/-- The time and the `T*Q` component of `prodRealDiffeomorph z`, the arguments at which a
-time-dependent function on `T*Q` is evaluated, are the time of `z` and its restriction to `Q`. -/
+/-- The time and the $`T\cdot Q` component of {lean}`prodRealDiffeomorph I Q z`, the arguments at
+which a time-dependent function on $`T\cdot Q` is evaluated, are the time of {lean}`z` and its
+restriction to {lean}`Q`. -/
 private theorem mk_prodRealDiffeomorph_snd_fst_fst (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     ((prodRealDiffeomorph I Q z).2.1, (prodRealDiffeomorph I Q z).1) =
       (z.proj.2, (prodDiffeomorph I 𝓘(ℝ) Q ℝ z).1) := by
   rw [prodRealDiffeomorph_snd_fst, prodRealDiffeomorph_fst]
 
-/-- A time-dependent function `F` on `T*Q`, read on the model `T*Q × (ℝ × ℝ)` and composed with
-`prodRealDiffeomorph`, is `z ↦ F(t, z|_Q)` on `T*(Q × ℝ)`. -/
+/-- A time-dependent function {lean}`F` on $`T\cdot Q`, read on the model
+$`T\cdot Q \times (\mathbb{R} \times \mathbb{R})` and composed with {name}`prodRealDiffeomorph`, is
+$`z \mapsto F(t, z|_Q)` on $`T\cdot(Q \times \mathbb{R})`. -/
 private theorem comp_prodRealDiffeomorph (F : ℝ → CotangentBundle I Q → ℝ) :
     (fun y : CotangentBundle I Q × (ℝ × ℝ) ↦ F y.2.1 y.1) ∘ prodRealDiffeomorph I Q =
       fun z ↦ F z.proj.2 (prodDiffeomorph I 𝓘(ℝ) Q ℝ z).1 :=
   funext fun z ↦ by rw [comp_apply, prodRealDiffeomorph_snd_fst, prodRealDiffeomorph_fst]
 
-/-- The inverse of `prodRealDiffeomorph` reads the time coordinates `(t, e)` as the covector
-`v ↦ v e` at `t` and combines it with the covector on `Q` by the inverse of the splitting
-`T*(Q × ℝ) ≃ T*Q × T*ℝ`. -/
+/-- The inverse of {name}`prodRealDiffeomorph` reads the time coordinates $`(t, e)` as the covector
+$`v \mapsto v e` at $`t` and combines it with the covector on {lean}`Q` by the inverse of the
+splitting $`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times T\cdot\mathbb{R}`. -/
 theorem prodRealDiffeomorph_symm_apply (w : CotangentBundle I Q × (ℝ × ℝ)) :
     (prodRealDiffeomorph I Q).symm w =
       (prodDiffeomorph I 𝓘(ℝ) Q ℝ).symm (w.1, (lineDiffeomorph ℝ).symm w.2) :=
   (rfl)
 
-/-- The inverse of `prodRealDiffeomorph` lies over the base point of the covector on `Q` and the
-time coordinate. -/
+/-- The inverse of {name}`prodRealDiffeomorph` lies over the base point of the covector on {lean}`Q`
+and the time coordinate. -/
 @[simp]
 theorem proj_prodRealDiffeomorph_symm (w : CotangentBundle I Q × (ℝ × ℝ)) :
     ((prodRealDiffeomorph I Q).symm w).proj = (w.1.proj, w.2.1) := by
   rw [prodRealDiffeomorph_symm_apply, proj_prodDiffeomorph_symm, lineDiffeomorph_symm_apply]
 
-/-- The inverse of `prodRealDiffeomorph` combines a covector `a` on `Q` and the momentum `e`
-conjugate to the time into the covector `(δq, δt) ↦ a δq + δt e` on `Q × ℝ`. -/
+/-- The inverse of {name}`prodRealDiffeomorph` combines a covector $`a` on {lean}`Q` and the
+momentum $`e` conjugate to the time into the covector
+$`(\delta q, \delta t) \mapsto a\,\delta q + \delta t\, e` on $`Q \times \mathbb{R}`. -/
 @[simp]
 theorem prodRealDiffeomorph_symm_snd_apply (w : CotangentBundle I Q × (ℝ × ℝ))
     (v : TangentSpace (I.prod 𝓘(ℝ)) ((prodRealDiffeomorph I Q).symm w).proj) :
@@ -171,9 +190,10 @@ theorem prodRealDiffeomorph_symm_snd_apply (w : CotangentBundle I Q × (ℝ × �
   rw [mfderiv_fst, mfderiv_snd, lineDiffeomorph_symm_apply]
   exact congrArg (w.1.snd v.1 + ·) (smul_eq_mul v.2 w.2.2)
 
-/-- **The extended phase space is the cotangent bundle of `Q × ℝ`.** The diffeomorphism
-`T*(Q × ℝ) ≃ T*Q × (ℝ × ℝ)` pulls the form `ω_Q ⊕ (dt ∧ de)` of the extended phase space back to
-the canonical symplectic form of `T*(Q × ℝ)`. -/
+/-- *The extended phase space is the cotangent bundle of $`Q \times \mathbb{R}`.* The diffeomorphism
+$`T\cdot(Q \times \mathbb{R}) \simeq T\cdot Q \times (\mathbb{R} \times \mathbb{R})` pulls the form
+$`\omega_Q \oplus (dt \land de)` of the extended phase space back to the canonical symplectic form
+of $`T\cdot(Q \times \mathbb{R})`. -/
 @[simp]
 theorem mpullback_prodRealDiffeomorph_extended :
     SmoothForm.mpullback (prodRealDiffeomorph I Q) (prodRealDiffeomorph I Q).contMDiff
@@ -190,9 +210,9 @@ theorem mpullback_prodRealDiffeomorph_extended :
   rw [← mpullback_prodDiffeomorph_symplecticForm, ← hprod, SmoothForm.mpullback_mpullback]
   simp only [coe_prodRealDiffeomorph]
 
-/-- **The extended Hamiltonian on the cotangent bundle of `Q × ℝ`.** Read on `T*(Q × ℝ)`, the
-extended Hamiltonian `K(x, t, e) = e + H(t, x)` of a time-dependent Hamiltonian `H` on `T*Q` is
-`p_t + H(t, z|_Q)`. -/
+/-- *The extended Hamiltonian on the cotangent bundle of $`Q \times \mathbb{R}`.* Read on
+$`T\cdot(Q \times \mathbb{R})`, the extended Hamiltonian $`K(x, t, e) = e + H(t, x)` of a
+time-dependent Hamiltonian {lean}`H` on $`T\cdot Q` is $`p_t + H(t, z|_Q)`. -/
 theorem extendedHamiltonian_prodRealDiffeomorph (H : ℝ → CotangentBundle I Q → ℝ)
     (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     extendedHamiltonian H (prodRealDiffeomorph I Q z) =
@@ -200,7 +220,7 @@ theorem extendedHamiltonian_prodRealDiffeomorph (H : ℝ → CotangentBundle I Q
   rw [extendedHamiltonian_apply, prodRealDiffeomorph_snd_snd, prodRealDiffeomorph_snd_fst,
     prodRealDiffeomorph_fst]
 
-/-- The differential of `prodRealDiffeomorph` is surjective at every covector. -/
+/-- The differential of {name}`prodRealDiffeomorph` is surjective at every covector. -/
 private theorem surjective_mfderiv_prodRealDiffeomorph
     (z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)) :
     Surjective (mfderiv ((I.prod 𝓘(ℝ)).prod 𝓘(ℝ, E × ℝ →L[ℝ] ℝ))
@@ -209,11 +229,12 @@ private theorem surjective_mfderiv_prodRealDiffeomorph
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Hamilton's equations on the extended phase space.** Where the time-dependent Hamiltonian `H`
-on `T*Q` is differentiable, `prodRealDiffeomorph` carries the Hamiltonian vector field of
-`p_t + H(t, z|_Q)` on `T*(Q × ℝ)` to `(X_{H_t}, 1, -∂_t H)`: the restriction to `Q` moves by the
-Hamiltonian vector field of `H_t`, the time advances at unit speed, and the momentum `p_t`
-conjugate to the time changes at the rate `-∂_t H`. -/
+/-- *Hamilton's equations on the extended phase space.* Where the time-dependent Hamiltonian
+{lean}`H` on $`T\cdot Q` is differentiable, {name}`prodRealDiffeomorph` carries the Hamiltonian
+vector field of $`p_t + H(t, z|_Q)` on $`T\cdot(Q \times \mathbb{R})` to
+$`(X_{H_t}, 1, -\partial_t H)`: the restriction to {lean}`Q` moves by the Hamiltonian vector field
+of $`H_t`, the time advances at unit speed, and the momentum $`p_t` conjugate to the time changes at
+the rate $`-\partial_t H`. -/
 theorem mfderiv_prodRealDiffeomorph_hamiltonianVectorField {H : ℝ → CotangentBundle I Q → ℝ}
     {z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)}
     (hH : MDifferentiableAt (𝓘(ℝ).prod (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))) 𝓘(ℝ) (uncurry H)
@@ -234,9 +255,10 @@ theorem mfderiv_prodRealDiffeomorph_hamiltonianVectorField {H : ℝ → Cotangen
       (mdifferentiableAt_extendedHamiltonian hH'),
     hσ.hamiltonianVectorField_extendedHamiltonian hH']
 
-/-- **Time-dependent functions on the extended phase space.** A time-dependent function `F` on
-`T*Q`, read on `T*(Q × ℝ)` as `z ↦ F(t, z|_Q)`, has Poisson bracket `∂_t F + {F_t, H_t}` with the
-Hamiltonian `p_t + H(t, z|_Q)`, where `F` and `H` are differentiable. -/
+/-- *Time-dependent functions on the extended phase space.* A time-dependent function {lean}`F` on
+$`T\cdot Q`, read on $`T\cdot(Q \times \mathbb{R})` as $`z \mapsto F(t, z|_Q)`, has Poisson bracket
+$`\partial_t F + \{F_t, H_t\}` with the Hamiltonian $`p_t + H(t, z|_Q)`, where {lean}`F` and
+{lean}`H` are differentiable. -/
 theorem poissonBracket_extendedHamiltonian_prodRealDiffeomorph
     {F H : ℝ → CotangentBundle I Q → ℝ} {z : CotangentBundle (I.prod 𝓘(ℝ)) (Q × ℝ)}
     (hF : MDifferentiableAt (𝓘(ℝ).prod (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))) 𝓘(ℝ) (uncurry F)
@@ -273,11 +295,12 @@ theorem poissonBracket_extendedHamiltonian_prodRealDiffeomorph
   rw [hσ.poissonBracket_extendedHamiltonian hF₀ hH', prodRealDiffeomorph_snd_fst,
     prodRealDiffeomorph_fst]
 
-/-- **Solutions of the nonautonomous Hamilton equations on the extended phase space.** Let `γ`
-solve `γ' = X_{H_u}(γ)` on `T*Q`, for a jointly differentiable time-dependent Hamiltonian `H`.
-Then, for every constant `c`, the curve of covectors on `Q × ℝ` with restriction `γ u` to `Q`,
-time `u` and conjugate momentum `p_t = c - H(u, γ u)` is an integral curve of the Hamiltonian
-vector field of `p_t + H` on `T*(Q × ℝ)`. -/
+/-- *Solutions of the nonautonomous Hamilton equations on the extended phase space.* Let {lean}`γ`
+solve $`\gamma' = X_{H_u}(\gamma)` on $`T\cdot Q`, for a jointly differentiable time-dependent
+Hamiltonian {lean}`H`. Then, for every constant {lean}`c`, the curve of covectors on
+$`Q \times \mathbb{R}` with restriction $`\gamma u` to {lean}`Q`, time $`u` and conjugate momentum
+$`p_t = c - H(u, \gamma u)` is an integral curve of the Hamiltonian vector field of $`p_t + H` on
+$`T\cdot(Q \times \mathbb{R})`. -/
 theorem isMIntegralCurve_prodRealDiffeomorph_symm {H : ℝ → CotangentBundle I Q → ℝ}
     {γ : ℝ → CotangentBundle I Q}
     (hH : MDifferentiable (𝓘(ℝ).prod (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))) 𝓘(ℝ) (uncurry H))

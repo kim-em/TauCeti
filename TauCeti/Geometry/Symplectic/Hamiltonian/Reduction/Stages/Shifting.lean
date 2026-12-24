@@ -7,71 +7,78 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Shifting
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at an arbitrary value
 
-Let a Lie group `G` act smoothly and properly on a manifold `M` with a form `σ` preserved by the
-action and a coadjoint-equivariant moment map `μ : M → 𝔤*`, let `c ∈ 𝔤*` be a regular value of
-`μ` whose coadjoint stabilizer `G_c` acts freely on the level `μ⁻¹(c)`, and let `O = G ⧸ G_c` be
-the coadjoint orbit of `c`, with its Kirillov–Kostant–Souriau form `ω_KKS`. Reduction in stages at
-a value fixed by the coadjoint action
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`)
-reduces `μ - c` in stages at zero. When `c` is not fixed by the coadjoint action, `μ - c` is not
-equivariant and the first stage is not preserved by `G`. This file treats that case through the
+Let a Lie group $`G` act smoothly and properly on a manifold $`M` with a form $`\sigma` preserved by
+the action and a coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let
+$`c \in \mathfrak{g}^*` be a regular value of $`\mu` whose coadjoint stabilizer $`G_c` acts freely
+on the level $`\mu^{-1}(c)`, and let $`O = G / G_c` be the coadjoint orbit of $`c`, with its
+Kirillov–Kostant–Souriau form $`\omega_{KKS}`. Reduction in stages at a value fixed by the coadjoint
+action
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.InvariantValue")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`)
+reduces $`\mu - c` in stages at zero. When $`c` is not fixed by the coadjoint action, $`\mu - c` is
+not equivariant and the first stage is not preserved by $`G`. This file treats that case through the
 shifting construction.
 
-The diagonal action of `G` on `M × O⁻ = (M × O, σ ⊞ (-ω_KKS))` has the coadjoint-equivariant
-moment map `Ψ(x, o) = μ(x) - ι_O(o)` (`IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`), and
-the map `Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c`, `(x, g G_c) ↦ [g⁻¹ • x]`, is a surjective submersion whose fibres
-are the `G`-orbits and which pulls a reduced form `η` of `μ⁻¹(c) ⧸ G_c`, `π^* η = i^* σ`, back to
-the restriction of `σ ⊞ (-ω_KKS)` to `Ψ⁻¹(0)`
-(`IsEquivariantMomentMap.isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`,
-`IsEquivariantMomentMap.orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`,
-`IsEquivariantMomentMap.mpullback_orbitFiberProductProj_comp_levelDiffeomorph`). So it presents
-the direct reduction of `M × O⁻` at zero by `G`, with reduced space `μ⁻¹(c) ⧸ G_c` itself.
+The diagonal action of $`G` on $`M \times O^- = (M \times O, \sigma \boxplus (-\omega_{KKS}))` has
+the coadjoint-equivariant moment map $`\Psi(x, o) = \mu(x) - \iota_O(o)`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm)}`IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`),
+and the map $`\Psi^{-1}(0) \to \mu^{-1}(c) / G_c`, $`(x, g G_c) \mapsto [g^{-1} \cdot x]`, is a
+surjective submersion whose fibres are the $`G`-orbits and which pulls a reduced form $`\eta` of
+$`\mu^{-1}(c) / G_c`, $`\pi^* \eta = i^* \sigma`, back to the restriction of
+$`\sigma \boxplus (-\omega_{KKS})` to $`\Psi^{-1}(0)`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph)}`IsEquivariantMomentMap.isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`,
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul)}`IsEquivariantMomentMap.orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`,
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitFiberProductProj_comp_levelDiffeomorph)}`IsEquivariantMomentMap.mpullback_orbitFiberProductProj_comp_levelDiffeomorph`).
+So it presents the direct reduction of $`M \times O^-` at zero by $`G`, with reduced space
+$`\mu^{-1}(c) / G_c` itself.
 
-Now reduce `M × O⁻` in stages at zero, along a pair of homomorphisms of Lie groups `K →ι G →p R`
-as in reduction in stages at zero
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`); for a
-closed normal subgroup `N` these are `K = N` and `R = G ⧸ N`:
+Now reduce $`M \times O^-` in stages at zero, along a pair of homomorphisms of Lie groups
+$`K \to\iota G \to p R` as in reduction in stages at zero
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`);
+for a closed normal subgroup $`N` these are $`K = N` and $`R = G / N`:
 
-* **first**, by `K` acting on the level `Z₁ = Ψ_K⁻¹(0)` of the restricted moment map
-  `Ψ_K = Ψ ∘ dι`, the pairs `(x, o)` with `μ(x) = ι_O(o)` on `𝔨`, with projection
-  `π₁ : Z₁ → Q₁` and reduced form `η₁`, on which `R` acts with a moment map `μ₁ : Q₁ → 𝔯*`
-  satisfying `μ₁ (π₁ z) ∘ dp = Ψ z`;
-* **then**, by `R` acting on the level `Z₂ = μ₁⁻¹(0)` at the residual value `0`, with projection
-  `π₂ : Z₂ → Q₂` and reduced form `η₂`.
+* *first*, by $`K` acting on the level $`Z_1 = \Psi_K^{-1}(0)` of the restricted moment map
+  $`\Psi_K = \Psi \circ d\iota`, the pairs $`(x, o)` with $`\mu(x) = \iota_O(o)` on $`\mathfrak{k}`,
+  with projection $`\pi_1 : Z_1 \to Q_1` and reduced form $`\eta_1`, on which $`R` acts with a
+  moment map $`\mu_1 : Q_1 \to \mathfrak{r}^*` satisfying $`\mu_1(\pi_1(z)) \circ dp = \Psi(z)`;
+* *then*, by $`R` acting on the level $`Z_2 = \mu_1^{-1}(0)` at the residual value $`0`, with
+  projection $`\pi_2 : Z_2 \to Q_2` and reduced form $`\eta_2`.
 
-**Reduction in stages at an arbitrary value** says that the result is the reduction of `M` at
-`c`: there is a diffeomorphism `Φ : μ⁻¹(c) ⧸ G_c → Q₂` with `Φ [x] = [[(x, G_c)]]` and
-`Φ^* η₂ = η`
-(`exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm`).
-The point `(x, G_c)` lies in `Ψ⁻¹(0)` because `ι_O(G_c) = c = μ(x)`, so the formula is the image
-of the stages comparison `[(x, G_c)] ↦ [[(x, G_c)]]` under the shifting map, which sends
-`(x, G_c)` to `[x]`.
+*Reduction in stages at an arbitrary value* says that the result is the reduction of $`M` at $`c`:
+there is a diffeomorphism $`\Phi : \mu^{-1}(c) / G_c \to Q_2` with $`\Phi [x] = [[(x, G_c)]]` and
+$`\Phi^* \eta_2 = \eta`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm)}`exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm`).
+The point $`(x, G_c)` lies in $`\Psi^{-1}(0)` because $`\iota_O(G_c) = c = \mu(x)`, so the formula
+is the image of the stages comparison $`[(x, G_c)] \mapsto [[(x, G_c)]]` under the shifting map,
+which sends $`(x, G_c)` to $`[x]`.
 
-The hypotheses of each stage are those of reduction in stages at zero for `M × O⁻`: regularity of
-`0` for `Ψ_K` and for `μ₁`, and presentations `π₁`, `π₂` of the two stages, surjective
-submersions whose fibres are the orbits of `K` and of `R`. Regularity of `0` for `Ψ` is not
-assumed, since it follows from regularity of `c` for `μ`
-(`IsEquivariantMomentMap.forall_differential_surjective_prod_neg_coadjointOrbitForm`). The
-hypotheses on the direct reduction are those of the Marsden–Weinstein–Meyer theorem at `c`.
-Neither closedness nor nondegeneracy of `σ` is needed.
+The hypotheses of each stage are those of reduction in stages at zero for $`M \times O^-`:
+regularity of $`0` for $`\Psi_K` and for $`\mu_1`, and presentations $`\pi_1`, $`\pi_2` of the two
+stages, surjective submersions whose fibres are the orbits of $`K` and of $`R`. Regularity of $`0`
+for $`\Psi` is not assumed, since it follows from regularity of $`c` for $`\mu`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_neg_coadjointOrbitForm)}`IsEquivariantMomentMap.forall_differential_surjective_prod_neg_coadjointOrbitForm`).
+The hypotheses on the direct reduction are those of the Marsden–Weinstein–Meyer theorem at $`c`.
+Neither closedness nor nondegeneracy of $`\sigma` is needed.
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
 ## Main results
 
-* `exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm`:
-  **reduction in stages at an arbitrary value**, through the shifting construction.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm)}`exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm`:
+  *reduction in stages at an arbitrary value*, through the shifting construction.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for a
   normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages, and the shifting trick for reduction at other
   levels).
 -/
@@ -88,25 +95,29 @@ namespace TauCeti.SmoothTwoForm.IsEquivariantMomentMap
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
   Lie.isClosed_stabilizer_coadjointRepresentation
 
-/-- **Reduction in stages at an arbitrary value.** Let `G` act properly on `(M, σ)` preserving
-`σ`, with a coadjoint-equivariant moment map `μ`, let `c` be a regular value of `μ` whose coadjoint
-stabilizer `G_c`, with the Lie group structure `d`, acts freely on the level `μ⁻¹(c)`, and let
-`O = G ⧸ G_c` be the coadjoint orbit of `c`. Let `K` act on `M × O` through a homomorphism
-`ι : K →* G`, and let `p : G →* R` be a surjective homomorphism whose differential `dp` is
-surjective with `ker dp ≤ range dι`; for a closed normal subgroup `N ⊲ G`, these are `K = N` and
-`R = G ⧸ N`. Reduce `M × O⁻ = (M × O, σ ⊞ (-ω_KKS))`, with the shifting moment map
-`Ψ(x, o) = μ(x) - ι_O(o)`, in stages at zero:
+/-- *Reduction in stages at an arbitrary value.* Let {lean}`G` act properly on $`(M, \sigma)`
+preserving {lean}`σ`, with a coadjoint-equivariant moment map {lean}`μ`, let {lean}`c` be a regular
+value of {lean}`μ` whose coadjoint stabilizer $`G_c`, with the Lie group structure {lean}`d`, acts
+freely on the level $`\mu^{-1}(c)`, and let $`O = G / G_c` be the coadjoint orbit of {lean}`c`. Let
+{lean}`K` act on $`M \times O` through a homomorphism {lean}`ι : K →* G`, and let {lean}`p : G →* R`
+be a surjective homomorphism whose differential $`dp` is surjective with
+$`\ker dp \le \operatorname{range} d\iota`; for a closed normal subgroup $`N \lhd G`, these are
+$`K = N` and $`R = G / N`. Reduce $`M \times O^- = (M \times O, \sigma \boxplus (-\omega_{KKS}))`,
+with the shifting moment map $`\Psi(x, o) = \mu(x) - \iota_O(o)`, in stages at zero:
 
-* let `0` be a regular value of `Ψ_K = Ψ ∘ dι`, and `π₁ : Ψ_K⁻¹(0) → Q₁` a surjective submersion
-  onto a manifold with an action of `R`, whose fibres are the `K`-orbits, with
-  `π₁ (g • z) = p g • π₁ z`, carrying a form `η₁` with `π₁^* η₁ = i₁^* (σ ⊞ (-ω_KKS))` and a
-  coadjoint-equivariant moment map `μ₁` of `R` with `μ₁ (π₁ z) ∘ dp = Ψ z`;
-* let `0` be a regular value of `μ₁`, and `π₂ : μ₁⁻¹(0) → Q₂` a surjective submersion whose fibres
-  are the `R`-orbits, carrying a form `η₂` with `π₂^* η₂ = i₂^* η₁`.
+* let $`0` be a regular value of $`\Psi_K = \Psi \circ d\iota`, and
+  $`\pi_1 : \Psi_K^{-1}(0) \to Q_1` a surjective submersion onto a manifold with an action of
+  {lean}`R`, whose fibres are the {lean}`K`-orbits, with $`\pi_1 (g \cdot z) = p g \cdot \pi_1 z`,
+  carrying a form {lean}`η₁` with $`\pi_1^* \eta_1 = i_1^* (\sigma \boxplus (-\omega_{KKS}))` and a
+  coadjoint-equivariant moment map {lean}`μ₁` of {lean}`R` with
+  $`\mu_1(\pi_1(z)) \circ dp = \Psi(z)`;
+* let $`0` be a regular value of {lean}`μ₁`, and $`\pi_2 : \mu_1^{-1}(0) \to Q_2` a surjective
+  submersion whose fibres are the {lean}`R`-orbits, carrying a form {lean}`η₂` with
+  $`\pi_2^* \eta_2 = i_2^* \eta_1`.
 
-Let `η` be a reduced form of the Marsden–Weinstein–Meyer reduced space `μ⁻¹(c) ⧸ G_c` of `M` at
-`c`, `π^* η = i^* σ`. Then there is a diffeomorphism `Φ : μ⁻¹(c) ⧸ G_c → Q₂` with
-`Φ [x] = [[(x, G_c)]]` and `Φ^* η₂ = η`. -/
+Let {lean}`η` be a reduced form of the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c` of
+{lean}`M` at {lean}`c`, $`\pi^* \eta = i^* \sigma`. Then there is a diffeomorphism
+$`\Phi : \mu^{-1}(c) / G_c \to Q_2` with $`\Phi [x] = [[(x, G_c)]]` and $`\Phi^* \eta_2 = \eta`. -/
 theorem exists_diffeomorph_quotientMk_eq_and_mpullback_eq_prod_neg_coadjointOrbitForm
     -- All binders are local to the theorem rather than section variables: the unused section
     -- variable check walks the large proof term once for each section variable.

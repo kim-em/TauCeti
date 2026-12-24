@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Quadratic
 public import TauCeti.Geometry.Symplectic.Spectrum
 
+set_option doc.verso true
+
 /-!
 # The characteristic polynomial of a quadratic Hamiltonian
 
 The Hamiltonian endomorphism of a quadratic Hamiltonian lies in the symplectic Lie algebra, so
 its characteristic polynomial is even. The general symplectic spectral results are in
-`TauCeti.Geometry.Symplectic.Spectrum`.
+{module}`TauCeti.Geometry.Symplectic.Spectrum`.
 -/
 
 public section

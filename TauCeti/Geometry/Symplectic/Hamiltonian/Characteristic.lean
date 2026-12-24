@@ -29,9 +29,9 @@ With the convention $`\iota_{X_f} \sigma = df`:
   since $`df(X_f) = 0` this is also the characteristic line
   ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_inf_orthogonal_eq_span_singleton`);
 * at a regular point $`X_f(x) \ne 0`, so the line is indeed a line;
-* if $`S` lies in a level $`g^{-1}(c')` of a second function, then `ker dg = ker df` at the regular
-  points of $`g` on $`S` ({name}`TauCeti.ker_mfderiv_eq_of_forall_eq_imp`), and $`X_g` is a nonzero
-  multiple of $`X_f` there
+* if $`S` lies in a level $`g^{-1}(c')` of a second function, then $`\ker dg = \ker df` at the
+  regular points of $`g` on $`S` ({name}`TauCeti.ker_mfderiv_eq_of_forall_eq_imp`), and $`X_g` is a
+  nonzero multiple of $`X_f` there
   ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hamiltonianVectorField_eq_smul`).
 
 A *closed characteristic* of $`S` is a closed leaf of the characteristic foliation, an embedded
@@ -85,8 +85,10 @@ include hσ
 /-! ### The characteristic line at a point -/
 
 /-- *The symplectic complement of $`\ker df_x`* is the line spanned by the Hamiltonian vector
-$`X_f(x)`. This is the scalar case of `orthogonal_ker_mfderiv`, and needs no differentiability: at a
-point where {lean}`f` is not differentiable both sides are $`0`. -/
+$`X_f(x)`. This is the scalar case of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Involutive")}`TauCeti.SmoothTwoForm.IsNondegenerate.orthogonal_ker_mfderiv`,
+and needs no differentiability: at a point where {lean}`f` is not differentiable both sides are
+$`0`. -/
 theorem orthogonal_ker_mfderiv_eq_span_singleton :
     (hσ.symplecticFormAt x).orthogonal (mfderiv I 𝓘(ℝ) f x).ker =
       ℝ ∙ σ.hamiltonianVectorField f x := by

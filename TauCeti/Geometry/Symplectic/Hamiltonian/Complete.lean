@@ -15,8 +15,8 @@ set_option doc.verso true
 # Completeness of Hamiltonian vector fields with proper first integrals
 
 Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless manifold $`M`, with
-the conventions $`\iota_{X_f} \sigma = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. A first integral
-$`g` of a $`C^2` Hamiltonian $`f` is constant along the whole maximal integral curve of the
+the conventions $`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. A first
+integral $`g` of a $`C^2` Hamiltonian $`f` is constant along the whole maximal integral curve of the
 Hamiltonian vector field $`X_f` through each point.
 
 Consequently, if a family $`G : M \to (\iota \to \mathbb{R})` of first integrals of $`f` has compact
@@ -27,9 +27,9 @@ proper $`C^2` Hamiltonian has a complete Hamiltonian vector field, by conservati
 a completely integrable system $`F : M \to (\iota \to \mathbb{R})` is a proper map, the Hamiltonian
 vector field of each of its integrals $`F_i` is complete. The compact-fibre criterion is also what
 makes commuting Hamiltonian flows complete on a neighbourhood of a compact component of a level
-(`IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`), while the proper
-version gives completeness on the whole manifold, for instance for the harmonic oscillator on the
-plane.
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Neighborhood")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`),
+while the proper version gives completeness on the whole manifold, for instance for the harmonic
+oscillator on the plane.
 
 ## Main results
 
@@ -50,7 +50,7 @@ In the namespace {name}`TauCeti.SmoothTwoForm`:
 * {forward (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap)}`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`:
   the Hamiltonian vector fields of the integrals of a proper integrable system are complete.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
 * {forward (full := TauCeti.isCompleteVectorField_hamiltonianVectorField_harmonicOscillator)}`isCompleteVectorField_hamiltonianVectorField_harmonicOscillator`:
   the harmonic oscillator flow is complete.
@@ -95,7 +95,7 @@ theorem IsFirstIntegral.apply_maximalIntegralCurve (hg : σ.IsFirstIntegral f g)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
 /-- For a fiberwise nondegenerate form, a Hamiltonian vector field of {lean}`f` vanishes outside the
-support of {lean}`f`, where `df = 0`. -/
+support of {lean}`f`, where $`df = 0`. -/
 theorem IsHamiltonianVectorField.apply_eq_zero_of_notMem_tsupport (hσ : σ.IsNondegenerate)
     {X : (x : M) → TangentSpace I x} (hX : σ.IsHamiltonianVectorField f X) (hx : x ∉ tsupport f) :
     X x = 0 :=

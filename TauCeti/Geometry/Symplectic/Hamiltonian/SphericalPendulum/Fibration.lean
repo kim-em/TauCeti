@@ -11,72 +11,82 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.TurningP
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.Geometry.Manifold.RegularValue.Factorization
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular part of the spherical pendulum is a Lagrangian torus fibration
 
-The spherical pendulum is the completely integrable system `F = (H, J)` on `T*S²`, with energy
-`H(q, p) = ‖p‖² / 2 + q₃` and vertical angular momentum `J(q, p) = q₁ p₂ - q₂ p₁`
-(`TauCeti.isIntegrableSystem_sphericalPendulumEnergyMomentumMapVec`, which reads `F` as the map
-`TauCeti.sphericalPendulumEnergyMomentumMapVec`, that is `![H, J]`, into `Fin 2 → ℝ`). Its critical
-values are the values `(-1, 0)` and `(1, 0)` of the two equilibria and the curve of relative
-equilibria
-(`TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap`).
+The spherical pendulum is the completely integrable system $`F = (H, J)` on $`T\cdot S^2`, with
+energy $`H(q, p) = \|p\|^2 / 2 + q_3` and vertical angular momentum $`J(q, p) = q_1 p_2 - q_2 p_1`
+({name}`TauCeti.isIntegrableSystem_sphericalPendulumEnergyMomentumMapVec`, which reads $`F` as the
+map {name}`TauCeti.sphericalPendulumEnergyMomentumMapVec`, that is {forward_lean}`![H, J]`, into
+{lean}`Fin 2 → ℝ`). Its critical values are the values $`(-1, 0)` and $`(1, 0)` of the two
+equilibria and the curve of relative equilibria
+({name}`TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap`).
 
-This file collects the regular values of `F` lying in its image into an open subset `B` of the
-plane (`TauCeti.sphericalPendulumRegularValues`): these are the values of `F` other than the
-values `(-1, 0)` and `(1, 0)` of the equilibria and the values of the relative equilibria
-(`TauCeti.mem_sphericalPendulumRegularValues_iff_mem_image_and_ne`); off the axis `j = 0` they lie
-strictly above the curve of relative equilibria
-(`TauCeti.mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues`), and
-conversely every value above that curve, and every `(h, 0)` with `-1 < h ≠ 1`, is regular
-(`TauCeti.mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain`,
-`TauCeti.mem_sphericalPendulumRegularValues_of_apply_one_eq_zero`). Together with `(1, 0)`, which is
-not regular (`TauCeti.one_zero_notMem_sphericalPendulumRegularValues`), the set `B` is star-convex
-about `(1, 0)` (`TauCeti.starConvex_insert_sphericalPendulumRegularValues`): off the axis, if
-`V_j(z) < h` for the effective potential `V_j(z) = j² / (2 (1 - z²)) + z`, then along the segment
-`(1 - b + b h, b j)` towards `(1, 0)`, `V_{bj}(z) = b² (V_j(z) - z) + z < 1 - b + b h`, because
-`(1 - b + b h) - V_{bj}(z) > (1 - b) (1 - z + b (V_j(z) - z)) ≥ 0`. The circles of radius
-`0 < r ≤ 1` about `(1, 0)` consist of regular values
-(`TauCeti.mem_sphericalPendulumRegularValues_circle`). The
-energy–momentum map is proper and its fibres are connected, so over every open set `U ⊆ B` of
-regular values, for instance `B` itself, it is a regular Lagrangian torus fibration on the open set
-of states over `U` (`TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`), an
-instance of `TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`.
-So its fibres are two-tori (`IsLagrangianTorusFibration.nonempty_homeomorph_unitAddTorus`), and it
-carries the fibrewise action of `T*U` and the period lattices
-(`IsLagrangianTorusFibration.periodLattice`) of Lagrangian torus fibrations.
+This file collects the regular values of $`F` lying in its image into an open subset $`B` of the
+plane ({forward}`TauCeti.sphericalPendulumRegularValues`): these are the values of $`F` other than
+the values $`(-1, 0)` and $`(1, 0)` of the equilibria and the values of the relative equilibria
+({forward}`TauCeti.mem_sphericalPendulumRegularValues_iff_mem_image_and_ne`); off the axis $`j = 0`
+they lie strictly above the curve of relative equilibria
+({forward}`TauCeti.mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues`),
+and conversely every value above that curve, and every $`(h, 0)` with $`-1 < h \ne 1`, is regular
+({forward}`TauCeti.mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain`,
+{forward}`TauCeti.mem_sphericalPendulumRegularValues_of_apply_one_eq_zero`). Together with
+$`(1, 0)`, which is not regular ({forward}`TauCeti.one_zero_notMem_sphericalPendulumRegularValues`),
+the set $`B` is star-convex about $`(1, 0)`
+({forward}`TauCeti.starConvex_insert_sphericalPendulumRegularValues`): off the axis, if
+$`V_j(z) < h` for the effective potential $`V_j(z) = j^2 / (2 (1 - z^2)) + z`, then along the
+segment $`(1 - b + b h, b j)` towards $`(1, 0)`, $`V_{bj}(z) = b^2 (V_j(z) - z) + z < 1 - b + b h`,
+because $`(1 - b + b h) - V_{bj}(z) > (1 - b) (1 - z + b (V_j(z) - z)) \ge 0`. The circles of radius
+$`0 < r \le 1` about $`(1, 0)` consist of regular values
+({forward}`TauCeti.mem_sphericalPendulumRegularValues_circle`). The energy–momentum map is proper
+and its fibres are connected, so over every open set $`U \subseteq B` of regular values, for
+instance $`B` itself, it is a regular Lagrangian torus fibration on the open set of states over $`U`
+({forward}`TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`), an instance
+of {name}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`. So
+its fibres are two-tori
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Fibration")}`TauCeti.SmoothTwoForm.IsLagrangianTorusFibration.nonempty_homeomorph_unitAddTorus`),
+and it carries the fibrewise action of $`T\cdot U` and the period lattices
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lattice")}`TauCeti.SmoothTwoForm.IsLagrangianTorusFibration.periodLattice`)
+of Lagrangian torus fibrations.
 
-The base `B` contains a punctured neighbourhood of `(1, 0)`
-(`TauCeti.eventually_mem_sphericalPendulumRegularValues_nhdsNE`), so loops of regular values
-around the focus–focus value lie in `B`; transport of the period lattice of this fibration around
-such a loop is the Hamiltonian monodromy of the spherical pendulum.
+The base $`B` contains a punctured neighbourhood of $`(1, 0)`
+({forward}`TauCeti.eventually_mem_sphericalPendulumRegularValues_nhdsNE`), so loops of regular
+values around the focus–focus value lie in $`B`; transport of the period lattice of this fibration
+around such a loop is the Hamiltonian monodromy of the spherical pendulum.
 
 ## Main declarations
 
-* `TauCeti.sphericalPendulumRegularValues`: the open set of regular values in the image of `F`.
-* `TauCeti.mem_sphericalPendulumRegularValues_iff_mem_image_and_ne`: its explicit description.
-* `TauCeti.mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues`: a regular
-  value off the axis lies strictly above the curve of relative equilibria.
-* `TauCeti.mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain`,
-  `TauCeti.mem_sphericalPendulumRegularValues_of_apply_one_eq_zero`: the converse descriptions, off
-  and on the axis.
-* `TauCeti.starConvex_insert_sphericalPendulumRegularValues`: together with `(1, 0)`, the regular
-  values are star-convex about `(1, 0)`.
-* `TauCeti.mem_sphericalPendulumRegularValues_circle`: the circles of radius `0 < r ≤ 1` about
-  `(1, 0)` consist of regular values.
-* `TauCeti.eventually_mem_sphericalPendulumRegularValues_nhdsNE`: it contains a punctured
-  neighbourhood of the focus–focus value `(1, 0)`.
-* `TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`: over every open set of
-  regular values, in particular over all of them, `F` is a regular Lagrangian torus fibration.
-* `TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMapVec`: states over a value `(h, j)` with
-  `j ≠ 0` strictly above the curve of relative equilibria are regular points of `![H, J]`.
+* {forward}`TauCeti.sphericalPendulumRegularValues`: the open set of regular values in the image of
+  $`F`.
+* {forward}`TauCeti.mem_sphericalPendulumRegularValues_iff_mem_image_and_ne`: its explicit
+  description.
+* {forward}`TauCeti.mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues`:
+  a regular value off the axis lies strictly above the curve of relative equilibria.
+* {forward}`TauCeti.mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain`,
+  {forward}`TauCeti.mem_sphericalPendulumRegularValues_of_apply_one_eq_zero`: the converse
+  descriptions, off and on the axis.
+* {forward}`TauCeti.starConvex_insert_sphericalPendulumRegularValues`: together with $`(1, 0)`, the
+  regular values are star-convex about $`(1, 0)`.
+* {forward}`TauCeti.mem_sphericalPendulumRegularValues_circle`: the circles of radius $`0 < r \le 1`
+  about $`(1, 0)` consist of regular values.
+* {forward}`TauCeti.eventually_mem_sphericalPendulumRegularValues_nhdsNE`: it contains a punctured
+  neighbourhood of the focus–focus value $`(1, 0)`.
+* {forward}`TauCeti.isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec`: over every
+  open set of regular values, in particular over all of them, $`F` is a regular Lagrangian torus
+  fibration.
+* {forward}`TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMapVec`: states over a value
+  $`(h, j)` with $`j \ne 0` strictly above the curve of relative equilibria are regular points of
+  {forward_lean}`![H, J]`.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706.
 -/
 
@@ -87,8 +97,8 @@ open scoped Manifold ContDiff Topology
 
 namespace TauCeti
 
-/-- **The regular values of the spherical pendulum**: the values `c` of its energy–momentum map
-`![H, J]` which are regular values, an open subset of the plane. -/
+/-- *The regular values of the spherical pendulum*: the values $`c` of its energy–momentum map
+{forward_lean}`![H, J]` which are regular values, an open subset of the plane. -/
 noncomputable def sphericalPendulumRegularValues : Opens (Fin 2 → ℝ) where
   carrier := range sphericalPendulumEnergyMomentumMapVec ∩
     {c | IsRegularValue 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, Fin 2 → ℝ) sphericalPendulumEnergyMomentumMapVec c}
@@ -96,7 +106,8 @@ noncomputable def sphericalPendulumRegularValues : Opens (Fin 2 → ℝ) where
     isIntegrableSystem_sphericalPendulumEnergyMomentumMapVec.contMDiff (by simp)
     isProperMap_sphericalPendulumEnergyMomentumMapVec.isClosedMap
 
-/-- Membership in `sphericalPendulumRegularValues`, in terms of the energy–momentum map `![H, J]`.
+/-- Membership in {name}`sphericalPendulumRegularValues`, in terms of the energy–momentum map
+{forward_lean}`![H, J]`.
 -/
 @[simp]
 theorem mem_sphericalPendulumRegularValues_iff {c : Fin 2 → ℝ} :
@@ -104,10 +115,10 @@ theorem mem_sphericalPendulumRegularValues_iff {c : Fin 2 → ℝ} :
       IsRegularValue 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, Fin 2 → ℝ) sphericalPendulumEnergyMomentumMapVec c :=
   Iff.rfl
 
-/-- **The regular values of the spherical pendulum, explicitly.** A vector `c = (h, j)` is a
-regular value in the image of the energy–momentum map exactly when it lies in the image of `(H, J)`
-and is neither `(-1, 0)`, nor `(1, 0)`, nor a point with `j ≠ 0` at which `h` is the minimum
-value of the effective potential `V_j` on `(-1, 1)`. -/
+/-- *The regular values of the spherical pendulum, explicitly.* A vector $`c = (h, j)` is a
+regular value in the image of the energy–momentum map exactly when it lies in the image of $`(H, J)`
+and is neither $`(-1, 0)`, nor $`(1, 0)`, nor a point with $`j \ne 0` at which $`h` is the minimum
+value of the effective potential $`V_j` on $`(-1, 1)`. -/
 theorem mem_sphericalPendulumRegularValues_iff_mem_image_and_ne {c : Fin 2 → ℝ} :
     c ∈ sphericalPendulumRegularValues ↔
       (c 0, c 1) ∈ sphericalPendulumEnergyMomentumMap '' sphericalPendulumPhaseSpace ∧
@@ -123,9 +134,9 @@ theorem mem_sphericalPendulumRegularValues_iff_mem_image_and_ne {c : Fin 2 → �
   · rintro ⟨y, hy, hyc⟩
     exact ⟨⟨y, hy⟩, (sphericalPendulumEnergyMomentumMapVec_eq_iff ⟨y, hy⟩ c).2 hyc⟩
 
-/-- **Regular values off the axis lie above the relative equilibria.** A regular value `(h, j)` in
-the image of the energy–momentum map of the spherical pendulum with `j ≠ 0` lies strictly above
-the curve of relative equilibria: `h` exceeds the minimum of the effective potential `V_j`. -/
+/-- *Regular values off the axis lie above the relative equilibria.* A regular value $`(h, j)` in
+the image of the energy–momentum map of the spherical pendulum with $`j \ne 0` lies strictly above
+the curve of relative equilibria: $`h` exceeds the minimum of the effective potential $`V_j`. -/
 theorem mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularValues
     {c : Fin 2 → ℝ} (hc : c ∈ sphericalPendulumRegularValues) (hc₁ : c 1 ≠ 0) :
     (c 0, c 1) ∈ sphericalPendulumTurningPointDomain := by
@@ -138,9 +149,9 @@ theorem mem_sphericalPendulumTurningPointDomain_of_mem_sphericalPendulumRegularV
   rintro _ ⟨z, hz, rfl⟩
   exact heq ▸ hmin hz
 
-/-- **The regular values surround the focus–focus value.** Every vector of the plane close to
-`(1, 0)`, other than `(1, 0)` itself, is a regular value in the image of the energy–momentum map of
-the spherical pendulum. -/
+/-- *The regular values surround the focus–focus value.* Every vector of the plane close to
+$`(1, 0)`, other than $`(1, 0)` itself, is a regular value in the image of the energy–momentum map
+of the spherical pendulum. -/
 theorem eventually_mem_sphericalPendulumRegularValues_nhdsNE :
     ∀ᶠ c in 𝓝[≠] ![(1 : ℝ), 0], c ∈ sphericalPendulumRegularValues := by
   -- Read the vectors of the plane as pairs `(c 0, c 1)`.
@@ -157,7 +168,7 @@ theorem eventually_mem_sphericalPendulumRegularValues_nhdsNE :
   obtain ⟨y, hy, hyc⟩ := interior_subset hc
   exact ⟨⟨⟨y, hy⟩, (sphericalPendulumEnergyMomentumMapVec_eq_iff ⟨y, hy⟩ c).2 hyc⟩, hreg⟩
 
-/-- A value `(h, j)` with `j ≠ 0` strictly above the curve of relative equilibria is a regular
+/-- A value $`(h, j)` with $`j \ne 0` strictly above the curve of relative equilibria is a regular
 value of the energy–momentum map of the spherical pendulum. -/
 theorem mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain
     {c : Fin 2 → ℝ} (hc : (c 0, c 1) ∈ sphericalPendulumTurningPointDomain) :
@@ -170,8 +181,8 @@ theorem mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointD
       fun h ↦ hc₁ (congrArg Prod.snd h), fun ⟨_, hleast⟩ ↦ ?_⟩
   exact (hleast.2 ⟨z, hz, rfl⟩).not_gt hzc
 
-/-- A value `(h, 0)` with `-1 < h` and `h ≠ 1` is a regular value of the energy–momentum map of the
-spherical pendulum. -/
+/-- A value $`(h, 0)` with $`-1 < h` and $`h \ne 1` is a regular value of the energy–momentum map of
+the spherical pendulum. -/
 theorem mem_sphericalPendulumRegularValues_of_apply_one_eq_zero {c : Fin 2 → ℝ} (hc₁ : c 1 = 0)
     (hc₀ : -1 < c 0) (hc₀' : c 0 ≠ 1) : c ∈ sphericalPendulumRegularValues := by
   refine mem_sphericalPendulumRegularValues_iff_mem_image_and_ne.2
@@ -180,14 +191,14 @@ theorem mem_sphericalPendulumRegularValues_of_apply_one_eq_zero {c : Fin 2 → �
   rw [hc₁, mk_zero_mem_image_sphericalPendulumEnergyMomentumMap_iff]
   exact hc₀.le
 
-/-- The focus–focus value `(1, 0)` is not a regular value. -/
+/-- The focus–focus value $`(1, 0)` is not a regular value. -/
 theorem one_zero_notMem_sphericalPendulumRegularValues :
     ![(1 : ℝ), 0] ∉ sphericalPendulumRegularValues := fun h ↦
   (mem_sphericalPendulumRegularValues_iff_mem_image_and_ne.1 h).2.2.1 (by simp)
 
-/-- **The regular values form a punctured star-convex set.** The set of regular values of the
-energy–momentum map of the spherical pendulum, together with the focus–focus value `(1, 0)`, is
-star-convex about `(1, 0)`. -/
+/-- *The regular values form a punctured star-convex set.* The set of regular values of the
+energy–momentum map of the spherical pendulum, together with the focus–focus value $`(1, 0)`, is
+star-convex about $`(1, 0)`. -/
 theorem starConvex_insert_sphericalPendulumRegularValues :
     StarConvex ℝ ![1, 0] (insert ![1, 0] (sphericalPendulumRegularValues : Set (Fin 2 → ℝ))) := by
   intro c hc a b ha hb hab
@@ -233,7 +244,7 @@ theorem starConvex_insert_sphericalPendulumRegularValues :
     rw [hA']
     nlinarith [hz.2, mul_nonneg ha hA, mul_nonneg (mul_nonneg ha hb.le) hA]
 
-/-- **Circles of radius at most one about `(1, 0)` consist of regular values.** -/
+/-- *Circles of radius at most one about $`(1, 0)` consist of regular values.* -/
 theorem mem_sphericalPendulumRegularValues_circle {r : ℝ} (hr : 0 < r) (hr₁ : r ≤ 1) (t : ℝ) :
     ![1 + r * Real.cos t, r * Real.sin t] ∈ sphericalPendulumRegularValues := by
   rcases eq_or_ne (Real.sin t) 0 with hs | hs
@@ -247,12 +258,13 @@ theorem mem_sphericalPendulumRegularValues_circle {r : ℝ} (hr : 0 < r) (hr₁ 
   · exact mem_sphericalPendulumRegularValues_of_mem_sphericalPendulumTurningPointDomain
       (by simpa using mem_sphericalPendulumTurningPointDomain_of_le_one hr hr₁ hs)
 
-/-- **The spherical pendulum is a Lagrangian torus fibration over every open set of regular
-values.** Let `U` be an open set of regular values in the image of the energy–momentum map `![H, J]`
-of the spherical pendulum, for instance the set `sphericalPendulumRegularValues` of all of them.
-Restricted to the open subset of the phase space lying over `U`, the map `![H, J]` is a regular
-Lagrangian torus fibration onto `U` for the restriction of the symplectic form: a proper submersion
-with connected Lagrangian fibres. -/
+/-- *The spherical pendulum is a Lagrangian torus fibration over every open set of regular values.*
+Let {lean}`U` be an open set of regular values in the image of the energy–momentum map
+{forward_lean}`![H, J]` of the spherical pendulum, for instance the set
+{name}`sphericalPendulumRegularValues` of all of them. Restricted to the open subset of the phase
+space lying over {lean}`U`, the map {forward_lean}`![H, J]` is a regular Lagrangian torus fibration
+onto {lean}`U` for the restriction of the symplectic form: a proper submersion with connected
+Lagrangian fibres. -/
 theorem isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec
     {U : Opens (Fin 2 → ℝ)} (hU : U ≤ sphericalPendulumRegularValues) :
     (isSymplectic_sphericalPendulumSymplecticForm.isNondegenerate.mpullback_subtype_val
@@ -276,10 +288,10 @@ theorem isLagrangianTorusFibration_sphericalPendulumEnergyMomentumMapVec
   exact isConnected_sphericalPendulumPhaseSpace_inter_preimage_singleton
     (mem_image_of_mem _ x.property)
 
-/-- **States above the curve of relative equilibria are regular.** If the value `(h, j)` of the
-energy–momentum map `(H, J)` at a state `y` has `j ≠ 0` and lies strictly above the curve of
-relative equilibria, that is `(h, j) ∈ sphericalPendulumTurningPointDomain`, then `y` is a regular
-point of `![H, J]`. -/
+/-- *States above the curve of relative equilibria are regular.* If the value $`(h, j)` of the
+energy–momentum map $`(H, J)` at a state {lean}`y` has $`j \ne 0` and lies strictly above the curve
+of relative equilibria, that is {lean}`(h, j) ∈ sphericalPendulumTurningPointDomain`, then {lean}`y`
+is a regular point of {forward_lean}`![H, J]`. -/
 theorem isRegularPoint_sphericalPendulumEnergyMomentumMapVec {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain) {y : sphericalPendulumPhaseSpace}
     (hy : sphericalPendulumEnergyMomentumMap y = (h, j)) :

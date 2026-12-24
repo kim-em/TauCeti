@@ -14,61 +14,68 @@ import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Analysis.Normed.Group.BallSphere
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed characteristics of spheres
 
-Let `ω` be a linear symplectic form on a finite-dimensional real inner product space `V` whose
-inner product is the metric of a compatible complex structure `J`, `ω(u, J v) = ⟪u, v⟫`, and regard
-`V` as a symplectic manifold with the constant form `ω`. The levels of the quadratic Hamiltonian
-`H(y) = a ‖y‖²`, `a ≠ 0`, at values `c` with `a c > 0` are the round spheres about the origin. This
-file describes their characteristic foliation and their closed characteristics
-(`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristic`).
+Let $`\omega` be a linear symplectic form on a finite-dimensional real inner product space $`V`
+whose inner product is the metric of a compatible complex structure $`J`,
+$`\omega(u, J v) = \langle u, v \rangle`, and regard $`V` as a symplectic manifold with the constant
+form $`\omega`. The levels of the quadratic Hamiltonian $`H(y) = a \|y\|^2`, $`a \ne 0`, at values
+$`c` with $`a c > 0` are the round spheres about the origin. This file describes their
+characteristic foliation and their closed characteristics
+({name}`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristic`).
 
-The integral curves of the Hamiltonian vector field `X_H(y) = -2 a J y` are exactly the rotations
-`t ↦ cos (2 a t) x - sin (2 a t) J x` along the complex lines of `J`
-(`TauCeti.SymplecticForm.isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff`).
+The integral curves of the Hamiltonian vector field $`X_H(y) = -2 a J y` are exactly the rotations
+$`t \mapsto \cos(2 a t) x - \sin(2 a t) J x` along the complex lines of $`J`
+({forward}`TauCeti.SymplecticForm.isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff`).
 So every leaf of the characteristic foliation of a sphere is a great circle in a complex line, and
-every one of them is closed, of least period `π / |a|`:
+every one of them is closed, of least period $`\pi / |a|`:
 
-* each sphere carries a closed characteristic of period `π / |a|`, contractible in every convex set
-  containing it
-  (`TauCeti.SymplecticForm.hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq`);
-* no closed characteristic of `H`, on any level and whatever set contractibility is tested in, has
-  a period below `π / |a|`
-  (`SymplecticForm.pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq`).
+* each sphere carries a closed characteristic of period $`\pi / |a|`, contractible in every convex
+  set containing it
+  ({forward}`TauCeti.SymplecticForm.hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq`);
+* no closed characteristic of $`H`, on any level and whatever set contractibility is tested in, has
+  a period below $`\pi / |a|`
+  ({forward (full := TauCeti.SymplecticForm.pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq)}`SymplecticForm.pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq`).
 
 Since every nearby level is again a sphere, every sphere has the contractible almost existence
-property (`TauCeti.SmoothTwoForm.HasContractibleAlmostExistence`) in every convex neighbourhood
-(`TauCeti.SymplecticForm.hasContractibleAlmostExistence_mul_norm_sq`), with a closed characteristic
-on every nearby level and not only on almost every one. This is the model case of the property, in
-every dimension; the case of the plane is `TauCeti.hasContractibleAlmostExistence_oscillator`.
+property ({name}`TauCeti.SmoothTwoForm.HasContractibleAlmostExistence`) in every convex
+neighbourhood ({forward}`TauCeti.SymplecticForm.hasContractibleAlmostExistence_mul_norm_sq`), with a
+closed characteristic on every nearby level and not only on almost every one. This is the model case
+of the property, in every dimension; the case of the plane is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.AlmostExistence")}`TauCeti.hasContractibleAlmostExistence_oscillator`.
 
-On a complex inner product space `G`, such as `ℂⁿ`, with the symplectic form `Im ⟪·, ·⟫_ℂ`
-(`TauCeti.imInnerSymplecticForm`), which on `ℂⁿ` is the standard form `Σⱼ dqⱼ ∧ dpⱼ` in the
-coordinates `zⱼ = qⱼ + i pⱼ`, and with `J` the multiplication by `i`, the rotations are the curves
-`t ↦ e^{-it} z`. So the characteristic foliation of the unit sphere `S²ⁿ⁻¹ ⊂ ℂⁿ` consists of the
-Hopf circles, run clockwise by the flow of `|z|² / 2` with period `2π`
-(`TauCeti.SymplecticForm.isMIntegralCurve_imInnerSymplecticForm_norm_sq_div_two_iff`). They are
-the Reeb orbits of the standard contact form of the sphere
-(`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff_eq_circleExp_smul`),
+On a complex inner product space $`G`, such as $`\mathbb{C}^n`, with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`), which on $`\mathbb{C}^n` is the standard form
+$`\Sigma_j dq_j \land dp_j` in the coordinates $`z_j = q_j + i p_j`, and with $`J` the
+multiplication by $`i`, the rotations are the curves $`t \mapsto e^{-it} z`. So the characteristic
+foliation of the unit sphere $`S^{2n-1} \subset \mathbb{C}^n` consists of the Hopf circles, run
+clockwise by the flow of $`|z|^2 / 2` with period $`2\pi`
+({forward}`TauCeti.SymplecticForm.isMIntegralCurve_imInnerSymplecticForm_norm_sq_div_two_iff`). They
+are the Reeb orbits of the standard contact form of the sphere
+({name (scope := "TauCeti.Geometry.Contact.Sphere.Hopf")}`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff_eq_circleExp_smul`),
 traversed backwards.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff`:
-  the integral curves of `a ‖y‖²` are the rotations along the complex lines of `J`.
-* `TauCeti.SymplecticForm.hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq_iff`: a sphere
-  carries a closed characteristic of period at most `τ`, contractible in a convex set containing
-  it, exactly when `π / |a| ≤ τ`.
-* `TauCeti.SymplecticForm.hasContractibleAlmostExistence_mul_norm_sq`: every sphere has the
+* {forward}`TauCeti.SymplecticForm.isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff`:
+  the integral curves of $`a \|y\|^2` are the rotations along the complex lines of $`J`.
+* {forward}`TauCeti.SymplecticForm.hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq_iff`: a
+  sphere carries a closed characteristic of period at most $`\tau`, contractible in a convex set
+  containing it, exactly when $`\pi / |a| \le \tau`.
+* {forward}`TauCeti.SymplecticForm.hasContractibleAlmostExistence_mul_norm_sq`: every sphere has the
   contractible almost existence property in every convex neighbourhood.
-* `TauCeti.SymplecticForm.isMIntegralCurve_imInnerSymplecticForm_norm_sq_div_two_iff`: in a
+* {forward}`TauCeti.SymplecticForm.isMIntegralCurve_imInnerSymplecticForm_norm_sq_div_two_iff`: in a
   complex inner product space the characteristic foliation of the spheres is by the Hopf circles.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Sections 1.1 and 4.1 (the characteristic line bundle of a hypersurface; the spheres and the Hopf
   circles).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
@@ -86,10 +93,11 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {a c τ : ℝ} {W : Set V}
 
-/-- **The characteristic foliation of the spheres.** If the inner product of `V` is the metric
-`ω(·, J ·)`, a curve is an integral curve of the Hamiltonian vector field of `y ↦ a ‖y‖²` for the
-constant form `ω` exactly when it is the rotation `t ↦ cos (2 a t) γ(0) - sin (2 a t) J γ(0)` of
-its initial value along the complex line of `J` through it. -/
+/-- *The characteristic foliation of the spheres.* If the inner product of {lean}`V` is the metric
+$`\omega(\cdot, J \cdot)`, a curve is an integral curve of the Hamiltonian vector field of
+$`y \mapsto a \|y\|^2` for the constant form {lean}`ω` exactly when it is the rotation
+$`t \mapsto \cos(2 a t) \gamma(0) - \sin(2 a t) J \gamma(0)` of its initial value along the complex
+line of {lean}`J` through it. -/
 theorem isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {γ : ℝ → V} :
     IsMIntegralCurve γ (ω.constSmooth.hamiltonianVectorField fun y ↦ a * ‖y‖ ^ 2) ↔
@@ -100,9 +108,10 @@ theorem isMIntegralCurve_constSmooth_hamiltonianVectorField_mul_norm_sq_iff
   have key := hasDerivAt_hamiltonianVectorField_mul_norm_sq hg a (γ 0) t
   rwa [← funext h, ← h t] at key
 
-/-- **Spheres carry closed characteristics of period `π / |a|`.** If the inner product of `V` is
-the metric `ω(·, J ·)` and `a c > 0` (so `a ≠ 0`), the sphere `a ‖y‖² = c` carries a closed
-characteristic of period `π / |a|` contractible in every convex set `W` containing it. -/
+/-- *Spheres carry closed characteristics of period $`\pi / |a|`.* If the inner product of {lean}`V`
+is the metric $`\omega(\cdot, J \cdot)` and $`a c > 0` (so $`a \ne 0`), the sphere $`a \|y\|^2 = c`
+carries a closed characteristic of period $`\pi / |a|` contractible in every convex set {lean}`W`
+containing it. -/
 theorem hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq [Nontrivial V]
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hW : Convex ℝ W) (hc : 0 < a * c)
     (hcW : {y | a * ‖y‖ ^ 2 = c} ⊆ W) :
@@ -147,10 +156,12 @@ theorem hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq [Nontrivial V]
     intro h
     exact hx0 (by simpa [← two_smul ℝ, eq_neg_iff_add_eq_zero] using h.symm)
 
-/-- **No closed characteristic of `a ‖y‖²` is shorter than `π / |a|`.** If the inner product of `V`
-is the metric `ω(·, J ·)`, every closed characteristic of a level of `y ↦ a ‖y‖²` has period at
-least `π / |a|`, whatever set contractibility is tested in: it is a rotation along a complex line
-which returns to its starting point only after the time `π / |a|`. -/
+/-- *No closed characteristic of $`a \|y\|^2` is shorter than $`\pi / |a|`.* If the inner product of
+{lean}`V` is the metric $`\omega(\cdot, J \cdot)`, every closed characteristic of a level of
+$`y \mapsto a \|y\|^2` has period at least $`\pi / |a|`, whatever set contractibility is tested in:
+it is a rotation along a complex line which returns to its starting point only after the time
+$`\pi / |a|`.
+-/
 theorem pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (h : ω.constSmooth.HasContractibleClosedCharacteristicOfPeriodLE W (fun y ↦ a * ‖y‖ ^ 2) c τ) :
@@ -180,10 +191,10 @@ theorem pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_
   nlinarith [mul_le_mul_of_nonneg_right hTτ (abs_nonneg a),
     mul_le_mul_of_nonneg_right hk1 Real.pi_pos.le]
 
-/-- **The least period of the closed characteristics of a sphere.** If the inner product of `V`
-is the metric `ω(·, J ·)` and `a c > 0`, the sphere `a ‖y‖² = c` carries a closed
-characteristic of period at most `τ`, contractible in a convex set `W` containing it, exactly when
-`π / |a| ≤ τ`. -/
+/-- *The least period of the closed characteristics of a sphere.* If the inner product of {lean}`V`
+is the metric $`\omega(\cdot, J \cdot)` and $`a c > 0`, the sphere $`a \|y\|^2 = c` carries a closed
+characteristic of period at most {lean}`τ`, contractible in a convex set {lean}`W` containing it,
+exactly when $`\pi / |a| \le \tau`. -/
 theorem hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq_iff [Nontrivial V]
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hW : Convex ℝ W) (hc : 0 < a * c)
     (hcW : {y | a * ‖y‖ ^ 2 = c} ⊆ W) :
@@ -192,10 +203,11 @@ theorem hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq_iff [Nontrivia
   ⟨pi_div_abs_le_of_hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq hg, fun hτ ↦
     (hasContractibleClosedCharacteristicOfPeriodLE_mul_norm_sq hg hW hc hcW).mono le_rfl hτ⟩
 
-/-- **Almost existence on spheres.** If the inner product of `V` is the metric `ω(·, J ·)` and
-`a c > 0`, the sphere `a ‖y‖² = c` has the contractible almost existence property in every
-convex set `W` whose interior contains it: every level near `c` is a sphere inside `W`, and carries
-a closed characteristic contractible in `W`. -/
+/-- *Almost existence on spheres.* If the inner product of {lean}`V` is the metric
+$`\omega(\cdot, J \cdot)` and $`a c > 0`, the sphere $`a \|y\|^2 = c` has the contractible almost
+existence property in every convex set {lean}`W` whose interior contains it: every level near
+{lean}`c` is a sphere inside {lean}`W`, and carries a closed characteristic contractible in
+{lean}`W`. -/
 theorem hasContractibleAlmostExistence_mul_norm_sq [Nontrivial V]
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hW : Convex ℝ W) (hc : 0 < a * c)
     (hcW : {y | a * ‖y‖ ^ 2 = c} ⊆ interior W) :
@@ -249,9 +261,10 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDimensional ℂ G]
 
-/-- **The characteristic foliation of the spheres of `ℂⁿ` is by Hopf circles.** For the symplectic
-form `Im ⟪·, ·⟫_ℂ` of a complex inner product space, the integral curves of the Hamiltonian vector
-field of `z ↦ ‖z‖² / 2` are exactly the Hopf circles `t ↦ e^{-it} z`, of period `2π`. -/
+/-- *The characteristic foliation of the spheres of $`\mathbb{C}^n` is by Hopf circles.* For the
+symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of a complex inner
+product space, the integral curves of the Hamiltonian vector field of $`z \mapsto \|z\|^2 / 2` are
+exactly the Hopf circles $`t \mapsto e^{-it} z`, of period $`2\pi`. -/
 theorem isMIntegralCurve_imInnerSymplecticForm_norm_sq_div_two_iff {γ : ℝ → G} :
     IsMIntegralCurve γ
         ((imInnerSymplecticForm G).constSmooth.hamiltonianVectorField fun z ↦ ‖z‖ ^ 2 / 2) ↔

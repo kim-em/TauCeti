@@ -7,55 +7,66 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.RepresentationTheory.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Momentum maps with values in the Lie algebra
 
-A momentum map takes values in the dual `𝔤*` of a Lie algebra. A nondegenerate bilinear form `B`
-on a finite-dimensional `𝔤` identifies `𝔤` with `𝔤*` by `B♭ : X ↦ B X`
-(`LinearMap.BilinForm.toDual`), and through it a map `μ : M → 𝔤*` becomes the map
+A momentum map takes values in the dual $`\mathfrak{g}^*` of a Lie algebra. A nondegenerate bilinear
+form $`B` on a finite-dimensional $`\mathfrak{g}` identifies $`\mathfrak{g}` with $`\mathfrak{g}^*`
+by $`B^\flat : X \mapsto B(X)` ({name}`LinearMap.BilinForm.toDual`), and through it a map
+$`\mu : M \to \mathfrak{g}^*` becomes the map
 
-`μ_B = B♭⁻¹ ∘ μ : M → 𝔤`, characterized by `B (μ_B x) = μ x`
+$`\mu_B = (B^\flat)^{-1} \circ \mu : M \to \mathfrak{g}`, characterized by $`B(\mu_B(x)) = \mu(x)`
 
-(`TauCeti.lieAlgebraMomentMap`, `TauCeti.apply_lieAlgebraMomentMap`,
-`TauCeti.lieAlgebraMomentMap_eq_iff`). Conversely a map
-`Φ : M → 𝔤` is `μ_B` for `μ = B♭ ∘ Φ`, the map `x ↦ B (Φ x)`. Scaling `B` by `c ≠ 0` scales
-`μ_B` by `c⁻¹`, so `μ_B` depends on `B` and not only on its line.
+({forward}`TauCeti.lieAlgebraMomentMap`, {forward}`TauCeti.apply_lieAlgebraMomentMap`,
+{forward}`TauCeti.lieAlgebraMomentMap_eq_iff`). Conversely a map $`\Phi : M \to \mathfrak{g}` is
+$`\mu_B` for $`\mu = B^\flat \circ \Phi`, the map $`x \mapsto B(\Phi(x))`. Scaling $`B` by
+$`c \ne 0` scales $`\mu_B` by $`c^{-1}`, so $`\mu_B` depends on $`B` and not only on its line.
 
-When `𝔤` is the Lie algebra of a Lie group `G` and `B` is invariant under the adjoint
-representation `Ad`, the identification `B♭` intertwines `Ad` with the coadjoint representation
-`Ad*` (`TauCeti.Representation.IsInvariantForm.toDual_symm_dual_apply`). So `μ_B` is equivariant
-for `Ad` exactly where `μ` is equivariant for `Ad*`: for `g ∈ G` and `x ∈ M`,
-`μ_B (g • x) = Ad_g (μ_B x)` holds exactly when `μ (g • x) = Ad*_g (μ x)`
-(`TauCeti.lieAlgebraMomentMap_smul_eq_adjointRepresentation_iff`). For a coadjoint-equivariant
-momentum map (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), `μ_B` is therefore
-`Ad`-equivariant.
+When $`\mathfrak{g}` is the Lie algebra of a Lie group $`G` and $`B` is invariant under the adjoint
+representation $`\operatorname{Ad}`, the identification $`B^\flat` intertwines $`\operatorname{Ad}`
+with the coadjoint representation $`\operatorname{Ad}^*`
+({name}`TauCeti.Representation.IsInvariantForm.toDual_symm_dual_apply`). So $`\mu_B` is equivariant
+for $`\operatorname{Ad}` exactly where $`\mu` is equivariant for $`\operatorname{Ad}^*`: for
+$`g \in G` and $`x \in M`, $`\mu_B(g \cdot x) = \operatorname{Ad}_g(\mu_B(x))` holds exactly when
+$`\mu(g \cdot x) = \operatorname{Ad}^*_g(\mu(x))`
+({forward}`TauCeti.lieAlgebraMomentMap_smul_eq_adjointRepresentation_iff`). For a
+coadjoint-equivariant momentum map
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`),
+$`\mu_B` is therefore $`\operatorname{Ad}`-equivariant.
 
-Such a form exists in two classical cases. On a compact Lie group an `Ad`-invariant inner product
-is obtained by averaging (`TauCeti.Lie.exists_bilinForm_isInvariantForm_adjointRepresentation`);
-this covers tori, on which the Killing form vanishes. On a finite-dimensional semisimple Lie
-algebra over a field of characteristic zero the Killing form is nondegenerate (Cartan's criterion)
-and invariant under every automorphism. For the rotation group `SO(3)` acting on
-`T*ℝ³`, the dot product read through the hat map `u ↦ (v ↦ u ⨯₃ v)` is invariant, and `μ_B` is
-the angular momentum `q ⨯₃ p`
-(`TauCeti.CotangentBundle.lieAlgebraMomentMap_momentMap_specialOrthogonalGroup`).
+Such a form exists in two classical cases. On a compact Lie group an $`\operatorname{Ad}`-invariant
+inner product is obtained by averaging
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.InvariantForm")}`TauCeti.Lie.exists_bilinForm_isInvariantForm_adjointRepresentation`);
+this covers tori, on which the Killing form vanishes. On a finite-dimensional semisimple Lie algebra
+over a field of characteristic zero the Killing form is nondegenerate (Cartan's criterion) and
+invariant under every automorphism. For the rotation group $`\operatorname{SO}(3)` acting on
+$`T\cdot\mathbb{R}^3`, the dot product read through the hat map
+$`u \mapsto (v \mapsto u \times_3 v)` is invariant, and $`\mu_B` is the angular momentum
+$`q \times_3 p`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Rotation.SpecialOrthogonal")}`TauCeti.CotangentBundle.lieAlgebraMomentMap_momentMap_specialOrthogonalGroup`).
 
 ## Main definitions
 
-* `TauCeti.lieAlgebraMomentMap B hB μ`: the map `μ_B = B♭⁻¹ ∘ μ : M → 𝔤`.
+* {forward}`TauCeti.lieAlgebraMomentMap` applied to B, hB and μ: the map
+  $`\mu_B = (B^\flat)^{-1} \circ \mu : M \to \mathfrak{g}`.
 
 ## Main results
 
-* `TauCeti.apply_lieAlgebraMomentMap`: `B (μ_B x) = μ x`.
-* `TauCeti.lieAlgebraMomentMap_eq_iff`: `μ_B x = X` exactly when `μ x = B X`.
-* `TauCeti.lieAlgebraMomentMap_smul_eq_adjointRepresentation_iff`: for an `Ad`-invariant `B`,
-  `μ_B (g • x) = Ad_g (μ_B x)` exactly when `μ (g • x) = Ad*_g (μ x)`.
+* {forward}`TauCeti.apply_lieAlgebraMomentMap`: $`B(\mu_B(x)) = \mu(x)`.
+* {forward}`TauCeti.lieAlgebraMomentMap_eq_iff`: $`\mu_B x = X` exactly when $`\mu x = B X`.
+* {forward}`TauCeti.lieAlgebraMomentMap_smul_eq_adjointRepresentation_iff`: for an
+  $`\operatorname{Ad}`-invariant $`B`, $`\mu_B(g \cdot x) = \operatorname{Ad}_g(\mu_B(x))` exactly
+  when $`\mu(g \cdot x) = \operatorname{Ad}^*_g(\mu(x))`.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 14 (coadjoint orbits).
 -/
 
@@ -70,9 +81,10 @@ section Field
 variable {K M 𝔤 : Type*} [Field K] [AddCommGroup 𝔤] [Module K 𝔤] [FiniteDimensional K 𝔤]
 
 variable (B : LinearMap.BilinForm K 𝔤) (hB : B.Nondegenerate) in
-/-- The **momentum map with values in the Lie algebra** `μ_B = B♭⁻¹ ∘ μ : M → 𝔤` of a map
-`μ : M → 𝔤*`, through a nondegenerate bilinear form `B` on `𝔤`: `μ_B x` is the element `X` of
-`𝔤` with `B X = μ x` (`TauCeti.lieAlgebraMomentMap_eq_iff`). -/
+/-- The *momentum map with values in the Lie algebra*
+$`\mu_B = (B^\flat)^{-1} \circ \mu : M \to \mathfrak{g}` of a map $`\mu : M \to \mathfrak{g}^*`,
+through a nondegenerate bilinear form {lean}`B` on {lean}`𝔤`: $`\mu_B x` is the element $`X` of
+{lean}`𝔤` with $`B X = \mu x` ({forward}`TauCeti.lieAlgebraMomentMap_eq_iff`). -/
 def lieAlgebraMomentMap (μ : M → Module.Dual K 𝔤) (x : M) : 𝔤 :=
   (B.toDual hB).symm (μ x)
 
@@ -82,15 +94,15 @@ theorem lieAlgebraMomentMap_apply (μ : M → Module.Dual K 𝔤) (x : M) :
     lieAlgebraMomentMap B hB μ x = (B.toDual hB).symm (μ x) :=
   (rfl)
 
-/-- **The covector of `μ_B x` is `μ x`**: `B (μ_B x) = μ x`. -/
+/-- *The covector of $`\mu_B x` is {lean}`μ x`*: $`B(\mu_B(x)) = \mu(x)`. -/
 @[simp]
 theorem apply_lieAlgebraMomentMap (μ : M → Module.Dual K 𝔤) (x : M) :
     B (lieAlgebraMomentMap B hB μ x) = μ x :=
   LinearMap.ext fun Y ↦ by
     rw [lieAlgebraMomentMap_apply, LinearMap.BilinForm.apply_toDual_symm_apply]
 
-/-- **The value of `μ_B` is the element whose covector is the value of `μ`**: `μ_B x = X` exactly
-when `μ x = B X`. -/
+/-- *The value of $`\mu_B` is the element whose covector is the value of {lean}`μ`*: $`\mu_B x = X`
+exactly when {lean}`μ x = B X`. -/
 theorem lieAlgebraMomentMap_eq_iff {μ : M → Module.Dual K 𝔤} {x : M} {X : 𝔤} :
     lieAlgebraMomentMap B hB μ x = X ↔ μ x = B X := by
   refine ⟨fun h ↦ by rw [← h, apply_lieAlgebraMomentMap], fun h ↦ ?_⟩
@@ -108,10 +120,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [MulAction G M] {B : LinearMap.BilinForm 𝕜 (GroupLieAlgebra I G)}
   {hB : B.Nondegenerate} {μ : M → Module.Dual 𝕜 (GroupLieAlgebra I G)}
 
-/-- **Equivariance through an invariant form.** For a nondegenerate form `B` invariant under the
-adjoint representation, `μ_B (g • x) = Ad_g (μ_B x)` holds exactly when
-`μ (g • x) = Ad*_g (μ x)`: the identification `B♭` intertwines `Ad` with the coadjoint
-representation `Ad*`. -/
+/-- *Equivariance through an invariant form.* For a nondegenerate form {lean}`B` invariant under the
+adjoint representation, $`\mu_B(g \cdot x) = \operatorname{Ad}_g(\mu_B(x))` holds exactly when
+$`\mu(g \cdot x) = \operatorname{Ad}^*_g(\mu(x))`: the identification $`B^\flat` intertwines
+$`\operatorname{Ad}` with the coadjoint representation $`\operatorname{Ad}^*`. -/
 theorem lieAlgebraMomentMap_smul_eq_adjointRepresentation_iff
     (hBG : Representation.IsInvariantForm (Lie.adjointRepresentation 𝕜 I G) B) {g : G} {x : M} :
     lieAlgebraMomentMap B hB μ (g • x) =

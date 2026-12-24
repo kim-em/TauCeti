@@ -7,48 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Quotient.Connection
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.AssociatedBundle.OrbitFiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal-coupling formula of cotangent reduction
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`, with orbit projection
-`ρ : Q → Q ⧸ G` and cotangent moment map `⟨μ(q, p), ξ⟩ = p(ξ_Q(q))`
-(`TauCeti.CotangentBundle.momentMap`), and let `c ∈ 𝔤*` be any value, with coadjoint stabilizer
-`G_c` and coadjoint orbit `O = G ⧸ G_c`. Cotangent reduction through the orbit fibre product
-(`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`) identifies the quotient
-`W_O ⧸ G` of `W_O = {(z, o) ∈ T*Q × O | μ(z) = Ad*_o c}` with the pullback of `T*(Q ⧸ G)` to the
-associated coadjoint-orbit bundle `Q ×_G O`, carrying the Sternberg form. It depends on a
-`G_c`-invariant one-form `α` on `Q` pairing every fundamental vector field with `-c`, and it sends
-the orbit of `(z, g G_c)` to the covector `p'` at `[π z]` with `g⁻¹ • z + α = p' ∘ dρ` at
-`g⁻¹ • π z`, which is computed after moving the covector back to the level `μ⁻¹(c)`.
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`, with orbit projection
+$`\rho : Q \to Q / G` and cotangent moment map $`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))`
+({name}`TauCeti.CotangentBundle.momentMap`), and let $`c \in \mathfrak{g}^*` be any value, with
+coadjoint stabilizer $`G_c` and coadjoint orbit $`O = G / G_c`. Cotangent reduction through the
+orbit fibre product ({name}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`)
+identifies the quotient $`W_O / G` of
+$`W_O = \{(z, o) \in T^*Q \times O \mid \mu(z) = \operatorname{Ad}^*_o c\}` with the pullback of
+$`T\cdot(Q / G)` to the associated coadjoint-orbit bundle $`Q \times_G O`, carrying the Sternberg
+form. It depends on a $`G_c`-invariant one-form $`\alpha` on $`Q` pairing every fundamental vector
+field with $`-c`, and it sends the orbit of $`(z, g G_c)` to the covector $`p'` at $`[\pi z]` with
+$`g^{-1} \cdot z + \alpha = p' \circ d\rho` at $`g^{-1} \cdot \pi z`, which is computed after moving
+the covector back to the level $`\mu^{-1}(c)`.
 
-This file takes `α = ⟨c, A_Q⟩` for a principal connection `A` of the bundle of orbits, read on
-`Q` as the `𝔤`-valued one-form `A_Q` with `A_Q(ξ_Q) = -ξ` and `(g • ·)^* A_Q = Ad(g) ∘ A_Q`
-(`ProperSMul.orbitConnectionForm`). The equivariance of `A_Q` moves the shift instead of the
-covector: the action of `g` pulls `⟨c, A_Q⟩` back to `⟨Ad*_(g⁻¹) c, A_Q⟩`
-(`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`), and moving
-a covector by `g` amounts to moving the shift back along `g`
-(`TauCeti.CotangentBundle.magneticReductionMap_smul_eq_mpullback`). The result is the
-**minimal-coupling formula**, read directly at the covector `z = (q, p)` with `μ(z) = Ad*_g c`:
+This file takes $`\alpha = \langle c, A_Q\rangle` for a principal connection $`A` of the bundle of
+orbits, read on $`Q` as the $`\mathfrak{g}`-valued one-form $`A_Q` with $`A_Q(\xi_Q) = -\xi` and
+$`(g \cdot {-})^* A_Q = \operatorname{Ad}(g) \circ A_Q` ({name}`ProperSMul.orbitConnectionForm`).
+The equivariance of $`A_Q` moves the shift instead of the covector: the action of $`g` pulls
+$`\langle c, A_Q\rangle` back to $`\langle \operatorname{Ad}^*_{g^{-1}} c, A_Q\rangle`
+({name}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`), and
+moving a covector by $`g` amounts to moving the shift back along $`g`
+({name}`TauCeti.CotangentBundle.magneticReductionMap_smul_eq_mpullback`). The result is the
+*minimal-coupling formula*, read directly at the covector $`z = (q, p)` with
+$`\mu(z) = \operatorname{Ad}^*_g c`:
 
-`[(z, g G_c)] ↦ ([q, g G_c], p')`,  `p + ⟨Ad*_g c, A_q⟩ = p' ∘ dρ_q`
+$`[(z, g G_c)] \mapsto ([q, g G_c], p')`,
+$`p + \langle \operatorname{Ad}^*_g c, A_q\rangle = p' \circ d\rho_q`
 
-(`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`,
-`TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`). The
-point `Ad*_g c` of the coadjoint orbit couples the momentum `p` to the connection: the reduced
-covector is `p` shifted by the pairing `⟨Ad*_g c, A_q⟩` of the connection with the orbit
-point, which is exactly the horizontal part of `p`, and the orbit point itself becomes the fibre
-coordinate of `Q ×_G O`. For a coadjoint-fixed `c` the orbit is a point and this is the shift
-`p ↦ p + ⟨c, A_q⟩` of magnetic reduction
-(`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`).
+({forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`,
+{forward}`TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`).
+The point $`\operatorname{Ad}^*_g c` of the coadjoint orbit couples the momentum $`p` to the
+connection: the reduced covector is $`p` shifted by the pairing
+$`\langle \operatorname{Ad}^*_g c, A_q\rangle` of the connection with the orbit point, which is
+exactly the horizontal part of $`p`, and the orbit point itself becomes the fibre coordinate of
+$`Q \times_G O`. For a coadjoint-fixed $`c` the orbit is a point and this is the shift
+$`p \mapsto p + \langle c, A_q\rangle` of magnetic reduction
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Magnetic.ReducedSpace")}`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`:
-  the orbit of `(z, g G_c)` goes to the point over `[π z, g G_c]` whose covector is the magnetic
-  reduced covector of `z` for the one-form `⟨Ad*_g c, A_Q⟩`.
-* `TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`: the
-  reduced covector `p'` satisfies `p'(dρ_q v) = p v + (Ad*_g c)(A_q v)`.
+* {forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`:
+  the orbit of $`(z, g G_c)` goes to the point over $`[\pi z, g G_c]` whose covector is the magnetic
+  reduced covector of $`z` for the one-form $`\langle \operatorname{Ad}^*_g c, A_Q\rangle`.
+* {forward}`TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`:
+  the reduced covector $`p'` satisfies $`p'(d\rho_q(v)) = p(v) + (\operatorname{Ad}^*_g c)(A_q(v))`.
 
 ## References
 
@@ -57,7 +66,7 @@ coordinate of `Q ×_G O`. For a coadjoint-fixed `c` the orbit is a point and thi
 * Jerrold E. Marsden and Matthew Perlmutter, *The orbit bundle picture of cotangent bundle
   reduction*, C. R. Math. Acad. Sci. Soc. R. Can. 22 (2000), 33–54.
 * Jerrold E. Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor S. Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, §2.3
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, §2.3
   (cotangent bundle reduction, bundle version: the minimal-coupling map).
 -/
 
@@ -101,13 +110,15 @@ variable (hA : letI := ProperSMul.orbitRelQuotientChartedSpace IG G I Q
   (d : Lie.EmbeddedLieSubgroupData IG ((Lie.coadjointRepresentation ℝ IG G).stabilizer c) F)
   (b : Basis κ ℝ (GroupLieAlgebra IG G))
 
-/-- **The minimal-coupling map of cotangent reduction.** Let `A` be a connection form of the
-bundle of orbits `Q → Q ⧸ G`, read on `Q` as `A_Q`, and let cotangent reduction through the orbit
-fibre product be built from the one-form `⟨c, A_Q⟩`. The orbit of `(z, g G_c) ∈ W_O`, for a
-covector `z = (q, p)` with `μ(z) = Ad*_g c`, goes to the point over `[q, g G_c] ∈ Q ×_G O` whose
-covector at `[q] ∈ Q ⧸ G` is the magnetic reduced covector of `z` for the one-form
-`⟨Ad*_g c, A_Q⟩`: the unique covector `p'` with `p + ⟨Ad*_g c, A_q⟩ = p' ∘ dρ_q`
-(`TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`). -/
+/-- *The minimal-coupling map of cotangent reduction.* Let {lean}`A` be a connection form of the
+bundle of orbits $`Q \to Q / G`, read on {lean}`Q` as $`A_Q`, and let cotangent reduction through
+the orbit fibre product be built from the one-form $`\langle c, A_Q\rangle`. The orbit of
+$`(z, g G_c) \in W_O`, for a covector $`z = (q, p)` with $`\mu(z) = \operatorname{Ad}^*_g c`, goes
+to the point over $`[q, g G_c] \in Q \times_G O` whose covector at $`[q] \in Q / G` is the magnetic
+reduced covector of $`z` for the one-form $`\langle \operatorname{Ad}^*_g c, A_Q\rangle`: the unique
+covector $`p'` with $`p + \langle \operatorname{Ad}^*_g c, A_q\rangle = p' \circ d\rho_q`
+({forward}`TauCeti.CotangentBundle.lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv`).
+-/
 theorem orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm (x : CotangentBundle I Q)
     (g : G)
     (hp : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ IG G).stabilizer c)) :
@@ -164,16 +175,18 @@ theorem orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm (x : Cot
   -- `EG →ₗ[ℝ] ℝ` agree only after unfolding `GroupLieAlgebra`.
   exact CotangentBundle.ext (by simp) fun _ ↦ rfl
 
-/-- **The minimal-coupling formula of cotangent reduction.** In cotangent reduction through the
-orbit fibre product built from the pairing `⟨c, A_Q⟩` with a connection form, the orbit of
-`(z, g G_c) ∈ W_O`, for a covector `z = (q, p)` with `μ(z) = Ad*_g c`, goes to a covector `p'` at
-`[q] ∈ Q ⧸ G` with
+/-- *The minimal-coupling formula of cotangent reduction.* In cotangent reduction through the orbit
+fibre product built from the pairing $`\langle c, A_Q\rangle` with a connection form, the orbit of
+$`(z, g G_c) \in W_O`, for a covector $`z = (q, p)` with $`\mu(z) = \operatorname{Ad}^*_g c`, goes
+to a covector $`p'` at $`[q] \in Q / G` with
 
-`p'(dρ_q v) = p v + (Ad*_g c)(A_q v)`
+$`p'(d\rho_q(v)) = p(v) + (\operatorname{Ad}^*_g c)(A_q(v))`
 
-for every tangent vector `v` at `q`, that is `p + ⟨Ad*_g c, A_q⟩ = p' ∘ dρ_q`. Its base point is
-`[q, g G_c] ∈ Q ×_G O`
-(`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`). -/
+for every tangent vector {lean}`v` at $`q`, that is
+$`p + \langle \operatorname{Ad}^*_g c, A_q\rangle = p' \circ d\rho_q`. Its base point is
+$`[q, g G_c] \in Q \times_G O`
+({name}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk_of_isConnectionForm`).
+-/
 theorem lift_orbitFiberProductReducedSpaceDiffeomorph_mk_snd_apply_mfderiv (x : CotangentBundle I Q)
     (g : G)
     (hp : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ IG G).stabilizer c)) :

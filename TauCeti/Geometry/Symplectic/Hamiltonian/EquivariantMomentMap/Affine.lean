@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 public import TauCeti.RepresentationTheory.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine coadjoint action of a moment map
 
 For a symplectic group action on a preconnected manifold, the equivariance defect
-`θ(g) = μ(g • x₀) - Ad*_g μ(x₀)` of an infinitesimal moment map is independent of `x₀`
-and is a group cocycle. We use it to construct an actual `MulAction` on the algebraic
-dual of the Lie algebra, with formula `g • ν = Ad*_g ν + θ(g)`.
+$`\theta(g) = \mu(g \cdot x_0) - \operatorname{Ad}^*_g \mu(x_0)` of an infinitesimal moment map is
+independent of $`x_0` and is a group cocycle. We use it to construct an actual {name}`MulAction` on
+the algebraic dual of the Lie algebra, with formula
+$`g \cdot \nu = \operatorname{Ad}^*_g \nu + \theta(g)`.
 
 The moment map is equivariant for this action, even if the group is disconnected.
 Changing its normalization by a constant conjugates the affine action by translation.
-In particular, `μ - ν` is coadjoint-equivariant exactly when `ν` is fixed by the affine
+In particular, $`\mu - \nu` is coadjoint-equivariant exactly when $`\nu` is fixed by the affine
 action. Thus the action, rather than just its infinitesimal cocycle, records the obstruction
 to an equivariant normalization.
 
 The construction is algebraic; the identity derivative of the defect is computed by
-`IsMomentMap.mvfderiv_momentDefect_one` in `EquivariantMomentMap.Basic`. No topology on the
+{name (full := TauCeti.SmoothTwoForm.IsMomentMap.mvfderiv_momentDefect_one)}`IsMomentMap.mvfderiv_momentDefect_one`
+in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic`. No topology on the
 algebraic dual is installed here, nor is the affine action a global instance.
 
 ## References
 
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §§11.4 and 12.3 (the nonequivariance cocycle and affine coadjoint action).
 -/
 
@@ -55,8 +60,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 attribute [local instance] lieGroupOne
 
-/-- The affine coadjoint action for which `μ` is equivariant. The basepoint only evaluates
-its point-independent defect; `affineCoadjointAction_eq` shows the action is independent of it.
+/-- The affine coadjoint action for which {lean}`μ` is equivariant. The basepoint only evaluates its
+point-independent defect; {forward}`affineCoadjointAction_eq` shows the action is independent of it.
 Install this action locally, not alongside a linear coadjoint action on the same carrier. -/
 @[instance_reducible]
 def affineCoadjointAction (x₀ : M) : MulAction G (Module.Dual ℝ (GroupLieAlgebra I G)) :=
@@ -123,7 +128,7 @@ theorem affineCoadjointAction_add_const_smul_add (x₀ : M)
   rw [momentDefect_add_const]
   abel
 
-/-- A normalization `μ - ν` is coadjoint-equivariant exactly when `ν` is a global fixed
+/-- A normalization $`\mu - \nu` is coadjoint-equivariant exactly when {lean}`ν` is a global fixed
 point of the affine coadjoint action. This tests all components of the group. -/
 theorem isEquivariantMomentMap_sub_const_iff (x₀ : M)
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :

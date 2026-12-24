@@ -11,113 +11,120 @@ import TauCeti.Topology.Circle.Degree
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Algebra.Group.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation angle of the spherical pendulum
 
 On the phase space of the spherical pendulum the vertical momentum satisfies
-`p₃² = 2 (h - q₃) (1 - q₃²) - j²` on the fibre `F⁻¹(h, j)` of the energy–momentum map
-`F = (H, J)` (`TauCeti.sq_snd_two_eq_of_mem_sphericalPendulumPhaseSpace`). Classically, along a
-motion the height `z = q₃` moves with velocity `p₃` and the azimuth turns with angular velocity
-`j / (1 - z²)`, so the azimuthal angle swept while the height runs once up and down between its
-turning points `z₋ < z₊` is the **rotation angle**
+$`p_3^2 = 2 (h - q_3) (1 - q_3^2) - j^2` on the fibre $`F^{-1}(h, j)` of the energy–momentum map
+$`F = (H, J)` ({name}`TauCeti.sq_snd_two_eq_of_mem_sphericalPendulumPhaseSpace`). Classically, along
+a motion the height $`z = q_3` moves with velocity $`p_3` and the azimuth turns with angular
+velocity $`j / (1 - z^2)`, so the azimuthal angle swept while the height runs once up and down
+between its turning points $`z_- < z_+` is the *rotation angle*
 
-`Θ(h, j) = 2 ∫_{z₋}^{z₊} j dz / ((1 - z²) √(2 (h - z) (1 - z²) - j²))`
+$`\Theta(h, j) = 2 \int_{z_-}^{z_+} \frac{j \, dz}{(1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2}}`
 
-(`TauCeti.sphericalPendulumRotationAngle`). It is odd in `j` and is the quadrature entering the
-rotation number of the pendulum's Liouville tori and its Hamiltonian monodromy. Here it is defined
-as the integral over the whole of `(-1, 1)`: the real square root vanishes on negative numbers,
-so the integrand vanishes at every height that does not occur in the fibre, and `Θ(h, j)` is the
-integral over the set of heights of `F⁻¹(h, j)`
-(`TauCeti.sphericalPendulumRotationAngle_eq_setIntegral`).
+({forward}`TauCeti.sphericalPendulumRotationAngle`). It is odd in $`j` and is the quadrature
+entering the rotation number of the pendulum's Liouville tori and its Hamiltonian monodromy. Here it
+is defined as the integral over the whole of $`(-1, 1)`: the real square root vanishes on negative
+numbers, so the integrand vanishes at every height that does not occur in the fibre, and
+$`\Theta(h, j)` is the integral over the set of heights of $`F^{-1}(h, j)`
+({forward}`TauCeti.sphericalPendulumRotationAngle_eq_setIntegral`).
 
-As `j → 0` the motions approach planar oscillations through the south pole, for `-1 < h < 1`, or
-planar rotations through both poles, for `h > 1`, and each passage near a pole turns the azimuth by
-almost `π`. Accordingly the rotation angle has the one-sided limits, jointly in `(h, j)`,
-* `Θ(h, j) → ±π` as `(h, j) → (h₀, 0)` with `±j > 0`, for `-1 < h₀ < 1`
-  (`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one`,
-  `TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_lt_one`);
-* `Θ(h, j) → ±2π` as `(h, j) → (h₀, 0)` with `±j > 0`, for `h₀ > 1`
-  (`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_one_lt`,
-  `TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one_lt`),
+As $`j \to 0` the motions approach planar oscillations through the south pole, for $`-1 < h < 1`, or
+planar rotations through both poles, for $`h > 1`, and each passage near a pole turns the azimuth by
+almost $`\pi`. Accordingly the rotation angle has the one-sided limits, jointly in $`(h, j)`,
+* $`\Theta(h, j) \to \pm\pi` as $`(h, j) \to (h_0, 0)` with $`\pm j > 0`, for $`-1 < h_0 < 1`
+  ({forward}`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one`,
+  {forward}`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_lt_one`);
+* $`\Theta(h, j) \to \pm2\pi` as $`(h, j) \to (h_0, 0)` with $`\pm j > 0`, for $`h_0 > 1`
+  ({forward}`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_one_lt`,
+  {forward}`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one_lt`),
 
-and in particular at a fixed energy `h`
-(`TauCeti.tendsto_sphericalPendulumRotationAngle_nhdsGT_of_lt_one` and its three companions), while
-`Θ(h, 0) = 0`.
+and in particular at a fixed energy $`h`
+({forward}`TauCeti.tendsto_sphericalPendulumRotationAngle_nhdsGT_of_lt_one` and its three
+companions), while $`\Theta(h, 0) = 0`.
 
-Away from `j = 0`, the rotation angle is continuous. At a value `(h, j)` with `j ≠ 0` lying strictly
-above the curve of relative equilibria, the radicand factors as
-`2 (h - z) (1 - z²) - j² = 2 (z - z₋) (z₊ - z) (z₃ - z)` with turning points `-1 < z₋ < z₊ < 1` and
-`z₃ = h - z₋ - z₊ > 1` (`TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_eq`). The substitution
-`z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ` absorbs both inverse square root singularities:
+Away from $`j = 0`, the rotation angle is continuous. At a value $`(h, j)` with $`j \ne 0` lying
+strictly above the curve of relative equilibria, the radicand factors as
+$`2 (h - z) (1 - z^2) - j^2 = 2 (z - z_-) (z_+ - z) (z_3 - z)` with turning points
+$`-1 < z_- < z_+ < 1` and $`z_3 = h - z_- - z_+ > 1`
+({name}`TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_eq`). The substitution
+$`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta` absorbs both inverse square root
+singularities:
 
-`Θ(h, j) = 2 ∫_{-π/2}^{π/2} j dθ / ((1 - z²) √(2 (z₃ - z)))`
+$`\Theta(h, j) = 2 \int_{-\pi/2}^{\pi/2} \frac{j \, d\theta}{(1 - z^2) \sqrt{2 (z_3 - z)}}`
 
-(`TauCeti.sphericalPendulumRotationAngle_eq_integral_sin`), an integral of a function continuous
-in `θ` and in `(h, j)`, since the turning points depend continuously on `(h, j)`. Hence `Θ` is
-continuous on these values (`TauCeti.continuousOn_sphericalPendulumRotationAngle`): it varies
-continuously along paths of such values, while across `j = 0` it jumps by the differences of the
-one-sided limits above.
+({forward}`TauCeti.sphericalPendulumRotationAngle_eq_integral_sin`), an integral of a function
+continuous in $`\theta` and in $`(h, j)`, since the turning points depend continuously on $`(h, j)`.
+Hence $`\Theta` is continuous on these values
+({forward}`TauCeti.continuousOn_sphericalPendulumRotationAngle`): it varies continuously along paths
+of such values, while across $`j = 0` it jumps by the differences of the one-sided limits above.
 
-These jumps are `2π` across `j = 0` at energies `-1 < h < 1` and `4π` at energies `h > 1`, so
-modulo `2π` the one-sided limits agree on both rays, but the jumps of a lift do not cancel around
-the focus–focus value `(1, 0)` of `F`. Precisely, along the counterclockwise circle
-`γ(t) = (1 + r cos t, r sin t)`, `t ∈ [0, 2π]`, of radius `r > 0`, if it runs above the curve of
-relative equilibria off the axis, every function `L` continuous on `[0, 2π]` that agrees with
-`Θ ∘ γ` modulo `2π` off the axis satisfies `L(2π) = L(0) - 2π`
-(`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`), and more generally a
-continuous lift of `m Θ ∘ γ` for an integer `m` drops by `2πm`
-(`TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`).
-The circles of radius `r ≤ 1` run above the curve of relative equilibria off the axis
-(`TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`,
-`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle_of_le_one`).
-Such a lift exists: `Θ ∘ γ` on the upper half-circle and `Θ ∘ γ + 2π` on the lower one join
-continuously, from `2π` at `t = 0` to `0` at `t = 2π`
-(`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`).
-This drop of the rotation angle is the input to the classical computation of the Hamiltonian
-monodromy of the pendulum around `(1, 0)`.
+These jumps are $`2\pi` across $`j = 0` at energies $`-1 < h < 1` and $`4\pi` at energies $`h > 1`,
+so modulo $`2\pi` the one-sided limits agree on both rays, but the jumps of a lift do not cancel
+around the focus–focus value $`(1, 0)` of $`F`. Precisely, along the counterclockwise circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, $`t \in [0, 2\pi]`, of radius $`r > 0`, if it runs above
+the curve of relative equilibria off the axis, every function $`L` continuous on $`[0, 2\pi]` that
+agrees with $`\Theta \circ \gamma` modulo $`2\pi` off the axis satisfies $`L(2\pi) = L(0) - 2\pi`
+({forward}`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`), and more
+generally a continuous lift of $`m \Theta \circ \gamma` for an integer $`m` drops by $`2\pi m`
+({forward}`TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`).
+The circles of radius $`r \le 1` run above the curve of relative equilibria off the axis
+({name}`TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`,
+{forward}`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle_of_le_one`). Such a
+lift exists: $`\Theta \circ \gamma` on the upper half-circle and $`\Theta \circ \gamma + 2\pi` on
+the lower one join continuously, from $`2\pi` at $`t = 0` to $`0` at $`t = 2\pi`
+({forward}`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`). This drop of the
+rotation angle is the input to the classical computation of the Hamiltonian monodromy of the
+pendulum around $`(1, 0)`.
 
 ## Implementation notes
 
-The proof of the limits splits `(-1, 1)` at heights close to the zeros of
-`f_h(z) = 2 (h - z) (1 - z²)`, uniformly for `h` near `h₀`. Near the south pole `z = -1`, where
-`f_h` has a simple zero with `f_h' > 0`, the integrand is `ψ_h f_h' j / (f_h √(f_h - j²))` with
-`ψ_h = 4 (h - z) / f_h'`, and this contributes `ψ_{h₀}(-1) π = π` in the limit by the concentration
-lemma `TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`. For `h₀ > 1` the reflection
-`z ↦ -z` reduces the north pole `z = 1` to the same lemma, and it contributes `π` too. For
-`-1 < h₀ < 1` the upper zero of `f_h` is the turning point `z = h`, which moves with `h`; the
-reflected weight is at most `4 (h - c) / (-f_h')` on `[c, h]`, so a cut `c` close to `h₀` makes this
-contribution small (`TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`). Away from the zeros of
-`f_h` the integrand is `O(j)` uniformly.
+The proof of the limits splits $`(-1, 1)` at heights close to the zeros of
+$`f_h(z) = 2 (h - z) (1 - z^2)`, uniformly for $`h` near $`h_0`. Near the south pole $`z = -1`,
+where $`f_h` has a simple zero with $`f_h' > 0`, the integrand is
+$`\psi_h f_h' j / (f_h \sqrt{f_h - j^2})` with $`\psi_h = 4 (h - z) / f_h'`, and this contributes
+$`\psi_{h_0}(-1) \pi = \pi` in the limit by the concentration lemma
+{name}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`. For $`h_0 > 1` the
+reflection $`z \mapsto -z` reduces the north pole $`z = 1` to the same lemma, and it contributes
+$`\pi` too. For $`-1 < h_0 < 1` the upper zero of $`f_h` is the turning point $`z = h`, which moves
+with $`h`; the reflected weight is at most $`4 (h - c) / (-f_h')` on $`[c, h]`, so a cut $`c` close
+to $`h_0` makes this contribution small
+({name}`TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`). Away from the zeros of $`f_h` the
+integrand is $`O(j)` uniformly.
 
 ## Main declarations
 
-* `TauCeti.sphericalPendulumRotationAngle`: the rotation angle `Θ(h, j)`.
-* `TauCeti.sphericalPendulumRotationAngle_eq_setIntegral`: `Θ(h, j)` as an integral over the
-  heights of the fibre `F⁻¹(h, j)`.
-* `TauCeti.sphericalPendulumRotationAngle_neg_right`: `Θ(h, -j) = -Θ(h, j)`.
-* `TauCeti.sphericalPendulumRotationAngle_eq_integral`: `Θ(h, j)` as an integral between the
-  turning points.
-* `TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one` and its
-  three companions: the one-sided limits of `Θ(h, j)` as `(h, j) → (h₀, 0)`.
-* `TauCeti.tendsto_sphericalPendulumRotationAngle_nhdsGT_of_lt_one` and its three companions: the
-  one-sided limits of `Θ(h, j)` as `j → 0` at a fixed energy.
-* `TauCeti.sphericalPendulumRotationAngle_eq_integral_sin`: `Θ(h, j)` as an integral of a
-  continuous function over `[-π/2, π/2]`.
-* `TauCeti.continuousOn_sphericalPendulumRotationAngle`: `Θ` is continuous on the values with
-  `j ≠ 0` above the curve of relative equilibria.
-* `TauCeti.tendsto_sphericalPendulumRotationAngle_circle`: the one-sided limits of `Θ` along a
-  circle about the focus–focus value, where it crosses the axis `j = 0`.
-* `TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`: a continuous lift of `Θ`
-  modulo `2π` along a circle about the focus–focus value.
-* `TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`: a continuous lift of `Θ`
-  modulo `2π` decreases by `2π` once around the focus–focus value.
-* `TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`:
-  a continuous lift of `m Θ` modulo `2π` decreases by `2πm`.
+* {forward}`TauCeti.sphericalPendulumRotationAngle`: the rotation angle $`\Theta(h, j)`.
+* {forward}`TauCeti.sphericalPendulumRotationAngle_eq_setIntegral`: $`\Theta(h, j)` as an integral
+  over the heights of the fibre $`F^{-1}(h, j)`.
+* {forward}`TauCeti.sphericalPendulumRotationAngle_neg_right`: $`\Theta(h, -j) = -\Theta(h, j)`.
+* {forward}`TauCeti.sphericalPendulumRotationAngle_eq_integral`: $`\Theta(h, j)` as an integral
+  between the turning points.
+* {forward}`TauCeti.tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one` and
+  its three companions: the one-sided limits of $`\Theta(h, j)` as $`(h, j) \to (h_0, 0)`.
+* {forward}`TauCeti.tendsto_sphericalPendulumRotationAngle_nhdsGT_of_lt_one` and its three
+  companions: the one-sided limits of $`\Theta(h, j)` as $`j \to 0` at a fixed energy.
+* {forward}`TauCeti.sphericalPendulumRotationAngle_eq_integral_sin`: $`\Theta(h, j)` as an integral
+  of a continuous function over $`[-\pi/2, \pi/2]`.
+* {forward}`TauCeti.continuousOn_sphericalPendulumRotationAngle`: $`\Theta` is continuous on the
+  values with $`j \ne 0` above the curve of relative equilibria.
+* {forward}`TauCeti.tendsto_sphericalPendulumRotationAngle_circle`: the one-sided limits of
+  $`\Theta` along a circle about the focus–focus value, where it crosses the axis $`j = 0`.
+* {forward}`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`: a continuous lift of
+  $`\Theta` modulo $`2\pi` along a circle about the focus–focus value.
+* {forward}`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`: a continuous
+  lift of $`\Theta` modulo $`2\pi` decreases by $`2\pi` once around the focus–focus value.
+* {forward}`TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`:
+  a continuous lift of $`m \Theta` modulo $`2\pi` decreases by $`2\pi m`.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum).
 * K. Efstathiou, A. Giacobbe, P. Mardešić and D. Sugny, *Rotation forms and local Hamiltonian
   monodromy*, arXiv:1608.01579, Sections II–III.
@@ -130,10 +137,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The **rotation angle** `Θ(h, j) = 2 ∫ j dz / ((1 - z²) √(2 (h - z) (1 - z²) - j²))` of the
-spherical pendulum at energy `h` and vertical angular momentum `j`. The integral runs over
-`(-1, 1)`, but the integrand vanishes at every height `z` with `2 (h - z) (1 - z²) ≤ j²`, so for a
-regular value it is the integral between the two turning points of the height. -/
+/-- The *rotation angle*
+$`\Theta(h, j) = 2 \int \frac{j \, dz}{(1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2}}` of the spherical
+pendulum at energy {lean}`h` and vertical angular momentum {lean}`j`. The integral runs over
+$`(-1, 1)`, but the integrand vanishes at every height $`z` with $`2 (h - z) (1 - z^2) \le j^2`, so
+for a regular value it is the integral between the two turning points of the height. -/
 noncomputable def sphericalPendulumRotationAngle (h j : ℝ) : ℝ :=
   2 * ∫ z in (-1)..1, j / ((1 - z ^ 2) * √(2 * (h - z) * (1 - z ^ 2) - j ^ 2))
 
@@ -143,9 +151,9 @@ theorem sphericalPendulumRotationAngle_def (h j : ℝ) :
   (rfl)
 
 /-- The rotation angle is the integral over the set
-`{z ∈ [-1, 1] | z ≤ h ∧ j² ≤ 2 (h - z) (1 - z²)}`, which is the set of heights `q₃` of the points
-of the fibre `F⁻¹(h, j)` of the energy–momentum map
-(`TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap`). -/
+$`\{z \in [-1, 1] \mid z \le h \land j^2 \le 2 (h - z) (1 - z^2)\}`, which is the set of heights
+$`q_3` of the points of the fibre $`F^{-1}(h, j)` of the energy–momentum map
+({name}`TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap`). -/
 theorem sphericalPendulumRotationAngle_eq_setIntegral (h j : ℝ) :
     sphericalPendulumRotationAngle h j =
       2 * ∫ z in {z | z ∈ Icc (-1) 1 ∧ z ≤ h ∧ j ^ 2 ≤ 2 * (h - z) * (1 - z ^ 2)},
@@ -176,7 +184,7 @@ theorem sphericalPendulumRotationAngle_zero_right (h : ℝ) :
   simp [sphericalPendulumRotationAngle_def]
 
 /-- Above the curve of relative equilibria, the rotation angle is twice the integral of
-`j / ((1 - z²) √(2 (h - z) (1 - z²) - j²))` between the turning points `z₋ < z₊`. -/
+$`j / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2})` between the turning points $`z_- < z_+`. -/
 theorem sphericalPendulumRotationAngle_eq_integral {h j z₀ : ℝ} (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     sphericalPendulumRotationAngle h j =
@@ -185,9 +193,9 @@ theorem sphericalPendulumRotationAngle_eq_integral {h j z₀ : ℝ} (hj : j ≠ 
   simp only [sphericalPendulumRotationAngle_def, ← div_div]
   rw [integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq hj hz₀ hV fun z ↦ j / (1 - z ^ 2)]
 
-/-! ### The limits of the rotation angle as `j → 0` -/
+/-! ### The limits of the rotation angle as $`j \to 0` -/
 
-/-- The derivative of `2 (h - σ z) (1 - z²)` in `z`. -/
+/-- The derivative of $`2 (h - \sigma z) (1 - z^2)` in {lean}`z`. -/
 private theorem hasDerivAt_two_mul_sub_mul_mul_one_sub_sq (h σ z : ℝ) :
     HasDerivAt (fun z ↦ 2 * (h - σ * z) * (1 - z ^ 2))
       (6 * σ * z ^ 2 - 4 * h * z - 2 * σ) z := by
@@ -200,7 +208,7 @@ private theorem hasDerivAt_two_mul_sub_mul_mul_one_sub_sq (h σ z : ℝ) :
     ring
 
 /-- The pointwise identity behind the comparison with the kernel of
-`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`. -/
+{name}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`. -/
 private theorem two_mul_div_mul_sqrt_eq {u v j d : ℝ} (hd : d ≠ 0) :
     2 * (j / (v * √(2 * u * v - j ^ 2))) =
       4 * u / d * (d * j / (2 * u * v * √(2 * u * v - j ^ 2))) := by
@@ -213,13 +221,13 @@ private theorem two_mul_div_mul_sqrt_eq {u v j d : ℝ} (hd : d ≠ 0) :
   field_simp
   ring
 
-/-- The integrand vanishes at every height `z` with `2 (h - z) (1 - z²) ≤ 0`. -/
+/-- The integrand vanishes at every height {lean}`z` with $`2 (h - z) (1 - z^2) \le 0`. -/
 private theorem two_mul_div_mul_sqrt_eq_zero {h j z : ℝ} (hz : 2 * (h - z) * (1 - z ^ 2) ≤ 0) :
     2 * (j / ((1 - z ^ 2) * √(2 * (h - z) * (1 - z ^ 2) - j ^ 2))) = 0 := by
   rw [Real.sqrt_eq_zero'.2 (by nlinarith [sq_nonneg j]), mul_zero, div_zero, mul_zero]
 
-/-- For `h ≥ -1` the integrand `2 j / ((1 - z²) √(2 (h - z) (1 - z²) - j²))` vanishes on `[h, 1]`,
-where `2 (h - z) (1 - z²) ≤ 0`. -/
+/-- For $`h \ge -1` the integrand $`2 j / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2})` vanishes on
+$`[h, 1]`, where $`2 (h - z) (1 - z^2) \le 0`. -/
 private theorem eqOn_two_mul_div_mul_sqrt_zero {h j : ℝ} (hh : -1 ≤ h) :
     EqOn (fun z ↦ 2 * (j / ((1 - z ^ 2) * √(2 * (h - z) * (1 - z ^ 2) - j ^ 2)))) 0
       (Icc h 1) := fun z hz ↦ by
@@ -227,8 +235,8 @@ private theorem eqOn_two_mul_div_mul_sqrt_zero {h j : ℝ} (hh : -1 ≤ h) :
   have h₁ : 0 ≤ 1 - z ^ 2 := by nlinarith [hz.1, hz.2]
   nlinarith [mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 hz.1) h₁]
 
-/-- A continuous function on `ℝ × ℝ` that is positive at `(h₀, z₀)` is positive on a square
-`[h₀ - δ, h₀ + δ] × [z₀ - δ, z₀ + δ]`. -/
+/-- A continuous function on $`\mathbb{R} \times \mathbb{R}` that is positive at $`(h_0, z_0)` is
+positive on a square $`[h_0 - \delta, h_0 + \delta] \times [z_0 - \delta, z_0 + \delta]`. -/
 private theorem exists_forall_Icc_pos {F : ℝ × ℝ → ℝ} (hF : Continuous F) {h₀ z₀ : ℝ}
     (h : 0 < F (h₀, z₀)) : ∃ δ > 0, ∀ h ∈ Icc (h₀ - δ) (h₀ + δ), ∀ z ∈ Icc (z₀ - δ) (z₀ + δ),
       0 < F (h, z) := by
@@ -237,21 +245,22 @@ private theorem exists_forall_Icc_pos {F : ℝ × ℝ → ℝ} (hF : Continuous 
   rw [← closedBall_prod_same, Real.closedBall_eq_Icc, Real.closedBall_eq_Icc] at hsub
   exact ⟨δ, hδ, fun h hh z hz ↦ hsub ⟨hh, hz⟩⟩
 
-/-- Along the values `(h, j)` with `j > 0` tending to `(h₀, 0)`, the momentum `j` tends to `0⁺`. -/
+/-- Along the values $`(h, j)` with $`j > 0` tending to $`(h_0, 0)`, the momentum $`j` tends to
+$`0^+`. -/
 private theorem tendsto_snd_nhdsWithin_snd_pos (h₀ : ℝ) :
     Tendsto Prod.snd (𝓝[{c : ℝ × ℝ | 0 < c.2}] (h₀, 0)) (𝓝[>] 0) :=
   continuous_snd.continuousWithinAt.tendsto_nhdsWithin fun _ hc ↦ hc
 
-/-- Along the values `(h, j)` with `j > 0` tending to `(h₀, 0)`, the energy eventually lies in
-every interval `[h₀ - δ, h₀ + δ]` with `δ > 0`. -/
+/-- Along the values $`(h, j)` with $`j > 0` tending to $`(h_0, 0)`, the energy eventually lies in
+every interval $`[h_0 - \delta, h_0 + \delta]` with $`\delta > 0`. -/
 private theorem eventually_fst_mem_Icc_nhdsWithin_snd_pos {h₀ δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ c in 𝓝[{c : ℝ × ℝ | 0 < c.2}] (h₀, 0), c.1 ∈ Icc (h₀ - δ) (h₀ + δ) :=
   ((continuous_fst.tendsto (h₀, 0)).mono_left nhdsWithin_le_nhds).eventually
     (Icc_mem_nhds (by linarith) (by linarith))
 
-/-- The weight `ψ_h(z) = 4 (h - σ z) / f_h'(z)` at the pole `z = -1` of
-`f_h(z) = 2 (h - σ z) (1 - z²)` tends to `ψ_{h₀}(-1) = 1` as `(h, j) → (h₀, 0)` with `j > 0` and
-`z → -1⁺`, when `f_{h₀}'(-1) = 4 (h₀ + σ)` is positive. -/
+/-- The weight $`\psi_h(z) = 4 (h - \sigma z) / f_h'(z)` at the pole $`z = -1` of
+$`f_h(z) = 2 (h - \sigma z) (1 - z^2)` tends to $`\psi_{h_0}(-1) = 1` as $`(h, j) \to (h_0, 0)` with
+$`j > 0` and $`z \to -1^+`, when $`f_{h_0}'(-1) = 4 (h_0 + \sigma)` is positive. -/
 private theorem tendsto_uncurry_poleWeight {σ h₀ : ℝ}
     (hD0 : 0 < 6 * σ * (-1) ^ 2 - 4 * h₀ * -1 - 2 * σ) :
     Tendsto (Function.uncurry fun (c : ℝ × ℝ) (z : ℝ) ↦
@@ -267,9 +276,9 @@ private theorem tendsto_uncurry_poleWeight {σ h₀ : ℝ}
   rw [nhds_prod_eq]
   exact prod_mono nhdsWithin_le_nhds nhdsWithin_le_nhds
 
-/-- If `f_{h₀}(z) = 2 (h₀ - σ z) (1 - z²)`, which vanishes at `z = -1`, has positive derivative on
-`[-1, q]`, then at each `x ∈ (-1, q]` the value `f_h(x)` stays above a positive constant as
-`(h, j) → (h₀, 0)` with `j > 0`. -/
+/-- If $`f_{h_0}(z) = 2 (h_0 - \sigma z) (1 - z^2)`, which vanishes at $`z = -1`, has positive
+derivative on $`[-1, q]`, then at each $`x \in (-1, q]` the value $`f_h(x)` stays above a positive
+constant as $`(h, j) \to (h_0, 0)` with $`j > 0`. -/
 private theorem exists_pos_eventually_le_pole {σ h₀ q : ℝ} (hq : -1 < q)
     (hd : ∀ z ∈ Icc (-1) q, 0 < 6 * σ * z ^ 2 - 4 * h₀ * z - 2 * σ) {x : ℝ}
     (hx : x ∈ Ioc (-1) q) :
@@ -284,12 +293,12 @@ private theorem exists_pos_eventually_le_pole {σ h₀ q : ℝ} (hq : -1 < q)
   exact (((by fun_prop : Continuous fun c : ℝ × ℝ ↦ 2 * (c.1 - σ * x) * (1 - x ^ 2)).tendsto
     (h₀, 0)).mono_left nhdsWithin_le_nhds).eventually (le_mem_nhds (half_lt_self hpos))
 
-/-- **The contribution of a pole.** Let `f_h(z) = 2 (h - σ z) (1 - z²)`, which vanishes at
-`z = -1`, have positive derivative on `[-1, q]` for every `h` in `[h₀ - δ, h₀ + δ]`. Then the
-integral of `2 j / ((1 - z²) √(f_h(z) - j²))` over `[-1, q]` is eventually defined and tends to
-`π` as `(h, j) → (h₀, 0)` with `j > 0`. This is the concentration lemma
-`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto` for the weight
-`ψ_h = 4 (h - σ z) / f_h'`, whose value at the pole is `1`. -/
+/-- *The contribution of a pole.* Let $`f_h(z) = 2 (h - \sigma z) (1 - z^2)`, which vanishes at
+$`z = -1`, have positive derivative on $`[-1, q]` for every $`h` in $`[h_0 - \delta, h_0 + \delta]`.
+Then the integral of $`2 j / ((1 - z^2) \sqrt{f_h(z) - j^2})` over $`[-1, q]` is eventually defined
+and tends to $`\pi` as $`(h, j) \to (h_0, 0)` with $`j > 0`. This is the concentration lemma
+{name}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto` for the weight
+$`\psi_h = 4 (h - \sigma z) / f_h'`, whose value at the pole is $`1`. -/
 private theorem tendsto_integral_pole {σ h₀ q δ : ℝ} (hq : -1 < q) (hδ : 0 < δ)
     (hd : ∀ h ∈ Icc (h₀ - δ) (h₀ + δ), ∀ z ∈ Icc (-1) q,
       0 < 6 * σ * z ^ 2 - 4 * h * z - 2 * σ) :
@@ -346,9 +355,10 @@ private theorem tendsto_integral_pole {σ h₀ q δ : ℝ} (hq : -1 < q) (hδ : 
   filter_upwards [hbox] with c hc
   exact (intervalIntegral.integral_congr (heq c hc)).symm
 
-/-- **The regular part.** If `1 - z²` and `h - z` are positive for `z ∈ [p, q]` and `h` in
-`[h₀ - δ, h₀ + δ]`, the integral of `2 j / ((1 - z²) √(2 (h - z) (1 - z²) - j²))` over `[p, q]` is
-eventually defined and tends to `0` as `(h, j) → (h₀, 0)` with `j > 0`. -/
+/-- *The regular part.* If $`1 - z^2` and $`h - z` are positive for $`z \in [p, q]` and $`h` in
+$`[h_0 - \delta, h_0 + \delta]`, the integral of
+$`2 j / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2})` over $`[p, q]` is eventually defined and tends
+to $`0` as $`(h, j) \to (h_0, 0)` with $`j > 0`. -/
 private theorem tendsto_integral_regular {h₀ p q δ : ℝ} (hpq : p ≤ q) (hδ : 0 < δ)
     (hpos : ∀ h ∈ Icc (h₀ - δ) (h₀ + δ), ∀ z ∈ Icc p q, 0 < 1 - z ^ 2 ∧ 0 < h - z) :
     (∀ᶠ c in 𝓝[{c : ℝ × ℝ | 0 < c.2}] (h₀, 0), IntervalIntegrable (fun z ↦
@@ -406,12 +416,12 @@ private theorem tendsto_integral_regular {h₀ p q δ : ℝ} (hpq : p ≤ q) (h�
       ← mul_div_assoc]
     exact div_le_div_of_nonneg_left (by positivity) hden_pos (hden c hc hc2 z hz')
 
-/-- **The contribution of the turning point `z = h`.** Let `-1 ≤ c < h ≤ 1` and let the derivative
-`6 z² - 4 h z - 2` of `f_h(z) = 2 (h - z) (1 - z²)` be at most `-m < 0` on `[c, h]`. For `j > 0`
-the integrand `2 j / ((1 - z²) √(f_h(z) - j²))` vanishes on `[h, 1]`, and on `[c, h]` it is the
-weight `4 (h - z) / (-f_h'(z))`, at most `4 (h - c) / m`, against the kernel of `f_h` reflected at
-`z = h`. So its integral over `[c, 1]` is defined and at most `4 (h - c) / m · π` in absolute
-value. -/
+/-- *The contribution of the turning point $`z = h`.* Let $`-1 \le c < h \le 1` and let the
+derivative $`6 z^2 - 4 h z - 2` of $`f_h(z) = 2 (h - z) (1 - z^2)` be at most $`-m < 0` on
+$`[c, h]`. For $`j > 0` the integrand $`2 j / ((1 - z^2) \sqrt{f_h(z) - j^2})` vanishes on
+$`[h, 1]`, and on $`[c, h]` it is the weight $`4 (h - z) / (-f_h'(z))`, at most
+{lean}`4 * (h - c) / m`, against the kernel of $`f_h` reflected at $`z = h`. So its integral over
+$`[c, 1]` is defined and at most $`4 (h - c) / m \cdot \pi` in absolute value. -/
 private theorem abs_integral_turningPoint_le {h j c m : ℝ} (hj : 0 < j) (hc : -1 ≤ c)
     (hch : c < h) (hh : h ≤ 1) (hm : 0 < m)
     (hd : ∀ z ∈ Icc c h, 6 * z ^ 2 - 4 * h * z - 2 ≤ -m) :
@@ -469,8 +479,9 @@ private theorem abs_integral_turningPoint_le {h j c m : ℝ} (hj : 0 < j) (hc : 
   rw [abs_div, abs_of_nonneg (by linarith [hw.1]), abs_of_pos (hm.trans_le hden)]
   exact div_le_div₀ (by linarith [hw.1]) (by linarith [hw.2]) hm hden
 
-/-- The rotation angle is the sum of the integrals of `2 j / ((1 - z²) √(2 (h - z) (1 - z²) - j²))`
-over `[-1, a]`, `[a, c]` and `[c, 1]`, when these are defined. -/
+/-- The rotation angle is the sum of the integrals of
+$`2 j / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2})` over $`[-1, a]`, $`[a, c]` and $`[c, 1]`, when
+these are defined. -/
 private theorem sphericalPendulumRotationAngle_eq_add {h j a c : ℝ}
     (h₁ : IntervalIntegrable (fun z ↦
       2 * (j / ((1 - z ^ 2) * √(2 * (h - z) * (1 - z ^ 2) - j ^ 2)))) volume (-1) a)
@@ -486,9 +497,9 @@ private theorem sphericalPendulumRotationAngle_eq_add {h j a c : ℝ}
     ← intervalIntegral.integral_add_adjacent_intervals (h₁.trans h₂) h₃,
     ← intervalIntegral.integral_add_adjacent_intervals h₁ h₂]
 
-/-- **The south pole.** For `h₀ > -1` and any `a₀ > -1` there is a cut `a ∈ (-1, a₀]` such that
-the integral of `2 j / ((1 - z²) √(2 (h - z) (1 - z²) - j²))` over `[-1, a]` is eventually defined
-and tends to `π` as `(h, j) → (h₀, 0)` with `j > 0`. -/
+/-- *The south pole.* For $`h_0 > -1` and any $`a_0 > -1` there is a cut $`a \in (-1, a_0]` such
+that the integral of $`2 j / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2})` over $`[-1, a]` is
+eventually defined and tends to $`\pi` as $`(h, j) \to (h_0, 0)` with $`j > 0`. -/
 private theorem exists_tendsto_integral_southPole {h₀ a₀ : ℝ} (h₁ : -1 < h₀) (ha₀ : -1 < a₀) :
     ∃ a ∈ Ioc (-1) a₀,
       (∀ᶠ c in 𝓝[{c : ℝ × ℝ | 0 < c.2}] (h₀, 0), IntervalIntegrable (fun z ↦
@@ -508,8 +519,8 @@ private theorem exists_tendsto_integral_southPole {h₀ a₀ : ℝ} (h₁ : -1 <
   simp only [one_mul] at hint hlim
   exact ⟨_, ⟨by linarith, by linarith⟩, hint, hlim⟩
 
-/-- **Planar rotations.** For `h₀ > 1`, the rotation angle `Θ(h, j)` tends to `2π` as
-`(h, j) → (h₀, 0)` with `j > 0`. Each of the two poles of the sphere contributes `π`. -/
+/-- *Planar rotations.* For $`h_0 > 1`, the rotation angle $`\Theta(h, j)` tends to $`2\pi` as
+$`(h, j) \to (h_0, 0)` with $`j > 0`. Each of the two poles of the sphere contributes $`\pi`. -/
 theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_one_lt {h₀ : ℝ}
     (h₁ : 1 < h₀) :
     Tendsto (Function.uncurry sphericalPendulumRotationAngle)
@@ -556,9 +567,9 @@ theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_one
   filter_upwards [hint₁, hint₂, hint₃'] with c hc₁ hc₂ hc₃
   exact (sphericalPendulumRotationAngle_eq_add hc₁ hc₂ hc₃).symm
 
-/-- **Planar oscillations.** For `-1 < h₀ < 1`, the rotation angle `Θ(h, j)` tends to `π` as
-`(h, j) → (h₀, 0)` with `j > 0`. The south pole contributes `π` and the turning point near
-`z = h` contributes nothing. -/
+/-- *Planar oscillations.* For $`-1 < h_0 < 1`, the rotation angle $`\Theta(h, j)` tends to $`\pi`
+as $`(h, j) \to (h_0, 0)` with $`j > 0`. The south pole contributes $`\pi` and the turning point
+near $`z = h` contributes nothing. -/
 theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one {h₀ : ℝ}
     (h₁ : -1 < h₀) (h₂ : h₀ < 1) :
     Tendsto (Function.uncurry sphericalPendulumRotationAngle)
@@ -607,16 +618,16 @@ theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_
   obtain ⟨h₅, h₆⟩ := abs_le.1 hb₃
   exact abs_sub_lt_iff.2 ⟨by linarith, by linarith⟩
 
-/-- Along the values `(h, j)` with `j < 0` tending to `(h₀, 0)`, the reflection `j ↦ -j` tends to
-`(h₀, 0)` with `j > 0`. -/
+/-- Along the values $`(h, j)` with $`j < 0` tending to $`(h_0, 0)`, the reflection $`j \mapsto -j`
+tends to $`(h_0, 0)` with $`j > 0`. -/
 private theorem tendsto_prodMk_neg_nhdsWithin_snd_neg (h₀ : ℝ) :
     Tendsto (fun c : ℝ × ℝ ↦ (c.1, -c.2)) (𝓝[{c : ℝ × ℝ | c.2 < 0}] (h₀, 0))
       (𝓝[{c : ℝ × ℝ | 0 < c.2}] (h₀, 0)) := by
   simpa using (by fun_prop : Continuous fun c : ℝ × ℝ ↦ (c.1, -c.2)).continuousWithinAt
     |>.tendsto_nhdsWithin (x := (h₀, 0)) fun _ hc ↦ neg_pos.2 hc
 
-/-- For `h₀ > 1`, the rotation angle `Θ(h, j)` tends to `-2π` as `(h, j) → (h₀, 0)` with
-`j < 0`. -/
+/-- For $`h_0 > 1`, the rotation angle $`\Theta(h, j)` tends to $`-2\pi` as $`(h, j) \to (h_0, 0)`
+with $`j < 0`. -/
 theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one_lt {h₀ : ℝ}
     (h₁ : 1 < h₀) :
     Tendsto (Function.uncurry sphericalPendulumRotationAngle)
@@ -625,8 +636,8 @@ theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one
     (tendsto_prodMk_neg_nhdsWithin_snd_neg h₀)).neg.congr fun c ↦ by
       simp [Function.uncurry_def]
 
-/-- For `-1 < h₀ < 1`, the rotation angle `Θ(h, j)` tends to `-π` as `(h, j) → (h₀, 0)` with
-`j < 0`. -/
+/-- For $`-1 < h_0 < 1`, the rotation angle $`\Theta(h, j)` tends to $`-\pi` as
+$`(h, j) \to (h_0, 0)` with $`j < 0`. -/
 theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_lt_one {h₀ : ℝ}
     (h₁ : -1 < h₀) (h₂ : h₀ < 1) :
     Tendsto (Function.uncurry sphericalPendulumRotationAngle)
@@ -635,53 +646,58 @@ theorem tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_lt_
     (tendsto_prodMk_neg_nhdsWithin_snd_neg h₀)).neg.congr fun c ↦ by
       simp [Function.uncurry_def]
 
-/-- As `j → 0⁺` at a fixed energy `h`, the value `(h, j)` tends to `(h, 0)` with `j > 0`. -/
+/-- As $`j \to 0^+` at a fixed energy {lean}`h`, the value $`(h, j)` tends to $`(h, 0)` with
+$`j > 0`. -/
 private theorem tendsto_prodMk_nhdsGT (h : ℝ) :
     Tendsto (fun j : ℝ ↦ (h, j)) (𝓝[>] 0) (𝓝[{c : ℝ × ℝ | 0 < c.2}] (h, 0)) :=
   (by fun_prop : Continuous fun j : ℝ ↦ (h, j)).continuousWithinAt.tendsto_nhdsWithin
     fun _ hj ↦ hj
 
-/-- As `j → 0⁻` at a fixed energy `h`, the value `(h, j)` tends to `(h, 0)` with `j < 0`. -/
+/-- As $`j \to 0^-` at a fixed energy {lean}`h`, the value $`(h, j)` tends to $`(h, 0)` with
+$`j < 0`. -/
 private theorem tendsto_prodMk_nhdsLT (h : ℝ) :
     Tendsto (fun j : ℝ ↦ (h, j)) (𝓝[<] 0) (𝓝[{c : ℝ × ℝ | c.2 < 0}] (h, 0)) :=
   (by fun_prop : Continuous fun j : ℝ ↦ (h, j)).continuousWithinAt.tendsto_nhdsWithin
     fun _ hj ↦ hj
 
-/-- For `-1 < h < 1`, the rotation angle tends to `π` as `j → 0⁺`. -/
+/-- For $`-1 < h < 1`, the rotation angle tends to $`\pi` as $`j \to 0^+`. -/
 theorem tendsto_sphericalPendulumRotationAngle_nhdsGT_of_lt_one {h : ℝ} (h₁ : -1 < h)
     (h₂ : h < 1) : Tendsto (sphericalPendulumRotationAngle h) (𝓝[>] 0) (𝓝 π) :=
   (tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_lt_one h₁ h₂).comp
     (tendsto_prodMk_nhdsGT h)
 
-/-- For `h > 1`, the rotation angle tends to `2π` as `j → 0⁺`. -/
+/-- For $`h > 1`, the rotation angle tends to $`2\pi` as $`j \to 0^+`. -/
 theorem tendsto_sphericalPendulumRotationAngle_nhdsGT_of_one_lt {h : ℝ} (h₁ : 1 < h) :
     Tendsto (sphericalPendulumRotationAngle h) (𝓝[>] 0) (𝓝 (2 * π)) :=
   (tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_pos_of_one_lt h₁).comp
     (tendsto_prodMk_nhdsGT h)
 
-/-- For `-1 < h < 1`, the rotation angle tends to `-π` as `j → 0⁻`. -/
+/-- For $`-1 < h < 1`, the rotation angle tends to $`-\pi` as $`j \to 0^-`. -/
 theorem tendsto_sphericalPendulumRotationAngle_nhdsLT_of_lt_one {h : ℝ} (h₁ : -1 < h)
     (h₂ : h < 1) : Tendsto (sphericalPendulumRotationAngle h) (𝓝[<] 0) (𝓝 (-π)) :=
   (tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_lt_one h₁ h₂).comp
     (tendsto_prodMk_nhdsLT h)
 
-/-- For `h > 1`, the rotation angle tends to `-2π` as `j → 0⁻`. -/
+/-- For $`h > 1`, the rotation angle tends to $`-2\pi` as $`j \to 0^-`. -/
 theorem tendsto_sphericalPendulumRotationAngle_nhdsLT_of_one_lt {h : ℝ} (h₁ : 1 < h) :
     Tendsto (sphericalPendulumRotationAngle h) (𝓝[<] 0) (𝓝 (-(2 * π))) :=
   (tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one_lt h₁).comp
     (tendsto_prodMk_nhdsLT h)
 
-/-! ### Continuity of the rotation angle away from `j = 0` -/
+/-! ### Continuity of the rotation angle away from $`j = 0` -/
 
 section Continuity
 
 variable {h j z₀ : ℝ}
 
-/-- **The rotation angle as a regular integral.** For `j ≠ 0` and `(h, j)` strictly above the
-curve of relative equilibria, the substitution `z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ` between
-the turning points `z₋ < z₊` turns the rotation angle into the integral
-`Θ(h, j) = 2 ∫_{-π/2}^{π/2} j dθ / ((1 - z²) √(2 (z₃ - z)))`, where `z₃ = h - z₋ - z₊` is the
-third root of the radicand. Its integrand is continuous, since `-1 < z₋ ≤ z ≤ z₊ < 1 < z₃`. -/
+/-- *The rotation angle as a regular integral.* For $`j \ne 0` and $`(h, j)` strictly above the
+curve of relative equilibria, the substitution
+$`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta` between the turning points $`z_- < z_+`
+turns the rotation angle into the integral
+$`\Theta(h, j) = 2 \int_{-\pi/2}^{\pi/2} \frac{j \, d\theta}{(1 - z^2) \sqrt{2 (z_3 - z)}}`, where
+$`z_3 = h - z_- - z_+` is the third root of the radicand. Its integrand is continuous, since
+$`-1 < z_- \le z \le z_+ < 1 < z_3`.
+-/
 theorem sphericalPendulumRotationAngle_eq_integral_sin (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     sphericalPendulumRotationAngle h j =
@@ -698,9 +714,9 @@ theorem sphericalPendulumRotationAngle_eq_integral_sin (hj : j ≠ 0) (hz₀ : z
   simp only [sphericalPendulumRotationAngle_def, ← div_div]
   rw [integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin hj hz₀ hV]
 
-/-- **Continuity of the rotation angle.** The rotation angle `Θ(h, j)` is continuous on the
-values `(h, j)` with `j ≠ 0` lying strictly above the curve of relative equilibria, that is, with
-`V_j(z) < h` for some height `z ∈ (-1, 1)`. -/
+/-- *Continuity of the rotation angle.* The rotation angle $`\Theta(h, j)` is continuous on the
+values $`(h, j)` with $`j \ne 0` lying strictly above the curve of relative equilibria, that is,
+with $`V_j(z) < h` for some height $`z \in (-1, 1)`. -/
 theorem continuousOn_sphericalPendulumRotationAngle :
     ContinuousOn (fun c : ℝ × ℝ ↦ sphericalPendulumRotationAngle c.1 c.2)
       sphericalPendulumTurningPointDomain := by
@@ -717,8 +733,9 @@ end Continuity
 
 /-! ### The rotation angle around the focus–focus value -/
 
-/-- The one-sided limits of the rotation angle along the circle `γ(t) = (1 + r cos t, r sin t)`, at
-the points `γ(0) = γ(2π) = (1 + r, 0)` and `γ(π) = (1 - r, 0)` where it crosses the axis `j = 0`. -/
+/-- The one-sided limits of the rotation angle along the circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, at the points $`\gamma(0) = \gamma(2\pi) = (1 + r, 0)` and
+$`\gamma(\pi) = (1 - r, 0)` where it crosses the axis $`j = 0`. -/
 theorem tendsto_sphericalPendulumRotationAngle_circle {r : ℝ} (hr : 0 < r) (hr₂ : r < 2) :
     Tendsto (fun t ↦ sphericalPendulumRotationAngle (1 + r * cos t) (r * sin t))
         (𝓝[Ioo 0 π] 0) (𝓝 (2 * π)) ∧
@@ -755,8 +772,8 @@ theorem tendsto_sphericalPendulumRotationAngle_circle {r : ℝ} (hr : 0 < r) (hr
     (tendsto_uncurry_sphericalPendulumRotationAngle_nhdsWithin_snd_neg_of_one_lt
       (by linarith)).comp h₄⟩
 
-/-- The value `(1, r)` lies above the curve of relative equilibria only for `r < 2`: for
-`z ∈ (-1, 1)` the effective potential satisfies `V_r(z) ≥ |r| - 1`. -/
+/-- The value $`(1, r)` lies above the curve of relative equilibria only for $`r < 2`: for
+$`z \in (-1, 1)` the effective potential satisfies $`V_r(z) \ge |r| - 1`. -/
 theorem lt_two_of_mem_sphericalPendulumTurningPointDomain {r : ℝ}
     (h : (1, r) ∈ sphericalPendulumTurningPointDomain) : r < 2 := by
   obtain ⟨_, z, hz, hV⟩ := mem_sphericalPendulumTurningPointDomain_iff.1 h
@@ -769,13 +786,14 @@ theorem lt_two_of_mem_sphericalPendulumTurningPointDomain {r : ℝ}
   have hle : (1 + z) * (1 - z) ≤ 1 := by nlinarith [sq_nonneg z]
   nlinarith [mul_le_mul_of_nonneg_right hle hw.le]
 
-/-- **A continuous lift of the rotation angle around the focus–focus value.** Let
-`γ(t) = (1 + r cos t, r sin t)`, for `t ∈ [0, 2π]`, be the counterclockwise circle of radius `r > 0`
-about the focus–focus value `(1, 0)`, and suppose that off the axis `j = 0` it runs strictly above
-the curve of relative equilibria. Then the rotation angle `Θ(γ(t))` on the upper half-circle
-`t ∈ (0, π)` and `Θ(γ(t)) + 2π` on the lower half-circle `t ∈ (π, 2π)` join to a function `L`
-continuous on `[0, 2π]`, with `L(0) = 2π` and `L(2π) = 0`: at the crossings of the axis, the
-one-sided limits `2π` at `γ(0)`, `π` and `-π + 2π` at `γ(π)`, and `-2π + 2π` at `γ(2π)` match. -/
+/-- *A continuous lift of the rotation angle around the focus–focus value.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, for $`t \in [0, 2\pi]`, be the counterclockwise circle of
+radius $`r > 0` about the focus–focus value $`(1, 0)`, and suppose that off the axis $`j = 0` it
+runs strictly above the curve of relative equilibria. Then the rotation angle $`\Theta(\gamma(t))`
+on the upper half-circle $`t \in (0, \pi)` and $`\Theta(\gamma(t)) + 2\pi` on the lower half-circle
+$`t \in (\pi, 2\pi)` join to a function $`L` continuous on $`[0, 2\pi]`, with $`L(0) = 2\pi` and
+$`L(2\pi) = 0`: at the crossings of the axis, the one-sided limits $`2\pi` at $`\gamma(0)`, $`\pi`
+and $`-\pi + 2\pi` at $`\gamma(\pi)`, and $`-2\pi + 2\pi` at $`\gamma(2\pi)` match. -/
 theorem exists_continuousOn_eqOn_sphericalPendulumRotationAngle {r : ℝ} (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain) :
     ∃ L : ℝ → ℝ, ContinuousOn L (Icc 0 (2 * π)) ∧
@@ -832,17 +850,18 @@ theorem exists_continuousOn_eqOn_sphericalPendulumRotationAngle {r : ℝ} (hr : 
   · exact (((hΘ hsin₂).add continuousOn_const).congr hL₂ |>.continuousAt
       (isOpen_Ioo.mem_nhds ⟨htπ, ht₂⟩)).continuousWithinAt
 
-/-- **A continuous lift of an integer multiple of the rotation angle drops around the focus–focus
-value.** Let `γ(t) = (1 + r cos t, r sin t)`, for `t ∈ [0, 2π]`, be the counterclockwise circle of
-radius `r > 0` about the focus–focus value `(1, 0)` of the energy–momentum map, and suppose that off
-the axis `j = 0` it runs strictly above the curve of relative equilibria. Let `m` be an integer. If
-`L` is continuous on `[0, 2π]` and agrees modulo `2π` with `m Θ(γ(t))` at every `t` with
-`sin t ≠ 0`, then `L(2π) - L(0) = -2πm`. The circle can only run above that curve when `r < 2`.
+/-- *A continuous lift of an integer multiple of the rotation angle drops around the focus–focus
+value.* Let $`\gamma(t) = (1 + r \cos t, r \sin t)`, for $`t \in [0, 2\pi]`, be the counterclockwise
+circle of radius $`r > 0` about the focus–focus value $`(1, 0)` of the energy–momentum map, and
+suppose that off the axis $`j = 0` it runs strictly above the curve of relative equilibria. Let
+{lean}`m` be an integer. If {lean}`L` is continuous on $`[0, 2\pi]` and agrees modulo $`2\pi` with
+$`m \Theta(\gamma(t))` at every $`t` with $`\sin t \ne 0`, then $`L(2\pi) - L(0) = -2\pi m`. The
+circle can only run above that curve when $`r < 2`.
 
-The difference `L - m Θ ∘ γ` is constant on each of the two open half-circles, where it is
-continuous with values in `2πℤ`. The one-sided limits of `Θ` at the axis, `±2π` at `(1 + r, 0)` and
-`±π` at `(1 - r, 0)`, then force the two constants to differ by `2πm` and the lift to drop by
-`2πm`. -/
+The difference $`L - m \Theta \circ \gamma` is constant on each of the two open half-circles, where
+it is continuous with values in $`2\pi\mathbb{Z}`. The one-sided limits of $`\Theta` at the axis,
+$`\pm2\pi` at $`(1 + r, 0)` and $`\pm\pi` at $`(1 - r, 0)`, then force the two constants to differ
+by $`2\pi m` and the lift to drop by $`2\pi m`. -/
 theorem sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle
     {r : ℝ} (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
@@ -884,13 +903,14 @@ theorem sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulu
   have h₃ := key (right_nhdsWithin_Ioo_neBot h2pi) hIcc₂ ⟨by linarith, le_rfl⟩ hC₂ l₂π
   linear_combination h₃ - h₂ + h₁ - h₀
 
-/-- **A continuous lift of the rotation angle decreases by `2π` around the focus–focus value.**
-Let `γ(t) = (1 + r cos t, r sin t)`, for `t ∈ [0, 2π]`, be the counterclockwise circle of radius
-`r > 0` about the focus–focus value `(1, 0)` of the energy–momentum map, and suppose that off the
-axis `j = 0` it runs strictly above the curve of relative equilibria. If `L` is continuous on
-`[0, 2π]` and agrees modulo `2π` with the rotation angle `Θ(γ(t))` at every `t` with `sin t ≠ 0`,
-then `L(2π) - L(0) = -2π`. This is the case `m = 1` of
-`TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`. -/
+/-- *A continuous lift of the rotation angle decreases by $`2\pi` around the focus–focus value.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, for $`t \in [0, 2\pi]`, be the counterclockwise circle of
+radius $`r > 0` about the focus–focus value $`(1, 0)` of the energy–momentum map, and suppose that
+off the axis $`j = 0` it runs strictly above the curve of relative equilibria. If {lean}`L` is
+continuous on $`[0, 2\pi]` and agrees modulo $`2\pi` with the rotation angle $`\Theta(\gamma(t))` at
+every $`t` with $`\sin t \ne 0`, then $`L(2\pi) - L(0) = -2\pi`. This is the case $`m = 1` of
+{name}`TauCeti.sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle`.
+-/
 theorem sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle {r : ℝ} (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {L : ℝ → ℝ} (hL : ContinuousOn L (Icc 0 (2 * π)))
@@ -900,11 +920,11 @@ theorem sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle {r : ℝ}
   simpa using sub_eq_neg_intCast_mul_two_mul_pi_of_coe_eq_intCast_mul_sphericalPendulumRotationAngle
     hr hγ 1 hL (by simpa using hLΘ)
 
-/-- The counterclockwise circles of radius `0 < r ≤ 1` about the focus–focus value `(1, 0)`
-run above the curve of relative equilibria off the axis `j = 0`
-(`TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`), so a continuous lift `L` of the
-rotation angle along such a circle satisfies `L(2π) - L(0) = -2π`
-(`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`). -/
+/-- The counterclockwise circles of radius $`0 < r \le 1` about the focus–focus value $`(1, 0)` run
+above the curve of relative equilibria off the axis $`j = 0`
+({name}`TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`), so a continuous lift {lean}`L`
+of the rotation angle along such a circle satisfies $`L(2\pi) - L(0) = -2\pi`
+({name}`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`). -/
 theorem sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle_of_le_one {r : ℝ}
     (hr : 0 < r) (hr₂ : r ≤ 1) {L : ℝ → ℝ} (hL : ContinuousOn L (Icc 0 (2 * π)))
     (hLΘ : ∀ t ∈ Icc 0 (2 * π), sin t ≠ 0 →

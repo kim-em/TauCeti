@@ -9,50 +9,62 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Normal
 
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at a coadjoint-invariant value
 
-Let a Lie group `G` act on a symplectic manifold `(M, σ)` with a coadjoint-equivariant moment map
-`μ : M → 𝔤*`, and let `c ∈ 𝔤*` be a value such that `μ' = μ - c` is again a coadjoint-equivariant
-moment map; when `M` is nonempty, this says exactly that `c` is fixed by the coadjoint action
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.add_const_iff`). As in reduction in stages at zero
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`), the
-groups are a pair of homomorphisms of Lie groups `K →ι G →p R`, where `K` acts on `M` through `ι`,
-`p` and its differential `dp` are surjective and `ker dp ≤ range dι`; for a closed normal subgroup
-`N`, take `K = N` and `R = G ⧸ N`. Reduction in stages at `c` reduces `μ'` in stages at `0`:
+Let a Lie group $`G` act on a symplectic manifold $`(M, \sigma)` with a coadjoint-equivariant moment
+map $`\mu : M \to \mathfrak{g}^*`, and let $`c \in \mathfrak{g}^*` be a value such that
+$`\mu' = \mu - c` is again a coadjoint-equivariant moment map; when $`M` is nonempty, this says
+exactly that $`c` is fixed by the coadjoint action
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.add_const_iff`). As in reduction in stages at
+zero
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`),
+the groups are a pair of homomorphisms of Lie groups $`K \to\iota G \to p R`, where $`K` acts on
+$`M` through $`\iota`, $`p` and its differential $`dp` are surjective and
+$`\ker dp \le \operatorname{range} d\iota`; for a closed normal subgroup $`N`, take $`K = N` and
+$`R = G / N`. Reduction in stages at $`c` reduces $`\mu'` in stages at $`0`:
 
-* **first**, by `K` acting on the level `Z₁ = μ'_K⁻¹(0)` of `μ'_K = μ' ∘ dι`, which is the level
-  `μ_K⁻¹(c ∘ dι)` of the restricted moment map `μ_K = μ ∘ dι` at the restriction of `c`; with
-  projection `π₁ : Z₁ → Q₁` and reduced form `η₁`, on which `R` acts with a moment map
-  `μ₁ : Q₁ → 𝔯*` satisfying `μ₁ (π₁ z) ∘ dp = μ' z`;
-* **then**, by `R` acting on the level `Z₂ = μ₁⁻¹(0)` at the residual value `0`, with projection
-  `π₂ : Z₂ → Q₂` and reduced form `η₂`.
+* *first*, by $`K` acting on the level $`Z_1 = \mu'^{-1}_K(0)` of $`\mu'_K = \mu' \circ d\iota`,
+  which is the level $`\mu_K^{-1}(c \circ d\iota)` of the restricted moment map
+  $`\mu_K = \mu \circ d\iota` at the restriction of $`c`; with projection $`\pi_1 : Z_1 \to Q_1` and
+  reduced form $`\eta_1`, on which $`R` acts with a moment map $`\mu_1 : Q_1 \to \mathfrak{r}^*`
+  satisfying $`\mu_1(\pi_1(z)) \circ dp = \mu'(z)`;
+* *then*, by $`R` acting on the level $`Z_2 = \mu_1^{-1}(0)` at the residual value $`0`, with
+  projection $`\pi_2 : Z_2 \to Q_2` and reduced form $`\eta_2`.
 
-**Reduction in stages at `c`** says that the result is the direct reduction of `μ` at `c`: for a
-surjective submersion `π : μ⁻¹(c) → Q` whose fibres are the `G`-orbits, with a form `η` such that
-`π^* η = i^* σ`, there is a diffeomorphism `Φ : Q → Q₂` with `Φ (π z) = [[z]]` and `Φ^* η₂ = η`
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`).
-The orbit projection of `μ⁻¹(c)` onto the Marsden–Weinstein–Meyer reduced space `μ⁻¹(c) / G_c`,
-with its reduced form, is such a presentation of the direct reduction: its fibres are the
-`G`-orbits (`IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_levelSubMulAction`). As in
-reduction in stages at zero, the theorem is stated for arbitrary presentations of the three reduced
-spaces, and regularity is assumed only at the two stages: regularity of `c` for `μ` follows.
+*Reduction in stages at $`c`* says that the result is the direct reduction of $`\mu` at $`c`: for a
+surjective submersion $`\pi : \mu^{-1}(c) \to Q` whose fibres are the $`G`-orbits, with a form
+$`\eta` such that $`\pi^* \eta = i^* \sigma`, there is a diffeomorphism $`\Phi : Q \to Q_2` with
+$`\Phi(\pi(z)) = [[z]]` and $`\Phi^* \eta_2 = \eta`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub`).
+The orbit projection of $`\mu^{-1}(c)` onto the Marsden–Weinstein–Meyer reduced space
+$`\mu^{-1}(c) / G_c`, with its reduced form, is such a presentation of the direct reduction: its
+fibres are the $`G`-orbits
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_levelSubMulAction)}`IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_levelSubMulAction`).
+As in reduction in stages at zero, the theorem is stated for arbitrary presentations of the three
+reduced spaces, and regularity is assumed only at the two stages: regularity of $`c` for $`\mu`
+follows.
 
-The level `μ⁻¹(c)` is the level `μ'⁻¹(0)`, and the identity of `M` restricts to a diffeomorphism
-between them (`IsEquivariantMomentMap.levelDiffeomorph`). Composing `π` with it gives a
-presentation of the direct reduction of `μ'` at `0`: a surjective submersion out of `μ'⁻¹(0)` whose
-fibres are the `G`-orbits and which pulls `η` back to the restriction of `σ`. Reduction in stages
-at zero for `μ'` then gives `Φ`.
+The level $`\mu^{-1}(c)` is the level $`\mu'^{-1}(0)`, and the identity of $`M` restricts to a
+diffeomorphism between them
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorph)}`IsEquivariantMomentMap.levelDiffeomorph`).
+Composing $`\pi` with it gives a presentation of the direct reduction of $`\mu'` at $`0`: a
+surjective submersion out of $`\mu'^{-1}(0)` whose fibres are the $`G`-orbits and which pulls
+$`\eta` back to the restriction of $`\sigma`. Reduction in stages at zero for $`\mu'` then gives
+$`\Phi`.
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for a
   normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -93,17 +105,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {σ : SmoothTwoForm I' M} {μ μ' : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {c : Module.Dual ℝ (GroupLieAlgebra I G)} {ι : K →* G} {p : G →* R} {n₁ n₂ n : ℕ}
 
-/-- **Reduction in stages at a coadjoint-invariant value.** Let `K →ι G →p R` be homomorphisms of
-Lie groups, with `K` acting on `M` through `ι`, `p` and `dp : 𝔤 → 𝔯` surjective and
-`ker dp ≤ range dι`, and let `μ' = μ - c` be a coadjoint-equivariant moment map along with `μ`.
-Reduce `μ'` in two stages at `0`: by `K`, on the level `μ'_K⁻¹(0) = μ_K⁻¹(c ∘ dι)`, with projection
-`π₁` and a form `η₁` such that `π₁^* η₁ = i₁^* σ`, on which `R` acts with moment map `μ₁`
-satisfying `μ₁ (π₁ z) ∘ dp = μ' z`; then by `R` on `μ₁⁻¹(0)`, with projection `π₂` and a form `η₂`
-such that `π₂^* η₂ = i₂^* η₁`. Let `π : μ⁻¹(c) → Q` be a surjective submersion whose fibres are the
-`G`-orbits, with a form `η` such that `π^* η = i^* σ`, such as the orbit projection onto the
-Marsden–Weinstein–Meyer reduced space `μ⁻¹(c) / G_c`. Then there is a diffeomorphism
-`Φ : Q → Q₂` with `Φ (π z) = [[z]]` and `Φ^* η₂ = η`. Regularity of `c` for `μ`, which gives
-`μ⁻¹(c)` its manifold structure, follows from regularity at the two stages. -/
+/-- *Reduction in stages at a coadjoint-invariant value.* Let $`K \to\iota G \to p R` be
+homomorphisms of Lie groups, with {lean}`K` acting on {lean}`M` through {lean}`ι`, {lean}`p` and
+$`dp : \mathfrak{g} \to \mathfrak{r}` surjective and $`\ker dp \le \operatorname{range} d\iota`, and
+let $`\mu' = \mu - c` be a coadjoint-equivariant moment map along with {lean}`μ`. Reduce {lean}`μ'`
+in two stages at $`0`: by {lean}`K`, on the level $`\mu'^{-1}_K(0) = \mu_K^{-1}(c \circ d\iota)`,
+with projection {lean}`π₁` and a form {lean}`η₁` such that $`\pi_1^* \eta_1 = i_1^* \sigma`, on
+which {lean}`R` acts with moment map {lean}`μ₁` satisfying $`\mu_1(\pi_1(z)) \circ dp = \mu'(z)`;
+then by {lean}`R` on $`\mu_1^{-1}(0)`, with projection {lean}`π₂` and a form {lean}`η₂` such that
+$`\pi_2^* \eta_2 = i_2^* \eta_1`. Let $`\pi : \mu^{-1}(c) \to Q` be a surjective submersion whose
+fibres are the {lean}`G`-orbits, with a form {lean}`η` such that $`\pi^* \eta = i^* \sigma`, such as
+the orbit projection onto the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c`. Then there
+is a diffeomorphism $`\Phi : Q \to Q_2` with $`\Phi(\pi(z)) = [[z]]` and $`\Phi^* \eta_2 = \eta`.
+Regularity of {lean}`c` for {lean}`μ`, which gives $`\mu^{-1}(c)` its manifold structure, follows
+from regularity at the two stages. -/
 theorem exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range_of_sub
     (hμ : σ.IsEquivariantMomentMap μ) (hμ' : σ.IsEquivariantMomentMap μ')
     (hμ'c : ∀ x, μ' x = μ x - c) (hι : MDifferentiableAt IK I ι 1)

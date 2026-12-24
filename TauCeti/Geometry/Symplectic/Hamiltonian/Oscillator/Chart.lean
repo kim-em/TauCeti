@@ -10,63 +10,75 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.PeriodLattice
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Symplectic.Darboux.Momenta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action–angle chart of uncoupled harmonic oscillators
 
-Consider finitely many uncoupled harmonic oscillators, the `i`-th of mass `m i > 0` and angular
-frequency `ν i > 0`, on the phase space `V × V`, `V = EuclideanSpace ℝ ι`, with its standard
-symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` and energies `Eᵢ` (`TauCeti.oscillatorEnergies`). Each phase
-plane `(qᵢ, pᵢ)` has the action `Iᵢ = Eᵢ / νᵢ` and the angle `θᵢ ∈ ℝ / 2πℤ` of the single
-oscillator (`TauCeti.oscillatorAction`, `TauCeti.oscillatorAngle`). This file shows that these
-coordinates form a global action–angle chart, in the form of the Liouville–Arnold theorem
-`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`, on the whole region
-`U = {x | ∀ i, 0 < Eᵢ x}` where every oscillator is excited.
+Consider finitely many uncoupled harmonic oscillators, the $`i`-th of mass $`m(i) > 0` and angular
+frequency $`\nu i > 0`, on the phase space $`V \times V`, {forward_lean}`V = EuclideanSpace ℝ ι`,
+with its standard symplectic form $`\omega_0 = \Sigma dq_i \land dp_i` and energies $`E_i`
+({name}`TauCeti.oscillatorEnergies`). Each phase plane $`(q_i, p_i)` has the action
+$`I_i = E_i / \nu_i` and the angle $`\theta_i \in \mathbb{R} / 2\pi\mathbb{Z}` of the single
+oscillator ({name}`TauCeti.oscillatorAction`, {name}`TauCeti.oscillatorAngle`). This file shows that
+these coordinates form a global action–angle chart, in the form of the Liouville–Arnold theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`,
+on the whole region $`U = \{x \mid \forall i,\ 0 < E_i(x)\}` where every oscillator is excited.
 
-The chart (`TauCeti.oscillatorActionAngleChart`) sends `x` to the covector `Σⱼ Iⱼ dθⱼ` at the point
-`(θⱼ)ⱼ` of the torus `Tⁿ = (ℝ / 2πℤ)^ι`, that is to `κ(θ, I)` for the action–angle covering map
-`κ` of the cotangent bundle `T*Tⁿ` (`TauCeti.CotangentBundle.actionAngleCover`). It is injective
-(`TauCeti.injective_oscillatorActionAngleChart`), maps `U` onto the covectors with positive actions
-(`TauCeti.image_oscillatorActionAngleChart`), is a local diffeomorphism at every point of `U`
-(`TauCeti.isLocalDiffeomorphAt_oscillatorActionAngleChart`) and pulls the canonical symplectic form
-`ω = -dλ` of `T*Tⁿ` back to `ω₀` on `U`
-(`TauCeti.eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart`). The energies are the
-functions `Eᵢ = νᵢ Iᵢ` of the actions (`TauCeti.oscillatorEnergies_eq_mul_torusActions`), and the
-chart carries the Hamiltonian vector field of `Eᵢ` to `νᵢ ∂_(θᵢ)`
-(`TauCeti.mfderiv_oscillatorActionAngleChart_hamiltonianVectorField`). These are the clauses of
-the conclusion of `TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle` for the period `2π`, the
-open sets `U` and `D = (0, ∞)^ι` and the function `h(I) = (νᵢ Iᵢ)ᵢ` of the actions, holding on all
-of `U` rather than near a single compact level.
+The chart ({forward}`TauCeti.oscillatorActionAngleChart`) sends $`x` to the covector
+$`\sum_j I_j \, d\theta_j` at the point $`(\theta_j)_j` of the torus
+$`T^n = (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, that is to $`\kappa(\theta, I)` for the action–angle
+covering map $`\kappa` of the cotangent bundle $`T\cdot T^n`
+({name}`TauCeti.CotangentBundle.actionAngleCover`). It is injective
+({forward}`TauCeti.injective_oscillatorActionAngleChart`), maps $`U` onto the covectors with
+positive actions ({forward}`TauCeti.image_oscillatorActionAngleChart`), is a local diffeomorphism at
+every point of $`U` ({forward}`TauCeti.isLocalDiffeomorphAt_oscillatorActionAngleChart`) and pulls
+the canonical symplectic form $`\omega = -d\lambda` of $`T\cdot T^n` back to $`\omega_0` on $`U`
+({forward}`TauCeti.eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart`). The energies are the
+functions $`E_i = \nu_i I_i` of the actions
+({forward}`TauCeti.oscillatorEnergies_eq_mul_torusActions`), and the chart carries the Hamiltonian
+vector field of $`E_i` to $`\nu_i \, \partial_{\theta_i}`
+({forward}`TauCeti.mfderiv_oscillatorActionAngleChart_hamiltonianVectorField`). These are the
+clauses of the conclusion of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`
+for the period $`2\pi`, the open sets $`U` and $`D = (0, \infty)^{\iota}` and the function
+$`h(I) = (\nu_i I_i)_i` of the actions, holding on all of $`U` rather than near a single compact
+level.
 
 The proof goes through the product of the action–angle parametrizations of the single oscillators,
-`Ψ(θ, I) = (oscillatorActionAngle (m i) (ν i) (θᵢ, Iᵢ))ᵢ`
-(`TauCeti.oscillatorProductActionAngle`). For positive actions it is smooth and pulls `ω₀` back to
-`Σⱼ dθⱼ ∧ dIⱼ` (`TauCeti.stdSymplecticForm_fderiv_oscillatorProductActionAngle`), so it is a local
-diffeomorphism, and the chart undoes it: `Φ ∘ Ψ = κ` there
-(`TauCeti.oscillatorActionAngleChart_oscillatorProductActionAngle`), while `Ψ` recovers every point
-from any lift of its angles and its actions
-(`TauCeti.oscillatorProductActionAngle_eq_self`). The local properties of the chart are then those
-of `κ` composed with a local inverse of `Ψ`.
+$`\Psi(\theta, I) = (\operatorname{oscillatorActionAngle}(m(i), \nu(i), (\theta_i, I_i)))_i`
+({forward}`TauCeti.oscillatorProductActionAngle`). For positive actions it is smooth and pulls
+$`\omega_0` back to $`\sum_j d\theta_j \land dI_j`
+({forward}`TauCeti.stdSymplecticForm_fderiv_oscillatorProductActionAngle`), so it is a local
+diffeomorphism, and the chart undoes it: $`\Phi \circ \Psi = \kappa` there
+({forward}`TauCeti.oscillatorActionAngleChart_oscillatorProductActionAngle`), while $`\Psi` recovers
+every point from any lift of its angles and its actions
+({forward}`TauCeti.oscillatorProductActionAngle_eq_self`). The local properties of the chart are
+then those of $`\kappa` composed with a local inverse of $`\Psi`.
 
 ## Main definitions
 
-* `TauCeti.oscillatorProductActionAngle m ν`: the product action–angle parametrization.
-* `TauCeti.oscillatorActionAngleChart m ν`: the action–angle chart into the cotangent bundle of the
-  torus `(ℝ / 2πℤ)^ι`.
+* {forward_lean}`TauCeti.oscillatorProductActionAngle m ν`: the product action–angle
+  parametrization.
+* {forward_lean}`TauCeti.oscillatorActionAngleChart m ν`: the action–angle chart into the cotangent
+  bundle of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`.
 
 ## Main results
 
-* `TauCeti.injective_oscillatorActionAngleChart`, `TauCeti.image_oscillatorActionAngleChart`,
-  `TauCeti.isLocalDiffeomorphAt_oscillatorActionAngleChart`: the chart is a diffeomorphism of `U`
-  onto the covectors with positive actions.
-* `TauCeti.eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart`: it is symplectic.
-* `TauCeti.oscillatorEnergies_eq_mul_torusActions`,
-  `TauCeti.mfderiv_oscillatorActionAngleChart_hamiltonianVectorField`: in the chart, `Eᵢ = νᵢ Iᵢ`
-  and the Hamiltonian vector field of `Eᵢ` is `νᵢ ∂_(θᵢ)`.
+* {forward}`TauCeti.injective_oscillatorActionAngleChart`,
+  {forward}`TauCeti.image_oscillatorActionAngleChart`,
+  {forward}`TauCeti.isLocalDiffeomorphAt_oscillatorActionAngleChart`: the chart is a diffeomorphism
+  of $`U` onto the covectors with positive actions.
+* {forward}`TauCeti.eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart`: it is symplectic.
+* {forward}`TauCeti.oscillatorEnergies_eq_mul_torusActions`,
+  {forward}`TauCeti.mfderiv_oscillatorActionAngleChart_hamiltonianVectorField`: in the chart,
+  $`E_i = \nu_i I_i` and the Hamiltonian vector field of $`E_i` is $`\nu_i \, \partial_{\theta_i}`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49 and 50.
 -/
 
@@ -87,9 +99,10 @@ local instance oscillatorChartTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
 /-! ### The product parametrization -/
 
-/-- The **product action–angle parametrization** of uncoupled oscillators: at angles `θ` and
-actions `I` in `ℝ^ι`, the `i`-th phase plane `(qᵢ, pᵢ)` of the point of `V × V` is the action–angle
-parametrization `oscillatorActionAngle (m i) (ν i) (θᵢ, Iᵢ)` of the `i`-th oscillator. -/
+/-- The *product action–angle parametrization* of uncoupled oscillators: at angles $`\theta` and
+actions $`I` in $`\mathbb{R}^{\iota}`, the $`i`-th phase plane $`(q_i, p_i)` of the point of
+$`V \times V` is the action–angle parametrization
+$`\operatorname{oscillatorActionAngle}(m(i), \nu(i), (\theta_i, I_i))` of the $`i`-th oscillator. -/
 def oscillatorProductActionAngle (m ν : ι → ℝ) (y : (ι → ℝ) × (ι → ℝ)) : 𝕍 × 𝕍 :=
   (WithLp.toLp 2 fun i ↦ (oscillatorActionAngle (m i) (ν i) (y.1 i, y.2 i)).1,
     WithLp.toLp 2 fun i ↦ (oscillatorActionAngle (m i) (ν i) (y.1 i, y.2 i)).2)
@@ -109,8 +122,8 @@ theorem oscillatorProductActionAngle_apply_snd (m ν : ι → ℝ) (y : (ι → 
   (rfl)
 
 omit [Fintype ι] in
-/-- The `i`-th phase plane of the product parametrization is the parametrization of the `i`-th
-oscillator. -/
+/-- The {lean}`i`-th phase plane of the product parametrization is the parametrization of the
+{lean}`i`-th oscillator. -/
 theorem oscillatorProductActionAngle_phasePlane (m ν : ι → ℝ) (y : (ι → ℝ) × (ι → ℝ)) (i : ι) :
     ((oscillatorProductActionAngle m ν y).1 i, (oscillatorProductActionAngle m ν y).2 i) =
       oscillatorActionAngle (m i) (ν i) (y.1 i, y.2 i) :=
@@ -123,7 +136,8 @@ private theorem isOpen_setOf_forall_pos_snd [Finite ι] :
   simpa [Set.pi] using (isOpen_set_pi finite_univ fun i (_ : i ∈ univ) ↦ isOpen_Ioi
     (a := (0 : ℝ))).preimage continuous_snd
 
-/-- The phase plane `(θᵢ, Iᵢ)` of a pair of angles and actions, as a continuous linear map. -/
+/-- The phase plane $`(\theta_i, I_i)` of a pair of angles and actions, as a continuous linear map.
+-/
 private def phasePlane (i : ι) : (ι → ℝ) × (ι → ℝ) →L[ℝ] ℝ × ℝ :=
   (ContinuousLinearMap.proj i).prodMap (ContinuousLinearMap.proj i)
 
@@ -133,7 +147,7 @@ private theorem phasePlane_apply (i : ι) (z : (ι → ℝ) × (ι → ℝ)) :
     phasePlane i z = (z.1 i, z.2 i) :=
   (rfl)
 
-/-- The point of `V × V` with prescribed phase planes, as a continuous linear map. -/
+/-- The point of $`V \times V` with prescribed phase planes, as a continuous linear map. -/
 private def ofPhasePlanes : (ι → ℝ × ℝ) →L[ℝ] 𝕍 × 𝕍 :=
   LinearMap.toContinuousLinearMap
     { toFun f := (WithLp.toLp 2 fun i ↦ (f i).1, WithLp.toLp 2 fun i ↦ (f i).2)
@@ -150,7 +164,7 @@ private theorem ofPhasePlanes_apply_snd (f : ι → ℝ × ℝ) (i : ι) :
     (ofPhasePlanes f).2 i = (f i).2 :=
   (rfl)
 
-/-- **The derivative of the product parametrization.** At positive actions it acts on each phase
+/-- *The derivative of the product parametrization.* At positive actions it acts on each phase
 plane by the derivative of the parametrization of that oscillator. -/
 private theorem hasFDerivAt_oscillatorProductActionAngle {y : (ι → ℝ) × (ι → ℝ)}
     (hy : ∀ i, 0 < y.2 i) :
@@ -175,9 +189,10 @@ theorem contDiffOn_oscillatorProductActionAngle :
       (phasePlane i).contDiff.contDiffOn fun y hy ↦ hy i
   exact ofPhasePlanes.contDiff.comp_contDiffOn hG
 
-/-- **The product parametrization is symplectic.** At positive actions it pulls the standard
-symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` of `V × V` back to `Σⱼ dθⱼ ∧ dIⱼ`: on tangent vectors `(a, b)`
-and `(a', b')` it takes the value `Σⱼ (aⱼ b'ⱼ - a'ⱼ bⱼ)`. -/
+/-- *The product parametrization is symplectic.* At positive actions it pulls the standard
+symplectic form $`\omega_0 = \Sigma dq_i \land dp_i` of $`V \times V` back to
+$`\sum_j d\theta_j \land dI_j`: on tangent vectors $`(a, b)` and $`(a', b')` it takes the value
+$`\sum_j (a_j b'_j - a'_j b_j)`. -/
 theorem stdSymplecticForm_fderiv_oscillatorProductActionAngle (hm : ∀ i, 0 < m i)
     (hν : ∀ i, 0 < ν i) {y : (ι → ℝ) × (ι → ℝ)} (hy : ∀ i, 0 < y.2 i)
     (u v : (ι → ℝ) × (ι → ℝ)) :
@@ -225,7 +240,7 @@ theorem isLocalDiffeomorphAt_oscillatorProductActionAngle (hm : ∀ i, 0 < m i)
 /-! ### Angles, actions and the chart -/
 
 omit [Fintype ι] in
-/-- **The parametrization recovers each point.** For positive masses and frequencies, a point is
+/-- *The parametrization recovers each point.* For positive masses and frequencies, a point is
 the image under the product parametrization of any real lifts of its angles together with its
 actions. -/
 theorem oscillatorProductActionAngle_eq_self (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
@@ -238,18 +253,19 @@ theorem oscillatorProductActionAngle_eq_self (hm : ∀ i, 0 < m i) (hν : ∀ i,
   · exact congrArg Prod.fst (h i)
   · exact congrArg Prod.snd (h i)
 
-/-- The **action–angle chart** of uncoupled oscillators: a point `x` of `V × V` goes to the
-covector `Σⱼ Iⱼ dθⱼ` of the torus `(ℝ / 2πℤ)^ι` at the angles `θⱼ` of the phase planes of `x`,
-where `Iⱼ` are their actions (`TauCeti.oscillatorAngle`, `TauCeti.oscillatorAction`). -/
+/-- The *action–angle chart* of uncoupled oscillators: a point {lean}`x` of $`V \times V` goes to
+the covector $`\sum_j I_j \, d\theta_j` of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` at the
+angles $`\theta_j` of the phase planes of {lean}`x`, where $`I_j` are their actions
+({name}`TauCeti.oscillatorAngle`, {name}`TauCeti.oscillatorAction`). -/
 def oscillatorActionAngleChart (m ν : ι → ℝ) (x : 𝕍 × 𝕍) :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle (2 * π)) :=
   CotangentBundle.actionAngleCover (2 * π)
     (fun i ↦ (oscillatorAngle (m i) (ν i) (x.1 i, x.2 i)).toReal,
       fun i ↦ oscillatorAction (m i) (ν i) (x.1 i, x.2 i))
 
-/-- **The chart in angle coordinates.** The chart sends `x` to `κ(θ, I)` for any real lifts `θ` of
-the angles of `x`, where `I` are its actions and `κ` is the action–angle covering map of the
-cotangent bundle of the torus. -/
+/-- *The chart in angle coordinates.* The chart sends {lean}`x` to $`\kappa(\theta, I)` for any real
+lifts {lean}`θ` of the angles of {lean}`x`, where $`I` are its actions and $`\kappa` is the
+action–angle covering map of the cotangent bundle of the torus. -/
 theorem actionAngleCover_eq_oscillatorActionAngleChart {x : 𝕍 × 𝕍} {θ : ι → ℝ}
     (hθ : ∀ i, (θ i : Real.Angle) = oscillatorAngle (m i) (ν i) (x.1 i, x.2 i)) :
     CotangentBundle.actionAngleCover (2 * π)
@@ -262,8 +278,8 @@ theorem actionAngleCover_eq_oscillatorActionAngleChart {x : 𝕍 × 𝕍} {θ : 
   choose k hk using h
   exact ⟨k, funext fun i ↦ by simp only [Pi.add_apply]; linarith [hk i]⟩
 
-/-- **The chart undoes the parametrization.** At positive actions, the chart of the point with
-angles `θ` and actions `I` is `κ(θ, I)`. -/
+/-- *The chart undoes the parametrization.* At positive actions, the chart of the point with
+angles $`\theta` and actions $`I` is $`\kappa(\theta, I)`. -/
 theorem oscillatorActionAngleChart_oscillatorProductActionAngle (hm : ∀ i, 0 < m i)
     (hν : ∀ i, 0 < ν i) {y : (ι → ℝ) × (ι → ℝ)} (hy : ∀ i, 0 < y.2 i) :
     oscillatorActionAngleChart m ν (oscillatorProductActionAngle m ν y) =
@@ -276,8 +292,8 @@ theorem oscillatorActionAngleChart_oscillatorProductActionAngle (hm : ∀ i, 0 <
   funext i
   exact oscillatorAction_oscillatorActionAngle (hm i) (hν i) (hy i).le
 
-/-- The base point of the chart of `x` is the point of the torus given by the angles of the phase
-planes of `x`. -/
+/-- The base point of the chart of {lean}`x` is the point of the torus given by the angles of the
+phase planes of {lean}`x`. -/
 @[simp]
 theorem proj_oscillatorActionAngleChart (x : 𝕍 × 𝕍) :
     (oscillatorActionAngleChart m ν x).proj =
@@ -294,7 +310,8 @@ private theorem oscillatorAction_pos_of_oscillatorEnergies_pos (hν : ∀ i, 0 <
 
 variable [DecidableEq ι]
 
-/-- The actions of the chart of `x` are the actions `Iᵢ = Eᵢ / νᵢ` of the phase planes of `x`. -/
+/-- The actions of the chart of {lean}`x` are the actions $`I_i = E_i / \nu_i` of the phase planes
+of {lean}`x`. -/
 @[simp]
 theorem torusActions_oscillatorActionAngleChart (x : 𝕍 × 𝕍) :
     CotangentBundle.torusActions (2 * π) (oscillatorActionAngleChart m ν x) =
@@ -302,8 +319,8 @@ theorem torusActions_oscillatorActionAngleChart (x : 𝕍 × 𝕍) :
   CotangentBundle.torusActions_actionAngleCover _ _
 
 omit [DecidableEq ι] in
-/-- **The energies are functions of the actions.** For nonzero frequencies, `Eᵢ = νᵢ Iᵢ` for the
-actions `Iᵢ` of the chart. -/
+/-- *The energies are functions of the actions.* For nonzero frequencies, $`E_i = \nu_i I_i` for the
+actions $`I_i` of the chart. -/
 theorem oscillatorEnergies_eq_mul_torusActions [DecidableEq ι] (hν : ∀ i, ν i ≠ 0)
     (x : 𝕍 × 𝕍) :
     oscillatorEnergies m ν x =
@@ -313,7 +330,7 @@ theorem oscillatorEnergies_eq_mul_torusActions [DecidableEq ι] (hν : ∀ i, ν
   rw [oscillatorAction_apply, oscillatorEnergies_apply, mul_div_cancel₀ _ (hν i)]
 
 omit [DecidableEq ι] in
-/-- **The action–angle chart is injective.** A point is determined by its actions and its angles. -/
+/-- *The action–angle chart is injective.* A point is determined by its actions and its angles. -/
 theorem injective_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i) :
     Injective (oscillatorActionAngleChart (ι := ι) m ν) := by
   intro x y hxy
@@ -330,7 +347,7 @@ theorem injective_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (hν : ∀ i,
     _ = _ := by rw [hI]
     _ = y := oscillatorProductActionAngle_eq_self hm hν fun i ↦ Real.Angle.coe_toReal _
 
-/-- **The image of the chart.** The chart maps the points at which every energy is positive onto
+/-- *The image of the chart.* The chart maps the points at which every energy is positive onto
 the covectors of the torus all of whose actions are positive. -/
 theorem image_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i) :
     oscillatorActionAngleChart m ν '' {x | ∀ i, 0 < oscillatorEnergies m ν x i} =
@@ -351,7 +368,7 @@ theorem image_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 <
 
 omit [DecidableEq ι] in
 /-- A point at which every energy is positive is the image under the product parametrization of
-the real lifts of its angles in `(-π, π]` and of its actions, which are positive. -/
+the real lifts of its angles in $`(-\pi, \pi]` and of its actions, which are positive. -/
 private theorem exists_oscillatorProductActionAngle_eq (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
     {x : 𝕍 × 𝕍} (hx : ∀ i, 0 < oscillatorEnergies m ν x i) :
     ∃ y : (ι → ℝ) × (ι → ℝ), (∀ i, 0 < y.2 i) ∧ oscillatorProductActionAngle m ν y = x ∧
@@ -361,7 +378,7 @@ private theorem exists_oscillatorProductActionAngle_eq (hm : ∀ i, 0 < m i) (h�
 
 omit [DecidableEq ι] in
 /-- Near positive actions, the chart composed with the parametrization is the action–angle covering
-map `κ`. -/
+map $`\kappa`. -/
 private theorem eventuallyEq_oscillatorActionAngleChart_comp (hm : ∀ i, 0 < m i)
     (hν : ∀ i, 0 < ν i) {y : (ι → ℝ) × (ι → ℝ)} (hy : ∀ i, 0 < y.2 i) :
     oscillatorActionAngleChart m ν ∘ oscillatorProductActionAngle m ν =ᶠ[nhds y]
@@ -370,7 +387,7 @@ private theorem eventuallyEq_oscillatorActionAngleChart_comp (hm : ∀ i, 0 < m 
     oscillatorActionAngleChart_oscillatorProductActionAngle hm hν hz
 
 omit [DecidableEq ι] in
-/-- **The chart is a local diffeomorphism** at every point at which every energy is positive. -/
+/-- *The chart is a local diffeomorphism* at every point at which every energy is positive. -/
 theorem isLocalDiffeomorphAt_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
     {x : 𝕍 × 𝕍} (hx : ∀ i, 0 < oscillatorEnergies m ν x i) :
     IsLocalDiffeomorphAt 𝓘(ℝ, 𝕍 × 𝕍)
@@ -388,9 +405,9 @@ theorem isLocalDiffeomorphAt_oscillatorActionAngleChart (hm : ∀ i, 0 < m i) (h
     (isLocalDiffeomorphAt_oscillatorProductActionAngle hm hν hy)
 
 omit [DecidableEq ι] in
-/-- **The action–angle chart is symplectic.** At every point at which every energy is positive,
-the chart pulls the canonical symplectic form `ω = -dλ` of the cotangent bundle of the torus back
-to the standard symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ`. -/
+/-- *The action–angle chart is symplectic.* At every point at which every energy is positive, the
+chart pulls the canonical symplectic form $`\omega = -d\lambda` of the cotangent bundle of the torus
+back to the standard symplectic form $`\omega_0 = \Sigma dq_i \land dp_i`. -/
 theorem eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart (hm : ∀ i, 0 < m i)
     (hν : ∀ i, 0 < ν i) {x : 𝕍 × 𝕍} (hx : ∀ i, 0 < oscillatorEnergies m ν x i)
     (v w : TangentSpace 𝓘(ℝ, 𝕍 × 𝕍) x) :
@@ -421,10 +438,11 @@ theorem eval₂_symplecticForm_mfderiv_oscillatorActionAngleChart (hm : ∀ i, 0
     (mfderiv_oscillatorProductActionAngle_apply y w').symm).trans
     (SymplecticForm.constSmooth_apply _ _ _ _).symm
 
-/-- **The Hamiltonian vector fields in the chart.** At every point at which every energy is
-positive, the chart carries the Hamiltonian vector field of the energy `Eᵢ` to `νᵢ ∂_(θᵢ)`: its
-image is the image of `(νᵢ eᵢ, 0)` under the differential of the action–angle covering map `κ` at
-any angles and actions `(θ, I)` with `κ(θ, I)` the chart of the point. -/
+/-- *The Hamiltonian vector fields in the chart.* At every point at which every energy is positive,
+the chart carries the Hamiltonian vector field of the energy $`E_i` to
+$`\nu_i \, \partial_{\theta_i}`: its image is the image of $`(\nu_i e_i, 0)` under the differential
+of the action–angle covering map $`\kappa` at any angles and actions $`(\theta, I)` with
+$`\kappa(\theta, I)` the chart of the point. -/
 theorem mfderiv_oscillatorActionAngleChart_hamiltonianVectorField (hm : ∀ i, 0 < m i)
     (hν : ∀ i, 0 < ν i) {x : 𝕍 × 𝕍} (hx : ∀ i, 0 < oscillatorEnergies m ν x i)
     {y : (ι → ℝ) × (ι → ℝ)}

@@ -16,10 +16,11 @@ set_option doc.verso true
 # The Williamson types of the circular orbits of a planar central force
 
 Let $`F = (H, L)` be the energy–momentum map of a planar central force
-({name}`TauCeti.centralForceEnergyMomentumMap`), with mass $`m > 0`, $`H = \|p\|^2 / (2m) + U(\|q\|)` and
-$`L` the angular momentum. A point $`x = (q, p)` of a circular orbit, $`\langle q, p \rangle = 0` with $`r = \|q\|`
-a critical point of the effective potential $`U_L(r) = L^2 / (2 m r^2) + U(r)`, is a point of rank
-one of $`F`, and it is a nondegenerate point exactly when $`U_L''(r) \ne 0`
+({name}`TauCeti.centralForceEnergyMomentumMap`), with mass $`m > 0`,
+$`H = \|p\|^2 / (2m) + U(\|q\|)` and $`L` the angular momentum. A point $`x = (q, p)` of a circular
+orbit, $`\langle q, p \rangle = 0` with $`r = \|q\|` a critical point of the effective potential
+$`U_L(r) = L^2 / (2 m r^2) + U(r)`, is a point of rank one of $`F`, and it is a nondegenerate point
+exactly when $`U_L''(r) \ne 0`
 ({name}`TauCeti.isNondegeneratePoint_centralForceEnergyMomentumMap_iff`).
 
 This file computes its Williamson type. The critical functions at $`x` are the multiples of
@@ -144,8 +145,8 @@ private theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_of_forall_eq_m
 
 /-- *A stable circular orbit has Williamson type $`(1, 0, 0)`.* At a point $`x = (q, p)` of a
 circular orbit of a planar central force with $`m > 0`, $`\langle q, p \rangle = 0` and
-$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate minimum of the effective potential,
-$`U_L''(\|q\|) > 0`, the energy–momentum map has a nondegenerate point of Williamson type
+$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate minimum of the effective
+potential, $`U_L''(\|q\|) > 0`, the energy–momentum map has a nondegenerate point of Williamson type
 $`(1, 0, 0)`: its transversal Hessians span the line of one elliptic block. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
@@ -160,8 +161,8 @@ theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero (hm : 0 
 
 /-- *An unstable circular orbit has Williamson type $`(0, 1, 0)`.* At a point $`x = (q, p)` of a
 circular orbit of a planar central force with $`m > 0`, $`\langle q, p \rangle = 0` and
-$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate maximum of the effective potential,
-$`U_L''(\|q\|) < 0`, the energy–momentum map has a nondegenerate point of Williamson type
+$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate maximum of the effective
+potential, $`U_L''(\|q\|) < 0`, the energy–momentum map has a nondegenerate point of Williamson type
 $`(0, 1, 0)`: its transversal Hessians span the line of one hyperbolic block. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)

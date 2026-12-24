@@ -10,56 +10,62 @@ public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Manifold.GroupAction.TangentRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic slice as a smooth symplectic representation of the stabilizer
 
-Let a Lie group `G` act smoothly on a finite-dimensional manifold `M` with a nondegenerate two-form
-`σ`, and let the stabilizer `G_x` of `x ∈ M` preserve `σ`. The stabilizer acts on the symplectic
-slice `V = W^σ ⧸ (W ∩ W^σ)` at `x` by `[u] ↦ [dg_x u]`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`), preserving its reduced
-symplectic form. This is the symplectic representation `V` of the Marle–Guillemin–Sternberg local
-model `G ×_{G_x} (𝔪* × V)` of the action near the orbit of `x`.
+Let a Lie group $`G` act smoothly on a finite-dimensional manifold $`M` with a nondegenerate
+two-form $`\sigma`, and let the stabilizer $`G_x` of $`x \in M` preserve $`\sigma`. The stabilizer
+acts on the symplectic slice $`V = W^{\sigma} / (W \cap W^{\sigma})` at $`x` by
+$`[u] \mapsto [dg_x u]`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`), preserving its
+reduced symplectic form. This is the symplectic representation $`V` of the Marle–Guillemin–Sternberg
+local model $`G \times_{G_x} (\mathfrak{m}^* \times V)` of the action near the orbit of $`x`.
 
-The local model is a smooth manifold built from a smooth linear action of `G_x` on a normed space.
+The local model is a smooth manifold built from a smooth linear action of $`G_x` on a normed space.
 This file packages the symplectic slice in that form, on the type synonym
-`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule I G hσ x` of the slice, identified
-with it by `TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`:
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule` applied to $`I`, $`G`, hσ and
+$`x` of the slice, identified with it by
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`:
 
 * it is a finite-dimensional normed space, with the norm of the coordinates in a basis: every norm
   on a finite-dimensional space induces the same topology and smooth structure;
 * the stabilizer acts on it by the slice representation
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv_smul`), whenever it
-  preserves `σ`, a hypothesis supplied as a `Fact`, for instance by
-  `TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.fact_mpullback_smul_stabilizer`
-  when all of `G` preserves `σ`;
-* it carries the reduced symplectic form `[u], [v] ↦ σ_x(u, v)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm`), which the action
-  preserves
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm_smul_smul`);
-* for every smooth structure on the stabilizer for which it acts smoothly on `G`, as for an
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv_smul`),
+  whenever it preserves $`\sigma`, a hypothesis supplied as a {name}`Fact`, for instance by
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.fact_mpullback_smul_stabilizer`
+  when all of $`G` preserves $`\sigma`;
+* it carries the reduced symplectic form $`[u], [v] \mapsto \sigma_x(u, v)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm`), which the
+  action preserves
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm_smul_smul`);
+* for every smooth structure on the stabilizer for which it acts smoothly on $`G`, as for an
   embedded Lie subgroup, the action is jointly smooth
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.instContMDiffSMul`).
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.instContMDiffSMul`).
 
-Smoothness comes from that of the tangent representation `g ↦ dg_x`
-(`TauCeti.contMDiff_tangentRepresentation`): the action of `g` on the slice is `r ∘ dg_x ∘ t` for
-fixed linear maps `t` lifting the slice to `T_x M` and `r` extending the quotient map from `W^σ` to
-`T_x M`.
+Smoothness comes from that of the tangent representation $`g \mapsto dg_x`
+({name}`TauCeti.contMDiff_tangentRepresentation`): the action of $`g` on the slice is
+$`r \circ dg_x \circ t` for fixed linear maps $`t` lifting the slice to $`T_x M` and $`r` extending
+the quotient map from $`W^{\sigma}` to $`T_x M`.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule I G hσ x`: the symplectic slice
-  at `x`, as a normed space with the action of the stabilizer of `x`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`: its identification
-  with the symplectic slice.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm`: its reduced
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule` applied to $`I`, $`G`, hσ
+  and $`x`: the symplectic slice at $`x`, as a normed space with the action of the stabilizer of
+  $`x`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`: its
+  identification with the symplectic slice.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.symplecticForm`: its reduced
   symplectic form.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Mathematical Physics Studies 6, Reidel, 1984, 161–175.
 -/
 
@@ -85,11 +91,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 namespace SmoothTwoForm.IsNondegenerate
 
 variable (I G) in
-/-- The **symplectic slice module** at `x`: the symplectic slice `W^σ ⧸ (W ∩ W^σ)` of the action
-of `G` at `x` (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`), as a normed space on
-which the stabilizer of `x` acts by `[u] ↦ [dg_x u]` whenever it preserves `σ`. It is a type
-synonym of the symplectic slice, with the same linear structure
-(`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`). -/
+/-- The *symplectic slice module* at {lean}`x`: the symplectic slice
+$`W^{\sigma} / (W \cap W^{\sigma})` of the action of {lean}`G` at {lean}`x`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`), as a normed space on which the
+stabilizer of {lean}`x` acts by $`[u] \mapsto [dg_x u]` whenever it preserves {lean}`σ`. It is a
+type synonym of the symplectic slice, with the same linear structure
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSliceModule.linearEquiv`). -/
 @[expose]
 def SymplecticSliceModule (hσ : σ.IsNondegenerate) (x : M) : Type _ :=
   -- The body is exposed for the instances below, which are public and read the module as the
@@ -125,8 +132,8 @@ instance instNormedAddCommGroup : NormedAddCommGroup (SymplecticSliceModule I G 
 instance instNormedSpace : NormedSpace ℝ (SymplecticSliceModule I G hσ x) :=
   NormedSpace.induced ℝ _ _ (Module.finBasis ℝ (SymplecticSliceModule I G hσ x)).equivFun
 
-/-- The **symplectic form of the slice module**: the reduced form `[u], [v] ↦ σ_x(u, v)` of the
-symplectic slice. -/
+/-- The *symplectic form of the slice module*: the reduced form $`[u], [v] \mapsto \sigma_x(u, v)`
+of the symplectic slice. -/
 def symplecticForm : SymplecticForm (SymplecticSliceModule I G hσ x) :=
   (hσ.symplecticFormAt x).reduction ((hσ.symplecticFormAt x).orthogonal
     ((InfinitesimalAction.fundamental I G I' M).orbitTangent x))
@@ -142,8 +149,8 @@ theorem symplecticForm_apply (v w : SymplecticSliceModule I G hσ x) :
 /-! ### The action of the stabilizer -/
 
 omit [CompleteSpace E] [LieGroup I ∞ G] [FiniteDimensional ℝ E'] in
-/-- A two-form preserved by `G` is preserved by the stabilizer of `x`, as the `Fact` taken by the
-action of the stabilizer on the symplectic slice module. -/
+/-- A two-form preserved by {lean}`G` is preserved by the stabilizer of {lean}`x`, as the
+{name}`Fact` taken by the action of the stabilizer on the symplectic slice module. -/
 theorem fact_mpullback_smul_stabilizer
     (hσG : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -154,8 +161,8 @@ theorem fact_mpullback_smul_stabilizer
 variable [hσG : Fact (∀ g ∈ stabilizer G x, SmoothForm.mpullback (fun y : M ↦ g • y)
   (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)]
 
-/-- The stabilizer of `x` acts on the symplectic slice module by the slice representation
-`[u] ↦ [dg_x u]`. -/
+/-- The stabilizer of {lean}`x` acts on the symplectic slice module by the slice representation
+$`[u] \mapsto [dg_x u]`. -/
 instance instDistribMulAction :
     DistribMulAction (stabilizer G x) (SymplecticSliceModule I G hσ x) where
   smul g v := hσ.symplecticSliceRepresentation hσG.out g v
@@ -178,7 +185,7 @@ theorem linearEquiv_smul (g : stabilizer G x) (v : SymplecticSliceModule I G hσ
     linearEquiv hσ (g • v) = hσ.symplecticSliceRepresentation hσG.out g (linearEquiv hσ v) :=
   (rfl)
 
-/-- The stabilizer acts on the class of `u ∈ W^σ` by `[u] ↦ [dg_x u]`. -/
+/-- The stabilizer acts on the class of $`u \in W^{\sigma}` by $`[u] \mapsto [dg_x u]`. -/
 @[simp]
 theorem smul_mk (g : stabilizer G x)
     (u : (hσ.symplecticFormAt x).orthogonal
@@ -196,7 +203,7 @@ instance instSMulCommClass :
   smul_comm g c v := (linearEquiv hσ).injective <| by
     simp only [linearEquiv_smul, map_smul]
 
-/-- **The stabilizer acts on the slice module by linear symplectomorphisms.** -/
+/-- *The stabilizer acts on the slice module by linear symplectomorphisms.* -/
 @[simp]
 theorem symplecticForm_smul_smul (g : stabilizer G x) (v w : SymplecticSliceModule I G hσ x) :
     symplecticForm hσ (g • v) (g • w) = symplecticForm hσ v w :=
@@ -207,8 +214,8 @@ theorem symplecticForm_smul_smul (g : stabilizer G x) (v w : SymplecticSliceModu
 variable {FK HK : Type*} [NormedAddCommGroup FK] [NormedSpace ℝ FK] [TopologicalSpace HK]
   {J : ModelWithCorners ℝ FK HK} [ChartedSpace HK (stabilizer G x)]
 
-/-- **The action of the stabilizer on the slice module is smooth**, for every smooth structure on
-the stabilizer acting smoothly on `G`, for instance by left multiplication through a smooth
+/-- *The action of the stabilizer on the slice module is smooth*, for every smooth structure on
+the stabilizer acting smoothly on {lean}`G`, for instance by left multiplication through a smooth
 inclusion. -/
 instance instContMDiffSMul [ContMDiffSMul J I ∞ (stabilizer G x) G] :
     ContMDiffSMul J 𝓘(ℝ, SymplecticSliceModule I G hσ x) ∞ (stabilizer G x)

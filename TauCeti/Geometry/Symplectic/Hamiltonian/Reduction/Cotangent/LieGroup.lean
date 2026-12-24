@@ -12,85 +12,98 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction of a Lie group: coadjoint orbits as reduced spaces
 
-Let `G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra `𝔤`, acting
-on its cotangent bundle `T*G` by the cotangent lift of left multiplication, with canonical form
-`ω = -dλ` and moment map `μ`; in the left trivialization `T*G ≃ G × 𝔤*`, `(g, a) ↦ g • a`, the
-moment map is `μ(g, a) = Ad*_g a` (`TauCeti.CotangentBundle.momentMap_leftTrivialization`). The
-action is free and proper and every value of `μ` is regular, so for every `c ∈ 𝔤*`, coadjoint-fixed
-or not, the Marsden–Weinstein–Meyer theorem makes `T*G //_c G = μ⁻¹(c) / G_c` a symplectic
-manifold. This file identifies it with the coadjoint orbit of `c`:
+Let $`G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra
+$`\mathfrak{g}`, acting on its cotangent bundle $`T\cdot G` by the cotangent lift of left
+multiplication, with canonical form $`\omega = -d\lambda` and moment map $`\mu`; in the left
+trivialization $`T\cdot G \simeq G \times \mathfrak{g}^*`, $`(g, a) \mapsto g \cdot a`, the moment
+map is $`\mu(g, a) = \operatorname{Ad}^*_g a`
+({name}`TauCeti.CotangentBundle.momentMap_leftTrivialization`). The action is free and proper and
+every value of $`\mu` is regular, so for every $`c \in \mathfrak{g}^*`, coadjoint-fixed or not, the
+Marsden–Weinstein–Meyer theorem makes $`T^*G /\!\!/_c G = \mu^{-1}(c) / G_c` a symplectic manifold.
+This file identifies it with the coadjoint orbit of $`c`:
 
-`T*G //_c G ≅ (G ⧸ G_c, -ω_c)`,
+$`T^*G /\!\!/_c G \cong (G / G_c, -\omega_c)`,
 
-where `G ⧸ G_c` is the homogeneous coadjoint orbit and `ω_c` its Kirillov–Kostant–Souriau form
-(`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`). The diffeomorphism sends the
-orbit of a covector `z ∈ μ⁻¹(c)` over `g` to the coset of `g⁻¹`; under the orbit map
-`[k] ↦ Ad*_k c` this is the point `Ad*_{g⁻¹} c = a` of the orbit, the left-trivialized value of `z`
-(`TauCeti.CotangentBundle.orbitMap_reducedSpaceCoadjointOrbitDiffeomorph_mk`).
-The sign is forced: in the conventions `ι_(ξ_M) ω = d⟨μ, ξ⟩` and `(Ad*_g ν)(ξ) = ν(Ad_{g⁻¹} ξ)`,
-the reduced form is the opposite of the KKS form
-(`TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`).
-This is the case `Q = G` of cotangent reduction at values that are not coadjoint-invariant, where
-the orbit space `Q ⧸ G` is a point and the coadjoint orbit bundle over it is the orbit itself.
+where $`G / G_c` is the homogeneous coadjoint orbit and $`\omega_c` its Kirillov–Kostant–Souriau
+form ({forward}`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`). The diffeomorphism
+sends the orbit of a covector $`z \in \mu^{-1}(c)` over $`g` to the coset of $`g^{-1}`; under the
+orbit map $`[k] \mapsto \operatorname{Ad}^*_k c` this is the point
+$`\operatorname{Ad}^*_{g^{-1}} c = a` of the orbit, the left-trivialized value of $`z`
+({forward}`TauCeti.CotangentBundle.orbitMap_reducedSpaceCoadjointOrbitDiffeomorph_mk`). The sign is
+forced: in the conventions $`\iota_{\xi_M} \omega = d\langle\mu, \xi\rangle` and
+$`(\operatorname{Ad}^*_g \nu)(\xi) = \nu(\operatorname{Ad}_{g^{-1}} \xi)`, the reduced form is the
+opposite of the KKS form
+({forward}`TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`).
+This is the case $`Q = G` of cotangent reduction at values that are not coadjoint-invariant, where
+the orbit space $`Q / G` is a point and the coadjoint orbit bundle over it is the orbit itself.
 
 The proof computes in the left trivialization.
 
-* **The level.** A fundamental vector field of the lifted action is `(ξ^R(g), 0)` at `(g, a)`
-  (`TauCeti.CotangentBundle.fundamentalVectorField_leftTrivialization`). So a tangent vector
-  `(v, α)` lies in `ker dμ`, the vectors `ω`-orthogonal to all fundamental vectors, exactly when
-  `α ζ = a ⁅θ v, ζ⁆` for every `ζ`, where `θ = d(L_{g⁻¹})_g`. On two such vectors the formula
-  `ω((v, α), (w, β)) = β (θ v) - α (θ w) + a ⁅θ v, θ w⁆`
-  (`TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`) becomes
-  `-a ⁅θ v, θ w⁆`.
-* **Inversion.** The derivative of inversion satisfies `θ_{g⁻¹}(d(inv)_g v) = -Ad_g (θ_g v)`
-  (`TauCeti.Lie.mfderiv_mul_left_mfderiv_inv`), so the left-invariant Kirillov form `σ_c` of `c`,
-  pulled back along `z ↦ π(z)⁻¹`, pairs the same vectors to
-  `c ⁅Ad_g θ v, Ad_g θ w⁆ = (Ad*_{g⁻¹} c) ⁅θ v, θ w⁆ = a ⁅θ v, θ w⁆`, since `Ad*_g a = c`. Hence `ω`
-  is minus this pullback on `ker dμ`
-  (`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_neg_of_differential_eq_zero`).
-* **Recognition.** Since `σ_c` is the pullback of `ω_c` along `G → G ⧸ G_c`, the map
-  `z ↦ [π(z)⁻¹]` from the level to `G ⧸ G_c` pulls `-ω_c` back to the restriction of `ω`. It is
-  onto (`TauCeti.CotangentBundle.exists_momentMap_eq_and_proj_eq`), its fibres are the
-  `G_c`-orbits, because a covector of `T*G` is determined by its base point and its moment map
-  (`TauCeti.CotangentBundle.eq_of_proj_eq_of_momentMap_eq`), and both sides have dimension
-  `dim 𝔤 - dim 𝔤_c`. The recognition of reduced spaces
-  (`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`) then gives the
+* *The level.* A fundamental vector field of the lifted action is $`(\xi^R(g), 0)` at $`(g, a)`
+  ({name}`TauCeti.CotangentBundle.fundamentalVectorField_leftTrivialization`). So a tangent vector
+  $`(v, \alpha)` lies in $`\ker d\mu`, the vectors $`\omega`-orthogonal to all fundamental vectors,
+  exactly when $`\alpha(\zeta) = a([\theta(v), \zeta])` for every $`\zeta`, where
+  $`\theta = d(L_{g^{-1}})_g`. On two such vectors the formula
+  $`\omega((v, \alpha), (w, \beta)) = \beta(\theta(v)) - \alpha(\theta(w)) + a([\theta(v), \theta(w)])`
+  ({name}`TauCeti.CotangentBundle.eval₂_mpullback_leftTrivialization_symplecticForm`) becomes
+  $`-a([\theta(v), \theta(w)])`.
+* *Inversion.* The derivative of inversion satisfies
+  $`\theta_{g^{-1}}(d(\operatorname{inv})_g(v)) = -\operatorname{Ad}_g(\theta_g(v))`
+  ({name}`TauCeti.Lie.mfderiv_mul_left_mfderiv_inv`), so the left-invariant Kirillov form
+  $`\sigma_c` of $`c`, pulled back along $`z \mapsto \pi(z)^{-1}`, pairs the same vectors to
+  $`c([\operatorname{Ad}_g \theta(v), \operatorname{Ad}_g \theta(w)]) = (\operatorname{Ad}^*_{g^{-1}} c)([\theta(v), \theta(w)]) = a([\theta(v), \theta(w)])`,
+  since $`\operatorname{Ad}^*_g a = c`. Hence $`\omega` is minus this pullback on $`\ker d\mu`
+  ({forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_neg_of_differential_eq_zero`).
+* *Recognition.* Since $`\sigma_c` is the pullback of $`\omega_c` along $`G \to G / G_c`, the map
+  $`z \mapsto [\pi(z)^{-1}]` from the level to $`G / G_c` pulls $`-\omega_c` back to the restriction
+  of $`\omega`. It is onto ({name}`TauCeti.CotangentBundle.exists_momentMap_eq_and_proj_eq`), its
+  fibres are the $`G_c`-orbits, because a covector of $`T\cdot G` is determined by its base point
+  and its moment map ({name}`TauCeti.CotangentBundle.eq_of_proj_eq_of_momentMap_eq`), and both sides
+  have dimension $`\dim \mathfrak{g} - \dim \mathfrak{g}_c`. The recognition of reduced spaces
+  ({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`) then gives the
   diffeomorphism.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`: the diffeomorphism
-  `μ⁻¹(c) / G_c ≅ G ⧸ G_c`.
+* {forward}`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`: the diffeomorphism
+  $`\mu^{-1}(c) / G_c \cong G / G_c`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.eval₂_symplecticForm_eq_neg_of_differential_eq_zero`: on `ker dμ` at a
-  point of `μ⁻¹(c)`, the canonical form is minus the pullback of `σ_c` along `z ↦ π(z)⁻¹`.
-* `TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph_mk`: the diffeomorphism sends the
-  orbit of `z` to the coset of `π(z)⁻¹`.
-* `TauCeti.CotangentBundle.orbitMap_reducedSpaceCoadjointOrbitDiffeomorph_mk`: followed by the
-  orbit map into `𝔤*`, it sends the orbit of `z` to the left-trivialized value of `z`.
-* `TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`:
-  it pulls `-ω_c` back to the reduced symplectic form.
-* `TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`: the reduced
-  space at `c` is a point exactly when `c` is coadjoint-fixed; in particular `T*G //₀ G` is a
-  point.
-* `TauCeti.CotangentBundle.exists_smul_eq_of_stabilizer_eq_top`,
-  `TauCeti.CotangentBundle.mpullback_coe_levelSubMulAction_zero_symplecticForm_eq_zero`: a
-  coadjoint-fixed level `μ⁻¹(c)`, such as the zero level, is a single `G`-orbit, and the canonical
-  form vanishes on the zero level, so that `T*G //₀ G` is a point carrying the zero form.
+* {forward}`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_neg_of_differential_eq_zero`: on
+  $`\ker d\mu` at a point of $`\mu^{-1}(c)`, the canonical form is minus the pullback of $`\sigma_c`
+  along $`z \mapsto \pi(z)^{-1}`.
+* {forward}`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph_mk`: the diffeomorphism
+  sends the orbit of $`z` to the coset of $`\pi(z)^{-1}`.
+* {forward}`TauCeti.CotangentBundle.orbitMap_reducedSpaceCoadjointOrbitDiffeomorph_mk`: followed by
+  the orbit map into $`\mathfrak{g}^*`, it sends the orbit of $`z` to the left-trivialized value of
+  $`z`.
+* {forward}`TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`:
+  it pulls $`-\omega_c` back to the reduced symplectic form.
+* {forward}`TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`: the
+  reduced space at $`c` is a point exactly when $`c` is coadjoint-fixed; in particular
+  $`T^*G /\!\!/_0 G` is a point.
+* {forward}`TauCeti.CotangentBundle.exists_smul_eq_of_stabilizer_eq_top`,
+  {forward}`TauCeti.CotangentBundle.mpullback_coe_levelSubMulAction_zero_symplecticForm_eq_zero`: a
+  coadjoint-fixed level $`\mu^{-1}(c)`, such as the zero level, is a single $`G`-orbit, and the
+  canonical form vanishes on the zero level, so that $`T^*G /\!\!/_0 G` is a point carrying the zero
+  form.
 
 ## References
 
-* J. E. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
-  Mathematical Physics 5 (1974), 121–130 (coadjoint orbits as reduced spaces of `T*G`).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
-  Mathematics 17, Springer, 1999, Chapters 13 and 14 (the left trivialization of `T*G`, and the
-  coadjoint orbit with the minus orbit symplectic form as the reduced space for the left action).
+* J. E. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
+  Mathematical Physics 5 (1974), 121–130 (coadjoint orbits as reduced spaces of $`T\cdot G`).
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
+  Mathematics 17, Springer, 1999, Chapters 13 and 14 (the left trivialization of $`T\cdot G`, and
+  the coadjoint orbit with the minus orbit symplectic form as the reduced space for the left
+  action).
 -/
 
 public section
@@ -111,9 +124,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 section Level
 
-/-- In the left trivialization, a tangent vector `(v, α)` at `(g, a)` that is `ω`-orthogonal to all
-fundamental vectors `(ξ^R(g), 0)` satisfies `α ζ = a ⁅θ v, ζ⁆` for every `ζ`, where
-`θ = d(L_{g⁻¹})_g`. -/
+/-- In the left trivialization, a tangent vector $`(v, \alpha)` at $`(g, a)` that is
+$`\omega`-orthogonal to all fundamental vectors $`(\xi^R(g), 0)` satisfies
+$`\alpha(\zeta) = a([\theta(v), \zeta])` for every {lean}`ζ`, where $`\theta = d(L_{g^{-1}})_g`. -/
 private theorem apply_eq_of_forall_eval₂_eq_zero (p : G × (E →L[ℝ] ℝ))
     (v : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) p)
     (hv : ∀ ξ : GroupLieAlgebra I G,
@@ -139,8 +152,9 @@ private theorem apply_eq_of_forall_eval₂_eq_zero (p : G × (E →L[ℝ] ℝ))
     (mfderiv I I (p.1⁻¹ * ·) p.1 v.1)
   linear_combination h + hs
 
-/-- In the left trivialization, on two tangent vectors `(v, α)` and `(w, β)` at `(g, a)` that are
-`ω`-orthogonal to all fundamental vectors, the canonical form is `-a ⁅θ v, θ w⁆`. -/
+/-- In the left trivialization, on two tangent vectors $`(v, \alpha)` and $`(w, \beta)` at $`(g, a)`
+that are $`\omega`-orthogonal to all fundamental vectors, the canonical form is
+$`-a([\theta(v), \theta(w)])`. -/
 private theorem eval₂_eq_neg_kirillovForm_of_forall_eval₂_eq_zero (p : G × (E →L[ℝ] ℝ))
     (v w : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) p)
     (hv : ∀ ξ : GroupLieAlgebra I G,
@@ -164,8 +178,8 @@ private theorem eval₂_eq_neg_kirillovForm_of_forall_eval₂_eq_zero (p : G × 
     (mfderiv I I (p.1⁻¹ * ·) p.1 v.1) (mfderiv I I (p.1⁻¹ * ·) p.1 w.1)
   linear_combination hw' - hv' - hs
 
-/-- In the left trivialization, a tangent vector in `ker dμ` is `ω`-orthogonal to the fundamental
-vectors `(ξ^R(g), 0)`. -/
+/-- In the left trivialization, a tangent vector in $`\ker d\mu` is $`\omega`-orthogonal to the
+fundamental vectors $`(\xi^R(g), 0)`. -/
 private theorem eval₂_eq_zero_of_differential_eq_zero
     (h : (symplecticForm I G).IsEquivariantMomentMap (momentMap I G)) {p : G × (E →L[ℝ] ℝ)}
     {u : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) p}
@@ -179,14 +193,15 @@ private theorem eval₂_eq_zero_of_differential_eq_zero
     ← h.differential_apply_eq_eval₂, hu, LinearMap.zero_apply]
 
 omit [FiniteDimensional ℝ E] in
-/-- Inversion of the base point, `z ↦ π(z)⁻¹`, is a smooth map `T*G → G`. -/
+/-- Inversion of the base point, $`z \mapsto \pi(z)^{-1}`, is a smooth map $`T\cdot G \to G`. -/
 private theorem contMDiff_inv_proj :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) I ∞ fun z : CotangentBundle I G ↦ z.proj⁻¹ :=
   (contMDiff_inv I ∞).comp (Bundle.contMDiff_proj _)
 
-/-- **The canonical form on a level of `T*G`.** For the cotangent lift of left multiplication, at
-a covector `z` with `μ(z) = c` the canonical symplectic form `ω` agrees on `ker dμ_z` with minus
-the pullback of the left-invariant Kirillov form `σ_c` of `c` along `z ↦ π(z)⁻¹`. -/
+/-- *The canonical form on a level of $`T\cdot G`.* For the cotangent lift of left multiplication,
+at a covector {lean}`z` with $`\mu(z) = c` the canonical symplectic form $`\omega` agrees on
+$`\ker d\mu_z` with minus the pullback of the left-invariant Kirillov form $`\sigma_c` of {lean}`c`
+along $`z \mapsto \pi(z)^{-1}`. -/
 theorem eval₂_symplecticForm_eq_neg_of_differential_eq_zero
     (h : (symplecticForm I G).IsEquivariantMomentMap (momentMap I G)) {z : CotangentBundle I G}
     (hz : momentMap I G z = c) {V W : TangentSpace (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) z}
@@ -236,10 +251,11 @@ theorem eval₂_symplecticForm_eq_neg_of_differential_eq_zero
   rw [adjointContinuousLinearMap_inv_adjointContinuousLinearMap]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Covectors of a level related through their base points.** If two covectors `z` and `z'` of
-`T*G` have moment map `c` and `g = π(z) π(z')⁻¹` lies in the coadjoint stabilizer `G_c`, then the
-cotangent lift of left multiplication by `g` carries `z'` to `z`: both `g • z'` and `z` lie over
-`π(z)` with moment map `c`. -/
+/-- *Covectors of a level related through their base points.* If two covectors {lean}`z` and
+{lean}`z'` of $`T\cdot G` have moment map {lean}`c` and $`g = \pi(z) \pi(z')^{-1}` lies in the
+coadjoint stabilizer $`G_c`, then the cotangent lift of left multiplication by $`g` carries
+{lean}`z'` to {lean}`z`: both $`g \cdot z'` and {lean}`z` lie over $`\pi(z)` with moment map
+{lean}`c`. -/
 theorem proj_mul_inv_proj_smul_eq_of_mem_stabilizer {z z' : CotangentBundle I G}
     (hz : momentMap I G z = c) (hz' : momentMap I G z' = c)
     (hk : z.proj * z'.proj⁻¹ ∈ (Lie.coadjointRepresentation ℝ I G).stabilizer c) :
@@ -258,7 +274,8 @@ variable [I.Boundaryless] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (hn : finrank ℝ (E × (E →L[ℝ] ℝ)) - finrank ℝ (GroupLieAlgebra I G) = n)
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
 
-/-- The map `z ↦ [π(z)⁻¹]` from the level `μ⁻¹(c)` to the coadjoint orbit `G ⧸ G_c` is smooth. -/
+/-- The map $`z \mapsto [\pi(z)^{-1}]` from the level $`\mu^{-1}(c)` to the coadjoint orbit
+$`G / G_c` is smooth. -/
 private theorem contMDiff_quotientMk_inv_proj :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     haveI := h.isManifold_levelSubMulAction hreg hn
@@ -275,8 +292,8 @@ private theorem contMDiff_quotientMk_inv_proj :
   exact ((c.isSubmersion_quotientMk_stabilizer_coadjointRepresentation.contMDiff.comp
     contMDiff_inv_proj).comp (h.isSmoothEmbedding_coe_levelSubMulAction hreg hn).contMDiff :)
 
-/-- The map `z ↦ [π(z)⁻¹]` pulls minus the KKS form of `G ⧸ G_c` back to the restriction of the
-canonical symplectic form to the level `μ⁻¹(c)`. -/
+/-- The map $`z \mapsto [\pi(z)^{-1}]` pulls minus the KKS form of $`G / G_c` back to the
+restriction of the canonical symplectic form to the level $`\mu^{-1}(c)`. -/
 private theorem mpullback_quotientMk_inv_proj_neg_coadjointOrbitForm :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     haveI := h.isManifold_levelSubMulAction hreg hn
@@ -302,11 +319,11 @@ private theorem mpullback_quotientMk_inv_proj_neg_coadjointOrbitForm :
     SmoothBundleForm.eval₂_neg, eval₂_symplecticForm_eq_neg_of_differential_eq_zero h
       (h.mem_levelSubMulAction.1 z.property) (hker v) (hker w)]
 
-/-- The map `z ↦ [π(z)⁻¹]` on the level descends to a diffeomorphism from the reduced space onto
-the coadjoint orbit `G ⧸ G_c`, by the recognition of reduced spaces
-`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`: it is onto, its fibres are the
-`G_c`-orbits, it pulls minus the KKS form back to the restriction of the canonical form, and both
-sides have dimension `dim 𝔤 - dim 𝔤_c`. -/
+/-- The map $`z \mapsto [\pi(z)^{-1}]` on the level descends to a diffeomorphism from the reduced
+space onto the coadjoint orbit $`G / G_c`, by the recognition of reduced spaces
+{name}`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`: it is onto, its fibres
+are the $`G_c`-orbits, it pulls minus the KKS form back to the restriction of the canonical form,
+and both sides have dimension $`\dim \mathfrak{g} - \dim \mathfrak{g}_c`. -/
 private theorem exists_diffeomorph_quotientMk_eq_inv_proj :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := properSMul (IG := I) (G := G) (I := I) (M := G)
@@ -354,18 +371,18 @@ private theorem exists_diffeomorph_quotientMk_eq_inv_proj :
     omega
 
 variable (h) in
-/-- **Cotangent reduction of a Lie group at an arbitrary value.** For the cotangent lift of left
-multiplication of a Lie group `G` on `T*G`, the Marsden–Weinstein–Meyer reduced space
-`T*G //_c G = μ⁻¹(c) / G_c` at any `c ∈ 𝔤*`, with the atlas of the Marsden–Weinstein–Meyer
-theorem, is diffeomorphic to the coadjoint orbit `G ⧸ G_c` of `c`. The diffeomorphism sends the
-orbit of a covector `z` in `μ⁻¹(c)` to the coset of `π(z)⁻¹`
-(`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph_mk`), and it carries minus the
-Kirillov–Kostant–Souriau form of the orbit to the reduced symplectic form
-(`TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`).
+/-- *Cotangent reduction of a Lie group at an arbitrary value.* For the cotangent lift of left
+multiplication of a Lie group {lean}`G` on $`T\cdot G`, the Marsden–Weinstein–Meyer reduced space
+$`T^*G /\!\!/_c G = \mu^{-1}(c) / G_c` at any $`c \in \mathfrak{g}^*`, with the atlas of the
+Marsden–Weinstein–Meyer theorem, is diffeomorphic to the coadjoint orbit $`G / G_c` of {lean}`c`.
+The diffeomorphism sends the orbit of a covector $`z` in $`\mu^{-1}(c)` to the coset of
+$`\pi(z)^{-1}` ({forward}`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph_mk`), and it
+carries minus the Kirillov–Kostant–Souriau form of the orbit to the reduced symplectic form
+({forward}`TauCeti.CotangentBundle.mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm`).
 
-The hypotheses `h` and `hreg` are those of the atlas: they hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
+The hypotheses {lean}`h` and {lean}`hreg` are those of the atlas: they hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
 def reducedSpaceCoadjointOrbitDiffeomorph :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := properSMul (IG := I) (G := G) (I := I) (M := G)
@@ -376,8 +393,8 @@ def reducedSpaceCoadjointOrbitDiffeomorph :
       G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c :=
   (exists_diffeomorph_quotientMk_eq_inv_proj hreg hn d).choose
 
-/-- The diffeomorphism `T*G //_c G ≃ G ⧸ G_c` sends the orbit of a covector `z` in `μ⁻¹(c)` to the
-coset of the inverse `π(z)⁻¹` of its base point. -/
+/-- The diffeomorphism $`T^*G /\!\!/_c G \simeq G / G_c` sends the orbit of a covector {lean}`z` in
+$`\mu^{-1}(c)` to the coset of the inverse $`\pi(z)^{-1}` of its base point. -/
 @[simp]
 theorem reducedSpaceCoadjointOrbitDiffeomorph_mk (z : h.levelSubMulAction c) :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -388,13 +405,14 @@ theorem reducedSpaceCoadjointOrbitDiffeomorph_mk (z : h.levelSubMulAction c) :
         G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c) :=
   (exists_diffeomorph_quotientMk_eq_inv_proj hreg hn d).choose_spec z
 
-/-- **Cotangent reduction of a Lie group: the symplectic forms.** The diffeomorphism
-`μ⁻¹(c) / G_c ≅ G ⧸ G_c` pulls minus the Kirillov–Kostant–Souriau form `ω_c` of the coadjoint orbit
-back to the reduced symplectic form `η` of the Marsden–Weinstein–Meyer theorem, the form on the
-reduced space with `π^* η = i^* ω` for the orbit projection `π` and the inclusion `i` of the level
-into `T*G` (`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback` in
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space of `T*G` by the cotangent lift
-of left multiplication is the coadjoint orbit with the opposite of its KKS form. -/
+/-- *Cotangent reduction of a Lie group: the symplectic forms.* The diffeomorphism
+$`\mu^{-1}(c) / G_c \cong G / G_c` pulls minus the Kirillov–Kostant–Souriau form $`\omega_c` of the
+coadjoint orbit back to the reduced symplectic form {lean}`η` of the Marsden–Weinstein–Meyer
+theorem, the form on the reduced space with $`\pi^* \eta = i^* \omega` for the orbit projection
+$`\pi` and the inclusion $`i` of the level into $`T\cdot G`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+in {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space of $`T\cdot G` by the
+cotangent lift of left multiplication is the coadjoint orbit with the opposite of its KKS form. -/
 theorem mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := properSMul (IG := I) (G := G) (I := I) (M := G)
@@ -428,9 +446,10 @@ theorem mpullback_reducedSpaceCoadjointOrbitDiffeomorph_neg_coadjointOrbitForm :
     (mpullback_quotientMk_inv_proj_neg_coadjointOrbitForm hreg hn)
   exact funext (reducedSpaceCoadjointOrbitDiffeomorph_mk hreg hn d)
 
-/-- **The point of the coadjoint orbit.** Under the orbit map `[k] ↦ Ad*_k c`, the diffeomorphism
-`T*G //_c G ≃ G ⧸ G_c` sends the orbit of a covector `z ∈ μ⁻¹(c)` to its left-trivialized value,
-the translate `a = z ∘ d(L_g)_1` to the identity of `z` over `g`, which is `Ad*_{g⁻¹} c`. -/
+/-- *The point of the coadjoint orbit.* Under the orbit map $`[k] \mapsto \operatorname{Ad}^*_k c`,
+the diffeomorphism $`T^*G /\!\!/_c G \simeq G / G_c` sends the orbit of a covector
+$`z \in \mu^{-1}(c)` to its left-trivialized value, the translate $`a = z \circ d(L_g)_1` to the
+identity of {lean}`z` over $`g`, which is $`\operatorname{Ad}^*_{g^{-1}} c`. -/
 theorem orbitMap_reducedSpaceCoadjointOrbitDiffeomorph_mk (z : h.levelSubMulAction c) :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := properSMul (IG := I) (G := G) (I := I) (M := G)
@@ -450,33 +469,35 @@ section Point
 
 variable {h : (symplecticForm I G).IsEquivariantMomentMap (momentMap I G)}
 
-/-- Every level `μ⁻¹(c)` of the cotangent lift of left multiplication is nonempty: it meets the
-fibre over every point of `G`. -/
+/-- Every level $`\mu^{-1}(c)` of the cotangent lift of left multiplication is nonempty: it meets
+the fibre over every point of {lean}`G`. -/
 instance : Nonempty (h.levelSubMulAction c) :=
   let ⟨z, hz, _⟩ := exists_momentMap_eq_and_proj_eq c (1 : G)
   ⟨⟨z, h.mem_levelSubMulAction.2 hz⟩⟩
 
-/-- Every reduced space `T*G //_c G = μ⁻¹(c) / G_c` of the cotangent lift of left multiplication
-is nonempty, since the level `μ⁻¹(c)` is. -/
+/-- Every reduced space $`T^*G /\!\!/_c G = \mu^{-1}(c) / G_c` of the cotangent lift of left
+multiplication is nonempty, since the level $`\mu^{-1}(c)` is. -/
 instance : Nonempty (MulAction.orbitRel.Quotient
     ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)) :=
   ⟨Quotient.mk _ (Classical.arbitrary _)⟩
 
-/-- **`G` acts transitively on a coadjoint-fixed level of `T*G`.** If `c` is fixed by the coadjoint
-action, `G_c = G`, then two covectors of `T*G` with moment map `c` are carried to each other by the
-cotangent lift of left multiplication, by `π(z) π(z')⁻¹`: the level `μ⁻¹(c)` is a single `G`-orbit.
-This applies to `c = 0` (`Representation.stabilizer_zero`). -/
+/-- *{lean}`G` acts transitively on a coadjoint-fixed level of $`T\cdot G`.* If {lean}`c` is fixed
+by the coadjoint action, $`G_c = G`, then two covectors of $`T\cdot G` with moment map {lean}`c` are
+carried to each other by the cotangent lift of left multiplication, by $`\pi(z) \pi(z')^{-1}`: the
+level $`\mu^{-1}(c)` is a single {lean}`G`-orbit. This applies to $`c = 0`
+({name}`Representation.stabilizer_zero`). -/
 theorem exists_smul_eq_of_stabilizer_eq_top
     (hc : (Lie.coadjointRepresentation ℝ I G).stabilizer c = ⊤) (z z' : h.levelSubMulAction c) :
     ∃ g : G, g • (z' : CotangentBundle I G) = z :=
   ⟨_, proj_mul_inv_proj_smul_eq_of_mem_stabilizer (h.mem_levelSubMulAction.1 z.property)
     (h.mem_levelSubMulAction.1 z'.property) (eq_top_iff.1 hc (Subgroup.mem_top _))⟩
 
-/-- **The reduced spaces of `T*G` that are points.** For the cotangent lift of left multiplication,
-the reduced space `T*G //_c G = μ⁻¹(c) / G_c` has at most one point exactly when `c` is fixed by
-the coadjoint action, `G_c = G`. Since the reduced space is nonempty, it is then a single point;
-otherwise it is the coadjoint orbit `G ⧸ G_c` of `c`, which has more than one point
-(`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`). -/
+/-- *The reduced spaces of $`T\cdot G` that are points.* For the cotangent lift of left
+multiplication, the reduced space $`T^*G /\!\!/_c G = \mu^{-1}(c) / G_c` has at most one point
+exactly when {lean}`c` is fixed by the coadjoint action, $`G_c = G`. Since the reduced space is
+nonempty, it is then a single point; otherwise it is the coadjoint orbit $`G / G_c` of {lean}`c`,
+which has more than one point
+({name}`TauCeti.CotangentBundle.reducedSpaceCoadjointOrbitDiffeomorph`). -/
 theorem subsingleton_orbitRel_quotient_levelSubMulAction_iff :
     Subsingleton (MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
         (h.levelSubMulAction c)) ↔
@@ -499,16 +520,19 @@ theorem subsingleton_orbitRel_quotient_levelSubMulAction_iff :
     exact (h.quotientMk_eq_quotientMk_iff_levelSubMulAction z z').2
       (exists_smul_eq_of_stabilizer_eq_top hc z z')
 
-/-- **`T*G //₀ G` is a point.** For the cotangent lift of left multiplication of `G` on `T*G`, the
-reduced space `μ⁻¹(0) / G` at zero has at most one point; it is nonempty, as every reduced space
-of `T*G` is, so it is a single point: the level `μ⁻¹(0)` is a single `G`-orbit. -/
+/-- *$`T^*G /\!\!/_0 G` is a point.* For the cotangent lift of left multiplication of {lean}`G` on
+$`T\cdot G`, the reduced space $`\mu^{-1}(0) / G` at zero has at most one point; it is nonempty, as
+every reduced space of $`T\cdot G` is, so it is a single point: the level $`\mu^{-1}(0)` is a single
+{lean}`G`-orbit. -/
 instance : Subsingleton (MulAction.orbitRel.Quotient
     ((Lie.coadjointRepresentation ℝ I G).stabilizer 0) (h.levelSubMulAction 0)) :=
   subsingleton_orbitRel_quotient_levelSubMulAction_iff.2 (Representation.stabilizer_zero _)
 
-/-- **The zero level of `T*G` is isotropic.** For the cotangent lift of left multiplication, the
-canonical symplectic form `ω` restricts to zero on the level `μ⁻¹(0)`, with the atlas of a regular
-level: on `ker dμ` it is minus the pullback of the Kirillov form of `0`, which vanishes. -/
+/-- *The zero level of $`T\cdot G` is isotropic.* For the cotangent lift of left multiplication, the
+canonical symplectic form $`\omega` restricts to zero on the level $`\mu^{-1}(0)`, with the atlas of
+a regular level: on $`\ker d\mu` it is minus the pullback of the Kirillov form of $`0`, which
+vanishes.
+-/
 theorem mpullback_coe_levelSubMulAction_zero_symplecticForm_eq_zero [I.Boundaryless] {n : ℕ}
     (hreg : ∀ z, momentMap I G z = 0 → Surjective (h.differential z))
     (hn : finrank ℝ (E × (E →L[ℝ] ℝ)) - finrank ℝ (GroupLieAlgebra I G) = n) :

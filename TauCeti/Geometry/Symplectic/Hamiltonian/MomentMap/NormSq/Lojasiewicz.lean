@@ -17,78 +17,95 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict
 import TauCeti.LinearAlgebra.Dual.PosDef
 import TauCeti.Topology.Algebra.Module.DualContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz's inequality for the norm square of a nonabelian moment map
 
-Let a compact Lie group `G`, not necessarily commutative or connected, act smoothly on a
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with a
-coadjoint-equivariant moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-Let `K : 𝔤* → 𝔤` be symmetric, positive definite and `Ad`-equivariant, such as the inverse of an
-`Ad`-invariant inner product on `𝔤`, and let `f = ‖μ‖² = ⟨μ, K μ⟩` (`TauCeti.momentNormSq`).
-This file proves that `f` satisfies Łojasiewicz's gradient inequality with exponent `3 / 4` near
-every point `x₀`:
+Let a compact Lie group $`G`, not necessarily commutative or connected, act smoothly on a
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Let $`K : \mathfrak{g}^* \to \mathfrak{g}`
+be symmetric, positive definite and {name}`TauCeti.Lie.Ad`-equivariant, such as the inverse of an
+{name}`TauCeti.Lie.Ad`-invariant inner product on $`\mathfrak{g}`, and let
+$`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` ({name}`TauCeti.momentNormSq`). This file proves that
+$`f` satisfies Łojasiewicz's gradient inequality with exponent $`3 / 4` near every point $`x_0`:
 
-`c |f x - f x₀| ^ (3 / 4) ≤ ‖grad f x‖` for `x` near `x₀`, for some `c > 0`,
+$`c \lvert f(x) - f(x_0) \rvert^{3 / 4} \le \|\operatorname{grad} f(x)\|` for $`x` near $`x_0`, for
+some $`c > 0`,
 
-for every continuous Riemannian metric on `M` (`exists_mul_abs_sub_rpow_le_norm_mgradient`), and
-in the preferred chart at `x₀`
-(`exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`). As for a torus, it follows that
-on a compact `M` the negative gradient flow of `f` converges to a single critical point
-(`exists_tendsto_maximalIntegralCurve_neg_mgradient`), that `f` is constant on the connected
-components of its critical set (`momentNormSq_eq_of_isPreconnected`), and that the stable stratum
-of a compact set of critical points on which `f` is constant strong deformation retracts onto it
-(`exists_strong_deformation_retraction_negGradientStableSet`). These declarations are in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. The statements for an arbitrary metric
-assume `M` σ-compact, as compact manifolds are, so that `M` carries a smooth metric preserved by
-`G`.
+for every continuous Riemannian metric on $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient)}`exists_mul_abs_sub_rpow_le_norm_mgradient`),
+and in the preferred chart at $`x_0`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm)}`exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`).
+As for a torus, it follows that on a compact $`M` the negative gradient flow of $`f` converges to a
+single critical point
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_tendsto_maximalIntegralCurve_neg_mgradient)}`exists_tendsto_maximalIntegralCurve_neg_mgradient`),
+that $`f` is constant on the connected components of its critical set
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentNormSq_eq_of_isPreconnected)}`momentNormSq_eq_of_isPreconnected`),
+and that the stable stratum of a compact set of critical points on which $`f` is constant strong
+deformation retracts onto it
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_strong_deformation_retraction_negGradientStableSet)}`exists_strong_deformation_retraction_negGradientStableSet`).
+These declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. The
+statements for an arbitrary metric assume $`M` σ-compact, as compact manifolds are, so that $`M`
+carries a smooth metric preserved by $`G`.
 
 ## The reduction to a maximal torus
 
 The inequality for the moment map of a torus is
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient`. Fix a maximal torus
-`T` of `G`, with inclusion `ι` and Lie algebra `𝔱`, and the symmetric positive definite
-`L : 𝔱* → 𝔱` with `L (ν ∘ dι) = η` whenever `K ν = dι η`
-(`LinearMap.exists_symm_posDef_apply_comp_eq`), so that `fT = ⟨μ_T, L μ_T⟩` is the norm square of
-the moment map `μ_T = μ ∘ dι` of `T`. Let `S` be the set of points `y` with `K (μ y) ∈ dι 𝔱`.
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient`. Fix a maximal
+torus $`T` of $`G`, with inclusion $`\iota` and Lie algebra $`\mathfrak{t}`, and the symmetric
+positive definite $`L : \mathfrak{t}^* \to \mathfrak{t}` with $`L(\nu \circ d\iota) = \eta` whenever
+$`K(\nu) = d\iota(\eta)` ({name}`LinearMap.exists_symm_posDef_apply_comp_eq`), so that
+$`f_T = \langle \mu_T, L \mu_T \rangle` is the norm square of the moment map
+$`\mu_T = \mu \circ d\iota` of $`T`. Let $`S` be the set of points $`y` with
+$`K(\mu(y)) \in d\iota(\mathfrak{t})`.
 
-* **`S` is closed** (`Submodule.isClosed_preimage_of_forall_dual`) and **meets every orbit**
-  (`exists_smul_apply_mem_range`): every adjoint orbit meets `𝔱`
-  (`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`), and
-  `K (μ (g • x)) = Ad_g (K (μ x))`.
-* **On `S`, `f` and `fT` agree to first order.** If `K (μ y) = dι η`, then
-  `fT y = μ y (dι η) = f y`, and both differentials at `y` are twice the differential of the
-  component of `μ` along `K (μ y) = dι η` (`mvfderiv_momentNormSq_comp_subtype`).
-* **Transfer.** For a `G`-invariant metric, `f` and the length of its gradient are `G`-invariant,
-  and the inequality for `fT` along `S` gives the inequality for `f` near every point
-  (`TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`). A compact group acting
-  smoothly preserves some smooth metric (`TauCeti.of_forall_riemannianBundle_inner_mfderiv`),
+* *$`S` is closed* ({name}`Submodule.isClosed_preimage_of_forall_dual`) and *meets every orbit*
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_smul_apply_mem_range)}`exists_smul_apply_mem_range`):
+  every adjoint orbit meets $`\mathfrak{t}`
+  ({name}`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`), and
+  $`K(\mu(g \cdot x)) = \operatorname{Ad}_g(K(\mu(x)))`.
+* *On $`S`, $`f` and $`f_T` agree to first order.* If $`K(\mu(y)) = d\iota(\eta)`, then
+  $`f_T(y) = \mu(y)(d\iota(\eta)) = f(y)`, and both differentials at $`y` are twice the differential
+  of the component of $`\mu` along $`K(\mu(y)) = d\iota(\eta)`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mvfderiv_momentNormSq_comp_subtype)}`mvfderiv_momentNormSq_comp_subtype`).
+* *Transfer.* For a $`G`-invariant metric, $`f` and the length of its gradient are $`G`-invariant,
+  and the inequality for $`f_T` along $`S` gives the inequality for $`f` near every point
+  ({name}`TauCeti.exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem`). A compact group acting
+  smoothly preserves some smooth metric ({name}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`),
   and the inequality is read in the preferred chart, whose differentials are comparable with
   gradients for every continuous metric.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `exists_mul_abs_sub_rpow_le_norm_mgradient_of_inner_mfderiv`: Łojasiewicz's inequality with
-  exponent `3 / 4` for the gradient of `‖μ‖²` for a `G`-invariant metric.
-* `exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`: the same inequality in the
-  preferred chart.
-* `exists_mul_abs_sub_rpow_le_norm_mgradient`: the same inequality for every continuous metric.
-* `exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet`: one constant near a compact set on which
-  `‖μ‖²` is constant.
-* `momentNormSq_eq_of_isPreconnected`: `‖μ‖²` is constant on each connected component of its
-  critical set.
-* `exists_tendsto_maximalIntegralCurve_neg_mgradient`: on a compact manifold, every negative
-  gradient trajectory of `‖μ‖²` converges to a critical point.
-* `exists_strong_deformation_retraction_negGradientStableSet`: the stable stratum of a compact set
-  of critical points on which `‖μ‖²` is constant strong deformation retracts onto it.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient_of_inner_mfderiv)}`exists_mul_abs_sub_rpow_le_norm_mgradient_of_inner_mfderiv`:
+  Łojasiewicz's inequality with exponent $`3 / 4` for the gradient of $`\|\mu\|^2` for a
+  $`G`-invariant metric.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm)}`exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`:
+  the same inequality in the preferred chart.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient)}`exists_mul_abs_sub_rpow_le_norm_mgradient`:
+  the same inequality for every continuous metric.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet)}`exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet`:
+  one constant near a compact set on which $`\|\mu\|^2` is constant.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentNormSq_eq_of_isPreconnected)}`momentNormSq_eq_of_isPreconnected`:
+  $`\|\mu\|^2` is constant on each connected component of its critical set.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_tendsto_maximalIntegralCurve_neg_mgradient)}`exists_tendsto_maximalIntegralCurve_neg_mgradient`:
+  on a compact manifold, every negative gradient trajectory of $`\|\mu\|^2` converges to a critical
+  point.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_strong_deformation_retraction_negGradientStableSet)}`exists_strong_deformation_retraction_negGradientStableSet`:
+  the stable stratum of a compact set of critical points on which $`\|\mu\|^2` is constant strong
+  deformation retracts onto it.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, Sections 3 and 4 (the reduction to a maximal torus).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (convergence of the gradient flow through Łojasiewicz's inequality,
   and the retraction of the stable strata, Theorem 1.1).
 -/
@@ -118,8 +135,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
   ContMDiffMul.boundarylessManifold
 
-/-- For a Riemannian metric preserved by `G`, the length of the gradient of the invariant function
-`‖μ‖²` is invariant. -/
+/-- For a Riemannian metric preserved by {lean}`G`, the length of the gradient of the invariant
+function $`\|\mu\|^2` is invariant. -/
 private theorem norm_mgradient_momentNormSq_smul
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)] (h : σ.IsEquivariantMomentMap μ)
     (hKG : ∀ (g : G) (ν : Dual ℝ (GroupLieAlgebra I G)),
@@ -147,11 +164,11 @@ variable (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)
 /-! ### Łojasiewicz's inequality -/
 
 include h hσ hG hK hKpos hKG in
-/-- **The reduction to a maximal torus.** For a continuous Riemannian metric, there is a closed
-set `S` meeting every orbit of `G` such that `f = ‖μ‖²` satisfies Łojasiewicz's inequality with
-exponent `3 / 4` near every point `y₀ ∈ S`, for the points of `S`: the set of points `y` at which
-`K (μ y)` lies in the Lie algebra of a maximal torus `T`, where `f` agrees to first order with the
-norm square of the moment map of `T`. -/
+/-- *The reduction to a maximal torus.* For a continuous Riemannian metric, there is a closed set
+$`S` meeting every orbit of {lean}`G` such that $`f = \|\mu\|^2` satisfies Łojasiewicz's inequality
+with exponent $`3 / 4` near every point $`y_0 \in S`, for the points of $`S`: the set of points $`y`
+at which $`K(\mu(y))` lies in the Lie algebra of a maximal torus $`T`, where $`f` agrees to first
+order with the norm square of the moment map of $`T`. -/
 private theorem exists_isClosed_forall_exists_smul_mem_and_lojasiewicz
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
     [IsContinuousRiemannianBundle E' (fun x : M ↦ TangentSpace I' x)] :
@@ -205,12 +222,13 @@ private theorem exists_isClosed_forall_exists_smul_mem_and_lojasiewicz
 
 include h hσ hG hK hKpos hKG
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map, for an
-invariant metric.** Let a compact Lie group `G` act smoothly on a finite-dimensional symplectic
+/-- *Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map, for an
+invariant metric.* Let a compact Lie group {lean}`G` act smoothly on a finite-dimensional symplectic
 manifold without boundary, preserving the symplectic form, with coadjoint-equivariant moment map
-`μ`, and let `K : 𝔤* → 𝔤` be symmetric, positive definite and `Ad`-equivariant. For a continuous
-Riemannian metric preserved by `G`, near every point `x₀` the function `f = ‖μ‖² = ⟨μ, K μ⟩`
-satisfies `c |f x - f x₀| ^ (3 / 4) ≤ ‖grad f x‖` for some `c > 0`. -/
+{lean}`μ`, and let $`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and
+{name}`Ad`-equivariant. For a continuous Riemannian metric preserved by {lean}`G`, near every point
+{lean}`x₀` the function $`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` satisfies
+$`c \lvert f(x) - f(x_0) \rvert^{3 / 4} \le \|\operatorname{grad} f(x)\|` for some $`c > 0`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_mgradient_of_inner_mfderiv
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
     [IsContinuousRiemannianBundle E' (fun x : M ↦ TangentSpace I' x)]
@@ -225,14 +243,16 @@ theorem exists_mul_abs_sub_rpow_le_norm_mgradient_of_inner_mfderiv
   exact exists_mul_abs_sub_rpow_le_of_forall_exists_smul_mem hS hSG (h.momentNormSq_smul hKG)
     (fun g x ↦ (norm_mgradient_momentNormSq_smul h hKG hinv g x).le) hloc x₀
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map, in a
-chart.** Let a compact Lie group `G` act smoothly on a finite-dimensional σ-compact symplectic
-manifold without boundary, preserving the symplectic form, with coadjoint-equivariant moment map
-`μ`, and let `K : 𝔤* → 𝔤` be symmetric, positive definite and `Ad`-equivariant. Near every point
-`x₀`, the function `f = ‖μ‖² = ⟨μ, K μ⟩` satisfies the gradient inequality with exponent `3 / 4`,
-read in the preferred chart `φ` at `x₀`:
+/-- *Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map, in a chart.*
+Let a compact Lie group {lean}`G` act smoothly on a finite-dimensional σ-compact symplectic manifold
+without boundary, preserving the symplectic form, with coadjoint-equivariant moment map {lean}`μ`,
+and let $`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and
+{name}`Ad`-equivariant. Near every point {lean}`x₀`, the function
+$`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` satisfies the gradient inequality with exponent
+$`3 / 4`, read in the preferred chart $`\varphi` at {lean}`x₀`:
 
-`c |f x - f x₀| ^ (3 / 4) ≤ ‖D(f ∘ φ⁻¹)(φ x)‖` for `x` near `x₀`, for some `c > 0`. -/
+$`c |f x - f x_0|^{3 / 4} \le \|D(f \circ \varphi^{-1})(\varphi x)\|` for $`x` near {lean}`x₀`, for
+some $`c > 0`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm [SigmaCompactSpace M]
     (x₀ : M) :
     ∃ c > 0, ∀ᶠ x in 𝓝 x₀, c * |momentNormSq μ K x - momentNormSq μ K x₀| ^ (3 / 4 : ℝ) ≤
@@ -260,12 +280,14 @@ theorem exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm [SigmaCompac
   rw [div_mul_eq_mul_div, div_le_iff₀ hC, mul_comm _ C]
   exact hx.trans (hxC _ hd)
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map.** Let a
-compact Lie group `G` act smoothly on a finite-dimensional σ-compact symplectic manifold without
-boundary, preserving the symplectic form, with coadjoint-equivariant moment map `μ`, let
-`K : 𝔤* → 𝔤` be symmetric, positive definite and `Ad`-equivariant, and equip the manifold with a
-continuous Riemannian metric, not necessarily preserved by `G`. Near every point `x₀`, the function
-`f = ‖μ‖² = ⟨μ, K μ⟩` satisfies `c |f x - f x₀| ^ (3 / 4) ≤ ‖grad f x‖` for some `c > 0`. -/
+/-- *Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map.* Let a
+compact Lie group {lean}`G` act smoothly on a finite-dimensional σ-compact symplectic manifold
+without boundary, preserving the symplectic form, with coadjoint-equivariant moment map {lean}`μ`,
+let $`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and
+{name}`Ad`-equivariant, and equip the manifold with a continuous Riemannian metric, not necessarily
+preserved by {lean}`G`. Near every point {lean}`x₀`, the function
+$`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` satisfies
+$`c \lvert f(x) - f(x_0) \rvert^{3 / 4} \le \|\operatorname{grad} f(x)\|` for some $`c > 0`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_mgradient [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
     [IsContinuousRiemannianBundle E' (fun x : M ↦ TangentSpace I' x)] (x₀ : M) :
@@ -274,11 +296,12 @@ theorem exists_mul_abs_sub_rpow_le_norm_mgradient [SigmaCompactSpace M]
   exists_mul_abs_sub_rpow_le_norm_mgradient_of_fderiv_comp_extChartAt_symm
     (h.exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm hσ hG hK hKpos hKG x₀)
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map near a
-compact set.** In the setting of `exists_mul_abs_sub_rpow_le_norm_mgradient`, let `C` be a compact
-set on which `f = ‖μ‖²` takes the single value `b`, such as a compact connected component of the
-critical set of `f`. Then one constant `c > 0` gives `c |f x - b| ^ (3 / 4) ≤ ‖grad f x‖` on a
-whole neighbourhood of `C`. -/
+/-- *Łojasiewicz's gradient inequality for the norm square of a nonabelian moment map near a compact
+set.* In the setting of {name}`exists_mul_abs_sub_rpow_le_norm_mgradient`, let {lean}`C` be a
+compact set on which $`f = \|\mu\|^2` takes the single value {lean}`b`, such as a compact connected
+component of the critical set of $`f`. Then one constant $`c > 0` gives
+$`c \lvert f(x) - b \rvert^{3 / 4} \le \|\operatorname{grad} f(x)\|` on a whole neighbourhood of
+{lean}`C`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
     [IsContinuousRiemannianBundle E' (fun x : M ↦ TangentSpace I' x)] {C : Set M}
@@ -289,10 +312,10 @@ theorem exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet [SigmaCompactSpace M]
   refine hC.exists_pos_eventually_nhdsSet_mul_le (.of_forall fun _ ↦ by positivity) fun x hx ↦ ?_
   exact hb x hx ▸ h.exists_mul_abs_sub_rpow_le_norm_mgradient hσ hG hK hKpos hKG x
 
-/-- **The norm square of a nonabelian moment map is constant on its critical components.** In the
-setting of `exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`, the function
-`f = ‖μ‖²` takes the same value at all points of a preconnected set of its critical points, such as
-a connected component of its critical set. -/
+/-- *The norm square of a nonabelian moment map is constant on its critical components.* In the
+setting of {name}`exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`, the function
+$`f = \|\mu\|^2` takes the same value at all points of a preconnected set of its critical points,
+such as a connected component of its critical set. -/
 theorem momentNormSq_eq_of_isPreconnected [SigmaCompactSpace M] {C : Set M}
     (hC : IsPreconnected C) (hCc : C ⊆ criticalPoints I' (momentNormSq μ K)) {x y : M}
     (hx : x ∈ C) (hy : y ∈ C) : momentNormSq μ K x = momentNormSq μ K y := by
@@ -315,12 +338,13 @@ section Flow
 variable [CompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
   [IsContMDiffRiemannianBundle I' 1 E' (fun x : M ↦ TangentSpace I' x)]
 
-/-- **The negative gradient flow of the norm square of a nonabelian moment map converges.** Let a
-compact Lie group `G` act smoothly on a compact symplectic manifold without boundary, preserving
-the symplectic form, with coadjoint-equivariant moment map `μ`, let `K : 𝔤* → 𝔤` be symmetric,
-positive definite and `Ad`-equivariant, and equip the manifold with a `C¹` Riemannian metric. Then
-the maximal integral curve of `-grad f` through any point, for `f = ‖μ‖² = ⟨μ, K μ⟩`, converges to a
-critical point of `f`. The critical points of `f` need not be isolated. -/
+/-- *The negative gradient flow of the norm square of a nonabelian moment map converges.* Let a
+compact Lie group {lean}`G` act smoothly on a compact symplectic manifold without boundary,
+preserving the symplectic form, with coadjoint-equivariant moment map {lean}`μ`, let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and {name}`Ad`-equivariant,
+and equip the manifold with a $`C^1` Riemannian metric. Then the maximal integral curve of
+$`-\operatorname{grad}(f)` through any point, for $`f = \|\mu\|^2 = \langle \mu, K \mu \rangle`,
+converges to a critical point of $`f`. The critical points of $`f` need not be isolated. -/
 theorem exists_tendsto_maximalIntegralCurve_neg_mgradient (x : M) :
     ∃ p ∈ criticalPoints I' (momentNormSq μ K),
       Tendsto (maximalIntegralCurve (-mgradient I' (momentNormSq μ K)) x) atTop (𝓝 p) := by
@@ -332,11 +356,12 @@ theorem exists_tendsto_maximalIntegralCurve_neg_mgradient (x : M) :
     fun y _ ↦ ⟨3 / 4, by norm_num, h.exists_mul_abs_sub_rpow_le_norm_mgradient hσ hG hK hKpos hKG y⟩
   exact ⟨p, hp.1, hconv⟩
 
-/-- **A stable stratum of the norm square of a nonabelian moment map deformation retracts onto its
-critical set.** In the setting of `exists_tendsto_maximalIntegralCurve_neg_mgradient`, let `C` be
-a compact set of critical points of `f = ‖μ‖²` on which `f` takes a single value, such as a compact
-connected component of the critical set. Then the stable stratum of `C`, the set of points whose
-trajectory of `-grad f` converges into `C`, strong deformation retracts onto `C`. -/
+/-- *A stable stratum of the norm square of a nonabelian moment map deformation retracts onto its
+critical set.* In the setting of {name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, let
+{lean}`C` be a compact set of critical points of $`f = \|\mu\|^2` on which $`f` takes a single
+value, such as a compact connected component of the critical set. Then the stable stratum of
+{lean}`C`, the set of points whose trajectory of $`-\operatorname{grad}(f)` converges into
+{lean}`C`, strong deformation retracts onto {lean}`C`. -/
 theorem exists_strong_deformation_retraction_negGradientStableSet {C : Set M} (hC : IsCompact C)
     {b : ℝ} (hCb : ∀ p ∈ C, momentNormSq μ K p = b)
     (hCcrit : C ⊆ criticalPoints I' (momentNormSq μ K)) :

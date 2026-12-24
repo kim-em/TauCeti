@@ -18,62 +18,68 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RegularLevel
 import TauCeti.Geometry.Symplectic.Lagrangian.Presymplectic
 import TauCeti.RepresentationTheory.Invariants.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-type pieces of a moment level
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `K` be a compact subgroup of `G`. For a
-proper action, the points of `M` with stabilizer exactly `K` and `K`-fixed tangent spaces
-`(T_x M)^K` of a given dimension form an embedded submanifold `M_K` whose tangent spaces are those
-fixed spaces, when `K` acts by isometries and preserves `σ`
-(`exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). A level `μ⁻¹(c)`, singular or not, meets `M_K` in a
-smooth piece: this file shows that `μ⁻¹(c) ∩ M_K` is an embedded submanifold of `M_K`, with tangent
-spaces `ker dμ_x ∩ (T_x M)^K`, on which `σ` restricts to a form whose null directions are the
-orbit directions `𝔤_c · x ∩ (T_x M)^K` of the coadjoint stabilizer `𝔤_c`. In the theory of
-singular reduction of Lerman and Sjamaar, for the level `c = 0`, which `G` preserves, the strata of
-the reduced space `μ⁻¹(0) / G` are the quotients of such pieces by the free action of `N(K) / K`.
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`K` be a compact subgroup
+of $`G`. For a proper action, the points of $`M` with stabilizer exactly $`K` and $`K`-fixed tangent
+spaces $`(T_x M)^K` of a given dimension form an embedded submanifold $`M_K` whose tangent spaces
+are those fixed spaces, when $`K` acts by isometries and preserves $`\sigma`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq)}`exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). A level $`\mu^{-1}(c)`, singular or
+not, meets $`M_K` in a smooth piece: this file shows that $`\mu^{-1}(c) \cap M_K` is an embedded
+submanifold of $`M_K`, with tangent spaces $`\ker d\mu_x \cap (T_x M)^K`, on which $`\sigma`
+restricts to a form whose null directions are the orbit directions
+$`\mathfrak{g}_c \cdot x \cap (T_x M)^K` of the coadjoint stabilizer $`\mathfrak{g}_c`. In the
+theory of singular reduction of Lerman and Sjamaar, for the level $`c = 0`, which $`G` preserves,
+the strata of the reduced space $`\mu^{-1}(0) / G` are the quotients of such pieces by the free
+action of $`N(K) / K`.
 
-**The image of the fixed vectors.** At a point `x` with compact stabilizer, the differential `dμ_x`
-intertwines the tangent representation of `G_x` with the coadjoint representation
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_tangentRepresentation_apply`). The
-tangent representation of a compact group is semisimple, so `dμ_x` maps the fixed vectors onto the
-fixed vectors of its image
-(`Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`),
-and that image is the annihilator `𝔤_x⁰` of the isotropy algebra
-(`TauCeti.SmoothTwoForm.IsMomentMap.range_differential`). Hence
+*The image of the fixed vectors.* At a point $`x` with compact stabilizer, the differential
+$`d\mu_x` intertwines the tangent representation of $`G_x` with the coadjoint representation
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_tangentRepresentation_apply`).
+The tangent representation of a compact group is semisimple, so $`d\mu_x` maps the fixed vectors
+onto the fixed vectors of its image
+({name}`Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`), and that image is
+the annihilator $`\mathfrak{g}_x^0` of the isotropy algebra
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.range_differential`). Hence
 
-`dμ_x ((T_x M)^{G_x}) = 𝔤_x⁰ ∩ (𝔤*)^{G_x}`
+$`d\mu_x((T_x M)^{G_x}) = \mathfrak{g}_x^0 \cap (\mathfrak{g}^*)^{G_x}`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_differential_invariants_tangentRepresentation`).
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_differential_invariants_tangentRepresentation`).
 
-**Constant range.** Along `M_K` the stabilizer is `K` at every point, and the isotropy algebra is
-determined by the stabilizer (`TauCeti.Lie.isotropy_fundamental_eq_of_stabilizer_eq`), so the
-right-hand side does not depend on the point. The restriction of `μ` to `M_K` therefore has a
-differential whose image is one fixed subspace of `𝔤*`, so it has constant rank. It is in general
-not a submersion, but by the constant-rank level theorem
-(`TauCeti.exists_constantRankFiber_smoothEmbedding`) its levels are still embedded submanifolds,
-with tangent spaces the kernels of its differential. This holds for any smooth map `ι : N → M` whose
-values have stabilizer `K` and whose tangent images are the fixed tangent spaces, such as the
-inclusion of a piece of `M_K`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_coe_setOf_apply_eq`), and
-for the pieces of `M_K` themselves
-(`exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+*Constant range.* Along $`M_K` the stabilizer is $`K` at every point, and the isotropy algebra is
+determined by the stabilizer ({name}`TauCeti.Lie.isotropy_fundamental_eq_of_stabilizer_eq`), so the
+right-hand side does not depend on the point. The restriction of $`\mu` to $`M_K` therefore has a
+differential whose image is one fixed subspace of $`\mathfrak{g}^*`, so it has constant rank. It is
+in general not a submersion, but by the constant-rank level theorem
+({name}`TauCeti.exists_constantRankFiber_smoothEmbedding`) its levels are still embedded
+submanifolds, with tangent spaces the kernels of its differential. This holds for any smooth map
+$`\iota : N \to M` whose values have stabilizer $`K` and whose tangent images are the fixed tangent
+spaces, such as the inclusion of a piece of $`M_K`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_coe_setOf_apply_eq`),
+and for the pieces of $`M_K` themselves
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq)}`exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
 
-**The null directions.** A map whose tangent images are `S_K = ker dμ_x ∩ (T_x M)^K` pulls `σ`
-back to a form whose kernel consists of the vectors sent to `S_K ∩ S_K^σ = 𝔤_c · x ∩ (T_x M)^K`
-(`ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`),
-by the pointwise computation
-`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_inf_invariants_inf_orthogonal`.
+*The null directions.* A map whose tangent images are $`S_K = \ker d\mu_x \cap (T_x M)^K` pulls
+$`\sigma` back to a form whose kernel consists of the vectors sent to
+$`S_K \cap S_K^{\sigma} = \mathfrak{g}_c \cdot x \cap (T_x M)^K`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace)}`ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), by the pointwise computation
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_inf_invariants_inf_orthogonal`.
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
-  (1991), 375–422, Section 2 (the pieces `μ⁻¹(0) ∩ M_K` and their reduction by `N(K) / K`).
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
+  (1991), 375–422, Section 2 (the pieces $`\mu^{-1}(0) \cap M_K` and their reduction by
+  $`N(K) / K`).
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Proposition 11 and Corollary 12.
 -/
 
@@ -104,9 +110,9 @@ variable (h : σ.IsEquivariantMomentMap μ) {x : M}
   (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I' I' (fun y : M ↦ g • y) x)
 
 include h in
-/-- **The differential of an equivariant moment map is equivariant for the stabilizer.** At `x`,
-`dμ_x` intertwines the tangent representation of the stabilizer `G_x` with the coadjoint
-representation: `dμ_x (dg_x v) = Ad*_g (dμ_x v)` for `g ∈ G_x`. -/
+/-- *The differential of an equivariant moment map is equivariant for the stabilizer.* At {lean}`x`,
+$`d\mu_x` intertwines the tangent representation of the stabilizer $`G_x` with the coadjoint
+representation: $`d\mu_x(dg_x(v)) = \operatorname{Ad}^*_g(d\mu_x(v))` for $`g \in G_x`. -/
 theorem differential_tangentRepresentation_apply (g : stabilizer G x) (v : TangentSpace I' x) :
     h.toIsMomentMap.differential x (tangentRepresentation hd g v) =
       Lie.coadjointRepresentation ℝ I G g (h.toIsMomentMap.differential x v) := by
@@ -120,10 +126,11 @@ theorem differential_tangentRepresentation_apply (g : stabilizer G x) (v : Tange
     (h.differential_smul_mfderiv (g : G) x v)
 
 include h in
-/-- **The image of the fixed tangent vectors under the differential of a moment map.** At a point
-`x` with compact stabilizer where `σ` is nondegenerate, the differential of an equivariant moment
-map maps the tangent vectors fixed by `G_x` onto the covectors fixed by `G_x` that annihilate the
-isotropy algebra: `dμ_x ((T_x M)^{G_x}) = 𝔤_x⁰ ∩ (𝔤*)^{G_x}`. -/
+/-- *The image of the fixed tangent vectors under the differential of a moment map.* At a point
+{lean}`x` with compact stabilizer where {lean}`σ` is nondegenerate, the differential of an
+equivariant moment map maps the tangent vectors fixed by $`G_x` onto the covectors fixed by $`G_x`
+that annihilate the isotropy algebra:
+$`d\mu_x((T_x M)^{G_x}) = \mathfrak{g}_x^0 \cap (\mathfrak{g}^*)^{G_x}`. -/
 theorem map_differential_invariants_tangentRepresentation
     (hσx : (σ.bilinFormAt x).Nondegenerate) (hx : IsCompact (stabilizer G x : Set G)) :
     (tangentRepresentation hd).toRepresentation.invariants.map
@@ -154,8 +161,9 @@ variable [T2Space M] [BoundarylessManifold I' M]
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [IsManifold J ∞ N]
   [BoundarylessManifold I' M] in
 include h in
-/-- The chain rule for the components `y ↦ (μ (ι y) (b i))ᵢ` of `μ ∘ ι` in a basis `b`: their
-differential is the differential of the components of `μ` composed with `dι`. -/
+/-- The chain rule for the components $`y \mapsto (\mu(\iota(y))(b_i))_i` of $`\mu \circ \iota` in a
+basis $`b`: their differential is the differential of the components of {lean}`μ` composed with
+$`d\iota`. -/
 private theorem mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (y : N) :
     mfderiv J 𝓘(ℝ, Fin (finrank ℝ (GroupLieAlgebra I G)) → ℝ)
         (fun y i ↦ μ (ι y) (Module.finBasis ℝ (GroupLieAlgebra I G) i)) y =
@@ -168,8 +176,8 @@ private theorem mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (y : N) :
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [IsManifold J ∞ N]
   [BoundarylessManifold I' M] in
-/-- The differential of the components `y ↦ (μ (ι y) (b i))ᵢ` of `μ ∘ ι` in a basis `b` is
-`dμ ∘ dι` read in that basis. -/
+/-- The differential of the components $`y \mapsto (\mu(\iota(y))(b_i))_i` of $`\mu \circ \iota` in
+a basis $`b` is $`d\mu \circ d\iota` read in that basis. -/
 private theorem mfderiv_components_comp_apply (hι : ContMDiff J I' ∞ ι) (y : N)
     (w : TangentSpace J y) :
     mfderiv J 𝓘(ℝ, Fin (finrank ℝ (GroupLieAlgebra I G)) → ℝ)
@@ -182,8 +190,8 @@ private theorem mfderiv_components_comp_apply (hι : ContMDiff J I' ∞ ι) (y :
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [IsManifold J ∞ N]
   [BoundarylessManifold I' M] in
-/-- The image of the differential of the components of `μ ∘ ι` is the image under the
-coordinates of `𝔤*` of `dμ (im dι)`. -/
+/-- The image of the differential of the components of $`\mu \circ \iota` is the image under the
+coordinates of $`\mathfrak{g}^*` of $`d\mu(\operatorname{im} d\iota)`. -/
 private theorem range_mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (y : N) :
     LinearMap.range (mfderiv J 𝓘(ℝ, Fin (finrank ℝ (GroupLieAlgebra I G)) → ℝ)
         (fun y i ↦ μ (ι y) (Module.finBasis ℝ (GroupLieAlgebra I G) i)) y :
@@ -199,9 +207,9 @@ private theorem range_mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (y :
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [BoundarylessManifold I' M]
   [IsManifold J ∞ N] in
 include h in
-/-- At a point `y` with `G_{ι y} = K` and `im dι_y = (T M)^K`, the image of the differential of
-the components of `μ ∘ ι` is the image under the coordinates of `𝔤*` of `𝔤_x⁰ ∩ (𝔤*)^K`,
-`x = ι y`. -/
+/-- At a point {lean}`y` with $`G_{\iota y} = K` and $`\operatorname{im} d\iota_y = (T M)^K`, the
+image of the differential of the components of $`\mu \circ \iota` is the image under the coordinates
+of $`\mathfrak{g}^*` of $`\mathfrak{g}_x^0 \cap (\mathfrak{g}^*)^K`, $`x = \iota y`. -/
 private theorem range_mfderiv_components_comp_eq (hσ : σ.IsNondegenerate)
     (hι : ContMDiff J I' ∞ ι) {K : Subgroup G} (hKc : IsCompact (K : Set G)) {y : N}
     (hK : stabilizer G (ι y) = K)
@@ -222,7 +230,8 @@ private theorem range_mfderiv_components_comp_eq (hσ : σ.IsNondegenerate)
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [BoundarylessManifold I' M]
   [IsManifold J ∞ N] in
-/-- The kernel of the differential of the components of `μ ∘ ι` is the kernel of `dμ ∘ dι`. -/
+/-- The kernel of the differential of the components of $`\mu \circ \iota` is the kernel of
+$`d\mu \circ d\iota`. -/
 private theorem ker_mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (z : N) :
     LinearMap.ker (mfderiv J 𝓘(ℝ, Fin (finrank ℝ (GroupLieAlgebra I G)) → ℝ)
         (fun y i ↦ μ (ι y) (Module.finBasis ℝ (GroupLieAlgebra I G) i)) z :
@@ -234,9 +243,10 @@ private theorem ker_mfderiv_components_comp (hι : ContMDiff J I' ∞ ι) (z : N
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [IsManifold J ∞ N] in
 include h in
-/-- Along a map whose values all have stabilizer `K` and whose tangent images are the `K`-fixed
-tangent vectors, the image of the differential of the components of `μ ∘ ι` is one and the same
-subspace at every point: the isotropy algebra at `ι y` only depends on the stabilizer `K`. -/
+/-- Along a map whose values all have stabilizer {lean}`K` and whose tangent images are the
+{lean}`K`-fixed tangent vectors, the image of the differential of the components of
+$`\mu \circ \iota` is one and the same subspace at every point: the isotropy algebra at $`\iota y`
+only depends on the stabilizer {lean}`K`. -/
 private theorem exists_forall_range_mfderiv_components_comp_eq (hσ : σ.IsNondegenerate)
     (hι : ContMDiff J I' ∞ ι) {K : Subgroup G} (hKc : N → IsCompact (K : Set G))
     (hK : ∀ y, stabilizer G (ι y) = K)
@@ -255,8 +265,9 @@ private theorem exists_forall_range_mfderiv_components_comp_eq (hσ : σ.IsNonde
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [BoundarylessManifold I' M]
   [IsManifold J ∞ N] in
-/-- If `j` parametrizes a level of the components of `μ ∘ ι`, its tangent image at `z` being the
-kernel of their differential, then `ι ∘ j` maps the tangent space at `z` onto `im dι ∩ ker dμ`. -/
+/-- If {lean}`j` parametrizes a level of the components of $`\mu \circ \iota`, its tangent image at
+{lean}`z` being the kernel of their differential, then $`\iota \circ j` maps the tangent space at
+{lean}`z` onto $`\operatorname{im} d\iota \cap \ker d\mu`. -/
 private theorem range_mfderiv_comp_eq_range_inf_ker (hι : ContMDiff J I' ∞ ι) {m : ℕ}
     {P : Type*} [TopologicalSpace P] [ChartedSpace (Fin m → ℝ) P] {j : P → N} {z : P}
     (hj : MDifferentiableAt 𝓘(ℝ, Fin m → ℝ) J j z)
@@ -270,12 +281,13 @@ private theorem range_mfderiv_comp_eq_range_inf_ker (hι : ContMDiff J I' ∞ ι
     ContinuousLinearMap.toLinearMap_comp, LinearMap.range_comp, htan,
     h.ker_mfderiv_components_comp hι, Submodule.map_comap_eq]
 
-/-- **Levels of a moment map along an orbit-type piece are embedded submanifolds.** Let `σ` be
-nondegenerate, let `K` be a subgroup of `G`, compact unless `N` is empty, and let `ι : N → M` be a
-smooth map whose values all have stabilizer `K` and whose tangent images are the tangent vectors
-fixed by `K`, such as the inclusion of a piece of the orbit-type set `M_K`. Then the level
-`{y | μ (ι y) = c}` is an embedded submanifold of `N`, and `ι` maps its tangent space at `z` onto
-`ker dμ ∩ (T M)^K` at `ι z`. No regularity of the value `c` is assumed. -/
+/-- *Levels of a moment map along an orbit-type piece are embedded submanifolds.* Let {lean}`σ` be
+nondegenerate, let {lean}`K` be a subgroup of {lean}`G`, compact unless {lean}`N` is empty, and let
+$`\iota : N \to M` be a smooth map whose values all have stabilizer {lean}`K` and whose tangent
+images are the tangent vectors fixed by {lean}`K`, such as the inclusion of a piece of the
+orbit-type set $`M_K`. Then the level {lean}`{y | μ (ι y) = c}` is an embedded submanifold of
+{lean}`N`, and {lean}`ι` maps its tangent space at $`z` onto $`\ker d\mu \cap (T M)^K` at
+$`\iota z`. No regularity of the value {lean}`c` is assumed. -/
 theorem exists_isSmoothEmbedding_coe_setOf_apply_eq (hσ : σ.IsNondegenerate)
     (hι : ContMDiff J I' ∞ ι) {K : Subgroup G} (hKc : N → IsCompact (K : Set G))
     (hK : ∀ y, stabilizer G (ι y) = K)
@@ -316,15 +328,15 @@ section OrbitTypePiece
 variable [I.Boundaryless] [I'.Boundaryless] [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
   [IsContMDiffRiemannianBundle I' ∞ E' (fun x : M ↦ TangentSpace I' x)] [ProperSMul G M]
 
-/-- **Orbit-type pieces of a moment level.** Let a Lie group act properly on `M`, with a
-nondegenerate two-form `σ` and an equivariant moment map `μ`, and let `K` be a subgroup acting by
-isometries and preserving `σ` (it is compact as soon as some point has stabilizer `K`, the action
-being proper). The points with stabilizer exactly `K` and fixed tangent space of dimension `d`
-form a symplectic submanifold `P` of `M`
-(`exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`),
-and for every value `c`, regular or not, its points with `μ = c` form an embedded submanifold of
-`P` whose tangent space at `z` is `ker dμ_z ∩ (T_z M)^K`. -/
+/-- *Orbit-type pieces of a moment level.* Let a Lie group act properly on {lean}`M`, with a
+nondegenerate two-form {lean}`σ` and an equivariant moment map {lean}`μ`, and let {lean}`K` be a
+subgroup acting by isometries and preserving {lean}`σ` (it is compact as soon as some point has
+stabilizer {lean}`K`, the action being proper). The points with stabilizer exactly {lean}`K` and
+fixed tangent space of dimension {lean}`d` form a symplectic submanifold $`P` of {lean}`M`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq)}`exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and for every value {lean}`c`,
+regular or not, its points with $`\mu = c` form an embedded submanifold of $`P` whose tangent space
+at $`z` is $`\ker d\mu_z \cap (T_z M)^K`. -/
 theorem exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq (hσ : σ.IsNondegenerate)
     {K : Subgroup G}
     (hK : ∀ k ∈ K, ∀ (x : M) (u w : TangentSpace I' x),
@@ -374,13 +386,14 @@ variable {F H'' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H''] {J : ModelWithCorners ℝ F H''}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N] [IsManifold J ∞ N]
 
-/-- **The null directions of the form on an orbit-type piece of a level.** Let `K` be a compact
-subgroup of `G` preserving a nondegenerate `σ`, and let `j : N → M` be a smooth map whose tangent
-image at `z` is `ker dμ ∩ (T M)^K` at a point `j z` with stabilizer `K` where the cocycle of `μ`
-vanishes, such as the inclusion of a level of `μ` along an orbit-type piece. Then the kernel of the
-pulled-back form `j^* σ` at `z` consists of the tangent vectors that `dj_z` sends into
-`𝔤_c · x ∩ (T_x M)^K`, `x = j z`, the orbit directions of the stabilizer `𝔤_c` of `c = μ(x)` fixed
-by `K`. -/
+/-- *The null directions of the form on an orbit-type piece of a level.* Let {lean}`K` be a compact
+subgroup of {lean}`G` preserving a nondegenerate {lean}`σ`, and let $`j : N \to M` be a smooth map
+whose tangent image at {lean}`z` is $`\ker d\mu \cap (T M)^K` at a point {lean}`j z` with stabilizer
+{lean}`K` where the cocycle of {lean}`μ` vanishes, such as the inclusion of a level of {lean}`μ`
+along an orbit-type piece. Then the kernel of the pulled-back form $`j^* \sigma` at {lean}`z`
+consists of the tangent vectors that $`dj_z` sends into $`\mathfrak{g}_c \cdot x \cap (T_x M)^K`,
+$`x = j(z)`, the orbit directions of the stabilizer $`\mathfrak{g}_c` of $`c = \mu(x)` fixed by
+{lean}`K`. -/
 theorem ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     {K : Subgroup G} (hKc : IsCompact (K : Set G))

@@ -17,73 +17,80 @@ import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm
 import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of a symplectic toric manifold are orbits
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact preconnected symplectic manifold `(M, σ)` without boundary, preserving
-`σ`, with invariant moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and
-suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic toric manifold. This file proves
-that every fibre of `μ` is a single orbit of `G`:
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact preconnected symplectic manifold $`(M, \sigma)` without
+boundary, preserving $`\sigma`, with invariant moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and suppose that $`\dim M = 2 \dim G`. So
+$`(M, \sigma, \mu)` is a symplectic toric manifold. This file proves that every fibre of $`\mu` is a
+single orbit of $`G`:
 
-`μ(x) = μ(y)` exactly when `y = g • x` for some `g ∈ G`
+$`\mu(x) = \mu(y)` exactly when $`y = g \cdot x` for some $`g \in G`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`). In particular
-the moment polytope `μ(M)` is the orbit space `M / G`.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`). In
+particular the moment polytope $`\mu(M)` is the orbit space $`M / G`.
 
-The fibres of `μ` are connected
-(`TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_preimage_singleton`) and the orbits are
-compact, so it suffices to show that each orbit is open in its fibre: every point `y` near `x`
-with `μ(y) = μ(x)` lies in the orbit of `x`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`). This is read off the
-weight normal form of the stabilizer `G_x` at `x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a symplectic chart `z = (q, p)`
-of `M` at `x` onto a ball of `ℂⁿ`, `2 n = dim M`, the stabilizer rotates the coordinate `zⱼ` with
-real weight `βⱼ` on the Lie algebra `𝔥` of `G_x`, and `μ = μ(x) - ½ Σⱼ |zⱼ|² βⱼ` on `𝔥`.
+The fibres of $`\mu` are connected
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.isPreconnected_preimage_singleton`) and the orbits are
+compact, so it suffices to show that each orbit is open in its fibre: every point $`y` near $`x`
+with $`\mu(y) = \mu(x)` lies in the orbit of $`x`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`). This is read off
+the weight normal form of the stabilizer $`G_x` at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a symplectic chart
+$`z = (q, p)` of $`M` at $`x` onto a ball of $`\mathbb{C}^n`, $`2 n = \dim M`, the stabilizer
+rotates the coordinate $`z_j` with real weight $`\beta_j` on the Lie algebra $`\mathfrak{h}` of
+$`G_x`, and $`\mu = \mu(x) - \frac{1}{2} \sum_j |z_j|^2 \beta_j` on $`\mathfrak{h}`.
 
-* **Linear algebra at `x`.** The orbit directions `W = 𝔤 · x` have no coordinates of nonzero
-  weight, they are isotropic, and `dim W = dim G - dim 𝔥`. Effectiveness makes the weights span
-  `𝔥*`. Counting dimensions in the `σ`-orthogonal `W^σ`, which contains `W` and the coordinate
-  space `ℂ^J` of the nonzero weights, shows that there are exactly `dim 𝔥` nonzero weights, that
-  they form a basis of `𝔥*` (`TauCeti.bijective_pi_of_weightChart`), and that `W^σ = W ⊕ ℂ^J`.
-  This is where `dim M = 2 dim G` is used; for higher complexity the nonzero weights at a point
-  can be dependent, as for the circle acting on `ℂ²` with weights `1` and `-1`, whose zero fibre
-  is a cone rather than an orbit.
-* **The fibre meets a slice only at `x`.** Since the nonzero weights are independent, there is
-  `η ∈ 𝔥` with `βⱼ(η) = 1` for each of them, so a point of the fibre in the chart has no coordinates
-  of nonzero weight. On a complement `Q` of `W` in the coordinate space of the zero weights, the
-  derivative of `μ` is injective, because `W^σ = W ⊕ ℂ^J`; so near `x` the fibre meets the slice
-  `ℂ^J ⊕ Q` only at `x`.
-* **Sweeping the slice.** The orbit directions and the slice span `ℂⁿ`, so the slice map
-  `(g, s) ↦ g • s` has surjective differential at `(1, x)` (`TauCeti.mfderiv_smul_slice_apply`). As
-  a submersion it has a local section through `x`, so every point near `x` is `g • s` for a point
-  `s` of the slice near `x`. If it lies in the fibre, so does `s`, by invariance, and then
-  `s = x`.
+* *Linear algebra at $`x`.* The orbit directions $`W = \mathfrak{g} \cdot x` have no coordinates of
+  nonzero weight, they are isotropic, and $`\dim W = \dim G - \dim \mathfrak{h}`. Effectiveness
+  makes the weights span $`\mathfrak{h}^*`. Counting dimensions in the $`\sigma`-orthogonal
+  $`W^{\sigma}`, which contains $`W` and the coordinate space $`\mathbb{C}^J` of the nonzero
+  weights, shows that there are exactly $`\dim \mathfrak{h}` nonzero weights, that they form a basis
+  of $`\mathfrak{h}^*` ({forward}`TauCeti.bijective_pi_of_weightChart`), and that
+  $`W^{\sigma} = W \oplus \mathbb{C}^J`. This is where $`\dim M = 2 \dim G` is used; for higher
+  complexity the nonzero weights at a point can be dependent, as for the circle acting on
+  $`\mathbb{C}^2` with weights $`1` and $`-1`, whose zero fibre is a cone rather than an orbit.
+* *The fibre meets a slice only at $`x`.* Since the nonzero weights are independent, there is
+  $`\eta \in \mathfrak{h}` with $`\beta_j(\eta) = 1` for each of them, so a point of the fibre in
+  the chart has no coordinates of nonzero weight. On a complement $`Q` of $`W` in the coordinate
+  space of the zero weights, the derivative of $`\mu` is injective, because
+  $`W^{\sigma} = W \oplus \mathbb{C}^J`; so near $`x` the fibre meets the slice
+  $`\mathbb{C}^J \oplus Q` only at $`x`.
+* *Sweeping the slice.* The orbit directions and the slice span $`\mathbb{C}^n`, so the slice map
+  $`(g, s) \mapsto g \cdot s` has surjective differential at $`(1, x)`
+  ({name}`TauCeti.mfderiv_smul_slice_apply`). As a submersion it has a local section through $`x`,
+  so every point near $`x` is $`g \cdot s` for a point $`s` of the slice near $`x`. If it lies in
+  the fibre, so does $`s`, by invariance, and then $`s = x`.
 
 ## Main results
 
-* `TauCeti.bijective_pi_of_weightChart`: the nonzero weights of a weight chart of the stabilizer
-  form a basis of the dual of its Lie algebra.
-* `TauCeti.SmoothTwoForm.IsMomentMap.eventually_exists_smul_eq_of_weightChart`: the local statement
-  in a weight chart of the stabilizer.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`: on a symplectic toric
-  manifold, the points of the fibre through `x` near `x` lie in the orbit of `x`.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.preimage_singleton_eq_orbit`: every fibre of the
-  moment map is an orbit.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`: two points have
-  the same moment image exactly when they lie in the same orbit.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_isOpen_preimage_subset_of_smul_mem`: since
-  the moment map is moreover closed, a `G`-invariant open set contains the full preimage of a
+* {forward}`TauCeti.bijective_pi_of_weightChart`: the nonzero weights of a weight chart of the
+  stabilizer form a basis of the dual of its Lie algebra.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_exists_smul_eq_of_weightChart`: the local
+  statement in a weight chart of the stabilizer.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`: on a symplectic
+  toric manifold, the points of the fibre through $`x` near $`x` lie in the orbit of $`x`.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimage_singleton_eq_orbit`: every fibre of
+  the moment map is an orbit.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`: two
+  points have the same moment image exactly when they lie in the same orbit.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_isOpen_preimage_subset_of_smul_mem`:
+  since the moment map is moreover closed, a $`G`-invariant open set contains the full preimage of a
   neighbourhood of the moment image of each of its points.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–28.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -103,10 +110,12 @@ variable {n : ℕ} {E F : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensio
   {A : E →ₗ[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)} {β : Fin n → StrongDual ℝ F}
 
 omit [FiniteDimensional ℝ F] in
-/-- If the image of `A` is isotropic for the standard symplectic form, has no coordinates of
-nonzero weight, and `ker A` has dimension `dim F` with `dim E = n`, then the image of `A` and the
-coordinate space `ℂ^J` of the nonzero weights span a subspace of `(im A)^σ`, with
-`dim (im A + ℂ^J) + 2 dim F = dim (im A)^σ + dim ℂ^J`. In particular `dim ℂ^J ≤ 2 dim F`. -/
+/-- If the image of {lean}`A` is isotropic for the standard symplectic form, has no coordinates of
+nonzero weight, and $`\ker A` has dimension $`\dim F` with $`\dim E = n`, then the image of
+{lean}`A` and the coordinate space $`\mathbb{C}^J` of the nonzero weights span a subspace of
+$`(im A)^{\sigma}`, with
+$`\dim (im A + \mathbb{C}^J) + 2 \dim F = \dim (im A)^{\sigma} + \dim \mathbb{C}^J`. In particular
+$`\dim \mathbb{C}^J \le 2 \dim F`. -/
 private theorem finrank_coordSubmodule_le (hn : finrank ℝ E = n)
     (hker : finrank ℝ (LinearMap.ker A) = finrank ℝ F)
     (hAβ : ∀ ξ k, β k ≠ 0 → (A ξ).1 k = 0 ∧ (A ξ).2 k = 0)
@@ -142,9 +151,10 @@ private theorem finrank_coordSubmodule_le (hn : finrank ℝ E = n)
   rw [hdisj, finrank_bot, add_zero] at h₄
   exact ⟨by omega, sup_le hWK hCK, by omega⟩
 
-/-- **The weights at a point of a symplectic toric manifold.** Under the hypotheses of
-`finrank_coordSubmodule_le`, suppose moreover that the weights `βₖ` span `F*`. Then the nonzero
-weights take independent values, `η ↦ (βₖ(η))_{βₖ ≠ 0}` is onto, and `(im A)^σ = im A ⊕ ℂ^J`. -/
+/-- *The weights at a point of a symplectic toric manifold.* Under the hypotheses of
+{name}`finrank_coordSubmodule_le`, suppose moreover that the weights $`\beta_k` span $`F^*`. Then
+the nonzero weights take independent values, $`\eta \mapsto (\beta_k(\eta))_{\beta_k \ne 0}` is
+onto, and $`(im A)^{\sigma} = im A \oplus \mathbb{C}^J`. -/
 private theorem surjective_pi_and_orthogonal_eq (hn : finrank ℝ E = n)
     (hker : finrank ℝ (LinearMap.ker A) = finrank ℝ F)
     (hβ : ∀ η, (∀ k, β k η = 0) → η = 0)
@@ -187,9 +197,10 @@ private theorem surjective_pi_and_orthogonal_eq (hn : finrank ℝ E = n)
   simpa [k.property] using this
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **A slice transverse to the orbit directions.** If `(im A)^σ = im A ⊕ ℂ^J` and `im A` has no
-coordinates of nonzero weight, there is a subspace `Q` supported on the zero weights such that
-`ℂⁿ = im A + ℂ^J + Q`, and no nonzero vector of `Q` lies in `(im A)^σ`. -/
+/-- *A slice transverse to the orbit directions.* If $`(im A)^{\sigma} = im A \oplus \mathbb{C}^J`
+and $`\operatorname{im} A` has no coordinates of nonzero weight, there is a subspace $`Q` supported
+on the zero weights such that $`\mathbb{C}^n = im A + \mathbb{C}^J + Q`, and no nonzero vector of
+$`Q` lies in $`(im A)^{\sigma}`. -/
 private theorem exists_slice
     (hAβ : ∀ ξ k, β k ≠ 0 → (A ξ).1 k = 0 ∧ (A ξ).2 k = 0)
     (hK : LinearMap.range A ⊔ coordSubmodule {k | β k ≠ 0} =
@@ -247,9 +258,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
     M (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ∞} {x : M}
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] in
-/-- The orbit directions `ξ ↦ d chart (ξ_M x)` at `x`, read in a weight chart. They have no
-coordinates of nonzero weight, they are isotropic when the orbit of `x` is, and their kernel is
-the isotropy algebra. -/
+/-- The orbit directions $`\xi \mapsto d\,\operatorname{chart}(\xi_M(x))` at {lean}`x`, read in a
+weight chart. They have no coordinates of nonzero weight, they are isotropic when the orbit of
+{lean}`x` is, and their kernel is the isotropy algebra. -/
 private theorem exists_orbitDirections (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     (hx : x ∈ chart.source)
     {ι : F →L[ℝ] GroupLieAlgebra I G} (hι : Injective ι)
@@ -300,14 +311,16 @@ private theorem exists_orbitDirections (hdim : finrank ℝ E' = 2 * finrank ℝ 
     exact horbit ξ η
 
 omit [I.Boundaryless] in
-/-- **The nonzero weights at a point of a symplectic toric manifold form a basis.** Let
-`ι : F → 𝔤` be injective with image the isotropy algebra `𝔤_x`, and let `chart` be a symplectic
-chart at `x` in which a group `K` fixing the orbit of `x` pointwise acts by the rotations of
-characters `χⱼ` with real weights `βⱼ ∈ F*`. Suppose that the weights span `F*`, that the orbit of
-`x` is isotropic and that `dim M = 2 dim G`. Then the nonzero weights are the coordinates of a
-linear isomorphism `F ≃ ℝ^J`, `J = {k | βₖ ≠ 0}`: they are linearly independent and span `F*`, and
-there are `dim F` of them. At a fixed point, where every weight is nonzero, this is
-`TauCeti.bijective_pi_of_mfderiv_eq`. -/
+/-- *The nonzero weights at a point of a symplectic toric manifold form a basis.* Let
+$`\iota : F \to \mathfrak{g}` be injective with image the isotropy algebra $`\mathfrak{g}_x`, and
+let {lean}`chart` be a symplectic chart at {lean}`x` in which a group {lean}`K` fixing the orbit of
+{lean}`x` pointwise acts by the rotations of characters $`\chi_j` with real weights
+$`\beta_j \in F^*`. Suppose that the weights span $`F^*`, that the orbit of {lean}`x` is isotropic
+and that $`\dim M = 2 \dim G`. Then the nonzero weights are the coordinates of a linear isomorphism
+$`F \simeq \mathbb{R}^J`, {forward_lean}`J = {k | βₖ ≠ 0}`: they are linearly independent and span
+$`F^*`, and there are $`\dim F` of them. At a fixed point, where every weight is nonzero, this is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex")}`TauCeti.bijective_pi_of_mfderiv_eq`.
+-/
 theorem _root_.TauCeti.bijective_pi_of_weightChart (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {ι : F →L[ℝ] GroupLieAlgebra I G} (hι : Injective ι)
     (hiso : LinearMap.range (ι : F →ₗ[ℝ] GroupLieAlgebra I G) =
@@ -332,9 +345,10 @@ theorem _root_.TauCeti.bijective_pi_of_weightChart (hdim : finrank ℝ E' = 2 * 
 
 omit [FiniteDimensional ℝ E'] [IsManifold I' ∞ M] [FiniteDimensional ℝ E] [I.Boundaryless]
   [LieGroup I ∞ G] in
-/-- The slice map `(g, p) ↦ g • chart⁻¹ (T p)` of a linear slice through `x`, with `chart x = 0`,
-has surjective differential at `(1, 0)` when the orbit directions `d chart (ξ_M x)` and the image
-of `T` span: read in the chart, the differential is `(ξ, p) ↦ d chart (ξ_M x) + T p`. -/
+/-- The slice map $`(g, p) \mapsto g \cdot \operatorname{chart}^{-1}(T(p))` of a linear slice
+through {lean}`x`, with {lean}`chart x = 0`, has surjective differential at $`(1, 0)` when the orbit
+directions $`d\,\operatorname{chart}(\xi_M(x))` and the image of {lean}`T` span: read in the chart,
+the differential is $`(\xi, p) \mapsto d\,\operatorname{chart}(\xi_M(x)) + T(p)`. -/
 private theorem surjective_mfderiv_smul_chart_symm {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] (hx : x ∈ chart.source) (hcx : chart x = 0)
     (T : P →L[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))
@@ -370,10 +384,11 @@ private theorem surjective_mfderiv_smul_chart_symm {P : Type*} [NormedAddCommGro
   exact (congrArg (fun z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ↦ v - T p + z)
     (chart.mfderiv_apply_mfderiv_symm_apply (by simp) h0 (T p))).trans (sub_add_cancel v (T p))
 
-/-- **Sweeping a linear slice by the action.** If the orbit directions `d chart (ξ_M x)` at `x`,
-with `chart x = 0`, and the image of `T` span, then every point `y` near `x` is
-`g • chart⁻¹ (T p)` for some `g ∈ G` and some `p` in any prescribed neighbourhood `N` of `0`:
-the slice map is a submersion at `(1, 0)`, so it has a local section through `x`. -/
+/-- *Sweeping a linear slice by the action.* If the orbit directions
+$`d\,\operatorname{chart}(\xi_M(x))` at {lean}`x`, with {lean}`chart x = 0`, and the image of
+{lean}`T` span, then every point $`y` near {lean}`x` is $`g \cdot \operatorname{chart}^{-1}(T(p))`
+for some $`g \in G` and some $`p` in any prescribed neighbourhood {lean}`N` of $`0`: the slice map
+is a submersion at $`(1, 0)`, so it has a local section through {lean}`x`. -/
 private theorem eventually_exists_smul_chart_symm_eq {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [FiniteDimensional ℝ P] (hx : x ∈ chart.source) (hcx : chart x = 0)
     (T : P →L[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))
@@ -407,16 +422,17 @@ private theorem eventually_exists_smul_chart_symm_eq {P : Type*} [NormedAddCommG
     (inter_mem hN ((chart.open_target.preimage T.continuous).mem_nhds hT0))] with y hyU ⟨hyN, hyT⟩
   exact ⟨(sec y).1, (sec y).2, hyN, hyT, hsec y hyU⟩
 
-/-- **Fibres near a point lie in its orbit, in a weight chart of its stabilizer.** Let
-`ι : F → 𝔤` be injective with image the isotropy algebra `𝔤_x`, and let `chart` be a symplectic
-chart at `x` with `chart x = 0`, in which a group `K` fixing the orbit of `x` pointwise acts by
-the rotations of characters `χⱼ` with real weights `βⱼ ∈ F*`, and in which
-`μ ∘ ι = μ(x) ∘ ι + μ_β`. Suppose that the weights span `F*`, that the orbit of `x` is isotropic,
-that `μ` is invariant and that `dim M = 2 dim G`. Then every point `y` near `x` with
-`μ(y) = μ(x)` lies in the orbit of `x`.
+/-- *Fibres near a point lie in its orbit, in a weight chart of its stabilizer.* Let
+$`\iota : F \to \mathfrak{g}` be injective with image the isotropy algebra $`\mathfrak{g}_x`, and
+let {lean}`chart` be a symplectic chart at {lean}`x` with {lean}`chart x = 0`, in which a group
+{lean}`K` fixing the orbit of {lean}`x` pointwise acts by the rotations of characters $`\chi_j` with
+real weights $`\beta_j \in F^*`, and in which $`\mu \circ \iota = \mu(x) \circ \iota + \mu_{\beta}`.
+Suppose that the weights span $`F^*`, that the orbit of {lean}`x` is isotropic, that {lean}`μ` is
+invariant and that $`\dim M = 2 \dim G`. Then every point $`y` near {lean}`x` with
+$`\mu(y) = \mu(x)` lies in the orbit of {lean}`x`.
 
 The weight normal form of the stabilizer of a point of a symplectic toric manifold provides such
-a chart (`TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`). -/
+a chart ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eventually_exists_smul_eq`). -/
 theorem eventually_exists_smul_eq_of_weightChart
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hinv : ∀ (g : G) (y : M), μ (g • y) = μ y) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
@@ -501,10 +517,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   [CompactSpace G] [MulAction G M] [ContMDiffSMul I I' ∞ G M] [FaithfulSMul G M] [T2Space M]
   [CompactSpace M] {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Fibres of a symplectic toric manifold are locally orbits.** Let a compact commutative Lie
-group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with invariant moment map `μ`, and with `dim M = 2 dim G`. Then every
-point `y` near `x` with `μ(y) = μ(x)` lies in the orbit of `x`. -/
+/-- *Fibres of a symplectic toric manifold are locally orbits.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with invariant moment map {lean}`μ`, and with
+$`\dim M = 2 \dim G`. Then every point $`y` near {lean}`x` with $`\mu(y) = \mu(x)` lies in the orbit
+of {lean}`x`. -/
 theorem eventually_exists_smul_eq [PreconnectedSpace M] (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     ∀ᶠ y in 𝓝 x, μ y = μ x → ∃ g : G, g • x = y := by
@@ -545,10 +562,11 @@ theorem eventually_exists_smul_eq [PreconnectedSpace M] (h : σ.HamiltonianTorus
 
 variable [PreconnectedSpace M]
 
-/-- **The fibres of a symplectic toric manifold are orbits.** Let a compact commutative Lie group
-`G` act smoothly and effectively on a compact preconnected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with invariant moment map `μ`, and with `dim M = 2 dim G`. Then the fibre
-of `μ` through every point `x` is the orbit of `x`. -/
+/-- *The fibres of a symplectic toric manifold are orbits.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact preconnected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with invariant moment map {lean}`μ`, and with
+$`\dim M = 2 \dim G`. Then the fibre of {lean}`μ` through every point {lean}`x` is the orbit of
+{lean}`x`. -/
 theorem preimage_singleton_eq_orbit (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     μ ⁻¹' {μ x} = MulAction.orbit G x := by
@@ -573,20 +591,20 @@ theorem preimage_singleton_eq_orbit (h : σ.HamiltonianTorusData μ) (hσ : σ.I
   · exact (hs hz).self_of_nhds hz
   · exact absurd (MulAction.mem_orbit_self x) (hs rfl)
 
-/-- **Toric fibres.** On a symplectic toric manifold, two points have the same moment image
-exactly when they lie in the same orbit: `μ(x) = μ(y)` if and only if `g • x = y` for some
-`g ∈ G`. -/
+/-- *Toric fibres.* On a symplectic toric manifold, two points have the same moment image
+exactly when they lie in the same orbit: $`\mu(x) = \mu(y)` if and only if $`g \cdot x = y` for some
+$`g \in G`. -/
 theorem apply_eq_apply_iff_exists_smul_eq (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x y : M) :
     μ x = μ y ↔ ∃ g : G, g • x = y := by
   rw [eq_comm, ← mem_singleton_iff, ← mem_preimage, h.preimage_singleton_eq_orbit hσ hdim x,
     MulAction.mem_orbit_iff]
 
-/-- **Invariant open sets of a symplectic toric manifold contain full preimages.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ` and `dim M = 2 dim G`. If `S` is a
-`G`-invariant open set containing `x`, then `S` contains the full preimage `μ⁻¹(W)` of an open
-neighbourhood `W` of `μ(x)`. -/
+/-- *Invariant open sets of a symplectic toric manifold contain full preimages.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ` and
+$`\dim M = 2 \dim G`. If {lean}`S` is a {lean}`G`-invariant open set containing {lean}`x`, then
+{lean}`S` contains the full preimage $`\mu^{-1}(W)` of an open neighbourhood $`W` of $`\mu(x)`. -/
 theorem exists_isOpen_preimage_subset_of_smul_mem (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {S : Set M} (hS : IsOpen S)
     (hSg : ∀ g : G, ∀ x ∈ S, g • x ∈ S) {x : M} (hx : x ∈ S) :

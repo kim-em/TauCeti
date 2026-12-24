@@ -9,66 +9,72 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PhaseSpa
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Dual.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points and critical values of the spherical pendulum
 
-This file works on the phase space `T*S² = {(q, p) : ‖q‖ = 1, ⟪q, p⟫ = 0}` of the spherical
-pendulum, with the smooth four-manifold structure of the regular level over `(1, 0)` of the
-constraint map `g(q, p) = (‖q‖², ⟪q, p⟫)` from
-`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PhaseSpace`. It determines the critical
-points and the critical values of the energy–momentum map `F = (H, J)` restricted to it,
-`H = ‖p‖² / 2 + q₃` and `J = q₁ p₂ - q₂ p₁`.
+This file works on the phase space $`T^*S^2 = \{(q, p) : \|q\| = 1, \langle q, p\rangle = 0\}` of
+the spherical pendulum, with the smooth four-manifold structure of the regular level over $`(1, 0)`
+of the constraint map $`g(q, p) = (\|q\|^2, \langle q, p\rangle)` from
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PhaseSpace`. It determines the
+critical points and the critical values of the energy–momentum map $`F = (H, J)` restricted to it,
+$`H = \|p\|^2 / 2 + q_3` and $`J = q_1 p_2 - q_2 p_1`.
 
-A point `x` is a regular point of `F` on the phase space exactly when `dF_x` maps the tangent
-space `ker dg_x` onto `ℝ²` (`TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`). If it
-does not, some nonzero `(l, m)` has `l dH + m dJ` vanishing on `ker dg`, so by the method of
-Lagrange multipliers `l dH + m dJ = a dg₁ + b dg₂` on `ℝ³ × ℝ³`. Solving these six linear
-equations, the critical points are
+A point $`x` is a regular point of $`F` on the phase space exactly when $`dF_x` maps the tangent
+space $`\ker dg_x` onto $`\mathbb{R}^2`
+({forward}`TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`). If it does not, some
+nonzero $`(l, m)` has $`l\, dH + m\, dJ` vanishing on $`\ker dg`, so by the method of Lagrange
+multipliers $`l\, dH + m\, dJ = a\, dg_1 + b\, dg_2` on $`\mathbb{R}^3 \times \mathbb{R}^3`. Solving
+these six linear equations, the critical points are
 
-* the two equilibria at rest at the poles, `q = (0, 0, ±1)` and `p = 0`, where `dF` vanishes on the
-  tangent space; these are exactly the rank-zero points of `F`
-  (`TauCeti.mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff`);
-* the relative equilibria: the horizontal circular motions, with `p₃ = 0`, at a height `z` and
-  vertical angular momentum `j ≠ 0` related by `j² z + (1 - z²)² = 0`. These are exactly the
-  points where `z` is the minimum `z_j` of the effective potential
-  `V_j(z) = j² / (2 (1 - z²)) + z` on `(-1, 1)`, and `r (r dH - J dJ)` vanishes on the tangent
-  space there, `r = 1 - z²`
+* the two equilibria at rest at the poles, $`q = (0, 0, \pm1)` and $`p = 0`, where $`dF` vanishes on
+  the tangent space; these are exactly the rank-zero points of $`F`
+  ({forward}`TauCeti.mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff`);
+* the relative equilibria: the horizontal circular motions, with $`p_3 = 0`, at a height $`z` and
+  vertical angular momentum $`j \ne 0` related by $`j^2 z + (1 - z^2)^2 = 0`. These are exactly the
+  points where $`z` is the minimum $`z_j` of the effective potential
+  $`V_j(z) = j^2 / (2 (1 - z^2)) + z` on $`(-1, 1)`, and $`r (r\, dH - J\, dJ)` vanishes on the
+  tangent space there, $`r = 1 - z^2`
 
-(`TauCeti.not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`). Accordingly the critical
-values are `(-1, 0)`, `(1, 0)` and the curve `{(min V_j, j) : j ≠ 0}` of relative equilibria
-(`TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap`), which bounds the
-image of `F` from below. The value `(1, 0)` of the unstable equilibrium, classically the
-focus–focus value of the pendulum, is isolated among the critical values: every other value near it
-is regular
-(`TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`), since
-`min V_j ≤ V_j(0) = j² / 2`. It lies in the interior of the image of `F`
-(`TauCeti.mem_interior_image_sphericalPendulumEnergyMomentumMap`, proved with the image of `F` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum`).
+({forward}`TauCeti.not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`). Accordingly the
+critical values are $`(-1, 0)`, $`(1, 0)` and the curve $`\{(\min V_j, j) : j \ne 0\}` of relative
+equilibria ({forward}`TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap`),
+which bounds the image of $`F` from below. The value $`(1, 0)` of the unstable equilibrium,
+classically the focus–focus value of the pendulum, is isolated among the critical values: every
+other value near it is regular
+({forward}`TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`), since
+$`\min V_j \le V_j(0) = j^2 / 2`. It lies in the interior of the image of $`F`
+({name}`TauCeti.mem_interior_image_sphericalPendulumEnergyMomentumMap`, proved with the image of
+$`F` in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum`).
 
-On the phase space the tangent space at `(q, p)` is `{(a, b) : ⟪q, a⟫ = 0, ⟪q, b⟫ + ⟪a, p⟫ = 0}`,
-and `dF (a, b) = (⟪p, b⟫ + a₃, a₁ p₂ - a₂ p₁ + q₁ b₂ - q₂ b₁)`. If this vanishes on the tangent
-space, then the tangent vector `(0, p)` gives `‖p‖² = 0`, and then the tangent vector
-`(e₃ - q₃ q, 0)` gives `1 - q₃² = 0`, so `q = ±e₃`.
+On the phase space the tangent space at $`(q, p)` is
+$`\{(a, b) : \langle q, a\rangle = 0, \langle q, b\rangle + \langle a, p\rangle = 0\}`, and
+$`dF(a, b) = (\langle p, b\rangle + a_3, a_1 p_2 - a_2 p_1 + q_1 b_2 - q_2 b_1)`. If this vanishes
+on the tangent space, then the tangent vector $`(0, p)` gives $`\|p\|^2 = 0`, and then the tangent
+vector $`(e_3 - q_3 q, 0)` gives $`1 - q_3^2 = 0`, so $`q = \pm e_3`.
 
 ## Main results
 
-* `TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`: regular points of `F` on the
-  phase space, through the tangent space `ker dg`.
-* `TauCeti.not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`: the critical points.
-* `TauCeti.mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff`: the rank-zero points of `F` are
-  the two poles at rest.
-* `TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap` and
-  `TauCeti.isRegularValue_sphericalPendulumEnergyMomentumMap_iff`: the critical and regular values.
-* `TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`: the value `(1, 0)`
-  is an isolated critical value.
+* {forward}`TauCeti.isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`: regular points of $`F`
+  on the phase space, through the tangent space $`\ker dg`.
+* {forward}`TauCeti.not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff`: the critical points.
+* {forward}`TauCeti.mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff`: the rank-zero points
+  of $`F` are the two poles at rest.
+* {forward}`TauCeti.image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap` and
+  {forward}`TauCeti.isRegularValue_sphericalPendulumEnergyMomentumMap_iff`: the critical and regular
+  values.
+* {forward}`TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`: the value
+  $`(1, 0)` is an isolated critical value.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum, its critical values and the
   relative equilibria).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 15.
 -/
 
@@ -81,8 +87,8 @@ namespace TauCeti
 
 /-! ### Regular points -/
 
-/-- The differential of `F = (H, J)` on the phase space at `x` has the same image as the tangent
-space `ker dg` under the differential of `F` on `ℝ³ × ℝ³`. -/
+/-- The differential of $`F = (H, J)` on the phase space at {lean}`x` has the same image as the
+tangent space $`\ker dg` under the differential of $`F` on $`\mathbb{R}^3 \times \mathbb{R}^3`. -/
 private theorem range_mvfderiv_eq_map_ker (x : sphericalPendulumPhaseSpace) :
     (mvfderiv 𝓘(ℝ, Fin 4 → ℝ)
         (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) x).range =
@@ -101,8 +107,9 @@ private theorem range_mvfderiv_eq_map_ker (x : sphericalPendulumPhaseSpace) :
   -- `ℝ × ℝ` with `ℝ × ℝ` being the identity map.
   exact (congrArg (Submodule.map _) h).trans (Submodule.map_id _)
 
-/-- A point of the phase space is a regular point of the energy–momentum map `F = (H, J)` on the
-phase space exactly when the differential of `F` maps the tangent space `ker dg` onto `ℝ²`. -/
+/-- A point of the phase space is a regular point of the energy–momentum map $`F = (H, J)` on the
+phase space exactly when the differential of $`F` maps the tangent space $`\ker dg` onto
+$`\mathbb{R}^2`. -/
 theorem isRegularPoint_sphericalPendulumEnergyMomentumMap_iff (x : sphericalPendulumPhaseSpace) :
     IsRegularPoint 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, ℝ × ℝ)
         (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) x ↔
@@ -113,10 +120,11 @@ theorem isRegularPoint_sphericalPendulumEnergyMomentumMap_iff (x : sphericalPend
 
 /-! ### Critical points -/
 
-/-- **The Lagrange multiplier equations.** If `l dH + m dJ = a dg₁ + b dg₂` on `ℝ³ × ℝ³` at a
-point of the phase space, with `(l, m) ≠ 0`, then the point is at rest at a pole, or it has
-vanishing vertical momentum and `J² q₃ + (1 - q₃²)² = 0` with `J = q₁ p₂ - q₂ p₁ ≠ 0`. The
-hypotheses are the six coordinates of the multiplier equation. -/
+/-- *The Lagrange multiplier equations.* If $`l\, dH + m\, dJ = a\, dg_1 + b\, dg_2` on
+$`\mathbb{R}^3 \times \mathbb{R}^3` at a point of the phase space, with $`(l, m) \ne 0`, then the
+point is at rest at a pole, or it has vanishing vertical momentum and $`J^2 q_3 + (1 - q_3^2)^2 = 0`
+with $`J = q_1 p_2 - q_2 p_1 \ne 0`. The hypotheses are the six coordinates of the multiplier
+equation. -/
 private theorem lagrange_cases {q0 q1 q2 p0 p1 p2 l m a b : ℝ}
     (hq : q0 ^ 2 + q1 ^ 2 + q2 ^ 2 = 1) (hqp : q0 * p0 + q1 * p1 + q2 * p2 = 0)
     (hlm : l ≠ 0 ∨ m ≠ 0)
@@ -171,10 +179,11 @@ private theorem lagrange_cases {q0 q1 q2 p0 p1 p2 l m a b : ℝ}
       · rw [← hr']
         exact (mul_eq_zero.1 h3).resolve_left (pow_ne_zero 2 hl)
 
-/-- **Lagrange multipliers for a map into the plane**, in coordinates: if a linear map `DF` does
-not map the kernel of a linear map `D` onto `ℝ²`, then some `(l, m) ≠ 0` and `c` satisfy
-`l DF₁ + m DF₂ = c₀ D₁ + c₁ D₂`. This reads off
-`LinearMap.exists_ne_zero_comp_eq_comp_of_map_ker_ne_top` in the coordinates of `ℝ²`. -/
+/-- *Lagrange multipliers for a map into the plane*, in coordinates: if a linear map {lean}`DF` does
+not map the kernel of a linear map {lean}`D` onto $`\mathbb{R}^2`, then some $`(l, m) \ne 0` and
+$`c` satisfy $`l\, DF_1 + m\, DF_2 = c_0 D_1 + c_1 D_2`. This reads off
+{name}`LinearMap.exists_ne_zero_comp_eq_comp_of_map_ker_ne_top` in the coordinates of
+$`\mathbb{R}^2`. -/
 private theorem exists_lagrange_multipliers {E : Type*} [AddCommGroup E] [Module ℝ E]
     {D DF : E →ₗ[ℝ] ℝ × ℝ} (hne : D.ker.map DF ≠ ⊤) :
     ∃ l m : ℝ, (l ≠ 0 ∨ m ≠ 0) ∧ ∃ c : Fin 2 → ℝ,
@@ -204,8 +213,8 @@ private theorem fderiv_coords (q p a b : EuclideanSpace ℝ (Fin 3)) :
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   refine ⟨Prod.ext ?_ ?_, Prod.ext ?_ ?_⟩ <;> dsimp only <;> ring
 
-/-- At a pole at rest, `dF` vanishes on the tangent space `ker dg`: there `dF (a, b) = (a₃, 0)`,
-and the tangent vectors have `a₃ = 0`. -/
+/-- At a pole at rest, $`dF` vanishes on the tangent space $`\ker dg`: there
+$`\operatorname{dF}(a, b) = (a_3, 0)`, and the tangent vectors have $`a_3 = 0`. -/
 private theorem fderiv_apply_eq_zero_of_pole {q p : EuclideanSpace ℝ (Fin 3)}
     (hx : (q, p) ∈ sphericalPendulumPhaseSpace) (hp : p = 0) (hq2 : q 2 ^ 2 = 1)
     {v : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)}
@@ -224,9 +233,10 @@ private theorem fderiv_apply_eq_zero_of_pole {q p : EuclideanSpace ℝ (Fin 3)}
   rw [hDF, hp, hq0, hq1, ha2]
   simp
 
-/-- **Lagrange multipliers.** If `dF` does not map the tangent space `ker dg` of the phase space
-onto `ℝ²` at `(q, p)`, then some `(l, m) ≠ 0` and `(a, b)` satisfy `l dH + m dJ = a dg₁ + b dg₂`
-on `ℝ³ × ℝ³`, and the point is at rest at a pole or is a relative equilibrium. -/
+/-- *Lagrange multipliers.* If $`dF` does not map the tangent space $`\ker dg` of the phase space
+onto $`\mathbb{R}^2` at $`(q, p)`, then some $`(l, m) \ne 0` and $`(a, b)` satisfy
+$`l\, dH + m\, dJ = a\, dg_1 + b\, dg_2` on $`\mathbb{R}^3 \times \mathbb{R}^3`, and the point is at
+rest at a pole or is a relative equilibrium. -/
 private theorem pole_or_relativeEquilibrium_of_map_ne_top {q p : EuclideanSpace ℝ (Fin 3)}
     (hx : (q, p) ∈ sphericalPendulumPhaseSpace)
     (hne : (fderiv ℝ sphericalPendulumConstraint (q, p)).ker.map
@@ -263,8 +273,8 @@ private theorem pole_or_relativeEquilibrium_of_map_ne_top {q p : EuclideanSpace 
     fin_cases i <;> simp [hp0, hp1, hp2]
   · exact Or.inr h
 
-/-- At a pole at rest, and at a relative equilibrium, `dF` does not map the tangent space
-`ker dg` onto `ℝ²`: no tangent vector is sent to `(1, 0)`. -/
+/-- At a pole at rest, and at a relative equilibrium, $`dF` does not map the tangent space
+$`\ker dg` onto $`\mathbb{R}^2`: no tangent vector is sent to $`(1, 0)`. -/
 private theorem map_ne_top_of_pole_or_relativeEquilibrium {q p : EuclideanSpace ℝ (Fin 3)}
     (hx : (q, p) ∈ sphericalPendulumPhaseSpace)
     (hcase : (p = 0 ∧ q 2 ^ 2 = 1) ∨ (q 0 * p 1 - q 1 * p 0 ≠ 0 ∧ p 2 = 0 ∧
@@ -304,10 +314,10 @@ private theorem map_ne_top_of_pole_or_relativeEquilibrium {q p : EuclideanSpace 
     exact hJ0 (by rw [hq0, hq1]; ring)
 
 
-/-- **The critical points of the spherical pendulum.** A point of the phase space is a critical
-point of the energy–momentum map `F = (H, J)` exactly when it is an equilibrium at rest at one of
+/-- *The critical points of the spherical pendulum.* A point of the phase space is a critical
+point of the energy–momentum map $`F = (H, J)` exactly when it is an equilibrium at rest at one of
 the poles, or a relative equilibrium: a horizontal circular motion with vertical angular momentum
-`j ≠ 0` at the height `z_j` minimizing the effective potential `V_j` on `(-1, 1)`. -/
+$`j \ne 0` at the height $`z_j` minimizing the effective potential $`V_j` on $`(-1, 1)`. -/
 theorem not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff
     (x : sphericalPendulumPhaseSpace) :
     ¬ IsRegularPoint 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, ℝ × ℝ)
@@ -338,9 +348,9 @@ theorem not_isRegularPoint_sphericalPendulumEnergyMomentumMap_iff
       rw [hJ] at hJ0 hcrit
       exact map_ne_top_of_pole_or_relativeEquilibrium hx (Or.inr ⟨hJ0, hp2, hcrit⟩)
 
-/-- **The rank-zero points of the spherical pendulum.** The differential of the energy–momentum
-map `F = (H, J)` on the phase space vanishes exactly at the two equilibria at rest at the poles,
-`(-e₃, 0)` and `(e₃, 0)`. -/
+/-- *The rank-zero points of the spherical pendulum.* The differential of the energy–momentum
+map $`F = (H, J)` on the phase space vanishes exactly at the two equilibria at rest at the poles,
+$`(-e_3, 0)` and $`(e_3, 0)`. -/
 theorem mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff (x : sphericalPendulumPhaseSpace) :
     mvfderiv 𝓘(ℝ, Fin 4 → ℝ)
         (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) x = 0 ↔
@@ -399,10 +409,11 @@ theorem mvfderiv_sphericalPendulumEnergyMomentumMap_eq_zero_iff (x : sphericalPe
 
 /-! ### Critical values -/
 
-/-- **The critical values of the spherical pendulum.** The critical values of the energy–momentum
-map are the value `(-1, 0)` of the stable equilibrium at the south pole, the value `(1, 0)` of the
-unstable equilibrium at the north pole, and the curve of relative equilibria: the points `(h, j)`
-with `j ≠ 0` at which `h` is the minimum value of the effective potential `V_j` on `(-1, 1)`. -/
+/-- *The critical values of the spherical pendulum.* The critical values of the energy–momentum map
+are the value $`(-1, 0)` of the stable equilibrium at the south pole, the value $`(1, 0)` of the
+unstable equilibrium at the north pole, and the curve of relative equilibria: the points $`(h, j)`
+with $`j \ne 0` at which $`h` is the minimum value of the effective potential $`V_j` on $`(-1, 1)`.
+-/
 theorem image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap :
     (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) ''
         {x | ¬ IsRegularPoint 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, ℝ × ℝ)
@@ -459,9 +470,9 @@ theorem image_setOf_not_isRegularPoint_sphericalPendulumEnergyMomentumMap :
         exact hmin
       · rw [hFx, hzc]
 
-/-- **The regular values of the spherical pendulum.** A value of the plane is a regular value of
-the energy–momentum map exactly when it is neither `(-1, 0)`, nor `(1, 0)`, nor a point `(h, j)`
-with `j ≠ 0` at which `h` is the minimum value of the effective potential `V_j` on `(-1, 1)`. -/
+/-- *The regular values of the spherical pendulum.* A value of the plane is a regular value of the
+energy–momentum map exactly when it is neither $`(-1, 0)`, nor $`(1, 0)`, nor a point $`(h, j)` with
+$`j \ne 0` at which $`h` is the minimum value of the effective potential $`V_j` on $`(-1, 1)`. -/
 theorem isRegularValue_sphericalPendulumEnergyMomentumMap_iff (c : ℝ × ℝ) :
     IsRegularValue 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, ℝ × ℝ)
         (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) c ↔
@@ -472,10 +483,10 @@ theorem isRegularValue_sphericalPendulumEnergyMomentumMap_iff (c : ℝ × ℝ) :
   simp only [mem_union, mem_insert_iff, mem_singleton_iff, mem_ofPred_eq, not_or, and_assoc,
     ne_eq]
 
-/-- **The value `(1, 0)` of the upper equilibrium is an isolated critical value.** Every value of
-the energy–momentum map close to `(1, 0)`, other than `(1, 0)` itself, is a regular value: near
-`(1, 0)` there are no relative equilibria, whose energies `min V_j ≤ V_j(0) = j² / 2` are small for
-small `j`. -/
+/-- *The value $`(1, 0)` of the upper equilibrium is an isolated critical value.* Every value of the
+energy–momentum map close to $`(1, 0)`, other than $`(1, 0)` itself, is a regular value: near
+$`(1, 0)` there are no relative equilibria, whose energies $`\min V_j \le V_j(0) = j^2 / 2` are
+small for small $`j`. -/
 theorem eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE :
     ∀ᶠ c in 𝓝[≠] ((1 : ℝ), (0 : ℝ)), IsRegularValue 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, ℝ × ℝ)
       (fun y : sphericalPendulumPhaseSpace ↦ sphericalPendulumEnergyMomentumMap y) c := by

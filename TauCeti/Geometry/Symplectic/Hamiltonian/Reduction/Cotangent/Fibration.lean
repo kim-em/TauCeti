@@ -8,94 +8,104 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Quotient.Connection
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Magnetic.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction at a value that is not coadjoint-invariant: the fibration map
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`, with orbit projection
-`ρ : Q → Q ⧸ G` and cotangent moment map `⟨μ(q, p), ξ⟩ = p(ξ_Q(q))`
-(`TauCeti.CotangentBundle.momentMap`). Fix any value `c ∈ 𝔤*`, with coadjoint stabilizer `G_c`.
-When `c` is fixed by the coadjoint action, magnetic cotangent reduction identifies the reduced
-space `μ⁻¹(c) / G` with `T*(Q ⧸ G)` (`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`).
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`, with orbit projection
+$`\rho : Q \to Q / G` and cotangent moment map $`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))`
+({name}`TauCeti.CotangentBundle.momentMap`). Fix any value $`c \in \mathfrak{g}^*`, with coadjoint
+stabilizer $`G_c`. When $`c` is fixed by the coadjoint action, magnetic cotangent reduction
+identifies the reduced space $`\mu^{-1}(c) / G` with $`T\cdot(Q / G)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Magnetic.ReducedSpace")}`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`).
 For a general value, the fibration version of cotangent reduction describes the reduced space
-`μ⁻¹(c) / G_c` instead as the fibre product
+$`\mu^{-1}(c) / G_c` instead as the fibre product
 
-`T*(Q ⧸ G) ×_{Q ⧸ G} (Q ⧸ G_c)`
+$`T^*(Q / G) \times_{Q / G} (Q / G_c)`
 
-of the cotangent bundle of `Q ⧸ G` with the orbit space `Q ⧸ G_c`, which fibres over `Q ⧸ G` with
-fibre the coadjoint orbit `G / G_c` of `c`. This file constructs the map from the level `μ⁻¹(c)`
-onto this fibre product, and proves that its fibres are the `G_c`-orbits and that it is compatible
-with the symplectic forms.
+of the cotangent bundle of $`Q / G` with the orbit space $`Q / G_c`, which fibres over $`Q / G` with
+fibre the coadjoint orbit $`G / G_c` of $`c`. This file constructs the map from the level
+$`\mu^{-1}(c)` onto this fibre product, and proves that its fibres are the $`G_c`-orbits and that it
+is compatible with the symplectic forms.
 
-Choose a one-form `α` on `Q` that pairs every fundamental vector field with the constant `-c`,
-`α(ξ_Q) = -c(ξ)`, and is invariant under `G_c`. For a principal connection `A` of the free action,
-read on `Q` with `A(ξ_Q) = -ξ`, the one-form `α = ⟨c, A⟩` has both properties
-(`ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`, and
-`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm` for the elements of `G_c`); unlike the
-coadjoint-fixed case it is not invariant under all of `G`. Since connections exist, such a
-one-form exists at every value `c` when `Q` is σ-compact
-(`ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`).
+Choose a one-form $`\alpha` on $`Q` that pairs every fundamental vector field with the constant
+$`-c`, $`\alpha(\xi_Q) = -c(\xi)`, and is invariant under $`G_c`. For a principal connection $`A` of
+the free action, read on $`Q` with $`A(\xi_Q) = -\xi`, the one-form $`\alpha = \langle c, A\rangle`
+has both properties ({name}`ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`,
+and {name}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm` for the elements of $`G_c`);
+unlike the coadjoint-fixed case it is not invariant under all of $`G`. Since connections exist, such
+a one-form exists at every value $`c` when $`Q` is σ-compact
+({name}`ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`).
 
-The **fibration reduction map** (`TauCeti.CotangentBundle.fibrationReductionMap`) of a map
-`ρ_c : Q → B_c`, such as the orbit projection `Q → Q ⧸ G_c`, sends a covector `p` at `q` to
+The *fibration reduction map* ({forward}`TauCeti.CotangentBundle.fibrationReductionMap`) of a map
+$`\rho_c : Q \to B_c`, such as the orbit projection $`Q \to Q / G_c`, sends a covector $`p` at $`q`
+to
 
-`(Φ (q, p), ρ_c q)`,
+$`(\Phi (q, p), \rho_c q)`,
 
-where `Φ` is the magnetic reduction map of `α` (`TauCeti.CotangentBundle.magneticReductionMap`):
-`Φ (q, p)` is the unique covector `p'` at `ρ q` with `p + α_q = p' ∘ dρ_q`. Most statements are
-made for maps `ρ` and `ρ_c` with the properties of the two orbit projections that they use. Let
-`σ : B_c → B` be a map with `σ ∘ ρ_c = ρ`, such as `Q ⧸ G_c → Q ⧸ G`.
+where $`\Phi` is the magnetic reduction map of $`\alpha`
+({name}`TauCeti.CotangentBundle.magneticReductionMap`): $`\Phi (q, p)` is the unique covector $`p'`
+at $`\rho q` with $`p + \alpha_q = p' \circ d\rho_q`. Most statements are made for maps $`\rho` and
+$`\rho_c` with the properties of the two orbit projections that they use. Let $`\sigma : B_c \to B`
+be a map with $`\sigma \circ \rho_c = \rho`, such as $`Q / G_c \to Q / G`.
 
-* **The fibre product.** The map lands in the fibre product `{(w, b) | π w = σ b}`
-  (`TauCeti.CotangentBundle.proj_fst_fibrationReductionMap`), and the level `μ⁻¹(c)` maps onto
-  it (`TauCeti.CotangentBundle.image_fibrationReductionMap_preimage_momentMap`): given `w` at
-  `σ b` and a point `q` over `b`, the covector `w ∘ dρ_q - α_q` lies in `μ⁻¹(c)` and maps to
-  `(w, b)`.
-* **The fibres.** On `μ⁻¹(c)` the map is invariant under `G_c`
-  (`TauCeti.CotangentBundle.fibrationReductionMap_smul`), and its fibres are exactly the
-  `G_c`-orbits (`TauCeti.CotangentBundle.fibrationReductionMap_eq_fibrationReductionMap_iff`):
-  if two covectors of the level have the same image, their base points lie in one `G_c`-orbit,
-  and after moving one of them by `G_c`, two covectors at the same point with the same magnetic
-  reduced covector are equal (`TauCeti.CotangentBundle.eq_of_magneticReductionMap_eq`).
-* **The forms.** Let `β_c` be a two-form on `B_c` with `ρ_c^* β_c = dα`. For the orbit projection
-  of `G_c` this is the magnetic term: `dα` is `G_c`-invariant and vanishes on the `G_c`-orbit
-  directions, and it lives on `Q ⧸ G_c`, not on `Q ⧸ G`. Along every smooth family `f` in
-  `μ⁻¹(c)` the fibration reduction map pulls the product form `pr₁^* ω_B + pr₂^* β_c` of
-  `T*B × B_c` (`TauCeti.SmoothTwoForm.prod`) back to the canonical symplectic form of `T*Q`
-  (`TauCeti.CotangentBundle.mpullback_fibrationReductionMap_comp_prod_symplecticForm`). Indeed the
-  magnetic reduction map pulls `ω_B` back to `ω_Q - π^* dα`, and the second factor contributes
-  `π^* ρ_c^* β_c = π^* dα`. So the form on the fibre product that corresponds to the reduced form
-  is the restriction of `pr₁^* ω_B + pr₂^* β_c`.
+* *The fibre product.* The map lands in the fibre product $`\{(w, b) \mid \pi(w) = \sigma(b)\}`
+  ({forward}`TauCeti.CotangentBundle.proj_fst_fibrationReductionMap`), and the level $`\mu^{-1}(c)`
+  maps onto it ({forward}`TauCeti.CotangentBundle.image_fibrationReductionMap_preimage_momentMap`):
+  given $`w` at $`\sigma b` and a point $`q` over $`b`, the covector $`w \circ d\rho_q - \alpha_q`
+  lies in $`\mu^{-1}(c)` and maps to $`(w, b)`.
+* *The fibres.* On $`\mu^{-1}(c)` the map is invariant under $`G_c`
+  ({forward}`TauCeti.CotangentBundle.fibrationReductionMap_smul`), and its fibres are exactly the
+  $`G_c`-orbits
+  ({forward}`TauCeti.CotangentBundle.fibrationReductionMap_eq_fibrationReductionMap_iff`): if two
+  covectors of the level have the same image, their base points lie in one $`G_c`-orbit, and after
+  moving one of them by $`G_c`, two covectors at the same point with the same magnetic reduced
+  covector are equal ({name}`TauCeti.CotangentBundle.eq_of_magneticReductionMap_eq`).
+* *The forms.* Let $`\beta_c` be a two-form on $`B_c` with $`\rho_c^* \beta_c = d\alpha`. For the
+  orbit projection of $`G_c` this is the magnetic term: $`d\alpha` is $`G_c`-invariant and vanishes
+  on the $`G_c`-orbit directions, and it lives on $`Q / G_c`, not on $`Q / G`. Along every smooth
+  family $`f` in $`\mu^{-1}(c)` the fibration reduction map pulls the product form
+  $`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta_c` of $`T\cdot B \times B_c`
+  ({name}`TauCeti.SmoothTwoForm.prod`) back to the canonical symplectic form of $`T\cdot Q`
+  ({forward}`TauCeti.CotangentBundle.mpullback_fibrationReductionMap_comp_prod_symplecticForm`).
+  Indeed the magnetic reduction map pulls $`\omega_B` back to $`\omega_Q - \pi^* d\alpha`, and the
+  second factor contributes $`\pi^* \rho_c^* \beta_c = \pi^* d\alpha`. So the form on the fibre
+  product that corresponds to the reduced form is the restriction of
+  $`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta_c`.
 
-For the orbit projections of a free proper action, the hypotheses on `ρ` hold and those on `ρ_c`
-hold for the orbit projection of `G_c` on the level of sets; the fibre and image statements are
-restated in the namespace `ProperSMul`. The descent of `dα` to `Q ⧸ G_c`, the manifold structure
-of the fibre product and the descended diffeomorphism from the reduced space are not part of this
-file.
+For the orbit projections of a free proper action, the hypotheses on $`\rho` hold and those on
+$`\rho_c` hold for the orbit projection of $`G_c` on the level of sets; the fibre and image
+statements are restated in the namespace {name}`ProperSMul`. The descent of $`d\alpha` to
+$`Q / G_c`, the manifold structure of the fibre product and the descended diffeomorphism from the
+reduced space are not part of this file.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.fibrationReductionMap I IB ρ ρc α`: the map
-  `(q, p) ↦ (Φ (q, p), ρ_c q)` into `T*B × B_c`.
+* {forward}`TauCeti.CotangentBundle.fibrationReductionMap` applied to I, IB, ρ, ρc and α: the map
+  $`(q, p) \mapsto (\Phi (q, p), \rho_c q)` into $`T\cdot B \times B_c`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.image_fibrationReductionMap_preimage_momentMap`: the image of the
-  level `μ⁻¹(c)` is the fibre product `T*B ×_B B_c`.
-* `TauCeti.CotangentBundle.fibrationReductionMap_eq_fibrationReductionMap_iff`: on `μ⁻¹(c)` the
-  fibres are the `G_c`-orbits.
-* `TauCeti.CotangentBundle.mpullback_fibrationReductionMap_comp_prod_symplecticForm`: the map
-  pulls `pr₁^* ω_B + pr₂^* β_c` back to the canonical symplectic form along the level.
-* `ProperSMul.fibrationReductionMap_eq_fibrationReductionMap_iff_quotientMk`,
-  `ProperSMul.image_fibrationReductionMap_preimage_momentMap_quotientMk`: the same for the orbit
-  projections of `G` and of `G_c`.
+* {forward}`TauCeti.CotangentBundle.image_fibrationReductionMap_preimage_momentMap`: the image of
+  the level $`\mu^{-1}(c)` is the fibre product $`T^*B \times_B B_c`.
+* {forward}`TauCeti.CotangentBundle.fibrationReductionMap_eq_fibrationReductionMap_iff`: on
+  $`\mu^{-1}(c)` the fibres are the $`G_c`-orbits.
+* {forward}`TauCeti.CotangentBundle.mpullback_fibrationReductionMap_comp_prod_symplecticForm`: the
+  map pulls $`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta_c` back to the canonical
+  symplectic form along the level.
+* {forward}`ProperSMul.fibrationReductionMap_eq_fibrationReductionMap_iff_quotientMk`,
+  {forward}`ProperSMul.image_fibrationReductionMap_preimage_momentMap_quotientMk`: the same for the
+  orbit projections of $`G` and of $`G_c`.
 
 ## References
 
 * Jerrold E. Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor S. Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, §2.3
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, §2.3
   (cotangent bundle reduction, bundle version).
-* Juan-Pablo Ortega and Tudor S. Ratiu, *Cotangent bundle reduction*, in *Encyclopedia of
+* Juan-Pablo Ortega and Tudor S. Ratiu, _Cotangent bundle reduction_, in *Encyclopedia of
   Mathematical Physics*, Elsevier, 2006 (the fibration version of cotangent reduction).
 * Jerrold E. Marsden and Matthew Perlmutter, *The orbit bundle picture of cotangent bundle
   reduction*, C. R. Math. Acad. Sci. Soc. R. Can. 22 (2000), 33–54.
@@ -123,12 +133,13 @@ section Map
 variable [IsManifold I 1 Q]
 
 variable (I IB ρ ρc) in
-/-- The **fibration reduction map** of a one-form `α` on `Q`: a covector `p` at `q` goes to the
-pair of its magnetic reduced covector along `ρ` (`TauCeti.CotangentBundle.magneticReductionMap`)
-and the point `ρ_c q`. For the orbit projections `ρ` of `G` and `ρ_c` of the coadjoint stabilizer
-`G_c` of a value `c`, and a `G_c`-invariant one-form `α` pairing the fundamental vector fields with
-`-c`, it maps the level `μ⁻¹(c)` onto the fibre product `T*(Q ⧸ G) ×_{Q ⧸ G} (Q ⧸ G_c)`, with the
-`G_c`-orbits as fibres. -/
+/-- The *fibration reduction map* of a one-form {lean}`α` on {lean}`Q`: a covector $`p` at $`q` goes
+to the pair of its magnetic reduced covector along {lean}`ρ`
+({name}`TauCeti.CotangentBundle.magneticReductionMap`) and the point $`\rho_c q`. For the orbit
+projections {lean}`ρ` of $`G` and $`\rho_c` of the coadjoint stabilizer $`G_c` of a value $`c`, and
+a $`G_c`-invariant one-form {lean}`α` pairing the fundamental vector fields with $`-c`, it maps the
+level $`\mu^{-1}(c)` onto the fibre product $`T^*(Q / G) \times_{Q / G} (Q / G_c)`, with the
+$`G_c`-orbits as fibres. -/
 def fibrationReductionMap (α : SmoothForm I Q ℝ 1) (z : CotangentBundle I Q) :
     CotangentBundle IB B × Bc :=
   (magneticReductionMap I IB ρ α z, ρc z.proj)
@@ -141,14 +152,15 @@ theorem fst_fibrationReductionMap (z : CotangentBundle I Q) :
     (fibrationReductionMap I IB ρ ρc α z).1 = magneticReductionMap I IB ρ α z :=
   (rfl)
 
-/-- The second component of the fibration reduction map is `ρ_c` of the base point. -/
+/-- The second component of the fibration reduction map is $`\rho_c` of the base point. -/
 @[simp]
 theorem snd_fibrationReductionMap (z : CotangentBundle I Q) :
     (fibrationReductionMap I IB ρ ρc α z).2 = ρc z.proj :=
   (rfl)
 
-/-- **The fibration reduction map lands in the fibre product.** If `σ ∘ ρ_c = ρ`, the base point of
-the first component of the fibration reduction map is the image under `σ` of its second component.
+/-- *The fibration reduction map lands in the fibre product.* If $`\sigma \circ \rho_c = \rho`, the
+base point of the first component of the fibration reduction map is the image under {lean}`σ` of its
+second component.
 -/
 theorem proj_fst_fibrationReductionMap {σ : Bc → B} (hσ : ∀ q, σ (ρc q) = ρ q)
     (z : CotangentBundle I Q) :
@@ -168,10 +180,10 @@ variable [IsManifold I ∞ Q] [IsManifold IB ∞ B] [I.Boundaryless] {α : Smoot
   {IX : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
   {m : WithTop ℕ∞}
 
-/-- **The fibration reduction map is smooth along smooth families.** If `ρ` is a smooth submersion
-with boundaryless source and `ρ_c` is smooth, and `f` is a `C^m` family of covectors `p` at `q` such
-that `p + α_q` vanishes on the vertical tangent vectors of `ρ`, then the family of images of `f x`
-under the fibration reduction map is `C^m`. -/
+/-- *The fibration reduction map is smooth along smooth families.* If {lean}`ρ` is a smooth
+submersion with boundaryless source and $`\rho_c` is smooth, and {lean}`f` is a $`C^m` family of
+covectors $`p` at $`q` such that $`p + \alpha_q` vanishes on the vertical tangent vectors of
+{lean}`ρ`, then the family of images of {lean}`f x` under the fibration reduction map is $`C^m`. -/
 theorem contMDiff_fibrationReductionMap_comp (hρ : IsSubmersion I IB ∞ ρ)
     (hρc : ContMDiff I IBc ∞ ρc) {f : X → CotangentBundle I Q}
     (hf : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) m f)
@@ -182,11 +194,12 @@ theorem contMDiff_fibrationReductionMap_comp (hρ : IsSubmersion I IB ∞ ρ)
   (contMDiff_magneticReductionMap_comp hρ hf hz hm).prodMk
     ((hρc.of_le hm).comp ((contMDiff_proj _).comp hf))
 
-/-- **The reduced form of the fibration version of cotangent reduction.** Let `ρ` be a smooth
-submersion with boundaryless source, `ρ_c` a smooth map and `β_c` a two-form on `B_c` with
-`ρ_c^* β_c = dα`. Along a smooth family `f` of covectors `p` at `q` such that `p + α_q` vanishes on
-the vertical tangent vectors of `ρ`, the fibration reduction map pulls the product form
-`pr₁^* ω_B + pr₂^* β_c` of `T*B × B_c` back to the canonical symplectic form of `T*Q`. -/
+/-- *The reduced form of the fibration version of cotangent reduction.* Let {lean}`ρ` be a smooth
+submersion with boundaryless source, $`\rho_c` a smooth map and $`\beta_c` a two-form on $`B_c` with
+$`\rho_c^* \beta_c = d\alpha`. Along a smooth family {lean}`f` of covectors $`p` at $`q` such that
+$`p + \alpha_q` vanishes on the vertical tangent vectors of {lean}`ρ`, the fibration reduction map
+pulls the product form $`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta_c` of
+$`T\cdot B \times B_c` back to the canonical symplectic form of $`T\cdot Q`. -/
 theorem mpullback_fibrationReductionMap_comp_prod_symplecticForm [IsManifold IBc ∞ Bc]
     [IsManifold IX ∞ X] (hρ : IsSubmersion I IB ∞ ρ) (hρc : ContMDiff I IBc ∞ ρc)
     {βc : SmoothTwoForm IBc Bc} (hβc : SmoothForm.mpullback ρc hρc βc = mextDerivₗ I 1 α)
@@ -221,10 +234,11 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteS
   [MulAction G Q] [ContMDiffSMul IG I ∞ G Q] {α : SmoothForm I Q ℝ 1}
   {c : Module.Dual ℝ (GroupLieAlgebra IG G)}
 
-/-- **The image of the level is the fibre product.** Let the vertical tangent vectors of `ρ` be the
-orbit directions, its differentials have continuous right inverses, `α` pair every fundamental
-vector field with `-c`, `ρ_c` be surjective and `σ ∘ ρ_c = ρ`. The fibration reduction map carries
-the level `μ⁻¹(c)` onto the fibre product `{(w, b) | π w = σ b}` of `T*B` and `B_c` over `B`. -/
+/-- *The image of the level is the fibre product.* Let the vertical tangent vectors of {lean}`ρ` be
+the orbit directions, its differentials have continuous right inverses, {lean}`α` pair every
+fundamental vector field with $`-c`, $`\rho_c` be surjective and $`\sigma \circ \rho_c = \rho`. The
+fibration reduction map carries the level $`\mu^{-1}(c)` onto the fibre product
+$`\{(w, b) \mid \pi(w) = \sigma(b)\}` of $`T\cdot B` and $`B_c` over {lean}`B`. -/
 theorem image_fibrationReductionMap_preimage_momentMap
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hρ : ∀ q, (mfderiv I IB ρ q).HasRightInverse)
@@ -243,11 +257,12 @@ theorem image_fibrationReductionMap_preimage_momentMap
 
 variable [ContMDiffConstSMul I ∞ G Q]
 
-/-- **The fibration reduction map is invariant under the stabilizer on the level.** Let `ρ` be
-`G`-invariant, with differentials having continuous right inverses and vertical tangent vectors
-the orbit directions, and let `α` pair every fundamental vector field with `-c`. Let `ρ_c` be
-invariant under `g` and `α` invariant under `g⁻¹`, as for `g` in the coadjoint stabilizer `G_c` of
-`c`. For a covector `z` in `μ⁻¹(c)`, the images of `g • z` and `z` agree. -/
+/-- *The fibration reduction map is invariant under the stabilizer on the level.* Let {lean}`ρ` be
+{lean}`G`-invariant, with differentials having continuous right inverses and vertical tangent
+vectors the orbit directions, and let {lean}`α` pair every fundamental vector field with $`-c`. Let
+$`\rho_c` be invariant under {lean}`g` and {lean}`α` invariant under $`g^{-1}`, as for {lean}`g` in
+the coadjoint stabilizer $`G_c` of {lean}`c`. For a covector {lean}`z` in $`\mu^{-1}(c)`, the images
+of $`g \cdot z` and {lean}`z` agree. -/
 theorem fibrationReductionMap_smul
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hinv : ∀ (g : G) q, ρ (g • q) = ρ q) (hρd : ∀ q, MDifferentiableAt I IB ρ q)
@@ -261,12 +276,12 @@ theorem fibrationReductionMap_smul
   · rw [snd_fibrationReductionMap, snd_fibrationReductionMap, proj_smul]
     exact hρc z.proj
 
-/-- **The fibres of the fibration reduction map on the level are the stabilizer orbits.** Let `ρ`
-be `G`-invariant, with differentials having continuous right inverses and vertical tangent vectors
-the orbit directions, let the fibres of `ρ_c` be the orbits of the coadjoint stabilizer `G_c`
-of `c`, and let `α` be a `G_c`-invariant one-form pairing every fundamental vector field with `-c`.
-Two covectors in `μ⁻¹(c)` have the same image under the fibration reduction map exactly when they
-lie in one `G_c`-orbit. -/
+/-- *The fibres of the fibration reduction map on the level are the stabilizer orbits.* Let
+{lean}`ρ` be {lean}`G`-invariant, with differentials having continuous right inverses and vertical
+tangent vectors the orbit directions, let the fibres of $`\rho_c` be the orbits of the coadjoint
+stabilizer $`G_c` of {lean}`c`, and let {lean}`α` be a $`G_c`-invariant one-form pairing every
+fundamental vector field with $`-c`. Two covectors in $`\mu^{-1}(c)` have the same image under the
+fibration reduction map exactly when they lie in one $`G_c`-orbit. -/
 theorem fibrationReductionMap_eq_fibrationReductionMap_iff
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hinv : ∀ (g : G) q, ρ (g • q) = ρ q) (hρd : ∀ q, MDifferentiableAt I IB ρ q)
@@ -318,11 +333,11 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDim
   [ContMDiffSMul IG I ∞ G Q] [ProperSMul G Q] [IsCancelSMul G Q]
   {α : SmoothForm I Q ℝ 1} {c : Module.Dual ℝ (GroupLieAlgebra IG G)}
 
-/-- **The fibration version of cotangent reduction: the image.** For a free proper action and a
-one-form `α` pairing every fundamental vector field with `-c`, the fibration reduction map of the
-orbit projections of `G` and of the coadjoint stabilizer `G_c` carries the level `μ⁻¹(c)` onto the
-fibre product of `T*(Q ⧸ G)` and `Q ⧸ G_c` over `Q ⧸ G`, for any map `σ : Q ⧸ G_c → Q ⧸ G` with
-`σ [q] = [q]`. -/
+/-- *The fibration version of cotangent reduction: the image.* For a free proper action and a
+one-form {lean}`α` pairing every fundamental vector field with $`-c`, the fibration reduction map of
+the orbit projections of {lean}`G` and of the coadjoint stabilizer $`G_c` carries the level
+$`\mu^{-1}(c)` onto the fibre product of $`T\cdot(Q / G)` and $`Q / G_c` over $`Q / G`, for any map
+$`\sigma : Q / G_c \to Q / G` with $`\sigma [q] = [q]`. -/
 theorem image_fibrationReductionMap_preimage_momentMap_quotientMk
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I ξ x] = -c ξ)
     {σ : MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ IG G).stabilizer c) Q →
@@ -339,11 +354,11 @@ theorem image_fibrationReductionMap_preimage_momentMap_quotientMk
 
 variable [ContMDiffConstSMul I ∞ G Q]
 
-/-- **The fibration version of cotangent reduction: the fibres.** For a free proper action and a
-one-form `α` invariant under the coadjoint stabilizer `G_c` of `c` and pairing every fundamental
-vector field with `-c`, two covectors in the level `μ⁻¹(c)` have the same image under the
-fibration reduction map of the orbit projections of `G` and of `G_c` exactly when they lie in one
-`G_c`-orbit. -/
+/-- *The fibration version of cotangent reduction: the fibres.* For a free proper action and a
+one-form {lean}`α` invariant under the coadjoint stabilizer $`G_c` of {lean}`c` and pairing every
+fundamental vector field with $`-c`, two covectors in the level $`\mu^{-1}(c)` have the same image
+under the fibration reduction map of the orbit projections of {lean}`G` and of $`G_c` exactly when
+they lie in one $`G_c`-orbit. -/
 theorem fibrationReductionMap_eq_fibrationReductionMap_iff_quotientMk
     (hαinv : ∀ g ∈ (Lie.coadjointRepresentation ℝ IG G).stabilizer c,
       SmoothForm.mpullback (fun x : Q ↦ g • x) (contMDiff_const_smul g) α = α)

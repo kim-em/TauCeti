@@ -12,64 +12,72 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance of the Euler–Lagrange equations under changes of coordinates
 
-Let `E` and `F` be real normed spaces, the configuration spaces of a mechanical system in two sets
-of coordinates, and let `φ : E → F` be a change of coordinates. A point `(q, v)` of the velocity
-phase space `E × E` is carried to `(φ q, Dφ_q v)` by the tangent map of `φ`. Let `L : ℝ → E × E → ℝ`
-and `L' : ℝ → F × F → ℝ` be possibly time-dependent Lagrangians describing the same system in the
-two coordinates, so that
+Let $`E` and $`F` be real normed spaces, the configuration spaces of a mechanical system in two sets
+of coordinates, and let $`\varphi : E \to F` be a change of coordinates. A point $`(q, v)` of the
+velocity phase space $`E \times E` is carried to $`(\varphi(q), D\varphi_q v)` by the tangent map of
+$`\varphi`. Let $`L : \mathbb{R} \to E \times E \to \mathbb{R}` and
+$`L' : \mathbb{R} \to F \times F \to \mathbb{R}` be possibly time-dependent Lagrangians describing
+the same system in the two coordinates, so that
 
-`L(t, q, v) = L'(t, φ q, Dφ_q v)`
+$`L(t, q, v) = L'(t, \varphi(q), D\varphi_q v)`
 
-near the points considered. A curve `q` with velocity field `v` solves the **Euler–Lagrange
-equations** of `L` when `d/dt ∂_v L(t, q, v) = ∂_q L(t, q, v)`, in the form of the hypothesis of
-Noether's theorem `TauCeti.hasDerivAt_noetherCharge`. This file proves that these equations do
-not depend on the coordinates.
+near the points considered. A curve $`q` with velocity field $`v` solves the *Euler–Lagrange
+equations* of $`L` when $`\frac{d}{dt} \partial_v L(t, q, v) = \partial_q L(t, q, v)`, in the form
+of the hypothesis of Noether's theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Noether")}`TauCeti.hasDerivAt_noetherCharge`.
+This file proves that these equations do not depend on the coordinates.
 
-The momentum is a covector that transforms by the derivative of `φ`,
-`∂_v L(t, q, v) = ∂_v L'(t, φ q, Dφ_q v) ∘ Dφ_q` (`TauCeti.momentum_eq_comp_of_comp`), while the
-force picks up a second-order term,
+The momentum is a covector that transforms by the derivative of $`\varphi`,
+$`\partial_v L(t, q, v) = \partial_v L'(t, \varphi(q), D\varphi_q v) \circ D\varphi_q`
+({forward}`TauCeti.momentum_eq_comp_of_comp`), while the force picks up a second-order term,
 
-`∂_q L(t, q, v) = ∂_q L'(t, φ q, Dφ_q v) ∘ Dφ_q + ∂_v L'(t, φ q, Dφ_q v) ∘ D²φ_q(·, v)`
+$`\partial_q L(t, q, v) = \partial_q L'(t, \varphi(q), D\varphi_q v) \circ D\varphi_q + \partial_v L'(t, \varphi(q), D\varphi_q v) \circ D^2\varphi_q(\cdot, v)`
 
-(`TauCeti.force_eq_of_comp`). Differentiating the momentum along the curve produces the same
-second-order term `∂_v L' ∘ D²φ_q(v, ·)`, and for a `C²` change of coordinates the two agree by
-the symmetry of second derivatives. Hence the **Euler–Lagrange expression** `p' - ∂_q L` is a
-covector along the curve that transforms by `Dφ_q`
-(`TauCeti.hasDerivAt_momentum_of_comp`):
+({forward}`TauCeti.force_eq_of_comp`). Differentiating the momentum along the curve produces the
+same second-order term $`\partial_v L' \circ D^2\varphi_q(v, \cdot)`, and for a $`C^2` change of
+coordinates the two agree by the symmetry of second derivatives. Hence the *Euler–Lagrange
+expression* $`p' - \partial_q L` is a covector along the curve that transforms by $`D\varphi_q`
+({forward}`TauCeti.hasDerivAt_momentum_of_comp`):
 
-`d/dt ∂_v L(t, q, v) - ∂_q L(t, q, v) =`
-`  (d/dt ∂_v L'(t, φ q, Dφ_q v) - ∂_q L'(t, φ q, Dφ_q v)) ∘ Dφ_q`.
+$`\frac{d}{dt} \partial_v L(t, q, v) - \partial_q L(t, q, v) =`
+$`\left(\frac{d}{dt} \partial_v L'(t, \varphi(q), D\varphi_q v) - \partial_q L'(t, \varphi(q), D\varphi_q v)\right) \circ D\varphi_q`.
 
-Consequently, if the image curve `φ ∘ q` with velocity field `Dφ_q v` solves the Euler–Lagrange
-equations of `L'`, then `q` solves those of `L` (`TauCeti.eulerLagrange_of_comp`), for an arbitrary
-`C²` map `φ`. When `Dφ_q` is invertible, as for the transition maps between charts of a manifold,
-the converse holds (`TauCeti.eulerLagrange_iff_of_comp`): `q` solves the Euler–Lagrange equations
-of `L` at a time exactly when `φ ∘ q` solves those of `L'` there. For a curve that is
-differentiable near that time, the same holds with the velocities `q'` and `(φ ∘ q)'`
-(`TauCeti.eulerLagrange_deriv_iff_of_comp`), which is the form of the equations in Hamilton's
-principle `TauCeti.isActionStationary_iff_eulerLagrange`.
+Consequently, if the image curve $`\varphi \circ q` with velocity field $`D\varphi_q v` solves the
+Euler–Lagrange equations of $`L'`, then $`q` solves those of $`L`
+({forward}`TauCeti.eulerLagrange_of_comp`), for an arbitrary $`C^2` map $`\varphi`. When
+$`D\varphi_q` is invertible, as for the transition maps between charts of a manifold, the converse
+holds ({forward}`TauCeti.eulerLagrange_iff_of_comp`): $`q` solves the Euler–Lagrange equations of
+$`L` at a time exactly when $`\varphi \circ q` solves those of $`L'` there. For a curve that is
+differentiable near that time, the same holds with the velocities $`q'` and $`(\varphi \circ q)'`
+({forward}`TauCeti.eulerLagrange_deriv_iff_of_comp`), which is the form of the equations in
+Hamilton's principle
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction")}`TauCeti.isActionStationary_iff_eulerLagrange`.
 
-All statements are pointwise in time, and the relation between `L` and `L'` is only needed near
+All statements are pointwise in time, and the relation between $`L` and $`L'` is only needed near
 the curve, so they apply equally to local solutions and to local changes of coordinates.
 
 ## Main results
 
-* `TauCeti.momentum_eq_comp_of_comp`, `TauCeti.force_eq_of_comp`: the transformation laws of the
-  momentum and of the force.
-* `TauCeti.hasDerivAt_momentum_of_comp`: the Euler–Lagrange expression transforms by `Dφ_q`.
-* `TauCeti.eulerLagrange_of_comp`, `TauCeti.eulerLagrange_iff_of_comp`,
-  `TauCeti.eulerLagrange_deriv_iff_of_comp`: invariance of the Euler–Lagrange equations under
-  changes of configuration coordinates.
+* {forward}`TauCeti.momentum_eq_comp_of_comp`, {forward}`TauCeti.force_eq_of_comp`: the
+  transformation laws of the momentum and of the force.
+* {forward}`TauCeti.hasDerivAt_momentum_of_comp`: the Euler–Lagrange expression transforms by
+  $`D\varphi_q`.
+* {forward}`TauCeti.eulerLagrange_of_comp`, {forward}`TauCeti.eulerLagrange_iff_of_comp`,
+  {forward}`TauCeti.eulerLagrange_deriv_iff_of_comp`: invariance of the Euler–Lagrange equations
+  under changes of configuration coordinates.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 12.
-* I. M. Gelfand, S. V. Fomin, *Calculus of Variations*, Prentice–Hall, 1963, Section 6 (the
+* I. M. Gelfand, S. V. Fomin, _Calculus of Variations_, Prentice–Hall, 1963, Section 6 (the
   invariance of Euler's equation).
 -/
 
@@ -84,10 +92,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### Momentum and force -/
 
-/-- **The momentum transforms as a covector.** Let `φ : E → F` be a map of configuration spaces,
-and let `ℓ` and `ℓ'` be Lagrangians on `E` and `F` with `ℓ(q, u) = ℓ'(φ q, Dφ_q u)` for velocities
-`u` near `v`, where `u ↦ ℓ'(φ q, u)` is differentiable at `Dφ_q v`. Then the momentum of `ℓ` at
-`(q, v)` is the momentum of `ℓ'` at `(φ q, Dφ_q v)` composed with `Dφ_q`. -/
+/-- *The momentum transforms as a covector.* Let $`\varphi : E \to F` be a map of configuration
+spaces, and let {lean}`ℓ` and {lean}`ℓ'` be Lagrangians on {lean}`E` and {lean}`F` with
+$`\ell(q, u) = \ell'(\varphi(q), D\varphi_q u)` for velocities $`u` near $`v`, where
+$`u \mapsto \mathcal{l}'(\varphi q, u)` is differentiable at $`D\varphi_q v`. Then the momentum of
+{lean}`ℓ` at $`(q, v)` is the momentum of {lean}`ℓ'` at $`(\varphi(q), D\varphi_q v)` composed with
+$`D\varphi_q`. -/
 theorem momentum_eq_comp_of_comp {ℓ : E × E → ℝ} {ℓ' : F × F → ℝ} {φ : E → F} {x : E × E}
     (hL : (fun u ↦ ℓ (x.1, u)) =ᶠ[𝓝 x.2] fun u ↦ ℓ' (φ x.1, fderiv ℝ φ x.1 u))
     (hL' : DifferentiableAt ℝ (fun u ↦ ℓ' (φ x.1, u)) (fderiv ℝ φ x.1 x.2)) :
@@ -96,12 +106,14 @@ theorem momentum_eq_comp_of_comp {ℓ : E × E → ℝ} {ℓ' : F × F → ℝ} 
   rw [hL.fderiv_eq]
   exact (hL'.hasFDerivAt.comp x.2 (fderiv ℝ φ x.1).hasFDerivAt).fderiv
 
-/-- **The transformation law of the force.** Let `φ : E → F` be differentiable at `q`, with
-`Dφ` differentiable at `q`, and let `ℓ` and `ℓ'` be Lagrangians on `E` and `F` with
-`ℓ(y, v) = ℓ'(φ y, Dφ_y v)` for positions `y` near `q`, where `ℓ'` is differentiable at
-`(φ q, Dφ_q v)`. Then the force of `ℓ` at `(q, v)` is
+/-- *The transformation law of the force.* Let $`\varphi : E \to F` be differentiable at $`q`, with
+$`D\varphi` differentiable at $`q`, and let {lean}`ℓ` and {lean}`ℓ'` be Lagrangians on {lean}`E` and
+{lean}`F` with $`\ell(y, v) = \ell'(\varphi(y), D\varphi_y v)` for positions $`y` near $`q`, where
+{lean}`ℓ'` is differentiable at $`(\varphi(q), D\varphi_q v)`. Then the force of {lean}`ℓ` at
+$`(q, v)` is
 
-`∂_q ℓ(q, v) = ∂_q ℓ'(φ q, Dφ_q v) ∘ Dφ_q + ∂_v ℓ'(φ q, Dφ_q v) ∘ D²φ_q(·, v)`. -/
+$`\partial_q \ell(q, v) = \partial_q \ell'(\varphi(q), D\varphi_q v) \circ D\varphi_q + \partial_v \ell'(\varphi(q), D\varphi_q v) \circ D^2\varphi_q(\cdot, v)`.
+-/
 theorem force_eq_of_comp {ℓ : E × E → ℝ} {ℓ' : F × F → ℝ} {φ : E → F} {x : E × E}
     (hL : (fun y ↦ ℓ (y, x.2)) =ᶠ[𝓝 x.1] fun y ↦ ℓ' (φ y, fderiv ℝ φ y x.2))
     (hL' : DifferentiableAt ℝ ℓ' (φ x.1, fderiv ℝ φ x.1 x.2)) (hφ : DifferentiableAt ℝ φ x.1)
@@ -127,12 +139,14 @@ theorem force_eq_of_comp {ℓ : E × E → ℝ} {ℓ' : F × F → ℝ} {φ : E 
 
 variable {L : ℝ → E × E → ℝ} {L' : ℝ → F × F → ℝ} {φ : E → F} {q v : ℝ → E} {t : ℝ}
 
-/-- **The Euler–Lagrange expression transforms as a covector.** Let `q` have velocity `v t` at `t`,
-let `φ : E → F` be `C²` at `q t`, and let the Lagrangians be related by
-`L(s, y, u) = L'(s, φ y, Dφ_y u)` near `(q s, v s)` for times `s` near `t`, with `L' s`
-differentiable at `(φ (q s), Dφ_{q s} (v s))`. If the momentum `∂_v L'` along the image curve
-`(φ ∘ q, Dφ_q v)` has derivative `P` at `t`, then the momentum `∂_v L` along `(q, v)` has
-derivative `∂_q L(t, q, v) + (P - ∂_q L'(t, φ q, Dφ_q v)) ∘ Dφ_q` at `t`. -/
+/-- *The Euler–Lagrange expression transforms as a covector.* Let {lean}`q` have velocity
+{lean}`v t` at {lean}`t`, let $`\varphi : E \to F` be $`C^2` at {lean}`q t`, and let the Lagrangians
+be related by $`L(s, y, u) = L'(s, \varphi(y), D\varphi_y u)` near $`(q(s), v(s))` for times $`s`
+near {lean}`t`, with $`L'(s)` differentiable at $`(\varphi(q(s)), D\varphi_{q(s)}(v(s)))`. If the
+momentum $`\partial_v L'` along the image curve $`(\varphi \circ q, D\varphi_q v)` has derivative
+{lean}`P` at {lean}`t`, then the momentum $`\partial_v L` along $`(q, v)` has derivative
+$`\partial_q L(t, q, v) + (P - \partial_q L'(t, \varphi(q), D\varphi_q v)) \circ D\varphi_q` at
+{lean}`t`. -/
 theorem hasDerivAt_momentum_of_comp (hq : HasDerivAt q (v t) t) (hφ : ContDiffAt ℝ 2 φ (q t))
     (hL : ∀ᶠ s in 𝓝 t, L s =ᶠ[𝓝 (q s, v s)] fun y ↦ L' s (φ y.1, fderiv ℝ φ y.1 y.2))
     (hL' : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ (L' s) (φ (q s), fderiv ℝ φ (q s) (v s)))
@@ -165,12 +179,13 @@ theorem hasDerivAt_momentum_of_comp (hq : HasDerivAt q (v t) t) (hφ : ContDiffA
   simp [hsymm (v t) w]
   ring
 
-/-- **Euler–Lagrange equations pull back along changes of coordinates.** Let `q` have velocity
-`v t` at `t`, let `φ : E → F` be `C²` at `q t`, and let the Lagrangians be related by
-`L(s, y, u) = L'(s, φ y, Dφ_y u)` near `(q s, v s)` for times `s` near `t`, with `L' s`
-differentiable at `(φ (q s), Dφ_{q s} (v s))`. If the image curve `φ ∘ q` with velocity field
-`Dφ_q v` satisfies the Euler–Lagrange equation of `L'` at `t`, then `q` with velocity field `v`
-satisfies the Euler–Lagrange equation of `L` at `t`. No invertibility of `Dφ` is needed. -/
+/-- *Euler–Lagrange equations pull back along changes of coordinates.* Let {lean}`q` have velocity
+{lean}`v t` at {lean}`t`, let $`\varphi : E \to F` be $`C^2` at {lean}`q t`, and let the Lagrangians
+be related by $`L(s, y, u) = L'(s, \varphi(y), D\varphi_y u)` near $`(q(s), v(s))` for times $`s`
+near {lean}`t`, with $`L'(s)` differentiable at $`(\varphi(q(s)), D\varphi_{q(s)}(v(s)))`. If the
+image curve $`\varphi \circ q` with velocity field $`D\varphi_q v` satisfies the Euler–Lagrange
+equation of {lean}`L'` at {lean}`t`, then {lean}`q` with velocity field {lean}`v` satisfies the
+Euler–Lagrange equation of {lean}`L` at {lean}`t`. No invertibility of $`D\varphi` is needed. -/
 theorem eulerLagrange_of_comp (hq : HasDerivAt q (v t) t) (hφ : ContDiffAt ℝ 2 φ (q t))
     (hL : ∀ᶠ s in 𝓝 t, L s =ᶠ[𝓝 (q s, v s)] fun y ↦ L' s (φ y.1, fderiv ℝ φ y.1 y.2))
     (hL' : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ (L' s) (φ (q s), fderiv ℝ φ (q s) (v s)))
@@ -180,13 +195,14 @@ theorem eulerLagrange_of_comp (hq : HasDerivAt q (v t) t) (hφ : ContDiffAt ℝ 
       (fderiv ℝ (fun y ↦ L t (y, v t)) (q t)) t := by
   simpa using hasDerivAt_momentum_of_comp hq hφ hL hL' hEL
 
-/-- **Invariance of the Euler–Lagrange equations under changes of coordinates.** Let `q` have
-velocity `v t` at `t`, and let `φ : E → F` be `C²` at `q t` with invertible derivative there, as
-for the transition map between two charts of a manifold. Let the Lagrangians be related by
-`L(s, y, u) = L'(s, φ y, Dφ_y u)` near `(q s, v s)` for times `s` near `t`, with `L' s`
-differentiable at `(φ (q s), Dφ_{q s} (v s))`. Then `q` with velocity field `v` satisfies the
-Euler–Lagrange equation of `L` at `t` exactly when `φ ∘ q` with velocity field `Dφ_q v` satisfies
-the Euler–Lagrange equation of `L'` at `t`. -/
+/-- *Invariance of the Euler–Lagrange equations under changes of coordinates.* Let {lean}`q` have
+velocity {lean}`v t` at {lean}`t`, and let $`\varphi : E \to F` be $`C^2` at {lean}`q t` with
+invertible derivative there, as for the transition map between two charts of a manifold. Let the
+Lagrangians be related by $`L(s, y, u) = L'(s, \varphi(y), D\varphi_y u)` near $`(q(s), v(s))` for
+times $`s` near {lean}`t`, with $`L'(s)` differentiable at
+$`(\varphi(q(s)), D\varphi_{q(s)}(v(s)))`. Then {lean}`q` with velocity field {lean}`v` satisfies
+the Euler–Lagrange equation of {lean}`L` at {lean}`t` exactly when $`\varphi \circ q` with velocity
+field $`D\varphi_q v` satisfies the Euler–Lagrange equation of {lean}`L'` at {lean}`t`. -/
 theorem eulerLagrange_iff_of_comp [CompleteSpace E] (hq : HasDerivAt q (v t) t)
     (hφ : ContDiffAt ℝ 2 φ (q t)) (hinv : (fderiv ℝ φ (q t)).IsInvertible)
     (hL : ∀ᶠ s in 𝓝 t, L s =ᶠ[𝓝 (q s, v s)] fun y ↦ L' s (φ y.1, fderiv ℝ φ y.1 y.2))
@@ -227,12 +243,15 @@ theorem eulerLagrange_iff_of_comp [CompleteSpace E] (hq : HasDerivAt q (v t) t)
     simpa [← he] using congrArg (fun f ↦ f (e.symm w)) hzero
   exact hP' ▸ hP
 
-/-- **Invariance of the Euler–Lagrange equations, with the velocities of the curves.** Let `q` be
-differentiable near `t`, and let `φ : E → F` be `C²` at `q t` with invertible derivative there.
-Let the Lagrangians be related by `L(s, y, u) = L'(s, φ y, Dφ_y u)` near `(q s, q'(s))` for times
-`s` near `t`, with `L' s` differentiable at `(φ (q s), (φ ∘ q)'(s))`. Then `q` satisfies the
-Euler–Lagrange equation `d/dt ∂_v L(t, q, q') = ∂_q L(t, q, q')` at `t` exactly when `φ ∘ q`
-satisfies `d/dt ∂_v L'(t, φ ∘ q, (φ ∘ q)') = ∂_q L'(t, φ ∘ q, (φ ∘ q)')` at `t`. -/
+/-- *Invariance of the Euler–Lagrange equations, with the velocities of the curves.* Let {lean}`q`
+be differentiable near {lean}`t`, and let $`\varphi : E \to F` be $`C^2` at {lean}`q t` with
+invertible derivative there. Let the Lagrangians be related by
+$`L(s, y, u) = L'(s, \varphi(y), D\varphi_y u)` near $`(q(s), q'(s))` for times $`s` near {lean}`t`,
+with $`L'(s)` differentiable at $`(\varphi(q(s)), (\varphi \circ q)'(s))`. Then {lean}`q` satisfies
+the Euler–Lagrange equation $`\frac{d}{dt} \partial_v L(t, q, q') = \partial_q L(t, q, q')` at
+{lean}`t` exactly when $`\varphi \circ q` satisfies
+$`\frac{d}{dt} \partial_v L'(t, \varphi \circ q, (\varphi \circ q)') = \partial_q L'(t, \varphi \circ q, (\varphi \circ q)')`
+at {lean}`t`. -/
 theorem eulerLagrange_deriv_iff_of_comp [CompleteSpace E] (hq : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ q s)
     (hφ : ContDiffAt ℝ 2 φ (q t)) (hinv : (fderiv ℝ φ (q t)).IsInvertible)
     (hL : ∀ᶠ s in 𝓝 t, L s =ᶠ[𝓝 (q s, deriv q s)] fun y ↦ L' s (φ y.1, fderiv ℝ φ y.1 y.2))

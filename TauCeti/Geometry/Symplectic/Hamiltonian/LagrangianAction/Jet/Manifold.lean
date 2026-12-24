@@ -10,19 +10,22 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction.LocalLagr
 public import TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction.FirstVariation
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading the Euler covector in a smooth chart
 
-For a smooth curve germ `γ` with `γ t` in the source of a smooth chart `φ`, pull the
-Lagrangian back by the tangent map of the inverse chart. Assuming joint `C²` regularity
-at the velocity lift, `TauCeti.Manifold.eulerCovector_localLagrangian_comp_mfderiv`
-identifies the second-jet covector pulled back by `dφ` with the intrinsic Euler–Lagrange
-covector. `TauCeti.Manifold.eulerCovector_localLagrangian_mfderiv_apply` evaluates
-this identity on a vector.
+For a smooth curve germ $`\gamma` with $`\gamma t` in the source of a smooth chart $`\varphi`, pull
+the Lagrangian back by the tangent map of the inverse chart. Assuming joint $`C^2` regularity at the
+velocity lift, {forward}`TauCeti.Manifold.eulerCovector_localLagrangian_comp_mfderiv` identifies the
+second-jet covector pulled back by $`d\varphi` with the intrinsic Euler–Lagrange covector.
+{forward}`TauCeti.Manifold.eulerCovector_localLagrangian_mfderiv_apply` evaluates this identity on a
+vector.
 
-The definition `TauCeti.Manifold.eulerLagrangeCovector` uses the preferred tangent
-bundle chart. The coordinate law `TauCeti.JetAt.eulerCovector_comp_fderiv` compares
+The definition {name}`TauCeti.Manifold.eulerLagrangeCovector` uses the preferred tangent
+bundle chart. The coordinate law {name}`TauCeti.JetAt.eulerCovector_comp_fderiv` compares
 it with the coordinates of any smooth partial diffeomorphism into a normed space.
 The comparison uses the sign convention of the intrinsic first variation and
 requires no Legendre inversion.

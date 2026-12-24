@@ -9,74 +9,86 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Symplec
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Circle
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reduced spaces of `ℂⁿ⁺¹` by the diagonal circle are complex projective spaces
+# The reduced spaces of $`\mathbb{C}^{n+1}` by the diagonal circle are complex projective spaces
 
-Give a finite-dimensional complex inner product space `E`, such as `ℂ^ι = EuclideanSpace ℂ ι`,
-its symplectic form `ω(v, w) = Im ⟪v, w⟫_ℂ` (`TauCeti.imInnerSymplecticForm`), which in the
-coordinates `z_j = q_j + i p_j` of `ℂ^ι` is `Σ_j dq_j ∧ dp_j`, and let the circle `S¹ = Circle ⊆ ℂ`
-act by scalar multiplication, `g • z = g z`. Write `ψ₀` for the functional `ξ ↦ Im (ι_* ξ)` on the
-Lie algebra of the circle (`TauCeti.imCircleLieAlgebra`), where `ι_* ξ ∈ ℂ` is the image of `ξ`
-under the derivative of the inclusion `ι : S¹ → ℂ`; it takes the value `1` on the generator of
-`t ↦ exp (t i)`.
+Give a finite-dimensional complex inner product space $`E`, such as
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{C}, \iota)`, its symplectic form
+$`\omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`), which in the coordinates $`z_j = q_j + i p_j` of
+$`\mathbb{C}^{\iota}` is $`\Sigma_j dq_j \land dp_j`, and let the circle
+$`S^1 = \operatorname{Circle} \subseteq \mathbb{C}` act by scalar multiplication,
+$`g \cdot z = g z`. Write $`\psi_0` for the functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)`
+on the Lie algebra of the circle ({name}`TauCeti.imCircleLieAlgebra`), where
+$`\iota_* \xi \in \mathbb{C}` is the image of $`\xi` under the derivative of the inclusion
+$`\iota : S^1 \to \mathbb{C}`; it takes the value $`1` on the generator of $`t \mapsto \exp(t i)`.
 
-**The moment map.** The circle acts by unitary, hence symplectic, linear maps, and its moment map
+*The moment map.* The circle acts by unitary, hence symplectic, linear maps, and its moment map
 is
 
-`μ(z) = -(‖z‖² / 2) ψ₀`
+$`\mu(z) = -(\|z\|^2 / 2) \psi_0`
 
-(`TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`,
-`TauCeti.hamiltonianTorusData_circle`). Every value `-(r² / 2) ψ₀` with `r ≠ 0` is a regular
-value, its level is the sphere `‖z‖ = |r|` (`TauCeti.mem_levelSubMulAction_circle_iff`), and the
-circle acts freely on it (`TauCeti.isCancelSMul_levelSubMulAction_circle`). These facts hold in any
-finite-dimensional complex inner product space and are proved in
-`TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Circle`.
+({name}`TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`,
+{name}`TauCeti.hamiltonianTorusData_circle`). Every value $`-(r^2 / 2) \psi_0` with $`r \ne 0` is a
+regular value, its level is the sphere $`\|z\| = |r|`
+({name}`TauCeti.mem_levelSubMulAction_circle_iff`), and the circle acts freely on it
+({name}`TauCeti.isCancelSMul_levelSubMulAction_circle`). These facts hold in any finite-dimensional
+complex inner product space and are proved in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Circle`.
 
-**The reduced spaces.** For `r > 0`, the Marsden–Weinstein–Meyer reduced space
-`μ⁻¹(-(r² / 2) ψ₀) / S¹` of `ℂⁿ⁺¹`, with the atlas of the Marsden–Weinstein–Meyer theorem, is
-diffeomorphic to complex projective space `CPⁿ` (`TauCeti.circleReducedSpaceDiffeomorph`). The
-diffeomorphism sends the orbit of a point `z` of the level, a vector of length `r`, to the
-complex line through it, `[r⁻¹ z]` (`TauCeti.circleReducedSpaceDiffeomorph_mk`), and it carries
-the reduced symplectic form to `π r²` times the Fubini–Study form
-(`TauCeti.mpullback_circleReducedSpaceDiffeomorph`):
+*The reduced spaces.* For $`r > 0`, the Marsden–Weinstein–Meyer reduced space
+$`\mu^{-1}(-(r^2 / 2) \psi_0) / S^1` of $`\mathbb{C}^{n+1}`, with the atlas of the
+Marsden–Weinstein–Meyer theorem, is diffeomorphic to complex projective space $`\mathrm{CP}^n`
+({forward}`TauCeti.circleReducedSpaceDiffeomorph`). The diffeomorphism sends the orbit of a point
+$`z` of the level, a vector of length $`r`, to the complex line through it, $`[r^{-1} z]`
+({forward}`TauCeti.circleReducedSpaceDiffeomorph_mk`), and it carries the reduced symplectic form to
+$`\pi r^2` times the Fubini–Study form ({forward}`TauCeti.mpullback_circleReducedSpaceDiffeomorph`):
 
-`(μ⁻¹(-(r² / 2) ψ₀) / S¹, ω_red) ≅ (CPⁿ, π r² ω_FS)`.
+$`(\mu^{-1}(-(r^2 / 2) \psi_0) / S^1, \omega_{\mathrm{red}}) \cong (\mathrm{CP}^n, \pi r^2 \omega_{FS})`.
 
-The Fubini–Study form `TauCeti.ComplexProjectiveSpace.fubiniStudyForm` is normalized to give a
-projective line the area `1`, and the factor `π r²` is the area of a disc of radius `r` in a
-complex line of `ℂⁿ⁺¹`. At the value `-½ ψ₀` the level is the unit sphere `S²ⁿ⁺¹` and the
-reduced form is `π ω_FS`; for `n = 1` this is the Hopf reduction of `ℂ²` to `CP¹`, which
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf` computes in the model `S² ⊆ ℝ³`. The
-dimension count `dim CPⁿ = 2n = dim ℂⁿ⁺¹ - dim S¹ - dim S¹` is the one of the
+The Fubini–Study form {name}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm` is normalized to give a
+projective line the area $`1`, and the factor $`\pi r^2` is the area of a disc of radius $`r` in a
+complex line of $`\mathbb{C}^{n+1}`. At the value $`-\tfrac{1}{2} \psi_0` the level is the unit
+sphere $`S^{2n+1}` and the reduced form is $`\pi \omega_{FS}`; for $`n = 1` this is the Hopf
+reduction of $`\mathbb{C}^2` to $`\mathrm{CP}^1`, which
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf` computes in the model
+$`S^2 \subseteq \mathbb{R}^3`. The dimension count
+$`\dim \mathrm{CP}^n = 2n = \dim \mathbb{C}^{n+1} - \dim S^1 - \dim S^1` is the one of the
 Marsden–Weinstein–Meyer theorem at a value fixed by the coadjoint action.
 
 The diffeomorphism comes from the recognition of reduced spaces
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`), applied to the map
-`z ↦ [r⁻¹ z]` from the level to `CPⁿ`. Its fibres are the circle orbits, since two unit vectors
-span the same line exactly when they differ by a unit scalar
-(`TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff_exists_circle_smul`), and it pulls `π r² ω_FS` back
-to the restriction of `ω` to the level, since the Fubini–Study form is `π⁻¹` times the
-restriction of `ω` to the unit sphere
-(`TauCeti.ComplexProjectiveSpace.mpullback_mk_fubiniStudyForm`) and the dilation `z ↦ r⁻¹ z`
-scales `ω` by `r⁻²` (`TauCeti.SymplecticForm.mpullback_smul_id_constSmooth`).
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`), applied to the map
+$`z \mapsto [r^{-1} z]` from the level to $`\mathrm{CP}^n`. Its fibres are the circle orbits, since
+two unit vectors span the same line exactly when they differ by a unit scalar
+({name}`TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff_exists_circle_smul`), and it pulls
+$`\pi r^2 \omega_{FS}` back to the restriction of $`\omega` to the level, since the Fubini–Study
+form is $`\pi^{-1}` times the restriction of $`\omega` to the unit sphere
+({name}`TauCeti.ComplexProjectiveSpace.mpullback_mk_fubiniStudyForm`) and the dilation
+$`z \mapsto r^{-1} z` scales $`\omega` by $`r^{-2}`
+({name}`TauCeti.SymplecticForm.mpullback_smul_id_constSmooth`).
 
 ## Main definitions
 
-* `TauCeti.circleReducedSpaceDiffeomorph`: the diffeomorphism from the reduced space of `ℂⁿ⁺¹` at
-  `-(r² / 2) ψ₀` onto `CPⁿ`.
+* {forward}`TauCeti.circleReducedSpaceDiffeomorph`: the diffeomorphism from the reduced space of
+  $`\mathbb{C}^{n+1}` at $`-(r^2 / 2) \psi_0` onto $`\mathrm{CP}^n`.
 
 ## Main results
 
-* `TauCeti.circleReducedSpaceDiffeomorph_mk`, `TauCeti.circleReducedSpaceDiffeomorph_symm_mk`,
-  `TauCeti.mpullback_circleReducedSpaceDiffeomorph`: the reduced space is `(CPⁿ, π r² ω_FS)`.
+* {forward}`TauCeti.circleReducedSpaceDiffeomorph_mk`,
+  {forward}`TauCeti.circleReducedSpaceDiffeomorph_symm_mk`,
+  {forward}`TauCeti.mpullback_circleReducedSpaceDiffeomorph`: the reduced space is
+  $`(\mathrm{CP}^n, \pi r^2 \omega_{FS})`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (symplectic reduction, with the reduction of `ℂⁿ` by the diagonal
-  circle to `CPⁿ⁻¹` among its examples).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (symplectic reduction, with the reduction of $`\mathbb{C}^n` by the
+  diagonal circle to $`\mathrm{CP}^{n-1}` among its examples).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 5.4 (symplectic reduction and complex projective space).
 -/
 
@@ -106,31 +118,32 @@ variable {n : ℕ} {r : ℝ}
     ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer
       ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) F)
 
-/-- The point `r⁻¹ z` of the unit sphere, for a vector `z` of length `r > 0` on the level. -/
+/-- The point $`r^{-1} z` of the unit sphere, for a vector {lean}`z` of length $`r > 0` on the
+level. -/
 private def levelSphere (z : h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) :
     sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 :=
   ⟨r⁻¹ • (z : EuclideanSpace ℂ (Fin (n + 1))),
     inv_smul_mem_sphere_of_mem_levelSubMulAction_circle hr z.property⟩
 
-/-- The point `levelSphere hr z` of the unit sphere is the vector `r⁻¹ z`. -/
+/-- The point {lean}`levelSphere hr z` of the unit sphere is the vector $`r^{-1} z`. -/
 @[simp]
 private theorem coe_levelSphere (z : h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) :
     (levelSphere hr z : EuclideanSpace ℂ (Fin (n + 1))) =
       r⁻¹ • (z : EuclideanSpace ℂ (Fin (n + 1))) :=
   rfl
 
-/-- The complex line `[r⁻¹ z]` through a vector `z` of the level. -/
+/-- The complex line $`[r^{-1} z]` through a vector {lean}`z` of the level. -/
 private def levelLine (z : h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) :
     ComplexProjectiveSpace n :=
   ComplexProjectiveSpace.mk n (levelSphere hr z)
 
-/-- The map `z ↦ [r⁻¹ z]` factors through the unit sphere. -/
+/-- The map $`z \mapsto [r^{-1} z]` factors through the unit sphere. -/
 private theorem levelLine_eq_comp :
     levelLine (h := h) hr = ComplexProjectiveSpace.mk n ∘ levelSphere hr :=
   rfl
 
-/-- Every complex line is the line through a vector of the level: through `r u` for a unit vector
-`u` spanning it. -/
+/-- Every complex line is the line through a vector of the level: through $`r u` for a unit vector
+$`u` spanning it. -/
 private theorem levelLine_surjective : Surjective (levelLine (h := h) hr) := by
   intro x
   obtain ⟨u, rfl⟩ := ComplexProjectiveSpace.mk_surjective n x
@@ -157,7 +170,7 @@ private theorem levelLine_eq_iff
   exact (smul_right_injective _ (inv_ne_zero hr.ne')).eq_iff
 
 include hr in
-/-- The map `z ↦ r⁻¹ z` from the level to the unit sphere is smooth. -/
+/-- The map $`z \mapsto r^{-1} z` from the level to the unit sphere is smooth. -/
 private theorem contMDiff_levelSphere :
     letI := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
     ContMDiff 𝓘(ℝ, Fin k → ℝ) (𝓡 (2 * n + 1)) ∞ (levelSphere (h := h) hr) := by
@@ -167,15 +180,15 @@ private theorem contMDiff_levelSphere :
     (h.isSmoothEmbedding_coe_levelSubMulAction hreg hk).contMDiff).codRestrict_sphere
     fun z ↦ (levelSphere hr z).property
 
-/-- The map `z ↦ [r⁻¹ z]` from the level to `CPⁿ` is smooth. -/
+/-- The map $`z \mapsto [r^{-1} z]` from the level to $`\mathrm{CP}^n` is smooth. -/
 private theorem contMDiff_levelLine :
     letI := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
     ContMDiff 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, Fin n → ℂ) ∞ (levelLine (h := h) hr) := by
   let := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
   exact (ComplexProjectiveSpace.contMDiff_mk ∞).comp (contMDiff_levelSphere (h := h) hr hreg hk)
 
-/-- The map `z ↦ [r⁻¹ z]` pulls `π r²` times the Fubini–Study form back to the restriction of
-`Im ⟪·, ·⟫_ℂ` to the level. -/
+/-- The map $`z \mapsto [r^{-1} z]` pulls $`\pi r^2` times the Fubini–Study form back to the
+restriction of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the level. -/
 private theorem mpullback_levelLine :
     letI := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
     haveI := h.isManifold_levelSubMulAction hreg hk
@@ -221,8 +234,8 @@ variable [IsCancelSMul
   (h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra))]
 
 include hreg hk d in
-/-- The reduced space of `ℂⁿ⁺¹` at `-(r² / 2) ψ₀` is recognized as `(CPⁿ, π r² ω_FS)` through
-the map `z ↦ [r⁻¹ z]`. -/
+/-- The reduced space of $`\mathbb{C}^{n+1}` at $`-(r^2 / 2) \psi_0` is recognized as
+$`(\mathrm{CP}^n, \pi r^2 \omega_{FS})` through the map $`z \mapsto [r^{-1} z]`. -/
 private theorem exists_reducedSpace_diffeomorph :
     letI := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
     letI := h.orbitRelQuotientChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk d
@@ -287,18 +300,19 @@ private theorem exists_reducedSpace_diffeomorph :
     (fun _ ↦ hp.surjective_mfderiv (by simp) _) (hη₀.trans hη.symm)
 
 variable (h) in
-/-- **The reduced spaces of `ℂⁿ⁺¹` by the diagonal circle are `CPⁿ`.** For `r > 0`, the
-Marsden–Weinstein–Meyer reduced space `μ⁻¹(-(r² / 2) ψ₀) / S¹` of the circle acting on `ℂⁿ⁺¹` by
-scalar multiplication, with the atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to
-complex projective space `CPⁿ`. The diffeomorphism sends the orbit of a vector `z` of length `r`
-to the complex line `[r⁻¹ z]` through it (`TauCeti.circleReducedSpaceDiffeomorph_mk`), and it
-carries the reduced symplectic form to `π r²` times the Fubini–Study form
-(`TauCeti.mpullback_circleReducedSpaceDiffeomorph`).
+/-- *The reduced spaces of $`\mathbb{C}^{n+1}` by the diagonal circle are $`\mathrm{CP}^n`.* For
+$`r > 0`, the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(-(r^2 / 2) \psi_0) / S^1` of the
+circle acting on $`\mathbb{C}^{n+1}` by scalar multiplication, with the atlas of the
+Marsden–Weinstein–Meyer theorem, is diffeomorphic to complex projective space $`\mathrm{CP}^n`. The
+diffeomorphism sends the orbit of a vector $`z` of length {lean}`r` to the complex line
+$`[r^{-1} z]` through it ({forward}`TauCeti.circleReducedSpaceDiffeomorph_mk`), and it carries the
+reduced symplectic form to $`\pi r^2` times the Fubini–Study form
+({forward}`TauCeti.mpullback_circleReducedSpaceDiffeomorph`).
 
-The hypotheses `h`, `hreg` and the freeness instance are those of the atlas: they hold by
-`TauCeti.hamiltonianTorusData_circle`,
-`TauCeti.differential_surjective_circle_of_apply_eq` and
-`TauCeti.isCancelSMul_levelSubMulAction_circle`. -/
+The hypotheses {lean}`h`, {lean}`hreg` and the freeness instance are those of the atlas: they hold
+by {name}`TauCeti.hamiltonianTorusData_circle`,
+{name}`TauCeti.differential_surjective_circle_of_apply_eq` and
+{name}`TauCeti.isCancelSMul_levelSubMulAction_circle`. -/
 def circleReducedSpaceDiffeomorph :
     letI := h.orbitRelQuotientChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk d
     MulAction.orbitRel.Quotient
@@ -309,9 +323,9 @@ def circleReducedSpaceDiffeomorph :
         ComplexProjectiveSpace n :=
   (exists_reducedSpace_diffeomorph hr hreg hk d).choose
 
-/-- **The reduced space of `ℂⁿ⁺¹`, in coordinates.** The diffeomorphism
-`μ⁻¹(-(r² / 2) ψ₀) / S¹ ≅ CPⁿ` sends the orbit of a vector `z` of the level, of length `r`, to the
-complex line `[r⁻¹ z]`. -/
+/-- *The reduced space of $`\mathbb{C}^{n+1}`, in coordinates.* The diffeomorphism
+$`\mu^{-1}(-(r^2 / 2) \psi_0) / S^1 \cong \mathrm{CP}^n` sends the orbit of a vector {lean}`z` of
+the level, of length {lean}`r`, to the complex line $`[r^{-1} z]`. -/
 @[simp]
 theorem circleReducedSpaceDiffeomorph_mk
     (z : h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) :
@@ -321,8 +335,8 @@ theorem circleReducedSpaceDiffeomorph_mk
         inv_smul_mem_sphere_of_mem_levelSubMulAction_circle hr z.property⟩ :=
   (exists_reducedSpace_diffeomorph hr hreg hk d).choose_spec.1 z
 
-/-- **The inverse of the reduced-space diffeomorphism.** It sends the complex line spanned by a
-unit vector `u` to the orbit of `r u`. -/
+/-- *The inverse of the reduced-space diffeomorphism.* It sends the complex line spanned by a
+unit vector {lean}`u` to the orbit of $`r u`. -/
 @[simp]
 theorem circleReducedSpaceDiffeomorph_symm_mk (u : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     letI := h.orbitRelQuotientChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk d
@@ -339,13 +353,14 @@ theorem circleReducedSpaceDiffeomorph_symm_mk (u : sphere (0 : EuclideanSpace �
     simp [smul_smul, inv_mul_cancel₀ hr.ne']
   rw [hu, Diffeomorph.symm_apply_apply]
 
-/-- **Reduction of `ℂⁿ⁺¹` by the diagonal circle: the symplectic forms.** The diffeomorphism
-`μ⁻¹(-(r² / 2) ψ₀) / S¹ ≅ CPⁿ` pulls `π r²` times the Fubini–Study form back to the reduced
-symplectic form `η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
-`p^* η = i^* ω` for the orbit projection `p` and the inclusion `i` of the level into `ℂⁿ⁺¹`
-(`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback` in
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space is symplectomorphic to
-`(CPⁿ, π r² ω_FS)`; at `r = 1`, to `(CPⁿ, π ω_FS)`. -/
+/-- *Reduction of $`\mathbb{C}^{n+1}` by the diagonal circle: the symplectic forms.* The
+diffeomorphism $`\mu^{-1}(-(r^2 / 2) \psi_0) / S^1 \cong \mathrm{CP}^n` pulls $`\pi r^2` times the
+Fubini–Study form back to the reduced symplectic form {lean}`η` of the Marsden–Weinstein–Meyer
+theorem, the form on the reduced space with $`p^* \eta = i^* \omega` for the orbit projection $`p`
+and the inclusion $`i` of the level into $`\mathbb{C}^{n+1}`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+in {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space is symplectomorphic
+to $`(\mathrm{CP}^n, \pi r^2 \omega_{FS})`; at $`r = 1`, to $`(\mathrm{CP}^n, \pi \omega_{FS})`. -/
 theorem mpullback_circleReducedSpaceDiffeomorph :
     letI := h.levelSubMulActionChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk
     letI := h.orbitRelQuotientChartedSpace ((-(r ^ 2 / 2)) • imCircleLieAlgebra) hreg hk d

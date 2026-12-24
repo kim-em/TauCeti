@@ -10,62 +10,71 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 
 import TauCeti.Geometry.Manifold.Diffeomorph.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced spaces of products
 
-Let Lie groups `G` and `K` act smoothly and properly by symplectomorphisms on symplectic manifolds
-`(M, σ)` and `(N, τ)`, with coadjoint-equivariant moment maps `μ` and `ν`. The product `G × K`
-acts factorwise on `M × N`, `(g, k) • (x, y) = (g • x, k • y)`, preserving the product form
-`σ ⊞ τ`, with moment map `(x, y) ↦ (μ x, ν y)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prodMap`), whose values are read in the dual of the
-Lie algebra of `G × K` through its identification with `𝔤* × 𝔨*`. This file proves that
-**Marsden–Weinstein–Meyer reduction commutes with products**: the reduced space of `M × N` at
-`(c, c')` is the product of the reduced spaces of `M` at `c` and of `N` at `c'`, as symplectic
-manifolds.
+Let Lie groups $`G` and $`K` act smoothly and properly by symplectomorphisms on symplectic manifolds
+$`(M, \sigma)` and $`(N, \tau)`, with coadjoint-equivariant moment maps $`\mu` and $`\nu`. The
+product $`G \times K` acts factorwise on $`M \times N`,
+$`(g, k) \cdot (x, y) = (g \cdot x, k \cdot y)`, preserving the product form
+$`\sigma \boxplus \tau`, with moment map $`(x, y) \mapsto (\mu x, \nu y)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prodMap`), whose values are read in the dual of
+the Lie algebra of $`G \times K` through its identification with
+$`\mathfrak{g}^* \times \mathfrak{k}^*`. This file proves that *Marsden–Weinstein–Meyer reduction
+commutes with products*: the reduced space of $`M \times N` at $`(c, c')` is the product of the
+reduced spaces of $`M` at $`c` and of $`N` at $`c'`, as symplectic manifolds.
 
 The hypotheses of the reduction theorem pass to the product. A pair of regular values is a regular
-value (`TauCeti.SmoothTwoForm.IsMomentMap.forall_differential_surjective_prodMap`), the
-factorwise product of proper actions is proper (`ProperSMul.prod_of_smul_eq`), and the coadjoint
-stabilizer `G_c × K_c'` of `(c, c')` acts freely on the level `μ⁻¹(c) × ν⁻¹(c')` when `G_c` and
-`K_c'` act freely on theirs
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction_prodMap`).
+value ({name}`TauCeti.SmoothTwoForm.IsMomentMap.forall_differential_surjective_prodMap`), the
+factorwise product of proper actions is proper ({name}`ProperSMul.prod_of_smul_eq`), and the
+coadjoint stabilizer $`G_c \times K_c'` of $`(c, c')` acts freely on the level
+$`\mu^{-1}(c) \times \nu^{-1}(c')` when $`G_c` and $`K_c'` act freely on theirs
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction_prodMap`).
 
-The orbits of `G_c × K_c'` on the level of the product are the products of orbits, so
-`[(x, y)] ↦ ([x], [y])` is a bijection from the reduced space of the product onto the product of
-the reduced spaces. It is a diffeomorphism
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientProdDiffeomorph`), for any choice of
-the embedded Lie subgroup structures of the three stabilizers that define the quotient atlases: in
-both directions, smoothness descends along the orbit projections, which are surjective
-submersions, from the smooth maps between the levels, which are embedded submanifolds of `M × N`
-and of `M` and `N`.
+The orbits of $`G_c \times K_c'` on the level of the product are the products of orbits, so
+$`[(x, y)] \mapsto ([x], [y])` is a bijection from the reduced space of the product onto the product
+of the reduced spaces. It is a diffeomorphism
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientProdDiffeomorph`), for any
+choice of the embedded Lie subgroup structures of the three stabilizers that define the quotient
+atlases: in both directions, smoothness descends along the orbit projections, which are surjective
+submersions, from the smooth maps between the levels, which are embedded submanifolds of
+$`M \times N` and of $`M` and $`N`.
 
-Finally the diffeomorphism pulls the product `η₁ ⊞ η₂` of the reduced forms of the factors back to
-the reduced form of the product
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientProdDiffeomorph_prod`):
-both pull back to the restriction of `σ ⊞ τ` to the level of the product, and the orbit projection
-is a surjective submersion. So it is a symplectomorphism between the reduced space of the product
-and the product of the reduced spaces. Neither statement uses closedness or nondegeneracy of the
-forms; for invariant symplectic forms, `η₁`, `η₂` and `η` are the reduced symplectic forms of the
-Marsden–Weinstein–Meyer theorem (`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`).
+Finally the diffeomorphism pulls the product $`\eta_1 \boxplus \eta_2` of the reduced forms of the
+factors back to the reduced form of the product
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientProdDiffeomorph_prod`):
+both pull back to the restriction of $`\sigma \boxplus \tau` to the level of the product, and the
+orbit projection is a surjective submersion. So it is a symplectomorphism between the reduced space
+of the product and the product of the reduced spaces. Neither statement uses closedness or
+nondegeneracy of the forms; for invariant symplectic forms, $`\eta_1`, $`\eta_2` and $`\eta` are the
+reduced symplectic forms of the Marsden–Weinstein–Meyer theorem
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`,
+in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `mem_levelSubMulAction_prodMap`: the level of the product at `(c, c')` is `μ⁻¹(c) × ν⁻¹(c')`.
-* `isCancelSMul_levelSubMulAction_prodMap`: freeness of the stabilizer action passes to products.
-* `orbitRelQuotientProdDiffeomorph`: the reduced space of the product is diffeomorphic to the
-  product of the reduced spaces, by `[(x, y)] ↦ ([x], [y])`.
-* `mpullback_orbitRelQuotientProdDiffeomorph_prod`: this diffeomorphism pulls the product of the
-  reduced forms back to the reduced form of the product.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prodMap)}`mem_levelSubMulAction_prodMap`:
+  the level of the product at $`(c, c')` is $`\mu^{-1}(c) \times \nu^{-1}(c')`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction_prodMap)}`isCancelSMul_levelSubMulAction_prodMap`:
+  freeness of the stabilizer action passes to products.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientProdDiffeomorph)}`orbitRelQuotientProdDiffeomorph`:
+  the reduced space of the product is diffeomorphic to the product of the reduced spaces, by
+  $`[(x, y)] \mapsto ([x], [y])`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientProdDiffeomorph_prod)}`mpullback_orbitRelQuotientProdDiffeomorph_prod`:
+  this diffeomorphism pulls the product of the reduced forms back to the reduced form of the
+  product.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (symplectic reduction).
 -/
 
@@ -107,8 +116,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The level of a product -/
 
-/-- **The level of the moment map of a product is the product of the levels**: a point `(x, y)`
-lies on the level at `(c, c')` exactly when `μ x = c` and `ν y = c'`. -/
+/-- *The level of the moment map of a product is the product of the levels*: a point $`(x, y)`
+lies on the level at $`(c, c')` exactly when $`\mu x = c` and $`\nu y = c'`. -/
 theorem mem_levelSubMulAction_prodMap {p : M × N} :
     p ∈ (hμ.prodMap hν hsmul).levelSubMulAction
         (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G I' K (c, c')) ↔
@@ -124,10 +133,10 @@ private theorem mem_levelSubMulAction_prodMap_iff_mem {p : M × N} :
   (hμ.mem_levelSubMulAction_prodMap hν hsmul).trans
     (and_congr hμ.mem_levelSubMulAction.symm hν.mem_levelSubMulAction.symm)
 
-/-- Two points of the level of the product lie in the same orbit of the stabilizer of `(c, c')`
-exactly when their components lie in the same orbits of the stabilizers of `c` and of `c'`, for
-any identification `e` of the level of the product with the product of the levels by the
-coordinates. -/
+/-- Two points of the level of the product lie in the same orbit of the stabilizer of $`(c, c')`
+exactly when their components lie in the same orbits of the stabilizers of {lean}`c` and of
+{lean}`c'`, for any identification {lean}`e` of the level of the product with the product of the
+levels by the coordinates. -/
 private theorem orbitRel_levelSubMulAction_prod_iff
     (e : (hμ.prodMap hν hsmul).levelSubMulAction
         (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G I' K (c, c')) →
@@ -157,9 +166,9 @@ private theorem orbitRel_levelSubMulAction_prod_iff
     simp only [SubMulAction.val_smul, Subgroup.smul_def, he₁, he₂] at e₁ e₂
     simp [Subgroup.smul_def, hsmul, e₁, e₂]
 
-/-- **Freeness passes to products.** If the coadjoint stabilizers `G_c` and `K_c'` act freely on
-the levels `μ⁻¹(c)` and `ν⁻¹(c')`, then the coadjoint stabilizer of `(c, c')` in `G × K` acts
-freely on the level of the product. -/
+/-- *Freeness passes to products.* If the coadjoint stabilizers $`G_c` and $`K_c'` act freely on the
+levels $`\mu^{-1}(c)` and $`\nu^{-1}(c')`, then the coadjoint stabilizer of $`(c, c')` in
+$`G \times K` acts freely on the level of the product. -/
 theorem isCancelSMul_levelSubMulAction_prodMap
     [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (hμ.levelSubMulAction c)]
     [IsCancelSMul ((Lie.coadjointRepresentation ℝ I' K).stabilizer c') (hν.levelSubMulAction c')] :
@@ -189,8 +198,8 @@ variable [I₁.Boundaryless] [I₂.Boundaryless] {n₁ n₂ n : ℕ}
   (hn₂ : finrank ℝ E₂ - finrank ℝ (GroupLieAlgebra I' K) = n₂)
   (hn : finrank ℝ (E₁ × E₂) - finrank ℝ (GroupLieAlgebra (I.prod I') (G × K)) = n)
 
-/-- **The level of a product is the product of the levels**, as embedded submanifolds:
-`z ↦ (z.1, z.2)` is a diffeomorphism. -/
+/-- *The level of a product is the product of the levels*, as embedded submanifolds:
+$`z \mapsto (z_1, z_2)` is a diffeomorphism. -/
 private def levelSubMulActionProdDiffeomorph :
     letI := (hμ.prodMap hν hsmul).levelSubMulActionChartedSpace
       (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G I' K (c, c'))
@@ -229,13 +238,15 @@ variable [ProperSMul G M] [ProperSMul K N]
     ((Lie.coadjointRepresentation ℝ (I.prod I') (G × K)).stabilizer
       (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G I' K (c, c'))) F)
 
-/-- **The reduced space of a product is the product of the reduced spaces.** The map
-`[(x, y)] ↦ ([x], [y])` from the reduced space of `M × N` at `(c, c')`, for the factorwise action
-of `G × K` and the moment map `(x, y) ↦ (μ x, ν y)`, to the product of the reduced spaces of `M`
-at `c` and of `N` at `c'` is a diffeomorphism. Each reduced space carries the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace` of the quotient
-manifold theorem, for arbitrary embedded Lie subgroup structures `d`, `d₁`, `d₂` on the coadjoint
-stabilizers; the product inherits the hypotheses of the reduction theorem from its factors. -/
+/-- *The reduced space of a product is the product of the reduced spaces.* The map
+$`[(x, y)] \mapsto ([x], [y])` from the reduced space of $`M \times N` at $`(c, c')`, for the
+factorwise action of $`G \times K` and the moment map $`(x, y) \mapsto (\mu x, \nu y)`, to the
+product of the reduced spaces of {lean}`M` at {lean}`c` and of {lean}`N` at {lean}`c'` is a
+diffeomorphism. Each reduced space carries the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace` of the quotient
+manifold theorem, for arbitrary embedded Lie subgroup structures {lean}`d`, {lean}`d₁`, {lean}`d₂`
+on the coadjoint stabilizers; the product inherits the hypotheses of the reduction theorem from its
+factors. -/
 def orbitRelQuotientProdDiffeomorph :
     haveI := ProperSMul.prod_of_smul_eq (G := G) (K := K) hsmul
     haveI := hμ.isCancelSMul_levelSubMulAction_prodMap (c := c) (c' := c') hν hsmul
@@ -286,8 +297,8 @@ def orbitRelQuotientProdDiffeomorph :
       (Quotient.mk_surjective.prodMap Quotient.mk_surjective) le_rfl).1
       (hsub.contMDiff.comp e.symm.contMDiff) }
 
-/-- The diffeomorphism of reduced spaces sends the orbit of `(x, y)` to the pair of the orbits of
-`x` and of `y`. -/
+/-- The diffeomorphism of reduced spaces sends the orbit of $`(x, y)` to the pair of the orbits of
+$`x` and of $`y`. -/
 @[simp]
 theorem orbitRelQuotientProdDiffeomorph_mk
     (z : (hμ.prodMap hν hsmul).levelSubMulAction
@@ -316,8 +327,8 @@ theorem orbitRelQuotientProdDiffeomorph_mk
     (congrArg (Quotient.mk _) (Subtype.ext
       (Diffeomorph.subtypeProdOfIsSmoothEmbedding_apply_snd_coe _ _ _ _ z)))
 
-/-- The inverse diffeomorphism of reduced spaces sends the pair of the orbits of `x` and of `y` to
-the orbit of `(x, y)`. -/
+/-- The inverse diffeomorphism of reduced spaces sends the pair of the orbits of {lean}`x` and of
+{lean}`y` to the orbit of $`(x, y)`. -/
 @[simp]
 theorem orbitRelQuotientProdDiffeomorph_symm_mk (x : hμ.levelSubMulAction c)
     (y : hν.levelSubMulAction c') :
@@ -340,12 +351,13 @@ theorem orbitRelQuotientProdDiffeomorph_symm_mk (x : hμ.levelSubMulAction c)
   exact congrArg (Quotient.mk _) (Subtype.ext
     (Diffeomorph.subtypeProdOfIsSmoothEmbedding_symm_apply_coe _ _ _ _ (x, y)))
 
-/-- **The reduced form of a product is the product of the reduced forms.** Let `η₁` and `η₂` be
-the reduced forms of `M` at `c` and of `N` at `c'`, with `π₁^* η₁ = i₁^* σ` and
-`π₂^* η₂ = i₂^* τ` for the orbit projections `πᵢ` and the inclusions `iᵢ` of the levels, and let
-`η` be the reduced form of `M × N` at `(c, c')`, with `π^* η = i^* (σ ⊞ τ)`. Then the
-diffeomorphism `[(x, y)] ↦ ([x], [y])` pulls `η₁ ⊞ η₂` back to `η`: the reduced space of the
-product is symplectomorphic to the product of the reduced spaces. -/
+/-- *The reduced form of a product is the product of the reduced forms.* Let {lean}`η₁` and
+{lean}`η₂` be the reduced forms of {lean}`M` at {lean}`c` and of {lean}`N` at {lean}`c'`, with
+$`\pi_1^* \eta_1 = i_1^* \sigma` and $`\pi_2^* \eta_2 = i_2^* \tau` for the orbit projections
+$`\pi_i` and the inclusions $`i_i` of the levels, and let {lean}`η` be the reduced form of
+$`M \times N` at $`(c, c')`, with $`\pi^* \eta = i^* (\sigma \boxplus \tau)`. Then the
+diffeomorphism $`[(x, y)] \mapsto ([x], [y])` pulls $`\eta_1 \boxplus \eta_2` back to {lean}`η`: the
+reduced space of the product is symplectomorphic to the product of the reduced spaces. -/
 theorem mpullback_orbitRelQuotientProdDiffeomorph_prod :
     haveI := ProperSMul.prod_of_smul_eq (G := G) (K := K) hsmul
     haveI := hμ.isCancelSMul_levelSubMulAction_prodMap (c := c) (c' := c') hν hsmul

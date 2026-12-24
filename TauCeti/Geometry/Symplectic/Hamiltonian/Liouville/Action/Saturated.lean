@@ -8,63 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Integrable
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Chart
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated neighbourhoods of a compact regular Liouville torus
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` of dimension `2 |ι|`, and let
-`F : M → (ι → ℝ)` be a smooth family of pairwise Poisson-commuting functions. Let `L` be the
-connected component of `x` in its level `F⁻¹(F x)`, and suppose that `L` is compact and consists of
-regular points of `F`. The other components of this level need not be compact or regular.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` of dimension $`2 |\iota|`, and
+let $`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions.
+Let $`L` be the connected component of $`x` in its level $`F^{-1}(F x)`, and suppose that $`L` is
+compact and consists of regular points of $`F`. The other components of this level need not be
+compact or regular.
 
-This file shows that `L` has arbitrarily small open neighbourhoods `V` which are *saturated*: `V`
-is a union of whole connected components of levels of `F`, each of them a compact component made of
-regular points, and `F` is proper from `V` onto the open set `D = F(V)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_inter_preimage_singleton_eq_connectedComponentIn`).
-Precisely, for every neighbourhood `W` of `L` and every neighbourhood `N` of `F x` there are open
-sets `V ⊆ W` and `D ⊆ N` with `L ⊆ V` and `F(V) = D`, such that
+This file shows that $`L` has arbitrarily small open neighbourhoods $`V` which are _saturated_: $`V`
+is a union of whole connected components of levels of $`F`, each of them a compact component made of
+regular points, and $`F` is proper from $`V` onto the open set $`D = F(V)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_inter_preimage_singleton_eq_connectedComponentIn`).
+Precisely, for every neighbourhood $`W` of $`L` and every neighbourhood $`N` of $`F(x)` there are
+open sets $`V \subseteq W` and $`D \subseteq N` with $`L \subseteq V` and $`F(V) = D`, such that
 
-* every point of `V` is a regular point of `F`;
-* for `y ∈ V`, the part `V ∩ F⁻¹(F y)` of the level through `y` lying in `V` is the whole connected
-  component of `y` in `F⁻¹(F y)`;
-* `V ∩ F⁻¹(K)` is compact for every compact `K ⊆ D`; in particular the components in `V` are
-  compact.
+* every point of $`V` is a regular point of $`F`;
+* for $`y \in V`, the part $`V \cap F^{-1}(F y)` of the level through $`y` lying in $`V` is the
+  whole connected component of $`y` in $`F^{-1}(F y)`;
+* $`V \cap F^{-1}(K)` is compact for every compact $`K \subseteq D`; in particular the components in
+  $`V` are compact.
 
-The neighbourhood is the image `V = Ψ(ℝ^ι × D)` of the local action-angle coordinates `Ψ` near `L`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`),
-for a small open set `D` of values. Since `F (Ψ(θ, c)) = c` and `Ψ` is `2π`-periodic in the
-angles, the part of `V` over a set `K ⊆ D` is the image of the compact set `[0, 2π]^ι × K`, and the
-part over a single value `c` is the image of the connected set `ℝ^ι × {c}`. It is open in the level
-because `V` is open, and closed because it is compact, so it is a connected component of the level.
+The neighbourhood is the image $`V = \Psi(\mathbb{R}^{\iota} \times D)` of the local action-angle
+coordinates $`\Psi` near $`L`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`),
+for a small open set $`D` of values. Since $`F (\Psi(\theta, c)) = c` and $`\Psi` is
+$`2\pi`-periodic in the angles, the part of $`V` over a set $`K \subseteq D` is the image of the
+compact set $`[0, 2\pi]^{\iota} \times K`, and the part over a single value $`c` is the image of the
+connected set $`\mathbb{R}^{\iota} \times \{c\}`. It is open in the level because $`V` is open, and
+closed because it is compact, so it is a connected component of the level.
 
 Two consequences are the ones used in the Liouville–Arnold theorem.
 
-* **Functions of the integrals.** For an integrable system `F`, a function that Poisson-commutes
-  with every `F_i` on `V` is `ψ ∘ F` on all of `V`, for a function `ψ` as smooth as it is
-  (`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp_of_isCompact`). This fails on
+* *Functions of the integrals.* For an integrable system $`F`, a function that Poisson-commutes with
+  every $`F_i` on $`V` is $`\psi \circ F` on all of $`V`, for a function $`\psi` as smooth as it is
+  ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp_of_isCompact`). This fails on
   neighbourhoods with disconnected fibres, which is why saturation is needed.
-* **Completeness.** On the open submanifold `V`, the Hamiltonian vector field of every `C²` function
-  Poisson-commuting with the `F_i` is complete
-  (`IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact`),
-  since its integral curves stay in the compact components of the levels in `V`. In particular each
-  component in `V` is invariant under the full Hamiltonian flows of the `F_i`.
+* *Completeness.* On the open submanifold $`V`, the Hamiltonian vector field of every $`C^2`
+  function Poisson-commuting with the $`F_i` is complete
+  ({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact)}`IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact`),
+  since its integral curves stay in the compact components of the levels in $`V`. In particular each
+  component in $`V` is invariant under the full Hamiltonian flows of the $`F_i`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_inter_preimage_singleton_eq_connectedComponentIn`:
-  arbitrarily small saturated open neighbourhoods of a compact regular component, on which `F` is
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_inter_preimage_singleton_eq_connectedComponentIn`:
+  arbitrarily small saturated open neighbourhoods of a compact regular component, on which $`F` is
   proper onto an open set of values.
-* `TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp_of_isCompact`: on such a
+* {forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp_of_isCompact`: on such a
   neighbourhood, functions in involution with an integrable system are functions of its integrals.
-* `IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact`:
-  on such a neighbourhood, Hamiltonian vector fields of functions in involution with `F` are
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact)}`IsSymplectic.exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact`:
+  on such a neighbourhood, Hamiltonian vector fields of functions in involution with $`F` are
   complete.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1 (the neighbourhood of a compact regular fibre as a torus fibration).
 -/
 
@@ -91,8 +97,8 @@ section Image
 variable {Ψ : (ι → ℝ) × (ι → ℝ) → M} {D : Set (ι → ℝ)}
 
 omit [TopologicalSpace M] [T2Space M] [Fintype ι] in
-/-- If `F (Ψ(θ, c)) = c` for `c ∈ D`, the part of `Ψ(ℝ^ι × D)` over a set `K` of values is
-`Ψ(ℝ^ι × (D ∩ K))`. -/
+/-- If $`F (\Psi(\theta, c)) = c` for $`c \in D`, the part of $`\Psi(\mathbb{R}^{\iota} \times D)`
+over a set {lean}`K` of values is $`\Psi(\mathbb{R}^{\iota} \times (D \cap K))`. -/
 private theorem image_univ_prod_inter_preimage (hFΨ : ∀ c ∈ D, ∀ θ, F (Ψ (θ, c)) = c)
     (K : Set (ι → ℝ)) : Ψ '' (univ ×ˢ D) ∩ F ⁻¹' K = Ψ '' (univ ×ˢ (D ∩ K)) := by
   ext y
@@ -103,8 +109,8 @@ private theorem image_univ_prod_inter_preimage (hFΨ : ∀ c ∈ D, ∀ θ, F (�
     exact ⟨⟨(θ, c), ⟨trivial, hc⟩, rfl⟩, by rwa [mem_preimage, hFΨ c hc θ]⟩
 
 omit [TopologicalSpace M] [T2Space M] [Fintype ι] in
-/-- If `Ψ` is `2π`-periodic in the angles over `D`, its values over `s ⊆ D` are already taken at
-angles in the cube `[0, 2π]^ι`. -/
+/-- If {lean}`Ψ` is $`2\pi`-periodic in the angles over {lean}`D`, its values over $`s \subseteq D`
+are already taken at angles in the cube $`[0, 2\pi]^{\iota}`. -/
 private theorem image_univ_prod_eq_image_Icc_prod
     (hper : ∀ c ∈ D, ∀ θ (m : ι → ℤ), Ψ (θ + fun i ↦ 2 * π * m i, c) = Ψ (θ, c))
     {s : Set (ι → ℝ)} (hs : s ⊆ D) :
@@ -124,11 +130,12 @@ private theorem image_univ_prod_eq_image_Icc_prod
   exact (hper c (hs hc) _ _).symm.trans (congrArg (fun t ↦ Ψ (t, c)) hθ)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [BoundarylessManifold I M] in
-/-- **The image of action-angle coordinates over an open set of values is saturated.** Let `Ψ` be
-a map, `2π`-periodic in the angles, with `F (Ψ(θ, c)) = c` and which is a local diffeomorphism at
-every `(θ, c)` with `c` in an open set `D`. Then `V = Ψ(ℝ^ι × D)` is open with `F(V) = D`, consists
-of regular points of `F`, meets the level through each of its points in the connected component of
-that point, and meets the preimage of each compact `K ⊆ D` in a compact set. -/
+/-- *The image of action-angle coordinates over an open set of values is saturated.* Let {lean}`Ψ`
+be a map, $`2\pi`-periodic in the angles, with $`F (\Psi(\theta, c)) = c` and which is a local
+diffeomorphism at every $`(\theta, c)` with $`c` in an open set {lean}`D`. Then
+$`V = \Psi(\mathbb{R}^{\iota} \times D)` is open with $`F(V) = D`, consists of regular points of
+{lean}`F`, meets the level through each of its points in the connected component of that point, and
+meets the preimage of each compact $`K \subseteq D` in a compact set. -/
 private theorem image_univ_prod_saturated (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F) (hDo : IsOpen D)
     (hFΨ : ∀ c ∈ D, ∀ θ, F (Ψ (θ, c)) = c)
     (hloc : ∀ c ∈ D, ∀ θ, IsLocalDiffeomorphAt 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) I ∞ Ψ (θ, c))
@@ -183,14 +190,15 @@ private theorem image_univ_prod_saturated (hF : ContMDiff I 𝓘(ℝ, ι → ℝ
 
 end Image
 
-/-- **Saturated neighbourhoods of a compact regular Liouville torus.** On a symplectic manifold
-of dimension `2 · |ι|`, let `F` be a smooth family of pairwise Poisson-commuting functions, and let
-the connected component `L` of `x` in its level `F⁻¹(F x)` be compact and consist of regular points
-of `F`. Then inside any neighbourhood `W` of `L` and over any neighbourhood `N` of `F x` there are
-open sets `V ⊆ W` and `D ⊆ N` with `L ⊆ V` and `F(V) = D` such that every point of `V` is a regular
-point of `F`, the part of `V` in the level through any `y ∈ V` is the connected component of `y` in
-that level, and `F` is proper from `V` onto `D`: `V ∩ F⁻¹(K)` is compact for every compact
-`K ⊆ D`. -/
+/-- *Saturated neighbourhoods of a compact regular Liouville torus.* On a symplectic manifold of
+dimension $`2 \cdot |\iota|`, let {lean}`F` be a smooth family of pairwise Poisson-commuting
+functions, and let the connected component $`L` of {lean}`x` in its level $`F^{-1}(F x)` be compact
+and consist of regular points of {lean}`F`. Then inside any neighbourhood {lean}`W` of $`L` and over
+any neighbourhood {lean}`N` of {lean}`F x` there are open sets $`V \subseteq W` and $`D \subseteq N`
+with $`L \subseteq V` and $`F(V) = D` such that every point of $`V` is a regular point of {lean}`F`,
+the part of $`V` in the level through any $`y \in V` is the connected component of $`y` in that
+level, and {lean}`F` is proper from $`V` onto $`D`: $`V \cap F^{-1}(K)` is compact for every compact
+$`K \subseteq D`. -/
 theorem exists_inter_preimage_singleton_eq_connectedComponentIn (hσ : σ.IsSymplectic)
     (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F) (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M}
@@ -231,13 +239,13 @@ theorem exists_inter_preimage_singleton_eq_connectedComponentIn (hσ : σ.IsSymp
     subst hc'
     exact hΨθ ▸ (hDsub hc).1 θ' hθ'
 
-/-- **Complete Hamiltonian flows on a saturated neighbourhood of a compact regular Liouville
-torus.** In the setting of `exists_inter_preimage_singleton_eq_connectedComponentIn`, the
-compact regular component `L` has arbitrarily small saturated open neighbourhoods `V` on which the
-Hamiltonian vector field of every `C²` function Poisson-commuting with the `F_i` is complete, as a
-vector field on the open submanifold `V` with the restriction of `σ`. Since its flow preserves the
-levels of `F` and the components of the levels in `V`, it preserves each of these compact
-components. -/
+/-- *Complete Hamiltonian flows on a saturated neighbourhood of a compact regular Liouville torus.*
+In the setting of {name}`exists_inter_preimage_singleton_eq_connectedComponentIn`, the compact
+regular component $`L` has arbitrarily small saturated open neighbourhoods $`V` on which the
+Hamiltonian vector field of every $`C^2` function Poisson-commuting with the $`F_i` is complete, as
+a vector field on the open submanifold $`V` with the restriction of {lean}`σ`. Since its flow
+preserves the levels of {lean}`F` and the components of the levels in $`V`, it preserves each of
+these compact components. -/
 theorem exists_opens_isCompleteVectorField_hamiltonianVectorField_of_isCompact
     (hσ : σ.IsSymplectic) (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F)
     (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
@@ -270,12 +278,12 @@ end IsSymplectic
 
 namespace IsIntegrableSystem
 
-/-- **Functions in involution with an integrable system near a compact regular Liouville torus.**
-For an integrable system `F` for a symplectic form, let the connected component `L` of `x` in its
-level `F⁻¹(F x)` be compact and consist of regular points. Then `L` has arbitrarily small open
-neighbourhoods `V` on which every `C^n` function `f`, with `0 < n ≤ ∞`, that Poisson-commutes on
-`V` with every `F_i` is `ψ ∘ F` for a single function `ψ`, which is `C^n` at every value of `F` on
-`V`. -/
+/-- *Functions in involution with an integrable system near a compact regular Liouville torus.* For
+an integrable system {lean}`F` for a symplectic form, let the connected component $`L` of {lean}`x`
+in its level $`F^{-1}(F x)` be compact and consist of regular points. Then $`L` has arbitrarily
+small open neighbourhoods $`V` on which every $`C^n` function $`f`, with $`0 < n \le \infty`, that
+Poisson-commutes on $`V` with every $`F_i` is $`\psi \circ F` for a single function $`\psi`, which
+is $`C^n` at every value of {lean}`F` on $`V`. -/
 theorem exists_eqOn_comp_of_isCompact (h : σ.IsIntegrableSystem F) (hσ : σ.IsSymplectic) {x : M}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     (hK : IsCompact (connectedComponentIn (F ⁻¹' {F x}) x)) {W : Set M}

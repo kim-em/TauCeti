@@ -17,86 +17,102 @@ import TauCeti.GroupTheory.GroupAction.Free
 -- `smoothBundleForms` and `SmoothForm.mpullback`. Without them the proofs take many minutes.
 import all TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import all TauCeti.Geometry.Manifold.DifferentialForm.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages by a closed normal subgroup
 
-Let a Lie group `G` act properly on a symplectic manifold `(M, σ)` with a coadjoint-equivariant
-moment map `μ : M → 𝔤*`, and let `N` be a closed normal subgroup of `G`, with its closed-subgroup
-Lie group structure (`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`) and the restricted moment
-map `μ_N = μ ∘ dι` of the inclusion `ι : N → G`
-(`IsEquivariantMomentMap.comp_subtype_ofIsClosed`). Reduction in stages by `N` first reduces by
-`N` at `0`, and then by the residual group `G ⧸ N`. This file constructs the first stage and its
-residual symmetry, the data that reduction in stages
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`, stated
-for arbitrary presentations of the reduced spaces) takes as input. Its application to the actual
-reduced spaces, with the stage data bundled, is
-`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.ReducedSpace`.
+Let a Lie group $`G` act properly on a symplectic manifold $`(M, \sigma)` with a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`N` be a closed normal
+subgroup of $`G`, with its closed-subgroup Lie group structure
+({name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`) and the restricted moment map
+$`\mu_N = \mu \circ d\iota` of the inclusion $`\iota : N \to G`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype_ofIsClosed)}`IsEquivariantMomentMap.comp_subtype_ofIsClosed`).
+Reduction in stages by $`N` first reduces by $`N` at $`0`, and then by the residual group $`G / N`.
+This file constructs the first stage and its residual symmetry, the data that reduction in stages
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`,
+stated for arbitrary presentations of the reduced spaces) takes as input. Its application to the
+actual reduced spaces, with the stage data bundled, is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.ReducedSpace")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.ReducedSpace`.
 
-* **The first-stage level.** The level `Z₁ = μ_N⁻¹(0)` is invariant under all of `G`, which acts
-  on it by restriction (`IsEquivariantMomentMap.subtypeLevelMulAction`,
-  `IsEquivariantMomentMap.coe_smul_subtypeLevelMulAction`): this is
-  `IsEquivariantMomentMap.compMonoidHomLevelMulAction` for `N →ι G →π G ⧸ N`, whose Lie algebra
-  hypotheses are the exactness of `𝔫 → 𝔤 → Lie(G ⧸ N)` (`Subgroup.ker_groupLieAlgebraMap_mk'`).
-  For a regular level this action is smooth
-  (`IsEquivariantMomentMap.contMDiffSMul_subtypeLevelMulAction`), it is proper if the action on
-  `M` is (`IsEquivariantMomentMap.properSMul_subtypeLevelMulAction`), and `N` acts freely on `Z₁`
-  if it does at the points of `Z₁` in `M`
-  (`IsEquivariantMomentMap.isCancelSMul_subtypeLevelMulAction`).
-* **The first-stage reduced space.** If `N` acts freely on `Z₁`, then `0` is a regular value of
-  `μ_N`, the orbit space `Z₁ ⧸ N` is a manifold (`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`)
-  and, for an `N`-invariant symplectic form `σ`, it carries a unique symplectic form `η₁` with
-  `π₁^* η₁ = i₁^* σ` for the orbit projection `π₁` and the inclusion `i₁ : Z₁ → M`
-  (`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`). The
-  fibres of `π₁` are the `N`-orbits
-  (`IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_subtypeLevel`), so its vertical directions
-  are the orbit directions `𝔫 · z`, the kernel of `dπ₁`
-  (`Subgroup.ker_mfderiv_orbitRelQuotientMkOfIsClosed`), which is what the descent of `i₁^* σ`
-  (`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`) needs.
-* **The residual moment map.** The quotient Lie group `G ⧸ N` acts smoothly on `Z₁ ⧸ N` by
-  `[g] • [z] = [g • z]` (`Subgroup.contMDiffSMul_orbitRelQuotientOfIsClosed`), so `π₁` is
-  equivariant (`IsEquivariantMomentMap.quotientMk_eq_smul_quotientMk_subtypeLevel`). For every form
-  `η₁` with `π₁^* η₁ = i₁^* σ` there is a unique `μ₁ : Z₁ ⧸ N → Lie(G ⧸ N)*` with
-  `μ₁ [z] ∘ dπ = μ z`, and it is a coadjoint-equivariant moment map of the residual action
-  (`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`,
+* *The first-stage level.* The level $`Z_1 = \mu_N^{-1}(0)` is invariant under all of $`G`, which
+  acts on it by restriction
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.subtypeLevelMulAction)}`IsEquivariantMomentMap.subtypeLevelMulAction`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_smul_subtypeLevelMulAction)}`IsEquivariantMomentMap.coe_smul_subtypeLevelMulAction`):
+  this is
+  {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.compMonoidHomLevelMulAction)}`IsEquivariantMomentMap.compMonoidHomLevelMulAction`
+  for $`N \to\iota G \to\pi G / N`, whose Lie algebra hypotheses are the exactness of
+  $`\mathfrak{n} \to \mathfrak{g} \to \operatorname{Lie}(G / N)`
+  ({name}`Subgroup.ker_groupLieAlgebraMap_mk'`). For a regular level this action is smooth
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_subtypeLevelMulAction)}`IsEquivariantMomentMap.contMDiffSMul_subtypeLevelMulAction`),
+  it is proper if the action on $`M` is
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_subtypeLevelMulAction)}`IsEquivariantMomentMap.properSMul_subtypeLevelMulAction`),
+  and $`N` acts freely on $`Z_1` if it does at the points of $`Z_1` in $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_subtypeLevelMulAction)}`IsEquivariantMomentMap.isCancelSMul_subtypeLevelMulAction`).
+* *The first-stage reduced space.* If $`N` acts freely on $`Z_1`, then $`0` is a regular value of
+  $`\mu_N`, the orbit space $`Z_1 / N` is a manifold
+  ({name}`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`) and, for an $`N`-invariant symplectic
+  form $`\sigma`, it carries a unique symplectic form $`\eta_1` with
+  $`\pi_1^* \eta_1 = i_1^* \sigma` for the orbit projection $`\pi_1` and the inclusion
+  $`i_1 : Z_1 \to M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`).
+  The fibres of $`\pi_1` are the $`N`-orbits
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_subtypeLevel)}`IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_subtypeLevel`),
+  so its vertical directions are the orbit directions $`\mathfrak{n} \cdot z`, the kernel of
+  $`d\pi_1` ({name}`Subgroup.ker_mfderiv_orbitRelQuotientMkOfIsClosed`), which is what the descent
+  of $`i_1^* \sigma`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`)
+  needs.
+* *The residual moment map.* The quotient Lie group $`G / N` acts smoothly on $`Z_1 / N` by
+  $`[g] \cdot [z] = [g \cdot z]` ({name}`Subgroup.contMDiffSMul_orbitRelQuotientOfIsClosed`), so
+  $`\pi_1` is equivariant
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.quotientMk_eq_smul_quotientMk_subtypeLevel)}`IsEquivariantMomentMap.quotientMk_eq_smul_quotientMk_subtypeLevel`).
+  For every form $`\eta_1` with $`\pi_1^* \eta_1 = i_1^* \sigma` there is a unique
+  $`\mu_1 : Z_1 / N \to \operatorname{Lie}(G / N)^*` with $`\mu_1([z]) \circ d\pi = \mu(z)`, and it
+  is a coadjoint-equivariant moment map of the residual action
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap)}`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`,
   from the abstract residual moment map
-  `IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap`).
-* **The residual action is proper, with stabilizers the images of stabilizers in `G`.** These
-  supply the properness and freeness hypotheses under which the second stage, the reduction of
-  `Z₁ ⧸ N` by `G ⧸ N` at `0`, is again a Marsden–Weinstein–Meyer reduction. If `G` acts properly
-  on `M`, then `G ⧸ N` acts properly on `Z₁ ⧸ N`
-  (`IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel`), because `Z₁` is closed in the
-  locally compact manifold `M` (`TauCeti.SmoothTwoForm.IsMomentMap.isClosed_preimage_singleton`) and
-  properness descends to orbit spaces (`MulAction.orbitRel.Quotient.properSMul_quotientGroup`).
-  The stabilizer of `[z]` in `G ⧸ N` is the image of the stabilizer of `z` in `G`
-  (`IsEquivariantMomentMap.stabilizer_quotientGroup_quotientMk_subtypeLevel`), so `G ⧸ N` acts
-  freely at the classes of the points of `μ⁻¹(0)` at which `G` acts freely.
-* **Freeness in stages.** Let `N` act freely on `Z₁`, and let `μ₁` satisfy `μ₁ [z] ∘ dπ = μ z`.
-  Then `G` acts freely on the level `μ⁻¹(0)` exactly when `G ⧸ N` acts freely on the level
-  `μ₁⁻¹(0)` (`IsEquivariantMomentMap.stabilizer_eq_bot_of_stabilizer_quotient_eq_bot`,
-  `IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot`; the second direction
-  does not use the freeness of `N`). These are the freeness hypotheses of the second-stage and of
-  the direct Marsden–Weinstein–Meyer reduced spaces at `0`.
-* **Regularity in stages.** Let `N` act freely on `Z₁`, and let `μ₁` be a coadjoint-equivariant
-  moment map of the residual action with `μ₁ [z] ∘ dπ = μ z`. Then `0` is a regular value of `μ`
-  exactly when it is a regular value of `μ₁`
-  (`IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel`), by the
-  regularity statements for an arbitrary first-stage presentation
-  (`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`,
-  `IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`)
-  applied to the orbit projection `π₁`. In particular, if `G` acts freely on `μ⁻¹(0)`, then `0` is
-  a regular value of `μ` and hence of `μ₁`. So the second stage satisfies all three hypotheses of
-  the Marsden–Weinstein–Meyer theorem: properness, freeness and regularity.
+  {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap)}`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap`).
+* *The residual action is proper, with stabilizers the images of stabilizers in $`G`.* These supply
+  the properness and freeness hypotheses under which the second stage, the reduction of $`Z_1 / N`
+  by $`G / N` at $`0`, is again a Marsden–Weinstein–Meyer reduction. If $`G` acts properly on $`M`,
+  then $`G / N` acts properly on $`Z_1 / N`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel)}`IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel`),
+  because $`Z_1` is closed in the locally compact manifold $`M`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isClosed_preimage_singleton`) and properness descends to
+  orbit spaces ({name}`MulAction.orbitRel.Quotient.properSMul_quotientGroup`). The stabilizer of
+  $`[z]` in $`G / N` is the image of the stabilizer of $`z` in $`G`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_quotientGroup_quotientMk_subtypeLevel)}`IsEquivariantMomentMap.stabilizer_quotientGroup_quotientMk_subtypeLevel`),
+  so $`G / N` acts freely at the classes of the points of $`\mu^{-1}(0)` at which $`G` acts freely.
+* *Freeness in stages.* Let $`N` act freely on $`Z_1`, and let $`\mu_1` satisfy
+  $`\mu_1([z]) \circ d\pi = \mu(z)`. Then $`G` acts freely on the level $`\mu^{-1}(0)` exactly when
+  $`G / N` acts freely on the level $`\mu_1^{-1}(0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_eq_bot_of_stabilizer_quotient_eq_bot)}`IsEquivariantMomentMap.stabilizer_eq_bot_of_stabilizer_quotient_eq_bot`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot)}`IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot`;
+  the second direction does not use the freeness of $`N`). These are the freeness hypotheses of the
+  second-stage and of the direct Marsden–Weinstein–Meyer reduced spaces at $`0`.
+* *Regularity in stages.* Let $`N` act freely on $`Z_1`, and let $`\mu_1` be a coadjoint-equivariant
+  moment map of the residual action with $`\mu_1([z]) \circ d\pi = \mu(z)`. Then $`0` is a regular
+  value of $`\mu` exactly when it is a regular value of $`\mu_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel)}`IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel`),
+  by the regularity statements for an arbitrary first-stage presentation
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range)}`IsEquivariantMomentMap.forall_differential_surjective_of_isSubmersion_of_ker_le_range`,
+  {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one)}`IsEquivariantMomentMap.forall_differential_surjective_of_mdifferentiable_of_comp_eq_one`)
+  applied to the orbit projection $`\pi_1`. In particular, if $`G` acts freely on $`\mu^{-1}(0)`,
+  then $`0` is a regular value of $`\mu` and hence of $`\mu_1`. So the second stage satisfies all
+  three hypotheses of the Marsden–Weinstein–Meyer theorem: properness, freeness and regularity.
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by a normal
   subgroup: the first-stage reduced space and the induced moment map of the residual group).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -126,9 +142,10 @@ variable (hN : IsClosed (N : Set G))
 /-! ### The first-stage level -/
 
 omit [I'.Boundaryless] [N.Normal] in
-/-- **The restricted moment map of a closed subgroup.** For a closed subgroup `N` of `G` with its
-closed-subgroup Lie group structure, `μ_N = μ ∘ dι` is a coadjoint-equivariant moment map of the
-action of `N`, where `dι` is the differential at the identity of the inclusion `ι : N → G`. -/
+/-- *The restricted moment map of a closed subgroup.* For a closed subgroup {lean}`N` of {lean}`G`
+with its closed-subgroup Lie group structure, $`\mu_N = \mu \circ d\iota` is a coadjoint-equivariant
+moment map of the action of {lean}`N`, where $`d\iota` is the differential at the identity of the
+inclusion $`\iota : N \to G`. -/
 theorem comp_subtype_ofIsClosed (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -146,9 +163,9 @@ theorem comp_subtype_ofIsClosed (hμ : σ.IsEquivariantMomentMap μ) :
     ((Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).contMDiff_subtypeVal.mdifferentiableAt
       (by simp))
 
-/-- **`G` acts on the first-stage level.** For a closed normal subgroup `N`, the level
-`μ_N⁻¹(0)` of the restricted moment map is invariant under `G`, which acts on it by restricting
-its action on `M`. -/
+/-- *{lean}`G` acts on the first-stage level.* For a closed normal subgroup {lean}`N`, the level
+$`\mu_N^{-1}(0)` of the restricted moment map is invariant under {lean}`G`, which acts on it by
+restricting its action on {lean}`M`. -/
 @[instance_reducible]
 def subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -171,7 +188,8 @@ def subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
 
 
 omit [I'.Boundaryless] in
-/-- The action of `G` on the first-stage level is the restriction of its action on `M`. -/
+/-- The action of {lean}`G` on the first-stage level is the restriction of its action on {lean}`M`.
+-/
 @[simp]
 theorem coe_smul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -193,8 +211,8 @@ theorem coe_smul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
     (Subgroup.ker_groupLieAlgebraMap_mk' hN _).le
 
 omit [I'.Boundaryless] in
-/-- The action of `N` on the first-stage level, as a subgroup of `G`, is the restriction of its
-action on `M`. -/
+/-- The action of {lean}`N` on the first-stage level, as a subgroup of {lean}`G`, is the restriction
+of its action on {lean}`M`. -/
 @[simp]
 theorem coe_smul_subtypeLevelMulAction_subgroup (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -214,7 +232,7 @@ theorem coe_smul_subtypeLevelMulAction_subgroup (hμ : σ.IsEquivariantMomentMap
   intro k z
   rw [Subgroup.smul_def, Subgroup.smul_def, hμ.coe_smul_subtypeLevelMulAction hN]
 
-/-- **`G` acts smoothly on the first-stage level**, for its regular-level manifold structure. -/
+/-- *{lean}`G` acts smoothly on the first-stage level*, for its regular-level manifold structure. -/
 theorem contMDiffSMul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -240,8 +258,8 @@ theorem contMDiffSMul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ)
     (QuotientGroup.mk'_comp_subtype N) (Subgroup.ker_groupLieAlgebraMap_mk' hN _).le hreg₁ hn₁
 
 omit [I'.Boundaryless] in
-/-- **`G` acts properly on the first-stage level** if it acts properly on `M`, the level being a
-`G`-invariant subspace of `M`. -/
+/-- *{lean}`G` acts properly on the first-stage level* if it acts properly on {lean}`M`, the level
+being a {lean}`G`-invariant subspace of {lean}`M`. -/
 theorem properSMul_subtypeLevelMulAction [ProperSMul G M] (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -260,7 +278,8 @@ theorem properSMul_subtypeLevelMulAction [ProperSMul G M] (hμ : σ.IsEquivarian
     (hμ.coe_smul_subtypeLevelMulAction hN) fun g _ _ _ ↦ ⟨g, rfl⟩
 
 omit [I'.Boundaryless] in
-/-- **`N` acts freely on the first-stage level** if it acts freely at every point of the level. -/
+/-- *{lean}`N` acts freely on the first-stage level* if it acts freely at every point of the level.
+-/
 theorem isCancelSMul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -287,9 +306,9 @@ theorem isCancelSMul_subtypeLevelMulAction (hμ : σ.IsEquivariantMomentMap μ) 
 /-! ### The first-stage reduced space -/
 
 omit [I'.Boundaryless] in
-/-- **The fibres of the first-stage projection** `μ_N⁻¹(0) → μ_N⁻¹(0) ⧸ N` are the `N`-orbits:
-two points of the level have the same image exactly when an element of `N` carries the second to
-the first in `M`. -/
+/-- *The fibres of the first-stage projection* $`\mu_N^{-1}(0) \to \mu_N^{-1}(0) / N` are the
+{lean}`N`-orbits: two points of the level have the same image exactly when an element of {lean}`N`
+carries the second to the first in {lean}`M`. -/
 theorem quotientMk_eq_quotientMk_iff_subtypeLevel (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -311,8 +330,9 @@ theorem quotientMk_eq_quotientMk_iff_subtypeLevel (hμ : σ.IsEquivariantMomentM
   rw [eq_comm, MulAction.quotientMk_eq_quotientMk_iff_exists_smul_eq]
   simp only [Subtype.ext_iff, hμ.coe_smul_subtypeLevelMulAction_subgroup hN]
 
-/-- The vertical directions of the first-stage orbit projection `μ_N⁻¹(0) → μ_N⁻¹(0) ⧸ N` are
-the vectors that the inclusion of the level carries into the orbit directions `𝔫 · z` of `N`. -/
+/-- The vertical directions of the first-stage orbit projection
+$`\mu_N^{-1}(0) \to \mu_N^{-1}(0) / N` are the vectors that the inclusion of the level carries into
+the orbit directions $`\mathfrak{n} \cdot z` of {lean}`N`. -/
 private theorem ker_mfderiv_quotientMk_subtypeLevel [ProperSMul G M]
     (hμ : σ.IsEquivariantMomentMap μ) (hσ : σ.IsNondegenerate) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -401,11 +421,13 @@ private theorem ker_mfderiv_quotientMk_subtypeLevel [ProperSMul G M]
   · rintro ⟨ξ, hv⟩
     exact ⟨ξ, hinj ((hξ ξ).trans hv)⟩
 
-/-- **The first-stage reduced space.** Let `G` act properly on `(M, σ)` with coadjoint-equivariant
-moment map `μ`, let the closed normal subgroup `N` act by symplectomorphisms, and let it act freely
-on the level `μ_N⁻¹(0)` of the restricted moment map `μ_N = μ ∘ dι`, which is then a regular level.
-Then the orbit space `μ_N⁻¹(0) ⧸ N` carries a unique symplectic form `η₁` with
-`π₁^* η₁ = i₁^* σ`, for the orbit projection `π₁` and the inclusion `i₁ : μ_N⁻¹(0) → M`. -/
+/-- *The first-stage reduced space.* Let {lean}`G` act properly on $`(M, \sigma)` with
+coadjoint-equivariant moment map {lean}`μ`, let the closed normal subgroup {lean}`N` act by
+symplectomorphisms, and let it act freely on the level $`\mu_N^{-1}(0)` of the restricted moment map
+$`\mu_N = \mu \circ d\iota`, which is then a regular level. Then the orbit space
+$`\mu_N^{-1}(0) / N` carries a unique symplectic form $`\eta_1` with
+$`\pi_1^* \eta_1 = i_1^* \sigma`, for the orbit projection $`\pi_1` and the inclusion
+$`i_1 : \mu_N^{-1}(0) \to M`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel [ProperSMul G M]
     (hμ : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)
     (hσN : ∀ k : N, SmoothForm.mpullback (fun x : M ↦ (k : G) • x)
@@ -493,9 +515,9 @@ theorem existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel [ProperSMul 
 /-! ### The residual moment map -/
 
 omit [I'.Boundaryless] in
-/-- **The first-stage projection is equivariant** for the residual action: it intertwines the
-action of `G` on the level `μ_N⁻¹(0)` with the action of `G ⧸ N` on `μ_N⁻¹(0) ⧸ N`, so
-`[g • z] = [g] • [z]`. -/
+/-- *The first-stage projection is equivariant* for the residual action: it intertwines the action
+of {lean}`G` on the level $`\mu_N^{-1}(0)` with the action of $`G / N` on $`\mu_N^{-1}(0) / N`, so
+$`[g \cdot z] = [g] \cdot [z]`. -/
 theorem quotientMk_eq_smul_quotientMk_subtypeLevel (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -518,11 +540,11 @@ theorem quotientMk_eq_smul_quotientMk_subtypeLevel (hμ : σ.IsEquivariantMoment
   exact (MulAction.orbitRel.Quotient.mk_smul_mk N g z).symm
 
 omit [I'.Boundaryless] in
-/-- **The residual action is proper.** If `G` acts properly on `M`, then the quotient group
-`G ⧸ N` acts properly on the orbit space `μ_N⁻¹(0) ⧸ N` of the first-stage level, by
-`[g] • [z] = [g • z]`. The level is closed in the locally compact manifold `M`, so this is an
-instance of `MulAction.orbitRel.Quotient.properSMul_quotientGroup`; neither regularity of the level
-nor freeness of any action is needed. -/
+/-- *The residual action is proper.* If {lean}`G` acts properly on {lean}`M`, then the quotient
+group $`G / N` acts properly on the orbit space $`\mu_N^{-1}(0) / N` of the first-stage level, by
+$`[g] \cdot [z] = [g \cdot z]`. The level is closed in the locally compact manifold {lean}`M`, so
+this is an instance of {name}`MulAction.orbitRel.Quotient.properSMul_quotientGroup`; neither
+regularity of the level nor freeness of any action is needed. -/
 theorem properSMul_quotientGroup_subtypeLevel [ProperSMul G M] (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -550,9 +572,10 @@ theorem properSMul_quotientGroup_subtypeLevel [ProperSMul G M] (hμ : σ.IsEquiv
   infer_instance
 
 omit [I'.Boundaryless] in
-/-- **Stabilizers of the residual action.** An element of `G ⧸ N` fixes the class `[z]` of a point
-`z` of the first-stage level `μ_N⁻¹(0)` exactly when it is the image of an element of `G` fixing
-`z` in `M`. In particular `G ⧸ N` acts freely at `[z]` when `G` acts freely at `z`. -/
+/-- *Stabilizers of the residual action.* An element of $`G / N` fixes the class $`[z]` of a point
+{lean}`z` of the first-stage level $`\mu_N^{-1}(0)` exactly when it is the image of an element of
+{lean}`G` fixing {lean}`z` in {lean}`M`. In particular $`G / N` acts freely at $`[z]` when {lean}`G`
+acts freely at {lean}`z`. -/
 theorem stabilizer_quotientGroup_quotientMk_subtypeLevel (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -577,14 +600,16 @@ theorem stabilizer_quotientGroup_quotientMk_subtypeLevel (hμ : σ.IsEquivariant
   rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, Subtype.ext_iff,
     hμ.coe_smul_subtypeLevelMulAction hN]
 
-/-- **The residual moment map.** In the setting of
-`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`,
-the quotient Lie group `G ⧸ N` acts smoothly on the first-stage space `μ_N⁻¹(0) ⧸ N` by
-`[g] • [z] = [g • z]` (`Subgroup.contMDiffSMul_orbitRelQuotientOfIsClosed`). For every two-form
-`η₁` on `μ_N⁻¹(0) ⧸ N` with `π₁^* η₁ = i₁^* σ`, such as the first-stage reduced form, there is a
-unique map `μ₁ : μ_N⁻¹(0) ⧸ N → Lie(G ⧸ N)*` with `μ₁ [z] ∘ dπ = μ z` for every `z`, where `dπ` is
-the differential at the identity of the projection `π : G → G ⧸ N`, and it is a
-coadjoint-equivariant moment map of the action of `G ⧸ N` on `(μ_N⁻¹(0) ⧸ N, η₁)`. -/
+/-- *The residual moment map.* In the setting of
+{name}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`, the
+quotient Lie group $`G / N` acts smoothly on the first-stage space $`\mu_N^{-1}(0) / N` by
+$`[g] \cdot [z] = [g \cdot z]` ({name}`Subgroup.contMDiffSMul_orbitRelQuotientOfIsClosed`). For
+every two-form {lean}`η₁` on $`\mu_N^{-1}(0) / N` with $`\pi_1^* \eta_1 = i_1^* \sigma`, such as the
+first-stage reduced form, there is a unique map
+$`\mu_1 : \mu_N^{-1}(0) / N \to \operatorname{Lie}(G / N)^*` with $`\mu_1([z]) \circ d\pi = \mu(z)`
+for every $`z`, where $`d\pi` is the differential at the identity of the projection
+$`\pi : G \to G / N`, and it is a coadjoint-equivariant moment map of the action of $`G / N` on
+$`(\mu_N^{-1}(0) / N, \eta_1)`. -/
 theorem existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap [ProperSMul G M]
     (hμ : σ.IsEquivariantMomentMap μ) (hσ : σ.IsNondegenerate) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -673,11 +698,11 @@ theorem existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap [
 /-! ### Freeness and regularity in stages -/
 
 omit [I'.Boundaryless] in
-/-- **Freeness in stages gives freeness at zero.** Let `N` act freely at the points of the level
-`μ_N⁻¹(0)` of the restricted moment map, and let `μ₁` be a map on `μ_N⁻¹(0) ⧸ N` with
-`μ₁ [z] ∘ dπ = μ z`, such as the residual moment map, where `dπ` is the differential at the
-identity of `π : G → G ⧸ N`. If `G ⧸ N` acts freely at the points of `μ₁⁻¹(0)`, then `G` acts
-freely at the points of `μ⁻¹(0)`. -/
+/-- *Freeness in stages gives freeness at zero.* Let {lean}`N` act freely at the points of the level
+$`\mu_N^{-1}(0)` of the restricted moment map, and let {lean}`μ₁` be a map on $`\mu_N^{-1}(0) / N`
+with $`\mu_1([z]) \circ d\pi = \mu(z)`, such as the residual moment map, where $`d\pi` is the
+differential at the identity of $`\pi : G \to G / N`. If $`G / N` acts freely at the points of
+$`\mu_1^{-1}(0)`, then {lean}`G` acts freely at the points of $`\mu^{-1}(0)`. -/
 theorem stabilizer_eq_bot_of_stabilizer_quotient_eq_bot (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -727,10 +752,11 @@ theorem stabilizer_eq_bot_of_stabilizer_quotient_eq_bot (hμ : σ.IsEquivariantM
   exact Subtype.ext ((hμ.coe_smul_subtypeLevelMulAction hN g z).trans hg)
 
 omit [I'.Boundaryless] in
-/-- **Freeness at zero gives freeness of the residual action.** Let `μ₁` be a map on
-`μ_N⁻¹(0) ⧸ N` with `μ₁ [z] ∘ dπ = μ z`, such as the residual moment map, where `dπ` is the
-differential at the identity of `π : G → G ⧸ N`. If `G` acts freely at the points of `μ⁻¹(0)`,
-then `G ⧸ N` acts freely at the points of `μ₁⁻¹(0)`. The freeness of `N` is not needed. -/
+/-- *Freeness at zero gives freeness of the residual action.* Let {lean}`μ₁` be a map on
+$`\mu_N^{-1}(0) / N` with $`\mu_1([z]) \circ d\pi = \mu(z)`, such as the residual moment map, where
+$`d\pi` is the differential at the identity of $`\pi : G \to G / N`. If {lean}`G` acts freely at the
+points of $`\mu^{-1}(0)`, then $`G / N` acts freely at the points of $`\mu_1^{-1}(0)`. The freeness
+of {lean}`N` is not needed. -/
 theorem stabilizer_quotient_eq_bot_of_stabilizer_eq_bot (hμ : σ.IsEquivariantMomentMap μ) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -763,12 +789,12 @@ theorem stabilizer_quotient_eq_bot_of_stabilizer_eq_bot (hμ : σ.IsEquivariantM
   rw [← hfree z hz, MulAction.mem_stabilizer_iff, ← hμ.coe_smul_subtypeLevelMulAction hN,
     MulAction.mem_stabilizer_iff.1 hg]
 
-/-- **Regularity in stages.** In the setting of
-`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`,
-let `μ₁` be a coadjoint-equivariant moment map of the action of `G ⧸ N` on the first-stage space
-`μ_N⁻¹(0) ⧸ N` with `μ₁ [z] ∘ dπ = μ z`, such as the residual moment map, where `dπ` is the
-differential at the identity of `π : G → G ⧸ N`. Then `0` is a regular value of `μ` exactly when it
-is a regular value of `μ₁`. -/
+/-- *Regularity in stages.* In the setting of
+{name}`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`,
+let {lean}`μ₁` be a coadjoint-equivariant moment map of the action of $`G / N` on the first-stage
+space $`\mu_N^{-1}(0) / N` with $`\mu_1([z]) \circ d\pi = \mu(z)`, such as the residual moment map,
+where $`d\pi` is the differential at the identity of $`\pi : G \to G / N`. Then $`0` is a regular
+value of {lean}`μ` exactly when it is a regular value of {lean}`μ₁`. -/
 theorem forall_differential_surjective_iff_quotient_subtypeLevel [ProperSMul G M]
     (hμ : σ.IsEquivariantMomentMap μ) (hσ : σ.IsNondegenerate) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞

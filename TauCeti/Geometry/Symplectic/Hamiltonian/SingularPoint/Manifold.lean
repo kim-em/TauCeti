@@ -9,85 +9,94 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero.Mani
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint.Williamson
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate points of positive rank on symplectic manifolds and their Williamson types
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M` and let `F : M → G` be a
-map into a normed space, for instance the momentum map `F = (F₁, …, Fₙ) : M → ℝⁿ` of an integrable
-system. At a point `x`, write `U = ker dF_x ⊆ T_x M`. For a linear functional `ℓ` on `G` vanishing
-on the image of `dF_x`, the function `ℓ ∘ F` is critical at `x`, so its Hessian is an intrinsic
-quadratic form on `T_x M` (`TauCeti.criticalHessian`). Following Eliasson and Bolsinov–Fomenko,
-`x` is a **nondegenerate point** of `F`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint`) when these Hessians descend to the
-**transversal space** `U ⧸ (U ∩ U^σ)`, the linear symplectic reduction of `(T_x M, σ_x)` along
-`U`, and form a nondegenerate family there: their Hamiltonian endomorphisms generate a Cartan
-subalgebra of its symplectic Lie algebra. At a critical point the transversal space is all of
-`T_x M`, and the notion is that of a nondegenerate rank-zero point.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M` and let
+$`F : M \to G` be a map into a normed space, for instance the momentum map
+$`F = (F_1, \ldots, F_n) : M \to \mathbb{R}^n` of an integrable system. At a point $`x`, write
+$`U = \ker dF_x \subseteq T_x M`. For a linear functional $`\mathcal{l}` on $`G` vanishing on the
+image of $`dF_x`, the function $`\mathcal{l} \circ F` is critical at $`x`, so its Hessian is an
+intrinsic quadratic form on $`T_x M` ({name}`TauCeti.criticalHessian`). Following Eliasson and
+Bolsinov–Fomenko, $`x` is a *nondegenerate point* of $`F`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint`) when these Hessians descend
+to the *transversal space* $`U / (U \cap U^{\sigma})`, the linear symplectic reduction of
+$`(T_x M, \sigma_x)` along $`U`, and form a nondegenerate family there: their Hamiltonian
+endomorphisms generate a Cartan subalgebra of its symplectic Lie algebra. At a critical point the
+transversal space is all of $`T_x M`, and the notion is that of a nondegenerate rank-zero point.
 
-This file transfers the linear notion `TauCeti.SymplecticForm.IsNondegeneratePoint`, which lives on
-a symplectic vector space, to manifolds, and shows that it is intrinsic.
+This file transfers the linear notion {name}`TauCeti.SymplecticForm.IsNondegeneratePoint`, which
+lives on a symplectic vector space, to manifolds, and shows that it is intrinsic.
 
-* On a boundaryless manifold, in the preferred chart at `x`, the notion is the linear one for the
-  coordinate expression of `F` and the value of `σ` at `x`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_comp_extChartAt_symm`).
-* It is invariant under symplectic changes of coordinates: for boundaryless manifolds `M` and
-  `N`, if `φ : N → M` is `C²` at `y`, has invertible differential there and pulls `σ` back to `τ`
-  at `y`, then for `F` which is `C²` at `φ y`, the point `y` is a nondegenerate point of `F ∘ φ`
-  for `τ` exactly when `φ y` is one of `F` for `σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_comp_right_iff`). The differential
-  `dφ_y` is a linear symplectomorphism carrying `ker d(F ∘ φ)_y` onto `ker dF_(φ y)`, so it induces
-  a symplectomorphism of transversal spaces
-  (`TauCeti.SymplecticForm.reducedSpaceCongr`), and the second-order chain rule at a critical point
-  (`TauCeti.criticalHessian_comp_apply`) identifies the transversal Hessians through it. The same
-  holds for a parametrization `φ : E' → M` by a symplectic vector space `(E', ω₀)`, such as a
-  Darboux chart, with the linear notion on the source
-  (`TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff`), so nondegeneracy may be checked
-  in any symplectic coordinates.
-* It depends only on the germ of `F`, and on a boundaryless manifold, at a critical point of `F`
+* On a boundaryless manifold, in the preferred chart at $`x`, the notion is the linear one for the
+  coordinate expression of $`F` and the value of $`\sigma` at $`x`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_comp_extChartAt_symm`).
+* It is invariant under symplectic changes of coordinates: for boundaryless manifolds $`M` and $`N`,
+  if $`\varphi : N \to M` is $`C^2` at $`y`, has invertible differential there and pulls $`\sigma`
+  back to $`\tau` at $`y`, then for $`F` which is $`C^2` at $`\varphi y`, the point $`y` is a
+  nondegenerate point of $`F \circ \varphi` for $`\tau` exactly when $`\varphi y` is one of $`F` for
+  $`\sigma` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_comp_right_iff`).
+  The differential $`d\varphi_y` is a linear symplectomorphism carrying $`\ker d(F \circ \varphi)_y`
+  onto $`\ker dF_{\varphi y}`, so it induces a symplectomorphism of transversal spaces
+  ({name}`TauCeti.SymplecticForm.reducedSpaceCongr`), and the second-order chain rule at a critical
+  point ({name}`TauCeti.criticalHessian_comp_apply`) identifies the transversal Hessians through it.
+  The same holds for a parametrization $`\varphi : E' \to M` by a symplectic vector space
+  $`(E', \omega_0)`, such as a Darboux chart, with the linear notion on the source
+  ({forward}`TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff`), so nondegeneracy may be
+  checked in any symplectic coordinates.
+* It depends only on the germ of $`F`, and on a boundaryless manifold, at a critical point of $`F`
   it is nondegeneracy of rank zero
-  (`IsNondegenerate.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`, in the namespace
-  `TauCeti.SmoothTwoForm`). Since `dφ_y` is invertible, `y` is critical for `F ∘ φ` exactly when
-  `φ y` is critical for `F` (`TauCeti.mvfderiv_comp_eq_zero_iff_of_isInvertible`), so the
-  invariance of nondegenerate rank-zero points under symplectic changes of coordinates follows
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegenerateRankZeroPoint_comp_right_iff` and
-  `TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff`).
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint)}`IsNondegenerate.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`). Since $`d\varphi_y` is invertible, $`y` is
+  critical for $`F \circ \varphi` exactly when $`\varphi y` is critical for $`F`
+  ({name}`TauCeti.mvfderiv_comp_eq_zero_iff_of_isInvertible`), so the invariance of nondegenerate
+  rank-zero points under symplectic changes of coordinates follows
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegenerateRankZeroPoint_comp_right_iff` and
+  {forward}`TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff`).
 
-By Williamson's classification on the transversal space, a nondegenerate point `x` has a
-**Williamson type** `(k_e, k_h, k_f)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt hσ F x k_e k_h k_f`): in suitable
-Darboux coordinates of the transversal space the transversal Hessians span the same space as `k_e`
-elliptic blocks, `k_h` hyperbolic blocks and `k_f` focus-focus pairs. Every nondegenerate point has
-a type and the type is unique
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint.exists_hasWilliamsonTypeAt`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt.unique`). If `ker dF_x` is coisotropic,
-as it is for Poisson-commuting components, `dF_x` has rank `r` and `dim M = 2 n`, then
-`k_e + k_h + 2 k_f = n - r` (`HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank`,
-in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`); at a critical point
-`k_e + k_h + 2 k_f = n` (`HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_mvfderiv_eq_zero`).
+By Williamson's classification on the transversal space, a nondegenerate point $`x` has a
+*Williamson type* $`(k_e, k_h, k_f)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt` applied to hσ, F, x, $`k_e`,
+$`k_h` and $`k_f`): in suitable Darboux coordinates of the transversal space the transversal
+Hessians span the same space as $`k_e` elliptic blocks, $`k_h` hyperbolic blocks and $`k_f`
+focus-focus pairs. Every nondegenerate point has a type and the type is unique
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint.exists_hasWilliamsonTypeAt`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt.unique`). If $`\ker dF_x` is
+coisotropic, as it is for Poisson-commuting components, $`dF_x` has rank $`r` and $`\dim M = 2 n`,
+then $`k_e + k_h + 2 k_f = n - r`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank)}`HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`); at a critical point
+$`k_e + k_h + 2 k_f = n`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_mvfderiv_eq_zero)}`HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_mvfderiv_eq_zero`).
 Like nondegeneracy, the type is intrinsic.
 
-* On a boundaryless manifold, in the preferred chart at `x`, it is the linear type
-  `TauCeti.SymplecticForm.HasWilliamsonTypeAt` of the coordinate expression of `F`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_iff_comp_extChartAt_symm`), so it is
-  unchanged when `F` is composed with a continuous linear equivalence
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff`).
-* It is invariant under symplectic changes of coordinates: with `φ` as above, `y` has type
-  `(k_e, k_h, k_f)` for `F ∘ φ` exactly when `φ y` has this type for `F`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_comp_right_iff`), and the same holds
-  for a parametrization by a symplectic vector space, such as a Darboux chart
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff`). The proof is that of the
-  invariance of nondegeneracy: the symplectomorphism of transversal spaces induced by `dφ_y`
+* On a boundaryless manifold, in the preferred chart at $`x`, it is the linear type
+  {name}`TauCeti.SymplecticForm.HasWilliamsonTypeAt` of the coordinate expression of $`F`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_iff_comp_extChartAt_symm`),
+  so it is unchanged when $`F` is composed with a continuous linear equivalence
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff`).
+* It is invariant under symplectic changes of coordinates: with $`\varphi` as above, $`y` has type
+  $`(k_e, k_h, k_f)` for $`F \circ \varphi` exactly when $`\varphi y` has this type for $`F`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_comp_right_iff`), and the
+  same holds for a parametrization by a symplectic vector space, such as a Darboux chart
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff`). The proof is that of the
+  invariance of nondegeneracy: the symplectomorphism of transversal spaces induced by $`d\varphi_y`
   carries one family of transversal Hessians to the other, and the Williamson type of a family is
   invariant under symplectomorphisms.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint hσ F x`: `F` is `C²` at `x` and the
-  critical Hessians of the functions `ℓ ∘ F`, for `ℓ` vanishing on the image of `dF_x`, descend to
-  the transversal space at `x` and form a nondegenerate family there.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt hσ F x k_e k_h k_f`: `x` is a
-  nondegenerate point of `F` whose transversal Hessians have Williamson type `(k_e, k_h, k_f)`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegeneratePoint` applied to hσ, F and x: $`F`
+  is $`C^2` at $`x` and the critical Hessians of the functions $`\mathcal{l} \circ F`, for
+  $`\mathcal{l}` vanishing on the image of $`dF_x`, descend to the transversal space at $`x` and
+  form a nondegenerate family there.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt` applied to hσ, F, x, $`k_e`,
+  $`k_h` and $`k_f`: $`x` is a nondegenerate point of $`F` whose transversal Hessians have
+  Williamson type $`(k_e, k_h, k_f)`.
 
 ## References
 
@@ -106,7 +115,7 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-! ### Nondegenerate points on manifolds -/
+/-! # Nondegenerate points on manifolds -/
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -117,20 +126,22 @@ namespace SmoothTwoForm.IsNondegenerate
 
 variable (hσ : σ.IsNondegenerate)
 
-/-- A point `x` is a **nondegenerate point** of a map `F : M → G` for a nondegenerate two-form `σ`
-when `F` is `C²` at `x` and, writing `U = ker dF_x`, the critical Hessians at `x` of the functions
-`ℓ ∘ F`, for `ℓ` vanishing on the image of `dF_x`, descend to the transversal space
-`U ⧸ (U ∩ U^σ)` of `(T_x M, σ_x)` and form a nondegenerate family there: their Hamiltonian
-endomorphisms generate a Cartan subalgebra of its symplectic Lie algebra. On a boundaryless
-manifold, in the preferred chart this is `TauCeti.SymplecticForm.IsNondegeneratePoint`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_comp_extChartAt_symm`), and at a
-critical point of `F` it is
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegenerateRankZeroPoint`. -/
+/-- A point {lean}`x` is a *nondegenerate point* of a map $`F : M \to G` for a nondegenerate
+two-form {lean}`σ` when {lean}`F` is $`C^2` at {lean}`x` and, writing $`U = \ker dF_x`, the critical
+Hessians at {lean}`x` of the functions $`\mathcal{l} \circ F`, for $`\mathcal{l}` vanishing on the
+image of $`dF_x`, descend to the transversal space $`U / (U \cap U^{\sigma})` of
+$`(T_x M, \sigma_x)` and form a nondegenerate family there: their Hamiltonian endomorphisms generate
+a Cartan subalgebra of its symplectic Lie algebra. On a boundaryless manifold, in the preferred
+chart this is {name}`TauCeti.SymplecticForm.IsNondegeneratePoint`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegeneratePoint_iff_comp_extChartAt_symm`),
+and at a critical point of {lean}`F` it is
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsNondegenerateRankZeroPoint`. -/
 structure IsNondegeneratePoint (F : M → G) (x : M) : Prop where
-  /-- The map is `C²` at the point. -/
+  /-- The map is $`C^2` at the point. -/
   contMDiffAt : ContMDiffAt I 𝓘(ℝ, G) 2 F x
-  /-- The critical Hessians of the functions `ℓ ∘ F` with `ℓ ∘ dF_x = 0` vanish on
-  `(U ∩ U^σ) × U` for `U = ker dF_x`, so they descend to the transversal space. -/
+  /-- The critical Hessians of the functions $`\mathcal{l} \circ F` with
+  $`\mathcal{l} \circ dF_x = 0` vanish on $`(U \cap U^{\sigma}) \times U` for $`U = \ker dF_x`, so
+  they descend to the transversal space. -/
   polar_criticalHessian_eq_zero : ∀ ℓ : G →L[ℝ] ℝ, ℓ.comp (mvfderiv I F x) = 0 →
     ∀ w ∈ (mvfderiv I F x).ker ⊓ (hσ.symplecticFormAt x).orthogonal (mvfderiv I F x).ker,
       ∀ u ∈ (mvfderiv I F x).ker,
@@ -145,10 +156,10 @@ structure IsNondegeneratePoint (F : M → G) (x : M) : Prop where
 
 variable {hσ} {F : M → G} {x : M}
 
-/-- The manifold notion of a nondegenerate point, unbundled: `F` is `C²` at `x` and the
-differential `dF_x` and the critical Hessians of the functions `ℓ ∘ F` are transversally
-nondegenerate for `σ` at `x`. This is the manifold counterpart of
-`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_fderiv_eq`. -/
+/-- The manifold notion of a nondegenerate point, unbundled: {lean}`F` is $`C^2` at {lean}`x` and
+the differential $`dF_x` and the critical Hessians of the functions $`\mathcal{l} \circ F` are
+transversally nondegenerate for {lean}`σ` at {lean}`x`. This is the manifold counterpart of
+{name}`TauCeti.SymplecticForm.isNondegeneratePoint_iff_of_fderiv_eq`. -/
 theorem isNondegeneratePoint_iff_isTransversallyNondegenerate :
     hσ.IsNondegeneratePoint F x ↔ ContMDiffAt I 𝓘(ℝ, G) 2 F x ∧
       SymplecticForm.IsTransversallyNondegenerate (hσ.symplecticFormAt x) (mvfderiv I F x)
@@ -167,19 +178,20 @@ theorem IsNondegeneratePoint.congr_of_eventuallyEq {F' : M → G}
   exact isNondegeneratePoint_iff_isTransversallyNondegenerate.2
     ⟨h₁.congr_of_eventuallyEq hF.symm, h₂⟩
 
-/-! ### The Williamson type of a point -/
+/-! # The Williamson type of a point -/
 
 variable {kₑ kₕ k_f : ℕ}
 
 variable (hσ) in
-/-- A point `x` has **Williamson type** `(kₑ, kₕ, k_f)` for a map `F : M → G` and a nondegenerate
-two-form `σ` when it is a nondegenerate point of `F` and the family of transversal Hessians, the
-critical Hessians at `x` of the functions `ℓ ∘ F` with `ℓ ∘ dF_x = 0` descended to the transversal
-space `U ⧸ (U ∩ U^σ)`, `U = ker dF_x`, has Williamson type `(kₑ, kₕ, k_f)`: in suitable Darboux
-coordinates of the transversal space it spans the same space as `kₑ` elliptic blocks, `kₕ`
-hyperbolic blocks and `k_f` focus-focus pairs. On a boundaryless manifold, in the preferred chart
-this is `TauCeti.SymplecticForm.HasWilliamsonTypeAt`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_iff_comp_extChartAt_symm`). -/
+/-- A point {lean}`x` has *Williamson type* $`(k_e, k_h, k_f)` for a map $`F : M \to G` and a
+nondegenerate two-form {lean}`σ` when it is a nondegenerate point of {lean}`F` and the family of
+transversal Hessians, the critical Hessians at {lean}`x` of the functions $`\mathcal{l} \circ F`
+with $`\mathcal{l} \circ dF_x = 0` descended to the transversal space $`U / (U \cap U^{\sigma})`,
+$`U = \ker dF_x`, has Williamson type $`(k_e, k_h, k_f)`: in suitable Darboux coordinates of the
+transversal space it spans the same space as {lean}`kₑ` elliptic blocks, {lean}`kₕ` hyperbolic
+blocks and {lean}`k_f` focus-focus pairs. On a boundaryless manifold, in the preferred chart this is
+{name}`TauCeti.SymplecticForm.HasWilliamsonTypeAt`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasWilliamsonTypeAt_iff_comp_extChartAt_symm`). -/
 def HasWilliamsonTypeAt (F : M → G) (x : M) (kₑ kₕ k_f : ℕ) : Prop :=
   ∃ h : hσ.IsNondegeneratePoint F x,
     ((hσ.symplecticFormAt x).reduction (mvfderiv I F x).ker).HasWilliamsonType
@@ -188,7 +200,7 @@ def HasWilliamsonTypeAt (F : M → G) (x : M) (kₑ kₕ k_f : ℕ) : Prop :=
           (criticalHessian I (ℓ.val ∘ F) x).toBilinForm.toQuadraticMap
           (h.polar_criticalHessian_eq_zero ℓ.val ℓ.property)) kₑ kₕ k_f
 
-/-- Unfolding `HasWilliamsonTypeAt`. -/
+/-- Unfolding {name}`HasWilliamsonTypeAt`. -/
 theorem hasWilliamsonTypeAt_iff :
     hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ∃ h : hσ.IsNondegeneratePoint F x,
       ((hσ.symplecticFormAt x).reduction (mvfderiv I F x).ker).HasWilliamsonType
@@ -198,10 +210,10 @@ theorem hasWilliamsonTypeAt_iff :
             (h.polar_criticalHessian_eq_zero ℓ.val ℓ.property)) kₑ kₕ k_f :=
   Iff.rfl
 
-/-- The manifold notion of the Williamson type of a point, unbundled: `F` is `C²` at `x` and the
-differential `dF_x` and the critical Hessians of the functions `ℓ ∘ F` have Williamson type
-`(kₑ, kₕ, k_f)` for `σ` at `x`. This is the manifold counterpart of
-`TauCeti.SymplecticForm.hasWilliamsonTypeAt_iff_of_fderiv_eq`. -/
+/-- The manifold notion of the Williamson type of a point, unbundled: {lean}`F` is $`C^2` at
+{lean}`x` and the differential $`dF_x` and the critical Hessians of the functions
+$`\mathcal{l} \circ F` have Williamson type $`(k_e, k_h, k_f)` for {lean}`σ` at {lean}`x`. This is
+the manifold counterpart of {name}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_iff_of_fderiv_eq`. -/
 theorem hasWilliamsonTypeAt_iff_hasTransversalWilliamsonType :
     hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ContMDiffAt I 𝓘(ℝ, G) 2 F x ∧
       SymplecticForm.HasTransversalWilliamsonType (hσ.symplecticFormAt x) (mvfderiv I F x)
@@ -218,9 +230,9 @@ theorem HasWilliamsonTypeAt.isNondegeneratePoint (h : hσ.HasWilliamsonTypeAt F 
     hσ.IsNondegeneratePoint F x :=
   h.1
 
-/-- **Existence of the Williamson type of a nondegenerate point.** Every nondegenerate point of `F`
-has a Williamson type: by Williamson's classification on the transversal space, its transversal
-Hessians span the same space as elliptic, hyperbolic and focus-focus blocks. -/
+/-- *Existence of the Williamson type of a nondegenerate point.* Every nondegenerate point of
+{lean}`F` has a Williamson type: by Williamson's classification on the transversal space, its
+transversal Hessians span the same space as elliptic, hyperbolic and focus-focus blocks. -/
 theorem IsNondegeneratePoint.exists_hasWilliamsonTypeAt (h : hσ.IsNondegeneratePoint F x) :
     ∃ kₑ kₕ k_f, hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f :=
   let ⟨kₑ, kₕ, k_f, ht⟩ := h.isNondegenerateQuadraticFamily.exists_hasWilliamsonType
@@ -232,17 +244,18 @@ theorem isNondegeneratePoint_iff_exists_hasWilliamsonTypeAt :
   ⟨IsNondegeneratePoint.exists_hasWilliamsonTypeAt,
     fun ⟨_, _, _, h⟩ ↦ h.isNondegeneratePoint⟩
 
-/-- **Uniqueness of the Williamson type of a point.** The numbers of elliptic, hyperbolic and
+/-- *Uniqueness of the Williamson type of a point.* The numbers of elliptic, hyperbolic and
 focus-focus components of a nondegenerate point of a map on a symplectic manifold are well
 defined. -/
 theorem HasWilliamsonTypeAt.unique {kₑ' kₕ' k_f' : ℕ} (h : hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f)
     (h' : hσ.HasWilliamsonTypeAt F x kₑ' kₕ' k_f') : kₑ = kₑ' ∧ kₕ = kₕ' ∧ k_f = k_f' :=
   h.2.unique h'.2
 
-/-- **The Williamson type and the rank.** If `ker dF_x` is coisotropic for `σ` at `x`, as it is
-when the functions `ℓ ∘ F` Poisson-commute at `x`, a point of Williamson type `(kₑ, kₕ, k_f)` at
-which `dF_x` has rank `r` on a manifold modelled on a space of dimension `2 n` satisfies
-`kₑ + kₕ + 2 k_f = n - r`: the transversal space has dimension `2 (n - r)`. -/
+/-- *The Williamson type and the rank.* If $`\ker dF_x` is coisotropic for {lean}`σ` at {lean}`x`,
+as it is when the functions $`\mathcal{l} \circ F` Poisson-commute at {lean}`x`, a point of
+Williamson type $`(k_e, k_h, k_f)` at which $`dF_x` has rank $`r` on a manifold modelled on a space
+of dimension $`2 n` satisfies $`k_e + k_h + 2 k_f = n - r`: the transversal space has dimension
+$`2 (n - r)`. -/
 theorem HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank
     (h : hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f)
     (hU : (hσ.symplecticFormAt x).IsCoisotropic (mvfderiv I F x).ker) :
@@ -254,9 +267,9 @@ theorem HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank
   have ht := h.2.two_mul_add_add_eq_finrank
   omega
 
-/-- **The Williamson type of a critical point fills the dimension.** On a manifold modelled on a
-space of dimension `2 n`, a critical point of `F` of Williamson type `(kₑ, kₕ, k_f)` satisfies
-`kₑ + kₕ + 2 k_f = n`. -/
+/-- *The Williamson type of a critical point fills the dimension.* On a manifold modelled on a space
+of dimension $`2 n`, a critical point of {lean}`F` of Williamson type $`(k_e, k_h, k_f)` satisfies
+$`k_e + k_h + 2 k_f = n`. -/
 theorem HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_mvfderiv_eq_zero
     (h : hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f) (h0 : mvfderiv I F x = 0) :
     2 * (kₑ + kₕ + 2 * k_f) = finrank ℝ E := by
@@ -286,10 +299,10 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- **Nondegenerate points in the preferred chart.** On a boundaryless manifold, `x` is a
-nondegenerate point of `F` exactly when the chart image of `x` is a nondegenerate point, in the
-linear sense, of the coordinate expression of `F` in the preferred chart at `x`, for the value of
-`σ` at `x` read on the model space. -/
+/-- *Nondegenerate points in the preferred chart.* On a boundaryless manifold, {lean}`x` is a
+nondegenerate point of {lean}`F` exactly when the chart image of {lean}`x` is a nondegenerate point,
+in the linear sense, of the coordinate expression of {lean}`F` in the preferred chart at {lean}`x`,
+for the value of {lean}`σ` at {lean}`x` read on the model space. -/
 theorem isNondegeneratePoint_iff_comp_extChartAt_symm :
     hσ.IsNondegeneratePoint F x ↔
       SymplecticForm.IsNondegeneratePoint (E := E) (hσ.symplecticFormAt x)
@@ -302,9 +315,9 @@ theorem isNondegeneratePoint_iff_comp_extChartAt_symm :
     mvfderiv_eq_fderiv_comp_extChartAt_symm, contMDiffAt_iff_contDiffAt_comp_extChartAt_symm]
   exact (SymplecticForm.isNondegeneratePoint_iff_of_fderiv_eq rfl).symm
 
-/-- **Comparison with rank zero.** On a boundaryless manifold, at a critical point of `F` the
-transversal space is the whole tangent space, and `x` is a nondegenerate point exactly when it is
-a nondegenerate rank-zero point. -/
+/-- *Comparison with rank zero.* On a boundaryless manifold, at a critical point of {lean}`F` the
+transversal space is the whole tangent space, and {lean}`x` is a nondegenerate point exactly when it
+is a nondegenerate rank-zero point. -/
 theorem isNondegeneratePoint_iff_isNondegenerateRankZeroPoint (h : mvfderiv I F x = 0) :
     hσ.IsNondegeneratePoint F x ↔ hσ.IsNondegenerateRankZeroPoint F x := by
   rw [isNondegeneratePoint_iff_comp_extChartAt_symm,
@@ -312,10 +325,10 @@ theorem isNondegeneratePoint_iff_isNondegenerateRankZeroPoint (h : mvfderiv I F 
   rw [mvfderiv_eq_fderiv_comp_extChartAt_symm] at h
   exact SymplecticForm.isNondegeneratePoint_iff_isNondegenerateRankZeroPoint h
 
-/-- **The Williamson type in the preferred chart.** On a boundaryless manifold, `x` has Williamson
-type `(kₑ, kₕ, k_f)` for `F` exactly when the chart image of `x` has this type, in the linear
-sense, for the coordinate expression of `F` in the preferred chart at `x` and the value of `σ` at
-`x` read on the model space. -/
+/-- *The Williamson type in the preferred chart.* On a boundaryless manifold, {lean}`x` has
+Williamson type $`(k_e, k_h, k_f)` for {lean}`F` exactly when the chart image of {lean}`x` has this
+type, in the linear sense, for the coordinate expression of {lean}`F` in the preferred chart at
+{lean}`x` and the value of {lean}`σ` at {lean}`x` read on the model space. -/
 theorem hasWilliamsonTypeAt_iff_comp_extChartAt_symm :
     hσ.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔
       SymplecticForm.HasWilliamsonTypeAt (E := E) (hσ.symplecticFormAt x)
@@ -328,9 +341,9 @@ theorem hasWilliamsonTypeAt_iff_comp_extChartAt_symm :
     mvfderiv_eq_fderiv_comp_extChartAt_symm, contMDiffAt_iff_contDiffAt_comp_extChartAt_symm]
   exact (SymplecticForm.hasWilliamsonTypeAt_iff_of_fderiv_eq rfl).symm
 
-/-- **Invariance of the Williamson type under linear changes of the values.** On a boundaryless
-manifold, composing `F` with a continuous linear equivalence `A : G ≃ G'` does not change the
-Williamson type of a point. -/
+/-- *Invariance of the Williamson type under linear changes of the values.* On a boundaryless
+manifold, composing {lean}`F` with a continuous linear equivalence $`A : G \simeq G'` does not
+change the Williamson type of a point. -/
 @[simp]
 theorem hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff {G' : Type*} [NormedAddCommGroup G']
     [NormedSpace ℝ G'] (A : G ≃L[ℝ] G') :
@@ -339,7 +352,7 @@ theorem hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff {G' : Type*} [NormedA
     Function.comp_assoc]
   exact SymplecticForm.hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff A
 
-/-! ### Symplectic changes of coordinates -/
+/-! # Symplectic changes of coordinates -/
 
 section Comp
 
@@ -348,10 +361,12 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [ChartedSpace H' N] {φ : N → M} {y : N}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- The common core of the invariance theorems: if `φ` is `C²` at `y` with invertible differential
-`dφ_y`, which carries a symplectic form `η` on `T_y N` to `σ` at `φ y`, and `F` is `C²` at `φ y`,
-then `dφ_y` is a linear symplectomorphism through which the differential of `F ∘ φ` is that of
-`F`, and the critical Hessians of the functions `ℓ ∘ F ∘ φ` are those of the functions `ℓ ∘ F`. -/
+/-- The common core of the invariance theorems: if {lean}`φ` is $`C^2` at {lean}`y` with invertible
+differential $`d\varphi_y`, which carries a symplectic form {lean}`η` on $`T_y N` to {lean}`σ` at
+{lean}`φ y`, and {lean}`F` is $`C^2` at {lean}`φ y`, then $`d\varphi_y` is a linear
+symplectomorphism through which the differential of $`F \circ \varphi` is that of {lean}`F`, and the
+critical Hessians of the functions $`\mathcal{l} \circ F \circ \varphi` are those of the functions
+$`\mathcal{l} \circ F`. -/
 private theorem exists_isSymplectomorphism_of_comp_right
     (η : SymplecticForm (TangentSpace I' y)) (hφ : ContMDiffAt I' I 2 φ y)
     (hinv : (mfderiv I' I φ y).IsInvertible)
@@ -378,8 +393,8 @@ private theorem exists_isSymplectomorphism_of_comp_right
     (ℓ.contMDiff.contMDiffAt.comp _ hF) hφ hcrit, ← he,
     ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
-/-- The Williamson type of `φ y` for `F`, read through `dφ_y` on the unbundled data of `F ∘ φ` at
-`y`. -/
+/-- The Williamson type of {lean}`φ y` for {lean}`F`, read through $`d\varphi_y` on the unbundled
+data of $`F \circ \varphi` at {lean}`y`. -/
 private theorem hasWilliamsonTypeAt_iff_comp_right_aux
     (η : SymplecticForm (TangentSpace I' y)) (hφ : ContMDiffAt I' I 2 φ y)
     (hinv : (mfderiv I' I φ y).IsInvertible)
@@ -396,11 +411,12 @@ private theorem hasWilliamsonTypeAt_iff_comp_right_aux
     hasWilliamsonTypeAt_iff_hasTransversalWilliamsonType]
   exact ⟨fun ⟨_, h⟩ ↦ ⟨hF, h⟩, fun ⟨_, h⟩ ↦ ⟨hF.comp y hφ, h⟩⟩
 
-/-- **Invariance of the Williamson type under symplectic changes of coordinates.** Let `M` be
-boundaryless, let `τ` be a nondegenerate two-form on a boundaryless manifold `N` and let
-`φ : N → M` be `C²` at `y`, with invertible differential there, pulling `σ` back to `τ` at `y`.
-For `F` which is `C²` at `φ y`, the point `y` has Williamson type `(kₑ, kₕ, k_f)` for `F ∘ φ` and
-`τ` exactly when `φ y` has this type for `F` and `σ`. -/
+/-- *Invariance of the Williamson type under symplectic changes of coordinates.* Let {lean}`M` be
+boundaryless, let {lean}`τ` be a nondegenerate two-form on a boundaryless manifold {lean}`N` and let
+$`\varphi : N \to M` be $`C^2` at {lean}`y`, with invertible differential there, pulling {lean}`σ`
+back to {lean}`τ` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the point {lean}`y`
+has Williamson type $`(k_e, k_h, k_f)` for $`F \circ \varphi` and {lean}`τ` exactly when {lean}`φ y`
+has this type for {lean}`F` and {lean}`σ`. -/
 theorem hasWilliamsonTypeAt_comp_right_iff [IsManifold I' ∞ N] {τ : SmoothTwoForm I' N}
     (hτ : τ.IsNondegenerate) (hφ : ContMDiffAt I' I 2 φ y)
     (hinv : (mfderiv I' I φ y).IsInvertible)
@@ -412,11 +428,12 @@ theorem hasWilliamsonTypeAt_comp_right_iff [IsManifold I' ∞ N] {τ : SmoothTwo
     (fun u w ↦ (hστ u w).trans (symplecticFormAt_apply hτ y u w).symm) hF)
   exact hasWilliamsonTypeAt_iff_hasTransversalWilliamsonType
 
-/-- **The Williamson type in symplectic coordinates.** Let `φ : E' → M` be a map from a symplectic
-vector space `(E', ω₀)` into the boundaryless manifold `M`, such as the inverse of a Darboux chart,
-which is `C²` at `y`, has invertible differential there and pulls `σ` back to `ω₀` at `y`. For `F`
-which is `C²` at `φ y`, the point `y` has Williamson type `(kₑ, kₕ, k_f)` for the coordinate
-expression `F ∘ φ`, in the linear sense, exactly when `φ y` has this type for `F`. -/
+/-- *The Williamson type in symplectic coordinates.* Let $`\varphi : E' \to M` be a map from a
+symplectic vector space $`(E', \omega_0)` into the boundaryless manifold {lean}`M`, such as the
+inverse of a Darboux chart, which is $`C^2` at {lean}`y`, has invertible differential there and
+pulls {lean}`σ` back to {lean}`ω₀` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the
+point {lean}`y` has Williamson type $`(k_e, k_h, k_f)` for the coordinate expression
+$`F \circ \varphi`, in the linear sense, exactly when {lean}`φ y` has this type for {lean}`F`. -/
 theorem _root_.TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff
     (ω₀ : SymplecticForm E') {φ : E' → M} {y : E'} (hφ : ContMDiffAt 𝓘(ℝ, E') I 2 φ y)
     (hinv : (mfderiv 𝓘(ℝ, E') I φ y).IsInvertible)
@@ -437,10 +454,12 @@ theorem _root_.TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff
   -- The two sides differ only in the instances on `E'` and on `TangentSpace 𝓘(ℝ, E') y`.
   exact Iff.rfl
 
-/-- **Invariance under symplectic changes of coordinates.** Let `M` be boundaryless, let `τ` be a
-nondegenerate two-form on a boundaryless manifold `N` and let `φ : N → M` be `C²` at `y`, with
-invertible differential there, pulling `σ` back to `τ` at `y`. For `F` which is `C²` at `φ y`, the
-point `y` is a nondegenerate point of `F ∘ φ` for `τ` exactly when `φ y` is one of `F` for `σ`. -/
+/-- *Invariance under symplectic changes of coordinates.* Let {lean}`M` be boundaryless, let
+{lean}`τ` be a nondegenerate two-form on a boundaryless manifold {lean}`N` and let
+$`\varphi : N \to M` be $`C^2` at {lean}`y`, with invertible differential there, pulling {lean}`σ`
+back to {lean}`τ` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the point {lean}`y` is
+a nondegenerate point of $`F \circ \varphi` for {lean}`τ` exactly when {lean}`φ y` is one of
+{lean}`F` for {lean}`σ`. -/
 theorem isNondegeneratePoint_comp_right_iff [IsManifold I' ∞ N] {τ : SmoothTwoForm I' N}
     (hτ : τ.IsNondegenerate) (hφ : ContMDiffAt I' I 2 φ y)
     (hinv : (mfderiv I' I φ y).IsInvertible)
@@ -452,11 +471,12 @@ theorem isNondegeneratePoint_comp_right_iff [IsManifold I' ∞ N] {τ : SmoothTw
     isNondegeneratePoint_iff_exists_hasWilliamsonTypeAt]
   exact exists₃_congr fun _ _ _ ↦ hasWilliamsonTypeAt_comp_right_iff hτ hφ hinv hστ hF
 
-/-- **Nondegenerate points in symplectic coordinates.** Let `φ : E' → M` be a map from a symplectic
-vector space `(E', ω₀)` into the boundaryless manifold `M`, such as the inverse of a Darboux chart,
-which is `C²` at `y`, has invertible differential there and pulls `σ` back to `ω₀` at `y`. For `F`
-which is `C²` at `φ y`, the point `y` is a nondegenerate point of the coordinate expression `F ∘ φ`,
-in the linear sense, exactly when `φ y` is a nondegenerate point of `F`. -/
+/-- *Nondegenerate points in symplectic coordinates.* Let $`\varphi : E' \to M` be a map from a
+symplectic vector space $`(E', \omega_0)` into the boundaryless manifold {lean}`M`, such as the
+inverse of a Darboux chart, which is $`C^2` at {lean}`y`, has invertible differential there and
+pulls {lean}`σ` back to {lean}`ω₀` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the
+point {lean}`y` is a nondegenerate point of the coordinate expression $`F \circ \varphi`, in the
+linear sense, exactly when {lean}`φ y` is a nondegenerate point of {lean}`F`. -/
 theorem _root_.TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff
     (ω₀ : SymplecticForm E') {φ : E' → M} {y : E'} (hφ : ContMDiffAt 𝓘(ℝ, E') I 2 φ y)
     (hinv : (mfderiv 𝓘(ℝ, E') I φ y).IsInvertible)
@@ -469,11 +489,12 @@ theorem _root_.TauCeti.SymplecticForm.isNondegeneratePoint_comp_right_iff
   exact exists₃_congr fun _ _ _ ↦
     SymplecticForm.hasWilliamsonTypeAt_comp_right_iff ω₀ hφ hinv hσω hF
 
-/-- **Invariance of rank-zero nondegeneracy under symplectic changes of coordinates.** Let `M` be
-boundaryless, let `τ` be a nondegenerate two-form on a boundaryless manifold `N` and let
-`φ : N → M` be `C²` at `y`, with invertible differential there, pulling `σ` back to `τ` at `y`.
-For `F` which is `C²` at `φ y`, the point `y` is a nondegenerate rank-zero point of `F ∘ φ` for `τ`
-exactly when `φ y` is one of `F` for `σ`. -/
+/-- *Invariance of rank-zero nondegeneracy under symplectic changes of coordinates.* Let {lean}`M`
+be boundaryless, let {lean}`τ` be a nondegenerate two-form on a boundaryless manifold {lean}`N` and
+let $`\varphi : N \to M` be $`C^2` at {lean}`y`, with invertible differential there, pulling
+{lean}`σ` back to {lean}`τ` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the point
+{lean}`y` is a nondegenerate rank-zero point of $`F \circ \varphi` for {lean}`τ` exactly when
+{lean}`φ y` is one of {lean}`F` for {lean}`σ`. -/
 theorem isNondegenerateRankZeroPoint_comp_right_iff [IsManifold I' ∞ N] {τ : SmoothTwoForm I' N}
     (hτ : τ.IsNondegenerate) (hφ : ContMDiffAt I' I 2 φ y)
     (hinv : (mfderiv I' I φ y).IsInvertible)
@@ -488,12 +509,12 @@ theorem isNondegenerateRankZeroPoint_comp_right_iff [IsManifold I' ∞ N] {τ : 
     exact isNondegeneratePoint_comp_right_iff hτ hφ hinv hστ hF
   · exact iff_of_false (fun h' ↦ h (h0.1 h'.mvfderiv_eq_zero)) fun h' ↦ h h'.mvfderiv_eq_zero
 
-/-- **Nondegenerate rank-zero points in symplectic coordinates.** Let `φ : E' → M` be a map from a
-symplectic vector space `(E', ω₀)` into the boundaryless manifold `M`, such as the inverse of a
-Darboux chart, which is `C²` at `y`, has invertible differential there and pulls `σ` back to `ω₀`
-at `y`. For `F` which is `C²` at `φ y`, the point `y` is a nondegenerate rank-zero point of the
-coordinate expression `F ∘ φ`, in the linear sense, exactly when `φ y` is a nondegenerate rank-zero
-point of `F`. -/
+/-- *Nondegenerate rank-zero points in symplectic coordinates.* Let $`\varphi : E' \to M` be a map
+from a symplectic vector space $`(E', \omega_0)` into the boundaryless manifold {lean}`M`, such as
+the inverse of a Darboux chart, which is $`C^2` at {lean}`y`, has invertible differential there and
+pulls {lean}`σ` back to {lean}`ω₀` at {lean}`y`. For {lean}`F` which is $`C^2` at {lean}`φ y`, the
+point {lean}`y` is a nondegenerate rank-zero point of the coordinate expression $`F \circ \varphi`,
+in the linear sense, exactly when {lean}`φ y` is a nondegenerate rank-zero point of {lean}`F`. -/
 theorem _root_.TauCeti.SymplecticForm.isNondegenerateRankZeroPoint_comp_right_iff
     (ω₀ : SymplecticForm E') {φ : E' → M} {y : E'} (hφ : ContMDiffAt 𝓘(ℝ, E') I 2 φ y)
     (hinv : (mfderiv 𝓘(ℝ, E') I φ y).IsInvertible)

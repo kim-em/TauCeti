@@ -10,76 +10,87 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.OrbitB
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.Geometry.Manifold.GroupAction.Orbit
 import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The embedding version of cotangent reduction
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`, with cotangent moment map
-`⟨μ(q, p), ξ⟩ = p(ξ_Q(q))` (`TauCeti.CotangentBundle.momentMap`), and let `c ∈ 𝔤*` be any value,
-with coadjoint stabilizer `G_c`, orbit projections `ρ : Q → Q ⧸ G` and `ρ_c : Q → Q ⧸ G_c`, and
-projection `σ : Q ⧸ G_c → Q ⧸ G` of the orbit bundle. Fix a `G_c`-invariant one-form `α` on `Q`
-with `α(ξ_Q) = -c(ξ)`, such as `⟨c, A⟩` for a principal connection `A`, and let `β_c` be the
-two-form on `Q ⧸ G_c` with `ρ_c^* β_c = dα`. Besides the fibration version
-(`TauCeti.CotangentBundle.fibrationReducedSpaceDiffeomorph`), cotangent reduction has an
-*embedding version*: the reduced space `T*Q //_c G = μ⁻¹(c) / G_c` maps by an injective symplectic
-immersion into the cotangent bundle of the orbit bundle, with its magnetic form,
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`, with cotangent moment map
+$`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))` ({name}`TauCeti.CotangentBundle.momentMap`), and let
+$`c \in \mathfrak{g}^*` be any value, with coadjoint stabilizer $`G_c`, orbit projections
+$`\rho : Q \to Q / G` and $`\rho_c : Q \to Q / G_c`, and projection $`\sigma : Q / G_c \to Q / G` of
+the orbit bundle. Fix a $`G_c`-invariant one-form $`\alpha` on $`Q` with $`\alpha(\xi_Q) = -c(\xi)`,
+such as $`\langle c, A\rangle` for a principal connection $`A`, and let $`\beta_c` be the two-form
+on $`Q / G_c` with $`\rho_c^* \beta_c = d\alpha`. Besides the fibration version
+({name}`TauCeti.CotangentBundle.fibrationReducedSpaceDiffeomorph`), cotangent reduction has an
+_embedding version_: the reduced space $`T^*Q /\!\!/_c G = \mu^{-1}(c) / G_c` maps by an injective
+symplectic immersion into the cotangent bundle of the orbit bundle, with its magnetic form,
 
-`μ⁻¹(c) / G_c ↪ (T*(Q ⧸ G_c), ω + π^* β_c)`,
+$`\mu^{-1}(c) / G_c \hookrightarrow (T^*(Q / G_c), \omega + \pi^* \beta_c)`,
 
-(`TauCeti.CotangentBundle.reducedSpaceEmbedding`), by sending the orbit of a covector `p` at `q` to
-the unique covector `p''` at `ρ_c q` with `p + α_q = p'' ∘ d(ρ_c)_q`, its magnetic reduced
-covector along `ρ_c` (`TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`). This map is
+({forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding`), by sending the orbit of a covector $`p`
+at $`q` to the unique covector $`p''` at $`\rho_c q` with $`p + \alpha_q = p'' \circ d(\rho_c)_q`,
+its magnetic reduced covector along $`\rho_c`
+({forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`). This map is
 
-* injective (`TauCeti.CotangentBundle.reducedSpaceEmbedding_injective`) and smooth
-  (`TauCeti.CotangentBundle.contMDiff_reducedSpaceEmbedding`);
-* symplectic: it pulls `ω + π^* β_c` back to the reduced symplectic form of the
+* injective ({forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding_injective`) and smooth
+  ({forward}`TauCeti.CotangentBundle.contMDiff_reducedSpaceEmbedding`);
+* symplectic: it pulls $`\omega + \pi^* \beta_c` back to the reduced symplectic form of the
   Marsden–Weinstein–Meyer theorem
-  (`TauCeti.CotangentBundle.mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback`), so its
-  differential is injective (`TauCeti.CotangentBundle.injective_mfderiv_reducedSpaceEmbedding`);
-* onto the covectors vanishing on the vertical tangent vectors of `σ`
-  (`TauCeti.CotangentBundle.range_reducedSpaceEmbedding`), so, on a nonempty `Q`, onto all of
-  `T*(Q ⧸ G_c)` exactly when the infinitesimal stabilizer `𝔤_c` of `c` is all of `𝔤`
-  (`TauCeti.CotangentBundle.surjective_reducedSpaceEmbedding_iff`).
+  ({forward}`TauCeti.CotangentBundle.mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback`),
+  so its differential is injective
+  ({forward}`TauCeti.CotangentBundle.injective_mfderiv_reducedSpaceEmbedding`);
+* onto the covectors vanishing on the vertical tangent vectors of $`\sigma`
+  ({forward}`TauCeti.CotangentBundle.range_reducedSpaceEmbedding`), so, on a nonempty $`Q`, onto all
+  of $`T\cdot(Q / G_c)` exactly when the infinitesimal stabilizer $`\mathfrak{g}_c` of $`c` is all
+  of $`\mathfrak{g}` ({forward}`TauCeti.CotangentBundle.surjective_reducedSpaceEmbedding_iff`).
 
-When `𝔤_c = 𝔤`, `σ` is a local diffeomorphism and the map is onto; for a value `c` fixed by the
-coadjoint action `σ` is the identity of `Q ⧸ G`, and this recovers the magnetic model of
-`T*Q //_c G` as all of `T*(Q ⧸ G)`. Otherwise the fibres of `σ`, the coadjoint orbits of `c`, have
-positive dimension, and the image misses the covectors not vanishing along them.
+When $`\mathfrak{g}_c = \mathfrak{g}`, $`\sigma` is a local diffeomorphism and the map is onto; for
+a value $`c` fixed by the coadjoint action $`\sigma` is the identity of $`Q / G`, and this recovers
+the magnetic model of $`T^*Q /\!\!/_c G` as all of $`T\cdot(Q / G)`. Otherwise the fibres of
+$`\sigma`, the coadjoint orbits of $`c`, have positive dimension, and the image misses the covectors
+not vanishing along them.
 
-The map is the orbit-bundle diffeomorphism `μ⁻¹(c) / G_c ≅ σ^* T*(Q ⧸ G)` followed by the pullback
-of covectors along `σ`. The first part of the file studies that pullback for any smooth map
-`σ : B_c → B`: the map `σ^* T*B → T*B_c`, `w ↦ w ∘ dσ`
-(`TauCeti.CotangentBundle.pullbackCotangentMap`), is smooth, injective when every `dσ_b` is onto,
-with image the covectors vanishing on `ker dσ`, and it pulls the Liouville and canonical forms of
-`T*B_c` back to those of `T*B` along `Bundle.Pullback.lift σ`
-(`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_liouvilleForm`,
-`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_symplecticForm`). Hence it pulls the
-magnetic form `ω_{B_c} + π^* β` back to the Sternberg form, the restriction of
-`pr₁^* ω_B + pr₂^* β` to the fibre product `σ^* T*B = T*B ×_B B_c`
-(`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_symplecticForm_add_mpullback`).
+The map is the orbit-bundle diffeomorphism $`\mu^{-1}(c) / G_c \cong \sigma^* T^*(Q / G)` followed
+by the pullback of covectors along $`\sigma`. The first part of the file studies that pullback for
+any smooth map $`\sigma : B_c \to B`: the map $`\sigma^* T^*B \to T^*B_c`,
+$`w \mapsto w \circ d\sigma` ({forward}`TauCeti.CotangentBundle.pullbackCotangentMap`), is smooth,
+injective when every $`d\sigma_b` is onto, with image the covectors vanishing on $`\ker d\sigma`,
+and it pulls the Liouville and canonical forms of $`T\cdot B_c` back to those of $`T\cdot B` along
+{forward_lean}`Bundle.Pullback.lift σ`
+({forward}`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_liouvilleForm`,
+{forward}`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_symplecticForm`). Hence it pulls
+the magnetic form $`\omega_{B_c} + \pi^* \beta` back to the Sternberg form, the restriction of
+$`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta` to the fibre product
+$`\sigma^* T^*B = T^*B \times_B B_c`
+({forward}`TauCeti.CotangentBundle.mpullback_pullbackCotangentMap_symplecticForm_add_mpullback`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.pullbackCotangentMap`: the map `σ^* T*B → T*B_c`, `w ↦ w ∘ dσ`.
-* `TauCeti.CotangentBundle.reducedSpaceEmbedding`: the embedding `μ⁻¹(c) / G_c → T*(Q ⧸ G_c)`.
+* {forward}`TauCeti.CotangentBundle.pullbackCotangentMap`: the map $`\sigma^* T^*B \to T^*B_c`,
+  $`w \mapsto w \circ d\sigma`.
+* {forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding`: the embedding
+  $`\mu^{-1}(c) / G_c \to T\cdot(Q / G_c)`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`: the embedding sends the orbit of `p` to the
-  covector `p''` with `p + α_q = p'' ∘ d(ρ_c)_q`.
-* `TauCeti.CotangentBundle.mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback`: it pulls
-  the magnetic form `ω + π^* β_c` back to the reduced symplectic form.
-* `TauCeti.CotangentBundle.range_reducedSpaceEmbedding`,
-  `TauCeti.CotangentBundle.surjective_reducedSpaceEmbedding_iff`: its image, and the criterion
-  `𝔤_c = 𝔤` for it to be onto.
+* {forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`: the embedding sends the orbit of $`p`
+  to the covector $`p''` with $`p + \alpha_q = p'' \circ d(\rho_c)_q`.
+* {forward}`TauCeti.CotangentBundle.mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback`:
+  it pulls the magnetic form $`\omega + \pi^* \beta_c` back to the reduced symplectic form.
+* {forward}`TauCeti.CotangentBundle.range_reducedSpaceEmbedding`,
+  {forward}`TauCeti.CotangentBundle.surjective_reducedSpaceEmbedding_iff`: its image, and the
+  criterion $`\mathfrak{g}_c = \mathfrak{g}` for it to be onto.
 
 ## References
 
-* Juan-Pablo Ortega and Tudor S. Ratiu, *Cotangent bundle reduction*, in *Encyclopedia of
+* Juan-Pablo Ortega and Tudor S. Ratiu, _Cotangent bundle reduction_, in *Encyclopedia of
   Mathematical Physics*, Elsevier, 2006 (the embedding version of cotangent reduction, onto exactly
-  when `𝔤_c = 𝔤`).
+  when $`\mathfrak{g}_c = \mathfrak{g}`).
 * Jerrold E. Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor S. Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, §2.2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, §2.2
   (cotangent bundle reduction, embedding version).
 -/
 
@@ -101,22 +112,23 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   {K : Type*} [FunLike K Bc B] {σ : K}
 
 variable (IB IBc σ) in
-/-- The map `σ^* T*B → T*B_c` which pulls covectors back along the differential of `σ : B_c → B`:
-a covector `w` at `σ b`, read in the fibre of `σ^* T*B` over `b`, goes to the covector
-`w ∘ dσ_b` at `b`. -/
+/-- The map $`\sigma^* T^*B \to T^*B_c` which pulls covectors back along the differential of
+$`\sigma : B_c \to B`: a covector {lean}`w` at $`\sigma b`, read in the fibre of $`\sigma^* T^*B`
+over $`b`, goes to the covector $`w \circ d\sigma_b` at $`b`. -/
 noncomputable def pullbackCotangentMap
     (w : TotalSpace (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)) :
     CotangentBundle IBc Bc :=
   TotalSpace.mk' (EBc →L[ℝ] ℝ) w.proj ((Pullback.lift σ w).snd ∘L mfderiv IBc IB σ w.proj)
 
-/-- The map `σ^* T*B → T*B_c` lies over the identity of `B_c`. -/
+/-- The map $`\sigma^* T^*B \to T^*B_c` lies over the identity of $`B_c`. -/
 @[simp]
 theorem proj_pullbackCotangentMap
     (w : TotalSpace (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)) :
     (pullbackCotangentMap IB IBc σ w).proj = w.proj :=
   (rfl)
 
-/-- The covector `w ∘ dσ_b` pairs a tangent vector `v` at `b` with `w(dσ_b v)`. -/
+/-- The covector $`w \circ d\sigma_b` pairs a tangent vector {lean}`v` at $`b` with
+$`w(d\sigma_b(v))`. -/
 @[simp]
 theorem pullbackCotangentMap_snd_apply
     (w : TotalSpace (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ))
@@ -124,14 +136,14 @@ theorem pullbackCotangentMap_snd_apply
     (pullbackCotangentMap IB IBc σ w).snd v = (Pullback.lift σ w).snd (mfderiv IBc IB σ w.proj v) :=
   (rfl)
 
-/-- A point `w` of `σ^* T*B` and its pullback `w ∘ dσ_b` are related by the cotangent relation of
-`σ`. -/
+/-- A point {lean}`w` of $`\sigma^* T^*B` and its pullback $`w \circ d\sigma_b` are related by the
+cotangent relation of {lean}`σ`. -/
 theorem cotangentRel_pullbackCotangentMap
     (w : TotalSpace (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)) :
     cotangentRel IBc IB σ (pullbackCotangentMap IB IBc σ w) (Pullback.lift σ w) :=
   (cotangentRel_iff IBc IB σ _ _).2 ⟨rfl, rfl⟩
 
-/-- **Pulling covectors back along a map with surjective differentials is injective.** -/
+/-- *Pulling covectors back along a map with surjective differentials is injective.* -/
 theorem pullbackCotangentMap_injective (hσ : ∀ b, Surjective (mfderiv IBc IB σ b)) :
     Injective (pullbackCotangentMap IB IBc σ) := by
   rintro ⟨b, p⟩ ⟨b', p'⟩ h
@@ -144,9 +156,9 @@ theorem pullbackCotangentMap_injective (hσ : ∀ b, Surjective (mfderiv IBc IB 
   obtain ⟨v, rfl⟩ := hσ b u
   exact DFunLike.congr_fun hp v
 
-/-- **The image of `σ^* T*B` in `T*B_c`.** Where every `dσ_b` has a continuous right inverse, the
-covectors `w ∘ dσ_b` are exactly the covectors on `B_c` which vanish on the vertical vectors
-`ker dσ_b`. -/
+/-- *The image of $`\sigma^* T^*B` in $`T\cdot B_c`.* Where every $`d\sigma_b` has a continuous
+right inverse, the covectors $`w \circ d\sigma_b` are exactly the covectors on $`B_c` which vanish
+on the vertical vectors $`\ker d\sigma_b`. -/
 theorem range_pullbackCotangentMap (hσ : ∀ b, (mfderiv IBc IB σ b).HasRightInverse) :
     range (pullbackCotangentMap IB IBc σ) =
       {z | ∀ v, mfderiv IBc IB σ z.proj v = 0 → z.snd v = 0} := by
@@ -156,9 +168,9 @@ theorem range_pullbackCotangentMap (hσ : ∀ b, (mfderiv IBc IB σ b).HasRightI
   rintro ⟨w, rfl⟩ v hv
   exact (pullbackCotangentMap_snd_apply w v).trans ((congrArg _ hv).trans (map_zero _))
 
-/-- **Pulling covectors back along `σ` is onto exactly when `σ` is an immersion.** Where every
-`dσ_b` has a continuous right inverse, every covector on `B_c` is a pullback `w ∘ dσ_b` exactly when
-every `dσ_b` is injective. -/
+/-- *Pulling covectors back along {lean}`σ` is onto exactly when {lean}`σ` is an immersion.* Where
+every $`d\sigma_b` has a continuous right inverse, every covector on $`B_c` is a pullback
+$`w \circ d\sigma_b` exactly when every $`d\sigma_b` is injective. -/
 theorem surjective_pullbackCotangentMap_iff (hσ : ∀ b, (mfderiv IBc IB σ b).HasRightInverse) :
     Surjective (pullbackCotangentMap IB IBc σ) ↔ ∀ b, Injective (mfderiv IBc IB σ b) := by
   rw [← range_eq_univ, range_pullbackCotangentMap hσ, eq_univ_iff_forall]
@@ -173,16 +185,17 @@ section Smooth
 
 variable [IsManifold IBc ∞ Bc] [IsManifold IB ∞ B] [ContinuousMapClass K Bc B]
 
-/-- **Pulling covectors back along a smooth map is smooth** as a map `σ^* T*B → T*B_c`. -/
+/-- *Pulling covectors back along a smooth map is smooth* as a map $`\sigma^* T^*B \to T^*B_c`. -/
 theorem contMDiff_pullbackCotangentMap (hσ : ContMDiff IBc IB ∞ σ) :
     ContMDiff (IBc.prod 𝓘(ℝ, EB →L[ℝ] ℝ)) (IBc.prod 𝓘(ℝ, EBc →L[ℝ] ℝ)) ∞
       (pullbackCotangentMap IB IBc σ) :=
   contMDiff_mk_comp_mfderiv (fun _ ↦ rfl) (Bundle.Pullback.contMDiff_lift σ hσ)
     (contMDiff_proj _) hσ (by simp)
 
-/-- **The Liouville form under pullback of covectors.** For a smooth map `σ : B_c → B`, the map
-`σ^* T*B → T*B_c`, `w ↦ w ∘ dσ`, pulls the Liouville form of `T*B_c` back to the pullback of the
-Liouville form of `T*B` along the canonical map `Bundle.Pullback.lift σ : σ^* T*B → T*B`. -/
+/-- *The Liouville form under pullback of covectors.* For a smooth map $`\sigma : B_c \to B`, the
+map $`\sigma^* T^*B \to T^*B_c`, $`w \mapsto w \circ d\sigma`, pulls the Liouville form of
+$`T\cdot B_c` back to the pullback of the Liouville form of $`T\cdot B` along the canonical map
+{lean}`Bundle.Pullback.lift σ` $`: \sigma^* T^*B \to T^*B`. -/
 theorem mpullback_pullbackCotangentMap_liouvilleForm
     [ContMDiffVectorBundle ∞ (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)
       IBc]
@@ -209,10 +222,10 @@ theorem mpullback_pullbackCotangentMap_liouvilleForm
     mfderiv_comp_apply w (hσ.mdifferentiableAt (by simp)) ((hq w).mdifferentiableAt (by simp))]
   exact pullbackCotangentMap_snd_apply w _
 
-/-- **The canonical form under pullback of covectors.** For a smooth map `σ : B_c → B`, the map
-`σ^* T*B → T*B_c`, `w ↦ w ∘ dσ`, pulls the canonical symplectic form of `T*B_c` back to the
-pullback of the canonical symplectic form of `T*B` along the canonical map
-`Bundle.Pullback.lift σ : σ^* T*B → T*B`. -/
+/-- *The canonical form under pullback of covectors.* For a smooth map $`\sigma : B_c \to B`, the
+map $`\sigma^* T^*B \to T^*B_c`, $`w \mapsto w \circ d\sigma`, pulls the canonical symplectic form
+of $`T\cdot B_c` back to the pullback of the canonical symplectic form of $`T\cdot B` along the
+canonical map {lean}`Bundle.Pullback.lift σ` $`: \sigma^* T^*B \to T^*B`. -/
 theorem mpullback_pullbackCotangentMap_symplecticForm
     [ContMDiffVectorBundle ∞ (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)
       IBc]
@@ -225,11 +238,12 @@ theorem mpullback_pullbackCotangentMap_symplecticForm
     ← SmoothForm.mextDerivₗ_mpullback, ← SmoothForm.mextDerivₗ_mpullback,
     mpullback_pullbackCotangentMap_liouvilleForm hσ]
 
-/-- **The Sternberg form is a pulled back magnetic form.** For a smooth map `σ : B_c → B` and a
-two-form `β` on `B_c`, the map `σ^* T*B → T*B_c`, `w ↦ w ∘ dσ`, pulls the twisted form
-`ω_{B_c} + π^* β` of `T*B_c` back to the restriction of `pr₁^* ω_B + pr₂^* β` along
-`w ↦ (Bundle.Pullback.lift σ w, π w)`, which identifies `σ^* T*B` with the fibre product
-`T*B ×_B B_c`. -/
+/-- *The Sternberg form is a pulled back magnetic form.* For a smooth map $`\sigma : B_c \to B` and
+a two-form {lean}`β` on $`B_c`, the map $`\sigma^* T^*B \to T^*B_c`, $`w \mapsto w \circ d\sigma`,
+pulls the twisted form $`\omega_{B_c} + \pi^* \beta` of $`T\cdot B_c` back to the restriction of
+$`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta` along $`w \mapsto (\ell(w), \pi(w))`
+with $`\ell` the map {lean}`Bundle.Pullback.lift σ`, which identifies $`\sigma^* T^*B` with the
+fibre product $`T^*B \times_B B_c`. -/
 theorem mpullback_pullbackCotangentMap_symplecticForm_add_mpullback
     [ContMDiffVectorBundle ∞ (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)
       IBc]
@@ -248,11 +262,12 @@ theorem mpullback_pullbackCotangentMap_symplecticForm_add_mpullback
   exact congrArg₂ (· + ·) rfl
     (SmoothForm.mpullback_congr _ _ (funext fun w ↦ proj_pullbackCotangentMap w) β)
 
-/-- **Recognizing a pulled back magnetic form.** Let `σ : B_c → B` be a smooth map and `β` a
-two-form on `B_c`. If a smooth map `Φ : R → σ^* T*B` pulls the
-restriction of `pr₁^* ω_B + pr₂^* β` back to a two-form `η`, then a smooth map `f : R → T*B_c`
-which is `Φ` followed by the pullback of covectors `σ^* T*B → T*B_c` pulls the twisted form
-`ω_{B_c} + π^* β` back to `η`. -/
+/-- *Recognizing a pulled back magnetic form.* Let $`\sigma : B_c \to B` be a smooth map and
+{lean}`β` a two-form on $`B_c`. If a smooth map $`\Phi : R \to \sigma^* T^*B` pulls the restriction
+of $`\operatorname{pr}_1^* \omega_B + \operatorname{pr}_2^* \beta` back to a two-form {lean}`η`,
+then a smooth map $`f : R \to T\cdot B_c` which is {lean}`Φ` followed by the pullback of covectors
+$`\sigma^* T^*B \to T^*B_c` pulls the twisted form $`\omega_{B_c} + \pi^* \beta` back to {lean}`η`.
+-/
 theorem mpullback_symplecticForm_add_mpullback_eq_of_eq_pullbackCotangentMap
     [ContMDiffVectorBundle ∞ (EB →L[ℝ] ℝ) ((σ : Bc → B) *ᵖ fun x : B ↦ TangentSpace IB x →L[ℝ] ℝ)
       IBc]
@@ -286,11 +301,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
   [IsManifold I 1 Q] {ρ : Q → B} {ρc : Q → Bc} {α : SmoothForm I Q ℝ 1}
 
-/-- **Pulling the fibration reduced covector back along `σ`.** Let `σ ∘ ρ_c = ρ`, with `ρ_c` and `σ`
-differentiable at `q` and `ρ_c q`, and `dρ_q`, `d(ρ_c)_q` having continuous right inverses. If
-`p + α_q` vanishes on `ker dρ_q`, then the point of `σ^* T*B` given by the fibration reduction
-map, pulled back along `dσ`, is the magnetic reduced covector of `p` along `ρ_c`: the unique
-covector `p''` at `ρ_c q` with `p + α_q = p'' ∘ d(ρ_c)_q`. -/
+/-- *Pulling the fibration reduced covector back along {lean}`σ`.* Let
+$`\sigma \circ \rho_c = \rho`, with $`\rho_c` and {lean}`σ` differentiable at $`q` and $`\rho_c q`,
+and $`d\rho_q`, $`d(\rho_c)_q` having continuous right inverses. If $`p + \alpha_q` vanishes on
+$`\ker d\rho_q`, then the point of $`\sigma^* T^*B` given by the fibration reduction map, pulled
+back along $`d\sigma`, is the magnetic reduced covector of $`p` along $`\rho_c`: the unique covector
+$`p''` at $`\rho_c q` with $`p + \alpha_q = p'' \circ d(\rho_c)_q`. -/
 theorem pullbackCotangentMap_pullbackFibrationReductionMap (hσ : ∀ q, σ (ρc q) = ρ q)
     {z : CotangentBundle I Q} (hρ : (mfderiv I IB ρ z.proj).HasRightInverse)
     (hρc : (mfderiv I IBc ρc z.proj).HasRightInverse)
@@ -343,15 +359,16 @@ variable (hreg : ∀ z, momentMap IG G z = c → Surjective (h.differential z))
   (d : Lie.EmbeddedLieSubgroupData IG ((Lie.coadjointRepresentation ℝ IG G).stabilizer c) F)
 
 variable (h hαinv hα) in
-/-- **The embedding version of cotangent reduction.** For a free and proper smooth action of a Lie
-group `G` on `Q`, a value `c ∈ 𝔤*` with coadjoint stabilizer `G_c`, and a `G_c`-invariant one-form
-`α` on `Q` pairing every fundamental vector field with `-c`, the map from the reduced space
-`T*Q //_c G = μ⁻¹(c) / G_c` into the cotangent bundle `T*(Q ⧸ G_c)` of the orbit bundle which sends
-the orbit of a covector `p` at `q` in `μ⁻¹(c)` to the unique covector `p''` at `[q] ∈ Q ⧸ G_c` with
-`p + α_q = p'' ∘ dρ_c`, for the orbit projection `ρ_c : Q → Q ⧸ G_c`
-(`TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`). It is the orbit-bundle diffeomorphism
-`μ⁻¹(c) / G_c ≅ σ^* T*(Q ⧸ G)` followed by the pullback of covectors along the projection
-`σ : Q ⧸ G_c → Q ⧸ G`. -/
+/-- *The embedding version of cotangent reduction.* For a free and proper smooth action of a Lie
+group {lean}`G` on {lean}`Q`, a value $`c \in \mathfrak{g}^*` with coadjoint stabilizer $`G_c`, and
+a $`G_c`-invariant one-form {lean}`α` on {lean}`Q` pairing every fundamental vector field with
+$`-c`, the map from the reduced space $`T^*Q /\!\!/_c G = \mu^{-1}(c) / G_c` into the cotangent
+bundle $`T\cdot(Q / G_c)` of the orbit bundle which sends the orbit of a covector $`p` at $`q` in
+$`\mu^{-1}(c)` to the unique covector $`p''` at $`[q] \in Q / G_c` with
+$`p + \alpha_q = p'' \circ d\rho_c`, for the orbit projection $`\rho_c : Q \to Q / G_c`
+({forward}`TauCeti.CotangentBundle.reducedSpaceEmbedding_mk`). It is the orbit-bundle diffeomorphism
+$`\mu^{-1}(c) / G_c \cong \sigma^* T^*(Q / G)` followed by the pullback of covectors along the
+projection $`\sigma : Q / G_c \to Q / G`. -/
 noncomputable def reducedSpaceEmbedding :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -379,7 +396,7 @@ noncomputable def reducedSpaceEmbedding :
     fibrationReducedSpaceDiffeomorph h hαinv hα hreg hn d
 
 /-- The embedding of the reduced space is the orbit-bundle diffeomorphism followed by the pullback
-of covectors along the projection `σ : Q ⧸ G_c → Q ⧸ G`. -/
+of covectors along the projection $`\sigma : Q / G_c \to Q / G`. -/
 theorem reducedSpaceEmbedding_apply
     (x : MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ IG G).stabilizer c)
       (h.levelSubMulAction c)) :
@@ -399,7 +416,7 @@ theorem reducedSpaceEmbedding_apply
   (rfl)
 
 /-- The embedding of the reduced space as a composite: the orbit-bundle diffeomorphism followed by
-the pullback of covectors along the projection `σ : Q ⧸ G_c → Q ⧸ G`. -/
+the pullback of covectors along the projection $`\sigma : Q / G_c \to Q / G`. -/
 theorem reducedSpaceEmbedding_eq_comp :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -416,9 +433,10 @@ theorem reducedSpaceEmbedding_eq_comp :
         fibrationReducedSpaceDiffeomorph h hαinv hα hreg hn d :=
   (rfl)
 
-/-- **The embedding of the reduced space on orbits.** It sends the orbit of a covector `p` at `q` in
-`μ⁻¹(c)` to the magnetic reduced covector of `p` along the orbit projection `ρ_c : Q → Q ⧸ G_c`:
-the unique covector `p''` at `[q] ∈ Q ⧸ G_c` with `p + α_q = p'' ∘ dρ_c`. -/
+/-- *The embedding of the reduced space on orbits.* It sends the orbit of a covector $`p` at $`q` in
+$`\mu^{-1}(c)` to the magnetic reduced covector of $`p` along the orbit projection
+$`\rho_c : Q \to Q / G_c`: the unique covector $`p''` at $`[q] \in Q / G_c` with
+$`p + \alpha_q = p'' \circ d\rho_c`. -/
 @[simp]
 theorem reducedSpaceEmbedding_mk (z : h.levelSubMulAction c) :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
@@ -452,7 +470,7 @@ theorem reducedSpaceEmbedding_mk (z : h.levelSubMulAction c) :
     ((momentMap_eq_iff_of_ker_eq (ProperSMul.ker_mfderiv_quotientMk _) hα).1
       (h.mem_levelSubMulAction.1 z.property))
 
-/-- **The embedding of the reduced space is injective.** -/
+/-- *The embedding of the reduced space is injective.* -/
 theorem reducedSpaceEmbedding_injective :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -475,7 +493,7 @@ theorem reducedSpaceEmbedding_injective :
   exact (pullbackCotangentMap_injective fun b ↦ hσ.surjective_mfderiv (x := b) (by simp)).comp
     (fibrationReducedSpaceDiffeomorph h hαinv hα hreg hn d).injective
 
-/-- **The embedding of the reduced space is smooth.** -/
+/-- *The embedding of the reduced space is smooth.* -/
 theorem contMDiff_reducedSpaceEmbedding :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -506,10 +524,10 @@ theorem contMDiff_reducedSpaceEmbedding :
   exact (contMDiff_pullbackCotangentMap hσ.contMDiff).comp
     (fibrationReducedSpaceDiffeomorph h hαinv hα hreg hn d).contMDiff
 
-/-- **The image of the embedding of the reduced space.** It consists of the covectors on the orbit
-bundle `Q ⧸ G_c` which vanish on the vertical tangent vectors of its projection
-`σ : Q ⧸ G_c → Q ⧸ G`, that is, on the images `dρ_c(ξ_Q)` of the orbit directions of `G`
-(`Subgroup.ker_mfderiv_orbitRelQuotientMap`). -/
+/-- *The image of the embedding of the reduced space.* It consists of the covectors on the orbit
+bundle $`Q / G_c` which vanish on the vertical tangent vectors of its projection
+$`\sigma : Q / G_c \to Q / G`, that is, on the images $`d\rho_c(\xi_Q)` of the orbit directions of
+{lean}`G` ({name}`Subgroup.ker_mfderiv_orbitRelQuotientMap`). -/
 theorem range_reducedSpaceEmbedding :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -540,12 +558,13 @@ theorem range_reducedSpaceEmbedding :
       ⟨(fibrationReducedSpaceDiffeomorph h hαinv hα hreg hn d).symm y, by simp⟩, image_univ,
     range_pullbackCotangentMap fun b ↦ hσ.hasRightInverse_mfderiv (by simp) b]
 
-/-- **The embedding version of cotangent reduction: the symplectic forms.** Let `β_c` be a two-form
-on the orbit bundle `Q ⧸ G_c` with `ρ_c^* β_c = dα`, which exists
-(`Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`), and `η` the reduced symplectic
-form of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with `π^* η = i^* ω` for
-the orbit projection `π` and the inclusion `i` of the level into `T*Q`. The embedding of the reduced
-space pulls the magnetic form `ω + π^* β_c` of `T*(Q ⧸ G_c)` back to `η`. -/
+/-- *The embedding version of cotangent reduction: the symplectic forms.* Let $`\beta_c` be a
+two-form on the orbit bundle $`Q / G_c` with $`\rho_c^* \beta_c = d\alpha`, which exists
+({name}`Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`), and {lean}`η` the
+reduced symplectic form of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
+$`\pi^* \eta = i^* \omega` for the orbit projection $`\pi` and the inclusion $`i` of the level into
+$`T\cdot Q`. The embedding of the reduced space pulls the magnetic form $`\omega + \pi^* \beta_c` of
+$`T\cdot(Q / G_c)` back to {lean}`η`. -/
 theorem mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -610,9 +629,9 @@ theorem mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback :
     (mpullback_fibrationReducedSpaceDiffeomorph_prod_symplecticForm hreg hn d hβ η hη) _
     (reducedSpaceEmbedding_apply hreg hn d)
 
-/-- **The embedding of the reduced space is an immersion**: its differential is injective at every
-point, since it pulls the magnetic form of `T*(Q ⧸ G_c)` back to the reduced symplectic form, which
-is nondegenerate. -/
+/-- *The embedding of the reduced space is an immersion*: its differential is injective at every
+point, since it pulls the magnetic form of $`T\cdot(Q / G_c)` back to the reduced symplectic form,
+which is nondegenerate. -/
 theorem injective_mfderiv_reducedSpaceEmbedding :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -649,11 +668,12 @@ theorem injective_mfderiv_reducedSpaceEmbedding :
       (mpullback_reducedSpaceEmbedding_symplecticForm_add_mpullback hreg hn d hβ η
         hη)).mfderiv_injective hηs.isNondegenerate
 
-/-- **The embedding version of cotangent reduction is onto exactly when `𝔤_c = 𝔤`.** On a nonempty
-`Q`, the embedding of the reduced space into `T*(Q ⧸ G_c)` is onto exactly when the infinitesimal
-stabilizer `𝔤_c = {ξ | ⁅ξ, c⁆ = 0}` of `c` is all of `𝔤`. Then `Q ⧸ G_c → Q ⧸ G` is a local
-diffeomorphism, and otherwise its fibres, the coadjoint orbits of `c`, have positive dimension and
-covectors not vanishing along them are missed. -/
+/-- *The embedding version of cotangent reduction is onto exactly when
+$`\mathfrak{g}_c = \mathfrak{g}`.* On a nonempty {lean}`Q`, the embedding of the reduced space into
+$`T\cdot(Q / G_c)` is onto exactly when the infinitesimal stabilizer
+$`\mathfrak{g}_c = \{\xi \mid [\xi, c] = 0\}` of {lean}`c` is all of $`\mathfrak{g}`. Then
+$`Q / G_c \to Q / G` is a local diffeomorphism, and otherwise its fibres, the coadjoint orbits of
+{lean}`c`, have positive dimension and covectors not vanishing along them are missed. -/
 theorem surjective_reducedSpaceEmbedding_iff [Nonempty Q] :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞

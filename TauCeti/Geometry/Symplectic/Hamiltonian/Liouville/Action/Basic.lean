@@ -11,69 +11,77 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Basic
 public import TauCeti.LinearAlgebra.Matrix.TransposeLattice
 import Mathlib.Algebra.Group.Subgroup.Finsupp
 import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action variables near a regular Liouville torus
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, and let `F : M → (ι → ℝ)` be a smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Their flows generate an action
-`v • y` of `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`), whose
-stabilizer `Λ_y` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer`) is the group of
-**periods** of `y`.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, and let
+$`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions with
+complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`),
+whose stabilizer $`\Lambda_y` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer`)
+is the group of *periods* of $`y`.
 
-Let `s` be a local section of `F`, `F (s c) = c`, and let `λ` be a smooth family of periods along
-it: `λ c ∈ Λ_{s c}`. This file proves that the **period one-form** `∑ⱼ λⱼ(c) dcⱼ` on the space of
-values of `F` is closed, that is, the derivative of `λ` is symmetric with respect to the dot product
-(`TauCeti.SmoothTwoForm.IsSymplectic.fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`).
-This is because moving `s` by `λ` changes `s^* σ` by `∑ᵢ dλᵢ ∧ dcᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`), while
-`λ(c) • s(c) = s(c)`, so this added form vanishes.
+Let $`s` be a local section of $`F`, $`F(s(c)) = c`, and let $`\lambda` be a smooth family of
+periods along it: $`\lambda(c) \in \Lambda_{s(c)}`. This file proves that the *period one-form*
+$`\sum_j \lambda_j(c) \, dc_j` on the space of values of $`F` is closed, that is, the derivative of
+$`\lambda` is symmetric with respect to the dot product
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`).
+This is because moving $`s` by $`\lambda` changes $`s^* \sigma` by $`\sum_i d\lambda_i \wedge dc_i`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`), while
+$`\lambda(c) \cdot s(c) = s(c)`, so this added form vanishes.
 
 By the Poincaré lemma for one-forms on convex sets
-(`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`), a period family on a convex open set
-therefore has an **action function** `A` with `dA = (2π)⁻¹ ∑ⱼ λⱼ dcⱼ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer`).
+({name}`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`), a period family on a convex open set
+therefore has an *action function* $`A` with $`dA = (2\pi)^{-1} \sum_j \lambda_j \, dc_j`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer`).
 
-Near a compact connected component of a level consisting of regular points of `F`, on a manifold of
-dimension `2 |ι|`, the periods along a section form lattices with a smoothly varying basis
-`λ⁽ⁱ⁾` (`exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact`, in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`).
-The corresponding action functions `Aᵢ`, with `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`, are the **action
-variables** of the Liouville–Arnold theorem: the map `A = (A₁, …, Aₙ)` is a local diffeomorphism of
-the space of values of `F`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
-Equivalently, the periods of `s c` are exactly the vectors `v` whose one-form `v ⬝ᵥ dc` is
-`2π ∑ᵢ nᵢ dAᵢ` for integers `nᵢ`: the period lattice is `2π (DA)ᵀ ℤⁿ`.
+Near a compact connected component of a level consisting of regular points of $`F`, on a manifold of
+dimension $`2 |\iota|`, the periods along a section form lattices with a smoothly varying basis
+$`\lambda^{(i)}`
+({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact)}`exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`). The corresponding action functions
+$`A_i`, with $`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`, are the *action variables* of the
+Liouville–Arnold theorem: the map $`A = (A_1, \ldots, A_n)` is a local diffeomorphism of the space
+of values of $`F`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`).
+Equivalently, the periods of $`s(c)` are exactly the vectors $`v` whose one-form $`v \cdot dc` is
+$`2\pi \sum_i n_i \, dA_i` for integers $`n_i`: the period lattice is $`2\pi (DA)^T \mathbb{Z}^n`.
 
 The angle map and its pullback of the symplectic form are treated in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Angle`.
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Angle`.
 
 ## Main results
 
-* `TauCeti.fderiv_apply_eq_of_hasFDerivAt_action`: the differential of an action function,
-  `dA = (2π)⁻¹ ∑ⱼ λⱼ dcⱼ`, evaluated on a vector.
-* `TauCeti.transposeLattice_eq_closure_of_hasFDerivAt`: the transpose lattice `2π (DA_c)ᵀ ℤ^ι` of
-  action variables is the subgroup generated by their periods.
-* `TauCeti.contDiffOn_action_of_hasFDerivAt`: an action map is one degree smoother than its periods.
-* `TauCeti.injective_fderiv_action_of_hasFDerivAt`: the action map of linearly independent periods
-  has injective derivative.
+* {forward}`TauCeti.fderiv_apply_eq_of_hasFDerivAt_action`: the differential of an action function,
+  $`dA = (2\pi)^{-1} \sum_j \lambda_j \, dc_j`, evaluated on a vector.
+* {forward}`TauCeti.transposeLattice_eq_closure_of_hasFDerivAt`: the transpose lattice
+  $`2\pi (DA_c)^T \mathbb{Z}^\iota` of action variables is the subgroup generated by their periods.
+* {forward}`TauCeti.contDiffOn_action_of_hasFDerivAt`: an action map is one degree smoother than its
+  periods.
+* {forward}`TauCeti.injective_fderiv_action_of_hasFDerivAt`: the action map of linearly independent
+  periods has injective derivative.
 
-The remaining results are in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+The remaining results are in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`: the period one-forms are closed.
-* `exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer`: on a convex open set, a period
-  family has an action function.
-* `exists_isLocalDiffeomorphAt_action_of_isCompact`: action variables near a compact regular
-  component of a level.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer)}`fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`:
+  the period one-forms are closed.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer)}`exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer`:
+  on a convex open set, a period family has an action function.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact)}`exists_isLocalDiffeomorphAt_action_of_isCompact`:
+  action variables near a compact regular component of a level.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (the period lattice and the action coordinates).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -85,8 +93,8 @@ open scoped Manifold ContDiff Matrix
 
 namespace TauCeti
 
-/-- **The differential of an action function.** If `f` has differential
-`(2π)⁻¹ ∑ⱼ vⱼ dcⱼ` at `c`, then `df_c(w) = (2π)⁻¹ (v ⬝ᵥ w)`. -/
+/-- *The differential of an action function.* If {lean}`f` has differential
+$`(2\pi)^{-1} \sum_j v_j \, dc_j` at {lean}`c`, then $`df_c(w) = (2\pi)^{-1} (v \cdot w)`. -/
 theorem fderiv_apply_eq_of_hasFDerivAt_action {ι : Type*} [Fintype ι] {f : (ι → ℝ) → ℝ}
     {v c : ι → ℝ} (hf : HasFDerivAt f ((2 * π)⁻¹ • ∑ j, v j • (proj j : (ι → ℝ) →L[ℝ] ℝ)) c)
     (w : ι → ℝ) :
@@ -94,10 +102,11 @@ theorem fderiv_apply_eq_of_hasFDerivAt_action {ι : Type*} [Fintype ι] {f : (ι
   rw [hf.fderiv]
   simp [dotProduct, Finset.mul_sum, mul_comm]
 
-/-- **The transpose lattice of action variables is generated by their periods.** If each `Aᵢ` has
-differential `(2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` at `c`, then the transpose lattice `2π (DA_c)ᵀ ℤ^ι` is the
-subgroup generated by the vectors `λ⁽ⁱ⁾`: a vector `v` satisfies `v ⬝ᵥ dc = 2π ∑ᵢ nᵢ dAᵢ` exactly
-when `v = ∑ᵢ nᵢ λ⁽ⁱ⁾`. -/
+/-- *The transpose lattice of action variables is generated by their periods.* If each $`A_i` has
+differential $`(2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` at {lean}`c`, then the transpose lattice
+$`2\pi (DA_c)^T \mathbb{Z}^\iota` is the subgroup generated by the vectors $`\lambda^{(i)}`: a
+vector $`v` satisfies $`v \cdot dc = 2\pi \sum_i n_i \, dA_i` exactly when
+$`v = \sum_i n_i \lambda^{(i)}`. -/
 theorem transposeLattice_eq_closure_of_hasFDerivAt {ι : Type*} [Fintype ι]
     {p : ι → ι → ℝ} {A : (ι → ℝ) → ι → ℝ} {c : ι → ℝ}
     (hA : ∀ i, HasFDerivAt (fun c ↦ A c i)
@@ -127,9 +136,10 @@ section ActionMap
 variable {ι : Type*} [Fintype ι] {D : Set (ι → ℝ)} {p : ι → (ι → ℝ) → ι → ℝ}
   {A : (ι → ℝ) → ι → ℝ}
 
-/-- **Action maps are one degree smoother than their periods.** If the components of
-`A : (ι → ℝ) → (ι → ℝ)` have differentials `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` on an open set `D`, and the
-vectors `λ⁽ⁱ⁾` are `Cⁿ` on `D`, then `A` is `Cⁿ⁺¹` on `D`. -/
+/-- *Action maps are one degree smoother than their periods.* If the components of
+$`A : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` have differentials
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` on an open set {lean}`D`, and the vectors
+$`\lambda^{(i)}` are $`C^n` on {lean}`D`, then {lean}`A` is $`C^{n+1}` on {lean}`D`. -/
 theorem contDiffOn_action_of_hasFDerivAt {n : ℕ∞} (hDo : IsOpen D)
     (hp : ∀ i, ContDiffOn ℝ n (p i) D)
     (hA : ∀ c ∈ D, ∀ i, HasFDerivAt (fun c ↦ A c i)
@@ -141,9 +151,11 @@ theorem contDiffOn_action_of_hasFDerivAt {n : ℕ∞} (hDo : IsOpen D)
   exact (ContDiffOn.sum fun j _ ↦ (contDiffOn_pi.1 (hp i) j).smul_const
     (F := (ι → ℝ) →L[ℝ] ℝ) (proj j)).const_smul _
 
-/-- **Action maps of independent periods are immersions.** If the components of
-`A : (ι → ℝ) → (ι → ℝ)` have differentials `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` at `c`, and the vectors
-`λ⁽ⁱ⁾ c` are linearly independent, then the derivative of `A` at `c` is injective. -/
+/-- *Action maps of independent periods are immersions.* If the components of
+$`A : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` have differentials
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` at {lean}`c`, and the vectors
+$`\lambda^{(i)}(c)` are linearly independent, then the derivative of {lean}`A` at {lean}`c` is
+injective. -/
 theorem injective_fderiv_action_of_hasFDerivAt {c : ι → ℝ}
     (hli : LinearIndependent ℝ fun i ↦ p i c)
     (hA : ∀ i, HasFDerivAt (fun c ↦ A c i)
@@ -176,10 +188,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 include hσ hF hcomm hc
 
-/-- **The period one-forms are closed.** Let `s` be a local section of `F` near `c`, differentiable
-at `c`, and let `λ`, differentiable at `c`, be a family of periods along it: `λ c'` is a period of
-`s c'` for `c'` near `c`. Then the derivative of `λ` at `c` is symmetric for the dot product:
-`Dλ(u) ⬝ᵥ w = Dλ(w) ⬝ᵥ u`. Equivalently, the one-form `∑ⱼ λⱼ dcⱼ` is closed at `c`. -/
+/-- *The period one-forms are closed.* Let {lean}`s` be a local section of {lean}`F` near {lean}`c`,
+differentiable at {lean}`c`, and let $`\lambda`, differentiable at {lean}`c`, be a family of periods
+along it: $`\lambda(c')` is a period of $`s(c')` for $`c'` near {lean}`c`. Then the derivative of
+$`\lambda` at {lean}`c` is symmetric for the dot product:
+$`D\lambda(u) \cdot w = D\lambda(w) \cdot u`. Equivalently, the one-form $`\sum_j \lambda_j \, dc_j`
+is closed at {lean}`c`. -/
 theorem fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer
     (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c) (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hp : DifferentiableAt ℝ p c)
@@ -203,10 +217,11 @@ theorem fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer
   -- spaces of `M` are the model space by definition, so the tangent vectors need no transport.
   linarith [(SmoothForm.eval₂_congr_basePoint σ hΦ.self_of_nhds _ _).symm.trans h]
 
-/-- **Action functions.** Let `s` be a differentiable section of `F` over a convex open set `D`,
-and let `λ` be a differentiable family of periods along it: `λ c` is a period of `s c` for every
-`c ∈ D`. Then the closed one-form `(2π)⁻¹ ∑ⱼ λⱼ dcⱼ` is exact on `D`: it is the differential of a
-function `A`. -/
+/-- *Action functions.* Let {lean}`s` be a differentiable section of {lean}`F` over a convex open
+set {lean}`D`, and let $`\lambda` be a differentiable family of periods along it: $`\lambda(c)` is a
+period of $`s(c)` for every $`c \in D`. Then the closed one-form
+$`(2\pi)^{-1} \sum_j \lambda_j \, dc_j` is exact on {lean}`D`: it is the differential of a function
+$`A`. -/
 theorem exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer {D : Set (ι → ℝ)}
     (hD : Convex ℝ D) (hDo : IsOpen D) (hs : MDifferentiableOn 𝓘(ℝ, ι → ℝ) I s D)
     (hFs : ∀ c ∈ D, F (s c) = c) (hp : DifferentiableOn ℝ p D)
@@ -227,20 +242,22 @@ theorem exists_forall_hasFDerivAt_of_mem_hamiltonianFlowStabilizer {D : Set (ι 
   simp only [fderiv_fun_const_smul (hω c hcD), smul_apply,
     TauCeti.fderiv_sum_smul_proj_apply (hpd c hcD), hsym]
 
-/-- **Action variables near a compact Liouville torus.** On a manifold of dimension `2 · |ι|`, let
-the connected component of `x` in its level `F⁻¹(F x)` be compact and consist of regular points of
-`F`, and let `s` be a smooth local section of `F` through `x`, defined on an open set `t`. Then
-there are functions `λ⁽ⁱ⁾` and a map `A : (ι → ℝ) → (ι → ℝ)`, a local diffeomorphism at `F x`,
-such that for every `c` near `F x`:
+/-- *Action variables near a compact Liouville torus.* On a manifold of dimension
+$`2 \cdot |\iota|`, let the connected component of {lean}`x` in its level $`F^{-1}(F x)` be compact
+and consist of regular points of {lean}`F`, and let {lean}`s` be a smooth local section of {lean}`F`
+through {lean}`x`, defined on an open set {lean}`t`. Then there are functions $`\lambda^{(i)}` and a
+map $`A : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})`, a local diffeomorphism at {lean}`F x`,
+such that for every $`c` near {lean}`F x`:
 
-* the functions `λ⁽ⁱ⁾` are smooth at `c`;
-* the vectors `λ⁽ⁱ⁾ c` are linearly independent and generate the period lattice of `s c`;
-* the differential of `Aᵢ` at `c` is `(2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ(c) dcⱼ`;
-* the period lattice of `s c` is the transpose lattice `2π (DA_c)ᵀ ℤⁿ`
-  (`ContinuousLinearMap.transposeLattice`): a vector `v` is a period of `s c` exactly when
-  `v ⬝ᵥ dc = 2π ∑ᵢ nᵢ dAᵢ` for some integers `nᵢ`.
+* the functions $`\lambda^{(i)}` are smooth at $`c`;
+* the vectors $`\lambda^{(i)}(c)` are linearly independent and generate the period lattice of
+  $`s(c)`;
+* the differential of $`A_i` at $`c` is $`(2\pi)^{-1} \sum_j \lambda^{(i)}_j(c) \, dc_j`;
+* the period lattice of $`s(c)` is the transpose lattice $`2\pi (DA_c)^T \mathbb{Z}^n`
+  ({name}`ContinuousLinearMap.transposeLattice`): a vector $`v` is a period of $`s(c)` exactly when
+  $`v \cdot dc = 2\pi \sum_i n_i \, dA_i` for some integers $`n_i`.
 
-The components `Aᵢ` are the action variables of the Liouville–Arnold theorem. -/
+The components $`A_i` are the action variables of the Liouville–Arnold theorem. -/
 theorem exists_isLocalDiffeomorphAt_action_of_isCompact (hdim : 2 * Fintype.card ι = finrank ℝ E)
     {x : M} {t : Set (ι → ℝ)}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)

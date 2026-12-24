@@ -12,75 +12,85 @@ import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation formula on a manifold
 
-Let `M` be a smooth manifold without boundary and `L : ℝ → TM → ℝ` a possibly time-dependent
-Lagrangian. This file proves the first variation formula for the action
-`S(γ) = ∫_a^b L(t, γ'(t)) dt` (`TauCeti.Manifold.lagrangianAction`) in intrinsic form: along a
-`C²` variation `F` of the curve `γ = F 0`, with variation field `V(t) = ∂_s F(0, t) ∈ T_{γ t} M`
-(`TauCeti.Manifold.variationField`),
+Let $`M` be a smooth manifold without boundary and $`L : \mathbb{R} \to TM \to \mathbb{R}` a
+possibly time-dependent Lagrangian. This file proves the first variation formula for the action
+$`S(\gamma) = \int_a^b L(t, \gamma'(t)) dt` ({name}`TauCeti.Manifold.lagrangianAction`) in intrinsic
+form: along a $`C^2` variation $`F` of the curve $`\gamma = F 0`, with variation field
+$`V(t) = \partial_s F(0, t) \in T_{\gamma(t)} M` ({name}`TauCeti.Manifold.variationField`),
 
-`d/ds S(F s)|₀ = FL_b(γ'(b))(V(b)) - FL_a(γ'(a))(V(a)) + ∫_a^b EL(t)(V(t)) dt`
+$`\frac{d}{ds} S(F(s))\big|_0 = \operatorname{FL}_b(\gamma'(b))(V(b)) - \operatorname{FL}_a(\gamma'(a))(V(a)) + \int_a^b \operatorname{EL}(t)(V(t))\, dt`
 
-(`TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`). Here `FL_t` is the
-Legendre map, or fibre derivative, of `L t` (`TauCeti.legendreMap`), so the boundary term is
-`[⟨FL(γ'), V⟩]ₐᵇ`, and `EL(t)` is the **Euler–Lagrange covector** of `γ` at time `t`, a covector at
-`γ t` (`TauCeti.Manifold.eulerLagrangeCovector`).
+({forward}`TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`). Here
+$`\operatorname{FL}_t` is the Legendre map, or fibre derivative, of $`L(t)`
+({name}`TauCeti.legendreMap`), so the boundary term is
+$`[\langle \operatorname{FL}(\gamma'), V \rangle]_a^b`, and $`\operatorname{EL}(t)` is the
+*Euler–Lagrange covector* of $`\gamma` at time $`t`, a covector at $`\gamma t`
+({forward}`TauCeti.Manifold.eulerLagrangeCovector`).
 
-The Euler–Lagrange covector is read in the chart at the point itself. Let `ψ` be the extended chart
-of `M` at `γ t` and `Φ` the chart of `TM` over it (the chart at the zero vector at `γ t`), so that
-the local Lagrangian is `ℓ(r, y, u) = L(r, Φ⁻¹(y, u))` and the chart curve is `q = ψ ∘ γ`. Then
+The Euler–Lagrange covector is read in the chart at the point itself. Let $`\psi` be the extended
+chart of $`M` at $`\gamma t` and $`\Phi` the chart of $`TM` over it (the chart at the zero vector at
+$`\gamma t`), so that the local Lagrangian is $`\mathcal{l}(r, y, u) = L(r, \Phi^{-1}(y, u))` and
+the chart curve is $`q = \psi \circ \gamma`. Then
 
-`EL(t) = ∂_y ℓ(t, q(t), q'(t)) - d/dr ∂_u ℓ(r, q(r), q'(r))|_{r = t}`,
+$`\operatorname{EL}(t) = \partial_y \ell(t, q(t), q'(t)) - \frac{d}{dr} \partial_u \ell(r, q(r), q'(r))\big|_{r = t}`,
 
-the Euler–Lagrange expression of the chart curve, as a covector on `E`. The chart `Φ` reads the
-tangent vectors at `γ t` without change of coordinates, so this is a covector on `T_{γ t} M`.
-Its pairings with the variation field are the integrands of the first variation formula.
+the Euler–Lagrange expression of the chart curve, as a covector on $`E`. The chart $`\Phi` reads the
+tangent vectors at $`\gamma t` without change of coordinates, so this is a covector on
+$`T_{\gamma t} M`. Its pairings with the variation field are the integrands of the first variation
+formula.
 
-**The proof.** By the first variation of the manifold action
-(`TauCeti.Manifold.hasDerivAt_lagrangianAction`), the derivative of the action is the integral of
-the derivative `D(t)` at `s = 0` of the action density `L(t, (F s)'(t))`. At each time `t₀`, read
-everything in the charts of `M` and `TM` at `γ t₀`: with `Q s t = ψ (F s t)`, the momentum
-`p(t) = ∂_u ℓ(t, q, q')` and the chart variation field `η(t) = ∂_s Q(0, t)`,
+*The proof.* By the first variation of the manifold action
+({name}`TauCeti.Manifold.hasDerivAt_lagrangianAction`), the derivative of the action is the integral
+of the derivative $`D(t)` at $`s = 0` of the action density $`L(t, (F(s))'(t))`. At each time
+$`t_0`, read everything in the charts of $`M` and $`TM` at $`\gamma t_0`: with
+$`Q(s, t) = \psi(F(s, t))`, the momentum $`p(t) = \partial_u \ell(t, q, q')` and the chart variation
+field $`\eta(t) = \partial_s Q(0, t)`,
 
-* the pairing `g(t) = FL_t(γ'(t))(V(t))` is `p(t)(η(t))` for `t` near `t₀`, since the fibre
-  derivative is linear on the fibres of `Φ` (`TauCeti.legendreMap_snd_extChartAt_symm_apply`); so
-  `g` is `C¹` near `t₀` (`TauCeti.Manifold.contDiffAt_legendreMap_snd_variationField`);
-* the density `D(t₀)` is `∂_y ℓ(η) + p(η')` at `t₀`, by the normed computation
-  `TauCeti.hasDerivAt_lagrangian_variation`, and `V(t₀) = η(t₀)`.
+* the pairing $`g(t) = \operatorname{FL}_t(\gamma'(t))(V(t))` is $`p(t)(\eta(t))` for $`t` near
+  $`t_0`, since the fibre derivative is linear on the fibres of $`\Phi`
+  ({name}`TauCeti.legendreMap_snd_extChartAt_symm_apply`); so $`g` is $`C^1` near $`t_0`
+  ({forward}`TauCeti.Manifold.contDiffAt_legendreMap_snd_variationField`);
+* the density $`D(t_0)` is $`\partial_y \ell(\eta) + p(\eta')` at $`t_0`, by the normed computation
+  {name}`TauCeti.hasDerivAt_lagrangian_variation`, and $`V(t_0) = \eta(t_0)`.
 
-Hence `D(t₀) = EL(t₀)(V(t₀)) + g'(t₀)`
-(`TauCeti.Manifold.hasDerivAt_legendreMap_snd_variationField`), and the fundamental theorem of
-calculus for `g`, which is `C¹` along `[a, b]`, gives the boundary term.
+Hence $`D(t_0) = \operatorname{EL}(t_0)(V(t_0)) + g'(t_0)`
+({forward}`TauCeti.Manifold.hasDerivAt_legendreMap_snd_variationField`), and the fundamental theorem
+of calculus for $`g`, which is $`C^1` along $`[a, b]`, gives the boundary term.
 
-**Hamilton's principle.** For a variation with fixed endpoints the boundary term vanishes
-(`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovector`).
-Consequently a `C^n` curve, `2 ≤ n ≤ ∞`, along whose velocity `L` is jointly `C²`, is a stationary
-point of the action among `C^n` variations with fixed endpoints exactly when its Euler–Lagrange
-covector vanishes at every time strictly between `a` and `b`
-(`TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`). This is the chart-free
-form of `TauCeti.Manifold.isActionStationary_iff_forall_eulerLagrange_extChartAt`.
+*Hamilton's principle.* For a variation with fixed endpoints the boundary term vanishes
+({forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovector`).
+Consequently a $`C^n` curve, $`2 \le n \le \infty`, along whose velocity $`L` is jointly $`C^2`, is
+a stationary point of the action among $`C^n` variations with fixed endpoints exactly when its
+Euler–Lagrange covector vanishes at every time strictly between $`a` and $`b`
+({forward}`TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`). This is the
+chart-free form of {name}`TauCeti.Manifold.isActionStationary_iff_forall_eulerLagrange_extChartAt`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.eulerLagrangeCovector I L γ t`: the Euler–Lagrange covector of `γ` at `t`.
+* {forward_lean}`TauCeti.Manifold.eulerLagrangeCovector I L γ t`: the Euler–Lagrange covector
+  of $`\gamma` at $`t`.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`: the first variation
+* {forward}`TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`: the first variation
   formula with its boundary term.
-* `TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovector`:
+* {forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovector`:
   the first variation formula for variations with fixed endpoints.
-* `TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`: Hamilton's principle,
-  stationarity of the action is the vanishing of the Euler–Lagrange covector.
+* {forward}`TauCeti.Manifold.isActionStationary_iff_eulerLagrangeCovector_eq_zero`: Hamilton's
+  principle, stationarity of the action is the vanishing of the Euler–Lagrange covector.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 12.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 7.1 and 8.1.
 -/
 
@@ -101,17 +111,18 @@ variable
 /-! ### The Euler–Lagrange covector -/
 
 variable (I) in
-/-- The **Euler–Lagrange covector** of a curve `γ` at time `t` for a time-dependent Lagrangian
-`L : ℝ → TM → ℝ`: the Euler–Lagrange expression
+/-- The *Euler–Lagrange covector* of a curve {lean}`γ` at time {lean}`t` for a time-dependent
+Lagrangian $`L : \mathbb{R} \to TM \to \mathbb{R}`: the Euler–Lagrange expression
 
-`∂_y ℓ(t, q(t), q'(t)) - d/dr ∂_u ℓ(r, q(r), q'(r))|_{r = t}`
+$`\partial_y \ell(t, q(t), q'(t)) - \frac{d}{dr} \partial_u \ell(r, q(r), q'(r))\big|_{r = t}`
 
-of the chart curve `q = ψ ∘ γ` for the local Lagrangian `ℓ(r, y, u) = L(r, Φ⁻¹(y, u))`, where `ψ`
-is the extended chart of `M` at `γ t` and `Φ` the chart of `TM` at the zero vector at `γ t`, which
-depends only on `γ t`. These charts read the tangent vectors at `γ t` without change of
-coordinates, so this is a covector at `γ t`. Its pairings with variation fields are the integrands
-of the first variation formula
-`TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`. -/
+of the chart curve $`q = \psi \circ \gamma` for the local Lagrangian
+$`\mathcal{l}(r, y, u) = L(r, \Phi^{-1}(y, u))`, where $`\psi` is the extended chart of {lean}`M` at
+{lean}`γ t` and $`\Phi` the chart of $`TM` at the zero vector at {lean}`γ t`, which depends only on
+{lean}`γ t`. These charts read the tangent vectors at {lean}`γ t` without change of coordinates, so
+this is a covector at {lean}`γ t`. Its pairings with variation fields are the integrands of the
+first variation formula
+{forward}`TauCeti.Manifold.hasDerivAt_lagrangianAction_eulerLagrangeCovector`. -/
 def eulerLagrangeCovector [IsManifold I 1 M] (L : ℝ → TangentBundle I M → ℝ) (γ : ℝ → M) (t : ℝ) :
     TangentSpace I (γ t) →L[ℝ] ℝ :=
   fderiv ℝ (fun y ↦ L t ((extChartAt I.tangent (⟨γ t, 0⟩ : TangentBundle I M)).symm
@@ -119,7 +130,8 @@ def eulerLagrangeCovector [IsManifold I 1 M] (L : ℝ → TangentBundle I M → 
     deriv (fun r ↦ fderiv ℝ (fun u ↦ L r ((extChartAt I.tangent (⟨γ t, 0⟩ : TangentBundle I M)).symm
       (extChartAt I (γ t) (γ r), u))) (deriv (extChartAt I (γ t) ∘ γ) r)) t
 
-/-- The defining formula of the Euler–Lagrange covector, in the charts of `M` and `TM` at `γ t`. -/
+/-- The defining formula of the Euler–Lagrange covector, in the charts of {lean}`M` and $`TM` at
+{lean}`γ t`. -/
 theorem eulerLagrangeCovector_def [IsManifold I 1 M] (L : ℝ → TangentBundle I M → ℝ) (γ : ℝ → M)
     (t : ℝ) :
     eulerLagrangeCovector I L γ t =
@@ -130,8 +142,9 @@ theorem eulerLagrangeCovector_def [IsManifold I 1 M] (L : ℝ → TangentBundle 
             (extChartAt I (γ t) (γ r), u))) (deriv (extChartAt I (γ t) ∘ γ) r)) t :=
   (rfl)
 
-/-- The Euler–Lagrange covector evaluated on a tangent vector `v` at `γ t`: the difference of the
-force and of the time derivative of the momentum of the chart curve, both evaluated on `v`. -/
+/-- The Euler–Lagrange covector evaluated on a tangent vector {lean}`v` at {lean}`γ t`: the
+difference of the force and of the time derivative of the momentum of the chart curve, both
+evaluated on {lean}`v`. -/
 theorem eulerLagrangeCovector_apply [IsManifold I 1 M] (L : ℝ → TangentBundle I M → ℝ)
     (γ : ℝ → M) (t : ℝ) (v : TangentSpace I (γ t)) :
     eulerLagrangeCovector I L γ t v =
@@ -149,10 +162,11 @@ section Boundaryless
 variable [I.Boundaryless] [IsManifold I ∞ M] {L : ℝ → TangentBundle I M → ℝ} {F : ℝ → ℝ → M}
 
 omit [I.Boundaryless] in
-/-- Along a `C¹` family `F` of curves, the pairing `FL_t((F 0)'(t))(V(t))` of the Legendre
-transform of the velocity with the variation field, read in the charts of `M` and `TM` at
-`F 0 t₀`, is `p(t)(η(t))` near `t₀`, for the momentum `p(t) = ∂_u ℓ(t, q, q')` of the chart
-curve `q = ψ ∘ F 0` and the chart variation field `η(t) = ∂_s ψ(F s t)|₀`. -/
+/-- Along a $`C^1` family {lean}`F` of curves, the pairing $`\operatorname{FL}_t((F(0))'(t))(V(t))`
+of the Legendre transform of the velocity with the variation field, read in the charts of {lean}`M`
+and $`TM` at {lean}`F 0 t₀`, is $`p(t)(\eta(t))` near {lean}`t₀`, for the momentum
+$`p(t) = \partial_u \ell(t, q, q')` of the chart curve $`q = \psi \circ F 0` and the chart variation
+field $`\eta(t) = \partial_s \psi(F(s, t))\big|_0`. -/
 private theorem legendreMap_snd_variationField_eventuallyEq {t₀ : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 1 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t₀)) :
     (fun t ↦ (legendreMap (L t) (curveVelocityLift I (F 0) t)).snd (variationField I F t)) =ᶠ[𝓝 t₀]
@@ -197,10 +211,10 @@ private theorem legendreMap_snd_variationField_eventuallyEq {t₀ : ℝ}
   rw [hvar, hvel]
   exact key
 
-/-- Along a `C²` family `F` of curves, with `L` jointly `C²` at `(t₀, (F 0)'(t₀))`, the family read
-in the extended chart `ψ` at `F 0 t₀` is `C²` at `(0, t₀)`, and the local Lagrangian
-`ℓ(t, y) = L(t, Φ⁻¹ y)`, for the chart `Φ` of `TM` at `F 0 t₀`, is `C²` at the coordinates of
-`(t₀, (F 0)'(t₀))`. -/
+/-- Along a $`C^2` family {lean}`F` of curves, with {lean}`L` jointly $`C^2` at
+$`(t_0, (F 0)'(t_0))`, the family read in the extended chart $`\psi` at {lean}`F 0 t₀` is $`C^2` at
+$`(0, t_0)`, and the local Lagrangian $`\mathcal{l}(t, y) = L(t, \Phi^{-1} y)`, for the chart
+$`\Phi` of $`TM` at {lean}`F 0 t₀`, is $`C^2` at the coordinates of $`(t_0, (F 0)'(t_0))`. -/
 private theorem contDiffAt_extChartAt_family_and_localLagrangian {t₀ : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t₀))
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -215,10 +229,11 @@ private theorem contDiffAt_extChartAt_family_and_localLagrangian {t₀ : ℝ}
         two_ne_zero) (mem_extChartAt_source _) hL⟩
 
 omit [I.Boundaryless] in
-/-- Along a `C²` family `F` of curves, the derivative at `s = 0` of the action density
-`L(t₀, (F s)'(t₀))`, read in the charts of `M` and `TM` at `F 0 t₀`, is the derivative of the local
-Lagrangian `ℓ(t₀, ·)` along the first prolongation `(η(t₀), η'(t₀))` of the chart variation field
-`η(t) = ∂_s ψ(F s t)|₀`. -/
+/-- Along a $`C^2` family {lean}`F` of curves, the derivative at $`s = 0` of the action density
+$`L(t_0, (F s)'(t_0))`, read in the charts of {lean}`M` and $`TM` at {lean}`F 0 t₀`, is the
+derivative of the local Lagrangian $`\mathcal{l}(t_0, \cdot)` along the first prolongation
+$`(\eta(t_0), \eta'(t_0))` of the chart variation field
+$`\eta(t) = \partial_s \psi(F(s, t))\big|_0`. -/
 private theorem hasDerivAt_lagrangian_curveVelocityLift {t₀ : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t₀))
     (hℓ : DifferentiableAt ℝ
@@ -248,9 +263,10 @@ private theorem hasDerivAt_lagrangian_curveVelocityLift {t₀ : ℝ}
   beta_reduce
   rw [← Φ.left_inv hsrc, extChartAt_tangent_curveVelocityLift hs.1 w₀ hs.2, Function.comp_def]
 
-/-- **The boundary pairing is `C¹`.** Along a `C²` family `F` of curves, the pairing
-`t ↦ FL_t((F 0)'(t))(V(t))` of the Legendre transform of the velocity of `F 0` with the variation
-field is `C¹` at every time `t₀` at which `L` is jointly `C²` at `(t₀, (F 0)'(t₀))`. -/
+/-- *The boundary pairing is $`C^1`.* Along a $`C^2` family {lean}`F` of curves, the pairing
+$`t \mapsto \operatorname{FL}_t((F(0))'(t))(V(t))` of the Legendre transform of the velocity of
+{lean}`F 0` with the variation field is $`C^1` at every time {lean}`t₀` at which {lean}`L` is
+jointly $`C^2` at $`(t_0, (F 0)'(t_0))`. -/
 theorem contDiffAt_legendreMap_snd_variationField {t₀ : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t₀))
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -264,14 +280,15 @@ theorem contDiffAt_legendreMap_snd_variationField {t₀ : ℝ}
     (hQ.comp t₀ (contDiff_prodMk_right (0 : ℝ)).contDiffAt) hℓ).clm_apply
       (contDiffAt_deriv_slice_left (n := 1) hQ)
 
-/-- **The pointwise first variation identity.** Along a `C²` family `F` of curves, at a time `t₀`
-at which `L` is jointly `C²` at `(t₀, (F 0)'(t₀))`, the pairing `g(t) = FL_t((F 0)'(t))(V(t))` of
-the Legendre transform of the velocity of `F 0` with the variation field has derivative
+/-- *The pointwise first variation identity.* Along a $`C^2` family {lean}`F` of curves, at a time
+{lean}`t₀` at which {lean}`L` is jointly $`C^2` at $`(t_0, (F 0)'(t_0))`, the pairing
+$`g(t) = \operatorname{FL}_t((F(0))'(t))(V(t))` of the Legendre transform of the velocity of
+{lean}`F 0` with the variation field has derivative
 
-`g'(t₀) = D(t₀) - EL(t₀)(V(t₀))`,
+$`g'(t_0) = D(t_0) - \operatorname{EL}(t_0)(V(t_0))`,
 
-where `D(t₀)` is the derivative at `s = 0` of the action density `L(t₀, (F s)'(t₀))` and `EL` is
-the Euler–Lagrange covector of `F 0`. -/
+where $`D(t_0)` is the derivative at $`s = 0` of the action density $`L(t_0, (F s)'(t_0))` and
+$`\operatorname{EL}` is the Euler–Lagrange covector of {lean}`F 0`. -/
 theorem hasDerivAt_legendreMap_snd_variationField {t₀ : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t₀))
     (hL : ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -322,15 +339,15 @@ theorem hasDerivAt_legendreMap_snd_variationField {t₀ : ℝ}
 
 /-! ### The first variation formula -/
 
-/-- **The first variation formula on a manifold.** Let the uncurried family `(s, t) ↦ F s t` be
-`C²` at every point of `{0} × [a, b]`, and let `L` be jointly `C²` at `(t, (F 0)'(t))` for every
-`t ∈ [a, b]`. Then the pairing of the Euler–Lagrange covector of `γ = F 0` with the variation field
-`V` is interval integrable, and the action of `F s` between `a` and `b` is differentiable at
-`s = 0`, with derivative
+/-- *The first variation formula on a manifold.* Let the uncurried family $`(s, t) \mapsto F s t` be
+$`C^2` at every point of $`\{0\} \times [a, b]`, and let {lean}`L` be jointly $`C^2` at
+$`(t, (F(0))'(t))` for every $`t \in [a, b]`. Then the pairing of the Euler–Lagrange covector of
+$`\gamma = F 0` with the variation field $`V` is interval integrable, and the action of $`F(s)`
+between {lean}`a` and {lean}`b` is differentiable at $`s = 0`, with derivative
 
-`FL_b(γ'(b))(V(b)) - FL_a(γ'(a))(V(a)) + ∫_a^b EL(t)(V(t)) dt`,
+$`\operatorname{FL}_b(\gamma'(b))(V(b)) - \operatorname{FL}_a(\gamma'(a))(V(a)) + \int_a^b \operatorname{EL}(t)(V(t))\, dt`,
 
-where `FL_t` is the Legendre map of `L t`. -/
+where $`\operatorname{FL}_t` is the Legendre map of $`L(t)`. -/
 theorem hasDerivAt_lagrangianAction_eulerLagrangeCovector {a b : ℝ}
     (hF : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (0, t))
     (hL : ∀ t ∈ uIcc a b, ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -363,10 +380,10 @@ theorem hasDerivAt_lagrangianAction_eulerLagrangeCovector {a b : ℝ}
     ← intervalIntegral.integral_add hgi hELi]
   exact intervalIntegral.integral_congr fun t _ ↦ (sub_add_cancel _ _).symm
 
-/-- **The first variation formula for a variation with fixed endpoints.** For a `C²` variation `F`
-of `γ = F 0` with fixed endpoints between `a` and `b`, along whose velocity `L` is jointly `C²`, the
-derivative at `s = 0` of the action of `F s` is the integral of the Euler–Lagrange covector of `γ`
-against the variation field. -/
+/-- *The first variation formula for a variation with fixed endpoints.* For a $`C^2` variation
+{lean}`F` of $`\gamma = F 0` with fixed endpoints between {lean}`a` and {lean}`b`, along whose
+velocity {lean}`L` is jointly $`C^2`, the derivative at $`s = 0` of the action of $`F(s)` is the
+integral of the Euler–Lagrange covector of $`\gamma` against the variation field. -/
 theorem IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovector {a b : ℝ}
     (hF : IsFixedEndpointVariation I 2 F a b)
     (hL : ∀ t ∈ uIcc a b, ContMDiffAt (𝓘(ℝ, ℝ).prod I.tangent) 𝓘(ℝ, ℝ) 2 (uncurry L)
@@ -387,11 +404,11 @@ theorem IsFixedEndpointVariation.hasDerivAt_lagrangianAction_eulerLagrangeCovect
 
 /-! ### Hamilton's principle -/
 
-/-- **Hamilton's principle with the Euler–Lagrange covector.** For `2 ≤ n ≤ ∞`, let `γ` be `C^n`
-at every point of `[a, b]` and let `L` be jointly `C²` at `(t, γ'(t))` for every `t ∈ [a, b]`. Then
-`γ` is a stationary point of the action of `L` among `C^n` variations with fixed endpoints between
-`a` and `b` exactly when its Euler–Lagrange covector vanishes at every time strictly between `a`
-and `b`. -/
+/-- *Hamilton's principle with the Euler–Lagrange covector.* For $`2 \le n \le \infty`, let
+{lean}`γ` be $`C^n` at every point of $`[a, b]` and let {lean}`L` be jointly $`C^2` at
+$`(t, \gamma'(t))` for every $`t \in [a, b]`. Then {lean}`γ` is a stationary point of the action of
+{lean}`L` among $`C^n` variations with fixed endpoints between {lean}`a` and {lean}`b` exactly when
+its Euler–Lagrange covector vanishes at every time strictly between {lean}`a` and {lean}`b`. -/
 theorem isActionStationary_iff_eulerLagrangeCovector_eq_zero {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (hn' : n ≤ ∞) {γ : ℝ → M} {a b : ℝ}
     (hL : ∀ t ∈ uIcc a b,

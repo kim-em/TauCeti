@@ -11,90 +11,105 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Rational
 
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Invariance
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.Saturation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kirwan convexity over the open Weyl chamber
 
-Let a compact connected Lie group `G` act smoothly on a symplectic manifold `(M, σ)`,
-with equivariant moment map `μ : M → 𝔤*`. Fix a maximal torus `T`, an `Ad`-invariant form `B` with
-trivial left radical, a root-plane decomposition `𝔤 = t + Σ F_i`, and a regular `X ∈ t`, with
-closed Weyl chamber `C` and open chamber `C°`. The chamber map `μ₊ : M → C`
-(`TauCeti.IsRootPlaneDecomposition.chamberMap`) sends `x` to the point of `C` whose covector lies
-in the coadjoint orbit of `μ x`. Kirwan's convexity theorem says that for compact connected `M`
-the image of `μ₊` is a rational convex polytope and its fibres are connected. This file proves the
-part of the theorem over the open chamber.
+Let a compact connected Lie group $`G` act smoothly on a symplectic manifold $`(M, \sigma)`, with
+equivariant moment map $`\mu : M \to \mathfrak{g}^*`. Fix a maximal torus $`T`, an
+{name}`TauCeti.Lie.Ad`-invariant form $`B` with trivial left radical, a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma F_i`, and a regular $`X \in t`, with closed Weyl chamber $`C` and open
+chamber $`C^\circ`. The chamber map $`\mu_+ : M \to C`
+({name}`TauCeti.IsRootPlaneDecomposition.chamberMap`) sends $`x` to the point of $`C` whose covector
+lies in the coadjoint orbit of $`\mu x`. Kirwan's convexity theorem says that for compact connected
+$`M` the image of $`\mu_+` is a rational convex polytope and its fibres are connected. This file
+proves the part of the theorem over the open chamber.
 
-* **Local convexity.** Every point `x` with `μ₊ x ∈ C°` lies in a convexity chart of `μ₊`, read in
-  `𝔤*` through `p ↦ B p` (`TauCeti.IsRootPlaneDecomposition.exists_isConvexChart_chamberMap`):
-  near `x`, `μ₊` is open onto a convex set and has preconnected fibres.
-* **Convexity on components.** If the chamber map into `t` is proper, as it is for compact `M`,
-  it maps each connected component of `μ₊⁻¹(C°)` onto a convex subset of `t`. Its fibres in such a
-  component are preconnected.
+* *Local convexity.* Every point $`x` with $`\mu_+(x) \in C^\circ` lies in a convexity chart of
+  $`\mu_+`, read in $`\mathfrak{g}^*` through $`p \mapsto B p`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.exists_isConvexChart_chamberMap`): near $`x`, $`\mu_+`
+  is open onto a convex set and has preconnected fibres.
+* *Convexity on components.* If the chamber map into $`t` is proper, as it is for compact $`M`, it
+  maps each connected component of $`\mu_+^{-1}(C^\circ)` onto a convex subset of $`t`. Its fibres
+  in such a component are preconnected.
 
 The local charts come from the symplectic cross-section. The entire connected group preserves
-`σ` because the exponentials act by Hamiltonian flows
-(`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_of_mem_connectedComponent`).
-The principal cross-section `Y = {y | μ y = B p for some p ∈ C°}` is the cross-section
-`{x ∈ Z | μ x ∈ 𝔪°}` of a `T`-invariant open set `Z`
-(`TauCeti.IsRootPlaneDecomposition.exists_opens_forall_mem_crossSection_iff`). It is a symplectic
-submanifold carrying Hamiltonian torus data with moment map `y ↦ μ y ∘ dι`, where `dι` is the
-differential of the inclusion of `T`
-(`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`).
-The torus convexity theorem gives convexity charts of this torus moment map
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart`). On all of `Y` we have `μ y = B (μ₊ y)`.
-Since `p ↦ (B p) ∘ dι` is an isomorphism from `t` onto the dual of the Lie algebra of `T`, every
-such chart `V ⊆ Y` is a convexity chart of the chamber map read in the torus.
-Its saturation `G • V` is open
-(`isOpen_univ_smul_inter_setOf_exists_mem_openChamber_apply_eq`, in the namespace
-`TauCeti.IsRootPlaneDecomposition`): it is the complement in `μ₊⁻¹(C°)` of the saturation of
-`Y \ (T • V)`, by the stabilizer comparison `g • y = h • y' → h⁻¹ g ∈ T` for points of `Y`, and that
-saturation is the trace on `μ₊⁻¹(C°)` of the saturation of a closed set under the compact group
-`G` (`isClosed_setOf_apply_eq_chamberMap`). Since `μ₊` is `G`-invariant and `G` is connected,
-`G • V` is a convexity chart of `μ₊` (`TauCeti.IsConvexChart.univ_smul_image`).
+$`\sigma` because the exponentials act by Hamiltonian flows
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_smul_of_mem_connectedComponent`). The principal
+cross-section $`Y = \{y \mid \mu(y) = B(p) \text{ for some } p \in C^\circ\}` is the cross-section
+$`\{x \in Z \mid \mu(x) \in \mathfrak{m}^\circ\}` of a $`T`-invariant open set $`Z`
+({name}`TauCeti.IsRootPlaneDecomposition.exists_opens_forall_mem_crossSection_iff`). It is a
+symplectic submanifold carrying Hamiltonian torus data with moment map
+$`y \mapsto \mu(y) \circ d\iota`, where $`d\iota` is the differential of the inclusion of $`T`
+({name}`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`). The torus convexity
+theorem gives convexity charts of this torus moment map
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart`). On all of $`Y` we have
+$`\mu y = B (\mu_+ y)`. Since $`p \mapsto B(p) \circ d\iota` is an isomorphism from $`t` onto the
+dual of the Lie algebra of $`T`, every such chart $`V \subseteq Y` is a convexity chart of the
+chamber map read in the torus. Its saturation $`G \cdot V` is open
+({name (full := TauCeti.IsRootPlaneDecomposition.isOpen_univ_smul_inter_setOf_exists_mem_openChamber_apply_eq)}`isOpen_univ_smul_inter_setOf_exists_mem_openChamber_apply_eq`,
+in the namespace {name}`TauCeti.IsRootPlaneDecomposition`): it is the complement in
+$`\mu_+^{-1}(C^\circ)` of the saturation of $`Y \setminus (T \cdot V)`, by the stabilizer comparison
+$`g \cdot y = h \cdot y' \to h^{-1} g \in T` for points of $`Y`, and that saturation is the trace on
+$`\mu_+^{-1}(C^\circ)` of the saturation of a closed set under the compact group $`G`
+({name (full := TauCeti.IsRootPlaneDecomposition.isClosed_setOf_apply_eq_chamberMap)}`isClosed_setOf_apply_eq_chamberMap`).
+Since $`\mu_+` is $`G`-invariant and $`G` is connected, $`G \cdot V` is a convexity chart of
+$`\mu_+` ({name}`TauCeti.IsConvexChart.univ_smul_image`).
 
-**Rational local cones.** Near a point `x` over `C°`, the image of `μ₊` is a rational polyhedral
-cone at `μ₊ x` (`TauCeti.IsRootPlaneDecomposition.exists_finset_map_nhds_eq_nhdsWithin_chamberMap`):
-`μ₊` maps the neighbourhood filter of `x` onto that of `μ₊ x` within
-`{p ∈ t | B (μ₊ x) ξ ≤ B p ξ}` for finitely many `ξ ∈ t` with `exp (2π ξ) = 1`. On the torus
-side this is the local cone theorem for the cross-section: near the point `y₀` of the principal
-cross-section in the orbit of `x`, the torus moment map is a rational polyhedral cone for the
-period lattice of `T` (`TauCeti.SmoothTwoForm.IsMomentMap.exists_finset_map_nhds_eq_nhdsWithin`).
-The chamber map near `x` and the torus moment map near `y₀` have the same image filter, because
-both are read off the common image of the charts `V` and `G • V` above
-(`TauCeti.IsConvexChart.map_nhds_eq_nhdsWithin_image`). Transporting along `p ↦ (B p) ∘ dι` turns
-the period lattice of `T` into its image `{ξ ∈ t | exp (2π ξ) = 1}` under `dι`. These local cones
-are the local input for the rationality of the Kirwan polytope, whose facet normals lie in this
-lattice.
+*Rational local cones.* Near a point $`x` over $`C^\circ`, the image of $`\mu_+` is a rational
+polyhedral cone at $`\mu_+ x`
+({forward}`TauCeti.IsRootPlaneDecomposition.exists_finset_map_nhds_eq_nhdsWithin_chamberMap`):
+$`\mu_+` maps the neighbourhood filter of $`x` onto that of $`\mu_+ x` within
+$`\{p \in t \mid B(\mu_+(x))(\xi) \le B(p)(\xi)\}` for finitely many $`\xi \in t` with
+$`\exp(2\pi \xi) = 1`. On the torus side this is the local cone theorem for the cross-section: near
+the point $`y_0` of the principal cross-section in the orbit of $`x`, the torus moment map is a
+rational polyhedral cone for the period lattice of $`T`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_finset_map_nhds_eq_nhdsWithin`). The chamber map
+near $`x` and the torus moment map near $`y_0` have the same image filter, because both are read off
+the common image of the charts $`V` and $`G \cdot V` above
+({name}`TauCeti.IsConvexChart.map_nhds_eq_nhdsWithin_image`). Transporting along
+$`p \mapsto B(p) \circ d\iota` turns the period lattice of $`T` into its image
+$`\{\xi \in t \mid \exp(2\pi \xi) = 1\}` under $`d\iota`. These local cones are the local input for
+the rationality of the Kirwan polytope, whose facet normals lie in this lattice.
 
-The global step is the local-to-global principle for the proper map `μ₊` on a connected component
-of the preimage of the convex open set `C°`
-(`IsProperMap.convex_image_connectedComponentIn_of_isConvexChart`). Whether `μ₊⁻¹(C°)` is itself
-connected, and the behaviour of `μ₊` over the walls of `C`, are not treated here: they need the
-principal face of the image and the cross-sections over the other faces of the chamber.
+The global step is the local-to-global principle for the proper map $`\mu_+` on a connected
+component of the preimage of the convex open set $`C^\circ`
+({name}`IsProperMap.convex_image_connectedComponentIn_of_isConvexChart`). Whether
+$`\mu_+^{-1}(C^\circ)` is itself connected, and the behaviour of $`\mu_+` over the walls of $`C`,
+are not treated here: they need the principal face of the image and the cross-sections over the
+other faces of the chamber.
 
 ## Main results
 
-All in the namespace `TauCeti.IsRootPlaneDecomposition`.
+All in the namespace {name}`TauCeti.IsRootPlaneDecomposition`.
 
-* `exists_isConvexChart_coe_chamberMap` and `exists_isConvexChart_chamberMap`: local convexity
-  over the open chamber, in the torus Lie algebra and in the ambient dual, respectively.
-* `exists_finset_map_nhds_eq_nhdsWithin_chamberMap`: over the open chamber, the chamber map is
-  locally a rational polyhedral cone.
-* `convex_image_connectedComponentIn_chamberMap_of_isProperMap`: a proper chamber map has convex
-  image on every connected component of `μ₊⁻¹(C°)`.
-* `isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton_of_isProperMap`:
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_isConvexChart_coe_chamberMap)}`exists_isConvexChart_coe_chamberMap`
+  and
+  {forward (full := TauCeti.IsRootPlaneDecomposition.exists_isConvexChart_chamberMap)}`exists_isConvexChart_chamberMap`:
+  local convexity over the open chamber, in the torus Lie algebra and in the ambient dual,
+  respectively.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_finset_map_nhds_eq_nhdsWithin_chamberMap)}`exists_finset_map_nhds_eq_nhdsWithin_chamberMap`:
+  over the open chamber, the chamber map is locally a rational polyhedral cone.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.convex_image_connectedComponentIn_chamberMap_of_isProperMap)}`convex_image_connectedComponentIn_chamberMap_of_isProperMap`:
+  a proper chamber map has convex image on every connected component of $`\mu_+^{-1}(C^\circ)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton_of_isProperMap)}`isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton_of_isProperMap`:
   its fibres there are preconnected.
-* `convex_image_connectedComponentIn_chamberMap` and
-  `isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton`: the compact cases.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.convex_image_connectedComponentIn_chamberMap)}`convex_image_connectedComponentIn_chamberMap`
+  and
+  {forward (full := TauCeti.IsRootPlaneDecomposition.isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton)}`isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton`:
+  the compact cases.
 
 ## References
 
-* F. Kirwan, *Convexity properties of the moment mapping, III*, Invent. Math. 77 (1984), 547–552.
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* F. Kirwan, _Convexity properties of the moment mapping, III_, Invent. Math. 77 (1984), 547–552.
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
-* J. Hilgert, K.-H. Neeb, W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb, W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Mathematica 94 (1994), 129–180, Sections 3 and 4.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
 -/
 
@@ -139,11 +154,12 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 variable [FiniteDimensional ℝ E'] [I'.Boundaryless] [T2Space M]
 
-/-- **Convexity charts and rational local cones of the torus moment map of the cross-section.**
-If the cross-section `{x ∈ Z | μ x ∈ 𝔪°}` lies over the open chamber, it carries Hamiltonian
-torus data, so its torus moment map `fT : y ↦ μ y ∘ dι` has a convexity chart at every point, and
-near every point `y₀` its image is the rational polyhedral cone at `fT y₀` cut out by finitely many
-vectors of the period lattice of `T`. -/
+/-- *Convexity charts and rational local cones of the torus moment map of the cross-section.* If the
+cross-section $`\{x \in Z \mid \mu(x) \in \mathfrak{m}^\circ\}` lies over the open chamber, it
+carries Hamiltonian torus data, so its torus moment map
+$`\operatorname{fT} : y \mapsto \mu(y) \circ d\iota` has a convexity chart at every point, and near
+every point {lean}`y₀` its image is the rational polyhedral cone at $`\operatorname{fT}(y_0)` cut
+out by finitely many vectors of the period lattice of {lean}`T`. -/
 private theorem exists_isConvexChart_and_exists_finset_map_nhds_crossSection
     [Finite ι] (hD : IsRootPlaneDecomposition B t α F J) (hT : IsTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -237,8 +253,8 @@ private local instance : NormedAddCommGroup (GroupLieAlgebra I G) :=
 
 private local instance : NormedSpace ℝ (GroupLieAlgebra I G) := inferInstanceAs (NormedSpace ℝ E)
 
-/-- **Transport from the principal cross-section.** The chamber map, regarded as a map into
-`t`, admits a convexity chart around every point over the open chamber. In coordinates given
+/-- *Transport from the principal cross-section.* The chamber map, regarded as a map into
+{lean}`t`, admits a convexity chart around every point over the open chamber. In coordinates given
 by the inclusion differential, the image filter at this point agrees with the image filter of
 the torus moment map on the cross-section, giving the same rational local cone. -/
 private theorem exists_isConvexChart_and_map_nhds_chamberMap
@@ -308,7 +324,7 @@ private theorem exists_isConvexChart_and_map_nhds_chamberMap
     hyx] at hs
   exact hs
 
-/-- **Local convexity in the torus Lie algebra.** The chamber map viewed in `t` admits
+/-- *Local convexity in the torus Lie algebra.* The chamber map viewed in {lean}`t` admits
 convexity charts contained in the preimage of the open chamber. -/
 theorem exists_isConvexChart_coe_chamberMap (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsSymplectic) {x : M}
@@ -322,12 +338,13 @@ theorem exists_isConvexChart_coe_chamberMap (h : σ.IsEquivariantMomentMap μ)
     exists_isConvexChart_and_map_nhds_chamberMap hD hT hB hsep hF ht hX h hσ d hx
   exact ⟨U, hUZ, hxU, hU⟩
 
-/-- **Local convexity of the chamber map over the open chamber.** Let a compact connected Lie group
-`G` act smoothly on a symplectic manifold `(M, σ)`, with equivariant moment map `μ`,
-and let `μ₊` be its chamber map for a maximal torus `T`. Every point `x` whose chamber map lies in
-the open Weyl chamber `C°` lies in a convexity chart, contained in `μ₊⁻¹(C°)`, of the map
-`y ↦ B (μ₊ y)` read in the continuous dual `𝔤*`: near `x`, the chamber map is open onto a convex
-set, with preconnected fibres. -/
+/-- *Local convexity of the chamber map over the open chamber.* Let a compact connected Lie group
+{lean}`G` act smoothly on a symplectic manifold $`(M, \sigma)`, with equivariant moment map
+{lean}`μ`, and let $`\mu_+` be its chamber map for a maximal torus {lean}`T`. Every point {lean}`x`
+whose chamber map lies in the open Weyl chamber $`C^\circ` lies in a convexity chart, contained in
+$`\mu_+^{-1}(C^\circ)`, of the map $`y \mapsto B (\mu_+ y)` read in the continuous dual
+$`\mathfrak{g}^*`: near {lean}`x`, the chamber map is open onto a convex set, with preconnected
+fibres. -/
 theorem exists_isConvexChart_chamberMap (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsSymplectic) {x : M}
     (hx : ((hD.chamberMap hT hB hsep hF ht hX μ x : closedChamber α X) : t) ∈ openChamber α X) :
@@ -353,10 +370,10 @@ theorem exists_isConvexChart_chamberMap (h : σ.IsEquivariantMomentMap μ)
 
 -- Reducing the chart model generated by the closed subgroup theorem is expensive here,
 -- so perform the cone transport for an arbitrary choice of embedding data.
-/-- Rational local cones of the chamber map over the open chamber, for a Lie group structure `d`
-on the torus: near a point `x` with `μ₊ x ∈ C°`, the chamber map is the polyhedral cone at `μ₊ x`
-cut out, through `B`, by the images under `dι` of finitely many vectors of the period lattice of
-`T`. -/
+/-- Rational local cones of the chamber map over the open chamber, for a Lie group structure
+{lean}`d` on the torus: near a point {lean}`x` with $`\mu_+(x) \in C^\circ`, the chamber map is the
+polyhedral cone at $`\mu_+ x` cut out, through {lean}`B`, by the images under $`d\iota` of finitely
+many vectors of the period lattice of {lean}`T`. -/
 private theorem exists_finset_map_nhds_eq_nhdsWithin_chamberMap_of_embeddedLieSubgroupData
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -402,15 +419,17 @@ private theorem exists_finset_map_nhds_eq_nhdsWithin_chamberMap_of_embeddedLieSu
     rw [Filter.map_map, hK, hΨe.map_nhdsWithin_eq, image_preimage_eq _ Ψ.surjective]
     exact hs
 
-/-- **Rational local cones of the chamber map over the open chamber.** Let a compact connected Lie
-group `G` act smoothly on a symplectic manifold `(M, σ)`, with equivariant moment map
-`μ`, and let `μ₊` be its chamber map for a maximal torus `T`, with Lie algebra `t`. Near a point
-`x` with `μ₊ x` in the open Weyl chamber `C°`, the image of `μ₊` is a rational polyhedral cone at
-`μ₊ x`: there are finitely many vectors `ξ ∈ t` of the integral lattice, `exp (2π ξ) = 1`, such that
-`μ₊` maps the neighbourhood filter of `x` onto the neighbourhood filter of `μ₊ x` within
-`{p ∈ t | B (μ₊ x) ξ ≤ B p ξ for every ξ}`. So near `x` the image of `μ₊` lies in this cone, and
-`μ₊` maps every neighbourhood of `x` onto a neighbourhood of `μ₊ x` in it. Read in `t*` through
-`p ↦ B p`, the inward normals `ξ` of the cone lie in the integral lattice of `T`. -/
+/-- *Rational local cones of the chamber map over the open chamber.* Let a compact connected Lie
+group {lean}`G` act smoothly on a symplectic manifold $`(M, \sigma)`, with equivariant moment map
+{lean}`μ`, and let $`\mu_+` be its chamber map for a maximal torus {lean}`T`, with Lie algebra
+{lean}`t`. Near a point {lean}`x` with $`\mu_+ x` in the open Weyl chamber $`C^\circ`, the image of
+$`\mu_+` is a rational polyhedral cone at $`\mu_+ x`: there are finitely many vectors $`\xi \in t`
+of the integral lattice, $`\exp(2\pi \xi) = 1`, such that $`\mu_+` maps the neighbourhood filter of
+{lean}`x` onto the neighbourhood filter of $`\mu_+ x` within
+$`\{p \in t \mid B(\mu_+(x))(\xi) \le B(p)(\xi) \text{ for every } \xi\}`. So near {lean}`x` the
+image of $`\mu_+` lies in this cone, and $`\mu_+` maps every neighbourhood of {lean}`x` onto a
+neighbourhood of $`\mu_+ x` in it. Read in $`t^*` through $`p \mapsto B p`, the inward normals
+$`\xi` of the cone lie in the integral lattice of {lean}`T`. -/
 theorem exists_finset_map_nhds_eq_nhdsWithin_chamberMap
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic) {x : M}
     (hx : ((hD.chamberMap hT hB hsep hF ht hX μ x : closedChamber α X) : t) ∈ openChamber α X) :
@@ -426,7 +445,7 @@ theorem exists_finset_map_nhds_eq_nhdsWithin_chamberMap
 
 /-! ### Convexity and preconnected fibres on each component -/
 
-/-- **Convexity for a proper chamber map.** If the chamber map into the Lie algebra of
+/-- *Convexity for a proper chamber map.* If the chamber map into the Lie algebra of
 the maximal torus is proper, its image on each connected component over the open chamber
 is convex. -/
 theorem convex_image_connectedComponentIn_chamberMap_of_isProperMap
@@ -441,7 +460,7 @@ theorem convex_image_connectedComponentIn_chamberMap_of_isProperMap
     (isOpen_openChamber fun i ↦ LinearMap.continuous_of_finiteDimensional (α i)) convex_openChamber
     (fun _ hx ↦ hD.exists_isConvexChart_coe_chamberMap hT hB hsep hF ht hX h hσ hx) x₀
 
-/-- **Preconnected fibres of a proper chamber map.** If the chamber map into the Lie algebra of
+/-- *Preconnected fibres of a proper chamber map.* If the chamber map into the Lie algebra of
 the maximal torus is proper, its fibres within each connected component over the open chamber
 are preconnected. -/
 theorem isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton_of_isProperMap
@@ -456,11 +475,11 @@ theorem isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton_
     (isOpen_openChamber fun i ↦ LinearMap.continuous_of_finiteDimensional (α i)) convex_openChamber
     (fun _ hx ↦ hD.exists_isConvexChart_coe_chamberMap hT hB hsep hF ht hX h hσ hx) x₀ p
 
-/-- **Kirwan convexity over the open Weyl chamber.** Let a compact connected Lie group `G` act
-smoothly on a compact symplectic manifold `(M, σ)`, with equivariant moment map `μ`, and
-let `μ₊ : M → C` be its chamber map for a maximal torus `T` and a closed Weyl chamber `C` with
-interior `C°`. Then `μ₊` maps every connected component of `μ₊⁻¹(C°)` onto a convex subset of
-`t`. -/
+/-- *Kirwan convexity over the open Weyl chamber.* Let a compact connected Lie group {lean}`G` act
+smoothly on a compact symplectic manifold $`(M, \sigma)`, with equivariant moment map {lean}`μ`, and
+let $`\mu_+ : M \to C` be its chamber map for a maximal torus {lean}`T` and a closed Weyl chamber
+$`C` with interior $`C^\circ`. Then $`\mu_+` maps every connected component of
+$`\mu_+^{-1}(C^\circ)` onto a convex subset of {lean}`t`. -/
 theorem convex_image_connectedComponentIn_chamberMap [CompactSpace M]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic) (x₀ : M) :
     Convex ℝ ((fun y ↦ ((hD.chamberMap hT hB hsep hF ht hX μ y : closedChamber α X) : t)) ''
@@ -471,11 +490,11 @@ theorem convex_image_connectedComponentIn_chamberMap [CompactSpace M]
     (hD.continuous_chamberMap hT hB hsep hF ht hX
       h.toIsMomentMap.continuous).subtypeVal.isProperMap x₀
 
-/-- **Preconnected fibres of the chamber map over the open Weyl chamber.** Let a compact connected
-Lie group `G` act smoothly on a compact symplectic manifold `(M, σ)`, with equivariant
-moment map `μ`, and let `μ₊` be its chamber map for a maximal torus `T`. On every connected
-component of the preimage `μ₊⁻¹(C°)` of the open Weyl chamber, the fibres of `μ₊` are
-preconnected. -/
+/-- *Preconnected fibres of the chamber map over the open Weyl chamber.* Let a compact connected Lie
+group {lean}`G` act smoothly on a compact symplectic manifold $`(M, \sigma)`, with equivariant
+moment map {lean}`μ`, and let $`\mu_+` be its chamber map for a maximal torus {lean}`T`. On every
+connected component of the preimage $`\mu_+^{-1}(C^\circ)` of the open Weyl chamber, the fibres of
+$`\mu_+` are preconnected. -/
 theorem isPreconnected_connectedComponentIn_inter_preimage_chamberMap_singleton [CompactSpace M]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic) (x₀ : M) (p : t) :
     IsPreconnected (connectedComponentIn {y | ((hD.chamberMap hT hB hsep hF ht hX μ y :

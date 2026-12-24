@@ -9,65 +9,78 @@ public import TauCeti.Geometry.Lie.Tangent.Prod
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.Geometry.Manifold.Morse.Prod
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Critical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cones of moment maps under translations, equivariant maps, subgroups and products
 
-Let a Lie group `G` act on a manifold `M`, and let `μ : M → 𝔤*`. The local cone
-`C_x = TauCeti.localCone I' μ x` at a point `x` consists of the covectors `ν ∈ 𝔤*` for which some
-tangent vector `v` at `x` satisfies
+Let a Lie group $`G` act on a manifold $`M`, and let $`\mu : M \to \mathfrak{g}^*`. The local cone
+$`C_x` = {forward_lean (ns := TauCeti)}`localCone I' μ x` at a point $`x` consists of the covectors
+$`\nu \in \mathfrak{g}^*` for which some tangent vector $`v` at $`x` satisfies
 
-`ν(ξ) = ½ Hess_x(μ^ξ)(v, v)` for every `ξ` in the isotropy algebra `𝔤_x`,
+$`\nu(\xi) = \tfrac{1}{2} \operatorname{Hess}_x(\mu^\xi)(v, v)` for every $`\xi` in the isotropy
+algebra $`\mathfrak{g}_x`,
 
-where `μ^ξ` is the component `y ↦ μ y ξ`. For a moment map of a compact commutative group, `μ`
-maps the neighbourhoods of `x` onto the neighbourhoods of `μ(x)` in `μ(x) + C_x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.map_nhds_eq_nhdsWithin_vadd_localCone`), so `μ(x) + C_x` is
-the local convexity cone of Hilgert, Neeb and Plank. This file shows that the cones are compatible
-with the standard operations on Hamiltonian actions, as the moment polytopes are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Naturality`.
+where $`\mu^{\xi}` is the component $`y \mapsto \mu y \xi`. For a moment map of a compact
+commutative group, $`\mu` maps the neighbourhoods of $`x` onto the neighbourhoods of $`\mu(x)` in
+$`\mu(x) + C_x` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.map_nhds_eq_nhdsWithin_vadd_localCone`),
+so $`\mu(x) + C_x` is the local convexity cone of Hilgert, Neeb and Plank. This file shows that the
+cones are compatible with the standard operations on Hamiltonian actions, as the moment polytopes
+are in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Naturality`.
 
-* **Translations.** Adding a constant covector `c` to `μ` does not change any local cone
-  (`TauCeti.localCone_add_const`), since it does not change the Hessians of the components.
-* **Equivariant maps.** Let `φ : M → N` be a `C²` map with `φ (g • x) = g • φ x`, whose
-  differential at `x` is bijective, such as an equivariant symplectomorphism, and let `μ` be a
-  moment map on `N`. Then the local cone of `μ ∘ φ` at `x` is the local cone of `μ` at `φ x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.localCone_comp`). The differential of `φ` carries `ξ_M(x)`
-  to `ξ_N(φ x)`, so `𝔤_x = 𝔤_{φ x}`, and at the critical point `φ x` of `μ^ξ`, `ξ ∈ 𝔤_{φ x}`,
-  the second-order chain rule gives `Hess_x(μ^ξ ∘ φ)(v, v) = Hess_{φ x}(μ^ξ)(dφ v, dφ v)`.
-* **Subgroups.** Let `K` act on `M` through a homomorphism `φ : K →* G` that is differentiable at
-  the identity, such as the inclusion of a subtorus, so that `x ↦ μ x ∘ dφ` is the restricted
-  moment map. Then the local cone of the restriction at `x` is the image of the local cone of `μ`
-  under restriction of covectors along `dφ`
-  (`TauCeti.localCone_comp_groupLieAlgebraMap`). The isotropy algebra of `K` at `x` is the
-  preimage `dφ⁻¹(𝔤_x)`, so restricting a covector of `C_x` gives one of the cone of `K`.
-  Conversely, given a covector `ν'` of the cone of `K` for a tangent vector `v`, a covector `ν ∈ 𝔤*`
-  with `ν ∘ dφ = ν'` and `ν(ξ) = ½ Hess_x(μ^ξ)(v, v)` on `𝔤_x` exists because these two
-  prescriptions agree wherever both apply, on `dφ⁻¹(𝔤_x)`; this uses that the Hessian of `μ^ξ` is
-  linear in `ξ` and that a linear form vanishing on the kernel of a linear map factors through it
-  (`LinearMap.range_dualMap_eq_dualAnnihilator_ker`).
-* **Products.** Let `G × G'` act on `M × N` factorwise, with moment map `(x, y) ↦ (μ x, ν y)`,
-  where `Lie(G × G')*` is identified with `𝔤* × 𝔤'*`. A covector `λ` of `𝔤 × 𝔤'` lies in the local
-  cone at `(x, y)` exactly when its restrictions to `𝔤` and to `𝔤'` lie in the local cones of `μ`
-  at `x` and of `ν` at `y` (`TauCeti.mem_localCone_prod_iff`): the isotropy algebra at `(x, y)` is
-  `𝔤_x × 𝔤'_y` and the Hessian of a separated sum is block diagonal.
+* *Translations.* Adding a constant covector $`c` to $`\mu` does not change any local cone
+  ({forward}`TauCeti.localCone_add_const`), since it does not change the Hessians of the components.
+* *Equivariant maps.* Let $`\varphi : M \to N` be a $`C^2` map with
+  $`\varphi (g \cdot x) = g \cdot \varphi x`, whose differential at $`x` is bijective, such as an
+  equivariant symplectomorphism, and let $`\mu` be a moment map on $`N`. Then the local cone of
+  $`\mu \circ \varphi` at $`x` is the local cone of $`\mu` at $`\varphi x`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.localCone_comp`). The differential of $`\varphi`
+  carries $`\xi_M(x)` to $`\xi_N(\varphi x)`, so $`\mathfrak{g}_x = \mathfrak{g}_{\varphi x}`, and
+  at the critical point $`\varphi x` of $`\mu^{\xi}`, $`\xi \in \mathfrak{g}_{\varphi x}`, the
+  second-order chain rule gives
+  $`\operatorname{Hess}_x(\mu^\xi \circ \varphi)(v, v) = \operatorname{Hess}_{\varphi x}(\mu^\xi)(d\varphi\, v, d\varphi\, v)`.
+* *Subgroups.* Let $`K` act on $`M` through a homomorphism $`\varphi : K \to G` that is
+  differentiable at the identity, such as the inclusion of a subtorus, so that
+  $`x \mapsto \mu x \circ d\varphi` is the restricted moment map. Then the local cone of the
+  restriction at $`x` is the image of the local cone of $`\mu` under restriction of covectors
+  along $`d\varphi` ({forward}`TauCeti.localCone_comp_groupLieAlgebraMap`). The isotropy
+  algebra of $`K` at $`x` is the preimage $`d\varphi^{-1}(\mathfrak{g}_x)`, so
+  restricting a covector of $`C_x` gives one of the cone of $`K`.
+  Conversely, given a covector $`\nu'` of the cone of $`K` for a tangent vector
+  $`v`, a covector $`\nu \in \mathfrak{g}^*` with $`\nu \circ d\varphi = \nu'` and
+  $`\nu(\xi) = \tfrac{1}{2} \operatorname{Hess}_x(\mu^\xi)(v, v)` on $`\mathfrak{g}_x` exists
+  because these two prescriptions agree wherever both apply, on $`d\varphi^{-1}(\mathfrak{g}_x)`;
+  this uses that the Hessian of $`\mu^{\xi}` is linear in $`\xi` and that a linear form vanishing on
+  the kernel of a linear map factors through it
+  ({name}`LinearMap.range_dualMap_eq_dualAnnihilator_ker`).
+* *Products.* Let $`G \times G'` act on $`M \times N` factorwise, with moment map
+  $`(x, y) \mapsto (\mu x, \nu y)`, where $`\operatorname{Lie}(G \times G')^*` is identified with
+  $`\mathfrak{g}^* \times \mathfrak{g}'^*`. A covector $`\lambda` of
+  $`\mathfrak{g} \times \mathfrak{g}'` lies in the local cone at $`(x, y)` exactly when its
+  restrictions to $`\mathfrak{g}` and to $`\mathfrak{g}'` lie in the local cones of $`\mu` at $`x`
+  and of $`\nu` at $`y` ({forward}`TauCeti.mem_localCone_prod_iff`): the isotropy algebra at
+  $`(x, y)` is $`\mathfrak{g}_x \times \mathfrak{g}'_y` and the Hessian of a separated sum is block
+  diagonal.
 
-The subgroup and product statements only use that the components of the maps are `C²` (and, for
-subgroups, that `𝔤` is finite-dimensional, which the extension of covectors needs), not that they
-are moment maps. Neither compactness nor commutativity of the groups is assumed.
+The subgroup and product statements only use that the components of the maps are $`C^2` (and, for
+subgroups, that $`\mathfrak{g}` is finite-dimensional, which the extension of covectors needs), not
+that they are moment maps. Neither compactness nor commutativity of the groups is assumed.
 
 ## Main results
 
-* `TauCeti.localCone_add_const`: local cones are invariant under translation of the map.
-* `TauCeti.SmoothTwoForm.IsMomentMap.localCone_comp`: local cones are natural under equivariant
-  maps with bijective differential.
-* `TauCeti.localCone_comp_groupLieAlgebraMap`: the local cone of the restriction of `μ` along a
-  homomorphism is the restriction of the local cone of `μ`.
-* `TauCeti.mem_localCone_prod_iff`: the local cone of a product action is the product of the
-  local cones.
+* {forward}`TauCeti.localCone_add_const`: local cones are invariant under translation of the map.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.localCone_comp`: local cones are natural under
+  equivariant maps with bijective differential.
+* {forward}`TauCeti.localCone_comp_groupLieAlgebraMap`: the local cone of the restriction of $`\mu`
+  along a homomorphism is the restriction of the local cone of $`\mu`.
+* {forward}`TauCeti.mem_localCone_prod_iff`: the local cone of a product action is the product of
+  the local cones.
 
 ## References
 
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Theorem 4.1 (the local cones of a moment map).
 -/
 
@@ -88,8 +101,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpac
 
 /-! ### Translations -/
 
-/-- **Local cones are invariant under translation.** Adding a constant covector `c` to `μ` does
-not change its local cones, since it does not change the Hessians of its components. -/
+/-- *Local cones are invariant under translation.* Adding a constant covector {lean}`c` to {lean}`μ`
+does not change its local cones, since it does not change the Hessians of its components. -/
 @[simp]
 theorem localCone_add_const (μ : M → Module.Dual ℝ (GroupLieAlgebra I G))
     (c : Module.Dual ℝ (GroupLieAlgebra I G)) (x : M) :
@@ -106,10 +119,11 @@ variable [I'.Boundaryless]
   {J : ModelWithCorners ℝ F HN} [J.Boundaryless] {N : Type*} [TopologicalSpace N]
   [ChartedSpace HN N] [IsManifold J ∞ N] [MulAction G N] [ContMDiffSMul I J ∞ G N]
 
-/-- **Local cones under equivariant maps.** Let `μ` be a moment map of the action of `G` on `N`
-for a two-form `σ`, and let `φ : M → N` be `C²` at `x`, with `φ (g • x) = g • φ x` for every `g`
-and bijective differential at `x`, such as an equivariant symplectomorphism. Then the local cone of
-`μ ∘ φ` at `x` is the local cone of `μ` at `φ x`. No nondegeneracy of `σ` is needed. -/
+/-- *Local cones under equivariant maps.* Let {lean}`μ` be a moment map of the action of {lean}`G`
+on {lean}`N` for a two-form {lean}`σ`, and let $`\varphi : M \to N` be $`C^2` at {lean}`x`, with
+$`\varphi (g \cdot x) = g \cdot \varphi x` for every $`g` and bijective differential at {lean}`x`,
+such as an equivariant symplectomorphism. Then the local cone of $`\mu \circ \varphi` at {lean}`x`
+is the local cone of {lean}`μ` at {lean}`φ x`. No nondegeneracy of {lean}`σ` is needed. -/
 theorem SmoothTwoForm.IsMomentMap.localCone_comp {σ : SmoothTwoForm J N}
     {μ : N → Module.Dual ℝ (GroupLieAlgebra I G)}
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J N) μ) {φ : M → N} {x : M}
@@ -147,8 +161,9 @@ variable [I'.Boundaryless] {F HK : Type*} [NormedAddCommGroup F] [NormedSpace �
   [MulAction K M] [ContMDiffSMul J I' ∞ K M]
   {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} {x : M}
 
-/-- Half the Hessians at `x` of the components `μ^ξ` on a tangent vector `v`, as a linear form in
-`ξ`: the values that the covectors of the local cone take on the isotropy algebra. -/
+/-- Half the Hessians at {lean}`x` of the components $`\mu^{\xi}` on a tangent vector {lean}`v`, as
+a linear form in $`\xi`: the values that the covectors of the local cone take on the isotropy
+algebra. -/
 private noncomputable def halfHessianForm
     (hμ : ∀ ξ, ContMDiffAt I' 𝓘(ℝ) 2 (fun y ↦ μ y ξ) x) (v : TangentSpace I' x) :
     GroupLieAlgebra I G →ₗ[ℝ] ℝ where
@@ -167,12 +182,13 @@ private noncomputable def halfHessianForm
     -- A multiple of a bilinear map is evaluated pointwise.
     exact mul_div_assoc _ _ _
 
-/-- **Local cones of restricted moment maps.** Let `K` act on `M` through a homomorphism
-`φ : K →* G` that is differentiable at the identity, `k • y = φ k • y`, and let `dφ` be its
-differential at the identity, so that `y ↦ μ y ∘ dφ` is the restriction of `μ` to `K`, for instance
-to a subtorus. If `𝔤` is finite-dimensional and the components of `μ` are `C²` at `x`, as those of
-a moment map are, then the local cone of the restriction at `x` is the image of the local cone of
-`μ` at `x` under restriction of covectors along `dφ`. -/
+/-- *Local cones of restricted moment maps.* Let {lean}`K` act on {lean}`M` through a homomorphism
+{lean}`φ : K →* G` that is differentiable at the identity, $`k \cdot y = \varphi k \cdot y`, and let
+$`d\varphi` be its differential at the identity, so that $`y \mapsto \mu y \circ d\varphi` is the
+restriction of {lean}`μ` to {lean}`K`, for instance to a subtorus. If $`\mathfrak{g}` is
+finite-dimensional and the components of {lean}`μ` are $`C^2` at {lean}`x`, as those of a moment map
+are, then the local cone of the restriction at {lean}`x` is the image of the local cone of {lean}`μ`
+at {lean}`x` under restriction of covectors along $`d\varphi`. -/
 theorem localCone_comp_groupLieAlgebraMap [FiniteDimensional ℝ E]
     (hμ : ∀ ξ, ContMDiffAt I' 𝓘(ℝ) 2 (fun y ↦ μ y ξ) x) (φ : K →* G)
     (hφ : MDifferentiableAt J I φ 1) (hsmul : ∀ (k : K) (y : M), k • y = φ k • y) :
@@ -239,13 +255,15 @@ variable [I'.Boundaryless]
   [ContMDiffSMul (I.prod I₂) (I'.prod J) ∞ (G × G') (M × N)]
   {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} {ν : N → Module.Dual ℝ (GroupLieAlgebra I₂ G')}
 
-/-- **Local cones of products.** Let `G × G'` act on `M × N` factorwise,
-`(g, g') • (x, y) = (g • x, g' • y)`, with the map `(x, y) ↦ (μ x, ν y)`, where the dual of the Lie
-algebra of `G × G'` is identified with `𝔤* × 𝔤'*` by
-`TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`. If the components of `μ` are `C²` at `x` and
-those of `ν` at `y`, as those of moment maps are, then a covector `l` of `Lie(G × G')` lies in the
-local cone at `(x, y)` exactly when its restrictions to `𝔤` and to `𝔤'`, along the differentials
-of the inclusions of the factors, lie in the local cones of `μ` at `x` and of `ν` at `y`. -/
+/-- *Local cones of products.* Let $`G \times G'` act on $`M \times N` factorwise,
+$`(g, g') \cdot (x, y) = (g \cdot x, g' \cdot y)`, with the map $`(x, y) \mapsto (\mu x, \nu y)`,
+where the dual of the Lie algebra of $`G \times G'` is identified with
+$`\mathfrak{g}^* \times \mathfrak{g}'^*` by
+{name}`TauCeti.Lie.groupLieAlgebraDualProdDualEquivDual`. If the components of {lean}`μ` are $`C^2`
+at {lean}`x` and those of {lean}`ν` at {lean}`y`, as those of moment maps are, then a covector
+{lean}`l` of $`\operatorname{Lie}(G \times G')` lies in the local cone at $`(x, y)` exactly when its
+restrictions to $`\mathfrak{g}` and to $`\mathfrak{g}'`, along the differentials of the inclusions
+of the factors, lie in the local cones of {lean}`μ` at {lean}`x` and of {lean}`ν` at {lean}`y`. -/
 theorem mem_localCone_prod_iff
     (hsmul : ∀ (g : G × G') (p : M × N), g • p = (g.1 • p.1, g.2 • p.2)) {x : M} {y : N}
     (hμ : ∀ ξ, ContMDiffAt I' 𝓘(ℝ) 2 (fun z ↦ μ z ξ) x)

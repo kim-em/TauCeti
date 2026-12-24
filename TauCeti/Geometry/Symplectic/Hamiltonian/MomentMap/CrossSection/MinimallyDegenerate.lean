@@ -8,42 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Morse.MinimallyDegenerate
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Transverse
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal degeneracy is read on a symplectic cross-section
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, let `S` be a subspace of `𝔤`, and let
-`Y = {x ∈ U | μ(x) ∈ S°}` be a regular cross-section of an open set `U`, with the submanifold
-structure `TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. At a point `z ∈ Y` where
-the Kirillov form of `μ(z)` is nondegenerate on `S`, the map `(g, y) ↦ g • y` from `G × Y` to `M`
-is a submersion at `(1, z)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.surjective_mfderiv_smul_crossSection`).
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let $`S` be a subspace of
+$`\mathfrak{g}`, and let $`Y = \{x \in U \mid \mu(x) \in S^\circ\}` be a regular cross-section of an
+open set $`U`, with the submanifold structure
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. At a point $`z \in Y` where the
+Kirillov form of $`\mu(z)` is nondegenerate on $`S`, the map $`(g, y) \mapsto g \cdot y` from
+$`G \times Y` to $`M` is a submersion at $`(1, z)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.surjective_mfderiv_smul_crossSection`).
 
-So for a `G`-invariant function `f` on `M`, `C²` at `z`, the function `f ∘ (g, y) ↦ g • y` is
-`(f|_Y) ∘ pr₂`, and minimal degeneracy passes in both directions along both submersions
-(`TauCeti.isMinimallyDegenerateAt_comp_iff`): `f` is minimally degenerate at `z` exactly when its
-restriction to `Y` is
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMinimallyDegenerateAt_coe_crossSection_iff`).
+So for a $`G`-invariant function $`f` on $`M`, $`C^2` at $`z`, the function
+$`f \circ (g, y) \mapsto g \cdot y` is $`(f|_Y) \circ pr_2`, and minimal degeneracy passes in both
+directions along both submersions ({name}`TauCeti.isMinimallyDegenerateAt_comp_iff`): $`f` is
+minimally degenerate at $`z` exactly when its restriction to $`Y` is
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMinimallyDegenerateAt_coe_crossSection_iff`).
 
-This is how Kirwan proves the minimal degeneracy of the norm square `f = ‖μ‖²` of a nonabelian
-moment map at a critical point `x` with noncentral value `β = μ x`: on the cross-section `Y_β` at
-`β`, a Hamiltonian space of the coadjoint stabilizer `G_β` on which `β` is fixed by the acting
-group, the norm square is minimally degenerate by the argument at central values, and it is so on
-`M` by this transfer.
+This is how Kirwan proves the minimal degeneracy of the norm square $`f = \|\mu\|^2` of a nonabelian
+moment map at a critical point $`x` with noncentral value $`\beta = \mu x`: on the cross-section
+$`Y_{\beta}` at $`\beta`, a Hamiltonian space of the coadjoint stabilizer $`G_{\beta}` on which
+$`\beta` is fixed by the acting group, the norm square is minimally degenerate by the argument at
+central values, and it is so on $`M` by this transfer.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMinimallyDegenerateAt_coe_crossSection_iff`: a
-  `G`-invariant function is minimally degenerate at a point of a cross-section exactly when its
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMinimallyDegenerateAt_coe_crossSection_iff`:
+  a $`G`-invariant function is minimally degenerate at a point of a cross-section exactly when its
   restriction to the cross-section is.
 
 ## References
 
-* F. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984, §10 (minimal degeneracy of the norm square, read on a
   slice at a noncentral critical value).
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
 -/
 
@@ -71,11 +75,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {n : ℕ}
 
 include hσ in
-/-- **Minimal degeneracy is read on a cross-section.** Let `z` be a point of a regular
-cross-section `Y = {x ∈ U | μ(x) ∈ S°}`, with the manifold structure of
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, at which the Kirillov form of `μ(z)`
-is nondegenerate on `S`. A `G`-invariant function `f` on `M`, `C²` at `z`, is minimally degenerate
-at `z` exactly when its restriction to `Y` is. -/
+/-- *Minimal degeneracy is read on a cross-section.* Let {lean}`z` be a point of a regular
+cross-section $`Y = \{x \in U \mid \mu(x) \in S^\circ\}`, with the manifold structure of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, at which the Kirillov form of
+$`\mu(z)` is nondegenerate on {lean}`S`. A {lean}`G`-invariant function {lean}`f` on {lean}`M`,
+$`C^2` at {lean}`z`, is minimally degenerate at {lean}`z` exactly when its restriction to $`Y` is.
+-/
 theorem isMinimallyDegenerateAt_coe_crossSection_iff {U : TopologicalSpace.Opens M}
     (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
     (hn : finrank ℝ E' - finrank ℝ S = n) (z : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator})

@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.OrbitPreimage
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarse space of the slice presentation of a locally free level
 
-Let a Lie group `G` act smoothly on a manifold `M` with a coadjoint-equivariant momentum map
-`μ : M → 𝔤*`, fix `c ∈ 𝔤*` with coadjoint stabilizer `G_c` and coadjoint orbit `O`, and let `G_c`
-act on the level `Z = μ⁻¹(c)` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`).
-When `G_c` acts properly and locally freely on `Z`, the reduced space `Z / G_c` is an orbifold,
-which need not be a manifold. It is presented by slices: for a map `s : X → Z` whose slice map
-`(g, x) ↦ g • s x` is a local homeomorphism `G_c × X → Z`, the pullback of the action groupoid
-`G_c ⋉ Z` along `s` has the points of `X` as objects and all the elements `g ∈ G_c` with
-`g • s x = s y` as arrows from `x` to `y`, including those acting trivially on the slices.
+Let a Lie group $`G` act smoothly on a manifold $`M` with a coadjoint-equivariant momentum map
+$`\mu : M \to \mathfrak{g}^*`, fix $`c \in \mathfrak{g}^*` with coadjoint stabilizer $`G_c` and
+coadjoint orbit $`O`, and let $`G_c` act on the level $`Z = \mu^{-1}(c)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`). When $`G_c` acts properly
+and locally freely on $`Z`, the reduced space $`Z / G_c` is an orbifold, which need not be a
+manifold. It is presented by slices: for a map $`s : X \to Z` whose slice map
+$`(g, x) \mapsto g \cdot s x` is a local homeomorphism $`G_c \times X \to Z`, the pullback of the
+action groupoid $`G_c \ltimes Z` along $`s` has the points of $`X` as objects and all the elements
+$`g \in G_c` with $`g \cdot s x = s y` as arrows from $`x` to $`y`, including those acting trivially
+on the slices.
 
-For slices meeting every orbit, the coarse space of this pullback groupoid, its space of
-isomorphism classes, is the orbit space `Z / G_c`
-(`CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`). This file
-identifies it with the orbit space `μ⁻¹(O) / G` of the preimage of the whole coadjoint orbit, when
-`O` is locally closed and `G` is σ-compact: the class of `x` corresponds to the `G`-orbit of `s x`
-(`exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the space presented by the slices of the level
-is the reduced space at `c` in either of its two descriptions. The value `c` need not be regular,
-and no freeness of the action is assumed.
+For slices meeting every orbit, the coarse space of this pullback groupoid, its space of isomorphism
+classes, is the orbit space $`Z / G_c`
+({name}`CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`). This file
+identifies it with the orbit space $`\mu^{-1}(O) / G` of the preimage of the whole coadjoint orbit,
+when $`O` is locally closed and $`G` is σ-compact: the class of $`x` corresponds to the $`G`-orbit
+of $`s(x)`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction)}`exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the space presented by
+the slices of the level is the reduced space at $`c` in either of its two descriptions. The value
+$`c` need not be regular, and no freeness of the action is assumed.
 
 When every point of a regular level has a discrete stabilizer, countably many such slices exist
-(`exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`); for a proper action their
-pullback groupoid is a proper étale Lie groupoid
-(`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`) and the level
-form pulled back to them is an invariant symplectic form
-(`mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`,
-`isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`);
+for a proper action their pullback groupoid is a proper étale Lie groupoid
+({name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice")}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`)
+and the level form pulled back to them is an invariant symplectic form
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`,
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
 
 ## Main results
 
-* `exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction`: for a locally closed
-  coadjoint orbit `O`, the coarse space of the slice presentation of the level is `μ⁻¹(O) / G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction)}`exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction`:
+  for a locally closed coadjoint orbit $`O`, the coarse space of the slice presentation of the level
+  is $`\mu^{-1}(O) / G`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.5 (reduction at values with finite stabilizers, and orbifolds).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific Journal
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific Journal
   of Mathematics 181 (1997), 201–229, p. 8 (reduction at a locally closed coadjoint orbit).
 -/
 
@@ -82,13 +89,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The coarse space as the orbit space of the preimage of a coadjoint orbit -/
 
-/-- **The coarse space of the slice presentation is `μ⁻¹(O) / G`.** Let `G` be σ-compact, let the
-coadjoint orbit `O` of `c` be locally closed in `𝔤*`, and let `s : X → μ⁻¹(c)` be a map into the
-level whose slice map `(g, x) ↦ g • s x` is a local homeomorphism `G_c × X → μ⁻¹(c)` and whose
-image meets every orbit of the coadjoint stabilizer `G_c`. Then the coarse space of the pullback of
-the action groupoid `G_c ⋉ μ⁻¹(c)` along `s`, its space of isomorphism classes, is homeomorphic to
-the orbit space `μ⁻¹(O) / G`, by the homeomorphism sending the class of `x` to the `G`-orbit of
-`s x`. The value `c` need not be regular. -/
+/-- *The coarse space of the slice presentation is $`\mu^{-1}(O) / G`.* Let {lean}`G` be σ-compact,
+let the coadjoint orbit $`O` of {lean}`c` be locally closed in $`\mathfrak{g}^*`, and let
+$`s : X \to \mu^{-1}(c)` be a map into the level whose slice map $`(g, x) \mapsto g \cdot s x` is a
+local homeomorphism $`G_c \times X \to \mu^{-1}(c)` and whose image meets every orbit of the
+coadjoint stabilizer $`G_c`. Then the coarse space of the pullback of the action groupoid
+$`G_c \ltimes \mu^{-1}(c)` along {lean}`s`, its space of isomorphism classes, is homeomorphic to the
+orbit space $`\mu^{-1}(O) / G`, by the homeomorphism sending the class of $`x` to the
+{lean}`G`-orbit of $`s(x)`. The value {lean}`c` need not be regular. -/
 theorem exists_homeomorph_isomorphismClasses_orbitRel_orbitPreimageSubMulAction
     [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))] [SigmaCompactSpace G]

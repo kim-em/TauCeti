@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.Manifold
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 
+set_option doc.verso true
+
 /-!
 # Localized Hamiltonians with prescribed vector field
 
@@ -23,11 +25,11 @@ can be separated even when their target images coincide. This specializes the ma
 construction to a constant symplectic form; it is not a transversality theorem.
 
 This is the vector-space specialization of the manifold realization theorem, applied to the
-constant smooth two-form associated to `ω`.
+constant smooth two-form associated to $`\omega`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   on localized Hamiltonian perturbations in the universal Cauchy–Riemann equation.
 -/
 
@@ -42,8 +44,8 @@ variable {P V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ V]
 
 /-- Any vector is the Hamiltonian vector of a smooth, compactly supported parameter-dependent
-Hamiltonian localized in a prescribed neighborhood of `(p, x)`. Its value at `(p, x)` is zero.
-No condition on the derivative of a map through `(p, x)` is required. -/
+Hamiltonian localized in a prescribed neighborhood of $`(p, x)`. Its value at $`(p, x)` is zero.
+No condition on the derivative of a map through $`(p, x)` is required. -/
 theorem exists_contDiff_hamiltonianVectorField_eq (ω : SymplecticForm V)
     (p : P) (x v : V) {U : Set (P × V)} (hU : U ∈ 𝓝 (p, x)) :
     ∃ K : P → V → ℝ, ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry K) ∧

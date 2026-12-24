@@ -10,57 +10,62 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Level
 public import TauCeti.Topology.Algebra.GroupAction.Orbit.Fiber
 
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.OrbitSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced space at a value as the orbit space of the preimage of its coadjoint orbit
 
-Let a Lie group `G` act smoothly on a manifold `M` with a coadjoint-equivariant moment map
-`μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), fix `c ∈ 𝔤*` with coadjoint
-stabilizer `G_c` and coadjoint orbit `O = G · c`. The reduced space at `c` is the orbit space
-`μ⁻¹(c) / G_c` of the level (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`).
-The preimage `μ⁻¹(O)` is a `G`-invariant subset of `M`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`), and every `G`-orbit in
-it meets the level in exactly one `G_c`-orbit, so as sets
+Let a Lie group $`G` act smoothly on a manifold $`M` with a coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), fix
+$`c \in \mathfrak{g}^*` with coadjoint stabilizer $`G_c` and coadjoint orbit $`O = G \cdot c`. The
+reduced space at $`c` is the orbit space $`\mu^{-1}(c) / G_c` of the level
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`). The preimage
+$`\mu^{-1}(O)` is a $`G`-invariant subset of $`M`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`), and every
+$`G`-orbit in it meets the level in exactly one $`G_c`-orbit, so as sets
 
-`μ⁻¹(c) / G_c = μ⁻¹(O) / G`.
+$`\mu^{-1}(c) / G_c = \mu^{-1}(O) / G`.
 
-No regularity of `c` and no properness or freeness of the action is assumed, so this applies to
-the singular reduced spaces, which are not manifolds. This file shows that the identification is a
-homeomorphism for the quotient topologies whenever the orbit `O` is locally closed in `𝔤*` and `G`
-is σ-compact (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`), and
-that then `μ⁻¹(c) / G_c → M / G` is a topological embedding
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEmbedding_orbitRelQuotientMap_levelSubMulAction`).
+No regularity of $`c` and no properness or freeness of the action is assumed, so this applies to the
+singular reduced spaces, which are not manifolds. This file shows that the identification is a
+homeomorphism for the quotient topologies whenever the orbit $`O` is locally closed in
+$`\mathfrak{g}^*` and $`G` is σ-compact
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`), and that
+then $`\mu^{-1}(c) / G_c \to M / G` is a topological embedding
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEmbedding_orbitRelQuotientMap_levelSubMulAction`).
 This holds in particular for a compact group, whose coadjoint orbits are compact, hence closed
-(`isEmbedding_orbitRelQuotientMap_levelSubMulAction_of_compactSpace`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEmbedding_orbitRelQuotientMap_levelSubMulAction_of_compactSpace)}`isEmbedding_orbitRelQuotientMap_levelSubMulAction_of_compactSpace`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
 
-Local closedness of `O` is what makes the orbit map `G / G_c → O` a homeomorphism
-(`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`), and the identification is then
-the general statement for the fibre of an equivariant map over an embedded orbit
-(`SubMulAction.fiberOrbitRelQuotientHomeomorph`). Thus the topology of the singular reduced space
-at `c`, and of its pieces, may be computed either on the level `μ⁻¹(c)` with the group `G_c` or on
-`μ⁻¹(O)` with the whole group `G`.
+Local closedness of $`O` is what makes the orbit map $`G / G_c \to O` a homeomorphism
+({name}`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`), and the identification is
+then the general statement for the fibre of an equivariant map over an embedded orbit
+({name}`SubMulAction.fiberOrbitRelQuotientHomeomorph`). Thus the topology of the singular reduced
+space at $`c`, and of its pieces, may be computed either on the level $`\mu^{-1}(c)` with the group
+$`G_c` or on $`\mu^{-1}(O)` with the whole group $`G`.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`: the preimage `μ⁻¹(O)`
-  of the coadjoint orbit of `c`, as a `G`-invariant subset of `M`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`: for a locally
-  closed orbit, the homeomorphism `μ⁻¹(c) / G_c ≃ₜ μ⁻¹(O) / G`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`: the preimage
+  $`\mu^{-1}(O)` of the coadjoint orbit of $`c`, as a $`G`-invariant subset of $`M`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph`: for a
+  locally closed orbit, the homeomorphism $`\mu^{-1}(c) / G_c \simeq_t \mu^{-1}(O) / G`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEmbedding_orbitRelQuotientMap_levelSubMulAction`:
-  for a locally closed orbit, `μ⁻¹(c) / G_c → M / G` is a topological embedding.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph_symm_mk`: the
-  inverse homeomorphism sends the `G`-orbit of `x` with `μ x = Ad*_g c` to the `G_c`-orbit of
-  `g⁻¹ • x`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEmbedding_orbitRelQuotientMap_levelSubMulAction`:
+  for a locally closed orbit, $`\mu^{-1}(c) / G_c \to M / G` is a topological embedding.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelOrbitRelQuotientHomeomorph_symm_mk`:
+  the inverse homeomorphism sends the $`G`-orbit of $`x` with $`\mu(x) = \operatorname{Ad}^*_g c` to
+  the $`G_c`-orbit of $`g^{-1} \cdot x`.
 
 ## References
 
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific Journal
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific Journal
   of Mathematics 181 (1997), 201–229, p. 8 (reduction at a locally closed coadjoint orbit).
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (point and orbit reduction).
 -/
 
@@ -92,47 +97,50 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 /-! ### The preimage of a coadjoint orbit -/
 
 variable (c) in
-/-- **The preimage of a coadjoint orbit as a `G`-space.** The preimage `μ⁻¹(O)` of the coadjoint
-orbit `O = G · c` under an equivariant moment map, as a `G`-invariant subset of `M`. -/
+/-- *The preimage of a coadjoint orbit as a {lean}`G`-space.* The preimage $`\mu^{-1}(O)` of the
+coadjoint orbit $`O = G \cdot c` under an equivariant moment map, as a {lean}`G`-invariant subset of
+{lean}`M`. -/
 def orbitPreimageSubMulAction (h : σ.IsEquivariantMomentMap μ) : SubMulAction G M where
   carrier := μ ⁻¹' range ((Lie.coadjointRepresentation ℝ I G).orbitMap c)
   smul_mem' g x := by
     rintro ⟨q, hq⟩
     exact ⟨g • q, by rw [h.apply_smul, Representation.orbitMap_smul, hq]⟩
 
-/-- The underlying set of `orbitPreimageSubMulAction` is the preimage of the coadjoint orbit. -/
+/-- The underlying set of {name}`orbitPreimageSubMulAction` is the preimage of the coadjoint orbit.
+-/
 @[simp]
 theorem coe_orbitPreimageSubMulAction (h : σ.IsEquivariantMomentMap μ) :
     (h.orbitPreimageSubMulAction c : Set M) =
       μ ⁻¹' range ((Lie.coadjointRepresentation ℝ I G).orbitMap c) :=
   (rfl)
 
-/-- A point lies in the preimage of the coadjoint orbit of `c` exactly when its value is
-`Ad*_g c` for some `g`. -/
+/-- A point lies in the preimage of the coadjoint orbit of {lean}`c` exactly when its value is
+$`\operatorname{Ad}^*_g c` for some $`g`. -/
 @[simp]
 theorem mem_orbitPreimageSubMulAction (h : σ.IsEquivariantMomentMap μ) {x : M} :
     x ∈ h.orbitPreimageSubMulAction c ↔ ∃ g : G, Lie.coadjointRepresentation ℝ I G g c = μ x := by
   rw [← SetLike.mem_coe, coe_orbitPreimageSubMulAction, mem_preimage,
     Representation.range_orbitMap, mem_range]
 
-/-- The level `μ⁻¹(c)` lies in the preimage `μ⁻¹(O)` of the coadjoint orbit of `c`. -/
+/-- The level $`\mu^{-1}(c)` lies in the preimage $`\mu^{-1}(O)` of the coadjoint orbit of
+{lean}`c`. -/
 theorem mem_orbitPreimageSubMulAction_of_mem_levelSubMulAction (h : σ.IsEquivariantMomentMap μ)
     {x : M} (hx : x ∈ h.levelSubMulAction c) : x ∈ h.orbitPreimageSubMulAction c :=
   h.mem_orbitPreimageSubMulAction.2
     ⟨1, by rw [map_one, one_apply_eq_self, h.mem_levelSubMulAction.1 hx]⟩
 
-/-- At a value `c` fixed by the coadjoint action, the coadjoint orbit of `c` is `{c}`, so a point
-lies in its preimage exactly when it lies on the level `μ = c`. -/
+/-- At a value {lean}`c` fixed by the coadjoint action, the coadjoint orbit of {lean}`c` is
+$`\{c\}`, so a point lies in its preimage exactly when it lies on the level $`\mu = c`. -/
 theorem mem_orbitPreimageSubMulAction_iff_of_forall_eq (h : σ.IsEquivariantMomentMap μ)
     (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c) {x : M} :
     x ∈ h.orbitPreimageSubMulAction c ↔ μ x = c :=
   h.mem_orbitPreimageSubMulAction.trans
     ⟨fun ⟨g, hg⟩ ↦ hg.symm.trans (hc g), fun hx ↦ ⟨1, (hc 1).trans hx.symm⟩⟩
 
-/-- The coadjoint orbit of `0` is `{0}`, so its preimage is the zero level `μ⁻¹(0)`.
+/-- The coadjoint orbit of $`0` is $`\{0\}`, so its preimage is the zero level $`\mu^{-1}(0)`.
 
-The priority is high so that simp uses this form, `μ x = 0`, before the general
-`mem_orbitPreimageSubMulAction` turns membership into `0 = μ x`. -/
+The priority is high so that simp uses this form, {lean}`μ x = 0`, before the general
+{name}`mem_orbitPreimageSubMulAction` turns membership into {lean}`0 = μ x`. -/
 @[simp high]
 theorem mem_orbitPreimageSubMulAction_zero (h : σ.IsEquivariantMomentMap μ) {x : M} :
     x ∈ h.orbitPreimageSubMulAction 0 ↔ μ x = 0 :=
@@ -140,7 +148,7 @@ theorem mem_orbitPreimageSubMulAction_zero (h : σ.IsEquivariantMomentMap μ) {x
 
 /-! ### The level as the fibre over an embedded orbit -/
 
-/-- The moment map is equivariant along the orbit map of `c`. -/
+/-- The moment map is equivariant along the orbit map of {lean}`c`. -/
 private theorem apply_smul_eq_orbitMap_smul (h : σ.IsEquivariantMomentMap μ) (g : G) (x : M)
     (q : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)
     (hx : μ x = (Lie.coadjointRepresentation ℝ I G).orbitMap c q) :
@@ -159,11 +167,11 @@ section LocallyClosed
 variable [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))] [SigmaCompactSpace G]
 
-/-- **The reduced space at a locally closed coadjoint orbit embeds in the orbit space.** Let `G`
-be a σ-compact Lie group acting smoothly on `M` with an equivariant moment map `μ`. If the
-coadjoint orbit of `c` is locally closed in `𝔤*`, the map `μ⁻¹(c) / G_c → M / G` sending the
-`G_c`-orbit of a point of the level to its `G`-orbit is a topological embedding. The value `c`
-need not be regular. -/
+/-- *The reduced space at a locally closed coadjoint orbit embeds in the orbit space.* Let {lean}`G`
+be a σ-compact Lie group acting smoothly on {lean}`M` with an equivariant moment map {lean}`μ`. If
+the coadjoint orbit of {lean}`c` is locally closed in $`\mathfrak{g}^*`, the map
+$`\mu^{-1}(c) / G_c \to M / G` sending the $`G_c`-orbit of a point of the level to its
+{lean}`G`-orbit is a topological embedding. The value {lean}`c` need not be regular. -/
 theorem isEmbedding_orbitRelQuotientMap_levelSubMulAction (h : σ.IsEquivariantMomentMap μ)
     (hO : IsLocallyClosed (range ((Lie.coadjointRepresentation ℝ I G).orbitMap c))) :
     IsEmbedding (h.levelSubMulAction c).orbitRelQuotientMap := by
@@ -175,10 +183,11 @@ theorem isEmbedding_orbitRelQuotientMap_levelSubMulAction (h : σ.IsEquivariantM
     h.apply_smul_eq_orbitMap_smul h.mem_levelSubMulAction_iff_eq_orbitMap
 
 variable (c) in
-/-- **The reduced space at a locally closed coadjoint orbit.** Let `G` be a σ-compact Lie group
-acting smoothly on `M` with an equivariant moment map `μ`, and let the coadjoint orbit `O` of `c`
-be locally closed in `𝔤*`. Then sending the `G_c`-orbit of a point of the level `μ⁻¹(c)` to its
-`G`-orbit is a homeomorphism `μ⁻¹(c) / G_c ≃ₜ μ⁻¹(O) / G`. The value `c` need not be regular. -/
+/-- *The reduced space at a locally closed coadjoint orbit.* Let {lean}`G` be a σ-compact Lie group
+acting smoothly on {lean}`M` with an equivariant moment map {lean}`μ`, and let the coadjoint orbit
+$`O` of {lean}`c` be locally closed in $`\mathfrak{g}^*`. Then sending the $`G_c`-orbit of a point
+of the level $`\mu^{-1}(c)` to its {lean}`G`-orbit is a homeomorphism
+$`\mu^{-1}(c) / G_c \simeq_t \mu^{-1}(O) / G`. The value {lean}`c` need not be regular. -/
 def levelOrbitRelQuotientHomeomorph (h : σ.IsEquivariantMomentMap μ)
     (hO : IsLocallyClosed (range ((Lie.coadjointRepresentation ℝ I G).orbitMap c))) :
     orbitRel.Quotient ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c) ≃ₜ
@@ -190,8 +199,8 @@ def levelOrbitRelQuotientHomeomorph (h : σ.IsEquivariantMomentMap μ)
     ((Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff c).2 hO)
     h.apply_smul_eq_orbitMap_smul h.mem_levelSubMulAction_iff_eq_orbitMap fun _ ↦ Iff.rfl
 
-/-- The homeomorphism `μ⁻¹(c) / G_c ≃ₜ μ⁻¹(O) / G` sends the `G_c`-orbit of a point `z` of the
-level to the `G`-orbit of `z`. -/
+/-- The homeomorphism $`\mu^{-1}(c) / G_c \simeq_t \mu^{-1}(O) / G` sends the $`G_c`-orbit of a
+point {lean}`z` of the level to the {lean}`G`-orbit of {lean}`z`. -/
 @[simp]
 theorem levelOrbitRelQuotientHomeomorph_mk (h : σ.IsEquivariantMomentMap μ)
     (hO : IsLocallyClosed (range ((Lie.coadjointRepresentation ℝ I G).orbitMap c)))
@@ -203,8 +212,9 @@ theorem levelOrbitRelQuotientHomeomorph_mk (h : σ.IsEquivariantMomentMap μ)
   have : ContinuousSMul G M := ContMDiffSMul.continuousSMul (I := I) (I' := I') ∞
   exact SubMulAction.fiberOrbitRelQuotientHomeomorph_mk _ _ _ _ _ _ _ z
 
-/-- The inverse of the homeomorphism `μ⁻¹(c) / G_c ≃ₜ μ⁻¹(O) / G` sends the `G`-orbit of a point
-`x` with `μ x = Ad*_g c` to the `G_c`-orbit of the point `g⁻¹ • x` of the level. -/
+/-- The inverse of the homeomorphism $`\mu^{-1}(c) / G_c \simeq_t \mu^{-1}(O) / G` sends the
+{lean}`G`-orbit of a point {lean}`x` with $`\mu(x) = \operatorname{Ad}^*_g c` to the $`G_c`-orbit of
+the point $`g^{-1} \cdot x` of the level. -/
 theorem levelOrbitRelQuotientHomeomorph_symm_mk (h : σ.IsEquivariantMomentMap μ)
     (hO : IsLocallyClosed (range ((Lie.coadjointRepresentation ℝ I G).orbitMap c)))
     (x : h.orbitPreimageSubMulAction c) {g : G}
@@ -219,9 +229,10 @@ theorem levelOrbitRelQuotientHomeomorph_symm_mk (h : σ.IsEquivariantMomentMap �
 
 end LocallyClosed
 
-/-- **The reduced space for a compact group embeds in the orbit space.** For a compact Lie group
-acting smoothly on `M` with an equivariant moment map `μ`, the map `μ⁻¹(c) / G_c → M / G` is a
-topological embedding for every value `c`: the coadjoint orbit of `c` is compact, hence closed. -/
+/-- *The reduced space for a compact group embeds in the orbit space.* For a compact Lie group
+acting smoothly on {lean}`M` with an equivariant moment map {lean}`μ`, the map
+$`\mu^{-1}(c) / G_c \to M / G` is a topological embedding for every value {lean}`c`: the coadjoint
+orbit of {lean}`c` is compact, hence closed. -/
 theorem isEmbedding_orbitRelQuotientMap_levelSubMulAction_of_compactSpace [CompactSpace G]
     (h : σ.IsEquivariantMomentMap μ) : IsEmbedding (h.levelSubMulAction c).orbitRelQuotientMap := by
   -- The statement does not involve a topology on `𝔤*`; use its module topology.

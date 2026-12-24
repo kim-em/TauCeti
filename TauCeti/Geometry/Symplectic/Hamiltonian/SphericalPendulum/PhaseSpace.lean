@@ -13,42 +13,51 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The phase space of the spherical pendulum as a smooth manifold
 
 The phase space of the spherical pendulum is the cotangent bundle of the unit sphere, realized
-inside `ℝ³ × ℝ³` as `T*S² = {(q, p) : ‖q‖ = 1, ⟪q, p⟫ = 0}`
-(`TauCeti.sphericalPendulumPhaseSpace`). It is the level over `(1, 0)` of the constraint map
+inside $`\mathbb{R}^3 \times \mathbb{R}^3` as
+$`T^*S^2 = \{(q, p) : \|q\| = 1, \langle q, p\rangle = 0\}`
+({name}`TauCeti.sphericalPendulumPhaseSpace`). It is the level over $`(1, 0)` of the constraint map
 
-`g(q, p) = (‖q‖², ⟪q, p⟫)`
+$`g(q, p) = (\|q\|^2, \langle q, p\rangle)`
 
-(`TauCeti.sphericalPendulumConstraint`), whose differential `(a, b) ↦ (2 ⟪q, a⟫, ⟪q, b⟫ + ⟪a, p⟫)`
-is onto `ℝ²` at every point of the level: the vector `((u / 2) q, w q)` is sent to `(u, w)`. So
-`(1, 0)` is a regular value of `g`, and the phase space carries the atlas of a regular level
-(`TauCeti.regularLevelChartedSpace`), modelled on `ℝ⁴`. With it, the phase space is a smooth
-four-manifold, smoothly embedded in `ℝ³ × ℝ³`, and its tangent space at `(q, p)` is the kernel of
-`dg`, the vectors `(a, b)` with `⟪q, a⟫ = 0` and `⟪q, b⟫ + ⟪a, p⟫ = 0`.
+({forward}`TauCeti.sphericalPendulumConstraint`), whose differential
+$`(a, b) \mapsto (2 \langle q, a\rangle, \langle q, b\rangle + \langle a, p\rangle)` is onto
+$`\mathbb{R}^2` at every point of the level: the vector $`((u / 2) q, w q)` is sent to $`(u, w)`. So
+$`(1, 0)` is a regular value of $`g`, and the phase space carries the atlas of a regular level
+({name}`TauCeti.regularLevelChartedSpace`), modelled on $`\mathbb{R}^4`. With it, the phase space is
+a smooth four-manifold, smoothly embedded in $`\mathbb{R}^3 \times \mathbb{R}^3`, and its tangent
+space at $`(q, p)` is the kernel of $`dg`, the vectors $`(a, b)` with $`\langle q, a\rangle = 0` and
+$`\langle q, b\rangle + \langle a, p\rangle = 0`.
 
 This is the smooth structure on which the rank of the energy–momentum map of the pendulum, and
 hence its critical points and critical values, are defined.
 
 ## Main declarations
 
-* `TauCeti.sphericalPendulumConstraint`: the constraint map `g`.
-* `TauCeti.isRegularValue_sphericalPendulumConstraint`: `(1, 0)` is a regular value of `g`.
-* The instances `ChartedSpace (Fin 4 → ℝ) sphericalPendulumPhaseSpace` and
-  `IsManifold 𝓘(ℝ, Fin 4 → ℝ) ∞ sphericalPendulumPhaseSpace`.
-* `TauCeti.isSmoothEmbedding_coe_sphericalPendulumPhaseSpace`: the phase space is a smoothly
-  embedded submanifold of `ℝ³ × ℝ³`.
-* `TauCeti.range_mfderiv_coe_sphericalPendulumPhaseSpace`: its tangent space is `ker dg`.
+* {forward}`TauCeti.sphericalPendulumConstraint`: the constraint map $`g`.
+* {forward}`TauCeti.isRegularValue_sphericalPendulumConstraint`: $`(1, 0)` is a regular value of
+  $`g`.
+* The instances {forward_lean (ns := TauCeti)}`ChartedSpace (Fin 4 → ℝ) sphericalPendulumPhaseSpace`
+  and
+  {forward_lean (ns := TauCeti)}`IsManifold (modelWithCornersSelf ℝ (Fin 4 → ℝ)) (⊤ : ℕ∞) sphericalPendulumPhaseSpace`
+  (smooth, $`C^\infty`).
+* {forward}`TauCeti.isSmoothEmbedding_coe_sphericalPendulumPhaseSpace`: the phase space is a
+  smoothly embedded submanifold of $`\mathbb{R}^3 \times \mathbb{R}^3`.
+* {forward}`TauCeti.range_mfderiv_coe_sphericalPendulumPhaseSpace`: its tangent space is $`\ker dg`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Corollary 5.14 and Proposition 5.38 (regular level sets and their tangent
   spaces).
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum).
 -/
 
@@ -59,8 +68,8 @@ open scoped InnerProductSpace Manifold ContDiff
 
 namespace TauCeti
 
-/-- The constraint map `(q, p) ↦ (‖q‖², ⟪q, p⟫)`, whose level over `(1, 0)` is the phase space
-`T*S²` of the spherical pendulum. -/
+/-- The constraint map $`(q, p) \mapsto (\|q\|^2, \langle q, p\rangle)`, whose level over $`(1, 0)`
+is the phase space $`T\cdot S^2` of the spherical pendulum. -/
 noncomputable def sphericalPendulumConstraint
     (x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) : ℝ × ℝ :=
   (‖x.1‖ ^ 2, ⟪x.1, x.2⟫_ℝ)
@@ -70,7 +79,7 @@ theorem sphericalPendulumConstraint_apply (q p : EuclideanSpace ℝ (Fin 3)) :
     sphericalPendulumConstraint (q, p) = (‖q‖ ^ 2, ⟪q, p⟫_ℝ) :=
   (rfl)
 
-/-- The phase space of the spherical pendulum is the level of the constraint map over `(1, 0)`. -/
+/-- The phase space of the spherical pendulum is the level of the constraint map over $`(1, 0)`. -/
 theorem sphericalPendulumConstraint_eq_iff
     {x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)} :
     sphericalPendulumConstraint x = (1, 0) ↔ x ∈ sphericalPendulumPhaseSpace := by
@@ -82,7 +91,8 @@ theorem contDiff_sphericalPendulumConstraint {n : WithTop ℕ∞} :
     ContDiff ℝ n sphericalPendulumConstraint :=
   (contDiff_norm_sq ℝ |>.comp contDiff_fst).prodMk (contDiff_fst.inner ℝ contDiff_snd)
 
-/-- The differential of the constraint map: `(a, b) ↦ (2 ⟪q, a⟫, ⟪q, b⟫ + ⟪a, p⟫)`. -/
+/-- The differential of the constraint map:
+$`(a, b) \mapsto (2 \langle q, a\rangle, \langle q, b\rangle + \langle a, p\rangle)`. -/
 theorem fderiv_sphericalPendulumConstraint_apply
     (x v : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) :
     fderiv ℝ sphericalPendulumConstraint x v =
@@ -95,8 +105,9 @@ theorem fderiv_sphericalPendulumConstraint_apply
 
 /-! ### The phase space as a regular level -/
 
-/-- `(1, 0)` is a regular value of the constraint map `(q, p) ↦ (‖q‖², ⟪q, p⟫)`: at a point of the
-phase space, the tangent vector `((u / 2) q, w q)` has image `(u, w)`. -/
+/-- $`(1, 0)` is a regular value of the constraint map
+$`(q, p) \mapsto (\|q\|^2, \langle q, p\rangle)`: at a point of the phase space, the tangent vector
+$`((u / 2) q, w q)` has image $`(u, w)`. -/
 theorem isRegularValue_sphericalPendulumConstraint :
     IsRegularValue 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ × ℝ)
       sphericalPendulumConstraint (1, 0) := by
@@ -110,8 +121,9 @@ theorem isRegularValue_sphericalPendulumConstraint :
     RCLike.conj_to_real, Prod.mk.injEq]
   constructor <;> ring
 
-/-- The phase space of the spherical pendulum, identified with the level of the constraint map
-over `(1, 0)`. It is the identity on points (`coe_sphericalPendulumPhaseSpaceHomeomorph_apply`). -/
+/-- The phase space of the spherical pendulum, identified with the level of the constraint map over
+$`(1, 0)`. It is the identity on points
+({forward}`coe_sphericalPendulumPhaseSpaceHomeomorph_apply`). -/
 noncomputable def sphericalPendulumPhaseSpaceHomeomorph :
     sphericalPendulumPhaseSpace ≃ₜ {x // sphericalPendulumConstraint x = (1, 0)} :=
   (Homeomorph.refl _).subtype fun _ ↦ sphericalPendulumConstraint_eq_iff.symm
@@ -137,12 +149,12 @@ private theorem contMDiffAt_sphericalPendulumConstraint {m : WithTop ℕ∞} :
         sphericalPendulumConstraint x :=
   fun _ _ ↦ contDiff_sphericalPendulumConstraint.contMDiff.contMDiffAt
 
-/-- The regular level of the constraint map has dimension `6 - 2 = 4`. -/
+/-- The regular level of the constraint map has dimension $`6 - 2 = 4`. -/
 private theorem finrank_sub_finrank_sphericalPendulumConstraint :
     finrank ℝ (EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) - finrank ℝ (ℝ × ℝ) = 4 := by
   simp
 
-/-- The preferred atlas of the regular level of the constraint map over `(1, 0)`. -/
+/-- The preferred atlas of the regular level of the constraint map over $`(1, 0)`. -/
 private noncomputable abbrev levelChartedSpace :
     ChartedSpace (Fin 4 → ℝ) {x // sphericalPendulumConstraint x = (1, 0)} :=
   regularLevelChartedSpace contMDiffAt_sphericalPendulumConstraint
@@ -154,9 +166,10 @@ private theorem isManifold_levelChartedSpace :
   isManifold_regularLevel (m := ∞) (by simp) contMDiffAt_sphericalPendulumConstraint
     isRegularValue_sphericalPendulumConstraint finrank_sub_finrank_sphericalPendulumConstraint
 
-/-- The phase space `T*S²` of the spherical pendulum, with the atlas of the regular level
-`‖q‖² = 1`, `⟪q, p⟫ = 0` of `ℝ³ × ℝ³` (`TauCeti.regularLevelChartedSpace`), transported along
-`TauCeti.sphericalPendulumPhaseSpaceHomeomorph`. -/
+/-- The phase space $`T\cdot S^2` of the spherical pendulum, with the atlas of the regular level
+$`\|q\|^2 = 1`, $`\langle q, p\rangle = 0` of $`\mathbb{R}^3 \times \mathbb{R}^3`
+({name}`TauCeti.regularLevelChartedSpace`), transported along
+{name}`TauCeti.sphericalPendulumPhaseSpaceHomeomorph`. -/
 noncomputable instance : ChartedSpace (Fin 4 → ℝ) sphericalPendulumPhaseSpace :=
   -- The body of a public instance is exposed, so it cannot mention the private
   -- `levelChartedSpace`; this is the same term, up to the proofs of its hypotheses.
@@ -165,14 +178,14 @@ noncomputable instance : ChartedSpace (Fin 4 → ℝ) sphericalPendulumPhaseSpac
     isRegularValue_sphericalPendulumConstraint (by simp)
   sphericalPendulumPhaseSpaceHomeomorph.pullbackChartedSpace
 
-/-- **The phase space of the spherical pendulum is a smooth four-manifold.** -/
+/-- *The phase space of the spherical pendulum is a smooth four-manifold.* -/
 instance : IsManifold 𝓘(ℝ, Fin 4 → ℝ) ∞ sphericalPendulumPhaseSpace :=
   letI := levelChartedSpace
   haveI := isManifold_levelChartedSpace
   sphericalPendulumPhaseSpaceHomeomorph.pullback_isManifold _ _
 
 /-- The inclusion of the phase space is the inclusion of the regular level, after the
-diffeomorphism pulled back from `TauCeti.sphericalPendulumPhaseSpaceHomeomorph`. -/
+diffeomorphism pulled back from {name}`TauCeti.sphericalPendulumPhaseSpaceHomeomorph`. -/
 private theorem coe_eq_coe_comp_pullbackDiffeomorph :
     letI := levelChartedSpace
     (Subtype.val : sphericalPendulumPhaseSpace → _) =
@@ -181,8 +194,8 @@ private theorem coe_eq_coe_comp_pullbackDiffeomorph :
   funext x
   simp
 
-/-- **The phase space of the spherical pendulum is a smoothly embedded submanifold** of
-`ℝ³ × ℝ³`. -/
+/-- *The phase space of the spherical pendulum is a smoothly embedded submanifold* of
+$`\mathbb{R}^3 \times \mathbb{R}^3`. -/
 theorem isSmoothEmbedding_coe_sphericalPendulumPhaseSpace :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin 4 → ℝ)
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) ∞
@@ -196,8 +209,9 @@ theorem isSmoothEmbedding_coe_sphericalPendulumPhaseSpace :
       contMDiffAt_sphericalPendulumConstraint isRegularValue_sphericalPendulumConstraint
       finrank_sub_finrank_sphericalPendulumConstraint)).isImmersion
 
-/-- **The tangent space of the phase space** at `(q, p)` is the kernel of the differential of the
-constraint map: the vectors `(a, b)` of `ℝ³ × ℝ³` with `⟪q, a⟫ = 0` and `⟪q, b⟫ + ⟪a, p⟫ = 0`. -/
+/-- *The tangent space of the phase space* at $`(q, p)` is the kernel of the differential of the
+constraint map: the vectors $`(a, b)` of $`\mathbb{R}^3 \times \mathbb{R}^3` with
+$`\langle q, a\rangle = 0` and $`\langle q, b\rangle + \langle a, p\rangle = 0`. -/
 theorem range_mfderiv_coe_sphericalPendulumPhaseSpace (x : sphericalPendulumPhaseSpace) :
     (mfderiv 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3))
         (Subtype.val : sphericalPendulumPhaseSpace → _) x).range =

@@ -15,68 +15,83 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Critical
 import TauCeti.Geometry.Symplectic.Manifold.Invariants
 import TauCeti.Geometry.Symplectic.WeightDecomposition
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of a symplectic toric manifold are subtori
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic
-toric manifold; the results below only use `dim M ≤ 2 dim G`. This file proves that the
-stabilizer `G_x` of every point is the image of the isotropy algebra `𝔤_x = {ξ | ξ_M(x) = 0}`
-under the exponential map
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`). In particular it
-is connected (`TauCeti.SmoothTwoForm.IsMomentMap.isConnected_stabilizer`): the stabilizers of a
-symplectic toric manifold are subtori of `G`. Consequently an equivariant map `φ` into `M` whose
-differential at `y` is injective, such as a symplectic map, has `G_y = G_{φ y}`
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_of_map_smul`): both are the exponential of the
-same isotropy algebra. The case `𝔤_x = 0` is the freeness of the action at
-locally free points (`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`).
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold; the results below only
+use $`\dim M \le 2 \dim G`. This file proves that the stabilizer $`G_x` of every point is the image
+of the isotropy algebra $`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` under the exponential map
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`). In
+particular it is connected ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isConnected_stabilizer`):
+the stabilizers of a symplectic toric manifold are subtori of $`G`. Consequently an equivariant map
+$`\varphi` into $`M` whose differential at $`y` is injective, such as a symplectic map, has
+$`G_y = G_{\varphi y}` ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_of_map_smul`):
+both are the exponential of the same isotropy algebra. The case $`\mathfrak{g}_x = 0` is the
+freeness of the action at locally free points
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Free")}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`).
 
-The argument is linear algebra on `T_x M`, where `n = dim G`, `2n = dim M` and `k = dim 𝔤_x`.
+The argument is linear algebra on $`T_x M`, where $`n = \dim G`, $`2n = \dim M` and
+$`k = \dim \mathfrak{g}_x`.
 
-* **Weights.** The compact commutative group `G_x` acts on `(T_x M, σ_x)` by the differentials
-  `ρ(g) = dg_x`. By the weight decomposition
-  (`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`) there are a Darboux basis
-  `(q₁, p₁, …, qₙ, pₙ)` and continuous characters `χⱼ : G_x → S¹` such that `ρ(g)` rotates each
-  plane `span(qⱼ, pⱼ)` by `χⱼ(g)`. The action is effective and `G_x` is compact, so an element of
-  `G_x` with `dg_x = 1` is `1` (`TauCeti.eq_one_of_mfderiv_eq_id`): an element of `G_x` is
-  determined by its characters `χⱼ(g)` (`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`).
-* **At most `k` weights are nontrivial.** Let `s` be the set of indices `j` with `χⱼ ≠ 1`. The orbit
-  tangent space `W = 𝔤 · x` has dimension `n - k`, is isotropic, and is fixed by `G_x`, since `G`
-  is commutative. A fixed vector has no component in the planes `span(qⱼ, pⱼ)`, `j ∈ s`, so these
-  planes lie in the symplectic complement `W^σ` and meet `W` only in `0`. Counting dimensions in
-  `W ⊕ ⨁_{j ∈ s} span(qⱼ, pⱼ) ⊆ W^σ` gives `(n - k) + 2 |s| ≤ 2n - (n - k)`, that is `|s| ≤ k`
-  (`TauCeti.SymplecticForm.IsDarbouxBasis.finrank_add_card_le`).
-* **Real weights.** The exponential of the commutative group `G` is a continuous homomorphism, and
-  it maps `𝔤_x` into `G_x`. So `ξ ↦ χⱼ(exp ξ)` is a continuous unitary character of the vector
-  space `𝔤_x`, hence `χⱼ(exp ξ) = e^{i ℓⱼ(ξ)}` for a linear functional `ℓⱼ` on `𝔤_x`
-  (`ContinuousMonoidHom.exists_linearMap_apply_mulInvariantExp_eq`).
-* **Surjectivity.** The map `ξ ↦ (ℓⱼ(ξ))_{j ∈ s}` from `𝔤_x` to `ℝ^s` is injective: if all `ℓⱼ(ξ)`
-  vanish, every `exp (t ξ)` has trivial characters, so it is `1`, and `ξ = 0`. As `|s| ≤ k`, it is
-  a linear isomorphism. Given `g ∈ G_x`, choose `ξ ∈ 𝔤_x` with `e^{i ℓⱼ(ξ)} = χⱼ(g)` for `j ∈ s`;
-  then `exp ξ` and `g` have the same characters, so `exp ξ = g`.
+* *Weights.* The compact commutative group $`G_x` acts on $`(T_x M, \sigma_x)` by the differentials
+  $`\rho(g) = dg_x`. By the weight decomposition
+  ({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`) there are a Darboux basis
+  $`(q_1, p_1, \ldots, q_n, p_n)` and continuous characters $`\chi_j : G_x \to S^1` such that
+  $`\rho(g)` rotates each plane $`\operatorname{span}(q_j, p_j)` by $`\chi_j(g)`. The action is
+  effective and $`G_x` is compact, so an element of $`G_x` with $`dg_x = 1` is $`1`
+  ({name (scope := "TauCeti.Geometry.Manifold.GroupAction.IdentityPrinciple")}`TauCeti.eq_one_of_mfderiv_eq_id`):
+  an element of $`G_x` is determined by its characters $`\chi_j(g)`
+  ({name}`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`).
+* *At most $`k` weights are nontrivial.* Let $`s` be the set of indices $`j` with $`\chi_j \ne 1`.
+  The orbit tangent space $`W = \mathfrak{g} \cdot x` has dimension $`n - k`, is isotropic, and is
+  fixed by $`G_x`, since $`G` is commutative. A fixed vector has no component in the planes
+  $`\operatorname{span}(q_j, p_j)`, $`j \in s`, so these planes lie in the symplectic complement
+  $`W^{\sigma}` and meet $`W` only in $`0`. Counting dimensions in
+  $`W \oplus \bigoplus_{j \in s} \operatorname{span}(q_j, p_j) \subseteq W^{\sigma}` gives
+  $`(n - k) + 2 |s| \le 2n - (n - k)`, that is $`|s| \le k`
+  ({name}`TauCeti.SymplecticForm.IsDarbouxBasis.finrank_add_card_le`).
+* *Real weights.* The exponential of the commutative group $`G` is a continuous homomorphism, and it
+  maps $`\mathfrak{g}_x` into $`G_x`. So $`\xi \mapsto \chi_j(\exp \xi)` is a continuous unitary
+  character of the vector space $`\mathfrak{g}_x`, hence
+  $`\chi_j(\exp \xi) = e^{i \mathcal{l}_j(\xi)}` for a linear functional $`\mathcal{l}_j` on
+  $`\mathfrak{g}_x` ({name}`ContinuousMonoidHom.exists_linearMap_apply_mulInvariantExp_eq`).
+* *Surjectivity.* The map $`\xi \mapsto (\mathcal{l}_j(\xi))_{j \in s}` from $`\mathfrak{g}_x` to
+  $`\mathbb{R}^s` is injective: if all $`\mathcal{l}_j(\xi)` vanish, every $`\exp(t(\xi))` has
+  trivial characters, so it is $`1`, and $`\xi = 0`. As $`|s| \le k`, it is a linear isomorphism.
+  Given $`g \in G_x`, choose $`\xi \in \mathfrak{g}_x` with $`e^{i \mathcal{l}_j(\xi)} = \chi_j(g)`
+  for $`j \in s`; then $`\exp \xi` and $`g` have the same characters, so $`\exp \xi = g`.
 
 This is the subtorus part of the face and isotropy dictionary of a symplectic toric manifold.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `card_le_finrank_isotropy`: in a weight decomposition of `(T_x M, σ_x)` for `G_x`, at most
-  `dim 𝔤_x` characters are nontrivial.
-* `exists_mem_isotropy_mulInvariantExp_eq_of_mem_stabilizer`: every element of `G_x` is `exp ξ`
-  for some `ξ ∈ 𝔤_x`.
-* `coe_stabilizer_eq_image_mulInvariantExp`: `G_x = exp(𝔤_x)`.
-* `isConnected_stabilizer`: the stabilizers of a symplectic toric manifold are connected.
-* `stabilizer_eq_of_map_smul`: an equivariant map with injective differential at `y` into a
-  symplectic toric manifold does not change the stabilizer of `y`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.card_le_finrank_isotropy)}`card_le_finrank_isotropy`:
+  in a weight decomposition of $`(T_x M, \sigma_x)` for $`G_x`, at most $`\dim \mathfrak{g}_x`
+  characters are nontrivial.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mem_isotropy_mulInvariantExp_eq_of_mem_stabilizer)}`exists_mem_isotropy_mulInvariantExp_eq_of_mem_stabilizer`:
+  every element of $`G_x` is $`\exp \xi` for some $`\xi \in \mathfrak{g}_x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp)}`coe_stabilizer_eq_image_mulInvariantExp`:
+  $`G_x = \exp(\mathfrak{g}_x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isConnected_stabilizer)}`isConnected_stabilizer`:
+  the stabilizers of a symplectic toric manifold are connected.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_of_map_smul)}`stabilizer_eq_of_map_smul`:
+  an equivariant map with injective differential at $`y` into a symplectic toric manifold does not
+  change the stabilizer of $`y`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
 -/
 
@@ -111,10 +126,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
 omit [IsTopologicalGroup G] [CompactSpace G] [T2Space M] in
-/-- **At most `dim 𝔤_x` weights are nontrivial.** On a symplectic toric manifold, let the
-differentials `dg_x` of the stabilizer of `x` rotate every plane `span(qⱼ, pⱼ)` of a Darboux basis
-of `(T_x M, σ_x)` by a character `χⱼ`. If every `χⱼ`, `j ∈ s`, is nontrivial, then
-`|s| ≤ dim 𝔤_x`. -/
+/-- *At most $`\dim \mathfrak{g}_x` weights are nontrivial.* On a symplectic toric manifold, let the
+differentials $`dg_x` of the stabilizer of {lean}`x` rotate every plane
+$`\operatorname{span}(q_j, p_j)` of a Darboux basis of $`(T_x M, \sigma_x)` by a character
+$`\chi_j`. If every $`\chi_j`, $`j \in s`, is nontrivial, then $`|s| \le \dim \mathfrak{g}_x`. -/
 theorem card_le_finrank_isotropy
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' ≤ 2 * finrank ℝ E) {x : M}
@@ -150,10 +165,11 @@ theorem card_le_finrank_isotropy
 
 omit [CompactSpace M] in
 include I in
-/-- **Elements of the stabilizer are exponentials, given the weight count.** Let the differentials
-`dg_x` of the stabilizer of `x` rotate every plane `span(qⱼ, pⱼ)` of a basis of `T_x M` by a
-character `χⱼ`, let the characters `χⱼ`, `j ∉ s`, be trivial, and let `|s| ≤ dim 𝔤_x`. Then every
-element of the stabilizer is `exp ξ` for some `ξ ∈ 𝔤_x`. -/
+/-- *Elements of the stabilizer are exponentials, given the weight count.* Let the differentials
+$`dg_x` of the stabilizer of {lean}`x` rotate every plane $`\operatorname{span}(q_j, p_j)` of a
+basis of $`T_x M` by a character $`\chi_j`, let the characters $`\chi_j`, $`j \notin s`, be trivial,
+and let $`|s| \le \dim \mathfrak{g}_x`. Then every element of the stabilizer is $`\exp \xi` for some
+$`\xi \in \mathfrak{g}_x`. -/
 private theorem exists_mulInvariantExp_eq_of_card_le [CompleteSpace E] [CompleteSpace E']
     [FaithfulSMul G M] [SigmaCompactSpace M] {x : M}
     (hd : ∀ g ∈ MulAction.stabilizer G x, MDifferentiableAt I' I' (fun y : M ↦ g • y) x)
@@ -200,11 +216,11 @@ private theorem exists_mulInvariantExp_eq_of_card_le [CompleteSpace E] [Complete
 
 /-! ### Stabilizers are subtori -/
 
-/-- **Stabilizers of a symplectic toric manifold are exponentials of isotropy algebras.** Let a
-compact commutative Lie group `G` act smoothly and effectively on a compact connected symplectic
-manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with
-`dim M ≤ 2 dim G`. Every element `g` of the stabilizer of `x` is `exp ξ` for some `ξ` in the
-isotropy algebra `𝔤_x`. -/
+/-- *Stabilizers of a symplectic toric manifold are exponentials of isotropy algebras.* Let a
+compact commutative Lie group {lean}`G` act smoothly and effectively on a compact connected
+symplectic manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map
+{lean}`μ`, and with $`\dim M \le 2 \dim G`. Every element {lean}`g` of the stabilizer of {lean}`x`
+is $`\exp \xi` for some $`\xi` in the isotropy algebra $`\mathfrak{g}_x`. -/
 theorem exists_mem_isotropy_mulInvariantExp_eq_of_mem_stabilizer [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -233,10 +249,11 @@ theorem exists_mem_isotropy_mulInvariantExp_eq_of_mem_stabilizer [FaithfulSMul G
     fun k hk ↦ (Finset.mem_filter.1 hk).2
   exact exists_mulInvariantExp_eq_of_card_le hd hrot hs hcard ⟨g, hg⟩
 
-/-- **Stabilizers of a symplectic toric manifold are subtori.** Let a compact commutative Lie group
-`G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. The stabilizer of `x` is
-the image of the isotropy algebra `𝔤_x` under the exponential map. -/
+/-- *Stabilizers of a symplectic toric manifold are subtori.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+The stabilizer of {lean}`x` is the image of the isotropy algebra $`\mathfrak{g}_x` under the
+exponential map. -/
 theorem coe_stabilizer_eq_image_mulInvariantExp [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -252,10 +269,10 @@ theorem coe_stabilizer_eq_image_mulInvariantExp [FaithfulSMul G M]
   rintro ⟨ξ, hξ, rfl⟩
   exact mulInvariantExp_mem_stabilizer ⟨ξ, hξ⟩
 
-/-- **Stabilizers of a symplectic toric manifold are connected.** Let a compact commutative Lie
-group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. The stabilizer of every
-point is connected. -/
+/-- *Stabilizers of a symplectic toric manifold are connected.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+The stabilizer of every point is connected. -/
 theorem isConnected_stabilizer [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -268,12 +285,13 @@ theorem isConnected_stabilizer [FaithfulSMul G M]
   exact (S.convex.isConnected ⟨0, S.zero_mem⟩).image _
     contMDiff_mulInvariantExp.continuous.continuousOn
 
-/-- **Equivariant immersions into a symplectic toric manifold preserve stabilizers.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Let
-`φ : X → M` be a `G`-equivariant map from a manifold with a smooth `G`-action, differentiable at
-`y` with injective differential there, such as a symplectic map out of a nondegenerate form. Then
-`y` and `φ y` have the same stabilizer. -/
+/-- *Equivariant immersions into a symplectic toric manifold preserve stabilizers.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. Let $`\varphi : X \to M` be a {lean}`G`-equivariant map from a manifold with
+a smooth {lean}`G`-action, differentiable at {lean}`y` with injective differential there, such as a
+symplectic map out of a nondegenerate form. Then {lean}`y` and {lean}`φ y` have the same stabilizer.
+-/
 theorem stabilizer_eq_of_map_smul [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

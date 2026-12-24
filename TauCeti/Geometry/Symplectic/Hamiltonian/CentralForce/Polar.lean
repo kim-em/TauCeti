@@ -69,7 +69,8 @@ Mathlib's oriented angle from $`b_0` for the orientation of $`b`
 length, radial momentum, polar angle and angular momentum
 ({forward}`TauCeti.polarCanonical_polarAngle`), and these coordinates are determined by the point,
 the angle modulo $`2\pi` ({forward}`TauCeti.polarCanonical_eq_polarCanonical_iff`). The resulting
-global smooth polar canonical coordinates, with the angle in the circle `AddCircle (2 * π)`, are
+global smooth polar canonical coordinates, with the angle in the circle
+{lean}`AddCircle (2 * Real.pi)`, are
 {name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Coordinates")}`TauCeti.polarCanonicalDiffeomorph`
 in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Coordinates`.
 
@@ -79,7 +80,8 @@ in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Coordi
   $`e_r`, $`e_{\theta}`.
 * {forward}`TauCeti.polarCanonical`: the cotangent lift
   $`(r, p_r, \theta, L) \mapsto (r e_r, p_r e_r + (L / r) e_{\theta})`.
-* {forward}`TauCeti.polarAngle`: the angle of a position, in `Real.Angle = ℝ / 2πℤ`.
+* {forward}`TauCeti.polarAngle`: the angle of a position, in
+  {name}`Real.Angle` $`= \mathbb{R} / 2\pi\mathbb{Z}`.
 
 ## Main results
 
@@ -505,8 +507,8 @@ end Basis
 section Angle
 
 /-- The *polar angle* of a position {lean}`q` in the frame $`(u, w)`, a point of
-`Real.Angle = ℝ / 2πℤ`: the argument of $`\langle q, u \rangle + i \langle q, w \rangle`. It is $`0`
-at the origin. -/
+{name}`Real.Angle` $`= \mathbb{R} / 2\pi\mathbb{Z}`: the argument of
+$`\langle q, u \rangle + i \langle q, w \rangle`. It is $`0` at the origin. -/
 noncomputable def polarAngle (u w : V) (q : V) : Real.Angle :=
   Complex.arg ⟨⟪q, u⟫_ℝ, ⟪q, w⟫_ℝ⟩
 

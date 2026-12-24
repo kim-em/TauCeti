@@ -8,21 +8,23 @@ module
 public import TauCeti.Analysis.Calculus.Jet.Higher
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler covector of a second jet
 
-For a time-dependent Lagrangian `L`, let `p = ∂_v L` be the momentum. At a second jet
-with position `q`, velocity `v` and acceleration `a`, `TauCeti.JetAt.eulerCovector` subtracts
-`Dp(t, q, v)(1, v, a)` from the position derivative. The acceleration is the second
-derivative evaluated on two unit vectors. The formula is independent of a
-representative. On the jet of a curve, `TauCeti.JetAt.eulerCovector_mk` recovers the
-Euler–Lagrange expression.
+For a time-dependent Lagrangian $`L`, let $`p = \partial_v L` be the momentum. At a second jet with
+position $`q`, velocity $`v` and acceleration $`a`, {forward}`TauCeti.JetAt.eulerCovector` subtracts
+$`Dp(t, q, v)(1, v, a)` from the position derivative. The acceleration is the second derivative
+evaluated on two unit vectors. The formula is independent of a representative. On the jet of a
+curve, {forward}`TauCeti.JetAt.eulerCovector_mk` recovers the Euler–Lagrange expression.
 
-Time is the standard coordinate on `ℝ`, so the coefficient of the Euler term has sign
-`∂_q L - d/dt ∂_v L`, as in the first variation of the action. The curve only needs to
-be smooth at the evaluation time, as required by `TauCeti.JetAt.mk`. Joint `C²` regularity
-of `L` at `(t, q, v)` suffices to differentiate the momentum in all three variables.
+Time is the standard coordinate on $`\mathbb{R}`, so the coefficient of the Euler term has sign
+$`\partial_q L - \frac{d}{dt} \partial_v L`, as in the first variation of the action. The curve only
+needs to be smooth at the evaluation time, as required by {name}`TauCeti.JetAt.mk`. Joint $`C^2`
+regularity of $`L` at $`(t, q, v)` suffices to differentiate the momentum in all three variables.
 -/
 
 public section

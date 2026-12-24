@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular levels of moment maps
 
-Let `μ : M → 𝔤*` be a moment map of an infinitesimal action `Z ↦ Z_M` of a real Lie algebra `𝔤` on
-a manifold with a two-form `σ`, so that `⟨dμ_x(v), Z⟩ = σ(Z_M x, v)`. Read in a basis `b` of `𝔤`,
-the components `μ_{b_i}` of `μ` form a family of functions. At points where the form is
+Let $`\mu : M \to \mathfrak{g}^*` be a moment map of an infinitesimal action $`Z \mapsto Z_M` of a
+real Lie algebra $`\mathfrak{g}` on a manifold with a two-form $`\sigma`, so that
+$`\langle d\mu_x(v), Z \rangle = \sigma(Z_M(x), v)`. Read in a basis $`b` of $`\mathfrak{g}`, the
+components $`\mu_{b_i}` of $`\mu` form a family of functions. At points where the form is
 nondegenerate, the regular points of this family are exactly the points where the action is locally
-free (`TauCeti.SmoothTwoForm.IsMomentMap.isRegularPoint_iff_isotropy_eq_bot`). For a nondegenerate
-form they pairwise Poisson-commute wherever the cocycle of `μ` vanishes and `μ(x)` is
-coadjoint-fixed (`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap`).
+free ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isRegularPoint_iff_isotropy_eq_bot`). For a
+nondegenerate form they pairwise Poisson-commute wherever the cocycle of $`\mu` vanishes and
+$`\mu(x)` is coadjoint-fixed ({name}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero`, in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap`).
 
 So the results on common levels of Poisson-commuting functions apply: for a nondegenerate form, a
-parametrization of a level `μ = c` of the dimension `dim M - dim 𝔤`, at whose points the action is
-locally free and the cocycle of `μ` vanishes, is a coisotropic map when `c` is coadjoint-fixed
-(`TauCeti.SmoothTwoForm.IsMomentMap.isCoisotropicMap_of_forall_eq`), and a Lagrangian map when
-moreover `2 dim 𝔤 = dim M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.isLagrangianMap_of_forall_eq`).
+parametrization of a level $`\mu = c` of the dimension $`\dim M - \dim \mathfrak{g}`, at whose
+points the action is locally free and the cocycle of $`\mu` vanishes, is a coisotropic map when $`c`
+is coadjoint-fixed ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isCoisotropicMap_of_forall_eq`), and
+a Lagrangian map when moreover $`2 \dim \mathfrak{g} = \dim M`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isLagrangianMap_of_forall_eq`).
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* V. Guillemin, S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* V. Guillemin, S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -52,20 +56,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The components `x ↦ (μ x (b i))ᵢ` of a moment map along a finite family `b` of elements of
-`𝔤`, such as a basis, form a differentiable map to `ι → ℝ`. -/
+/-- The components $`x \mapsto (\mu(x)(b_i))_i` of a moment map along a finite family {lean}`b` of
+elements of {lean}`𝔤`, such as a basis, form a differentiable map to $`\iota \to \mathbb{R}`. -/
 theorem mdifferentiableAt_components (h : σ.IsMomentMap a μ) (b : ι → 𝔤) (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (b i)) x :=
   mdifferentiableAt_pi_space.2 fun i ↦ h.mdifferentiableAt (b i) x
 
-/-- The components `x ↦ (μ x (b i))ᵢ` of a moment map along a finite family `b` of elements of
-`𝔤`, such as a basis, form a smooth map to `ι → ℝ`. -/
+/-- The components $`x \mapsto (\mu(x)(b_i))_i` of a moment map along a finite family {lean}`b` of
+elements of {lean}`𝔤`, such as a basis, form a smooth map to $`\iota \to \mathbb{R}`. -/
 theorem contMDiff_components (h : σ.IsMomentMap a μ) (b : ι → 𝔤) :
     ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ fun y i ↦ μ y (b i) :=
   contMDiff_pi_module_iff.2 fun i ↦ h.contMDiff (b i)
 
-/-- The derivative of the components of a moment map along a finite family `b` of elements of
-`𝔤` is the differential `dμ_x` evaluated on that family. -/
+/-- The derivative of the components of a moment map along a finite family {lean}`b` of elements of
+{lean}`𝔤` is the differential $`d\mu_x` evaluated on that family. -/
 theorem mfderiv_components_apply (h : σ.IsMomentMap a μ) (b : ι → 𝔤) (x : M)
     (v : TangentSpace I x) (i : ι) :
     mfderiv I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (b i)) x v i = h.differential x v (b i) := by
@@ -76,9 +80,10 @@ theorem mfderiv_components_apply (h : σ.IsMomentMap a μ) (b : ι → 𝔤) (x 
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- Let `b` be a basis of a space `V` and `f : V → 𝔤` a linear map, such as the inclusion of a
-subspace of `𝔤`. The derivative of the components `x ↦ (μ x (f (b i)))ᵢ` of a moment map is
-`v ↦ dμ_x(v) ∘ f` read in the dual basis of `b`. -/
+/-- Let {lean}`b` be a basis of a space {lean}`V` and $`f : V \to \mathfrak{g}` a linear map, such
+as the inclusion of a subspace of {lean}`𝔤`. The derivative of the components
+$`x \mapsto (\mu(x)(f(b_i)))_i` of a moment map is $`v \mapsto d\mu_x(v) \circ f` read in the dual
+basis of {lean}`b`. -/
 theorem mfderiv_components_eq_dualBasis_equivFun_comp [DecidableEq ι] (h : σ.IsMomentMap a μ)
     (f : V →ₗ[ℝ] 𝔤) (b : Basis ι ℝ V) (x : M) :
     ⇑(mfderiv I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (f (b i))) x) =
@@ -87,9 +92,9 @@ theorem mfderiv_components_eq_dualBasis_equivFun_comp [DecidableEq ι] (h : σ.I
   rw [Function.comp_apply, Basis.dualBasis_equivFun, LinearMap.comp_apply,
     LinearMap.dualMap_apply, h.mfderiv_components_apply]
 
-/-- Let `b` be a basis of a space `V` and `f : V → 𝔤` a linear map. The components
-`x ↦ (μ x (f (b i)))ᵢ` of a moment map have a regular point at `x` exactly when
-`v ↦ dμ_x(v) ∘ f` is surjective. -/
+/-- Let {lean}`b` be a basis of a space {lean}`V` and $`f : V \to \mathfrak{g}` a linear map. The
+components $`x \mapsto (\mu(x)(f(b_i)))_i` of a moment map have a regular point at {lean}`x` exactly
+when $`v \mapsto d\mu_x(v) \circ f` is surjective. -/
 theorem isRegularPoint_components_iff_surjective_dualMap_comp (h : σ.IsMomentMap a μ)
     (f : V →ₗ[ℝ] 𝔤) (b : Basis ι ℝ V) {x : M} :
     IsRegularPoint I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (f (b i))) x ↔
@@ -98,8 +103,9 @@ theorem isRegularPoint_components_iff_surjective_dualMap_comp (h : σ.IsMomentMa
   rw [isRegularPoint_iff, h.mfderiv_components_eq_dualBasis_equivFun_comp f b]
   exact EquivLike.comp_surjective _ b.dualBasis.equivFun
 
-/-- Let `b` be a basis of a space `V` and `f : V → 𝔤` a linear map. The derivative of the
-components `x ↦ (μ x (f (b i)))ᵢ` of a moment map has the kernel of `v ↦ dμ_x(v) ∘ f`. -/
+/-- Let {lean}`b` be a basis of a space {lean}`V` and $`f : V \to \mathfrak{g}` a linear map. The
+derivative of the components $`x \mapsto (\mu(x)(f(b_i)))_i` of a moment map has the kernel of
+$`v \mapsto d\mu_x(v) \circ f`. -/
 theorem ker_mfderiv_components_eq_ker_dualMap_comp (h : σ.IsMomentMap a μ) (f : V →ₗ[ℝ] 𝔤)
     (b : Basis ι ℝ V) (x : M) :
     LinearMap.ker (mfderiv I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (f (b i))) x).toLinearMap =
@@ -110,16 +116,17 @@ theorem ker_mfderiv_components_eq_ker_dualMap_comp (h : σ.IsMomentMap a μ) (f 
     h.mfderiv_components_eq_dualBasis_equivFun_comp f b, Function.comp_apply]
   exact b.dualBasis.equivFun.map_eq_zero_iff
 
-/-- The components of a moment map in a basis `b` of `𝔤` have a regular point at `x` exactly when
-the differential `dμ_x` is surjective: their derivative is `dμ_x` read in the dual basis. -/
+/-- The components of a moment map in a basis {lean}`b` of {lean}`𝔤` have a regular point at
+{lean}`x` exactly when the differential $`d\mu_x` is surjective: their derivative is $`d\mu_x` read
+in the dual basis. -/
 theorem isRegularPoint_components_iff (h : σ.IsMomentMap a μ) (b : Basis ι ℝ 𝔤) {x : M} :
     IsRegularPoint I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (b i)) x ↔
       Function.Surjective (h.differential x) :=
   (h.isRegularPoint_components_iff_surjective_dualMap_comp LinearMap.id b).trans <| by
     rw [LinearMap.dualMap_id, LinearMap.id_comp]
 
-/-- The derivative of the components of a moment map in a basis `b` of `𝔤` has the kernel of the
-differential `dμ_x`. -/
+/-- The derivative of the components of a moment map in a basis {lean}`b` of {lean}`𝔤` has the
+kernel of the differential $`d\mu_x`. -/
 theorem ker_mfderiv_components_eq_ker_differential (h : σ.IsMomentMap a μ) (b : Basis ι ℝ 𝔤)
     (x : M) :
     LinearMap.ker (mfderiv I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (b i)) x).toLinearMap =
@@ -129,9 +136,9 @@ theorem ker_mfderiv_components_eq_ker_differential (h : σ.IsMomentMap a μ) (b 
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Regular points of a moment map.** At a point where the form is nondegenerate, the components
-`μ_{b_i}` of a moment map in a basis `b` of `𝔤` have a regular point exactly where the action is
-locally free. -/
+/-- *Regular points of a moment map.* At a point where the form is nondegenerate, the components
+$`\mu_{b_i}` of a moment map in a basis {lean}`b` of {lean}`𝔤` have a regular point exactly where
+the action is locally free. -/
 theorem isRegularPoint_iff_isotropy_eq_bot (h : σ.IsMomentMap a μ) (b : Basis ι ℝ 𝔤) {x : M}
     (hσx : (σ.bilinFormAt x).Nondegenerate) :
     IsRegularPoint I 𝓘(ℝ, ι → ℝ) (fun y i ↦ μ y (b i)) x ↔ a.isotropy x = ⊥ :=
@@ -144,10 +151,10 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {g : N → M} {c : Module.Dual ℝ 𝔤}
 
-/-- **Regular levels are coisotropic.** Let `g : N → M` map into the level `μ = c` of a moment map,
-with injective derivatives, from a manifold of dimension `dim M - dim 𝔤`. If the action is locally
-free and the cocycle of `μ` vanishes at every point of the image, and `c` is coadjoint-fixed,
-then `g` is a coisotropic map. -/
+/-- *Regular levels are coisotropic.* Let $`g : N \to M` map into the level $`\mu = c` of a moment
+map, with injective derivatives, from a manifold of dimension $`\dim M - \dim \mathfrak{g}`. If the
+action is locally free and the cocycle of {lean}`μ` vanishes at every point of the image, and
+{lean}`c` is coadjoint-fixed, then {lean}`g` is a coisotropic map. -/
 theorem isCoisotropicMap_of_forall_eq (h : σ.IsMomentMap a μ)
     (hg : ∀ p, μ (g p) = c) (hfree : ∀ p, a.isotropy (g p) = ⊥)
     (hc : ∀ p, σ.momentCocycle a μ (g p) = 0) (hcμ : lieAnnihilator ℝ 𝔤 c = ⊤)
@@ -164,10 +171,11 @@ theorem isCoisotropicMap_of_forall_eq (h : σ.IsMomentMap a μ)
     hinj ?_
   rwa [Fintype.card_fin]
 
-/-- **Regular levels of a moment map of half dimension are Lagrangian.** Let `g : N → M` map into
-the level `μ = c` of a moment map, with injective derivatives, where `2 dim 𝔤 = dim M` and
-`dim N = dim 𝔤`. If the action is locally free and the cocycle of `μ` vanishes at every point of the
-image, and `c` is coadjoint-fixed, then `g` is a Lagrangian map. -/
+/-- *Regular levels of a moment map of half dimension are Lagrangian.* Let $`g : N \to M` map into
+the level $`\mu = c` of a moment map, with injective derivatives, where
+$`2 \dim \mathfrak{g} = \dim M` and $`\dim N = \dim \mathfrak{g}`. If the action is locally free and
+the cocycle of {lean}`μ` vanishes at every point of the image, and {lean}`c` is coadjoint-fixed,
+then {lean}`g` is a Lagrangian map. -/
 theorem isLagrangianMap_of_forall_eq (h : σ.IsMomentMap a μ)
     (hg : ∀ p, μ (g p) = c) (hfree : ∀ p, a.isotropy (g p) = ⊥)
     (hc : ∀ p, σ.momentCocycle a μ (g p) = 0) (hcμ : lieAnnihilator ℝ 𝔤 c = ⊤)

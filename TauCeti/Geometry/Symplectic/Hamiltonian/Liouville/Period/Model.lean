@@ -7,84 +7,100 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LatticeQuotient.ActionAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A regular Lagrangian torus fibration with a Lagrangian section is its model `T*B/Λ`
+# A regular Lagrangian torus fibration with a Lagrangian section is its model $`T\cdot B/\Lambda`
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-with period lattice `Λ_b ⊆ T*_b B` (`IsLagrangianTorusFibration.periodLattice`). Suppose that the
-period lattice is spanned at every point by a global frame `α_1, …, α_n` of one-forms on `B`:
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) with period lattice
+$`\Lambda_b \subseteq T^*_b B`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice)}`IsLagrangianTorusFibration.periodLattice`).
+Suppose that the period lattice is spanned at every point by a global frame
+$`\alpha_1, \ldots, \alpha_n` of one-forms on $`B`:
 
-`Λ_b = ℤ α_1(b) + ⋯ + ℤ α_n(b)` for every `b ∈ B`.
+$`\Lambda_b = \mathbb{Z} \alpha_1(b) + \cdots + \mathbb{Z} \alpha_n(b)` for every $`b \in B`.
 
-Then the quotient `T*B/Λ` (`TauCeti.CotangentBundle.LatticeQuotient α hα`) is defined, and this
-file identifies `M` with it. Every smooth section `s` of `π` has a section map `Φ_s : T*B → M`,
-`Φ_s(ξ) = (-ξ) • s(b)` (`IsLagrangianTorusFibration.sectionMap`), whose fibres are exactly the
-cosets of `Λ`. So it descends to a diffeomorphism over `B` from the torus bundle of the lattices
-spanned by `α` (`IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`), and composing with the
-comparison diffeomorphism of that torus bundle with `T*B/Λ`
-(`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`) gives a diffeomorphism
-`T*B/Λ ≃ M` over `B` (`IsLagrangianTorusFibration.sectionDiffeomorph`).
+Then the quotient $`T\cdot B/\Lambda` ({name}`TauCeti.CotangentBundle.LatticeQuotient` applied to α
+and hα) is defined, and this file identifies $`M` with it. Every smooth section $`s` of $`\pi` has a
+section map $`\Phi_s : T\cdot B \to M`, $`\Phi_s(\xi) = (-\xi) \cdot s(b)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap)}`IsLagrangianTorusFibration.sectionMap`),
+whose fibres are exactly the cosets of $`\Lambda`. So it descends to a diffeomorphism over $`B` from
+the torus bundle of the lattices spanned by $`\alpha`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.torusBundleSectionDiffeomorph)}`IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`),
+and composing with the comparison diffeomorphism of that torus bundle with $`T\cdot B/\Lambda`
+({name}`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`) gives a diffeomorphism
+$`T\cdot B/\Lambda \simeq M` over $`B`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionDiffeomorph)}`IsLagrangianTorusFibration.sectionDiffeomorph`).
 
-The translations of `T*B` by the forms `α_i` preserve `Φ_s`, hence the pullback
-`Φ_s^* σ = ω + π^* (s^* σ)`, and so they preserve the canonical form `ω = -dλ`. A translation by a
-one-form preserves `ω` exactly when the form is closed, so **the frame `α` is closed**
-(`IsLagrangianTorusFibration.isClosed_of_periodLattice_eq`), and `T*B/Λ` carries the symplectic
-form descended from `ω` (`TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`). The
-diffeomorphism pulls `σ` back to that form plus `π^* (s^* σ)`
-(`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph`). Hence:
+The translations of $`T\cdot B` by the forms $`\alpha_i` preserve $`\Phi_s`, hence the pullback
+$`\Phi_s^* \sigma = \omega + \pi^* (s^* \sigma)`, and so they preserve the canonical form
+$`\omega = -d\lambda`. A translation by a one-form preserves $`\omega` exactly when the form is
+closed, so *the frame $`\alpha` is closed*
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isClosed_of_periodLattice_eq)}`IsLagrangianTorusFibration.isClosed_of_periodLattice_eq`),
+and $`T\cdot B/\Lambda` carries the symplectic form descended from $`\omega`
+({name}`TauCeti.CotangentBundle.LatticeQuotient.symplecticForm`). The diffeomorphism pulls $`\sigma`
+back to that form plus $`\pi^* (s^* \sigma)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionDiffeomorph)}`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph`).
+Hence:
 
-* **A Lagrangian section trivializes the fibration symplectically.** If `s^* σ = 0`, the
-  diffeomorphism `T*B/Λ ≃ M` over `B` is a symplectomorphism
-  (`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm`). Conversely the
-  zero section of `T*B/Λ` is Lagrangian, so `π` has a smooth Lagrangian section exactly when
-  there is a symplectomorphism `T*B/Λ ≃ M` over `B`
-  (`IsLagrangianTorusFibration.exists_lagrangian_section_iff`). This is the comparison of a
-  regular Lagrangian torus fibration with its model in the case of a globally framed period
-  lattice.
-* **Action–angle coordinates.** If moreover the frame is exact, `α_i = p • da_i` for a smooth
-  developing map `a : B → ℝⁿ` and a period `p > 0`, then composing the inverse of the
-  diffeomorphism with the action–angle chart of `T*B/Λ`
-  (`TauCeti.CotangentBundle.LatticeQuotient.actionAngleChart`) gives a symplectic local
-  diffeomorphism from `M` into the cotangent bundle of the torus `(ℝ/pℤ)ⁿ` whose actions are
-  `a ∘ π` and which is injective on every fibre of `π`
-  (`IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section`). It is injective
-  exactly when `a` is, and then its image is open, the covectors with actions in `a(B)`, and on
-  it `σ = ∑ j, dθ_j ∧ dI_j`. This is the sufficiency half of Duistermaat's criterion for
-  action–angle coordinates: trivial monodromy and exact period forms, together with a Lagrangian
-  section, and for global coordinates into `T*Tⁿ` an injective developing map.
+* *A Lagrangian section trivializes the fibration symplectically.* If $`s^* \sigma = 0`, the
+  diffeomorphism $`T\cdot B/\Lambda \simeq M` over $`B` is a symplectomorphism
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm)}`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm`).
+  Conversely the zero section of $`T\cdot B/\Lambda` is Lagrangian, so $`\pi` has a smooth
+  Lagrangian section exactly when there is a symplectomorphism $`T\cdot B/\Lambda \simeq M` over
+  $`B`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_lagrangian_section_iff)}`IsLagrangianTorusFibration.exists_lagrangian_section_iff`).
+  This is the comparison of a regular Lagrangian torus fibration with its model in the case of a
+  globally framed period lattice.
+* *Action–angle coordinates.* If moreover the frame is exact, $`\alpha_i = p \cdot da_i` for a
+  smooth developing map $`a : B \to \mathbb{R}^n` and a period $`p > 0`, then composing the inverse
+  of the diffeomorphism with the action–angle chart of $`T\cdot B/\Lambda`
+  ({name}`TauCeti.CotangentBundle.LatticeQuotient.actionAngleChart`) gives a symplectic local
+  diffeomorphism from $`M` into the cotangent bundle of the torus $`(\mathbb{R}/p\mathbb{Z})^n`
+  whose actions are $`a \circ \pi` and which is injective on every fibre of $`\pi`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section)}`IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section`).
+  It is injective exactly when $`a` is, and then its image is open, the covectors with actions in
+  $`a(B)`, and on it $`\sigma = \sum_j d\theta_j \wedge dI_j`. This is the sufficiency half of
+  Duistermaat's criterion for action–angle coordinates: trivial monodromy and exact period forms,
+  together with a Lagrangian section, and for global coordinates into $`T\cdot T^n` an injective
+  developing map.
 
 ## Main definitions
 
-* `IsLagrangianTorusFibration.sectionDiffeomorph`: for a smooth section, the diffeomorphism
-  `T*B/Λ ≃ M` induced by its section map.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionDiffeomorph)}`IsLagrangianTorusFibration.sectionDiffeomorph`:
+  for a smooth section, the diffeomorphism $`T\cdot B/\Lambda \simeq M` induced by its section map.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.sectionDiffeomorph_mk`,
-  `IsLagrangianTorusFibration.proj_sectionDiffeomorph`: the diffeomorphism lifts the section map
-  and lies over `B`.
-* `IsLagrangianTorusFibration.isClosed_of_periodLattice_eq`: a frame spanning the period lattice
-  of a fibration with a smooth section consists of closed one-forms.
-* `IsLagrangianTorusFibration.mpullback_sectionDiffeomorph`,
-  `IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm`: the
-  diffeomorphism pulls `σ` back to the model form plus `π^* (s^* σ)`, and to the model form for a
-  Lagrangian section.
-* `IsLagrangianTorusFibration.exists_lagrangian_section_iff`: `π` has a smooth Lagrangian section
-  exactly when it is symplectomorphic over `B` to its model `T*B/Λ`.
-* `IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section`: action–angle
-  coordinates from a Lagrangian section and an exact frame, global when the developing map is
-  injective.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionDiffeomorph_mk)}`IsLagrangianTorusFibration.sectionDiffeomorph_mk`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.proj_sectionDiffeomorph)}`IsLagrangianTorusFibration.proj_sectionDiffeomorph`:
+  the diffeomorphism lifts the section map and lies over $`B`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isClosed_of_periodLattice_eq)}`IsLagrangianTorusFibration.isClosed_of_periodLattice_eq`:
+  a frame spanning the period lattice of a fibration with a smooth section consists of closed
+  one-forms.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionDiffeomorph)}`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm)}`IsLagrangianTorusFibration.mpullback_sectionDiffeomorph_eq_symplecticForm`:
+  the diffeomorphism pulls $`\sigma` back to the model form plus $`\pi^* (s^* \sigma)`, and to the
+  model form for a Lagrangian section.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_lagrangian_section_iff)}`IsLagrangianTorusFibration.exists_lagrangian_section_iff`:
+  $`\pi` has a smooth Lagrangian section exactly when it is symplectomorphic over $`B` to its model
+  $`T\cdot B/\Lambda`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section)}`IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section`:
+  action–angle coordinates from a Lagrangian section and an exact frame, global when the developing
+  map is injective.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Sections 1 and 2 (the identification of a fibration with a Lagrangian section with
-  `T*B / Λ`, and the obstructions to global action–angle coordinates).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+  $`T\cdot B / \Lambda`, and the obstructions to global action–angle coordinates).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.
 -/
 
@@ -116,11 +132,11 @@ variable (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed) {s : B �
   (hΛ : ∀ b, h.periodLattice hσc b =
     AddSubgroup.closure (range fun i ↦ (SmoothForm.degreeOneEquiv (α i) b : F →L[ℝ] ℝ)))
 
-/-! ### The diffeomorphism `T*B/Λ ≃ M` of a section -/
+/-! ### The diffeomorphism $`T\cdot B/\Lambda \simeq M` of a section -/
 
 omit [Fintype ι] in
 include hΛ in
-/-- Each covector `α i b` of the frame is a period. -/
+/-- Each covector $`\alpha i b` of the frame is a period. -/
 theorem degreeOneEquiv_mem_periodLattice (i : ι) (b : B) :
     (SmoothForm.degreeOneEquiv (α i) b : F →L[ℝ] ℝ) ∈ h.periodLattice hσc b := by
   rw [hΛ]
@@ -129,13 +145,14 @@ theorem degreeOneEquiv_mem_periodLattice (i : ι) (b : B) :
 variable [BoundarylessManifold J B]
 
 include hΛ in
-/-- **The diffeomorphism `T*B/Λ ≃ M` defined by a smooth section** `s` of a regular Lagrangian
-torus fibration whose period lattice is spanned by the frame `α`: the class of a covector `ξ` at
-`b` goes to `(-ξ) • s(b)`. It is the comparison diffeomorphism of `T*B/Λ` with the torus bundle of
-the lattices spanned by `α` (`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`),
-followed by the diffeomorphism of that torus bundle with `M` defined by `s`
-(`IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`). It lies over `B`
-(`proj_sectionDiffeomorph`). -/
+/-- *The diffeomorphism $`T\cdot B/\Lambda \simeq M` defined by a smooth section* {lean}`s` of a
+regular Lagrangian torus fibration whose period lattice is spanned by the frame {lean}`α`: the class
+of a covector $`\xi` at $`b` goes to $`(-\xi) \cdot s(b)`. It is the comparison diffeomorphism of
+$`T\cdot B/\Lambda` with the torus bundle of the lattices spanned by {lean}`α`
+({name}`TauCeti.CotangentBundle.LatticeQuotient.diffeomorphTorusBundle`), followed by the
+diffeomorphism of that torus bundle with {lean}`M` defined by {lean}`s`
+({name}`IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`). It lies over {lean}`B`
+({forward}`proj_sectionDiffeomorph`). -/
 def sectionDiffeomorph (hsm : ContMDiff J I ∞ s) :
     LatticeQuotient α hα ≃ₘ⟮J.prod 𝓘(ℝ, F →L[ℝ] ℝ), I⟯ M :=
   (diffeomorphTorusBundle hα).trans
@@ -149,7 +166,7 @@ theorem sectionDiffeomorph_mk (hsm : ContMDiff J I ∞ s) (z : CotangentBundle J
     h.sectionDiffeomorph hσc hs hα hΛ hsm (LatticeQuotient.mk hα z) = h.sectionMap hσc hs z := by
   simp [sectionDiffeomorph]
 
-/-- **The diffeomorphism defined by a smooth section lies over the base.** -/
+/-- *The diffeomorphism defined by a smooth section lies over the base.* -/
 theorem proj_sectionDiffeomorph (hsm : ContMDiff J I ∞ s) (z : LatticeQuotient α hα) :
     π (h.sectionDiffeomorph hσc hs hα hΛ hsm z) = LatticeQuotient.proj hα z := by
   simp [sectionDiffeomorph, h.proj_torusBundleSectionMap hσc]
@@ -158,11 +175,12 @@ theorem proj_sectionDiffeomorph (hsm : ContMDiff J I ∞ s) (z : LatticeQuotient
 
 omit [Fintype ι] in
 include hs hΛ in
-/-- **A frame spanning the period lattice is closed.** If the period lattice of a regular
-Lagrangian torus fibration with a smooth section is spanned at every point by the frame `α`, then
-every `α i` is a closed one-form. Translation of `T*B` by `α i` preserves the section map, which
-pulls `σ` back to `ω + π^* (s^* σ)`; it preserves `π^* (s^* σ)` as it lies over `B`, so it preserves
-the canonical form `ω`, which happens exactly when `α i` is closed. -/
+/-- *A frame spanning the period lattice is closed.* If the period lattice of a regular Lagrangian
+torus fibration with a smooth section is spanned at every point by the frame {lean}`α`, then every
+{lean}`α i` is a closed one-form. Translation of $`T\cdot B` by {lean}`α i` preserves the section
+map, which pulls {lean}`σ` back to $`\omega + \pi^* (s^* \sigma)`; it preserves
+$`\pi^* (s^* \sigma)` as it lies over {lean}`B`, so it preserves the canonical form $`\omega`, which
+happens exactly when {lean}`α i` is closed. -/
 theorem isClosed_of_periodLattice_eq (hsm : ContMDiff J I ∞ s) (i : ι) : (α i).IsClosed := by
   set T := vectorBundleTranslateDiffeomorph (SmoothForm.degreeOneEquiv (α i))
     (SmoothForm.degreeOneEquiv (α i)).contMDiff
@@ -178,8 +196,9 @@ theorem isClosed_of_periodLattice_eq (hsm : ContMDiff J I ∞ s) (i : ι) : (α 
   simp only [hT, hproj, h.mpullback_sectionMap hσc hs hsm, add_left_inj] at hpull
   exact (mpullback_vectorBundleTranslateDiffeomorph_symplecticForm_eq_self_iff (α i)).1 hpull.symm
 
-/-- **The pullback of the symplectic form along the diffeomorphism of a smooth section** is the
-symplectic form of `T*B/Λ` plus the pullback of `s^* σ` along the projection `T*B/Λ → B`. -/
+/-- *The pullback of the symplectic form along the diffeomorphism of a smooth section* is the
+symplectic form of $`T\cdot B/\Lambda` plus the pullback of $`s^* \sigma` along the projection
+$`T\cdot B/\Lambda \to B`. -/
 theorem mpullback_sectionDiffeomorph (hsm : ContMDiff J I ∞ s) :
     SmoothForm.mpullback (h.sectionDiffeomorph hσc hs hα hΛ hsm)
         (h.sectionDiffeomorph hσc hs hα hΛ hsm).contMDiff σ =
@@ -195,9 +214,10 @@ theorem mpullback_sectionDiffeomorph (hsm : ContMDiff J I ∞ s) :
   congr 1
   exact SmoothForm.mpullback_congr _ _ (funext fun z ↦ by simp) _
 
-/-- **A Lagrangian section identifies the fibration with its model.** If `s` is a smooth
-Lagrangian section, `s^* σ = 0`, the diffeomorphism `T*B/Λ ≃ M` it defines over `B` pulls `σ`
-back to the symplectic form of `T*B/Λ` descended from the canonical form `ω = -dλ`. -/
+/-- *A Lagrangian section identifies the fibration with its model.* If {lean}`s` is a smooth
+Lagrangian section, $`s^* \sigma = 0`, the diffeomorphism $`T\cdot B/\Lambda \simeq M` it defines
+over {lean}`B` pulls {lean}`σ` back to the symplectic form of $`T\cdot B/\Lambda` descended from the
+canonical form $`\omega = -d\lambda`. -/
 theorem mpullback_sectionDiffeomorph_eq_symplecticForm (hsm : ContMDiff J I ∞ s)
     (hsσ : SmoothForm.mpullback s hsm σ = 0) :
     SmoothForm.mpullback (h.sectionDiffeomorph hσc hs hα hΛ hsm)
@@ -206,11 +226,12 @@ theorem mpullback_sectionDiffeomorph_eq_symplecticForm (hsm : ContMDiff J I ∞ 
   rw [mpullback_sectionDiffeomorph, hsσ, map_zero, add_zero]
 
 include hΛ in
-/-- **Lagrangian sections and the model `T*B/Λ`.** For a regular Lagrangian torus fibration whose
-period lattice is spanned at every point by a closed frame `α`, the projection `π` has a smooth
-Lagrangian section exactly when there is a diffeomorphism `T*B/Λ ≃ M` over `B` pulling `σ` back to
-the symplectic form of `T*B/Λ`. Closedness of `α` is automatic as soon as `π` has a smooth section
-(`isClosed_of_periodLattice_eq`). -/
+/-- *Lagrangian sections and the model $`T\cdot B/\Lambda`.* For a regular Lagrangian torus
+fibration whose period lattice is spanned at every point by a closed frame {lean}`α`, the projection
+{lean}`π` has a smooth Lagrangian section exactly when there is a diffeomorphism
+$`T\cdot B/\Lambda \simeq M` over {lean}`B` pulling {lean}`σ` back to the symplectic form of
+$`T\cdot B/\Lambda`. Closedness of {lean}`α` is automatic as soon as {lean}`π` has a smooth section
+({name}`isClosed_of_periodLattice_eq`). -/
 theorem exists_lagrangian_section_iff (hclosed : ∀ i, (α i).IsClosed) :
     (∃ (s : B → M) (hsm : ContMDiff J I ∞ s), (∀ b, π (s b) = b) ∧
         SmoothForm.mpullback s hsm σ = 0) ↔
@@ -238,15 +259,16 @@ theorem exists_lagrangian_section_iff (hclosed : ∀ i, (α i).IsClosed) :
 variable [DecidableEq ι] (p : ℝ) [Fact (0 < p)] {a : B → ι → ℝ}
 
 include hs hα hΛ in
-/-- **Action–angle coordinates from a Lagrangian section.** Let the period lattice of a regular
-Lagrangian torus fibration be spanned at every point by the exact frame `α_i = p • da_i` of a
-smooth developing map `a : B → ℝ^ι`, and let `π` have a smooth Lagrangian section `s`. Then there
-is a local diffeomorphism `Φ` from `M` into the cotangent bundle of the torus `ι → AddCircle p`
-which pulls the canonical form back to `σ`, whose actions are `a ∘ π`, which is injective on every
-fibre of `π`, and whose image is the set of covectors with actions in `a(B)`. It is injective
-exactly when `a` is; then `Φ` is a symplectomorphism of `M` onto this open set of covectors, on
-which `σ = ∑ j, dθ_j ∧ dI_j` and `π` reads `I = a`. The map is the inverse of
-`sectionDiffeomorph` followed by the action–angle chart of `T*B/Λ`. -/
+/-- *Action–angle coordinates from a Lagrangian section.* Let the period lattice of a regular
+Lagrangian torus fibration be spanned at every point by the exact frame $`\alpha_i = p \cdot da_i`
+of a smooth developing map $`a : B \to \mathbb{R}^{\iota}`, and let {lean}`π` have a smooth
+Lagrangian section {lean}`s`. Then there is a local diffeomorphism $`\Phi` from {lean}`M` into the
+cotangent bundle of the torus {lean}`ι → AddCircle p` which pulls the canonical form back to
+{lean}`σ`, whose actions are $`a \circ \pi`, which is injective on every fibre of {lean}`π`, and
+whose image is the set of covectors with actions in $`a(B)`. It is injective exactly when {lean}`a`
+is; then $`\Phi` is a symplectomorphism of {lean}`M` onto this open set of covectors, on which
+$`\sigma = \sum_j d\theta_j \wedge dI_j` and {lean}`π` reads $`I = a`. The map is the inverse of
+{name}`sectionDiffeomorph` followed by the action–angle chart of $`T\cdot B/\Lambda`. -/
 theorem exists_actionAngle_of_lagrangian_section (hsm : ContMDiff J I ∞ s)
     (hsσ : SmoothForm.mpullback s hsm σ = 0) (ha : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ a)
     (hαa : ∀ i x v, SmoothForm.degreeOneEquiv (α i) x v = p * mfderiv J 𝓘(ℝ, ι → ℝ) a x v i) :

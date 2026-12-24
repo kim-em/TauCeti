@@ -12,57 +12,72 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Stabilizer
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Isotropy
 
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Groupoid reduction of `T*ℝ³` by the rotations
+# Groupoid reduction of $`T\cdot\mathbb{R}^3` by the rotations
 
-The rotation group `SO(3)` acts on `T*ℝ³` by the cotangent lift, with the coadjoint-equivariant
-moment map `μ(q, p) = ν_(q ⨯₃ p)`, the angular momentum read in the dual of the Lie algebra of
-`SO(3)` (`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq`). Here `ν_m` is the
-functional `TauCeti.specialOrthogonalThreeDualEquiv m` attached to `m ∈ ℝ³`, and the coadjoint
-action of a rotation `g` is `Ad*_g ν_m = ν_(g m)`. Equivalently, the cotangent
-groupoid `T*SO(3) ⇉ 𝔰𝔬(3)*`, the action groupoid of the coadjoint action, acts on `T*ℝ³` along
-`μ` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`), and reduction by this
-groupoid at a value `ν` is the quotient of the level `μ⁻¹(ν)` by the isotropy group of the groupoid
-at `ν`, which recovers the Marsden–Weinstein–Meyer reduced space `μ⁻¹(ν) / G_ν`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`). This
-file computes the groupoid data of this example at a nonzero value `ν = ν_m`, `m ≠ 0`. The
-statements about the groupoid alone are in the namespace `TauCeti.CotangentGroupoid`, the others in
-`TauCeti.CotangentBundle`.
+The rotation group $`\operatorname{SO}(3)` acts on $`T\cdot\mathbb{R}^3` by the cotangent lift, with
+the coadjoint-equivariant moment map $`\mu(q, p) = \nu_{q \times p}`, the angular momentum read in
+the dual of the Lie algebra of $`\operatorname{SO}(3)`
+({name}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq`). Here $`\nu_m` is the
+functional {forward_lean}`TauCeti.specialOrthogonalThreeDualEquiv m` attached to
+$`m \in \mathbb{R}^3`, and the coadjoint action of a rotation $`g` is
+$`\operatorname{Ad}^*_g \nu_m = \nu_{g m}`. Equivalently, the cotangent groupoid
+$`T^*\operatorname{SO}(3) \rightrightarrows \mathfrak{so}(3)^*`, the action groupoid of the
+coadjoint action, acts on $`T\cdot\mathbb{R}^3` along $`\mu`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`), and reduction by this
+groupoid at a value $`\nu` is the quotient of the level $`\mu^{-1}(\nu)` by the isotropy group of
+the groupoid at $`\nu`, which recovers the Marsden–Weinstein–Meyer reduced space
+$`\mu^{-1}(\nu) / G_{\nu}`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`).
+This file computes the groupoid data of this example at a nonzero value $`\nu = \nu_m`, $`m \ne 0`.
+The statements about the groupoid alone are in the namespace TauCeti.CotangentGroupoid, the others
+in {name}`TauCeti.CotangentBundle`.
 
-* **The groupoid orbit is a sphere.** There is an arrow of the cotangent groupoid from `ν_m` to
-  `ν_m'` exactly when `|m'| = |m|` (`nonempty_hom_objOf_specialOrthogonalThreeDualEquiv_iff`): the
-  orbit `O` of `ν_m` is the sphere of radius `|m|`.
-* **The isotropy is `SO(2)`.** The labels of the isotropy arrows at `ν_m` are exactly the rotations
-  fixing `m` (`range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv`, in
-  `TauCeti.Geometry.Symplectic.Groupoid.SpecialOrthogonal`), so for `m ≠ 0` the isotropy group is
-  isomorphic to `SO(2)` (`nonempty_isotropy_mulEquiv_specialOrthogonalGroup_fin_two`).
-* **The level is not invariant.** Every covector is an angular momentum
-  (`momentMap_specialOrthogonalGroup_surjective`), so every level is nonempty, and the level
-  `μ⁻¹(ν_m)` is invariant under all of `SO(3)` only for `m = 0`
-  (`forall_momentMap_specialOrthogonalGroup_smul_eq_iff`). So for `m ≠ 0` the whole group does not
-  act on `μ⁻¹(ν_m)` and the naive quotient `μ⁻¹(ν_m) / SO(3)` is not defined: it is the isotropy
-  group `G_ν ≅ SO(2)` that acts on the level.
-* **Dimensions.** This file proves a pointwise count: at a point `z` of nonzero angular momentum,
-  the subspace `dμ_z⁻¹(𝔤 · μ(z))`, the tangent space at `z` of the preimage `μ⁻¹(O)` of the orbit
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`), has
-  dimension `6 - 3 + 2 = 5`
-  (`finrank_comap_differential_range_coadjointTangentMap_specialOrthogonalGroup`). Since `SO(3)`
-  acts freely there (`TauCeti.CotangentBundle.stabilizer_specialOrthogonalGroup_eq_bot`), this is
-  consistent with `μ⁻¹(O) / SO(3)` having dimension `5 - 3 = 2`, that of the reduced space
-  `μ⁻¹(ν_m) / G_ν` (`TauCeti.CotangentBundle.finrank_quotientModelSpace_specialOrthogonalGroup`).
-  The diffeomorphism `μ⁻¹(O) / G ≃ μ⁻¹(ν) / G_ν` is the general
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`; it is not
-  restated here for this example.
+* *The groupoid orbit is a sphere.* There is an arrow of the cotangent groupoid from $`\nu_m` to
+  $`\nu_m'` exactly when $`|m'| = |m|`
+  ({forward (full := TauCeti.CotangentGroupoid.nonempty_hom_objOf_specialOrthogonalThreeDualEquiv_iff)}`nonempty_hom_objOf_specialOrthogonalThreeDualEquiv_iff`):
+  the orbit $`O` of $`\nu_m` is the sphere of radius $`|m|`.
+* *The isotropy is $`\operatorname{SO}(2)`.* The labels of the isotropy arrows at $`\nu_m` are
+  exactly the rotations fixing $`m`
+  ({name (full := TauCeti.CotangentGroupoid.range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv)}`range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv`,
+  in {module}`TauCeti.Geometry.Symplectic.Groupoid.SpecialOrthogonal`), so for $`m \ne 0` the
+  isotropy group is isomorphic to $`\operatorname{SO}(2)`
+  ({forward (full := TauCeti.CotangentGroupoid.nonempty_isotropy_mulEquiv_specialOrthogonalGroup_fin_two)}`nonempty_isotropy_mulEquiv_specialOrthogonalGroup_fin_two`).
+* *The level is not invariant.* Every covector is an angular momentum
+  ({name (full := TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_surjective)}`momentMap_specialOrthogonalGroup_surjective`),
+  so every level is nonempty, and the level $`\mu^{-1}(\nu_m)` is invariant under all of
+  $`\operatorname{SO}(3)` only for $`m = 0`
+  ({forward (full := TauCeti.CotangentBundle.forall_momentMap_specialOrthogonalGroup_smul_eq_iff)}`forall_momentMap_specialOrthogonalGroup_smul_eq_iff`).
+  So for $`m \ne 0` the whole group does not act on $`\mu^{-1}(\nu_m)` and the naive quotient
+  $`\mu^{-1}(\nu_m) / \operatorname{SO}(3)` is not defined: it is the isotropy group
+  $`G_{\nu} \cong \operatorname{SO}(2)` that acts on the level.
+* *Dimensions.* This file proves a pointwise count: at a point $`z` of nonzero angular momentum, the
+  subspace $`d\mu_z^{-1}(\mathfrak{g} \cdot \mu(z))`, the tangent space at $`z` of the preimage
+  $`\mu^{-1}(O)` of the orbit
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`),
+  has dimension $`6 - 3 + 2 = 5`
+  ({forward (full := TauCeti.CotangentBundle.finrank_comap_differential_range_coadjointTangentMap_specialOrthogonalGroup)}`finrank_comap_differential_range_coadjointTangentMap_specialOrthogonalGroup`).
+  Since $`\operatorname{SO}(3)` acts freely there
+  ({name}`TauCeti.CotangentBundle.stabilizer_specialOrthogonalGroup_eq_bot`), this is consistent
+  with $`\mu^{-1}(O) / \operatorname{SO}(3)` having dimension $`5 - 3 = 2`, that of the reduced
+  space $`\mu^{-1}(\nu_m) / G_{\nu}`
+  ({name}`TauCeti.CotangentBundle.finrank_quotientModelSpace_specialOrthogonalGroup`). The
+  diffeomorphism $`\mu^{-1}(O) / G \simeq \mu^{-1}(\nu) / G_{\nu}` is the general
+  {name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Quotient")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`;
+  it is not restated here for this example.
 
 ## References
 
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140 (reduction by the cotangent groupoid and its comparison with
   Marsden–Weinstein reduction).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 11.4 and 14.2 (the angular momentum and the coadjoint
-  orbits of `SO(3)`).
+  orbits of $`\operatorname{SO}(3)`).
 -/
 
 public section
@@ -93,17 +108,19 @@ namespace CotangentGroupoid
 
 /-! ### The orbit and the isotropy of the cotangent groupoid -/
 
-/-- **The orbits of the cotangent groupoid of `SO(3)` are spheres**: there is an arrow of
-`T*SO(3) ⇉ 𝔰𝔬(3)*` from `ν_m` to `ν_m'` exactly when `m'` and `m` have the same length. -/
+/-- *The orbits of the cotangent groupoid of $`\operatorname{SO}(3)` are spheres*: there is an arrow
+of $`T^*\operatorname{SO}(3) \rightrightarrows \mathfrak{so}(3)^*` from $`\nu_m` to $`\nu_m'`
+exactly when {lean}`m'` and {lean}`m` have the same length. -/
 theorem nonempty_hom_objOf_specialOrthogonalThreeDualEquiv_iff {m m' : Fin 3 → ℝ} :
     Nonempty (objOf I₃ SO₃ (specialOrthogonalThreeDualEquiv m) ⟶
       objOf I₃ SO₃ (specialOrthogonalThreeDualEquiv m')) ↔ m' ⬝ᵥ m' = m ⬝ᵥ m :=
   nonempty_hom_objOf_iff.trans
     specialOrthogonalThreeDualEquiv_mem_range_coadjointRepresentation_iff
 
-/-- **The isotropy of the cotangent groupoid of `SO(3)` at a nonzero `ν_m` is `SO(2)`**: the group
-of arrows of `T*SO(3) ⇉ 𝔰𝔬(3)*` from `ν_m` to itself, the group of rotations about `m`, is
-isomorphic to the rotation group of the plane. -/
+/-- *The isotropy of the cotangent groupoid of $`\operatorname{SO}(3)` at a nonzero $`\nu_m` is
+$`\operatorname{SO}(2)`*: the group of arrows of
+$`T^*\operatorname{SO}(3) \rightrightarrows \mathfrak{so}(3)^*` from $`\nu_m` to itself, the group
+of rotations about {lean}`m`, is isomorphic to the rotation group of the plane. -/
 theorem nonempty_isotropy_mulEquiv_specialOrthogonalGroup_fin_two {m : Fin 3 → ℝ} (hm : m ≠ 0) :
     Nonempty (Isotropy (ActionCategory SO₃ (Lie.CoadjointModule I₃ SO₃))
         (objOf I₃ SO₃ (specialOrthogonalThreeDualEquiv m)) ≃*
@@ -126,9 +143,10 @@ namespace CotangentBundle
 
 /-! ### The levels of the angular momentum -/
 
-/-- **The levels of nonzero angular momentum are not invariant**: the level `μ⁻¹(ν_m)` of the
-moment map of the rotations of `T*ℝ³` is preserved by every rotation exactly when `m = 0`. So for
-`m ≠ 0` the group `SO(3)` does not act on `μ⁻¹(ν_m)`; only the stabilizer of `ν_m` does. -/
+/-- *The levels of nonzero angular momentum are not invariant*: the level $`\mu^{-1}(\nu_m)` of the
+moment map of the rotations of $`T\cdot\mathbb{R}^3` is preserved by every rotation exactly when
+$`m = 0`. So for $`m \ne 0` the group $`\operatorname{SO}(3)` does not act on $`\mu^{-1}(\nu_m)`;
+only the stabilizer of $`\nu_m` does. -/
 theorem forall_momentMap_specialOrthogonalGroup_smul_eq_iff {m : Fin 3 → ℝ} :
     (∀ (g : SO₃) (z : T*ℝ³), momentMap I₃ SO₃ z = specialOrthogonalThreeDualEquiv m →
       momentMap I₃ SO₃ (g • z) = specialOrthogonalThreeDualEquiv m) ↔ m = 0 := by
@@ -145,12 +163,12 @@ theorem forall_momentMap_specialOrthogonalGroup_smul_eq_iff {m : Fin 3 → ℝ} 
   · rintro rfl g z hz
     rw [isEquivariantMomentMap_momentMap.apply_smul, hz, map_zero, map_zero]
 
-/-- **The tangent space of `μ⁻¹(O)` at a point of nonzero angular momentum is five-dimensional.**
-At a point `z` of `T*ℝ³` with `μ(z) ≠ 0`, the vectors that `dμ_z` sends into the tangent space
-`𝔤 · μ(z)` of the coadjoint orbit `O` of `μ(z)`, which form the tangent space at `z` of the
-preimage `μ⁻¹(O)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`), have
-dimension `dim ker dμ_z + dim O = 3 + 2 = 5`. -/
+/-- *The tangent space of $`\mu^{-1}(O)` at a point of nonzero angular momentum is
+five-dimensional.* At a point {lean}`z` of $`T\cdot\mathbb{R}^3` with $`\mu(z) \ne 0`, the vectors
+that $`d\mu_z` sends into the tangent space $`\mathfrak{g} \cdot \mu(z)` of the coadjoint orbit $`O`
+of $`\mu(z)`, which form the tangent space at {lean}`z` of the preimage $`\mu^{-1}(O)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`),
+have dimension $`\dim \ker d\mu_z + \dim O = 3 + 2 = 5`. -/
 theorem finrank_comap_differential_range_coadjointTangentMap_specialOrthogonalGroup
     {z : T*ℝ³} (hz : momentMap I₃ SO₃ z ≠ 0) :
     finrank ℝ ((LinearMap.range (momentMap I₃ SO₃ z).coadjointTangentMap).comap

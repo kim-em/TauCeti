@@ -9,54 +9,62 @@ public import TauCeti.Geometry.Manifold.Flow.OrbitLimit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.NearbyLoops
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Spectrum
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.JointConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of action values of converging Hamiltonians
 
-Let `σ` be a nondegenerate weakly exact two-form on a closed manifold `M` modelled on a
-finite-dimensional space, and `Ham a` a family of jointly `C²` time-dependent Hamiltonians indexed
-by the points `a` of a topological space `P`, whose values and Hamiltonian vector fields depend
-continuously on `(a, t, x)`. If `a n → a₀` and `c n` lies in the contractible action spectrum of
-`Ham (a n)` with `c n → c₀`, then `c₀` lies in the contractible action spectrum of `Ham a₀`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mem_contractibleActionSpectrum_of_tendsto_of_forall_mem`).
-So the set of pairs `(a, c)` with `c` in the spectrum of `Ham a` is closed when `P` is first
-countable
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_mem_contractibleActionSpectrum`), and in
-particular the spectrum of a single jointly `C²` Hamiltonian is closed
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_contractibleActionSpectrum`).
+Let $`\sigma` be a nondegenerate weakly exact two-form on a closed manifold $`M` modelled on a
+finite-dimensional space, and $`\operatorname{Ham}(a)` a family of jointly $`C^2` time-dependent
+Hamiltonians indexed by the points $`a` of a topological space $`P`, whose values and Hamiltonian
+vector fields depend continuously on $`(a, t, x)`. If $`a n \to a_0` and $`c(n)` lies in the
+contractible action spectrum of $`\operatorname{Ham}(a(n))` with $`c n \to c_0`, then $`c_0` lies in
+the contractible action spectrum of $`\operatorname{Ham}(a_0)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_contractibleActionSpectrum_of_tendsto_of_forall_mem`).
+So the set of pairs $`(a, c)` with $`c` in the spectrum of $`\operatorname{Ham}(a)` is closed when
+$`P` is first countable
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_mem_contractibleActionSpectrum`),
+and in particular the spectrum of a single jointly $`C^2` Hamiltonian is closed
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_contractibleActionSpectrum`).
 
 This is the limiting step in the spectrality of Floer-theoretic spectral invariants for degenerate
 Hamiltonians. The spectral invariant of a nondegenerate Hamiltonian is the action of one of its
-contractible `1`-periodic orbits, and the invariant of a degenerate one is the limit of the
+contractible $`1`-periodic orbits, and the invariant of a degenerate one is the limit of the
 invariants of nondegenerate approximations, so it lies in the spectrum of the limit. Closedness of
 the spectrum is also the hypothesis under which a filtration that changes only at spectral values
 has its finite spectral invariants in the spectrum
-(`TauCeti.mem_of_spectralInvariant_eq_coe_of_isClosed`).
+({name (scope := "TauCeti.Algebra.Homology.SpectralInvariant")}`TauCeti.mem_of_spectralInvariant_eq_coe_of_isClosed`).
 
 ## Implementation notes
 
-Write `c n = A_{Ham (a n)}(γ n)` for contractible `1`-periodic orbits `γ n` of `Ham (a n)` with
-caps. A subsequence of the orbits converges in `C¹` to a contractible `1`-periodic orbit `γ₀` of
-`Ham a₀` (`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`). The
-orbits are `C²` (`contMDiff_of_forall_hasMFDerivAt_hamiltonianVectorField` in
-`TauCeti.SmoothTwoForm.IsNondegenerate`), so `γ₀` has a cap (`TauCeti.exists_isCap_of_tendsto`),
-the cap areas converge (`TauCeti.IsWeaklyExact.tendsto_capArea_of_isCap`), and so do the
-Hamiltonian terms `∫₀¹ Ham (a n) (t, γ n t) dt`. Hence `c₀ = A_{Ham a₀}(γ₀)`.
+Write $`c(n) = A_{\operatorname{Ham}(a(n))}(\gamma(n))` for contractible $`1`-periodic orbits
+$`\gamma n` of $`\operatorname{Ham}(a(n))` with caps. A subsequence of the orbits converges in
+$`C^1` to a contractible $`1`-periodic orbit $`\gamma_0` of $`\operatorname{Ham}(a_0)`
+({name}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`). The
+orbits are $`C^2`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_of_forall_hasMFDerivAt_hamiltonianVectorField)}`contMDiff_of_forall_hasMFDerivAt_hamiltonianVectorField`
+in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), so $`\gamma_0` has a cap
+({name}`TauCeti.exists_isCap_of_tendsto`), the cap areas converge
+({name}`TauCeti.IsWeaklyExact.tendsto_capArea_of_isCap`), and so do the Hamiltonian terms
+$`\int_0^1 \operatorname{Ham}(a(n))(t, \gamma(n)(t))\,dt`. Hence
+$`c_0 = A_{\operatorname{Ham}(a_0)}(\gamma_0)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mem_contractibleActionSpectrum_of_tendsto_of_forall_mem`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_contractibleActionSpectrum_of_tendsto_of_forall_mem`:
   a limit of values in the spectra of converging Hamiltonians lies in the spectrum of the limit.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_mem_contractibleActionSpectrum`: the pairs
-  `(a, c)` with `c` in the spectrum of `Ham a` form a closed set.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_contractibleActionSpectrum`: the contractible
-  action spectrum of a jointly `C²` Hamiltonian is closed.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_mem_contractibleActionSpectrum`:
+  the pairs $`(a, c)` with $`c` in the spectrum of $`\operatorname{Ham}(a)` form a closed set.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_contractibleActionSpectrum`: the
+  contractible action spectrum of a jointly $`C^2` Hamiltonian is closed.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.1.1 (proof of Proposition 5.8).
-* M. Schwarz, *On the action spectrum for closed symplectically aspherical manifolds*, Pacific J.
+* M. Schwarz, _On the action spectrum for closed symplectically aspherical manifolds_, Pacific J.
   Math. 193 (2000), 419–461.
 -/
 
@@ -71,13 +79,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {σ : SmoothTwoForm I M}
 
-/-- **Limits of action values of converging Hamiltonians.** Let `σ` be a nondegenerate weakly
+/-- *Limits of action values of converging Hamiltonians.* Let {lean}`σ` be a nondegenerate weakly
 exact two-form on a compact boundaryless manifold modelled on a finite-dimensional space, and
-`Ham a` a family of jointly `C²` time-dependent Hamiltonians, indexed by a topological space `P`,
-such that `(a, t, x) ↦ Ham a t x` and the Hamiltonian vector fields
-`(a, t, x) ↦ X_{Ham a t}(x)` are continuous. If `a n → a₀`, and `c n` lies in the contractible
-action spectrum of `Ham (a n)` with `c n → c₀`, then `c₀` lies in the contractible action spectrum
-of `Ham a₀`. -/
+$`\operatorname{Ham}(a)` a family of jointly $`C^2` time-dependent Hamiltonians, indexed by a
+topological space {lean}`P`, such that {lean}`fun ((a, t, x) : P × ℝ × M) ↦ Ham a t x` and the
+Hamiltonian vector fields $`(a, t, x) \mapsto X_{\operatorname{Ham}(a)(t)}(x)` are continuous. If
+$`a n \to a_0`, and $`c(n)` lies in the contractible action spectrum of $`\operatorname{Ham}(a(n))`
+with $`c n \to c_0`, then {lean}`c₀` lies in the contractible action spectrum of {lean}`Ham a₀`. -/
 theorem mem_contractibleActionSpectrum_of_tendsto_of_forall_mem (h : σ.IsNondegenerate)
     (hw : IsWeaklyExact σ.val) {P : Type*} [TopologicalSpace P] {Ham : P → ℝ → M → ℝ}
     (hHam : Continuous fun q : P × ℝ × M ↦ Ham q.1 q.2.1 q.2.2)
@@ -125,12 +133,14 @@ theorem mem_contractibleActionSpectrum_of_tendsto_of_forall_mem (h : σ.IsNondeg
   rw [tendsto_nhds_unique (hc₀.comp hψ.tendsto_atTop) (haction.congr fun n ↦ hγc _)]
   exact mem_image_of_mem _ ⟨hγ₀, v, hv⟩
 
-/-- **The spectra of a continuous family of Hamiltonians have closed graph.** Let `σ` be a
+/-- *The spectra of a continuous family of Hamiltonians have closed graph.* Let {lean}`σ` be a
 nondegenerate weakly exact two-form on a compact boundaryless manifold modelled on a
-finite-dimensional space, and `Ham a` a family of jointly `C²` time-dependent Hamiltonians, indexed
-by a first-countable space `P`, such that `(a, t, x) ↦ Ham a t x` and the Hamiltonian vector fields
-`(a, t, x) ↦ X_{Ham a t}(x)` are continuous. Then the pairs `(a, c)` with `c` in the contractible
-action spectrum of `Ham a` form a closed subset of `P × ℝ`. -/
+finite-dimensional space, and $`\operatorname{Ham}(a)` a family of jointly $`C^2` time-dependent
+Hamiltonians, indexed by a first-countable space {lean}`P`, such that
+{lean}`fun ((a, t, x) : P × ℝ × M) ↦ Ham a t x` and the Hamiltonian vector fields
+$`(a, t, x) \mapsto X_{\operatorname{Ham}(a)(t)}(x)` are continuous. Then the pairs $`(a, c)` with
+$`c` in the contractible action spectrum of $`\operatorname{Ham}(a)` form a closed subset of
+$`P \times \mathbb{R}`. -/
 theorem isClosed_setOf_mem_contractibleActionSpectrum (h : σ.IsNondegenerate)
     (hw : IsWeaklyExact σ.val) {P : Type*} [TopologicalSpace P] [FirstCountableTopology P]
     {Ham : P → ℝ → M → ℝ} (hHam : Continuous fun q : P × ℝ × M ↦ Ham q.1 q.2.1 q.2.2)
@@ -142,9 +152,10 @@ theorem isClosed_setOf_mem_contractibleActionSpectrum (h : σ.IsNondegenerate)
     h.mem_contractibleActionSpectrum_of_tendsto_of_forall_mem hw hHam hX hreg
       ((continuous_fst.tendsto _).comp hlim) hq ((continuous_snd.tendsto _).comp hlim)
 
-/-- **The contractible action spectrum is closed.** Let `σ` be a nondegenerate weakly exact
+/-- *The contractible action spectrum is closed.* Let {lean}`σ` be a nondegenerate weakly exact
 two-form on a compact boundaryless manifold modelled on a finite-dimensional space. The contractible
-action spectrum of a jointly `C²` time-dependent Hamiltonian is a closed subset of `ℝ`. -/
+action spectrum of a jointly $`C^2` time-dependent Hamiltonian is a closed subset of $`\mathbb{R}`.
+-/
 theorem isClosed_contractibleActionSpectrum (h : σ.IsNondegenerate) (hw : IsWeaklyExact σ.val)
     {Ham : ℝ → M → ℝ} (hHam : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 (uncurry Ham)) :
     IsClosed (σ.contractibleActionSpectrum Ham) :=

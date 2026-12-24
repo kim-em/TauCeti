@@ -8,59 +8,68 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Slice.MomentMap
 public import TauCeti.Geometry.Symplectic.Manifold.EquivariantDarboux
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic model of a Hamiltonian action at a fixed point
 
-Let a compact Lie group `G`, not necessarily commutative or connected, act smoothly on a
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map
-`μ : M → 𝔤*` (`d⟨μ, ξ⟩ = ι_{ξ_M} σ`), and let `p` be a fixed point of the action. At `p` the
-isotropy algebra is all of `𝔤` (`TauCeti.isotropy_fundamental_eq_top_of_forall_smul_eq`), and
-`ξ ∈ 𝔤` acts on `(T_p M, σ_p)` by the generator `A_ξ ∈ sp(T_p M, σ_p)` of the one-parameter group
-`t ↦ d(exp (t ξ))_p` (`TauCeti.isotropyLinearization`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.isotropySkewAdjoint`). Its quadratic moment map is
+Let a compact Lie group $`G`, not necessarily commutative or connected, act smoothly on a
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with
+moment map $`\mu : M \to \mathfrak{g}^*` ($`d\langle\mu, \xi\rangle = \iota_{\xi_M} \sigma`), and
+let $`p` be a fixed point of the action. At $`p` the isotropy algebra is all of $`\mathfrak{g}`
+({name}`TauCeti.isotropy_fundamental_eq_top_of_forall_smul_eq`), and $`\xi \in \mathfrak{g}` acts on
+$`(T_p M, \sigma_p)` by the generator $`A_{\xi} \in sp(T_p M, \sigma_p)` of the one-parameter group
+$`t \mapsto d(\exp(t \xi))_p` ({name}`TauCeti.isotropyLinearization`,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.isotropySkewAdjoint`). Its quadratic moment map is
 
-`μ_V(v)(ξ) = ½ σ_p(A_ξ v, v)`,
+$`\mu_V(v)(\xi) = \tfrac{1}{2} \sigma_p(A_{\xi} v, v)`,
 
-the linear symplectic moment map `TauCeti.SymplecticForm.linearMomentMap` composed with `ξ ↦ A_ξ`.
+the linear symplectic moment map {name}`TauCeti.SymplecticForm.linearMomentMap` composed with
+$`\xi \mapsto A_{\xi}`.
 
-This file proves that near `p` the action, the form and the moment map are those of this linear
-model (`TauCeti.SmoothTwoForm.IsMomentMap.exists_quadraticModelChart`): there is a smooth chart of
-`M` at `p` with values in `T_p M` and `p ↦ 0`, whose source is connected and `G`-invariant, such
-that
+This file proves that near $`p` the action, the form and the moment map are those of this linear
+model ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_quadraticModelChart`): there is a smooth
+chart of $`M` at $`p` with values in $`T_p M` and $`p \mapsto 0`, whose source is connected and
+$`G`-invariant, such that
 
-* `g` acts in it by its differential `d(g • ·)_p`;
-* it pulls the constant form `σ_p` back to `σ`;
-* it sends the fundamental vector field `ξ_M` to the linear vector field `v ↦ A_ξ v`;
-* the moment map is the quadratic model up to its value at `p`: `μ = μ(p) + μ_V ∘ chart`.
+* $`g` acts in it by its differential $`d(g \cdot \cdot)_p`;
+* it pulls the constant form $`\sigma_p` back to $`\sigma`;
+* it sends the fundamental vector field $`\xi_M` to the linear vector field $`v \mapsto A_{\xi} v`;
+* the moment map is the quadratic model up to its value at $`p`:
+  $`\mu = \mu(p) + \mu_V \circ \operatorname{chart}`.
 
-This is the local normal form of a Hamiltonian action at a fixed point, the case `H = K = G`,
-`𝔪 = 𝔮 = 0` of the Marle–Guillemin–Sternberg model `G ×_H (𝔪* × V)`, in which the symplectic slice
-`V` is all of `T_p M`. For a commutative `G` the further splitting of `(T_p M, σ_p)` into complex
-lines by characters gives the weight normal form
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`.
+This is the local normal form of a Hamiltonian action at a fixed point, the case $`H = K = G`,
+$`\mathfrak{m} = \mathfrak{q} = 0` of the Marle–Guillemin–Sternberg model
+$`G \times_H (\mathfrak{m}^* \times V)`, in which the symplectic slice $`V` is all of $`T_p M`. For
+a commutative $`G` the further splitting of $`(T_p M, \sigma_p)` into complex lines by characters
+gives the weight normal form
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`.
 
 The chart is the equivariant Darboux chart, whose source is connected
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`).
-Differentiating `chart (exp (t ξ) • x) = d(exp (t ξ))_p (chart x)` at `t = 0` shows that the chart
-sends `ξ_M` to `A_ξ` (`TauCeti.mfderiv_fundamentalVectorField_eq_isotropyLinearization`). Both
-`μ^ξ` and `μ_V^ξ ∘ chart` then have differential `σ_p(A_ξ (chart x), d chart_x ·)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mfderiv_sub_comp_eq_zero`), so their difference is constant on
-the connected source, and it vanishes at `p`. Equivariance of `μ` is not used.
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`). Differentiating
+$`\operatorname{chart}(\exp(t \xi) \cdot x) = d(\exp(t \xi))_p(\operatorname{chart}(x))` at $`t = 0`
+shows that the chart sends $`\xi_M` to $`A_{\xi}`
+({name}`TauCeti.mfderiv_fundamentalVectorField_eq_isotropyLinearization`). Both $`\mu^{\xi}` and
+$`\mu_V^{\xi} \circ \operatorname{chart}` then have differential
+$`\sigma_p(A_{\xi}(\operatorname{chart}(x)), d\operatorname{chart}_x \cdot)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mfderiv_sub_comp_eq_zero`), so their difference is
+constant on the connected source, and it vanishes at $`p`. Equivariance of $`\mu` is not used.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_quadraticModelChart`: the quadratic model of a
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_quadraticModelChart`: the quadratic model of a
   Hamiltonian action of a compact Lie group at a fixed point.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (Jerusalem, 1982), Math. Phys. Stud. 6, Reidel, 1984,
   161–175.
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. 134
   (1991), 375–422, Section 2 (the quadratic moment map at a fixed point).
 -/
 
@@ -88,10 +97,11 @@ variable [FiniteDimensional ℝ E'] [I.Boundaryless] [IsManifold I ∞ G] [IsTop
 
 omit [T2Space G] [BoundarylessManifold I G] [I'.Boundaryless] [T2Space M] [I.Boundaryless]
   [IsManifold I ∞ G] [IsTopologicalGroup G] [CompactSpace G] in
-/-- Let a chart with preconnected source pull a constant symplectic form `ω` back to `σ` and send
-`ξ_M` to the linear vector field of some `A ∈ sp(E', ω)`. Then on its source the component
-`μ^ξ` of a moment map is its value at the point `y` sent to `0` plus the quadratic Hamiltonian
-`½ ω(A chart(·), chart(·))`. -/
+/-- Let a chart with preconnected source pull a constant symplectic form $`\omega` back to {lean}`σ`
+and send $`\xi_M` to the linear vector field of some $`A \in sp(E', \omega)`. Then on its source the
+component $`\mu^{\xi}` of a moment map is its value at the point {lean}`y` sent to $`0` plus the
+quadratic Hamiltonian
+$`\tfrac{1}{2} \omega(A \operatorname{chart}(\cdot), \operatorname{chart}(\cdot))`. -/
 private theorem apply_eq_add_linearMomentMap
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     {chart : PartialDiffeomorph I' 𝓘(ℝ, E') M E' ∞} (hsrc : IsPreconnected chart.source)
@@ -123,19 +133,21 @@ private theorem apply_eq_add_linearMomentMap
   simp only [F, Q, Pi.sub_apply, Function.comp_apply, h0, sub_zero] at h
   linarith
 
-/-- **The quadratic model at a fixed point.** Let a compact Lie group `G` act smoothly on a
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map
-`μ`, and let `p` be a fixed point. Then there is a smooth chart of `M` at `p` with values in
-`T_p M`, sending `p` to `0`, whose source is preconnected and `G`-invariant, such that
+/-- *The quadratic model at a fixed point.* Let a compact Lie group {lean}`G` act smoothly on a
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with
+moment map {lean}`μ`, and let {lean}`p` be a fixed point. Then there is a smooth chart of {lean}`M`
+at {lean}`p` with values in $`T_p M`, sending {lean}`p` to $`0`, whose source is preconnected and
+{lean}`G`-invariant, such that
 
-* `g` acts in it by its differential `d(g • ·)_p`;
-* it pulls the constant form `σ_p` back to `σ`;
-* its differential sends the fundamental vector field `ξ_M` to `A_ξ`, the generator of
-  `t ↦ d(exp (t ξ))_p`;
-* `μ = μ(p) + μ_V ∘ chart` on its source, for the quadratic moment map
-  `μ_V(v)(ξ) = ½ σ_p(A_ξ v, v)` of the isotropy representation.
+* $`g` acts in it by its differential $`d(g \cdot \cdot)_p`;
+* it pulls the constant form $`\sigma_p` back to {lean}`σ`;
+* its differential sends the fundamental vector field $`\xi_M` to $`A_{\xi}`, the generator of
+  $`t \mapsto d(\exp(t \xi))_p`;
+* $`\mu = \mu(p) + \mu_V \circ \operatorname{chart}` on its source, for the quadratic moment map
+  $`\mu_V(v)(\xi) = \tfrac{1}{2} \sigma_p(A_{\xi} v, v)` of the isotropy representation.
 
-At `p` every `ξ` lies in the isotropy algebra (`isotropy_fundamental_eq_top_of_forall_smul_eq`). -/
+At {lean}`p` every $`\xi` lies in the isotropy algebra
+({name}`isotropy_fundamental_eq_top_of_forall_smul_eq`). -/
 theorem exists_quadraticModelChart
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

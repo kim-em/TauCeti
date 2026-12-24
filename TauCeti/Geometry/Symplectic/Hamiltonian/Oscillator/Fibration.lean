@@ -10,57 +10,64 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Regular
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Chart
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global action–angle coordinates of uncoupled harmonic oscillators
 
-Consider finitely many uncoupled harmonic oscillators, the `i`-th of mass `m i > 0` and angular
-frequency `ν i > 0`, on the phase space `V × V`, `V = EuclideanSpace ℝ ι`, with its standard
-symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` and energies `Eᵢ = pᵢ² / (2 mᵢ) + mᵢ νᵢ² qᵢ² / 2`
-(`TauCeti.oscillatorEnergies`). Let `B = (0, ∞)^ι` be the open set of energy values at which every
-oscillator is excited (`TauCeti.oscillatorPositiveEnergies`), and `M = E⁻¹(B)` the open set of
-states over it.
+Consider finitely many uncoupled harmonic oscillators, the $`i`-th of mass $`m_i > 0` and angular
+frequency $`\nu i > 0`, on the phase space $`V \times V`, {forward_lean}`V = EuclideanSpace ℝ ι`,
+with its standard symplectic form $`\omega_0 = \Sigma dq_i \land dp_i` and energies
+$`E_i = p_i^2 / (2 m_i) + m_i \nu_i^2 q_i^2 / 2` ({name}`TauCeti.oscillatorEnergies`). Let
+$`B = (0, \infty)^{\iota}` be the open set of energy values at which every oscillator is excited
+({forward}`TauCeti.oscillatorPositiveEnergies`), and $`M = E^{-1}(B)` the open set of states over
+it.
 
 This file shows that the oscillators are the basic example of global action–angle coordinates
 in the sense of Duistermaat:
 
-* The energies are a proper map (`TauCeti.isProperMap_oscillatorEnergies`, proved with the
+* The energies are a proper map ({name}`TauCeti.isProperMap_oscillatorEnergies`, proved with the
   energies themselves): a state of bounded energies has bounded positions and momenta. Each fibre
-  over `c ∈ B` is the image of the whole angle space at the actions `cᵢ / νᵢ` under the
+  over $`c \in B` is the image of the whole angle space at the actions $`c_i / \nu_i` under the
   action–angle parametrization, so it is connected
-  (`TauCeti.isConnected_preimage_oscillatorEnergies_singleton`).
-* Hence `E : M → B` is a regular Lagrangian torus fibration for the restriction of `ω₀`
-  (`TauCeti.isLagrangianTorusFibration_oscillatorEnergies`), an instance of
-  `TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`.
-* The action–angle chart `TauCeti.oscillatorActionAngleChart`, restricted to `M`, is an injective
-  symplectic local diffeomorphism into the cotangent bundle `T*Tⁿ` of the torus
-  `Tⁿ = (ℝ / 2πℤ)^ι` whose actions are `Iᵢ = Eᵢ / νᵢ`
-  (`TauCeti.exists_injective_actionAngle_oscillatorEnergies`): global action–angle coordinates of
-  this fibration, in the form characterized by Duistermaat's criterion
-  (`exists_injective_actionAngle_iff`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
-* Consequently the period lattice of the fibration at `c` is spanned by the covectors
-  `(2π / νⱼ) dEⱼ`, that is, it is `⊕ⱼ (2π / νⱼ) ℤ dEⱼ`
-  (`TauCeti.periodLattice_oscillatorEnergies`): flowing along the energy `Eⱼ` for time `2π / νⱼ`
-  is the identity on every fibre. This agrees with the stabilizer of the joint flow of the
-  energies, `TauCeti.hamiltonianFlowStabilizer_oscillatorEnergies`, now read through the period
-  lattice of the fibration.
+  ({forward}`TauCeti.isConnected_preimage_oscillatorEnergies_singleton`).
+* Hence $`E : M \to B` is a regular Lagrangian torus fibration for the restriction of $`\omega_0`
+  ({forward}`TauCeti.isLagrangianTorusFibration_oscillatorEnergies`), an instance of
+  {name}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`.
+* The action–angle chart {name}`TauCeti.oscillatorActionAngleChart`, restricted to $`M`, is an
+  injective symplectic local diffeomorphism into the cotangent bundle $`T\cdot T^n` of the torus
+  $`T^n = (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` whose actions are $`I_i = E_i / \nu_i`
+  ({forward}`TauCeti.exists_injective_actionAngle_oscillatorEnergies`): global action–angle
+  coordinates of this fibration, in the form characterized by Duistermaat's criterion
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_injective_actionAngle_iff)}`exists_injective_actionAngle_iff`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
+* Consequently the period lattice of the fibration at $`c` is spanned by the covectors
+  $`(2\pi / \nu_j) \, dE_j`, that is, it is $`\bigoplus_j (2\pi / \nu_j) \mathbb{Z} \, dE_j`
+  ({forward}`TauCeti.periodLattice_oscillatorEnergies`): flowing along the energy $`E_j` for time
+  $`2\pi / \nu_j` is the identity on every fibre. This agrees with the stabilizer of the joint flow
+  of the energies, {name}`TauCeti.hamiltonianFlowStabilizer_oscillatorEnergies`, now read through
+  the period lattice of the fibration.
 
 ## Main declarations
 
-* `TauCeti.oscillatorPositiveEnergies`: the open set `(0, ∞)^ι` of energy values.
-* `TauCeti.isConnected_preimage_oscillatorEnergies_singleton`: the fibres over `B` are connected.
-* `TauCeti.isLagrangianTorusFibration_oscillatorEnergies`: the energies are a regular Lagrangian
-  torus fibration over `B`.
-* `TauCeti.exists_injective_actionAngle_oscillatorEnergies`: global action–angle coordinates with
-  actions `Eᵢ / νᵢ`.
-* `TauCeti.periodLattice_oscillatorEnergies`: the period lattice is spanned by the `(2π / νⱼ) dEⱼ`.
+* {forward}`TauCeti.oscillatorPositiveEnergies`: the open set $`(0, \infty)^{\iota}` of energy
+  values.
+* {forward}`TauCeti.isConnected_preimage_oscillatorEnergies_singleton`: the fibres over $`B` are
+  connected.
+* {forward}`TauCeti.isLagrangianTorusFibration_oscillatorEnergies`: the energies are a regular
+  Lagrangian torus fibration over $`B`.
+* {forward}`TauCeti.exists_injective_actionAngle_oscillatorEnergies`: global action–angle
+  coordinates with actions $`E_i / \nu_i`.
+* {forward}`TauCeti.periodLattice_oscillatorEnergies`: the period lattice is spanned by the
+  $`(2\pi / \nu_j) \, dE_j`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49 and 50.
 -/
 
@@ -83,15 +90,15 @@ local instance oscillatorFibrationTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos�
 /-! ### The base -/
 
 variable (ι) in
-/-- The open set `(0, ∞)^ι` of energy values of uncoupled oscillators at which every oscillator
-is excited. -/
+/-- The open set $`(0, \infty)^{\iota}` of energy values of uncoupled oscillators at which every
+oscillator is excited. -/
 def oscillatorPositiveEnergies : Opens (ι → ℝ) where
   carrier := {c | ∀ i, 0 < c i}
   is_open' := by
     simpa only [ofPred_forall] using
       isOpen_iInter_of_finite fun i ↦ isOpen_lt continuous_const (continuous_apply i)
 
-/-- Membership in `oscillatorPositiveEnergies`: every energy is positive. -/
+/-- Membership in {name}`oscillatorPositiveEnergies`: every energy is positive. -/
 @[simp]
 theorem mem_oscillatorPositiveEnergies {c : ι → ℝ} :
     c ∈ oscillatorPositiveEnergies ι ↔ ∀ i, 0 < c i :=
@@ -100,9 +107,9 @@ theorem mem_oscillatorPositiveEnergies {c : ι → ℝ} :
 /-! ### The fibres -/
 
 omit [Fintype ι] in
-/-- **The fibres are parametrized by the angles.** Over energies `c` all of which are positive, the
-fibre of the energies is the image of the angle space `ℝ^ι` at the actions `cᵢ / νᵢ` under the
-product action–angle parametrization. -/
+/-- *The fibres are parametrized by the angles.* Over energies {lean}`c` all of which are positive,
+the fibre of the energies is the image of the angle space $`\mathbb{R}^{\iota}` at the actions
+$`c_i / \nu_i` under the product action–angle parametrization. -/
 private theorem preimage_oscillatorEnergies_singleton (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
     {c : ι → ℝ} (hc : ∀ i, 0 < c i) :
     oscillatorEnergies m ν ⁻¹' {c} =
@@ -125,7 +132,7 @@ private theorem preimage_oscillatorEnergies_singleton (hm : ∀ i, 0 < m i) (hν
       mul_div_cancel₀ _ (hν i).ne']
 
 omit [Fintype ι] in
-/-- **The fibres over positive energies are connected.** For positive masses and frequencies, the
+/-- *The fibres over positive energies are connected.* For positive masses and frequencies, the
 states with prescribed positive energies form a connected set, the image of the connected angle
 space under the action–angle parametrization. -/
 theorem isConnected_preimage_oscillatorEnergies_singleton [Finite ι] (hm : ∀ i, 0 < m i)
@@ -140,10 +147,10 @@ theorem isConnected_preimage_oscillatorEnergies_singleton [Finite ι] (hm : ∀ 
 
 /-! ### The Lagrangian torus fibration -/
 
-/-- **Uncoupled oscillators are a regular Lagrangian torus fibration.** For positive masses and
-frequencies, the energies `E`, restricted to the open set of states at which every oscillator is
-excited, are a regular Lagrangian torus fibration onto `(0, ∞)^ι` for the restriction of the
-standard symplectic form: a proper submersion with connected Lagrangian fibres. -/
+/-- *Uncoupled oscillators are a regular Lagrangian torus fibration.* For positive masses and
+frequencies, the energies $`E`, restricted to the open set of states at which every oscillator is
+excited, are a regular Lagrangian torus fibration onto $`(0, \infty)^{\iota}` for the restriction of
+the standard symplectic form: a proper submersion with connected Lagrangian fibres. -/
 theorem isLagrangianTorusFibration_oscillatorEnergies (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i) :
     ((SymplecticForm.isSymplectic_constSmooth (stdSymplecticForm (V := 𝕍))).isNondegenerate
       |>.mpullback_subtype_val ((oscillatorPositiveEnergies ι).comap
@@ -163,13 +170,14 @@ theorem isLagrangianTorusFibration_oscillatorEnergies (hm : ∀ i, 0 < m i) (hν
 
 variable [DecidableEq ι]
 
-/-- **Uncoupled oscillators have global action–angle coordinates.** For positive masses and
+/-- *Uncoupled oscillators have global action–angle coordinates.* For positive masses and
 frequencies, on the open set of states at which every oscillator is excited there is an injective
-local diffeomorphism `Φ` into the cotangent bundle of the torus `(ℝ / 2πℤ)^ι` which pulls the
-canonical symplectic form back to the standard symplectic form and whose actions are
-`Iᵢ = Eᵢ / νᵢ`: global action–angle coordinates of the Lagrangian torus fibration
-`TauCeti.isLagrangianTorusFibration_oscillatorEnergies`. The chart `Φ` is the action–angle chart
-`TauCeti.oscillatorActionAngleChart`, restricted to these states. -/
+local diffeomorphism $`\Phi` into the cotangent bundle of the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` which pulls the canonical symplectic form back to the
+standard symplectic form and whose actions are $`I_i = E_i / \nu_i`: global action–angle coordinates
+of the Lagrangian torus fibration {name}`TauCeti.isLagrangianTorusFibration_oscillatorEnergies`. The
+chart $`\Phi` is the action–angle chart {name}`TauCeti.oscillatorActionAngleChart`, restricted to
+these states. -/
 theorem exists_injective_actionAngle_oscillatorEnergies (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i) :
     ∃ (Φ : (oscillatorPositiveEnergies ι).comap
         ⟨oscillatorEnergies m ν, (contDiff_oscillatorEnergies m ν).continuous⟩ →
@@ -202,9 +210,10 @@ theorem exists_injective_actionAngle_oscillatorEnergies (hm : ∀ i, 0 < m i) (h
       oscillatorEnergies_apply]
 
 omit [DecidableEq ι] in
-/-- **The period lattice of uncoupled oscillators.** For positive masses and frequencies, the
-period lattice of the Lagrangian torus fibration of the energies at `c ∈ (0, ∞)^ι` is spanned by
-the covectors `(2π / νⱼ) dEⱼ`: it is `⊕ⱼ (2π / νⱼ) ℤ dEⱼ`, independently of `c`. -/
+/-- *The period lattice of uncoupled oscillators.* For positive masses and frequencies, the period
+lattice of the Lagrangian torus fibration of the energies at $`c \in (0, \infty)^{\iota}` is spanned
+by the covectors $`(2\pi / \nu_j) \, dE_j`: it is $`\bigoplus_j (2\pi / \nu_j) \mathbb{Z} \, dE_j`,
+independently of {lean}`c`. -/
 theorem periodLattice_oscillatorEnergies (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
     (c : oscillatorPositiveEnergies ι) :
     (isLagrangianTorusFibration_oscillatorEnergies hm hν).periodLattice

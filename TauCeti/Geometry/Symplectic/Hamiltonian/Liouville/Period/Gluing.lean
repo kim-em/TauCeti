@@ -7,68 +7,79 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lagrangian.Section
 public import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Lagrangian sections and the gluing criterion for a global one
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-with period lattice `Λ_b ⊆ T*_b B`, and fix a smooth section `s` of `π`, with section map
-`Φ_s : T*B → M`, `Φ_s(ξ) = (-ξ) • s(b)` (`IsLagrangianTorusFibration.sectionMap`). Duistermaat's
-Lagrangian class of `π` is the obstruction to a global Lagrangian section. This file describes it
-relative to `s`, through local covector fields on `B` and their differences modulo `Λ`.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) with period lattice
+$`\Lambda_b \subseteq T^*_b B`, and fix a smooth section $`s` of $`\pi`, with section map
+$`\Phi_s : T\cdot B \to M`, $`\Phi_s(\xi) = (-\xi) \cdot s(b)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap)}`IsLagrangianTorusFibration.sectionMap`).
+Duistermaat's Lagrangian class of $`\pi` is the obstruction to a global Lagrangian section. This
+file describes it relative to $`s`, through local covector fields on $`B` and their differences
+modulo $`\Lambda`.
 
-Write `ω = -dλ` for the canonical symplectic form of `T*B`. A section `a` of `T*B → B` over an
-open set `U` moves `s` to the section `Φ_s ∘ a` of `π` over `U`, and
+Write $`\omega = -d\lambda` for the canonical symplectic form of $`T\cdot B`. A section $`a` of
+$`T\cdot B \to B` over an open set $`U` moves $`s` to the section $`\Phi_s \circ a` of $`\pi` over
+$`U`, and
 
-`(Φ_s ∘ a)^* σ = a^* ω + s^* σ`
+$`(\Phi_s \circ a)^* \sigma = a^* \omega + s^* \sigma`
 
-(`IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`). So `Φ_s ∘ a` is
-Lagrangian at `b` exactly when `a^* ω = -s^* σ` at `b`
-(`IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq`). For the graph
-of a one-form `α` this condition reads `dα = s^* σ`, since the graph pulls `ω` back to `-dα`.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq)}`IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`).
+So $`\Phi_s \circ a` is Lagrangian at $`b` exactly when $`a^* \omega = -s^* \sigma` at $`b`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq)}`IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq`).
+For the graph of a one-form $`\alpha` this condition reads $`d\alpha = s^* \sigma`, since the graph
+pulls $`\omega` back to $`-d\alpha`.
 
-* **Local Lagrangian sections.** The form `s^* σ` is closed, so by the Poincaré lemma
-  (`TauCeti.exists_mextDeriv_eq_nhds`) it has a smooth primitive `α` near every point `b₀`, and the
-  smooth section `Φ_s ∘ α` of `π` is Lagrangian near `b₀`
-  (`IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`).
-* **Gluing.** Let `(U_i)` be an open cover of `B` and `a_i` smooth sections of `T*B` over `U_i`
-  with `a_i^* ω = -s^* σ`, the local data of local Lagrangian sections `Φ_s ∘ a_i`. Two such
-  sections agree on `U_i ∩ U_j` exactly when `a_i - a_j` takes values in `Λ` there
-  (`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`). If they do, the local
-  sections `Φ_s ∘ a_i` glue to a global smooth Lagrangian section of `π`
-  (`IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice`).
-* **Conversely**, every smooth Lagrangian section `s'` of `π` arises in this way, from the local
-  lifts of `s'` through `Φ_s`
-  (`IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap`).
+* *Local Lagrangian sections.* The form $`s^* \sigma` is closed, so by the Poincaré lemma
+  ({name}`TauCeti.exists_mextDeriv_eq_nhds`) it has a smooth primitive $`\alpha` near every point
+  $`b_0`, and the smooth section $`\Phi_s \circ \alpha` of $`\pi` is Lagrangian near $`b_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero)}`IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`).
+* *Gluing.* Let $`(U_i)` be an open cover of $`B` and $`a_i` smooth sections of $`T\cdot B` over
+  $`U_i` with $`a_i^* \omega = -s^* \sigma`, the local data of local Lagrangian sections
+  $`\Phi_s \circ a_i`. Two such sections agree on $`U_i \cap U_j` exactly when $`a_i - a_j` takes
+  values in $`\Lambda` there
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff)}`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`).
+  If they do, the local sections $`\Phi_s \circ a_i` glue to a global smooth Lagrangian section of
+  $`\pi`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice)}`IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice`).
+* *Conversely*, every smooth Lagrangian section $`s'` of $`\pi` arises in this way, from the local
+  lifts of $`s'` through $`\Phi_s`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap)}`IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap`).
 
-Hence `π` has a smooth Lagrangian section if and only if the local primitives `a_i` of `-s^* σ`
-can be chosen with differences `a_i - a_j` in the period lattice
-(`IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice`), that
-is, exactly when the local primitives can be chosen so that the cocycle of differences
-`a_i - a_j` modulo `Λ` vanishes. Informally, in Duistermaat's terms this cocycle represents the
-Lagrangian class of `π` in the cohomology of the sheaf `Z¹/Λ` of closed one-forms modulo periods,
-written through the reference section `s`, and a global Lagrangian section exists exactly when it
-is a coboundary; that cohomological reading is motivation only and is not formalised here.
-When `s^* σ` is exact, `s^* σ = dα`, the single global primitive `α` already gives the Lagrangian
-section `Φ_s ∘ α` (`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff`).
+Hence $`\pi` has a smooth Lagrangian section if and only if the local primitives $`a_i` of
+$`-s^* \sigma` can be chosen with differences $`a_i - a_j` in the period lattice
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice)}`IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice`),
+that is, exactly when the local primitives can be chosen so that the cocycle of differences
+$`a_i - a_j` modulo $`\Lambda` vanishes. Informally, in Duistermaat's terms this cocycle represents
+the Lagrangian class of $`\pi` in the cohomology of the sheaf $`Z^1/\Lambda` of closed one-forms
+modulo periods, written through the reference section $`s`, and a global Lagrangian section exists
+exactly when it is a coboundary; that cohomological reading is motivation only and is not formalised
+here. When $`s^* \sigma` is exact, $`s^* \sigma = d\alpha`, the single global primitive $`\alpha`
+already gives the Lagrangian section $`\Phi_s \circ \alpha`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff)}`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff`).
 
 ## Main results
 
-* `IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`: local
-  Lagrangian sections exist near every point.
-* `IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero)}`IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`:
+  local Lagrangian sections exist near every point.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice)}`IsLagrangianTorusFibration.exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice`:
   local lifts with differences in the period lattice glue to a smooth Lagrangian section.
-* `IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap`: every
-  smooth Lagrangian section has such local lifts.
-* `IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap)}`IsLagrangianTorusFibration.exists_forall_sub_mem_periodLattice_of_isLagrangianMap`:
+  every smooth Lagrangian section has such local lifts.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice)}`IsLagrangianTorusFibration.exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice`:
   the gluing criterion for a global smooth Lagrangian section.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (local Lagrangian sections, the sheaf of closed one-forms modulo the period
   lattice and the Lagrangian class).
 * N. T. Zung, *Symplectic topology of integrable Hamiltonian systems, II: Topological
@@ -102,9 +113,10 @@ variable [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space B]
 
 /-! ### Local Lagrangian sections -/
 
-/-- **Local Lagrangian sections exist.** Near every point `b₀` of `B` there is a smooth one-form
-`α` on `B` such that the smooth section `Φ_s ∘ α` of `π` (`sectionMapGraph`) pulls `σ` back to zero
-on a neighbourhood of `b₀`: by the Poincaré lemma the closed form `s^* σ` is `dα` near `b₀`. -/
+/-- *Local Lagrangian sections exist.* Near every point {lean}`b₀` of {lean}`B` there is a smooth
+one-form $`\alpha` on {lean}`B` such that the smooth section $`\Phi_s \circ \alpha` of {lean}`π`
+({name}`sectionMapGraph`) pulls {lean}`σ` back to zero on a neighbourhood of {lean}`b₀`: by the
+Poincaré lemma the closed form $`s^* \sigma` is $`d\alpha` near {lean}`b₀`. -/
 theorem exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero (hsm : ContMDiff J I ∞ s)
     (b₀ : B) :
     ∃ α : SmoothForm J B ℝ 1, ∀ᶠ b in 𝓝 b₀, ∀ v w : TangentSpace J b,
@@ -124,12 +136,12 @@ theorem exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero (hsm : ContMDi
 
 /-! ### Gluing local lifts -/
 
-/-- **Local lifts with differences in the period lattice glue to a Lagrangian section.** Let
-`(U_i)` be an open cover of `B` and let `a_i` be covector fields on `B`, smooth on `U_i`, which pull
-the canonical symplectic form `ω` of `T*B` back to `-s^* σ` on `U_i`, so that each `Φ_s ∘ a_i` is a
-Lagrangian section of `π` over `U_i`. If `a_i - a_j` takes values in the period lattice on every
-overlap `U_i ∩ U_j`, then there is a smooth Lagrangian section `s'` of `π` with `s' = Φ_s ∘ a_i` on
-each `U_i`. -/
+/-- *Local lifts with differences in the period lattice glue to a Lagrangian section.* Let $`(U_i)`
+be an open cover of {lean}`B` and let $`a_i` be covector fields on {lean}`B`, smooth on $`U_i`,
+which pull the canonical symplectic form $`\omega` of $`T\cdot B` back to $`-s^* \sigma` on $`U_i`,
+so that each $`\Phi_s \circ a_i` is a Lagrangian section of {lean}`π` over $`U_i`. If $`a_i - a_j`
+takes values in the period lattice on every overlap $`U_i \cap U_j`, then there is a smooth
+Lagrangian section $`s'` of {lean}`π` with $`s' = \Phi_s \circ a_i` on each $`U_i`. -/
 theorem exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice
     (hsm : ContMDiff J I ∞ s) {ι : Type*} {U : ι → Set B}
     {a : ι → (b : B) → TangentSpace J b →L[ℝ] ℝ}
@@ -169,11 +181,12 @@ theorem exists_contMDiff_isLagrangianMap_of_forall_sub_mem_periodLattice
     (((ha (idx b)).contMDiffAt ((hU (idx b)).mem_nhds (hidx b))).mdifferentiableAt (by simp))
     (Eventually.of_forall fun _ ↦ rfl) (hloc b)).2 (hω _ b (hidx b))
 
-/-- **Every smooth Lagrangian section has local lifts with differences in the period lattice.**
-If `s'` is a smooth Lagrangian section of `π`, then every point `x` of `B` has an open
-neighbourhood `U x` and a covector field `a x`, smooth on `U x`, with `Φ_s ∘ a x = s'` on `U x`;
-these lifts pull the canonical symplectic form `ω` of `T*B` back to `-s^* σ`, and on every overlap
-their difference takes values in the period lattice. -/
+/-- *Every smooth Lagrangian section has local lifts with differences in the period lattice.* If
+{lean}`s'` is a smooth Lagrangian section of {lean}`π`, then every point $`x` of {lean}`B` has an
+open neighbourhood $`U(x)` and a covector field $`a(x)`, smooth on $`U(x)`, with
+$`\Phi_s \circ a x = s'` on $`U(x)`; these lifts pull the canonical symplectic form $`\omega` of
+$`T\cdot B` back to $`-s^* \sigma`, and on every overlap their difference takes values in the period
+lattice. -/
 theorem exists_forall_sub_mem_periodLattice_of_isLagrangianMap (hsm : ContMDiff J I ∞ s)
     {s' : B → M} (hs'm : ContMDiff J I ∞ s') (hs' : ∀ b, π (s' b) = b)
     (hL : hσ.IsLagrangianMap J s') :
@@ -217,11 +230,11 @@ theorem exists_forall_sub_mem_periodLattice_of_isLagrangianMap (hsm : ContMDiff 
       ((hsec x b hb.1).trans (hsec y b hb.2).symm)
 
 include hs in
-/-- **The gluing criterion for a global Lagrangian section.** Relative to a smooth section `s`, the
-fibration `π` has a smooth Lagrangian section if and only if every point `x` of `B` has an open
-neighbourhood `U x` with a covector field `a x`, smooth on `U x`, pulling the canonical symplectic
-form `ω` of `T*B` back to `-s^* σ` on `U x`, such that on every overlap `U x ∩ U y` the difference
-`a x - a y` takes values in the period lattice. -/
+/-- *The gluing criterion for a global Lagrangian section.* Relative to a smooth section {lean}`s`,
+the fibration {lean}`π` has a smooth Lagrangian section if and only if every point $`x` of {lean}`B`
+has an open neighbourhood $`U(x)` with a covector field $`a(x)`, smooth on $`U(x)`, pulling the
+canonical symplectic form $`\omega` of $`T\cdot B` back to $`-s^* \sigma` on $`U(x)`, such that on
+every overlap $`U x \cap U y` the difference $`a(x) - a(y)` takes values in the period lattice. -/
 theorem exists_isLagrangianMap_iff_exists_forall_sub_mem_periodLattice
     (hsm : ContMDiff J I ∞ s) :
     (∃ s' : B → M, ContMDiff J I ∞ s' ∧ (∀ b, π (s' b) = b) ∧ hσ.IsLagrangianMap J s') ↔

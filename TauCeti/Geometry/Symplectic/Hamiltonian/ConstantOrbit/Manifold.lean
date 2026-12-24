@@ -12,71 +12,82 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate constant orbits of small autonomous Hamiltonians on manifolds
 
-Let `σ` be a nondegenerate two-form on a manifold `M`, for instance the symplectic form of a closed
-symplectic manifold, and `F : M → ℝ` a smooth function. A critical point `p` of `F` is a zero of
-the Hamiltonian vector field `X_F`, so it is a constant 1-periodic orbit of every autonomous
-Hamiltonian `ε F`. This file shows that for a Morse function and small `ε > 0` these constant
-orbits are nondegenerate, which is the manifold form of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit`.
+Let $`\sigma` be a nondegenerate two-form on a manifold $`M`, for instance the symplectic form of a
+closed symplectic manifold, and $`F : M \to \mathbb{R}` a smooth function. A critical point $`p` of
+$`F` is a zero of the Hamiltonian vector field $`X_F`, so it is a constant 1-periodic orbit of every
+autonomous Hamiltonian $`\varepsilon F`. This file shows that for a Morse function and small
+$`\varepsilon > 0` these constant orbits are nondegenerate, which is the manifold form of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit`.
 
-Read `X_F` in the preferred chart at a critical point `p`, and let `L` be the derivative of its
-coordinate expression at the chart image of `p`, the linearization of `X_F` at `p`. Differentiating
-`dF(Y) = σ(X_F, Y)` at `p` along a vector field `Y`, the term carrying the derivative of `Y`
-vanishes since `X_F(p) = 0`, so the critical Hessian of `F` is
+Read $`X_F` in the preferred chart at a critical point $`p`, and let $`L` be the derivative of its
+coordinate expression at the chart image of $`p`, the linearization of $`X_F` at $`p`.
+Differentiating $`\operatorname{dF}(Y) = \sigma(X_F, Y)` at $`p` along a vector field $`Y`, the term
+carrying the derivative of $`Y` vanishes since $`X_F(p) = 0`, so the critical Hessian of $`F` is
 
-`Hess F (p) (w, u) = σ_p(L w, u)`
+$`\operatorname{Hess} F(p)(w, u) = \sigma_p(L(w), u)`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv`). As `σ_p` is
-nondegenerate, `L` is injective exactly when `p` is a nondegenerate critical point
-(`injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). By the linearization of a flow at a rest point
-(`TauCeti.eventually_isNondegenerateFixedPt_flowOf`), a nondegenerate critical point is then a
-nondegenerate fixed point of the time-`t` map of `X_F` for every small `t ≠ 0`.
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv`). As
+$`\sigma_p` is nondegenerate, $`L` is injective exactly when $`p` is a nondegenerate critical point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff)}`injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). By the linearization of a flow at a
+rest point ({name}`TauCeti.eventually_isNondegenerateFixedPt_flowOf`), a nondegenerate critical
+point is then a nondegenerate fixed point of the time-$`t` map of $`X_F` for every small $`t \ne 0`.
 
-On a compact manifold the time-one map of `ε F` is the time-`ε` map of `X_F`
-(`timeDependentFlowOf_hamiltonianVectorField_smul`). A Morse function on a compact manifold has
-finitely many critical points, and for small `ε > 0` the 1-periodic orbits of `ε F` are exactly the
-constant orbits at these points
-(`exists_pos_forall_periodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints`).
+On a compact manifold the time-one map of $`\varepsilon F` is the time-$`\varepsilon` map of $`X_F`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.timeDependentFlowOf_hamiltonianVectorField_smul)}`timeDependentFlowOf_hamiltonianVectorField_smul`).
+A Morse function on a compact manifold has finitely many critical points, and for small
+$`\varepsilon > 0` the 1-periodic orbits of $`\varepsilon F` are exactly the constant orbits at
+these points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_periodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints)}`exists_pos_forall_periodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints`).
 Together these give the main theorem
-(`exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul`): for every Morse function `F`
-on a closed manifold there is `ε₀ > 0` such that for `0 < ε ≤ ε₀` every 1-periodic orbit of `ε F`
-is nondegenerate. Since these fixed points are exactly the critical points of `F`, the time-one map
-of `ε F` then has `totalCriticalCount I F` fixed points, all nondegenerate
-(`exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul`).
-Such `ε F` are thus admissible Hamiltonians for the Floer complex, generated by the critical points
-of `F`.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul)}`exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul`):
+for every Morse function $`F` on a closed manifold there is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` every 1-periodic orbit of $`\varepsilon F` is nondegenerate.
+Since these fixed points are exactly the critical points of $`F`, the time-one map of
+$`\varepsilon F` then has $`\operatorname{totalCriticalCount}(I, F)` fixed points, all nondegenerate
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul)}`exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul`).
+Such $`\varepsilon F` are thus admissible Hamiltonians for the Floer complex, generated by the
+critical points of $`F`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `criticalHessian_apply_eq_eval₂_fderiv`: at a critical point, the critical Hessian is `σ_p`
-  applied to the linearization of the Hamiltonian vector field.
-* `criticalHessian_apply_eq_zero_iff`: at a critical point, the null space of the critical
-  Hessian is the kernel of the linearization of the Hamiltonian vector field.
-* `injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff`: the linearization of `X_F` at a
-  critical point is injective exactly when the critical point is nondegenerate.
-* `eventually_isNondegenerateFixedPt_flowOf_hamiltonianVectorField`: a nondegenerate critical point
-  is a nondegenerate fixed point of the time-`t` maps of `X_F` for small `t ≠ 0`.
-* `timeDependentFlowOf_hamiltonianVectorField_smul`: on a compact manifold the flow of `ε F` from
-  time `s` to time `t` is the time-`(t - s) * ε` map of `X_F`.
-* `exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul`: for a Morse function `F` on
-  a compact manifold, every 1-periodic orbit of `ε F` is nondegenerate for small `ε > 0`.
-* `exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul`:
-  for small `ε > 0` the time-one map of `ε F` has exactly `totalCriticalCount I F` fixed points,
-  all nondegenerate.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv)}`criticalHessian_apply_eq_eval₂_fderiv`:
+  at a critical point, the critical Hessian is $`\sigma_p` applied to the linearization of the
+  Hamiltonian vector field.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_zero_iff)}`criticalHessian_apply_eq_zero_iff`:
+  at a critical point, the null space of the critical Hessian is the kernel of the linearization of
+  the Hamiltonian vector field.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff)}`injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff`:
+  the linearization of $`X_F` at a critical point is injective exactly when the critical point is
+  nondegenerate.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_isNondegenerateFixedPt_flowOf_hamiltonianVectorField)}`eventually_isNondegenerateFixedPt_flowOf_hamiltonianVectorField`:
+  a nondegenerate critical point is a nondegenerate fixed point of the time-$`t` maps of $`X_F` for
+  small $`t \ne 0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.timeDependentFlowOf_hamiltonianVectorField_smul)}`timeDependentFlowOf_hamiltonianVectorField_smul`:
+  on a compact manifold the flow of $`\varepsilon F` from time $`s` to time $`t` is the
+  time-$`(t - s) \cdot \varepsilon` map of $`X_F`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul)}`exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul`:
+  for a Morse function $`F` on a compact manifold, every 1-periodic orbit of $`\varepsilon F` is
+  nondegenerate for small $`\varepsilon > 0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul)}`exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul`:
+  for small $`\varepsilon > 0` the time-one map of $`\varepsilon F` has exactly
+  $`\operatorname{totalCriticalCount}(I, F)` fixed points, all nondegenerate.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 1 (the Hamiltonian `ε H` of a Morse function `H`).
-* D. McDuff, D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS Colloquium
-  Publications 52, 2012, Section 12.1 (the `C²`-small Morse Hamiltonians of the PSS comparison).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 1 (the Hamiltonian $`\varepsilon H` of a Morse function $`H`).
+* D. McDuff, D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS Colloquium
+  Publications 52, 2012, Section 12.1 (the $`C^2`-small Morse Hamiltonians of the PSS comparison).
 -/
 
 public section
@@ -90,10 +101,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] {σ : SmoothTwoForm I M} {F : M → ℝ} {p : M}
 
-/-- **The Hessian at a critical point through the Hamiltonian vector field.** Let `σ` be a
-nondegenerate two-form on a boundaryless finite-dimensional manifold, `F` a `C²` function and `p`
-a critical point of `F`. Let `L` be the derivative at the chart image of `p` of the coordinate
-expression of `X_F` in the preferred chart at `p`. Then `Hess F (p) (w, u) = σ_p(L w, u)`. -/
+/-- *The Hessian at a critical point through the Hamiltonian vector field.* Let {lean}`σ` be a
+nondegenerate two-form on a boundaryless finite-dimensional manifold, {lean}`F` a $`C^2` function
+and {lean}`p` a critical point of {lean}`F`. Let $`L` be the derivative at the chart image of
+{lean}`p` of the coordinate expression of $`X_F` in the preferred chart at {lean}`p`. Then
+$`\operatorname{Hess} F(p)(w, u) = \sigma_p(L(w), u)`. -/
 theorem criticalHessian_apply_eq_eval₂_fderiv (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) (hcrit : mvfderiv I F p = 0) (w u : TangentSpace I p) :
     criticalHessian I F p w u = SmoothBundleForm.eval₂ σ p
@@ -117,10 +129,11 @@ theorem criticalHessian_apply_eq_eval₂_fderiv (h : σ.IsNondegenerate)
   rw [h1, h2, h3, hYp]
   exact (SmoothBundleForm.eval₂_apply σ p _ u).symm
 
-/-- **The null space of the Hessian at a critical point.** For a nondegenerate two-form `σ` and a
-`C²` function `F` with a critical point `p`, the critical Hessian of `F` at `p` kills `w` exactly
-when the linearization of `X_F` at `p`, the derivative at the chart image of `p` of the coordinate
-expression of `X_F` in the preferred chart at `p`, kills `w`. -/
+/-- *The null space of the Hessian at a critical point.* For a nondegenerate two-form {lean}`σ` and
+a $`C^2` function {lean}`F` with a critical point {lean}`p`, the critical Hessian of {lean}`F` at
+{lean}`p` kills {lean}`w` exactly when the linearization of $`X_F` at {lean}`p`, the derivative at
+the chart image of {lean}`p` of the coordinate expression of $`X_F` in the preferred chart at
+{lean}`p`, kills {lean}`w`. -/
 theorem criticalHessian_apply_eq_zero_iff (h : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) 2 F)
     (hcrit : mvfderiv I F p = 0) (w : TangentSpace I p) :
     criticalHessian I F p w = 0 ↔
@@ -137,10 +150,11 @@ theorem criticalHessian_apply_eq_zero_iff (h : σ.IsNondegenerate) (hF : ContMDi
     exact (SmoothBundleForm.eval₂_apply σ p 0 u).trans
       ((σ.val p).map_coord_zero (m := ![0, u]) 0 rfl)
 
-/-- **Nondegenerate critical points are the zeros of `X_F` with injective linearization.** For a
-nondegenerate two-form `σ` and a `C²` function `F` with a critical point `p`, the derivative at the
-chart image of `p` of the coordinate expression of `X_F` in the preferred chart at `p` is injective
-exactly when `p` is a nondegenerate critical point of `F`. -/
+/-- *Nondegenerate critical points are the zeros of $`X_F` with injective linearization.* For a
+nondegenerate two-form {lean}`σ` and a $`C^2` function {lean}`F` with a critical point {lean}`p`,
+the derivative at the chart image of {lean}`p` of the coordinate expression of $`X_F` in the
+preferred chart at {lean}`p` is injective exactly when {lean}`p` is a nondegenerate critical point
+of {lean}`F`. -/
 theorem injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) (hcrit : mvfderiv I F p = 0) :
     Injective (fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I p).symm
@@ -161,10 +175,10 @@ theorem injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff (h : σ.IsNo
 
 variable [T2Space M]
 
-/-- **Nondegenerate critical points are nondegenerate fixed points of the short-time maps.** For a
-nondegenerate two-form `σ`, a `C³` function `F` and a nondegenerate critical point `p` of `F`, the
-point `p` is a nondegenerate fixed point of the time-`t` map of `X_F` for every `t ≠ 0` close to
-`0`. -/
+/-- *Nondegenerate critical points are nondegenerate fixed points of the short-time maps.* For a
+nondegenerate two-form {lean}`σ`, a $`C^3` function {lean}`F` and a nondegenerate critical point
+{lean}`p` of {lean}`F`, the point {lean}`p` is a nondegenerate fixed point of the time-$`t` map of
+$`X_F` for every $`t \ne 0` close to $`0`. -/
 theorem eventually_isNondegenerateFixedPt_flowOf_hamiltonianVectorField (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 3 F) (hp : IsManifoldNondegenerateCriticalPoint I F p) :
     ∀ᶠ t in 𝓝[≠] 0, IsNondegenerateFixedPt I (flowOf (σ.hamiltonianVectorField F) t) p := by
@@ -175,9 +189,10 @@ theorem eventually_isNondegenerateFixedPt_flowOf_hamiltonianVectorField (h : σ.
     (h.hamiltonianVectorField_eq_zero_iff.2 hcrit)
     ((injective_fderiv_mpullbackWithin_hamiltonianVectorField_iff h hF2 hcrit).2 hp)
 
-/-- **The flow of `ε F` is a rescaled flow of `X_F`.** On a compact manifold with a nondegenerate
-two-form, for a `C²` function `F` and all `ε s t`, flowing the autonomous Hamiltonian `ε F` from
-time `s` to time `t` is the time-`(t - s) * ε` map of the Hamiltonian vector field of `F`. -/
+/-- *The flow of $`\varepsilon F` is a rescaled flow of $`X_F`.* On a compact manifold with a
+nondegenerate two-form, for a $`C^2` function {lean}`F` and all $`\varepsilon s t`, flowing the
+autonomous Hamiltonian $`\varepsilon F` from time {lean}`s` to time {lean}`t` is the
+time-$`(t - s) \cdot \varepsilon` map of the Hamiltonian vector field of {lean}`F`. -/
 theorem timeDependentFlowOf_hamiltonianVectorField_smul [CompactSpace M] (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) (ε s t : ℝ) :
     timeDependentFlowOf (fun _ ↦ σ.hamiltonianVectorField (ε • F)) s t =
@@ -189,12 +204,13 @@ theorem timeDependentFlowOf_hamiltonianVectorField_smul [CompactSpace M] (h : σ
   rw [hεF]
   exact timeDependentFlowOf_const_smul hv (isCompleteVectorField_of_compactSpace hv) ε s t
 
-/-- **Small multiples of a Morse function have nondegenerate 1-periodic orbits.** Let `σ` be a
+/-- *Small multiples of a Morse function have nondegenerate 1-periodic orbits.* Let {lean}`σ` be a
 nondegenerate two-form on a compact boundaryless manifold modelled on a finite-dimensional space,
-and `F` a Morse function. There is `ε₀ > 0` such that for `0 < ε ≤ ε₀` every 1-periodic orbit `γ`
-of the autonomous Hamiltonian `ε F` is nondegenerate: `γ 0` is a nondegenerate fixed point of the
-time-one map `timeDependentFlowOf X_{ε F} 0 1`. These orbits are the constant orbits at the
-critical points of `F`. -/
+and {lean}`F` a Morse function. There is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` every 1-periodic orbit $`\gamma` of the autonomous Hamiltonian
+$`\varepsilon F` is nondegenerate: $`\gamma 0` is a nondegenerate fixed point of the time-one map
+$`\operatorname{timeDependentFlowOf}(X_{\varepsilon F}, 0, 1)`. These orbits are the constant orbits
+at the critical points of {lean}`F`. -/
 theorem exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul [CompactSpace M]
     (h : σ.IsNondegenerate) (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
@@ -220,11 +236,13 @@ theorem exists_pos_forall_isNondegenerateFixedPt_timeDependentFlowOf_smul [Compa
   rw [h.timeDependentFlowOf_hamiltonianVectorField_smul hF2 ε 0 1, sub_zero, one_mul]
   exact hsub ⟨hε, by linarith [min_le_right ε₀ (ε₁ / 2)]⟩ q hq
 
-/-- **Small multiples of a Morse function fix exactly its critical points, nondegenerately.** Let
-`σ` be a nondegenerate two-form on a compact boundaryless manifold modelled on a finite-dimensional
-space, and `F` a Morse function. There is `ε₀ > 0` such that for `0 < ε ≤ ε₀` the time-one map
-`timeDependentFlowOf X_{ε F} 0 1` of the autonomous Hamiltonian `ε F` has exactly
-`totalCriticalCount I F` fixed points, and each of them is a nondegenerate fixed point. -/
+/-- *Small multiples of a Morse function fix exactly its critical points, nondegenerately.* Let
+{lean}`σ` be a nondegenerate two-form on a compact boundaryless manifold modelled on a
+finite-dimensional space, and {lean}`F` a Morse function. There is $`\varepsilon_0 > 0` such that
+for $`0 < \varepsilon \le \varepsilon_0` the time-one map
+$`\operatorname{timeDependentFlowOf}(X_{\varepsilon F}, 0, 1)` of the autonomous Hamiltonian
+$`\varepsilon F` has exactly {lean}`totalCriticalCount I F` fixed points, and each of them is a
+nondegenerate fixed point. -/
 theorem exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_timeDependentFlowOf_smul
     [CompactSpace M] (h : σ.IsNondegenerate) (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →

@@ -9,46 +9,53 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Specia
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Shifting
 
 import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The shifting construction for the rotations of `T*ℝ³`
+# The shifting construction for the rotations of $`T\cdot\mathbb{R}^3`
 
-The rotation group `SO(3)` acts on `T*ℝ³` by the cotangent lift, with moment map the angular
-momentum `μ(q, p) = ν_(q ⨯₃ p)`. For a nonzero value `c`, the shifting theorem
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_shiftingReducedSpaceDiffeomorph`)
-identifies the reduced space `μ⁻¹(c) / G_c` with the reduced space at zero of `T*ℝ³ × O⁻`, where
-`O = SO(3) ⧸ G_c` is the coadjoint orbit of `c` with the reversed Kirillov–Kostant–Souriau form and
-`Ψ(x, o) = μ(x) - ι_O(o)` is the shifting moment map
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`). This file counts the
-dimensions on the shifted side. The declarations named without a namespace below are in
-`TauCeti.CotangentBundle`.
+The rotation group $`\operatorname{SO}(3)` acts on $`T\cdot\mathbb{R}^3` by the cotangent lift, with
+moment map the angular momentum $`\mu(q, p) = \nu_{q \times_3 p}`. For a nonzero value $`c`, the
+shifting theorem
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_shiftingReducedSpaceDiffeomorph`)
+identifies the reduced space $`\mu^{-1}(c) / G_c` with the reduced space at zero of
+$`T\cdot\mathbb{R}^3 \times O^-`, where $`O = \operatorname{SO}(3) / G_c` is the coadjoint orbit of
+$`c` with the reversed Kirillov–Kostant–Souriau form and $`\Psi(x, o) = \mu(x) - \iota_O(o)` is the
+shifting moment map
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm`). This file counts
+the dimensions on the shifted side. The declarations named without a namespace below are in
+{name}`TauCeti.CotangentBundle`.
 
-* **The product.** The orbit `O` of `c ≠ 0` is two-dimensional
-  (`TauCeti.finrank_quotientModelSpace_stabilizer_specialOrthogonalGroup`), so `T*ℝ³ × O` is
-  modelled on a space of dimension `6 + 2 = 8`
-  (`finrank_prod_quotientModelSpace_specialOrthogonalGroup`).
-* **The zero level.** Zero is a regular value of `Ψ`, so at each point of `Ψ⁻¹(0)` the tangent
-  space `ker dΨ` of the level has dimension `8 - 3 = 5`
-  (`finrank_ker_differential_prod_neg_coadjointOrbitForm_specialOrthogonalGroup`),
-  and the regular-level charts of `Ψ⁻¹(0)` are modelled on `ℝ⁵`
-  (`finrank_prod_quotientModelSpace_sub_finrank_specialOrthogonalGroup`).
-* **The reduced space.** The stabilizer of `0` is all of `SO(3)`, which acts freely on `Ψ⁻¹(0)`,
-  and the reduced space `Ψ⁻¹(0) / SO(3)` is modelled on a space of dimension
-  `dim (T*ℝ³ × O) - dim 𝔰𝔬(3) - dim 𝔰𝔬(3) = 8 - 3 - 3 = 2`
-  (`finrank_quotientModelSpace_prod_neg_coadjointOrbitForm_specialOrthogonalGroup`).
-  This is the dimension `6 - 3 - 1 = 2` of the reduced space `μ⁻¹(c) / G_c` of the unshifted
-  reduction (`finrank_quotientModelSpace_specialOrthogonalGroup`), as the
-  shifting theorem requires: shifting trades the one-dimensional stabilizer algebra `𝔤_c` for the
-  two orbit directions of `O`, which the three-dimensional stabilizer algebra `𝔤_0 = 𝔰𝔬(3)` then
-  absorbs.
+* *The product.* The orbit $`O` of $`c \ne 0` is two-dimensional
+  ({name}`TauCeti.finrank_quotientModelSpace_stabilizer_specialOrthogonalGroup`), so
+  $`T\cdot\mathbb{R}^3 \times O` is modelled on a space of dimension $`6 + 2 = 8`
+  ({forward (full := TauCeti.CotangentBundle.finrank_prod_quotientModelSpace_specialOrthogonalGroup)}`finrank_prod_quotientModelSpace_specialOrthogonalGroup`).
+* *The zero level.* Zero is a regular value of $`\Psi`, so at each point of $`\Psi^{-1}(0)` the
+  tangent space $`\ker d\Psi` of the level has dimension $`8 - 3 = 5`
+  ({forward (full := TauCeti.CotangentBundle.finrank_ker_differential_prod_neg_coadjointOrbitForm_specialOrthogonalGroup)}`finrank_ker_differential_prod_neg_coadjointOrbitForm_specialOrthogonalGroup`),
+  and the regular-level charts of $`\Psi^{-1}(0)` are modelled on $`\mathbb{R}^5`
+  ({forward (full := TauCeti.CotangentBundle.finrank_prod_quotientModelSpace_sub_finrank_specialOrthogonalGroup)}`finrank_prod_quotientModelSpace_sub_finrank_specialOrthogonalGroup`).
+* *The reduced space.* The stabilizer of $`0` is all of $`\operatorname{SO}(3)`, which acts freely
+  on $`\Psi^{-1}(0)`, and the reduced space $`\Psi^{-1}(0) / \operatorname{SO}(3)` is modelled on a
+  space of dimension
+  $`\dim(T\cdot\mathbb{R}^3 \times O) - \dim \mathfrak{so}(3) - \dim \mathfrak{so}(3) = 8 - 3 - 3 = 2`
+  ({forward (full := TauCeti.CotangentBundle.finrank_quotientModelSpace_prod_neg_coadjointOrbitForm_specialOrthogonalGroup)}`finrank_quotientModelSpace_prod_neg_coadjointOrbitForm_specialOrthogonalGroup`).
+  This is the dimension $`6 - 3 - 1 = 2` of the reduced space $`\mu^{-1}(c) / G_c` of the unshifted
+  reduction
+  ({name (full := TauCeti.CotangentBundle.finrank_quotientModelSpace_specialOrthogonalGroup)}`finrank_quotientModelSpace_specialOrthogonalGroup`),
+  as the shifting theorem requires: shifting trades the one-dimensional stabilizer algebra
+  $`\mathfrak{g}_c` for the two orbit directions of $`O`, which the three-dimensional stabilizer
+  algebra $`\mathfrak{g}_0 = \mathfrak{so}(3)` then absorbs.
 
 ## References
 
-* E. Meinrenken, *Symplectic geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic geometry_, lecture notes, University of Toronto, 2000,
   Proposition 8.6 (the shifting trick).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 11.4 and 14.2 (the angular momentum and the coadjoint
-  orbits of `SO(3)`).
+  orbits of $`\operatorname{SO}(3)`).
 -/
 
 public section
@@ -76,8 +83,9 @@ namespace CotangentBundle
 /-- The cotangent bundle `T*ℝ³`. -/
 local notation "T*ℝ³" => CotangentBundle 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)
 
-/-- **The product of `T*ℝ³` with a nonzero coadjoint orbit of `SO(3)` is eight-dimensional**: for
-`c ≠ 0`, `T*ℝ³ × SO(3) ⧸ G_c` is modelled on a space of dimension `6 + 2 = 8`. -/
+/-- *The product of $`T\cdot\mathbb{R}^3` with a nonzero coadjoint orbit of $`\operatorname{SO}(3)`
+is eight-dimensional*: for $`c \ne 0`, $`T\cdot\mathbb{R}^3 \times \operatorname{SO}(3) / G_c` is
+modelled on a space of dimension $`6 + 2 = 8`. -/
 theorem finrank_prod_quotientModelSpace_specialOrthogonalGroup {c : Module.Dual ℝ 𝔰𝔬₃}
     (hc : c ≠ 0) :
     finrank ℝ (((Fin 3 → ℝ) × ((Fin 3 → ℝ) →L[ℝ] ℝ)) × Subgroup.QuotientModelSpace I₃
@@ -85,10 +93,12 @@ theorem finrank_prod_quotientModelSpace_specialOrthogonalGroup {c : Module.Dual 
   simp [finrank_prod, ContinuousLinearMap.dual_finrank_eq,
     finrank_quotientModelSpace_stabilizer_specialOrthogonalGroup hc]
 
-/-- **The regular-level charts of the zero level of the shifting moment map are modelled on
-`ℝ⁵`**: for `c ≠ 0`, `dim (T*ℝ³ × SO(3) ⧸ G_c) - dim 𝔰𝔬(3) = 8 - 3 = 5`. This is the equation
-`hn₀` that the charts
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace` of `Ψ⁻¹(0)` take. -/
+/-- *The regular-level charts of the zero level of the shifting moment map are modelled on
+$`\mathbb{R}^5`*: for $`c \ne 0`,
+$`\dim(T\cdot\mathbb{R}^3 \times \operatorname{SO}(3) / G_c) - \dim \mathfrak{so}(3) = 8 - 3 = 5`.
+This is the equation $`hn_0` that the charts
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace` of
+$`\Psi^{-1}(0)` take. -/
 theorem finrank_prod_quotientModelSpace_sub_finrank_specialOrthogonalGroup
     {c : Module.Dual ℝ 𝔰𝔬₃} (hc : c ≠ 0) :
     finrank ℝ (((Fin 3 → ℝ) × ((Fin 3 → ℝ) →L[ℝ] ℝ)) × Subgroup.QuotientModelSpace I₃
@@ -99,9 +109,10 @@ theorem finrank_prod_quotientModelSpace_sub_finrank_specialOrthogonalGroup
 variable (h : (symplecticForm 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)).IsEquivariantMomentMap
   (momentMap I₃ SO₃))
 
-/-- **The zero level of the shifting moment map is five-dimensional.** For `c ≠ 0` and a point
-`(x, o)` of `T*ℝ³ × SO(3) ⧸ G_c` with `μ(x) = ι_O(o)`, the tangent space `ker dΨ` of the level
-`Ψ⁻¹(0)` of `Ψ(x, o) = μ(x) - ι_O(o)` has dimension `8 - 3 = 5`. -/
+/-- *The zero level of the shifting moment map is five-dimensional.* For $`c \ne 0` and a point
+$`(x, o)` of $`T\cdot\mathbb{R}^3 \times \operatorname{SO}(3) / G_c` with $`\mu(x) = \iota_O(o)`,
+the tangent space $`\ker d\Psi` of the level $`\Psi^{-1}(0)` of $`\Psi(x, o) = \mu(x) - \iota_O(o)`
+has dimension $`8 - 3 = 5`. -/
 theorem finrank_ker_differential_prod_neg_coadjointOrbitForm_specialOrthogonalGroup
     {c : Module.Dual ℝ 𝔰𝔬₃} (hc : c ≠ 0)
     {p : T*ℝ³ × SO₃ ⧸ (Lie.coadjointRepresentation ℝ I₃ SO₃).stabilizer c}
@@ -116,12 +127,14 @@ theorem finrank_ker_differential_prod_neg_coadjointOrbitForm_specialOrthogonalGr
     finrank_prod_quotientModelSpace_specialOrthogonalGroup hc] at hrn
   omega
 
-/-- **The reduced space of the shifted product is two-dimensional.** For `c ≠ 0`, the reduced
-space `Ψ⁻¹(0) / SO(3)` at zero of `T*ℝ³ × O⁻`, with `O = SO(3) ⧸ G_c` and
-`Ψ(x, o) = μ(x) - ι_O(o)`, is modelled on a space of dimension
-`dim (T*ℝ³ × O) - dim 𝔰𝔬(3) - dim 𝔰𝔬(3) = 8 - 3 - 3 = 2`, for any Lie group structure `d₀` on the
-stabilizer of zero, modelled on `F₀`. This agrees with the dimension of the reduced space
-`μ⁻¹(c) / G_c` (`finrank_quotientModelSpace_specialOrthogonalGroup`). -/
+/-- *The reduced space of the shifted product is two-dimensional.* For $`c \ne 0`, the reduced space
+$`\Psi^{-1}(0) / \operatorname{SO}(3)` at zero of $`T\cdot\mathbb{R}^3 \times O^-`, with
+$`O = \operatorname{SO}(3) / G_c` and $`\Psi(x, o) = \mu(x) - \iota_O(o)`, is modelled on a space of
+dimension
+$`\dim(T\cdot\mathbb{R}^3 \times O) - \dim \mathfrak{so}(3) - \dim \mathfrak{so}(3) = 8 - 3 - 3 = 2`,
+for any Lie group structure {lean}`d₀` on the stabilizer of zero, modelled on {lean}`F₀`. This
+agrees with the dimension of the reduced space $`\mu^{-1}(c) / G_c`
+({name}`finrank_quotientModelSpace_specialOrthogonalGroup`). -/
 theorem finrank_quotientModelSpace_prod_neg_coadjointOrbitForm_specialOrthogonalGroup
     {c : Module.Dual ℝ 𝔰𝔬₃} (hc : c ≠ 0) {n₀ : ℕ}
     (hn₀ : finrank ℝ (((Fin 3 → ℝ) × ((Fin 3 → ℝ) →L[ℝ] ℝ)) × Subgroup.QuotientModelSpace I₃

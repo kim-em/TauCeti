@@ -21,88 +21,101 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm
 import TauCeti.Geometry.Symplectic.Manifold.NeighborhoodGerm
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of a symplectic toric manifold over neighbourhoods of moment values
 
-Let a torus `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with moment map `μ : M → 𝔤*` and `dim M = 2 dim G`: a
-symplectic toric manifold, with moment polytope `Δ = μ(M)`. A smooth map `Φ`, defined over an open
-set `U` of moment values, which preserves `σ` and `μ` and commutes with the action, is near every
-value `c = μ(x) ∈ U` a *moment twist* by a gradient: there are an open set `V ∋ c` and a smooth
-function `F` on `V`, with gradient `k : 𝔤* → 𝔤`, such that
+Let a torus $`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`
+and $`\dim M = 2 \dim G`: a symplectic toric manifold, with moment polytope $`\Delta = \mu(M)`. A
+smooth map $`\Phi`, defined over an open set $`U` of moment values, which preserves $`\sigma` and
+$`\mu` and commutes with the action, is near every value $`c = \mu(x) \in U` a _moment twist_ by a
+gradient: there are an open set $`V \ni c` and a smooth function $`F` on $`V`, with gradient
+$`k : \mathfrak{g}^* \to \mathfrak{g}`, such that
 
-`Φ y = exp (k (μ y)) • y` whenever `μ y ∈ V`
+$`\Phi(y) = \exp(k(\mu(y))) \cdot y` whenever $`\mu y \in V`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_mem_hasFDerivAt_eqOn_momentTwist`). This holds
-at every value of the polytope: over open star-convex subsets of its interior, where the action is
-free (`exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range` in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`), at its vertices, where the action has a fixed point
-(`exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints` in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`), and over the relative interiors of all other faces, where the
-stabilizers are proper nontrivial subtori. In the uniqueness half of Delzant's classification, two
-local isomorphisms of toric manifolds over overlapping open sets differ by such an automorphism
-over the overlap, and the overlaps meet the boundary of the polytope.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_mem_hasFDerivAt_eqOn_momentTwist`).
+This holds at every value of the polytope: over open star-convex subsets of its interior, where the
+action is free
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range)}`exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range`
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), at its vertices, where the
+action has a fixed point
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints)}`exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), and over the relative interiors of all
+other faces, where the stabilizers are proper nontrivial subtori. In the uniqueness half of
+Delzant's classification, two local isomorphisms of toric manifolds over overlapping open sets
+differ by such an automorphism over the overlap, and the overlaps meet the boundary of the polytope.
 
-**One twist over a whole set.** If `W` is open and `W ∩ interior Δ` is star-convex, the local
-twists combine to one twist by the gradient of a smooth function on all of `W`
-(`exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range`, in the
-namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`). Over `W ∩ interior Δ`, `Φ` is the twist
-of one gradient `∇F₀`. Near each value `a ∈ W ∩ Δ`, `Φ` is the twist of a gradient `∇F_a`; at the
-interior points near `a` the two twists move every point by the same element, as the action is
-free there, so `∇F₀ - ∇F_a` is a continuous map into the discrete kernel of `exp`, hence a
-constant `d`. Then `F_a + ⟨·, d⟩` (the linear function `c ↦ c d`) plus a constant equals `F₀` at
-these interior points. Since the action is free on a dense set, the interior of `Δ` is dense in
-`Δ`, so the normalized local potentials agree with each other on `Δ`, and a partition of unity
-glues them into one smooth function on `W` whose gradient on `Δ` is that of the local potentials
-(`TauCeti.exists_contDiffOn_eqOn_fderiv_eqOn_of_eqOn_interior`).
+*One twist over a whole set.* If $`W` is open and $`W \cap \operatorname{interior}(\Delta)` is
+star-convex, the local twists combine to one twist by the gradient of a smooth function on all of
+$`W`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range)}`exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range`,
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Over
+$`W \cap \operatorname{interior}(\Delta)`, $`\Phi` is the twist of one gradient $`\nabla F_0`. Near
+each value $`a \in W \cap \Delta`, $`\Phi` is the twist of a gradient $`\nabla F_a`; at the interior
+points near $`a` the two twists move every point by the same element, as the action is free there,
+so $`\nabla F_0 - \nabla F_a` is a continuous map into the discrete kernel of $`\exp`, hence a
+constant $`d`. Then $`F_a + \langle\cdot, d\rangle` (the linear function $`c \mapsto c d`) plus a
+constant equals $`F_0` at these interior points. Since the action is free on a dense set, the
+interior of $`\Delta` is dense in $`\Delta`, so the normalized local potentials agree with each
+other on $`\Delta`, and a partition of unity glues them into one smooth function on $`W` whose
+gradient on $`\Delta` is that of the local potentials
+({name}`TauCeti.exists_contDiffOn_eqOn_fderiv_eqOn_of_eqOn_interior`).
 
-**The model near a vertex.** Let `p` be a fixed point, with value `v = μ(p)`. In the weight chart
-at `p` (`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) the torus acts on `ℂⁿ` by
-rotating the coordinates by characters whose weights form a basis of `𝔤*`, the form is the
-standard one and `μ = v + μ_α`. The automorphisms of this model are moment twists by gradients near
-every point of `ℂⁿ`, including those with some vanishing coordinates
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eq_smul_of_weightChart`). Since the
-fibres of `μ` are orbits and `M` is compact, the preimage of a small neighbourhood of `v` lies in
-the chart. So the statement holds at every value close enough to the value of a fixed point.
+*The model near a vertex.* Let $`p` be a fixed point, with value $`v = \mu(p)`. In the weight chart
+at $`p` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) the torus acts on
+$`\mathbb{C}^n` by rotating the coordinates by characters whose weights form a basis of
+$`\mathfrak{g}^*`, the form is the standard one and $`\mu = v + \mu_{\alpha}`. The automorphisms of
+this model are moment twists by gradients near every point of $`\mathbb{C}^n`, including those with
+some vanishing coordinates
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eq_smul_of_weightChart`). Since the
+fibres of $`\mu` are orbits and $`M` is compact, the preimage of a small neighbourhood of $`v` lies
+in the chart. So the statement holds at every value close enough to the value of a fixed point.
 
-**Moving a value towards a vertex.** For an arbitrary value `a = μ(x)`, choose a fixed point `p`
-such that `a + δ • (a - v)` still lies in `Δ` for some `δ > 0`; such a fixed point exists as `a`
-is a convex combination of the finitely many fixed-point values
-(`TauCeti.exists_mem_exists_pos_add_smul_sub_mem_convexHull`). Near each of its points the
+*Moving a value towards a vertex.* For an arbitrary value $`a = \mu(x)`, choose a fixed point $`p`
+such that $`a + \delta \cdot (a - v)` still lies in $`\Delta` for some $`\delta > 0`; such a fixed
+point exists as $`a` is a convex combination of the finitely many fixed-point values
+({name}`TauCeti.exists_mem_exists_pos_add_smul_sub_mem_convexHull`). Near each of its points the
 polytope is a translated cone, the local cone of Hilgert, Neeb and Plank
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.convexHull_range_eventuallyEq_vadd_localCone`), and
-along the segment from `v` to `a` these cones agree, by convexity
-(`Convex.vadd_eventuallyEq_of_vadd_eventuallyEq`). Hence near `a` the polytope is the translate,
-by `a - s`, of the polytope near the point `s = v + t • (a - v)`, for every `0 < t ≤ 1`.
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.convexHull_range_eventuallyEq_vadd_localCone`),
+and along the segment from $`v` to $`a` these cones agree, by convexity
+({name}`Convex.vadd_eventuallyEq_of_vadd_eventuallyEq`). Hence near $`a` the polytope is the
+translate, by $`a - s`, of the polytope near the point $`s = v + t \cdot (a - v)`, for every
+$`0 < t \le 1`.
 
-**Comparing the two values.** Take `t` small, so that `s` is close to `v`, and a point `x'` with
-`μ(x') = s`. Shifting the moment map by the constant `a - s` gives a second symplectic toric
-manifold structure on `M`, whose polytope near `a` agrees with that of `μ`. The local uniqueness
-theorem (`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`, in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`) then gives a `G`-equivariant symplectic partial
-diffeomorphism `Ψ` from a neighbourhood of the orbit of `x` onto a neighbourhood of the orbit of
-`x'` with `μ ∘ Ψ = μ - (a - s)`. Conjugating `Φ` by `Ψ` gives an automorphism over a neighbourhood
-of `s`, a moment twist by the model near the vertex, and conjugating back makes `Φ` a moment twist
-near `a`.
+*Comparing the two values.* Take $`t` small, so that $`s` is close to $`v`, and a point $`x'` with
+$`\mu(x') = s`. Shifting the moment map by the constant $`a - s` gives a second symplectic toric
+manifold structure on $`M`, whose polytope near $`a` agrees with that of $`\mu`. The local
+uniqueness theorem
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq)}`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`) then gives a $`G`-equivariant
+symplectic partial diffeomorphism $`\Psi` from a neighbourhood of the orbit of $`x` onto a
+neighbourhood of the orbit of $`x'` with $`\mu \circ \Psi = \mu - (a - s)`. Conjugating $`\Phi` by
+$`\Psi` gives an automorphism over a neighbourhood of $`s`, a moment twist by the model near the
+vertex, and conjugating back makes $`\Phi` a moment twist near $`a`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_mem_hasFDerivAt_eqOn_momentTwist`:
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_mem_hasFDerivAt_eqOn_momentTwist`:
   automorphisms of a symplectic toric manifold over an open set of moment values are, near every
   value, moment twists by gradients.
-* `exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range`, in the
-  namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`: over an open set meeting the interior of
-  the polytope in a star-convex set, they are moment twists by one gradient on the whole set.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range)}`exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`: over an open set meeting the
+  interior of the polytope in a star-convex set, they are moment twists by one gradient on the whole
+  set.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (automorphisms of the local models
   over the faces of the polytope, and uniqueness by gluing).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180 (the local cones of a moment map).
 -/
 
@@ -127,7 +140,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
 omit [I.Boundaryless] [LieGroup I ∞ G] [T2Space G] in
-/-- If `a + d = b` in `𝔤*`, then the same holds read as continuous functionals. -/
+/-- If $`a + d = b` in $`\mathfrak{g}^*`, then the same holds read as continuous functionals. -/
 private theorem toContinuousLinearMap_add_eq_of_add_eq
     {a b d : Module.Dual ℝ (GroupLieAlgebra I G)} (h : a + d = b) :
     (LinearMap.toContinuousLinearMap a : StrongDual ℝ E) +
@@ -137,8 +150,9 @@ private theorem toContinuousLinearMap_add_eq_of_add_eq
     (congrArg _ h)
 
 variable (σ μ) in
-/-- `Φ` is an automorphism over the set `U` of moment values: at every point whose moment value
-lies in `U`, it is smooth, preserves `σ`, commutes with the action and preserves `μ`. -/
+/-- {lean}`Φ` is an automorphism over the set {lean}`U` of moment values: at every point whose
+moment value lies in {lean}`U`, it is smooth, preserves {lean}`σ`, commutes with the action and
+preserves {lean}`μ`. -/
 private def IsAutomorphismOver (U : Set (StrongDual ℝ E)) (Φ : M → M) : Prop :=
   ∀ y, (LinearMap.toContinuousLinearMap (μ y) : StrongDual ℝ E) ∈ U →
     ContMDiffAt 𝓘(ℝ, E') 𝓘(ℝ, E') ∞ Φ y ∧
@@ -149,7 +163,7 @@ private def IsAutomorphismOver (U : Set (StrongDual ℝ E)) (Φ : M → M) : Pro
 
 omit [I.Boundaryless] [LieGroup I ∞ G] [T2Space G] [FiniteDimensional ℝ E']
   [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M] in
-/-- An automorphism over `U` maps the points over `U` to points over `U`. -/
+/-- An automorphism over {lean}`U` maps the points over {lean}`U` to points over {lean}`U`. -/
 private theorem IsAutomorphismOver.mapsTo {U : Set (StrongDual ℝ E)} {Φ : M → M}
     (hΦ : IsAutomorphismOver σ μ U Φ) :
     MapsTo Φ ((fun y ↦ (LinearMap.toContinuousLinearMap (μ y) : StrongDual ℝ E)) ⁻¹' U)
@@ -157,8 +171,9 @@ private theorem IsAutomorphismOver.mapsTo {U : Set (StrongDual ℝ E)} {Φ : M �
   fun y hy ↦ by simpa only [mem_preimage, (hΦ y hy).2.2.2] using hy
 
 variable (I G μ) in
-/-- `Φ` is a moment twist by a gradient over the open set `V`: `Φ y = exp (k (μ y)) • y` whenever
-`μ y ∈ V`, for a smooth `k` on `V` which is the gradient of a smooth function `F` on `V`. -/
+/-- {lean}`Φ` is a moment twist by a gradient over the open set {lean}`V`:
+$`\Phi(y) = \exp(k(\mu(y))) \cdot y` whenever $`\mu y \in V`, for a smooth $`k` on {lean}`V` which
+is the gradient of a smooth function $`F` on {lean}`V`. -/
 private def IsGradientTwistOver (V : Set (StrongDual ℝ E)) (Φ : M → M) : Prop :=
   ∃ (k : StrongDual ℝ E → E) (F : StrongDual ℝ E → ℝ), ContDiffOn ℝ ∞ k V ∧ ContDiffOn ℝ ∞ F V ∧
     (∀ c ∈ V, HasFDerivAt F (NormedSpace.inclusionInDoubleDual ℝ E (k c)) c) ∧
@@ -166,8 +181,9 @@ private def IsGradientTwistOver (V : Set (StrongDual ℝ E)) (Φ : M → M) : Pr
       StrongDual ℝ E)) ⁻¹' V)
 
 omit [TopologicalSpace M] in
-/-- If `Φ y = exp (k (μ y - d)) • y` for the values `μ y` in a set `W` translated by `-d` into
-the open set `V` on which `k = ∇F` is smooth, then `Φ` is a gradient twist over `W`. -/
+/-- If $`\Phi(y) = \exp(k(\mu(y) - d)) \cdot y` for the values $`\mu y` in a set {lean}`W`
+translated by $`-d` into the open set {lean}`V` on which $`k = \nabla F` is smooth, then {lean}`Φ`
+is a gradient twist over {lean}`W`. -/
 private theorem isGradientTwistOver_of_sub {V W : Set (StrongDual ℝ E)} {d : StrongDual ℝ E}
     (hWV : W ⊆ (fun c ↦ c - d) ⁻¹' V) {k : StrongDual ℝ E → E} {F : StrongDual ℝ E → ℝ}
     (hk : ContDiffOn ℝ ∞ k V) (hF : ContDiffOn ℝ ∞ F V)
@@ -185,10 +201,11 @@ private theorem isGradientTwistOver_of_sub {V W : Set (StrongDual ℝ E)} {d : S
 
 omit [I.Boundaryless] [LieGroup I ∞ G] [T2Space G] [FiniteDimensional ℝ E']
   [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M] in
-/-- **Conjugating an automorphism by a local isomorphism.** Let `Ψ` be a `G`-equivariant
-symplectic partial diffeomorphism of `M` with invariant source, with `μ ∘ Ψ + d = μ` on its
-source. Let `μ⁻¹ U₁` lie in its source and `μ⁻¹ U₂` in its target, with `U₂ + d ⊆ U₁`. Then for
-every automorphism `Φ` over `U₁`, the conjugate `Ψ ∘ Φ ∘ Ψ⁻¹` is an automorphism over `U₂`. -/
+/-- *Conjugating an automorphism by a local isomorphism.* Let {lean}`Ψ` be a {lean}`G`-equivariant
+symplectic partial diffeomorphism of {lean}`M` with invariant source, with
+$`\mu \circ \Psi + d = \mu` on its source. Let $`\mu^{-1} U_1` lie in its source and $`\mu^{-1} U_2`
+in its target, with $`U_2 + d \subseteq U_1`. Then for every automorphism {lean}`Φ` over {lean}`U₁`,
+the conjugate $`\Psi \circ \Phi \circ \Psi^{-1}` is an automorphism over {lean}`U₂`. -/
 private theorem isAutomorphismOver_conj (Ψ : PartialDiffeomorph 𝓘(ℝ, E') 𝓘(ℝ, E') M M ∞)
     (hΨg : ∀ g : G, ∀ z ∈ Ψ.source, g • z ∈ Ψ.source ∧ Ψ (g • z) = g • Ψ z)
     (hΨσ : σ.IsSymplecticMapOn σ Ψ Ψ.source) {d : Module.Dual ℝ (GroupLieAlgebra I G)}
@@ -239,9 +256,10 @@ private theorem isAutomorphismOver_conj (Ψ : PartialDiffeomorph 𝓘(ℝ, E') �
     exact (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := E) (F' := ℝ)).injective hμ
 
 omit [FiniteDimensional ℝ E'] [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M] in
-/-- **Transporting the classification along a local isomorphism.** With `Ψ`, `d`, `U₁` and `U₂`
-as in `isAutomorphismOver_conj`, if every automorphism over `U₂` is a gradient twist near a value
-`c ∈ U₂`, then every automorphism over `U₁` is a gradient twist near `c + d`. -/
+/-- *Transporting the classification along a local isomorphism.* With {lean}`Ψ`, {lean}`d`,
+{lean}`U₁` and {lean}`U₂` as in {name}`isAutomorphismOver_conj`, if every automorphism over
+{lean}`U₂` is a gradient twist near a value $`c \in U_2`, then every automorphism over {lean}`U₁` is
+a gradient twist near $`c + d`. -/
 private theorem exists_isGradientTwistOver_of_partialDiffeomorph
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E') 𝓘(ℝ, E') M M ∞)
     (hΨg : ∀ g : G, ∀ z ∈ Ψ.source, g • z ∈ Ψ.source ∧ Ψ (g • z) = g • Ψ z)
@@ -284,10 +302,10 @@ variable [CompactSpace G] [PreconnectedSpace G] [T2Space M] [CompactSpace M] [Pr
 
 /-! ### The polytope along a segment from a fixed-point value -/
 
-/-- **The polytope near a value is a translate of the polytope near values closer to a vertex.**
-On a symplectic toric manifold there is a fixed point `p` such that, with `v = μ p` and
-`a = μ x`, the translate `(1 - t) • (a - v) +ᵥ Δ` of the moment polytope `Δ` agrees with `Δ`
-near `a` for every `0 < t ≤ 1`. -/
+/-- *The polytope near a value is a translate of the polytope near values closer to a vertex.* On a
+symplectic toric manifold there is a fixed point $`p` such that, with $`v = \mu p` and $`a = \mu x`,
+the translate $`(1 - t) \cdot (a - v) + \Delta` of the moment polytope $`\Delta` agrees with
+$`\Delta` near $`a` for every $`0 < t \le 1`. -/
 private theorem exists_mem_fixedPoints_forall_vadd_eventuallyEq (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     ∃ p ∈ MulAction.fixedPoints G M, ∀ t : ℝ, 0 < t → t ≤ 1 →
@@ -331,9 +349,10 @@ private theorem exists_mem_fixedPoints_forall_vadd_eventuallyEq (h : σ.Hamilton
 /-! ### Automorphisms over moment values near a fixed point -/
 
 omit [PreconnectedSpace G] in
-/-- **Automorphisms near the value of a fixed point are moment twists.** For a fixed point `p` of
-a symplectic toric manifold there is an open set `W ∋ μ p` such that every automorphism over an
-open set `U ⊆ W` of moment values is, near every value `μ x ∈ U`, a moment twist by a gradient. -/
+/-- *Automorphisms near the value of a fixed point are moment twists.* For a fixed point {lean}`p`
+of a symplectic toric manifold there is an open set $`W \ni \mu p` such that every automorphism over
+an open set $`U \subseteq W` of moment values is, near every value $`\mu x \in U`, a moment twist by
+a gradient. -/
 private theorem exists_isOpen_forall_isGradientTwistOver_of_mem_fixedPoints
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {p : M} (hp : p ∈ MulAction.fixedPoints G M) :
@@ -382,10 +401,11 @@ private theorem exists_isOpen_forall_isGradientTwistOver_of_mem_fixedPoints
   rw [← hval y hy.1]
   exact hΦk y (hsrc y hy.1) (by simpa [hval y hy.1] using hy.2)
 
-/-- **A local isomorphism towards a fixed point.** For every point `x` of a symplectic toric
-manifold there is a fixed point `p` such that every open set `W ∋ μ p` contains the value of a
-point `x'` for which there is a `G`-equivariant symplectic partial diffeomorphism `Ψ` of `M`, with
-invariant source containing `x`, such that `Ψ x = x'` and `μ ∘ Ψ + (μ x - μ x') = μ`. -/
+/-- *A local isomorphism towards a fixed point.* For every point {lean}`x` of a symplectic toric
+manifold there is a fixed point $`p` such that every open set $`W \ni \mu p` contains the value of a
+point $`x'` for which there is a {lean}`G`-equivariant symplectic partial diffeomorphism $`\Psi` of
+{lean}`M`, with invariant source containing {lean}`x`, such that $`\Psi x = x'` and
+$`\mu \circ \Psi + (\mu x - \mu x') = \mu`. -/
 private theorem exists_mem_fixedPoints_forall_exists_partialDiffeomorph
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     (x : M) :
@@ -434,14 +454,16 @@ private theorem exists_mem_fixedPoints_forall_exists_partialDiffeomorph
 
 /-! ### Automorphisms over a neighbourhood of any moment value -/
 
-/-- **Automorphisms of a symplectic toric manifold are moment twists by gradients near every
-value.** Let a torus `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ` and `dim M = 2 dim G`. Let `Φ` be
-smooth, preserve `σ` and `μ` and commute with the action at the points whose moment value lies in
-an open set `U` of `𝔤*`. Then for every `x` with `μ x ∈ U` there are an open set `V ⊆ U`
-containing `μ x` and a smooth function `F` on `V`, with differential `dF_c = (b ↦ b (k c))` for a
-smooth `k : 𝔤* → 𝔤`, such that `Φ y = exp (k (μ y)) • y` whenever `μ y ∈ V`. The value `μ x` may
-lie on any face of the moment polytope, where the stabilizers are nontrivial. -/
+/-- *Automorphisms of a symplectic toric manifold are moment twists by gradients near every value.*
+Let a torus {lean}`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ` and
+$`\dim M = 2 \dim G`. Let {lean}`Φ` be smooth, preserve {lean}`σ` and {lean}`μ` and commute with the
+action at the points whose moment value lies in an open set {lean}`U` of $`\mathfrak{g}^*`. Then for
+every {lean}`x` with $`\mu x \in U` there are an open set $`V \subseteq U` containing {lean}`μ x`
+and a smooth function $`F` on $`V`, with differential $`dF_c = (b \mapsto b(k(c)))` for a smooth
+$`k : \mathfrak{g}^* \to \mathfrak{g}`, such that $`\Phi(y) = \exp(k(\mu(y))) \cdot y` whenever
+$`\mu y \in V`. The value {lean}`μ x` may lie on any face of the moment polytope, where the
+stabilizers are nontrivial. -/
 theorem exists_mem_hasFDerivAt_eqOn_momentTwist (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {U : Set (StrongDual ℝ E)}
     (hU : IsOpen U) {Φ : M → M}
@@ -494,9 +516,9 @@ theorem exists_mem_hasFDerivAt_eqOn_momentTwist (h : σ.HamiltonianTorusData μ)
 
 /-! ### Automorphisms over sets meeting the interior of the polytope in a star-convex set -/
 
-/-- Over a preconnected set `S` of interior values of the moment polytope, where the action is
-free, two continuous maps `k₀` and `k` with the same moment twist differ by a constant `d` with
-`exp d = 1`. -/
+/-- Over a preconnected set {lean}`S` of interior values of the moment polytope, where the action is
+free, two continuous maps {lean}`k₀` and {lean}`k` with the same moment twist differ by a constant
+$`d` with $`\exp d = 1`. -/
 private theorem exists_eqOn_add_of_eqOn_momentTwist (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {S : Set (StrongDual ℝ E)}
     (hS : IsPreconnected S) (hSΔ : S ⊆ interior (convexHull ℝ
@@ -534,9 +556,9 @@ private theorem exists_eqOn_add_of_eqOn_momentTwist (h : σ.HamiltonianTorusData
       (hk.add continuousOn_const) (fun c hc ↦ ?_) hc₁ (by simp)⟩
   simp only [comp_apply, hadd, hd, mul_one, hexp c hc]
 
-/-- Near a value `a ∈ W` of the moment map, an automorphism over `W` which is the twist of
-`k₀ = ∇F₀` over the interior points of `W` is the twist of a gradient `∇F` on a ball around `a`,
-where `F = F₀` at the interior points of the ball. -/
+/-- Near a value $`a \in W` of the moment map, an automorphism over {lean}`W` which is the twist of
+$`k_0 = \nabla F_0` over the interior points of {lean}`W` is the twist of a gradient $`\nabla F` on
+a ball around {lean}`a`, where $`F = F_0` at the interior points of the ball. -/
 private theorem exists_ball_eqOn_momentTwist_eqOn (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {W : Set (StrongDual ℝ E)}
     (hW : IsOpen W) {Φ : M → M} (hΦW : IsAutomorphismOver σ μ W Φ) {k₀ : StrongDual ℝ E → E}
@@ -596,15 +618,17 @@ private theorem exists_ball_eqOn_momentTwist_eqOn (h : σ.HamiltonianTorusData �
       (by simp only [F']; ring)⟩
   rw [hEq (hrV hy), momentTwist_apply, momentTwist_apply, hexpd]
 
-/-- **Automorphisms of a symplectic toric manifold over a set meeting the interior of the polytope
-in a star-convex set are moment twists by gradients.** Let a torus `G` act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ` and `dim M = 2 dim G`, and let `W` be an open set of `𝔤*` whose intersection
-with the interior of the moment polytope `Δ = conv μ(M)` is star-convex. The set `W` may meet the
-boundary of `Δ`, where the stabilizers are nontrivial. Let `Φ` be smooth, preserve `σ` and `μ` and
-commute with the action at the points whose moment value lies in `W`. Then there are smooth
-`k : 𝔤* → 𝔤` and `F` on `W` with `dF_c = (b ↦ b (k c))` such that `Φ x = exp (k (μ x)) • x`
-whenever `μ x ∈ W`. -/
+/-- *Automorphisms of a symplectic toric manifold over a set meeting the interior of the polytope in
+a star-convex set are moment twists by gradients.* Let a torus {lean}`G` act smoothly and
+effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary, preserving
+{lean}`σ`, with moment map {lean}`μ` and $`\dim M = 2 \dim G`, and let {lean}`W` be an open set of
+$`\mathfrak{g}^*` whose intersection with the interior of the moment polytope
+$`\Delta = \operatorname{conv} \mu(M)` is star-convex. The set {lean}`W` may meet the boundary of
+$`\Delta`, where the stabilizers are nontrivial. Let {lean}`Φ` be smooth, preserve {lean}`σ` and
+{lean}`μ` and commute with the action at the points whose moment value lies in {lean}`W`. Then there
+are smooth $`k : \mathfrak{g}^* \to \mathfrak{g}` and $`F` on {lean}`W` with
+$`dF_c = (b \mapsto b(k(c)))` such that $`\Phi(x) = \exp(k(\mu(x))) \cdot x` whenever
+$`\mu x \in W`. -/
 theorem exists_hasFDerivAt_eqOn_momentTwist_of_starConvex_inter_interior_convexHull_range
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {W : Set (StrongDual ℝ E)} (hW : IsOpen W) {c₀ : StrongDual ℝ E}

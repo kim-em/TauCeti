@@ -9,37 +9,43 @@ public import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap
 import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of an invariant primitive
 
-Let a Lie group `G` act smoothly on a manifold `M`, and let `σ = dθ` be the exterior derivative of
-a `G`-invariant one-form `θ`, with moment map `μ : M → 𝔤*` for the fundamental vector fields,
-`ι_{ξ_M} σ = d μ_ξ`. The standard examples are `ℂ^d` with a torus acting by rotations and the
-primitive `θ = ½ Σⱼ (xⱼ dyⱼ - yⱼ dxⱼ)` of `Σⱼ dxⱼ ∧ dyⱼ`, and cotangent bundles with a
-cotangent-lifted action and the primitive `-λ` of `-dλ`.
+Let a Lie group $`G` act smoothly on a manifold $`M`, and let $`\sigma = d\theta` be the exterior
+derivative of a $`G`-invariant one-form $`\theta`, with moment map $`\mu : M \to \mathfrak{g}^*` for
+the fundamental vector fields, $`\iota_{\xi_M} \sigma = d \mu_{\xi}`. The standard examples are
+$`\mathbb{C}^d` with a torus acting by rotations and the primitive
+$`\theta = \tfrac{1}{2} \Sigma_j (x_j\, dy_j - y_j\, dx_j)` of $`\Sigma_j dx_j \land dy_j`, and
+cotangent bundles with a cotangent-lifted action and the primitive $`-\lambda` of $`-d\lambda`.
 
-Since `θ` is invariant, Cartan's formula gives `0 = L_{ξ_M} θ = ι_{ξ_M} σ + d (θ(ξ_M))`, so
-`d (μ_ξ + θ(ξ_M)) = 0`. On a preconnected manifold the moment map therefore differs from the map
-`x ↦ -θ(ξ_M x)` by a constant `κ ∈ 𝔤*`,
+Since $`\theta` is invariant, Cartan's formula gives
+$`0 = L_{\xi_M} \theta = \iota_{\xi_M} \sigma + d (\theta(\xi_M))`, so
+$`d (\mu_{\xi} + \theta(\xi_M)) = 0`. On a preconnected manifold the moment map therefore differs
+from the map $`x \mapsto -\theta(\xi_M x)` by a constant $`\kappa \in \mathfrak{g}^*`,
 
-`μ_ξ + θ(ξ_M) = κ(ξ)`.
+$`\mu_{\xi} + \theta(\xi_M) = \kappa(\xi)`.
 
-For the rotations `z_j ↦ e^{i t_j} z_j` of `ℂ^d`, whose fundamental vector fields contract with
-`θ` to `½ |z_j|²`, the moment maps are `μ_j = -½ |z_j|² + λ_j`, and `κ = λ`; in Delzant's
-construction `λ` is the vector of support numbers of the polytope.
+For the rotations $`z_j \mapsto e^{i t_j} z_j` of $`\mathbb{C}^d`, whose fundamental vector fields
+contract with $`\theta` to $`\tfrac{1}{2} |z_j|^2`, the moment maps are
+$`\mu_j = -\tfrac{1}{2} |z_j|^2 + \lambda_j`, and $`\kappa = \lambda`; in Delzant's construction
+$`\lambda` is the vector of support numbers of the polytope.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.apply_add_apply_fundamentalVectorField_eq`: for an invariant
-  primitive `θ` of `σ` on a preconnected manifold, `μ_ξ + θ(ξ_M)` takes the same value at any two
-  points.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_apply_add_apply_fundamentalVectorField_eq`: the
-  constant is a covector `κ ∈ 𝔤*`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.apply_add_apply_fundamentalVectorField_eq`: for an
+  invariant primitive $`\theta` of $`\sigma` on a preconnected manifold,
+  $`\mu_{\xi} + \theta(\xi_M)` takes the same value at any two points.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_apply_add_apply_fundamentalVectorField_eq`: the
+  constant is a covector $`\kappa \in \mathfrak{g}^*`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 22, 23 and 29.
 -/
 
@@ -68,9 +74,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm J M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {θ : SmoothForm J M ℝ 1}
 
-/-- **The moment map of an exact action differs from minus the contracted primitive by a constant.**
-Let `σ = dθ` for a `G`-invariant one-form `θ`, with moment map `μ` for the fundamental vector
-fields. On a preconnected manifold, `μ_ξ + θ(ξ_M)` takes the same value at any two points. -/
+/-- *The moment map of an exact action differs from minus the contracted primitive by a constant.*
+Let $`\sigma = d\theta` for a {lean}`G`-invariant one-form {lean}`θ`, with moment map {lean}`μ` for
+the fundamental vector fields. On a preconnected manifold, $`\mu_{\xi} + \theta(\xi_M)` takes the
+same value at any two points. -/
 theorem apply_add_apply_fundamentalVectorField_eq [PreconnectedSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hθ : mextDeriv θ.val = σ.val)
@@ -103,9 +110,10 @@ theorem apply_add_apply_fundamentalVectorField_eq [PreconnectedSpace M]
   rw [mfderiv_add (h.mdifferentiableAt ξ z) (hf.mdifferentiable (by simp) z)]
   exact (add_apply _ _ v).trans (hμ ▸ hc.symm)
 
-/-- **The constant of an exact action.** Let `σ = dθ` for a `G`-invariant one-form `θ`, with moment
-map `μ` for the fundamental vector fields. On a preconnected manifold there is a covector `κ ∈ 𝔤*`
-with `μ_ξ + θ(ξ_M) = κ(ξ)` at every point. -/
+/-- *The constant of an exact action.* Let $`\sigma = d\theta` for a {lean}`G`-invariant one-form
+{lean}`θ`, with moment map {lean}`μ` for the fundamental vector fields. On a preconnected manifold
+there is a covector $`\kappa \in \mathfrak{g}^*` with $`\mu_{\xi} + \theta(\xi_M) = \kappa(\xi)` at
+every point. -/
 theorem exists_apply_add_apply_fundamentalVectorField_eq [PreconnectedSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hθ : mextDeriv θ.val = σ.val)

@@ -11,58 +11,62 @@ public import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Connected.Level.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting Hamiltonian flows are complete near a compact component of a level
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional boundaryless Hausdorff manifold `M`,
-with the conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`, and let
-`F : M → (ι → ℝ)` be a family of pairwise Poisson-commuting `C²` functions. Their Hamiltonian
-vector fields need not be complete on `M`. This file shows that they become complete after
-restriction to a suitable open neighbourhood of any compact connected component `L` of a level
-`F⁻¹(c₀)`.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless Hausdorff manifold
+$`M`, with the conventions $`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`,
+and let $`F : M \to (\iota \to \mathbb{R})` be a family of pairwise Poisson-commuting $`C^2`
+functions. Their Hamiltonian vector fields need not be complete on $`M`. This file shows that they
+become complete after restriction to a suitable open neighbourhood of any compact connected
+component $`L` of a level $`F^{-1}(c_0)`.
 
-Indeed `L` has an open neighbourhood `W` meeting every level of `F` in a compact set
-(`Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleton`). On the open submanifold
-`W`, with the restriction of `σ`, the restricted functions still Poisson-commute
-(`TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`), so each of them is a
-first integral of the others. Every maximal integral curve of their Hamiltonian vector fields
-therefore stays in one compact level of `F` in `W`, and these vector fields are complete
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`).
-The same holds on any open set meeting the levels of `F` in compact sets, for the Hamiltonian vector
-field of every function Poisson-commuting there with the `F_i`
-(`isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton`).
-Since `L ⊆ W`, the set `L` is also the connected component of its level in `W`
-(`Topology.IsInducing.image_connectedComponentIn_preimage`), and it is compact and regular there
-when it is so in `M`
-(`IsNondegenerate.exists_opens_isCompact_connectedComponentIn_isCompleteVectorField`).
-Reading the complete flows on `W` in `M`, each `X_{F_i}` is complete along `L`: its maximal flow
-through a point of `L` is defined at every time and stays in `L`
-(`IsNondegenerate.mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact`).
+Indeed $`L` has an open neighbourhood $`W` meeting every level of $`F` in a compact set
+({name}`Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleton`). On the open
+submanifold $`W`, with the restriction of $`\sigma`, the restricted functions still Poisson-commute
+({name}`TauCeti.SmoothTwoForm.poissonBracket_comp_subtype_val`), so each of them is a first integral
+of the others. Every maximal integral curve of their Hamiltonian vector fields therefore stays in
+one compact level of $`F` in $`W`, and these vector fields are complete
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`).
+The same holds on any open set meeting the levels of $`F` in compact sets, for the Hamiltonian
+vector field of every function Poisson-commuting there with the $`F_i`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton)}`isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton`).
+Since $`L \subseteq W`, the set $`L` is also the connected component of its level in $`W`
+({name}`Topology.IsInducing.image_connectedComponentIn_preimage`), and it is compact and regular
+there when it is so in $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompact_connectedComponentIn_isCompleteVectorField)}`IsNondegenerate.exists_opens_isCompact_connectedComponentIn_isCompleteVectorField`).
+Reading the complete flows on $`W` in $`M`, each $`X_{F_i}` is complete along $`L`: its maximal flow
+through a point of $`L` is defined at every time and stays in $`L`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact)}`IsNondegenerate.mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact`).
 
 This is how the theorems about the action of complete commuting Hamiltonian flows, such as the
 Liouville–Arnold theorem near a compact regular component of a level, hold with no global
-completeness hypothesis: they are applied on `W` and transported along the inclusion `W → M`.
+completeness hypothesis: they are applied on $`W` and transported along the inclusion $`W \to M`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton`: on an open
-  set with compact levels of `F`, the Hamiltonian vector field of a function Poisson-commuting with
-  the `F_i` is complete.
-* `exists_opens_isCompleteVectorField_hamiltonianVectorField`: a compact component of a level of
-  a family of commuting functions has an open neighbourhood with compact levels on which their
-  Hamiltonian vector fields are complete.
-* `exists_opens_isCompact_connectedComponentIn_isCompleteVectorField`: a compact regular component
-  of a level is a compact regular component of a level of the restricted family on such a
-  neighbourhood.
-* `mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact`: the Hamiltonian vector fields
-  of the family are complete along a compact component of a level, and their flows preserve it.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton)}`isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton`:
+  on an open set with compact levels of $`F`, the Hamiltonian vector field of a function
+  Poisson-commuting with the $`F_i` is complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField)}`exists_opens_isCompleteVectorField_hamiltonianVectorField`:
+  a compact component of a level of a family of commuting functions has an open neighbourhood with
+  compact levels on which their Hamiltonian vector fields are complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompact_connectedComponentIn_isCompleteVectorField)}`exists_opens_isCompact_connectedComponentIn_isCompleteVectorField`:
+  a compact regular component of a level is a compact regular component of a level of the restricted
+  family on such a neighbourhood.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact)}`mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact`:
+  the Hamiltonian vector fields of the family are complete along a compact component of a level, and
+  their flows preserve it.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -82,12 +86,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
 include hσ
 
-/-- **Hamiltonian flows are complete on an open set with compact levels.** Let `U` be an open set
-of a finite-dimensional boundaryless Hausdorff manifold with a nondegenerate form `σ`, meeting every
-level of a family `F : M → (ι → ℝ)` of differentiable functions in a compact set. On the open
-submanifold `U`, with the restriction of `σ`, the Hamiltonian vector field of every `C²` function
-`f` which Poisson-commutes on `U` with every `F_i` is complete: its integral curves stay in the
-compact levels of `F` in `U`. -/
+/-- *Hamiltonian flows are complete on an open set with compact levels.* Let {lean}`U` be an open
+set of a finite-dimensional boundaryless Hausdorff manifold with a nondegenerate form {lean}`σ`,
+meeting every level of a family $`F : M \to (\iota \to \mathbb{R})` of differentiable functions in a
+compact set. On the open submanifold {lean}`U`, with the restriction of {lean}`σ`, the Hamiltonian
+vector field of every $`C^2` function {lean}`f` which Poisson-commutes on {lean}`U` with every
+$`F_i` is complete: its integral curves stay in the compact levels of {lean}`F` in {lean}`U`. -/
 theorem isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage_singleton
     [T2Space M] [BoundarylessManifold I M] {ι : Type*} {F : M → ι → ℝ} {U : Opens M}
     (hF : ∀ i, MDifferentiableOn I 𝓘(ℝ) (F · i) U) (hU : ∀ c, IsCompact ((U : Set M) ∩ F ⁻¹' {c}))
@@ -110,12 +114,13 @@ theorem isCompleteVectorField_hamiltonianVectorField_of_isCompact_inter_preimage
     fun i y ↦ ((hF i y y.property).mdifferentiableAt (U.isOpen.mem_nhds y.property)).comp y
       (contMDiff_subtypeVal.mdifferentiableAt one_ne_zero)
 
-/-- **Commuting Hamiltonian flows are complete near a compact component of a level.** Let `F` be
-a family of pairwise Poisson-commuting `C²` functions for a nondegenerate form `σ` on a
-finite-dimensional boundaryless Hausdorff manifold, and let the connected component of `x` in its
-level `F⁻¹(F x)` be compact. Then this component lies in an open set `W` which meets every level
-of `F` in a compact set. On the open submanifold `W`, with the restriction of `σ`, the restrictions
-of the functions `F_i` still Poisson-commute, and their Hamiltonian vector fields are complete. -/
+/-- *Commuting Hamiltonian flows are complete near a compact component of a level.* Let {lean}`F` be
+a family of pairwise Poisson-commuting $`C^2` functions for a nondegenerate form {lean}`σ` on a
+finite-dimensional boundaryless Hausdorff manifold, and let the connected component of {lean}`x` in
+its level $`F^{-1}(F x)` be compact. Then this component lies in an open set $`W` which meets every
+level of {lean}`F` in a compact set. On the open submanifold $`W`, with the restriction of
+{lean}`σ`, the restrictions of the functions $`F_i` still Poisson-commute, and their Hamiltonian
+vector fields are complete. -/
 theorem exists_opens_isCompleteVectorField_hamiltonianVectorField [T2Space M]
     [BoundarylessManifold I M] {ι : Type*} [Fintype ι] {F : M → ι → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) 2 F) (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
@@ -145,14 +150,15 @@ theorem exists_opens_isCompleteVectorField_hamiltonianVectorField [T2Space M]
       (fun j ↦ ((hFi j).mdifferentiable (by simp)).mdifferentiableOn) hWc
       (hFi i).contMDiffOn fun y _ j ↦ hcomm j i y⟩
 
-/-- **Restriction to a neighbourhood of a compact regular component of a level.** Let `F` be a
-family of pairwise Poisson-commuting `C²` functions for a nondegenerate form `σ` on a
-finite-dimensional boundaryless Hausdorff manifold, and let the connected component `L` of `x` in
-its level `F⁻¹(F x)` be compact and consist of regular points of `F`. Then there is an open set `W`
-containing `x` such that `L` is the image of the connected component of `x` in the level of the
-restriction of `F` to `W`, and that component is compact and consists of regular points of the
-restriction. On the open submanifold `W`, with the restriction of `σ`, the restrictions of the
-functions `F_i` still Poisson-commute, and their Hamiltonian vector fields are complete. -/
+/-- *Restriction to a neighbourhood of a compact regular component of a level.* Let {lean}`F` be a
+family of pairwise Poisson-commuting $`C^2` functions for a nondegenerate form {lean}`σ` on a
+finite-dimensional boundaryless Hausdorff manifold, and let the connected component $`L` of
+{lean}`x` in its level $`F^{-1}(F x)` be compact and consist of regular points of {lean}`F`. Then
+there is an open set $`W` containing {lean}`x` such that $`L` is the image of the connected
+component of {lean}`x` in the level of the restriction of {lean}`F` to $`W`, and that component is
+compact and consists of regular points of the restriction. On the open submanifold $`W`, with the
+restriction of {lean}`σ`, the restrictions of the functions $`F_i` still Poisson-commute, and their
+Hamiltonian vector fields are complete. -/
 theorem exists_opens_isCompact_connectedComponentIn_isCompleteVectorField [T2Space M]
     [BoundarylessManifold I M] {ι : Type*} [Fintype ι] {F : M → ι → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) 2 F) (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
@@ -180,12 +186,12 @@ theorem exists_opens_isCompact_connectedComponentIn_isCompleteVectorField [T2Spa
   refine ⟨W, hxW, himage, by rwa [Subtype.isCompact_iff, himage], fun z hz ↦ ?_, hcommW, hcW⟩
   exact (hreg z (himage ▸ mem_image_of_mem _ hz)).comp (isRegularPoint_subtype_val z)
 
-/-- **Commuting Hamiltonian flows are complete along a compact component of a level.** Let `F` be
-a family of pairwise Poisson-commuting `C²` functions for a nondegenerate form `σ` on a
-finite-dimensional boundaryless Hausdorff manifold, and let the connected component `L` of `x` in
-its level `F⁻¹(F x)` be compact. The Hamiltonian vector fields `X_{F_i}` need not be complete on
-`M`, but for every point `y` of `L` and every time `t`, the maximal flow of `X_{F_i}` through `y`
-is defined at time `t`, and it stays in `L`. -/
+/-- *Commuting Hamiltonian flows are complete along a compact component of a level.* Let {lean}`F`
+be a family of pairwise Poisson-commuting $`C^2` functions for a nondegenerate form {lean}`σ` on a
+finite-dimensional boundaryless Hausdorff manifold, and let the connected component $`L` of
+{lean}`x` in its level $`F^{-1}(F x)` be compact. The Hamiltonian vector fields $`X_{F_i}` need not
+be complete on {lean}`M`, but for every point {lean}`y` of $`L` and every time {lean}`t`, the
+maximal flow of $`X_{F_i}` through {lean}`y` is defined at time {lean}`t`, and it stays in $`L`. -/
 theorem mem_flowDomain_and_flowOf_mem_connectedComponentIn_of_isCompact [T2Space M]
     [BoundarylessManifold I M] {ι : Type*} [Fintype ι] {F : M → ι → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) 2 F) (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)

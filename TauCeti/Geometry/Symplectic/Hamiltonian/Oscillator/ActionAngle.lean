@@ -12,77 +12,92 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action–angle coordinates of the harmonic oscillator
 
-A harmonic oscillator of mass `m > 0` and angular frequency `ν > 0` has phase space the
-standard symplectic plane `ℝ × ℝ` of positions `q` and momenta `p`, with
-`ω₀ = dq ∧ dp`, and Hamiltonian
+A harmonic oscillator of mass $`m > 0` and angular frequency $`\nu > 0` has phase space the
+standard symplectic plane $`\mathbb{R} \times \mathbb{R}` of positions $`q` and momenta $`p`, with
+$`\omega_0 = dq \land dp`, and Hamiltonian
 
-`H(q, p) = p² / (2m) + m ν² q² / 2`
+$`H(q, p) = p^2 / (2m) + m \nu^2 q^2 / 2`
 
-(`TauCeti.oscillatorHamiltonian`, defined with Hamilton's equations `q' = p / m`, `p' = -m ν² q`
-in `TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Basic`).
+({name}`TauCeti.oscillatorHamiltonian`, defined with Hamilton's equations $`q' = p / m`,
+$`p' = -m \nu^2 q` in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Basic`).
 
-Its action–angle parametrization (`TauCeti.oscillatorActionAngle`) is
+Its action–angle parametrization ({forward}`TauCeti.oscillatorActionAngle`) is
 
-`(θ, I) ↦ (√(2I / (m ν)) sin θ, √(2 m ν I) cos θ)`.
+$`(\theta, I) \mapsto (\sqrt{2I / (m \nu)} \sin \theta, \sqrt{2 m \nu I} \cos \theta)`.
 
-For `I > 0` this is a symplectic change of coordinates in which the oscillator becomes a uniform
+For $`I > 0` this is a symplectic change of coordinates in which the oscillator becomes a uniform
 rotation of the angle:
 
-* it pulls `H` back to `ν I`, so `I` is the action `E / ν` of an orbit of energy `E`;
-* its derivative carries the standard form `dθ ∧ dI` to `dq ∧ dp`, where `θ` plays the role of
-  the position and `I` that of the momentum, so `ω₀ = dθ ∧ dI` in these coordinates;
-* it carries the vector field `ν ∂_θ` to the Hamiltonian vector field of `H`, so
-  `t ↦ (θ + ν t, I)` parametrizes an integral curve of Hamilton's equations through the point
-  with coordinates `(θ, I)`.
+* it pulls $`H` back to $`\nu I`, so $`I` is the action $`E / \nu` of an orbit of energy $`E`;
+* its derivative carries the standard form $`d\theta \land dI` to $`dq \land dp`, where $`\theta`
+  plays the role of the position and $`I` that of the momentum, so $`\omega_0 = d\theta \land dI` in
+  these coordinates;
+* it carries the vector field $`\nu \partial_\theta` to the Hamiltonian vector field of $`H`, so
+  $`t \mapsto (\theta + \nu t, I)` parametrizes an integral curve of Hamilton's equations through
+  the point with coordinates $`(\theta, I)`.
 
-The parametrization is `2π`-periodic in `θ`. Conversely, every point of the plane has action
-`TauCeti.oscillatorAction m ν x = H x / ν` and angle `TauCeti.oscillatorAngle m ν x`, a point of
-`Real.Angle = ℝ / 2πℤ`, and is the image of every lift of its angle together with its action. Off
-the origin, the action and the angle determine the point, so the parametrization identifies
-`ℝ × (0, ∞)` modulo `2πℤ` in the angle with the punctured plane.
+The parametrization is $`2\pi`-periodic in $`\theta`. Conversely, every point of the plane has
+action $`\operatorname{oscillatorAction}(m, \nu, x) = H(x) / \nu` and angle
+{forward_lean}`TauCeti.oscillatorAngle m ν x`, a point of
+{name}`Real.Angle` $`= \mathbb{R} / 2\pi\mathbb{Z}`, and is the image of every lift of its angle
+together with its action. Off the origin, the action and the angle determine the point, so the
+parametrization identifies $`\mathbb{R} \times (0, \infty)` modulo $`2\pi\mathbb{Z}` in the angle
+with the punctured plane.
 
-Every orbit of positive energy is periodic, with period lattice `(2π / ν) ℤ`, independent of the
-energy: the integral curve through `(θ, I)` returns to its starting point at time `t` exactly when
-`t` is an integer multiple of `2π / ν`. Its action is the classical loop integral
-`I = (1 / 2π) ∮ p dq` over one period.
+Every orbit of positive energy is periodic, with period lattice $`(2\pi / \nu) \mathbb{Z}`,
+independent of the energy: the integral curve through $`(\theta, I)` returns to its starting point
+at time $`t` exactly when $`t` is an integer multiple of $`2\pi / \nu`. Its action is the classical
+loop integral $`I = \frac{1}{2\pi} \oint p \, dq` over one period.
 
-For finitely many uncoupled oscillators, of masses `m i` and frequencies `ν i`, applying the
-parametrization in each phase plane at fixed actions `I i` gives
-`TauCeti.oscillatorTorusEmbedding m ν I` from the angle torus `(ℝ / 2πℤ)^ι` to `ι → ℝ × ℝ`. For
-positive masses, frequencies and actions it is a closed embedding onto the invariant torus
-`{x | ∀ i, oscillatorAction (m i) (ν i) (x i) = I i}`.
+For finitely many uncoupled oscillators, of masses $`m(i)` and frequencies $`\nu i`, applying the
+parametrization in each phase plane at fixed actions $`I(i)` gives
+{forward_lean}`TauCeti.oscillatorTorusEmbedding m ν I` from the angle torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^\iota` to $`\iota \to \mathbb{R} \times \mathbb{R}`. For positive
+masses, frequencies and actions it is a closed embedding onto the invariant torus
+$`\{x \mid \forall i, \operatorname{oscillatorAction}(m(i), \nu(i), x(i)) = I(i)\}`.
 
 ## Main definitions
 
-* `TauCeti.oscillatorActionAngle m ν`: the action–angle parametrization.
-* `TauCeti.oscillatorAction m ν`, `TauCeti.oscillatorAngle m ν`: the action and angle of a point.
-* `TauCeti.oscillatorTorusEmbedding m ν I`: the parametrization of an invariant torus of
-  uncoupled oscillators by the angle torus.
+* {forward_lean}`TauCeti.oscillatorActionAngle m ν`: the action–angle parametrization.
+* {forward_lean}`TauCeti.oscillatorAction m ν`, {forward_lean}`TauCeti.oscillatorAngle m ν`: the
+  action and angle of a point.
+* {forward_lean}`TauCeti.oscillatorTorusEmbedding m ν I`: the parametrization of an invariant torus
+  of uncoupled oscillators by the angle torus.
 
 ## Main results
 
-* `TauCeti.oscillatorHamiltonian_oscillatorActionAngle`: `H` is `ν I` in action–angle coordinates.
-* `TauCeti.stdSymplecticForm_fderiv_oscillatorActionAngle`: the parametrization is symplectic.
-* `TauCeti.fderiv_oscillatorActionAngle_apply_frequency`: the Hamiltonian vector field is `ν ∂_θ`.
-* `TauCeti.hasDerivAt_oscillatorActionAngle`: `t ↦ (θ + ν t, I)` solves Hamilton's equations.
-* `TauCeti.oscillatorActionAngle_eq_oscillatorActionAngle_iff`: off the origin, a point determines
-  its action and its angle modulo `2π`.
-* `TauCeti.oscillatorActionAngle_oscillatorAction`: every point is the image of its angle and its
-  action.
-* `TauCeti.oscillatorActionAngle_add_eq_self_iff`: the period lattice is `(2π / ν) ℤ`.
-* `TauCeti.integral_oscillatorActionAngle_snd_mul_deriv_fst`: `∮ p dq = 2π I` over one period.
-* `TauCeti.isClosedEmbedding_oscillatorTorusEmbedding`, `TauCeti.range_oscillatorTorusEmbedding`:
-  the angle torus is embedded onto the invariant torus of positive actions `I`.
+* {forward}`TauCeti.oscillatorHamiltonian_oscillatorActionAngle`: $`H` is $`\nu I` in action–angle
+  coordinates.
+* {forward}`TauCeti.stdSymplecticForm_fderiv_oscillatorActionAngle`: the parametrization is
+  symplectic.
+* {forward}`TauCeti.fderiv_oscillatorActionAngle_apply_frequency`: the Hamiltonian vector field is
+  $`\nu \partial_\theta`.
+* {forward}`TauCeti.hasDerivAt_oscillatorActionAngle`: $`t \mapsto (\theta + \nu t, I)` solves
+  Hamilton's equations.
+* {forward}`TauCeti.oscillatorActionAngle_eq_oscillatorActionAngle_iff`: off the origin, a point
+  determines its action and its angle modulo $`2\pi`.
+* {forward}`TauCeti.oscillatorActionAngle_oscillatorAction`: every point is the image of its angle
+  and its action.
+* {forward}`TauCeti.oscillatorActionAngle_add_eq_self_iff`: the period lattice is
+  $`(2\pi / \nu) \mathbb{Z}`.
+* {forward}`TauCeti.integral_oscillatorActionAngle_snd_mul_deriv_fst`: $`\oint p \, dq = 2\pi I`
+  over one period.
+* {forward}`TauCeti.isClosedEmbedding_oscillatorTorusEmbedding`,
+  {forward}`TauCeti.range_oscillatorTorusEmbedding`: the angle torus is embedded onto the invariant
+  torus of positive actions $`I`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, §50 (action–angle variables of the harmonic oscillator).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §18.
 -/
 
@@ -99,9 +114,10 @@ variable {m ν : ℝ}
 
 /-! ### The action–angle parametrization -/
 
-/-- The **action–angle parametrization** `(θ, I) ↦ (√(2I / (m ν)) sin θ, √(2 m ν I) cos θ)` of
-the phase plane of the harmonic oscillator of mass `m` and angular frequency `ν`. It is written
-as `(√(2I) sin θ / √(m ν), √(m ν) √(2I) cos θ)`. -/
+/-- The *action–angle parametrization*
+$`(\theta, I) \mapsto (\sqrt{2I / (m \nu)} \sin \theta, \sqrt{2 m \nu I} \cos \theta)` of the phase
+plane of the harmonic oscillator of mass {lean}`m` and angular frequency {lean}`ν`. It is written as
+$`(\sqrt{2I} \sin \theta / \sqrt{m \nu}, \sqrt{m \nu} \sqrt{2I} \cos \theta)`. -/
 def oscillatorActionAngle (m ν : ℝ) (y : ℝ × ℝ) : ℝ × ℝ :=
   (√(2 * y.2) / √(m * ν) * Real.sin y.1, √(m * ν) * √(2 * y.2) * Real.cos y.1)
 
@@ -110,32 +126,33 @@ theorem oscillatorActionAngle_apply (m ν : ℝ) (y : ℝ × ℝ) :
       (√(2 * y.2) / √(m * ν) * Real.sin y.1, √(m * ν) * √(2 * y.2) * Real.cos y.1) :=
   (rfl)
 
-/-- The parametrization only depends on the angle modulo `2π`. -/
+/-- The parametrization only depends on the angle modulo $`2\pi`. -/
 theorem oscillatorActionAngle_eq_of_coe_eq {θ θ' : ℝ} (h : (θ : Real.Angle) = θ') (I : ℝ) :
     oscillatorActionAngle m ν (θ, I) = oscillatorActionAngle m ν (θ', I) := by
   have hs : Real.sin θ = Real.sin θ' := by rw [← Real.Angle.sin_coe, h, Real.Angle.sin_coe]
   have hc : Real.cos θ = Real.cos θ' := by rw [← Real.Angle.cos_coe, h, Real.Angle.cos_coe]
   simp [oscillatorActionAngle_apply, hs, hc]
 
-/-- The parametrization vanishes where the action is nonpositive, or where `m ν` is nonpositive,
-since then one of the two square roots is `0`. -/
+/-- The parametrization vanishes where the action is nonpositive, or where $`m \nu` is nonpositive,
+since then one of the two square roots is $`0`. -/
 theorem oscillatorActionAngle_eq_zero (y : ℝ × ℝ) (h : y.2 ≤ 0 ∨ m * ν ≤ 0) :
     oscillatorActionAngle m ν y = 0 := by
   rcases h with h | h
   · simp [oscillatorActionAngle_apply, Real.sqrt_eq_zero_of_nonpos (by linarith : 2 * y.2 ≤ 0)]
   · simp [oscillatorActionAngle_apply, Real.sqrt_eq_zero_of_nonpos h]
 
-/-- The parametrization vanishes unless both the action and `m ν` are positive. -/
+/-- The parametrization vanishes unless both the action and $`m \nu` are positive. -/
 theorem oscillatorActionAngle_eq_zero_of_not (y : ℝ × ℝ) (h : ¬(0 < y.2 ∧ 0 < m * ν)) :
     oscillatorActionAngle m ν y = 0 :=
   oscillatorActionAngle_eq_zero y ((not_and_or.1 h).imp not_lt.1 not_lt.1)
 
-/-- At a fixed action `I`, the action–angle parametrization is `2π`-periodic in the angle. -/
+/-- At a fixed action {lean}`I`, the action–angle parametrization is $`2\pi`-periodic in the angle.
+-/
 theorem periodic_oscillatorActionAngle (m ν I : ℝ) :
     Function.Periodic (fun θ : ℝ ↦ oscillatorActionAngle m ν (θ, I)) (2 * π) :=
   fun θ ↦ by simp [oscillatorActionAngle_apply, Real.sin_add_two_pi, Real.cos_add_two_pi]
 
-/-- In action–angle coordinates the energy is `ν I`. -/
+/-- In action–angle coordinates the energy is $`\nu I`. -/
 theorem oscillatorHamiltonian_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν) {y : ℝ × ℝ}
     (hI : 0 ≤ y.2) : oscillatorHamiltonian m ν (oscillatorActionAngle m ν y) = ν * y.2 := by
   have hc : √(m * ν) ^ 2 = m * ν := sq_sqrt (by positivity)
@@ -162,8 +179,9 @@ theorem contDiffOn_oscillatorActionAngle :
     |>.contDiffWithinAt
 
 /-- The derivative of the action–angle parametrization at a point of positive action. Writing
-`r = √(2I)` and `c = √(m ν)`, it sends `(δθ, δI)` to
-`(δθ r cos θ / c + δI sin θ / (r c), -δθ c r sin θ + δI c cos θ / r)`. -/
+$`r = \sqrt{2I}` and $`c = \sqrt{m \nu}`, it sends $`(\delta\theta, \delta I)` to
+$`(\delta\theta \, r \cos \theta / c + \delta I \sin \theta / (r c), -\delta\theta \, c r \sin \theta + \delta I \, c \cos \theta / r)`.
+-/
 theorem hasFDerivAt_oscillatorActionAngle (m ν : ℝ) {y : ℝ × ℝ} (hI : 0 < y.2) :
     HasFDerivAt (oscillatorActionAngle m ν)
       (((√(2 * y.2) * Real.cos y.1 / √(m * ν)) • fst ℝ ℝ ℝ +
@@ -190,8 +208,8 @@ theorem hasFDerivAt_oscillatorActionAngle (m ν : ℝ) {y : ℝ × ℝ} (hI : 0 
   · ext <;> simp <;> field_simp
   · simp [oscillatorActionAngle_apply, div_eq_mul_inv]
 
-/-- **The action–angle parametrization is symplectic**: at every point of positive action its
-derivative pulls the standard form `dq ∧ dp` back to the standard form `dθ ∧ dI`. -/
+/-- *The action–angle parametrization is symplectic*: at every point of positive action its
+derivative pulls the standard form $`dq \land dp` back to the standard form $`d\theta \land dI`. -/
 theorem stdSymplecticForm_fderiv_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν) {y : ℝ × ℝ}
     (hI : 0 < y.2) (u v : ℝ × ℝ) :
     stdSymplecticForm (fderiv ℝ (oscillatorActionAngle m ν) y u)
@@ -226,8 +244,8 @@ theorem isLocalDiffeomorphAt_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν)
   -- The self-model tangent equivalences act as identities; `ofBijective` retains L's map.
   rfl
 
-/-- Where the parametrization vanishes along the horizontal line through `y`, its derivative
-vanishes in the `θ`-direction. -/
+/-- Where the parametrization vanishes along the horizontal line through {lean}`y`, its derivative
+vanishes in the $`\theta`-direction. -/
 private theorem fderiv_oscillatorActionAngle_apply_frequency_of_eq_zero {y : ℝ × ℝ}
     (hz : ∀ a : ℝ, oscillatorActionAngle m ν (a, y.2) = 0) :
     fderiv ℝ (oscillatorActionAngle m ν) y (ν, 0) = 0 := by
@@ -244,10 +262,10 @@ private theorem fderiv_oscillatorActionAngle_apply_frequency_of_eq_zero {y : ℝ
     exact h1.unique (hasDerivAt_const _ _)
   · simp [fderiv_zero_of_not_differentiableAt hd]
 
-/-- **The Hamiltonian vector field is `ν ∂_θ`**: the derivative of the parametrization sends
-`(ν, 0)` to the Hamiltonian vector field of the energy. This is the interesting case at a point of
-positive action; where the parametrization vanishes identically along the `θ`-direction, both sides
-are `0`. -/
+/-- *The Hamiltonian vector field is $`\nu \partial_\theta`*: the derivative of the parametrization
+sends $`(\nu, 0)` to the Hamiltonian vector field of the energy. This is the interesting case at a
+point of positive action; where the parametrization vanishes identically along the
+$`\theta`-direction, both sides are $`0`. -/
 theorem fderiv_oscillatorActionAngle_apply_frequency (m ν : ℝ) (y : ℝ × ℝ) :
     fderiv ℝ (oscillatorActionAngle m ν) y (ν, 0) =
       (stdSymplecticForm (V := ℝ)).hamiltonianVectorField (oscillatorHamiltonian m ν)
@@ -274,10 +292,11 @@ theorem fderiv_oscillatorActionAngle_apply_frequency (m ν : ℝ) (y : ℝ × �
     simp only [Prod.snd_zero, mul_zero, neg_zero, zero_div, Prod.fst_zero, Prod.mk_zero_zero]
     exact fderiv_oscillatorActionAngle_apply_frequency_of_eq_zero hz
 
-/-- **Uniform rotation of the angle solves Hamilton's equations**: the curve `t ↦ (θ + ν t, I)`
-in action–angle coordinates is an integral curve of the Hamiltonian vector field of the energy. For
-`I = 0` it is the constant curve at the equilibrium at the origin, and so it is, by convention,
-whenever `I ≤ 0` or `m ν ≤ 0`, where the parametrization vanishes. -/
+/-- *Uniform rotation of the angle solves Hamilton's equations*: the curve
+$`t \mapsto (\theta + \nu t, I)` in action–angle coordinates is an integral curve of the Hamiltonian
+vector field of the energy. For $`I = 0` it is the constant curve at the equilibrium at the origin,
+and so it is, by convention, whenever $`I \le 0` or $`m \nu \le 0`, where the parametrization
+vanishes. -/
 theorem hasDerivAt_oscillatorActionAngle (m ν θ I t : ℝ) :
     HasDerivAt (fun s ↦ oscillatorActionAngle m ν (θ + ν * s, I))
       ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField (oscillatorHamiltonian m ν)
@@ -299,7 +318,7 @@ theorem hasDerivAt_oscillatorActionAngle (m ν θ I t : ℝ) :
 
 /-! ### Action and angle of a point -/
 
-/-- The **action** `H / ν` of a point of the phase plane of the harmonic oscillator. -/
+/-- The *action* $`H / \nu` of a point of the phase plane of the harmonic oscillator. -/
 def oscillatorAction (m ν : ℝ) (x : ℝ × ℝ) : ℝ :=
   oscillatorHamiltonian m ν x / ν
 
@@ -307,13 +326,14 @@ theorem oscillatorAction_apply (m ν : ℝ) (x : ℝ × ℝ) :
     oscillatorAction m ν x = oscillatorHamiltonian m ν x / ν :=
   (rfl)
 
-/-- The complex number `p / √(m ν) + i √(m ν) q` whose modulus and argument are `√(2I)` and the
-angle of `(q, p)`. -/
+/-- The complex number $`p / \sqrt{m \nu} + i \sqrt{m \nu} q` whose modulus and argument are
+$`\sqrt{2I}` and the angle of $`(q, p)`. -/
 private def oscillatorComplex (m ν : ℝ) (x : ℝ × ℝ) : ℂ :=
   ⟨x.2 / √(m * ν), √(m * ν) * x.1⟩
 
-/-- The **angle** of a point of the phase plane of the harmonic oscillator, a point of
-`Real.Angle = ℝ / 2πℤ`: the argument of `p / √(m ν) + i √(m ν) q`. -/
+/-- The *angle* of a point of the phase plane of the harmonic oscillator, a point of
+{name}`Real.Angle` $`= \mathbb{R} / 2\pi\mathbb{Z}`: the argument of
+$`p / \sqrt{m \nu} + i \sqrt{m \nu} q`. -/
 def oscillatorAngle (m ν : ℝ) (x : ℝ × ℝ) : Real.Angle :=
   Complex.arg (oscillatorComplex m ν x)
 
@@ -321,7 +341,7 @@ theorem oscillatorAngle_apply (m ν : ℝ) (x : ℝ × ℝ) :
     oscillatorAngle m ν x = (Complex.arg ⟨x.2 / √(m * ν), √(m * ν) * x.1⟩ : Real.Angle) :=
   (rfl)
 
-/-- The angle of the origin is `0`. -/
+/-- The angle of the origin is $`0`. -/
 @[simp]
 theorem oscillatorAngle_zero (m ν : ℝ) : oscillatorAngle m ν 0 = 0 := by
   have h : oscillatorComplex m ν 0 = 0 :=
@@ -344,14 +364,15 @@ theorem oscillatorAction_nonneg (hm : 0 < m) (hν : 0 < ν) (x : ℝ × ℝ) :
   rw [oscillatorAction_apply, oscillatorHamiltonian_apply]
   positivity
 
-/-- The action of the point with action–angle coordinates `(θ, I)` is `I`. -/
+/-- The action of the point with action–angle coordinates $`(\theta, I)` is $`I`. -/
 @[simp]
 theorem oscillatorAction_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν) {y : ℝ × ℝ}
     (hI : 0 ≤ y.2) : oscillatorAction m ν (oscillatorActionAngle m ν y) = y.2 := by
   rw [oscillatorAction_apply, oscillatorHamiltonian_oscillatorActionAngle hm hν hI,
     mul_div_cancel_left₀ _ hν.ne']
 
-/-- The angle of the point with action–angle coordinates `(θ, I)`, `I > 0`, is `θ` modulo `2π`. -/
+/-- The angle of the point with action–angle coordinates $`(\theta, I)`, $`I > 0`, is $`\theta`
+modulo $`2\pi`. -/
 @[simp]
 theorem oscillatorAngle_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν) {y : ℝ × ℝ}
     (hI : 0 < y.2) : oscillatorAngle m ν (oscillatorActionAngle m ν y) = y.1 := by
@@ -363,9 +384,9 @@ theorem oscillatorAngle_oscillatorActionAngle (hm : 0 < m) (hν : 0 < ν) {y : �
         Real.Angle.sin_coe, Complex.cos_ofReal_re, Complex.sin_ofReal_re] <;> field_simp
   rw [oscillatorAngle, h, Complex.arg_mul_cos_add_sin_mul_I_coe_angle (by positivity)]
 
-/-- **Every point is the image of its action and angle**: for every lift `θ` of the angle of `x`,
-the point with action–angle coordinates `(θ, H x / ν)` is `x`. This includes the origin, whose
-action is `0`. -/
+/-- *Every point is the image of its action and angle*: for every lift {lean}`θ` of the angle of
+{lean}`x`, the point with action–angle coordinates $`(\theta, H x / \nu)` is {lean}`x`. This
+includes the origin, whose action is $`0`. -/
 theorem oscillatorActionAngle_oscillatorAction (hm : 0 < m) (hν : 0 < ν) {x : ℝ × ℝ} {θ : ℝ}
     (hθ : (θ : Real.Angle) = oscillatorAngle m ν x) :
     oscillatorActionAngle m ν (θ, oscillatorAction m ν x) = x := by
@@ -380,9 +401,9 @@ theorem oscillatorActionAngle_oscillatorAction (hm : 0 < m) (hν : 0 < ν) {x : 
   rw [oscillatorActionAngle_apply, hcos, hsin, mul_assoc, hre, div_mul_eq_mul_div, him]
   ext <;> simp [oscillatorComplex] <;> field_simp
 
-/-- **Off the origin, a point determines its action and its angle.** A point `y` of positive
-action has the same image as another point `y'` exactly when their actions agree and their angles
-agree modulo `2π`. -/
+/-- *Off the origin, a point determines its action and its angle.* A point {lean}`y` of positive
+action has the same image as another point {lean}`y'` exactly when their actions agree and their
+angles agree modulo $`2\pi`. -/
 theorem oscillatorActionAngle_eq_oscillatorActionAngle_iff (hm : 0 < m) (hν : 0 < ν)
     {y y' : ℝ × ℝ} (hI : 0 < y.2) :
     oscillatorActionAngle m ν y = oscillatorActionAngle m ν y' ↔
@@ -419,10 +440,11 @@ theorem oscillatorAction_pos_iff (hm : 0 < m) (hν : 0 < ν) {x : ℝ × ℝ} :
 
 /-! ### The period lattice and the action integral -/
 
-/-- **The period lattice of the harmonic oscillator** is `(2π / ν) ℤ`: the integral curve
-`t ↦ (θ + ν t, I)` of Hamilton's equations (`TauCeti.hasDerivAt_oscillatorActionAngle`), `I > 0`, is
-back at its starting point at time `t` exactly when `t` is an integer multiple of `2π / ν`. The
-period does not depend on the energy. -/
+/-- *The period lattice of the harmonic oscillator* is $`(2\pi / \nu) \mathbb{Z}`: the integral
+curve $`t \mapsto (\theta + \nu t, I)` of Hamilton's equations
+({name}`TauCeti.hasDerivAt_oscillatorActionAngle`), $`I > 0`, is back at its starting point at time
+{lean}`t` exactly when {lean}`t` is an integer multiple of $`2\pi / \nu`. The period does not depend
+on the energy. -/
 theorem oscillatorActionAngle_add_eq_self_iff (hm : 0 < m) (hν : 0 < ν) (θ : ℝ) {I : ℝ}
     (hI : 0 < I) (t : ℝ) :
     oscillatorActionAngle m ν (θ + ν * t, I) = oscillatorActionAngle m ν (θ, I) ↔
@@ -433,8 +455,8 @@ theorem oscillatorActionAngle_add_eq_self_iff (hm : 0 < m) (hν : 0 < ν) (θ : 
   refine exists_congr fun n ↦ ?_
   rw [mul_div_assoc', div_eq_iff hν.ne', mul_comm t]
 
-/-- **The action as a loop integral**: over one period of the orbit of action `I ≥ 0`,
-parametrized by the angle, the integral `∮ p dq` of the Liouville form is `2π I`. -/
+/-- *The action as a loop integral*: over one period of the orbit of action $`I \ge 0`,
+parametrized by the angle, the integral $`\oint p \, dq` of the Liouville form is $`2\pi I`. -/
 theorem integral_oscillatorActionAngle_snd_mul_deriv_fst (hm : 0 < m) (hν : 0 < ν) {I : ℝ}
     (hI : 0 ≤ I) :
     ∫ θ in (0 : ℝ)..2 * π, (oscillatorActionAngle m ν (θ, I)).2 *
@@ -468,19 +490,22 @@ open Set
 
 variable {ι : Type*} {m ν I : ι → ℝ}
 
-/-- The action–angle parametrization of the torus of actions `I`: the angle torus `(ℝ / 2πℤ)^ι`
-is sent to the point `oscillatorActionAngle (m i) (ν i) (φ i, I i)` in the `i`-th phase plane.
-For positive masses, frequencies and actions it is a closed embedding onto the invariant torus
-`{x | ∀ i, oscillatorAction (m i) (ν i) (x i) = I i}`
-(`TauCeti.isClosedEmbedding_oscillatorTorusEmbedding`, `TauCeti.range_oscillatorTorusEmbedding`).
+/-- The action–angle parametrization of the torus of actions {lean}`I`: the angle torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^\iota` is sent to the point
+$`\operatorname{oscillatorActionAngle}(m(i), \nu(i), (\varphi(i), I(i)))` in the $`i`-th phase
+plane. For positive masses, frequencies and actions it is a closed embedding onto the invariant
+torus $`\{x \mid \forall i, \operatorname{oscillatorAction}(m(i), \nu(i), x(i)) = I(i)\}`
+({forward}`TauCeti.isClosedEmbedding_oscillatorTorusEmbedding`,
+{forward}`TauCeti.range_oscillatorTorusEmbedding`).
 -/
 def oscillatorTorusEmbedding (m ν I : ι → ℝ) (φ : ι → AddCircle (2 * π)) :
     ι → ℝ × ℝ :=
   fun i ↦ (periodic_oscillatorActionAngle (m i) (ν i) (I i)).lift (φ i)
 
-/-- The `i`-th coordinate of `oscillatorTorusEmbedding` at an angle `a` whose `i`-th entry is the
-class of `φ : ℝ` is the action–angle parametrization at `(φ, I i)`. This form applies to an
-arbitrary angle `a`; it is not a simp lemma because `φ` does not occur on the left-hand side. -/
+/-- The {lean}`i`-th coordinate of {name}`oscillatorTorusEmbedding` at an angle {lean}`a` whose
+{lean}`i`-th entry is the class of $`\varphi : \mathbb{R}` is the action–angle parametrization at
+{lean}`(φ, I i)`. This form applies to an arbitrary angle {lean}`a`; it is not a simp lemma because
+{lean}`φ` does not occur on the left-hand side. -/
 theorem oscillatorTorusEmbedding_apply_of_coe_eq {a : ι → AddCircle (2 * π)} {i : ι} {φ : ℝ}
     (h : (φ : AddCircle (2 * π)) = a i) :
     oscillatorTorusEmbedding m ν I a i = oscillatorActionAngle (m i) (ν i) (φ, I i) := by
@@ -488,8 +513,8 @@ theorem oscillatorTorusEmbedding_apply_of_coe_eq {a : ι → AddCircle (2 * π)}
   rw [← h]
   exact (periodic_oscillatorActionAngle _ _ _).lift_coe φ
 
-/-- On angles lifted from `ι → ℝ`, `oscillatorTorusEmbedding` is the action–angle
-parametrization in each coordinate. -/
+/-- On angles lifted from $`\iota \to \mathbb{R}`, {name}`oscillatorTorusEmbedding` is the
+action–angle parametrization in each coordinate. -/
 @[simp]
 theorem oscillatorTorusEmbedding_coe (m ν I : ι → ℝ) (φ : ι → ℝ) :
     oscillatorTorusEmbedding m ν I (fun i ↦ (φ i : AddCircle (2 * π))) =
@@ -522,8 +547,8 @@ theorem injective_oscillatorTorusEmbedding (hm : ∀ i, 0 < m i) (hν : ∀ i, 0
   rw [← hα, ← hβ, ← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
   exact h
 
-/-- For positive masses and frequencies and nonnegative actions `I`, the action–angle
-parametrization covers exactly the level set of the actions `I`. -/
+/-- For positive masses and frequencies and nonnegative actions {lean}`I`, the action–angle
+parametrization covers exactly the level set of the actions {lean}`I`. -/
 theorem range_oscillatorTorusEmbedding (hm : ∀ i, 0 < m i) (hν : ∀ i, 0 < ν i)
     (hI : ∀ i, 0 ≤ I i) :
     range (oscillatorTorusEmbedding m ν I) =

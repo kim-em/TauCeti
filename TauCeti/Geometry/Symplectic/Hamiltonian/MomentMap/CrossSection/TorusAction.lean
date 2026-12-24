@@ -11,71 +11,81 @@ public import TauCeti.Geometry.Manifold.GroupAction.Restrict
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
 import TauCeti.Geometry.Lie.Adjoint.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torus action on the symplectic cross-section `{x ∈ U | μ x ∈ 𝔪°}`
+# The torus action on the symplectic cross-section $`\{x \in U \mid \mu x \in \mathfrak{m}^\circ\}`
 
-Let `T` be a commutative subgroup of a Lie group `G`, for instance a torus, let `B` be an
-`Ad`-invariant form with trivial left radical on `𝔤`, and let `𝔤 = t + Σ F_i` be a root-plane
-decomposition over the image `t` of the Lie algebra of `T`, with nonzero roots `α_i` and
-`𝔪 = ⨆ i, F_i`. Let `G` act on `M` and let `μ : M → 𝔤*` be coadjoint-equivariant, such as the
-moment map of a Hamiltonian `G`-space (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). For an open
-set `U ⊆ M`, the cross-section `Y = {x ∈ U | μ(x) ∈ 𝔪°}` is an embedded submanifold as soon as
-`v ↦ dμ_x(v)|_𝔪` is surjective at each of its points
-(`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`), and a symplectic one when `μ(x)` is
-the covector of a regular point of `t` there
-(`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`). This file shows that the torus `T` acts on it, and that `Y`
-then carries Hamiltonian torus data. This is the input for deducing Kirwan's convexity theorem for
-`G` from the convexity theorem for `T` on such cross-sections.
+Let $`T` be a commutative subgroup of a Lie group $`G`, for instance a torus, let $`B` be an
+{name}`TauCeti.Lie.Ad`-invariant form with trivial left radical on $`\mathfrak{g}`, and let
+$`\mathfrak{g} = t + \Sigma F_i` be a root-plane decomposition over the image $`t` of the Lie
+algebra of $`T`, with nonzero roots $`\alpha_i` and $`\mathfrak{m} = \bigvee_i F_i`. Let $`G` act on
+$`M` and let $`\mu : M \to \mathfrak{g}^*` be coadjoint-equivariant, such as the moment map of a
+Hamiltonian $`G`-space ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). For an open set
+$`U \subseteq M`, the cross-section $`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` is an
+embedded submanifold as soon as $`v \mapsto d\mu_x(v)|_{\mathfrak{m}}` is surjective at each of its
+points ({name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`), and a symplectic one
+when $`\mu(x)` is the covector of a regular point of $`t` there
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition)}`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). This file shows that the torus $`T`
+acts on it, and that $`Y` then carries Hamiltonian torus data. This is the input for deducing
+Kirwan's convexity theorem for $`G` from the convexity theorem for $`T` on such cross-sections.
 
-* **The action.** Every covector vanishing on `𝔪` is fixed by `T`
-  (`TauCeti.IsRootPlaneDecomposition.le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`),
-  so `μ (g • y) = μ y` for `g ∈ T` and `y ∈ Y`. If `U` is `T`-invariant, then so is `Y`, and `T`
-  acts on it (`TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`); this needs no openness of
-  `U` and no smooth structure on `M`. For a Lie group structure on `T` whose inclusion into `G` is
-  smooth, the action is smooth for the submanifold structure of `Y`
-  (`TauCeti.IsRootPlaneDecomposition.contMDiffSMul_crossSection`).
-* **The Hamiltonian torus action.** If `T` preserves `σ`, the restriction `x ↦ μ(x) ∘ dι` of `μ`
-  along the differential `dι` of the inclusion `ι : T → G` is a moment map of the action of `T`
-  on `M`, invariant since `T` is commutative, and pulling back along the `T`-equivariant inclusion
-  of `Y` gives `Y` Hamiltonian torus data: an equivariant moment map `y ↦ μ(y) ∘ dι` for the
-  `T`-invariant form `σ|_Y` (`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`).
-  When `σ` is nondegenerate and `μ(y)` is the covector of a regular point of `t` at every point
-  of `Y`, the form `σ|_Y` is symplectic
-  (`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`).
-* **Regularity over regular covectors.** If `σ` is nondegenerate and `μ(y)` is the covector
-  `B p` of a regular point `p ∈ t` at every point `y` of `Y`, then `Y` is regular
-  (`forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero`, in the namespace
-  `TauCeti.IsRootPlaneDecomposition`), so carries the submanifold structure above.
+* *The action.* Every covector vanishing on $`\mathfrak{m}` is fixed by $`T`
+  ({name}`TauCeti.IsRootPlaneDecomposition.le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`),
+  so $`\mu (g \cdot y) = \mu y` for $`g \in T` and $`y \in Y`. If $`U` is $`T`-invariant, then so is
+  $`Y`, and $`T` acts on it ({forward}`TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`);
+  this needs no openness of $`U` and no smooth structure on $`M`. For a Lie group structure on $`T`
+  whose inclusion into $`G` is smooth, the action is smooth for the submanifold structure of $`Y`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.contMDiffSMul_crossSection`).
+* *The Hamiltonian torus action.* If $`T` preserves $`\sigma`, the restriction
+  $`x \mapsto \mu(x) \circ d\iota` of $`\mu` along the differential $`d\iota` of the inclusion
+  $`\iota : T \to G` is a moment map of the action of $`T` on $`M`, invariant since $`T` is
+  commutative, and pulling back along the $`T`-equivariant inclusion of $`Y` gives $`Y` Hamiltonian
+  torus data: an equivariant moment map $`y \mapsto \mu(y) \circ d\iota` for the $`T`-invariant form
+  $`\sigma|_Y` ({forward}`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`). When
+  $`\sigma` is nondegenerate and $`\mu(y)` is the covector of a regular point of $`t` at every point
+  of $`Y`, the form $`\sigma|_Y` is symplectic
+  ({name (full := TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition)}`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`).
+* *Regularity over regular covectors.* If $`\sigma` is nondegenerate and $`\mu(y)` is the covector
+  $`B(p)` of a regular point $`p \in t` at every point $`y` of $`Y`, then $`Y` is regular
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero)}`forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`), so carries the submanifold structure
+  above.
 
 Over the open Weyl chamber of a maximal torus, the cross-section is regular and the stabilizers of
-the action of `T` are those of `G`; these results need the Weyl chamber and are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.TorusAction`.
+the action of $`T` are those of $`G`; these results need the Weyl chamber and are in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.TorusAction`.
 
 ## Main definitions
 
-* `TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`: the action of `T` on the
-  cross-section `{x ∈ U | μ(x) ∈ 𝔪°}` of a `T`-invariant set `U`.
-* `TauCeti.IsRootPlaneDecomposition.crossSectionSubtype`: its inclusion into `M`, equivariant
-  along the inclusion `T → G`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`: the action of $`T` on the
+  cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` of a $`T`-invariant set $`U`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.crossSectionSubtype`: its inclusion into $`M`,
+  equivariant along the inclusion $`T \to G`.
 
 ## Main results
 
-All in the namespace `TauCeti.IsRootPlaneDecomposition`.
+All in the namespace {name}`TauCeti.IsRootPlaneDecomposition`.
 
-* `apply_coe_smul_crossSection`: the action of `T` on the cross-section preserves `μ`.
-* `continuousSMul_crossSection`: `T` acts continuously on the cross-section.
-* `forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero`: the cross-section is
-  regular when `μ` takes values `B p` at regular points `p ∈ t` on it.
-* `contMDiffSMul_crossSection`: `T` acts smoothly on the cross-section.
-* `hamiltonianTorusData_crossSection`: the cross-section carries Hamiltonian torus data.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.apply_coe_smul_crossSection)}`apply_coe_smul_crossSection`:
+  the action of $`T` on the cross-section preserves $`\mu`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.continuousSMul_crossSection)}`continuousSMul_crossSection`:
+  $`T` acts continuously on the cross-section.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero)}`forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero`:
+  the cross-section is regular when $`\mu` takes values $`B(p)` at regular points $`p \in t` on it.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.contMDiffSMul_crossSection)}`contMDiffSMul_crossSection`:
+  $`T` acts smoothly on the cross-section.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection)}`hamiltonianTorusData_crossSection`:
+  the cross-section carries Hamiltonian torus data.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
 -/
 
@@ -114,9 +124,10 @@ variable {M : Type*} [MulAction G M] {μ : M → Dual ℝ (GroupLieAlgebra I G)}
   (hα : ∀ i, α i ≠ 0)
   (hμ : ∀ (g : G) (x : M), μ (g • x) = coadjointRepresentation ℝ I G g (μ x))
 
-/-- **The torus action on a cross-section.** If the set `U` is invariant under the torus `T`, then
-so is the cross-section `{x ∈ U | μ(x) ∈ 𝔪°}`, where `𝔪 = ⨆ i, F i` is the sum of the root planes,
-and `T` acts on it by `g • y = (g : G) • y`. -/
+/-- *The torus action on a cross-section.* If the set {lean}`U` is invariant under the torus
+{lean}`T`, then so is the cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}`, where
+$`\mathfrak{m} = \bigvee_i F_i` is the sum of the root planes, and {lean}`T` acts on it by
+$`g \cdot y = (g : G) \cdot y`. -/
 @[instance_reducible]
 def crossSectionMulAction (U : Set M) (hU : ∀ g ∈ T, ∀ x ∈ U, g • x ∈ U) :
     MulAction T {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator} where
@@ -130,7 +141,7 @@ def crossSectionMulAction (U : Set M) (hU : ∀ g ∈ T, ∀ x ∈ U, g • x �
 
 variable (U : Set M) (hU : ∀ g ∈ T, ∀ x ∈ U, g • x ∈ U)
 
-/-- The torus acts on the cross-section as it acts on `M`. -/
+/-- The torus acts on the cross-section as it acts on {lean}`M`. -/
 @[simp]
 theorem coe_smul_crossSection (g : T)
     (y : {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator}) :
@@ -138,7 +149,7 @@ theorem coe_smul_crossSection (g : T)
     ((g • y : {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator}) : M) = (g : G) • (y : M) :=
   (rfl)
 
-/-- The torus action on the cross-section preserves the values of `μ`. -/
+/-- The torus action on the cross-section preserves the values of {lean}`μ`. -/
 theorem apply_coe_smul_crossSection (g : T)
     (y : {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator}) :
     letI := hD.crossSectionMulAction hB hsep ht hα hμ U hU
@@ -148,7 +159,8 @@ theorem apply_coe_smul_crossSection (g : T)
     (le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator ht hD hB hsep hα
       y.property.2 g.property)
 
-/-- If `G` acts continuously on `M`, then the torus acts continuously on the cross-section. -/
+/-- If {lean}`G` acts continuously on {lean}`M`, then the torus acts continuously on the
+cross-section. -/
 theorem continuousSMul_crossSection [TopologicalSpace M] [ContinuousSMul G M] :
     letI := hD.crossSectionMulAction hB hsep ht hα hμ U hU
     ContinuousSMul T {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator} :=
@@ -156,8 +168,10 @@ theorem continuousSMul_crossSection [TopologicalSpace M] [ContinuousSMul G M] :
   (Topology.IsInducing.induced Subtype.val).continuousSMul (f := ((↑) : T → G))
     continuous_subtypeVal fun {_ _} ↦ rfl
 
-/-- **The inclusion of a cross-section** `{x ∈ U | μ(x) ∈ 𝔪°}` into `M`, equivariant along the
-inclusion `T → G` for the action `TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`. -/
+/-- *The inclusion of a cross-section* $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` into
+{lean}`M`, equivariant along the inclusion $`T \to G` for the action
+{name}`TauCeti.IsRootPlaneDecomposition.crossSectionMulAction`.
+-/
 def crossSectionSubtype :
     letI := hD.crossSectionMulAction hB hsep ht hα hμ U hU
     {x : M // x ∈ U ∧ μ x ∈ (⨆ i, F i).dualAnnihilator} →ₑ[((↑) : T → G)] M :=
@@ -165,7 +179,7 @@ def crossSectionSubtype :
   { toFun := Subtype.val
     map_smul' := fun _ _ ↦ rfl }
 
-/-- The inclusion of a cross-section is `Subtype.val`. -/
+/-- The inclusion of a cross-section is {name}`Subtype.val`. -/
 @[simp]
 theorem coe_crossSectionSubtype :
     ⇑(hD.crossSectionSubtype hB hsep ht hα hμ U hU) = Subtype.val :=
@@ -184,11 +198,12 @@ variable [CompleteSpace E] {E' H' : Type*}
   [ContMDiffSMul I I' ∞ G M] {σ : SmoothTwoForm I' M} {μ : M → Dual ℝ (GroupLieAlgebra I G)}
 
 omit [I.Boundaryless] [T2Space G] in
-/-- **The cross-section over regular covectors is regular.** If `σ` is nondegenerate and every
-point `x` of the cross-section `{x ∈ U | μ x ∈ 𝔪°}` has `μ x = B p` for a regular point `p ∈ t`,
-`α_i(p) ≠ 0` for every `i`, then `v ↦ dμ_x(v)|_𝔪` is surjective at every point of the
-cross-section, so that it carries the submanifold structure
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
+/-- *The cross-section over regular covectors is regular.* If {lean}`σ` is nondegenerate and every
+point {lean}`x` of the cross-section $`\{x \in U \mid \mu x \in \mathfrak{m}^\circ\}` has
+$`\mu x = B p` for a regular point $`p \in t`, $`\alpha_i(p) \ne 0` for every $`i`, then
+$`v \mapsto d\mu_x(v)|_{\mathfrak{m}}` is surjective at every point of the cross-section, so that it
+carries the submanifold structure
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
 theorem forall_surjective_dualRestrict_comp_differential_of_forall_apply_ne_zero
     (h : σ.IsEquivariantMomentMap μ) (hD : IsRootPlaneDecomposition B t α F J)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -227,10 +242,10 @@ variable [CompleteSpace E] {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 
   (hTs : ContMDiff IT I ∞ (Subtype.val : T → G))
 
 include hTs in
-/-- **The torus acts smoothly on the cross-section.** For a manifold structure on `T` whose
-inclusion into `G` is smooth, such as its closed-subgroup Lie group structure, and the submanifold
-structure of the cross-section `{x ∈ U | μ(x) ∈ 𝔪°}` of a `T`-invariant open set `U`, the action of
-`T` on the cross-section is smooth. -/
+/-- *The torus acts smoothly on the cross-section.* For a manifold structure on {lean}`T` whose
+inclusion into {lean}`G` is smooth, such as its closed-subgroup Lie group structure, and the
+submanifold structure of the cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` of a
+{lean}`T`-invariant open set {lean}`U`, the action of {lean}`T` on the cross-section is smooth. -/
 theorem contMDiffSMul_crossSection :
     letI := h.crossSectionChartedSpace hreg hn
     letI := hD.crossSectionMulAction hB hsep ht hα h.apply_smul U hU
@@ -241,11 +256,13 @@ theorem contMDiffSMul_crossSection :
   (h.isSmoothEmbedding_coe_crossSection hreg hn).contMDiffSMul hTs fun _ _ ↦ rfl
 
 include hTs in
-/-- **Hamiltonian torus data on the cross-section.** Let `T` preserve `σ`, and give `T` a Lie
-group structure whose inclusion `ι : T → G` is smooth. Then the cross-section
-`Y = {x ∈ U | μ(x) ∈ 𝔪°}` of a `T`-invariant open set `U`, with its submanifold structure, the
-restricted form `σ|_Y` and the action of `T`, carries Hamiltonian torus data with moment map
-`y ↦ μ(y) ∘ dι`, where `dι` is the differential of `ι` at the identity. -/
+/-- *Hamiltonian torus data on the cross-section.* Let {lean}`T` preserve {lean}`σ`, and give
+{lean}`T` a Lie group structure whose inclusion $`\iota : T \to G` is smooth. Then the cross-section
+$`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` of a {lean}`T`-invariant open set {lean}`U`,
+with its submanifold structure, the restricted form $`\sigma|_Y` and the action of {lean}`T`,
+carries Hamiltonian torus data with moment map $`y \mapsto \mu(y) \circ d\iota`, where $`d\iota` is
+the differential of {lean}`ι` at the identity.
+-/
 theorem hamiltonianTorusData_crossSection [CompleteSpace ET] [LieGroup IT (minSmoothness ℝ 3) T]
     (hσ : ∀ g ∈ T, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :

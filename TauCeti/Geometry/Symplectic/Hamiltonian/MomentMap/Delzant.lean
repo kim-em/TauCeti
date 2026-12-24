@@ -9,77 +9,90 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Lattice
 public import TauCeti.Geometry.Toric.Delzant.VertexCone
 import TauCeti.Geometry.Toric.Delzant.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment polytope of a symplectic toric manifold is Delzant
 
-Let a torus `G`, a compact connected commutative Lie group with Lie algebra `𝔤`, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. Let `i : N →+ 𝔤` be an integral
-lattice which is the period lattice of `G`: `exp (2π ξ) = 1` exactly when `ξ ∈ i(N)`. This file
-proves that the moment polytope `Δ = conv μ(M)` is a Delzant polytope for this lattice
-(`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`):
-it is cut out by finitely many inequalities `⟨y, i(u)⟩ ≥ c` with primitive inward normals `u ∈ N`,
-exactly `dim G` of them active at each vertex, with normals forming a `ℤ`-basis of `N`.
+Let a torus $`G`, a compact connected commutative Lie group with Lie algebra $`\mathfrak{g}`, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. Let $`i : N \to \mathfrak{g}`, an additive group homomorphism, be an integral
+lattice which is the period lattice of $`G`: $`\exp(2\pi \xi) = 1` exactly when $`\xi \in i(N)`.
+This file proves that the moment polytope $`\Delta = \operatorname{conv} \mu(M)` is a Delzant
+polytope for this lattice
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`):
+it is cut out by finitely many inequalities $`\langle y, i(u)\rangle \ge c` with primitive inward
+normals $`u \in N`, exactly $`\dim G` of them active at each vertex, with normals forming a
+$`\mathbb{Z}`-basis of $`N`.
 
-The vertices of `Δ` are the images of the finitely many fixed points
-(`TauCeti.SmoothTwoForm.IsMomentMap.bijOn_fixedPoints_extremePoints_convexHull_range`), so by
-`TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq` it suffices to show that `Δ` has a smooth
-corner at the image `v = μ(p)` of each fixed point `p`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints`).
-This is read off the weight normal form at `p`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a chart `z = (q, p)` of `M` at
-`p` onto a ball of `ℂⁿ`, the group acts by rotating `zₖ` by the character `χₖ` with real weight
-`αₖ`, and `μ = μ(p) - ½ Σₖ |zₖ|² αₖ`.
+The vertices of $`\Delta` are the images of the finitely many fixed points
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.bijOn_fixedPoints_extremePoints_convexHull_range`), so by
+{name}`TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq` it suffices to show that $`\Delta`
+has a smooth corner at the image $`v = \mu(p)` of each fixed point $`p`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints`).
+This is read off the weight normal form at $`p`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a chart $`z = (q, p)` of
+$`M` at $`p` onto a ball of $`\mathbb{C}^n`, the group acts by rotating $`z_k` by the character
+$`\chi_k` with real weight $`\alpha_k`, and $`\mu = \mu(p) - \frac{1}{2} \sum_k |z_k|^2 \alpha_k`.
 
-* **The weights are dual to a lattice basis.** An element `ξ ∈ 𝔤` which rotates every coordinate
-  by a multiple of `2π` fixes the chart pointwise. By the identity principle for compact group
-  actions (`TauCeti.eq_one_of_eventuallyEq_id`) and effectiveness, `exp ξ = 1`, so
-  `ξ ∈ 2π i(N)`. That is,
-  the local model is an effective action of `𝔤 / 2π i(N)`, and its `n = dim G` weights are dual to
-  a `ℤ`-basis `b` of `N` (`TauCeti.exists_basis_iff_forall_weightRotation_eq_id_iff`).
-* **The corner inequalities hold globally.** For `ξ` on which every weight is positive, `μ^ξ` has a
-  local maximum at `p`; when the one-parameter subgroup of `ξ` is moreover dense in `G`, `μ^ξ` is a
-  Morse function with even indices, so this local maximum is global
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isMaxOn_of_isLocalMax`). Such `ξ` are dense in the open cone
-  of positive weights, so by continuity `μ^ξ ≤ μ^ξ(p)` on `M` for every `ξ` in its closure
-  (`TauCeti.SmoothTwoForm.IsMomentMap.apply_le_apply_of_mem_closure`), in particular for
-  `ξ = i(bₖ)`. Hence `Δ` lies in the cone `{y | y(i(bₖ)) ≤ v(i(bₖ)) for all k}`.
-* **The chart fills the cone near `v`.** The image of the weight model is exactly the simplicial
-  cone of `b` (`TauCeti.range_weightMomentMap_of_basis`), and a point of the cone at distance
-  `Σₖ -2 ⟨y - v, i(bₖ)⟩ < r²` from `v` is the image of a point of the chart ball of radius `r`.
+* *The weights are dual to a lattice basis.* An element $`\xi \in \mathfrak{g}` which rotates every
+  coordinate by a multiple of $`2\pi` fixes the chart pointwise. By the identity principle for
+  compact group actions
+  ({name (scope := "TauCeti.Geometry.Manifold.GroupAction.IdentityPrinciple")}`TauCeti.eq_one_of_eventuallyEq_id`)
+  and effectiveness, $`\exp \xi = 1`, so $`\xi \in 2\pi i(N)`. That is, the local model is an
+  effective action of $`\mathfrak{g} / 2\pi i(N)`, and its $`n = \dim G` weights are dual to a
+  $`\mathbb{Z}`-basis $`b` of $`N`
+  ({name}`TauCeti.exists_basis_iff_forall_weightRotation_eq_id_iff`).
+* *The corner inequalities hold globally.* For $`\xi` on which every weight is positive,
+  $`\mu^{\xi}` has a local maximum at $`p`; when the one-parameter subgroup of $`\xi` is moreover
+  dense in $`G`, $`\mu^{\xi}` is a Morse function with even indices, so this local maximum is global
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isMaxOn_of_isLocalMax`). Such $`\xi` are dense in the
+  open cone of positive weights, so by continuity $`\mu^{\xi} \le \mu^{\xi}(p)` on $`M` for every
+  $`\xi` in its closure ({name}`TauCeti.SmoothTwoForm.IsMomentMap.apply_le_apply_of_mem_closure`),
+  in particular for $`\xi = i(b_k)`. Hence $`\Delta` lies in the cone
+  $`\{y \mid y(i(b_k)) \le v(i(b_k)) \text{ for all } k\}`.
+* *The chart fills the cone near $`v`.* The image of the weight model is exactly the simplicial cone
+  of $`b` ({name}`TauCeti.range_weightMomentMap_of_basis`), and a point of the cone at distance
+  $`\Sigma_k -2 \langle y - v, i(b_k)\rangle < r^2` from $`v` is the image of a point of the chart
+  ball of radius $`r`.
 
-So near `v` the polytope `Δ` is the cone with inward normals `-bₖ`, a `ℤ`-basis of `N`.
+So near $`v` the polytope $`\Delta` is the cone with inward normals $`-b_k`, a $`\mathbb{Z}`-basis
+of $`N`.
 
-This is the polytope half of Delzant's theorem that the moment image of a symplectic toric
-manifold is a Delzant polytope; the other half is convexity of `μ(M)` itself, `μ(M) = Δ`, which is
+This is the polytope half of Delzant's theorem that the moment image of a symplectic toric manifold
+is a Delzant polytope; the other half is convexity of $`\mu(M)` itself, $`\mu(M) = \Delta`, which is
 the Atiyah–Guillemin–Sternberg convexity theorem.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_basis_apply_eq_coord`: the weights of a weight chart at a fixed point are dual to a
-  `ℤ`-basis of the lattice.
-* `eventually_mem_convexHull_range_iff_of_apply_eq_coord`: near the image of a fixed point, the
-  moment polytope is the simplicial cone of the basis dual to the weights of any weight chart there.
-* `exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints`: at the image of a fixed point,
-  the moment polytope is cut out by inequalities whose inward normals form a `ℤ`-basis of the
-  lattice.
-* `existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`: the moment polytope of a
-  symplectic toric manifold is a Delzant polytope, with a unique facet presentation.
-* `existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range_periodLattice`: the same for the
-  period lattice `TauCeti.periodLatticeMap I G` of `G` itself.
-* `closure_interior_convexHull_range`: the moment polytope is the closure of its interior, as
-  every Delzant polytope is.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_basis_apply_eq_coord)}`exists_basis_apply_eq_coord`:
+  the weights of a weight chart at a fixed point are dual to a $`\mathbb{Z}`-basis of the lattice.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_convexHull_range_iff_of_apply_eq_coord)}`eventually_mem_convexHull_range_iff_of_apply_eq_coord`:
+  near the image of a fixed point, the moment polytope is the simplicial cone of the basis dual to
+  the weights of any weight chart there.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints)}`exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints`:
+  at the image of a fixed point, the moment polytope is cut out by inequalities whose inward normals
+  form a $`\mathbb{Z}`-basis of the lattice.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range)}`existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`:
+  the moment polytope of a symplectic toric manifold is a Delzant polytope, with a unique facet
+  presentation.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range_periodLattice)}`existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range_periodLattice`:
+  the same for the period lattice {name}`TauCeti.periodLatticeMap` for $`I` and $`G` of $`G` itself.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.closure_interior_convexHull_range)}`closure_interior_convexHull_range`:
+  the moment polytope is the closure of its interior, as every Delzant polytope is.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 28.2 and Sections 27–29.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (the local form of the moment map at a fixed point).
 -/
 
@@ -118,9 +131,10 @@ variable {p : M} {n : ℕ} {χ : Fin n → G →ₜ* Circle} {α : Fin n → Str
     M (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ∞}
 
 omit [I.Boundaryless] [IsTopologicalGroup G] [PreconnectedSpace G] in
-/-- **The weights at a fixed point are dual to a lattice basis.** In a weight chart at a fixed point
-of a symplectic toric manifold, for an integral lattice `i : N →+ 𝔤` with `exp (2π ξ) = 1` exactly
-when `ξ ∈ i(N)`, the weights `α` are dual to a `ℤ`-basis `b` of `N`. -/
+/-- *The weights at a fixed point are dual to a lattice basis.* In a weight chart at a fixed point
+of a symplectic toric manifold, for an integral lattice $`i : N \to \mathfrak{g}`, an additive group
+homomorphism, with $`\exp(2\pi \xi) = 1` exactly when $`\xi \in i(N)`, the weights {lean}`α` are
+dual to a $`\mathbb{Z}`-basis $`b` of {lean}`N`. -/
 theorem exists_basis_apply_eq_coord (hi : Toric.IsIntegralLattice i)
     (hperiod : ∀ ξ : E, mulInvariantExp (I := I) (G := G) ((2 * π) • ξ) = 1 ↔ ξ ∈ range i)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E)
@@ -154,9 +168,9 @@ theorem exists_basis_apply_eq_coord (hi : Toric.IsIntegralLattice i)
     obtain ⟨k, hk⟩ := hint j (i m) ((hperiod (i m)).2 (mem_range_self m))
     exact ⟨k, by rw [map_smul, hk, smul_eq_mul, mul_comm]⟩
 
-/-- **Components with nonnegative weights are maximal at the fixed point.** In a weight chart at a
-fixed point `p` of a symplectic toric manifold, if every weight is nonnegative on `ξ`, then `μ^ξ`
-attains its maximum at `p`. -/
+/-- *Components with nonnegative weights are maximal at the fixed point.* In a weight chart at a
+fixed point {lean}`p` of a symplectic toric manifold, if every weight is nonnegative on {lean}`ξ`,
+then $`\mu^{\xi}` attains its maximum at {lean}`p`. -/
 private theorem apply_le_apply_of_forall_nonneg
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -194,12 +208,14 @@ private theorem apply_le_apply_of_forall_nonneg
   rw [← hA, map_add, map_smul, hξ₁]
   simpa [hA] using add_pos_of_nonneg_of_pos (hξ k) ht
 
-/-- **Near the image of a fixed point, the moment polytope is the cone of a weight chart.** Let a
-torus `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. In a weight chart at a
-fixed point `p`, onto the ball of radius `r`, whose weights `α` are dual to a `ℤ`-basis `b` of the
-integral lattice `i : N →+ 𝔤`, the moment polytope `conv μ(M)` is cut out near `v = μ(p)` by the
-inequalities `⟨y, i(b_k)⟩ ≤ ⟨v, i(b_k)⟩`. -/
+/-- *Near the image of a fixed point, the moment polytope is the cone of a weight chart.* Let a
+torus {lean}`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M = 2 \dim G`. In a weight chart at a fixed point {lean}`p`, onto the ball of radius
+{lean}`r`, whose weights {lean}`α` are dual to a $`\mathbb{Z}`-basis {lean}`b` of the integral
+lattice $`i : N \to \mathfrak{g}`, an additive group homomorphism,, the moment polytope
+$`\operatorname{conv} \mu(M)` is cut out near $`v = \mu(p)` by the inequalities
+$`\langle y, i(b_k)\rangle \le \langle v, i(b_k)\rangle`. -/
 theorem eventually_mem_convexHull_range_iff_of_apply_eq_coord
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -252,12 +268,14 @@ end WeightChart
 
 /-! ### Smooth corners and the Delzant property -/
 
-/-- **The moment polytope has a smooth corner at the image of each fixed point.** Let a torus `G`
-act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`; let `i : N →+ 𝔤` be an integral
-lattice with `exp (2π ξ) = 1` exactly when `ξ ∈ i(N)`. At the image `v = μ(p)` of a fixed point
-`p`, there is a `ℤ`-basis `s` of `N` such that near `v` the moment polytope `conv μ(M)` is cut out
-by the inequalities `⟨v, i(u)⟩ ≤ ⟨y, i(u)⟩` for `u ∈ s`. -/
+/-- *The moment polytope has a smooth corner at the image of each fixed point.* Let a torus
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`;
+let $`i : N \to \mathfrak{g}`, an additive group homomorphism, be an integral lattice with
+$`\exp(2\pi \xi) = 1` exactly when $`\xi \in i(N)`. At the image $`v = \mu(p)` of a fixed point
+{lean}`p`, there is a $`\mathbb{Z}`-basis $`s` of {lean}`N` such that near $`v` the moment polytope
+$`\operatorname{conv} \mu(M)` is cut out by the inequalities
+$`\langle v, i(u)\rangle \le \langle y, i(u)\rangle` for $`u \in s`. -/
 theorem exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -282,12 +300,14 @@ theorem exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints
   simp only [forall_mem_range, hb', map_neg, neg_le_neg_iff]
   exact hy
 
-/-- **The moment polytope of a symplectic toric manifold is Delzant.** Let a torus `G` act smoothly
-and effectively on a nonempty compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`; let `i : N →+ 𝔤` be an integral
-lattice with `exp (2π ξ) = 1` exactly when `ξ ∈ i(N)`. Then the moment polytope `conv μ(M)` is a
-Delzant polytope: there is a unique finite set `F` of pairs (inward normal, support constant) whose
-Delzant presentation cuts out `conv μ(M)`. -/
+/-- *The moment polytope of a symplectic toric manifold is Delzant.* Let a torus {lean}`G` act
+smoothly and effectively on a nonempty compact connected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`; let
+$`i : N \to \mathfrak{g}`, an additive group homomorphism, be an integral lattice with
+$`\exp(2\pi \xi) = 1` exactly when $`\xi \in i(N)`. Then the moment polytope
+$`\operatorname{conv} \mu(M)` is a Delzant polytope: there is a unique finite set $`F` of pairs
+(inward normal, support constant) whose Delzant presentation cuts out $`\operatorname{conv} \mu(M)`.
+-/
 theorem existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range [Nonempty M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -322,10 +342,11 @@ theorem existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range [Nonempty M]
   obtain ⟨p, hp, rfl⟩ := extremePoints_convexHull_subset hv
   exact h.exists_eventually_mem_convexHull_range_iff_of_mem_fixedPoints hσ hG hdim hi hperiod hp
 
-/-- **The moment polytope is Delzant for the period lattice.** The moment polytope `conv μ(M)` of a
-symplectic toric manifold is a Delzant polytope for the period lattice
-`Λ_ℤ = {X | exp (2π X) = 1}` of `G` (`TauCeti.periodLattice`), read in `𝔤` through the
-identification of left-invariant derivations with tangent vectors at `1`. -/
+/-- *The moment polytope is Delzant for the period lattice.* The moment polytope
+$`\operatorname{conv} \mu(M)` of a symplectic toric manifold is a Delzant polytope for the period
+lattice $`\Lambda_{\mathbb{Z}} = \{X \mid \exp(2\pi X) = 1\}` of {lean}`G`
+({name}`TauCeti.periodLattice`), read in $`\mathfrak{g}` through the identification of
+left-invariant derivations with tangent vectors at $`1`. -/
 theorem existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range_periodLattice [Nonempty M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -340,11 +361,11 @@ theorem existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range_periodLattice
   h.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range hσ hG hdim
     (isIntegralLattice_periodLatticeMap I G) (mulInvariantExp_two_pi_smul_eq_one_iff I G)
 
-/-- **The moment polytope of a symplectic toric manifold is the closure of its interior.** Let a
-torus `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. Then the moment
-polytope `conv μ(M)` is the closure of its interior: it is a Delzant polytope for the period
-lattice of `G`, hence full-dimensional. -/
+/-- *The moment polytope of a symplectic toric manifold is the closure of its interior.* Let a torus
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`.
+Then the moment polytope $`\operatorname{conv} \mu(M)` is the closure of its interior: it is a
+Delzant polytope for the period lattice of {lean}`G`, hence full-dimensional. -/
 theorem closure_interior_convexHull_range
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

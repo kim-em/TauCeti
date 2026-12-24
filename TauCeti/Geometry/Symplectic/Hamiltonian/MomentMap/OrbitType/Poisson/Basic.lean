@@ -12,73 +12,79 @@ public import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
 
 import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.CanonicalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson brackets on the orbit-type strata of a moment level
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a moment
-map `μ : M → 𝔤*`, and let `K` be a subgroup of `G` preserving `σ`. In the singular reduction of
-Lerman and Sjamaar, a level `μ⁻¹(c)` is cut into the orbit-type pieces `μ⁻¹(c) ∩ M_K`, whose
-tangent spaces are `ker dμ_x ∩ (T_x M)^K`
-(`exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), and each piece is projected onto a stratum of
-the singular reduced space, which carries the symplectic form descended from `σ`. The smooth
-functions on the reduced space are the invariant functions on `M` modulo those vanishing on the
-level, with the Poisson bracket of `M` (`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`).
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+moment map $`\mu : M \to \mathfrak{g}^*`, and let $`K` be a subgroup of $`G` preserving $`\sigma`.
+In the singular reduction of Lerman and Sjamaar, a level $`\mu^{-1}(c)` is cut into the orbit-type
+pieces $`\mu^{-1}(c) \cap M_K`, whose tangent spaces are $`\ker d\mu_x \cap (T_x M)^K`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Level")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`,
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`),
+and each piece is projected onto a stratum of the singular reduced space, which carries the
+symplectic form descended from $`\sigma`. The smooth functions on the reduced space are the
+invariant functions on $`M` modulo those vanishing on the level, with the Poisson bracket of $`M`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SingularPoisson")}`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`).
 This file shows that the strata are compatible with this bracket: the bracket of two invariant
 functions restricts on each stratum to the Poisson bracket of the descended form.
 
-* **Fixed Hamiltonian vectors.** If a group `K` acts by symplectic maps and `f` is invariant under
-  the stabilizer of `x`, then the Hamiltonian vector field `X_f` is fixed at `x` by the
-  differential of every element of that stabilizer: `X_f(x) ∈ (T_x M)^K`
-  (`TauCeti.SmoothTwoForm.hamiltonianVectorField_mem_fixedTangentSubspace`). Indeed each `k • ·`
-  is a symplectomorphism through which `f` factors and which fixes `x`, and Hamiltonian vector
-  fields are natural under symplectomorphisms.
-* **Tangency to the pieces.** If moreover `df_x` vanishes on the generated vector fields `ξ_M(x)`,
-  as for a `G`-invariant `f`, then `X_f(x)` lies in `ker dμ_x` by Noether's theorem, hence in
-  `ker dμ_x ∩ (T_x M)^K`
-  (`hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`).
-* **Descent to the strata.** Let `i : Z → M` have tangent images `ker dμ ∩ (T M)^K`, as the
-  inclusion of an orbit-type piece of a level does, and let `p : Z → Q` and a nondegenerate form
-  `η` on `Q` satisfy `p^* η = i^* σ`, as the projection onto a stratum and its reduced form do.
-  Let `σ` be nondegenerate and `dp_z` surjective. If `f` is `K`-invariant, `df_{i z}` vanishes on
-  every `ξ_M(i z)` and `f ∘ i = F' ∘ p`, then `X_f(i z)` lifts to `Z`, and its lift projects to the
-  Hamiltonian vector field of `F'`
-  (`exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace`,
-  in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`). If `f ∘ i = F' ∘ p` and
-  `g ∘ i = G' ∘ p`, where `g` (but not necessarily `f`) is `K`-invariant with `dg_{i z}` vanishing
-  on every `ξ_M(i z)`, then `{F', G'}(p z) = {f, g}(i z)`
-  (`poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace`, in the same
-  namespace).
+* *Fixed Hamiltonian vectors.* If a group $`K` acts by symplectic maps and $`f` is invariant under
+  the stabilizer of $`x`, then the Hamiltonian vector field $`X_f` is fixed at $`x` by the
+  differential of every element of that stabilizer: $`X_f(x) \in (T_x M)^K`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_mem_fixedTangentSubspace`). Indeed each
+  $`k \cdot \cdot` is a symplectomorphism through which $`f` factors and which fixes $`x`, and
+  Hamiltonian vector fields are natural under symplectomorphisms.
+* *Tangency to the pieces.* If moreover $`df_x` vanishes on the generated vector fields $`\xi_M(x)`,
+  as for a $`G`-invariant $`f`, then $`X_f(x)` lies in $`\ker d\mu_x` by Noether's theorem, hence in
+  $`\ker d\mu_x \cap (T_x M)^K`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace)}`hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`).
+* *Descent to the strata.* Let $`i : Z \to M` have tangent images $`\ker d\mu \cap (T M)^K`, as the
+  inclusion of an orbit-type piece of a level does, and let $`p : Z \to Q` and a nondegenerate form
+  $`\eta` on $`Q` satisfy $`p^* \eta = i^* \sigma`, as the projection onto a stratum and its reduced
+  form do. Let $`\sigma` be nondegenerate and $`dp_z` surjective. If $`f` is $`K`-invariant,
+  $`df_{i z}` vanishes on every $`\xi_M(i z)` and $`f \circ i = F' \circ p`, then $`X_f(i z)` lifts
+  to $`Z`, and its lift projects to the Hamiltonian vector field of $`F'`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace)}`exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). If $`f \circ i = F' \circ p` and
+  $`g \circ i = G' \circ p`, where $`g` (but not necessarily $`f`) is $`K`-invariant with
+  $`dg_{i z}` vanishing on every $`\xi_M(i z)`, then $`\{F', G'\}(p(z)) = \{f, g\}(i(z))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace)}`poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace`,
+  in the same namespace).
 
 These are the analogues on the orbit-type pieces of the reduction of Hamiltonian vector fields and
 Poisson brackets on a regular level
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`,
-`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`), where the tangent spaces
-are the whole kernels `ker dμ`. On a piece the kernel is cut down to its `K`-fixed part, and the
-`K`-invariance of the Hamiltonian is what keeps its vector field inside. No properness,
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`,
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`), where the tangent
+spaces are the whole kernels $`\ker d\mu`. On a piece the kernel is cut down to its $`K`-fixed part,
+and the $`K`-invariance of the Hamiltonian is what keeps its vector field inside. No properness,
 compactness or regularity of the value is needed, and the statements are pointwise.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.hamiltonianVectorField_mem_fixedTangentSubspace`: the Hamiltonian vector
-  field of an invariant function is fixed by the stabilizer.
-* `hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`: it is tangent to the orbit-type pieces of the levels of `μ`.
-* `exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace`,
-  in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`: it descends to the Hamiltonian vector field
-  of the reduced function on a stratum.
-* `poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`: the Poisson bracket of invariant functions restricts on a
-  stratum to the bracket of the reduced form.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_mem_fixedTangentSubspace`: the Hamiltonian
+  vector field of an invariant function is fixed by the stabilizer.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace)}`hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: it is tangent to the orbit-type pieces
+  of the levels of $`\mu`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace)}`exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: it descends to the Hamiltonian vector
+  field of the reduced function on a stratum.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace)}`poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: the Poisson bracket of invariant
+  functions restricts on a stratum to the bracket of the reduced form.
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2 and Theorem 2.1 (the reduced space is a stratified symplectic space:
   each stratum is symplectic and its inclusion is a Poisson map).
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Theorem 15.
 -/
 
@@ -101,11 +107,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {K : Type*} [Group K] [MulAction K M] [ContMDiffConstSMul I ∞ K M] {σ : SmoothTwoForm I M}
 
-/-- **The Hamiltonian vector field of an invariant function is fixed by the stabilizer.** Let a
-group `K` act smoothly on `M`, let the elements of the stabilizer of `x` act by symplectic maps of
-a two-form `σ`, and let `f` be invariant under them. Then the Hamiltonian vector field of `f` at
-`x` is fixed by their differentials at `x`: `X_f(x) ∈ (T_x M)^K`. No nondegeneracy of `σ` and no
-differentiability of `f` is needed. -/
+/-- *The Hamiltonian vector field of an invariant function is fixed by the stabilizer.* Let a group
+{lean}`K` act smoothly on {lean}`M`, let the elements of the stabilizer of {lean}`x` act by
+symplectic maps of a two-form {lean}`σ`, and let {lean}`f` be invariant under them. Then the
+Hamiltonian vector field of {lean}`f` at {lean}`x` is fixed by their differentials at {lean}`x`:
+$`X_f(x) \in (T_x M)^K`. No nondegeneracy of {lean}`σ` and no differentiability of {lean}`f` is
+needed. -/
 theorem hamiltonianVectorField_mem_fixedTangentSubspace {f : M → ℝ} {x : M}
     (hσK : ∀ k ∈ stabilizer K x, σ.IsSymplecticMap σ (k • ·))
     (hfK : ∀ k ∈ stabilizer K x, ∀ y, f (k • y) = f y) :
@@ -145,13 +152,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 include h hσK
 
-/-- **Hamiltonian vector fields of invariant functions are tangent to the orbit-type pieces.** Let
-`μ` be a moment map for `σ`, and let a subgroup `K` of `G` preserve `σ`. If `f` is `K`-invariant
-and `df_x` vanishes on every generated vector field `ξ_M(x)`, as for a `G`-invariant `f`, then the
-Hamiltonian vector field of `f` lies at `x` in `ker dμ_x ∩ (T_x M)^K`. When the stabilizer of `x`
-in `G` is `K`, this is the tangent space at `x` of the orbit-type piece `μ⁻¹(μ x) ∩ M_K`, under the
-hypotheses of `exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq` (in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). -/
+/-- *Hamiltonian vector fields of invariant functions are tangent to the orbit-type pieces.* Let
+{lean}`μ` be a moment map for {lean}`σ`, and let a subgroup {lean}`K` of {lean}`G` preserve
+{lean}`σ`. If {lean}`f` is {lean}`K`-invariant and $`df_x` vanishes on every generated vector field
+$`\xi_M(x)`, as for a {lean}`G`-invariant {lean}`f`, then the Hamiltonian vector field of {lean}`f`
+lies at {lean}`x` in $`\ker d\mu_x \cap (T_x M)^K`. When the stabilizer of {lean}`x` in {lean}`G` is
+{lean}`K`, this is the tangent space at {lean}`x` of the orbit-type piece
+$`\mu^{-1}(\mu x) \cap M_K`, under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Level")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`
+(in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+-/
 theorem hamiltonianVectorField_mem_ker_differential_inf_fixedTangentSubspace {f : M → ℝ} {x : M}
     (hfK : ∀ k ∈ K, ∀ y, f (k • y) = f y)
     (hinv : ∀ ξ, mvfderiv I' f x (InfinitesimalAction.fundamental I G I' M ξ x) = 0) :
@@ -185,13 +196,15 @@ variable [FiniteDimensional ℝ E'] (hσ : σ.IsNondegenerate)
 
 include hσ hpi hrange
 
-/-- **Hamiltonian vector fields descend to the strata.** Let `i : Z → M` have tangent image
-`ker dμ ∩ (T M)^K` at `z`, as the inclusion of an orbit-type piece of a level of `μ` does, and let
-`p^* η = i^* σ` with `η` nondegenerate, as for the projection onto a stratum and its reduced form.
-Let `f ∘ i = F' ∘ p`, where `f` is `K`-invariant and `df` vanishes at `i z` on every generated
-vector field `ξ_M`, as for a `G`-invariant `f`. If `dp` is surjective at `z`, then there is a
-tangent vector `Y` of `Z` at `z` such that `di Y` is the Hamiltonian vector field of `f` at `i z`
-and `dp Y` is the Hamiltonian vector field of `F'` at `p z`. -/
+/-- *Hamiltonian vector fields descend to the strata.* Let $`i : Z \to M` have tangent image
+$`\ker d\mu \cap (T M)^K` at {lean}`z`, as the inclusion of an orbit-type piece of a level of
+{lean}`μ` does, and let $`p^* \eta = i^* \sigma` with {lean}`η` nondegenerate, as for the projection
+onto a stratum and its reduced form. Let $`f \circ i = F' \circ p`, where {lean}`f` is
+{lean}`K`-invariant and $`df` vanishes at {lean}`i z` on every generated vector field $`\xi_M`, as
+for a {lean}`G`-invariant {lean}`f`. If $`dp` is surjective at {lean}`z`, then there is a tangent
+vector $`Y` of {lean}`Z` at {lean}`z` such that $`\operatorname{di}(Y)` is the Hamiltonian vector
+field of {lean}`f` at {lean}`i z` and $`\operatorname{dp}(Y)` is the Hamiltonian vector field of
+{lean}`F'` at {lean}`p z`. -/
 theorem exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_fixedTangentSubspace
     (hη : η.IsNondegenerate) {f : M → ℝ} {F' : Q → ℝ} (hfF : f ∘ i = F' ∘ p)
     (hf : MDifferentiableAt I' 𝓘(ℝ) f (i z)) (hF : MDifferentiableAt I₁ 𝓘(ℝ) F' (p z))
@@ -205,13 +218,14 @@ theorem exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField_of_range_eq_inf_
   exact ⟨Y, hY, hη.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq hi hp hpi
     (hσ.isHamiltonianVectorField_hamiltonianVectorField f) hfF hf hF hsurj hY⟩
 
-/-- **The Poisson bracket restricts to the strata.** Let `i : Z → M` have tangent image
-`ker dμ ∩ (T M)^K` at `z`, as the inclusion of an orbit-type piece of a level of `μ` does, and let
-`p^* η = i^* σ` with `η` nondegenerate, as for the projection onto a stratum and its reduced form.
-Let `f ∘ i = F' ∘ p` and `g ∘ i = G' ∘ p`, where `g` is `K`-invariant and `dg` vanishes at `i z` on
-every generated vector field `ξ_M`, as for a `G`-invariant `g`. If `dp` is surjective at `z`, then
-`{F', G'}(p z) = {f, g}(i z)`: on a stratum, the reduced function of the bracket of two invariant
-functions is the bracket of their reduced functions. -/
+/-- *The Poisson bracket restricts to the strata.* Let $`i : Z \to M` have tangent image
+$`\ker d\mu \cap (T M)^K` at {lean}`z`, as the inclusion of an orbit-type piece of a level of
+{lean}`μ` does, and let $`p^* \eta = i^* \sigma` with {lean}`η` nondegenerate, as for the projection
+onto a stratum and its reduced form. Let $`f \circ i = F' \circ p` and $`g \circ i = G' \circ p`,
+where {lean}`g` is {lean}`K`-invariant and $`dg` vanishes at {lean}`i z` on every generated vector
+field $`\xi_M`, as for a {lean}`G`-invariant {lean}`g`. If $`dp` is surjective at {lean}`z`, then
+$`\{F', G'\}(p(z)) = \{f, g\}(i(z))`: on a stratum, the reduced function of the bracket of two
+invariant functions is the bracket of their reduced functions. -/
 theorem poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace
     (hη : η.IsNondegenerate) {f g : M → ℝ} {F' G' : Q → ℝ}
     (hfF : f ∘ i = F' ∘ p) (hgG : g ∘ i = G' ∘ p) (hf : MDifferentiableAt I' 𝓘(ℝ) f (i z))

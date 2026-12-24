@@ -12,71 +12,76 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Hessian
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Hessian
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm
 import TauCeti.Geometry.Manifold.Morse.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse indices of moment map components at a fixed point, from the weights
 
-Let a compact commutative Lie group `G`, such as a torus, act on a symplectic manifold `(M, σ)`
-with moment map `μ`, and let `p` be a fixed point. The weight normal form
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) gives a chart `z = (q, p)` of `M` at
-`p` with values in `ℂⁿ = ℝⁿ × ℝⁿ` in which
+Let a compact commutative Lie group $`G`, such as a torus, act on a symplectic manifold
+$`(M, \sigma)` with moment map $`\mu`, and let $`p` be a fixed point. The weight normal form
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) gives a chart $`z = (q, p)` of
+$`M` at $`p` with values in $`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n` in which
 
-`μ^ξ = μ^ξ(p) - ½ Σₖ αₖ(ξ) (qₖ² + pₖ²)`
+$`\mu^{\xi} = \mu^{\xi}(p) - \tfrac{1}{2} \sum_k \alpha_k(\xi) (q_k^2 + p_k^2)`
 
-for the weights `αₖ` of the isotropy representation at `p`. This file reads the Morse–Bott data
-of the component `μ^ξ` off the weights:
+for the weights $`\alpha_k` of the isotropy representation at $`p`. This file reads the Morse–Bott
+data of the component $`\mu^{\xi}` off the weights:
 
-* the **Morse index** of `μ^ξ` at `p` is `2 #{k | αₖ(ξ) > 0}`;
-* the **coindex**, the Morse index of `-μ^ξ`, is `2 #{k | αₖ(ξ) < 0}`;
-* the **nullity**, the dimension of the null space of the Hessian, is `2 #{k | αₖ(ξ) = 0}`. That
-  null space is the space of tangent vectors fixed by the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_zero_iff`), so the zero weights
+* the *Morse index* of $`\mu^{\xi}` at $`p` is $`2 \, \#\{k \mid \alpha_k(\xi) > 0\}`;
+* the *coindex*, the Morse index of $`-\mu^{\xi}`, is $`2 \, \#\{k \mid \alpha_k(\xi) < 0\}`;
+* the *nullity*, the dimension of the null space of the Hessian, is $`2 \, \#\{k \mid \alpha_k(\xi) = 0\}`. That null
+  space is the space of tangent vectors fixed by the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_zero_iff`), so the zero weights
   count the fixed tangent directions;
-* `p` is a nondegenerate critical point of `μ^ξ` exactly when `αₖ(ξ) ≠ 0` for every `k`.
+* $`p` is a nondegenerate critical point of $`\mu^{\xi}` exactly when $`\alpha_k(\xi) \ne 0` for
+  every $`k`.
 
-The weights are those of the isotropy representation in a symplectic frame: the differential `L`
-of the chart at `p` is a linear isomorphism `T_p M ≃ ℂⁿ` carrying `σ_p` to the standard form and
-conjugating the differential of each `g ∈ G` at `p` to the rotation `zₖ ↦ χₖ(g) zₖ` by the
-characters with `χₖ (exp ξ) = e^{i αₖ(ξ)}`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weights_manifoldMorseIndex`).
+The weights are those of the isotropy representation in a symplectic frame: the differential $`L` of
+the chart at $`p` is a linear isomorphism $`T_p M \simeq \mathbb{C}^n` carrying $`\sigma_p` to the
+standard form and conjugating the differential of each $`g \in G` at $`p` to the rotation
+$`z_k \mapsto \chi_k(g) z_k` by the characters with $`\chi_k(\exp(\xi)) = e^{i \alpha_k(\xi)}`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weights_manifoldMorseIndex`).
 
-The chart-level statements hold for every chart in which a function `f` is a constant plus the
-weight-model component, at every critical point of `f` in the chart, not just at its centre.
-There the critical Hessian of `f` is the Hessian of the model component
-(`TauCeti.hessianQuadraticForm_weightMomentMap_apply`) pulled back by the differential of the
+The chart-level statements hold for every chart in which a function $`f` is a constant plus the
+weight-model component, at every critical point of $`f` in the chart, not just at its centre. There
+the critical Hessian of $`f` is the Hessian of the model component
+({name}`TauCeti.hessianQuadraticForm_weightMomentMap_apply`) pulled back by the differential of the
 chart, so its indices of inertia are those computed on the model
-(`TauCeti.morseIndex_weightMomentMap_apply`,
-`TauCeti.sigPos_hessianQuadraticForm_weightMomentMap_apply`,
-`TauCeti.radical_hessianQuadraticForm_weightMomentMap_apply`). The critical points of `f` in the
-chart are the points where the model generator `ξ_M` vanishes
-(`TauCeti.mem_criticalPoints_iff_weightGenerator_eq_zero`).
+({name}`TauCeti.morseIndex_weightMomentMap_apply`,
+{name}`TauCeti.sigPos_hessianQuadraticForm_weightMomentMap_apply`,
+{name}`TauCeti.radical_hessianQuadraticForm_weightMomentMap_apply`). The critical points of $`f` in
+the chart are the points where the model generator $`\xi_M` vanishes
+({forward}`TauCeti.mem_criticalPoints_iff_weightGenerator_eq_zero`).
 
 ## Main results
 
-* `TauCeti.mem_criticalPoints_iff_weightGenerator_eq_zero`: in a weight chart, the critical points
-  of `f` are the points where the model generator `ξ_M` vanishes.
-* `TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_of_weightMomentMap`,
-  `TauCeti.equivalent_toQuadraticMap_toBilinForm_criticalHessian_of_weightMomentMap`: in a weight
-  chart, the critical Hessian of `f` is the model Hessian pulled back by the differential of the
+* {forward}`TauCeti.mem_criticalPoints_iff_weightGenerator_eq_zero`: in a weight chart, the critical
+  points of $`f` are the points where the model generator $`\xi_M` vanishes.
+* {forward}`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_of_weightMomentMap`,
+  {forward}`TauCeti.equivalent_toQuadraticMap_toBilinForm_criticalHessian_of_weightMomentMap`: in a
+  weight chart, the critical Hessian of $`f` is the model Hessian pulled back by the differential of
+  the chart.
+* {forward}`TauCeti.manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap`,
+  {forward}`TauCeti.manifoldMorseIndex_neg_eq_two_mul_ncard_neg_of_weightMomentMap`,
+  {forward}`TauCeti.ker_criticalHessian_eq_comap_ker_weightGenerator`,
+  {forward}`TauCeti.finrank_ker_criticalHessian_eq_two_mul_ncard_of_weightMomentMap`,
+  {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_iff_forall_ne_zero_of_weightMomentMap`: the
+  index, coindex, null space, nullity and nondegeneracy of $`f` at its critical points in a weight
   chart.
-* `TauCeti.manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap`,
-  `TauCeti.manifoldMorseIndex_neg_eq_two_mul_ncard_neg_of_weightMomentMap`,
-  `TauCeti.ker_criticalHessian_eq_comap_ker_weightGenerator`,
-  `TauCeti.finrank_ker_criticalHessian_eq_two_mul_ncard_of_weightMomentMap`,
-  `TauCeti.isManifoldNondegenerateCriticalPoint_iff_forall_ne_zero_of_weightMomentMap`: the index,
-  coindex, null space, nullity and nondegeneracy of `f` at its critical points in a weight chart.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_weights_manifoldMorseIndex`: at a fixed point of a
-  Hamiltonian action of a compact commutative Lie group, the index, coindex and nullity of every
-  component `μ^ξ` are twice the numbers of weights positive, negative and zero on `ξ`, for the
-  weights of the isotropy representation in a symplectic frame.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weights_manifoldMorseIndex`: at a fixed point
+  of a Hamiltonian action of a compact commutative Lie group, the index, coindex and nullity of
+  every component $`\mu^{\xi}` are twice the numbers of weights positive, negative and zero on
+  $`\xi`, for the weights of the isotropy representation in a symplectic frame.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2.
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Lemmas 2.1–2.2 (the quadratic weight formula).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 27 and Homework 21.
 -/
 
@@ -107,7 +112,8 @@ variable (hf : ∀ y ∈ chart.source, f y = c + weightMomentMap α (chart y) ξ
 include hf hx
 
 omit [I'.Boundaryless] in
-/-- Near a point of the chart, `f` is the constant plus the model component, read in the chart. -/
+/-- Near a point of the chart, {lean}`f` is the constant plus the model component, read in the
+chart. -/
 private theorem eventuallyEq_comp_weightMomentMap :
     f =ᶠ[𝓝 x] (fun z ↦ c + weightMomentMap α z ξ) ∘ chart :=
   eventually_of_mem (chart.open_source.mem_nhds hx) fun y hy ↦ hf y hy
@@ -120,16 +126,17 @@ private theorem contMDiff_const_add_weightMomentMap_apply :
   (contDiff_const.add (contDiff_weightMomentMap_apply α ξ)).contMDiff
 
 omit [I'.Boundaryless] in
-/-- In a weight chart, `f` is smooth at every point of the chart. -/
+/-- In a weight chart, {lean}`f` is smooth at every point of the chart. -/
 private theorem contMDiffAt_of_weightMomentMap : ContMDiffAt I' 𝓘(ℝ) ∞ f x :=
   ((contMDiff_const_add_weightMomentMap_apply.comp_contMDiffOn chart.contMDiffOn).contMDiffAt
     (chart.open_source.mem_nhds hx)).congr_of_eventuallyEq (eventuallyEq_comp_weightMomentMap hf hx)
 
 omit [I'.Boundaryless] in
-/-- **Critical points in a weight chart.** If `f` is a constant plus the weight-model component
-`μ^ξ`, read in the chart, then a point `x` of the chart is a critical point of `f` exactly when
-the model generator `ξ_M` vanishes at its coordinates `z(x)`, that is, when `zₖ(x) = 0` for every
-`k` with `αₖ(ξ) ≠ 0` (`TauCeti.weightGenerator_apply_eq_zero_iff`). -/
+/-- *Critical points in a weight chart.* If {lean}`f` is a constant plus the weight-model component
+$`\mu^{\xi}`, read in the chart, then a point {lean}`x` of the chart is a critical point of
+{lean}`f` exactly when the model generator $`\xi_M` vanishes at its coordinates $`z(x)`, that is,
+when $`z_k(x) = 0` for every $`k` with $`\alpha_k(\xi) \ne 0`
+({name}`TauCeti.weightGenerator_apply_eq_zero_iff`). -/
 theorem mem_criticalPoints_iff_weightGenerator_eq_zero :
     x ∈ criticalPoints I' f ↔ weightGenerator (fun k ↦ α k ξ) (chart x) = 0 := by
   rw [(eventuallyEq_comp_weightMomentMap hf hx).mem_criticalPoints_iff,
@@ -140,8 +147,8 @@ theorem mem_criticalPoints_iff_weightGenerator_eq_zero :
     fderiv_weightMomentMap_apply_eq_zero_iff]
 
 omit [I'.Boundaryless] in
-/-- At a critical point `x` of `f` in the chart, its coordinates `z(x)` are a critical point of
-the constant plus the model component. -/
+/-- At a critical point {lean}`x` of {lean}`f` in the chart, its coordinates $`z(x)` are a critical
+point of the constant plus the model component. -/
 private theorem mem_criticalPoints_chart (hcrit : x ∈ criticalPoints I' f) :
     chart x ∈ criticalPoints 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)
       (fun z ↦ c + weightMomentMap α z ξ) := by
@@ -149,11 +156,12 @@ private theorem mem_criticalPoints_chart (hcrit : x ∈ criticalPoints I' f) :
     fderiv_weightMomentMap_apply_eq_zero_iff]
   exact (mem_criticalPoints_iff_weightGenerator_eq_zero hf hx).1 hcrit
 
-/-- **The critical Hessian in a weight chart.** If `f` is a constant plus the weight-model
-component `μ^ξ`, read in the chart, then at a critical point `x` of `f` in the chart the quadratic
-form of the critical Hessian of `f` is the Hessian `v ↦ -Σₖ αₖ(ξ) (v_{q,k}² + v_{p,k}²)` of the
-model component (`TauCeti.hessianQuadraticForm_weightMomentMap_apply`), pulled back by the
-differential of the chart at `x`. -/
+/-- *The critical Hessian in a weight chart.* If {lean}`f` is a constant plus the weight-model
+component $`\mu^{\xi}`, read in the chart, then at a critical point {lean}`x` of {lean}`f` in the
+chart the quadratic form of the critical Hessian of {lean}`f` is the Hessian
+$`v \mapsto -\Sigma_k \alpha_k(\xi) (v_{q,k}^2 + v_{p,k}^2)` of the model component
+({name}`TauCeti.hessianQuadraticForm_weightMomentMap_apply`), pulled back by the differential of the
+chart at {lean}`x`. -/
 theorem toQuadraticMap_toBilinForm_criticalHessian_eq_comp_of_weightMomentMap
     (hcrit : x ∈ criticalPoints I' f) :
     (criticalHessian I' f x).toBilinForm.toQuadraticMap =
@@ -172,11 +180,12 @@ theorem toQuadraticMap_toBilinForm_criticalHessian_eq_comp_of_weightMomentMap
   -- The two sides differ only in reading the model space as the tangent space at `chart x`.
   rfl
 
-/-- **The critical Hessian in a weight chart is a doubled weighted sum of squares.** If `f` is a
-constant plus the weight-model component `μ^ξ`, read in the chart, then at a critical point `x` of
-`f` in the chart the quadratic form of the critical Hessian of `f` is equivalent to the Hessian of
-the model component, hence (`TauCeti.equivalent_hessianQuadraticForm_weightMomentMap_apply`) to the
-weighted sum of squares in which each weight `-αₖ(ξ)` appears twice. -/
+/-- *The critical Hessian in a weight chart is a doubled weighted sum of squares.* If {lean}`f` is a
+constant plus the weight-model component $`\mu^{\xi}`, read in the chart, then at a critical point
+{lean}`x` of {lean}`f` in the chart the quadratic form of the critical Hessian of {lean}`f` is
+equivalent to the Hessian of the model component, hence
+({name}`TauCeti.equivalent_hessianQuadraticForm_weightMomentMap_apply`) to the weighted sum of
+squares in which each weight $`-\alpha_k(\xi)` appears twice. -/
 theorem equivalent_toQuadraticMap_toBilinForm_criticalHessian_of_weightMomentMap
     (hcrit : x ∈ criticalPoints I' f) :
     (criticalHessian I' f x).toBilinForm.toQuadraticMap.Equivalent
@@ -185,9 +194,9 @@ theorem equivalent_toQuadraticMap_toBilinForm_criticalHessian_of_weightMomentMap
   exact ⟨(QuadraticMap.isometryEquivOfCompLinearEquiv _
     (LinearEquiv.ofBijective _ (chart.bijective_mvfderiv (by simp) hx))).symm⟩
 
-/-- **The Morse index in a weight chart.** If `f` is a constant plus the weight-model component
-`μ^ξ`, read in the chart, then at every critical point of `f` in the chart its Morse index is twice
-the number of weights with `αₖ(ξ) > 0`. -/
+/-- *The Morse index in a weight chart.* If {lean}`f` is a constant plus the weight-model component
+$`\mu^{\xi}`, read in the chart, then at every critical point of {lean}`f` in the chart its Morse
+index is twice the number of weights with $`\alpha_k(\xi) > 0`. -/
 theorem manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap
     (hcrit : x ∈ criticalPoints I' f) :
     manifoldMorseIndex I' f x = 2 * {k | 0 < α k ξ}.ncard := by
@@ -196,9 +205,9 @@ theorem manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap
       hcrit).sigNeg_eq,
     ← morseIndex_def, morseIndex_weightMomentMap_apply]
 
-/-- **The coindex in a weight chart.** If `f` is a constant plus the weight-model component
-`μ^ξ`, read in the chart, then at every critical point of `f` in the chart the Morse index of `-f`
-is twice the number of weights with `αₖ(ξ) < 0`. -/
+/-- *The coindex in a weight chart.* If {lean}`f` is a constant plus the weight-model component
+$`\mu^{\xi}`, read in the chart, then at every critical point of {lean}`f` in the chart the Morse
+index of $`-f` is twice the number of weights with $`\alpha_k(\xi) < 0`. -/
 theorem manifoldMorseIndex_neg_eq_two_mul_ncard_neg_of_weightMomentMap
     (hcrit : x ∈ criticalPoints I' f) :
     manifoldMorseIndex I' (-f) x = 2 * {k | α k ξ < 0}.ncard := by
@@ -207,11 +216,11 @@ theorem manifoldMorseIndex_neg_eq_two_mul_ncard_neg_of_weightMomentMap
       hcrit).sigPos_eq,
     sigPos_hessianQuadraticForm_weightMomentMap_apply]
 
-/-- **The null space of the Hessian in a weight chart.** If `f` is a constant plus the weight-model
-component `μ^ξ`, read in the chart, then at every critical point `x` of `f` in the chart the null
-space of the critical Hessian of `f` is the preimage under the differential of the chart of the
-kernel of the model generator `ξ_M`: the tangent vectors whose coordinates `v_{q,k}, v_{p,k}`
-vanish whenever `αₖ(ξ) ≠ 0`. -/
+/-- *The null space of the Hessian in a weight chart.* If {lean}`f` is a constant plus the
+weight-model component $`\mu^{\xi}`, read in the chart, then at every critical point {lean}`x` of
+{lean}`f` in the chart the null space of the critical Hessian of {lean}`f` is the preimage under the
+differential of the chart of the kernel of the model generator $`\xi_M`: the tangent vectors whose
+coordinates $`v_{q,k}, v_{p,k}` vanish whenever $`\alpha_k(\xi) \ne 0`. -/
 theorem ker_criticalHessian_eq_comap_ker_weightGenerator (hcrit : x ∈ criticalPoints I' f) :
     (criticalHessian I' f x).ker =
       (LinearMap.ker (weightGenerator fun k ↦ α k ξ).toLinearMap).comap
@@ -225,9 +234,10 @@ theorem ker_criticalHessian_eq_comap_ker_weightGenerator (hcrit : x ∈ critical
     (LinearEquiv.ofBijective _ (chart.bijective_mvfderiv (by simp) hx))).map_radical).symm.trans
     (Submodule.map_equiv_eq_comap_symm _ _)
 
-/-- **The nullity in a weight chart.** If `f` is a constant plus the weight-model component `μ^ξ`,
-read in the chart, then at every critical point of `f` in the chart the null space of its critical
-Hessian has dimension twice the number of weights with `αₖ(ξ) = 0`. -/
+/-- *The nullity in a weight chart.* If {lean}`f` is a constant plus the weight-model component
+$`\mu^{\xi}`, read in the chart, then at every critical point of {lean}`f` in the chart the null
+space of its critical Hessian has dimension twice the number of weights with $`\alpha_k(\xi) = 0`.
+-/
 theorem finrank_ker_criticalHessian_eq_two_mul_ncard_of_weightMomentMap
     (hcrit : x ∈ criticalPoints I' f) :
     Module.finrank ℝ (criticalHessian I' f x).ker = 2 * {k | α k ξ = 0}.ncard := by
@@ -237,9 +247,9 @@ theorem finrank_ker_criticalHessian_eq_two_mul_ncard_of_weightMomentMap
       hcrit).rank_radical_eq,
     radical_hessianQuadraticForm_weightMomentMap_apply, finrank_ker_weightGenerator]
 
-/-- **Nondegeneracy in a weight chart.** If `f` is a constant plus the weight-model component
-`μ^ξ`, read in the chart, then a critical point of `f` in the chart is nondegenerate exactly when
-no weight vanishes on `ξ`. -/
+/-- *Nondegeneracy in a weight chart.* If {lean}`f` is a constant plus the weight-model component
+$`\mu^{\xi}`, read in the chart, then a critical point of {lean}`f` in the chart is nondegenerate
+exactly when no weight vanishes on {lean}`ξ`. -/
 theorem isManifoldNondegenerateCriticalPoint_iff_forall_ne_zero_of_weightMomentMap
     [FiniteDimensional ℝ E'] (hcrit : x ∈ criticalPoints I' f) :
     IsManifoldNondegenerateCriticalPoint I' f x ↔ ∀ k, α k ξ ≠ 0 := by
@@ -270,19 +280,24 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Morse indices of moment map components at a fixed point.** Let a compact commutative Lie
-group `G` act smoothly on a finite-dimensional symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and let `p` be a fixed point. Then there are continuous
-characters `χₖ : G → S¹`, with real weights `αₖ ∈ 𝔤*` determined by `χₖ (exp ξ) = e^{i αₖ(ξ)}`,
-and a linear isomorphism `L : T_p M ≃ ℂⁿ = ℝⁿ × ℝⁿ` carrying `σ_p` to the standard symplectic form
-and conjugating the differential at `p` of each `g ∈ G` to the rotation `zₖ ↦ χₖ(g) zₖ`, such that
-for every `ξ ∈ 𝔤`:
+/-- *Morse indices of moment map components at a fixed point.* Let a compact commutative Lie group
+{lean}`G` act smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and let {lean}`p` be a fixed point. Then there are
+continuous characters $`\chi_k : G \to S^1`, with real weights $`\alpha_k \in \mathfrak{g}^*`
+determined by $`\chi_k(\exp(\xi)) = e^{i \alpha_k(\xi)}`, and a linear isomorphism
+$`L : T_p M \simeq \mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n` carrying $`\sigma_p` to the
+standard symplectic form and conjugating the differential at {lean}`p` of each $`g \in G` to the
+rotation $`z_k \mapsto \chi_k(g) z_k`, such that for every $`\xi \in \mathfrak{g}`:
 
-* the Morse index of the component `μ^ξ` at `p` is twice the number of `k` with `αₖ(ξ) > 0`;
-* the Morse index of `-μ^ξ` at `p`, the coindex, is twice the number of `k` with `αₖ(ξ) < 0`;
-* the space of tangent vectors at `p` fixed by the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}`, the
-  null space of the Hessian of `μ^ξ`, has dimension twice the number of `k` with `αₖ(ξ) = 0`;
-* `p` is a nondegenerate critical point of `μ^ξ` exactly when `αₖ(ξ) ≠ 0` for every `k`. -/
+* the Morse index of the component $`\mu^{\xi}` at {lean}`p` is twice the number of $`k` with
+  $`\alpha_k(\xi) > 0`;
+* the Morse index of $`-\mu^{\xi}` at {lean}`p`, the coindex, is twice the number of $`k` with
+  $`\alpha_k(\xi) < 0`;
+* the space of tangent vectors at {lean}`p` fixed by the closure $`T_{\xi}` of
+  $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, the null space of the Hessian of $`\mu^{\xi}`, has dimension twice the
+  number of $`k` with $`\alpha_k(\xi) = 0`;
+* {lean}`p` is a nondegenerate critical point of $`\mu^{\xi}` exactly when $`\alpha_k(\xi) \ne 0`
+  for every $`k`. -/
 theorem exists_weights_manifoldMorseIndex
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

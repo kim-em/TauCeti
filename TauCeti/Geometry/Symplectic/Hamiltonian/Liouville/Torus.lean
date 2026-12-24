@@ -10,44 +10,51 @@ public import TauCeti.Algebra.Module.ZLattice.Quotient
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Arnold
 import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Neighborhood
 import TauCeti.Topology.Algebra.Module.CompactQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular components are cylinders, and compact ones are Liouville tori
 
-Let `σ` be a symplectic form on a `2n`-dimensional boundaryless manifold `M` and let
-`F : M → (ι → ℝ)` be `n` smooth, pairwise Poisson-commuting functions whose Hamiltonian vector
-fields are complete, with the conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`.
+Let $`\sigma` be a symplectic form on a $`2n`-dimensional boundaryless manifold $`M` and let
+$`F : M \to (\iota \to \mathbb{R})` be $`n` smooth, pairwise Poisson-commuting functions whose
+Hamiltonian vector fields are complete, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`.
 
-The Hamiltonian flow action identifies a regular connected component `L` of a common level
-with the quotient of `ι → ℝ` by its discrete stabilizer `Λ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.quotientHamiltonianFlowStabilizerHomeomorph`). Without any
-compactness, `Λ` is a free abelian group of some rank `r ≤ n`, and `L` is homeomorphic to the
-cylinder `(ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`. If `L` is compact, the quotient is compact, so `Λ` spans `ι → ℝ` and
-is a full lattice. A lattice basis then identifies `L` with the torus `(ℝ / ℤ)ⁿ`.
+The Hamiltonian flow action identifies a regular connected component $`L` of a common level with the
+quotient of $`\iota \to \mathbb{R}` by its discrete stabilizer $`\Lambda`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.quotientHamiltonianFlowStabilizerHomeomorph`). Without
+any compactness, $`\Lambda` is a free abelian group of some rank $`r \le n`, and $`L` is
+homeomorphic to the cylinder $`(\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`. If $`L` is
+compact, the quotient is compact, so $`\Lambda` spans $`\iota \to \mathbb{R}` and is a full lattice.
+A lattice basis then identifies $`L` with the torus $`(\mathbb{R} / \mathbb{Z})^n`.
 
 For a compact regular component no completeness is needed: the Hamiltonian vector fields are
-complete on an open neighbourhood of `L` whose levels are compact
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`),
-and `L` is the torus already as a component of a level of the restriction of `F` to that
+complete on an open neighbourhood of $`L` whose levels are compact
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`),
+and $`L` is the torus already as a component of a level of the restriction of $`F` to that
 neighbourhood.
 
 Other components of the level need not be regular. The smooth identification and action-angle
-coordinates near `L` are not treated here.
+coordinates near $`L` are not treated here.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus_prod`: a regular component
-  of a level whose stabilizer has rank `r` is homeomorphic to `(ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.span_hamiltonianFlowStabilizer_eq_top`: the stabilizer of a
-  point of a compact regular component spans `ι → ℝ`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`: a compact regular
-  component of a level is homeomorphic to `(ℝ / ℤ)ⁿ`, with no completeness hypothesis.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus_prod`: a regular
+  component of a level whose stabilizer has rank $`r` is homeomorphic to
+  $`(\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.span_hamiltonianFlowStabilizer_eq_top`: the
+  stabilizer of a point of a compact regular component spans $`\iota \to \mathbb{R}`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`: a compact regular
+  component of a level is homeomorphic to $`(\mathbb{R} / \mathbb{Z})^n`, with no completeness
+  hypothesis.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49 (the Liouville–Arnold theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -71,11 +78,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hc : ∀ i, IsCompleteVectorField (σ.hamiltonianVectorField (F · i)))
   {x : M}
 
-/-- **Regular components are cylinders.** Let `F` be a family of `n` Poisson-commuting functions
-with complete Hamiltonian vector fields on a `2n`-dimensional symplectic manifold. If the
-connected component of `x` in its common level `F⁻¹(F x)` consists of regular points of `F`, and
-the stabilizer of `x` in the Hamiltonian flow action has rank `r`, then this component is
-homeomorphic to `(ℝ / ℤ)ʳ × ℝⁿ⁻ʳ`. No compactness is assumed. -/
+/-- *Regular components are cylinders.* Let {lean}`F` be a family of $`n` Poisson-commuting
+functions with complete Hamiltonian vector fields on a $`2n`-dimensional symplectic manifold. If the
+connected component of {lean}`x` in its common level $`F^{-1}(F x)` consists of regular points of
+{lean}`F`, and the stabilizer of {lean}`x` in the Hamiltonian flow action has rank $`r`, then this
+component is homeomorphic to $`(\mathbb{R} / \mathbb{Z})^r \times \mathbb{R}^{n-r}`. No compactness
+is assumed. -/
 theorem nonempty_homeomorph_unitAddTorus_prod
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     (hdim : 2 * Fintype.card ι = finrank ℝ E) :
@@ -92,11 +100,11 @@ theorem nonempty_homeomorph_unitAddTorus_prod
   exact ⟨(hσ.quotientHamiltonianFlowStabilizerHomeomorph hF hcomm hc hdim hreg).symm.trans
     e.toHomeomorph⟩
 
-/-- **The period lattice of a compact regular component has full rank.** If the connected
-component of `x` in its common level is compact and consists of regular points, then the stabilizer
-of `x` spans `ι → ℝ`. Since it is also discrete
-(`TauCeti.SmoothTwoForm.IsSymplectic.discreteTopology_hamiltonianFlowStabilizer`), it is a full
-lattice. -/
+/-- *The period lattice of a compact regular component has full rank.* If the connected component of
+{lean}`x` in its common level is compact and consists of regular points, then the stabilizer of
+{lean}`x` spans $`\iota \to \mathbb{R}`. Since it is also discrete
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.discreteTopology_hamiltonianFlowStabilizer`), it is a
+full lattice. -/
 theorem span_hamiltonianFlowStabilizer_eq_top
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     (hdim : 2 * Fintype.card ι = finrank ℝ E)
@@ -106,11 +114,11 @@ theorem span_hamiltonianFlowStabilizer_eq_top
   exact AddSubgroup.span_eq_top_of_compactSpace_quotient _
 
 include hσ hF hcomm in
-/-- **Compact regular components are tori** (the topological part of the Liouville–Arnold
-theorem). Let `F` be a family of `n` Poisson-commuting functions on a `2n`-dimensional symplectic
-manifold. If the connected component of `x` in its common level `F⁻¹(F x)` is compact and consists
-of regular points of `F`, then it is homeomorphic to the torus `(ℝ / ℤ)ⁿ`. The Hamiltonian vector
-fields of the `F_i` need not be complete. -/
+/-- *Compact regular components are tori* (the topological part of the Liouville–Arnold theorem).
+Let {lean}`F` be a family of $`n` Poisson-commuting functions on a $`2n`-dimensional symplectic
+manifold. If the connected component of {lean}`x` in its common level $`F^{-1}(F x)` is compact and
+consists of regular points of {lean}`F`, then it is homeomorphic to the torus
+$`(\mathbb{R} / \mathbb{Z})^n`. The Hamiltonian vector fields of the $`F_i` need not be complete. -/
 theorem nonempty_homeomorph_unitAddTorus
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     (hdim : 2 * Fintype.card ι = finrank ℝ E)

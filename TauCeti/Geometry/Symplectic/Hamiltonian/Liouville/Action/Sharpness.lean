@@ -10,60 +10,69 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypotheses of the action–angle theorem cannot be dropped
 
 The Liouville–Arnold theorem in action–angle form
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`) produces, around the connected
-component `L` of a level `F⁻¹(F x)` of commuting integrals `F : M → ℝ^ι`, an open set `U ⊇ L`, an
-open set `D` of actions, a map `Φ` into the cotangent bundle `T*Tⁿ` of the torus
-`Tⁿ = ι → AddCircle p` and a function `h`, such that `Φ` maps `U` onto the covectors whose actions
-`ξ(eᵢ)` lie in `D` and `F = h ∘ (actions of Φ)` on `U`. It assumes that `L` is compact and made of
-regular points of `F`. This file shows that neither hypothesis can be removed.
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`)
+produces, around the connected component $`L` of a level $`F^{-1}(F x)` of commuting integrals
+$`F : M \to \mathbb{R}^{\iota}`, an open set $`U \supseteq L`, an open set $`D` of actions, a map
+$`\Phi` into the cotangent bundle $`T\cdot T^n` of the torus
+$`T^n = \iota \to \operatorname{AddCircle}(p)` and a function $`h`, such that $`\Phi` maps $`U` onto
+the covectors whose actions $`\xi(e_i)` lie in $`D` and
+$`F = h \circ (\operatorname{actions}(of, \Phi))` on $`U`. It assumes that $`L` is compact and made
+of regular points of $`F`. This file shows that neither hypothesis can be removed.
 
-The two clauses just quoted already force every level of `F` meeting `U` to contain a whole torus.
-For `y ∈ U` with actions `a`, every covector with actions `a` over any point `θ` of the torus lies
-in `Φ '' U`, and its preimages lie in the level of `y`, since `F` only depends on the actions. So
-the torus `ι → AddCircle p` maps injectively into `U ∩ F⁻¹(F y)`
-(`TauCeti.exists_injective_mem_preimage_of_image_eq`), and when `Φ` is moreover injective on the
-open set `U` and a local diffeomorphism there, the angles `θ ∈ ℝ^ι ↦ Φ⁻¹(∑ⱼ aⱼ dθⱼ at [θ])` give a
-continuous map into that level (`TauCeti.exists_continuous_mem_eq_actionAngleCover_of_image_eq`).
+The two clauses just quoted already force every level of $`F` meeting $`U` to contain a whole torus.
+For $`y \in U` with actions $`a`, every covector with actions $`a` over any point $`\theta` of the
+torus lies in $`\Phi '' U`, and its preimages lie in the level of $`y`, since $`F` only depends on
+the actions. So the torus $`\iota \to \operatorname{AddCircle}(p)` maps injectively into
+$`U \cap F^{-1}(F y)` ({forward}`TauCeti.exists_injective_mem_preimage_of_image_eq`), and when
+$`\Phi` is moreover injective on the open set $`U` and a local diffeomorphism there, the angles
+$`\theta \in \mathbb{R}^{\iota} \mapsto \Phi^{-1}(\sum_j a_j \, d\theta_j \text{ at } [\theta])`
+give a continuous map into that level
+({forward}`TauCeti.exists_continuous_mem_eq_actionAngleCover_of_image_eq`).
 
-* **Regularity.** For the harmonic oscillator `H(q, p) = p² / (2m) + m ν² q² / 2` with `m ≠ 0` and
-  `ν ≠ 0`, the level through the equilibrium `0` is the single point `0`
-  (`TauCeti.preimage_oscillatorHamiltonian_zero`), which is compact but critical
-  (`TauCeti.not_isRegularPoint_oscillatorHamiltonian_zero`). A level that is a single point
+* *Regularity.* For the harmonic oscillator $`H(q, p) = p^2 / (2m) + m \nu^2 q^2 / 2` with
+  $`m \ne 0` and $`\nu \ne 0`, the level through the equilibrium $`0` is the single point $`0`
+  ({forward}`TauCeti.preimage_oscillatorHamiltonian_zero`), which is compact but critical
+  ({forward}`TauCeti.not_isRegularPoint_oscillatorHamiltonian_zero`). A level that is a single point
   cannot contain a circle, so the conclusion fails there
-  (`TauCeti.not_exists_actionAngle_oscillatorHamiltonian_zero`).
-* **Compactness.** For the momentum `f(q, p) = p` on `ℝ²`, every point is regular
-  (`TauCeti.isRegularPoint_momentum`), and the level through `x` is the whole line `p = x.2`
-  (`TauCeti.connectedComponentIn_preimage_momentum`), which is not compact
-  (`TauCeti.not_isCompact_connectedComponentIn_preimage_momentum`). The conclusion fails at every
-  point (`TauCeti.not_exists_actionAngle_momentum`): it would embed a circle continuously in a
-  line, which is impossible (`ContinuousOn.apply_ne_apply_of_injOn_Ico`).
+  ({forward}`TauCeti.not_exists_actionAngle_oscillatorHamiltonian_zero`).
+* *Compactness.* For the momentum $`f(q, p) = p` on $`\mathbb{R}^2`, every point is regular
+  ({forward}`TauCeti.isRegularPoint_momentum`), and the level through $`x` is the whole line
+  $`p = x_2` ({forward}`TauCeti.connectedComponentIn_preimage_momentum`), which is not compact
+  ({forward}`TauCeti.not_isCompact_connectedComponentIn_preimage_momentum`). The conclusion fails at
+  every point ({forward}`TauCeti.not_exists_actionAngle_momentum`): it would embed a circle
+  continuously in a line, which is impossible ({name}`ContinuousOn.apply_ne_apply_of_injOn_Ico`).
 
 In both examples the other hypotheses hold: the integrals are smooth, a single function commutes
-with itself (`TauCeti.SmoothTwoForm.poissonBracket_self`) and the plane has dimension `2 · 1`. The
-statements below refute only the clauses of the conclusion that the arguments use, for any
-two-form, so they also refute the full conclusion of `exists_actionAngle`.
+with itself
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket")}`TauCeti.SmoothTwoForm.poissonBracket_self`)
+and the plane has dimension $`2 \cdot 1`. The statements below refute only the clauses of the
+conclusion that the arguments use, for any two-form, so they also refute the full conclusion of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`.
 
 ## Main results
 
-* `TauCeti.exists_mem_eq_actionAngleCover_of_image_eq`,
-  `TauCeti.exists_injective_mem_preimage_of_image_eq`,
-  `TauCeti.not_subsingleton_inter_preimage_of_image_eq`: an action–angle chart puts a whole torus
-  in each level it meets.
-* `TauCeti.exists_continuous_mem_eq_actionAngleCover_of_image_eq`: the same torus, parametrized
-  continuously by its angles.
-* `TauCeti.not_exists_actionAngle_oscillatorHamiltonian_zero`: no action–angle chart at the
+* {forward}`TauCeti.exists_mem_eq_actionAngleCover_of_image_eq`,
+  {forward}`TauCeti.exists_injective_mem_preimage_of_image_eq`,
+  {forward}`TauCeti.not_subsingleton_inter_preimage_of_image_eq`: an action–angle chart puts a whole
+  torus in each level it meets.
+* {forward}`TauCeti.exists_continuous_mem_eq_actionAngleCover_of_image_eq`: the same torus,
+  parametrized continuously by its angles.
+* {forward}`TauCeti.not_exists_actionAngle_oscillatorHamiltonian_zero`: no action–angle chart at the
   critical equilibrium of the oscillator.
-* `TauCeti.not_exists_actionAngle_momentum`: no action–angle chart around the noncompact levels of
-  `f(q, p) = p`.
+* {forward}`TauCeti.not_exists_actionAngle_momentum`: no action–angle chart around the noncompact
+  levels of $`f(q, p) = p`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -85,10 +94,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {p : ℝ} [Fact (0 < p)] {X 
   {Φ : X → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
   {h : (ι → ℝ) → β} {F : X → β} {y : X}
 
-/-- **Every covector with the actions of a point of `U` comes from the level of that point.** If
-`Φ` maps `U` onto the covectors whose actions lie in `D`, and `F` is a function `h` of the actions
-on `U`, then for `y ∈ U` with actions `a` and any angles `θ`, the covector `∑ⱼ aⱼ dθⱼ` at `[θ]` is
-`Φ y'` for a point `y' ∈ U` of the level `F⁻¹(F y)`. -/
+/-- *Every covector with the actions of a point of {lean}`U` comes from the level of that point.* If
+{lean}`Φ` maps {lean}`U` onto the covectors whose actions lie in {lean}`D`, and {lean}`F` is a
+function {lean}`h` of the actions on {lean}`U`, then for $`y \in U` with actions $`a` and any angles
+{lean}`θ`, the covector $`\sum_j a_j \, d\theta_j` at $`[\theta]` is $`\Phi y'` for a point
+$`y' \in U` of the level $`F^{-1}(F y)`. -/
 theorem exists_mem_eq_actionAngleCover_of_image_eq
     (hΦ : Φ '' U = {z | (fun i ↦ z.snd (Pi.single i 1)) ∈ D})
     (hF : ∀ y ∈ U, F y = h (fun i ↦ (Φ y).snd (Pi.single i 1))) (hy : y ∈ U) (θ : ι → ℝ) :
@@ -108,10 +118,10 @@ theorem exists_mem_eq_actionAngleCover_of_image_eq
   refine ⟨y', hy', ?_, hΦy'⟩
   rw [hF y' hy', hF y hy, hΦy', hκ]
 
-/-- **An action–angle chart puts a whole torus in each level it meets.** If `Φ` maps `U` onto the
-covectors whose actions lie in `D`, and `F` is a function of the actions on `U`, then for `y ∈ U`
-the torus `ι → AddCircle p` maps injectively into `U ∩ F⁻¹(F y)`, by a map `g` with `Φ (g θ)` a
-covector over `θ`. -/
+/-- *An action–angle chart puts a whole torus in each level it meets.* If {lean}`Φ` maps {lean}`U`
+onto the covectors whose actions lie in {lean}`D`, and {lean}`F` is a function of the actions on
+{lean}`U`, then for $`y \in U` the torus {lean}`ι → AddCircle p` maps injectively into
+$`U \cap F^{-1}(F y)`, by a map $`g` with $`\Phi(g(\theta))` a covector over $`\theta`. -/
 theorem exists_injective_mem_preimage_of_image_eq
     (hΦ : Φ '' U = {z | (fun i ↦ z.snd (Pi.single i 1)) ∈ D})
     (hF : ∀ y ∈ U, F y = h (fun i ↦ (Φ y).snd (Pi.single i 1))) (hy : y ∈ U) :
@@ -126,8 +136,8 @@ theorem exists_injective_mem_preimage_of_image_eq
   refine ⟨g, fun θ θ' hθ ↦ ?_, fun θ ↦ ⟨hgU θ, hgF θ, hproj θ⟩⟩
   rw [← hproj θ, ← hproj θ', hθ]
 
-/-- **A level that meets an action–angle chart is not a single point** when the torus has positive
-dimension: it contains the injective image of the torus `ι → AddCircle p`. -/
+/-- *A level that meets an action–angle chart is not a single point* when the torus has positive
+dimension: it contains the injective image of the torus {lean}`ι → AddCircle p`. -/
 theorem not_subsingleton_inter_preimage_of_image_eq [Nonempty ι]
     (hΦ : Φ '' U = {z | (fun i ↦ z.snd (Pi.single i 1)) ∈ D})
     (hF : ∀ y ∈ U, F y = h (fun i ↦ (Φ y).snd (Pi.single i 1))) (hy : y ∈ U) :
@@ -149,11 +159,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {p : ℝ} [Fact (0 < p)] {β
   {Φ : M → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
   {h : (ι → ℝ) → β} {F : M → β} {y : M}
 
-/-- **An action–angle chart puts a continuously parametrized torus in each level it meets.** Let
-`Φ` be injective on the open set `U` and a local diffeomorphism at each of its points, map `U` onto
-the covectors whose actions lie in `D`, and turn `F` into a function of the actions on `U`. Then
-for `y ∈ U` with actions `a` there is a continuous map `G` of the angles `θ ∈ ℝ^ι` into
-`U ∩ F⁻¹(F y)` with `Φ (G θ)` the covector `∑ⱼ aⱼ dθⱼ` at `[θ]`. -/
+/-- *An action–angle chart puts a continuously parametrized torus in each level it meets.* Let
+{lean}`Φ` be injective on the open set {lean}`U` and a local diffeomorphism at each of its points,
+map {lean}`U` onto the covectors whose actions lie in {lean}`D`, and turn {lean}`F` into a function
+of the actions on {lean}`U`. Then for $`y \in U` with actions $`a` there is a continuous map $`G` of
+the angles $`\theta \in \mathbb{R}^{\iota}` into $`U \cap F^{-1}(F y)` with $`\Phi(G(\theta))` the
+covector $`\sum_j a_j \, d\theta_j` at $`[\theta]`. -/
 theorem exists_continuous_mem_eq_actionAngleCover_of_image_eq (hU : IsOpen U) (hinj : InjOn Φ U)
     (hΦ : Φ '' U = {z | (fun i ↦ z.snd (Pi.single i 1)) ∈ D})
     (hloc : ∀ y ∈ U, IsLocalDiffeomorphAt I
@@ -189,7 +200,7 @@ section Oscillator
 variable {m ν : ℝ}
 
 /-- For nonzero mass and frequency, the level of the oscillator energy through the equilibrium
-`0` is the single point `0`. -/
+$`0` is the single point $`0`. -/
 theorem preimage_oscillatorHamiltonian_zero (hm : m ≠ 0) (hν : ν ≠ 0) :
     (fun x ↦ fun _ : Fin 1 ↦ oscillatorHamiltonian m ν x) ⁻¹'
         {fun _ ↦ oscillatorHamiltonian m ν 0} = {0} := by
@@ -198,7 +209,7 @@ theorem preimage_oscillatorHamiltonian_zero (hm : m ≠ 0) (hν : ν ≠ 0) :
     oscillatorHamiltonian_zero]
   exact oscillatorHamiltonian_eq_zero_iff hm hν
 
-/-- **The equilibrium of the oscillator is a critical point** of its energy, a quadratic form. -/
+/-- *The equilibrium of the oscillator is a critical point* of its energy, a quadratic form. -/
 theorem not_isRegularPoint_oscillatorHamiltonian_zero :
     ¬IsRegularPoint 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, Fin 1 → ℝ)
       (fun x ↦ fun _ : Fin 1 ↦ oscillatorHamiltonian m ν x) 0 := by
@@ -213,13 +224,15 @@ theorem not_isRegularPoint_oscillatorHamiltonian_zero :
   rw [isRegularPoint_iff_surjective_fderiv, hF.fderiv]
   exact hns
 
-/-- **No action–angle chart at the critical equilibrium of the oscillator.** For nonzero mass and
-frequency, there are no `U ∋ 0`, `D`, `Φ` into `T*(AddCircle p)` and `h` such that `Φ`
-maps `U` onto the covectors whose actions lie in `D` and the energy is `h` of the actions on `U`:
-the level through `0` is the single point `0`, while such a chart would put a circle in it. That
-level is compact, but `0` is a critical point
-(`TauCeti.not_isRegularPoint_oscillatorHamiltonian_zero`), so this shows that the regularity
-hypothesis of `TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle` cannot be dropped. -/
+/-- *No action–angle chart at the critical equilibrium of the oscillator.* For nonzero mass and
+frequency, there are no $`U \ni 0`, $`D`, $`\Phi` into $`T^*(\operatorname{AddCircle}(p))` and $`h`
+such that $`\Phi` maps $`U` onto the covectors whose actions lie in $`D` and the energy is $`h` of
+the actions on $`U`: the level through $`0` is the single point $`0`, while such a chart would put a
+circle in it. That level is compact, but $`0` is a critical point
+({name}`TauCeti.not_isRegularPoint_oscillatorHamiltonian_zero`), so this shows that the regularity
+hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`
+cannot be dropped. -/
 theorem not_exists_actionAngle_oscillatorHamiltonian_zero (hm : m ≠ 0) (hν : ν ≠ 0) (p : ℝ)
     [Fact (0 < p)] :
     ¬∃ (U : Set (ℝ × ℝ)) (D : Set (Fin 1 → ℝ))
@@ -238,7 +251,7 @@ end Oscillator
 
 section Momentum
 
-/-- Every point of the plane is a regular point of the momentum `(q, p) ↦ p`. -/
+/-- Every point of the plane is a regular point of the momentum $`(q, p) \mapsto p`. -/
 theorem isRegularPoint_momentum (x : ℝ × ℝ) :
     IsRegularPoint 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, Fin 1 → ℝ) (fun x : ℝ × ℝ ↦ fun _ : Fin 1 ↦ x.2) x := by
   have hF : HasFDerivAt (fun x : ℝ × ℝ ↦ fun _ : Fin 1 ↦ x.2)
@@ -249,8 +262,8 @@ theorem isRegularPoint_momentum (x : ℝ × ℝ) :
   rw [isRegularPoint_iff_surjective_fderiv, hF.fderiv]
   exact hsurj
 
-/-- The level of the momentum `(q, p) ↦ p` through `x` is connected: it is the whole line
-`p = x.2`. -/
+/-- The level of the momentum $`(q, p) \mapsto p` through {lean}`x` is connected: it is the whole
+line $`p = x_2`. -/
 theorem connectedComponentIn_preimage_momentum (x : ℝ × ℝ) :
     connectedComponentIn ((fun x : ℝ × ℝ ↦ fun _ : Fin 1 ↦ x.2) ⁻¹' {fun _ ↦ x.2}) x =
       {y | y.2 = x.2} := by
@@ -263,7 +276,7 @@ theorem connectedComponentIn_preimage_momentum (x : ℝ × ℝ) :
   ext y
   exact ⟨fun ⟨q, hq⟩ ↦ hq ▸ rfl, fun hy ↦ ⟨y.1, Prod.ext rfl hy.symm⟩⟩
 
-/-- The level of the momentum `(q, p) ↦ p` through any point is not compact. -/
+/-- The level of the momentum $`(q, p) \mapsto p` through any point is not compact. -/
 theorem not_isCompact_connectedComponentIn_preimage_momentum (x : ℝ × ℝ) :
     ¬IsCompact
       (connectedComponentIn ((fun x : ℝ × ℝ ↦ fun _ : Fin 1 ↦ x.2) ⁻¹' {fun _ ↦ x.2}) x) := by
@@ -273,15 +286,17 @@ theorem not_isCompact_connectedComponentIn_preimage_momentum (x : ℝ × ℝ) :
     eq_univ_of_forall fun q ↦ ⟨(q, x.2), rfl, rfl⟩
   exact noncompact_univ ℝ (himage ▸ hK.image continuous_fst)
 
-/-- **No action–angle chart around the noncompact levels of the momentum.** For the momentum
-`f(q, p) = p` on `ℝ²` and any `x`, there are no open `U ∋ x`, `D`, `Φ` into `T*(AddCircle p)`
-injective on `U` and a local diffeomorphism at its points, and `h` such that `Φ` maps `U` onto the
-covectors whose actions lie in `D` and `f` is `h` of the actions on `U`: such a chart would embed a
-circle continuously in the line `p = x.2`. Every point is regular
-(`TauCeti.isRegularPoint_momentum`), but the level through `x` is not compact
-(`TauCeti.not_isCompact_connectedComponentIn_preimage_momentum`), so this shows that the
-compactness hypothesis of `TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle` cannot be
-dropped. -/
+/-- *No action–angle chart around the noncompact levels of the momentum.* For the momentum
+$`f(q, p) = p` on $`\mathbb{R}^2` and any {lean}`x`, there are no open $`U \ni x`, $`D`, $`\Phi`
+into $`T^*(\operatorname{AddCircle}(p))` injective on $`U` and a local diffeomorphism at its points,
+and $`h` such that $`\Phi` maps $`U` onto the covectors whose actions lie in $`D` and $`f` is $`h`
+of the actions on $`U`: such a chart would embed a circle continuously in the line {lean}`p = x.2`.
+Every point is regular ({name}`TauCeti.isRegularPoint_momentum`), but the level through {lean}`x` is
+not compact ({name}`TauCeti.not_isCompact_connectedComponentIn_preimage_momentum`), so this shows
+that the compactness hypothesis of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`
+cannot be dropped.
+-/
 theorem not_exists_actionAngle_momentum (x : ℝ × ℝ) (p : ℝ) [Fact (0 < p)] :
     ¬∃ (U : Set (ℝ × ℝ)) (D : Set (Fin 1 → ℝ))
       (Φ : ℝ × ℝ → CotangentBundle (ModelWithCorners.pi fun _ : Fin 1 ↦ 𝓘(ℝ))

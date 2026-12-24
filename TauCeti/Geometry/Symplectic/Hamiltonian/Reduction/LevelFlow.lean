@@ -13,59 +13,67 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 import TauCeti.Dynamics.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.RegularValue.Open
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying the levels of a moment map over a segment of regular values
 
-Let a compact Lie group `G` act smoothly on a manifold `M` with a `G`-invariant moment map
-`μ : M → 𝔤*` for the fundamental vector fields of a two-form `σ`, `ι_{ξ_M} σ = d μ_ξ`, as for a
-Hamiltonian torus action. Let `c₀, c₁ ∈ 𝔤*` be joined by a segment of regular values: `dμ_x` is
-surjective at every point `x` with `μ x` on the segment. Suppose that `μ` is proper, read in a basis
-of `𝔤`, as it is on a compact manifold. This file identifies the levels `μ⁻¹(c₀)` and `μ⁻¹(c₁)`
-equivariantly.
+Let a compact Lie group $`G` act smoothly on a manifold $`M` with a $`G`-invariant moment map
+$`\mu : M \to \mathfrak{g}^*` for the fundamental vector fields of a two-form $`\sigma`,
+$`\iota_{\xi_M} \sigma = d \mu_{\xi}`, as for a Hamiltonian torus action. Let
+$`c_0, c_1 \in \mathfrak{g}^*` be joined by a segment of regular values: $`d\mu_x` is surjective at
+every point $`x` with $`\mu x` on the segment. Suppose that $`\mu` is proper, read in a basis of
+$`\mathfrak{g}`, as it is on a compact manifold. This file identifies the levels $`\mu^{-1}(c_0)`
+and $`\mu^{-1}(c_1)` equivariantly.
 
-* **Moving the levels.** There is a smooth `G`-equivariant flow `ψ` on `M` which moves the levels
-  over the segment along it at unit speed: if `μ x = c₀ + s (c₁ - c₀)` with `s, t ∈ [0, 1]`, then
-  `μ (ψ_(t - s) x) = c₀ + t (c₁ - c₀)`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`). It is the flow
-  of `TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul` for the components of `μ` in a
-  basis of `𝔤`, whose regular points are those where `dμ` is surjective
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isRegularPoint_components_iff`).
-* **Identifying the levels.** Let the levels `μ⁻¹(c₀)` and `μ⁻¹(c₁)` be presented as the images of
-  `G`-equivariant smooth embeddings `i₀ : P₀ → M` and `i₁ : P₁ → M`. Then the time-one map of `ψ`
-  induces a `G`-equivariant diffeomorphism `e : P₀ ≃ P₁`, with `i₁ ∘ e = ψ_1 ∘ i₀`, and
-  `Φ (p, t) = ψ_t (i₀ p)` is a smooth `G`-equivariant homotopy `P₀ × [0, 1] → M` from `i₀` to
-  `i₁ ∘ e` along which `μ` moves linearly from `c₀` to `c₁`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`). For a
-  coadjoint-equivariant `μ`, the regular levels themselves, with their regular-level atlases,
-  inclusions and the restricted action of `G`, are such presentations
-  (`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). On them `G` acts smoothly
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_levelMulAction`), properly when it
-  acts properly on `M` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_levelMulAction`),
-  and freely when it acts freely on `M` over the segment
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelMulAction`). In that case their
-  orbit spaces are reduced spaces, and the Duistermaat–Heckman variation of their reduced forms is
-  `TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`.
+* *Moving the levels.* There is a smooth $`G`-equivariant flow $`\psi` on $`M` which moves the
+  levels over the segment along it at unit speed: if $`\mu x = c_0 + s (c_1 - c_0)` with
+  $`s, t \in [0, 1]`, then $`\mu (\psi_{t - s} x) = c_0 + t (c_1 - c_0)`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`). It is
+  the flow of {name}`TauCeti.Manifold.exists_equivariant_flow_apply_eq_add_smul` for the components
+  of $`\mu` in a basis of $`\mathfrak{g}`, whose regular points are those where $`d\mu` is
+  surjective ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isRegularPoint_components_iff`).
+* *Identifying the levels.* Let the levels $`\mu^{-1}(c_0)` and $`\mu^{-1}(c_1)` be presented as the
+  images of $`G`-equivariant smooth embeddings $`i_0 : P_0 \to M` and $`i_1 : P_1 \to M`. Then the
+  time-one map of $`\psi` induces a $`G`-equivariant diffeomorphism $`e : P_0 \simeq P_1`, with
+  $`i_1 \circ e = \psi_1 \circ i_0`, and $`\Phi(p, t) = \psi_t(i_0(p))` is a smooth $`G`-equivariant
+  homotopy $`P_0 \times [0, 1] \to M` from $`i_0` to $`i_1 \circ e` along which $`\mu` moves
+  linearly from $`c_0` to $`c_1`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`). For a
+  coadjoint-equivariant $`\mu`, the regular levels themselves, with their regular-level atlases,
+  inclusions and the restricted action of $`G`, are such presentations
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy)}`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). On them $`G` acts smoothly
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Symmetry")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_levelMulAction`),
+  properly when it acts properly on $`M`
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_levelMulAction`), and freely when
+  it acts freely on $`M` over the segment
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelMulAction`). In that case
+  their orbit spaces are reduced spaces, and the Duistermaat–Heckman variation of their reduced
+  forms is
+  {name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedSpace")}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`.
 
-Neither closedness nor nondegeneracy of `σ`, nor compactness of `M`, is used, only properness of
-`μ`.
+Neither closedness nor nondegeneracy of $`\sigma`, nor compactness of $`M`, is used, only properness
+of $`\mu`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`: an equivariant
-  flow moving the levels of `μ` over a segment of regular values along it.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`: two levels over
-  such a segment, presented as equivariant embedded submanifolds, are equivariantly diffeomorphic
-  through a level homotopy.
-* `exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the same for the regular levels themselves.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`: an
+  equivariant flow moving the levels of $`\mu` over a segment of regular values along it.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`: two
+  levels over such a segment, presented as equivariant embedded submanifolds, are equivariantly
+  diffeomorphic through a level homotopy.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy)}`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the same for the regular
+  levels themselves.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268, Section 2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3 (Proposition 30.7).
 -/
 
@@ -97,11 +105,13 @@ namespace IsMomentMap
 
 variable [T2Space M] [BoundarylessManifold J M] [SigmaCompactSpace M] [CompactSpace G] [T2Space G]
 
-/-- **Moving the levels of a moment map along a segment of regular values.** Let a compact Lie group
-`G` act smoothly on `M` with a `G`-invariant moment map `μ`, proper when read in a basis `b` of `𝔤`,
-and let `dμ_x` be surjective wherever `μ x` lies on the segment from `c₀` to `c₁`. Then there is a
-smooth `G`-equivariant flow `ψ` on `M` moving the levels over the segment along it at unit speed:
-`μ (ψ_(t - s) x) = c₀ + t (c₁ - c₀)` whenever `μ x = c₀ + s (c₁ - c₀)` and `s, t ∈ [0, 1]`. -/
+/-- *Moving the levels of a moment map along a segment of regular values.* Let a compact Lie group
+{lean}`G` act smoothly on {lean}`M` with a {lean}`G`-invariant moment map {lean}`μ`, proper when
+read in a basis {lean}`b` of $`\mathfrak{g}`, and let $`d\mu_x` be surjective wherever $`\mu x` lies
+on the segment from {lean}`c₀` to {lean}`c₁`. Then there is a smooth {lean}`G`-equivariant flow
+$`\psi` on {lean}`M` moving the levels over the segment along it at unit speed:
+$`\mu (\psi_{t - s} x) = c_0 + t (c_1 - c_0)` whenever $`\mu x = c_0 + s (c_1 - c_0)` and
+$`s, t \in [0, 1]`. -/
 theorem exists_equivariant_flow_apply_eq_add_smul
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hμG : ∀ (g : G) x, μ (g • x) = μ x) {ι : Type*} [Finite ι]
@@ -143,12 +153,13 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {P₀ : Type*} [TopologicalSpace P₀] [ChartedSpace H' P₀] [MulAction G P₀]
   {P₁ : Type*} [TopologicalSpace P₁] [ChartedSpace H' P₁] [MulAction G P₁]
 
-/-- **Levels over a segment of regular values are equivariantly diffeomorphic.** In the setting of
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`, let the levels
-`μ⁻¹(c₀)` and `μ⁻¹(c₁)` be the images of `G`-equivariant smooth embeddings `i₀ : P₀ → M` and
-`i₁ : P₁ → M`. Then there are a `G`-equivariant diffeomorphism `e : P₀ ≃ P₁` and a smooth
-`G`-equivariant homotopy `Φ : P₀ × [0, 1] → M` from `i₀` to `i₁ ∘ e` along which `μ` moves linearly
-from `c₀` to `c₁`. -/
+/-- *Levels over a segment of regular values are equivariantly diffeomorphic.* In the setting of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`, let the levels
+$`\mu^{-1}(c_0)` and $`\mu^{-1}(c_1)` be the images of {lean}`G`-equivariant smooth embeddings
+$`i_0 : P_0 \to M` and $`i_1 : P_1 \to M`. Then there are a {lean}`G`-equivariant diffeomorphism
+$`e : P_0 \simeq P_1` and a smooth {lean}`G`-equivariant homotopy $`\Phi : P_0 \times [0, 1] \to M`
+from {lean}`i₀` to $`i_1 \circ e` along which {lean}`μ` moves linearly from {lean}`c₀` to
+{lean}`c₁`. -/
 theorem exists_equivariant_diffeomorph_and_homotopy
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hμG : ∀ (g : G) x, μ (g • x) = μ x) {ι : Type*} [Finite ι]
@@ -208,13 +219,14 @@ namespace IsEquivariantMomentMap
 
 variable (h : σ.IsEquivariantMomentMap μ) (hμG : ∀ (g : G) x, μ (g • x) = μ x) {n : ℕ}
 
-/-- **Two regular levels over a segment of regular values are equivariantly diffeomorphic.** For
-a compact Lie group `G` with a `G`-invariant equivariant moment map `μ`, proper when read in a basis
-`b` of `𝔤`, and `dμ` surjective over the segment from `c₀` to `c₁`, the regular levels `μ⁻¹(c₀)`
-and `μ⁻¹(c₁)`, with their regular-level atlases and the actions of `G`, are `G`-equivariantly
-diffeomorphic through a smooth `G`-equivariant homotopy `Φ` in `M` from the inclusion of `μ⁻¹(c₀)`
-to that of `μ⁻¹(c₁)` composed with the diffeomorphism, along which `μ` moves linearly from `c₀` to
-`c₁`. -/
+/-- *Two regular levels over a segment of regular values are equivariantly diffeomorphic.* For a
+compact Lie group {lean}`G` with a {lean}`G`-invariant equivariant moment map {lean}`μ`, proper when
+read in a basis {lean}`b` of $`\mathfrak{g}`, and $`d\mu` surjective over the segment from
+{lean}`c₀` to {lean}`c₁`, the regular levels $`\mu^{-1}(c_0)` and $`\mu^{-1}(c_1)`, with their
+regular-level atlases and the actions of {lean}`G`, are {lean}`G`-equivariantly diffeomorphic
+through a smooth {lean}`G`-equivariant homotopy $`\Phi` in {lean}`M` from the inclusion of
+$`\mu^{-1}(c_0)` to that of $`\mu^{-1}(c_1)` composed with the diffeomorphism, along which {lean}`μ`
+moves linearly from {lean}`c₀` to {lean}`c₁`. -/
 theorem exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy [J.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] [CompactSpace G] [T2Space G] {ι : Type*} [Finite ι]
     (b : Module.Basis ι ℝ (GroupLieAlgebra I G)) (hμp : IsProperMap fun x i ↦ μ x (b i))

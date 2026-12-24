@@ -7,27 +7,35 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Flow
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian flows of a symplectic vector space as manifold flows
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `H : V → ℝ` a Hamiltonian whose
-vector field `X_H`, `ω(X_H, ·) = dH` (`TauCeti.SymplecticForm.hamiltonianVectorField`), is globally
-Lipschitz, with flow `φ_t` (`TauCeti.SymplecticForm.hamiltonianFlow`). The same data read on `V` as
-a manifold modelled on itself, with the constant symplectic form `ω.constSmooth`, have the
-Hamiltonian vector field of the manifold theory
-(`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`). This file identifies the two flows:
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`H : V \to \mathbb{R}` a
+Hamiltonian whose vector field $`X_H`, $`\omega(X_H, \cdot) = dH`
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField`), is globally Lipschitz, with flow
+$`\varphi_t` ({name}`TauCeti.SymplecticForm.hamiltonianFlow`). The same data read on $`V` as a
+manifold modelled on itself, with the constant symplectic form
+{name}`TauCeti.SymplecticForm.constSmooth` of $`\omega`, have the Hamiltonian
+vector field of the manifold theory
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`). This file identifies the two
+flows:
 
-* the orbits of `φ_t` are integral curves of the Hamiltonian vector field of `ω.constSmooth`
-  (`TauCeti.SymplecticForm.isMIntegralCurve_hamiltonianFlow_constSmooth`);
-* the Hamiltonian vector field of `ω.constSmooth` is complete as soon as `X_H` is globally
-  Lipschitz (`TauCeti.SymplecticForm.isCompleteVectorField_hamiltonianVectorField_constSmooth`);
-* for a `C²` Hamiltonian its flow is `φ_t`
-  (`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`).
+* the orbits of $`\varphi_t` are integral curves of the Hamiltonian vector field of $`\omega` viewed
+  as a constant form on the manifold $`V`
+  ({forward}`TauCeti.SymplecticForm.isMIntegralCurve_hamiltonianFlow_constSmooth`);
+* the Hamiltonian vector field of $`\omega` viewed as a constant form on the manifold $`V` is
+  complete as soon as $`X_H` is globally Lipschitz
+  ({forward}`TauCeti.SymplecticForm.isCompleteVectorField_hamiltonianVectorField_constSmooth`);
+* for a $`C^2` Hamiltonian its flow is $`\varphi_t`
+  ({forward}`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`).
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, §3.1 (Hamiltonian flows).
 -/
 
@@ -61,9 +69,9 @@ theorem isCompleteVectorField_hamiltonianVectorField_constSmooth
   isCompleteVectorField_of_forall_exists_isMIntegralCurve fun x ↦
     ⟨_, by simp, ω.isMIntegralCurve_hamiltonianFlow_constSmooth hX x⟩
 
-/-- **The two Hamiltonian flows agree.** For a `C²` Hamiltonian with globally Lipschitz vector
-field, the flow of the Hamiltonian vector field of the constant symplectic form `ω.constSmooth` is
-the Hamiltonian flow of the linear theory. -/
+/-- *The two Hamiltonian flows agree.* For a $`C^2` Hamiltonian with globally Lipschitz vector
+field, the flow of the Hamiltonian vector field of the constant symplectic form
+{lean}`ω.constSmooth` is the Hamiltonian flow of the linear theory. -/
 theorem flowOf_hamiltonianVectorField_constSmooth (hH : ContDiff ℝ 2 H)
     (hX : LipschitzWith L (ω.hamiltonianVectorField H)) (t : ℝ) :
     flowOf (ω.constSmooth.hamiltonianVectorField H) t = ω.hamiltonianFlow H hX t := by

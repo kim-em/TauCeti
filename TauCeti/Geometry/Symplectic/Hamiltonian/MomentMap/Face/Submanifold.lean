@@ -18,70 +18,78 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Index
 import TauCeti.LinearAlgebra.Dual.Codimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preimages of faces of a moment polytope are symplectic submanifolds
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`, so that `(M, σ, μ)` is a
-symplectic toric manifold. Write the moment polytope `Δ = conv μ(M)` as the Delzant polytope of a
-facet presentation `c j ≤ ⟨y, i (u j)⟩` in an integral lattice `i : N →+ 𝔤`. For a set `s` of
-facets let `F_s` be the face of `Δ` cut out by them, and `W_s = span {i (u j) | j ∈ s}`, whose
-exponential is the subtorus `T_s` fixing every point over `F_s`.
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`, so that $`(M, \sigma, \mu)` is a symplectic toric manifold. Write the moment
+polytope $`\Delta = \operatorname{conv} \mu(M)` as the Delzant polytope of a facet presentation
+$`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice $`i` from $`N` to $`\mathfrak{g}`, an
+additive group homomorphism. For a set $`s` of facets let $`F_s` be the face of $`\Delta` cut out by
+them, and $`W_s = \operatorname{span} \{i(u(j)) \mid j \in s\}`, whose exponential is the subtorus
+$`T_s` fixing every point over $`F_s`.
 
-This file proves that **the preimage `μ⁻¹(F_s)` of a nonempty face is an embedded symplectic
-submanifold of `M` of dimension `2 (dim G - #s)`**
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`),
-whose tangent space at `y` consists of the tangent vectors fixed by the differentials of the
-elements of `T_s`. For a single facet `s = {j}` this is the facet divisor `μ⁻¹(F_j)`, a symplectic
-submanifold of codimension two; for a vertex it is a single fixed point, and for `s = ∅` it is `M`
-itself. The face `F_s` has dimension `dim G - #s`
-(`TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`), so `μ⁻¹(F_s)` has twice the
-dimension of its moment image, as a symplectic toric manifold should.
+This file proves that *the preimage $`\mu^{-1}(F_s)` of a nonempty face is an embedded symplectic
+submanifold of $`M` of dimension $`2 (\dim G - \#s)`*
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`),
+whose tangent space at $`y` consists of the tangent vectors fixed by the differentials of the
+elements of $`T_s`. For a single facet $`s = \{j\}` this is the facet divisor $`\mu^{-1}(F_j)`, a
+symplectic submanifold of codimension two; for a vertex it is a single fixed point, and for
+$`s = \emptyset` it is $`M` itself. The face $`F_s` has dimension $`\dim G - \#s`
+({name}`TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`), so $`\mu^{-1}(F_s)` has
+twice the dimension of its moment image, as a symplectic toric manifold should.
 
-The preimage `μ⁻¹(F_s)` is a connected component of the fixed set of `T_s`
-(`TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`), and components of
-fixed sets of groups of symplectic isometries are symplectic submanifolds, with tangent spaces the
-fixed tangent subspaces
-(`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_connectedComponentIn_fixedPoints`);
-`G` preserves a Riemannian metric, the Haar average of any metric. What remains is the dimension of
-the fixed tangent subspace `V_y` of `T_s` at a point `y` over `F_s`
-(`TauCeti.SmoothTwoForm.IsMomentMap.finrank_fixedTangentSubspace_of_mem_facetFace`). It is the same
-at all points of the connected component, and it is computed at two points of it.
+The preimage $`\mu^{-1}(F_s)` is a connected component of the fixed set of $`T_s`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`), and
+components of fixed sets of groups of symplectic isometries are symplectic submanifolds, with
+tangent spaces the fixed tangent subspaces
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_connectedComponentIn_fixedPoints)}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_connectedComponentIn_fixedPoints`);
+$`G` preserves a Riemannian metric, the Haar average of any metric. What remains is the dimension of
+the fixed tangent subspace $`V_y` of $`T_s` at a point $`y` over $`F_s`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_fixedTangentSubspace_of_mem_facetFace`). It is
+the same at all points of the connected component, and it is computed at two points of it.
 
-* **At a fixed point over a vertex of `F_s`, `dim V_p ≤ 2 (dim G - #s)`.** Every face contains a
-  vertex of `Δ` (`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`), the image of a fixed
-  point `p` of `G` (`TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_smul_eq_and_mem_facetFace`).
-  In a weight chart at `p` the weights `αₖ` form a basis of `𝔤*`
-  (`TauCeti.bijective_pi_of_mfderiv_eq`). For a generic `ξ ∈ W_s` the
-  vectors fixed by `T_s` are fixed by the closure of `exp (ℝ ξ)`, hence lie in the null space of the
-  Hessian of `μ^ξ` at `p`, of dimension twice the number of weights vanishing on `ξ`, that is, on
-  all of `W_s`. As `W_s` has dimension `#s` and embeds in the coordinates of the other weights,
-  at most `dim G - #s` weights vanish on it
-  (`Module.Dual.finrank_add_ncard_setOf_forall_eq_zero_le`).
-* **At a point over the relative interior of `F_s`, `2 (dim G - #s) ≤ dim V_y`.** The isotropy
-  algebra of such a point `y` is `W_s`, so its orbit tangent space `𝔤 · y` has dimension
-  `dim G - #s`. The fundamental vector fields of the commutative group `G` are fixed by `T_s`, so
-  `𝔤 · y` lies in `V_y`, and it is isotropic, while `V_y` is symplectic: hence `V_y` has at least
-  twice its dimension.
+* *At a fixed point over a vertex of $`F_s`, $`\dim V_p \le 2 (\dim G - \#s)`.* Every face contains
+  a vertex of $`\Delta` ({name}`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`), the image
+  of a fixed point $`p` of $`G`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_smul_eq_and_mem_facetFace`). In a weight
+  chart at $`p` the weights $`\alpha_k` form a basis of $`\mathfrak{g}^*`
+  ({name}`TauCeti.bijective_pi_of_mfderiv_eq`). For a generic $`\xi \in W_s` the vectors fixed by
+  $`T_s` are fixed by the closure of $`\exp(\mathbb{R}(\xi))`, hence lie in the null space of the
+  Hessian of $`\mu^{\xi}` at $`p`, of dimension twice the number of weights vanishing on $`\xi`,
+  that is, on all of $`W_s`. As $`W_s` has dimension $`\#s` and embeds in the coordinates of the
+  other weights, at most $`\dim G - \#s` weights vanish on it
+  ({name}`Module.Dual.finrank_add_ncard_setOf_forall_eq_zero_le`).
+* *At a point over the relative interior of $`F_s`, $`2 (\dim G - \#s) \le \dim V_y`.* The isotropy
+  algebra of such a point $`y` is $`W_s`, so its orbit tangent space $`\mathfrak{g} \cdot y` has
+  dimension $`\dim G - \#s`. The fundamental vector fields of the commutative group $`G` are fixed
+  by $`T_s`, so $`\mathfrak{g} \cdot y` lies in $`V_y`, and it is isotropic, while $`V_y` is
+  symplectic: hence $`V_y` has at least twice its dimension.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `finrank_fixedTangentSubspace_of_mem_facetFace`: over `F_s`, the tangent vectors fixed by the
-  subtorus `T_s` form a space of dimension `2 (dim G - #s)`.
-* `exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`: the preimage of a nonempty face
-  `F_s` is an embedded symplectic submanifold of dimension `2 (dim G - #s)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finrank_fixedTangentSubspace_of_mem_facetFace)}`finrank_fixedTangentSubspace_of_mem_facetFace`:
+  over $`F_s`, the tangent vectors fixed by the subtorus $`T_s` form a space of dimension
+  $`2 (\dim G - \#s)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace)}`exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`:
+  the preimage of a nonempty face $`F_s` is an embedded symplectic submanifold of dimension
+  $`2 (\dim G - \#s)`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -112,9 +120,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### The dimension of the fixed tangent subspaces over a face -/
 
 omit [PreconnectedSpace G] [CompactSpace M] in
-/-- **The upper bound at a vertex.** At a fixed point `p` of `G` over a nonempty face `F_s`, the
-tangent vectors fixed by the subtorus `T_s = exp (span {i (u j) | j ∈ s})` form a space of
-dimension at most `2 (dim G - #s)`. -/
+/-- *The upper bound at a vertex.* At a fixed point {lean}`p` of {lean}`G` over a nonempty face
+$`F_s`, the tangent vectors fixed by the subtorus
+$`T_s = \exp(\operatorname{span} \{i(u(j)) \mid j \in s\})` form a space of dimension at most
+$`2 (\dim G - \#s)`. -/
 private theorem finrank_fixedTangentSubspace_le_of_forall_smul_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -174,8 +183,8 @@ private theorem finrank_fixedTangentSubspace_le_of_forall_smul_eq
     _ ≤ 2 * (finrank ℝ E - s.ncard) := by omega
 
 omit [PreconnectedSpace G] in
-/-- The preimage of a nonempty face `F_s` is the connected component, in the fixed set of the
-subtorus `T_s = exp (span {i (u j) | j ∈ s})`, of any point over `F_s`. -/
+/-- The preimage of a nonempty face $`F_s` is the connected component, in the fixed set of the
+subtorus $`T_s = \exp(\operatorname{span} \{i(u(j)) \mid j \in s\})`, of any point over $`F_s`. -/
 private theorem preimage_facetFace_eq_connectedComponentIn_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -197,9 +206,11 @@ private theorem preimage_facetFace_eq_connectedComponentIn_fixedPoints
   exact (mem_fixedPoints_iff_of_coe_eq_image hK).symm
 
 omit [I.Boundaryless] [PreconnectedSpace G] in
-/-- **The lower bound over the relative interior.** At a point `y` whose image lies on exactly
-the facets in `s`, for a metric preserved by `G`, the tangent vectors fixed by the subtorus
-`T_s = exp (span {i (u j) | j ∈ s})` form a space of dimension at least `2 (dim G - #s)`. -/
+/-- *The lower bound over the relative interior.* At a point {lean}`y` whose image lies on exactly
+the facets in {lean}`s`, for a metric preserved by {lean}`G`, the tangent vectors fixed by the
+subtorus $`T_s = \exp(\operatorname{span} \{i(u(j)) \mid j \in s\})` form a space of dimension at
+least $`2 (\dim G - \#s)`.
+-/
 private theorem two_mul_le_finrank_fixedTangentSubspace
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E') x)]
     (hGiso : ∀ (g : G) (x : M) (v w : TangentSpace 𝓘(ℝ, E') x),
@@ -251,13 +262,14 @@ private theorem two_mul_le_finrank_fixedTangentSubspace
   rw [(Submodule.comapSubtypeEquivOfLe hO).finrank_eq] at h2
   omega
 
-/-- **The fixed tangent subspaces over a face.** Let a compact commutative Lie group `G` act
-smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. Suppose that the moment polytope
-is the Delzant polytope of a facet presentation `c j ≤ ⟨y, i (u j)⟩` in an integral lattice, and
-let `K` be the subtorus `T_s = exp (span {i (u j) | j ∈ s})` of a set `s` of facets. At every point
-`y` with `μ(y)` on the face `F_s`, the tangent vectors fixed by the differentials of the elements of
-`K` form a space of dimension `2 (dim G - #s)`. -/
+/-- *The fixed tangent subspaces over a face.* Let a compact commutative Lie group {lean}`G` act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. Suppose that the
+moment polytope is the Delzant polytope of a facet presentation
+$`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice, and let {lean}`K` be the subtorus
+$`T_s = \exp(\operatorname{span} \{i(u(j)) \mid j \in s\})` of a set {lean}`s` of facets. At every
+point {lean}`y` with $`\mu(y)` on the face $`F_s`, the tangent vectors fixed by the differentials of
+the elements of {lean}`K` form a space of dimension $`2 (\dim G - \#s)`. -/
 theorem finrank_fixedTangentSubspace_of_mem_facetFace
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -302,14 +314,15 @@ theorem finrank_fixedTangentSubspace_of_mem_facetFace
 
 /-! ### The symplectic submanifold over a face -/
 
-/-- **Preimages of faces are symplectic submanifolds.** Let a compact commutative Lie group `G` act
-smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. Suppose that the moment polytope
-is the Delzant polytope of a facet presentation `c j ≤ ⟨y, i (u j)⟩` in an integral lattice. Then
-the preimage of a nonempty face `F_s` is a smooth manifold of dimension `2 (dim G - #s)`, modelled
-on any subspace `L` of the model of that dimension, whose inclusion into `M` is a symplectic
-submanifold embedding. Its tangent space at `y` consists of the tangent vectors fixed by the
-differential of `exp ξ` for every `ξ ∈ span {i (u j) | j ∈ s}`. -/
+/-- *Preimages of faces are symplectic submanifolds.* Let a compact commutative Lie group {lean}`G`
+act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. Suppose
+that the moment polytope is the Delzant polytope of a facet presentation
+$`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice. Then the preimage of a nonempty face
+$`F_s` is a smooth manifold of dimension $`2 (\dim G - \#s)`, modelled on any subspace {lean}`L` of
+the model of that dimension, whose inclusion into {lean}`M` is a symplectic submanifold embedding.
+Its tangent space at $`y` consists of the tangent vectors fixed by the differential of $`\exp \xi`
+for every $`\xi \in \operatorname{span} \{i(u(j)) \mid j \in s\}`. -/
 theorem exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)

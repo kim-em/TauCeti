@@ -9,33 +9,38 @@ public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Geometry.Symplectic.Hamiltonian.LieAlgebra
 
 import TauCeti.Geometry.Symplectic.Hamiltonian.CanonicalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of invariant functions
 
-Let a group `G` with a manifold structure act smoothly on a finite-dimensional manifold `M` by
-symplectomorphisms of a symplectic form `σ`, that is `(a • ·)^* σ = σ` for every `a : G`. This
-file shows that the `G`-invariant functions are closed under the Poisson bracket:
+Let a group $`G` with a manifold structure act smoothly on a finite-dimensional manifold $`M` by
+symplectomorphisms of a symplectic form $`\sigma`, that is $`(a \cdot -)^* \sigma = \sigma` for
+every $`a : G`. This file shows that the $`G`-invariant functions are closed under the Poisson
+bracket:
 
-* the Poisson bracket of two `G`-invariant functions is `G`-invariant
-  (`TauCeti.SmoothTwoForm.poissonBracket_smul_invariant`), because each `a • ·` is a
-  symplectomorphism through which both functions factor, so the naturality of the bracket
-  (`TauCeti.SmoothTwoForm.IsSymplectomorphism.poissonBracket_comp`) applies;
-* hence the `G`-invariant smooth functions form a Lie subalgebra
-  (`TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`) of the Poisson Lie algebra of `(M, σ)`.
+* the Poisson bracket of two $`G`-invariant functions is $`G`-invariant
+  ({forward}`TauCeti.SmoothTwoForm.poissonBracket_smul_invariant`), because each $`a \cdot \cdot` is
+  a symplectomorphism through which both functions factor, so the naturality of the bracket
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectomorphism.poissonBracket_comp`) applies;
+* hence the $`G`-invariant smooth functions form a Lie subalgebra
+  ({forward}`TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`) of the Poisson Lie algebra of
+  $`(M, \sigma)`.
 
 No moment map is involved. This Lie subalgebra is the starting point of singular symplectic
-reduction (`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SingularPoisson`).
+reduction ({module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SingularPoisson`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`: the Lie subalgebra of the Poisson Lie
-  algebra formed by the `G`-invariant smooth functions.
+* {forward}`TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`: the Lie subalgebra of the Poisson
+  Lie algebra formed by the $`G`-invariant smooth functions.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.poissonBracket_smul_invariant`: for an action by symplectomorphisms, the
-  Poisson bracket of invariant functions is invariant.
+* {forward}`TauCeti.SmoothTwoForm.poissonBracket_smul_invariant`: for an action by
+  symplectomorphisms, the Poisson bracket of invariant functions is invariant.
 -/
 
 public section
@@ -57,8 +62,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffSMul I I' ∞ G M]
   {σ : SmoothTwoForm I' M}
 
-/-- **The bracket of invariant functions is invariant.** If `G` acts by symplectomorphisms of a
-two-form `σ`, the Poisson bracket of two `G`-invariant functions is `G`-invariant. -/
+/-- *The bracket of invariant functions is invariant.* If {lean}`G` acts by symplectomorphisms of a
+two-form {lean}`σ`, the Poisson bracket of two {lean}`G`-invariant functions is {lean}`G`-invariant.
+-/
 theorem poissonBracket_smul_invariant
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) a) σ = σ)
@@ -75,8 +81,9 @@ theorem poissonBracket_smul_invariant
 variable [FiniteDimensional ℝ E']
 
 variable (I G) in
-/-- The **invariant Poisson Lie subalgebra**: the `G`-invariant smooth functions, a Lie subalgebra
-of the Poisson Lie algebra of `(M, σ)` when `G` acts by symplectomorphisms. -/
+/-- The *invariant Poisson Lie subalgebra*: the {lean}`G`-invariant smooth functions, a Lie
+subalgebra of the Poisson Lie algebra of $`(M, \sigma)` when {lean}`G` acts by symplectomorphisms.
+-/
 def invariantPoissonLieSubalgebra (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) a) σ = σ) :
@@ -90,7 +97,7 @@ def invariantPoissonLieSubalgebra (hσ : σ.IsSymplectic)
     rw [poissonLieAlgebraEquiv_lie_apply, poissonLieAlgebraEquiv_lie_apply]
     exact poissonBracket_smul_invariant (I := I) hσG hf hg a x
 
-/-- Membership in the invariant Poisson Lie subalgebra is `G`-invariance. -/
+/-- Membership in the invariant Poisson Lie subalgebra is {lean}`G`-invariance. -/
 @[simp]
 theorem mem_invariantPoissonLieSubalgebra_iff {hσ : σ.IsSymplectic}
     {hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)

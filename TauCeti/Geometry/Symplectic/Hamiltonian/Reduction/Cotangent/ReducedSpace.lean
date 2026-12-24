@@ -10,93 +10,103 @@ public import TauCeti.Topology.FiberBundle.Separation
 
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent bundle reduction at zero
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`. The cotangent-lifted
-action of `G` on `T*Q` is again free and proper, with coadjoint-equivariant moment map
-`⟨μ(q, p), ξ⟩ = p(ξ_Q(q))` (`TauCeti.CotangentBundle.momentMap`). This file proves that the
-Marsden–Weinstein–Meyer reduced space of `T*Q` at zero is the cotangent bundle of the orbit space,
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`. The cotangent-lifted
+action of $`G` on $`T\cdot Q` is again free and proper, with coadjoint-equivariant moment map
+$`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))` ({name}`TauCeti.CotangentBundle.momentMap`). This file
+proves that the Marsden–Weinstein–Meyer reduced space of $`T\cdot Q` at zero is the cotangent bundle
+of the orbit space,
 
-`T*Q //₀ G = μ⁻¹(0) / G_0 ≅ T*(Q ⧸ G)`,
+$`T^*Q /\!\!/_0 G = \mu^{-1}(0) / G_0 \cong T^*(Q / G)`,
 
 by a diffeomorphism carrying the reduced symplectic form to the canonical symplectic form of
-`T*(Q ⧸ G)` (`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`). Here `G_0`, the coadjoint
-stabilizer of `0 ∈ 𝔤*`, is all of `G`.
+$`T\cdot(Q / G)` ({forward}`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`). Here $`G_0`, the
+coadjoint stabilizer of $`0 \in \mathfrak{g}^*`, is all of $`G`.
 
-* **Regularity.** An element of `G` fixing a covector fixes its base point, so the lifted action is
-  free (`TauCeti.CotangentBundle.instIsCancelSMul`), hence so is the action of the coadjoint
-  stabilizer of any value on its level, and every value of `μ` is a regular value
-  (`TauCeti.CotangentBundle.differential_momentMap_surjective`). The lifted action is proper since
-  the bundle projection is equivariant (`TauCeti.CotangentBundle.properSMul`). So the
-  Marsden–Weinstein–Meyer theorem (`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
-  in `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) makes `μ⁻¹(0) / G_0` a symplectic manifold.
-* **The map.** A covector `p` at `q` lies in `μ⁻¹(0)` exactly when it is the pullback
-  `p' ∘ dπ_q` of a covector `p'` at `[q]`, which is then unique. The reduction map
-  `(q, p) ↦ ([q], p')` (`TauCeti.CotangentBundle.reductionMap`) is the magnetic reduction map of
-  the one-form `α = 0` (`TauCeti.CotangentBundle.magneticReductionMap_zero`).
-* **A special case of magnetic reduction.** So cotangent reduction at zero is the case `α = 0`,
-  `ν = 0` of magnetic cotangent reduction at a coadjoint-fixed value
-  (`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`), with magnetic term `β = 0`: the
-  descended reduction map is a diffeomorphism onto `T*(Q ⧸ G)` pulling the canonical symplectic
-  form `ω + π^* 0 = ω` back to the reduced symplectic form
-  (`TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`), and the
-  Liouville form of `T*(Q ⧸ G)` back to the form whose pullback to `μ⁻¹(0)` is the restriction of
-  the Liouville form of `T*Q`.
+* *Regularity.* An element of $`G` fixing a covector fixes its base point, so the lifted action is
+  free ({name}`TauCeti.CotangentBundle.instIsCancelSMul`), hence so is the action of the coadjoint
+  stabilizer of any value on its level, and every value of $`\mu` is a regular value
+  ({name}`TauCeti.CotangentBundle.differential_momentMap_surjective`). The lifted action is proper
+  since the bundle projection is equivariant ({name}`TauCeti.CotangentBundle.properSMul`). So the
+  Marsden–Weinstein–Meyer theorem
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+  in {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) makes $`\mu^{-1}(0) / G_0` a symplectic
+  manifold.
+* *The map.* A covector $`p` at $`q` lies in $`\mu^{-1}(0)` exactly when it is the pullback
+  $`p' \circ d\pi_q` of a covector $`p'` at $`[q]`, which is then unique. The reduction map
+  $`(q, p) \mapsto ([q], p')` ({name}`TauCeti.CotangentBundle.reductionMap`) is the magnetic
+  reduction map of the one-form $`\alpha = 0`
+  ({name}`TauCeti.CotangentBundle.magneticReductionMap_zero`).
+* *A special case of magnetic reduction.* So cotangent reduction at zero is the case $`\alpha = 0`,
+  $`\nu = 0` of magnetic cotangent reduction at a coadjoint-fixed value
+  ({name}`TauCeti.CotangentBundle.magneticReducedSpaceDiffeomorph`), with magnetic term
+  $`\beta = 0`: the descended reduction map is a diffeomorphism onto $`T\cdot(Q / G)` pulling the
+  canonical symplectic form $`\omega + \pi^* 0 = \omega` back to the reduced symplectic form
+  ({forward}`TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`), and the
+  Liouville form of $`T\cdot(Q / G)` back to the form whose pullback to $`\mu^{-1}(0)` is the
+  restriction of the Liouville form of $`T\cdot Q`.
 
-The same argument works for any submersion `ρ : Q → B` with the properties of the orbit projection
-and any manifold `R` with a nondegenerate form to which the level descends along the `G`-orbits:
-the reduction map then descends to a diffeomorphism `R ≅ T*B` matching the forms
-(`TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`, through the recognition
-of reduced spaces `TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`).
+The same argument works for any submersion $`\rho : Q \to B` with the properties of the orbit
+projection and any manifold $`R` with a nondegenerate form to which the level descends along the
+$`G`-orbits: the reduction map then descends to a diffeomorphism $`R \cong T\cdot B` matching the
+forms ({forward}`TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`, through the
+recognition of reduced spaces
+{name}`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`).
 
-**Along an orbit submersion.** If `ρ : Q → B` is any surjective smooth submersion whose fibres are
-the `G`-orbits, it identifies `Q ⧸ G` with `B` (`ProperSMul.diffeomorphOfOrbitSubmersion`), and
-composing with the cotangent lift of that identification gives the symplectomorphism
-`T*Q //₀ G ≅ T*B` (`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`). It sends the
-orbit of a covector `p` at `q` to the covector `p'` at `ρ q` with `p = p' ∘ dρ_q`
-(`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`). It is the case `α = 0`,
-`ν = 0` of magnetic cotangent reduction along an orbit submersion
-(`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`).
+*Along an orbit submersion.* If $`\rho : Q \to B` is any surjective smooth submersion whose fibres
+are the $`G`-orbits, it identifies $`Q / G` with $`B`
+({name}`ProperSMul.diffeomorphOfOrbitSubmersion`), and composing with the cotangent lift of that
+identification gives the symplectomorphism $`T^*Q /\!\!/_0 G \cong T^*B`
+({forward}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`). It sends the orbit of a
+covector $`p` at $`q` to the covector $`p'` at $`\rho q` with $`p = p' \circ d\rho_q`
+({forward}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`). It is the case
+$`\alpha = 0`, $`\nu = 0` of magnetic cotangent reduction along an orbit submersion
+({name}`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`).
 
 The reduced space carries the atlas of the Marsden–Weinstein–Meyer theorem, which is built from a
-proof `h` that `μ` is an equivariant moment map, a proof `hreg` that `0` is a regular value, the
-dimension `n = dim T*Q - dim 𝔤` of the level and an embedded Lie subgroup structure `d` on `G_0`.
-The statements take these as arguments, as the Marsden–Weinstein–Meyer theorem does; `h` and
-`hreg` hold by `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`.
+proof $`h` that $`\mu` is an equivariant moment map, a proof hreg that $`0` is a regular value,
+the dimension $`n = \dim T\cdot Q - \dim \mathfrak{g}` of the level and an embedded Lie subgroup
+structure $`d` on $`G_0`. The statements take these as arguments, as the Marsden–Weinstein–Meyer
+theorem does; $`h` and hreg hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`: the diffeomorphism
-  `μ⁻¹(0) / G_0 ≅ T*(Q ⧸ G)` induced by the reduction map.
-* `TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`: the diffeomorphism
-  `μ⁻¹(0) / G_0 ≅ T*B` for an orbit submersion `ρ : Q → B`.
+* {forward}`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`: the diffeomorphism
+  $`\mu^{-1}(0) / G_0 \cong T\cdot(Q / G)` induced by the reduction map.
+* {forward}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph`: the diffeomorphism
+  $`\mu^{-1}(0) / G_0 \cong T\cdot B` for an orbit submersion $`\rho : Q \to B`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph_mk`: the diffeomorphism sends the orbit of
-  a covector in `μ⁻¹(0)` to its reduced covector.
-* `TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`: **cotangent
-  reduction at zero**, the diffeomorphism pulls the canonical symplectic form of `T*(Q ⧸ G)` back
-  to the reduced symplectic form of `μ⁻¹(0) / G_0`.
-* `mpullback_quotientMk_mpullback_zeroReducedSpaceDiffeomorph_liouvilleForm`, in
-  `TauCeti.CotangentBundle`: descent of the tautological forms.
-* `TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`: the reduction map along
-  a submersion `ρ : Q → B` descends to a diffeomorphism onto `T*B` from any manifold the level
-  descends to along the `G`-orbits.
-* `TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`,
-  `TauCeti.CotangentBundle.mpullback_orbitSubmersionReducedSpaceDiffeomorph_symplecticForm`: for an
-  orbit submersion `ρ`, the orbit of a covector goes to its reduced covector along `ρ`, and
-  `T*Q //₀ G ≅ T*B` is a symplectomorphism.
+* {forward}`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph_mk`: the diffeomorphism sends the
+  orbit of a covector in $`\mu^{-1}(0)` to its reduced covector.
+* {forward}`TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`:
+  *cotangent reduction at zero*, the diffeomorphism pulls the canonical symplectic form of
+  $`T\cdot(Q / G)` back to the reduced symplectic form of $`\mu^{-1}(0) / G_0`.
+* {forward (full := TauCeti.CotangentBundle.mpullback_quotientMk_mpullback_zeroReducedSpaceDiffeomorph_liouvilleForm)}`mpullback_quotientMk_mpullback_zeroReducedSpaceDiffeomorph_liouvilleForm`,
+  in {name}`TauCeti.CotangentBundle`: descent of the tautological forms.
+* {forward}`TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`: the reduction map
+  along a submersion $`\rho : Q \to B` descends to a diffeomorphism onto $`T\cdot B` from any
+  manifold the level descends to along the $`G`-orbits.
+* {forward}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`,
+  {forward}`TauCeti.CotangentBundle.mpullback_orbitSubmersionReducedSpaceDiffeomorph_symplecticForm`:
+  for an orbit submersion $`\rho`, the orbit of a covector goes to its reduced covector along
+  $`\rho`, and $`T^*Q /\!\!/_0 G \cong T^*B` is a symplectomorphism.
 
 ## References
 
 * Jerrold Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
   (cotangent bundle reduction, in particular at zero).
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23.
 -/
 
@@ -133,15 +143,16 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteS
   [ChartedSpace HR R] [IsManifold IR ∞ R] [BoundarylessManifold IR R]
   {ρ : Q → B} {i : Z → CotangentBundle I Q} {p : Z → R} {η : SmoothTwoForm IR R}
 
-/-- **Cotangent reduction at zero along a submersion.** Let `ρ : Q → B` be a surjective smooth
-submersion whose fibres are the `G`-orbits and whose vertical tangent vectors are the orbit
-directions, as the orbit projection of a free proper action. Let `i : Z → T*Q` be a smooth map
-onto the zero level `μ⁻¹(0)` of the cotangent moment map, and `p : Z → R` a surjective smooth
-submersion onto a manifold of the dimension of `T*B` whose fibres are the preimages of the
-`G`-orbits, carrying a nondegenerate form `η` with `p^* η = i^* ω`. Then the reduction map
-`Ψ : μ⁻¹(0) → T*B` descends to a diffeomorphism `Φ : R → T*B` with `Φ ∘ p = Ψ ∘ i`,
-pulling the canonical symplectic form of `T*B` back to `η` and its Liouville form back to a form
-whose pullback along `p` is `i^* λ`. -/
+/-- *Cotangent reduction at zero along a submersion.* Let $`\rho : Q \to B` be a surjective smooth
+submersion whose fibres are the {lean}`G`-orbits and whose vertical tangent vectors are the orbit
+directions, as the orbit projection of a free proper action. Let $`i : Z \to T\cdot Q` be a smooth
+map onto the zero level $`\mu^{-1}(0)` of the cotangent moment map, and $`p : Z \to R` a surjective
+smooth submersion onto a manifold of the dimension of $`T\cdot B` whose fibres are the preimages of
+the {lean}`G`-orbits, carrying a nondegenerate form {lean}`η` with $`p^* \eta = i^* \omega`. Then
+the reduction map $`\Psi : \mu^{-1}(0) \to T\cdot B` descends to a diffeomorphism
+$`\Phi : R \to T\cdot B` with $`\Phi \circ p = \Psi \circ i`, pulling the canonical symplectic form
+of $`T\cdot B` back to {lean}`η` and its Liouville form back to a form whose pullback along
+{lean}`p` is $`i^* \lambda`. -/
 theorem exists_diffeomorph_comp_eq_reductionMap_comp
     (hρ : IsSubmersion I IB ∞ ρ) (hρsurj : Surjective ρ)
     (hker : ∀ q, (mfderiv I IB ρ q).ker =
@@ -204,18 +215,18 @@ variable [ProperSMul G Q] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (d : Lie.EmbeddedLieSubgroupData IG ((Lie.coadjointRepresentation ℝ IG G).stabilizer 0) F)
 
 variable (h) in
-/-- **Cotangent bundle reduction at zero.** For a free and proper smooth action of a Lie group `G`
-on `Q`, the reduced space `T*Q //₀ G = μ⁻¹(0) / G_0` of the cotangent bundle at zero, with the
-atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to the cotangent bundle
-`T*(Q ⧸ G)` of the orbit space. The diffeomorphism sends the orbit of a covector `p` at `q` in
-`μ⁻¹(0)` to the unique covector `p'` at `[q]` with `p = p' ∘ dπ_q`
-(`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph_mk`), and it carries the reduced symplectic
-form to the canonical symplectic form of `T*(Q ⧸ G)`
-(`TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`).
+/-- *Cotangent bundle reduction at zero.* For a free and proper smooth action of a Lie group
+{lean}`G` on {lean}`Q`, the reduced space $`T^*Q /\!\!/_0 G = \mu^{-1}(0) / G_0` of the cotangent
+bundle at zero, with the atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to the
+cotangent bundle $`T\cdot(Q / G)` of the orbit space. The diffeomorphism sends the orbit of a
+covector $`p` at $`q` in $`\mu^{-1}(0)` to the unique covector $`p'` at $`[q]` with
+$`p = p' \circ d\pi_q` ({forward}`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph_mk`), and it
+carries the reduced symplectic form to the canonical symplectic form of $`T\cdot(Q / G)`
+({forward}`TauCeti.CotangentBundle.mpullback_zeroReducedSpaceDiffeomorph_symplecticForm`).
 
-The hypotheses `h` and `hreg` are those of the atlas: they hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
+The hypotheses {lean}`h` and {lean}`hreg` are those of the atlas: they hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
 def zeroReducedSpaceDiffeomorph :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.orbitRelQuotientChartedSpace 0 hreg hn d
@@ -228,8 +239,10 @@ def zeroReducedSpaceDiffeomorph :
   magneticReducedSpaceDiffeomorph h (α := 0) (ν := 0) (fun _ ↦ map_zero _) (fun _ _ ↦ by simp)
     hreg hn d
 
-/-- **The diffeomorphism of cotangent reduction at zero sends the orbit of a covector in `μ⁻¹(0)`
-to its reduced covector**: the unique covector `p'` at `[q]` with `p = p' ∘ dπ_q`. -/
+/-- *The diffeomorphism of cotangent reduction at zero sends the orbit of a covector in
+$`\mu^{-1}(0)` to its reduced covector*: the unique covector $`p'` at $`[q]` with
+$`p = p' \circ d\pi_q`.
+-/
 @[simp]
 theorem zeroReducedSpaceDiffeomorph_mk (z : h.levelSubMulAction 0) :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
@@ -243,13 +256,14 @@ theorem zeroReducedSpaceDiffeomorph_mk (z : h.levelSubMulAction 0) :
   let := ProperSMul.orbitRelQuotientChartedSpace IG G I Q
   rw [zeroReducedSpaceDiffeomorph, magneticReducedSpaceDiffeomorph_mk, magneticReductionMap_zero]
 
-/-- **Cotangent bundle reduction at zero: the symplectic forms.** The diffeomorphism
-`μ⁻¹(0) / G_0 ≅ T*(Q ⧸ G)` pulls the canonical symplectic form of `T*(Q ⧸ G)` back to the reduced
-symplectic form `η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
-`π^* η = i^* ω` for the orbit projection `π` and the inclusion `i` of the zero level into `T*Q`
-(`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback` in
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-So the diffeomorphism is a symplectomorphism `(T*Q //₀ G, ω_red) ≅ (T*(Q ⧸ G), ω)`. -/
+/-- *Cotangent bundle reduction at zero: the symplectic forms.* The diffeomorphism
+$`\mu^{-1}(0) / G_0 \cong T\cdot(Q / G)` pulls the canonical symplectic form of $`T\cdot(Q / G)`
+back to the reduced symplectic form {lean}`η` of the Marsden–Weinstein–Meyer theorem, the form on
+the reduced space with $`\pi^* \eta = i^* \omega` for the orbit projection $`\pi` and the inclusion
+$`i` of the zero level into $`T\cdot Q`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+in {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the diffeomorphism is a
+symplectomorphism $`(T^*Q /\!\!/_0 G, \omega_{\mathrm{red}}) \cong (T^*(Q / G), \omega)`. -/
 theorem mpullback_zeroReducedSpaceDiffeomorph_symplecticForm :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.levelSubMulActionChartedSpace 0 hreg hn
@@ -280,9 +294,10 @@ theorem mpullback_zeroReducedSpaceDiffeomorph_symplecticForm :
     (by rw [map_zero, map_zero]) η hη
   rwa [twistedSymplecticForm_zero] at this
 
-/-- **Cotangent bundle reduction at zero: the tautological forms.** Along the orbit projection
-`π : μ⁻¹(0) → μ⁻¹(0) / G_0`, the diffeomorphism `μ⁻¹(0) / G_0 ≅ T*(Q ⧸ G)` pulls the Liouville form
-of `T*(Q ⧸ G)` back to the restriction of the Liouville form of `T*Q` to the zero level. -/
+/-- *Cotangent bundle reduction at zero: the tautological forms.* Along the orbit projection
+$`\pi : \mu^{-1}(0) \to \mu^{-1}(0) / G_0`, the diffeomorphism
+$`\mu^{-1}(0) / G_0 \cong T\cdot(Q / G)` pulls the Liouville form of $`T\cdot(Q / G)` back to the
+restriction of the Liouville form of $`T\cdot Q` to the zero level. -/
 theorem mpullback_quotientMk_mpullback_zeroReducedSpaceDiffeomorph_liouvilleForm :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.levelSubMulActionChartedSpace 0 hreg hn
@@ -329,20 +344,22 @@ variable [ProperSMul G Q] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (hfib : ∀ q q', ρ q = ρ q' ↔ ∃ g : G, g • q' = q)
 
 variable (h) in
-/-- **Cotangent reduction at zero along an orbit submersion.** For a free and proper smooth action
-of a Lie group `G` on `Q`, let `ρ : Q → B` be a surjective smooth submersion whose fibres are the
-`G`-orbits. The reduced space `T*Q //₀ G = μ⁻¹(0) / G_0` of the cotangent bundle at zero, with the
-atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to `T*B`: the orbit of a covector
-`p` at `q` in `μ⁻¹(0)` goes to the unique covector `p'` at `ρ q` with `p = p' ∘ dρ_q`
-(`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`). It is the case `α = 0`,
-`ν = 0` of magnetic cotangent reduction along an orbit submersion
-(`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`): cotangent reduction
-at zero (`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`) followed by the cotangent lift of
-the identification `Q ⧸ G ≅ B` induced by `ρ` (`ProperSMul.diffeomorphOfOrbitSubmersion`).
+/-- *Cotangent reduction at zero along an orbit submersion.* For a free and proper smooth action of
+a Lie group {lean}`G` on {lean}`Q`, let $`\rho : Q \to B` be a surjective smooth submersion whose
+fibres are the {lean}`G`-orbits. The reduced space $`T^*Q /\!\!/_0 G = \mu^{-1}(0) / G_0` of the
+cotangent bundle at zero, with the atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to
+$`T\cdot B`: the orbit of a covector $`p` at $`q` in $`\mu^{-1}(0)` goes to the unique covector
+$`p'` at $`\rho q` with $`p = p' \circ d\rho_q`
+({forward}`TauCeti.CotangentBundle.orbitSubmersionReducedSpaceDiffeomorph_mk`). It is the case
+$`\alpha = 0`, $`\nu = 0` of magnetic cotangent reduction along an orbit submersion
+({name}`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`): cotangent
+reduction at zero ({name}`TauCeti.CotangentBundle.zeroReducedSpaceDiffeomorph`) followed by the
+cotangent lift of the identification $`Q / G \cong B` induced by {lean}`ρ`
+({name}`ProperSMul.diffeomorphOfOrbitSubmersion`).
 
-The hypotheses `h` and `hreg` are those of the atlas: they hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
+The hypotheses {lean}`h` and {lean}`hreg` are those of the atlas: they hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
 def orbitSubmersionReducedSpaceDiffeomorph :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.orbitRelQuotientChartedSpace 0 hreg hn d
@@ -352,9 +369,9 @@ def orbitSubmersionReducedSpaceDiffeomorph :
   magneticOrbitSubmersionReducedSpaceDiffeomorph h (α := 0) (ν := 0) (fun _ ↦ map_zero _)
     (fun _ _ ↦ by simp) hreg hn d hρ hρsurj hfib
 
-/-- **The diffeomorphism of cotangent reduction along an orbit submersion sends the orbit of a
-covector in `μ⁻¹(0)` to its reduced covector along `ρ`**: the unique covector `p'` at `ρ q` with
-`p = p' ∘ dρ_q`. -/
+/-- *The diffeomorphism of cotangent reduction along an orbit submersion sends the orbit of a
+covector in $`\mu^{-1}(0)` to its reduced covector along {lean}`ρ`*: the unique covector $`p'` at
+$`\rho q` with $`p = p' \circ d\rho_q`. -/
 @[simp]
 theorem orbitSubmersionReducedSpaceDiffeomorph_mk (z : h.levelSubMulAction 0) :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
@@ -366,9 +383,10 @@ theorem orbitSubmersionReducedSpaceDiffeomorph_mk (z : h.levelSubMulAction 0) :
   rw [orbitSubmersionReducedSpaceDiffeomorph, magneticOrbitSubmersionReducedSpaceDiffeomorph_mk,
     magneticReductionMap_zero]
 
-/-- **The reduced covector along an orbit submersion.** The diffeomorphism
-`T*Q //₀ G ≅ T*B` sends the orbit of a covector `p` at `q` in `μ⁻¹(0)` to a covector `p'` at `ρ q`
-with `p'(dρ_q v) = p(v)`; since `dρ_q` is onto, this determines `p'`. -/
+/-- *The reduced covector along an orbit submersion.* The diffeomorphism
+$`T^*Q /\!\!/_0 G \cong T^*B` sends the orbit of a covector $`p` at $`q` in $`\mu^{-1}(0)` to a
+covector $`p'` at $`\rho q` with $`p'(d\rho_q v) = p(v)`; since $`d\rho_q` is onto, this determines
+$`p'`. -/
 theorem orbitSubmersionReducedSpaceDiffeomorph_mk_snd_apply_mfderiv (z : h.levelSubMulAction 0)
     (v : TangentSpace I (z : CotangentBundle I Q).proj) :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
@@ -382,10 +400,11 @@ theorem orbitSubmersionReducedSpaceDiffeomorph_mk_snd_apply_mfderiv (z : h.level
     magneticOrbitSubmersionReducedSpaceDiffeomorph_mk_snd_apply_mfderiv]
   simp
 
-/-- **Cotangent reduction along an orbit submersion: the symplectic forms.** The diffeomorphism
-`T*Q //₀ G ≅ T*B` pulls the canonical symplectic form of `T*B` back to the reduced symplectic form
-`η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with `π^* η = i^* ω` for
-the orbit projection `π` and the inclusion `i` of the zero level into `T*Q`. -/
+/-- *Cotangent reduction along an orbit submersion: the symplectic forms.* The diffeomorphism
+$`T^*Q /\!\!/_0 G \cong T^*B` pulls the canonical symplectic form of $`T\cdot B` back to the reduced
+symplectic form {lean}`η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
+$`\pi^* \eta = i^* \omega` for the orbit projection $`\pi` and the inclusion $`i` of the zero level
+into $`T\cdot Q`. -/
 theorem mpullback_orbitSubmersionReducedSpaceDiffeomorph_symplecticForm :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.levelSubMulActionChartedSpace 0 hreg hn
@@ -413,9 +432,10 @@ theorem mpullback_orbitSubmersionReducedSpaceDiffeomorph_symplecticForm :
     (by rw [map_zero, map_zero]) η hη
   rwa [twistedSymplecticForm_zero] at this
 
-/-- **Cotangent reduction along an orbit submersion: the tautological forms.** Along the orbit
-projection `π : μ⁻¹(0) → T*Q //₀ G`, the diffeomorphism `T*Q //₀ G ≅ T*B` pulls the Liouville form
-of `T*B` back to the restriction of the Liouville form of `T*Q` to the zero level. -/
+/-- *Cotangent reduction along an orbit submersion: the tautological forms.* Along the orbit
+projection $`\pi : \mu^{-1}(0) \to T^*Q /\!\!/_0 G`, the diffeomorphism
+$`T^*Q /\!\!/_0 G \cong T^*B` pulls the Liouville form of $`T\cdot B` back to the restriction of the
+Liouville form of $`T\cdot Q` to the zero level. -/
 theorem mpullback_quotientMk_mpullback_orbitSubmersionReducedSpaceDiffeomorph_liouvilleForm :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI := h.levelSubMulActionChartedSpace 0 hreg hn

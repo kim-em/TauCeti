@@ -9,88 +9,99 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Translation
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
 public import TauCeti.Topology.Connected.TypeTags
 import TauCeti.Algebra.GroupAction.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translation action of a symplectic vector space and the Heisenberg cocycle
 
-A finite-dimensional real symplectic vector space `(V, ω)` acts on itself by translations, as the
-Lie group `Multiplicative V` acting by `g • x = toAdd g + x`. Its Lie algebra is `V` itself
-(`tangentSpaceCastModel`), and the fundamental vector field of `ξ` is the constant field `ξ`
-(`TauCeti.InfinitesimalAction.fundamental_multiplicative`). Every translation preserves the
-constant form `ω` (`TauCeti.SymplecticForm.mpullback_smul_multiplicative_constSmooth`), and
+A finite-dimensional real symplectic vector space $`(V, \omega)` acts on itself by translations, as
+the Lie group {forward_lean}`Multiplicative V` acting by $`g \cdot x = \operatorname{toAdd}(g) + x`.
+Its Lie algebra is $`V` itself ({name}`tangentSpaceCastModel`), and the fundamental vector field of
+$`\xi` is the constant field $`\xi`
+({name}`TauCeti.InfinitesimalAction.fundamental_multiplicative`). Every translation preserves the
+constant form $`\omega`
+({forward}`TauCeti.SymplecticForm.mpullback_smul_multiplicative_constSmooth`), and
 
-`μ(x)(ξ) = ω(ξ, x)`
+$`\mu(x)(\xi) = \omega(\xi, x)`
 
 is a moment map of the action
-(`TauCeti.SymplecticForm.isMomentMap_fundamental_translationMomentMap`).
+({forward}`TauCeti.SymplecticForm.isMomentMap_fundamental_translationMomentMap`).
 
-This moment map is not equivariant. Since `V` is commutative, the coadjoint action is trivial,
-and the equivariance defect `θ(g) = μ(g • x) - Ad*_g μ(x)` of `μ` is the covector
-`θ(g)(ξ) = ω(ξ, toAdd g)`, independent of `x`
-(`TauCeti.SymplecticForm.momentDefect_translationMomentMap`). Every other moment map of the
-action, a constant shift of `μ` on the connected space `V`, has the same defect
-(`TauCeti.SymplecticForm.momentDefect_eq_translationMomentMap_of_isMomentMap`).
+This moment map is not equivariant. Since $`V` is commutative, the coadjoint action is trivial, and
+the equivariance defect $`\theta(g) = \mu(g \cdot x) - \operatorname{Ad}^*_g \mu(x)` of $`\mu` is
+the covector $`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))`, independent of $`x`
+({forward}`TauCeti.SymplecticForm.momentDefect_translationMomentMap`). Every other moment map of the
+action, a constant shift of $`\mu` on the connected space $`V`, has the same defect
+({forward}`TauCeti.SymplecticForm.momentDefect_eq_translationMomentMap_of_isMomentMap`).
 
-Separately, the Lie-algebra cocycle of the action is the **Heisenberg cocycle**
-`c(ξ, η) = ω(ξ, η)` (`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative`), the
-cocycle of the central extension of the abelian Lie algebra `V` by `ℝ` that defines the Heisenberg
-Lie algebra. By `TauCeti.SmoothTwoForm.IsMomentMap.mvfderiv_momentDefect_one`, it is the
-derivative at the identity of the defect `θ`.
+Separately, the Lie-algebra cocycle of the action is the *Heisenberg cocycle*
+$`c(\xi, \eta) = \omega(\xi, \eta)`
+({forward}`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative`), the cocycle of the
+central extension of the abelian Lie algebra $`V` by $`\mathbb{R}` that defines the Heisenberg Lie
+algebra. By {name}`TauCeti.SmoothTwoForm.IsMomentMap.mvfderiv_momentDefect_one`, it is the
+derivative at the identity of the defect $`\theta`.
 
-Since the defect `θ(g)(ξ) = ω(ξ, toAdd g)` is nonzero as soon as `V` is nonzero, the translation
-action then has no coadjoint-equivariant moment map
-(`TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`). For the commutative group
-`V` this says that no moment map is invariant: the translation action of a nonzero symplectic
+Since the defect $`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))` is nonzero as soon as $`V`
+is nonzero, the translation action then has no coadjoint-equivariant moment map
+({forward}`TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`). For the commutative
+group $`V` this says that no moment map is invariant: the translation action of a nonzero symplectic
 vector space carries no Hamiltonian torus data
-(`TauCeti.SymplecticForm.not_hamiltonianTorusData_multiplicative`), although it preserves `ω` and
-has moment maps. So for a noncompact commutative group the equivariance condition in the
-definition of a Hamiltonian action does not follow from the moment equation. The moment map `μ`
-is equivariant for the affine action `ν ↦ ν + θ(g)` instead
-(`TauCeti.SmoothTwoForm.IsMomentMap.apply_smul_affineCoadjointAction`).
+({forward}`TauCeti.SymplecticForm.not_hamiltonianTorusData_multiplicative`), although it preserves
+$`\omega` and has moment maps. So for a noncompact commutative group the equivariance condition in
+the definition of a Hamiltonian action does not follow from the moment equation. The moment map
+$`\mu` is equivariant for the affine action $`\nu \mapsto \nu + \theta(g)` instead
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Affine")}`TauCeti.SmoothTwoForm.IsMomentMap.apply_smul_affineCoadjointAction`).
 
-The same holds for the translations along a linear subspace `W ≤ V`, the action of
-`Multiplicative W` by `g • x = toAdd g + x`. Its fundamental vector fields are the constant fields
-`ξ ∈ W` (`TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`), it preserves `ω`,
-and `μ(x)(ξ) = ω(ξ, x)` for `ξ ∈ W` is a moment map. Its cocycle is the restriction
-`c(ξ, η) = ω(ξ, η)` of the Heisenberg cocycle to `W`
-(`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative_submodule`), which vanishes
-exactly when `W` is isotropic. Since the group `Multiplicative W` is connected, a moment map is
-equivariant exactly when its cocycle vanishes. So the translation action along `W` has a
-coadjoint-equivariant moment map if and only if `ω` vanishes on `W`
-(`TauCeti.SymplecticForm.exists_isEquivariantMomentMap_multiplicative_submodule_iff`), for instance
-along a Lagrangian subspace, and then it carries Hamiltonian torus data
-(`TauCeti.SymplecticForm.hamiltonianTorusData_submodule_translationMomentMap_iff`). In particular
-the translations along any line are Hamiltonian
-(`TauCeti.SymplecticForm.hamiltonianTorusData_span_singleton_translationMomentMap`): on `ℝ²` with
-`ω = dx ∧ dy`, the translations along `ℝ ∂_x` have an equivariant moment map, whereas those of the
-whole plane have none, since `ω(∂_x, ∂_y) = 1`.
+The same holds for the translations along a linear subspace $`W \le V`, the action of
+{forward_lean}`Multiplicative W` by $`g \cdot x = \operatorname{toAdd}(g) + x`. Its fundamental
+vector fields are the constant fields $`\xi \in W`
+({name}`TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`), it preserves $`\omega`,
+and $`\mu(x)(\xi) = \omega(\xi, x)` for $`\xi \in W` is a moment map. Its cocycle is the restriction
+$`c(\xi, \eta) = \omega(\xi, \eta)` of the Heisenberg cocycle to $`W`
+({forward}`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative_submodule`), which
+vanishes exactly when $`W` is isotropic. Since the group {forward_lean}`Multiplicative W` is
+connected, a moment map is equivariant exactly when its cocycle vanishes. So the translation action
+along $`W` has a coadjoint-equivariant moment map if and only if $`\omega` vanishes on $`W`
+({forward}`TauCeti.SymplecticForm.exists_isEquivariantMomentMap_multiplicative_submodule_iff`), for
+instance along a Lagrangian subspace, and then it carries Hamiltonian torus data
+({forward}`TauCeti.SymplecticForm.hamiltonianTorusData_submodule_translationMomentMap_iff`). In
+particular the translations along any line are Hamiltonian
+({forward}`TauCeti.SymplecticForm.hamiltonianTorusData_span_singleton_translationMomentMap`): on
+$`\mathbb{R}^2` with $`\omega = dx \land dy`, the translations along $`\mathbb{R} \partial_x` have
+an equivariant moment map, whereas those of the whole plane have none, since
+$`\omega(\partial_x, \partial_y) = 1`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isMomentMap_fundamental_translationMomentMap`: `μ(x)(ξ) = ω(ξ, x)` is a
-  moment map of the translation action.
-* `TauCeti.SymplecticForm.momentDefect_eq_translationMomentMap_of_isMomentMap`: every moment map
-  of the translation action has defect `θ(g)(ξ) = ω(ξ, toAdd g)`.
-* `TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative`: the Heisenberg cocycle.
-* `TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`,
-  `TauCeti.SymplecticForm.not_hamiltonianTorusData_multiplicative`: the translation action of a
-  nonzero symplectic vector space has no equivariant moment map.
-* `TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff`:
+* {forward}`TauCeti.SymplecticForm.isMomentMap_fundamental_translationMomentMap`:
+  $`\mu(x)(\xi) = \omega(\xi, x)` is a moment map of the translation action.
+* {forward}`TauCeti.SymplecticForm.momentDefect_eq_translationMomentMap_of_isMomentMap`: every
+  moment map of the translation action has defect
+  $`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))`.
+* {forward}`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative`: the Heisenberg
+  cocycle.
+* {forward}`TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`,
+  {forward}`TauCeti.SymplecticForm.not_hamiltonianTorusData_multiplicative`: the translation action
+  of a nonzero symplectic vector space has no equivariant moment map.
+* {forward}`TauCeti.SymplecticForm.momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff`:
   the cocycle of the translations along a subspace vanishes exactly when the subspace is isotropic.
-* `TauCeti.SymplecticForm.isEquivariantMomentMap_multiplicative_submodule_iff`,
-  `TauCeti.SymplecticForm.exists_isEquivariantMomentMap_multiplicative_submodule_iff`: the
+* {forward}`TauCeti.SymplecticForm.isEquivariantMomentMap_multiplicative_submodule_iff`,
+  {forward}`TauCeti.SymplecticForm.exists_isEquivariantMomentMap_multiplicative_submodule_iff`: the
   translations along a subspace have an equivariant moment map exactly when it is isotropic.
-* `TauCeti.SymplecticForm.hamiltonianTorusData_submodule_translationMomentMap_iff`,
-  `TauCeti.SymplecticForm.hamiltonianTorusData_span_singleton_translationMomentMap`: translations
-  along a subspace carry Hamiltonian torus data exactly when it is isotropic, as a line is.
+* {forward}`TauCeti.SymplecticForm.hamiltonianTorusData_submodule_translationMomentMap_iff`,
+  {forward}`TauCeti.SymplecticForm.hamiltonianTorusData_span_singleton_translationMomentMap`:
+  translations along a subspace carry Hamiltonian torus data exactly when it is isotropic, as a line
+  is.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (translations of a symplectic vector space and the Heisenberg group).
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §12.3 (the nonequivariance cocycle of the momentum map of phase-space translations).
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §22.4 (translations along a Lagrangian subspace).
 -/
 
@@ -105,18 +116,18 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- **The translation group preserves a constant symplectic form.** Each `g : Multiplicative V`
-acts on `V` by the translation `x ↦ toAdd g + x`, which pulls the constant two-form `ω` back to
-itself. -/
+/-- *The translation group preserves a constant symplectic form.* Each {lean}`g : Multiplicative V`
+acts on {lean}`V` by the translation {lean}`fun x : V ↦ (Multiplicative.toAdd g : V) + x`, which
+pulls the constant two-form {lean}`ω` back to itself. -/
 theorem mpullback_smul_multiplicative_constSmooth (g : Multiplicative V) :
     SmoothForm.mpullback (fun x : V ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, V)) g) ω.constSmooth = ω.constSmooth := by
   simp only [← toAdd_vadd, vadd_eq_add]
   exact ω.mpullback_const_add_constSmooth g.toAdd
 
-/-- **The moment map of the translation action.** On a finite-dimensional symplectic vector space
-`(V, ω)`, `μ(x)(ξ) = ω(ξ, x)` is a moment map of the action of `Multiplicative V` by
-translations. -/
+/-- *The moment map of the translation action.* On a finite-dimensional symplectic vector space
+$`(V, \omega)`, $`\mu(x)(\xi) = \omega(\xi, x)` is a moment map of the action of
+{lean}`Multiplicative V` by translations. -/
 theorem isMomentMap_fundamental_translationMomentMap :
     ω.constSmooth.IsMomentMap
       (InfinitesimalAction.fundamental 𝓘(ℝ, V) (Multiplicative V) 𝓘(ℝ, V) V)
@@ -125,8 +136,9 @@ theorem isMomentMap_fundamental_translationMomentMap :
   rw [InfinitesimalAction.fundamental_multiplicative]
   exact ω.isMomentMap_translationMomentMap _
 
-/-- **The Heisenberg cocycle.** For the action of `Multiplicative V` by translations on `(V, ω)`,
-the cocycle of every map `μ : V → 𝔤*` is `c(ξ, η) = ω(ξ, η)`. -/
+/-- *The Heisenberg cocycle.* For the action of {lean}`Multiplicative V` by translations on
+$`(V, \omega)`, the cocycle of every map $`\mu : V \to \mathfrak{g}^*` is
+$`c(\xi, \eta) = \omega(\xi, \eta)`. -/
 theorem momentCocycle_fundamental_multiplicative
     (μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V))) (x : V)
     (ξ η : GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V)) :
@@ -138,10 +150,11 @@ theorem momentCocycle_fundamental_multiplicative
   rw [InfinitesimalAction.fundamental_multiplicative, momentCocycle_translation,
     LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- **The equivariance defect of the translation moment map.** For the action of `Multiplicative V`
-by translations on `(V, ω)`, the coadjoint action is trivial and the moment map
-`μ(x)(ξ) = ω(ξ, x)` is linear in `x`, so its defect `θ(g) = μ(g • x) - Ad*_g μ(x)` is
-`μ(toAdd g)`, that is `θ(g)(ξ) = ω(ξ, toAdd g)`, at every point `x`. -/
+/-- *The equivariance defect of the translation moment map.* For the action of
+{lean}`Multiplicative V` by translations on $`(V, \omega)`, the coadjoint action is trivial and the
+moment map $`\mu(x)(\xi) = \omega(\xi, x)` is linear in {lean}`x`, so its defect
+$`\theta(g) = \mu(g \cdot x) - \operatorname{Ad}^*_g \mu(x)` is $`\mu(\operatorname{toAdd}(g))`,
+that is $`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))`, at every point {lean}`x`. -/
 theorem momentDefect_translationMomentMap (g : Multiplicative V) (x : V) :
     momentDefect
         (ω.translationMomentMap
@@ -153,10 +166,11 @@ theorem momentDefect_translationMomentMap (g : Multiplicative V) (x : V) :
     LinearMap.sub_apply, translationMomentMap_apply, ← toAdd_vadd, vadd_eq_add, map_add,
     add_sub_cancel_right]
 
-/-- **Every moment map of the translation action has the Heisenberg defect.** Any moment map `μ`
-of the action of `Multiplicative V` by translations on `(V, ω)` has the equivariance defect
-`θ(g)(ξ) = ω(ξ, toAdd g)` at every point, because on the connected space `V` it differs from
-`x ↦ ω(·, x)` by a constant, which is coadjoint-invariant. -/
+/-- *Every moment map of the translation action has the Heisenberg defect.* Any moment map {lean}`μ`
+of the action of {lean}`Multiplicative V` by translations on $`(V, \omega)` has the equivariance
+defect $`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))` at every point, because on the
+connected space {lean}`V` it differs from $`x \mapsto \omega(\cdot, x)` by a constant, which is
+coadjoint-invariant. -/
 theorem momentDefect_eq_translationMomentMap_of_isMomentMap
     {μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V))}
     (h : ω.constSmooth.IsMomentMap
@@ -170,10 +184,10 @@ theorem momentDefect_eq_translationMomentMap_of_isMomentMap
   rw [momentDefect_add_const, Lie.coadjointRepresentation_eq_one, one_apply_eq_self, sub_self,
     add_zero, momentDefect_translationMomentMap]
 
-/-- **The translation action has no equivariant moment map.** On a nonzero finite-dimensional
-symplectic vector space `(V, ω)`, no moment map of the action of `Multiplicative V` by
+/-- *The translation action has no equivariant moment map.* On a nonzero finite-dimensional
+symplectic vector space $`(V, \omega)`, no moment map of the action of {lean}`Multiplicative V` by
 translations is coadjoint-equivariant, since every moment map has the nonzero defect
-`θ(g)(ξ) = ω(ξ, toAdd g)`. -/
+$`\theta(g)(\xi) = \omega(\xi, \operatorname{toAdd}(g))`. -/
 theorem not_isEquivariantMomentMap_multiplicative [Nontrivial V]
     (μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V))) :
     ¬ω.constSmooth.IsEquivariantMomentMap μ := by
@@ -190,9 +204,10 @@ theorem not_isEquivariantMomentMap_multiplicative [Nontrivial V]
     toAdd_ofAdd] at hξη
   exact zero_ne_one (hξη.trans hη)
 
-/-- **The translation action is not a Hamiltonian torus action.** The commutative Lie group
-`Multiplicative V` acts on a nonzero finite-dimensional symplectic vector space `(V, ω)` by
-translations, preserving `ω` and with moment maps, but none of its moment maps is invariant. -/
+/-- *The translation action is not a Hamiltonian torus action.* The commutative Lie group
+{lean}`Multiplicative V` acts on a nonzero finite-dimensional symplectic vector space $`(V, \omega)`
+by translations, preserving {lean}`ω` and with moment maps, but none of its moment maps is
+invariant. -/
 theorem not_hamiltonianTorusData_multiplicative [Nontrivial V]
     (μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V))) :
     ¬ω.constSmooth.HamiltonianTorusData μ :=
@@ -204,18 +219,19 @@ section Submodule
 
 variable (W : Submodule ℝ V)
 
-/-- **Translations along a subspace preserve a constant symplectic form.** Each
-`g : Multiplicative W` acts on `V` by the translation `x ↦ toAdd g + x`, which pulls the constant
-two-form `ω` back to itself. -/
+/-- *Translations along a subspace preserve a constant symplectic form.* Each
+{lean}`g : Multiplicative W` acts on {lean}`V` by the translation
+$`x \mapsto \operatorname{toAdd}(g) + x`, which pulls the constant two-form {lean}`ω` back to
+itself. -/
 theorem mpullback_smul_multiplicative_submodule_constSmooth (g : Multiplicative W) :
     SmoothForm.mpullback (fun x : V ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, W)) g) ω.constSmooth = ω.constSmooth := by
   simp only [Submodule.multiplicative_smul_eq_add]
   exact ω.mpullback_const_add_constSmooth (g.toAdd : V)
 
-/-- **The moment map of the translation action along a subspace.** On a finite-dimensional
-symplectic vector space `(V, ω)`, `μ(x)(ξ) = ω(ξ, x)`, for `ξ` in the subspace `W`, is a moment map
-of the action of `Multiplicative W` by translations. -/
+/-- *The moment map of the translation action along a subspace.* On a finite-dimensional symplectic
+vector space $`(V, \omega)`, $`\mu(x)(\xi) = \omega(\xi, x)`, for $`\xi` in the subspace {lean}`W`,
+is a moment map of the action of {lean}`Multiplicative W` by translations. -/
 theorem isMomentMap_fundamental_submodule_translationMomentMap :
     ω.constSmooth.IsMomentMap
       (InfinitesimalAction.fundamental 𝓘(ℝ, W) (Multiplicative W) 𝓘(ℝ, V) V)
@@ -224,9 +240,9 @@ theorem isMomentMap_fundamental_submodule_translationMomentMap :
   rw [InfinitesimalAction.fundamental_multiplicative_submodule]
   exact ω.isMomentMap_translationMomentMap _
 
-/-- **The Heisenberg cocycle along a subspace.** For the action of `Multiplicative W` by
-translations on `(V, ω)`, the cocycle of every map `μ : V → 𝔤*` is `c(ξ, η) = ω(ξ, η)`, for `ξ` and
-`η` read in `W ≤ V`. -/
+/-- *The Heisenberg cocycle along a subspace.* For the action of {lean}`Multiplicative W` by
+translations on $`(V, \omega)`, the cocycle of every map $`\mu : V \to \mathfrak{g}^*` is
+$`c(\xi, \eta) = \omega(\xi, \eta)`, for {lean}`ξ` and {lean}`η` read in $`W \le V`. -/
 theorem momentCocycle_fundamental_multiplicative_submodule
     (μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, W) (Multiplicative W))) (x : V)
     (ξ η : GroupLieAlgebra 𝓘(ℝ, W) (Multiplicative W)) :
@@ -239,9 +255,10 @@ theorem momentCocycle_fundamental_multiplicative_submodule
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
     ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- **The Heisenberg cocycle vanishes exactly along isotropic subspaces.** For the action of
-`Multiplicative W` by translations on `(V, ω)` and any map `μ : V → 𝔤*`, the cocycle of `μ` at a
-point `x` vanishes if and only if `ω` vanishes on `W`. -/
+/-- *The Heisenberg cocycle vanishes exactly along isotropic subspaces.* For the action of
+{lean}`Multiplicative W` by translations on $`(V, \omega)` and any map
+$`\mu : V \to \mathfrak{g}^*`, the cocycle of {lean}`μ` at a point {lean}`x` vanishes if and only if
+{lean}`ω` vanishes on {lean}`W`. -/
 theorem momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff
     (μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, W) (Multiplicative W))) (x : V) :
     ω.constSmooth.momentCocycle
@@ -260,10 +277,10 @@ theorem momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff
       h _ (Submodule.coe_mem _) _ (Submodule.coe_mem _)]
     simp [← LieModule.Cohomology.twoCochain_val_apply]
 
-/-- **Translations along a subspace have equivariant moment maps exactly along isotropic
-subspaces.** A moment map `μ` of the action of `Multiplicative W` by translations on a
-finite-dimensional symplectic vector space `(V, ω)` is coadjoint-equivariant if and only if `ω`
-vanishes on `W`. -/
+/-- *Translations along a subspace have equivariant moment maps exactly along isotropic subspaces.*
+A moment map {lean}`μ` of the action of {lean}`Multiplicative W` by translations on a
+finite-dimensional symplectic vector space $`(V, \omega)` is coadjoint-equivariant if and only if
+{lean}`ω` vanishes on {lean}`W`. -/
 theorem isEquivariantMomentMap_multiplicative_submodule_iff
     {μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, W) (Multiplicative W))}
     (h : ω.constSmooth.IsMomentMap
@@ -275,12 +292,12 @@ theorem isEquivariantMomentMap_multiplicative_submodule_iff
   exact ⟨fun hc ↦ (ω.momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff W μ 0).1 (hc 0),
     fun hW x ↦ (ω.momentCocycle_fundamental_multiplicative_submodule_eq_zero_iff W μ x).2 hW⟩
 
-/-- **The translation action along a subspace has an equivariant moment map exactly when the
-subspace is isotropic.** The action of `Multiplicative W` by translations on a finite-dimensional
-symplectic vector space `(V, ω)` has a coadjoint-equivariant moment map if and only if `ω` vanishes
-on `W`, for instance when `W` is Lagrangian. For the whole space, translated by the group
-`Multiplicative V` itself, the negative statement is
-`TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`. -/
+/-- *The translation action along a subspace has an equivariant moment map exactly when the subspace
+is isotropic.* The action of {lean}`Multiplicative W` by translations on a finite-dimensional
+symplectic vector space $`(V, \omega)` has a coadjoint-equivariant moment map if and only if
+{lean}`ω` vanishes on {lean}`W`, for instance when {lean}`W` is Lagrangian. For the whole space,
+translated by the group {lean}`Multiplicative V` itself, the negative statement is
+{name}`TauCeti.SymplecticForm.not_isEquivariantMomentMap_multiplicative`. -/
 theorem exists_isEquivariantMomentMap_multiplicative_submodule_iff :
     (∃ μ : V → Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, W) (Multiplicative W)),
       ω.constSmooth.IsEquivariantMomentMap μ) ↔ ω.IsIsotropic W := by
@@ -289,10 +306,10 @@ theorem exists_isEquivariantMomentMap_multiplicative_submodule_iff :
     fun hW ↦ ⟨_, (ω.isEquivariantMomentMap_multiplicative_submodule_iff W
       (ω.isMomentMap_fundamental_submodule_translationMomentMap W)).2 hW⟩⟩
 
-/-- **Hamiltonian torus data for translations along an isotropic subspace.** The action of the
-commutative Lie group `Multiplicative W` by translations on `(V, ω)`, with the moment map
-`μ(x)(ξ) = ω(ξ, x)`, carries Hamiltonian torus data if and only if `ω` vanishes on the subspace
-`W`. -/
+/-- *Hamiltonian torus data for translations along an isotropic subspace.* The action of the
+commutative Lie group {lean}`Multiplicative W` by translations on $`(V, \omega)`, with the moment
+map $`\mu(x)(\xi) = \omega(\xi, x)`, carries Hamiltonian torus data if and only if {lean}`ω`
+vanishes on the subspace {lean}`W`. -/
 theorem hamiltonianTorusData_submodule_translationMomentMap_iff :
     ω.constSmooth.HamiltonianTorusData
         (ω.translationMomentMap
@@ -303,10 +320,11 @@ theorem hamiltonianTorusData_submodule_translationMomentMap_iff :
   exact ⟨fun h ↦ h.toIsEquivariantMomentMap,
     fun h ↦ ⟨h, ω.mpullback_smul_multiplicative_submodule_constSmooth W⟩⟩
 
-/-- **Translations along a line are Hamiltonian.** For every vector `v` of a finite-dimensional
-symplectic vector space `(V, ω)`, the action of `Multiplicative (ℝ ∙ v)` by translations along the
-line through `v` carries Hamiltonian torus data, with the moment map `μ(x)(ξ) = ω(ξ, x)`, although
-the translation action of the whole nonzero space has no equivariant moment map. -/
+/-- *Translations along a line are Hamiltonian.* For every vector {lean}`v` of a finite-dimensional
+symplectic vector space $`(V, \omega)`, the action of {lean}`Multiplicative (ℝ ∙ v)` by translations
+along the line through {lean}`v` carries Hamiltonian torus data, with the moment map
+$`\mu(x)(\xi) = \omega(\xi, x)`, although the translation action of the whole nonzero space has no
+equivariant moment map. -/
 theorem hamiltonianTorusData_span_singleton_translationMomentMap (v : V) :
     ω.constSmooth.HamiltonianTorusData
       (ω.translationMomentMap ((ℝ ∙ v).subtype ∘ₗ

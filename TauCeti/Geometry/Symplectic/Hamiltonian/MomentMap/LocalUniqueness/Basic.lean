@@ -10,55 +10,61 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Reindex
 import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.TangentLattice
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic toric manifolds are locally determined at their vertices
 
-Let a torus `G` act smoothly and effectively on two compact connected symplectic manifolds
-`(M₁, σ₁)` and `(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`,
-and with `dim M₁ = dim M₂ = 2 dim G`: two symplectic toric manifolds for the same torus. Let
-`p₁ ∈ M₁` and `p₂ ∈ M₂` be fixed points with the same image `v = μ₁(p₁) = μ₂(p₂)`, a common vertex
-of the two moment polytopes, and suppose that the two polytopes agree near `v`. Then `p₁` and
-`p₂` have equivariantly symplectomorphic neighbourhoods, by a map intertwining the moment maps
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`).
+Let a torus $`G` act smoothly and effectively on two compact connected symplectic manifolds
+$`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps
+$`\mu_1` and $`\mu_2`, and with $`\dim M_1 = \dim M_2 = 2 \dim G`: two symplectic toric manifolds
+for the same torus. Let $`p_1 \in M_1` and $`p_2 \in M_2` be fixed points with the same image
+$`v = \mu_1(p_1) = \mu_2(p_2)`, a common vertex of the two moment polytopes, and suppose that the
+two polytopes agree near $`v`. Then $`p_1` and $`p_2` have equivariantly symplectomorphic
+neighbourhoods, by a map intertwining the moment maps
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`).
 
 This is the local model at a vertex in the uniqueness half of Delzant's classification of
 symplectic toric manifolds by their moment polytopes, in which such local symplectomorphisms over
 the faces of the polytope are glued.
 
 The proof compares the weight normal forms at the two fixed points
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`). In a weight chart at `p_j` onto a
-ball of `ℂⁿ`, the torus acts by rotating the coordinate `z_k` by a character `χ_k` of real weight
-`α_k`, the form is the standard one, and `μ_j = v - ½ Σₖ |z_k|² α_k`.
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`). In a weight chart at $`p_j`
+onto a ball of $`\mathbb{C}^n`, the torus acts by rotating the coordinate $`z_k` by a character
+$`\chi_k` of real weight $`\alpha_k`, the form is the standard one, and
+$`\mu_j = v - \tfrac{1}{2} \sum_k |z_k|^2 \alpha_k`.
 
-* **The weights are dual to lattice bases.** The weights at `p_j` are dual to a `ℤ`-basis `b_j` of
-  the period lattice of `G` (`TauCeti.SmoothTwoForm.IsMomentMap.exists_basis_apply_eq_coord`), and
-  near `v` the moment polytope of `M_j` is the simplicial cone
-  `{y | ⟨y, b_j k⟩ ≤ ⟨v, b_j k⟩ for all k}`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_convexHull_range_iff_of_apply_eq_coord`).
-* **The cones determine the bases.** The two polytopes agree near `v`, so the two cones agree near
-  `v`, and the two bases consist of the same vectors
-  (`TauCeti.Toric.IsIntegralLattice.exists_equiv_apply_eq_of_eventually_forall_le_iff`):
-  `b₂ (e k) = b₁ k` for a bijection `e` of the coordinates. Hence the weights agree after
-  relabelling, `α₂ (e k) = α₁ k`, and so do the characters, since the exponential of the torus is
-  onto.
-* **The charts compose.** The coordinate permutation `TauCeti.weightReindex e` of `ℂⁿ` preserves
-  the standard form and the radius, and intertwines the two rotations and the two model moment
-  maps. So the composite of the chart at `p₁`, the permutation and the inverse of the chart at
-  `p₂` is the required local symplectomorphism.
+* *The weights are dual to lattice bases.* The weights at $`p_j` are dual to a $`\mathbb{Z}`-basis
+  $`b_j` of the period lattice of $`G`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_basis_apply_eq_coord`), and near $`v` the moment
+  polytope of $`M_j` is the simplicial cone
+  $`\{y \mid \langle y, b_j(k) \rangle \le \langle v, b_j(k) \rangle \text{ for all } k\}`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_convexHull_range_iff_of_apply_eq_coord`).
+* *The cones determine the bases.* The two polytopes agree near $`v`, so the two cones agree near
+  $`v`, and the two bases consist of the same vectors
+  ({name}`TauCeti.Toric.IsIntegralLattice.exists_equiv_apply_eq_of_eventually_forall_le_iff`):
+  $`b_2(e(k)) = b_1(k)` for a bijection $`e` of the coordinates. Hence the weights agree after
+  relabelling, $`\alpha_2(e(k)) = \alpha_1(k)`, and so do the characters, since the exponential of
+  the torus is onto.
+* *The charts compose.* The coordinate permutation {name}`TauCeti.weightReindex` $`e` of
+  $`\mathbb{C}^n` preserves the standard form and the radius, and intertwines the two rotations and
+  the two model moment maps. So the composite of the chart at $`p_1`, the permutation and the
+  inverse of the chart at $`p_2` is the required local symplectomorphism.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`:
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`:
   local uniqueness of symplectic toric manifolds at a common vertex of their moment polytopes.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (the local form of the moment map at a fixed point).
 -/
 
@@ -111,9 +117,9 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsTopologicalGroup G] [CompactS
   [FaithfulSMul G M₁] [FiniteDimensional ℝ E₂] [I₂.Boundaryless] [IsManifold I₂ ∞ M₂]
   [T2Space M₂] [CompactSpace M₂] [PreconnectedSpace M₂] [ContMDiffSMul I I₂ ∞ G M₂]
   [FaithfulSMul G M₂] in
-/-- The composite `Φ = c₂⁻¹ ∘ P ∘ c₁` of a weight chart `c₁`, the relabelling `P` of the
-coordinates along `e`, matching the characters, and the inverse of a weight chart `c₂` onto a ball
-is equivariant on its source. -/
+/-- The composite $`\Phi = c_2^{-1} \circ P \circ c_1` of a weight chart {lean}`c₁`, the relabelling
+$`P` of the coordinates along {lean}`e`, matching the characters, and the inverse of a weight chart
+{lean}`c₂` onto a ball is equivariant on its source. -/
 private theorem smul_mem_source_and_apply_smul_eq {r₂ : ℝ}
     (ht₂ : c₂.target = {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < r₂ ^ 2})
     (heq₁ : ∀ g : G, ∀ x ∈ c₁.source, g • x ∈ c₁.source ∧
@@ -151,8 +157,9 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsTopologicalGroup G] [CompactS
   [FaithfulSMul G M₁] [FiniteDimensional ℝ E₂] [I₂.Boundaryless]
   [T2Space M₂] [CompactSpace M₂] [PreconnectedSpace M₂] [ContMDiffSMul I I₂ ∞ G M₂]
   [FaithfulSMul G M₂] in
-/-- The composite `Φ = c₂⁻¹ ∘ P ∘ c₁` of two charts pulling the standard symplectic form back to
-`σ₁` and `σ₂` and a relabelling `P` of the coordinates pulls `σ₂` back to `σ₁`. -/
+/-- The composite $`\Phi = c_2^{-1} \circ P \circ c_1` of two charts pulling the standard symplectic
+form back to {lean}`σ₁` and {lean}`σ₂` and a relabelling $`P` of the coordinates pulls {lean}`σ₂`
+back to {lean}`σ₁`. -/
 private theorem eval₂_mfderiv_eq
     (hω₁ : ∀ x ∈ c₁.source, ∀ v w : TangentSpace I₁ x,
       σ₁.eval₂ x v w = stdSymplecticForm (mvfderiv I₁ c₁ x v) (mvfderiv I₁ c₁ x w))
@@ -186,12 +193,12 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsTopologicalGroup G] [CompactS
   [FaithfulSMul G M₁] [FiniteDimensional ℝ E₂] [I₂.Boundaryless]
   [T2Space M₂] [CompactSpace M₂] [PreconnectedSpace M₂] [ContMDiffSMul I I₂ ∞ G M₂]
   [FaithfulSMul G M₂] in
-/-- **Two weight charts with the same weights compose.** Let `c₁` and `c₂` be weight charts at
-`p₁ ∈ M₁` and `p₂ ∈ M₂`, the second onto a ball, whose characters and weights agree after
-relabelling the coordinates along `e`, and suppose that the moment maps take the same value at
-`p₁` and `p₂`. Then `c₂⁻¹ ∘ P ∘ c₁`, for the relabelling `P` of the coordinates, is an equivariant
-local symplectomorphism from a neighbourhood of `p₁` to one of `p₂` intertwining the moment
-maps. -/
+/-- *Two weight charts with the same weights compose.* Let {lean}`c₁` and {lean}`c₂` be weight
+charts at $`p_1 \in M_1` and $`p_2 \in M_2`, the second onto a ball, whose characters and weights
+agree after relabelling the coordinates along {lean}`e`, and suppose that the moment maps take the
+same value at {lean}`p₁` and {lean}`p₂`. Then $`c_2^{-1} \circ P \circ c_1`, for the relabelling
+$`P` of the coordinates, is an equivariant local symplectomorphism from a neighbourhood of
+{lean}`p₁` to one of {lean}`p₂` intertwining the moment maps. -/
 private theorem exists_partialDiffeomorph_of_weightChart {α₁ : ι → StrongDual ℝ E}
     {α₂ : κ → StrongDual ℝ E} {p₁ : M₁} {p₂ : M₂} {r₂ : ℝ} (hpc₁ : p₁ ∈ c₁.source)
     (hc₁p : c₁ p₁ = 0) (hpc₂ : p₂ ∈ c₂.source) (hc₂p : c₂ p₂ = 0)
@@ -245,14 +252,15 @@ end WeightChart
 
 /-! ### Local uniqueness at a vertex -/
 
-/-- **Symplectic toric manifolds are locally determined at their vertices.** Let a torus `G` act
-smoothly and effectively on two compact connected symplectic manifolds `(M₁, σ₁)` and `(M₂, σ₂)`
-without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, and with
-`dim M₁ = dim M₂ = 2 dim G`. Let `p₁ ∈ M₁` and `p₂ ∈ M₂` be fixed points with
-`μ₁(p₁) = μ₂(p₂)`, and suppose that the moment polytopes `conv μ₁(M₁)` and `conv μ₂(M₂)` agree
-near this common vertex. Then there is a partial diffeomorphism `Φ` from a `G`-invariant
-neighbourhood of `p₁` onto a neighbourhood of `p₂` with `Φ p₁ = p₂` which is `G`-equivariant,
-pulls `σ₂` back to `σ₁` and satisfies `μ₂ ∘ Φ = μ₁`. -/
+/-- *Symplectic toric manifolds are locally determined at their vertices.* Let a torus {lean}`G` act
+smoothly and effectively on two compact connected symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps {lean}`μ₁` and
+{lean}`μ₂`, and with $`\dim M_1 = \dim M_2 = 2 \dim G`. Let $`p_1 \in M_1` and $`p_2 \in M_2` be
+fixed points with $`\mu_1(p_1) = \mu_2(p_2)`, and suppose that the moment polytopes
+$`\operatorname{conv} \mu_1(M_1)` and $`\operatorname{conv} \mu_2(M_2)` agree near this common
+vertex. Then there is a partial diffeomorphism $`\Phi` from a {lean}`G`-invariant neighbourhood of
+{lean}`p₁` onto a neighbourhood of {lean}`p₂` with $`\Phi p_1 = p_2` which is {lean}`G`-equivariant,
+pulls {lean}`σ₂` back to {lean}`σ₁` and satisfies $`\mu_2 \circ \Phi = \mu_1`. -/
 theorem exists_partialDiffeomorph_of_convexHull_range_eventuallyEq
     (h₁ : σ₁.IsMomentMap (InfinitesimalAction.fundamental I G I₁ M₁) μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hG₁ : ∀ g : G, SmoothForm.mpullback (fun x : M₁ ↦ g • x)

@@ -9,76 +9,94 @@ public import TauCeti.Geometry.Manifold.Morse.GradientFlow.StableSet
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Lojasiewicz
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Invariant
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm-square stratification of a nonabelian moment map
 
-Let a compact Lie group `G`, not necessarily commutative or connected, act smoothly on a compact
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with a
-coadjoint-equivariant moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-Let `K : 𝔤* → 𝔤` be symmetric, positive definite and `Ad`-equivariant, such as the inverse of an
-`Ad`-invariant inner product on `𝔤`, put `f = ‖μ‖² = ⟨μ, K μ⟩` (`TauCeti.momentNormSq`), and equip
-`M` with a `C¹` Riemannian metric. This file assembles **Kirwan's stratification** of `M` by the
-negative gradient flow of `f`, extending the torus case
-`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_mem_negGradientStableSet` and its companions.
+Let a compact Lie group $`G`, not necessarily commutative or connected, act smoothly on a compact
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Let $`K : \mathfrak{g}^* \to \mathfrak{g}`
+be symmetric, positive definite and {name (full := TauCeti.Lie.Ad)}`Ad`-equivariant, such as the
+inverse of an {name (full := TauCeti.Lie.Ad)}`Ad`-invariant inner product on $`\mathfrak{g}`, put
+$`f = \|\mu\|^2 = \langle \mu, K \mu \rangle` ({name}`TauCeti.momentNormSq`), and equip $`M` with a
+$`C^1` Riemannian metric. This file assembles *Kirwan's stratification* of $`M` by the negative
+gradient flow of $`f`, extending the torus case
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Stratification")}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_mem_negGradientStableSet`
+and its companions.
 
-Since `μ` is only equivariant, the strata are indexed by coadjoint orbits rather than by values of
-`μ`. For an orbit `O ∈ 𝔤* / Ad* G` (the quotient by `Representation.orbitRel` of the coadjoint
-representation) the critical set of index `O` is
+Since $`\mu` is only equivariant, the strata are indexed by coadjoint orbits rather than by values
+of $`\mu`. For an orbit $`O \in \mathfrak{g}^* / \operatorname{Ad}^* G` (the quotient by
+{name}`Representation.orbitRel` of the coadjoint representation) the critical set of index $`O` is
 
-`C_O = {x ∈ Crit f | μ x ∈ O}`,
+$`C_O = \{x \in \operatorname{Crit}(f) \mid \mu(x) \in O\}`,
 
-and its stratum `S_O` is its stable set for the negative gradient flow of `f`
-(`TauCeti.negGradientStableSet`), the set of points whose trajectory converges into `C_O`. The
-orbits meeting `μ(Crit f)` form a finite set, Kirwan's index set
-(`finite_image_mk_orbitRel_criticalPoints_momentNormSq`). Unqualified names below are in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+and its stratum $`S_O` is its stable set for the negative gradient flow of $`f`
+({name}`TauCeti.negGradientStableSet`), the set of points whose trajectory converges into $`C_O`.
+The orbits meeting $`\mu(\operatorname{Crit}(f))` form a finite set, Kirwan's index set
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq)}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`).
+Unqualified names below are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `f` is constant on each `C_O`: points whose moment values lie in one coadjoint orbit have the
-  same norm square (`momentNormSq_eq_of_orbitRel_mk_eq`). Each `C_O` is compact
-  (`isCompact_preimage_orbitRel_mk_inter_criticalPoints`), being the image of
-  `G × (μ⁻¹(ν) ∩ Crit f)` under the action for any `ν ∈ O`.
-* The strata partition `M`: every point lies in exactly one stratum
-  (`existsUnique_mem_negGradientStableSet`), and the strata indexed by orbits meeting
-  `μ(Crit f)` cover `M` (`biUnion_negGradientStableSet_eq_univ`), since every trajectory
-  converges to a critical point (`exists_tendsto_maximalIntegralCurve_neg_mgradient`).
-* The closure of the stratum of the orbit of `μ p` lies in the union of the strata of the orbits of
-  `μ q` for critical points `q` with `f p ≤ f q` (`closure_negGradientStableSet_subset`). Indeed
-  `f` decreases along trajectories, so it stays at least `f p` along trajectories starting in the
-  stratum, and by continuity of the flow also along those starting in its closure
-  (`TauCeti.le_apply_of_mapClusterPt_of_mem_closure_negGradientStableSet`).
-* Consequently, for every `c`, the union of the strata whose critical value is at most `c` is open
-  (`isOpen_biUnion_negGradientStableSet`): its complement is a finite union of strata, closed under
-  taking closures. For `c = 0` this is the **openness of the semistable set**, the stable set of
-  the zero level `μ⁻¹(0)` (`isOpen_negGradientStableSet_preimage_zero`).
-* For a Riemannian metric preserved by `G`, every stratum is `G`-invariant
-  (`smul_mem_negGradientStableSet_iff`): `G` acts by isometries preserving `f` and each `C_O`, so
-  it carries trajectories to trajectories.
+* $`f` is constant on each $`C_O`: points whose moment values lie in one coadjoint orbit have the
+  same norm square
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentNormSq_eq_of_orbitRel_mk_eq)}`momentNormSq_eq_of_orbitRel_mk_eq`).
+  Each $`C_O` is compact
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCompact_preimage_orbitRel_mk_inter_criticalPoints)}`isCompact_preimage_orbitRel_mk_inter_criticalPoints`),
+  being the image of $`G \times (\mu^{-1}(\nu) \cap \operatorname{Crit}(f))` under the action for
+  any $`\nu \in O`.
+* The strata partition $`M`: every point lies in exactly one stratum
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_mem_negGradientStableSet)}`existsUnique_mem_negGradientStableSet`),
+  and the strata indexed by orbits meeting $`\mu(\operatorname{Crit}(f))` cover $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.biUnion_negGradientStableSet_eq_univ)}`biUnion_negGradientStableSet_eq_univ`),
+  since every trajectory converges to a critical point
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_tendsto_maximalIntegralCurve_neg_mgradient)}`exists_tendsto_maximalIntegralCurve_neg_mgradient`).
+* The closure of the stratum of the orbit of $`\mu p` lies in the union of the strata of the orbits
+  of $`\mu q` for critical points $`q` with $`f p \le f q`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.closure_negGradientStableSet_subset)}`closure_negGradientStableSet_subset`).
+  Indeed $`f` decreases along trajectories, so it stays at least $`f(p)` along trajectories starting
+  in the stratum, and by continuity of the flow also along those starting in its closure
+  ({name}`TauCeti.le_apply_of_mapClusterPt_of_mem_closure_negGradientStableSet`).
+* Consequently, for every $`c`, the union of the strata whose critical value is at most $`c` is open
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_biUnion_negGradientStableSet)}`isOpen_biUnion_negGradientStableSet`):
+  its complement is a finite union of strata, closed under taking closures. For $`c = 0` this is the
+  *openness of the semistable set*, the stable set of the zero level $`\mu^{-1}(0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_negGradientStableSet_preimage_zero)}`isOpen_negGradientStableSet_preimage_zero`).
+* For a Riemannian metric preserved by $`G`, every stratum is $`G`-invariant
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_negGradientStableSet_iff)}`smul_mem_negGradientStableSet_iff`):
+  $`G` acts by isometries preserving $`f` and each $`C_O`, so it carries trajectories to
+  trajectories.
 
 Each stratum strong deformation retracts onto its critical set, by
-`exists_strong_deformation_retraction_negGradientStableSet` applied to the compact set `C_O`, on
-which `f` is constant.
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_strong_deformation_retraction_negGradientStableSet)}`exists_strong_deformation_retraction_negGradientStableSet`
+applied to the compact set $`C_O`, on which $`f` is constant.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `isCompact_preimage_orbitRel_mk_inter_criticalPoints`: the critical set of an orbit is compact.
-* `existsUnique_mem_negGradientStableSet`, `biUnion_negGradientStableSet_eq_univ`: the strata
-  partition `M`.
-* `closure_negGradientStableSet_subset`: the closure of a stratum lies in the union of the strata
-  of no smaller critical value.
-* `isOpen_biUnion_negGradientStableSet`: the union of the strata of critical value at most `c` is
-  open.
-* `isOpen_negGradientStableSet_preimage_zero`: the semistable stratum is open.
-* `smul_mem_negGradientStableSet_iff`: for an invariant metric, the strata are `G`-invariant.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCompact_preimage_orbitRel_mk_inter_criticalPoints)}`isCompact_preimage_orbitRel_mk_inter_criticalPoints`:
+  the critical set of an orbit is compact.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_mem_negGradientStableSet)}`existsUnique_mem_negGradientStableSet`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.biUnion_negGradientStableSet_eq_univ)}`biUnion_negGradientStableSet_eq_univ`:
+  the strata partition $`M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.closure_negGradientStableSet_subset)}`closure_negGradientStableSet_subset`:
+  the closure of a stratum lies in the union of the strata of no smaller critical value.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_biUnion_negGradientStableSet)}`isOpen_biUnion_negGradientStableSet`:
+  the union of the strata of critical value at most $`c` is open.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_negGradientStableSet_preimage_zero)}`isOpen_negGradientStableSet_preimage_zero`:
+  the semistable stratum is open.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_negGradientStableSet_iff)}`smul_mem_negGradientStableSet_iff`:
+  for an invariant metric, the strata are $`G`-invariant.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, Sections 3–5 and 10 (the indexing set, the strata
-  `S_β` and their closures, and the nonabelian case).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+  $`S_{\beta}` and their closures, and the nonabelian case).
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (convergence of the gradient flow and the strata as stable sets).
 -/
 
@@ -106,10 +124,11 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 /-! ### The critical set of a coadjoint orbit -/
 
-/-- **The critical set of a coadjoint orbit is compact.** For a compact group acting on a compact
-manifold with coadjoint-equivariant moment map `μ` and an `Ad`-equivariant `K : 𝔤* → 𝔤`, the set
-of critical points of `‖μ‖² = ⟨μ, K μ⟩` at which `μ` takes values in a given coadjoint orbit is
-compact. -/
+/-- *The critical set of a coadjoint orbit is compact.* For a compact group acting on a compact
+manifold with coadjoint-equivariant moment map {lean}`μ` and an {name}`Ad`-equivariant
+$`K : \mathfrak{g}^* \to \mathfrak{g}`, the set of critical points of
+$`\|\mu\|^2 = \langle \mu, K \mu \rangle` at which {lean}`μ` takes values in a given coadjoint orbit
+is compact. -/
 theorem isCompact_preimage_orbitRel_mk_inter_criticalPoints [CompactSpace G] [CompactSpace M]
     (h : σ.IsEquivariantMomentMap μ)
     (hKG : ∀ (g : G) (ν : Dual ℝ (GroupLieAlgebra I G)),
@@ -145,10 +164,11 @@ theorem isCompact_preimage_orbitRel_mk_inter_criticalPoints [CompactSpace G] [Co
 
 /-! ### Invariance of the strata -/
 
-/-- **The strata are invariant.** Let `μ` be a coadjoint-equivariant moment
-map, let `K : 𝔤* → 𝔤` be `Ad`-equivariant, and let the Riemannian metric be preserved by `G`.
-Then every stratum of `f = ‖μ‖²`, the stable set of the critical points of `f` at which `μ` lies in
-a coadjoint orbit `O`, is `G`-invariant: `g • x` lies in it exactly when `x` does. -/
+/-- *The strata are invariant.* Let {lean}`μ` be a coadjoint-equivariant moment map, let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be {name}`Ad`-equivariant, and let the Riemannian metric be
+preserved by {lean}`G`. Then every stratum of $`f = \|\mu\|^2`, the stable set of the critical
+points of $`f` at which {lean}`μ` lies in a coadjoint orbit {lean}`O`, is {lean}`G`-invariant:
+$`g \cdot x` lies in it exactly when {lean}`x` does. -/
 theorem smul_mem_negGradientStableSet_iff [I'.Boundaryless] [T2Space M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
     [IsContMDiffRiemannianBundle I' 1 E' (fun x : M ↦ TangentSpace I' x)]
@@ -199,10 +219,11 @@ variable (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)
     K (coadjointRepresentation ℝ I G g ν) = adjointRepresentation ℝ I G g (K ν))
 include h hσ hG hK hKpos hKG
 
-/-- **Every point lies in the stratum of the limit of its trajectory.** In the setting of
-`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the trajectory of `-grad f` through `x`, for
-`f = ‖μ‖²`, converges to a critical point `p` of `f`, and `x` lies in the stratum of the coadjoint
-orbit of `μ p`: the stable set of the critical points of `f` at which `μ` lies in that orbit. -/
+/-- *Every point lies in the stratum of the limit of its trajectory.* In the setting of
+{name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the trajectory of
+$`-\operatorname{grad}(f)` through {lean}`x`, for $`f = \|\mu\|^2`, converges to a critical point
+$`p` of $`f`, and {lean}`x` lies in the stratum of the coadjoint orbit of $`\mu p`: the stable set
+of the critical points of $`f` at which {lean}`μ` lies in that orbit. -/
 theorem exists_mem_criticalPoints_mem_negGradientStableSet (x : M) :
     ∃ p ∈ criticalPoints I' (momentNormSq μ K),
       x ∈ negGradientStableSet I' (momentNormSq μ K)
@@ -212,10 +233,10 @@ theorem exists_mem_criticalPoints_mem_negGradientStableSet (x : M) :
   obtain ⟨p, hp, hxp⟩ := h.exists_tendsto_maximalIntegralCurve_neg_mgradient hσ hG hK hKpos hKG x
   exact ⟨p, hp, mem_negGradientStableSet_of_tendsto ⟨rfl, hp⟩ hp hxp, hxp⟩
 
-/-- **The strata of the norm square of a nonabelian moment map partition the manifold.** In the
-setting of `exists_tendsto_maximalIntegralCurve_neg_mgradient`, every point lies in the stratum of
-exactly one coadjoint orbit `O`: the stable set, for the negative gradient flow of `f = ‖μ‖²`, of
-the critical points of `f` at which `μ` lies in `O`. -/
+/-- *The strata of the norm square of a nonabelian moment map partition the manifold.* In the
+setting of {name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, every point lies in the
+stratum of exactly one coadjoint orbit $`O`: the stable set, for the negative gradient flow of
+$`f = \|\mu\|^2`, of the critical points of $`f` at which {lean}`μ` lies in $`O`. -/
 theorem existsUnique_mem_negGradientStableSet (x : M) :
     ∃! O : Quotient (coadjointRepresentation ℝ I G).orbitRel,
       x ∈ negGradientStableSet I' (momentNormSq μ K)
@@ -227,10 +248,10 @@ theorem existsUnique_mem_negGradientStableSet (x : M) :
   refine Set.disjoint_left.1 (disjoint_negGradientStableSet ?_) hO hx
   exact Set.disjoint_left.2 fun y hy hy' ↦ hne (hy.1.symm.trans hy'.1)
 
-/-- **The strata of the norm square of a nonabelian moment map cover the manifold.** In the
-setting of `exists_tendsto_maximalIntegralCurve_neg_mgradient`, the strata whose index is the
-coadjoint orbit of a value of `μ` at a critical point of `f = ‖μ‖²` cover `M`. These orbits form a
-finite set (`finite_image_mk_orbitRel_criticalPoints_momentNormSq`). -/
+/-- *The strata of the norm square of a nonabelian moment map cover the manifold.* In the setting of
+{name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the strata whose index is the coadjoint
+orbit of a value of {lean}`μ` at a critical point of $`f = \|\mu\|^2` cover {lean}`M`. These orbits
+form a finite set ({name}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`). -/
 theorem biUnion_negGradientStableSet_eq_univ :
     ⋃ O ∈ (fun y ↦ Quotient.mk (coadjointRepresentation ℝ I G).orbitRel (μ y)) ''
         criticalPoints I' (momentNormSq μ K),
@@ -241,10 +262,10 @@ theorem biUnion_negGradientStableSet_eq_univ :
   obtain ⟨p, hp, hx, -⟩ := h.exists_mem_criticalPoints_mem_negGradientStableSet hσ hG hK hKpos hKG x
   exact mem_biUnion (mem_image_of_mem _ hp) hx
 
-/-- **The closure of a stratum of the norm square of a nonabelian moment map.** In the setting of
-`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the closure of the stratum of the coadjoint
-orbit of `μ p` lies in the union of the strata of the orbits of `μ q` for the critical points `q`
-of `f = ‖μ‖²` with `f p ≤ f q`. -/
+/-- *The closure of a stratum of the norm square of a nonabelian moment map.* In the setting of
+{name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the closure of the stratum of the
+coadjoint orbit of {lean}`μ p` lies in the union of the strata of the orbits of $`\mu q` for the
+critical points $`q` of $`f = \|\mu\|^2` with $`f p \le f q`. -/
 theorem closure_negGradientStableSet_subset (p : M) :
     closure (negGradientStableSet I' (momentNormSq μ K)
         ((fun y ↦ Quotient.mk (coadjointRepresentation ℝ I G).orbitRel (μ y)) ⁻¹'
@@ -266,11 +287,12 @@ theorem closure_negGradientStableSet_subset (p : M) :
       hxq.mapClusterPt
   exact mem_biUnion hq (mem_iUnion.2 ⟨hle, hxS⟩)
 
-/-- **The union of the strata of bounded critical value is open.** In the setting of
-`exists_tendsto_maximalIntegralCurve_neg_mgradient`, for every `c`, the union of the strata of the
-coadjoint orbits of `μ p` for the critical points `p` of `f = ‖μ‖²` with `f p ≤ c` is open: its
-complement is the finite union of the strata of critical value greater than `c`, which contains
-the closures of these strata (`closure_negGradientStableSet_subset`). -/
+/-- *The union of the strata of bounded critical value is open.* In the setting of
+{name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, for every {lean}`c`, the union of the
+strata of the coadjoint orbits of $`\mu p` for the critical points $`p` of $`f = \|\mu\|^2` with
+$`f p \le c` is open: its complement is the finite union of the strata of critical value greater
+than {lean}`c`, which contains the closures of these strata
+({name}`closure_negGradientStableSet_subset`). -/
 theorem isOpen_biUnion_negGradientStableSet [I.Boundaryless] (c : ℝ) :
     IsOpen (⋃ p ∈ criticalPoints I' (momentNormSq μ K), ⋃ (_ : momentNormSq μ K p ≤ c),
       negGradientStableSet I' (momentNormSq μ K)
@@ -304,9 +326,10 @@ theorem isOpen_biUnion_negGradientStableSet [I.Boundaryless] (c : ℝ) :
   exact iUnion₂_subset fun p' hp' ↦ iUnion_subset fun hle ↦
     subset_biUnion_of_mem (u := fun p ↦ S (q p)) ⟨hp', hp.2.trans_le hle⟩
 
-/-- **The semistable stratum is open.** In the setting of
-`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the set of points whose trajectory of
-`-grad f`, for `f = ‖μ‖²`, converges into the zero level `μ⁻¹(0)` is open. -/
+/-- *The semistable stratum is open.* In the setting of
+{name}`exists_tendsto_maximalIntegralCurve_neg_mgradient`, the set of points whose trajectory of
+$`-\operatorname{grad}(f)`, for $`f = \|\mu\|^2`, converges into the zero level $`\mu^{-1}(0)` is
+open. -/
 theorem isOpen_negGradientStableSet_preimage_zero [I.Boundaryless] :
     IsOpen (negGradientStableSet I' (momentNormSq μ K) (μ ⁻¹' {0})) := by
   -- The zero level is a coadjoint orbit's critical set: its points are minima of `f ≥ 0`.

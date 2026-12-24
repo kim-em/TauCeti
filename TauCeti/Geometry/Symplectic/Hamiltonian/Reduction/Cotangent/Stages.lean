@@ -10,51 +10,57 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.ReducedSp
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.LieGroup
 import TauCeti.Geometry.Lie.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction of a Lie group in stages
 
-Let `N` be a closed normal subgroup of a Lie group `G`. Both act on the cotangent bundle `T*G` by
-the cotangent lift of left multiplication, with the moment map `⟨μ(g, p), ξ⟩ = p(ξ_G(g))`
-(`TauCeti.CotangentBundle.momentMap`). Reduction in stages at zero
-(`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`, in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) first reduces `T*G` by `N`, with the
-restricted moment map `μ_N = μ ∘ dι`, and then reduces the first stage `μ_N⁻¹(0) / N` by the
-residual group `G ⧸ N`. This file computes both stages:
+Let $`N` be a closed normal subgroup of a Lie group $`G`. Both act on the cotangent bundle
+$`T\cdot G` by the cotangent lift of left multiplication, with the moment map
+$`\langle\mu(g, p), \xi\rangle = p(\xi_G(g))` ({name}`TauCeti.CotangentBundle.momentMap`). Reduction
+in stages at zero
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel)}`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) first reduces $`T\cdot G` by
+$`N`, with the restricted moment map $`\mu_N = \mu \circ d\iota`, and then reduces the first stage
+$`\mu_N^{-1}(0) / N` by the residual group $`G / N`. This file computes both stages:
 
-`T*G ⟶ T*(G ⧸ N) ⟶ point`.
+$`T^*G \longrightarrow T^*(G / N) \longrightarrow \mathrm{point}`.
 
-* **The first stage is a cotangent bundle.** Let `N` be the kernel of a surjective smooth
-  homomorphism `φ : G → G'` with surjective Lie map, such as the projection `G → G ⧸ N` or the
-  determinant `U(n) → U(1)`. A covector `p` at `g` lies in `μ_N⁻¹(0)` exactly when it vanishes on
-  the `N`-orbit directions `𝔫 · g`, which are the kernel of `dφ_g`
-  (`Subgroup.ker_mfderiv_eq_orbitTangent_of_ker_eq`), that is when `p = p' ∘ dφ_g` for a unique
-  covector `p'` at `φ g`. The reduction map `p ↦ p'` descends along the `N`-orbits to a
-  symplectomorphism from the first stage onto `T*G'`, compatible with the Liouville forms
-  (`TauCeti.CotangentBundle.exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap`), by
-  cotangent reduction at zero along a submersion
-  (`TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`).
-* **The second stage is a point.** For every closed normal subgroup `N`, the reduction of the first
-  stage by `G ⧸ N` at zero is a single point
-  (`subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient`, in the namespace
-  `TauCeti.CotangentBundle`). Its points are the classes of covectors of `μ⁻¹(0)`, and two
-  covectors of `μ⁻¹(0)` are related by a left translation, as in the direct reduction `T*G //₀ G`,
-  which is a point too
-  (`TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`).
+* *The first stage is a cotangent bundle.* Let $`N` be the kernel of a surjective smooth
+  homomorphism $`\varphi : G \to G'` with surjective Lie map, such as the projection $`G \to G / N`
+  or the determinant $`U(n) \to U(1)`. A covector $`p` at $`g` lies in $`\mu_N^{-1}(0)` exactly when
+  it vanishes on the $`N`-orbit directions $`\mathfrak{n} \cdot g`, which are the kernel of
+  $`d\varphi_g` ({name}`Subgroup.ker_mfderiv_eq_orbitTangent_of_ker_eq`), that is when
+  $`p = p' \circ d\varphi_g` for a unique covector $`p'` at $`\varphi g`. The reduction map
+  $`p \mapsto p'` descends along the $`N`-orbits to a symplectomorphism from the first stage onto
+  $`T\cdot G'`, compatible with the Liouville forms
+  ({forward}`TauCeti.CotangentBundle.exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap`),
+  by cotangent reduction at zero along a submersion
+  ({name}`TauCeti.CotangentBundle.exists_diffeomorph_comp_eq_reductionMap_comp`).
+* *The second stage is a point.* For every closed normal subgroup $`N`, the reduction of the first
+  stage by $`G / N` at zero is a single point
+  ({forward (full := TauCeti.CotangentBundle.subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient)}`subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient`,
+  in the namespace {name}`TauCeti.CotangentBundle`). Its points are the classes of covectors of
+  $`\mu^{-1}(0)`, and two covectors of $`\mu^{-1}(0)` are related by a left translation, as in the
+  direct reduction $`T^*G /\!\!/_0 G`, which is a point too
+  ({name}`TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap`: the
-  first stage of the reduction of `T*G` by `ker φ` is symplectomorphic to `T*G'`.
-* `subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient`, in the namespace
-  `TauCeti.CotangentBundle`: the second stage is a point.
+* {forward}`TauCeti.CotangentBundle.exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap`:
+  the first stage of the reduction of $`T\cdot G` by $`\ker \varphi` is symplectomorphic to
+  $`T\cdot G'`.
+* {forward (full := TauCeti.CotangentBundle.subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient)}`subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient`,
+  in the namespace {name}`TauCeti.CotangentBundle`: the second stage is a point.
 
 ## References
 
 * J. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2 (cotangent bundle reduction
   at zero) and Chapter 5 (reduction by stages for a normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -78,8 +84,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G'] [LieGroup I' ∞ G']
   {N : Subgroup G} [N.Normal] {n₁ : ℕ}
 
-/-- The dimension count of the first stage: if `dim G' + dim N = dim G` and the level in `T*G` has
-dimension `n₁ = dim T*G - dim N`, then the first stage has the dimension `2 dim G'` of `T*G'`. -/
+/-- The dimension count of the first stage: if $`\dim G' + \dim N = \dim G` and the level in
+$`T\cdot G` has dimension $`n_1 = \dim T\cdot G - \dim N`, then the first stage has the dimension
+$`2 \dim G'` of $`T\cdot G'`. -/
 private theorem finrank_quotientModelSpace_eq_finrank_prod {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (h : finrank ℝ E' + finrank ℝ F = finrank ℝ E)
     (hn₁ : finrank ℝ (E × (E →L[ℝ] ℝ)) - finrank ℝ F = n₁) :
@@ -89,21 +96,22 @@ private theorem finrank_quotientModelSpace_eq_finrank_prod {F : Type*} [NormedAd
     Module.finrank_prod, ContinuousLinearMap.dual_finrank_eq, ContinuousLinearMap.dual_finrank_eq]
   omega
 
-/-- **Cotangent reduction by the kernel of a homomorphism.** Let `φ : G → G'` be a surjective
-smooth homomorphism of Lie groups with surjective Lie map, and let `N` be its kernel, a closed
-normal subgroup acting on `T*G` by the cotangent lift of left multiplication, with the restricted
-moment map `μ_N = μ ∘ dι`. Then the first stage `μ_N⁻¹(0) / N` of reduction in stages, carrying
-any nondegenerate form `η₁` with `π₁^* η₁ = i₁^* ω`, such as its reduced symplectic form, is
-symplectomorphic to `T*G'`. The diffeomorphism `Φ` sends the orbit of a covector `p ∈ μ_N⁻¹(0)`
-at `g` to the unique covector `p'` at `φ g` with `p = p' ∘ dφ_g`
-(`TauCeti.CotangentBundle.reductionMap`). It pulls the canonical symplectic form of `T*G'` back to
-`η₁`, and the Liouville form of `T*G'` back to a form whose pullback to `μ_N⁻¹(0)` is the
-restriction of the Liouville form of `T*G`.
+/-- *Cotangent reduction by the kernel of a homomorphism.* Let $`\varphi : G \to G'` be a surjective
+smooth homomorphism of Lie groups with surjective Lie map, and let {lean}`N` be its kernel, a closed
+normal subgroup acting on $`T\cdot G` by the cotangent lift of left multiplication, with the
+restricted moment map $`\mu_N = \mu \circ d\iota`. Then the first stage $`\mu_N^{-1}(0) / N` of
+reduction in stages, carrying any nondegenerate form {lean}`η₁` with
+$`\pi_1^* \eta_1 = i_1^* \omega`, such as its reduced symplectic form, is symplectomorphic to
+$`T\cdot G'`. The diffeomorphism $`\Phi` sends the orbit of a covector $`p \in \mu_N^{-1}(0)` at
+$`g` to the unique covector $`p'` at $`\varphi g` with $`p = p' \circ d\varphi_g`
+({name}`TauCeti.CotangentBundle.reductionMap`). It pulls the canonical symplectic form of
+$`T\cdot G'` back to {lean}`η₁`, and the Liouville form of $`T\cdot G'` back to a form whose
+pullback to $`\mu_N^{-1}(0)` is the restriction of the Liouville form of $`T\cdot G`.
 
 The atlas of the first stage is built inside the statement from the moment map property
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and from the freeness of the cotangent
-lift of left multiplication (`TauCeti.CotangentBundle.instIsCancelSMul`), so neither is a
-hypothesis. -/
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and from the freeness of the
+cotangent lift of left multiplication ({name}`TauCeti.CotangentBundle.instIsCancelSMul`), so neither
+is a hypothesis. -/
 theorem exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap
     (hN : IsClosed (N : Set G)) (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     (hφ : φ.toMonoidHom.ker = N) (hsurj : Surjective φ) (hlie : Surjective (lieMap φ)) :
@@ -210,12 +218,13 @@ theorem exists_diffeomorph_comp_quotientMk_subtypeLevel_eq_reductionMap
     exact finrank_quotientModelSpace_eq_finrank_prod
       (Subgroup.finrank_add_finrank_lieSubalgebraOfSubgroup_of_ker_eq hN φ hφ hsurj hlie) hn₁
 
-/-- **Reduction of `T*G` in stages at zero ends in a point.** Let `N` be a closed normal subgroup of
-a Lie group `G`, acting on `T*G` by the cotangent lift of left multiplication. Let the first stage
-`μ_N⁻¹(0) / N` carry a form `η₁` and a coadjoint-equivariant moment map `μ₁` of the residual action
-of `G ⧸ N` with `μ₁ [z] ∘ dπ = μ z`, such as its reduced form and residual moment map. Then the
-second stage `μ₁⁻¹(0) / (G ⧸ N)` is a single point, as is the direct reduction `T*G //₀ G`
-(`TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`). -/
+/-- *Reduction of $`T\cdot G` in stages at zero ends in a point.* Let {lean}`N` be a closed normal
+subgroup of a Lie group {lean}`G`, acting on $`T\cdot G` by the cotangent lift of left
+multiplication. Let the first stage $`\mu_N^{-1}(0) / N` carry a form {lean}`η₁` and a
+coadjoint-equivariant moment map {lean}`μ₁` of the residual action of $`G / N` with
+$`\mu_1([z]) \circ d\pi = \mu(z)`, such as its reduced form and residual moment map. Then the second
+stage $`\mu_1^{-1}(0) / (G / N)` is a single point, as is the direct reduction $`T^*G /\!\!/_0 G`
+({name}`TauCeti.CotangentBundle.subsingleton_orbitRel_quotient_levelSubMulAction_iff`). -/
 theorem subsingleton_and_nonempty_orbitRel_quotient_levelSubMulAction_quotient
     (hN : IsClosed (N : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞

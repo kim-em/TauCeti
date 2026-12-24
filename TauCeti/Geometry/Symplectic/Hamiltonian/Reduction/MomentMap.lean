@@ -8,67 +8,74 @@ module
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment maps of symmetries descend to reduced spaces
 
-Symplectic reduction produces a manifold `Z` with smooth maps `i : Z → M` into a manifold with a
-two-form `σ` and `p : Z → Q` onto a manifold with a two-form `η`, such that `p^* η = i^* σ`. For
-Marsden–Weinstein–Meyer reduction, `Z = μ⁻¹(c)` is a regular level of a moment map of a group `G`,
-`i` its inclusion, `p : Z → Z / G_c` the orbit projection and `η` the reduced symplectic form
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`).
+Symplectic reduction produces a manifold $`Z` with smooth maps $`i : Z \to M` into a manifold with a
+two-form $`\sigma` and $`p : Z \to Q` onto a manifold with a two-form $`\eta`, such that
+$`p^* \eta = i^* \sigma`. For Marsden–Weinstein–Meyer reduction, $`Z = \mu^{-1}(c)` is a regular
+level of a moment map of a group $`G`, $`i` its inclusion, $`p : Z \to Z / G_c` the orbit projection
+and $`\eta` the reduced symplectic form
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ReducedForm")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`).
 
-A second symmetry of `(M, σ)` which commutes with the reduction acts on the reduced space
-(`TauCeti.SmoothForm.exists_comp_eq_and_mpullback_eq_of_smul`). This file shows that its moment map
-descends too. Let `ν : M → 𝔤*` be a moment map of an infinitesimal action `a : ξ ↦ ξ_M` for `σ`,
-and let `b : ξ ↦ ξ_Q` be an infinitesimal action on `Q` related to `a` through `Z`: for each `ξ`
-and `z`, some tangent vector `Y` of `Z` at `z` satisfies `di Y = ξ_M(i z)` and `dp Y = ξ_Q(p z)`.
-If `ν ∘ i = ν' ∘ p` and `p` is surjective with surjective differentials, then
+A second symmetry of $`(M, \sigma)` which commutes with the reduction acts on the reduced space
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality")}`TauCeti.SmoothForm.exists_comp_eq_and_mpullback_eq_of_smul`).
+This file shows that its moment map descends too. Let $`\nu : M \to \mathfrak{g}^*` be a moment map
+of an infinitesimal action $`a : \xi \mapsto \xi_M` for $`\sigma`, and let $`b : \xi \mapsto \xi_Q`
+be an infinitesimal action on $`Q` related to $`a` through $`Z`: for each $`\xi` and $`z`, some
+tangent vector $`Y` of $`Z` at $`z` satisfies $`di Y = \xi_M(i z)` and $`dp Y = \xi_Q(p z)`. If
+$`\nu \circ i = \nu' \circ p` and $`p` is surjective with surjective differentials, then
 
-`ι_{ξ_Q} η = d⟨ν', ξ⟩`
+$`\iota_{\xi_Q} \eta = d\langle\nu', \xi\rangle`
 
-on `Q`, that is, `ν'` is a moment map of `b` for `η`
-(`TauCeti.SmoothTwoForm.IsMomentMap.of_mpullback_eq`): both sides evaluate on `dp v` to
-`σ(ξ_M(i z), di v) = d⟨ν ∘ i, ξ⟩(v)`. The **moment cocycle** `σ(ξ_M, ζ_M) - ν_{⁅ξ, ζ⁆}` of `ν`
-descends in the same way (`TauCeti.SmoothTwoForm.momentCocycle_eq_of_mpullback_eq`), so the
-reduced moment map is infinitesimally equivariant wherever `ν` is along `i`.
+on $`Q`, that is, $`\nu'` is a moment map of $`b` for $`\eta`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.of_mpullback_eq`): both sides evaluate on
+$`\operatorname{dp}(v)` to $`\sigma(\xi_M(i z), di v) = d\langle\nu \circ i, \xi\rangle(v)`. The
+*moment cocycle* $`\sigma(\xi_M, \zeta_M) - \nu_{[\xi, \zeta]}` of $`\nu` descends in the same way
+({forward}`TauCeti.SmoothTwoForm.momentCocycle_eq_of_mpullback_eq`), so the reduced moment map is
+infinitesimally equivariant wherever $`\nu` is along $`i`.
 
-When `p` is a surjective submersion out of a boundaryless manifold, the smoothness of `ν'` is
-automatic, and a moment map `ν` with `ν ∘ i` constant on the fibres of `p` determines a unique
-reduced moment map `ν'` with `ν' ∘ p = ν ∘ i`
-(`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_comp_eq_and_isMomentMap`).
+When $`p` is a surjective submersion out of a boundaryless manifold, the smoothness of $`\nu'` is
+automatic, and a moment map $`\nu` with $`\nu \circ i` constant on the fibres of $`p` determines a
+unique reduced moment map $`\nu'` with $`\nu' \circ p = \nu \circ i`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_comp_eq_and_isMomentMap`).
 
-For a Lie group `L` acting smoothly on `M`, `Z` and `Q`, with `i` and `p` equivariant, the
-fundamental vector fields of `Z` supply the lifts, and coadjoint equivariance descends as well:
-a group-level moment map `ν` of the action on `(M, σ)` with `ν ∘ i = ν' ∘ p` makes `ν'` a
-group-level moment map of the action on `(Q, η)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.of_mpullback_eq`). If the fibres of `p` are the
-orbits of an action of a group `K` on `Z`, as for the stabilizer `K = G_c` acting on a level, it
-suffices that `ν ∘ i` is `K`-invariant
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`).
-For the restriction to a level of an action of `L` on `M` commuting with that of `G` and preserving
-`μ`, this holds when `ν` is invariant under `G_c`.
+For a Lie group $`L` acting smoothly on $`M`, $`Z` and $`Q`, with $`i` and $`p` equivariant, the
+fundamental vector fields of $`Z` supply the lifts, and coadjoint equivariance descends as well: a
+group-level moment map $`\nu` of the action on $`(M, \sigma)` with $`\nu \circ i = \nu' \circ p`
+makes $`\nu'` a group-level moment map of the action on $`(Q, \eta)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.of_mpullback_eq`). If the fibres of $`p` are
+the orbits of an action of a group $`K` on $`Z`, as for the stabilizer $`K = G_c` acting on a level,
+it suffices that $`\nu \circ i` is $`K`-invariant
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`).
+For the restriction to a level of an action of $`L` on $`M` commuting with that of $`G` and
+preserving $`\mu`, this holds when $`\nu` is invariant under $`G_c`.
 
-None of these statements needs `σ` or `η` to be closed or nondegenerate, nor `i` to be an
+None of these statements needs $`\sigma` or $`\eta` to be closed or nondegenerate, nor $`i` to be an
 immersion.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.of_mpullback_eq`: moment maps descend along reduction data.
-* `TauCeti.SmoothTwoForm.momentCocycle_eq_of_mpullback_eq`: the moment cocycle descends.
-* `TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_comp_eq_and_isMomentMap`: a moment map whose
-  restriction is constant on the fibres of a surjective submersion induces a unique reduced
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.of_mpullback_eq`: moment maps descend along reduction
+  data.
+* {forward}`TauCeti.SmoothTwoForm.momentCocycle_eq_of_mpullback_eq`: the moment cocycle descends.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_comp_eq_and_isMomentMap`: a moment map
+  whose restriction is constant on the fibres of a surjective submersion induces a unique reduced
   moment map.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.of_mpullback_eq`: group-level moment maps descend
-  along equivariant reduction data.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`:
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.of_mpullback_eq`: group-level moment maps
+  descend along equivariant reduction data.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`:
   the reduced group-level moment map of a symmetry commuting with the reduction.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* J.-P. Ortega, T. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics 222,
+* J.-P. Ortega, T. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics 222,
   Birkhäuser, 2004, Section 6.1 (residual symmetries of reduced spaces).
 -/
 
@@ -99,10 +106,11 @@ section Infinitesimal
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℝ 𝔤] {a : InfinitesimalAction 𝔤 I M}
   {b : InfinitesimalAction 𝔤 J Q} {ν : M → Module.Dual ℝ 𝔤} {ν' : Q → Module.Dual ℝ 𝔤}
 
-/-- **The moment cocycle descends.** Let `p^* η = i^* σ`, and let the infinitesimal actions `a`
-on `M` and `b` on `Q` be related at `z`: each `ξ_M(i z)` and `ξ_Q(p z)` are the images under `di`
-and `dp` of one tangent vector of `Z`. If `ν (i z) = ν' (p z)`, the cocycles
-`σ(ξ_M, ζ_M) - ν_{⁅ξ, ζ⁆}` of `ν` at `i z` and of `ν'` at `p z` agree. -/
+/-- *The moment cocycle descends.* Let $`p^* \eta = i^* \sigma`, and let the infinitesimal actions
+{lean}`a` on {lean}`M` and {lean}`b` on {lean}`Q` be related at {lean}`z`: each $`\xi_M(i z)` and
+$`\xi_Q(p z)` are the images under $`di` and $`dp` of one tangent vector of {lean}`Z`. If
+{lean}`ν (i z) = ν' (p z)`, the cocycles $`\sigma(\xi_M, \zeta_M) - \nu_{[\xi, \zeta]}` of {lean}`ν`
+at {lean}`i z` and of {lean}`ν'` at {lean}`p z` agree. -/
 theorem momentCocycle_eq_of_mpullback_eq (hi : ContMDiff I₀ I ∞ i) (hp : ContMDiff I₀ J ∞ p)
     (hpi : SmoothForm.mpullback p hp η = SmoothForm.mpullback i hi σ) {z : Z}
     (hlift : ∀ ξ, ∃ Y : TangentSpace I₀ z,
@@ -118,11 +126,13 @@ theorem momentCocycle_eq_of_mpullback_eq (hi : ContMDiff I₀ I ∞ i) (hp : Con
 
 namespace IsMomentMap
 
-/-- **Moment maps descend to reduced spaces.** Let `p^* η = i^* σ`, where `p` is surjective with
-surjective differentials, and let `ν` be a moment map of an infinitesimal action `a` on `M`. Let
-`b` be an infinitesimal action on `Q` related to `a` through `Z`: for every `ξ` and `z`, some
-tangent vector `Y` of `Z` at `z` has `di Y = ξ_M(i z)` and `dp Y = ξ_Q(p z)`. Then every map
-`ν' : Q → 𝔤*` with smooth components and `ν ∘ i = ν' ∘ p` is a moment map of `b` for `η`. -/
+/-- *Moment maps descend to reduced spaces.* Let $`p^* \eta = i^* \sigma`, where {lean}`p` is
+surjective with surjective differentials, and let {lean}`ν` be a moment map of an infinitesimal
+action {lean}`a` on {lean}`M`. Let {lean}`b` be an infinitesimal action on {lean}`Q` related to
+{lean}`a` through {lean}`Z`: for every $`\xi` and $`z`, some tangent vector $`Y` of {lean}`Z` at
+$`z` has $`di Y = \xi_M(i z)` and $`dp Y = \xi_Q(p z)`. Then every map
+$`\nu' : Q \to \mathfrak{g}^*` with smooth components and $`\nu \circ i = \nu' \circ p` is a moment
+map of {lean}`b` for {lean}`η`. -/
 theorem of_mpullback_eq (hν : σ.IsMomentMap a ν) (hi : ContMDiff I₀ I ∞ i)
     (hp : ContMDiff I₀ J ∞ p) (hpi : SmoothForm.mpullback p hp η = SmoothForm.mpullback i hi σ)
     (hsurj : Surjective p) (hdp : ∀ z, Surjective (mfderiv I₀ J p z))
@@ -141,11 +151,12 @@ theorem of_mpullback_eq (hν : σ.IsMomentMap a ν) (hi : ContMDiff I₀ I ∞ i
     exact eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq hi hp hpi (hν.isHamiltonianVectorField ξ) hcomp
       (hν.mdifferentiableAt ξ (i z)) ((hν' ξ).mdifferentiableAt (by simp)) hiY v
 
-/-- **Moment maps descend along a surjective submersion.** Let `p^* η = i^* σ`, where `p` is a
-surjective smooth submersion out of a boundaryless manifold, let `ν` be a moment map of an
-infinitesimal action `a` on `M`, and let `b` be an infinitesimal action on `Q` related to `a`
-through `Z`. Then every map `ν'` with `ν ∘ i = ν' ∘ p` is a moment map of `b` for `η`; its
-smoothness is automatic. -/
+/-- *Moment maps descend along a surjective submersion.* Let $`p^* \eta = i^* \sigma`, where
+{lean}`p` is a surjective smooth submersion out of a boundaryless manifold, let {lean}`ν` be a
+moment map of an infinitesimal action {lean}`a` on {lean}`M`, and let {lean}`b` be an infinitesimal
+action on {lean}`Q` related to {lean}`a` through {lean}`Z`. Then every map {lean}`ν'` with
+$`\nu \circ i = \nu' \circ p` is a moment map of {lean}`b` for {lean}`η`; its smoothness is
+automatic. -/
 theorem of_comp_eq [I₀.Boundaryless] (hν : σ.IsMomentMap a ν) (hi : ContMDiff I₀ I ∞ i)
     (hp : IsSubmersion I₀ J ∞ p)
     (hpi : SmoothForm.mpullback p hp.contMDiff η = SmoothForm.mpullback i hi σ)
@@ -162,11 +173,12 @@ theorem of_comp_eq [I₀.Boundaryless] (hν : σ.IsMomentMap a ν) (hi : ContMDi
   rw [hcomp]
   exact (hν.contMDiff ξ).comp hi
 
-/-- **The reduced moment map.** Let `p^* η = i^* σ`, where `p` is a surjective smooth submersion
-out of a boundaryless manifold, let `ν` be a moment map of an infinitesimal action `a` on `M`, and
-let `b` be an infinitesimal action on `Q` related to `a` through `Z`. If `ν ∘ i` is constant on the
-fibres of `p`, there is a unique map `ν'` with `ν' ∘ p = ν ∘ i`, and it is a moment map of `b` for
-`η`. -/
+/-- *The reduced moment map.* Let $`p^* \eta = i^* \sigma`, where {lean}`p` is a surjective smooth
+submersion out of a boundaryless manifold, let {lean}`ν` be a moment map of an infinitesimal action
+{lean}`a` on {lean}`M`, and let {lean}`b` be an infinitesimal action on {lean}`Q` related to
+{lean}`a` through {lean}`Z`. If $`\nu \circ i` is constant on the fibres of {lean}`p`, there is a
+unique map $`\nu'` with $`\nu' \circ p = \nu \circ i`, and it is a moment map of {lean}`b` for
+{lean}`η`. -/
 theorem existsUnique_comp_eq_and_isMomentMap [I₀.Boundaryless] (hν : σ.IsMomentMap a ν)
     (hi : ContMDiff I₀ I ∞ i) (hp : IsSubmersion I₀ J ∞ p)
     (hpi : SmoothForm.mpullback p hp.contMDiff η = SmoothForm.mpullback i hi σ)
@@ -196,8 +208,9 @@ variable {EL HL L : Type*} [NormedAddCommGroup EL] [NormedSpace ℝ EL] [Complet
   {ν : M → Module.Dual ℝ (GroupLieAlgebra IL L)} {ν' : Q → Module.Dual ℝ (GroupLieAlgebra IL L)}
 
 omit [IsManifold I₀ ∞ Z] in
-/-- The fundamental vector field of `Z` lifts those of `M` and `Q` along equivariant maps `i` and
-`p`: it is sent to `ξ_M(i z)` by `di` and to `ξ_Q(p z)` by `dp`. -/
+/-- The fundamental vector field of {lean}`Z` lifts those of {lean}`M` and {lean}`Q` along
+equivariant maps {lean}`i` and {lean}`p`: it is sent to $`\xi_M(i z)` by $`di` and to $`\xi_Q(p z)`
+by $`dp`. -/
 private theorem exists_mfderiv_eq_fundamental (hi : ContMDiff I₀ I ∞ i) (hp : ContMDiff I₀ J ∞ p)
     (hiL : ∀ (l : L) z, i (l • z) = l • i z) (hpL : ∀ (l : L) z, p (l • z) = l • p z)
     (ξ : GroupLieAlgebra IL L) (z : Z) :
@@ -215,11 +228,12 @@ private theorem exists_mfderiv_eq_fundamental (hi : ContMDiff I₀ I ∞ i) (hp 
 
 namespace IsEquivariantMomentMap
 
-/-- **Group-level moment maps descend to reduced spaces.** Let a Lie group `L` act smoothly on
-`M`, `Z` and `Q`, with `i` and `p` equivariant, and let `p^* η = i^* σ`, where `p` is surjective
-with surjective differentials. If `ν` is a group-level moment map of the action on `(M, σ)`, then
-every map `ν'` with smooth components and `ν ∘ i = ν' ∘ p` is a group-level moment map of the action
-on `(Q, η)`. -/
+/-- *Group-level moment maps descend to reduced spaces.* Let a Lie group {lean}`L` act smoothly on
+{lean}`M`, {lean}`Z` and {lean}`Q`, with {lean}`i` and {lean}`p` equivariant, and let
+$`p^* \eta = i^* \sigma`, where {lean}`p` is surjective with surjective differentials. If {lean}`ν`
+is a group-level moment map of the action on $`(M, \sigma)`, then every map {lean}`ν'` with smooth
+components and $`\nu \circ i = \nu' \circ p` is a group-level moment map of the action on
+$`(Q, \eta)`. -/
 theorem of_mpullback_eq (hν : σ.IsEquivariantMomentMap ν) (hi : ContMDiff I₀ I ∞ i)
     (hp : ContMDiff I₀ J ∞ p) (hpi : SmoothForm.mpullback p hp η = SmoothForm.mpullback i hi σ)
     (hsurj : Surjective p) (hdp : ∀ z, Surjective (mfderiv I₀ J p z))
@@ -234,16 +248,18 @@ theorem of_mpullback_eq (hν : σ.IsEquivariantMomentMap ν) (hi : ContMDiff I�
     -- `ν'(l • p z) = ν'(p (l • z)) = ν(i (l • z)) = ν(l • i z) = Ad*_l ν(i z) = Ad*_l ν'(p z)`.
     rw [← hpL, ← h, hiL, hν.apply_smul, h]
 
-/-- **The reduced group-level moment map of a commuting symmetry.** Let a Lie group `L` act
-smoothly on `M`, `Z` and `Q`, with `i` and `p` equivariant, and let `p^* η = i^* σ`, where `p` is a
-surjective smooth submersion out of a boundaryless manifold whose fibres are the orbits of an action
-of a group `K` on `Z`. If `ν` is a group-level moment map of the action of `L` on `(M, σ)` and
-`ν ∘ i` is `K`-invariant, there is a unique map `ν'` with `ν' ∘ p = ν ∘ i`, and it is a group-level
-moment map of the action of `L` on `(Q, η)`.
+/-- *The reduced group-level moment map of a commuting symmetry.* Let a Lie group {lean}`L` act
+smoothly on {lean}`M`, {lean}`Z` and {lean}`Q`, with {lean}`i` and {lean}`p` equivariant, and let
+$`p^* \eta = i^* \sigma`, where {lean}`p` is a surjective smooth submersion out of a boundaryless
+manifold whose fibres are the orbits of an action of a group {lean}`K` on {lean}`Z`. If {lean}`ν` is
+a group-level moment map of the action of {lean}`L` on $`(M, \sigma)` and $`\nu \circ i` is
+{lean}`K`-invariant, there is a unique map $`\nu'` with $`\nu' \circ p = \nu \circ i`, and it is a
+group-level moment map of the action of {lean}`L` on $`(Q, \eta)`.
 
-For the restriction to a level `Z = μ⁻¹(c)` of a symmetry commuting with the action of `G` and
-preserving `μ`, with `K = G_c` acting on `Z` by restriction and `p` the orbit projection, the
-`K`-invariance of `ν ∘ i` holds when `ν` is invariant under `G_c`. -/
+For the restriction to a level $`Z = \mu^{-1}(c)` of a symmetry commuting with the action of $`G`
+and preserving $`\mu`, with $`K = G_c` acting on {lean}`Z` by restriction and {lean}`p` the orbit
+projection, the {lean}`K`-invariance of $`\nu \circ i` holds when {lean}`ν` is invariant under
+$`G_c`. -/
 theorem existsUnique_comp_eq_and_isEquivariantMomentMap [I₀.Boundaryless] {K : Type*} [SMul K Z]
     (hν : σ.IsEquivariantMomentMap ν) (hi : ContMDiff I₀ I ∞ i) (hp : IsSubmersion I₀ J ∞ p)
     (hpi : SmoothForm.mpullback p hp.contMDiff η = SmoothForm.mpullback i hi σ)

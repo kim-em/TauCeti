@@ -12,78 +12,85 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The turning points of the spherical pendulum
 
-On the fibre `F⁻¹(h, j)` of the energy–momentum map `F = (H, J)` of the spherical pendulum the
-height `z = q₃` and the vertical momentum satisfy `p₃² = 2 (h - z) (1 - z²) - j²`
-(`TauCeti.sq_snd_two_eq_of_mem_sphericalPendulumPhaseSpace`). The heights occurring in the fibre
-are therefore those `z ∈ [-1, 1]` with `z ≤ h` where this cubic radicand is nonnegative
-(`TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap`), and the motion of the
-height turns around at its lowest and highest values `z₋` and `z₊`, the **turning points**
-(`TauCeti.sphericalPendulumLowerTurningPoint`, `TauCeti.sphericalPendulumUpperTurningPoint`),
-defined as the infimum and the supremum of the heights of the fibre.
+On the fibre $`F^{-1}(h, j)` of the energy–momentum map $`F = (H, J)` of the spherical pendulum the
+height $`z = q_3` and the vertical momentum satisfy $`p_3^2 = 2 (h - z) (1 - z^2) - j^2`
+({name}`TauCeti.sq_snd_two_eq_of_mem_sphericalPendulumPhaseSpace`). The heights occurring in the
+fibre are therefore those $`z \in [-1, 1]` with $`z \le h` where this cubic radicand is nonnegative
+({name}`TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap`), and the motion of the
+height turns around at its lowest and highest values $`z_-` and $`z_+`, the *turning points*
+({forward}`TauCeti.sphericalPendulumLowerTurningPoint`,
+{forward}`TauCeti.sphericalPendulumUpperTurningPoint`), defined as the infimum and the supremum of
+the heights of the fibre.
 
-This file studies them at the values `(h, j)` with `j ≠ 0` lying strictly above the curve of
-relative equilibria, that is, with `V_j(z) < h` for some height `z ∈ (-1, 1)`, where `V_j` is the
-effective potential (`TauCeti.sphericalPendulumEffectivePotential`). There the turning points
-satisfy `-1 < z₋ < z₊ < 1`, the heights of the fibre form the interval `[z₋, z₊]`, and the
-radicand factors as
+This file studies them at the values $`(h, j)` with $`j \ne 0` lying strictly above the curve of
+relative equilibria, that is, with $`V_j(z) < h` for some height $`z \in (-1, 1)`, where $`V_j` is
+the effective potential ({name}`TauCeti.sphericalPendulumEffectivePotential`). There the turning
+points satisfy $`-1 < z_- < z_+ < 1`, the heights of the fibre form the interval $`[z_-, z_+]`, and
+the radicand factors as
 
-`2 (h - z) (1 - z²) - j² = 2 (z - z₋) (z₊ - z) (z₃ - z)`,  `z₃ = h - z₋ - z₊ > 1`.
+$`2 (h - z) (1 - z^2) - j^2 = 2 (z - z_-) (z_+ - z) (z_3 - z)`,  $`z_3 = h - z_- - z_+ > 1`.
 
-So `z₋` and `z₊` are simple roots of the radicand, and its third root `z₃` lies above the north
-pole. Simple roots move continuously with the coefficients: both turning points are continuous
-functions of `(h, j)` on this set of values. These are the inputs for writing the quadratures of
+So $`z_-` and $`z_+` are simple roots of the radicand, and its third root $`z_3` lies above the
+north pole. Simple roots move continuously with the coefficients: both turning points are continuous
+functions of $`(h, j)` on this set of values. These are the inputs for writing the quadratures of
 the pendulum, such as its rotation angle, as integrals with continuous integrands in the angle
-`θ` of the substitution `z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ`.
+$`\theta` of the substitution $`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta`.
 
-On the axis `j = 0`, for `h > -1`, the fibre heights form `[-1, min h 1]`, so `z₋ = -1` and
-`z₊ = min h 1`, and both turning points are continuous at `(h, 0)`. For `h ≠ 1` the radicand
-`2 (h - z) (1 - z²)` again factors with the third root `max h 1 > z₊`, and the same substitution
-shows that height quadratures with weights continuous up to the poles are continuous across the
-axis. This is what makes the period continuous along loops crossing the axis away from the
-focus–focus value `(1, 0)`.
+On the axis $`j = 0`, for $`h > -1`, the fibre heights form {forward_lean}`[-1, min h 1]`, so
+$`z_- = -1` and $`z_+ = \min h 1`, and both turning points are continuous at $`(h, 0)`. For
+$`h \ne 1` the radicand $`2 (h - z) (1 - z^2)` again factors with the third root $`\max h 1 > z_+`,
+and the same substitution shows that height quadratures with weights continuous up to the poles are
+continuous across the axis. This is what makes the period continuous along loops crossing the axis
+away from the focus–focus value $`(1, 0)`.
 
 ## Main declarations
 
-* `TauCeti.sphericalPendulumLowerTurningPoint`, `TauCeti.sphericalPendulumUpperTurningPoint`: the
-  lowest and the highest height on the fibre `F⁻¹(h, j)`.
-* `TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap_eq_Icc`: the heights of the
-  fibre form the interval `[z₋, z₊]`.
-* `TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_eq`: the factorization of the radicand.
-* `TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_pos`,
-  `TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_nonpos`: the radicand is positive strictly between the
-  turning points and nonpositive elsewhere below the north pole.
-* `TauCeti.three_mul_sphericalPendulumLowerTurningPoint_sq_sub_pos`,
-  `TauCeti.three_mul_sphericalPendulumUpperTurningPoint_sq_sub_neg`: the radicand increases through
-  `z₋` and decreases through `z₊`.
-* `TauCeti.snd_two_ne_zero_iff_apply_two_mem_Ioo_of_mem_sphericalPendulumPhaseSpace`: on the
-  fibre, the vertical momentum vanishes exactly at the turning points.
-* `TauCeti.integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq`: integrals over `(-1, 1)`
-  against the inverse square root of the radicand run between the turning points.
-* `TauCeti.integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin`: the sine
-  substitution turns such an integral into one over `[-π/2, π/2]` with a regular denominator,
-  positive by `TauCeti.two_mul_sub_sub_sub_add_mul_sin_pos`.
-* `TauCeti.continuousOn_sphericalPendulumLowerTurningPoint`,
-  `TauCeti.continuousOn_sphericalPendulumUpperTurningPoint`: continuity of the turning points.
-* `TauCeti.continuousOn_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`: such integrals are
-  continuous in `(h, j)` for continuous weights.
-* `TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`: the circles of radius `r ≤ 1` about
-  the focus–focus value `(1, 0)` run above the curve of relative equilibria off the axis `j = 0`.
-* `TauCeti.isOpen_sphericalPendulumTurningPointDomain`: these values form an open set.
-* `TauCeti.sphericalPendulumLowerTurningPoint_zero_right`,
-  `TauCeti.sphericalPendulumUpperTurningPoint_zero_right`,
-  `TauCeti.continuousAt_sphericalPendulumLowerTurningPoint_zero_right`,
-  `TauCeti.continuousAt_sphericalPendulumUpperTurningPoint_zero_right`: the turning points on the
-  axis `j = 0` and their continuity there.
-* `TauCeti.continuousAt_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`: height quadratures are
-  continuous across the axis away from the poles and from the focus–focus value.
+* {forward}`TauCeti.sphericalPendulumLowerTurningPoint`,
+  {forward}`TauCeti.sphericalPendulumUpperTurningPoint`: the lowest and the highest height on the
+  fibre $`F^{-1}(h, j)`.
+* {forward}`TauCeti.image_apply_two_preimage_sphericalPendulumEnergyMomentumMap_eq_Icc`: the heights
+  of the fibre form the interval $`[z_-, z_+]`.
+* {forward}`TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_eq`: the factorization of the radicand.
+* {forward}`TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_pos`,
+  {forward}`TauCeti.two_mul_sub_mul_one_sub_sq_sub_sq_nonpos`: the radicand is positive strictly
+  between the turning points and nonpositive elsewhere below the north pole.
+* {forward}`TauCeti.three_mul_sphericalPendulumLowerTurningPoint_sq_sub_pos`,
+  {forward}`TauCeti.three_mul_sphericalPendulumUpperTurningPoint_sq_sub_neg`: the radicand increases
+  through $`z_-` and decreases through $`z_+`.
+* {forward}`TauCeti.snd_two_ne_zero_iff_apply_two_mem_Ioo_of_mem_sphericalPendulumPhaseSpace`: on
+  the fibre, the vertical momentum vanishes exactly at the turning points.
+* {forward}`TauCeti.integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq`: integrals over
+  $`(-1, 1)` against the inverse square root of the radicand run between the turning points.
+* {forward}`TauCeti.integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin`: the sine
+  substitution turns such an integral into one over $`[-\pi/2, \pi/2]` with a regular denominator,
+  positive by {forward}`TauCeti.two_mul_sub_sub_sub_add_mul_sin_pos`.
+* {forward}`TauCeti.continuousOn_sphericalPendulumLowerTurningPoint`,
+  {forward}`TauCeti.continuousOn_sphericalPendulumUpperTurningPoint`: continuity of the turning
+  points.
+* {forward}`TauCeti.continuousOn_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`: such
+  integrals are continuous in $`(h, j)` for continuous weights.
+* {forward}`TauCeti.mem_sphericalPendulumTurningPointDomain_of_le_one`: the circles of radius
+  $`r \le 1` about the focus–focus value $`(1, 0)` run above the curve of relative equilibria off
+  the axis $`j = 0`.
+* {forward}`TauCeti.isOpen_sphericalPendulumTurningPointDomain`: these values form an open set.
+* {forward}`TauCeti.sphericalPendulumLowerTurningPoint_zero_right`,
+  {forward}`TauCeti.sphericalPendulumUpperTurningPoint_zero_right`,
+  {forward}`TauCeti.continuousAt_sphericalPendulumLowerTurningPoint_zero_right`,
+  {forward}`TauCeti.continuousAt_sphericalPendulumUpperTurningPoint_zero_right`: the turning points
+  on the axis $`j = 0` and their continuity there.
+* {forward}`TauCeti.continuousAt_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`: height
+  quadratures are continuous across the axis away from the poles and from the focus–focus value.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum).
 -/
 
@@ -105,8 +112,8 @@ theorem mem_sphericalPendulumTurningPointDomain_iff {c : ℝ × ℝ} :
     c ∈ sphericalPendulumTurningPointDomain ↔
       c.2 ≠ 0 ∧ ∃ z ∈ Ioo (-1) 1, sphericalPendulumEffectivePotential c.2 z < c.1 := (Iff.rfl)
 
-/-- A value `(h, j)` with `j ≠ 0` and `j² < 2 h` lies strictly above the curve of relative
-equilibria, since the effective potential at the equator is `V_j(0) = j² / 2 < h`. -/
+/-- A value $`(h, j)` with $`j \ne 0` and $`j^2 < 2 h` lies strictly above the curve of relative
+equilibria, since the effective potential at the equator is $`V_j(0) = j^2 / 2 < h`. -/
 theorem mem_sphericalPendulumTurningPointDomain_of_sq_lt {h j : ℝ} (hj : j ≠ 0)
     (hjh : j ^ 2 < 2 * h) : (h, j) ∈ sphericalPendulumTurningPointDomain :=
   ⟨hj, 0, ⟨by norm_num, by norm_num⟩, by
@@ -115,8 +122,8 @@ theorem mem_sphericalPendulumTurningPointDomain_of_sq_lt {h j : ℝ} (hj : j ≠
     linarith⟩
 
 open Real in
-/-- The counterclockwise circles of radius `0 < r ≤ 1` about the focus–focus value `(1, 0)` run
-above the curve of relative equilibria off the axis `j = 0`. -/
+/-- The counterclockwise circles of radius $`0 < r \le 1` about the focus–focus value $`(1, 0)` run
+above the curve of relative equilibria off the axis $`j = 0`. -/
 theorem mem_sphericalPendulumTurningPointDomain_of_le_one {r t : ℝ} (hr : 0 < r) (hr₂ : r ≤ 1)
     (ht : sin t ≠ 0) : (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain := by
   refine mem_sphericalPendulumTurningPointDomain_of_sq_lt (mul_ne_zero hr.ne' ht) ?_
@@ -145,35 +152,35 @@ theorem isOpen_sphericalPendulumTurningPointDomain :
   simp only [sphericalPendulumEffectivePotential_def]
   fun_prop
 
-/-- The **lower turning point** `z₋` of the spherical pendulum at energy `h` and vertical angular
-momentum `j`: the infimum of the heights `q₃` of the points of the fibre `F⁻¹(h, j)` of the
-energy–momentum map. -/
+/-- The *lower turning point* $`z_-` of the spherical pendulum at energy {lean}`h` and vertical
+angular momentum {lean}`j`: the infimum of the heights $`q_3` of the points of the fibre
+$`F^{-1}(h, j)` of the energy–momentum map. -/
 noncomputable def sphericalPendulumLowerTurningPoint (h j : ℝ) : ℝ :=
   sInf ((fun x ↦ x.1 2) ''
     (sphericalPendulumPhaseSpace ∩ sphericalPendulumEnergyMomentumMap ⁻¹' {(h, j)}))
 
-/-- The **upper turning point** `z₊` of the spherical pendulum at energy `h` and vertical angular
-momentum `j`: the supremum of the heights `q₃` of the points of the fibre `F⁻¹(h, j)` of the
-energy–momentum map. -/
+/-- The *upper turning point* $`z_+` of the spherical pendulum at energy {lean}`h` and vertical
+angular momentum {lean}`j`: the supremum of the heights $`q_3` of the points of the fibre
+$`F^{-1}(h, j)` of the energy–momentum map. -/
 noncomputable def sphericalPendulumUpperTurningPoint (h j : ℝ) : ℝ :=
   sSup ((fun x ↦ x.1 2) ''
     (sphericalPendulumPhaseSpace ∩ sphericalPendulumEnergyMomentumMap ⁻¹' {(h, j)}))
 
-/-- The heights `z ∈ [-1, 1]` with `z ≤ h` and `j² ≤ 2 (h - z) (1 - z²)`, which are the heights
-of the fibre over `(h, j)`. -/
+/-- The heights $`z \in [-1, 1]` with $`z \le h` and $`j^2 \le 2 (h - z) (1 - z^2)`, which are the
+heights of the fibre over $`(h, j)`. -/
 private def fibreHeights (h j : ℝ) : Set ℝ :=
   {z | z ∈ Icc (-1) 1 ∧ z ≤ h ∧ j ^ 2 ≤ 2 * (h - z) * (1 - z ^ 2)}
 
-/-- The lower turning point is the infimum of the heights `z ∈ [-1, 1]` with `z ≤ h` and
-`j² ≤ 2 (h - z) (1 - z²)`. -/
+/-- The lower turning point is the infimum of the heights $`z \in [-1, 1]` with $`z \le h` and
+$`j^2 \le 2 (h - z) (1 - z^2)`. -/
 theorem sphericalPendulumLowerTurningPoint_eq_sInf (h j : ℝ) :
     sphericalPendulumLowerTurningPoint h j =
       sInf {z | z ∈ Icc (-1) 1 ∧ z ≤ h ∧ j ^ 2 ≤ 2 * (h - z) * (1 - z ^ 2)} := by
   rw [sphericalPendulumLowerTurningPoint,
     image_apply_two_preimage_sphericalPendulumEnergyMomentumMap]
 
-/-- The upper turning point is the supremum of the heights `z ∈ [-1, 1]` with `z ≤ h` and
-`j² ≤ 2 (h - z) (1 - z²)`. -/
+/-- The upper turning point is the supremum of the heights $`z \in [-1, 1]` with $`z \le h` and
+$`j^2 \le 2 (h - z) (1 - z^2)`. -/
 theorem sphericalPendulumUpperTurningPoint_eq_sSup (h j : ℝ) :
     sphericalPendulumUpperTurningPoint h j =
       sSup {z | z ∈ Icc (-1) 1 ∧ z ≤ h ∧ j ^ 2 ≤ 2 * (h - z) * (1 - z ^ 2)} := by
@@ -193,7 +200,7 @@ private theorem bddBelow_fibreHeights (h j : ℝ) : BddBelow (fibreHeights h j) 
 private theorem bddAbove_fibreHeights (h j : ℝ) : BddAbove (fibreHeights h j) :=
   ⟨1, fun _ hz ↦ hz.1.2⟩
 
-/-- A height `z ∈ (-1, 1)` where the radicand is positive belongs to the fibre. -/
+/-- A height $`z \in (-1, 1)` where the radicand is positive belongs to the fibre. -/
 private theorem mem_fibreHeights_of_lt {h j z : ℝ} (hz : z ∈ Ioo (-1) 1)
     (hlt : j ^ 2 < 2 * (h - z) * (1 - z ^ 2)) : z ∈ fibreHeights h j := by
   have h₁ : 0 < 1 - z ^ 2 := by nlinarith [hz.1, hz.2]
@@ -201,7 +208,7 @@ private theorem mem_fibreHeights_of_lt {h j z : ℝ} (hz : z ∈ Ioo (-1) 1)
   by_contra hzh
   nlinarith [mul_pos (sub_pos.2 (not_le.1 hzh)) h₁, sq_nonneg j]
 
-/-- For `j ≠ 0` the fibre contains neither pole. -/
+/-- For $`j \ne 0` the fibre contains neither pole. -/
 private theorem mem_Ioo_of_mem_fibreHeights {h j z : ℝ} (hj : j ≠ 0)
     (hz : z ∈ fibreHeights h j) : z ∈ Ioo (-1) 1 := by
   obtain ⟨⟨h₁, h₂⟩, -, hjz⟩ := hz
@@ -224,7 +231,7 @@ private theorem mem_interior_fibreHeights_of_lt {h j z : ℝ} (hz : z ∈ Ioo (-
     ((((hcont.tendsto z).eventually_const_lt hlt).and (isOpen_Ioo.mem_nhds hz)).mono
       fun _ hx ↦ mem_fibreHeights_of_lt hx.2 hx.1)
 
-/-- At the infimum of the heights of a nonempty fibre with `j ≠ 0` the radicand vanishes: a
+/-- At the infimum of the heights of a nonempty fibre with $`j \ne 0` the radicand vanishes: a
 height of positive radicand has lower heights of the fibre next to it. -/
 private theorem radicand_sInf_eq_zero {h j : ℝ} (hj : j ≠ 0) (hne : (fibreHeights h j).Nonempty) :
     2 * (h - sInf (fibreHeights h j)) * (1 - sInf (fibreHeights h j) ^ 2) - j ^ 2 = 0 := by
@@ -239,7 +246,7 @@ private theorem radicand_sInf_eq_zero {h j : ℝ} (hj : j ≠ 0) (hne : (fibreHe
   have := interior_mono hsub hmem
   simp only [interior_Ici, mem_Ioi, lt_self_iff_false] at this
 
-/-- At the supremum of the heights of a nonempty fibre with `j ≠ 0` the radicand vanishes. -/
+/-- At the supremum of the heights of a nonempty fibre with $`j \ne 0` the radicand vanishes. -/
 private theorem radicand_sSup_eq_zero {h j : ℝ} (hj : j ≠ 0) (hne : (fibreHeights h j).Nonempty) :
     2 * (h - sSup (fibreHeights h j)) * (1 - sSup (fibreHeights h j) ^ 2) - j ^ 2 = 0 := by
   set b := sSup (fibreHeights h j)
@@ -253,9 +260,9 @@ private theorem radicand_sSup_eq_zero {h j : ℝ} (hj : j ≠ 0) (hne : (fibreHe
   have := interior_mono hsub hmem
   simp only [interior_Iic, mem_Iio, lt_self_iff_false] at this
 
-/-- **Vieta.** If the radicand `2 (h - z) (1 - z²) - j²`, a cubic in `z` with leading coefficient
-`2` and sum of roots `h`, vanishes at two distinct heights `a` and `b`, then its third root is
-`h - a - b`. -/
+/-- *Vieta.* If the radicand $`2 (h - z) (1 - z^2) - j^2`, a cubic in {lean}`z` with leading
+coefficient $`2` and sum of roots {lean}`h`, vanishes at two distinct heights {lean}`a` and
+{lean}`b`, then its third root is $`h - a - b`. -/
 private theorem radicand_eq_of_ne {h j a b : ℝ} (hab : a ≠ b)
     (ha : 2 * (h - a) * (1 - a ^ 2) - j ^ 2 = 0) (hb : 2 * (h - b) * (1 - b ^ 2) - j ^ 2 = 0)
     (z : ℝ) :
@@ -315,10 +322,10 @@ theorem sphericalPendulumLowerTurningPoint_lt_sphericalPendulumUpperTurningPoint
     sphericalPendulumLowerTurningPoint h j < sphericalPendulumUpperTurningPoint h j :=
   (turningPoint_spec hj hz₀ hV).2.2.1
 
-/-- **The factorization of the radicand.** Above the curve of relative equilibria, the radicand
-`p₃² = 2 (h - z) (1 - z²) - j²` of the fibre over `(h, j)` has the turning points `z₋`, `z₊` as
-roots, and its third root is `z₃ = h - z₋ - z₊`:
-`2 (h - z) (1 - z²) - j² = 2 (z - z₋) (z₊ - z) (z₃ - z)`. -/
+/-- *The factorization of the radicand.* Above the curve of relative equilibria, the radicand
+$`p_3^2 = 2 (h - z) (1 - z^2) - j^2` of the fibre over $`(h, j)` has the turning points $`z_-`,
+$`z_+` as roots, and its third root is $`z_3 = h - z_- - z_+`:
+$`2 (h - z) (1 - z^2) - j^2 = 2 (z - z_-) (z_+ - z) (z_3 - z)`. -/
 theorem two_mul_sub_mul_one_sub_sq_sub_sq_eq (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) (z : ℝ) :
     2 * (h - z) * (1 - z ^ 2) - j ^ 2 =
@@ -327,8 +334,8 @@ theorem two_mul_sub_mul_one_sub_sq_sub_sq_eq (hj : j ≠ 0) (hz₀ : z₀ ∈ Io
         (h - sphericalPendulumLowerTurningPoint h j - sphericalPendulumUpperTurningPoint h j - z) :=
   (turningPoint_spec hj hz₀ hV).2.2.2 z
 
-/-- Above the curve of relative equilibria, the third root `h - z₋ - z₊` of the radicand lies
-above the north pole: at `z = 1` the radicand is `-j² < 0`. -/
+/-- Above the curve of relative equilibria, the third root $`h - z_- - z_+` of the radicand lies
+above the north pole: at $`z = 1` the radicand is $`-j^2 < 0`. -/
 theorem one_lt_sub_sphericalPendulumLowerTurningPoint_sub_sphericalPendulumUpperTurningPoint
     (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     1 < h - sphericalPendulumLowerTurningPoint h j - sphericalPendulumUpperTurningPoint h j := by
@@ -343,7 +350,7 @@ theorem one_lt_sub_sphericalPendulumLowerTurningPoint_sub_sphericalPendulumUpper
     mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
   nlinarith
 
-/-- Above the curve of relative equilibria, the radicand `2 (h - z) (1 - z²) - j²` is positive
+/-- Above the curve of relative equilibria, the radicand $`2 (h - z) (1 - z^2) - j^2` is positive
 strictly between the turning points. -/
 theorem two_mul_sub_mul_one_sub_sq_sub_sq_pos (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {z : ℝ}
@@ -359,9 +366,9 @@ theorem two_mul_sub_mul_one_sub_sq_sub_sq_pos (hj : j ≠ 0) (hz₀ : z₀ ∈ I
       sphericalPendulumUpperTurningPoint h j - z)
   linarith
 
-/-- Above the curve of relative equilibria, the radicand `2 (h - z) (1 - z²) - j²` is nonpositive
-at every height `z ≤ 1` outside the open interval between the turning points, since its third root
-`h - z₋ - z₊` lies above the north pole. -/
+/-- Above the curve of relative equilibria, the radicand $`2 (h - z) (1 - z^2) - j^2` is nonpositive
+at every height $`z \le 1` outside the open interval between the turning points, since its third
+root $`h - z_- - z_+` lies above the north pole. -/
 theorem two_mul_sub_mul_one_sub_sq_sub_sq_nonpos (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {z : ℝ} (hz : z ≤ 1)
     (hzab : z ∉ Ioo (sphericalPendulumLowerTurningPoint h j)
@@ -379,9 +386,9 @@ theorem two_mul_sub_mul_one_sub_sq_sub_sq_nonpos (hj : j ≠ 0) (hz₀ : z₀ �
   · have hbz : b ≤ z := not_lt.1 fun hzb ↦ hzab ⟨hza, hzb⟩
     nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 hbz) (by linarith : (0 : ℝ) ≤ z - a)) hz3.le]
 
-/-- At the lower turning point `z₋`, half the derivative `3 z² - 2 h z - 1` of the radicand
-`2 (h - z) (1 - z²) - j²` is positive: `3 z₋² - 2 h z₋ - 1 = (z₊ - z₋) (z₃ - z₋)`, where
-`z₃ = h - z₋ - z₊` is the third root. -/
+/-- At the lower turning point $`z_-`, half the derivative $`3 z^2 - 2 h z - 1` of the radicand
+$`2 (h - z) (1 - z^2) - j^2` is positive: $`3 z_-^2 - 2 h z_- - 1 = (z_+ - z_-) (z_3 - z_-)`, where
+$`z_3 = h - z_- - z_+` is the third root. -/
 theorem three_mul_sphericalPendulumLowerTurningPoint_sq_sub_pos (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     0 < 3 * sphericalPendulumLowerTurningPoint h j ^ 2 -
@@ -399,9 +406,9 @@ theorem three_mul_sphericalPendulumLowerTurningPoint_sq_sub_pos (hj : j ≠ 0)
   rw [this]
   exact mul_pos (by linarith) (by linarith)
 
-/-- At the upper turning point `z₊`, half the derivative `3 z² - 2 h z - 1` of the radicand
-`2 (h - z) (1 - z²) - j²` is negative: `3 z₊² - 2 h z₊ - 1 = -(z₊ - z₋) (z₃ - z₊)`, where
-`z₃ = h - z₋ - z₊` is the third root. -/
+/-- At the upper turning point $`z_+`, half the derivative $`3 z^2 - 2 h z - 1` of the radicand
+$`2 (h - z) (1 - z^2) - j^2` is negative: $`3 z_+^2 - 2 h z_+ - 1 = -(z_+ - z_-) (z_3 - z_+)`, where
+$`z_3 = h - z_- - z_+` is the third root. -/
 theorem three_mul_sphericalPendulumUpperTurningPoint_sq_sub_neg (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     3 * sphericalPendulumUpperTurningPoint h j ^ 2 -
@@ -419,9 +426,9 @@ theorem three_mul_sphericalPendulumUpperTurningPoint_sq_sub_neg (hj : j ≠ 0)
   rw [this, neg_lt_zero]
   exact mul_pos (by linarith) (by linarith)
 
-/-- If the radicand `2 (h - z) (1 - z²) - j²` factors as `2 (z - a) (b - z) (c - z)` with
-`c = h - a - b`, where `-1 ≤ a < b ≤ 1 ≤ c`, then it is nonpositive on `[-1, 1]` outside `(a, b)`,
-so a height quadrature over `(-1, 1)` is the integral from `a` to `b`. -/
+/-- If the radicand $`2 (h - z) (1 - z^2) - j^2` factors as $`2 (z - a) (b - z) (c - z)` with
+$`c = h - a - b`, where $`-1 \le a < b \le 1 \le c`, then it is nonpositive on $`[-1, 1]` outside
+$`(a, b)`, so a height quadrature over $`(-1, 1)` is the integral from {lean}`a` to {lean}`b`. -/
 private theorem integral_div_sqrt_eq_integral_of_factor {h j a b : ℝ} (ha : -1 ≤ a)
     (hab : a < b) (hb : b ≤ 1) (hc : 1 ≤ h - a - b)
     (hfac : ∀ z, 2 * (h - z) * (1 - z ^ 2) - j ^ 2 = 2 * (z - a) * (b - z) * (h - a - b - z))
@@ -443,10 +450,10 @@ private theorem integral_div_sqrt_eq_integral_of_factor {h j a b : ℝ} (ha : -1
   rw [Real.sqrt_eq_zero'.2 (by rw [hfac z]; nlinarith [mul_nonpos_of_nonpos_of_nonneg hnonpos hcz]),
     div_zero]
 
-/-- **Height quadratures run between the turning points.** Above the curve of relative equilibria,
-the square root of the radicand `2 (h - z) (1 - z²) - j²` vanishes at every height of `[-1, 1]`
-outside the open interval between the turning points. So the integral over `(-1, 1)` of any
-function divided by it is the integral from `z₋` to `z₊`. -/
+/-- *Height quadratures run between the turning points.* Above the curve of relative equilibria,
+the square root of the radicand $`2 (h - z) (1 - z^2) - j^2` vanishes at every height of $`[-1, 1]`
+outside the open interval between the turning points. So the integral over $`(-1, 1)` of any
+function divided by it is the integral from $`z_-` to $`z_+`. -/
 theorem integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) (g : ℝ → ℝ) :
     ∫ z in (-1)..1, g z / √(2 * (h - z) * (1 - z ^ 2) - j ^ 2) =
@@ -460,9 +467,9 @@ theorem integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq (hj : j ≠ 0)
       hj hz₀ hV).le
     (two_mul_sub_mul_one_sub_sq_sub_sq_eq hj hz₀ hV) g
 
-/-- Above the curve of relative equilibria, the factor `2 (z₃ - z)` of the radicand stays positive
-along the sine substitution `z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ`, where
-`z₃ = h - z₋ - z₊` is the third root: `z ≤ z₊ < 1 < z₃`. -/
+/-- Above the curve of relative equilibria, the factor $`2 (z_3 - z)` of the radicand stays positive
+along the sine substitution $`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta`, where
+$`z_3 = h - z_- - z_+` is the third root: $`z \le z_+ < 1 < z_3`. -/
 theorem two_mul_sub_sub_sub_add_mul_sin_pos (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) (θ : ℝ) :
     0 < 2 * (h - sphericalPendulumLowerTurningPoint h j - sphericalPendulumUpperTurningPoint h j -
@@ -474,12 +481,12 @@ theorem two_mul_sub_sub_sub_add_mul_sin_pos (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo
   linarith [hu.2, sphericalPendulumUpperTurningPoint_lt_one hj hz₀ hV,
     one_lt_sub_sphericalPendulumLowerTurningPoint_sub_sphericalPendulumUpperTurningPoint hj hz₀ hV]
 
-/-- **The sine substitution for a factored radicand.** If the radicand `2 (h - z) (1 - z²) - j²`
-factors as `2 (z - a) (b - z) (c - z)` with `c = h - a - b`, where `-1 ≤ a < b ≤ 1 ≤ c` and
-`b < c`, then the substitution `z = (a + b) / 2 + (b - a) / 2 · sin θ` turns a height
-quadrature into an integral over `[-π/2, π/2]` with the positive denominator `√(2 (c - z))`. This
-covers both the values above the curve of relative equilibria and the values on the axis
-`j = 0`. -/
+/-- *The sine substitution for a factored radicand.* If the radicand $`2 (h - z) (1 - z^2) - j^2`
+factors as $`2 (z - a) (b - z) (c - z)` with $`c = h - a - b`, where $`-1 \le a < b \le 1 \le c` and
+$`b < c`, then the substitution $`z = (a + b) / 2 + (b - a) / 2 \cdot \sin \theta` turns a height
+quadrature into an integral over $`[-\pi/2, \pi/2]` with the positive denominator
+$`\sqrt{2 (c - z)}`. This covers both the values above the curve of relative equilibria and the
+values on the axis $`j = 0`. -/
 private theorem integral_div_sqrt_eq_integral_sin_of_factor {h j a b : ℝ} (ha : -1 ≤ a)
     (hab : a < b) (hb : b ≤ 1) (hc : 1 ≤ h - a - b) (hbc : b < h - a - b)
     (hfac : ∀ z, 2 * (h - z) * (1 - z ^ 2) - j ^ 2 = 2 * (z - a) * (b - z) * (h - a - b - z))
@@ -530,14 +537,15 @@ private theorem integral_div_sqrt_eq_integral_sin_of_factor {h j a b : ℝ} (ha 
   generalize (b - a) / 2 * Real.cos θ = c at hrc ⊢
   field_simp
 
-/-- **The sine substitution between the turning points.** Above the curve of relative equilibria,
-the substitution `z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ` between the turning points `z₋ < z₊`
-absorbs both inverse square root singularities of a height quadrature: for every function `g`,
+/-- *The sine substitution between the turning points.* Above the curve of relative equilibria, the
+substitution $`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta` between the turning points
+$`z_- < z_+` absorbs both inverse square root singularities of a height quadrature: for every
+function {lean}`g`,
 
-`∫_{-1}^{1} g(z) dz / √(2 (h - z) (1 - z²) - j²) = ∫_{-π/2}^{π/2} g(z) dθ / √(2 (z₃ - z))`,
+$`\int_{-1}^{1} g(z) \, dz / \sqrt{2 (h - z) (1 - z^2) - j^2} = \int_{-\pi/2}^{\pi/2} g(z) \, d\theta / \sqrt{2 (z_3 - z)}`,
 
-where `z₃ = h - z₋ - z₊ > 1` is the third root of the radicand. The new denominator is positive
-for every `θ`. -/
+where $`z_3 = h - z_- - z_+ > 1` is the third root of the radicand. The new denominator is positive
+for every $`\theta`. -/
 theorem integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) (g : ℝ → ℝ) :
     ∫ z in (-1)..1, g z / √(2 * (h - z) * (1 - z ^ 2) - j ^ 2) =
@@ -561,9 +569,9 @@ theorem integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin (hj 
         hj hz₀ hV))
     (two_mul_sub_mul_one_sub_sq_sub_sq_eq hj hz₀ hV) g
 
-/-- **The heights of a fibre.** Above the curve of relative equilibria, the heights `q₃` of the
-points of the fibre `F⁻¹(h, j)` of the energy–momentum map form the interval `[z₋, z₊]` between
-the turning points. -/
+/-- *The heights of a fibre.* Above the curve of relative equilibria, the heights $`q_3` of the
+points of the fibre $`F^{-1}(h, j)` of the energy–momentum map form the interval $`[z_-, z_+]`
+between the turning points. -/
 theorem image_apply_two_preimage_sphericalPendulumEnergyMomentumMap_eq_Icc (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     (fun x ↦ x.1 2) ''
@@ -593,9 +601,9 @@ theorem image_apply_two_preimage_sphericalPendulumEnergyMomentumMap_eq_Icc (hj :
     by_contra hzh
     nlinarith [mul_pos (sub_pos.2 (not_le.1 hzh)) h₁, sq_pos_of_ne_zero hj]
 
-/-- **The vertical momentum vanishes exactly at the turning points.** Above the curve of relative
-equilibria, a point of the fibre `F⁻¹(h, j)` has nonzero vertical momentum `p₃` if and only if its
-height lies strictly between the turning points. -/
+/-- *The vertical momentum vanishes exactly at the turning points.* Above the curve of relative
+equilibria, a point of the fibre $`F^{-1}(h, j)` has nonzero vertical momentum $`p_3` if and only if
+its height lies strictly between the turning points. -/
 theorem snd_two_ne_zero_iff_apply_two_mem_Ioo_of_mem_sphericalPendulumPhaseSpace (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h)
     {x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)} (hx : x ∈ sphericalPendulumPhaseSpace)
@@ -621,15 +629,15 @@ end Regular
 
 /-! ### Continuity of the turning points -/
 
-/-- If the radicand is positive at a height `y` for the value `(h₀, j₀)`, it stays positive there
-for all nearby values. -/
+/-- If the radicand is positive at a height {lean}`y` for the value $`(h_0, j_0)`, it stays positive
+there for all nearby values. -/
 private theorem eventually_radicand_pos {h₀ j₀ y : ℝ}
     (hpos : 0 < 2 * (h₀ - y) * (1 - y ^ 2) - j₀ ^ 2) :
     ∀ᶠ c : ℝ × ℝ in 𝓝 (h₀, j₀), 0 < 2 * (c.1 - y) * (1 - y ^ 2) - c.2 ^ 2 :=
   ((by fun_prop : Continuous fun c : ℝ × ℝ ↦ 2 * (c.1 - y) * (1 - y ^ 2) - c.2 ^ 2).tendsto
     (h₀, j₀)).eventually_const_lt hpos
 
-/-- If the radicand is negative on a compact set of heights for the value `(h₀, j₀)`, it stays
+/-- If the radicand is negative on a compact set of heights for the value $`(h_0, j_0)`, it stays
 negative there for all nearby values. -/
 private theorem eventually_forall_radicand_neg {h₀ j₀ : ℝ} {K : Set ℝ} (hK : IsCompact K)
     (hneg : ∀ z ∈ K, 2 * (h₀ - z) * (1 - z ^ 2) - j₀ ^ 2 < 0) :
@@ -639,7 +647,7 @@ private theorem eventually_forall_radicand_neg {h₀ j₀ : ℝ} {K : Set ℝ} (
       2 * (p.1.1 - p.2) * (1 - p.2 ^ 2) - p.1.2 ^ 2).tendsto ((h₀, j₀), z)).eventually_lt_const
       (hneg z hz)
 
-/-- **Continuity of the lower turning point** on the values `(h, j)` with `j ≠ 0` lying strictly
+/-- *Continuity of the lower turning point* on the values $`(h, j)` with $`j \ne 0` lying strictly
 above the curve of relative equilibria. -/
 theorem continuousOn_sphericalPendulumLowerTurningPoint :
     ContinuousOn (fun c : ℝ × ℝ ↦ sphericalPendulumLowerTurningPoint c.1 c.2)
@@ -682,7 +690,7 @@ theorem continuousOn_sphericalPendulumLowerTurningPoint :
     exact (csInf_le (bddBelow_fibreHeights c.1 c.2)
       (mem_fibreHeights_of_lt hyI (by linarith))).trans_lt (hy₂.trans_le (min_le_left u b))
 
-/-- **Continuity of the upper turning point** on the values `(h, j)` with `j ≠ 0` lying strictly
+/-- *Continuity of the upper turning point* on the values $`(h, j)` with $`j \ne 0` lying strictly
 above the curve of relative equilibria. -/
 theorem continuousOn_sphericalPendulumUpperTurningPoint :
     ContinuousOn (fun c : ℝ × ℝ ↦ sphericalPendulumUpperTurningPoint c.1 c.2)
@@ -725,10 +733,11 @@ theorem continuousOn_sphericalPendulumUpperTurningPoint :
     by_contra hle
     exact (hc _ ⟨not_lt.1 hle, hmem.1.2⟩).not_ge (sub_nonneg.2 hmem.2.2)
 
-/-! ### The turning points on the axis `j = 0` -/
+/-! ### The turning points on the axis $`j = 0` -/
 
-/-- On the axis `j = 0`, the heights of the fibre over `(h, 0)` form the interval `[-1, min h 1]`:
-the radicand `2 (h - z) (1 - z²)` is nonnegative at every height `z ∈ [-1, 1]` with `z ≤ h`. -/
+/-- On the axis $`j = 0`, the heights of the fibre over $`(h, 0)` form the interval
+{lean}`[-1, min h 1]`: the radicand $`2 (h - z) (1 - z^2)` is nonnegative at every height
+$`z \in [-1, 1]` with $`z \le h`. -/
 private theorem fibreHeights_zero_right (h : ℝ) :
     fibreHeights h 0 = Icc (-1) (min h 1) := by
   ext z
@@ -737,22 +746,22 @@ private theorem fibreHeights_zero_right (h : ℝ) :
   have h₄ : 0 ≤ 1 - z ^ 2 := by nlinarith
   simpa using mul_nonneg (mul_nonneg zero_le_two (sub_nonneg.2 h₃)) h₄
 
-/-- On the axis `j = 0`, for `h ≥ -1`, the lower turning point is the south pole. -/
+/-- On the axis $`j = 0`, for $`h \ge -1`, the lower turning point is the south pole. -/
 theorem sphericalPendulumLowerTurningPoint_zero_right {h : ℝ} (hh : -1 ≤ h) :
     sphericalPendulumLowerTurningPoint h 0 = -1 := by
   rw [sphericalPendulumLowerTurningPoint_eq_sInf]
   exact (congrArg sInf (fibreHeights_zero_right h)).trans (csInf_Icc (le_min hh (by norm_num)))
 
-/-- On the axis `j = 0`, for `h ≥ -1`, the upper turning point is `min h 1`: the height `h` for
-`h ≤ 1`, and the north pole for `h ≥ 1`. -/
+/-- On the axis $`j = 0`, for $`h \ge -1`, the upper turning point is {lean}`min h 1`: the height
+{lean}`h` for $`h \le 1`, and the north pole for $`h \ge 1`. -/
 theorem sphericalPendulumUpperTurningPoint_zero_right {h : ℝ} (hh : -1 ≤ h) :
     sphericalPendulumUpperTurningPoint h 0 = min h 1 := by
   rw [sphericalPendulumUpperTurningPoint_eq_sSup]
   exact (congrArg sSup (fibreHeights_zero_right h)).trans (csSup_Icc (le_min hh (by norm_num)))
 
-/-- For every height `y ∈ (-1, 1)` below `h₀`, the radicand `2 (h - y) (1 - y²) - j²` stays
-positive for all values `(h, j)` near `(h₀, 0)`, so `y` lies in those fibres
-(`mem_fibreHeights_of_lt`). -/
+/-- For every height $`y \in (-1, 1)` below {lean}`h₀`, the radicand $`2 (h - y) (1 - y^2) - j^2`
+stays positive for all values $`(h, j)` near $`(h_0, 0)`, so {lean}`y` lies in those fibres
+({name}`mem_fibreHeights_of_lt`). -/
 private theorem eventually_sq_lt_radicand_of_lt {h₀ y : ℝ} (hy : y ∈ Ioo (-1) 1) (hyh : y < h₀) :
     ∀ᶠ c : ℝ × ℝ in 𝓝 (h₀, 0), c.2 ^ 2 < 2 * (c.1 - y) * (1 - y ^ 2) := by
   have h₁ : 0 < 1 - y ^ 2 := by nlinarith [hy.1, hy.2]
@@ -761,8 +770,9 @@ private theorem eventually_sq_lt_radicand_of_lt {h₀ y : ℝ} (hy : y ∈ Ioo (
   filter_upwards [eventually_radicand_pos hpos] with c hc
   linarith
 
-/-- For `h₀ > -1`, the height `(-1 + min h₀ 1) / 2` lies in `(-1, 1)`, and the radicand at this
-height stays positive for all values near `(h₀, 0)`; in particular those fibres are nonempty. -/
+/-- For $`h_0 > -1`, the height {lean}`(-1 + min h₀ 1) / 2` lies in $`(-1, 1)`, and the radicand at
+this height stays positive for all values near $`(h_0, 0)`; in particular those fibres are nonempty.
+-/
 private theorem eventually_radicand_pos_zero_right {h₀ : ℝ} (hh : -1 < h₀) :
     (-1 + min h₀ 1) / 2 ∈ Ioo (-1) 1 ∧ ∀ᶠ c : ℝ × ℝ in 𝓝 (h₀, 0),
       c.2 ^ 2 < 2 * (c.1 - (-1 + min h₀ 1) / 2) * (1 - ((-1 + min h₀ 1) / 2) ^ 2) := by
@@ -770,8 +780,8 @@ private theorem eventually_radicand_pos_zero_right {h₀ : ℝ} (hh : -1 < h₀)
     ⟨by linarith [lt_min hh (by norm_num : (-1 : ℝ) < 1)], by linarith [min_le_right h₀ 1]⟩
   exact ⟨hy, eventually_sq_lt_radicand_of_lt hy (by linarith [min_le_left h₀ 1])⟩
 
-/-- **Continuity of the lower turning point on the axis.** For `h > -1` the lower turning point
-`z₋` is continuous at `(h, 0)`, where it is the south pole. -/
+/-- *Continuity of the lower turning point on the axis.* For $`h > -1` the lower turning point
+$`z_-` is continuous at $`(h, 0)`, where it is the south pole. -/
 theorem continuousAt_sphericalPendulumLowerTurningPoint_zero_right {h : ℝ} (hh : -1 < h) :
     ContinuousAt (fun c : ℝ × ℝ ↦ sphericalPendulumLowerTurningPoint c.1 c.2) (h, 0) := by
   have hm : -1 < min h 1 := lt_min hh (by norm_num)
@@ -792,8 +802,8 @@ theorem continuousAt_sphericalPendulumLowerTurningPoint_zero_right {h : ℝ} (hh
     exact (csInf_le (bddBelow_fibreHeights c.1 c.2) (mem_fibreHeights_of_lt hy hc)).trans_lt
       (by linarith [min_le_left u (min h 1)])
 
-/-- **Continuity of the upper turning point on the axis.** For `h > -1` the upper turning point
-`z₊` is continuous at `(h, 0)`, where it is `min h 1`. -/
+/-- *Continuity of the upper turning point on the axis.* For $`h > -1` the upper turning point
+$`z_+` is continuous at $`(h, 0)`, where it is {lean}`min h 1`. -/
 theorem continuousAt_sphericalPendulumUpperTurningPoint_zero_right {h : ℝ} (hh : -1 < h) :
     ContinuousAt (fun c : ℝ × ℝ ↦ sphericalPendulumUpperTurningPoint c.1 c.2) (h, 0) := by
   have hm : -1 < min h 1 := lt_min hh (by norm_num)
@@ -819,10 +829,10 @@ theorem continuousAt_sphericalPendulumUpperTurningPoint_zero_right {h : ℝ} (hh
 
 /-! ### Continuity of height quadratures -/
 
-/-- The turning points at a value above the curve of relative equilibria, or on the axis `j = 0`
-away from the poles, are roots `-1 ≤ z₋ < z₊ ≤ 1` of the radicand, whose third root
-`z₃ = h - z₋ - z₊` satisfies `z₃ ≥ 1` and `z₃ > z₊`. On the axis, `z₋ = -1`, `z₊ = min h 1` and
-`z₃ = max h 1`. -/
+/-- The turning points at a value above the curve of relative equilibria, or on the axis $`j = 0`
+away from the poles, are roots $`-1 \le z_- < z_+ \le 1` of the radicand, whose third root
+$`z_3 = h - z_- - z_+` satisfies $`z_3 \ge 1` and $`z_3 > z_+`. On the axis, $`z_- = -1`,
+$`z_+ = \min h 1` and $`z_3 = \max h 1`. -/
 private theorem turningPoint_spec_of_mem {c : ℝ × ℝ}
     (hc : c ∈ sphericalPendulumTurningPointDomain ∨ (c.2 = 0 ∧ -1 < c.1 ∧ c.1 ≠ 1)) :
     -1 ≤ sphericalPendulumLowerTurningPoint c.1 c.2 ∧
@@ -856,10 +866,10 @@ private theorem turningPoint_spec_of_mem {c : ℝ × ℝ}
     · rw [min_eq_right h1.le]
       exact ⟨le_rfl, by norm_num, le_rfl, by linarith, by linarith, fun z ↦ by ring⟩
 
-/-- Height quadratures are continuous on any set `S` of values above the curve of relative
-equilibria or on the axis `j = 0` away from the poles, for weights `g` continuous on `S ×ˢ K`,
-where `K` contains the heights between the turning points: after the sine substitution the
-integrand is jointly continuous. -/
+/-- Height quadratures are continuous on any set {lean}`S` of values above the curve of relative
+equilibria or on the axis $`j = 0` away from the poles, for weights {lean}`g` continuous on
+{lean}`S ×ˢ K`, where {lean}`K` contains the heights between the turning points: after the sine
+substitution the integrand is jointly continuous. -/
 private theorem continuousOn_integral_div_sqrt_of_forall_mem {g : ℝ × ℝ → ℝ → ℝ}
     {S : Set (ℝ × ℝ)} {K : Set ℝ}
     (hS : ∀ c ∈ S, c ∈ sphericalPendulumTurningPointDomain ∨ (c.2 = 0 ∧ -1 < c.1 ∧ c.1 ≠ 1))
@@ -914,11 +924,11 @@ private theorem continuousOn_integral_div_sqrt_of_forall_mem {g : ℝ × ℝ →
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := turningPoint_spec_of_mem (hS _ c.property)
   exact (integral_div_sqrt_eq_integral_sin_of_factor h₁ h₂ h₃ h₄ h₅ h₆ (g c)).symm
 
-/-- **Continuity of height quadratures.** If `g` is continuous in `((h, j), z)` for `(h, j)` in
-`sphericalPendulumTurningPointDomain` and heights `z ∈ (-1, 1)`, then
-`∫_{-1}^{1} g(h, j, z) dz / √(2 (h - z) (1 - z²) - j²)` is continuous in `(h, j)` there. After the
-sine substitution its integrand is jointly continuous, since the turning points are continuous and
-the substituted height stays in `[z₋, z₊] ⊆ (-1, 1)`. -/
+/-- *Continuity of height quadratures.* If {lean}`g` is continuous in $`((h, j), z)` for $`(h, j)`
+in {name}`sphericalPendulumTurningPointDomain` and heights $`z \in (-1, 1)`, then
+$`\int_{-1}^{1} g(h, j, z) \, dz / \sqrt{2 (h - z) (1 - z^2) - j^2}` is continuous in $`(h, j)`
+there. After the sine substitution its integrand is jointly continuous, since the turning points are
+continuous and the substituted height stays in $`[z_-, z_+] \subseteq (-1, 1)`. -/
 theorem continuousOn_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq {g : ℝ × ℝ → ℝ → ℝ}
     (hg : ContinuousOn (Function.uncurry g) (sphericalPendulumTurningPointDomain ×ˢ Ioo (-1) 1)) :
     ContinuousOn (fun c : ℝ × ℝ ↦ ∫ z in (-1)..1, g c z / √(2 * (c.1 - z) * (1 - z ^ 2) - c.2 ^ 2))
@@ -927,11 +937,12 @@ theorem continuousOn_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq {g : �
     (fun _ ⟨hj, _, hz, hV⟩ ↦ Icc_subset_Ioo (neg_one_lt_sphericalPendulumLowerTurningPoint hj hz hV)
       (sphericalPendulumUpperTurningPoint_lt_one hj hz hV)) hg
 
-/-- **Continuity of height quadratures across the axis.** Let `h > -1` with `h ≠ 1`, and let `g`
-be continuous in `((h', j), z)` for `(h', j)` in a neighborhood of `(h, 0)` and heights
-`z ∈ [-1, 1]`. Then `∫_{-1}^{1} g(h', j, z) dz / √(2 (h' - z) (1 - z²) - j²)` is continuous in
-`(h', j)` at `(h, 0)`. Near the axis the turning points tend to `-1` and `min h 1`, while the third
-root of the radicand stays above `min h 1`; the sine substitution keeps the integrand regular. -/
+/-- *Continuity of height quadratures across the axis.* Let $`h > -1` with $`h \ne 1`, and let
+{lean}`g` be continuous in $`((h', j), z)` for $`(h', j)` in a neighborhood of $`(h, 0)` and heights
+$`z \in [-1, 1]`. Then $`\int_{-1}^{1} g(h', j, z) \, dz / \sqrt{2 (h' - z) (1 - z^2) - j^2}` is
+continuous in $`(h', j)` at $`(h, 0)`. Near the axis the turning points tend to $`-1` and
+{lean}`min h 1`, while the third root of the radicand stays above {lean}`min h 1`; the sine
+substitution keeps the integrand regular. -/
 theorem continuousAt_integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq {g : ℝ × ℝ → ℝ → ℝ}
     {h : ℝ} (hh : -1 < h) (h1 : h ≠ 1) {s : Set (ℝ × ℝ)} (hs : s ∈ 𝓝 (h, 0))
     (hg : ContinuousOn (Function.uncurry g) (s ×ˢ Icc (-1) 1)) :

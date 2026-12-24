@@ -11,58 +11,70 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Map
 import TauCeti.Geometry.Lie.AutomaticSmoothness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual moment map of reduction in stages
 
-Let a Lie group `G` act on a symplectic manifold `(M, σ)` with a coadjoint-equivariant moment map
-`μ : M → 𝔤*`. Reduction in stages by a normal subgroup `N ⊲ G` first reduces by `N`, at the level
-`μ_N⁻¹(0)` of the restricted moment map `μ_N = μ|_𝔫`, and then by the residual group `G ⧸ N`
-acting on the first-stage reduced space `μ_N⁻¹(0) / N`. This file constructs the moment map of
-that residual action, which reduction in stages
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`) takes as
-data.
+Let a Lie group $`G` act on a symplectic manifold $`(M, \sigma)` with a coadjoint-equivariant moment
+map $`\mu : M \to \mathfrak{g}^*`. Reduction in stages by a normal subgroup $`N \trianglelefteq G`
+first reduces by $`N`, at the level $`\mu_N^{-1}(0)` of the restricted moment map
+$`\mu_N = \mu|_{\mathfrak{n}}`, and then by the residual group $`G / N` acting on the first-stage
+reduced space $`\mu_N^{-1}(0) / N`. This file constructs the moment map of that residual action,
+which reduction in stages
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Normal")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`)
+takes as data.
 
 As there, the groups are a pair of homomorphisms of Lie groups
 
-`K →ι G →p R`,
+$`K \to\iota G \to p R`,
 
-where `K` acts on `M` through `ι`, with restricted moment map `μ_K = μ ∘ dι`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`). The sequence is a complex,
-`p ∘ ι = 1`, the homomorphism `p` and its differential `dp : 𝔤 → 𝔯` at the identity are
-surjective, and `ker dp ≤ range dι`. For a closed normal subgroup `N`, take `K = N` with its
-inclusion and `R = G ⧸ N` with the projection.
+where $`K` acts on $`M` through $`\iota`, with restricted moment map $`\mu_K = \mu \circ d\iota`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`). The sequence is a complex,
+$`p \circ \iota = 1`, the homomorphism $`p` and its differential
+$`dp : \mathfrak{g} \to \mathfrak{r}` at the identity are surjective, and
+$`\ker dp \le \operatorname{range} d\iota`. For a closed normal subgroup $`N`, take $`K = N` with
+its inclusion and $`R = G / N` with the projection.
 
-* **The first-stage level.** A point `x` lies in the level `Z₁ = μ_K⁻¹(0)` exactly when `μ x`
-  factors through `dp`, that is, when `μ x = ν ∘ dp` for some `ν ∈ 𝔯*`
-  (`IsEquivariantMomentMap.mem_levelSubMulAction_comp_monoidHom_iff`): this identifies the
-  annihilator `𝔫⁰` of `𝔫 = ker dp` with `(𝔤 ⧸ 𝔫)* = 𝔯*`. Since
-  `Ad*_g (ν ∘ dp) = (Ad*_{p g} ν) ∘ dp`, the level is invariant under all of `G`
-  (`IsEquivariantMomentMap.compMonoidHomLevelMulAction`), which acts smoothly on it for the
-  regular-level manifold structure
-  (`IsEquivariantMomentMap.contMDiffSMul_compMonoidHomLevelMulAction`). On the level, `μ` is
-  `K`-invariant, because `p (ι k) = 1` acts trivially on `𝔯*`
-  (`IsEquivariantMomentMap.apply_smul_eq_of_mem_levelSubMulAction_comp_monoidHom`).
-* **The residual moment map.** Let `π₁ : Z₁ → Q₁` be a surjective submersion whose fibres are
-  the `K`-orbits, onto a manifold with an action of `R` for which `π₁ (g • z) = p g • π₁ z`, and
-  let `η₁` be a two-form on `Q₁` with `π₁^* η₁ = i₁^* σ`, such as the first-stage reduced form.
-  Then there is a unique map `μ₁ : Q₁ → 𝔯*` with `μ₁ (π₁ z) ∘ dp = μ z` for every `z ∈ Z₁`, and it
-  is a coadjoint-equivariant moment map of the action of `R` on `(Q₁, η₁)`
-  (`existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap`). These are the
-  residual data from which the second stage reduces.
+* *The first-stage level.* A point $`x` lies in the level $`Z_1 = \mu_K^{-1}(0)` exactly when
+  $`\mu x` factors through $`dp`, that is, when $`\mu x = \nu \circ dp` for some
+  $`\nu \in \mathfrak{r}^*`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_comp_monoidHom_iff)}`IsEquivariantMomentMap.mem_levelSubMulAction_comp_monoidHom_iff`):
+  this identifies the annihilator $`\mathfrak{n}^0` of $`\mathfrak{n} = \ker dp` with
+  $`(\mathfrak{g} / \mathfrak{n})^* = \mathfrak{r}^*`. Since
+  $`\operatorname{Ad}^*_g (\nu \circ dp) = (\operatorname{Ad}^*_{p g} \nu) \circ dp`, the level is
+  invariant under all of $`G`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.compMonoidHomLevelMulAction)}`IsEquivariantMomentMap.compMonoidHomLevelMulAction`),
+  which acts smoothly on it for the regular-level manifold structure
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_compMonoidHomLevelMulAction)}`IsEquivariantMomentMap.contMDiffSMul_compMonoidHomLevelMulAction`).
+  On the level, $`\mu` is $`K`-invariant, because $`p(\iota(k)) = 1` acts trivially on
+  $`\mathfrak{r}^*`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_smul_eq_of_mem_levelSubMulAction_comp_monoidHom)}`IsEquivariantMomentMap.apply_smul_eq_of_mem_levelSubMulAction_comp_monoidHom`).
+* *The residual moment map.* Let $`\pi_1 : Z_1 \to Q_1` be a surjective submersion whose fibres are
+  the $`K`-orbits, onto a manifold with an action of $`R` for which
+  $`\pi_1 (g \cdot z) = p g \cdot \pi_1 z`, and let $`\eta_1` be a two-form on $`Q_1` with
+  $`\pi_1^* \eta_1 = i_1^* \sigma`, such as the first-stage reduced form. Then there is a unique map
+  $`\mu_1 : Q_1 \to \mathfrak{r}^*` with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)` for every
+  $`z \in Z_1`, and it is a coadjoint-equivariant moment map of the action of $`R` on
+  $`(Q_1, \eta_1)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap)}`existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap`).
+  These are the residual data from which the second stage reduces.
 
-The moment map `μ₁` is obtained by descending `μ` along `π₁`, as a moment map of `G` acting on
-`Q₁` through `p` (`IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`), and
-then along `p`: a moment map of an action through a surjective homomorphism with surjective
-differential which factors through `dp` is one of the target group
-(`TauCeti.SmoothTwoForm.isEquivariantMomentMap_comp_monoidHom_iff`).
+The moment map $`\mu_1` is obtained by descending $`\mu` along $`\pi_1`, as a moment map of $`G`
+acting on $`Q_1` through $`p`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap)}`IsEquivariantMomentMap.existsUnique_comp_eq_and_isEquivariantMomentMap`),
+and then along $`p`: a moment map of an action through a surjective homomorphism with surjective
+differential which factors through $`dp` is one of the target group
+({name}`TauCeti.SmoothTwoForm.isEquivariantMomentMap_comp_monoidHom_iff`).
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (the induced moment map
   of the residual group in reduction by a normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -99,9 +111,10 @@ variable (hμ : σ.IsEquivariantMomentMap μ) (hι : MDifferentiableAt IK I ι 1
 /-! ### The first-stage level -/
 
 omit [LieGroup IR ∞ R] in
-/-- **The first-stage level.** If `p ∘ ι = 1` and `ker dp ≤ range dι`, a point `x` lies in the
-level `μ_K⁻¹(0)` of the restricted moment map `μ_K = μ ∘ dι` exactly when `μ x` factors through
-`dp`, as `μ x = ν ∘ dp` for some `ν ∈ 𝔯*`. -/
+/-- *The first-stage level.* If $`p \circ \iota = 1` and $`\ker dp \le \operatorname{range} d\iota`,
+a point {lean}`x` lies in the level $`\mu_K^{-1}(0)` of the restricted moment map
+$`\mu_K = \mu \circ d\iota` exactly when {lean}`μ x` factors through $`dp`, as
+$`\mu x = \nu \circ dp` for some $`\nu \in \mathfrak{r}^*`. -/
 theorem mem_levelSubMulAction_comp_monoidHom_iff (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
       LinearMap.range (ι.groupLieAlgebraMap IK I).toLinearMap) {x : M} :
@@ -122,9 +135,9 @@ theorem mem_levelSubMulAction_comp_monoidHom_iff (hpι : p.comp ι = 1)
       p.groupLieAlgebraMap_comp_groupLieAlgebraMap_eq_zero ι hpι]
     simp
 
-/-- **The first-stage level is `G`-invariant.** If `p ∘ ι = 1` and `ker dp ≤ range dι`, every
-element of `G` carries the level `μ_K⁻¹(0)` of the restricted moment map `μ_K = μ ∘ dι` into
-itself. -/
+/-- *The first-stage level is {lean}`G`-invariant.* If $`p \circ \iota = 1` and
+$`\ker dp \le \operatorname{range} d\iota`, every element of {lean}`G` carries the level
+$`\mu_K^{-1}(0)` of the restricted moment map $`\mu_K = \mu \circ d\iota` into itself. -/
 theorem smul_mem_levelSubMulAction_comp_monoidHom (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
       LinearMap.range (ι.groupLieAlgebraMap IK I).toLinearMap) (g : G) {x : M}
@@ -135,9 +148,10 @@ theorem smul_mem_levelSubMulAction_comp_monoidHom (hpι : p.comp ι = 1)
     ⟨Lie.coadjointRepresentation ℝ IR R (p g) ν, ?_⟩
   rw [hμ.apply_smul, hν, p.coadjointRepresentation_comp_groupLieAlgebraMap]
 
-/-- **The moment map is `K`-invariant on the first-stage level.** If `p ∘ ι = 1` and
-`ker dp ≤ range dι`, then `μ (k • x) = μ x` for every `k : K` and every point `x` of the level
-`μ_K⁻¹(0)` of the restricted moment map `μ_K = μ ∘ dι`. -/
+/-- *The moment map is {lean}`K`-invariant on the first-stage level.* If $`p \circ \iota = 1` and
+$`\ker dp \le \operatorname{range} d\iota`, then {lean}`μ (k • x) = μ x` for every $`k : K` and
+every point {lean}`x` of the level $`\mu_K^{-1}(0)` of the restricted moment map
+$`\mu_K = \mu \circ d\iota`. -/
 theorem apply_smul_eq_of_mem_levelSubMulAction_comp_monoidHom (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
       LinearMap.range (ι.groupLieAlgebraMap IK I).toLinearMap) (k : K) {x : M}
@@ -148,10 +162,11 @@ theorem apply_smul_eq_of_mem_levelSubMulAction_comp_monoidHom (hpι : p.comp ι 
   rw [hsmul, hμ.apply_smul, hν, p.coadjointRepresentation_comp_groupLieAlgebraMap, hk, map_one,
     Module.End.one_eq_id, LinearMap.id_apply]
 
-/-- **The action of `G` on the first-stage level.** If `p ∘ ι = 1` and `ker dp ≤ range dι`, the
-level `μ_K⁻¹(0)` of the restricted moment map `μ_K = μ ∘ dι` is invariant under `G`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_levelSubMulAction_comp_monoidHom`), and `G`
-acts on it by restricting its action on `M`. -/
+/-- *The action of {lean}`G` on the first-stage level.* If $`p \circ \iota = 1` and
+$`\ker dp \le \operatorname{range} d\iota`, the level $`\mu_K^{-1}(0)` of the restricted moment map
+$`\mu_K = \mu \circ d\iota` is invariant under {lean}`G`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_levelSubMulAction_comp_monoidHom`),
+and {lean}`G` acts on it by restricting its action on {lean}`M`. -/
 @[instance_reducible]
 def compMonoidHomLevelMulAction (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
@@ -162,7 +177,8 @@ def compMonoidHomLevelMulAction (hpι : p.comp ι = 1)
   one_smul z := Subtype.ext (one_smul G (z : M))
   mul_smul g g' z := Subtype.ext (mul_smul g g' (z : M))
 
-/-- The action of `G` on the first-stage level is the restriction of its action on `M`. -/
+/-- The action of {lean}`G` on the first-stage level is the restriction of its action on {lean}`M`.
+-/
 @[simp]
 theorem coe_smul_compMonoidHomLevelMulAction (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
@@ -174,9 +190,9 @@ theorem coe_smul_compMonoidHomLevelMulAction (hpι : p.comp ι = 1)
 
 variable {n₁ : ℕ} [I'.Boundaryless]
 
-/-- **`G` acts smoothly on the first-stage level.** If `0` is a regular value of the restricted
-moment map `μ_K = μ ∘ dι`, the action of `G` on the level `μ_K⁻¹(0)` is smooth for its
-regular-level manifold structure. -/
+/-- *{lean}`G` acts smoothly on the first-stage level.* If $`0` is a regular value of the restricted
+moment map $`\mu_K = \mu \circ d\iota`, the action of {lean}`G` on the level $`\mu_K^{-1}(0)` is
+smooth for its regular-level manifold structure. -/
 theorem contMDiffSMul_compMonoidHomLevelMulAction (hpι : p.comp ι = 1)
     (hker : LinearMap.ker (p.groupLieAlgebraMap I IR).toLinearMap ≤
       LinearMap.range (ι.groupLieAlgebraMap IK I).toLinearMap)
@@ -199,16 +215,18 @@ variable [FiniteDimensional ℝ ER]
   {Q₁ : Type*} [TopologicalSpace Q₁] [ChartedSpace HQ₁ Q₁] [IsManifold IQ₁ ∞ Q₁]
   [MulAction R Q₁] [ContMDiffSMul IR IQ₁ ∞ R Q₁]
 
-/-- **The residual moment map of reduction in stages.** Let `K` act on `M` through `ι : K →* G`,
-let `p : G →* R` be a surjective homomorphism with surjective differential `dp`, with
-`p ∘ ι = 1` and `ker dp ≤ range dι`, and let `0` be a regular value of the restricted moment map
-`μ_K = μ ∘ dι`, so that the level `Z₁ = μ_K⁻¹(0)` is a manifold. Let `π₁ : Z₁ → Q₁` be a surjective
-submersion whose fibres are `K`-orbits, onto a manifold with a smooth action of `R` satisfying
-`π₁ (g • z) = p g • π₁ z`, and let `η₁` be a two-form on `Q₁` with `π₁^* η₁ = i₁^* σ` for the
-inclusion `i₁` of `Z₁`; for instance the first-stage reduced space `Z₁ / K`, with the residual
-action of `R` and the reduced form. Then there is a unique map `μ₁ : Q₁ → 𝔯*` with
-`μ₁ (π₁ z) ∘ dp = μ z` for every `z ∈ Z₁`, and it is a coadjoint-equivariant moment map of the
-action of `R` on `(Q₁, η₁)`. -/
+/-- *The residual moment map of reduction in stages.* Let {lean}`K` act on {lean}`M` through
+{lean}`ι : K →* G`, let {lean}`p : G →* R` be a surjective homomorphism with surjective differential
+$`dp`, with $`p \circ \iota = 1` and $`\ker dp \le \operatorname{range} d\iota`, and let $`0` be a
+regular value of the restricted moment map $`\mu_K = \mu \circ d\iota`, so that the level
+$`Z_1 = \mu_K^{-1}(0)` is a manifold. Let $`\pi_1 : Z_1 \to Q_1` be a surjective submersion whose
+fibres are {lean}`K`-orbits, onto a manifold with a smooth action of {lean}`R` satisfying
+$`\pi_1 (g \cdot z) = p g \cdot \pi_1 z`, and let {lean}`η₁` be a two-form on {lean}`Q₁` with
+$`\pi_1^* \eta_1 = i_1^* \sigma` for the inclusion $`i_1` of $`Z_1`; for instance the first-stage
+reduced space $`Z_1 / K`, with the residual action of {lean}`R` and the reduced form. Then there is
+a unique map $`\mu_1 : Q_1 \to \mathfrak{r}^*` with $`\mu_1(\pi_1(z)) \circ dp = \mu(z)` for every
+$`z \in Z_1`, and it is a coadjoint-equivariant moment map of the action of {lean}`R` on
+$`(Q_1, \eta_1)`. -/
 theorem existsUnique_comp_groupLieAlgebraMap_eq_and_isEquivariantMomentMap
     (hps : Surjective p) (hdp : Surjective (p.groupLieAlgebraMap I IR))
     (hpι : p.comp ι = 1)

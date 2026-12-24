@@ -14,78 +14,89 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.MeasureTheory.Function.Jacobian.OneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equations of motion of the spherical pendulum
 
-The phase space of the spherical pendulum is `T*S² = {(q, p) : ‖q‖ = 1, ⟪q, p⟫ = 0}` inside
-`ℝ³ × ℝ³`, with the restriction of the standard symplectic form
-(`TauCeti.sphericalPendulumSymplecticForm`) and the energy `H(q, p) = ‖p‖² / 2 + q₃`. This file
-computes the Hamiltonian vector field of `H` on the phase space and derives from it the time
-quadratures of the height `z = q₃`.
+The phase space of the spherical pendulum is
+$`T^*S^2 = \{(q, p) : \|q\| = 1, \langle q, p \rangle = 0\}` inside
+$`\mathbb{R}^3 \times \mathbb{R}^3`, with the restriction of the standard symplectic form
+({name}`TauCeti.sphericalPendulumSymplecticForm`) and the energy $`H(q, p) = \|p\|^2 / 2 + q_3`.
+This file computes the Hamiltonian vector field of $`H` on the phase space and derives from it the
+time quadratures of the height $`z = q_3`.
 
-**Hamilton's equations.** The ambient Hamiltonian vector field `(p, -e₃)` of `H` is not tangent to
-the phase space, so the dynamics is not its restriction. Instead, on the phase space `H` agrees with
-the polynomial `H - ((q₃ - ‖p‖²) / 2) (‖q‖² - 1)`, which subtracts the constraint `‖q‖² = 1` with a
-Lagrange multiplier chosen to make the ambient Hamiltonian vector field tangent along the phase
-space. Hence the Hamiltonian vector field of `H` on the phase space is
+*Hamilton's equations.* The ambient Hamiltonian vector field $`(p, -e_3)` of $`H` is not tangent to
+the phase space, so the dynamics is not its restriction. Instead, on the phase space $`H` agrees
+with the polynomial $`H - ((q_3 - \|p\|^2) / 2) (\|q\|^2 - 1)`, which subtracts the constraint
+$`\|q\|^2 = 1` with a Lagrange multiplier chosen to make the ambient Hamiltonian vector field
+tangent along the phase space. Hence the Hamiltonian vector field of $`H` on the phase space is
 
-`(q, p) ↦ (p, (q₃ - ‖p‖²) q - e₃)`
+$`(q, p) \mapsto (p, (q_3 - \|p\|^2) q - e_3)`
 
-(`TauCeti.sphericalPendulumVectorField`,
-`mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian`):
-gravity `-e₃` plus the constraint force `(q₃ - ‖p‖²) q` normal to the sphere. Every motion of the
-pendulum, an integral curve of this field on the phase space, therefore solves `q' = p`,
-`p' = (q₃ - ‖p‖²) q - e₃` in `ℝ³ × ℝ³` (`TauCeti.isIntegralCurveOn_sphericalPendulumVectorField`),
-and conserves the energy and the vertical angular momentum
-(`TauCeti.sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn`).
+({forward}`TauCeti.sphericalPendulumVectorField`,
+{forward (full := TauCeti.mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian)}`mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian`):
+gravity $`-e_3` plus the constraint force $`(q_3 - \|p\|^2) q` normal to the sphere. Every motion of
+the pendulum, an integral curve of this field on the phase space, therefore solves $`q' = p`,
+$`p' = (q_3 - \|p\|^2) q - e_3` in $`\mathbb{R}^3 \times \mathbb{R}^3`
+({forward}`TauCeti.isIntegralCurveOn_sphericalPendulumVectorField`), and conserves the energy and
+the vertical angular momentum
+({forward}`TauCeti.sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn`).
 
-**The height quadrature.** Along a motion with energy `h` and vertical angular momentum `j` the
-height moves with velocity `z' = p₃`, and `p₃² = 2 (h - z) (1 - z²) - j²`. While the radicand is
-positive `p₃` does not vanish, so `z` is monotone and `dt = dz / √(2 (h - z) (1 - z²) - j²)`. Hence
-the time the height takes to run between two heights `z₁`, `z₂`, strictly between which it stays,
-is `∫_{z₁}^{z₂} dz / √(2 (h - z) (1 - z²) - j²)`
-(`TauCeti.sub_eq_integral_inv_sqrt_of_isMIntegralCurveOn_sphericalPendulum`). Above the curve of
-relative equilibria the height oscillates between the turning points `z₋ < z₊`, and a full
-oscillation, from `z₋` up to `z₊` and back, takes the **period**
+*The height quadrature.* Along a motion with energy $`h` and vertical angular momentum $`j` the
+height moves with velocity $`z' = p_3`, and $`p_3^2 = 2 (h - z) (1 - z^2) - j^2`. While the radicand
+is positive $`p_3` does not vanish, so $`z` is monotone and
+$`dt = dz / \sqrt{2 (h - z) (1 - z^2) - j^2}`. Hence the time the height takes to run between two
+heights $`z_1`, $`z_2`, strictly between which it stays, is
+$`\int_{z_1}^{z_2} dz / \sqrt{2 (h - z) (1 - z^2) - j^2}`
+({forward}`TauCeti.sub_eq_integral_inv_sqrt_of_isMIntegralCurveOn_sphericalPendulum`). Above the
+curve of relative equilibria the height oscillates between the turning points $`z_- < z_+`, and a
+full oscillation, from $`z_-` up to $`z_+` and back, takes the *period*
 
-`T(h, j) = 2 ∫_{z₋}^{z₊} dz / √(2 (h - z) (1 - z²) - j²)`
+$`T(h, j) = 2 \int_{z_-}^{z_+} dz / \sqrt{2 (h - z) (1 - z^2) - j^2}`
 
-(`TauCeti.sphericalPendulumPeriod`, `TauCeti.sub_eq_sphericalPendulumPeriod_of_isMIntegralCurveOn`),
-the companion of the rotation angle `TauCeti.sphericalPendulumRotationAngle`.
+({forward}`TauCeti.sphericalPendulumPeriod`,
+{forward}`TauCeti.sub_eq_sphericalPendulumPeriod_of_isMIntegralCurveOn`), the companion of the
+rotation angle
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.RotationAngle")}`TauCeti.sphericalPendulumRotationAngle`.
 
 ## Main declarations
 
-* `TauCeti.sphericalPendulumVectorField`: the vector field `(q, p) ↦ (p, (q₃ - ‖p‖²) q - e₃)`.
-* `mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian`:
+* {forward}`TauCeti.sphericalPendulumVectorField`: the vector field
+  $`(q, p) \mapsto (p, (q_3 - \|p\|^2) q - e_3)`.
+* {forward (full := TauCeti.mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian)}`mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian`:
   it is the Hamiltonian vector field of the energy on the phase space.
-* `TauCeti.isIntegralCurveOn_sphericalPendulumVectorField`: the motions of the pendulum solve the
-  equations of motion in `ℝ³ × ℝ³`.
-* `TauCeti.sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn`: conservation of `(H, J)`.
-* `TauCeti.strictMonoOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum` and
-  `TauCeti.strictAntiOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`: the height
+* {forward}`TauCeti.isIntegralCurveOn_sphericalPendulumVectorField`: the motions of the pendulum
+  solve the equations of motion in $`\mathbb{R}^3 \times \mathbb{R}^3`.
+* {forward}`TauCeti.sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn`: conservation of
+  $`(H, J)`.
+* {forward}`TauCeti.strictMonoOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum` and
+  {forward}`TauCeti.strictAntiOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum`: the height
   increases or decreases strictly on an interval when the vertical momentum has that sign.
-* `TauCeti.integral_comp_eq_integral_div_sqrt_of_isMIntegralCurveOn_sphericalPendulum`: time
-  integrals of functions of the height along a passage are height quadratures.
-* `TauCeti.sub_eq_integral_inv_sqrt_of_isMIntegralCurveOn_sphericalPendulum`: the time between two
-  heights is the height quadrature.
-* `TauCeti.sphericalPendulumPeriod`, `TauCeti.sub_eq_sphericalPendulumPeriod_of_isMIntegralCurveOn`:
-  the period of the height.
-* `TauCeti.intervalIntegrable_inv_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`,
-  `TauCeti.sphericalPendulumPeriod_pos`: the period integrand is integrable between the turning
-  points, and the period is positive.
-* `TauCeti.sphericalPendulumPeriod_eq_integral_sin`,
-  `TauCeti.two_mul_pi_div_sqrt_le_sphericalPendulumPeriod`,
-  `TauCeti.continuousOn_sphericalPendulumPeriod`: after the sine substitution the period is the
-  integral of a continuous positive function, so it is bounded below by `2π / √(2 (h + 3))` and
-  continuous in `(h, j)` above the curve of relative equilibria.
-* `TauCeti.continuousAt_sphericalPendulumPeriod_zero_right`: the period is also continuous at the
-  values `(h, 0)` on the axis, for `h > -1` with `h ≠ 1`.
+* {forward}`TauCeti.integral_comp_eq_integral_div_sqrt_of_isMIntegralCurveOn_sphericalPendulum`:
+  time integrals of functions of the height along a passage are height quadratures.
+* {forward}`TauCeti.sub_eq_integral_inv_sqrt_of_isMIntegralCurveOn_sphericalPendulum`: the time
+  between two heights is the height quadrature.
+* {forward}`TauCeti.sphericalPendulumPeriod`,
+  {forward}`TauCeti.sub_eq_sphericalPendulumPeriod_of_isMIntegralCurveOn`: the period of the height.
+* {forward}`TauCeti.intervalIntegrable_inv_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq`,
+  {forward}`TauCeti.sphericalPendulumPeriod_pos`: the period integrand is integrable between the
+  turning points, and the period is positive.
+* {forward}`TauCeti.sphericalPendulumPeriod_eq_integral_sin`,
+  {forward}`TauCeti.two_mul_pi_div_sqrt_le_sphericalPendulumPeriod`,
+  {forward}`TauCeti.continuousOn_sphericalPendulumPeriod`: after the sine substitution the period is
+  the integral of a continuous positive function, so it is bounded below by
+  $`2\pi / \sqrt{2 (h + 3)}` and continuous in $`(h, j)` above the curve of relative equilibria.
+* {forward}`TauCeti.continuousAt_sphericalPendulumPeriod_zero_right`: the period is also continuous
+  at the values $`(h, 0)` on the axis, for $`h > -1` with $`h \ne 1`.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
-  Birkhäuser, 2015, Chapter IV (the spherical pendulum as a constrained system in `ℝ³ × ℝ³`).
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
+  Birkhäuser, 2015, Chapter IV (the spherical pendulum as a constrained system in
+  $`\mathbb{R}^3 \times \mathbb{R}^3`).
 -/
 
 public section
@@ -97,10 +108,11 @@ namespace TauCeti
 
 /-! ### The Hamiltonian vector field of the energy -/
 
-/-- The **vector field of the spherical pendulum** on `ℝ³ × ℝ³`,
-`(q, p) ↦ (p, (q₃ - ‖p‖²) q - e₃)`. On the phase space it is the Hamiltonian vector field of the
-energy: the position moves with velocity `p`, and the momentum changes by the gravitational force
-`-e₃` plus the normal constraint force `(q₃ - ‖p‖²) q` that keeps the pendulum on the sphere. -/
+/-- The *vector field of the spherical pendulum* on $`\mathbb{R}^3 \times \mathbb{R}^3`,
+$`(q, p) \mapsto (p, (q_3 - \|p\|^2) q - e_3)`. On the phase space it is the Hamiltonian vector
+field of the energy: the position moves with velocity $`p`, and the momentum changes by the
+gravitational force $`-e_3` plus the normal constraint force $`(q_3 - \|p\|^2) q` that keeps the
+pendulum on the sphere. -/
 noncomputable def sphericalPendulumVectorField
     (x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) :=
@@ -117,9 +129,11 @@ theorem sphericalPendulumVectorField_apply (q p : EuclideanSpace ℝ (Fin 3)) :
     sphericalPendulumVectorField (q, p) = (p, (q 2 - ‖p‖ ^ 2) • q - EuclideanSpace.single 2 1) :=
   (rfl)
 
-/-- A polynomial extension of the energy from the phase space to `ℝ³ × ℝ³`, whose ambient
-Hamiltonian vector field is tangent to the phase space: it subtracts from the energy the constraint
-`‖q‖² - 1` with the multiplier `(q₃ - ‖p‖²) / 2`. -/
+/-- A polynomial extension of the energy from the phase space to
+$`\mathbb{R}^3 \times \mathbb{R}^3`, whose ambient Hamiltonian vector field is tangent to the phase
+space: it subtracts from the energy the constraint $`\|q\|^2 - 1` with the multiplier
+$`(q_3 - \|p\|^2) / 2`.
+-/
 private noncomputable def extendedEnergy
     (x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) : ℝ :=
   2⁻¹ * (‖x.2‖ ^ 2 + 2 * x.1 2 - (x.1 2 - ‖x.2‖ ^ 2) * (‖x.1‖ ^ 2 - 1))
@@ -133,7 +147,7 @@ private theorem extendedEnergy_eq {x : EuclideanSpace ℝ (Fin 3) × EuclideanSp
   ring
 
 /-- At a point of the phase space, the extended energy has partial gradients
-`∇_q = e₃ - (q₃ - ‖p‖²) q` and `∇_p = p`. -/
+$`\nabla_q = e_3 - (q_3 - \|p\|^2) q` and $`\nabla_p = p`. -/
 private theorem hasFDerivAt_extendedEnergy
     {x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)}
     (hx : x ∈ sphericalPendulumPhaseSpace) :
@@ -164,7 +178,7 @@ private theorem hamiltonianVectorField_extendedEnergy
 
 /-- The vector field of the spherical pendulum is tangent to the phase space: at a point of the
 phase space it lies in the kernel of the differential of the constraint map
-`(q, p) ↦ (‖q‖², ⟪q, p⟫)`. -/
+$`(q, p) \mapsto (\|q\|^2, \langle q, p \rangle)`. -/
 theorem sphericalPendulumVectorField_mem_ker_fderiv_sphericalPendulumConstraint
     {x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)}
     (hx : x ∈ sphericalPendulumPhaseSpace) :
@@ -174,10 +188,10 @@ theorem sphericalPendulumVectorField_mem_ker_fderiv_sphericalPendulumConstraint
   simp [sphericalPendulumVectorField_def, inner_sub_right, inner_smul_right,
     EuclideanSpace.inner_single_right, hq, hqp]
 
-/-- **Hamilton's equations of the spherical pendulum.** The Hamiltonian vector field of the energy
-`H = ‖p‖² / 2 + q₃` on the phase space `T*S²` is the vector field
-`(q, p) ↦ (p, (q₃ - ‖p‖²) q - e₃)`: the differential of the inclusion of the phase space in
-`ℝ³ × ℝ³` carries the one to the other. -/
+/-- *Hamilton's equations of the spherical pendulum.* The Hamiltonian vector field of the energy
+$`H = \|p\|^2 / 2 + q_3` on the phase space $`T\cdot S^2` is the vector field
+$`(q, p) \mapsto (p, (q_3 - \|p\|^2) q - e_3)`: the differential of the inclusion of the phase space
+in $`\mathbb{R}^3 \times \mathbb{R}^3` carries the one to the other. -/
 theorem mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian
     (x : sphericalPendulumPhaseSpace) :
     mfderiv 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3))
@@ -212,10 +226,10 @@ section Motion
 
 variable {γ : ℝ → sphericalPendulumPhaseSpace} {s : Set ℝ} {t : ℝ}
 
-/-- **The motions of the spherical pendulum solve its equations of motion.** An integral curve of
-the Hamiltonian vector field of the energy on the phase space, read in `ℝ³ × ℝ³`, is an integral
-curve of the vector field `(q, p) ↦ (p, (q₃ - ‖p‖²) q - e₃)`: `q' = p` and
-`p' = (q₃ - ‖p‖²) q - e₃`. -/
+/-- *The motions of the spherical pendulum solve its equations of motion.* An integral curve of the
+Hamiltonian vector field of the energy on the phase space, read in
+$`\mathbb{R}^3 \times \mathbb{R}^3`, is an integral curve of the vector field
+$`(q, p) \mapsto (p, (q_3 - \|p\|^2) q - e_3)`: $`q' = p` and $`p' = (q_3 - \|p\|^2) q - e_3`. -/
 theorem isIntegralCurveOn_sphericalPendulumVectorField
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
       fun y ↦ sphericalPendulumHamiltonian y) s) :
@@ -229,9 +243,9 @@ theorem isIntegralCurveOn_sphericalPendulumVectorField
         mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_sphericalPendulumHamiltonian
           (γ t)
 
-/-- **Conservation of energy and vertical angular momentum.** Along a motion of the spherical
+/-- *Conservation of energy and vertical angular momentum.* Along a motion of the spherical
 pendulum on an interval of times (or any preconnected set of times), the energy–momentum map
-`F = (H, J)` is constant. -/
+$`F = (H, J)` is constant. -/
 theorem sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn (hs : IsPreconnected s)
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
       fun y ↦ sphericalPendulumHamiltonian y) s) {t₀ : ℝ} (ht₀ : t₀ ∈ s) (ht : t ∈ s) :
@@ -246,7 +260,7 @@ theorem sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn (hs : IsPrec
     ht₀ ht
   exact Prod.ext (by simpa using h 0) (by simpa using h 1)
 
-/-- Along a motion of the spherical pendulum, the height `q₃` moves with velocity `p₃`. -/
+/-- Along a motion of the spherical pendulum, the height $`q_3` moves with velocity $`p_3`. -/
 theorem hasDerivWithinAt_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
       fun y ↦ sphericalPendulumHamiltonian y) s) (ht : t ∈ s) :
@@ -284,8 +298,8 @@ theorem strictAntiOn_fst_apply_two_of_isMIntegralCurveOn_sphericalPendulum {s t 
     (fun _ hu ↦ (hd (interior_subset hu)).mono interior_subset)
     fun u hu ↦ hp u (by simpa only [interior_Icc] using hu)
 
-/-- Along a motion of the spherical pendulum, the vertical momentum `p₃` changes with velocity
-`(q₃ - ‖p‖²) q₃ - 1`, the vertical component of the gravitational and constraint forces. -/
+/-- Along a motion of the spherical pendulum, the vertical momentum $`p_3` changes with velocity
+$`(q_3 - \|p\|^2) q_3 - 1`, the vertical component of the gravitational and constraint forces. -/
 theorem hasDerivWithinAt_snd_apply_two_of_isMIntegralCurveOn_sphericalPendulum
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
       fun y ↦ sphericalPendulumHamiltonian y) s) (ht : t ∈ s) :
@@ -297,12 +311,14 @@ theorem hasDerivWithinAt_snd_apply_two_of_isMIntegralCurveOn_sphericalPendulum
     ((ContinuousLinearMap.snd ℝ _ _).hasFDerivAt.comp_hasDerivWithinAt t
       (isIntegralCurveOn_sphericalPendulumVectorField hγ t ht)).piLp_apply 2
 
-/-- **Time integrals along a passage are height quadratures.** Let a motion of the spherical
-pendulum on `[t₁, t₂]` have energy `h` and vertical angular momentum `j`, and suppose its height
-`z = q₃` moves from one of `z₁`, `z₂` to the other and stays strictly between them meanwhile, where
-the radicand `2 (h - z) (1 - z²) - j²` is positive. Then for every function `g` of the height,
+/-- *Time integrals along a passage are height quadratures.* Let a motion of the spherical pendulum
+on $`[t_1, t_2]` have energy {lean}`h` and vertical angular momentum {lean}`j`, and suppose its
+height $`z = q_3` moves from one of {lean}`z₁`, {lean}`z₂` to the other and stays strictly between
+them meanwhile, where the radicand $`2 (h - z) (1 - z^2) - j^2` is positive. Then for every function
+{lean}`g` of the height,
 
-`∫_{t₁}^{t₂} g(z(t)) dt = ∫_{z₁}^{z₂} g(z) dz / √(2 (h - z) (1 - z²) - j²)`. -/
+$`\int_{t_1}^{t_2} g(z(t)) \, dt = \int_{z_1}^{z_2} g(z) \, dz / \sqrt{2 (h - z) (1 - z^2) - j^2}`.
+-/
 theorem integral_comp_eq_integral_div_sqrt_of_isMIntegralCurveOn_sphericalPendulum
     {t₁ t₂ z₁ z₂ h j : ℝ} (ht : t₁ ≤ t₂)
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -342,12 +358,13 @@ theorem integral_comp_eq_integral_div_sqrt_of_isMIntegralCurveOn_sphericalPendul
   refine setIntegral_congr_fun measurableSet_Ioo fun t ht ↦ ?_
   rw [smul_eq_mul, (hp t ht).1, mul_div_cancel₀ _ (Real.sqrt_ne_zero'.2 (hpos _ (hmem t ht)))]
 
-/-- **The time between two heights is the height quadrature.** Let a motion of the spherical
-pendulum on `[t₁, t₂]` have energy `h` and vertical angular momentum `j`, and suppose its height
-`z = q₃` moves from one of `z₁`, `z₂` to the other and stays strictly between them meanwhile, where
-the radicand `2 (h - z) (1 - z²) - j²` is positive. Then the elapsed time is
+/-- *The time between two heights is the height quadrature.* Let a motion of the spherical pendulum
+on $`[t_1, t_2]` have energy {lean}`h` and vertical angular momentum {lean}`j`, and suppose its
+height $`z = q_3` moves from one of {lean}`z₁`, {lean}`z₂` to the other and stays strictly between
+them meanwhile, where the radicand $`2 (h - z) (1 - z^2) - j^2` is positive. Then the elapsed time
+is
 
-`t₂ - t₁ = ∫_{z₁}^{z₂} dz / √(2 (h - z) (1 - z²) - j²)`. -/
+$`t_2 - t_1 = \int_{z_1}^{z_2} dz / \sqrt{2 (h - z) (1 - z^2) - j^2}`. -/
 theorem sub_eq_integral_inv_sqrt_of_isMIntegralCurveOn_sphericalPendulum {t₁ t₂ z₁ z₂ h j : ℝ}
     (ht : t₁ ≤ t₂)
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -369,12 +386,13 @@ end Motion
 
 /-! ### The period of the height -/
 
-/-- The **period** `T(h, j) = 2 ∫ dz / √(2 (h - z) (1 - z²) - j²)` of the height of the spherical
-pendulum at energy `h` and vertical angular momentum `j`. The integral runs over `(-1, 1)`, but the
-integrand vanishes at every height `z` with `2 (h - z) (1 - z²) ≤ j²`, so above the curve of
-relative equilibria (`j ≠ 0` and `h` above the minimum of the effective potential
-`TauCeti.sphericalPendulumEffectivePotential j`) it is the integral between the two turning points
-of the height (`TauCeti.sphericalPendulumPeriod_eq_integral`). -/
+/-- The *period* $`T(h, j) = 2 \int dz / \sqrt{2 (h - z) (1 - z^2) - j^2}` of the height of the
+spherical pendulum at energy {lean}`h` and vertical angular momentum {lean}`j`. The integral runs
+over $`(-1, 1)`, but the integrand vanishes at every height $`z` with
+$`2 (h - z) (1 - z^2) \le j^2`, so above the curve of relative equilibria ($`j \ne 0` and {lean}`h`
+above the minimum of the effective potential {lean}`TauCeti.sphericalPendulumEffectivePotential j`)
+it is the integral between the two turning points of the height
+({forward}`TauCeti.sphericalPendulumPeriod_eq_integral`). -/
 noncomputable def sphericalPendulumPeriod (h j : ℝ) : ℝ :=
   2 * ∫ z in (-1)..1, (√(2 * (h - z) * (1 - z ^ 2) - j ^ 2))⁻¹
 
@@ -387,7 +405,7 @@ section Regular
 variable {h j z₀ : ℝ}
 
 /-- Above the curve of relative equilibria, the period is twice the integral of
-`1 / √(2 (h - z) (1 - z²) - j²)` between the turning points `z₋ < z₊`. -/
+$`1 / \sqrt{2 (h - z) (1 - z^2) - j^2}` between the turning points $`z_- < z_+`. -/
 theorem sphericalPendulumPeriod_eq_integral (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     sphericalPendulumPeriod h j =
@@ -398,9 +416,9 @@ theorem sphericalPendulumPeriod_eq_integral (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo
     (integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq hj hz₀ hV fun _ ↦ 1)
 
 /-- Above the curve of relative equilibria, the period integrand
-`1 / √(2 (h - z) (1 - z²) - j²)` is integrable between the turning points `z₋ < z₊`: they are simple
-roots of the radicand, so it is `1 / √((z - z₋) (z₊ - z))` times a function continuous on
-`[z₋, z₊]`. -/
+$`1 / \sqrt{2 (h - z) (1 - z^2) - j^2}` is integrable between the turning points $`z_- < z_+`: they
+are simple roots of the radicand, so it is $`1 / \sqrt{(z - z_-) (z_+ - z)}` times a function
+continuous on $`[z_-, z_+]`. -/
 theorem intervalIntegrable_inv_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     IntervalIntegrable (fun z ↦ (√(2 * (h - z) * (1 - z ^ 2) - j ^ 2))⁻¹) volume
@@ -440,10 +458,11 @@ theorem sphericalPendulumPeriod_pos_of_mem
   let ⟨hj, _, hz₀, hV⟩ := mem_sphericalPendulumTurningPointDomain_iff.1 hc
   sphericalPendulumPeriod_pos hj hz₀ hV
 
-/-- **The period as a regular integral.** Above the curve of relative equilibria, the substitution
-`z = (z₋ + z₊) / 2 + (z₊ - z₋) / 2 · sin θ` between the turning points `z₋ < z₊` turns the period
-into the integral `T(h, j) = 2 ∫_{-π/2}^{π/2} dθ / √(2 (z₃ - z))`, where `z₃ = h - z₋ - z₊ > 1` is
-the third root of the radicand. Its integrand is continuous and positive. -/
+/-- *The period as a regular integral.* Above the curve of relative equilibria, the substitution
+$`z = (z_- + z_+) / 2 + (z_+ - z_-) / 2 \cdot \sin \theta` between the turning points $`z_- < z_+`
+turns the period into the integral
+$`T(h, j) = 2 \int_{-\pi/2}^{\pi/2} d\theta / \sqrt{2 (z_3 - z)}`, where $`z_3 = h - z_- - z_+ > 1`
+is the third root of the radicand. Its integrand is continuous and positive. -/
 theorem sphericalPendulumPeriod_eq_integral_sin (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     sphericalPendulumPeriod h j =
@@ -457,9 +476,9 @@ theorem sphericalPendulumPeriod_eq_integral_sin (hj : j ≠ 0) (hz₀ : z₀ ∈
   simpa only [one_div] using congrArg (2 * ·)
     (integral_div_sqrt_two_mul_sub_mul_one_sub_sq_sub_sq_eq_integral_sin hj hz₀ hV fun _ ↦ 1)
 
-/-- **A lower bound for the period.** Above the curve of relative equilibria, the period of the
-height is at least `2π / √(2 (h + 3))`: after the sine substitution, the integrand
-`1 / √(2 (z₃ - z))` is at least `1 / √(2 (h + 3))`, since `z₋, z₊, z > -1`. -/
+/-- *A lower bound for the period.* Above the curve of relative equilibria, the period of the
+height is at least $`2\pi / \sqrt{2 (h + 3)}`: after the sine substitution, the integrand
+$`1 / \sqrt{2 (z_3 - z)}` is at least $`1 / \sqrt{2 (h + 3)}`, since $`z_-, z_+, z > -1`. -/
 theorem two_mul_pi_div_sqrt_le_sphericalPendulumPeriod (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) :
     2 * Real.pi / √(2 * (h + 3)) ≤ sphericalPendulumPeriod h j := by
@@ -484,15 +503,15 @@ theorem two_mul_pi_div_sqrt_le_sphericalPendulumPeriod (hj : j ≠ 0) (hz₀ : z
       _ = 2 * ((Real.pi / 2 - -(Real.pi / 2)) * (√(2 * (h + 3)))⁻¹) := by ring
       _ ≤ _ := by gcongr
 
-/-- **The period is even in the vertical angular momentum.** -/
+/-- *The period is even in the vertical angular momentum.* -/
 @[simp]
 theorem sphericalPendulumPeriod_neg_right (h j : ℝ) :
     sphericalPendulumPeriod h (-j) = sphericalPendulumPeriod h j := by
   simp only [sphericalPendulumPeriod_def, neg_sq]
 
-/-- **Continuity of the period.** The period `T(h, j)` of the height is continuous on the values
-`(h, j)` with `j ≠ 0` lying strictly above the curve of relative equilibria, that is, with
-`V_j(z) < h` for some height `z ∈ (-1, 1)`. -/
+/-- *Continuity of the period.* The period $`T(h, j)` of the height is continuous on the values
+$`(h, j)` with $`j \ne 0` lying strictly above the curve of relative equilibria, that is, with
+$`V_j(z) < h` for some height $`z \in (-1, 1)`. -/
 theorem continuousOn_sphericalPendulumPeriod :
     ContinuousOn (fun c : ℝ × ℝ ↦ sphericalPendulumPeriod c.1 c.2)
       sphericalPendulumTurningPointDomain :=
@@ -501,12 +520,12 @@ theorem continuousOn_sphericalPendulumPeriod :
     (g := fun _ _ ↦ 1) continuousOn_const)).congr fun c _ ↦ by
       simp only [sphericalPendulumPeriod_def, one_div, Pi.mul_apply]
 
-/-- **Continuity of the period across the axis.** For `h > -1` with `h ≠ 1`, the period `T` of the
-height is continuous at the value `(h, 0)` on the axis of zero vertical angular momentum. The
-excluded values `(1, 0)` and `(-1, 0)` are genuine discontinuities: at the focus–focus value
-`(1, 0)` the period integral diverges, and at the bottom value `(-1, 0)` the period is `0` while
-nearby periods are close to `π`. Values with `h < -1` are left out because their fibres are empty
-(the period is `0` there by convention), not because continuity fails. -/
+/-- *Continuity of the period across the axis.* For $`h > -1` with $`h \ne 1`, the period $`T` of
+the height is continuous at the value $`(h, 0)` on the axis of zero vertical angular momentum. The
+excluded values $`(1, 0)` and $`(-1, 0)` are genuine discontinuities: at the focus–focus value
+$`(1, 0)` the period integral diverges, and at the bottom value $`(-1, 0)` the period is $`0` while
+nearby periods are close to $`\pi`. Values with $`h < -1` are left out because their fibres are
+empty (the period is $`0` there by convention), not because continuity fails. -/
 theorem continuousAt_sphericalPendulumPeriod_zero_right {h : ℝ} (hh : -1 < h) (h1 : h ≠ 1) :
     ContinuousAt (fun c : ℝ × ℝ ↦ sphericalPendulumPeriod c.1 c.2) (h, 0) :=
   ((continuousAt_const (y := (2 : ℝ))).mul
@@ -514,11 +533,11 @@ theorem continuousAt_sphericalPendulumPeriod_zero_right {h : ℝ} (hh : -1 < h) 
     (g := fun _ _ ↦ 1) hh h1 Filter.univ_mem continuousOn_const)).congr <|
       .of_forall fun c ↦ by simp only [sphericalPendulumPeriod_def, one_div, Pi.mul_apply]
 
-/-- **The period of the height of the spherical pendulum.** Above the curve of relative
-equilibria, let a motion of the spherical pendulum with energy `h` and vertical angular momentum
-`j` start at the lower turning point `z₋` at time `t₁`, reach the upper turning point `z₊` at time
-`t₂` and return to `z₋` at time `t₃`, with its height strictly between the turning points at all
-other times. Then the elapsed time `t₃ - t₁` is the period `T(h, j)`. -/
+/-- *The period of the height of the spherical pendulum.* Above the curve of relative equilibria,
+let a motion of the spherical pendulum with energy {lean}`h` and vertical angular momentum {lean}`j`
+start at the lower turning point $`z_-` at time {lean}`t₁`, reach the upper turning point $`z_+` at
+time {lean}`t₂` and return to $`z_-` at time {lean}`t₃`, with its height strictly between the
+turning points at all other times. Then the elapsed time $`t_3 - t_1` is the period $`T(h, j)`. -/
 theorem sub_eq_sphericalPendulumPeriod_of_isMIntegralCurveOn {γ : ℝ → sphericalPendulumPhaseSpace}
     {t₁ t₂ t₃ : ℝ} (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) (ht₁₂ : t₁ ≤ t₂) (ht₂₃ : t₂ ≤ t₃)

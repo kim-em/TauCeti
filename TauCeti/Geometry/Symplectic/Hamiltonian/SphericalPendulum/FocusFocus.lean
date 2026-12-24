@@ -13,68 +13,77 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.Calculus.Morse.NormSq
 import TauCeti.Analysis.Calculus.Morse.Prod
 import TauCeti.Analysis.Calculus.Morse.ScalarComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unstable equilibrium of the spherical pendulum is a focus–focus point
 
-The phase space of the spherical pendulum is `T*S² = {(q, p) : ‖q‖ = 1, ⟪q, p⟫ = 0}` inside
-`ℝ³ × ℝ³` (`TauCeti.sphericalPendulumPhaseSpace`), with the symplectic form restricted from
-`ω₀((a, b), (a', b')) = ⟪a, b'⟫ - ⟪b, a'⟫`, and the energy–momentum map is `F = (H, J)`,
-`H(q, p) = ‖p‖² / 2 + q₃` and `J(q, p) = q₁ p₂ - q₂ p₁`
-(`TauCeti.sphericalPendulumEnergyMomentumMap`). This file shows that the unstable equilibrium, the
-pendulum at rest at the north pole `(q, p) = (e₃, 0)`, is a nondegenerate rank-zero point of `F`
-of focus–focus type.
+The phase space of the spherical pendulum is
+$`T^*S^2 = \{(q, p) : \|q\| = 1, \langle q, p\rangle = 0\}` inside
+$`\mathbb{R}^3 \times \mathbb{R}^3` ({name}`TauCeti.sphericalPendulumPhaseSpace`), with the
+symplectic form restricted from
+$`\omega_0((a, b), (a', b')) = \langle a, b'\rangle - \langle b, a'\rangle`, and the energy–momentum
+map is $`F = (H, J)`, $`H(q, p) = \|p\|^2 / 2 + q_3` and $`J(q, p) = q_1 p_2 - q_2 p_1`
+({name}`TauCeti.sphericalPendulumEnergyMomentumMap`). This file shows that the unstable equilibrium,
+the pendulum at rest at the north pole $`(q, p) = (e_3, 0)`, is a nondegenerate rank-zero point of
+$`F` of focus–focus type.
 
 Nondegeneracy is a statement about the Hessians in symplectic coordinates, so we first build
-canonical coordinates near the north pole. Over a point `x` of the open unit disc, the point of
-the upper hemisphere is `q(x) = (x₁, x₂, √(1 - ‖x‖²))`, and a covector `ξ` on the disc is lifted to
-the unique tangent vector `p` at `q(x)` with `⟪p, dq_x v⟫ = ⟪ξ, v⟫`, namely the projection
-`p = (ξ, 0) - ⟪ξ, x⟫ q(x)` of `(ξ, 0)` onto `q(x)^⊥`. The map
-`(x, ξ) ↦ (q(x), p)` (`TauCeti.sphericalPendulumUpperParam`) is the cotangent lift of the graph
-parametrization of the upper hemisphere. It maps the open set `{‖x‖ < 1}` bijectively onto the
-points of the phase space with `q₃ > 0` (`TauCeti.bijOn_sphericalPendulumUpperParam`), it is
-smooth there, and it is symplectic: it pulls
-`ω₀` back to the standard form `⟪x, ξ'⟫ - ⟪ξ, x'⟫` of `ℝ² × ℝ²`
-(`TauCeti.stdSymplecticForm_fderiv_sphericalPendulumUpperParam`). So it is a Darboux
-parametrization of a neighbourhood of the north pole in `(T*S², ω₀)`, with `(0, 0) ↦ (e₃, 0)`.
+canonical coordinates near the north pole. Over a point $`x` of the open unit disc, the point of the
+upper hemisphere is $`q(x) = (x_1, x_2, \sqrt{1 - \|x\|^2})`, and a covector $`\xi` on the disc is
+lifted to the unique tangent vector $`p` at $`q(x)` with
+$`\langle p, dq_x v\rangle = \langle \xi, v\rangle`, namely the projection
+$`p = (\xi, 0) - \langle \xi, x\rangle q(x)` of $`(\xi, 0)` onto $`q(x)^\perp`. The map
+$`(x, \xi) \mapsto (q(x), p)` ({forward}`TauCeti.sphericalPendulumUpperParam`) is the cotangent lift
+of the graph parametrization of the upper hemisphere. It maps the open set $`\{\|x\| < 1\}`
+bijectively onto the points of the phase space with $`q_3 > 0`
+({forward}`TauCeti.bijOn_sphericalPendulumUpperParam`), it is smooth there, and it is symplectic: it
+pulls $`\omega_0` back to the standard form $`\langle x, \xi'\rangle - \langle \xi, x'\rangle` of
+$`\mathbb{R}^2 \times \mathbb{R}^2`
+({forward}`TauCeti.stdSymplecticForm_fderiv_sphericalPendulumUpperParam`). So it is a Darboux
+parametrization of a neighbourhood of the north pole in $`(T\cdot S^2, \omega_0)`, with
+$`(0, 0) \mapsto (e_3, 0)`.
 
-In these coordinates `H = (‖ξ‖² - ⟪ξ, x⟫²) / 2 + √(1 - ‖x‖²)` and `J = x₁ ξ₂ - x₂ ξ₁`, so the
-Hessians at the origin are `‖ξ‖² - ‖x‖²` and `2 (x₁ ξ₂ - x₂ ξ₁)`. Their Hamiltonian endomorphisms
-are `(x, ξ) ↦ 2 (ξ, x)`, a hyperbolic map with square `4`, and twice the quarter turn of both
-planes, an elliptic map with square `-4`, and they commute
-(`hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
-`hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self`,
-`quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`). By the
-focus–focus criterion
-`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_mul_self_eq_one_of_mul_self_eq_neg_one`,
-the Hessians span a Cartan subalgebra of `sp(4, ℝ)`: the origin is a nondegenerate rank-zero
-point of `F` read in these coordinates (see
-`isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam`),
+In these coordinates $`H = (\|\xi\|^2 - \langle \xi, x\rangle^2) / 2 + \sqrt{1 - \|x\|^2}` and
+$`J = x_1 \xi_2 - x_2 \xi_1`, so the Hessians at the origin are $`\|\xi\|^2 - \|x\|^2` and
+$`2 (x_1 \xi_2 - x_2 \xi_1)`. Their Hamiltonian endomorphisms are $`(x, \xi) \mapsto 2 (\xi, x)`, a
+hyperbolic map with square $`4`, and twice the quarter turn of both planes, an elliptic map with
+square $`-4`, and they commute
+({forward (full := TauCeti.hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self)}`hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
+{forward (full := TauCeti.hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self)}`hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self`,
+{forward (full := TauCeti.quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero)}`quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`).
+By the focus–focus criterion
+{name}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_mul_self_eq_one_of_mul_self_eq_neg_one`,
+the Hessians span a Cartan subalgebra of $`sp(4, \mathbb{R})`: the origin is a nondegenerate
+rank-zero point of $`F` read in these coordinates (see
+{forward (full := TauCeti.isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam)}`isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam`),
 and the linearized flows of the two integrals are one hyperbolic and one elliptic generator, the
-focus–focus block of Williamson's classification. Its value `F(e₃, 0) = (1, 0)` is the isolated
-critical value of `F`
-(`TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`).
+focus–focus block of Williamson's classification. Its value $`F(e_3, 0) = (1, 0)` is the isolated
+critical value of $`F`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Critical")}`TauCeti.eventually_isRegularValue_sphericalPendulumEnergyMomentumMap_nhdsNE`).
 
 ## Main results
 
-* `TauCeti.sphericalPendulumUpperParam`: canonical coordinates on the cotangent bundle of the upper
-  hemisphere.
-* `TauCeti.bijOn_sphericalPendulumUpperParam`: they parametrize the points of the phase space with
-  `q₃ > 0` bijectively.
-* `TauCeti.stdSymplecticForm_fderiv_sphericalPendulumUpperParam`: they are symplectic.
-* `TauCeti.hessianQuadraticForm_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_zero`,
-  `TauCeti.hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_zero`: the
-  Hessians of `H` and `J` at the north pole in these coordinates.
-* `hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
-  `hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self`,
-  `quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`: the
-  focus–focus type of the Hessians, one hyperbolic and one elliptic commuting generator.
-* `isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam`
+* {forward}`TauCeti.sphericalPendulumUpperParam`: canonical coordinates on the cotangent bundle of
+  the upper hemisphere.
+* {forward}`TauCeti.bijOn_sphericalPendulumUpperParam`: they parametrize the points of the phase
+  space with $`q_3 > 0` bijectively.
+* {forward}`TauCeti.stdSymplecticForm_fderiv_sphericalPendulumUpperParam`: they are symplectic.
+* {forward}`TauCeti.hessianQuadraticForm_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_zero`,
+  {forward}`TauCeti.hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_zero`: the
+  Hessians of $`H` and $`J` at the north pole in these coordinates.
+* {forward (full := TauCeti.hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self)}`hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
+  {forward (full := TauCeti.hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self)}`hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self`,
+  {forward (full := TauCeti.quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero)}`quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`:
+  the focus–focus type of the Hessians, one hyperbolic and one elliptic commuting generator.
+* {forward (full := TauCeti.isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam)}`isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam`
   states that the north pole equilibrium is a nondegenerate rank-zero point.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum and its unstable equilibrium).
 * A. V. Bolsinov and A. T. Fomenko, *Integrable Hamiltonian Systems: Geometry, Topology,
   Classification*, Chapman & Hall/CRC, 2004, Chapter 1 (nondegenerate singular points and the
@@ -91,10 +100,11 @@ namespace TauCeti
 /-! ### Canonical coordinates near the north pole -/
 
 /-- Canonical coordinates on the cotangent bundle of the upper unit hemisphere, as a map into the
-phase space `T*S² ⊆ ℝ³ × ℝ³` of the spherical pendulum: `(x, ξ)` is sent to the point
-`q = (x₁, x₂, √(1 - ‖x‖²))` of the sphere and the momentum `p = (ξ, 0) - ⟪ξ, x⟫ q`, the tangent
-vector at `q` whose pairing with `dq_x v` is `⟪ξ, v⟫`. It is the cotangent lift of the graph
-parametrization of the hemisphere. -/
+phase space $`T\cdot S^2 \subseteq \mathbb{R}^3 \times \mathbb{R}^3` of the spherical pendulum:
+$`(x, \xi)` is sent to the point $`q = (x_1, x_2, \sqrt{1 - \|x\|^2})` of the sphere and the
+momentum $`p = (\xi, 0) - \langle \xi, x\rangle q`, the tangent vector at $`q` whose pairing with
+$`dq_x v` is $`\langle \xi, v\rangle`. It is the cotangent lift of the graph parametrization of the
+hemisphere. -/
 noncomputable def sphericalPendulumUpperParam
     (z : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) :=
@@ -105,55 +115,56 @@ noncomputable def sphericalPendulumUpperParam
 
 variable (z : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))
 
-/-- Over the closed unit disc the squared height of the hemisphere is `1 - x₁² - x₂²`. -/
+/-- Over the closed unit disc the squared height of the hemisphere is $`1 - x_1^2 - x_2^2`. -/
 private theorem sqrt_one_sub_norm_sq_sq {x : EuclideanSpace ℝ (Fin 2)} (hx : ‖x‖ ≤ 1) :
     √(1 - ‖x‖ ^ 2) ^ 2 = 1 - (x 0 ^ 2 + x 1 ^ 2) := by
   rw [Real.sq_sqrt (by nlinarith [norm_nonneg x]), EuclideanSpace.real_norm_sq_eq,
     Fin.sum_univ_two]
 
-/-- The position `q = (x₁, x₂, √(1 - ‖x‖²))` in the canonical coordinates `(x, ξ)`. -/
+/-- The position $`q = (x_1, x_2, \sqrt{1 - \|x\|^2})` in the canonical coordinates $`(x, \xi)`. -/
 theorem sphericalPendulumUpperParam_fst : (sphericalPendulumUpperParam z).1 =
     z.1 0 • EuclideanSpace.single 0 1 + z.1 1 • EuclideanSpace.single 1 1 +
       √(1 - ‖z.1‖ ^ 2) • EuclideanSpace.single 2 1 :=
   (rfl)
 
-/-- The momentum `p = (ξ, 0) - ⟪ξ, x⟫ q` in the canonical coordinates `(x, ξ)`. -/
+/-- The momentum $`p = (\xi, 0) - \langle \xi, x\rangle q` in the canonical coordinates $`(x, \xi)`.
+-/
 theorem sphericalPendulumUpperParam_snd : (sphericalPendulumUpperParam z).2 =
     z.2 0 • EuclideanSpace.single 0 1 + z.2 1 • EuclideanSpace.single 1 1 -
       ⟪z.2, z.1⟫_ℝ • (sphericalPendulumUpperParam z).1 :=
   (rfl)
 
-/-- The first coordinate of the position is `x₁`. -/
+/-- The first coordinate of the position is $`x_1`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_fst_apply_zero :
     (sphericalPendulumUpperParam z).1 0 = z.1 0 := by
   simp [sphericalPendulumUpperParam_fst]
 
-/-- The second coordinate of the position is `x₂`. -/
+/-- The second coordinate of the position is $`x_2`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_fst_apply_one :
     (sphericalPendulumUpperParam z).1 1 = z.1 1 := by
   simp [sphericalPendulumUpperParam_fst]
 
-/-- The height of the position is `√(1 - ‖x‖²)`. -/
+/-- The height of the position is $`\sqrt{1 - \|x\|^2}`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_fst_apply_two :
     (sphericalPendulumUpperParam z).1 2 = √(1 - ‖z.1‖ ^ 2) := by
   simp [sphericalPendulumUpperParam_fst]
 
-/-- The first coordinate of the momentum is `ξ₁ - ⟪ξ, x⟫ x₁`. -/
+/-- The first coordinate of the momentum is $`\xi_1 - \langle \xi, x\rangle x_1`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_snd_apply_zero :
     (sphericalPendulumUpperParam z).2 0 = z.2 0 - ⟪z.2, z.1⟫_ℝ * z.1 0 := by
   simp [sphericalPendulumUpperParam_snd, sphericalPendulumUpperParam_fst]
 
-/-- The second coordinate of the momentum is `ξ₂ - ⟪ξ, x⟫ x₂`. -/
+/-- The second coordinate of the momentum is $`\xi_2 - \langle \xi, x\rangle x_2`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_snd_apply_one :
     (sphericalPendulumUpperParam z).2 1 = z.2 1 - ⟪z.2, z.1⟫_ℝ * z.1 1 := by
   simp [sphericalPendulumUpperParam_snd, sphericalPendulumUpperParam_fst]
 
-/-- The vertical coordinate of the momentum is `-⟪ξ, x⟫ √(1 - ‖x‖²)`. -/
+/-- The vertical coordinate of the momentum is $`-\langle \xi, x\rangle \sqrt{1 - \|x\|^2}`. -/
 @[simp]
 theorem sphericalPendulumUpperParam_snd_apply_two :
     (sphericalPendulumUpperParam z).2 2 = -(⟪z.2, z.1⟫_ℝ * √(1 - ‖z.1‖ ^ 2)) := by
@@ -253,9 +264,9 @@ private theorem surjOn_sphericalPendulumUpperParam :
     · simp only [Fin.reduceFinMk, sphericalPendulumUpperParam_snd_apply_two, hc, hs]
       field_simp
 
-/-- **The canonical coordinates are a bijection onto the upper half of the phase space.** Over the
+/-- *The canonical coordinates are a bijection onto the upper half of the phase space.* Over the
 open unit disc they parametrize exactly the points of the phase space over the open upper
-hemisphere `q₃ > 0`, each one once. -/
+hemisphere $`q_3 > 0`, each one once. -/
 theorem bijOn_sphericalPendulumUpperParam :
     BijOn sphericalPendulumUpperParam {z | ‖z.1‖ < 1}
       (sphericalPendulumPhaseSpace ∩ {y | 0 < y.1 2}) := by
@@ -292,7 +303,8 @@ theorem contDiffAt_sphericalPendulumUpperParam {n : WithTop ℕ∞} {z} (hz : �
 
 /-! ### The canonical coordinates are symplectic -/
 
-/-- The derivative of the position `x ↦ (x₁, x₂, √(1 - ‖x‖²))` over the open unit disc. -/
+/-- The derivative of the position $`x \mapsto (x_1, x_2, \sqrt{1 - \|x\|^2})` over the open unit
+disc. -/
 private noncomputable def positionFDeriv (x : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   (EuclideanSpace.proj 0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).smulRight
@@ -312,7 +324,8 @@ private theorem hasFDerivAt_position {z : EuclideanSpace ℝ (Fin 2) × Euclidea
     (hsq.smul_const _)).comp z hasFDerivAt_fst
 
 /-- The derivative of the canonical coordinates over the open unit disc, assembled from the
-derivatives of the position, of the horizontal momentum `(ξ, 0)` and of `⟪ξ, x⟫`. -/
+derivatives of the position, of the horizontal momentum $`(\xi, 0)` and of $`\langle \xi, x\rangle`.
+-/
 private theorem hasFDerivAt_sphericalPendulumUpperParam
     {z : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)} (hz : ‖z.1‖ < 1) :
     HasFDerivAt sphericalPendulumUpperParam
@@ -332,10 +345,12 @@ private theorem hasFDerivAt_sphericalPendulumUpperParam
   have hc := (hasFDerivAt_snd (p := z)).inner ℝ (hasFDerivAt_fst (p := z))
   exact (hasFDerivAt_position hz).prodMk (hι.sub (hc.smul (hasFDerivAt_position hz)))
 
-/-- **The canonical coordinates are symplectic.** Over the open unit disc, the derivative of
-`(x, ξ) ↦ (q, p)` pulls the symplectic form `ω₀((a, b), (a', b')) = ⟪a, b'⟫ - ⟪b, a'⟫` of
-`ℝ³ × ℝ³`, whose restriction is the symplectic form of the spherical pendulum, back to the
-standard symplectic form `⟪x, ξ'⟫ - ⟪ξ, x'⟫` of `ℝ² × ℝ²`. -/
+/-- *The canonical coordinates are symplectic.* Over the open unit disc, the derivative of
+$`(x, \xi) \mapsto (q, p)` pulls the symplectic form
+$`\omega_0((a, b), (a', b')) = \langle a, b'\rangle - \langle b, a'\rangle` of
+$`\mathbb{R}^3 \times \mathbb{R}^3`, whose restriction is the symplectic form of the spherical
+pendulum, back to the standard symplectic form $`\langle x, \xi'\rangle - \langle \xi, x'\rangle` of
+$`\mathbb{R}^2 \times \mathbb{R}^2`. -/
 theorem stdSymplecticForm_fderiv_sphericalPendulumUpperParam {z} (hz : ‖z.1‖ < 1)
     (u w : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :
     stdSymplecticForm (fderiv ℝ sphericalPendulumUpperParam z u)
@@ -358,7 +373,7 @@ theorem stdSymplecticForm_fderiv_sphericalPendulumUpperParam {z} (hz : ‖z.1‖
 /-! ### Energy and angular momentum in the canonical coordinates -/
 
 /-- The energy in the canonical coordinates over the closed unit disc:
-`H = (‖ξ‖² - ⟪ξ, x⟫²) / 2 + √(1 - ‖x‖²)`. -/
+$`H = (\|\xi\|^2 - \langle \xi, x\rangle^2) / 2 + \sqrt{1 - \|x\|^2}`. -/
 theorem sphericalPendulumHamiltonian_sphericalPendulumUpperParam {z} (hz : ‖z.1‖ ≤ 1) :
     sphericalPendulumHamiltonian (sphericalPendulumUpperParam z) =
       (‖z.2‖ ^ 2 - ⟪z.2, z.1⟫_ℝ ^ 2) / 2 + √(1 - ‖z.1‖ ^ 2) := by
@@ -371,7 +386,7 @@ theorem sphericalPendulumHamiltonian_sphericalPendulumUpperParam {z} (hz : ‖z.
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
   linear_combination ((z.2 0 * z.1 0 + z.2 1 * z.1 1) ^ 2 / 2) * hs
 
-/-- The vertical angular momentum in the canonical coordinates: `J = x₁ ξ₂ - x₂ ξ₁`. -/
+/-- The vertical angular momentum in the canonical coordinates: $`J = x_1 \xi_2 - x_2 \xi_1`. -/
 theorem angularMomentum_sphericalPendulumUpperParam :
     angularMomentum (EuclideanSpace.single 0 1) (EuclideanSpace.single 1 1)
       (sphericalPendulumUpperParam z) = z.1 0 * z.2 1 - z.1 1 * z.2 0 := by
@@ -415,7 +430,7 @@ private theorem hessianQuadraticForm_inner_sq
   simp
 
 /-- The Hessian of the energy at the north pole, in the canonical coordinates:
-`‖ξ‖² - ‖x‖²`. -/
+$`\|\xi\|^2 - \|x\|^2`. -/
 theorem hessianQuadraticForm_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_zero
     (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :
     hessianQuadraticForm (sphericalPendulumHamiltonian ∘ sphericalPendulumUpperParam) 0 v =
@@ -451,7 +466,7 @@ theorem hessianQuadraticForm_sphericalPendulumHamiltonian_comp_sphericalPendulum
   ring
 
 /-- The Hessian of the vertical angular momentum at the north pole, in the canonical coordinates:
-`2 (x₁ ξ₂ - x₂ ξ₁)`. -/
+$`2 (x_1 \xi_2 - x_2 \xi_1)`. -/
 theorem hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_zero
     (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :
     hessianQuadraticForm (angularMomentum (EuclideanSpace.single 0 1)
@@ -476,12 +491,12 @@ theorem hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_ze
 
 /-! ### The north pole is a focus–focus point -/
 
-/-- The swap `(x, ξ) ↦ (ξ, x)`. -/
+/-- The swap $`(x, \xi) \mapsto (\xi, x)`. -/
 private noncomputable def swapEnd :
     Module.End ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :=
   (LinearMap.snd ℝ _ _).prod (LinearMap.fst ℝ _ _)
 
-/-- The quarter turn `(a₁, a₂) ↦ (-a₂, a₁)` of the plane, applied to both factors. -/
+/-- The quarter turn $`(a_1, a_2) \mapsto (-a_2, a_1)` of the plane, applied to both factors. -/
 private noncomputable def rotEnd :
     Module.End ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) :=
   let R : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
@@ -533,9 +548,9 @@ private theorem hamiltonianEnd_hessianQuadraticForm_angularMomentum :
     Prod.snd_add]
   ring
 
-/-- **The energy Hessian at the north pole is hyperbolic.** In the canonical coordinates, the
-Hamiltonian endomorphism of the Hessian of `H` at the origin is `(x, ξ) ↦ 2 (ξ, x)`, whose square
-is `4`. -/
+/-- *The energy Hessian at the north pole is hyperbolic.* In the canonical coordinates, the
+Hamiltonian endomorphism of the Hessian of $`H` at the origin is $`(x, \xi) \mapsto 2 (\xi, x)`,
+whose square is $`4`. -/
 -- `hessian` stands for `hessianQuadraticForm` here: the full name would be 106 characters, more
 -- than the 100-character line limit allows.
 theorem
@@ -548,9 +563,9 @@ theorem
   rw [hamiltonianEnd_hessianQuadraticForm_hamiltonian, smul_mul_smul, swapEnd_mul_self]
   norm_num [ofNat_smul_eq_nsmul (R := ℝ)]
 
-/-- **The angular momentum Hessian at the north pole is elliptic.** In the canonical coordinates,
-the Hamiltonian endomorphism of the Hessian of `J` at the origin is twice the quarter turn of both
-planes, whose square is `-4`. -/
+/-- *The angular momentum Hessian at the north pole is elliptic.* In the canonical coordinates,
+the Hamiltonian endomorphism of the Hessian of $`J` at the origin is twice the quarter turn of both
+planes, whose square is $`-4`. -/
 theorem
     hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self :
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin 2))).hamiltonianEnd
@@ -563,7 +578,7 @@ theorem
   rw [hamiltonianEnd_hessianQuadraticForm_angularMomentum, smul_mul_smul, rotEnd_mul_self]
   norm_num [ofNat_smul_eq_nsmul (R := ℝ)]
 
-/-- In the canonical coordinates, the Hessians of `H` and `J` at the north pole Poisson-commute:
+/-- In the canonical coordinates, the Hessians of $`H` and $`J` at the north pole Poisson-commute:
 their Hamiltonian endomorphisms commute. -/
 theorem quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero :
     (stdSymplecticForm (V := EuclideanSpace ℝ (Fin 2))).quadraticPoissonBracket
@@ -575,16 +590,16 @@ theorem quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpper
     hamiltonianEnd_hessianQuadraticForm_angularMomentum]
   exact (commute_swapEnd_rotEnd.smul_left _).smul_right _
 
-/-- **The unstable equilibrium of the spherical pendulum is a nondegenerate rank-zero point.**
-Read in the canonical coordinates `TauCeti.sphericalPendulumUpperParam`, a symplectic
-parametrization of the phase space near the north pole `(e₃, 0)`, the energy–momentum map
-`F = (H, J)` has a nondegenerate rank-zero point at the origin: its differential vanishes and the
-Hessians of `H` and `J` span a Cartan subalgebra of `sp(4, ℝ)`. Its type is focus–focus: by
-`hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
-`hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self` and
-`quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`, the
-Hamiltonian endomorphisms of the Hessians have squares `4` and `-4` and commute: one hyperbolic
-and one elliptic commuting generator, the focus–focus block. -/
+/-- *The unstable equilibrium of the spherical pendulum is a nondegenerate rank-zero point.* Read in
+the canonical coordinates {name}`TauCeti.sphericalPendulumUpperParam`, a symplectic parametrization
+of the phase space near the north pole $`(e_3, 0)`, the energy–momentum map $`F = (H, J)` has a
+nondegenerate rank-zero point at the origin: its differential vanishes and the Hessians of $`H` and
+$`J` span a Cartan subalgebra of $`sp(4, \mathbb{R})`. Its type is focus–focus: by
+{name}`hamiltonianEnd_hessian_sphericalPendulumHamiltonian_comp_sphericalPendulumUpperParam_mul_self`,
+{name}`hamiltonianEnd_hessianQuadraticForm_angularMomentum_comp_sphericalPendulumUpperParam_mul_self`
+and {name}`quadraticPoissonBracket_hessianQuadraticForm_comp_sphericalPendulumUpperParam_eq_zero`,
+the Hamiltonian endomorphisms of the Hessians have squares $`4` and $`-4` and commute: one
+hyperbolic and one elliptic commuting generator, the focus–focus block. -/
 theorem
     isNondegenerateRankZeroPoint_sphericalPendulumEnergyMomentumMap_comp_sphericalPendulumUpperParam
     : (stdSymplecticForm (V := EuclideanSpace ℝ (Fin 2))).IsNondegenerateRankZeroPoint

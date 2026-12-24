@@ -14,44 +14,52 @@ import TauCeti.RepresentationTheory.Stabilizer
 -- `smoothBundleForms` and `SmoothForm.mpullback`. Without them the proofs take many minutes.
 import all TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import all TauCeti.Geometry.Manifold.DifferentialForm.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at a coadjoint-fixed value
 
-Let a Lie group `G` act smoothly and properly on a symplectic manifold `(M, σ)` with a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `N` be a closed normal subgroup of `G`.
-Reduction in stages at zero
-(`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`) compares
-the direct reduction `μ⁻¹(0) / G` with the reduction first by `N` at zero and then by `G ⧸ N` at
-zero. This file extends it to a value `c ∈ 𝔤*` fixed by the coadjoint action, which need not be
-zero.
+Let a Lie group $`G` act smoothly and properly on a symplectic manifold $`(M, \sigma)` with a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`N` be a closed normal
+subgroup of $`G`. Reduction in stages at zero
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel)}`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`)
+compares the direct reduction $`\mu^{-1}(0) / G` with the reduction first by $`N` at zero and then
+by $`G / N` at zero. This file extends it to a value $`c \in \mathfrak{g}^*` fixed by the coadjoint
+action, which need not be zero.
 
-Write `c = -ν` with `ν` coadjoint-fixed. Then `μ + ν` is again a coadjoint-equivariant moment map
-(`IsEquivariantMomentMap.add_const`), with `(μ + ν)⁻¹(0) = μ⁻¹(c)`, and its restriction to `𝔫` is
-`μ_N + ν|_𝔫`, so that the first stage is the level `μ_N⁻¹(c|_𝔫)`. Since `c` is fixed by every
-`g ∈ G`, its coadjoint stabilizer is all of `G`, as is that of `0`.
+Write $`c = -\nu` with $`\nu` coadjoint-fixed. Then $`\mu + \nu` is again a coadjoint-equivariant
+moment map
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.add_const)}`IsEquivariantMomentMap.add_const`),
+with $`(\mu + \nu)^{-1}(0) = \mu^{-1}(c)`, and its restriction to $`\mathfrak{n}` is
+$`\mu_N + \nu|_{\mathfrak{n}}`, so that the first stage is the level
+$`\mu_N^{-1}(c|_{\mathfrak{n}})`. Since $`c` is fixed by every $`g \in G`, its coadjoint stabilizer
+is all of $`G`, as is that of $`0`.
 
-**Reduction in stages at a coadjoint-fixed value** compares the direct reduction
-`Q = μ⁻¹(c) / G_c` (with reduced form `η` satisfying `π^* η = i^* σ`) and the two-stage reduction
-`Q₂ = μ₁⁻¹(0) / (G ⧸ N)` of the shifted map `μ + ν` (with `π₁^* η₁ = i₁^* σ` on the first stage
-`Q₁ = (μ_N + ν|_𝔫)⁻¹(0) / N` and `π₂^* η₂ = i₂^* η₁` on the second stage). It provides a
-diffeomorphism `Φ : Q → Q₂` with `Φ [z] = [[z]]` and `Φ^* η₂ = η`
-(`NormalFirstStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel_add_const`).
-This identifies the direct reduction at `c` with the reduction at zero of `μ + ν` via the
-diffeomorphism `(μ + ν)⁻¹(0) / G_0 ≃ μ⁻¹(c) / G_c` induced by the identity of `M`
-(`IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`), and compares the latter with the
-two-stage reduction at zero of `μ + ν`.
+*Reduction in stages at a coadjoint-fixed value* compares the direct reduction
+$`Q = \mu^{-1}(c) / G_c` (with reduced form $`\eta` satisfying $`\pi^* \eta = i^* \sigma`) and the
+two-stage reduction $`Q_2 = \mu_1^{-1}(0) / (G / N)` of the shifted map $`\mu + \nu` (with
+$`\pi_1^* \eta_1 = i_1^* \sigma` on the first stage
+$`Q_1 = (\mu_N + \nu|_{\mathfrak{n}})^{-1}(0) / N` and $`\pi_2^* \eta_2 = i_2^* \eta_1` on the
+second stage). It provides a diffeomorphism $`\Phi : Q \to Q_2` with $`\Phi [z] = [[z]]` and
+$`\Phi^* \eta_2 = \eta`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalFirstStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel_add_const)}`NormalFirstStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel_add_const`).
+This identifies the direct reduction at $`c` with the reduction at zero of $`\mu + \nu` via the
+diffeomorphism $`(\mu + \nu)^{-1}(0) / G_0 \simeq \mu^{-1}(c) / G_c` induced by the identity of $`M`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph)}`IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`),
+and compares the latter with the two-stage reduction at zero of $`\mu + \nu`.
 
-All declarations are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap` (specifically its sub-namespace
-`NormalFirstStageData`).
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`
+(specifically its sub-namespace
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalFirstStageData)}`NormalFirstStageData`).
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter and Tudor Ratiu, *Hamiltonian Reduction
   by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for
   a normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -81,13 +89,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [FiniteDimensional ℝ F₂]
 
-/-- **Reduction in stages at a coadjoint-fixed value.** Let `ν ∈ 𝔤*` be coadjoint-fixed with
-`c + ν = 0`, let `S₁` package the first-stage reduction of the shifted moment map `μ + ν` at `0`,
-and let `D` package the direct reduction of `μ` at `c` (so `G` acts freely on `(μ + ν)⁻¹(0)` as
-well). Given a first-stage form `η₁` with `π₁^* η₁ = i₁^* σ` and residual moment map `μ₁`
-assembling the second stage `S₂`, together with forms `η₂` on `S₂.ReducedSpace` with
-`π₂^* η₂ = i₂^* η₁` and `η` on `D.ReducedSpace` with `π^* η = i^* σ`, there is a diffeomorphism
-`Φ : D.ReducedSpace → S₂.ReducedSpace` with `Φ [z] = [[z]]` and `Φ^* η₂ = η`. -/
+/-- *Reduction in stages at a coadjoint-fixed value.* Let $`\nu \in \mathfrak{g}^*` be
+coadjoint-fixed with $`c + \nu = 0`, let {lean}`S₁` package the first-stage reduction of the shifted
+moment map $`\mu + \nu` at $`0`, and let {lean}`D` package the direct reduction of {lean}`μ` at
+{lean}`c` (so {lean}`G` acts freely on $`(\mu + \nu)^{-1}(0)` as well). Given a first-stage form
+{lean}`η₁` with $`\pi_1^* \eta_1 = i_1^* \sigma` and residual moment map {lean}`μ₁` assembling the
+second stage $`S_2`, together with forms {lean}`η₂` on the reduced space of $`S_2` with
+$`\pi_2^* \eta_2 = i_2^* \eta_1` and {lean}`η` on {lean}`D.ReducedSpace` with
+$`\pi^* \eta = i^* \sigma`, there is a diffeomorphism $`\Phi` from the reduced space of $`D` to the
+reduced space of $`S_2` with $`\Phi [z] = [[z]]` and $`\Phi^* \eta_2 = \eta`. -/
 theorem
     NormalFirstStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel_add_const
     (S₁ : NormalFirstStageData I I' σ (fun x ↦ μ x + ν) N n₁)

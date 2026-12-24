@@ -10,88 +10,97 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Geometry.Manifold.Sard.Basic
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contractible action spectrum
 
-Let `σ` be a two-form on a manifold `M` and `H : ℝ → M → ℝ` a time-dependent Hamiltonian. The
-**contractible action spectrum** of `H` (`TauCeti.SmoothTwoForm.contractibleActionSpectrum`) is
-the set of capped actions `A_H(γ, u) = ∫ u^* σ - ∫₀¹ H(t, γ(t)) dt` (`TauCeti.cylinderAction`) of
-the contractible `1`-periodic orbits `γ` of the Hamiltonian vector field `X_H`, over all `C²` caps
-`u` of `γ`. For a continuous weakly exact form the action does not depend on the cap, so the
-spectrum is the set of actions `TauCeti.contractibleLoopAction` of these orbits
-(`TauCeti.SmoothTwoForm.contractibleActionSpectrum_eq_image`), the critical values of the action
-functional on contractible loops. Spectral invariants of Floer homology take their values in this
-set.
+Let $`\sigma` be a two-form on a manifold $`M` and $`H : \mathbb{R} \to M \to \mathbb{R}` a
+time-dependent Hamiltonian. The *contractible action spectrum* of $`H`
+({forward}`TauCeti.SmoothTwoForm.contractibleActionSpectrum`) is the set of capped actions
+$`A_H(\gamma, u) = \int u^* \sigma - \int_0^1 H(t, \gamma(t))\, dt` ({name}`TauCeti.cylinderAction`)
+of the contractible $`1`-periodic orbits $`\gamma` of the Hamiltonian vector field $`X_H`, over all
+$`C^2` caps $`u` of $`\gamma`. For a continuous weakly exact form the action does not depend on the
+cap, so the spectrum is the set of actions {name}`TauCeti.contractibleLoopAction` of these orbits
+({forward}`TauCeti.SmoothTwoForm.contractibleActionSpectrum_eq_image`), the critical values of the
+action functional on contractible loops. Spectral invariants of Floer homology take their values in
+this set.
 
-On a closed manifold with a weakly exact form, a Hamiltonian whose contractible `1`-periodic
+On a closed manifold with a weakly exact form, a Hamiltonian whose contractible $`1`-periodic
 orbits are all nondegenerate has a finite spectrum
-(`TauCeti.SmoothTwoForm.IsNondegenerate.finite_contractibleActionSpectrum`). Without weak
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.finite_contractibleActionSpectrum`). Without weak
 exactness, recapping an orbit by spheres of nonzero area makes the spectrum infinite.
 
-**Autonomous Hamiltonians without fast orbits.** Let `F : M → ℝ` be autonomous and `s ≠ 0`. The
-`1`-periodic orbits of `s F` are the orbits of `X_F` of period `|s|`, run at speed `s` (backwards
-when `s < 0`). Suppose that no level of `F` carries a closed characteristic contractible in `M` of
-period at most `|s|` (`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristicOfPeriodLE`), that
-is, `X_F` has no nonconstant contractible periodic orbit of period at most `|s|`. Then the
-contractible `1`-periodic orbits of `s F` are the constant loops at the critical points of `F`
-(`contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), and for a nondegenerate weakly exact form
+*Autonomous Hamiltonians without fast orbits.* Let $`F : M \to \mathbb{R}` be autonomous and
+$`s \ne 0`. The $`1`-periodic orbits of $`s F` are the orbits of $`X_F` of period $`|s|`, run at
+speed $`s` (backwards when $`s < 0`). Suppose that no level of $`F` carries a closed characteristic
+contractible in $`M` of period at most $`|s|`
+({name}`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristicOfPeriodLE`), that is, $`X_F` has
+no nonconstant contractible periodic orbit of period at most $`|s|`. Then the contractible
+$`1`-periodic orbits of $`s F` are the constant loops at the critical points of $`F`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints)}`contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and for a nondegenerate weakly
+exact form
 
-`spec(s F) = {-s F(x) | x a critical point of F}`
+$`\operatorname{spec}(s F) = \{-s F(x) \mid x \text{ a critical point of } F\}`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleActionSpectrum_smul_eq`). The critical values
-of a `C^n` function on a boundaryless Lindelöf manifold of dimension `m`, with `n ≥ max m 1`, form a
-null set, by Sard's theorem, so this spectrum has empty interior. Consequently, a continuous
-function `ρ` on a preconnected set `S` of nonzero numbers with `ρ(s) ∈ spec(s F)` for every
-`s ∈ S` is of the form `ρ(s) = -s F(x)` for a single critical point `x`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_criticalPoints_forall_eq_neg_mul`). This is how
-the spectrality and continuity of a spectral invariant along the family `s F` pin its values down
-to a single critical value of `F`, in Irie's proof that a homological spectral invariant bounds
-the `π₁`-sensitive Hofer–Zehnder capacity.
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleActionSpectrum_smul_eq`). The critical
+values of a $`C^n` function on a boundaryless Lindelöf manifold of dimension $`m`, with
+$`n \ge \max m 1`, form a null set, by Sard's theorem, so this spectrum has empty interior.
+Consequently, a continuous function $`\rho` on a preconnected set $`S` of nonzero numbers with
+$`\rho(s) \in \operatorname{spec}(s(F))` for every $`s \in S` is of the form $`\rho(s) = -s F(x)`
+for a single critical point $`x`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_criticalPoints_forall_eq_neg_mul`). This
+is how the spectrality and continuity of a spectral invariant along the family $`s F` pin its values
+down to a single critical value of $`F`, in Irie's proof that a homological spectral invariant
+bounds the $`\pi_1`-sensitive Hofer–Zehnder capacity.
 
-If moreover `F` is bounded above, `S = (0, τ]` and the selection is at most `-s₀ sup F` at a single
-time `s₀ ∈ S`, then `x` is a maximum of `F` and `ρ(s) = -s sup F` on `S`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`). Read
-the other way, `ρ(τ) > -τ sup F` forces a closed characteristic contractible in `M` of period at
-most `τ` on some level of `F`
-(`IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`): this
-is the fast-orbit lemma behind the spectral bounds on Hofer–Zehnder capacities
-(`TauCeti.Geometry.Symplectic.Capacity.SpectralBound`).
+If moreover $`F` is bounded above, $`S = (0, \tau]` and the selection is at most $`-s_0 \sup F` at a
+single time $`s_0 \in S`, then $`x` is a maximum of $`F` and $`\rho(s) = -s \sup F` on $`S`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`).
+Read the other way, $`\rho(\tau) > -\tau \sup F` forces a closed characteristic contractible in $`M`
+of period at most $`\tau` on some level of $`F`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt)}`IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`):
+this is the fast-orbit lemma behind the spectral bounds on Hofer–Zehnder capacities
+({module -checked}`TauCeti.Geometry.Symplectic.Capacity.SpectralBound`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.contractibleActionSpectrum σ H`: the contractible action spectrum.
+* {forward}`TauCeti.SmoothTwoForm.contractibleActionSpectrum` σ H: the contractible action spectrum.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.cylinderAction_mem_contractibleActionSpectrum`,
-  `TauCeti.IsWeaklyExact.contractibleLoopAction_mem_contractibleActionSpectrum`: the actions of
-  capped contractible `1`-periodic orbits lie in the spectrum.
-* `TauCeti.SmoothTwoForm.contractibleActionSpectrum_eq_image`: for a weakly exact form, the
-  spectrum is the set of actions of the capped contractible `1`-periodic orbits.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.finite_contractibleActionSpectrum`: the spectrum of a
-  Hamiltonian with nondegenerate contractible orbits on a closed weakly exact manifold is finite.
-* `contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints` (in
-  `TauCeti.SmoothTwoForm.IsNondegenerate`): the contractible `1`-periodic orbits of `s F` for an
-  autonomous `F` without fast contractible orbits are the constant loops at its critical points.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.contractibleActionSpectrum_smul_eq`: the spectrum of
-  `s F` for an autonomous `F` without fast contractible orbits.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_criticalPoints_forall_eq_neg_mul`: a
-  continuous selection of the spectra of `s F` is `s ↦ -s F(x)` for one critical point `x`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`: a
-  continuous selection of the spectra of `s F` on `(0, τ]`, at most `-s₀ sup F` at one time, is
-  `-s sup F`.
-* `IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`: the
-  fast-orbit criterion.
+* {forward}`TauCeti.SmoothTwoForm.cylinderAction_mem_contractibleActionSpectrum`,
+  {forward}`TauCeti.IsWeaklyExact.contractibleLoopAction_mem_contractibleActionSpectrum`: the
+  actions of capped contractible $`1`-periodic orbits lie in the spectrum.
+* {forward}`TauCeti.SmoothTwoForm.contractibleActionSpectrum_eq_image`: for a weakly exact form, the
+  spectrum is the set of actions of the capped contractible $`1`-periodic orbits.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.finite_contractibleActionSpectrum`: the spectrum
+  of a Hamiltonian with nondegenerate contractible orbits on a closed weakly exact manifold is
+  finite.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints)}`contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints`
+  (in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): the contractible $`1`-periodic orbits of
+  $`s F` for an autonomous $`F` without fast contractible orbits are the constant loops at its
+  critical points.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleActionSpectrum_smul_eq`: the spectrum
+  of $`s F` for an autonomous $`F` without fast contractible orbits.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_criticalPoints_forall_eq_neg_mul`: a
+  continuous selection of the spectra of $`s F` is $`s \mapsto -s F(x)` for one critical point $`x`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.eq_neg_mul_iSup_of_mem_contractibleActionSpectrum`:
+  a continuous selection of the spectra of $`s F` on $`(0, \tau]`, at most $`-s_0 \sup F` at one
+  time, is $`-s \sup F`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt)}`IsNondegenerate.exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt`:
+  the fast-orbit criterion.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.1 (Proposition 5.8 and Lemma 5.7).
-* K. Irie, *Hofer–Zehnder capacity of unit disk cotangent bundles and the loop product*, J. Eur.
+* K. Irie, _Hofer–Zehnder capacity of unit disk cotangent bundles and the loop product_, J. Eur.
   Math. Soc. 16 (2014), 2477–2497.
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 3 (the action spectrum).
 -/
 
@@ -111,15 +120,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {σ : SmoothTwoForm I M}
 
 variable (σ) in
-/-- The **contractible action spectrum** of a time-dependent Hamiltonian `H` for a two-form `σ`:
-the capped actions `A_H(γ, u)` (`TauCeti.cylinderAction`) of the contractible `1`-periodic orbits
-`γ` of the Hamiltonian vector field of `H`, over all `C²` caps `u` of `γ`. -/
+/-- The *contractible action spectrum* of a time-dependent Hamiltonian {lean}`H` for a two-form
+{lean}`σ`: the capped actions $`A_H(\gamma, u)` ({name}`TauCeti.cylinderAction`) of the contractible
+$`1`-periodic orbits $`\gamma` of the Hamiltonian vector field of {lean}`H`, over all $`C^2` caps
+$`u` of $`\gamma`. -/
 def contractibleActionSpectrum (Ham : ℝ → M → ℝ) : Set ℝ :=
   {a | ∃ γ ∈ contractiblePeriodicSolutions (fun t ↦ σ.hamiltonianVectorField (Ham t)) 1,
     ∃ u, IsCap I u γ ∧ cylinderAction σ.val Ham u = a}
 
 /-- A value lies in the contractible action spectrum exactly when it is the action of a contractible
-`1`-periodic orbit capped by one of its caps. -/
+$`1`-periodic orbit capped by one of its caps. -/
 @[simp]
 theorem mem_contractibleActionSpectrum {Ham : ℝ → M → ℝ} {a : ℝ} :
     a ∈ σ.contractibleActionSpectrum Ham ↔
@@ -127,7 +137,7 @@ theorem mem_contractibleActionSpectrum {Ham : ℝ → M → ℝ} {a : ℝ} :
         ∃ u, IsCap I u γ ∧ cylinderAction σ.val Ham u = a :=
   Iff.rfl
 
-/-- The action of a contractible `1`-periodic orbit capped by one of its caps lies in the
+/-- The action of a contractible $`1`-periodic orbit capped by one of its caps lies in the
 contractible action spectrum. -/
 theorem cylinderAction_mem_contractibleActionSpectrum {Ham : ℝ → M → ℝ} {γ : ℝ → M}
     (hγ : γ ∈ contractiblePeriodicSolutions (fun t ↦ σ.hamiltonianVectorField (Ham t)) 1)
@@ -136,8 +146,8 @@ theorem cylinderAction_mem_contractibleActionSpectrum {Ham : ℝ → M → ℝ} 
   ⟨γ, hγ, u, hu, rfl⟩
 
 /-- For a weakly exact form the capped action does not depend on the cap, so the contractible
-action spectrum is the set of actions `A_H(γ)` (`TauCeti.contractibleLoopAction`) of the
-contractible `1`-periodic orbits `γ` that bound a cap. -/
+action spectrum is the set of actions $`A_H(\gamma)` ({name}`TauCeti.contractibleLoopAction`) of the
+contractible $`1`-periodic orbits $`\gamma` that bound a cap. -/
 theorem contractibleActionSpectrum_eq_image (hω : IsWeaklyExact σ.val) (Ham : ℝ → M → ℝ) :
     σ.contractibleActionSpectrum Ham = contractibleLoopAction σ.val Ham ''
       {γ ∈ contractiblePeriodicSolutions (fun t ↦ σ.hamiltonianVectorField (Ham t)) 1 |
@@ -150,8 +160,9 @@ theorem contractibleActionSpectrum_eq_image (hω : IsWeaklyExact σ.val) (Ham : 
   · rintro ⟨γ, ⟨hγ, u, hu⟩, rfl⟩
     exact ⟨γ, hγ, u, hu, (hω.contractibleLoopAction_eq hω₀ Ham hu).symm⟩
 
-/-- For a weakly exact form, the action `A_H(γ)` (`TauCeti.contractibleLoopAction`) of a
-contractible `1`-periodic orbit `γ` that bounds a cap lies in the contractible action spectrum. -/
+/-- For a weakly exact form, the action $`A_H(\gamma)` ({name}`TauCeti.contractibleLoopAction`) of a
+contractible $`1`-periodic orbit {lean}`γ` that bounds a cap lies in the contractible action
+spectrum. -/
 theorem _root_.TauCeti.IsWeaklyExact.contractibleLoopAction_mem_contractibleActionSpectrum
     (hω : IsWeaklyExact σ.val) {Ham : ℝ → M → ℝ} {γ : ℝ → M}
     (hγ : γ ∈ contractiblePeriodicSolutions (fun t ↦ σ.hamiltonianVectorField (Ham t)) 1)
@@ -163,10 +174,10 @@ namespace IsNondegenerate
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The spectrum of a nondegenerate Hamiltonian is finite.** Let `σ` be a nondegenerate weakly
-exact two-form on a compact boundaryless manifold modelled on a finite-dimensional space, and `H`
-a jointly `C²` time-dependent Hamiltonian whose contractible `1`-periodic orbits are all
-nondegenerate. Then the contractible action spectrum of `H` is finite. -/
+/-- *The spectrum of a nondegenerate Hamiltonian is finite.* Let {lean}`σ` be a nondegenerate weakly
+exact two-form on a compact boundaryless manifold modelled on a finite-dimensional space, and
+{lean}`H` a jointly $`C^2` time-dependent Hamiltonian whose contractible $`1`-periodic orbits are
+all nondegenerate. Then the contractible action spectrum of {lean}`H` is finite. -/
 theorem finite_contractibleActionSpectrum [CompactSpace M] [T2Space M] [BoundarylessManifold I M]
     (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val) {Ham : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 (uncurry Ham))
@@ -180,11 +191,11 @@ theorem finite_contractibleActionSpectrum [CompactSpace M] [T2Space M] [Boundary
 
 variable {F : M → ℝ} {s : ℝ}
 
-/-- **Orbits of `s F` without fast orbits of `F`.** Let `σ` be a nondegenerate two-form on a
-manifold modelled on a finite-dimensional space, `F` a differentiable function and `s ≠ 0`. If no
-level of `F` carries a closed characteristic contractible in `M` of period at most `|s|`, then the
-contractible `1`-periodic orbits of the autonomous Hamiltonian `s F` are the constant loops at the
-critical points of `F`. -/
+/-- *Orbits of $`s F` without fast orbits of {lean}`F`.* Let {lean}`σ` be a nondegenerate two-form
+on a manifold modelled on a finite-dimensional space, {lean}`F` a differentiable function and
+$`s \ne 0`. If no level of {lean}`F` carries a closed characteristic contractible in {lean}`M` of
+period at most $`|s|`, then the contractible $`1`-periodic orbits of the autonomous Hamiltonian
+$`s F` are the constant loops at the critical points of {lean}`F`. -/
 theorem contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints
     (h : σ.IsNondegenerate) (hF : MDifferentiable I 𝓘(ℝ) F) (hs : s ≠ 0)
     (hno : ∀ c, ¬σ.HasContractibleClosedCharacteristicOfPeriodLE univ F c |s|) :
@@ -206,11 +217,12 @@ theorem contractiblePeriodicSolutions_hamiltonianVectorField_smul_eq_image_criti
   · rintro ⟨x, hx, rfl⟩
     exact h.const_mem_contractiblePeriodicSolutions_hamiltonianVectorField_smul hs hx
 
-/-- **The spectrum of an autonomous Hamiltonian without fast orbits.** Let `σ` be a nondegenerate
-weakly exact two-form on a manifold modelled on a finite-dimensional space, `F` a differentiable
-function and `s ≠ 0`. If no level of `F` carries a closed characteristic contractible in `M` of
-period at most `|s|`, then the contractible action spectrum of the autonomous Hamiltonian `s F`
-consists of the values `-s F(x)` at the critical points `x` of `F`. -/
+/-- *The spectrum of an autonomous Hamiltonian without fast orbits.* Let {lean}`σ` be a
+nondegenerate weakly exact two-form on a manifold modelled on a finite-dimensional space, {lean}`F`
+a differentiable function and $`s \ne 0`. If no level of {lean}`F` carries a closed characteristic
+contractible in {lean}`M` of period at most $`|s|`, then the contractible action spectrum of the
+autonomous Hamiltonian $`s F` consists of the values $`-s F(x)` at the critical points $`x` of
+{lean}`F`. -/
 theorem contractibleActionSpectrum_smul_eq (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val)
     (hF : MDifferentiable I 𝓘(ℝ) F) (hs : s ≠ 0)
     (hno : ∀ c, ¬σ.HasContractibleClosedCharacteristicOfPeriodLE univ F c |s|) :
@@ -227,13 +239,14 @@ theorem contractibleActionSpectrum_smul_eq (h : σ.IsNondegenerate) (hω : IsWea
   · rintro ⟨x, hx, rfl⟩
     exact ⟨fun _ ↦ x, ⟨⟨x, hx, rfl⟩, _, (isLoopCylinder_const x).isCap⟩, haction x⟩
 
-/-- **Continuous selections of the spectra of `s F`.** Let `σ` be a nondegenerate weakly exact
-two-form on a boundaryless Lindelöf manifold modelled on a space of finite dimension `m`, and `F` a
-`C^n` function with `n ≥ max m 1`, the regularity of Sard's theorem. Let `S` be a nonempty
-preconnected set of nonzero numbers such that, for every `s ∈ S`, no level of `F` carries a closed
-characteristic contractible in `M` of period at most `|s|`. If `ρ` is continuous on `S` and `ρ(s)`
-lies in the contractible action spectrum of `s F` for every `s ∈ S`, then there is a single
-critical point `x` of `F` with `ρ(s) = -s F(x)` for all `s ∈ S`. -/
+/-- *Continuous selections of the spectra of $`s F`.* Let {lean}`σ` be a nondegenerate weakly exact
+two-form on a boundaryless Lindelöf manifold modelled on a space of finite dimension $`m`, and
+{lean}`F` a $`C^n` function with $`n \ge \max m 1`, the regularity of Sard's theorem. Let {lean}`S`
+be a nonempty preconnected set of nonzero numbers such that, for every $`s \in S`, no level of
+{lean}`F` carries a closed characteristic contractible in {lean}`M` of period at most $`|s|`. If
+{lean}`ρ` is continuous on {lean}`S` and $`\rho(s)` lies in the contractible action spectrum of
+$`s F` for every $`s \in S`, then there is a single critical point $`x` of {lean}`F` with
+$`\rho(s) = -s F(x)` for all $`s \in S`. -/
 theorem exists_mem_criticalPoints_forall_eq_neg_mul [I.Boundaryless] [LindelofSpace M]
     (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val) {n : ℕ} (hF : ContMDiff I 𝓘(ℝ) n F)
     (hn : max (Module.finrank ℝ E) 1 ≤ n) {S : Set ℝ} (hS : IsPreconnected S)
@@ -280,13 +293,13 @@ section FastOrbit
 
 variable [I.Boundaryless] [LindelofSpace M] {τ : ℝ} {ρ : ℝ → ℝ}
 
-/-- **A spectral selection along `s F` normalised at one time is `-s max F`.** Let `σ` be a
+/-- *A spectral selection along $`s F` normalised at one time is $`-s \max F`.* Let {lean}`σ` be a
 nondegenerate weakly exact two-form on a boundaryless Lindelöf manifold modelled on a space of
-finite dimension `m`, and `F` a `C^n` function, `n ≥ max m 1`, bounded above, such that no level
-of `F` carries a closed characteristic contractible in `M` of period at most `τ`. Let `ρ` be
-continuous on `(0, τ]`, with `ρ(s)` in the contractible action spectrum of `s F` for every
-`s ∈ (0, τ]`, and `ρ(s₀) ≤ -s₀ sup F` for some `s₀ ∈ (0, τ]`. Then `ρ(s) = -s sup F` for every
-`s ∈ (0, τ]`. -/
+finite dimension $`m`, and {lean}`F` a $`C^n` function, $`n \ge \max m 1`, bounded above, such that
+no level of {lean}`F` carries a closed characteristic contractible in {lean}`M` of period at most
+{lean}`τ`. Let {lean}`ρ` be continuous on $`(0, \tau]`, with $`\rho(s)` in the contractible action
+spectrum of $`s F` for every $`s \in (0, \tau]`, and $`\rho(s_0) \le -s_0 \sup F` for some
+$`s_0 \in (0, \tau]`. Then $`\rho(s) = -s \sup F` for every $`s \in (0, \tau]`. -/
 theorem eq_neg_mul_iSup_of_mem_contractibleActionSpectrum (h : σ.IsNondegenerate)
     (hω : IsWeaklyExact σ.val) {n : ℕ} (hF : ContMDiff I 𝓘(ℝ) n F)
     (hn : max (Module.finrank ℝ E) 1 ≤ n) (hbdd : BddAbove (range F))
@@ -308,12 +321,13 @@ theorem eq_neg_mul_iSup_of_mem_contractibleActionSpectrum (h : σ.IsNondegenerat
     exact le_of_mul_le_mul_left (neg_le_neg_iff.1 this) hs₀.1
   exact fun s hs ↦ hFx ▸ hρx s hs
 
-/-- **Fast-orbit criterion.** Let `σ` be a nondegenerate weakly exact two-form on a boundaryless
-Lindelöf manifold modelled on a space of finite dimension `m`, and `F` a `C^n` function,
-`n ≥ max m 1`, bounded above. Let `ρ` be continuous on `(0, τ]`, with `ρ(s)` in the contractible
-action spectrum of `s F` for every `s ∈ (0, τ]`, and `ρ(s₀) ≤ -s₀ sup F` for some `s₀ ∈ (0, τ]`. If
-`ρ(τ) > -τ sup F`, then some level of `F` carries a closed characteristic contractible in `M` of
-period at most `τ`. -/
+/-- *Fast-orbit criterion.* Let {lean}`σ` be a nondegenerate weakly exact two-form on a boundaryless
+Lindelöf manifold modelled on a space of finite dimension $`m`, and {lean}`F` a $`C^n` function,
+$`n \ge \max m 1`, bounded above. Let {lean}`ρ` be continuous on $`(0, \tau]`, with $`\rho(s)` in
+the contractible action spectrum of $`s F` for every $`s \in (0, \tau]`, and
+$`\rho(s_0) \le -s_0 \sup F` for some $`s_0 \in (0, \tau]`. If $`\rho(\tau) > -\tau \sup F`, then
+some level of {lean}`F` carries a closed characteristic contractible in {lean}`M` of period at most
+{lean}`τ`. -/
 theorem exists_hasContractibleClosedCharacteristicOfPeriodLE_of_neg_mul_iSup_lt
     (h : σ.IsNondegenerate) (hω : IsWeaklyExact σ.val) {n : ℕ} (hF : ContMDiff I 𝓘(ℝ) n F)
     (hn : max (Module.finrank ℝ E) 1 ≤ n) (hbdd : BddAbove (range F))

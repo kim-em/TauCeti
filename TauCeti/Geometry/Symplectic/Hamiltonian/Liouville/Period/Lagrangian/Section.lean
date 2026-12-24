@@ -8,85 +8,103 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Section
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Twisted
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a regular Lagrangian torus fibration and one-forms on its base
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-with period lattice `Λ_b ⊆ T*_b B`. Fix a smooth section `s` of `π` and its section map
-`Φ_s : T*B → M`, `Φ_s(ξ) = (-ξ) • s(b)` (`IsLagrangianTorusFibration.sectionMap`). This file
-describes the other sections of `π` through `Φ_s`: the sections of the form `Φ_s ∘ α` are the
-one-forms `α` on `B` modulo `Λ`, the Lagrangian ones being those with `dα = s^* σ`. Every
-section of `π` has this form locally, with lifts unique up to `Λ`; a global section need not
-have a global lift.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) with period lattice
+$`\Lambda_b \subseteq T^*_b B`. Fix a smooth section $`s` of $`\pi` and its section map
+$`\Phi_s : T\cdot B \to M`, $`\Phi_s(\xi) = (-\xi) \cdot s(b)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap)}`IsLagrangianTorusFibration.sectionMap`).
+This file describes the other sections of $`\pi` through $`\Phi_s`: the sections of the form
+$`\Phi_s \circ \alpha` are the one-forms $`\alpha` on $`B` modulo $`\Lambda`, the Lagrangian ones
+being those with $`d\alpha = s^* \sigma`. Every section of $`\pi` has this form locally, with lifts
+unique up to $`\Lambda`; a global section need not have a global lift.
 
-A one-form `α` on `B` moves `s` to the section
+A one-form $`\alpha` on $`B` moves $`s` to the section
 
-`s_α = Φ_s ∘ α : b ↦ (-α_b) • s(b)` (`IsLagrangianTorusFibration.sectionMapGraph`),
+$`s_{\alpha} = \Phi_s \circ \alpha : b \mapsto (-\alpha_b) \cdot s(b)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph)}`IsLagrangianTorusFibration.sectionMapGraph`),
 
-the image under `Φ_s` of the graph of `α`. Then:
+the image under $`\Phi_s` of the graph of $`\alpha`. Then:
 
-* `s_0 = s` (`IsLagrangianTorusFibration.sectionMapGraph_zero`), and `s_α = s_β` exactly when
-  `α_b - β_b ∈ Λ_b` at every `b`
-  (`IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff`).
-* Moving the reference section translates the section map: `Φ_(s_α)(ξ) = Φ_s(ξ + α_b)` for a
-  covector `ξ` at `b` (`IsLagrangianTorusFibration.sectionMap_sectionMapGraph`). Hence moving
-  first by `α` and then by `β` is moving by `β + α`
-  (`IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph`): the one-forms on `B` act on
-  the sections of `π`, and two of them act alike exactly when they differ by periods.
-* **The pullback formula.** `s_α^* σ = s^* σ - dα`
-  (`IsLagrangianTorusFibration.mpullback_sectionMapGraph`). So `s_α` is a Lagrangian section
-  exactly when `dα = s^* σ` (`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff`),
-  and if `s` is Lagrangian, exactly when `α` is closed
-  (`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed`).
-* **Every section is locally of this form.** A smooth section `s'` of `π` over an open set `V`
-  lifts near each point of `V` along the local diffeomorphism `Φ_s` to a smooth local section
-  `a` of `T*B` (`IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq`), and then
-  `s'^* σ = a^* ω + s^* σ` pointwise, `ω = -dλ` being the canonical form of `T*B`
-  (`IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`). The lift is unique up
-  to the period lattice (`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`).
-  Extending the lift by a bump function, a smooth section `s'` of `π` is near every point the
-  section `s` moved by a one-form `a` on `B` with `da = s^* σ - s'^* σ` there
-  (`IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq`).
+* $`s_0 = s`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph_zero)}`IsLagrangianTorusFibration.sectionMapGraph_zero`),
+  and $`s_{\alpha} = s_{\beta}` exactly when $`\alpha_b - \beta_b \in \Lambda_b` at every $`b`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff)}`IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff`).
+* Moving the reference section translates the section map:
+  $`\Phi_{s_{\alpha}}(\xi) = \Phi_s(\xi + \alpha_b)` for a covector $`\xi` at $`b`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_sectionMapGraph)}`IsLagrangianTorusFibration.sectionMap_sectionMapGraph`).
+  Hence moving first by $`\alpha` and then by $`\beta` is moving by $`\beta + \alpha`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph)}`IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph`):
+  the one-forms on $`B` act on the sections of $`\pi`, and two of them act alike exactly when they
+  differ by periods.
+* *The pullback formula.* $`s_{\alpha}^* \sigma = s^* \sigma - d\alpha`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMapGraph)}`IsLagrangianTorusFibration.mpullback_sectionMapGraph`).
+  So $`s_{\alpha}` is a Lagrangian section exactly when $`d\alpha = s^* \sigma`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff)}`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff`),
+  and if $`s` is Lagrangian, exactly when $`\alpha` is closed
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed)}`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed`).
+* *Every section is locally of this form.* A smooth section $`s'` of $`\pi` over an open set $`V`
+  lifts near each point of $`V` along the local diffeomorphism $`\Phi_s` to a smooth local section
+  $`a` of $`T\cdot B`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq)}`IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq`),
+  and then $`s'^* \sigma = a^* \omega + s^* \sigma` pointwise, $`\omega = -d\lambda` being the
+  canonical form of $`T\cdot B`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq)}`IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`).
+  The lift is unique up to the period lattice
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff)}`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`).
+  Extending the lift by a bump function, a smooth section $`s'` of $`\pi` is near every point the
+  section $`s` moved by a one-form $`a` on $`B` with $`da = s^* \sigma - s'^* \sigma` there
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq)}`IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq`).
 
-So, relative to a Lagrangian section `s`, a local smooth section `s'` of `π` is Lagrangian near a
-point exactly when its local lifts `a` pull `ω` back to zero there, and these lifts are determined
-up to `Λ`; for global one-forms this condition says that the one-form is closed. This is the
-description of the Lagrangian sections through the sheaf `Z¹/Λ` of closed one-forms modulo the
-period lattice, by which Duistermaat defines the Lagrangian class of the fibration, its
-obstruction to having a global Lagrangian section.
+So, relative to a Lagrangian section $`s`, a local smooth section $`s'` of $`\pi` is Lagrangian near
+a point exactly when its local lifts $`a` pull $`\omega` back to zero there, and these lifts are
+determined up to $`\Lambda`; for global one-forms this condition says that the one-form is closed.
+This is the description of the Lagrangian sections through the sheaf $`Z^1/\Lambda` of closed
+one-forms modulo the period lattice, by which Duistermaat defines the Lagrangian class of the
+fibration, its obstruction to having a global Lagrangian section.
 
-The fact that a section of a Lagrangian fibration is a Lagrangian map as soon as it is isotropic
-is `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.isLagrangianMap_iff_isIsotropicMap`.
+The fact that a section of a Lagrangian fibration is a Lagrangian map as soon as it is isotropic is
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.isLagrangianMap_iff_isIsotropicMap`.
 
 ## Main definitions
 
-* `IsLagrangianTorusFibration.sectionMapGraph`: the section `Φ_s ∘ α` moved by a one-form `α`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph)}`IsLagrangianTorusFibration.sectionMapGraph`:
+  the section $`\Phi_s \circ \alpha` moved by a one-form $`\alpha`.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff`: two one-forms move `s` to
-  the same section exactly when they differ by periods.
-* `IsLagrangianTorusFibration.sectionMap_sectionMapGraph`,
-  `IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph`: change of the reference section.
-* `IsLagrangianTorusFibration.mpullback_sectionMapGraph`: `(Φ_s ∘ α)^* σ = s^* σ - dα`.
-* `IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed`: relative to a
-  Lagrangian section, `Φ_s ∘ α` is Lagrangian exactly when `α` is closed.
-* `IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq`: local sections lift through
-  `Φ_s`.
-* `IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq`: a smooth section is locally
-  the section `s` moved by a one-form.
-* `IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`: the pointwise pullback
-  formula for such a lift.
-* `IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq`: such a
-  lift `Φ_s ∘ a` is isotropic at `b` exactly when `a^* ω = -s^* σ` at `b`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff)}`IsLagrangianTorusFibration.sectionMapGraph_eq_sectionMapGraph_iff`:
+  two one-forms move $`s` to the same section exactly when they differ by periods.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_sectionMapGraph)}`IsLagrangianTorusFibration.sectionMap_sectionMapGraph`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph)}`IsLagrangianTorusFibration.sectionMapGraph_sectionMapGraph`:
+  change of the reference section.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMapGraph)}`IsLagrangianTorusFibration.mpullback_sectionMapGraph`:
+  $`(\Phi_s \circ \alpha)^* \sigma = s^* \sigma - d\alpha`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed)}`IsLagrangianTorusFibration.isLagrangianMap_sectionMapGraph_iff_isClosed`:
+  relative to a Lagrangian section, $`\Phi_s \circ \alpha` is Lagrangian exactly when $`\alpha` is
+  closed.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq)}`IsLagrangianTorusFibration.exists_contMDiffOn_sectionMap_eq`:
+  local sections lift through $`\Phi_s`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq)}`IsLagrangianTorusFibration.exists_eventually_sectionMapGraph_eq`:
+  a smooth section is locally the section $`s` moved by a one-form.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq)}`IsLagrangianTorusFibration.eval₂_mfderiv_of_sectionMap_eventuallyEq`:
+  the pointwise pullback formula for such a lift.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq)}`IsLagrangianTorusFibration.eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq`:
+  such a lift $`\Phi_s \circ a` is isotropic at $`b` exactly when $`a^* \omega = -s^* \sigma` at
+  $`b`.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (Lagrangian sections, the sheaf of closed one-forms modulo the period
   lattice and the Lagrangian class).
 -/
@@ -116,30 +134,31 @@ variable [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space B]
 
 /-! ### Moving a section by a one-form -/
 
-/-- **The section moved by a one-form.** For a section `s` of `π` and a smooth one-form `α` on
-`B`, the section `b ↦ Φ_s(α_b) = (-α_b) • s(b)`, the image of the graph of `α` under the section
-map `Φ_s`. -/
+/-- *The section moved by a one-form.* For a section {lean}`s` of {lean}`π` and a smooth one-form
+{lean}`α` on {lean}`B`, the section $`b \mapsto \Phi_s(\alpha_b) = (-\alpha_b) \cdot s(b)`, the
+image of the graph of {lean}`α` under the section map $`\Phi_s`. -/
 def sectionMapGraph (α : SmoothForm J B ℝ 1) (b : B) : M :=
   h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b (SmoothForm.degreeOneEquiv α b))
 
-/-- The section moved by `α` is the section map on the graph of `α`. -/
+/-- The section moved by {lean}`α` is the section map on the graph of {lean}`α`. -/
 theorem sectionMapGraph_apply (α : SmoothForm J B ℝ 1) (b : B) :
     h.sectionMapGraph hσc hs α b =
       h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b (SmoothForm.degreeOneEquiv α b)) :=
   (rfl)
 
-/-- **The section moved by a one-form is a section.** -/
+/-- *The section moved by a one-form is a section.* -/
 theorem proj_sectionMapGraph (α : SmoothForm J B ℝ 1) (b : B) :
     π (h.sectionMapGraph hσc hs α b) = b :=
   h.proj_sectionMap hσc hs _
 
-/-- **Moving by the zero form does not move the section.** -/
+/-- *Moving by the zero form does not move the section.* -/
 @[simp]
 theorem sectionMapGraph_zero : h.sectionMapGraph hσc hs 0 = s :=
   funext fun b ↦ by rw [sectionMapGraph_apply, map_zero]; exact h.sectionMap_mk_zero hσc hs b
 
-/-- **Two one-forms move a section to the same section exactly when they differ by periods**:
-`Φ_s ∘ α = Φ_s ∘ β` if and only if `α_b - β_b` lies in the period lattice `Λ_b` for every `b`. -/
+/-- *Two one-forms move a section to the same section exactly when they differ by periods*:
+$`\Phi_s \circ \alpha = \Phi_s \circ \beta` if and only if $`\alpha_b - \beta_b` lies in the period
+lattice $`\Lambda_b` for every $`b`. -/
 theorem sectionMapGraph_eq_sectionMapGraph_iff (α β : SmoothForm J B ℝ 1) :
     h.sectionMapGraph hσc hs α = h.sectionMapGraph hσc hs β ↔
       ∀ b, SmoothForm.degreeOneEquiv (α - β) b ∈ h.periodLattice hσc b := by
@@ -149,8 +168,9 @@ theorem sectionMapGraph_eq_sectionMapGraph_iff (α β : SmoothForm J B ℝ 1) :
   -- The two sides subtract in `F →L[ℝ] ℝ` and in `TangentSpace J b →L[ℝ] ℝ`, the same space.
   exact Iff.rfl
 
-/-- **Changing the reference section translates the section map.** The section map of the section
-`Φ_s ∘ α` moved by `α` sends a covector `ξ` at `b` to `Φ_s(ξ + α_b)`. -/
+/-- *Changing the reference section translates the section map.* The section map of the section
+$`\Phi_s \circ \alpha` moved by {lean}`α` sends a covector {lean}`ξ` at {lean}`b` to
+$`\Phi_s(\xi + \alpha_b)`. -/
 theorem sectionMap_sectionMapGraph (α : SmoothForm J B ℝ 1) (b : B)
     (ξ : TangentSpace J b →L[ℝ] ℝ) :
     h.sectionMap hσc (h.proj_sectionMapGraph hσc hs α) (TotalSpace.mk' (F →L[ℝ] ℝ) b ξ) =
@@ -160,8 +180,8 @@ theorem sectionMap_sectionMapGraph (α : SmoothForm J B ℝ 1) (b : B)
   -- The point `Φ_s ∘ α` at `b` is by definition `Φ_s(α_b)`.
   exact h.sectionMap_mk hσc (h.proj_sectionMapGraph hσc hs α) b ξ
 
-/-- **Moving by `α` and then by `β` is moving by `β + α`.** The smooth one-forms on `B` act on the
-sections of `π` through the section maps. -/
+/-- *Moving by {lean}`α` and then by {lean}`β` is moving by $`\beta + \alpha`.* The smooth one-forms
+on {lean}`B` act on the sections of {lean}`π` through the section maps. -/
 theorem sectionMapGraph_sectionMapGraph (α β : SmoothForm J B ℝ 1) :
     h.sectionMapGraph hσc (h.proj_sectionMapGraph hσc hs α) β =
       h.sectionMapGraph hσc hs (β + α) :=
@@ -170,20 +190,20 @@ theorem sectionMapGraph_sectionMapGraph (α β : SmoothForm J B ℝ 1) :
 
 variable [BoundarylessManifold J B]
 
-/-- **The section moved by a smooth one-form is smooth** when `s` is. -/
+/-- *The section moved by a smooth one-form is smooth* when {lean}`s` is. -/
 theorem contMDiff_sectionMapGraph (hsm : ContMDiff J I ∞ s) (α : SmoothForm J B ℝ 1) :
     ContMDiff J I ∞ (h.sectionMapGraph hσc hs α) :=
   (h.contMDiff_sectionMap hσc hs hsm).comp (SmoothForm.degreeOneEquiv α).contMDiff
 
 /-! ### The pullback of the symplectic form -/
 
-/-- **The pullback formula for a section lifted through the section map.** Let `a` be a local
-section of `T*B → B` near `b`, differentiable at `b`, and let `s'` agree with `Φ_s ∘ a` near `b`.
-Then on tangent vectors `v` and `w` at `b`,
+/-- *The pullback formula for a section lifted through the section map.* Let {lean}`a` be a local
+section of $`T\cdot B \to B` near {lean}`b`, differentiable at {lean}`b`, and let {lean}`s'` agree
+with $`\Phi_s \circ a` near {lean}`b`. Then on tangent vectors {lean}`v` and {lean}`w` at {lean}`b`,
 
-`σ(ds' v, ds' w) = ω(da v, da w) + σ(ds v, ds w)`,
+$`\sigma(ds' v, ds' w) = \omega(da v, da w) + \sigma(ds v, ds w)`,
 
-where `ω = -dλ` is the canonical symplectic form of `T*B`. -/
+where $`\omega = -d\lambda` is the canonical symplectic form of $`T\cdot B`. -/
 theorem eval₂_mfderiv_of_sectionMap_eventuallyEq (hsm : ContMDiff J I ∞ s)
     {a : B → CotangentBundle J B} {s' : B → M} {b : B}
     (ha : MDifferentiableAt J (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) a b)
@@ -222,10 +242,11 @@ theorem eval₂_mfderiv_of_sectionMap_eventuallyEq (hsm : ContMDiff J I ∞ s)
   rw [hab]
   exact fun _ _ ↦ rfl
 
-/-- **A lifted section is isotropic at `b` exactly when `a^* ω = -s^* σ` at `b`.** Let `a` be a
-local section of `T*B → B` near `b`, differentiable at `b`, and let `s'` agree with `Φ_s ∘ a` near
-`b`. Then `s'` pulls `σ` back to zero at `b` if and only if `a` pulls the canonical symplectic form
-`ω` of `T*B` back to `-s^* σ` at `b`. -/
+/-- *A lifted section is isotropic at {lean}`b` exactly when $`a^* \omega = -s^* \sigma` at
+{lean}`b`.* Let {lean}`a` be a local section of $`T\cdot B \to B` near {lean}`b`, differentiable at
+{lean}`b`, and let {lean}`s'` agree with $`\Phi_s \circ a` near {lean}`b`. Then {lean}`s'` pulls
+{lean}`σ` back to zero at {lean}`b` if and only if {lean}`a` pulls the canonical symplectic form
+$`\omega` of $`T\cdot B` back to $`-s^* \sigma` at {lean}`b`. -/
 theorem eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq (hsm : ContMDiff J I ∞ s)
     {a : B → CotangentBundle J B} {s' : B → M} {b : B}
     (ha : MDifferentiableAt J (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) a b)
@@ -241,10 +262,10 @@ theorem eval₂_mfderiv_eq_zero_iff_of_sectionMap_eventuallyEq (hsm : ContMDiff 
   simp only [h.eval₂_mfderiv_of_sectionMap_eventuallyEq hσc hs hsm ha hproj heq,
     add_eq_zero_iff_eq_neg]
 
-/-- **The pullback formula**: moving a smooth section `s` by a smooth one-form `α` changes the
-pullback of `σ` by `-dα`,
+/-- *The pullback formula*: moving a smooth section {lean}`s` by a smooth one-form {lean}`α` changes
+the pullback of {lean}`σ` by $`-d\alpha`,
 
-`(Φ_s ∘ α)^* σ = s^* σ - dα`. -/
+$`(\Phi_s \circ \alpha)^* \sigma = s^* \sigma - d\alpha`. -/
 theorem mpullback_sectionMapGraph (hsm : ContMDiff J I ∞ s) (α : SmoothForm J B ℝ 1) :
     SmoothForm.mpullback (h.sectionMapGraph hσc hs α) (h.contMDiff_sectionMapGraph hσc hs hsm α)
         σ =
@@ -259,7 +280,7 @@ theorem mpullback_sectionMapGraph (hsm : ContMDiff J I ∞ s) (α : SmoothForm J
     CotangentBundle.mpullback_section_twistedSymplecticForm] at hpull
   exact hpull.symm
 
-/-- **The moved section pulls `σ` back to zero exactly when `dα = s^* σ`.** -/
+/-- *The moved section pulls {lean}`σ` back to zero exactly when $`d\alpha = s^* \sigma`.* -/
 theorem mpullback_sectionMapGraph_eq_zero_iff (hsm : ContMDiff J I ∞ s)
     (α : SmoothForm J B ℝ 1) :
     SmoothForm.mpullback (h.sectionMapGraph hσc hs α) (h.contMDiff_sectionMapGraph hσc hs hsm α)
@@ -267,9 +288,9 @@ theorem mpullback_sectionMapGraph_eq_zero_iff (hsm : ContMDiff J I ∞ s)
       mextDerivₗ J 1 α = SmoothForm.mpullback s hsm σ := by
   rw [h.mpullback_sectionMapGraph hσc hs hsm, sub_eq_zero, eq_comm]
 
-/-- **The moved section pulls `σ` back to zero at a point where `dα = s^* σ`.** This is the
-pointwise form of `mpullback_sectionMapGraph_eq_zero_iff`: moving `s` by a local primitive of
-`s^* σ` on an open set gives a section pulling `σ` back to zero there. -/
+/-- *The moved section pulls {lean}`σ` back to zero at a point where $`d\alpha = s^* \sigma`.* This
+is the pointwise form of {name}`mpullback_sectionMapGraph_eq_zero_iff`: moving {lean}`s` by a local
+primitive of $`s^* \sigma` on an open set gives a section pulling {lean}`σ` back to zero there. -/
 theorem eval₂_mfderiv_sectionMapGraph_eq_zero (hsm : ContMDiff J I ∞ s) (α : SmoothForm J B ℝ 1)
     {b : B} (hα : (mextDerivₗ J 1 α).val b = (SmoothForm.mpullback s hsm σ).val b)
     (v w : TangentSpace J b) :
@@ -281,7 +302,7 @@ theorem eval₂_mfderiv_sectionMapGraph_eq_zero (hsm : ContMDiff J I ∞ s) (α 
     AddSubgroupClass.coe_sub, Pi.sub_apply, hα, sub_self, FunLike.coe_zero,
     Pi.zero_apply]
 
-/-- **The moved section is Lagrangian exactly when `dα = s^* σ`.** -/
+/-- *The moved section is Lagrangian exactly when $`d\alpha = s^* \sigma`.* -/
 theorem isLagrangianMap_sectionMapGraph_iff (hsm : ContMDiff J I ∞ s) (α : SmoothForm J B ℝ 1) :
     hσ.IsLagrangianMap J (h.sectionMapGraph hσc hs α) ↔
       mextDerivₗ J 1 α = SmoothForm.mpullback s hsm σ := by
@@ -290,20 +311,20 @@ theorem isLagrangianMap_sectionMapGraph_iff (hsm : ContMDiff J I ∞ s) (α : Sm
     isIsotropicMap_iff_mpullback_eq_zero (h.contMDiff_sectionMapGraph hσc hs hsm α),
     h.mpullback_sectionMapGraph_eq_zero_iff hσc hs hsm]
 
-/-- **Relative to a Lagrangian section, the Lagrangian sections are the closed one-forms.** If the
-smooth section `s` pulls `σ` back to zero, then `Φ_s ∘ α` is a Lagrangian map exactly when `α` is
-closed. -/
+/-- *Relative to a Lagrangian section, the Lagrangian sections are the closed one-forms.* If the
+smooth section {lean}`s` pulls {lean}`σ` back to zero, then $`\Phi_s \circ \alpha` is a Lagrangian
+map exactly when {lean}`α` is closed. -/
 theorem isLagrangianMap_sectionMapGraph_iff_isClosed (hsm : ContMDiff J I ∞ s)
     (hsσ : SmoothForm.mpullback s hsm σ = 0) (α : SmoothForm J B ℝ 1) :
     hσ.IsLagrangianMap J (h.sectionMapGraph hσc hs α) ↔ α.IsClosed := by
   rw [h.isLagrangianMap_sectionMapGraph_iff hσc hs hsm, hsσ,
     SmoothForm.isClosed_iff_mextDerivₗ_eq_zero]
 
-/-! ### Every section is locally moved from `s` -/
+/-! ### Every section is locally moved from $`s` -/
 
-/-- **Local sections lift through the section map.** Let `s'` be a smooth section of `π` over an
-open set `V`. Near every point of `V` there is a smooth local section `a` of `T*B → B` with
-`Φ_s ∘ a = s'`. -/
+/-- *Local sections lift through the section map.* Let {lean}`s'` be a smooth section of {lean}`π`
+over an open set {lean}`V`. Near every point of {lean}`V` there is a smooth local section $`a` of
+$`T\cdot B \to B` with $`\Phi_s \circ a = s'`. -/
 theorem exists_contMDiffOn_sectionMap_eq (hsm : ContMDiff J I ∞ s) {s' : B → M} {V : Set B}
     (hV : IsOpen V) (hs'm : ContMDiffOn J I ∞ s' V) (hs' : ∀ b ∈ V, π (s' b) = b) {b₀ : B}
     (hb₀ : b₀ ∈ V) :
@@ -323,8 +344,8 @@ theorem exists_contMDiffOn_sectionMap_eq (hsm : ContMDiff J I ∞ s) {s' : B →
     refine ⟨?_, hΦψ⟩
     rw [comp_apply, ← h.proj_sectionMap hσc hs (ψ (s' b)), hΦψ, hs' b hb.1]
 
-/-- Near a point where a smooth map `s'` is the section moved by a one-form `a`, it pulls `σ`
-back to `s^* σ - da` there. -/
+/-- Near a point where a smooth map {lean}`s'` is the section moved by a one-form {lean}`a`, it
+pulls {lean}`σ` back to $`s^* \sigma - da` there. -/
 private theorem mpullback_apply_of_eventuallyEq_sectionMapGraph (hsm : ContMDiff J I ∞ s)
     {s' : B → M} (hs'm : ContMDiff J I ∞ s') {a : SmoothForm J B ℝ 1} {y : B}
     (hy : s' =ᶠ[𝓝 y] h.sectionMapGraph hσc hs a) :
@@ -334,9 +355,9 @@ private theorem mpullback_apply_of_eventuallyEq_sectionMapGraph (hsm : ContMDiff
     (h.contMDiff_sectionMapGraph hσc hs hsm a), h.mpullback_sectionMapGraph hσc hs hsm,
     AddSubgroupClass.coe_sub, Pi.sub_apply]
 
-/-- **A smooth section is locally the section moved by a one-form `a`**: near every point `b`, a
-smooth section `s'` is `Φ_s ∘ a` for a smooth one-form `a` on `B` whose exterior derivative is
-`s^* σ - s'^* σ` near `b`. -/
+/-- *A smooth section is locally the section moved by a one-form $`a`*: near every point {lean}`b`,
+a smooth section {lean}`s'` is $`\Phi_s \circ a` for a smooth one-form $`a` on {lean}`B` whose
+exterior derivative is $`s^* \sigma - s'^* \sigma` near {lean}`b`. -/
 theorem exists_eventually_sectionMapGraph_eq (hsm : ContMDiff J I ∞ s) {s' : B → M}
     (hs'm : ContMDiff J I ∞ s') (hs' : ∀ b, π (s' b) = b) (b : B) :
     ∃ a : SmoothForm J B ℝ 1, ∀ᶠ y in 𝓝 b, h.sectionMapGraph hσc hs a y = s' y ∧

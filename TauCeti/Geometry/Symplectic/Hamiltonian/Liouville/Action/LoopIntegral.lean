@@ -9,68 +9,79 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action variables as loop integrals of a primitive
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, and let `F : M → (ι → ℝ)` be a smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Their flows generate an action
-`v • y` of `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, and let
+$`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions with
+complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
 
-Let `s` be a local section of `F`, `F (s c) = c`, and let `λ` be a family of periods along it,
-`λ(c) • s(c) = s(c)`. Each period gives a closed curve through `s c` in the level `F⁻¹(c)`,
+Let $`s` be a local section of $`F`, $`F(s(c)) = c`, and let $`\lambda` be a family of periods along
+it, $`\lambda(c) \cdot s(c) = s(c)`. Each period gives a closed curve through $`s(c)` in the level
+$`F^{-1}(c)`,
 
-`γ_c(τ) = (τ λ(c)) • s(c)`, `τ ∈ [0, 1]`.
+$`\gamma_c(\tau) = (\tau \lambda(c)) \cdot s(c)`, $`\tau \in [0, 1]`.
 
-Suppose that `σ = -dβ` along these level sets for a one-form `β`, as for the Liouville form of a
-cotangent bundle, whose canonical symplectic form is `ω = -dλ`
-(`TauCeti.CotangentBundle.symplecticForm_eq_neg_mextDeriv`). This file proves that the loop
-integrals of `β` are action functions for the period family:
+Suppose that $`\sigma = -d\beta` along these level sets for a one-form $`\beta`, as for the
+Liouville form of a cotangent bundle, whose canonical symplectic form is $`\omega = -d\lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville")}`TauCeti.CotangentBundle.symplecticForm_eq_neg_mextDeriv`).
+This file proves that the loop integrals of $`\beta` are action functions for the period family:
 
-`d((2π)⁻¹ ∮_{γ_c} β) = (2π)⁻¹ ∑ⱼ λⱼ(c) dcⱼ`
+$`d\left((2\pi)^{-1} \oint_{\gamma_c} \beta\right) = (2\pi)^{-1} \sum_j \lambda_j(c) \, dc_j`
 
-(`hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction`, in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`).
-This holds for any family of periods, including zero or non-primitive ones. When the periods
-`λ⁽¹⁾, …, λ⁽ⁿ⁾` form a basis of the full period lattice at each `c`, the corresponding loop
-integrals are action variables of the Liouville–Arnold theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`): such
-action variables are characterized by this differential and are locally unique up to integral
-affine changes (`TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`). So in an exact
-neighbourhood of a Liouville torus the classical formula `Iᵢ = (2π)⁻¹ ∮_{γᵢ} p dq`, over loops
-`γᵢ` whose periods form a lattice basis, gives the actions.
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction)}`hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`). This holds for any family of periods,
+including zero or non-primitive ones. When the periods $`\lambda^{(1)}, \dots, \lambda^{(n)}` form a
+basis of the full period lattice at each $`c`, the corresponding loop integrals are action variables
+of the Liouville–Arnold theorem
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`): such
+action variables are characterized by this differential and are locally unique up to integral affine
+changes
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Uniqueness")}`TauCeti.exists_eq_mulVec_add_of_forall_eq_transposeLattice`).
+So in an exact neighbourhood of a Liouville torus the classical formula
+$`I_i = (2\pi)^{-1} \oint_{\gamma_i} p \, dq`, over loops $`\gamma_i` whose periods form a lattice
+basis, gives the actions.
 
-The computation sweeps the loops over a `C²` curve `κ` of values: the map
-`u(r, τ) = (τ λ(κ r)) • s(κ r)` is a cylinder between the loops over `κ 0` and `κ 1`. Its two other
-sides are the curve `r ↦ s(κ r)` traversed twice, since `0 • y = y` and `λ(κ r) • s(κ r) = s(κ r)`,
-so Stokes' formula for the cylinder (`TauCeti.rectangleIntegral_mextDeriv`) makes the difference
-of the two loop integrals the integral of `-σ` over `u`. Moving `s ∘ κ` by the flow action changes
-its pullback of `σ` by `∑ᵢ dhᵢ ∧ d(Fᵢ ∘ s ∘ κ)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`), and `s ∘ κ` does
-not depend on `τ`, so
+The computation sweeps the loops over a $`C^2` curve $`\kappa` of values: the map
+$`u(r, \tau) = (\tau \lambda(\kappa(r))) \cdot s(\kappa(r))` is a cylinder between the loops over
+$`\kappa 0` and $`\kappa 1`. Its two other sides are the curve $`r \mapsto s(\kappa r)` traversed
+twice, since $`0 \cdot y = y` and $`\lambda(\kappa(r)) \cdot s(\kappa(r)) = s(\kappa(r))`, so
+Stokes' formula for the cylinder ({name}`TauCeti.rectangleIntegral_mextDeriv`) makes the difference
+of the two loop integrals the integral of $`-\sigma` over $`u`. Moving $`s \circ \kappa` by the flow
+action changes its pullback of $`\sigma` by $`\sum_i dh_i \wedge d(F_i \circ s \circ \kappa)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`), and
+$`s \circ \kappa` does not depend on $`\tau`, so
 
-`σ(∂_r u, ∂_τ u) = -λ(κ r) ⬝ᵥ κ'(r)`
+$`\sigma(\partial_r u, \partial_\tau u) = -\lambda(\kappa(r)) \cdot \kappa'(r)`
 
-(`eval₂_mfderiv_hamiltonianFlowAction_smul_comp`). Hence the change of the loop integral along `κ`
-is the integral of the period one-form `∑ⱼ λⱼ dcⱼ` along `κ`.
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_smul_comp)}`eval₂_mfderiv_hamiltonianFlowAction_smul_comp`).
+Hence the change of the loop integral along $`\kappa` is the integral of the period one-form
+$`\sum_j \lambda_j \, dc_j` along $`\kappa`.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `eval₂_mfderiv_hamiltonianFlowAction_smul_comp`: the area density of the cylinder swept by the
-  loops over a curve of values is `-λ(κ r) ⬝ᵥ κ'(r)`.
-* `pathIntegral_sub_pathIntegral_hamiltonianFlowAction_eq_integral`:
-  `∮_{γ_(κ 1)} β - ∮_{γ_(κ 0)} β = ∫₀¹ λ(κ r) ⬝ᵥ κ'(r) dr`.
-* `hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction`: `(2π)⁻¹ ∮_{γ_c} β` is an action
-  function for the period family.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_smul_comp)}`eval₂_mfderiv_hamiltonianFlowAction_smul_comp`:
+  the area density of the cylinder swept by the loops over a curve of values is
+  $`-\lambda(\kappa(r)) \cdot \kappa'(r)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.pathIntegral_sub_pathIntegral_hamiltonianFlowAction_eq_integral)}`pathIntegral_sub_pathIntegral_hamiltonianFlowAction_eq_integral`:
+  $`\oint_{\gamma_{\kappa(1)}} \beta - \oint_{\gamma_{\kappa(0)}} \beta = \int_0^1 \lambda(\kappa(r)) \cdot \kappa'(r) \, dr`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction)}`hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction`:
+  $`(2\pi)^{-1} \oint_{\gamma_c} \beta` is an action function for the period family.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
-  Mathematics 60, Springer, 1989, Section 50 (the action variables `I = (2π)⁻¹ ∮ p dq`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
+  Mathematics 60, Springer, 1989, Section 50 (the action variables
+  $`I = (2\pi)^{-1} \oint p \, dq`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -97,13 +108,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 include hσ hF hcomm hc
 
-/-- **The area density of the cylinder swept by the loops over a curve of values.** Let `κ` be a
-curve of values of `F` with `F (s (κ r)) = κ r`. If `κ`, `s ∘ κ` and `λ ∘ κ` are differentiable
-at `r`, then the map `u(r, τ) = (τ λ(κ r)) • s(κ r)` satisfies
+/-- *The area density of the cylinder swept by the loops over a curve of values.* Let {lean}`κ` be a
+curve of values of {lean}`F` with {lean}`∀ r, F (s (κ r)) = κ r`. If {lean}`κ`, $`s \circ \kappa`
+and $`\lambda \circ \kappa` are differentiable at $`r`, then the map
+$`u(r, \tau) = (\tau \lambda(\kappa(r))) \cdot s(\kappa(r))` satisfies
 
-`σ(∂_r u, ∂_τ u) = -λ(κ r) ⬝ᵥ κ'(r)`
+$`\sigma(\partial_r u, \partial_\tau u) = -\lambda(\kappa(r)) \cdot \kappa'(r)`
 
-at `(r, τ)`. No period condition on `λ` is needed. -/
+at $`(r, \tau)`. No period condition on $`\lambda` is needed. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_smul_comp {κ : ℝ → ι → ℝ} (hFs : ∀ r, F (s (κ r)) = κ r)
     {z : ℝ × ℝ} (hκ : DifferentiableAt ℝ κ z.1) (hsκ : MDifferentiableAt 𝓘(ℝ, ℝ) I (s ∘ κ) z.1)
     (hpκ : DifferentiableAt ℝ (p ∘ κ) z.1) :
@@ -165,11 +177,12 @@ theorem eval₂_mfderiv_hamiltonianFlowAction_smul_comp {κ : ℝ → ι → ℝ
   -- `dotProduct_zero` does not rewrite here, as the vector `(1, 0)` lives in a tangent space.
   exact (congrArg (· - _) (dotProduct_zero _)).trans (zero_sub _)
 
-/-- **The change of the loop integrals along a curve of values.** Let `s` be a `C²` section of
-`F` over `D`, let `λ` be a `C²` family of periods along it, and let `β` be a `C¹` one-form with
-`dβ = -σ` on the orbits of the points `s c`. For a `C²` curve `κ` in `D`, the integrals of `β`
-around the closed curves `τ ↦ (τ λ(c)) • s(c)` at the two ends of `κ` differ by the integral of
-the period one-form `∑ⱼ λⱼ dcⱼ` along `κ`. -/
+/-- *The change of the loop integrals along a curve of values.* Let {lean}`s` be a $`C^2` section of
+{lean}`F` over {lean}`D`, let $`\lambda` be a $`C^2` family of periods along it, and let {lean}`β`
+be a $`C^1` one-form with $`d\beta = -\sigma` on the orbits of the points $`s(c)`. For a $`C^2`
+curve {lean}`κ` in {lean}`D`, the integrals of {lean}`β` around the closed curves
+$`\tau \mapsto (\tau \lambda(c)) \cdot s(c)` at the two ends of {lean}`κ` differ by the integral of
+the period one-form $`\sum_j \lambda_j \, dc_j` along {lean}`κ`. -/
 theorem pathIntegral_sub_pathIntegral_hamiltonianFlowAction_eq_integral
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I 2 s D) (hFs : ∀ c ∈ D, F (s c) = c)
     (hp : ContDiffOn ℝ 2 p D)
@@ -215,17 +228,20 @@ theorem pathIntegral_sub_pathIntegral_hamiltonianFlowAction_eq_integral
           intervalIntegral.integral_congr fun t _ ↦ hneg (r, t)
     _ = _ := by simp
 
-/-- **Loop integrals of a primitive are action functions.** Let `s` be a `C²` section of `F` over
-an open set `D`, let `λ` be a `C²` family of periods along it, and let `β` be a `C¹` one-form with
-`dβ = -σ` on the orbits of the points `s c`. Then the function
+/-- *Loop integrals of a primitive are action functions.* Let {lean}`s` be a $`C^2` section of
+{lean}`F` over an open set {lean}`D`, let $`\lambda` be a $`C^2` family of periods along it, and let
+{lean}`β` be a $`C^1` one-form with $`d\beta = -\sigma` on the orbits of the points {lean}`s c`.
+Then the function
 
-`c ↦ (2π)⁻¹ ∮_{γ_c} β`, `γ_c(τ) = (τ λ(c)) • s(c)`, `τ ∈ [0, 1]`,
+$`c \mapsto (2\pi)^{-1} \oint_{\gamma_c} \beta`, $`\gamma_c(\tau) = (\tau \lambda(c)) \cdot s(c)`,
+$`\tau \in [0, 1]`,
 
-has differential `(2π)⁻¹ ∑ⱼ λⱼ(c) dcⱼ` at every `c ∈ D`: it is an action function for the period
-family `λ`, which may be any family of periods. When the families `λ⁽¹⁾, …, λ⁽ⁿ⁾` form a basis of
-the full period lattice, the corresponding functions are Liouville–Arnold action coordinates,
-locally unique up to integral affine changes. For the Liouville form `β = p dq` of a cotangent
-bundle this is the formula `Iᵢ = (2π)⁻¹ ∮_{γᵢ} p dq` for the action variables. -/
+has differential $`(2\pi)^{-1} \sum_j \lambda_j(c) \, dc_j` at every $`c \in D`: it is an action
+function for the period family $`\lambda`, which may be any family of periods. When the families
+$`\lambda^{(1)}, \dots, \lambda^{(n)}` form a basis of the full period lattice, the corresponding
+functions are Liouville–Arnold action coordinates, locally unique up to integral affine changes. For
+the Liouville form $`\beta = p dq` of a cotangent bundle this is the formula
+$`I_i = (2\pi)^{-1} \oint_{\gamma_i} p \, dq` for the action variables. -/
 theorem hasFDerivAt_inv_two_pi_mul_pathIntegral_hamiltonianFlowAction (hD : IsOpen D)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I 2 s D) (hFs : ∀ c ∈ D, F (s c) = c)
     (hp : ContDiffOn ℝ 2 p D)

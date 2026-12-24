@@ -15,98 +15,109 @@ import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
 import TauCeti.Dynamics.PeriodicPts.Persistence
 import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint.Persistence
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making periodic points nondegenerate: one period, and all periods up to a cutoff
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, for instance a chart of a surface
-with its area form, let `φ` be a `C¹` self-map of `V`, `K` a compact set and `k > 0` a period. A
-point `x` with `φ^[k] x = x` is *nondegenerate* when the linearized return map `d(φ^[k])_x` does
-not have `1` as an eigenvalue (`TauCeti.IsNondegenerateFixedPt`). This file shows that, provided
-every point of `K` of period `k` whose least period is smaller than `k` is already nondegenerate,
-for every `ε > 0` there is a smooth compactly supported map `ψ` preserving `ω`, with `φ ∘ ψ` within
-`ε` of `φ` in value and derivative at every point, such that every point of `K` of period `k` for
-`φ ∘ ψ` is nondegenerate
-(`TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`). The support of `ψ`
-lies in any prescribed open neighbourhood of `K`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, for instance a chart of a
+surface with its area form, let $`\varphi` be a $`C^1` self-map of $`V`, $`K` a compact set and
+$`k > 0` a period. A point $`x` with $`\varphi^k x = x` is _nondegenerate_ when the linearized
+return map $`d(\varphi^k)_x` does not have $`1` as an eigenvalue
+({name}`TauCeti.IsNondegenerateFixedPt`). This file shows that, provided every point of $`K` of
+period $`k` whose least period is smaller than $`k` is already nondegenerate, for every
+$`\varepsilon > 0` there is a smooth compactly supported map $`\psi` preserving $`\omega`, with
+$`\varphi \circ \psi` within $`\varepsilon` of $`\varphi` in value and derivative at every point,
+such that every point of $`K` of period $`k` for $`\varphi \circ \psi` is nondegenerate
+({forward}`TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`). The support
+of $`\psi` lies in any prescribed open neighbourhood of $`K`.
 
-The perturbation `ψ` is a composite of time-one maps of compactly supported Hamiltonian flows, so
-it is an element of the compactly supported Hamiltonian group `Ham_c(V, ω)`
-(`TauCeti.SmoothForm.compactHamiltonianGroup`, for the constant form `ω.constSmooth`): the final
-map of a compactly supported Hamiltonian isotopy
-(`TauCeti.SymplecticForm.exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow`). So `φ` and
-`φ ∘ ψ` are isotopic through maps `φ ∘ ψ_t`, as the comparison of their mapping tori and orbit zeta
-functions requires.
+The perturbation $`\psi` is a composite of time-one maps of compactly supported Hamiltonian flows,
+so it is an element of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(V, \omega)`
+({name}`TauCeti.SmoothForm.compactHamiltonianGroup`, for the constant form
+{name}`TauCeti.SymplecticForm.constSmooth` of $`\omega`): the final map of a compactly supported
+Hamiltonian isotopy
+({name}`TauCeti.SymplecticForm.exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow`). So
+$`\varphi` and $`\varphi \circ \psi` are isotopic through maps $`\varphi \circ \psi_t`, as the
+comparison of their mapping tori and orbit zeta functions requires.
 
-This is the step for one period of the induction over the periods `1, …, N` carried out on the
-plane in the section *All periods up to a cutoff* below. The hypothesis at the points of smaller
+This is the step for one period of the induction over the periods $`1, \ldots, N` carried out on the
+plane in the section _All periods up to a cutoff_ below. The hypothesis at the points of smaller
 least period is what the earlier stages of that induction provide once their orbits are made
 nondegenerate in all iterates, by the localized twists of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation`. Since `φ ∘ ψ` is `C¹`-close to
-`φ` everywhere, nondegeneracy reached at the earlier stages persists
-(`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`).
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation`. Since $`\varphi \circ \psi`
+is $`C^1`-close to $`\varphi` everywhere, nondegeneracy reached at the earlier stages persists
+({name}`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`).
 
 The proof is a finite version of Robinson's Baire argument.
 
-* The points of smaller least period are nondegenerate fixed points of `φ^[k]`, hence isolated
-  (`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`). Finitely many small closed balls
-  around them form a compact set `L` on which every point of period `k` is nondegenerate, and the
-  remaining points of period `k` in `K` have least period exactly `k`.
-* A point `x` of least period exactly `k` has a ball `ball x (2 * ρ)` that every orbit starting
-  in it leaves until time `k`, with a margin: `‖φ^[j] y - x‖ ≥ 3 * ρ` for
-  `y ∈ closedBall x (2 * ρ)` and `0 < j < k` (`Continuous.eventually_forall_mul_le_dist_iterate`).
-  Finitely many balls `ball x ρ` cover the points of period `k` of `φ` in `K` away from `L`. The
-  margin keeps the orbit condition for every map whose first `k - 1` iterates are within `ρ / 2`
-  of those of `φ` on these balls, which holds for all maps `C¹`-close enough to `φ`
-  (`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`). Away from the balls
-  and `L`, the map `φ^[k]` moves every point of `K` by at least some `η > 0`, and so do the
-  `k`-th iterates of all maps close enough to `φ`.
-* The balls are treated one at a time. On the ball `ball x (2 * ρ)` a localized Hamiltonian
-  translation makes the points of period `k` in `closedBall x ρ` nondegenerate
-  (`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`). It is chosen
-  so small in `C¹` that the composition stays within the remaining budget of `φ`
-  (`IsCompact.exists_pos_forall_norm_comp_sub_le`) and that the nondegeneracy reached on `L` and
-  on the earlier balls persists (`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`).
+* The points of smaller least period are nondegenerate fixed points of $`\varphi^k`, hence isolated
+  ({name}`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`). Finitely many small closed
+  balls around them form a compact set $`L` on which every point of period $`k` is nondegenerate,
+  and the remaining points of period $`k` in $`K` have least period exactly $`k`.
+* A point $`x` of least period exactly $`k` has a ball $`\operatorname{ball}(x, 2 \cdot \rho)` that
+  every orbit starting in it leaves until time $`k`, with a margin:
+  $`\|\varphi^{j}(y) - x\| \ge 3 \cdot \rho` for $`y \in \operatorname{closedBall}(x, 2 \cdot \rho)`
+  and $`0 < j < k` ({name}`Continuous.eventually_forall_mul_le_dist_iterate`). Finitely many balls
+  $`\operatorname{ball}(x, \rho)` cover the points of period $`k` of $`\varphi` in $`K` away from
+  $`L`. The margin keeps the orbit condition for every map whose first $`k - 1` iterates are within
+  $`\rho / 2` of those of $`\varphi` on these balls, which holds for all maps $`C^1`-close enough to
+  $`\varphi` ({name}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`). Away
+  from the balls and $`L`, the map $`\varphi^k` moves every point of $`K` by at least some
+  $`\eta > 0`, and so do the $`k`-th iterates of all maps close enough to $`\varphi`.
+* The balls are treated one at a time. On the ball $`\operatorname{ball}(x, 2 \cdot \rho)` a
+  localized Hamiltonian translation makes the points of period $`k` in
+  $`\operatorname{closedBall}(x, \rho)` nondegenerate
+  ({name}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`). It is
+  chosen so small in $`C^1` that the composition stays within the remaining budget of $`\varphi`
+  ({name}`IsCompact.exists_pos_forall_norm_comp_sub_le`) and that the nondegeneracy reached on $`L`
+  and on the earlier balls persists
+  ({name}`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`).
 
-**All periods up to a cutoff.** On the plane `ℂ` with its area form, the induction is carried out
-(`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`): for an area-preserving `C¹`
-map `φ`, a compact set `K`, an open neighbourhood `U` of `K` and a cutoff `N`, for every `ε > 0`
-there is a compactly supported area-preserving map `ψ`, supported in `U`, with `φ ∘ ψ` within `ε`
-of `φ` in `C¹`, such that all points of period `1 ≤ k ≤ N` of `φ ∘ ψ` in `K` are nondegenerate. The
-invariant after the stage `n` is that every point of `K` of period at most `n` is a nondegenerate
-fixed point of every iterate `(φ ∘ ψ)^[k]`, `1 ≤ k ≤ N`, fixing it, so that the orbits of period
-at most `n` are nondegenerate in all their covers up to period `N`. It is `C¹`-open
-(`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`). The stage
-`n + 1` has two parts.
+*All periods up to a cutoff.* On the plane $`\mathbb{C}` with its area form, the induction is
+carried out ({forward}`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`): for an
+area-preserving $`C^1` map $`\varphi`, a compact set $`K`, an open neighbourhood $`U` of $`K` and a
+cutoff $`N`, for every $`\varepsilon > 0` there is a compactly supported area-preserving map
+$`\psi`, supported in $`U`, with $`\varphi \circ \psi` within $`\varepsilon` of $`\varphi` in
+$`C^1`, such that all points of period $`1 \le k \le N` of $`\varphi \circ \psi` in $`K` are
+nondegenerate. The invariant after the stage $`n` is that every point of $`K` of period at most $`n`
+is a nondegenerate fixed point of every iterate $`(\varphi \circ \psi)^k`, $`1 \le k \le N`, fixing
+it, so that the orbits of period at most $`n` are nondegenerate in all their covers up to period
+$`N`. It is $`C^1`-open
+({name}`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`). The stage
+$`n + 1` has two parts.
 
-* The one-period step makes the points of period `n + 1` in `K` nondegenerate, by a perturbation
-  small enough to keep the invariant at `n`.
-* The points of `K` of least period `n + 1` lie on finitely many orbits. A localized twist at one
-  point of each orbit (`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`)
-  makes no nonzero power of its return map have the eigenvalue `1`, so the orbit is nondegenerate
-  in all its covers, at every point of the orbit
-  (`TauCeti.isNondegenerateFixedPt_iterate_apply_iterate_iff`). The twists fix the orbits of all the
-  points of period `n + 1` in `K`, and, being small, create no new ones
-  (`IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`). The twists need the return maps to
-  have determinant one, which holds for an area-preserving map of the plane
-  (`TauCeti.BilinForm.IsIsometry.det_eq_one_of_isAlt`).
+* The one-period step makes the points of period $`n + 1` in $`K` nondegenerate, by a perturbation
+  small enough to keep the invariant at $`n`.
+* The points of $`K` of least period $`n + 1` lie on finitely many orbits. A localized twist at one
+  point of each orbit
+  ({name}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`) makes no nonzero
+  power of its return map have the eigenvalue $`1`, so the orbit is nondegenerate in all its covers,
+  at every point of the orbit ({name}`TauCeti.isNondegenerateFixedPt_iterate_apply_iterate_iff`).
+  The twists fix the orbits of all the points of period $`n + 1` in $`K`, and, being small, create
+  no new ones ({name}`IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`). The twists need
+  the return maps to have determinant one, which holds for an area-preserving map of the plane
+  ({name}`TauCeti.BilinForm.IsIsometry.det_eq_one_of_isAlt`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`: given nondegeneracy
-  at the points of smaller least period, for every `ε > 0` some perturbation in `Ham_c(V, ω)`,
-  supported in `U` and `ε`-close in `C¹`, makes the points of period `k` in a compact set
-  nondegenerate.
-* `TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`: on the plane, for every
-  `ε > 0` some perturbation in `Ham_c(ℂ, ω)` of an area-preserving map, supported in `U` and
-  `ε`-close in `C¹`, makes all its points of period at most `N` in a compact set nondegenerate.
+* {forward}`TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`: given
+  nondegeneracy at the points of smaller least period, for every $`\varepsilon > 0` some
+  perturbation in $`\operatorname{Ham}_c(V, \omega)`, supported in $`U` and $`\varepsilon`-close in
+  $`C^1`, makes the points of period $`k` in a compact set nondegenerate.
+* {forward}`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`: on the plane, for
+  every $`\varepsilon > 0` some perturbation in $`\operatorname{Ham}_c(\mathbb{C}, \omega)` of an
+  area-preserving map, supported in $`U` and $`\varepsilon`-close in $`C^1`, makes all its points of
+  period at most $`N` in a compact set nondegenerate.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the genericity of nondegenerate periodic points of conservative maps by local
   perturbations, one period at a time.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893, for the role of nondegenerate periodic orbits.
 -/
 
@@ -122,14 +133,16 @@ open scoped _root_.Manifold
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- The perturbations built in this file: smooth maps preserving `ω` that are the identity outside
-a compact subset of `U`, and are elements of the compactly supported Hamiltonian group of `ω`. -/
+/-- The perturbations built in this file: smooth maps preserving {lean}`ω` that are the identity
+outside a compact subset of {lean}`U`, and are elements of the compactly supported Hamiltonian group
+of {lean}`ω`. -/
 private def IsPerturbation (U : Set V) (ψ : V → V) : Prop :=
   ContDiff ℝ (⊤ : ℕ∞) ψ ∧ (∀ x u v, ω (fderiv ℝ ψ x u) (fderiv ℝ ψ x v) = ω u v) ∧
     (∃ S, IsCompact S ∧ S ⊆ U ∧ ∀ w ∉ S, ψ w = w) ∧
     ∃ Φ ∈ SmoothForm.compactHamiltonianGroup (ω.constSmooth : SmoothForm 𝓘(ℝ, V) V ℝ 2), ⇑Φ = ψ
 
-/-- Every point of `A` of period `k` for `g` is a nondegenerate fixed point of `g^[k]`. -/
+/-- Every point of {lean}`A` of period {lean}`k` for {lean}`g` is a nondegenerate fixed point of
+$`g^k`. -/
 private def NondegenerateOn (g : V → V) (k : ℕ) (A : Set V) : Prop :=
   ∀ x ∈ A, IsFixedPt g^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, V) g^[k] x
 
@@ -147,7 +160,7 @@ private theorem IsPerturbation.comp {U : Set V} {ψ₁ ψ₂ : V → V} (h₁ : 
   rw [mem_union, not_or] at hw
   simp [hid₂ w hw.2, hid₁ w hw.1]
 
-/-- The perturbations of this file in terms of the support of their displacement `ψ w - w`. -/
+/-- The perturbations of this file in terms of the support of their displacement $`\psi w - w`. -/
 private theorem isPerturbation_iff {U : Set V} {ψ : V → V} :
     IsPerturbation ω U ψ ↔ ContDiff ℝ (⊤ : ℕ∞) ψ ∧
       (∀ x u v, ω (fderiv ℝ ψ x u) (fderiv ℝ ψ x v) = ω u v) ∧
@@ -165,7 +178,7 @@ private theorem isPerturbation_iff {U : Set V} {ψ : V → V} :
     (closure_minimal hsupp hS.isClosed).trans hSU⟩
 
 /-- The time-one map of a smooth compactly supported Hamiltonian that is the identity outside a
-compact subset `S` of `U` is one of the perturbations of this file. -/
+compact subset {lean}`S` of {lean}`U` is one of the perturbations of this file. -/
 private theorem isPerturbation_hamiltonianFlow {H : V → ℝ} (hH : ContDiff ℝ (⊤ : ℕ∞) H)
     (hHc : HasCompactSupport H) {L : NNReal} (hX : LipschitzWith L (ω.hamiltonianVectorField H))
     {U S : Set V} (hS : IsCompact S) (hSU : S ⊆ U)
@@ -175,11 +188,12 @@ private theorem isPerturbation_hamiltonianFlow {H : V → ℝ} (hH : ContDiff �
       1).of_le (by simp)), ω.apply_fderiv_hamiltonianFlow H hX (hH.of_le (by simp)) 1,
     ⟨S, hS, hSU, hid⟩, ω.exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow hH hHc hX 1⟩
 
-/-- **One ball at a time.** Let the points of period `k` of `φ` in a compact set `L` be
-nondegenerate, and let `ball x (2 * ρ x)`, `x ∈ t`, be balls that every orbit of every map
-`δ₀`-close to `φ` in `C¹` starting in them leaves until time `k`. For every `0 < τ ≤ δ₀` some
-perturbation `ψ` makes `φ ∘ ψ` `τ`-close to `φ` in `C¹` and its points of period `k` in `L`
-and in the balls `closedBall x (ρ x)` nondegenerate. -/
+/-- *One ball at a time.* Let the points of period {lean}`k` of {lean}`φ` in a compact set {lean}`L`
+be nondegenerate, and let $`\operatorname{ball}(x, 2 \cdot \rho(x))`, $`x \in t`, be balls that
+every orbit of every map {lean}`δ₀`-close to {lean}`φ` in $`C^1` starting in them leaves until time
+{lean}`k`. For every $`0 < \tau \le \delta_0` some perturbation $`\psi` makes $`\varphi \circ \psi`
+{lean}`τ`-close to {lean}`φ` in $`C^1` and its points of period {lean}`k` in {lean}`L` and in the
+balls $`\operatorname{closedBall}(x, \rho(x))` nondegenerate. -/
 private theorem exists_isPerturbation_of_finset {φ : V → V} (hφ : ContDiff ℝ 1 φ) {k : ℕ}
     (hk : 0 < k) {U L : Set V} (hL : IsCompact L) (hLnd : NondegenerateOn φ k L) (t : Finset V)
     {ρ : V → ℝ} (hρ0 : ∀ x ∈ t, 0 < ρ x) (hρU : ∀ x ∈ t, closedBall x (2 * ρ x) ⊆ U) {δ₀ : ℝ}
@@ -238,10 +252,11 @@ private theorem exists_isPerturbation_of_finset {φ : V → V} (hφ : ContDiff �
     · exact hnd x hx hfix
     · exact hpers' x (Or.inr hx) hfix
 
-/-- **Points of least period `k`.** Let the points of period `k` of `φ` in a compact set `L` be
-nondegenerate, and let every point of period `k` of `φ` in a compact set `K ⊆ U` have least period
-`k`. Some perturbation `ψ` makes `φ ∘ ψ` `ε`-close to `φ` in `C¹` and its points of period `k` in
-`K ∪ L` nondegenerate. -/
+/-- *Points of least period {lean}`k`.* Let the points of period {lean}`k` of {lean}`φ` in a compact
+set {lean}`L` be nondegenerate, and let every point of period {lean}`k` of {lean}`φ` in a compact
+set $`K \subseteq U` have least period {lean}`k`. Some perturbation $`\psi` makes
+$`\varphi \circ \psi` {lean}`ε`-close to {lean}`φ` in $`C^1` and its points of period {lean}`k` in
+$`K \cup L` nondegenerate. -/
 private theorem exists_isPerturbation_of_forall_ne {φ : V → V} (hφ : ContDiff ℝ 1 φ) {k : ℕ}
     (hk : 0 < k) {K L U : Set V} (hK : IsCompact K) (hL : IsCompact L) (hU : IsOpen U)
     (hKU : K ⊆ U) (hLnd : NondegenerateOn φ k L)
@@ -299,14 +314,16 @@ private theorem exists_isPerturbation_of_forall_ne {φ : V → V} (hφ : ContDif
       linarith [hηK₀ x ⟨hx, hxt⟩]
   · exact hnd x (Or.inl hx) hfix
 
-/-- **Making the periodic points of one period nondegenerate.** Let `φ` be a `C¹` self-map of a
-finite-dimensional symplectic vector space `(V, ω)`, let `k > 0`, let `K` be a compact set and `U`
-an open neighbourhood of `K`. Suppose that every point `x ∈ K` with `φ^[k] x = x` whose least
-period is smaller than `k`, that is `φ^[j] x = x` for some `0 < j < k`, is a nondegenerate fixed
-point of `φ^[k]`. For every `ε > 0` there is a smooth map `ψ` preserving `ω` and equal to the
-identity outside a compact subset of `U`, an element of the compactly supported Hamiltonian group
-of `ω`, such that `φ ∘ ψ` is within `ε` of `φ` in value and derivative at every point, and every
-point `x ∈ K` with `(φ ∘ ψ)^[k] x = x` is a nondegenerate fixed point of `(φ ∘ ψ)^[k]`. -/
+/-- *Making the periodic points of one period nondegenerate.* Let {lean}`φ` be a $`C^1` self-map of
+a finite-dimensional symplectic vector space $`(V, \omega)`, let $`k > 0`, let {lean}`K` be a
+compact set and {lean}`U` an open neighbourhood of {lean}`K`. Suppose that every point $`x \in K`
+with $`\varphi^k x = x` whose least period is smaller than {lean}`k`, that is $`\varphi^j x = x` for
+some $`0 < j < k`, is a nondegenerate fixed point of $`\varphi^k`. For every $`\varepsilon > 0`
+there is a smooth map $`\psi` preserving {lean}`ω` and equal to the identity outside a compact
+subset of {lean}`U`, an element of the compactly supported Hamiltonian group of {lean}`ω`, such that
+$`\varphi \circ \psi` is within {lean}`ε` of {lean}`φ` in value and derivative at every point, and
+every point $`x \in K` with $`(\varphi \circ \psi)^k x = x` is a nondegenerate fixed point of
+$`(\varphi \circ \psi)^k`. -/
 theorem exists_forall_isNondegenerateFixedPt_iterate_comp {φ : V → V} (hφ : ContDiff ℝ 1 φ)
     {k : ℕ} (hk : 0 < k) {K U : Set V} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     (hlow : ∀ x ∈ K, IsFixedPt φ^[k] x → (∃ j, 0 < j ∧ j < k ∧ IsFixedPt φ^[j] x) →
@@ -360,11 +377,12 @@ open scoped _root_.Manifold
 
 /-! ### All periods up to a cutoff -/
 
-/-- Twisting finitely many periodic orbits of an area-preserving map of the plane. Let `p i` be
-finitely many points of period `k` of `g` in the open set `U`, on pairwise distinct orbits of least
-period `k`, all of whose orbit points lie in the finite set `O`. For every `τ > 0` some perturbation
-`ψ` supported in `U` fixes every point of `O`, keeps `g ∘ ψ` within `τ` of `g` in `C¹`, and makes
-each `p i` a nondegenerate fixed point of every iterate `(g ∘ ψ)^[k * m]`, `m ≠ 0`. -/
+/-- Twisting finitely many periodic orbits of an area-preserving map of the plane. Let $`p(i)` be
+finitely many points of period {lean}`k` of {lean}`g` in the open set {lean}`U`, on pairwise
+distinct orbits of least period {lean}`k`, all of whose orbit points lie in the finite set
+{lean}`O`. For every $`\tau > 0` some perturbation $`\psi` supported in {lean}`U` fixes every point
+of {lean}`O`, keeps $`g \circ \psi` within {lean}`τ` of {lean}`g` in $`C^1`, and makes each $`p(i)`
+a nondegenerate fixed point of every iterate {forward_lean}`(g ∘ ψ)^[k * m]`, $`m \ne 0`. -/
 private theorem exists_isPerturbation_forall_isNondegenerateFixedPt {g : ℂ → ℂ}
     (hg : ContDiff ℝ 1 g)
     (hgω : ∀ x u v, stdComplexSymplecticForm (fderiv ℝ g x u) (fderiv ℝ g x v) =
@@ -426,10 +444,11 @@ private theorem exists_isPerturbation_forall_isNondegenerateFixedPt {g : ℂ →
   exact ((Module.End.isUnit_iff _).1
     ((LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hBdet m hm)))).1
 
-/-- The twisting step on the plane. Let `g` be area preserving, with the points of `K` of period
-at most `n` nondegenerate in all covers up to period `N`, and all points of `K` of period `n + 1`
-nondegenerate. Localized twists at one point of each orbit of least period `n + 1` through `K` make
-these orbits nondegenerate in all their covers too, by an arbitrarily `C¹`-small perturbation. -/
+/-- The twisting step on the plane. Let {lean}`g` be area preserving, with the points of {lean}`K`
+of period at most {lean}`n` nondegenerate in all covers up to period {lean}`N`, and all points of
+{lean}`K` of period $`n + 1` nondegenerate. Localized twists at one point of each orbit of least
+period $`n + 1` through {lean}`K` make these orbits nondegenerate in all their covers too, by an
+arbitrarily $`C^1`-small perturbation. -/
 private theorem exists_twist {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g)
     (hgω : ∀ x u v, stdComplexSymplecticForm (fderiv ℝ g x u) (fderiv ℝ g x v) =
       stdComplexSymplecticForm u v)
@@ -492,9 +511,10 @@ private theorem exists_twist {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g)
     (fun _ ↦ (hg₂ _).mdifferentiableAt) j).2 (hnd i m hm)
 
 /-- One step of the induction over the periods on the plane: from nondegeneracy of the periods at
-most `n` in all covers up to period `N`, reach it for the periods at most `n + 1`, by an arbitrarily
-`C¹`-small perturbation. First the points of period `n + 1` are made nondegenerate, then the orbits
-of least period `n + 1` are twisted to make their covers nondegenerate. -/
+most {lean}`n` in all covers up to period {lean}`N`, reach it for the periods at most $`n + 1`, by
+an arbitrarily $`C^1`-small perturbation. First the points of period $`n + 1` are made
+nondegenerate, then the orbits of least period $`n + 1` are twisted to make their covers
+nondegenerate. -/
 private theorem exists_step {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g)
     (hgω : ∀ x u v, stdComplexSymplecticForm (fderiv ℝ g x u) (fderiv ℝ g x v) =
       stdComplexSymplecticForm u v)
@@ -526,8 +546,9 @@ private theorem exists_step {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g)
     (add_halves ε).le
   exact ⟨ψ₁ ∘ ψ₂, hψ₁.comp _ hψ₂, h₀, h₁, hP₂⟩
 
-/-- The induction over the periods on the plane: for every `n ≤ N` an arbitrarily `C¹`-small
-perturbation makes the periods at most `n` nondegenerate in all covers up to period `N`. -/
+/-- The induction over the periods on the plane: for every $`n \le N` an arbitrarily $`C^1`-small
+perturbation makes the periods at most {lean}`n` nondegenerate in all covers up to period {lean}`N`.
+-/
 private theorem exists_isNondegenerateCoversUpToPeriod {φ : ℂ → ℂ} (hφ : ContDiff ℝ 1 φ)
     (hφω : ∀ x u v, stdComplexSymplecticForm (fderiv ℝ φ x u) (fderiv ℝ φ x v) =
       stdComplexSymplecticForm u v)
@@ -549,13 +570,14 @@ private theorem exists_isNondegenerateCoversUpToPeriod {φ : ℂ → ℂ} (hφ :
     obtain ⟨h₂₀, h₂₁⟩ := norm_sub_and_norm_fderiv_sub_le_of_add_le h₀₀ h₀₁ h₀ h₁ (add_halves ε).le
     exact ⟨ψ₀ ∘ ψ, hψ₀.comp _ hψ, h₂₀, h₂₁, hP⟩
 
-/-- **Making all periodic points up to a period cutoff nondegenerate.** Let `φ` be a `C¹` map of
-the plane `ℂ` preserving the area form `ω`, let `K` be a compact set, `U` an open neighbourhood of
-`K` and `N` a period cutoff. For every `ε > 0` there is a smooth map `ψ` preserving `ω` and equal
-to the identity outside a compact subset of `U`, an element of the compactly supported Hamiltonian
-group of `ω`, such that `φ ∘ ψ` is within `ε` of `φ` in value and derivative at every point, and
-for every `1 ≤ k ≤ N` every point `x ∈ K` with
-`(φ ∘ ψ)^[k] x = x` is a nondegenerate fixed point of `(φ ∘ ψ)^[k]`. -/
+/-- *Making all periodic points up to a period cutoff nondegenerate.* Let {lean}`φ` be a $`C^1` map
+of the plane $`\mathbb{C}` preserving the area form $`\omega`, let {lean}`K` be a compact set,
+{lean}`U` an open neighbourhood of {lean}`K` and {lean}`N` a period cutoff. For every
+$`\varepsilon > 0` there is a smooth map $`\psi` preserving $`\omega` and equal to the identity
+outside a compact subset of {lean}`U`, an element of the compactly supported Hamiltonian group of
+$`\omega`, such that $`\varphi \circ \psi` is within {lean}`ε` of {lean}`φ` in value and derivative
+at every point, and for every $`1 \le k \le N` every point $`x \in K` with
+$`(\varphi \circ \psi)^k x = x` is a nondegenerate fixed point of $`(\varphi \circ \psi)^k`. -/
 theorem exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp {φ : ℂ → ℂ}
     (hφ : ContDiff ℝ 1 φ)
     (hφω : ∀ x u v, stdComplexSymplecticForm (fderiv ℝ φ x u) (fderiv ℝ φ x v) =

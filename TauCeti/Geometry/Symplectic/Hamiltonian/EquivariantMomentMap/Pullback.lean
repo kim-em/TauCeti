@@ -11,55 +11,61 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back group-level moment maps along equivariant maps
 
-Let a Lie group `G` act on `(M, σ)` with a group-level moment map `μ : M → 𝔤*`. If `f : N → M` is
-a smooth `G`-equivariant map, then `μ ∘ f` is a group-level moment map for the pulled-back form
-`f^* σ` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback`): an equivariant map sends
+Let a Lie group $`G` act on $`(M, \sigma)` with a group-level moment map
+$`\mu : M \to \mathfrak{g}^*`. If $`f : N \to M` is a smooth $`G`-equivariant map, then
+$`\mu \circ f` is a group-level moment map for the pulled-back form $`f^* \sigma`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback`): an equivariant map sends
 fundamental vector fields to fundamental vector fields
-(`TauCeti.mfderiv_fundamentalVectorField_of_map_smul`), so the infinitesimal moment map condition
-pulls back (`TauCeti.SmoothTwoForm.IsMomentMap.mpullback`), and the defect of `μ ∘ f` is the
-defect of `μ` along `f` (`TauCeti.momentDefect_comp`). In particular an equivariant
-symplectomorphism `f`, for which `f^* σ = τ`, carries group-level moment maps of `(M, σ)` to those
-of `(N, τ)`. For a map `f` which is equivariant and symplectic only on an open set `S`, such as a
-partial diffeomorphism, a group-level moment map `μ'` of `(N, τ)` with `μ (f y₀) = μ' y₀` at some
-`y₀ ∈ S` agrees with `μ ∘ f` on some `G`-invariant open neighbourhood of `y₀`.
+({name}`TauCeti.mfderiv_fundamentalVectorField_of_map_smul`), so the infinitesimal moment map
+condition pulls back ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback`), and the defect of
+$`\mu \circ f` is the defect of $`\mu` along $`f` ({forward}`TauCeti.momentDefect_comp`). In
+particular an equivariant symplectomorphism $`f`, for which $`f^* \sigma = \tau`, carries
+group-level moment maps of $`(M, \sigma)` to those of $`(N, \tau)`. For a map $`f` which is
+equivariant and symplectic only on an open set $`S`, such as a partial diffeomorphism, a group-level
+moment map $`\mu'` of $`(N, \tau)` with $`\mu(f(y_0)) = \mu'(y_0)` at some $`y_0 \in S` agrees with
+$`\mu \circ f` on some $`G`-invariant open neighbourhood of $`y_0`.
 
-Conversely, moment maps on two manifolds can be compared through an equivariant map `Φ : Y → M`
-whose differential carries `σ` to a form `θ` on `Y` at every point of an open set `s`, such as an
-equivariant symplectomorphism between invariant open sets. Moment maps `μ` of `(M, σ)` and `μ'`
-of `(Y, θ)` then satisfy `d⟨μ ∘ Φ - μ', ξ⟩ = 0` on `s`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mfderiv_apply_comp_sub_eq_zero`), so if `μ (Φ y) = μ' y` at
-some `y ∈ s` the two agree on a neighbourhood of `y`
-(`TauCeti.SmoothTwoForm.IsMomentMap.eventually_apply_comp_eq`). Equivariance makes the set
-where they agree invariant, so an equivariant partial diffeomorphism restricts to an invariant
-open neighbourhood of an orbit on which they agree
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
+Conversely, moment maps on two manifolds can be compared through an equivariant map
+$`\Phi : Y \to M` whose differential carries $`\sigma` to a form $`\theta` on $`Y` at every point of
+an open set $`s`, such as an equivariant symplectomorphism between invariant open sets. Moment maps
+$`\mu` of $`(M, \sigma)` and $`\mu'` of $`(Y, \theta)` then satisfy
+$`d\langle\mu \circ \Phi - \mu', \xi\rangle = 0` on $`s`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mfderiv_apply_comp_sub_eq_zero`), so if
+$`\mu(\Phi(y)) = \mu'(y)` at some $`y \in s` the two agree on a neighbourhood of $`y`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_apply_comp_eq`). Equivariance makes the set
+where they agree invariant, so an equivariant partial diffeomorphism restricts to an invariant open
+neighbourhood of an orbit on which they agree
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
 
 ## Main results
 
-* `TauCeti.momentDefect_comp`: the defect of `μ ∘ f` at `(g, y)` is the defect of `μ` at
-  `(g, f y)`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback`: pullback of a group-level moment map
-  along a smooth equivariant map.
-* `exists_isOpen_forall_apply_eq_of_apply_eq`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: along a map which is equivariant and symplectic
-  only on an open set, two group-level moment maps agreeing at one point agree on a `G`-invariant
-  open neighbourhood of it.
-* `TauCeti.SmoothTwoForm.IsMomentMap.eventually_apply_comp_eq`: moment maps matched by an
+* {forward}`TauCeti.momentDefect_comp`: the defect of $`\mu \circ f` at $`(g, y)` is the defect of
+  $`\mu` at $`(g, f(y))`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback`: pullback of a group-level
+  moment map along a smooth equivariant map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isOpen_forall_apply_eq_of_apply_eq)}`exists_isOpen_forall_apply_eq_of_apply_eq`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: along a map which is
+  equivariant and symplectic only on an open set, two group-level moment maps agreeing at one point
+  agree on a $`G`-invariant open neighbourhood of it.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_apply_comp_eq`: moment maps matched by an
   equivariant map whose differential carries one form to the other agree near every point where
   they agree.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`: an equivariant
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`: an equivariant
   symplectic partial diffeomorphism restricts to an invariant neighbourhood of an orbit on which
   two equivariant moment maps agree.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26.
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   Chapters 11 and 12 (momentum maps and their equivariance).
 -/
 
@@ -78,8 +84,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
   [LieGroup I 1 G] {M : Type*} [MulAction G M] {μ : M → Module.Dual 𝕜 (GroupLieAlgebra I G)}
 
-/-- **The defect along an equivariant map.** If `f : N → M` is `G`-equivariant, the defect of
-`μ ∘ f` at `(g, y)` is the defect of `μ` at `(g, f y)`. -/
+/-- *The defect along an equivariant map.* If $`f : N \to M` is {lean}`G`-equivariant, the defect of
+$`\mu \circ f` at $`(g, y)` is the defect of {lean}`μ` at {lean}`(g, f y)`. -/
 theorem momentDefect_comp {N : Type*} [MulAction G N] {f : N → M}
     (hf : ∀ (g : G) (y : N), f (g • y) = g • f y) (g : G) (y : N) :
     momentDefect (μ ∘ f) g y = momentDefect μ g (f y) := by
@@ -103,10 +109,10 @@ attribute [local instance] lieGroupOne
 
 namespace IsEquivariantMomentMap
 
-/-- **Pullback of a group-level moment map along an equivariant map.** If `f : N → M` is a smooth
-`G`-equivariant map and `μ` is a group-level moment map for `σ`, then `μ ∘ f` is a group-level
-moment map for the pullback `f^* σ`. In particular, an equivariant symplectomorphism carries
-group-level moment maps to group-level moment maps. -/
+/-- *Pullback of a group-level moment map along an equivariant map.* If $`f : N \to M` is a smooth
+{lean}`G`-equivariant map and {lean}`μ` is a group-level moment map for {lean}`σ`, then
+$`\mu \circ f` is a group-level moment map for the pullback $`f^* \sigma`. In particular, an
+equivariant symplectomorphism carries group-level moment maps to group-level moment maps. -/
 theorem mpullback {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [CompleteSpace EN]
     [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N]
     [ChartedSpace HN N] [IsManifold IN ∞ N] [MulAction G N] [ContMDiffSMul I IN ∞ G N]
@@ -120,11 +126,12 @@ theorem mpullback {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [
   apply_smul g y := by rw [Function.comp_apply, Function.comp_apply, hfg, h.apply_smul]
 
 open Set Pointwise in
-/-- **Group-level moment maps agree near an orbit along an equivariant symplectic map.** Let
-`f : N → M` be differentiable on an open set `S`, satisfy `f (g • y) = g • f y` for `y ∈ S`, and
-pull `σ` back to `τ` at the points of `S`. Let `μ` and `μ'` be group-level moment maps of `(M, σ)`
-and `(N, τ)` with `μ (f y₀) = μ' y₀` for some `y₀ ∈ S`. Then `μ ∘ f = μ'` on some `G`-invariant
-open neighbourhood of `y₀`. -/
+/-- *Group-level moment maps agree near an orbit along an equivariant symplectic map.* Let
+$`f : N \to M` be differentiable on an open set {lean}`S`, satisfy $`f (g \cdot y) = g \cdot f y`
+for $`y \in S`, and pull {lean}`σ` back to {lean}`τ` at the points of {lean}`S`. Let {lean}`μ` and
+{lean}`μ'` be group-level moment maps of $`(M, \sigma)` and $`(N, \tau)` with
+{lean}`μ (f y₀) = μ' y₀` for some $`y_0 \in S`. Then $`\mu \circ f = \mu'` on some
+{lean}`G`-invariant open neighbourhood of {lean}`y₀`. -/
 theorem exists_isOpen_forall_apply_eq_of_apply_eq {EN HN : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [CompleteSpace EN] [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
     {N : Type*} [TopologicalSpace N] [ChartedSpace HN N] [IsManifold IN ∞ N] [MulAction G N]
@@ -180,10 +187,11 @@ variable {EY HY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] [CompleteS
 
 namespace IsMomentMap
 
-/-- **Moment maps matched by an equivariant map have the same differential.** Let `μ` be a moment
-map of `(M, σ)` and `μ'` one of `(Y, θ)` for the actions of `G` by fundamental vector fields, and
-let `Φ : Y → M` be differentiable at `y`, equivariant at `y`, with differential carrying `σ` to
-`θ` there. Then `d⟨μ ∘ Φ - μ', ξ⟩_y = 0` for every `ξ ∈ 𝔤`. -/
+/-- *Moment maps matched by an equivariant map have the same differential.* Let {lean}`μ` be a
+moment map of $`(M, \sigma)` and {lean}`μ'` one of $`(Y, \theta)` for the actions of {lean}`G` by
+fundamental vector fields, and let $`\Phi : Y \to M` be differentiable at {lean}`y`, equivariant at
+{lean}`y`, with differential carrying {lean}`σ` to {lean}`θ` there. Then
+$`d\langle\mu \circ \Phi - \mu', \xi\rangle_y = 0` for every $`\xi \in \mathfrak{g}`. -/
 theorem mfderiv_apply_comp_sub_eq_zero
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (h' : θ.IsMomentMap (InfinitesimalAction.fundamental I G J Y) μ') {Φ : Y → M} {y : Y}
@@ -198,11 +206,12 @@ theorem mfderiv_apply_comp_sub_eq_zero
     mfderiv_fundamentalVectorField_of_map_smul hΦ
       ((ContMDiffSMul.contMDiff_smul_const (n := 1) y).mdifferentiableAt one_ne_zero) hΦG ζ
 
-/-- **Moment maps matched by an equivariant map agree near a point where they agree.** Let `μ` be
-a moment map of `(M, σ)` and `μ'` one of `(Y, θ)` for the actions of `G` by fundamental vector
-fields, and let `Φ : Y → M` be differentiable on an open set `s`, equivariant at its points, with
-differential carrying `σ` to `θ` there. If `μ (Φ y) = μ' y` at a point `y ∈ s`, then
-`μ (Φ z) = μ' z` for all `z` near `y`. -/
+/-- *Moment maps matched by an equivariant map agree near a point where they agree.* Let {lean}`μ`
+be a moment map of $`(M, \sigma)` and {lean}`μ'` one of $`(Y, \theta)` for the actions of {lean}`G`
+by fundamental vector fields, and let $`\Phi : Y \to M` be differentiable on an open set {lean}`s`,
+equivariant at its points, with differential carrying {lean}`σ` to {lean}`θ` there. If
+{lean}`μ (Φ y) = μ' y` at a point $`y \in s`, then $`\mu(\Phi(z)) = \mu'(z)` for all $`z` near
+{lean}`y`. -/
 theorem eventually_apply_comp_eq [FiniteDimensional ℝ E]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (h' : θ.IsMomentMap (InfinitesimalAction.fundamental I G J Y) μ') {Φ : Y → M} {s : Set Y}
@@ -230,11 +239,11 @@ end IsMomentMap
 
 namespace IsEquivariantMomentMap
 
-/-- **Restricting to where two equivariant moment maps agree.** Let `Ψ : Y → M` be an equivariant
-partial diffeomorphism with invariant source, whose differential carries `σ` to `θ` there, and let
-equivariant moment maps `μ` of `(M, σ)` and `μ'` of `(Y, θ)` agree through `Ψ` at a point `y₀` of
-its source. Then `Ψ` restricts to an invariant open neighbourhood of the orbit of `y₀` on which
-`μ ∘ Ψ = μ'`. -/
+/-- *Restricting to where two equivariant moment maps agree.* Let $`\Psi : Y \to M` be an
+equivariant partial diffeomorphism with invariant source, whose differential carries {lean}`σ` to
+{lean}`θ` there, and let equivariant moment maps {lean}`μ` of $`(M, \sigma)` and {lean}`μ'` of
+$`(Y, \theta)` agree through {lean}`Ψ` at a point {lean}`y₀` of its source. Then {lean}`Ψ` restricts
+to an invariant open neighbourhood of the orbit of {lean}`y₀` on which $`\mu \circ \Psi = \mu'`. -/
 theorem exists_restrOpen_apply_eq [FiniteDimensional ℝ E] (hμ : σ.IsEquivariantMomentMap μ)
     (hμ' : θ.IsEquivariantMomentMap μ') (Ψ : PartialDiffeomorph J I' Y M ∞)
     (hΨG : ∀ (g : G), ∀ y ∈ Ψ.source, g • y ∈ Ψ.source ∧ Ψ (g • y) = g • Ψ y)

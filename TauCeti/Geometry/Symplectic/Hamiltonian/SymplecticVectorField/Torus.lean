@@ -11,70 +11,77 @@ public import TauCeti.Geometry.Symplectic.Flux.Torus
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SymplecticVectorField
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant vector fields on a torus are symplectic but not Hamiltonian
 
-For a finite family of positive periods `p i`, let `Tⁿ = ∀ i, AddCircle (p i)` be the torus, with
-coordinate time forms `dt_j` (`TauCeti.torusTimeForm p j`), and let `σ` be a two-form on `Tⁿ` with
-constant coefficients `β` in the product charts, such as the area form `A dt_0 ∧ dt_1` of the
-two-torus. For a real vector `v`, the constant vector field `v`
-(`TauCeti.torusConstVectorField p v`) has the constant contraction
+For a finite family of positive periods $`p(i)`, let $`T^n = \prod_i \operatorname{AddCircle}(p(i))`
+be the torus, with coordinate time forms $`dt_j` ({lean}`TauCeti.torusTimeForm p j`), and let
+$`\sigma` be a two-form on $`T^n` with constant coefficients $`\beta` in the product charts, such as the area
+form $`A dt_0 \land dt_1` of the two-torus. For a real vector $`v`, the constant vector field $`v`
+({forward}`TauCeti.torusConstVectorField` applied to $`p` and $`v`) has the constant contraction
 
-`ι_v σ = β(v, ·) = ∑ j, β(v, e_j) dt_j`
+$`\iota_v \sigma = \beta(v, \cdot) = \sum_j \beta(v, e_j)\, dt_j`
 
-(`TauCeti.interiorₗ_torusConstVectorField`), a closed one-form. So `v` is a symplectic vector field
-(`TauCeti.torusConstVectorField_mem_symplecticVectorFields`), and its de Rham class `[ι_v σ]` is
-`∑ j, β(v, e_j) [dt_j]` (`TauCeti.interiorClass_torusConstVectorField`). Since the classes
-`[dt_j]` are linearly independent, this class vanishes exactly when `β(v, ·) = 0`
-(`TauCeti.interiorClass_torusConstVectorField_eq_zero_iff`).
+({forward}`TauCeti.interiorₗ_torusConstVectorField`), a closed one-form. So $`v` is a symplectic
+vector field ({forward}`TauCeti.torusConstVectorField_mem_symplecticVectorFields`), and its de Rham
+class $`[\iota_v \sigma]` is $`\sum_j \beta(v, e_j) [dt_j]`
+({forward}`TauCeti.interiorClass_torusConstVectorField`). Since the classes $`[dt_j]` are linearly
+independent, this class vanishes exactly when $`\beta(v, \cdot) = 0`
+({forward}`TauCeti.interiorClass_torusConstVectorField_eq_zero_iff`).
 
-The same condition decides whether `v` is a Hamiltonian vector field, `ι_v σ = df`, for any
-function `f : Tⁿ → ℝ` at all, with no regularity assumed
-(`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_iff`). If `β(v, e_j) ≠ 0`, the
-differential of such an `f` along the `j`-th coordinate circle would be the nonzero constant
-`β(v, e_j)`, so `f` would increase by `β(v, e_j) p j ≠ 0` around that closed circle. Equivalently,
-the de Rham class of `ι_v σ` is detected by its period `β(v, e_j) p j` on the `j`-th coordinate
-circle.
+The same condition decides whether $`v` is a Hamiltonian vector field, $`\iota_v \sigma = df`, for
+any function $`f : T^n \to \mathbb{R}` at all, with no regularity assumed
+({forward}`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_iff`). If
+$`\beta(v, e_j) \ne 0`, the differential of such an $`f` along the $`j`-th coordinate circle would
+be the nonzero constant $`\beta(v, e_j)`, so $`f` would increase by $`\beta(v, e_j) p j \ne 0`
+around that closed circle. Equivalently, the de Rham class of $`\iota_v \sigma` is detected by its
+period $`\beta(v, e_j) p j` on the $`j`-th coordinate circle.
 
-On the two-torus with the area form `A dt_0 ∧ dt_1` the contraction is
-`ι_v σ = A (v 0 dt_1 - v 1 dt_0)`
-(`TauCeti.interiorₗ_torusConstVectorField_smul_torusVolumeForm`), so for unit periods the field
-`∂_x` has `ι_(∂_x) (dx ∧ dy) = dy`, whose period on the circle `s ↦ (0, s)` is `1`. Hence the
-constant field `v` is Hamiltonian exactly when `A = 0` or `v = 0`
-(`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_smul_torusVolumeForm_iff`): for
-`A ≠ 0` the field `∂_x` is symplectic but not of the form `-X_f`. On the plane `ℝ²` the same
-constant field is Hamiltonian, with the linear Hamiltonian `x ↦ ω(v, x)`
-(`TauCeti.SymplecticForm.isMomentMap_translationMomentMap`), and `H¹_dR(ℝ²) = 0`: the class
-`[ι_v σ] ∈ H¹_dR` is exactly what separates the two. The constant field generates the translations
-`x ↦ x + [t v]` (`TauCeti.isMIntegralCurve_torusConstVectorField`), whose flux is this class
-(`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`).
+On the two-torus with the area form $`A dt_0 \land dt_1` the contraction is
+$`\iota_v \sigma = A (v 0 dt_1 - v 1 dt_0)`
+({forward}`TauCeti.interiorₗ_torusConstVectorField_smul_torusVolumeForm`), so for unit periods the
+field $`\partial_x` has $`\iota_{\partial_x} (dx \land dy) = dy`, whose period on the circle
+$`s \mapsto (0, s)` is $`1`. Hence the constant field $`v` is Hamiltonian exactly when $`A = 0` or
+$`v = 0`
+({forward}`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_smul_torusVolumeForm_iff`):
+for $`A \ne 0` the field $`\partial_x` is symplectic but not of the form $`-X_f`. On the plane
+$`\mathbb{R}^2` the same constant field is Hamiltonian, with the linear Hamiltonian
+$`x \mapsto \omega(v, x)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap")}`TauCeti.SymplecticForm.isMomentMap_translationMomentMap`),
+and $`H^1_{dR}(\mathbb{R}^2) = 0`: the class $`[\iota_v \sigma] \in H^1_{dR}` is exactly what
+separates the two. The constant field generates the translations $`x \mapsto x + [t v]`
+({name}`TauCeti.isMIntegralCurve_torusConstVectorField`), whose flux is this class
+({name}`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`).
 
 ## Main results
 
-* `TauCeti.eval₂_torusConstVectorField`: a constant-coefficient two-form `β` pairs the constant
-  vector field `v` with a tangent vector `w` to `β(v, w)`.
-* `TauCeti.interiorₗ_torusConstVectorField`: the contraction of a constant-coefficient two-form
-  with a constant vector field is `∑ j, β(v, e_j) dt_j`.
-* `TauCeti.interiorₗ_torusConstVectorField_eq_fluxForm`: this contraction is the flux form of
-  the translation diffeotopy generated by `v`.
-* `TauCeti.torusConstVectorField_mem_symplecticVectorFields`: constant vector fields are
+* {forward}`TauCeti.eval₂_torusConstVectorField`: a constant-coefficient two-form $`\beta` pairs the
+  constant vector field $`v` with a tangent vector $`w` to $`\beta(v, w)`.
+* {forward}`TauCeti.interiorₗ_torusConstVectorField`: the contraction of a constant-coefficient
+  two-form with a constant vector field is $`\sum_j \beta(v, e_j)\, dt_j`.
+* {forward}`TauCeti.interiorₗ_torusConstVectorField_eq_fluxForm`: this contraction is the flux form
+  of the translation diffeotopy generated by $`v`.
+* {forward}`TauCeti.torusConstVectorField_mem_symplecticVectorFields`: constant vector fields are
   symplectic for constant-coefficient two-forms.
-* `TauCeti.interiorClass_torusConstVectorField`,
-  `TauCeti.interiorClass_torusConstVectorField_eq_zero_iff`: the class `[ι_v σ]`, and when it
-  vanishes.
-* `TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_iff`: a constant vector field is
-  Hamiltonian, for any function, exactly when `β(v, ·) = 0`.
-* `TauCeti.interiorₗ_torusConstVectorField_smul_torusVolumeForm`,
-  `TauCeti.interiorClass_torusConstVectorField_smul_torusVolumeForm`,
-  `TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_smul_torusVolumeForm_iff`: the
-  two-torus with the area form `A dt_0 ∧ dt_1`.
+* {forward}`TauCeti.interiorClass_torusConstVectorField`,
+  {forward}`TauCeti.interiorClass_torusConstVectorField_eq_zero_iff`: the class $`[\iota_v \sigma]`,
+  and when it vanishes.
+* {forward}`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_iff`: a constant vector
+  field is Hamiltonian, for any function, exactly when $`\beta(v, \cdot) = 0`.
+* {forward}`TauCeti.interiorₗ_torusConstVectorField_smul_torusVolumeForm`,
+  {forward}`TauCeti.interiorClass_torusConstVectorField_smul_torusVolumeForm`,
+  {forward}`TauCeti.exists_isHamiltonianVectorField_torusConstVectorField_smul_torusVolumeForm_iff`:
+  the two-torus with the area form $`A dt_0 \land dt_1`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1 (symplectic vector fields that are not Hamiltonian on the torus).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18 (Hamiltonian and symplectic vector fields).
 -/
 
@@ -97,8 +104,8 @@ variable {p v} {σ : SmoothTwoForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)
 variable (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β)
 include hσ
 
-/-- For a two-form `σ` on the torus with constant coefficients `β`, pairing the constant vector
-field `v` with a tangent vector `w` gives `β(v, w)`. -/
+/-- For a two-form {lean}`σ` on the torus with constant coefficients {lean}`β`, pairing the constant
+vector field {lean}`v` with a tangent vector {lean}`w` gives $`\beta(v, w)`. -/
 theorem eval₂_torusConstVectorField (x : ∀ i, AddCircle (p i))
     (w : TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x) :
     SmoothBundleForm.eval₂ σ x (torusConstVectorField p v x) w = β ![v, w] := by
@@ -106,9 +113,9 @@ theorem eval₂_torusConstVectorField (x : ∀ i, AddCircle (p i))
   -- The two sides differ only in that `w` is read in `ι → ℝ` or in the tangent space at `x`.
   rfl
 
-/-- **The contraction with a constant vector field.** For a two-form `σ` on the torus with constant
-coefficients `β`, the contraction `ι_v σ` of the constant vector field `v` is the constant one-form
-`∑ j, β(v, e_j) dt_j`. -/
+/-- *The contraction with a constant vector field.* For a two-form {lean}`σ` on the torus with
+constant coefficients {lean}`β`, the contraction $`\iota_v \sigma` of the constant vector field
+{lean}`v` is the constant one-form $`\sum_j \beta(v, e_j)\, dt_j`. -/
 theorem interiorₗ_torusConstVectorField [DecidableEq ι] :
     σ.interiorₗ (torusConstVectorField p v) =
       ∑ j, β ![v, Pi.single j 1] • torusTimeForm p j := by
@@ -119,10 +126,10 @@ theorem interiorₗ_torusConstVectorField [DecidableEq ι] :
   -- Both sides are `∑ j, β(v, e_j) w j`, with `w` read in `ι → ℝ`.
   exact (β.apply_vecCons_eq_sum_single_right v (w : ι → ℝ)).trans (by simp [mul_comm])
 
-/-- **The contraction with a constant vector field is the flux form of its translations.** For a
-two-form `σ` on the torus with constant coefficients, the contraction `ι_v σ` of the constant
-vector field `v` is the flux form of the translation diffeotopy `x ↦ x + [t v]`, the isotopy
-generated by `v`. -/
+/-- *The contraction with a constant vector field is the flux form of its translations.* For a
+two-form {lean}`σ` on the torus with constant coefficients, the contraction $`\iota_v \sigma` of the
+constant vector field {lean}`v` is the flux form of the translation diffeotopy
+$`x \mapsto x + [t v]`, the isotopy generated by {lean}`v`. -/
 theorem interiorₗ_torusConstVectorField_eq_fluxForm :
     σ.interiorₗ (torusConstVectorField p v) = (torusTranslationDiffeotopy p v).fluxForm σ := by
   refine SmoothForm.degreeOneEquiv.injective (ContMDiffSection.ext fun x ↦
@@ -133,7 +140,7 @@ theorem interiorₗ_torusConstVectorField_eq_fluxForm :
   -- Both sides evaluate `β` on the pair `(v, w)`.
   exact (ContinuousAlternatingMap.curryLeft_apply_apply β v ![w]).symm
 
-/-- **Constant vector fields are symplectic.** For a two-form on the torus with constant
+/-- *Constant vector fields are symplectic.* For a two-form on the torus with constant
 coefficients, the contraction with a constant vector field is closed. -/
 theorem torusConstVectorField_mem_symplecticVectorFields :
     torusConstVectorField p v ∈ σ.symplecticVectorFields := by
@@ -142,9 +149,9 @@ theorem torusConstVectorField_mem_symplecticVectorFields :
     interiorₗ_torusConstVectorField hσ]
   exact (SmoothForm.isClosed_def _).1 (isClosed_sum_smul_torusTimeForm p _)
 
-/-- **The de Rham class of a constant vector field.** For a two-form `σ` on the torus with constant
-coefficients `β`, the class `[ι_v σ]` of the constant vector field `v` is
-`∑ j, β(v, e_j) [dt_j]`. -/
+/-- *The de Rham class of a constant vector field.* For a two-form {lean}`σ` on the torus with
+constant coefficients {lean}`β`, the class $`[\iota_v \sigma]` of the constant vector field
+{lean}`v` is $`\sum_j \beta(v, e_j) [dt_j]`. -/
 theorem interiorClass_torusConstVectorField [DecidableEq ι] :
     σ.interiorClass ⟨torusConstVectorField p v,
         torusConstVectorField_mem_symplecticVectorFields hσ⟩ =
@@ -156,8 +163,8 @@ theorem interiorClass_torusConstVectorField [DecidableEq ι] :
   simp only [Submodule.coe_sum, Submodule.coe_smul, coe_torusTimeClosedForm]
   exact interiorₗ_torusConstVectorField hσ
 
-/-- The class `[ι_v σ]` of a constant vector field vanishes exactly when `β(v, ·) = 0`: the
-classes of the coordinate time forms are linearly independent. -/
+/-- The class $`[\iota_v \sigma]` of a constant vector field vanishes exactly when
+$`\beta(v, \cdot) = 0`: the classes of the coordinate time forms are linearly independent. -/
 theorem interiorClass_torusConstVectorField_eq_zero_iff :
     σ.interiorClass ⟨torusConstVectorField p v,
         torusConstVectorField_mem_symplecticVectorFields hσ⟩ = 0 ↔ ∀ w, β ![v, w] = 0 := by
@@ -168,11 +175,12 @@ theorem interiorClass_torusConstVectorField_eq_zero_iff :
   rw [β.apply_vecCons_eq_sum_single_right]
   simp [show ∀ j, β ![v, Pi.single j 1] = 0 from congrFun h]
 
-/-- **Constant vector fields are not Hamiltonian.** For a two-form `σ` on the torus with constant
-coefficients `β`, the constant vector field `v` is the Hamiltonian vector field of some function,
-`ι_v σ = df`, exactly when `β(v, ·) = 0`; then `f = 0` works. No regularity of `f` is assumed:
-if `β(v, e_j) ≠ 0`, the derivative of `f` along the `j`-th coordinate circle would be the nonzero
-constant `β(v, e_j)`, which is impossible on a closed curve. -/
+/-- *Constant vector fields are not Hamiltonian.* For a two-form {lean}`σ` on the torus with
+constant coefficients {lean}`β`, the constant vector field {lean}`v` is the Hamiltonian vector field
+of some function, $`\iota_v \sigma = df`, exactly when $`\beta(v, \cdot) = 0`; then $`f = 0` works.
+No regularity of $`f` is assumed: if $`\beta(v, e_j) \ne 0`, the derivative of $`f` along the
+$`j`-th coordinate circle would be the nonzero constant $`\beta(v, e_j)`, which is impossible on a
+closed curve. -/
 theorem exists_isHamiltonianVectorField_torusConstVectorField_iff :
     (∃ f : (∀ i, AddCircle (p i)) → ℝ,
         σ.IsHamiltonianVectorField f (torusConstVectorField p v)) ↔ ∀ w, β ![v, w] = 0 := by
@@ -219,22 +227,24 @@ section Area
 
 variable (p : Fin 2 → ℝ) [∀ i, Fact (0 < p i)] (v : Fin 2 → ℝ) (A : ℝ)
 
-/-- **The contraction with a constant vector field on the two-torus.** For the area form
-`A dt_0 ∧ dt_1`, the contraction with the constant vector field `v` is
-`A (v 0 dt_1 - v 1 dt_0)`. For unit periods, `ι_(∂_x) (dx ∧ dy) = dy`. -/
+/-- *The contraction with a constant vector field on the two-torus.* For the area form
+$`A dt_0 \land dt_1`, the contraction with the constant vector field {lean}`v` is
+$`A (v 0 dt_1 - v 1 dt_0)`. For unit periods, $`\iota_{\partial_x} (dx \land dy) = dy`. -/
 theorem interiorₗ_torusConstVectorField_smul_torusVolumeForm :
     SmoothTwoForm.interiorₗ (A • torusVolumeForm p) (torusConstVectorField p v) =
       A • (v 0 • torusTimeForm p 1 - v 1 • torusTimeForm p 0) := by
   rw [interiorₗ_torusConstVectorField_eq_fluxForm (smul_torusVolumeForm_apply_eq_apply_zero p A),
     fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm]
 
-/-- Constant vector fields on the two-torus are symplectic for the area form `A dt_0 ∧ dt_1`. -/
+/-- Constant vector fields on the two-torus are symplectic for the area form $`A dt_0 \land dt_1`.
+-/
 theorem torusConstVectorField_mem_symplecticVectorFields_smul_torusVolumeForm :
     torusConstVectorField p v ∈ SmoothTwoForm.symplecticVectorFields (A • torusVolumeForm p) :=
   torusConstVectorField_mem_symplecticVectorFields (smul_torusVolumeForm_apply_eq_apply_zero p A)
 
-/-- **The de Rham class of a constant vector field on the two-torus.** For the area form
-`A dt_0 ∧ dt_1`, the class of the constant vector field `v` is `A (v 0 [dt_1] - v 1 [dt_0])`. -/
+/-- *The de Rham class of a constant vector field on the two-torus.* For the area form
+$`A dt_0 \land dt_1`, the class of the constant vector field {lean}`v` is
+$`A (v 0 [dt_1] - v 1 [dt_0])`. -/
 theorem interiorClass_torusConstVectorField_smul_torusVolumeForm :
     SmoothTwoForm.interiorClass (A • torusVolumeForm p) ⟨torusConstVectorField p v,
         torusConstVectorField_mem_symplecticVectorFields_smul_torusVolumeForm p v A⟩ =
@@ -248,11 +258,11 @@ theorem interiorClass_torusConstVectorField_smul_torusVolumeForm :
   simp only [Submodule.coe_smul, Submodule.coe_sub, coe_torusTimeClosedForm]
   exact interiorₗ_torusConstVectorField_smul_torusVolumeForm p v A
 
-/-- **Constant vector fields on the two-torus are not Hamiltonian.** For the area form
-`A dt_0 ∧ dt_1`, the constant vector field `v` is the Hamiltonian vector field of some function
-exactly when `A = 0` or `v = 0`. In particular, for unit periods and `A = 1`, the field `∂_x` is
-symplectic but not Hamiltonian, although the constant field `∂_x` of the plane is the Hamiltonian
-vector field of `y`. -/
+/-- *Constant vector fields on the two-torus are not Hamiltonian.* For the area form
+$`A dt_0 \land dt_1`, the constant vector field {lean}`v` is the Hamiltonian vector field of some
+function exactly when $`A = 0` or $`v = 0`. In particular, for unit periods and $`A = 1`, the field
+$`\partial_x` is symplectic but not Hamiltonian, although the constant field $`\partial_x` of the
+plane is the Hamiltonian vector field of $`y`. -/
 theorem exists_isHamiltonianVectorField_torusConstVectorField_smul_torusVolumeForm_iff :
     (∃ f : (∀ i, AddCircle (p i)) → ℝ,
         SmoothTwoForm.IsHamiltonianVectorField (A • torusVolumeForm p) f

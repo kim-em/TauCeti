@@ -14,54 +14,65 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free Hamiltonian torus actions are locally determined by the moment map
 
-Let a commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act on two symplectic
-manifolds `(M₁, σ₁)` and `(M₂, σ₂)`, preserving the forms, with moment maps `μ₁` and `μ₂`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and with `dim M₁ = dim M₂ = 2 dim G`. Let
-`x₁ ∈ M₁` and `x₂ ∈ M₂` be points with `μ₁(x₁) = μ₂(x₂)` near which the actions are free. If `G`
-is connected, then `x₁` and `x₂` have equivariantly symplectomorphic invariant neighbourhoods, by a
-map intertwining the moment maps (`exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot`). No
-compactness is needed.
+Let a commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act on two
+symplectic manifolds $`(M_1, \sigma_1)` and $`(M_2, \sigma_2)`, preserving the forms, with moment
+maps $`\mu_1` and $`\mu_2` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and with
+$`\dim M_1 = \dim M_2 = 2 \dim G`. Let $`x_1 \in M_1` and $`x_2 \in M_2` be points with
+$`\mu_1(x_1) = \mu_2(x_2)` near which the actions are free. If $`G` is connected, then $`x_1` and
+$`x_2` have equivariantly symplectomorphic invariant neighbourhoods, by a map intertwining the
+moment maps
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot)}`exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot`).
+No compactness is needed.
 
 For symplectic toric manifolds, compact and connected with an effective action of a torus, the
 action is free over the interior of the moment polytope, so this is the local model over the open
 face of the polytope in the uniqueness half of Delzant's classification, in which such local
 symplectomorphisms over the faces of the polytope are glued. The local model at every point of the
 polytope, including its interior, is
-`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`, in the same namespace and the module
-on slices of toric manifolds.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Slice")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`,
+in the same namespace and the module on slices of toric manifolds.
 
-The proof compares action–angle coordinates. Through each `x_j` passes a smooth isotropic local
-section `s_j` of `μ_j` over an open set `U ∋ μ_j(x_j)` of `𝔤*`, through free points
-(`exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`). Its angle map
-`Ψ_j(X, c) = exp X • s_j c` (`TauCeti.torusAngleMap`) pulls `σ_j` back to the canonical form
-`ω₀((Y, b), (Y', b')) = b' Y - b Y'` of `𝔤 × 𝔤*`, the same for both manifolds, so it is a local
-diffeomorphism. Two points of `𝔤 × U` have the same image under `Ψ_j` exactly when their actions
-agree and their angles have the same exponential, again a condition independent of `j`. Hence
-`Φ = Ψ₂ ∘ Ψ₁⁻¹` is a well-defined injective local diffeomorphism on the open set `Ψ₁(𝔤 × U)`
-(`exists_partialDiffeomorph_comp_torusAngleMap_eq`). It pulls `σ₂` back to `σ₁`, since both are
-`ω₀` in angle coordinates (`eval₂_mfderiv_of_comp_torusAngleMap_eq`), it is equivariant, since
-translating the angle by `Z` acts by `exp Z` and the exponential of a connected commutative group
-is onto, and it intertwines the moment maps, which are the action coordinate `c` on both sides.
+The proof compares action–angle coordinates. Through each $`x_j` passes a smooth isotropic local
+section $`s_j` of $`\mu_j` over an open set $`U \ni \mu_j(x_j)` of $`\mathfrak{g}^*`, through free
+points
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_contMDiffOn_section_eval₂_mfderiv_eq_zero)}`exists_contMDiffOn_section_eval₂_mfderiv_eq_zero`).
+Its angle map $`\Psi_j(X, c) = \exp X \cdot s_j c` ({name}`TauCeti.torusAngleMap`) pulls $`\sigma_j`
+back to the canonical form $`\omega_0((Y, b), (Y', b')) = b' Y - b Y'` of
+$`\mathfrak{g} \times \mathfrak{g}^*`, the same for both manifolds, so it is a local diffeomorphism.
+Two points of $`\mathfrak{g} \times U` have the same image under $`\Psi_j` exactly when their
+actions agree and their angles have the same exponential, again a condition independent of $`j`.
+Hence $`\Phi = \Psi_2 \circ \Psi_1^{-1}` is a well-defined injective local diffeomorphism on the
+open set $`\Psi_1(\mathfrak{g} \times U)`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_comp_torusAngleMap_eq)}`exists_partialDiffeomorph_comp_torusAngleMap_eq`).
+It pulls $`\sigma_2` back to $`\sigma_1`, since both are $`\omega_0` in angle coordinates
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_of_comp_torusAngleMap_eq)}`eval₂_mfderiv_of_comp_torusAngleMap_eq`),
+it is equivariant, since translating the angle by $`Z` acts by $`\exp Z` and the exponential of a
+connected commutative group is onto, and it intertwines the moment maps, which are the action
+coordinate $`c` on both sides.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `exists_partialDiffeomorph_comp_torusAngleMap_eq`, `eval₂_mfderiv_of_comp_torusAngleMap_eq`:
-  the angle maps of two isotropic sections through free points over the same open set of `𝔤*`
-  differ by a symplectic partial diffeomorphism.
-* `exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot`: local uniqueness near points with
-  free actions and equal moment values.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_comp_torusAngleMap_eq)}`exists_partialDiffeomorph_comp_torusAngleMap_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_of_comp_torusAngleMap_eq)}`eval₂_mfderiv_of_comp_torusAngleMap_eq`:
+  the angle maps of two isotropic sections through free points over the same open set of
+  $`\mathfrak{g}^*` differ by a symplectic partial diffeomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot)}`exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot`:
+  local uniqueness near points with free actions and equal moment values.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 18.4 and 28–29.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (uniqueness by gluing local models
@@ -105,11 +116,13 @@ section AngleMaps
 variable {U : Set (StrongDual ℝ E)} {s₁ : StrongDual ℝ E → M₁} {s₂ : StrongDual ℝ E → M₂}
 
 omit [I₁.Boundaryless] [T2Space M₁] [I₂.Boundaryless] [T2Space M₂] in
-/-- **Comparing two angle maps.** Let `s₁` and `s₂` be smooth isotropic sections of the moment
-maps `μ₁` and `μ₂` over the same open set `U ⊆ 𝔤*`, through points with trivial stabilizers, on
-manifolds of dimension `2 dim G`. Then there is a partial diffeomorphism `Φ` from the open set
-`Ψ₁(𝔤 × U)` onto its image with `Φ ∘ Ψ₁ = Ψ₂` on `𝔤 × U`, for the angle maps
-`Ψ_j(X, c) = exp X • s_j c`. For connected `G` this source is the orbit `G • s₁(U)`. -/
+/-- *Comparing two angle maps.* Let {lean}`s₁` and {lean}`s₂` be smooth isotropic sections of the
+moment maps {lean}`μ₁` and {lean}`μ₂` over the same open set $`U \subseteq \mathfrak{g}^*`, through
+points with trivial stabilizers, on manifolds of dimension $`2 \dim G`. Then there is a partial
+diffeomorphism $`\Phi` from the open set $`\Psi_1(\mathfrak{g} \times U)` onto its image with
+$`\Phi \circ \Psi_1 = \Psi_2` on $`\mathfrak{g} \times U`, for the angle maps
+$`\Psi_j(X, c) = \exp X \cdot s_j c`. For connected {lean}`G` this source is the orbit
+$`G \cdot s_1(U)`. -/
 theorem exists_partialDiffeomorph_comp_torusAngleMap_eq [Nonempty M₁]
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hdim₂ : finrank ℝ E₂ = 2 * finrank ℝ E) (hU : IsOpen U)
@@ -156,10 +169,11 @@ theorem exists_partialDiffeomorph_comp_torusAngleMap_eq [Nonempty M₁]
       (congrFun (hΦloc.coe_partialDiffeomorphOfInjOn hW hΦinj) _).trans (hΦΨ hp)⟩
 
 omit [I₁.Boundaryless] [T2Space M₁] [I₂.Boundaryless] [T2Space M₂] in
-/-- **Comparing two angle maps, symplectically.** If `Φ ∘ Ψ₁ = Ψ₂` on `𝔤 × U` for the angle maps of
-two smooth isotropic sections over `U`, then `Φ` pulls `σ₂` back to `σ₁` at every point
-`Ψ₁(X, c)` of its source: in angle coordinates both forms are the canonical form
-`ω₀((Y, b), (Y', b')) = b' Y - b Y'` of `𝔤 × 𝔤*`. -/
+/-- *Comparing two angle maps, symplectically.* If $`\Phi \circ \Psi_1 = \Psi_2` on
+$`\mathfrak{g} \times U` for the angle maps of two smooth isotropic sections over {lean}`U`, then
+{lean}`Φ` pulls {lean}`σ₂` back to {lean}`σ₁` at every point $`\Psi_1(X, c)` of its source: in angle
+coordinates both forms are the canonical form $`\omega_0((Y, b), (Y', b')) = b' Y - b Y'` of
+$`\mathfrak{g} \times \mathfrak{g}^*`. -/
 theorem eval₂_mfderiv_of_comp_torusAngleMap_eq
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hU : IsOpen U)
@@ -206,10 +220,11 @@ theorem eval₂_mfderiv_of_comp_torusAngleMap_eq
   exact e₂.trans e₁.symm
 
 omit [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂] in
-/-- **The comparison of two angle maps is equivariant.** If `Φ ∘ Ψ₁ = Ψ₂` on `𝔤 × U` for the angle
-maps of two maps `s₁`, `s₂` over `U`, and `G` is connected, then the set `Ψ₁(𝔤 × U)` is
-`G`-invariant and `Φ (g • y) = g • Φ y` on it: every `g` is an exponential `exp Z`, which
-translates the angles by `Z`. -/
+/-- *The comparison of two angle maps is equivariant.* If $`\Phi \circ \Psi_1 = \Psi_2` on
+$`\mathfrak{g} \times U` for the angle maps of two maps {lean}`s₁`, {lean}`s₂` over {lean}`U`, and
+{lean}`G` is connected, then the set $`\Psi_1(\mathfrak{g} \times U)` is {lean}`G`-invariant and
+$`\Phi (g \cdot y) = g \cdot \Phi y` on it: every {lean}`g` is an exponential $`\exp Z`, which
+translates the angles by $`Z`. -/
 theorem smul_mem_image_and_apply_smul_of_comp_torusAngleMap_eq [PreconnectedSpace G]
     {Φ : M₁ → M₂} (hΦ : ∀ p ∈ univ ×ˢ U, Φ (torusAngleMap I G s₁ p) = torusAngleMap I G s₂ p)
     (g : G) {X : E} {c : StrongDual ℝ E} (hc : c ∈ U) :
@@ -227,13 +242,14 @@ end AngleMaps
 
 /-! #### Local uniqueness near free points -/
 
-/-- **Free Hamiltonian torus actions of maximal rank are locally determined by the moment map.**
-Let a connected commutative Lie group `G` act on two symplectic manifolds `(M₁, σ₁)` and
-`(M₂, σ₂)` of dimension `2 dim G`, preserving the forms, with moment maps `μ₁` and `μ₂`. Let
-`x₁ ∈ M₁` and `x₂ ∈ M₂` be points with `μ₁(x₁) = μ₂(x₂)` near which the actions are free. Then
-there is a partial diffeomorphism `Φ` from a `G`-invariant neighbourhood of `x₁` onto a
-neighbourhood of `x₂` with `Φ x₁ = x₂` which is `G`-equivariant, pulls `σ₂` back to `σ₁` and
-satisfies `μ₂ ∘ Φ = μ₁`. -/
+/-- *Free Hamiltonian torus actions of maximal rank are locally determined by the moment map.* Let a
+connected commutative Lie group {lean}`G` act on two symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)` of dimension $`2 \dim G`, preserving the forms, with moment maps {lean}`μ₁` and
+{lean}`μ₂`. Let $`x_1 \in M_1` and $`x_2 \in M_2` be points with $`\mu_1(x_1) = \mu_2(x_2)` near
+which the actions are free. Then there is a partial diffeomorphism $`\Phi` from a
+{lean}`G`-invariant neighbourhood of {lean}`x₁` onto a neighbourhood of {lean}`x₂` with
+$`\Phi x_1 = x_2` which is {lean}`G`-equivariant, pulls {lean}`σ₂` back to {lean}`σ₁` and satisfies
+$`\mu_2 \circ \Phi = \mu_1`. -/
 theorem exists_partialDiffeomorph_of_eventually_stabilizer_eq_bot [PreconnectedSpace G]
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)

@@ -8,45 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.GroupAction.LocallyFree
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally free points of a symplectic toric manifold are free
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic
-toric manifold; the results below only use `dim M ≤ 2 dim G`. This file proves that wherever the
-action is locally free, it is free: if the isotropy algebra `𝔤_x = {ξ | ξ_M(x) = 0}` is trivial,
-then so is the stabilizer `G_x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`). This is the case
-`𝔤_x = 0` of `G_x = exp(𝔤_x)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`).
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold; the results below only
+use $`\dim M \le 2 \dim G`. This file proves that wherever the action is locally free, it is free:
+if the isotropy algebra $`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` is trivial, then so is the
+stabilizer $`G_x`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`). This is the
+case $`\mathfrak{g}_x = 0` of $`G_x = \exp(\mathfrak{g}_x)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`).
 
-By the moment-map differential identity, `𝔤_x = 0` exactly when `dμ_x` is surjective, so the action
-is free exactly over the regular points of `μ`
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_differential_surjective`), and it is free
-on a dense open set
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isOpen_dense_forall_stabilizer_eq_bot`).
+By the moment-map differential identity, $`\mathfrak{g}_x = 0` exactly when $`d\mu_x` is surjective,
+so the action is free exactly over the regular points of $`\mu`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_differential_surjective`), and it
+is free on a dense open set
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isOpen_dense_forall_stabilizer_eq_bot`).
 
-Without `dim M ≤ 2 dim G` this fails. The circle acting on `ℂP²` by
-`t • [z₀ : z₁ : z₂] = [z₀ : t z₁ : t² z₂]` is Hamiltonian and locally free at `[1 : 0 : 1]`, which
-is not fixed, but `-1` fixes that point.
+Without $`\dim M \le 2 \dim G` this fails. The circle acting on $`\mathbb{C}P^2` by
+$`t \cdot [z_0 : z_1 : z_2] = [z_0 : t z_1 : t^2 z_2]` is Hamiltonian and locally free at
+$`[1 : 0 : 1]`, which is not fixed, but $`-1` fixes that point.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `stabilizer_eq_bot_of_isotropy_eq_bot`, `stabilizer_eq_bot_iff_isotropy_eq_bot`: on a symplectic
-  toric manifold the action is free exactly where it is locally free.
-* `stabilizer_eq_bot_iff_differential_surjective`: the action is free exactly at the points where
-  `dμ_x` is surjective.
-* `exists_isOpen_dense_forall_stabilizer_eq_bot`: the action is free on a dense open set.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot)}`stabilizer_eq_bot_of_isotropy_eq_bot`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_isotropy_eq_bot)}`stabilizer_eq_bot_iff_isotropy_eq_bot`:
+  on a symplectic toric manifold the action is free exactly where it is locally free.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_differential_surjective)}`stabilizer_eq_bot_iff_differential_surjective`:
+  the action is free exactly at the points where $`d\mu_x` is surjective.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isOpen_dense_forall_stabilizer_eq_bot)}`exists_isOpen_dense_forall_stabilizer_eq_bot`:
+  the action is free on a dense open set.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
 -/
 
@@ -79,10 +85,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FaithfulSMul G M]
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Locally free points of a symplectic toric manifold are free.** Let a compact commutative Lie
-group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the isotropy algebra
-`𝔤_x` is trivial, then the stabilizer of `x` is trivial. -/
+/-- *Locally free points of a symplectic toric manifold are free.* Let a compact commutative Lie
+group {lean}`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If the isotropy algebra $`\mathfrak{g}_x` is trivial, then the stabilizer of
+{lean}`x` is trivial. -/
 theorem stabilizer_eq_bot_of_isotropy_eq_bot
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -98,8 +105,9 @@ theorem stabilizer_eq_bot_of_isotropy_eq_bot
   rw [hx, LieSubalgebra.mem_bot] at hξ
   rw [hξ, mulInvariantExp_zero]
 
-/-- **A symplectic toric manifold is free exactly where it is locally free.** For a symplectic
-toric manifold, the stabilizer of `x` is trivial exactly when the isotropy algebra `𝔤_x` is. -/
+/-- *A symplectic toric manifold is free exactly where it is locally free.* For a symplectic toric
+manifold, the stabilizer of {lean}`x` is trivial exactly when the isotropy algebra $`\mathfrak{g}_x`
+is. -/
 theorem stabilizer_eq_bot_iff_isotropy_eq_bot
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -110,9 +118,9 @@ theorem stabilizer_eq_bot_iff_isotropy_eq_bot
   ⟨Lie.isotropy_eq_bot_of_stabilizer_eq_bot (I := I) (I' := I'),
     h.stabilizer_eq_bot_of_isotropy_eq_bot hσ hG hdim⟩
 
-/-- **A symplectic toric manifold is free exactly over the regular points of its moment map.** For
-a symplectic toric manifold, the stabilizer of `x` is trivial exactly when the differential
-`dμ_x : T_x M → 𝔤*` of the moment map is surjective. -/
+/-- *A symplectic toric manifold is free exactly over the regular points of its moment map.* For
+a symplectic toric manifold, the stabilizer of {lean}`x` is trivial exactly when the differential
+$`d\mu_x : T_x M \to \mathfrak{g}^*` of the moment map is surjective. -/
 theorem stabilizer_eq_bot_iff_differential_surjective
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -122,8 +130,8 @@ theorem stabilizer_eq_bot_iff_differential_surjective
   rw [h.differential_surjective_iff (hσ.isNondegenerate.nondegenerate_bilinFormAt x)]
   exact h.stabilizer_eq_bot_iff_isotropy_eq_bot hσ hG hdim
 
-/-- **A symplectic toric manifold is free on a dense open set.** For a symplectic toric manifold,
-there is a dense open set of points `x` whose stabilizer is trivial. -/
+/-- *A symplectic toric manifold is free on a dense open set.* For a symplectic toric manifold,
+there is a dense open set of points $`x` whose stabilizer is trivial. -/
 theorem exists_isOpen_dense_forall_stabilizer_eq_bot
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

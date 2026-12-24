@@ -7,74 +7,85 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.CrossSection
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cross-section at a wall: `G ×_{G_p} Y_p⁺ ≅ μ₊⁻¹(star p)`
+# The cross-section at a wall: $`G \times_{G_p} Y_p^+ \cong \mu_+^{-1}(\operatorname{star}(p))`
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, let `B` be an `Ad`-invariant form
-with trivial left radical on `𝔤`, and let `𝔤 = t + Σ F_i` be a root-plane decomposition over the
-image `t` of the Lie algebra of `T`, with roots `α_i`. Fix `X ∈ t` at which no root vanishes, with
-closed Weyl chamber `C`. Let `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ`
-and a coadjoint-equivariant moment map `μ`, with chamber map `μ₊ : M → C`
-(`TauCeti.IsRootPlaneDecomposition.chamberMap`).
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, let $`B` be an
+{name}`TauCeti.Lie.Ad`-invariant form with trivial left radical on $`\mathfrak{g}`, and let
+$`\mathfrak{g} = t + \Sigma F_i` be a root-plane decomposition over the image $`t` of the Lie
+algebra of $`T`, with roots $`\alpha_i`. Fix $`X \in t` at which no root vanishes, with closed Weyl
+chamber $`C`. Let $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu`, with chamber map $`\mu_+ : M \to C`
+({name}`TauCeti.IsRootPlaneDecomposition.chamberMap`).
 
-Fix a point `p ∈ t`, for instance on a wall of `C`. Its **open star** is the set of `q ∈ t` with
-`α_i(q) ≠ 0` whenever `α_i(p) ≠ 0`. Its trace on `C` is the union of the open faces of `C` whose
-vanishing roots all vanish at `p`: for `p ∈ C` these are the open faces of `C` whose closure
-contains `p`, and for regular `p` the trace is the open chamber `C°`. Let `G_p` be the coadjoint
-stabilizer of `B p`, and `Y_p = {x ∈ kirillovOpens 𝔪_p | μ(x) ∈ 𝔪_p°}` the symplectic
-cross-section along the image `𝔪_p = ⁅p, 𝔤⁆` of `ad p`, on which `G_p` acts and for which
-`G ×_{G_p} Y_p → M`, `[g, y] ↦ g • y`, is a local diffeomorphism
-(`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-This file proves the symplectic cross-section theorem of Guillemin–Sternberg at `p`: on the part
+Fix a point $`p \in t`, for instance on a wall of $`C`. Its *open star* is the set of $`q \in t`
+with $`\alpha_i(q) \ne 0` whenever $`\alpha_i(p) \ne 0`. Its trace on $`C` is the union of the open
+faces of $`C` whose vanishing roots all vanish at $`p`: for $`p \in C` these are the open faces of
+$`C` whose closure contains $`p`, and for regular $`p` the trace is the open chamber $`C^\circ`. Let
+$`G_p` be the coadjoint stabilizer of $`B(p)`, and
+$`Y_p = \{x \in \operatorname{kirillovOpens}(\mathfrak{m}_p) \mid \mu(x) \in \mathfrak{m}_p^\circ\}`
+the symplectic cross-section along the image $`\mathfrak{m}_p = [p, \mathfrak{g}]` of
+$`\operatorname{ad}(p)`, on which $`G_p` acts and for which $`G \times_{G_p} Y_p \to M`,
+$`[g, y] \mapsto g \cdot y`, is a local diffeomorphism
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad)}`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). This file proves the
+symplectic cross-section theorem of Guillemin–Sternberg at $`p`: on the part
 
-`Y_p⁺ = {y ∈ Y_p | μ(k • y) = B q for some k ∈ G_p and some q ∈ C in the open star of p}`
+$`Y_p^+ = \{y \in Y_p \mid \mu(k \cdot y) = B q \text{ for some } k \in G_p \text{ and some } q \in C \text{ in the open star of } p\}`
 
-of `Y_p`, the action map is a `G`-equivariant diffeomorphism onto the open set `μ₊⁻¹(star p)`.
-For regular `p`, where `G_p = T`, this is the analogue of the principal cross-section
-`G ×_T Y₊ ≅ μ₊⁻¹(C°)` of `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.BalancedProduct`.
+of $`Y_p`, the action map is a $`G`-equivariant diffeomorphism onto the open set
+$`\mu_+^{-1}(\operatorname{star}(p))`. For regular $`p`, where $`G_p = T`, this is the analogue of
+the principal cross-section $`G \times_T Y_+ \cong \mu_+^{-1}(C^\circ)` of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.BalancedProduct`.
 
-* **Injectivity.** If `g • y = g' • y'` for `y, y' ∈ Y_p⁺`, then `g'⁻¹ g ∈ G_p`
-  (`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_stabilizer_of_smul_eq_smul`), so the action
-  map is injective on the classes `[g, y]` with `y ∈ Y_p⁺`
-  (`injOn_liftRightTranslation_crossSection_range_ad`).
-* **The image.** The translates of `Y_p⁺` are exactly the points over the open star of `p`
-  (`setOf_exists_smul_crossSection_range_ad_eq`), an open set
-  (`isOpen_setOf_forall_apply_chamberMap_ne_zero`, in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.CrossSection`).
-* **Openness of `Y_p⁺`.** A point `y ∈ Y_p` with `μ(y) = B q` need not lie in `Y_p⁺`, since `q`
-  may lie in another Weyl chamber, so `Y_p⁺` is not cut out of `Y_p` by a condition on `μ` alone.
-  It is open nonetheless: since `G` is compact, elements `g` with `μ(g • y) = B μ₊(y)` accumulate,
-  as `y` tends to `y₀ ∈ Y_p⁺`, only at points of `G_p`, and the local injectivity of the action map
-  at `[1, y₀]` then puts them in `G_p` (`isOpen_setOf_exists_mem_stabilizer_apply_smul_eq`).
-* **The identification.** Hence the action map is a `G`-equivariant diffeomorphism from
-  `G ×_{G_p} Y_p⁺` onto `μ₊⁻¹(star p)`
-  (`exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad`).
+* *Injectivity.* If $`g \cdot y = g' \cdot y'` for $`y, y' \in Y_p^+`, then $`g'^{-1} g \in G_p`
+  ({name}`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_stabilizer_of_smul_eq_smul`), so the action
+  map is injective on the classes $`[g, y]` with $`y \in Y_p^+`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.injOn_liftRightTranslation_crossSection_range_ad)}`injOn_liftRightTranslation_crossSection_range_ad`).
+* *The image.* The translates of $`Y_p^+` are exactly the points over the open star of $`p`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_range_ad_eq)}`setOf_exists_smul_crossSection_range_ad_eq`),
+  an open set
+  ({name (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_forall_apply_chamberMap_ne_zero)}`isOpen_setOf_forall_apply_chamberMap_ne_zero`,
+  in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.CrossSection`).
+* *Openness of $`Y_p^+`.* A point $`y \in Y_p` with $`\mu(y) = B q` need not lie in $`Y_p^+`, since
+  $`q` may lie in another Weyl chamber, so $`Y_p^+` is not cut out of $`Y_p` by a condition on
+  $`\mu` alone. It is open nonetheless: since $`G` is compact, elements $`g` with
+  $`\mu(g \cdot y) = B \mu_+(y)` accumulate, as $`y` tends to $`y_0 \in Y_p^+`, only at points of
+  $`G_p`, and the local injectivity of the action map at $`[1, y_0]` then puts them in $`G_p`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_exists_mem_stabilizer_apply_smul_eq)}`isOpen_setOf_exists_mem_stabilizer_apply_smul_eq`).
+* *The identification.* Hence the action map is a $`G`-equivariant diffeomorphism from
+  $`G \times_{G_p} Y_p^+` onto $`\mu_+^{-1}(\operatorname{star}(p))`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad)}`exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad`).
 
-Every point of `M` lies over the open star of its own chamber value, so every point has a
-`G`-invariant neighbourhood of the form `G ×_{G_p} W`, with `W` an open subset of a Hamiltonian
-`G_p`-space (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEquivariantMomentMap_crossSection`).
-This is the local model in which Kirwan's convexity theorem is studied at the walls of the
-chamber.
+Every point of $`M` lies over the open star of its own chamber value, so every point has a
+$`G`-invariant neighbourhood of the form $`G \times_{G_p} W`, with $`W` an open subset of a
+Hamiltonian $`G_p`-space
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEquivariantMomentMap_crossSection`). This is
+the local model in which Kirwan's convexity theorem is studied at the walls of the chamber.
 
 ## Main results
 
-All in the namespace `TauCeti.IsRootPlaneDecomposition`.
+All in the namespace {name}`TauCeti.IsRootPlaneDecomposition`.
 
-* `injOn_liftRightTranslation_crossSection_range_ad`: the action map is injective on
-  `G ×_{G_p} Y_p⁺`.
-* `setOf_exists_smul_crossSection_range_ad_eq`: `G • Y_p⁺ = μ₊⁻¹(star p)`.
-* `isOpen_setOf_exists_mem_stabilizer_apply_smul_eq`: `Y_p⁺` is open in `Y_p` when the action map
-  `G ×_{G_p} Y_p → M` is locally injective.
-* `exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad`: the `G`-equivariant
-  diffeomorphism `G ×_{G_p} Y_p⁺ ≅ μ₊⁻¹(star p)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.injOn_liftRightTranslation_crossSection_range_ad)}`injOn_liftRightTranslation_crossSection_range_ad`:
+  the action map is injective on $`G \times_{G_p} Y_p^+`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_range_ad_eq)}`setOf_exists_smul_crossSection_range_ad_eq`:
+  $`G \cdot Y_p^+ = \mu_+^{-1}(\operatorname{star}(p))`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_exists_mem_stabilizer_apply_smul_eq)}`isOpen_setOf_exists_mem_stabilizer_apply_smul_eq`:
+  $`Y_p^+` is open in $`Y_p` when the action map $`G \times_{G_p} Y_p \to M` is locally injective.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad)}`exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad`:
+  the $`G`-equivariant diffeomorphism
+  $`G \times_{G_p} Y_p^+ \cong \mu_+^{-1}(\operatorname{star}(p))`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015) (cross-sections over the faces of
   the chamber).
 -/
@@ -108,7 +119,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
       BoundarylessManifold.isInteriorPoint).toLinearEquiv.toLinearMap)
   {X : t} (hX : ∀ i, α i X ≠ 0) (p : t)
 
-/-! ### The cross-section at `p` -/
+/-! ### The cross-section at $`p` -/
 
 variable [CompleteSpace E] {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [CompleteSpace E'] [FiniteDimensional ℝ E'] [TopologicalSpace H']
@@ -118,10 +129,11 @@ variable [CompleteSpace E] {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 
 
 include hD hT hB hsep hF ht hX in
 omit [FiniteDimensional ℝ E'] in
-/-- **The action map is injective on `G ×_{G_p} Y_p⁺`.** Let `Y_p` be the symplectic cross-section
-along the image of `ad p`, on which the coadjoint stabilizer `G_p` of `B p` acts. On the classes
-`[g, y]` of `G ×_{G_p} Y_p` with `μ(k • y) = B q` for some `k ∈ G_p` and some point `q` of the
-closed Weyl chamber in the open star of `p`, the action map `[g, y] ↦ g • y` is injective. -/
+/-- *The action map is injective on $`G \times_{G_p} Y_p^+`.* Let $`Y_p` be the symplectic
+cross-section along the image of $`\operatorname{ad}(p)`, on which the coadjoint stabilizer $`G_p`
+of {lean}`B p` acts. On the classes $`[g, y]` of $`G \times_{G_p} Y_p` with $`\mu(k \cdot y) = B q`
+for some $`k \in G_p` and some point $`q` of the closed Weyl chamber in the open star of {lean}`p`,
+the action map $`[g, y] \mapsto g \cdot y` is injective. -/
 theorem injOn_liftRightTranslation_crossSection_range_ad :
     letI := h.crossSectionMulAction (forall_adjointContinuousLinearMap_mem_range_ad hB hsep p)
       (h.kirillovOpens _)
@@ -154,10 +166,11 @@ theorem injOn_liftRightTranslation_crossSection_range_ad :
 
 include hD hT hB hsep hF ht hX in
 omit [FiniteDimensional ℝ E'] in
-/-- **The image of `Y_p⁺` is the part of `M` over the open star of `p`.** The translates `g • y`
-of the points `y` of the cross-section `Y_p` along the image of `ad p` with `μ(k • y) = B q` for
-some `k ∈ G_p` and some point `q` of the closed Weyl chamber in the open star of `p` are exactly
-the points `x` with `α_i(μ₊ x) ≠ 0` whenever `α_i(p) ≠ 0`. -/
+/-- *The image of $`Y_p^+` is the part of {lean}`M` over the open star of {lean}`p`.* The translates
+$`g \cdot y` of the points $`y` of the cross-section $`Y_p` along the image of
+$`\operatorname{ad}(p)` with $`\mu(k \cdot y) = B q` for some $`k \in G_p` and some point $`q` of
+the closed Weyl chamber in the open star of {lean}`p` are exactly the points $`x` with
+$`\alpha_i(\mu_+ x) \ne 0` whenever $`\alpha_i(p) \ne 0`. -/
 theorem setOf_exists_smul_crossSection_range_ad_eq :
     {x | ∃ g : G, ∃ z ∈ {z : {x : M //
           x ∈ h.kirillovOpens (LinearMap.range (LieAlgebra.ad ℝ (GroupLieAlgebra I G) p)) ∧
@@ -185,9 +198,10 @@ theorem setOf_exists_smul_crossSection_range_ad_eq :
 include hD hB in
 omit [I.Boundaryless] [T2Space G] [CompactSpace G] [ConnectedSpace G] [IsMulCommutative T]
   [FiniteDimensional ℝ E'] in
-/-- Let `c : M → G` and `μp : M → t` satisfy `μ(c x • x) = B (μp x)` for every `x`. For every
-point `z` of the cross-section `Y_p` along the image of `ad p` there is a point `y` of `Y_p` with
-`y = c z • z` whenever `μp z` lies in the open star of `p`. -/
+/-- Let $`c : M \to G` and {lean}`μp : M → t` satisfy {lean}`∀ x, μ (c x • x) = B (μp x)` for every
+$`x`. For every point {lean}`z` of the cross-section $`Y_p` along the image of
+$`\operatorname{ad}(p)` there is a point $`y` of $`Y_p` with $`y = c z \cdot z` whenever
+{lean}`μp z` lies in the open star of {lean}`p`. -/
 private theorem exists_coe_eq_smul_crossSection_range_ad {μp : M → t} {c : M → G}
     (hc : ∀ x, μ (c x • x) = B (μp x))
     (z : {x : M //
@@ -205,11 +219,12 @@ private theorem exists_coe_eq_smul_crossSection_range_ad {μp : M → t} {c : M 
 
 include hD hT hB hsep hF ht hX in
 omit [FiniteDimensional ℝ E'] in
-/-- **The local injectivity step for the openness of `Y_p⁺`.** Suppose the action map
-`G ×_{G_p} Y_p → M` is locally injective. Let `c : M → G` carry each `μ x` to the covector of its
-chamber value, `μ(c x • x) = B (μ₊ x)`, let `z₀ ∈ Y_p` lie over the open star of `p`, and let `U`
-be an ultrafilter on `Y_p` converging to `z₀` along which `c` converges to a point `g₀` of `G_p`.
-Then eventually along `U`, `c z ∈ G_p` and `z` lies over the open star of `p`. -/
+/-- *The local injectivity step for the openness of $`Y_p^+`.* Suppose the action map
+$`G \times_{G_p} Y_p \to M` is locally injective. Let $`c : M \to G` carry each $`\mu x` to the
+covector of its chamber value, $`\mu(c x \cdot x) = B (\mu_+ x)`, let $`z_0 \in Y_p` lie over the
+open star of {lean}`p`, and let {lean}`U` be an ultrafilter on $`Y_p` converging to {lean}`z₀` along
+which {lean}`c` converges to a point {lean}`g₀` of $`G_p`. Then eventually along {lean}`U`,
+$`c z \in G_p` and $`z` lies over the open star of {lean}`p`. -/
 private theorem eventually_mem_stabilizer_of_tendsto
     [TopologicalSpace (Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))]
@@ -280,10 +295,11 @@ private theorem eventually_mem_stabilizer_of_tendsto
 
 include hD hT hB hsep hF ht hX in
 omit [FiniteDimensional ℝ E'] in
-/-- **`Y_p⁺` is open in `Y_p`.** If the action map `G ×_{G_p} Y_p → M` is locally injective, as it
-is when it is a local diffeomorphism, the points `y` of the cross-section `Y_p` along the image of
-`ad p` with `μ(k • y) = B q` for some `k ∈ G_p` and some point `q` of the closed Weyl chamber in the
-open star of `p` form an open subset of `Y_p`. -/
+/-- *$`Y_p^+` is open in $`Y_p`.* If the action map $`G \times_{G_p} Y_p \to M` is locally
+injective, as it is when it is a local diffeomorphism, the points $`y` of the cross-section $`Y_p`
+along the image of $`\operatorname{ad}(p)` with $`\mu(k \cdot y) = B q` for some $`k \in G_p` and
+some point $`q` of the closed Weyl chamber in the open star of {lean}`p` form an open subset of
+$`Y_p`. -/
 theorem isOpen_setOf_exists_mem_stabilizer_apply_smul_eq
     [TopologicalSpace (Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))]
@@ -334,22 +350,26 @@ theorem isOpen_setOf_exists_mem_stabilizer_apply_smul_eq
   exact hzV ⟨c z, hcz, _, (hD.chamberMap hT hB hsep hF ht hX μ z).property, hOz, hc z⟩
 
 include hD hT hB hsep hF ht hX in
-/-- **The symplectic cross-section at `p`: `G ×_{G_p} Y_p⁺ ≅ μ₊⁻¹(star p)`.** Let `G_p` be the
-coadjoint stabilizer of `B p`, with an embedded Lie subgroup structure `d`, such as its
-closed-subgroup structure `TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`, and let
-`Y_p = {x ∈ kirillovOpens 𝔪_p | μ(x) ∈ 𝔪_p°}` be the symplectic cross-section along the image `𝔪_p`
-of `ad p`, nonempty, with its action of `G_p`. Let `Y_p⁺` be the set of points `y ∈ Y_p` with
-`μ(k • y) = B q` for some `k ∈ G_p` and some point `q` of the closed Weyl chamber in the open star
-of `p`. Then there is a partial diffeomorphism `Φ` of `G ×_{G_p} Y_p` into `M` such that
+/-- *The symplectic cross-section at {lean}`p`:
+$`G \times_{G_p} Y_p^+ \cong \mu_+^{-1}(\operatorname{star}(p))`.* Let $`G_p` be the coadjoint
+stabilizer of {lean}`B p`, with an embedded Lie subgroup structure {lean}`d`, such as its
+closed-subgroup structure {name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`, and let
+$`Y_p = \{x \in \operatorname{kirillovOpens}(\mathfrak{m}_p) \mid \mu(x) \in \mathfrak{m}_p^\circ\}`
+be the symplectic cross-section along the image $`\mathfrak{m}_p` of $`\operatorname{ad}(p)`,
+nonempty, with its action of $`G_p`. Let $`Y_p^+` be the set of points $`y \in Y_p` with
+$`\mu(k \cdot y) = B q` for some $`k \in G_p` and some point $`q` of the closed Weyl chamber in the
+open star of {lean}`p`. Then there is a partial diffeomorphism $`\Phi` of $`G \times_{G_p} Y_p` into
+{lean}`M` such that
 
-* `Φ` is the action map `[g, y] ↦ g • y`;
-* its source is the open subset `G ×_{G_p} Y_p⁺` of the classes `[g, y]` with `y ∈ Y_p⁺`;
-* its target is the open set `μ₊⁻¹(star p)` of the points `x` with `α_i(μ₊ x) ≠ 0` whenever
-  `α_i(p) ≠ 0`;
-* its inverse is `G`-equivariant.
+* $`\Phi` is the action map $`[g, y] \mapsto g \cdot y`;
+* its source is the open subset $`G \times_{G_p} Y_p^+` of the classes $`[g, y]` with
+  $`y \in Y_p^+`;
+* its target is the open set $`\mu_+^{-1}(\operatorname{star}(p))` of the points $`x` with
+  $`\alpha_i(\mu_+ x) \ne 0` whenever $`\alpha_i(p) \ne 0`;
+* its inverse is {lean}`G`-equivariant.
 
 The cross-section must be nonempty because a partial diffeomorphism has an inverse defined on all
-of `M`. -/
+of {lean}`M`. -/
 theorem exists_partialDiffeomorph_liftRightTranslation_crossSection_range_ad
     [TopologicalSpace (Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))] [T2Space M] [I'.Boundaryless]

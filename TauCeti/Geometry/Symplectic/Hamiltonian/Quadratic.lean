@@ -11,94 +11,106 @@ public import TauCeti.Analysis.Calculus.Morse.Index
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap
 public import TauCeti.Geometry.Symplectic.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Hamiltonians and the symplectic Lie algebra
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A quadratic form `Q` on `V`,
-viewed as a Hamiltonian, has a linear Hamiltonian vector field: with the convention
-`ι_{X_H} ω = dH` and `dQ_v = polar Q v`, it is `v ↦ A_Q v` for the endomorphism `A_Q`
-(`TauCeti.SymplecticForm.hamiltonianEnd ω Q`) characterized by
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A quadratic form $`Q` on
+$`V`, viewed as a Hamiltonian, has a linear Hamiltonian vector field: with the convention
+$`\iota_{X_H} \omega = dH` and $`dQ_v = \operatorname{polar}(Q, v)`, it is $`v \mapsto A_Q v` for
+the endomorphism $`A_Q` ({forward_lean}`TauCeti.SymplecticForm.hamiltonianEnd ω Q`)
+characterized by
 
-`ω (A_Q v) w = polar Q v w`.
+$`\omega(A_Q(v), w) = \operatorname{polar}(Q, v, w)`.
 
-Since `polar Q` is symmetric and `ω` is alternating, `A_Q` is skew-adjoint for `ω`, that is it
-lies in the symplectic Lie algebra `sp(V, ω)`, Mathlib's `skewAdjointLieSubalgebra ω`. Conversely
-every skew-adjoint `A` is `A_Q` for the quadratic form `v ↦ ω (A v) v / 2`, the component `μ_A` of
-the moment map of the linear action of `sp(V, ω)` (`TauCeti.SymplecticForm.linearMomentMap`).
-This identifies quadratic forms with `sp(V, ω)` (`TauCeti.SymplecticForm.hamiltonianEndEquiv`).
+Since $`\operatorname{polar}(Q)` is symmetric and $`\omega` is alternating, $`A_Q` is skew-adjoint
+for $`\omega`, that is it lies in the symplectic Lie algebra $`sp(V, \omega)`, Mathlib's
+$`\operatorname{skewAdjointLieSubalgebra}(\omega)`. Conversely every skew-adjoint $`A` is $`A_Q` for
+the quadratic form $`v \mapsto \omega(A(v), v) / 2`, the component $`\mu_A` of the moment map of the
+linear action of $`sp(V, \omega)` ({name}`TauCeti.SymplecticForm.linearMomentMap`). This identifies
+quadratic forms with $`sp(V, \omega)` ({forward}`TauCeti.SymplecticForm.hamiltonianEndEquiv`).
 
 Under this identification the Poisson bracket of quadratic Hamiltonians,
-`{Q, R}(v) = ω (A_Q v) (A_R v)` (`TauCeti.SymplecticForm.quadraticPoissonBracket`), becomes the
-commutator: `A_{Q, R} = ⁅A_Q, A_R⁆`. In particular two quadratic Hamiltonians Poisson-commute
-exactly when their Hamiltonian endomorphisms commute.
+$`\{Q, R\}(v) = \omega(A_Q(v), A_R(v))` ({forward}`TauCeti.SymplecticForm.quadraticPoissonBracket`),
+becomes the commutator: $`A_{\{Q, R\}} = [A_Q, A_R]`. In particular two quadratic Hamiltonians
+Poisson-commute exactly when their Hamiltonian endomorphisms commute.
 
-For a `C²` Hamiltonian `H`, the linearization of its Hamiltonian vector field at any point is the
-Hamiltonian endomorphism of its quadratic Taylor term `½ Hess H`. If two `C²` functions `F`, `G`
-are critical at `x` and Poisson-commute on a neighbourhood of `x`, then the quadratic Hamiltonians
-`½ Hess F` and `½ Hess G` Poisson-commute, so the linearizations of `X_F` and `X_G` at `x`
-commute. Thus, at a common critical point of a family of pairwise Poisson-commuting functions, the
-Hamiltonian endomorphisms of their Hessians pairwise commute in `sp(V, ω)`. This is the linear
-data on which Williamson's classification of nondegenerate critical points of integrable systems
-operates.
+For a $`C^2` Hamiltonian $`H`, the linearization of its Hamiltonian vector field at any point is the
+Hamiltonian endomorphism of its quadratic Taylor term $`\frac{1}{2} \operatorname{Hess} H`. If two
+$`C^2` functions $`F`, $`G` are critical at $`x` and Poisson-commute on a neighbourhood of $`x`,
+then the quadratic Hamiltonians $`\frac{1}{2} \operatorname{Hess} F` and
+$`\frac{1}{2} \operatorname{Hess} G` Poisson-commute, so the linearizations of $`X_F` and $`X_G` at
+$`x` commute. Thus, at a common critical point of a family of pairwise Poisson-commuting functions,
+the Hamiltonian endomorphisms of their Hessians pairwise commute in $`sp(V, \omega)`. This is the
+linear data on which Williamson's classification of nondegenerate critical points of integrable
+systems operates.
 
-On a direct sum `(V₁ × V₂, ω₁ ⊕ ω₂)` the direct sum `Q₁ ⊕ Q₂` of quadratic forms has Hamiltonian
-endomorphism `A_{Q₁} × A_{Q₂}`, and the Poisson bracket is computed summandwise. Conversely, a
-quadratic form whose Hamiltonian endomorphism preserves both summands is a direct sum.
+On a direct sum $`(V_1 \times V_2, \omega_1 \oplus \omega_2)` the direct sum $`Q_1 \oplus Q_2` of
+quadratic forms has Hamiltonian endomorphism $`A_{Q_1} \times A_{Q_2}`, and the Poisson bracket is
+computed summandwise. Conversely, a quadratic form whose Hamiltonian endomorphism preserves both
+summands is a direct sum.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.hamiltonianEnd ω`: the linear map `Q ↦ A_Q` from quadratic forms to
-  endomorphisms.
-* `TauCeti.SymplecticForm.hamiltonianEndEquiv ω`: the linear equivalence between quadratic forms
-  and `sp(V, ω)`.
-* `TauCeti.SymplecticForm.quadraticPoissonBracket ω Q R`: the Poisson bracket of two quadratic
-  forms, as a quadratic form.
+* {forward_lean}`TauCeti.SymplecticForm.hamiltonianEnd ω`: the linear map $`Q \mapsto A_Q` from
+  quadratic forms to endomorphisms.
+* {forward_lean}`TauCeti.SymplecticForm.hamiltonianEndEquiv ω`: the linear equivalence between
+  quadratic forms and $`sp(V, \omega)`.
+* {forward_lean}`TauCeti.SymplecticForm.quadraticPoissonBracket ω Q R`: the Poisson bracket of two
+  quadratic forms, as a quadratic form.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.apply_hamiltonianEnd`, `TauCeti.SymplecticForm.eq_hamiltonianEnd_iff`:
-  the characterizing identity `ω (A_Q v) w = polar Q v w`.
-* `TauCeti.SymplecticForm.hamiltonianEnd_apply_eq_of_basis`: it suffices to test the
+* {forward}`TauCeti.SymplecticForm.apply_hamiltonianEnd`,
+  {forward}`TauCeti.SymplecticForm.eq_hamiltonianEnd_iff`: the characterizing identity
+  $`\omega(A_Q(v), w) = \operatorname{polar}(Q, v, w)`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianEnd_apply_eq_of_basis`: it suffices to test the
   characterizing identity on a basis.
-* `TauCeti.SymplecticForm.hamiltonianEnd_mem_skewAdjointLieSubalgebra`: `A_Q ∈ sp(V, ω)`.
-* `TauCeti.SymplecticForm.ker_hamiltonianEnd`: the kernel of `A_Q` is the radical of `Q`.
-* `TauCeti.SymplecticForm.hamiltonianEndEquiv_symm_apply_apply`: the inverse equivalence sends `A`
-  to the linear moment map component `μ_A`.
-* `TauCeti.SymplecticForm.hamiltonianEnd_quadraticPoissonBracket`: `A_{Q, R} = ⁅A_Q, A_R⁆`.
-* `TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_iff`: `{Q, R} = 0` exactly when `A_Q`
-  and `A_R` commute.
-* `TauCeti.SymplecticForm.commute_hamiltonianEnd_of_mem_span`,
-  `TauCeti.SymplecticForm.hamiltonianEnd_apply_mem_of_mem_span`: an endomorphism commuting with,
-  or a subspace preserved by, the Hamiltonian endomorphisms of a family does so for every form in
-  its span.
-* `TauCeti.SymplecticForm.polar_hamiltonianEnd_apply_of_quadraticPoissonBracket_eq_zero`: if
-  `{R, P} = 0` then `A_P` is skew for the polar form of `R`.
-* `TauCeti.SymplecticForm.hamiltonianEnd_prod`,
-  `TauCeti.SymplecticForm.quadraticPoissonBracket_prod`: `A_{Q₁ ⊕ Q₂} = A_{Q₁} × A_{Q₂}` and
-  `{Q₁ ⊕ Q₂, R₁ ⊕ R₂} = {Q₁, R₁} ⊕ {Q₂, R₂}` for the direct-sum symplectic form.
-* `TauCeti.SymplecticForm.exists_eq_prod_of_hamiltonianEnd_eq_prodMap`: a quadratic form on
-  `V₁ × V₂` whose Hamiltonian endomorphism is a product `a × b` is a direct sum `R₁ ⊕ R₂` with
-  `A_{R₁} = a` and `A_{R₂} = b`.
-* `TauCeti.SymplecticForm.hamiltonianVectorField_quadraticForm`,
-  `TauCeti.SymplecticForm.poissonBracket_quadraticForm`: the Hamiltonian vector field of `Q` is
-  `A_Q`, and the Poisson bracket of the functions `Q` and `R` is `{Q, R}`.
-* `TauCeti.SymplecticForm.fderiv_hamiltonianVectorField`: the linearization of `X_H` at `x` is
-  `A_{½ Hess H(x)}`.
-* `TauCeti.SymplecticForm.commute_fderiv_hamiltonianVectorField`: at a common critical point of
-  two functions which Poisson-commute near it, the linearizations of their Hamiltonian vector
-  fields commute.
-* `TauCeti.SymplecticForm.polar_hessianQuadraticForm_hamiltonianVectorField_eq_zero`: at a
-  critical point of `f`, the Hamiltonian vector of a function Poisson-commuting with `f` near the
-  point lies in the radical of the Hessian of `f`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianEnd_mem_skewAdjointLieSubalgebra`:
+  $`A_Q \in sp(V, \omega)`.
+* {forward}`TauCeti.SymplecticForm.ker_hamiltonianEnd`: the kernel of $`A_Q` is the radical of $`Q`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianEndEquiv_symm_apply_apply`: the inverse equivalence
+  sends $`A` to the linear moment map component $`\mu_A`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianEnd_quadraticPoissonBracket`:
+  $`A_{\{Q, R\}} = [A_Q, A_R]`.
+* {forward}`TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_iff`: $`\{Q, R\} = 0` exactly
+  when $`A_Q` and $`A_R` commute.
+* {forward}`TauCeti.SymplecticForm.commute_hamiltonianEnd_of_mem_span`,
+  {forward}`TauCeti.SymplecticForm.hamiltonianEnd_apply_mem_of_mem_span`: an endomorphism commuting
+  with, or a subspace preserved by, the Hamiltonian endomorphisms of a family does so for every form
+  in its span.
+* {forward}`TauCeti.SymplecticForm.polar_hamiltonianEnd_apply_of_quadraticPoissonBracket_eq_zero`:
+  if $`\{R, P\} = 0` then $`A_P` is skew for the polar form of $`R`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianEnd_prod`,
+  {forward}`TauCeti.SymplecticForm.quadraticPoissonBracket_prod`:
+  $`A_{Q_1 \oplus Q_2} = A_{Q_1} \times A_{Q_2}` and
+  $`\{Q_1 \oplus Q_2, R_1 \oplus R_2\} = \{Q_1, R_1\} \oplus \{Q_2, R_2\}` for the direct-sum
+  symplectic form.
+* {forward}`TauCeti.SymplecticForm.exists_eq_prod_of_hamiltonianEnd_eq_prodMap`: a quadratic form on
+  $`V_1 \times V_2` whose Hamiltonian endomorphism is a product $`a \times b` is a direct sum
+  $`R_1 \oplus R_2` with $`A_{R_1} = a` and $`A_{R_2} = b`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianVectorField_quadraticForm`,
+  {forward}`TauCeti.SymplecticForm.poissonBracket_quadraticForm`: the Hamiltonian vector field of
+  $`Q` is $`A_Q`, and the Poisson bracket of the functions $`Q` and $`R` is $`\{Q, R\}`.
+* {forward}`TauCeti.SymplecticForm.fderiv_hamiltonianVectorField`: the linearization of $`X_H` at
+  $`x` is $`A_{\frac{1}{2} \operatorname{Hess} H(x)}`.
+* {forward}`TauCeti.SymplecticForm.commute_fderiv_hamiltonianVectorField`: at a common critical
+  point of two functions which Poisson-commute near it, the linearizations of their Hamiltonian
+  vector fields commute.
+* {forward}`TauCeti.SymplecticForm.polar_hessianQuadraticForm_hamiltonianVectorField_eq_zero`: at a
+  critical point of $`f`, the Hamiltonian vector of a function Poisson-commuting with $`f` near the
+  point lies in the radical of the Hessian of $`f`.
 
 ## References
 
 * J. Williamson, *On the algebraic problem concerning the normal forms of linear dynamical
   systems*, American Journal of Mathematics 58 (1936), 141–163.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
-  Mathematics 60, Springer, 1989, Appendix 6 (quadratic Hamiltonians and `sp(2n)`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
+  Mathematics 60, Springer, 1989, Appendix 6 (quadratic Hamiltonians and $`\operatorname{sp}(2n)`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.1 (the Lie algebra of the linear symplectic group).
 -/
 
@@ -119,9 +131,9 @@ section Algebraic
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- The **Hamiltonian endomorphism** `A_Q` of a quadratic form `Q`, the unique endomorphism with
-`ω (A_Q v) w = polar Q v w`. Viewing `Q` as a Hamiltonian, `A_Q` is its Hamiltonian vector
-field, under the convention `ι_{X_H} ω = dH`. -/
+/-- The *Hamiltonian endomorphism* $`A_Q` of a quadratic form $`Q`, the unique endomorphism with
+$`\omega(A_Q(v), w) = \operatorname{polar}(Q, v, w)`. Viewing $`Q` as a Hamiltonian, $`A_Q` is its
+Hamiltonian vector field, under the convention $`\iota_{X_H} \omega = dH`. -/
 def hamiltonianEnd : QuadraticForm ℝ V →ₗ[ℝ] Module.End ℝ V where
   toFun Q := LinearMap.BilinForm.symmCompOfNondegenerate (QuadraticMap.polarBilin Q) ω.toBilinForm
     ω.nondegenerate
@@ -130,23 +142,24 @@ def hamiltonianEnd : QuadraticForm ℝ V →ₗ[ℝ] Module.End ℝ V where
   map_smul' c Q := LinearMap.ext fun v ↦ ω.eq_of_forall_apply_eq fun w ↦ by
     simp [QuadraticMap.polar_smul]
 
-/-- The characterizing identity `ω (A_Q v) w = polar Q v w` of the Hamiltonian endomorphism. -/
+/-- The characterizing identity $`\omega(A_Q(v), w) = \operatorname{polar}(Q, v, w)` of the
+Hamiltonian endomorphism. -/
 @[simp]
 theorem apply_hamiltonianEnd (Q : QuadraticForm ℝ V) (v w : V) :
     ω (ω.hamiltonianEnd Q v) w = QuadraticMap.polar Q v w :=
   LinearMap.BilinForm.symmCompOfNondegenerate_left_apply (QuadraticMap.polarBilin Q)
     ω.nondegenerate w v
 
-/-- The Hamiltonian endomorphism of `Q` is the only endomorphism `A` with
-`ω (A v) w = polar Q v w`. -/
+/-- The Hamiltonian endomorphism of {lean}`Q` is the only endomorphism {lean}`A` with
+$`\omega(A(v), w) = \operatorname{polar}(Q, v, w)`. -/
 theorem eq_hamiltonianEnd_iff {Q : QuadraticForm ℝ V} {A : Module.End ℝ V} :
     A = ω.hamiltonianEnd Q ↔ ∀ v w, ω (A v) w = QuadraticMap.polar Q v w := by
   refine ⟨fun h v w ↦ h ▸ ω.apply_hamiltonianEnd Q v w,
     fun h ↦ LinearMap.ext fun v ↦ ω.eq_of_forall_apply_eq fun w ↦ ?_⟩
   rw [h, apply_hamiltonianEnd]
 
-/-- The Hamiltonian endomorphism of `Q` sends `u` to `z` as soon as `ω z` and `polar Q u` agree
-on a basis. -/
+/-- The Hamiltonian endomorphism of {lean}`Q` sends {lean}`u` to {lean}`z` as soon as {lean}`ω z`
+and $`\operatorname{polar}(Q, u)` agree on a basis. -/
 theorem hamiltonianEnd_apply_eq_of_basis {ι : Type*} (b : Module.Basis ι ℝ V)
     {Q : QuadraticForm ℝ V} {u z : V} (h : ∀ c, ω z (b c) = QuadraticMap.polar Q u (b c)) :
     ω.hamiltonianEnd Q u = z := by
@@ -155,14 +168,14 @@ theorem hamiltonianEnd_apply_eq_of_basis {ι : Type*} (b : Module.Basis ι ℝ V
     exact (ω.apply_hamiltonianEnd Q u (b c)).trans (h c).symm
   exact sub_eq_zero.1 (ω.nondegenerate.1 _ fun w ↦ by rw [hzero, LinearMap.zero_apply])
 
-/-- Pairing on the right: `ω v (A_Q w) = -polar Q v w`. -/
+/-- Pairing on the right: $`\omega(v, A_Q(w)) = -\operatorname{polar}(Q, v, w)`. -/
 @[simp]
 theorem apply_hamiltonianEnd_right (Q : QuadraticForm ℝ V) (v w : V) :
     ω v (ω.hamiltonianEnd Q w) = -QuadraticMap.polar Q v w := by
   rw [← ω.neg_eq, apply_hamiltonianEnd, QuadraticMap.polar_comm]
 
-/-- The Hamiltonian endomorphism of a quadratic form is skew-adjoint for `ω`: it lies in the
-symplectic Lie algebra `sp(V, ω)`. -/
+/-- The Hamiltonian endomorphism of a quadratic form is skew-adjoint for {lean}`ω`: it lies in the
+symplectic Lie algebra $`sp(V, \omega)`. -/
 theorem hamiltonianEnd_mem_skewAdjointLieSubalgebra (Q : QuadraticForm ℝ V) :
     ω.hamiltonianEnd Q ∈ skewAdjointLieSubalgebra ω.toBilinForm := by
   refine (LinearMap.mem_skewAdjointSubmodule _).2 fun v w ↦ ?_
@@ -171,7 +184,7 @@ theorem hamiltonianEnd_mem_skewAdjointLieSubalgebra (Q : QuadraticForm ℝ V) :
   beta_reduce at h₁ h₂ ⊢
   rw [Pi.neg_apply, map_neg, h₁, h₂, neg_neg]
 
-/-- The Hamiltonian endomorphism of `Q` vanishes only for `Q = 0`. -/
+/-- The Hamiltonian endomorphism of $`Q` vanishes only for $`Q = 0`. -/
 theorem hamiltonianEnd_injective : Function.Injective ω.hamiltonianEnd := by
   refine (injective_iff_map_eq_zero _).2 fun Q hQ ↦ QuadraticMap.ext fun v ↦ ?_
   have h := ω.apply_hamiltonianEnd Q v v
@@ -180,7 +193,7 @@ theorem hamiltonianEnd_injective : Function.Injective ω.hamiltonianEnd := by
   rw [map_zero, LinearMap.zero_apply, QuadraticMap.polar_self, two_smul] at h
   simpa using (add_self_eq_zero.1 h.symm)
 
-/-- The kernel of the Hamiltonian endomorphism `A_Q` is the radical of `Q`. -/
+/-- The kernel of the Hamiltonian endomorphism $`A_Q` is the radical of {lean}`Q`. -/
 theorem ker_hamiltonianEnd (Q : QuadraticForm ℝ V) :
     LinearMap.ker (ω.hamiltonianEnd Q) = Q.radical := by
   ext v
@@ -193,7 +206,7 @@ theorem ker_hamiltonianEnd (Q : QuadraticForm ℝ V) :
     refine ω.nondegenerate.1 _ fun w ↦ ?_
     simpa using (ω.apply_hamiltonianEnd Q v w).trans congr($h w)
 
-/-- The quadratic form `v ↦ ω (A v) v / 2` of a skew-adjoint endomorphism `A`. -/
+/-- The quadratic form $`v \mapsto \omega(A(v), v) / 2` of a skew-adjoint endomorphism {lean}`A`. -/
 private def quadraticFormOfSkewAdjoint (A : skewAdjointLieSubalgebra ω.toBilinForm) :
     QuadraticForm ℝ V :=
   LinearMap.BilinMap.toQuadraticMap
@@ -206,8 +219,8 @@ private theorem quadraticFormOfSkewAdjoint_apply (A : skewAdjointLieSubalgebra �
     LinearMap.smul_apply, LinearMap.compl₁₂_apply, LinearMap.id_apply, smul_eq_mul]
   ring
 
-/-- The quadratic form `v ↦ ω (A v) v / 2` of a skew-adjoint endomorphism `A` has Hamiltonian
-endomorphism `A`. -/
+/-- The quadratic form $`v \mapsto \omega(A(v), v) / 2` of a skew-adjoint endomorphism {lean}`A` has
+Hamiltonian endomorphism {lean}`A`. -/
 private theorem hamiltonianEnd_quadraticFormOfSkewAdjoint
     (A : skewAdjointLieSubalgebra ω.toBilinForm) :
     ω.hamiltonianEnd (ω.quadraticFormOfSkewAdjoint A) = A := by
@@ -220,8 +233,9 @@ private theorem hamiltonianEnd_quadraticFormOfSkewAdjoint
   simp only [map_add, LinearMap.add_apply, h, ← h']
   ring
 
-/-- **Quadratic forms are the symplectic Lie algebra.** The Hamiltonian endomorphism is a linear
-equivalence between quadratic forms on `V` and `sp(V, ω)`, with inverse `A ↦ (v ↦ ω (A v) v / 2)`.
+/-- *Quadratic forms are the symplectic Lie algebra.* The Hamiltonian endomorphism is a linear
+equivalence between quadratic forms on {lean}`V` and $`sp(V, \omega)`, with inverse
+$`A \mapsto (v \mapsto \omega(A(v), v) / 2)`.
 -/
 def hamiltonianEndEquiv : QuadraticForm ℝ V ≃ₗ[ℝ] skewAdjointLieSubalgebra ω.toBilinForm :=
   LinearEquiv.ofBijective
@@ -230,14 +244,14 @@ def hamiltonianEndEquiv : QuadraticForm ℝ V ≃ₗ[ℝ] skewAdjointLieSubalgeb
     ⟨fun _ _ h ↦ ω.hamiltonianEnd_injective (congrArg Subtype.val h), fun A ↦
       ⟨_, Subtype.ext (ω.hamiltonianEnd_quadraticFormOfSkewAdjoint A)⟩⟩
 
-/-- The equivalence `hamiltonianEndEquiv` sends `Q` to its Hamiltonian endomorphism. -/
+/-- The equivalence {name}`hamiltonianEndEquiv` sends {lean}`Q` to its Hamiltonian endomorphism. -/
 @[simp]
 theorem coe_hamiltonianEndEquiv_apply (Q : QuadraticForm ℝ V) :
     (ω.hamiltonianEndEquiv Q : Module.End ℝ V) = ω.hamiltonianEnd Q :=
   (rfl)
 
-/-- The inverse of `hamiltonianEndEquiv` sends `A` to the moment map component
-`μ_A(v) = ω (A v) v / 2` of the linear action. -/
+/-- The inverse of {name}`hamiltonianEndEquiv` sends {lean}`A` to the moment map component
+$`\mu_A(v) = \omega(A(v), v) / 2` of the linear action. -/
 @[simp]
 theorem hamiltonianEndEquiv_symm_apply_apply (A : skewAdjointLieSubalgebra ω.toBilinForm)
     (v : V) : ω.hamiltonianEndEquiv.symm A v = ω.linearMomentMap v A := by
@@ -247,13 +261,13 @@ theorem hamiltonianEndEquiv_symm_apply_apply (A : skewAdjointLieSubalgebra ω.to
 
 /-! ### The Poisson bracket of quadratic Hamiltonians -/
 
-/-- The **Poisson bracket** of two quadratic Hamiltonians, `{Q, R}(v) = ω (A_Q v) (A_R v)`. This
-is again a quadratic form. -/
+/-- The *Poisson bracket* of two quadratic Hamiltonians, $`\{Q, R\}(v) = \omega(A_Q(v), A_R(v))`.
+This is again a quadratic form. -/
 def quadraticPoissonBracket (Q R : QuadraticForm ℝ V) : QuadraticForm ℝ V :=
   LinearMap.BilinMap.toQuadraticMap
     (ω.toBilinForm.compl₁₂ (ω.hamiltonianEnd Q) (ω.hamiltonianEnd R))
 
-/-- The value of the quadratic Poisson bracket: `{Q, R}(v) = ω (A_Q v) (A_R v)`. -/
+/-- The value of the quadratic Poisson bracket: $`\{Q, R\}(v) = \omega(A_Q(v), A_R(v))`. -/
 @[simp]
 theorem quadraticPoissonBracket_apply (Q R : QuadraticForm ℝ V) (v : V) :
     ω.quadraticPoissonBracket Q R v = ω (ω.hamiltonianEnd Q v) (ω.hamiltonianEnd R v) :=
@@ -292,8 +306,8 @@ theorem neg_quadraticPoissonBracket (Q R : QuadraticForm ℝ V) :
   rw [neg_apply, quadraticPoissonBracket_apply, quadraticPoissonBracket_apply]
   exact ω.neg_eq _ _
 
-/-- **The Hamiltonian endomorphism turns the Poisson bracket into the commutator**:
-`A_{Q, R} = ⁅A_Q, A_R⁆`. -/
+/-- *The Hamiltonian endomorphism turns the Poisson bracket into the commutator*:
+$`A_{\{Q, R\}} = [A_Q, A_R]`. -/
 theorem hamiltonianEnd_quadraticPoissonBracket (Q R : QuadraticForm ℝ V) :
     ω.hamiltonianEnd (ω.quadraticPoissonBracket Q R) =
       ⁅ω.hamiltonianEnd Q, ω.hamiltonianEnd R⁆ := by
@@ -311,8 +325,8 @@ theorem hamiltonianEnd_quadraticPoissonBracket (Q R : QuadraticForm ℝ V) :
   rw [h₁, h₃, ← h₅, h₂, h₄]
   ring
 
-/-- The equivalence between quadratic forms and `sp(V, ω)` intertwines the Poisson bracket with the
-Lie bracket. -/
+/-- The equivalence between quadratic forms and $`sp(V, \omega)` intertwines the Poisson bracket
+with the Lie bracket. -/
 theorem hamiltonianEndEquiv_quadraticPoissonBracket (Q R : QuadraticForm ℝ V) :
     ω.hamiltonianEndEquiv (ω.quadraticPoissonBracket Q R) =
       ⁅ω.hamiltonianEndEquiv Q, ω.hamiltonianEndEquiv R⁆ :=
@@ -325,8 +339,9 @@ theorem quadraticPoissonBracket_eq_zero_iff {Q R : QuadraticForm ℝ V} :
   rw [commute_iff_lie_eq, ← hamiltonianEnd_quadraticPoissonBracket,
     ← map_zero ω.hamiltonianEnd, ω.hamiltonianEnd_injective.eq_iff]
 
-/-- If a quadratic form `R` Poisson-commutes with `P`, then `A_P` is skew for the polar form of `R`:
-`polar R (A_P u) v = -polar R u (A_P v)`, since `A_R` commutes with `A_P ∈ sp(V, ω)`. -/
+/-- If a quadratic form {lean}`R` Poisson-commutes with {lean}`P`, then $`A_P` is skew for the polar
+form of {lean}`R`: $`\operatorname{polar}(R, A_P(u), v) = -\operatorname{polar}(R, u, A_P(v))`,
+since $`A_R` commutes with $`A_P \in sp(V, \omega)`. -/
 theorem polar_hamiltonianEnd_apply_of_quadraticPoissonBracket_eq_zero
     {R P : QuadraticForm ℝ V} (hR : ω.quadraticPoissonBracket R P = 0) (u v : V) :
     QuadraticMap.polar R (ω.hamiltonianEnd P u) v =
@@ -352,7 +367,7 @@ theorem quadraticPoissonBracket_zero_right (Q : QuadraticForm ℝ V) :
   ext v
   simp
 
-/-- **Forms in the span of a Poisson-commuting family Poisson-commute**, by bilinearity of the
+/-- *Forms in the span of a Poisson-commuting family Poisson-commute*, by bilinearity of the
 quadratic Poisson bracket. -/
 theorem quadraticPoissonBracket_eq_zero_of_mem_span {ι : Type*} {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) {R R' : QuadraticForm ℝ V}
@@ -398,8 +413,8 @@ variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [FiniteDimens
   [AddCommGroup V₂] [Module ℝ V₂] [FiniteDimensional ℝ V₂]
   (ω₁ : SymplecticForm V₁) (ω₂ : SymplecticForm V₂)
 
-/-- For the direct-sum symplectic form, the Hamiltonian endomorphism of a direct sum `Q₁ ⊕ Q₂` of
-quadratic forms is the product `A_{Q₁} × A_{Q₂}`. -/
+/-- For the direct-sum symplectic form, the Hamiltonian endomorphism of a direct sum
+$`Q_1 \oplus Q_2` of quadratic forms is the product $`A_{Q_1} \times A_{Q_2}`. -/
 @[simp]
 theorem hamiltonianEnd_prod (Q₁ : QuadraticForm ℝ V₁) (Q₂ : QuadraticForm ℝ V₂) :
     (ω₁.prod ω₂).hamiltonianEnd (Q₁.prod Q₂) =
@@ -407,7 +422,7 @@ theorem hamiltonianEnd_prod (Q₁ : QuadraticForm ℝ V₁) (Q₂ : QuadraticFor
   ((ω₁.prod ω₂).eq_hamiltonianEnd_iff.2 fun v w ↦ by simp).symm
 
 /-- For the direct-sum symplectic form, the Poisson bracket of direct sums of quadratic forms is
-computed summandwise: `{Q₁ ⊕ Q₂, R₁ ⊕ R₂} = {Q₁, R₁} ⊕ {Q₂, R₂}`. -/
+computed summandwise: $`\{Q_1 \oplus Q_2, R_1 \oplus R_2\} = \{Q_1, R_1\} \oplus \{Q_2, R_2\}`. -/
 @[simp]
 theorem quadraticPoissonBracket_prod (Q₁ R₁ : QuadraticForm ℝ V₁) (Q₂ R₂ : QuadraticForm ℝ V₂) :
     (ω₁.prod ω₂).quadraticPoissonBracket (Q₁.prod Q₂) (R₁.prod R₂) =
@@ -416,9 +431,9 @@ theorem quadraticPoissonBracket_prod (Q₁ R₁ : QuadraticForm ℝ V₁) (Q₂ 
   simp
 
 variable {ω₁ ω₂} in
-/-- A quadratic form on `V₁ × V₂` whose Hamiltonian endomorphism, for the direct-sum symplectic
-form, is a product `a × b` is a direct sum `R₁ ⊕ R₂` of quadratic forms with `A_{R₁} = a` and
-`A_{R₂} = b`. -/
+/-- A quadratic form on $`V_1 \times V_2` whose Hamiltonian endomorphism, for the direct-sum
+symplectic form, is a product $`a \times b` is a direct sum $`R_1 \oplus R_2` of quadratic forms
+with $`A_{R_1} = a` and $`A_{R_2} = b`. -/
 theorem exists_eq_prod_of_hamiltonianEnd_eq_prodMap {R : QuadraticForm ℝ (V₁ × V₂)}
     {a : Module.End ℝ V₁} {b : Module.End ℝ V₂}
     (h : (ω₁.prod ω₂).hamiltonianEnd R = a.prodMap b) :
@@ -446,7 +461,8 @@ section Analytic
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- The Hamiltonian vector field of a quadratic Hamiltonian `Q` is the linear vector field `A_Q`.
+/-- The Hamiltonian vector field of a quadratic Hamiltonian {lean}`Q` is the linear vector field
+$`A_Q`.
 -/
 theorem hamiltonianVectorField_quadraticForm (Q : QuadraticForm ℝ V) :
     ω.hamiltonianVectorField Q = ω.hamiltonianEnd Q := by
@@ -454,16 +470,16 @@ theorem hamiltonianVectorField_quadraticForm (Q : QuadraticForm ℝ V) :
   refine ((ω.eq_hamiltonianVectorField_iff Q x _).2 fun v ↦ ?_).symm
   rw [apply_hamiltonianEnd, Q.fderiv_apply]
 
-/-- The Poisson bracket of the quadratic functions `Q` and `R` is their quadratic Poisson
-bracket. -/
+/-- The Poisson bracket of the quadratic functions {lean}`Q` and {lean}`R` is their quadratic
+Poisson bracket. -/
 theorem poissonBracket_quadraticForm (Q R : QuadraticForm ℝ V) :
     ω.poissonBracket Q R = ω.quadraticPoissonBracket Q R := by
   funext x
   simp only [poissonBracket_def, hamiltonianVectorField_quadraticForm,
     quadraticPoissonBracket_apply]
 
-/-- **The linearization of a Hamiltonian vector field** at `x` is the Hamiltonian endomorphism of
-the quadratic Taylor term `½ Hess H(x)` of the Hamiltonian. -/
+/-- *The linearization of a Hamiltonian vector field* at {lean}`x` is the Hamiltonian endomorphism
+of the quadratic Taylor term $`\frac{1}{2} \operatorname{Hess} H(x)` of the Hamiltonian. -/
 theorem fderiv_hamiltonianVectorField {H : V → ℝ} {x : V} (hH : ContDiffAt ℝ 2 H x) :
     (fderiv ℝ (ω.hamiltonianVectorField H) x : Module.End ℝ V) =
       ω.hamiltonianEnd ((2⁻¹ : ℝ) • hessianQuadraticForm H x) := by
@@ -474,8 +490,9 @@ theorem fderiv_hamiltonianVectorField {H : V → ℝ} {x : V} (hH : ContDiffAt �
   rw [hH.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField]) w v]
   ring
 
-/-- Along the ray `t ↦ x + t w` from a critical point `x` of `H`, the rescaled Hamiltonian vector
-field `t⁻¹ X_H(x + t w)` tends to the linearization of `X_H` at `x` applied to `w`. -/
+/-- Along the ray $`t \mapsto x + t w` from a critical point {lean}`x` of {lean}`H`, the rescaled
+Hamiltonian vector field $`t^{-1} X_H(x + t w)` tends to the linearization of $`X_H` at {lean}`x`
+applied to {lean}`w`. -/
 private theorem tendsto_inv_smul_hamiltonianVectorField {H : V → ℝ} {x : V}
     (hH : ContDiffAt ℝ 2 H x) (hx : fderiv ℝ H x = 0) (w : V) :
     Tendsto (fun t : ℝ ↦ t⁻¹ • ω.hamiltonianVectorField H (x + t • w)) (𝓝[≠] 0)
@@ -495,9 +512,10 @@ private theorem tendsto_inv_smul_hamiltonianVectorField {H : V → ℝ} {x : V}
   simpa [Function.comp_def, hX0] using
     (hX.hasFDerivAt.comp_hasDerivAt_of_eq 0 hray (by simp)).tendsto_slope_zero
 
-/-- **Hessians of Poisson-commuting functions Poisson-commute.** If `F` and `G` are `C²`, critical
-at `x` and Poisson-commute on a neighbourhood of `x`, then their quadratic Taylor terms
-`½ Hess F(x)` and `½ Hess G(x)` Poisson-commute. -/
+/-- *Hessians of Poisson-commuting functions Poisson-commute.* If {lean}`F` and {lean}`G` are
+$`C^2`, critical at {lean}`x` and Poisson-commute on a neighbourhood of {lean}`x`, then their
+quadratic Taylor terms $`\frac{1}{2} \operatorname{Hess} F(x)` and
+$`\frac{1}{2} \operatorname{Hess} G(x)` Poisson-commute. -/
 theorem quadraticPoissonBracket_hessianQuadraticForm_eq_zero {F G : V → ℝ} {x : V}
     (hF : ContDiffAt ℝ 2 F x) (hG : ContDiffAt ℝ 2 G x) (hFx : fderiv ℝ F x = 0)
     (hGx : fderiv ℝ G x = 0) (hFG : ω.poissonBracket F G =ᶠ[𝓝 x] 0) :
@@ -520,9 +538,9 @@ theorem quadraticPoissonBracket_hessianQuadraticForm_eq_zero {F G : V → ℝ} {
   simp only [poissonBracket_def, Pi.zero_apply] at ht
   simp [ht]
 
-/-- **Linearizations of Poisson-commuting Hamiltonian vector fields commute.** If `F` and `G` are
-`C²`, critical at `x` and Poisson-commute on a neighbourhood of `x`, then the linearizations at
-`x` of their Hamiltonian vector fields commute. -/
+/-- *Linearizations of Poisson-commuting Hamiltonian vector fields commute.* If {lean}`F` and
+{lean}`G` are $`C^2`, critical at {lean}`x` and Poisson-commute on a neighbourhood of {lean}`x`,
+then the linearizations at {lean}`x` of their Hamiltonian vector fields commute. -/
 theorem commute_fderiv_hamiltonianVectorField {F G : V → ℝ} {x : V} (hF : ContDiffAt ℝ 2 F x)
     (hG : ContDiffAt ℝ 2 G x) (hFx : fderiv ℝ F x = 0) (hGx : fderiv ℝ G x = 0)
     (hFG : ω.poissonBracket F G =ᶠ[𝓝 x] 0) :
@@ -534,11 +552,11 @@ theorem commute_fderiv_hamiltonianVectorField {F G : V → ℝ} {x : V} (hF : Co
   refine (commute_iff_eq _ _).2 (ContinuousLinearMap.ext fun v ↦ ?_)
   simpa using LinearMap.congr_fun h.eq v
 
-/-- **The Hamiltonian vector of a commuting function lies in the radical of the Hessian.** If `f`
-is `C²` and critical at `x`, and `H` is `C²` at `x` and Poisson-commutes with `f` on a
-neighbourhood of `x`, then the Hessian of `f` at `x` pairs `X_H(x)` with every vector to zero.
-Indeed `df(X_H) = -{H, f}` vanishes near `x`, and its derivative at `x` is
-`v ↦ D²f_x(v, X_H(x))` because `df_x = 0`. -/
+/-- *The Hamiltonian vector of a commuting function lies in the radical of the Hessian.* If
+{lean}`f` is $`C^2` and critical at {lean}`x`, and {lean}`H` is $`C^2` at {lean}`x` and
+Poisson-commutes with {lean}`f` on a neighbourhood of {lean}`x`, then the Hessian of {lean}`f` at
+{lean}`x` pairs $`X_H(x)` with every vector to zero. Indeed $`df(X_H) = -\{H, f\}` vanishes near
+{lean}`x`, and its derivative at {lean}`x` is $`v \mapsto D^2f_x(v, X_H(x))` because $`df_x = 0`. -/
 theorem polar_hessianQuadraticForm_hamiltonianVectorField_eq_zero {f H : V → ℝ} {x : V}
     (hf : ContDiffAt ℝ 2 f x) (hfx : fderiv ℝ f x = 0) (hH : ContDiffAt ℝ 2 H x)
     (hHf : ω.poissonBracket H f =ᶠ[𝓝 x] 0) (v : V) :

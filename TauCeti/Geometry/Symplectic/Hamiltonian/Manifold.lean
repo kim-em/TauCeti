@@ -12,106 +12,123 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Symplectic.Manifold.Rescale
 import TauCeti.Geometry.Symplectic.Manifold.StronglyNondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields on symplectic manifolds
 
-Let `σ` be a smooth two-form on a manifold `M`. A vector field `X` is a **Hamiltonian vector field**
-of a function `f : M → ℝ` when `ι_X σ = df`, that is `σ(X x, v) = df_x(v)` for every tangent
-vector `v` at every point `x` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField`). This is the
-sign convention of the vector-space API `TauCeti.SymplecticForm.hamiltonianVectorField`.
+Let $`\sigma` be a smooth two-form on a manifold $`M`. A vector field $`X` is a *Hamiltonian vector
+field* of a function $`f : M \to \mathbb{R}` when $`\iota_X \sigma = df`, that is
+$`\sigma(X x, v) = df_x(v)` for every tangent vector $`v` at every point $`x`
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField`). This is the sign convention of the
+vector-space API
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Basic")}`TauCeti.SymplecticForm.hamiltonianVectorField`.
 
-The Hamiltonian vector field of `f` is `X_f = (σ♭)⁻¹ df`, the inverse flat map
-`TauCeti.SmoothTwoForm.flat` applied to the differential of `f`
-(`TauCeti.SmoothTwoForm.hamiltonianVectorField`). Wherever every flat map is invertible, `X_f` is
-the unique Hamiltonian vector field of `f`
-(`TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_eq_of_isInvertible`), and on a Banach
-manifold smoothness of the inverse flat maps makes the Hamiltonian vector field of a `C^(n+1)`
-function a `C^n` vector field
-(`TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_of_isInvertible`), which is the regularity
-needed to integrate it to a Hamiltonian flow. The flat maps are invertible for a nondegenerate form
-on a finite-dimensional manifold, where these statements read
-`TauCeti.SmoothTwoForm.IsNondegenerate.isHamiltonianVectorField_iff_eq` and
-`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField`, and for a strongly
-nondegenerate form on a Banach manifold, one whose flat maps are all onto the continuous dual
-(`TauCeti.Geometry.Symplectic.Manifold.StronglyNondegenerate`). Rescaling the form by `c ≠ 0`
-rescales the Hamiltonian vector field by `c⁻¹`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_smul`), and post-composing the
-Hamiltonian with a real function `φ` rescales it pointwise by `φ'`, `X_{φ ∘ f} = φ'(f) X_f`
-(`TauCeti.SmoothTwoForm.hamiltonianVectorField_comp`). The value of `X_f` at `x` only depends on the
-germ of `f` at `x` (`Filter.EventuallyEq.hamiltonianVectorField_eq`). At a point where the flat
-map is invertible, `X_f` is the unique vector whose contraction with `σ` is `df`, with no condition
-on `σ` elsewhere (`TauCeti.SmoothTwoForm.hamiltonianVectorField_eq_iff_of_isInvertible_flat`).
+The Hamiltonian vector field of $`f` is $`X_f = (\sigma^\flat)^{-1} df`, the inverse flat map
+{name}`TauCeti.SmoothTwoForm.flat` applied to the differential of $`f`
+({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField`). Wherever every flat map is invertible,
+$`X_f` is the unique Hamiltonian vector field of $`f`
+({forward}`TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_eq_of_isInvertible`), and on a Banach
+manifold smoothness of the inverse flat maps makes the Hamiltonian vector field of a $`C^{n+1}`
+function a $`C^n` vector field
+({forward}`TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_of_isInvertible`), which is the
+regularity needed to integrate it to a Hamiltonian flow. The flat maps are invertible for a
+nondegenerate form on a finite-dimensional manifold, where these statements read
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isHamiltonianVectorField_iff_eq` and
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField`, and for a
+strongly nondegenerate form on a Banach manifold, one whose flat maps are all onto the continuous
+dual ({module}`TauCeti.Geometry.Symplectic.Manifold.StronglyNondegenerate`). Rescaling the form by
+$`c \ne 0` rescales the Hamiltonian vector field by $`c^{-1}`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_smul`), and post-composing
+the Hamiltonian with a real function $`\varphi` rescales it pointwise by $`\varphi'`,
+$`X_{\varphi \circ f} = \varphi'(f) X_f`
+({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_comp`). The value of $`X_f` at $`x` only
+depends on the germ of $`f` at $`x` ({forward}`Filter.EventuallyEq.hamiltonianVectorField_eq`). At a
+point where the flat map is invertible, $`X_f` is the unique vector whose contraction with $`\sigma`
+is $`df`, with no condition on $`\sigma` elsewhere
+({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_eq_iff_of_isInvertible_flat`).
 
-The predicate itself needs neither finite dimension nor invertible flat maps. With no
-nondegeneracy it is linear and satisfies the Leibniz rule: for differentiable `f` and `g` with
-Hamiltonian vector fields `X` and `Y`, `X + Y` is one of `f + g` and `f • Y + g • X` one of `f * g`
-(`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.add`,
-`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mul`), while `c • X` is one of `c • f` for every
-`f` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.const_smul`) and `X` is one of `c • f` for
-the form `c • σ` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.smul_form`). For a fiberwise
-nondegenerate form, whose flat maps are injective but need not be surjective in infinite
-dimension, a function has at most one Hamiltonian vector field
-(`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.unique`), and its zeros are the critical points
-of the function (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_zero_iff`).
+The predicate itself needs neither finite dimension nor invertible flat maps. With no nondegeneracy
+it is linear and satisfies the Leibniz rule: for differentiable $`f` and $`g` with Hamiltonian
+vector fields $`X` and $`Y`, $`X + Y` is one of $`f + g` and $`f \cdot Y + g \cdot X` one of
+$`f \cdot g` ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.add`,
+{forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mul`), while $`c \cdot X` is one of
+$`c \cdot f` for every $`f` ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.const_smul`)
+and $`X` is one of $`c \cdot f` for the form $`c \cdot \sigma`
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.smul_form`). For a fiberwise nondegenerate
+form, whose flat maps are injective but need not be surjective in infinite dimension, a function has
+at most one Hamiltonian vector field
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.unique`), and its zeros are the critical
+points of the function
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_zero_iff`).
 
-Since `σ` is alternating, `df(X) = σ(X, X) = 0` for a Hamiltonian vector field `X` of `f`: the
-Hamiltonian is constant along the integral curves of `X`, which is conservation of energy
-(`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurveOn`). The orbits of
-`G + f ∘ F`, where `G` is supported in `{F < s}` and `f` is constant on `(-∞, s]`, either stay in
-`{F < s}` as orbits of `G` or lie in a level of `F` as orbits of `f'(c) X_F`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`).
+Since $`\sigma` is alternating, $`df(X) = \sigma(X, X) = 0` for a Hamiltonian vector field $`X` of
+$`f`: the Hamiltonian is constant along the integral curves of $`X`, which is conservation of energy
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurveOn`). The
+orbits of $`G + f \circ F`, where $`G` is supported in $`\{F < s\}` and $`f` is constant on
+$`(-\infty, s]`, either stay in $`\{F < s\}` as orbits of $`G` or lie in a level of $`F` as orbits
+of $`f'(c) X_F`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`).
 
 Poisson brackets on manifolds are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket`, functoriality, naturality,
-open restrictions, and comparison with constant symplectic forms are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality`, and chart-variation helpers for the
-first variation of action functionals are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.LoopVariation`.
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket`, functoriality,
+naturality, open restrictions, and comparison with constant symplectic forms are in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality`, and chart-variation
+helpers for the first variation of action functionals are in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.LoopVariation`.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField`: the equation `ι_X σ = df`, also in the
-  language of forms (`TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_interior_eq`).
-* `TauCeti.SmoothTwoForm.hamiltonianVectorField`: the Hamiltonian vector field `(σ♭)⁻¹ df`.
-* `TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_eq_of_isInvertible`: existence and
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField`: the equation $`\iota_X \sigma = df`,
+  also in the language of forms
+  ({forward}`TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_interior_eq`).
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField`: the Hamiltonian vector field
+  $`(\sigma^\flat)^{-1} df`.
+* {forward}`TauCeti.SmoothTwoForm.isHamiltonianVectorField_iff_eq_of_isInvertible`: existence and
   uniqueness of the Hamiltonian vector field when the flat maps are invertible, with the
-  finite-dimensional form `TauCeti.SmoothTwoForm.IsNondegenerate.isHamiltonianVectorField_iff_eq`.
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.add`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.const_smul`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.smul_form`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mul`: linearity and the Leibniz rule of the
-  predicate, with no nondegeneracy.
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.unique`,
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_zero_iff`: uniqueness and zeros of
-  Hamiltonian vector fields of a fiberwise nondegenerate form, in any model.
-* `TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_of_isInvertible`: on a Banach manifold
-  with invertible flat maps, a `C^(n+1)` Hamiltonian has a `C^n` Hamiltonian vector field, with the
-  version `TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_uncurry_of_isInvertible` for
-  jointly `C^(n+1)` families of Hamiltonians, such as time-dependent ones, its pointwise form
-  `TauCeti.SmoothTwoForm.contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible`, and the
-  finite-dimensional forms `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry` and
-  `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffAt_hamiltonianVectorField_uncurry`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mvfderiv_hamiltonianVectorField`: the
-  pushforward `d e (X_{H_t})` by a `C¹` map `e` of the Hamiltonian vector field of a `C¹`
+  finite-dimensional form
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isHamiltonianVectorField_iff_eq`.
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.add`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.const_smul`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.smul_form`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mul`: linearity and the Leibniz rule of
+  the predicate, with no nondegeneracy.
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.unique`,
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_zero_iff`: uniqueness and zeros
+  of Hamiltonian vector fields of a fiberwise nondegenerate form, in any model.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_of_isInvertible`: on a Banach
+  manifold with invertible flat maps, a $`C^{n+1}` Hamiltonian has a $`C^n` Hamiltonian vector
+  field, with the version
+  {forward}`TauCeti.SmoothTwoForm.contMDiff_hamiltonianVectorField_uncurry_of_isInvertible` for
+  jointly $`C^{n+1}` families of Hamiltonians, such as time-dependent ones, its pointwise form
+  {forward}`TauCeti.SmoothTwoForm.contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible`, and
+  the finite-dimensional forms
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry` and
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffAt_hamiltonianVectorField_uncurry`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mvfderiv_hamiltonianVectorField`: the
+  pushforward $`d e (X_{H_t})` by a $`C^1` map $`e` of the Hamiltonian vector field of a $`C^1`
   time-dependent Hamiltonian is continuous, and uniformly bounded on a compact manifold for a
   Hamiltonian periodic in time
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_le`),
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_le`),
   and for a family of Hamiltonians over a compact set of parameters
-  (`exists_forall_norm_mvfderiv_hamiltonianVectorField_le_of_isCompact` in the same namespace).
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_smul`: `X^{cσ}_f = c⁻¹ X^σ_f`.
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurveOn`: conservation
-  of energy along integral curves on preconnected sets of times, with the global case
-  `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurve`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`:
-  the dichotomy for the integral curves of `X_{G + f ∘ F}`.
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_mvfderiv_hamiltonianVectorField_le_of_isCompact)}`exists_forall_norm_mvfderiv_hamiltonianVectorField_le_of_isCompact`
+  in the same namespace).
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_smul`:
+  $`X^{c\sigma}_f = c^{-1} X^\sigma_f`.
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurveOn`:
+  conservation of energy along integral curves on preconnected sets of times, with the global case
+  {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_of_isMIntegralCurve`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp`:
+  the dichotomy for the integral curves of $`X_{G + f \circ F}`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1 (Hamiltonian vector fields on symplectic manifolds).
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 1.
 -/
 
@@ -131,8 +148,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Hamiltonian vector fields -/
 
-/-- A vector field `X` is a **Hamiltonian vector field** of `f` for the two-form `σ` when
-`ι_X σ = df`: `σ(X x, v) = df_x(v)` for every tangent vector `v` at every point `x`. -/
+/-- A vector field {lean}`X` is a *Hamiltonian vector field* of {lean}`f` for the two-form {lean}`σ`
+when $`\iota_X \sigma = df`: $`\sigma(X x, v) = df_x(v)` for every tangent vector $`v` at every
+point $`x`. -/
 def IsHamiltonianVectorField (σ : SmoothTwoForm I M) (f : M → ℝ)
     (X : (x : M) → TangentSpace I x) : Prop :=
   ∀ x v, SmoothBundleForm.eval₂ σ x (X x) v = mvfderiv I f x v
@@ -147,8 +165,8 @@ theorem isHamiltonianVectorField_iff_flat :
     σ.IsHamiltonianVectorField f X ↔ ∀ x, σ.flat x (X x) = mvfderiv I f x := by
   simp only [isHamiltonianVectorField_iff, ContinuousLinearMap.ext_iff, flat_apply]
 
-/-- A Hamiltonian vector field in the language of forms: the interior product `ι_X σ` is the
-exterior derivative of the `0`-form of the Hamiltonian. -/
+/-- A Hamiltonian vector field in the language of forms: the interior product $`\iota_X \sigma` is
+the exterior derivative of the $`0`-form of the Hamiltonian. -/
 theorem isHamiltonianVectorField_iff_interior_eq :
     σ.IsHamiltonianVectorField f X ↔
       RoughForm.interior X σ.val = mextDeriv (RoughForm.ofFunction I f) := by
@@ -156,8 +174,8 @@ theorem isHamiltonianVectorField_iff_interior_eq :
   simp only [isHamiltonianVectorField_iff_flat, funext_iff, interior_apply_eq_ofSubsingleton_flat,
     mextDeriv_ofFunction, EmbeddingLike.apply_eq_iff_eq]
 
-/-- The zero vector field is a Hamiltonian vector field of `f` exactly when the differential of
-`f` vanishes everywhere. -/
+/-- The zero vector field is a Hamiltonian vector field of {lean}`f` exactly when the differential
+of {lean}`f` vanishes everywhere. -/
 theorem isHamiltonianVectorField_zero_iff :
     σ.IsHamiltonianVectorField f 0 ↔ ∀ x, mvfderiv I f x = 0 := by
   simp only [isHamiltonianVectorField_iff_flat, Pi.zero_apply, map_zero]
@@ -170,13 +188,14 @@ theorem isHamiltonianVectorField_const (c : ℝ) : σ.IsHamiltonianVectorField (
 
 namespace IsHamiltonianVectorField
 
-/-- **A Hamiltonian is stationary along its Hamiltonian vector field**: `df(X) = σ(X, X) = 0`. -/
+/-- *A Hamiltonian is stationary along its Hamiltonian vector field*: $`df(X) = \sigma(X, X) = 0`.
+-/
 theorem mvfderiv_apply_self (hX : σ.IsHamiltonianVectorField f X) (x : M) :
     mvfderiv I f x (X x) = 0 := by
   rw [← hX x, ← SmoothForm.bilinFormAt_apply]
   exact SmoothForm.isAlt_bilinFormAt σ x (X x)
 
-/-- **Conservation of energy.** A Hamiltonian, differentiable along an integral curve of its
+/-- *Conservation of energy.* A Hamiltonian, differentiable along an integral curve of its
 Hamiltonian vector field on an interval of times (or any preconnected set of times), is constant
 along that curve. -/
 theorem apply_eq_of_isMIntegralCurveOn (hX : σ.IsHamiltonianVectorField f X) {γ : ℝ → M}
@@ -185,7 +204,7 @@ theorem apply_eq_of_isMIntegralCurveOn (hX : σ.IsHamiltonianVectorField f X) {�
     f (γ t) = f (γ t₀) :=
   hγ.apply_eq_of_mvfderiv_apply_eq_zero hs' hf (fun u _ ↦ hX.mvfderiv_apply_self (γ u)) ht₀ ht
 
-/-- **Conservation of energy** along a global integral curve: a Hamiltonian, differentiable along
+/-- *Conservation of energy* along a global integral curve: a Hamiltonian, differentiable along
 an integral curve of its Hamiltonian vector field, is constant along that curve. -/
 theorem apply_eq_of_isMIntegralCurve (hX : σ.IsHamiltonianVectorField f X) {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ X) (hf : ∀ t, MDifferentiableAt I 𝓘(ℝ) f (γ t)) (s t : ℝ) :
@@ -195,45 +214,47 @@ theorem apply_eq_of_isMIntegralCurve (hX : σ.IsHamiltonianVectorField f X) {γ 
 
 /-! ### Linear combinations and products
 
-No nondegeneracy is needed: the defining equation `ι_X σ = df` is linear in `X` and in `df`. -/
+No nondegeneracy is needed: the defining equation $`\iota_X \sigma = df` is linear in $`X` and in
+$`df`. -/
 
 variable {Y : (x : M) → TangentSpace I x}
 
-/-- **Hamiltonian vector fields add.** If `X` and `Y` are Hamiltonian vector fields of the
-differentiable functions `f` and `g`, then `X + Y` is a Hamiltonian vector field of `f + g`. -/
+/-- *Hamiltonian vector fields add.* If {lean}`X` and {lean}`Y` are Hamiltonian vector fields of the
+differentiable functions {lean}`f` and {lean}`g`, then $`X + Y` is a Hamiltonian vector field of
+$`f + g`. -/
 theorem add (hX : σ.IsHamiltonianVectorField f X) (hY : σ.IsHamiltonianVectorField g Y)
     (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable I 𝓘(ℝ) g) :
     σ.IsHamiltonianVectorField (f + g) (X + Y) := fun x v ↦ by
   rw [Pi.add_apply, SmoothBundleForm.eval₂_add_left, hX, hY, mvfderiv_add (hf x) (hg x), add_apply]
 
-/-- **Hamiltonian vector fields scale.** If `X` is a Hamiltonian vector field of `f`, then `c • X`
-is a Hamiltonian vector field of `c • f`. No differentiability is needed. -/
+/-- *Hamiltonian vector fields scale.* If {lean}`X` is a Hamiltonian vector field of {lean}`f`, then
+$`c \cdot X` is a Hamiltonian vector field of $`c \cdot f`. No differentiability is needed. -/
 theorem const_smul (hX : σ.IsHamiltonianVectorField f X) (c : ℝ) :
     σ.IsHamiltonianVectorField (c • f) (c • X) := fun x v ↦ by
   rw [Pi.smul_apply, SmoothBundleForm.eval₂_smul_left, hX, mvfderiv_const_smul_field, smul_apply]
 
-/-- **Rescaling the form rescales the Hamiltonian.** If `X` is a Hamiltonian vector field of `f`
-for `σ`, then it is a Hamiltonian vector field of `c • f` for `c • σ`. No differentiability is
-needed. -/
+/-- *Rescaling the form rescales the Hamiltonian.* If {lean}`X` is a Hamiltonian vector field of
+{lean}`f` for {lean}`σ`, then it is a Hamiltonian vector field of $`c \cdot f` for
+$`c \cdot \sigma`. No differentiability is needed. -/
 theorem smul_form (hX : σ.IsHamiltonianVectorField f X) (c : ℝ) :
     (c • σ).IsHamiltonianVectorField (c • f) X := fun x v ↦ by
   rw [SmoothForm.eval₂_smul, hX, mvfderiv_const_smul_field, smul_apply]
 
-/-- If `X` is a Hamiltonian vector field of `f`, then `-X` is a Hamiltonian vector field of `-f`.
-No differentiability is needed. -/
+/-- If {lean}`X` is a Hamiltonian vector field of {lean}`f`, then $`-X` is a Hamiltonian vector
+field of $`-f`. No differentiability is needed. -/
 theorem neg (hX : σ.IsHamiltonianVectorField f X) : σ.IsHamiltonianVectorField (-f) (-X) :=
   fun x v ↦ by rw [Pi.neg_apply, SmoothBundleForm.eval₂_neg_left, hX, mvfderiv_neg, neg_apply]
 
-/-- If `X` and `Y` are Hamiltonian vector fields of the differentiable functions `f` and `g`, then
-`X - Y` is a Hamiltonian vector field of `f - g`. -/
+/-- If {lean}`X` and {lean}`Y` are Hamiltonian vector fields of the differentiable functions
+{lean}`f` and {lean}`g`, then $`X - Y` is a Hamiltonian vector field of $`f - g`. -/
 theorem sub (hX : σ.IsHamiltonianVectorField f X) (hY : σ.IsHamiltonianVectorField g Y)
     (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable I 𝓘(ℝ) g) :
     σ.IsHamiltonianVectorField (f - g) (X - Y) := fun x v ↦ by
   rw [Pi.sub_apply, SmoothBundleForm.eval₂_sub_left, hX, hY, mvfderiv_sub (hf x) (hg x), sub_apply]
 
-/-- **The Leibniz rule for Hamiltonian vector fields.** If `X` and `Y` are Hamiltonian vector
-fields of the differentiable functions `f` and `g`, then `f • Y + g • X` is a Hamiltonian vector
-field of the product `f * g`. -/
+/-- *The Leibniz rule for Hamiltonian vector fields.* If {lean}`X` and {lean}`Y` are Hamiltonian
+vector fields of the differentiable functions {lean}`f` and {lean}`g`, then $`f \cdot Y + g \cdot X`
+is a Hamiltonian vector field of the product $`f \cdot g`. -/
 theorem mul (hX : σ.IsHamiltonianVectorField f X) (hY : σ.IsHamiltonianVectorField g Y)
     (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable I 𝓘(ℝ) g) :
     σ.IsHamiltonianVectorField (f * g) (f • Y + g • X) := fun x v ↦ by
@@ -243,20 +264,20 @@ theorem mul (hX : σ.IsHamiltonianVectorField f X) (hY : σ.IsHamiltonianVectorF
 
 /-! ### Uniqueness and zeros for a nondegenerate form
 
-Fiberwise nondegeneracy says that every flat map `σ♭_x` is injective. In infinite dimension it need
-not be surjective, so a function need not have a Hamiltonian vector field, but it has at most one,
-and the zeros of that field are located by the differential alone. -/
+Fiberwise nondegeneracy says that every flat map $`\sigma^\flat_x` is injective. In infinite
+dimension it need not be surjective, so a function need not have a Hamiltonian vector field, but it
+has at most one, and the zeros of that field are located by the differential alone. -/
 
-/-- **Uniqueness of Hamiltonian vector fields.** For a fiberwise nondegenerate form, a function has
+/-- *Uniqueness of Hamiltonian vector fields.* For a fiberwise nondegenerate form, a function has
 at most one Hamiltonian vector field. No finite-dimensionality is needed. -/
 theorem unique (hσ : σ.IsNondegenerate) (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ.IsHamiltonianVectorField f Y) : X = Y :=
   hσ.interior_injective <| (isHamiltonianVectorField_iff_interior_eq.1 hX).trans
     (isHamiltonianVectorField_iff_interior_eq.1 hY).symm
 
-/-- **The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian.** For a
-fiberwise nondegenerate form, a Hamiltonian vector field `X` of `f` vanishes at `x` exactly when
-`df_x = 0`. No finite-dimensionality is needed. -/
+/-- *The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian.* For a
+fiberwise nondegenerate form, a Hamiltonian vector field {lean}`X` of {lean}`f` vanishes at
+{lean}`x` exactly when $`df_x = 0`. No finite-dimensionality is needed. -/
 theorem apply_eq_zero_iff (hσ : σ.IsNondegenerate) (hX : σ.IsHamiltonianVectorField f X)
     {x : M} : X x = 0 ↔ mvfderiv I f x = 0 := by
   refine ⟨fun h ↦ ContinuousLinearMap.ext fun v ↦ ?_,
@@ -266,33 +287,33 @@ theorem apply_eq_zero_iff (hσ : σ.IsNondegenerate) (hX : σ.IsHamiltonianVecto
 
 end IsHamiltonianVectorField
 
-/-- The **Hamiltonian vector field** `X_f = (σ♭)⁻¹ df` of a function `f`. It satisfies
-`ι_{X_f} σ = df` when every flat map of `σ` is invertible
-(`TauCeti.SmoothTwoForm.isHamiltonianVectorField_hamiltonianVectorField_of_isInvertible`), as for
-a nondegenerate form on a finite-dimensional manifold; the inverse is
-`ContinuousLinearMap.inverse`, so the field vanishes at points where the flat map is not
+/-- The *Hamiltonian vector field* $`X_f = (\sigma^\flat)^{-1} df` of a function {lean}`f`. It
+satisfies $`\iota_{X_f} \sigma = df` when every flat map of {lean}`σ` is invertible
+({forward}`TauCeti.SmoothTwoForm.isHamiltonianVectorField_hamiltonianVectorField_of_isInvertible`),
+as for a nondegenerate form on a finite-dimensional manifold; the inverse is
+{name}`ContinuousLinearMap.inverse`, so the field vanishes at points where the flat map is not
 invertible. -/
 def hamiltonianVectorField (σ : SmoothTwoForm I M) (f : M → ℝ) (x : M) : TangentSpace I x :=
   (σ.flat x).inverse (mvfderiv I f x)
 
-/-- The Hamiltonian vector field unfolds as the inverse flat map applied to `df`. -/
+/-- The Hamiltonian vector field unfolds as the inverse flat map applied to $`df`. -/
 theorem hamiltonianVectorField_def (σ : SmoothTwoForm I M) (f : M → ℝ) (x : M) :
     σ.hamiltonianVectorField f x = (σ.flat x).inverse (mvfderiv I f x) := (rfl)
 
-/-- **The Hamiltonian vector field is local**: at `x` it depends only on the germ of the
-Hamiltonian at `x`. -/
+/-- *The Hamiltonian vector field is local*: at {lean}`x` it depends only on the germ of the
+Hamiltonian at {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.hamiltonianVectorField_eq (σ : SmoothTwoForm I M) {x : M}
     (hfg : f =ᶠ[𝓝 x] g) : σ.hamiltonianVectorField f x = σ.hamiltonianVectorField g x := by
   rw [hamiltonianVectorField_def, hamiltonianVectorField_def, hfg.mvfderiv_eq]
 
-/-- The Hamiltonian vector field at `x` depends only on the differential of the Hamiltonian at
-`x`. -/
+/-- The Hamiltonian vector field at {lean}`x` depends only on the differential of the Hamiltonian at
+{lean}`x`. -/
 theorem hamiltonianVectorField_eq_of_mvfderiv_eq {x : M} (h : mvfderiv I f x = mvfderiv I g x) :
     σ.hamiltonianVectorField f x = σ.hamiltonianVectorField g x := by
   rw [hamiltonianVectorField_def, hamiltonianVectorField_def, h]
 
-/-- At a point where the flat map of `σ` is invertible, the Hamiltonian vector field of `f` is the
-unique vector whose contraction with `σ` is `df`. -/
+/-- At a point where the flat map of {lean}`σ` is invertible, the Hamiltonian vector field of
+{lean}`f` is the unique vector whose contraction with {lean}`σ` is $`df`. -/
 theorem hamiltonianVectorField_eq_iff_of_isInvertible_flat {x : M}
     (hx : (σ.flat x).IsInvertible) {v : TangentSpace I x} :
     σ.hamiltonianVectorField f x = v ↔ ∀ w, SmoothBundleForm.eval₂ σ x v w = mvfderiv I f x w := by
@@ -307,7 +328,7 @@ theorem hamiltonianVectorField_const (σ : SmoothTwoForm I M) (c : ℝ) :
   simp [hamiltonianVectorField_def, mvfderiv_const]
 
 /-- Adding a constant to a Hamiltonian does not change its Hamiltonian vector field. No
-differentiability is needed: `f` and `f + c` are differentiable at the same points. -/
+differentiability is needed: {lean}`f` and $`f + c` are differentiable at the same points. -/
 @[simp]
 theorem hamiltonianVectorField_add_const (σ : SmoothTwoForm I M) (f : M → ℝ) (c : ℝ) :
     σ.hamiltonianVectorField (fun x ↦ f x + c) = σ.hamiltonianVectorField f := by
@@ -322,13 +343,13 @@ theorem hamiltonianVectorField_eq_zero_of_eventuallyEq {x : M} {c : ℝ}
   simp [mvfderiv_const]
 
 /-- The Hamiltonian vector field vanishes at every point where the Hamiltonian is not
-differentiable, by the convention `mfderiv = 0` there. -/
+differentiable, by the convention {name}`mfderiv` $`= 0` there. -/
 theorem hamiltonianVectorField_eq_zero_of_not_mdifferentiableAt {x : M}
     (h : ¬MDifferentiableAt I 𝓘(ℝ) f x) : σ.hamiltonianVectorField f x = 0 := by
   simp [hamiltonianVectorField_def, mvfderiv, mfderiv_zero_of_not_mdifferentiableAt h]
 
-/-- The Hamiltonian vector field vanishes at every point where the flat map of `σ` is not
-invertible, by the convention that `ContinuousLinearMap.inverse` is `0` there. -/
+/-- The Hamiltonian vector field vanishes at every point where the flat map of {lean}`σ` is not
+invertible, by the convention that {name}`ContinuousLinearMap.inverse` is $`0` there. -/
 theorem hamiltonianVectorField_eq_zero_of_not_isInvertible_flat {x : M}
     (hx : ¬(σ.flat x).IsInvertible) (f : M → ℝ) : σ.hamiltonianVectorField f x = 0 := by
   rw [hamiltonianVectorField_def, ContinuousLinearMap.inverse_of_not_isInvertible hx, zero_apply]
@@ -339,15 +360,15 @@ theorem hamiltonianVectorField_add {x : M} (hf : MDifferentiableAt I 𝓘(ℝ) f
       σ.hamiltonianVectorField f x + σ.hamiltonianVectorField g x := by
   simp [hamiltonianVectorField_def, mvfderiv_add hf hg]
 
-/-- **The Leibniz rule for Hamiltonian vector fields**: `X_{fg} = f X_g + g X_f` at points where
-`f` and `g` are differentiable. -/
+/-- *The Leibniz rule for Hamiltonian vector fields*: $`X_{fg} = f X_g + g X_f` at points where
+{lean}`f` and {lean}`g` are differentiable. -/
 theorem hamiltonianVectorField_mul {x : M} (hf : MDifferentiableAt I 𝓘(ℝ) f x)
     (hg : MDifferentiableAt I 𝓘(ℝ) g x) :
     σ.hamiltonianVectorField (f * g) x =
       f x • σ.hamiltonianVectorField g x + g x • σ.hamiltonianVectorField f x := by
   simp [hamiltonianVectorField_def, mvfderiv_mul hf hg]
 
-/-- The Hamiltonian vector field of `-f` is the opposite of that of `f`. -/
+/-- The Hamiltonian vector field of $`-f` is the opposite of that of {lean}`f`. -/
 @[simp]
 theorem hamiltonianVectorField_neg (x : M) :
     σ.hamiltonianVectorField (-f) x = -σ.hamiltonianVectorField f x := by
@@ -359,9 +380,9 @@ theorem hamiltonianVectorField_const_smul (c : ℝ) (x : M) :
     σ.hamiltonianVectorField (c • f) x = c • σ.hamiltonianVectorField f x := by
   rw [hamiltonianVectorField_def, hamiltonianVectorField_def, mvfderiv_const_smul_field, map_smul]
 
-/-- A bound on the image of a Hamiltonian vector field under the differential of a map `e` into a
-normed space persists when the Hamiltonian is multiplied by a constant of absolute value at most
-one. -/
+/-- A bound on the image of a Hamiltonian vector field under the differential of a map {lean}`e`
+into a normed space persists when the Hamiltonian is multiplied by a constant of absolute value at
+most one. -/
 theorem norm_mvfderiv_hamiltonianVectorField_const_mul_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {e : M → F} {t B : ℝ} (ht : |t| ≤ 1) {x : M}
     (h : ‖mvfderiv I e x (σ.hamiltonianVectorField f x)‖ ≤ B) :
@@ -385,16 +406,16 @@ theorem hamiltonianVectorField_sub {x : M} (hf : MDifferentiableAt I 𝓘(ℝ) f
       σ.hamiltonianVectorField f x - σ.hamiltonianVectorField g x := by
   simp [hamiltonianVectorField_def, mvfderiv_sub hf hg]
 
-/-- The Hamiltonian vector field of a finite sum of functions differentiable at `x` is the sum of
-their Hamiltonian vector fields at `x`. -/
+/-- The Hamiltonian vector field of a finite sum of functions differentiable at {lean}`x` is the sum
+of their Hamiltonian vector fields at {lean}`x`. -/
 theorem hamiltonianVectorField_fun_sum {ι : Type*} {s : Finset ι} {F : ι → M → ℝ} {x : M}
     (hF : ∀ i ∈ s, MDifferentiableAt I 𝓘(ℝ) (F i) x) :
     σ.hamiltonianVectorField (fun y ↦ ∑ i ∈ s, F i y) x =
       ∑ i ∈ s, σ.hamiltonianVectorField (F i) x := by
   simp only [hamiltonianVectorField_def, mvfderiv_fun_sum hF, map_sum]
 
-/-- The Hamiltonian vector field of a dot product `v ⬝ᵥ F = ∑ i, vᵢ Fᵢ` with constant
-coefficients is the combination `∑ i, vᵢ X_{Fᵢ}` of the Hamiltonian vector fields of the
+/-- The Hamiltonian vector field of a dot product $`v \cdot F = \sum_i v_i F_i` with constant
+coefficients is the combination $`\sum_i v_i X_{F_i}` of the Hamiltonian vector fields of the
 components. -/
 theorem hamiltonianVectorField_dotProduct {ι : Type*} [Fintype ι] {F : M → ι → ℝ} {x : M}
     (hF : ∀ i, MDifferentiableAt I 𝓘(ℝ) (F · i) x) (v : ι → ℝ) :
@@ -404,8 +425,8 @@ theorem hamiltonianVectorField_dotProduct {ι : Type*} [Fintype ι] {F : M → �
     hamiltonianVectorField_fun_sum (F := fun i y ↦ v i * F y i) fun i _ ↦ (hF i).const_smul (v i)]
   exact Finset.sum_congr rfl fun i _ ↦ hamiltonianVectorField_const_smul (v i) _
 
-/-- At fixed `x`, the derivative in the real coefficient of `f + t • g`, read in the model
-space of the tangent fiber, is the Hamiltonian vector of `g` at `x`. -/
+/-- At fixed {lean}`x`, the derivative in the real coefficient of $`f + t \cdot g`, read in the
+model space of the tangent fiber, is the Hamiltonian vector of {lean}`g` at {lean}`x`. -/
 theorem hasDerivAt_hamiltonianVectorField_add_smul {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ) f x) (hg : MDifferentiableAt I 𝓘(ℝ) g x) (r : ℝ) :
     HasDerivAt (fun t : ℝ => (σ.hamiltonianVectorField (f + t • g) x : E))
@@ -418,17 +439,18 @@ theorem hasDerivAt_hamiltonianVectorField_add_smul {x : M}
   exact hd.congr_of_eventuallyEq
     (Filter.Eventually.of_forall (hamiltonianVectorField_add_smul hf hg))
 
-/-- **The chain rule for Hamiltonian vector fields.** Post-composing the Hamiltonian with a real
-function `φ` differentiable at `f x` rescales the Hamiltonian vector field at `x` by `φ'(f x)`:
-`X_{φ ∘ f}(x) = φ'(f x) X_f(x)`. -/
+/-- *The chain rule for Hamiltonian vector fields.* Post-composing the Hamiltonian with a real
+function {lean}`φ` differentiable at {lean}`f x` rescales the Hamiltonian vector field at {lean}`x`
+by $`\varphi'(f x)`: $`X_{\varphi \circ f}(x) = \varphi'(f x) X_f(x)`. -/
 theorem hamiltonianVectorField_comp {φ : ℝ → ℝ} {x : M} (hφ : DifferentiableAt ℝ φ (f x))
     (hf : MDifferentiableAt I 𝓘(ℝ) f x) :
     σ.hamiltonianVectorField (φ ∘ f) x = deriv φ (f x) • σ.hamiltonianVectorField f x := by
   rw [hamiltonianVectorField_def, hamiltonianVectorField_def, mvfderiv_scalar_comp hf hφ, map_smul]
 
-/-- **The Hamiltonian vector field of a pulled-back function only depends on the differential
-downstairs.** If `p` is differentiable at `x`, and `g` and `g'` are differentiable at `p x` with
-the same differential there, then `X_{g ∘ p}` and `X_{g' ∘ p}` agree at `x`. -/
+/-- *The Hamiltonian vector field of a pulled-back function only depends on the differential
+downstairs.* If {lean}`p` is differentiable at {lean}`x`, and {lean}`g` and {lean}`g'` are
+differentiable at {lean}`p x` with the same differential there, then $`X_{g \circ p}` and
+$`X_{g' \circ p}` agree at {lean}`x`. -/
 theorem hamiltonianVectorField_comp_eq_of_mvfderiv_eq {F H' B : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [TopologicalSpace B]
     [ChartedSpace H' B] {p : M → B} {g g' : B → ℝ} {x : M} (hp : MDifferentiableAt I J p x)
@@ -440,49 +462,50 @@ theorem hamiltonianVectorField_comp_eq_of_mvfderiv_eq {F H' B : Type*} [NormedAd
 
 /-! ### Forms with invertible flat maps
 
-The flat map `σ♭_x` is invertible at every point for a nondegenerate form on a
-finite-dimensional manifold (`TauCeti.SmoothTwoForm.IsNondegenerate.isInvertible_flat`) and for a
-strongly nondegenerate form on a Banach manifold, one whose flat maps are all onto the continuous
-dual (`TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`). At such points `X_f` is the
-contraction inverse of `df`. -/
+The flat map $`\sigma^\flat_x` is invertible at every point for a nondegenerate form on a
+finite-dimensional manifold ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isInvertible_flat`) and
+for a strongly nondegenerate form on a Banach manifold, one whose flat maps are all onto the
+continuous dual ({name}`TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`). At such points
+$`X_f` is the contraction inverse of $`df`. -/
 
 section IsInvertible
 
 variable {x : M}
 
 /-- At a point where the flat map is invertible, the flat of the Hamiltonian vector field is the
-differential of the Hamiltonian: `σ_x(X_f x, ·) = df_x`. -/
+differential of the Hamiltonian: $`\sigma_x(X_f x, \cdot) = df_x`. -/
 @[simp]
 theorem flat_hamiltonianVectorField_of_isInvertible (hx : (σ.flat x).IsInvertible) (f : M → ℝ) :
     σ.flat x (σ.hamiltonianVectorField f x) = mvfderiv I f x := hx.self_apply_inverse _
 
 /-- At a point where the flat map is invertible, contraction with the Hamiltonian vector field is
-the differential of the Hamiltonian: `σ_x(X_f x, v) = df_x(v)`. -/
+the differential of the Hamiltonian: $`\sigma_x(X_f x, v) = df_x(v)`. -/
 theorem eval₂_hamiltonianVectorField_of_isInvertible (hx : (σ.flat x).IsInvertible) (f : M → ℝ)
     (v : TangentSpace I x) :
     SmoothBundleForm.eval₂ σ x (σ.hamiltonianVectorField f x) v = mvfderiv I f x v := by
   rw [← flat_apply, flat_hamiltonianVectorField_of_isInvertible hx]
 
-/-- The simp normal form of `eval₂_hamiltonianVectorField_of_isInvertible`, with `eval₂` unfolded:
-`σ_x(X_f, v) = df_x(v)` at a point where the flat map is invertible. -/
+/-- The simp normal form of {name}`eval₂_hamiltonianVectorField_of_isInvertible`, with
+{name (full := TauCeti.SmoothBundleForm.eval₂)}`eval₂` unfolded: $`\sigma_x(X_f, v) = df_x(v)` at a
+point where the flat map is invertible. -/
 @[simp]
 theorem apply_hamiltonianVectorField_of_isInvertible (hx : (σ.flat x).IsInvertible) (f : M → ℝ)
     (v : TangentSpace I x) : σ.val x ![σ.hamiltonianVectorField f x, v] = mvfderiv I f x v := by
   rw [← SmoothBundleForm.eval₂_apply, eval₂_hamiltonianVectorField_of_isInvertible hx]
 
-/-- **The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian**, at a
-point where the flat map is invertible: `X_f(x) = 0` exactly when `df_x = 0`. -/
+/-- *The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian*, at a
+point where the flat map is invertible: $`X_f(x) = 0` exactly when $`df_x = 0`. -/
 theorem hamiltonianVectorField_eq_zero_iff_of_isInvertible (hx : (σ.flat x).IsInvertible) :
     σ.hamiltonianVectorField f x = 0 ↔ mvfderiv I f x = 0 := by
   rw [← flat_hamiltonianVectorField_of_isInvertible hx f]
   exact (map_eq_zero_iff _ hx.injective).symm
 
-/-- **Joint regularity of Hamiltonian vector fields of a family at a point.** On a Banach
-manifold, if `H : N → M → ℝ` is a family of Hamiltonians which is jointly `C^(n+1)` at
-`q ∈ N × M` and the flat map of `σ` at `q.2` is invertible, the Hamiltonian vector fields
-`(p, x) ↦ X_{H p}(x)` are jointly `C^n` at `q`, for `n ≤ ∞`. This applies to families which are
-only regular over an open set of parameters, such as Hamiltonian perturbations on a punctured
-domain. -/
+/-- *Joint regularity of Hamiltonian vector fields of a family at a point.* On a Banach manifold, if
+$`H : N \to M \to \mathbb{R}` is a family of Hamiltonians which is jointly $`C^{n+1}` at
+$`q \in N \times M` and the flat map of {lean}`σ` at {lean}`q.2` is invertible, the Hamiltonian
+vector fields $`(p, x) \mapsto X_{H p}(x)` are jointly $`C^n` at {lean}`q`, for $`n \le \infty`.
+This applies to families which are only regular over an open set of parameters, such as Hamiltonian
+perturbations on a punctured domain. -/
 theorem contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible [CompleteSpace E]
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
@@ -496,33 +519,34 @@ theorem contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible [CompleteSpac
 variable (hσ : ∀ x, (σ.flat x).IsInvertible)
 include hσ
 
-/-- If every flat map of `σ` is invertible, the Hamiltonian vector field of any function `f` is a
-Hamiltonian vector field of `f`: `ι_{X_f} σ = df`. -/
+/-- If every flat map of {lean}`σ` is invertible, the Hamiltonian vector field of any function
+{lean}`f` is a Hamiltonian vector field of {lean}`f`: $`\iota_{X_f} \sigma = df`. -/
 theorem isHamiltonianVectorField_hamiltonianVectorField_of_isInvertible (f : M → ℝ) :
     σ.IsHamiltonianVectorField f (σ.hamiltonianVectorField f) :=
   isHamiltonianVectorField_iff.2 fun x ↦ eval₂_hamiltonianVectorField_of_isInvertible (hσ x) f
 
-/-- **Existence and uniqueness of Hamiltonian vector fields.** If every flat map of `σ` is
-invertible, `X_f` is the only Hamiltonian vector field of `f`. -/
+/-- *Existence and uniqueness of Hamiltonian vector fields.* If every flat map of {lean}`σ` is
+invertible, $`X_f` is the only Hamiltonian vector field of {lean}`f`. -/
 theorem isHamiltonianVectorField_iff_eq_of_isInvertible :
     σ.IsHamiltonianVectorField f X ↔ X = σ.hamiltonianVectorField f := by
   refine ⟨fun hX ↦ funext fun x ↦ (hσ x).injective ?_, fun hX ↦
     hX ▸ isHamiltonianVectorField_hamiltonianVectorField_of_isInvertible hσ f⟩
   rw [flat_hamiltonianVectorField_of_isInvertible (hσ x), isHamiltonianVectorField_iff_flat.1 hX x]
 
-/-- **Regularity of Hamiltonian vector fields.** On a Banach manifold, if every flat map of `σ` is
-invertible, the Hamiltonian vector field of a `C^(n+1)` function is a `C^n` vector field, for
-`n ≤ ∞`. In particular every smooth function has a smooth Hamiltonian vector field. -/
+/-- *Regularity of Hamiltonian vector fields.* On a Banach manifold, if every flat map of {lean}`σ`
+is invertible, the Hamiltonian vector field of a $`C^{n+1}` function is a $`C^n` vector field, for
+$`n \le \infty`. In particular every smooth function has a smooth Hamiltonian vector field. -/
 theorem contMDiff_hamiltonianVectorField_of_isInvertible [CompleteSpace E] {n : WithTop ℕ∞}
     (hn : n ≤ ∞) (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) :
     ContMDiff I I.tangent n (T% (σ.hamiltonianVectorField f)) :=
   contMDiff_inverse_flat_apply hσ hn hf.contMDiff_totalSpaceMk_mvfderiv
 
-/-- **Joint regularity of Hamiltonian vector fields of a family.** On a Banach manifold, if every
-flat map of `σ` is invertible, and `H : N → M → ℝ` is a family of Hamiltonians which is jointly
-`C^(n+1)` on `N × M`, the Hamiltonian vector fields `(p, x) ↦ X_{H p}(x)` are jointly `C^n`, for
-`n ≤ ∞`. For `N = ℝ` this is the regularity of the vector field of a time-dependent Hamiltonian,
-which is what is needed to integrate it to a time-dependent Hamiltonian flow. -/
+/-- *Joint regularity of Hamiltonian vector fields of a family.* On a Banach manifold, if every flat
+map of {lean}`σ` is invertible, and $`H : N \to M \to \mathbb{R}` is a family of Hamiltonians which
+is jointly $`C^{n+1}` on $`N \times M`, the Hamiltonian vector fields $`(p, x) \mapsto X_{H p}(x)`
+are jointly $`C^n`, for $`n \le \infty`. For $`N = \mathbb{R}` this is the regularity of the vector
+field of a time-dependent Hamiltonian, which is what is needed to integrate it to a time-dependent
+Hamiltonian flow. -/
 theorem contMDiff_hamiltonianVectorField_uncurry_of_isInvertible [CompleteSpace E]
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
@@ -532,8 +556,8 @@ theorem contMDiff_hamiltonianVectorField_uncurry_of_isInvertible [CompleteSpace 
       (fun q : N × M ↦ (⟨q.2, σ.hamiltonianVectorField (H q.1) q.2⟩ : TangentBundle I M)) :=
   fun q ↦ contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible hn (hσ q.2) (hH q)
 
-/-- On a Banach manifold, if every flat map of `σ` is invertible, the Hamiltonian vector field of a
-`C²` function is differentiable. -/
+/-- On a Banach manifold, if every flat map of {lean}`σ` is invertible, the Hamiltonian vector field
+of a $`C^2` function is differentiable. -/
 theorem mdifferentiable_hamiltonianVectorField_of_isInvertible [CompleteSpace E]
     (hf : ContMDiff I 𝓘(ℝ) 2 f) :
     MDifferentiable I I.tangent (fun y ↦ (σ.hamiltonianVectorField f y : TangentBundle I M)) :=
@@ -553,57 +577,59 @@ theorem flat_hamiltonianVectorField (f : M → ℝ) (x : M) :
     σ.flat x (σ.hamiltonianVectorField f x) = mvfderiv I f x :=
   flat_hamiltonianVectorField_of_isInvertible (h.isInvertible_flat x) f
 
-/-- **The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian**:
-`X_f(x) = 0` exactly when `df_x = 0`. -/
+/-- *The zeros of a Hamiltonian vector field are the critical points of the Hamiltonian*:
+$`X_f(x) = 0` exactly when $`df_x = 0`. -/
 theorem hamiltonianVectorField_eq_zero_iff {x : M} :
     σ.hamiltonianVectorField f x = 0 ↔ mvfderiv I f x = 0 :=
   hamiltonianVectorField_eq_zero_iff_of_isInvertible (h.isInvertible_flat x)
 
-/-- **Contraction with the Hamiltonian vector field** is the differential of the Hamiltonian,
-`σ(X_f, v) = df(v)`. -/
+/-- *Contraction with the Hamiltonian vector field* is the differential of the Hamiltonian,
+$`\sigma(X_f, v) = df(v)`. -/
 theorem eval₂_hamiltonianVectorField (f : M → ℝ) (x : M) (v : TangentSpace I x) :
     SmoothBundleForm.eval₂ σ x (σ.hamiltonianVectorField f x) v = mvfderiv I f x v :=
   eval₂_hamiltonianVectorField_of_isInvertible (h.isInvertible_flat x) f v
 
-/-- The simp normal form of `eval₂_hamiltonianVectorField`, with `eval₂` unfolded:
-`σ_x(X_f, v) = df_x(v)`. -/
+/-- The simp normal form of {name}`eval₂_hamiltonianVectorField`, with
+{name (full := TauCeti.SmoothBundleForm.eval₂)}`eval₂` unfolded: $`\sigma_x(X_f, v) = df_x(v)`. -/
 @[simp]
 theorem apply_hamiltonianVectorField (f : M → ℝ) (x : M) (v : TangentSpace I x) :
     σ.val x ![σ.hamiltonianVectorField f x, v] = mvfderiv I f x v :=
   apply_hamiltonianVectorField_of_isInvertible (h.isInvertible_flat x) f v
 
-/-- **A primitive on a Hamiltonian vector field.** If the one-form `α` is the contraction `ι_z σ`
-at `x` with a tangent vector `z`, then `α(X_K) = σ(z, X_K) = -dK(z)` at `x`. -/
+/-- *A primitive on a Hamiltonian vector field.* If the one-form {lean}`α` is the contraction
+$`\iota_z \sigma` at {lean}`x` with a tangent vector {lean}`z`, then
+$`\alpha(X_K) = \sigma(z, X_K) = -\operatorname{dK}(z)` at {lean}`x`. -/
 theorem apply_hamiltonianVectorField_of_interior_eq {α : SmoothForm I M ℝ 1} {x : M}
     {z : TangentSpace I x} (hzα : ∀ v, σ.val x ![z, v] = α.val x ![v]) (K : M → ℝ) :
     α.val x ![σ.hamiltonianVectorField K x] = -mvfderiv I K x z := by
   rw [← hzα, ← SmoothBundleForm.eval₂_apply, SmoothBundleForm.eval₂_swap,
     h.eval₂_hamiltonianVectorField]
 
-/-- The Hamiltonian vector field of `f` is a Hamiltonian vector field of `f`. -/
+/-- The Hamiltonian vector field of {lean}`f` is a Hamiltonian vector field of {lean}`f`. -/
 theorem isHamiltonianVectorField_hamiltonianVectorField (f : M → ℝ) :
     σ.IsHamiltonianVectorField f (σ.hamiltonianVectorField f) :=
   isHamiltonianVectorField_hamiltonianVectorField_of_isInvertible h.isInvertible_flat f
 
-/-- **Existence and uniqueness of Hamiltonian vector fields.** For a nondegenerate two-form on a
-finite-dimensional manifold, `X_f` is the only Hamiltonian vector field of `f`. -/
+/-- *Existence and uniqueness of Hamiltonian vector fields.* For a nondegenerate two-form on a
+finite-dimensional manifold, $`X_f` is the only Hamiltonian vector field of {lean}`f`. -/
 theorem isHamiltonianVectorField_iff_eq :
     σ.IsHamiltonianVectorField f X ↔ X = σ.hamiltonianVectorField f :=
   isHamiltonianVectorField_iff_eq_of_isInvertible h.isInvertible_flat
 
-/-- **Regularity of Hamiltonian vector fields.** For a nondegenerate two-form on a
-finite-dimensional manifold, the Hamiltonian vector field of a `C^(n+1)` function is a `C^n`
-vector field, for `n ≤ ∞`. -/
+/-- *Regularity of Hamiltonian vector fields.* For a nondegenerate two-form on a
+finite-dimensional manifold, the Hamiltonian vector field of a $`C^{n+1}` function is a $`C^n`
+vector field, for $`n \le \infty`. -/
 theorem contMDiff_hamiltonianVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) :
     ContMDiff I I.tangent n (T% (σ.hamiltonianVectorField f)) :=
   contMDiff_hamiltonianVectorField_of_isInvertible h.isInvertible_flat hn hf
 
-/-- **Joint regularity of Hamiltonian vector fields of a family at a point.** For a nondegenerate
-two-form on a finite-dimensional manifold and a family of Hamiltonians `H : N → M → ℝ` which is
-jointly `C^(n+1)` at `q ∈ N × M`, the Hamiltonian vector fields `(p, x) ↦ X_{H p}(x)` are jointly
-`C^n` at `q`, for `n ≤ ∞`. This applies to families which are only regular over an open set of
-parameters, such as Hamiltonian perturbations on a punctured domain. -/
+/-- *Joint regularity of Hamiltonian vector fields of a family at a point.* For a nondegenerate
+two-form on a finite-dimensional manifold and a family of Hamiltonians $`H : N \to M \to \mathbb{R}`
+which is jointly $`C^{n+1}` at $`q \in N \times M`, the Hamiltonian vector fields
+$`(p, x) \mapsto X_{H p}(x)` are jointly $`C^n` at {lean}`q`, for $`n \le \infty`. This applies to
+families which are only regular over an open set of parameters, such as Hamiltonian perturbations on
+a punctured domain. -/
 theorem contMDiffAt_hamiltonianVectorField_uncurry {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold J 1 N] {n : WithTop ℕ∞} (hn : n ≤ ∞) {H : N → M → ℝ}
@@ -612,11 +638,12 @@ theorem contMDiffAt_hamiltonianVectorField_uncurry {E' H' N : Type*} [NormedAddC
       (fun q : N × M ↦ (⟨q.2, σ.hamiltonianVectorField (H q.1) q.2⟩ : TangentBundle I M)) q :=
   contMDiffAt_hamiltonianVectorField_uncurry_of_isInvertible hn (h.isInvertible_flat q.2) hH
 
-/-- **Joint regularity of Hamiltonian vector fields of a family.** For a nondegenerate two-form on a
-finite-dimensional manifold and a family of Hamiltonians `H : N → M → ℝ` which is jointly
-`C^(n+1)` on `N × M`, the Hamiltonian vector fields `(p, x) ↦ X_{H p}(x)` are jointly `C^n`, for
-`n ≤ ∞`. For `N = ℝ` this is the regularity of the vector field of a time-dependent Hamiltonian,
-which is what is needed to integrate it to a time-dependent Hamiltonian flow. -/
+/-- *Joint regularity of Hamiltonian vector fields of a family.* For a nondegenerate two-form on a
+finite-dimensional manifold and a family of Hamiltonians $`H : N \to M \to \mathbb{R}` which is
+jointly $`C^{n+1}` on $`N \times M`, the Hamiltonian vector fields $`(p, x) \mapsto X_{H p}(x)` are
+jointly $`C^n`, for $`n \le \infty`. For $`N = \mathbb{R}` this is the regularity of the vector
+field of a time-dependent Hamiltonian, which is what is needed to integrate it to a time-dependent
+Hamiltonian flow. -/
 theorem contMDiff_hamiltonianVectorField_uncurry {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold J 1 N] {n : WithTop ℕ∞} (hn : n ≤ ∞) {H : N → M → ℝ}
@@ -625,8 +652,8 @@ theorem contMDiff_hamiltonianVectorField_uncurry {E' H' N : Type*} [NormedAddCom
       (fun q : N × M ↦ (⟨q.2, σ.hamiltonianVectorField (H q.1) q.2⟩ : TangentBundle I M)) :=
   contMDiff_hamiltonianVectorField_uncurry_of_isInvertible h.isInvertible_flat hn hH
 
-/-- The pushforward `(t, p) ↦ d e_p (X_{H_t}(p))` of the Hamiltonian vector field of a `C¹`
-time-dependent Hamiltonian by a `C¹` map `e` into a normed space is continuous. -/
+/-- The pushforward $`(t, p) \mapsto d e_p (X_{H_t}(p))` of the Hamiltonian vector field of a $`C^1`
+time-dependent Hamiltonian by a $`C^1` map {lean}`e` into a normed space is continuous. -/
 theorem continuous_mvfderiv_hamiltonianVectorField {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {e : M → F} {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (Function.uncurry H)) (he : ContMDiff I 𝓘(ℝ, F) 1 e) :
@@ -634,9 +661,10 @@ theorem continuous_mvfderiv_hamiltonianVectorField {F : Type*} [NormedAddCommGro
   (he.contMDiff_mvfderiv_apply (m := 0) (by simp)).continuous.comp
     (h.contMDiff_hamiltonianVectorField_uncurry (n := 0) (by simp) (by simpa using hH)).continuous
 
-/-- On a compact manifold, let `f : N → M → ℝ` be a family of Hamiltonians which is jointly `C¹` at
-every point of `K × M`, for a compact set `K` of parameters. Then the pushforwards `d e (X_{f r})`
-by a `C¹` map `e` into a normed space are bounded, uniformly in `r ∈ K` and in the point of `M`. -/
+/-- On a compact manifold, let $`f : N \to M \to \mathbb{R}` be a family of Hamiltonians which is
+jointly $`C^1` at every point of $`K \times M`, for a compact set {lean}`K` of parameters. Then the
+pushforwards $`d e (X_{f(r)})` by a $`C^1` map {lean}`e` into a normed space are bounded, uniformly
+in $`r \in K` and in the point of {lean}`M`. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_le_of_isCompact [CompactSpace M]
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
@@ -652,9 +680,9 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_le_of_isCompact [Comp
   obtain ⟨L, hL⟩ := (hK.prod isCompact_univ).exists_bound_of_continuousOn hcont
   exact ⟨L, fun r hr x ↦ hL (r, x) ⟨hr, Set.mem_univ x⟩⟩
 
-/-- On a compact manifold, the pushforwards `d e (X_{H_t})` of the Hamiltonian vector fields of a
-`C¹` Hamiltonian `H`, `1`-periodic in time, by a `C¹` map `e` into a normed space are uniformly
-bounded. -/
+/-- On a compact manifold, the pushforwards $`d e (X_{H_t})` of the Hamiltonian vector fields of a
+$`C^1` Hamiltonian {lean}`H`, $`1`-periodic in time, by a $`C^1` map {lean}`e` into a normed space
+are uniformly bounded. -/
 theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_le [CompactSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F} {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (Function.uncurry H)) (hHper : Function.Periodic H 1)
@@ -667,13 +695,13 @@ theorem exists_forall_norm_mvfderiv_hamiltonianVectorField_le [CompactSpace M] {
   rw [hHt]
   exact hB t' (Set.Ico_subset_Icc_self ht') x
 
-/-- The Hamiltonian vector field of a `C²` function is differentiable. -/
+/-- The Hamiltonian vector field of a $`C^2` function is differentiable. -/
 theorem mdifferentiable_hamiltonianVectorField (hf : ContMDiff I 𝓘(ℝ) 2 f) :
     MDifferentiable I I.tangent (fun y ↦ (σ.hamiltonianVectorField f y : TangentBundle I M)) :=
   mdifferentiable_hamiltonianVectorField_of_isInvertible h.isInvertible_flat hf
 
-/-- **Hamiltonian vector fields of a rescaled form.** For a nondegenerate form `σ` and `c ≠ 0`,
-`X^{cσ}_f = c⁻¹ X^σ_f`. -/
+/-- *Hamiltonian vector fields of a rescaled form.* For a nondegenerate form {lean}`σ` and
+$`c \ne 0`, $`X^{c\sigma}_f = c^{-1} X^\sigma_f`. -/
 theorem hamiltonianVectorField_smul {c : ℝ} (hc : c ≠ 0) (f : M → ℝ) :
     (c • σ).hamiltonianVectorField f = c⁻¹ • σ.hamiltonianVectorField f := by
   refine ((h.smul c hc).isHamiltonianVectorField_iff_eq.1 (isHamiltonianVectorField_iff.2
@@ -681,8 +709,8 @@ theorem hamiltonianVectorField_smul {c : ℝ} (hc : c ≠ 0) (f : M → ℝ) :
   rw [SmoothForm.eval₂_smul, Pi.smul_apply, SmoothBundleForm.eval₂_smul_left,
     h.eval₂_hamiltonianVectorField, smul_inv_smul₀ hc]
 
-/-- Rescaling the form and the Hamiltonian by the same `c ≠ 0` leaves the Hamiltonian vector
-field unchanged: `X^{cσ}_{cf} = X^σ_f`. -/
+/-- Rescaling the form and the Hamiltonian by the same $`c \ne 0` leaves the Hamiltonian vector
+field unchanged: $`X^{c\sigma}_{cf} = X^\sigma_f`. -/
 theorem hamiltonianVectorField_smul_smul {c : ℝ} (hc : c ≠ 0) (f : M → ℝ) :
     (c • σ).hamiltonianVectorField (c • f) = σ.hamiltonianVectorField f := by
   funext x
@@ -691,11 +719,11 @@ theorem hamiltonianVectorField_smul_smul {c : ℝ} (hc : c ≠ 0) (f : M → ℝ
 
 end IsNondegenerate
 
-/-- **Orbits of a Hamiltonian enlarged along the levels of `F`.** Let `G` be supported in
-`{F < s}`, let `f` be constant on `(-∞, s]`, and let `γ` be an integral curve of the Hamiltonian
-vector field of `G + f ∘ F`. Either `γ` stays in `{F < s}` and is an integral curve of `X_G`, or it
-lies in a level `F⁻¹(c)` with `c ≥ s`, along which `X_G` vanishes, and is an integral curve of
-`f'(c) X_F`. -/
+/-- *Orbits of a Hamiltonian enlarged along the levels of {lean}`F`.* Let {lean}`G` be supported in
+$`\{F < s\}`, let {lean}`f` be constant on $`(-\infty, s]`, and let {lean}`γ` be an integral curve
+of the Hamiltonian vector field of $`G + f \circ F`. Either {lean}`γ` stays in $`\{F < s\}` and is
+an integral curve of $`X_G`, or it lies in a level $`F^{-1}(c)` with $`c \ge s`, along which $`X_G`
+vanishes, and is an integral curve of $`f'(c) X_F`. -/
 theorem IsNondegenerate.isMIntegralCurve_or_exists_of_isMIntegralCurve_add_comp
     [FiniteDimensional ℝ E]
     (hσ : σ.IsNondegenerate) {F G : M → ℝ} {f : ℝ → ℝ} (hG : MDifferentiable I 𝓘(ℝ) G)

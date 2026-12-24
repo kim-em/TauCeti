@@ -12,61 +12,67 @@ import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints.Submanifold
 import TauCeti.Geometry.Symplectic.Manifold.Invariants.FixedLocus
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus moment images of the fixed components of a subgroup
 
-Let a torus `G`, a compact connected commutative Lie group, act smoothly on a compact boundaryless
-manifold `M` modelled on a finite-dimensional space, preserving a nondegenerate two-form `σ`, with
-moment map `μ : M → 𝔤*`. Write `M^G` for the fixed-point set of `G`. Atiyah's theorem
-`TauCeti.SmoothTwoForm.IsMomentMap.range_subset_convexHull_image_fixedPoints` places `μ(M)` in the
-convex hull of `μ(M^G)`. This file proves the same statement for the fixed components of every
-subgroup `S` of `G`: if `Z` is the connected component of the fixed set `M^S` through `x`, then
+Let a torus $`G`, a compact connected commutative Lie group, act smoothly on a compact boundaryless
+manifold $`M` modelled on a finite-dimensional space, preserving a nondegenerate two-form $`\sigma`,
+with moment map $`\mu : M \to \mathfrak{g}^*`. Write $`M^G` for the fixed-point set of $`G`.
+Atiyah's theorem {name}`TauCeti.SmoothTwoForm.IsMomentMap.range_subset_convexHull_image_fixedPoints`
+places $`\mu(M)` in the convex hull of $`\mu(M^G)`. This file proves the same statement for the
+fixed components of every subgroup $`S` of $`G`: if $`Z` is the connected component of the fixed set
+$`M^S` through $`x`, then
 
-`μ(x) ∈ conv μ(Z ∩ M^G)`
+$`\mu(x) \in \operatorname{conv} \mu(Z \cap M^G)`
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`).
-So the image of `Z` lies in the convex hull of the values of `μ` at the fixed points of `G` lying
-on `Z` itself, rather than at all fixed points of `G`.
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`).
+So the image of $`Z` lies in the convex hull of the values of $`\mu` at the fixed points of $`G`
+lying on $`Z` itself, rather than at all fixed points of $`G`.
 
-The argument is Atiyah's, run on `Z`. The group `G` preserves a smooth Riemannian metric, the Haar
-average of any metric (`TauCeti.of_forall_riemannianBundle_inner_mfderiv`), so `Z` is a compact
-embedded submanifold whose tangent space at `z` is the space `V_z` of tangent vectors fixed by the
-differentials of `S` (`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`), and
-`V_z` is a symplectic subspace of `(T_z M, σ_z)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_fixedTangentSubspace`). For a generic `ξ`,
-one whose one-parameter subgroup is dense in `G`, the component `μ^ξ` attains its maximum on `Z` at
-some `z`. There `dμ^ξ_z = σ_z(ξ_M z, ·)` vanishes on `V_z` (Fermat's theorem on the manifold `Z`).
-Since `G` is commutative, `ξ_M z` is fixed by the differentials of `S`
-(`TauCeti.fundamentalVectorField_mem_fixedTangentSubspace`), so it lies in the symplectic
-subspace `V_z` and pairs to zero with all of it, hence vanishes. So `z` is a critical point of
-`μ^ξ`, which for generic `ξ` means `z ∈ M^G`
-(`TauCeti.SmoothTwoForm.IsMomentMap.dense_setOf_criticalPoints_eq_fixedPoints`). Every generic
-direction `ξ` is thus dominated at `x` by a value on the compact set `Z ∩ M^G`, and the
-support-function criterion `IsCompact.mem_convexHull_image_of_dense` concludes.
+The argument is Atiyah's, run on $`Z`. The group $`G` preserves a smooth Riemannian metric, the Haar
+average of any metric ({name}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`), so $`Z` is a
+compact embedded submanifold whose tangent space at $`z` is the space $`V_z` of tangent vectors
+fixed by the differentials of $`S`
+({name}`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`), and $`V_z` is a
+symplectic subspace of $`(T_z M, \sigma_z)`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_fixedTangentSubspace`). For a generic
+$`\xi`, one whose one-parameter subgroup is dense in $`G`, the component $`\mu^{\xi}` attains its
+maximum on $`Z` at some $`z`. There $`d\mu^{\xi}_z = \sigma_z(\xi_M z, \cdot)` vanishes on $`V_z`
+(Fermat's theorem on the manifold $`Z`). Since $`G` is commutative, $`\xi_M z` is fixed by the
+differentials of $`S` ({name}`TauCeti.fundamentalVectorField_mem_fixedTangentSubspace`), so it lies
+in the symplectic subspace $`V_z` and pairs to zero with all of it, hence vanishes. So $`z` is a
+critical point of $`\mu^{\xi}`, which for generic $`\xi` means $`z \in M^G`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.dense_setOf_criticalPoints_eq_fixedPoints`). Every generic
+direction $`\xi` is thus dominated at $`x` by a value on the compact set $`Z \cap M^G`, and the
+support-function criterion {name}`IsCompact.mem_convexHull_image_of_dense` concludes.
 
-When `S` is the closure `T_β` of the one-parameter subgroup of some `β ∈ 𝔤`, the field `β_M`
-vanishes on `M^{T_β}`, so the component `μ^β` has zero differential there and is constant on `Z`
-(`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.FixedPoints`, which needs neither commutativity
-nor nondegeneracy). In that case the convex hull above lies in the affine
-hyperplane `{ν | ν β = μ(x) β}`. This is the form in which the statement enters Kirwan's
-description of the critical values of `‖μ‖²`.
+When $`S` is the closure $`T_{\beta}` of the one-parameter subgroup of some
+$`\beta \in \mathfrak{g}`, the field $`\beta_M` vanishes on $`M^{T_{\beta}}`, so the component
+$`\mu^{\beta}` has zero differential there and is constant on $`Z`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`, in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.FixedPoints`, which needs neither
+commutativity nor nondegeneracy). In that case the convex hull above lies in the affine hyperplane
+$`\{\nu \mid \nu(\beta) = \mu(x)(\beta)\}`. This is the form in which the statement enters Kirwan's
+description of the critical values of $`\|\mu\|^2`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`:
-  `μ(x) ∈ conv μ(Z ∩ M^G)` for the connected component `Z` of the fixed set of a subgroup through
-  `x`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_mem_convexHull_apply_eq`:
-  for `x` fixed by `T_β`, `μ(x)` lies in the convex hull of a set of values of `μ` on `M^G` lying
-  in the hyperplane `{ν | ν β = μ(x) β}`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`:
+  $`\mu(x) \in \operatorname{conv} \mu(Z \cap M^G)` for the connected component $`Z` of the fixed
+  set of a subgroup through $`x`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_mem_convexHull_apply_eq`:
+  for $`x` fixed by $`T_{\beta}`, $`\mu(x)` lies in the convex hull of a set of values of $`\mu` on
+  $`M^G` lying in the hyperplane $`\{\nu \mid \nu(\beta) = \mu(x)(\beta)\}`.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the fixed components of subtori, and the convex hull over their fixed points).
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, § 3.
 -/
 
@@ -94,11 +100,12 @@ attribute [local instance] ContMDiffMul.boundarylessManifold
 
 variable [IsMulCommutative G] [CompactSpace G] [PreconnectedSpace G] [CompactSpace M]
 
-/-- **The torus moment image of a fixed component lies in the convex hull of its fixed points.**
-Let a compact connected commutative Lie group `G` act smoothly on a compact boundaryless manifold
-`M` with a nondegenerate two-form `σ` and moment map `μ`. For a subgroup `S` of `G` preserving `σ`
-and a point `x` fixed by `S`, let `Z` be the connected component of the fixed set `M^S` through
-`x`. Then `μ(x)` lies in the convex hull of the values of `μ` at the points of `Z` fixed by `G`. -/
+/-- *The torus moment image of a fixed component lies in the convex hull of its fixed points.* Let a
+compact connected commutative Lie group {lean}`G` act smoothly on a compact boundaryless manifold
+{lean}`M` with a nondegenerate two-form {lean}`σ` and moment map {lean}`μ`. For a subgroup {lean}`S`
+of {lean}`G` preserving {lean}`σ` and a point {lean}`x` fixed by {lean}`S`, let $`Z` be the
+connected component of the fixed set $`M^S` through {lean}`x`. Then $`\mu(x)` lies in the convex
+hull of the values of {lean}`μ` at the points of $`Z` fixed by {lean}`G`. -/
 theorem mem_convexHull_image_connectedComponentIn_inter_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (S : Subgroup G) (hσS : ∀ g ∈ S, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -153,11 +160,12 @@ theorem mem_convexHull_image_connectedComponentIn_inter_fixedPoints
   rw [IsNondegenerate.symplecticFormAt_apply]
   exact hzero w hw
 
-/-- **Atiyah's fixed-component step.** Let a compact connected commutative Lie group `G` act
-smoothly on a compact boundaryless manifold, preserving a nondegenerate two-form `σ`, with moment
-map `μ`. If `x` is fixed by the closure `T_β` of the one-parameter subgroup of `β ∈ 𝔤`, then `μ(x)`
-lies in the convex hull of a set `s` of values of `μ` at fixed points of `G`, all lying in the
-affine hyperplane `{ν | ν β = μ(x) β}`. -/
+/-- *Atiyah's fixed-component step.* Let a compact connected commutative Lie group {lean}`G` act
+smoothly on a compact boundaryless manifold, preserving a nondegenerate two-form {lean}`σ`, with
+moment map {lean}`μ`. If {lean}`x` is fixed by the closure $`T_{\beta}` of the one-parameter
+subgroup of $`\beta \in \mathfrak{g}`, then $`\mu(x)` lies in the convex hull of a set $`s` of
+values of {lean}`μ` at fixed points of {lean}`G`, all lying in the affine hyperplane
+$`\{\nu \mid \nu(\beta) = \mu(x)(\beta)\}`. -/
 theorem exists_subset_image_fixedPoints_mem_convexHull_apply_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

@@ -10,73 +10,86 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Stratu
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SingularPoisson
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Poisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-type strata of a singular reduced space are Poisson
 
-Let a Lie group `G` act smoothly and properly on a symplectic manifold `(M, σ)` by
-symplectomorphisms, with equivariant momentum map `μ : M → 𝔤*`, and let `K` be a subgroup of `G`.
-For a value `c ∈ 𝔤*`, the orbit-type piece `P ⊆ μ⁻¹(c)` of points with stabilizer `K` projects
-onto the stratum `P / W` of the singular reduced space, where `W` is the faithful quotient of
-`N_{G_c}(K)` acting on `P`. The stratum is a smooth manifold (`isManifold_orbitTypeStratum`, in
-the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) and, for compact `K`, carries a
-unique symplectic form `ω_K` with `π^* ω_K = i^* σ` for the orbit projection `π : P → P / W` and the
-inclusion `i : P → M` (`existsUnique_isSymplectic_mpullback_quotientMk_orbitTypeStratum`, in the
-same namespace).
-The smooth functions on the singular reduced space are, following Arms, Cushman and Gotay, the
-quotient `C^∞(M)^G / I_Z` of the `G`-invariant smooth functions by those vanishing on the level
-`Z = μ⁻¹(S)`, for a set of values `S` such as `{c}` or the coadjoint orbit of `c`
-(`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`). This file shows that the strata
-are Poisson subspaces of the singular reduced space, in the sense of Lerman and Sjamaar:
+Let a Lie group $`G` act smoothly and properly on a symplectic manifold $`(M, \sigma)` by
+symplectomorphisms, with equivariant momentum map $`\mu : M \to \mathfrak{g}^*`, and let $`K` be a
+subgroup of $`G`. For a value $`c \in \mathfrak{g}^*`, the orbit-type piece
+$`P \subseteq \mu^{-1}(c)` of points with stabilizer $`K` projects onto the stratum $`P / W` of the
+singular reduced space, where $`W` is the faithful quotient of $`N_{G_c}(K)` acting on $`P`. The
+stratum is a smooth manifold
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitTypeStratum)}`isManifold_orbitTypeStratum`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) and, for compact $`K`,
+carries a unique symplectic form $`\omega_K` with $`\pi^* \omega_K = i^* \sigma` for the orbit
+projection $`\pi : P \to P / W` and the inclusion $`i : P \to M`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_orbitTypeStratum)}`existsUnique_isSymplectic_mpullback_quotientMk_orbitTypeStratum`,
+in the same namespace). The smooth functions on the singular reduced space are, following Arms,
+Cushman and Gotay, the quotient $`C^{\infty}(M)^G / I_Z` of the $`G`-invariant smooth functions by
+those vanishing on the level $`Z = \mu^{-1}(S)`, for a set of values $`S` such as $`\{c\}` or the
+coadjoint orbit of $`c` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`). This
+file shows that the strata are Poisson subspaces of the singular reduced space, in the sense of
+Lerman and Sjamaar:
 
-* **Reduced functions on a stratum.** A smooth map on `M` whose restriction to `P` is invariant
-  under `N_{G_c}(K)`, such as a `G`-invariant one, has a unique reduced function on the stratum,
-  a map `f'` with `f ∘ i = f' ∘ π`, and `f'` is smooth
-  (`existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum`).
-* **Brackets.** For a nondegenerate form `η` on the stratum with `π^* η = i^* σ`, the Poisson
-  bracket of two `G`-invariant functions restricts on `P` to the Poisson bracket for `η` of their
-  reduced functions (`poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum`). This is the
-  pointwise statement `poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace` (in
-  the namespace `TauCeti.SmoothTwoForm.IsMomentMap`) at every point of the piece, whose tangent
-  spaces are `ker dμ ∩ (T M)^K`.
-* **The restriction homomorphism.** For a symplectic `η` as above, passing to reduced functions is
-  a Lie algebra homomorphism `ψ` from the invariant Poisson Lie subalgebra `C^∞(M)^G` to the
-  Poisson Lie algebra of the stratum, characterized by `(ψ f) ∘ π = f ∘ i`, whose kernel consists
-  of the invariant functions vanishing on `P` (`exists_lieHom_mem_ker_iff_orbitTypeStratum`), by
-  the criterion `TauCeti.SmoothTwoForm.exists_lieHom_of_forall_exists_comp_eq` for reduction
-  homomorphisms applied to the two previous items. Its kernel thus contains the vanishing ideal
-  `I_Z` of every level `Z = μ⁻¹(S)` with `c ∈ S`, so it factors through a Lie algebra homomorphism
-  `C^∞(M)^G / I_Z → C^∞(P / W)`: restriction from the singular reduced space to each stratum is a
-  Poisson map (`exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum`).
+* *Reduced functions on a stratum.* A smooth map on $`M` whose restriction to $`P` is invariant
+  under $`N_{G_c}(K)`, such as a $`G`-invariant one, has a unique reduced function on the stratum, a
+  map $`f'` with $`f \circ i = f' \circ \pi`, and $`f'` is smooth
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum)}`existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum`).
+* *Brackets.* For a nondegenerate form $`\eta` on the stratum with $`\pi^* \eta = i^* \sigma`, the
+  Poisson bracket of two $`G`-invariant functions restricts on $`P` to the Poisson bracket for
+  $`\eta` of their reduced functions
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum)}`poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum`).
+  This is the pointwise statement
+  {name (full := TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace)}`poissonBracket_eq_of_mpullback_eq_of_range_eq_inf_fixedTangentSubspace`
+  (in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`) at every point of the piece, whose
+  tangent spaces are $`\ker d\mu \cap (T M)^K`.
+* *The restriction homomorphism.* For a symplectic $`\eta` as above, passing to reduced functions is
+  a Lie algebra homomorphism $`\psi` from the invariant Poisson Lie subalgebra $`C^{\infty}(M)^G` to
+  the Poisson Lie algebra of the stratum, characterized by $`(\psi f) \circ \pi = f \circ i`, whose
+  kernel consists of the invariant functions vanishing on $`P`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_mem_ker_iff_orbitTypeStratum)}`exists_lieHom_mem_ker_iff_orbitTypeStratum`),
+  by the criterion {name}`TauCeti.SmoothTwoForm.exists_lieHom_of_forall_exists_comp_eq` for
+  reduction homomorphisms applied to the two previous items. Its kernel thus contains the vanishing
+  ideal $`I_Z` of every level $`Z = \mu^{-1}(S)` with $`c \in S`, so it factors through a Lie
+  algebra homomorphism $`C^{\infty}(M)^G / I_Z \to C^{\infty}(P / W)`: restriction from the singular
+  reduced space to each stratum is a Poisson map
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum)}`exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum`).
 
 These are the stratified analogues of the regular case, where the whole reduced space
-`μ⁻¹(c) / G_c` is a symplectic manifold and the kernel of the restriction homomorphism is exactly
-`I_Z` for `Z = μ⁻¹(c)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`). No
-compactness of `K` and no regularity of `c` is needed.
+$`\mu^{-1}(c) / G_c` is a symplectic manifold and the kernel of the restriction homomorphism is
+exactly $`I_Z` for $`Z = \mu^{-1}(c)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`).
+No compactness of $`K` and no regularity of $`c` is needed.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum`: invariant smooth
-  functions descend to smooth functions on the strata.
-* `poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum`: the Poisson bracket of invariant
-  functions restricts on each stratum to the bracket of the reduced functions.
-* `exists_lieHom_mem_ker_iff_orbitTypeStratum`: the restriction to a stratum is a Lie algebra
-  homomorphism, whose kernel consists of the invariant functions vanishing on the piece.
-* `exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum`: the restriction from the
-  singular reduced space `C^∞(M)^G / I_Z` to each stratum is a Lie algebra homomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum)}`existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum`:
+  invariant smooth functions descend to smooth functions on the strata.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum)}`poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum`:
+  the Poisson bracket of invariant functions restricts on each stratum to the bracket of the reduced
+  functions.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_mem_ker_iff_orbitTypeStratum)}`exists_lieHom_mem_ker_iff_orbitTypeStratum`:
+  the restriction to a stratum is a Lie algebra homomorphism, whose kernel consists of the invariant
+  functions vanishing on the piece.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum)}`exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum`:
+  the restriction from the singular reduced space $`C^{\infty}(M)^G / I_Z` to each stratum is a Lie
+  algebra homomorphism.
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Definition 1.12 and Theorem 2.1 (the reduced space is a stratified symplectic
   space: each stratum is symplectic and the restriction of functions to it is a Poisson map).
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Theorem 15.
 * J. M. Arms, R. H. Cushman, M. J. Gotay, *A universal reduction procedure for Hamiltonian group
-  actions*, in *The Geometry of Hamiltonian Systems* (T. Ratiu, ed.), MSRI Publications 22,
+  actions*, in _The Geometry of Hamiltonian Systems_ (T. Ratiu, ed.), MSRI Publications 22,
   Springer, 1991, 33–51.
 -/
 
@@ -119,9 +132,10 @@ section Descent
 variable {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
   {IY : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y] {m : ℕ∞ω}
 
-/-- **Reduced functions on a stratum are smooth.** If `f` is a `C^m` map on `M` with `m ≤ ∞` and
-`f ∘ i = f' ∘ π` for the inclusion `i` of the orbit-type piece of the level `μ⁻¹(c)` and the
-orbit projection `π` onto its stratum, then `f'` is `C^m`. -/
+/-- *Reduced functions on a stratum are smooth.* If {lean}`f` is a $`C^m` map on {lean}`M` with
+$`m \le \infty` and $`f \circ i = f' \circ \pi` for the inclusion $`i` of the orbit-type piece of
+the level $`\mu^{-1}(c)` and the orbit projection $`\pi` onto its stratum, then {lean}`f'` is
+$`C^m`. -/
 theorem contMDiff_of_comp_coe_eq_comp_quotientMk_orbitTypeStratum (hm : m ≤ ∞) {f : M → Y}
     (hf : ContMDiff I' IY m f)
     {f' : orbitRel.Quotient
@@ -151,10 +165,10 @@ theorem contMDiff_of_comp_coe_eq_comp_quotientMk_orbitTypeStratum (hm : m ≤ �
   rw [← hff']
   exact hf.comp (hP.contMDiff.of_le hm)
 
-/-- **Invariant functions descend to the strata.** A `C^m` map `f` on `M`, with `m ≤ ∞`, whose
-restriction to the orbit-type piece of the level `μ⁻¹(c)` is invariant under `N_{G_c}(K)`, such as
-a `G`-invariant map, has a unique reduced function on the stratum: a map `f'` with
-`f ∘ i = f' ∘ π`, and `f'` is `C^m`. -/
+/-- *Invariant functions descend to the strata.* A $`C^m` map {lean}`f` on {lean}`M`, with
+$`m \le \infty`, whose restriction to the orbit-type piece of the level $`\mu^{-1}(c)` is invariant
+under $`N_{G_c}(K)`, such as a {lean}`G`-invariant map, has a unique reduced function on the
+stratum: a map $`f'` with $`f \circ i = f' \circ \pi`, and $`f'` is $`C^m`. -/
 theorem existsUnique_contMDiff_comp_coe_eq_comp_quotientMk_orbitTypeStratum (hm : m ≤ ∞)
     {f : M → Y} (hf : ContMDiff I' IY m f)
     (hfK : ∀ (k : ↥(Subgroup.normalizer (K : Set G) ⊓
@@ -197,13 +211,14 @@ end Descent
 
 /-! ### Poisson brackets on a stratum -/
 
-/-- **The Poisson bracket restricts to the strata.** Let `K` preserve `σ`, let the orbit-type
-piece `P` of the level `μ⁻¹(c)` have tangent spaces `ker dμ ∩ (T M)^K`, and let `η` be a
-nondegenerate two-form on the stratum `P / W` with `π^* η = i^* σ`, such as the reduced symplectic
-form. Let `f` and `g` be `C¹` functions on `M` with reduced functions `f'` and `g'` on the stratum,
-`f ∘ i = f' ∘ π` and `g ∘ i = g' ∘ π`, where `g` is `G`-invariant. Then the Poisson bracket of `f`
-and `g` restricts on `P` to the Poisson bracket of `f'` and `g'` for `η`:
-`{f, g} ∘ i = {f', g'}_η ∘ π`. -/
+/-- *The Poisson bracket restricts to the strata.* Let {lean}`K` preserve {lean}`σ`, let the
+orbit-type piece $`P` of the level $`\mu^{-1}(c)` have tangent spaces $`\ker d\mu \cap (T M)^K`, and
+let {lean}`η` be a nondegenerate two-form on the stratum $`P / W` with $`\pi^* \eta = i^* \sigma`,
+such as the reduced symplectic form. Let {lean}`f` and {lean}`g` be $`C^1` functions on {lean}`M`
+with reduced functions {lean}`f'` and {lean}`g'` on the stratum, $`f \circ i = f' \circ \pi` and
+$`g \circ i = g' \circ \pi`, where {lean}`g` is {lean}`G`-invariant. Then the Poisson bracket of
+{lean}`f` and {lean}`g` restricts on $`P` to the Poisson bracket of {lean}`f'` and {lean}`g'` for
+{lean}`η`: $`\{f, g\} \circ i = \{f', g'\}_\eta \circ \pi`. -/
 theorem poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum (hσ : σ.IsNondegenerate)
     (hσK : ∀ k ∈ K, SmoothForm.mpullback (fun y : M ↦ k • y)
       (ContMDiffSMul.contMDiff_const_smul (I := I) k) σ = σ)
@@ -285,13 +300,13 @@ theorem poissonBracket_comp_coe_eq_comp_quotientMk_orbitTypeStratum (hσ : σ.Is
 
 /-! ### The restriction homomorphism to a stratum -/
 
-/-- **Restriction to a stratum is a Lie algebra homomorphism.** Let `G` act by symplectomorphisms
-of a symplectic form `σ`, let the orbit-type piece `P` of the level `μ⁻¹(c)` have tangent spaces
-`ker dμ ∩ (T M)^K`, and let `η` be a symplectic form on the stratum `P / W` with `π^* η = i^* σ`,
-such as the reduced symplectic form. Then passing to reduced functions, `f ↦ f'` with
-`f ∘ i = f' ∘ π`, is a Lie algebra homomorphism `ψ` from the invariant Poisson Lie subalgebra
-`C^∞(M)^G` to the Poisson Lie algebra of `η`, whose kernel consists of the invariant functions
-vanishing on `P`. -/
+/-- *Restriction to a stratum is a Lie algebra homomorphism.* Let {lean}`G` act by
+symplectomorphisms of a symplectic form {lean}`σ`, let the orbit-type piece $`P` of the level
+$`\mu^{-1}(c)` have tangent spaces $`\ker d\mu \cap (T M)^K`, and let {lean}`η` be a symplectic form
+on the stratum $`P / W` with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic form. Then
+passing to reduced functions, $`f \mapsto f'` with $`f \circ i = f' \circ \pi`, is a Lie algebra
+homomorphism $`\psi` from the invariant Poisson Lie subalgebra $`C^{\infty}(M)^G` to the Poisson Lie
+algebra of {lean}`η`, whose kernel consists of the invariant functions vanishing on $`P`. -/
 theorem exists_lieHom_mem_ker_iff_orbitTypeStratum (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) a) σ = σ)
@@ -348,12 +363,12 @@ theorem exists_lieHom_mem_ker_iff_orbitTypeStratum (hσ : σ.IsSymplectic)
       ((σ.poissonLieAlgebraEquiv hσ g).contMDiff.of_le (by simp))
       (mem_invariantPoissonLieSubalgebra_iff.1 g.property) hff' hgg' η hη.isNondegenerate hpi
 
-/-- **The strata are Poisson subspaces of the singular reduced space.** Under the hypotheses of
-`exists_lieHom_mem_ker_iff_orbitTypeStratum`, let `S` be a set of values containing `c`, such as
-`{c}` or the coadjoint orbit of `c`. Then restriction to the stratum `P / W` induces a Lie algebra
-homomorphism from the Lie algebra `C^∞(M)^G / I_Z` of the singular reduced space, for the level
-`Z = μ⁻¹(S)`, to the Poisson Lie algebra of `η`: it sends the class of `f` to the reduced function
-`f'` with `f ∘ i = f' ∘ π`. -/
+/-- *The strata are Poisson subspaces of the singular reduced space.* Under the hypotheses of
+{name}`exists_lieHom_mem_ker_iff_orbitTypeStratum`, let {lean}`S` be a set of values containing
+{lean}`c`, such as $`\{c\}` or the coadjoint orbit of {lean}`c`. Then restriction to the stratum
+$`P / W` induces a Lie algebra homomorphism from the Lie algebra $`C^{\infty}(M)^G / I_Z` of the
+singular reduced space, for the level $`Z = \mu^{-1}(S)`, to the Poisson Lie algebra of {lean}`η`:
+it sends the class of $`f` to the reduced function $`f'` with $`f \circ i = f' \circ \pi`. -/
 theorem exists_lieHom_quotient_levelVanishingLieIdeal_orbitTypeStratum
     [BoundarylessManifold I' M] (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)

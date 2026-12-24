@@ -11,112 +11,124 @@ public import TauCeti.Geometry.Manifold.GroupAction.Slice.Cover
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 import TauCeti.Geometry.Lie.Subgroup.Stabilizer
 import TauCeti.Geometry.Symplectic.Manifold.SliceChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced symplectic form on the slice presentation of a locally free level
 
-Let a Lie group `G` act smoothly by symplectomorphisms on a symplectic manifold `(M, σ)`, with
-coadjoint-equivariant moment map `μ : M → 𝔤*`, let `c` be a regular value of `μ`, and let the
-coadjoint stabilizer `G_c` act on the level `Z = μ⁻¹(c)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`), a smooth manifold with
-inclusion `i : Z → M`. When `G_c` acts on `Z` only locally freely, with finite but possibly
-nontrivial and possibly ineffective stabilizers, the reduced space `Z / G_c` is an orbifold. It is
-presented by an étale groupoid built from slices: for a map `s : X → Z` whose slice map
-`(g, x) ↦ g • s x` is a local diffeomorphism `G_c × X → Z`, the pullback of the action groupoid
-`G_c ⋉ Z` along `s`, `CategoryTheory.InducedCategory (ActionCategory G_c Z) s`, has the points of
-`X` as objects and the elements `g ∈ G_c` with `g • s x = s y` as arrows from `x` to `y`. For a
+Let a Lie group $`G` act smoothly by symplectomorphisms on a symplectic manifold $`(M, \sigma)`,
+with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let $`c` be a regular value of
+$`\mu`, and let the coadjoint stabilizer $`G_c` act on the level $`Z = \mu^{-1}(c)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulAction`), a smooth manifold with
+inclusion $`i : Z \to M`. When $`G_c` acts on $`Z` only locally freely, with finite but possibly
+nontrivial and possibly ineffective stabilizers, the reduced space $`Z / G_c` is an orbifold. It is
+presented by an étale groupoid built from slices: for a map $`s : X \to Z` whose slice map
+$`(g, x) \mapsto g \cdot s x` is a local diffeomorphism $`G_c \times X \to Z`, the pullback of the
+action groupoid $`G_c \ltimes Z` along $`s`, the {name}`CategoryTheory.InducedCategory` of
+{name}`CategoryTheory.ActionCategory` $`G_c` $`Z` along $`s`, has the points of $`X` as objects
+and the elements $`g \in G_c` with $`g \cdot s x = s y` as arrows from $`x` to $`y`. For a
 proper action it is a proper étale Lie groupoid
-(`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`), and when the
-slices meet every orbit its orbit space is `Z / G_c`. Every element of `G_c` carrying one slice
-point to another is an arrow, including those acting trivially on the slices.
+({name}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`), and when
+the slices meet every orbit its orbit space is $`Z / G_c`. Every element of $`G_c` carrying one
+slice point to another is an arrow, including those acting trivially on the slices.
 
 This file puts the reduced symplectic form on this presentation: it is the level form pulled back
-to the slices, `(i ∘ s)^* σ` on `X`.
+to the slices, $`(i \circ s)^* \sigma` on $`X`.
 
-* **Slices exist.** If every point of `Z` has a discrete stabilizer in `G`, then `G_c` acts
-  locally freely on `Z`, and countably many slices `s : Σ z : S, U z → Z`, modelled on any space
-  of dimension `dim Z - dim G_c`, sweep out `Z`: their slice map is a local diffeomorphism and
+* *Slices exist.* If every point of $`Z` has a discrete stabilizer in $`G`, then $`G_c` acts locally
+  freely on $`Z`, and countably many slices $`s : \Sigma z : S, U z \to Z`, modelled on any space of
+  dimension $`\dim Z - \dim G_c`, sweep out $`Z`: their slice map is a local diffeomorphism and
   every orbit meets their image
-  (`exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`).
-* **Arrow invariance.** For every such `s`, the form `(i ∘ s)^* σ` is an invariant form of the
-  slice presentation: its pullbacks along the source and the target of the arrows agree
-  (`mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`). The level form is invariant under
-  `G_c` and vanishes on the orbit directions of `G_c`, so it does not see the varying labels of the
-  arrows (`CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`).
-* **Closedness and nondegeneracy.** The form `(i ∘ s)^* σ` is a symplectic form on `X`
-  (`isSymplectic_mpullback_of_isLocalDiffeomorph_smul`): it is closed because `σ` is, and
-  nondegenerate because the null directions of the level form are exactly the orbit directions of
-  `G_c` (`ker_bilinFormAt_mpullback_coe_levelSubMulAction`), to which the slices are transverse.
-* **The reduced form.** The principal bundle `X × G_c` of the slice presentation stands in for
-  the orbit projection `Z → Z / G_c`: it projects to the objects `X` by the first projection and
-  maps to the level by `(x, t) ↦ t⁻¹ • s x` (`TauCeti.sliceBundleMap`), a local diffeomorphism
-  whose fibres are the orbits of the arrows (`TauCeti.isLocalDiffeomorph_sliceBundleMap`,
-  `TauCeti.sliceBundleMap_eq_sliceBundleMap_iff`). The form `(i ∘ s)^* σ` is the unique two-form
-  on `X` whose pullback along the first projection is the pullback of the level form `i^* σ` along
-  the map to the level, and it is symplectic and invariant under the arrows
-  (`existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq`). This is the
-  locally free counterpart of the Marsden–Weinstein–Meyer theorem
-  (`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`), whose identity
-  `π^* ω_red = i^* σ` it replaces when `G_c` acts with finite stabilizers.
-* **The Morita bibundle.** The principal bundle `X × G_c` carries the actions of the slice
-  presentation and of the action groupoid `G_c ⋉ Z`, the latter by `(x, t) ↦ (x, t k⁻¹)` for the
-  arrow labelled `k`. When the slices meet every orbit, both are principal Lie groupoid actions
-  (`isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd`): the arrows of
-  the slice presentation act principally over the map `(x, t) ↦ t⁻¹ • s x` to the level, and
-  `G_c ⋉ Z` acts principally over the projection to the slices. The two actions commute
-  (`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`), `G_c ⋉ Z` acts smoothly
-  (`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`), and the arrows of the slice
-  presentation act smoothly when `G_c` acts properly on `Z`
-  (`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). For a proper action these are the
-  ingredients of the Morita bibundle between the slice presentation and `G_c ⋉ Z`. The arrow of
-  the slice presentation carrying `(x, t)` to `(x', t')` is the element `t' t⁻¹ ∈ G_c`, which
-  carries `s x` to `s x'`. The two maps out of `X × G_c` in the identity of the previous item are
-  the two anchors of these actions: the reduced form on `X` and the level form on `Z` pull back to
-  the same form on `X × G_c`.
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer)}`exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`).
+* *Arrow invariance.* For every such $`s`, the form $`(i \circ s)^* \sigma` is an invariant form of
+  the slice presentation: its pullbacks along the source and the target of the arrows agree
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul)}`mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`).
+  The level form is invariant under $`G_c` and vanishes on the orbit directions of $`G_c`, so it
+  does not see the varying labels of the arrows
+  ({name}`CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`).
+* *Closedness and nondegeneracy.* The form $`(i \circ s)^* \sigma` is a symplectic form on $`X`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplectic_mpullback_of_isLocalDiffeomorph_smul)}`isSymplectic_mpullback_of_isLocalDiffeomorph_smul`):
+  it is closed because $`\sigma` is, and nondegenerate because the null directions of the level form
+  are exactly the orbit directions of $`G_c`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.ker_bilinFormAt_mpullback_coe_levelSubMulAction)}`ker_bilinFormAt_mpullback_coe_levelSubMulAction`),
+  to which the slices are transverse.
+* *The reduced form.* The principal bundle $`X \times G_c` of the slice presentation stands in for
+  the orbit projection $`Z \to Z / G_c`: it projects to the objects $`X` by the first projection and
+  maps to the level by $`(x, t) \mapsto t^{-1} \cdot s x` ({name}`TauCeti.sliceBundleMap`), a local
+  diffeomorphism whose fibres are the orbits of the arrows
+  ({name}`TauCeti.isLocalDiffeomorph_sliceBundleMap`,
+  {name}`TauCeti.sliceBundleMap_eq_sliceBundleMap_iff`). The form $`(i \circ s)^* \sigma` is the
+  unique two-form on $`X` whose pullback along the first projection is the pullback of the level
+  form $`i^* \sigma` along the map to the level, and it is symplectic and invariant under the arrows
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq)}`existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq`).
+  This is the locally free counterpart of the Marsden–Weinstein–Meyer theorem
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`),
+  whose identity $`\pi^* \omega_{\mathrm{red}} = i^* \sigma` it replaces when $`G_c` acts with
+  finite stabilizers.
+* *The Morita bibundle.* The principal bundle $`X \times G_c` carries the actions of the slice
+  presentation and of the action groupoid $`G_c \ltimes Z`, the latter by
+  $`(x, t) \mapsto (x, t k^{-1})` for the arrow labelled $`k`. When the slices meet every orbit,
+  both are principal Lie groupoid actions
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd)}`isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd`):
+  the arrows of the slice presentation act principally over the map
+  $`(x, t) \mapsto t^{-1} \cdot s x` to the level, and $`G_c \ltimes Z` acts principally over the
+  projection to the slices. The two actions commute
+  ({name}`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`), $`G_c \ltimes Z` acts
+  smoothly ({name}`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`), and the arrows of
+  the slice presentation act smoothly when $`G_c` acts properly on $`Z`
+  ({name}`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). For a proper action these are the
+  ingredients of the Morita bibundle between the slice presentation and $`G_c \ltimes Z`. The arrow
+  of the slice presentation carrying $`(x, t)` to $`(x', t')` is the element $`t' t^{-1} \in G_c`,
+  which carries $`s(x)` to $`s(x')`. The two maps out of $`X \times G_c` in the identity of the
+  previous item are the two anchors of these actions: the reduced form on $`X` and the level form on
+  $`Z` pull back to the same form on $`X \times G_c`.
 
-* **Equivariant maps into a level.** Of the items above, arrow invariance alone also
-  holds without coadjoint equivariance, for the whole group `G` and any smooth
-  `G`-equivariant map `f : P → M` into a level of a moment map `μ` for the fundamental vector
-  fields, such as the inclusion of a level on which `G` acts: the form
-  `f^* σ` vanishes on the orbit directions of `P`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_apply_eq_zero_of_mem_orbitTangent`, in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`), so for every
-  family of slices `s` of `P` the form `(f ∘ s)^* σ` is an invariant form of the slice
-  presentation along `s` (`IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`
-  in the namespace `TauCeti.SmoothTwoForm`).
+* *Equivariant maps into a level.* Of the items above, arrow invariance alone also holds without
+  coadjoint equivariance, for the whole group $`G` and any smooth $`G`-equivariant map
+  $`f : P \to M` into a level of a moment map $`\mu` for the fundamental vector fields, such as the
+  inclusion of a level on which $`G` acts: the form $`f^* \sigma` vanishes on the orbit directions
+  of $`P` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_apply_eq_zero_of_mem_orbitTangent`, in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`), so for every family of
+  slices $`s` of $`P` the form $`(f \circ s)^* \sigma` is an invariant form of the slice
+  presentation along $`s`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul)}`IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
 
 The declarations named without a namespace above are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. No freeness
-of `G_c` on the level and no quotient manifold is used. A single slice through a locally free
-point, with the linear action of its finite stabilizer, is the orbifold chart
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`; the
-presentation here glues all such charts at once, through all the arrows between them.
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. No freeness of $`G_c` on the level and no
+quotient manifold is used. A single slice through a locally free point, with the linear action of
+its finite stabilizer, is the orbifold chart
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LocallyFree")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`;
+the presentation here glues all such charts at once, through all the arrows between them.
 
 ## Main results
 
-* `exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`: countably many slices
-  sweep out a level with discrete stabilizers.
-* `mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`: the level form on the slices is an
-  invariant form of the slice presentation.
-* `isSymplectic_mpullback_of_isLocalDiffeomorph_smul`: it is symplectic.
-* `existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq`: it is the unique
-  form on the slices whose pullback to the principal bundle of the presentation is the pullback of
-  the level form.
-* `isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd`: the actions of
-  the slice presentation and of `G_c ⋉ Z` on the principal bundle are principal Lie groupoid
-  actions.
-* `TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`:
-  a form pulled back from `σ` along an equivariant map into a level is an invariant form of every
-  slice presentation.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer)}`exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer`:
+  countably many slices sweep out a level with discrete stabilizers.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul)}`mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`:
+  the level form on the slices is an invariant form of the slice presentation.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplectic_mpullback_of_isLocalDiffeomorph_smul)}`isSymplectic_mpullback_of_isLocalDiffeomorph_smul`:
+  it is symplectic.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq)}`existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq`:
+  it is the unique form on the slices whose pullback to the principal bundle of the presentation is
+  the pullback of the level form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd)}`isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd`:
+  the actions of the slice presentation and of $`G_c \ltimes Z` on the principal bundle are
+  principal Lie groupoid actions.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`:
+  a form pulled back from $`\sigma` along an equivariant map into a level is an invariant form of
+  every slice presentation.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.5 (reduction at values with finite stabilizers, and orbifolds).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, Section 2 (symplectic reduction at
   values where the action is locally free).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
 -/
 
@@ -152,14 +164,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Slices of a locally free level -/
 
-/-- **Countably many slices sweep out a locally free level.** Let `c` be a regular value of the
-equivariant moment map `μ` on a Hausdorff second countable manifold, give the coadjoint
-stabilizer `G_c` the Lie group structure `d`, and suppose every point of the level `μ⁻¹(c)` has a
-discrete stabilizer in `G`. For any model space `F'` with `dim F' + dim G_c = dim μ⁻¹(c)` there
-are a countable set `S` of points of the level, open sets `U z ⊆ F'` for `z ∈ S` and a map `s` from
-the disjoint union `Σ z : S, U z` to the level such that the slice map `(g, x) ↦ g • s x` is a
-smooth local diffeomorphism `G_c × (Σ z : S, U z) → μ⁻¹(c)` and every point of the level is
-`g • s x` for some `g ∈ G_c` and `x`. -/
+/-- *Countably many slices sweep out a locally free level.* Let {lean}`c` be a regular value of the
+equivariant moment map {lean}`μ` on a Hausdorff second countable manifold, give the coadjoint
+stabilizer $`G_c` the Lie group structure {lean}`d`, and suppose every point of the level
+$`\mu^{-1}(c)` has a discrete stabilizer in {lean}`G`. For any model space {lean}`F'` with
+$`\dim F' + \dim G_c = \dim \mu^{-1}(c)` there are a countable set $`S` of points of the level, open
+sets $`U z \subseteq F'` for $`z \in S` and a map $`s` from the disjoint union $`\Sigma z : S, U z`
+to the level such that the slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`G_c \times (\Sigma z : S, U z) \to \mu^{-1}(c)` and every point of the level is $`g \cdot s x` for
+some $`g \in G_c` and $`x`. -/
 theorem exists_isLocalDiffeomorph_smul_sigma_of_discreteTopology_stabilizer [T2Space M]
     [SecondCountableTopology M]
     (hfree : ∀ z : h.levelSubMulAction c, DiscreteTopology (MulAction.stabilizer G (z : M)))
@@ -203,13 +216,14 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topolog
   {J : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold J ∞ X]
   {s : X → h.levelSubMulAction c}
 
-/-- **The level form is an invariant form of the slice presentation.** Let `G` preserve `σ`, let
-`c` be a regular value of the equivariant moment map `μ`, give the coadjoint stabilizer `G_c` the
-Lie group structure `d`, and let `s : X → μ⁻¹(c)` have slice map `(g, x) ↦ g • s x` a smooth local
-diffeomorphism `G_c × X → μ⁻¹(c)`. Give the total arrows of the pullback of `G_c ⋉ μ⁻¹(c)` along
-`s` the charts of `X` pulled back along the source. Then the level form pulled back to the
-slices, `(i ∘ s)^* σ` for the inclusion `i` of the level, is an invariant form of this
-presentation: its pullbacks along the source and the target of the arrows agree. -/
+/-- *The level form is an invariant form of the slice presentation.* Let {lean}`G` preserve
+{lean}`σ`, let {lean}`c` be a regular value of the equivariant moment map {lean}`μ`, give the
+coadjoint stabilizer $`G_c` the Lie group structure {lean}`d`, and let $`s : X \to \mu^{-1}(c)` have
+slice map $`(g, x) \mapsto g \cdot s x` a smooth local diffeomorphism
+$`G_c \times X \to \mu^{-1}(c)`. Give the total arrows of the pullback of $`G_c \ltimes \mu^{-1}(c)`
+along {lean}`s` the charts of {lean}`X` pulled back along the source. Then the level form pulled
+back to the slices, $`(i \circ s)^* \sigma` for the inclusion $`i` of the level, is an invariant
+form of this presentation: its pullbacks along the source and the target of the arrows agree. -/
 theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -254,12 +268,12 @@ theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul
     (h.mpullback_coe_levelSubMulAction_apply_eq_zero_of_mem_orbitTangent hreg hn d)
   rwa [SmoothForm.mpullback_mpullback] at key
 
-/-- **The level form is symplectic on the slices.** Let `σ` be symplectic, let `c` be a regular
-value of the equivariant moment map `μ`, give the coadjoint stabilizer `G_c` the Lie group
-structure `d`, and let `s : X → μ⁻¹(c)` be a map from a boundaryless manifold `X` whose slice map
-`(g, x) ↦ g • s x` is a smooth local diffeomorphism `G_c × X → μ⁻¹(c)`. Then the level form pulled
-back to the slices, `(i ∘ s)^* σ` for the inclusion `i` of the level, is a symplectic form on
-`X`. -/
+/-- *The level form is symplectic on the slices.* Let {lean}`σ` be symplectic, let {lean}`c` be a
+regular value of the equivariant moment map {lean}`μ`, give the coadjoint stabilizer $`G_c` the Lie
+group structure {lean}`d`, and let $`s : X \to \mu^{-1}(c)` be a map from a boundaryless manifold
+{lean}`X` whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`G_c \times X \to \mu^{-1}(c)`. Then the level form pulled back to the slices,
+$`(i \circ s)^* \sigma` for the inclusion $`i` of the level, is a symplectic form on {lean}`X`. -/
 theorem isSymplectic_mpullback_of_isLocalDiffeomorph_smul [CompleteSpace EX]
     [BoundarylessManifold J X] (hσ : σ.IsSymplectic) :
     letI := d.chartedSpace
@@ -286,15 +300,16 @@ theorem isSymplectic_mpullback_of_isLocalDiffeomorph_smul [CompleteSpace EX]
     hσ.isClosed (fun y ↦ h.ker_bilinFormAt_mpullback_coe_levelSubMulAction hreg hn d y
       (hσ.isNondegenerate.nondegenerate_bilinFormAt (y : M))) hs
 
-/-- **The reduced symplectic form of a locally free level.** Let `σ` be symplectic and preserved by
-`G`, let `c` be a regular value of the equivariant momentum map `μ`, give the coadjoint stabilizer
-`G_c` the Lie group structure `d`, and let `s : X → μ⁻¹(c)` be a map whose slice map
-`(g, x) ↦ g • s x` is a smooth local diffeomorphism `G_c × X → μ⁻¹(c)`. The principal bundle
-`X × G_c` of the slice presentation projects to the objects `X` and maps to the level by
-`(x, t) ↦ t⁻¹ • s x`. Then there is a unique two-form `η` on `X` whose pullback along the first
-projection is the pullback of the level form `i^* σ` along the map to the level, for the inclusion
-`i` of the level, and it is a symplectic form and an invariant form of the slice presentation. It
-is `(i ∘ s)^* σ`. -/
+/-- *The reduced symplectic form of a locally free level.* Let {lean}`σ` be symplectic and preserved
+by {lean}`G`, let {lean}`c` be a regular value of the equivariant momentum map {lean}`μ`, give the
+coadjoint stabilizer $`G_c` the Lie group structure {lean}`d`, and let $`s : X \to \mu^{-1}(c)` be a
+map whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`G_c \times X \to \mu^{-1}(c)`. The principal bundle $`X \times G_c` of the slice presentation
+projects to the objects {lean}`X` and maps to the level by $`(x, t) \mapsto t^{-1} \cdot s x`. Then
+there is a unique two-form $`\eta` on {lean}`X` whose pullback along the first projection is the
+pullback of the level form $`i^* \sigma` along the map to the level, for the inclusion $`i` of the
+level, and it is a symplectic form and an invariant form of the slice presentation. It is
+$`(i \circ s)^* \sigma`. -/
 theorem existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq
     [CompleteSpace EX] (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -365,19 +380,21 @@ section Morita
 
 open scoped ActionGroupoid
 
-/-- **The principal actions on the Morita bibundle of a locally free level.** Let `c` be a regular
-value of the equivariant momentum map `μ`, give the coadjoint stabilizer `G_c` the Lie group
-structure `d`, and let `s : X → μ⁻¹(c)` be a map whose slice map `(g, x) ↦ g • s x` is a smooth
-local diffeomorphism `G_c × X → μ⁻¹(c)` and whose image meets every `G_c`-orbit. Give the arrows of
-the slice presentation the charts of `X` pulled back along the source, and the arrows of the action
-groupoid `G_c ⋉ μ⁻¹(c)` the product charts of labels and sources. Then both actions on the
-principal bundle `X × G_c` are principal Lie groupoid actions: the arrows of the slice presentation
-act principally over the map `(x, t) ↦ t⁻¹ • s x` to the level, and `G_c ⋉ μ⁻¹(c)` acts principally
-over the projection `(x, t) ↦ x` to the slices. The arrow carrying `(x, t)` to `(x', t')` over the
-level is the element `t' t⁻¹ ∈ G_c` with `t' t⁻¹ • s x = s x'`. The two actions commute
-(`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`); their smoothness is
-`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap` and, for a proper action of `G_c` on the
-level, `TauCeti.isLieGroupoidAction_inducedActionCategoryProd`. -/
+/-- *The principal actions on the Morita bibundle of a locally free level.* Let {lean}`c` be a
+regular value of the equivariant momentum map {lean}`μ`, give the coadjoint stabilizer $`G_c` the
+Lie group structure {lean}`d`, and let $`s : X \to \mu^{-1}(c)` be a map whose slice map
+$`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism $`G_c \times X \to \mu^{-1}(c)` and
+whose image meets every $`G_c`-orbit. Give the arrows of the slice presentation the charts of
+{lean}`X` pulled back along the source, and the arrows of the action groupoid
+$`G_c \ltimes \mu^{-1}(c)` the product charts of labels and sources. Then both actions on the
+principal bundle $`X \times G_c` are principal Lie groupoid actions: the arrows of the slice
+presentation act principally over the map $`(x, t) \mapsto t^{-1} \cdot s x` to the level, and
+$`G_c \ltimes \mu^{-1}(c)` acts principally over the projection $`(x, t) \mapsto x` to the slices.
+The arrow carrying $`(x, t)` to $`(x', t')` over the level is the element $`t' t^{-1} \in G_c` with
+$`t' t^{-1} \cdot s x = s x'`. The two actions commute
+({name}`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`); their smoothness is
+{name}`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap` and, for a proper action of $`G_c`
+on the level, {name}`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`. -/
 theorem isPrincipalLieGroupoidAction_inducedActionCategoryProd_and_actionCategoryProd
     [FiniteDimensional ℝ EX] [J.Boundaryless] :
     letI := d.chartedSpace
@@ -443,11 +460,12 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {K' : Type*} [TopologicalSpace K'] {J' : ModelWithCorners ℝ F' K'}
   {X : Type*} [TopologicalSpace X] [ChartedSpace K' X] [IsManifold J' ∞ X] {s : X → P}
 
-/-- **The reduced form of a level is an invariant form of its slice presentations.** Let `G`
-preserve `σ`, let `μ` be a moment map for its fundamental vector fields, and let `f : P → M` be a
-smooth `G`-equivariant map into the level `μ⁻¹(c)`. For every map `s : X → P` whose slice map
-`(g, x) ↦ g • s x` is a smooth local diffeomorphism `G × X → P`, the form `(f ∘ s)^* σ` is an
-invariant form of the pullback of `G ⋉ P` along `s`. -/
+/-- *The reduced form of a level is an invariant form of its slice presentations.* Let {lean}`G`
+preserve {lean}`σ`, let {lean}`μ` be a moment map for its fundamental vector fields, and let
+$`f : P \to M` be a smooth {lean}`G`-equivariant map into the level $`\mu^{-1}(c)`. For every map
+$`s : X \to P` whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`G \times X \to P`, the form $`(f \circ s)^* \sigma` is an invariant form of the pullback of
+$`G \ltimes P` along {lean}`s`. -/
 theorem mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hσinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

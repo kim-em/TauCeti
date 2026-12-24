@@ -10,81 +10,98 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduc
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion
 import TauCeti.Geometry.Manifold.GroupAction.Restrict
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quotient of the orbit fibre product by `G`
+# The quotient of the orbit fibre product by $`G`
 
-Let a Lie group `G` act smoothly and properly on a manifold `M`, with coadjoint-equivariant moment
-map `μ : M → 𝔤*`, let `c` be a regular value of `μ`, and let `O = G ⧸ G_c` be the coadjoint orbit
-of `c`, with orbit map `ι_O [g] = Ad*_g c`. The orbit fibre product
+Let a Lie group $`G` act smoothly and properly on a manifold $`M`, with coadjoint-equivariant moment
+map $`\mu : M \to \mathfrak{g}^*`, let $`c` be a regular value of $`\mu`, and let $`O = G / G_c` be
+the coadjoint orbit of $`c`, with orbit map $`\iota_O [g] = \operatorname{Ad}^*_g c`. The orbit
+fibre product
 
-`W_O = {(x, o) ∈ M × O | μ(x) = ι_O(o)}`
+$`W_O = \{(x, o) \in M \times O \mid \mu(x) = \iota_O(o)\}`
 
-(`TauCeti.OrbitFiberProduct`) is an embedded submanifold of `M × O`. This file constructs its
-quotient by `G` as a manifold of its own and identifies it with the reduced space
-`Q = μ⁻¹(c) ⧸ G_c`.
+({name}`TauCeti.OrbitFiberProduct`) is an embedded submanifold of $`M \times O`. This file
+constructs its quotient by $`G` as a manifold of its own and identifies it with the reduced space
+$`Q = \mu^{-1}(c) / G_c`.
 
-The diagonal action `k • (x, o) = (k • x, k • o)` of `G` on `M × O` preserves `W_O`, since
-`μ(k • x) = Ad*_k μ(x)` and `ι_O(k • o) = Ad*_k ι_O(o)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductMulAction`). On `W_O` this action
-is
+The diagonal action $`k \cdot (x, o) = (k \cdot x, k \cdot o)` of $`G` on $`M \times O` preserves
+$`W_O`, since $`\mu(k \cdot x) = \operatorname{Ad}^*_k \mu(x)` and
+$`\iota_O(k \cdot o) = \operatorname{Ad}^*_k \iota_O(o)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductMulAction`). On $`W_O` this
+action is
 
-* smooth, because the inclusion `W_O → M × O` is a smooth embedding
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitFiberProduct`);
-* proper, because the diagonal action on `M × O` is proper when the action on `M` is, and `W_O`
-  carries the subspace topology
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_orbitFiberProduct`);
-* free when `G_c` acts freely on the level `μ⁻¹(c)`: if `k` fixes `(x, g G_c)`, then
-  `g⁻¹ k g ∈ G_c` fixes the point `g⁻¹ • x` of the level, so `k = 1`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_orbitFiberProduct`).
+* smooth, because the inclusion $`W_O \to M \times O` is a smooth embedding
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitFiberProduct`);
+* proper, because the diagonal action on $`M \times O` is proper when the action on $`M` is, and
+  $`W_O` carries the subspace topology
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_orbitFiberProduct`);
+* free when $`G_c` acts freely on the level $`\mu^{-1}(c)`: if $`k` fixes $`(x, g G_c)`, then
+  $`g^{-1} k g \in G_c` fixes the point $`g^{-1} \cdot x` of the level, so $`k = 1`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_orbitFiberProduct`).
 
-The quotient manifold theorem then makes `W_O ⧸ G` a smooth manifold
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientChartedSpace`) and the
-quotient map `π_W : W_O → W_O ⧸ G` a smooth submersion. The orbit projection
-`q_W (x, g G_c) = [g⁻¹ • x]` is a surjective smooth submersion `W_O → Q` whose fibres are the
-`G`-orbits
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_eq_orbitFiberProductProj_iff`),
+The quotient manifold theorem then makes $`W_O / G` a smooth manifold
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientChartedSpace`) and
+the quotient map $`\pi_W : W_O \to W_O / G` a smooth submersion. The orbit projection
+$`q_W (x, g G_c) = [g^{-1} \cdot x]` is a surjective smooth submersion $`W_O \to Q` whose fibres are
+the $`G`-orbits
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_eq_orbitFiberProductProj_iff`),
 so it descends to a diffeomorphism
 
-`e : W_O ⧸ G ≃ Q`, `e [(x, g G_c)] = [g⁻¹ • x]`, with inverse `[z] ↦ [(z, G_c)]`
+$`e : W_O / G \simeq Q`, $`e [(x, g G_c)] = [g^{-1} \cdot x]`, with inverse
+$`[z] \mapsto [(z, G_c)]`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`). Composed
-with the diffeomorphism `Φ : G ×_{G_c} μ⁻¹(c) ≃ W_O`, `[g, z] ↦ (g • z, g G_c)`, it gives
-`e ∘ π_W ∘ Φ = q_Y`, the projection `[g, z] ↦ [z]` of the balanced product. Finally, for a
-symplectic `σ` preserved by `G`, there is a unique symplectic form `η` on `W_O ⧸ G` with
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`).
+Composed with the diffeomorphism $`\Phi : G \times_{G_c} \mu^{-1}(c) \simeq W_O`,
+$`[g, z] \mapsto (g \cdot z, g G_c)`, it gives $`e \circ \pi_W \circ \Phi = q_Y`, the projection
+$`[g, z] \mapsto [z]` of the balanced product. Finally, for a symplectic $`\sigma` preserved by
+$`G`, there is a unique symplectic form $`\eta` on $`W_O / G` with
 
-`π_W^* η = pr_M^* σ - pr_O^* ω_KKS`,
+$`\pi_W^* \eta = pr_M^* \sigma - pr_O^* \omega_{KKS}`,
 
-for the two projections `pr_M` and `pr_O` of `W_O ⊆ M × O` and the Kirillov–Kostant–Souriau form
-`ω_KKS` on `O`. So `W_O ⧸ G` with this form is the orbit-reduced space of `μ⁻¹(O)`. The proof
-obtains `η` by pulling back along `e` the form on `μ⁻¹(c) ⧸ G_c` characterized in
-`ReducedForm.lean`; this file does not state that `e` is a symplectomorphism.
+for the two projections $`pr_M` and $`pr_O` of $`W_O \subseteq M \times O` and the
+Kirillov–Kostant–Souriau form $`\omega_{KKS}` on $`O`. So $`W_O / G` with this form is the
+orbit-reduced space of $`\mu^{-1}(O)`. The proof obtains $`\eta` by pulling back along $`e` the form
+on $`\mu^{-1}(c) / G_c` characterized in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm`; this file
+does not state that $`e` is a symplectomorphism.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `orbitFiberProductMulAction`: the diagonal action of `G` on `W_O`.
-* `orbitFiberProductQuotientChartedSpace`: the atlas of the quotient manifold `W_O ⧸ G`.
-* `orbitFiberProductQuotientDiffeomorph`: the diffeomorphism `e : W_O ⧸ G ≃ μ⁻¹(c) ⧸ G_c`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductMulAction)}`orbitFiberProductMulAction`:
+  the diagonal action of $`G` on $`W_O`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientChartedSpace)}`orbitFiberProductQuotientChartedSpace`:
+  the atlas of the quotient manifold $`W_O / G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph)}`orbitFiberProductQuotientDiffeomorph`:
+  the diffeomorphism $`e : W_O / G \simeq \mu^{-1}(c) / G_c`.
 
 ## Main results
 
-* `contMDiffSMul_orbitFiberProduct`, `properSMul_orbitFiberProduct`,
-  `isCancelSMul_orbitFiberProduct`: the action of `G` on `W_O` is smooth, proper and free.
-* `isManifold_orbitFiberProductQuotient`, `isSubmersion_quotientMk_orbitFiberProduct`: `W_O ⧸ G`
-  is a smooth manifold and `π_W` is a smooth submersion.
-* `orbitFiberProductQuotientDiffeomorph_mk`, `orbitFiberProductQuotientDiffeomorph_symm_mk`: the
-  formulas `e [(x, g G_c)] = [g⁻¹ • x]` and `e⁻¹ [z] = [(z, G_c)]`.
-* `orbitFiberProductQuotientDiffeomorph_mk_orbitFiberProductDiffeomorph`: `e ∘ π_W ∘ Φ = q_Y`.
-* `existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`: existence and
-  uniqueness of the reduced form on `W_O ⧸ G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitFiberProduct)}`contMDiffSMul_orbitFiberProduct`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_orbitFiberProduct)}`properSMul_orbitFiberProduct`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_orbitFiberProduct)}`isCancelSMul_orbitFiberProduct`:
+  the action of $`G` on $`W_O` is smooth, proper and free.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitFiberProductQuotient)}`isManifold_orbitFiberProductQuotient`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_orbitFiberProduct)}`isSubmersion_quotientMk_orbitFiberProduct`:
+  $`W_O / G` is a smooth manifold and $`\pi_W` is a smooth submersion.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_mk)}`orbitFiberProductQuotientDiffeomorph_mk`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_symm_mk)}`orbitFiberProductQuotientDiffeomorph_symm_mk`:
+  the formulas $`e [(x, g G_c)] = [g^{-1} \cdot x]` and $`e^{-1} [z] = [(z, G_c)]`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_mk_orbitFiberProductDiffeomorph)}`orbitFiberProductQuotientDiffeomorph_mk_orbitFiberProductDiffeomorph`:
+  $`e \circ \pi_W \circ \Phi = q_Y`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub)}`existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`:
+  existence and uniqueness of the reduced form on $`W_O / G`.
 
 ## References
 
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (orbit reduction and its equivalence with point reduction).
-* E. Meinrenken, *Symplectic geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic geometry_, lecture notes, University of Toronto, 2000,
   Proposition 8.6 (the shifting trick).
 -/
 
@@ -121,10 +138,10 @@ section Action
 variable (h : σ.IsEquivariantMomentMap μ) (b : Basis κ ℝ (GroupLieAlgebra I G))
 
 variable (c) in
-/-- **The diagonal action of `G` on the orbit fibre product**
-`k • (x, o) = (k • x, k • o)`, the restriction of the diagonal action of `G` on `M × G ⧸ G_c`
-to `W_O = {(x, o) | μ(x) = ι_O(o)}`, which it preserves by equivariance of `μ` and of the orbit
-map `ι_O`. -/
+/-- *The diagonal action of {lean}`G` on the orbit fibre product*
+$`k \cdot (x, o) = (k \cdot x, k \cdot o)`, the restriction of the diagonal action of {lean}`G` on
+$`M \times G / G_c` to $`W_O = \{(x, o) \mid \mu(x) = \iota_O(o)\}`, which it preserves by
+equivariance of {lean}`μ` and of the orbit map $`\iota_O`. -/
 @[instance_reducible]
 def orbitFiberProductMulAction : MulAction G (OrbitFiberProduct μ c b) where
   smul k p := ⟨k • p.val, h.smul_mem_orbitFiberProduct b k p⟩
@@ -132,7 +149,7 @@ def orbitFiberProductMulAction : MulAction G (OrbitFiberProduct μ c b) where
   mul_smul k k' p := Subtype.ext (mul_smul k k' p.val)
 
 omit [FiniteDimensional ℝ E'] in
-/-- The diagonal action on the orbit fibre product is the diagonal action on `M × G ⧸ G_c`. -/
+/-- The diagonal action on the orbit fibre product is the diagonal action on $`M \times G / G_c`. -/
 @[simp]
 theorem coe_smul_orbitFiberProduct (k : G) (p : OrbitFiberProduct μ c b) :
     letI := h.orbitFiberProductMulAction c b
@@ -140,7 +157,7 @@ theorem coe_smul_orbitFiberProduct (k : G) (p : OrbitFiberProduct μ c b) :
       k • (p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c) :=
   (rfl)
 
-/-- The fibres of the orbit projection `q_W` are the orbits of the diagonal action on `W_O`, in
+/-- The fibres of the orbit projection $`q_W` are the orbits of the diagonal action on $`W_O`, in
 the form used by the quotient manifold theorem. -/
 private theorem orbitFiberProductProj_eq_iff_exists_smul_eq (p p' : OrbitFiberProduct μ c b) :
     letI := h.orbitFiberProductMulAction c b
@@ -151,9 +168,9 @@ private theorem orbitFiberProductProj_eq_iff_exists_smul_eq (p p' : OrbitFiberPr
   · rw [coe_smul_orbitFiberProduct, ← hk, inv_smul_smul]
   · rw [← hk, coe_smul_orbitFiberProduct, inv_smul_smul]
 
-/-- **The action of `G` on the orbit fibre product is free** when the coadjoint stabilizer `G_c`
-acts freely on the level `μ⁻¹(c)`. If `k` fixes `(x, g G_c)`, then `g⁻¹ k g` lies in `G_c` and
-fixes the point `g⁻¹ • x` of the level, so `k = 1`. -/
+/-- *The action of {lean}`G` on the orbit fibre product is free* when the coadjoint stabilizer
+$`G_c` acts freely on the level $`\mu^{-1}(c)`. If $`k` fixes $`(x, g G_c)`, then $`g^{-1} k g` lies
+in $`G_c` and fixes the point $`g^{-1} \cdot x` of the level, so $`k = 1`. -/
 theorem isCancelSMul_orbitFiberProduct
     [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] :
     letI := h.orbitFiberProductMulAction c b
@@ -174,9 +191,9 @@ theorem isCancelSMul_orbitFiberProduct
   simpa [mul_assoc, inv_mul_eq_one] using congrArg Subtype.val (IsCancelSMul.eq_one_of_smul hfix)
 
 omit [FiniteDimensional ℝ E'] in
-/-- **The action of `G` on the orbit fibre product is proper** when the action on `M` is. The
-diagonal action on `M × G ⧸ G_c` is proper, and the orbit fibre product carries the subspace
-topology. -/
+/-- *The action of {lean}`G` on the orbit fibre product is proper* when the action on {lean}`M` is.
+The diagonal action on $`M \times G / G_c` is proper, and the orbit fibre product carries the
+subspace topology. -/
 theorem properSMul_orbitFiberProduct [ProperSMul G M] :
     letI := h.orbitFiberProductMulAction c b
     ProperSMul G (OrbitFiberProduct μ c b) := by
@@ -187,9 +204,9 @@ theorem properSMul_orbitFiberProduct [ProperSMul G M] :
 variable [Fintype κ] [I.Boundaryless] [I'.Boundaryless]
   (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
 
-/-- **The action of `G` on the orbit fibre product is smooth**, for the transverse fibre-product
-atlas of `W_O`: its composite with the smooth embedding `W_O → M × G ⧸ G_c` is the smooth diagonal
-action. -/
+/-- *The action of {lean}`G` on the orbit fibre product is smooth*, for the transverse fibre-product
+atlas of $`W_O`: its composite with the smooth embedding $`W_O \to M \times G / G_c` is the smooth
+diagonal action. -/
 theorem contMDiffSMul_orbitFiberProduct :
     letI := h.orbitFiberProductChartedSpace c hreg b
     letI := h.orbitFiberProductMulAction c b
@@ -207,7 +224,7 @@ theorem contMDiffSMul_orbitFiberProduct :
 
 end Action
 
-/-! ### The quotient manifold `W_O ⧸ G` -/
+/-! ### The quotient manifold $`W_O / G` -/
 
 section Quotient
 
@@ -217,8 +234,8 @@ variable [Fintype κ] [I.Boundaryless] [I'.Boundaryless] [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)]
   (b : Basis κ ℝ (GroupLieAlgebra I G))
 
-/-- The hypotheses of the quotient manifold theorem for the diagonal action of `G` on the orbit
-fibre product. -/
+/-- The hypotheses of the quotient manifold theorem for the diagonal action of {lean}`G` on the
+orbit fibre product. -/
 private theorem quotient_hypotheses :
     letI := h.orbitFiberProductChartedSpace c hreg b
     letI := h.orbitFiberProductMulAction c b
@@ -233,9 +250,9 @@ private theorem quotient_hypotheses :
     h.properSMul_orbitFiberProduct b, h.isCancelSMul_orbitFiberProduct b⟩
 
 variable (c) in
-/-- **The atlas of the quotient `W_O ⧸ G`** of the orbit fibre product by the diagonal action of
-`G`: the slice charts of the quotient manifold theorem `ProperSMul.orbitRelQuotientChartedSpace`,
-for this free and proper smooth action. -/
+/-- *The atlas of the quotient $`W_O / G`* of the orbit fibre product by the diagonal action of
+{lean}`G`: the slice charts of the quotient manifold theorem
+{name}`ProperSMul.orbitRelQuotientChartedSpace`, for this free and proper smooth action. -/
 @[instance_reducible]
 def orbitFiberProductQuotientChartedSpace :
     letI := h.orbitFiberProductMulAction c b
@@ -253,8 +270,8 @@ def orbitFiberProductQuotientChartedSpace :
       (Subgroup.QuotientModelSpace I ((Lie.coadjointRepresentation ℝ I G).stabilizer c)) -
         finrank ℝ (κ → ℝ)) → ℝ) (OrbitFiberProduct μ c b)
 
-/-- **The quotient `W_O ⧸ G` is a smooth manifold**, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientChartedSpace`. -/
+/-- *The quotient $`W_O / G` is a smooth manifold*, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientChartedSpace`. -/
 theorem isManifold_orbitFiberProductQuotient :
     letI := h.orbitFiberProductMulAction c b
     letI := h.orbitFiberProductQuotientChartedSpace c hreg b
@@ -267,7 +284,7 @@ theorem isManifold_orbitFiberProductQuotient :
   obtain ⟨_, _, _, _⟩ := h.quotient_hypotheses hreg b
   exact ProperSMul.instIsManifoldOrbitRelQuotient
 
-/-- **The quotient map `π_W : W_O → W_O ⧸ G` is a smooth submersion.** -/
+/-- *The quotient map $`\pi_W : W_O \to W_O / G` is a smooth submersion.* -/
 theorem isSubmersion_quotientMk_orbitFiberProduct :
     letI := h.orbitFiberProductChartedSpace c hreg b
     letI := h.orbitFiberProductMulAction c b
@@ -290,19 +307,19 @@ variable {n : ℕ} (hn : finrank ℝ E' - finrank ℝ (GroupLieAlgebra I G) = n)
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
 
-/-- **The quotient of the orbit fibre product by `G` is the reduced space.** With the hypotheses of
-the Marsden–Weinstein–Meyer theorem (`G` acts properly on `M`, `c` is a regular value of the
-coadjoint-equivariant moment map `μ`, and the coadjoint stabilizer `G_c`, with the Lie group
-structure `d`, acts freely on the level `μ⁻¹(c)`), the orbit projection
-`q_W (x, g G_c) = [g⁻¹ • x]` descends to a diffeomorphism
+/-- *The quotient of the orbit fibre product by {lean}`G` is the reduced space.* With the hypotheses
+of the Marsden–Weinstein–Meyer theorem ({lean}`G` acts properly on {lean}`M`, {lean}`c` is a regular
+value of the coadjoint-equivariant moment map {lean}`μ`, and the coadjoint stabilizer $`G_c`, with
+the Lie group structure {lean}`d`, acts freely on the level $`\mu^{-1}(c)`), the orbit projection
+$`q_W (x, g G_c) = [g^{-1} \cdot x]` descends to a diffeomorphism
 
-`e : W_O ⧸ G ≃ μ⁻¹(c) ⧸ G_c`, `e [(x, g G_c)] = [g⁻¹ • x]`
+$`e : W_O / G \simeq \mu^{-1}(c) / G_c`, $`e [(x, g G_c)] = [g^{-1} \cdot x]`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_mk`), with
-inverse `[z] ↦ [(z, G_c)]`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_symm_mk`),
-for the atlases of the quotient manifold theorem on both sides. Indeed `q_W` is a surjective
-smooth submersion whose fibres are the `G`-orbits of `W_O`. -/
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_mk`),
+with inverse $`[z] \mapsto [(z, G_c)]`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_symm_mk`),
+for the atlases of the quotient manifold theorem on both sides. Indeed $`q_W` is a surjective smooth
+submersion whose fibres are the {lean}`G`-orbits of $`W_O`. -/
 def orbitFiberProductQuotientDiffeomorph :
     letI := h.orbitFiberProductMulAction c b
     letI := h.orbitFiberProductQuotientChartedSpace c hreg b
@@ -325,7 +342,7 @@ def orbitFiberProductQuotientDiffeomorph :
     (h.isSubmersion_orbitFiberProductProj hreg hn d b) (h.orbitFiberProductProj_surjective b)
     (h.orbitFiberProductProj_eq_iff_exists_smul_eq b)
 
-/-- `e ∘ π_W = q_W`: the diffeomorphism `e` sends the orbit of `p` to `q_W p`. -/
+/-- $`e \circ \pi_W = q_W`: the diffeomorphism $`e` sends the orbit of {lean}`p` to $`q_W p`. -/
 @[simp]
 theorem orbitFiberProductQuotientDiffeomorph_quotientMk (p : OrbitFiberProduct μ c b) :
     letI := h.orbitFiberProductMulAction c b
@@ -340,7 +357,7 @@ theorem orbitFiberProductQuotientDiffeomorph_quotientMk (p : OrbitFiberProduct �
   let _ := h.orbitRelQuotientChartedSpace c hreg hn d
   exact ProperSMul.diffeomorphOfOrbitSubmersion_mk I le_rfl _ _ _ _ p
 
-/-- **The formula for `e`**: `e [(x, g G_c)] = [g⁻¹ • x]`. -/
+/-- *The formula for $`e`*: $`e [(x, g G_c)] = [g^{-1} \cdot x]`. -/
 theorem orbitFiberProductQuotientDiffeomorph_mk (x : M) (g : G)
     (hp : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)) :
       M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c) ∈
@@ -354,8 +371,8 @@ theorem orbitFiberProductQuotientDiffeomorph_mk (x : M) (g : G)
       Quotient.mk _ ⟨g⁻¹ • x, h.inv_smul_mem_levelSubMulAction b ⟨(x, g), hp⟩ rfl⟩ := by
   rw [orbitFiberProductQuotientDiffeomorph_quotientMk, orbitFiberProductProj_mk]
 
-/-- **The inverse of `e`** sends the orbit `[z]` of a point `z` of the level to the orbit of
-`(z, G_c)`. -/
+/-- *The inverse of $`e`* sends the orbit $`[z]` of a point {lean}`z` of the level to the orbit of
+$`(z, G_c)`. -/
 @[simp]
 theorem orbitFiberProductQuotientDiffeomorph_symm_mk (z : h.levelSubMulAction c) :
     letI := h.orbitFiberProductMulAction c b
@@ -373,9 +390,11 @@ theorem orbitFiberProductQuotientDiffeomorph_symm_mk (z : h.levelSubMulAction c)
     orbitFiberProductQuotientDiffeomorph_mk]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- **`e ∘ π_W ∘ Φ = q_Y`.** The diffeomorphism `e : W_O ⧸ G ≃ μ⁻¹(c) ⧸ G_c`, composed with the
-quotient map `π_W` and the diffeomorphism `Φ : G ×_{G_c} μ⁻¹(c) ≃ W_O`, `[g, z] ↦ (g • z, g G_c)`,
-is the projection `q_Y [g, z] = [z]` of the balanced product. -/
+/-- *$`e \circ \pi_W \circ \Phi = q_Y`.* The diffeomorphism $`e : W_O / G \simeq \mu^{-1}(c) / G_c`,
+composed with the quotient map $`\pi_W` and the diffeomorphism
+$`\Phi : G \times_{G_c} \mu^{-1}(c) \simeq W_O`, $`[g, z] \mapsto (g \cdot z, g G_c)`, is the
+projection $`q_Y [g, z] = [z]` of the balanced product.
+-/
 theorem orbitFiberProductQuotientDiffeomorph_mk_orbitFiberProductDiffeomorph
     (y : BalancedProduct ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
       ((Lie.coadjointRepresentation ℝ I G).stabilizer c).RightTranslation
@@ -419,19 +438,20 @@ theorem orbitFiberProductQuotientDiffeomorph_mk_orbitFiberProductDiffeomorph
   rw [orbitFiberProductQuotientDiffeomorph_quotientMk,
     orbitFiberProductProj_orbitFiberProductDiffeomorph]
 
-/-- **The reduced form on `W_O ⧸ G`.** Let a Lie group `G` act smoothly and properly by
-symplectomorphisms on a symplectic manifold `(M, σ)`, with coadjoint-equivariant moment map `μ`,
-let `c` be a regular value of `μ`, and let the coadjoint stabilizer `G_c` act freely on the level
-`μ⁻¹(c)`. Then the quotient `W_O ⧸ G` of the orbit fibre product carries a unique symplectic
-form `η` with
+/-- *The reduced form on $`W_O / G`.* Let a Lie group {lean}`G` act smoothly and properly by
+symplectomorphisms on a symplectic manifold $`(M, \sigma)`, with coadjoint-equivariant moment map
+{lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and let the coadjoint stabilizer $`G_c`
+act freely on the level $`\mu^{-1}(c)`. Then the quotient $`W_O / G` of the orbit fibre product
+carries a unique symplectic form $`\eta` with
 
-`π_W^* η = pr_M^* σ - pr_O^* ω_KKS`
+$`\pi_W^* \eta = pr_M^* \sigma - pr_O^* \omega_{KKS}`
 
-on `W_O`, for the quotient map `π_W`, the two projections `pr_M (x, o) = x` and `pr_O (x, o) = o`,
-and the Kirillov–Kostant–Souriau form `ω_KKS` on `O = G ⧸ G_c`. The proof constructs `η` as the
-pullback along the diffeomorphism `e : W_O ⧸ G ≃ μ⁻¹(c) ⧸ G_c`, for some embedded Lie subgroup
-structure on the closed subgroup `G_c`, of the form on `μ⁻¹(c) ⧸ G_c` characterized in
-`existsUnique_isSymplectic_mpullback_orbitFiberProductProj_eq_sub`. -/
+on $`W_O`, for the quotient map $`\pi_W`, the two projections $`pr_M (x, o) = x` and
+$`pr_O (x, o) = o`, and the Kirillov–Kostant–Souriau form $`\omega_{KKS}` on $`O = G / G_c`. The
+proof constructs $`\eta` as the pullback along the diffeomorphism
+$`e : W_O / G \simeq \mu^{-1}(c) / G_c`, for some embedded Lie subgroup structure on the closed
+subgroup $`G_c`, of the form on $`\mu^{-1}(c) / G_c` characterized in
+{name}`existsUnique_isSymplectic_mpullback_orbitFiberProductProj_eq_sub`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub
     (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

@@ -9,59 +9,64 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.TranslationPerturbation
 public import TauCeti.Dynamics.PeriodicPts.Persistence
 import TauCeti.Analysis.Calculus.FDeriv.Perturbation
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Making the points of least period `k` nondegenerate by a symplectic perturbation
+# Making the points of least period $`k` nondegenerate by a symplectic perturbation
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, for instance a chart of a surface
-with its area form, let `φ : V → V` be a `C¹` map and `K` a compact set every point of which with
-`φ^[k] x = x` has least period exactly `k`. This file shows that a symplectic map `ψ`, arbitrarily
-close to the identity in `C¹` and equal to the identity outside a compact subset of a prescribed
-open set `W ⊇ K`, makes every point `x ∈ K` with `(φ ∘ ψ)^[k] x = x` a nondegenerate fixed point
-of `(φ ∘ ψ)^[k]` (`TauCeti.SymplecticForm.exists_isNondegenerateFixedPt_iterate_comp`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, for instance a chart of a
+surface with its area form, let $`\varphi : V \to V` be a $`C^1` map and $`K` a compact set every
+point of which with $`\varphi^k x = x` has least period exactly $`k`. This file shows that a
+symplectic map $`\psi`, arbitrarily close to the identity in $`C^1` and equal to the identity
+outside a compact subset of a prescribed open set $`W \supseteq K`, makes every point $`x \in K`
+with $`(\varphi \circ \psi)^k x = x` a nondegenerate fixed point of $`(\varphi \circ \psi)^k`
+({forward}`TauCeti.SymplecticForm.exists_isNondegenerateFixedPt_iterate_comp`).
 
-The map `ψ` is a finite composition of the localized Hamiltonian translations of
-`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`. That theorem
-treats one small ball `B` at a time, and needs every orbit starting in `B` to leave `B` until time
-`k`. Near a point of least period `k` the points `x, φ x, …, φ^[k-1] x` are distinct, so small
-balls around it have this property (`TauCeti.exists_pos_closedBall_subset_and_iterate_notMem`).
-Finitely many such balls cover the compact set of points of period `k` in `K`, and the
-translations are applied one ball after the other. Each translation is chosen so small in `C¹` that
-it keeps the conditions that were already obtained or are still needed, all of which are
-`C¹`-open:
+The map $`\psi` is a finite composition of the localized Hamiltonian translations of
+{name}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`. That theorem
+treats one small ball $`B` at a time, and needs every orbit starting in $`B` to leave $`B` until
+time $`k`. Near a point of least period $`k` the points $`x, \varphi(x), \dots, \varphi^{k-1}(x)`
+are distinct, so small balls around it have this property
+({name}`TauCeti.exists_pos_closedBall_subset_and_iterate_notMem`). Finitely many such balls cover
+the compact set of points of period $`k` in $`K`, and the translations are applied one ball after
+the other. Each translation is chosen so small in $`C^1` that it keeps the conditions that were
+already obtained or are still needed, all of which are $`C^1`-open:
 
-* the periodic points of period `k` in the balls already treated stay nondegenerate, by the
+* the periodic points of period $`k` in the balls already treated stay nondegenerate, by the
   persistence of nondegenerate periodic points
-  (`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`, in the form
-  `TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`);
-* the orbits starting in each ball still leave it until time `k`;
-* the part of `K` outside the balls still contains no point of period `k`.
+  ({name}`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`, in the form
+  {name}`TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`);
+* the orbits starting in each ball still leave it until time $`k`;
+* the part of $`K` outside the balls still contains no point of period $`k`.
 
-The last two are instances of `TauCeti.eventually_forall_isNearId_iterate_comp_notMem`. The maps
-close to the identity in `C¹` are `TauCeti.IsNearId`, and the budget of the composite is controlled
-by `TauCeti.IsNearId.comp`. The `C¹`-closeness of `g ∘ ψ` to `g` for `ψ` close to the identity is
-the continuity of composition (`IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`),
-and that of the iterates is `IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`.
+The last two are instances of {name}`TauCeti.eventually_forall_isNearId_iterate_comp_notMem`. The
+maps close to the identity in $`C^1` are {name}`TauCeti.IsNearId`, and the budget of the composite
+is controlled by {name}`TauCeti.IsNearId.comp`. The $`C^1`-closeness of $`g \circ \psi` to $`g` for
+$`\psi` close to the identity is the continuity of composition
+({name}`IsCompact.exists_pos_forall_differentiableAt_comp_and_norm_sub_le`), and that of the
+iterates is {name}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`.
 
-This is the step of a fixed period in the induction over the periods `1 ≤ k ≤ N` that makes the
-periodic points of an area-preserving surface map nondegenerate up to a cutoff `N`. Points of
-period `k` whose least period is a proper divisor of `k` lie on the finitely many orbits of smaller
-period, which are made nondegenerate in all their iterates by the localized twists of
-`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation`; this file excludes them by the
-hypothesis on the least period.
+This is the step of a fixed period in the induction over the periods $`1 \le k \le N` that makes the
+periodic points of an area-preserving surface map nondegenerate up to a cutoff $`N`. Points of
+period $`k` whose least period is a proper divisor of $`k` lie on the finitely many orbits of
+smaller period, which are made nondegenerate in all their iterates by the localized twists of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation`; this file excludes
+them by the hypothesis on the least period.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_isNondegenerateFixedPt_iterate_comp`: a `C¹`-small symplectic
-  perturbation localized in `W` makes the points of period `k` in `K` nondegenerate, when all of
-  them have least period `k`.
+* {forward}`TauCeti.SymplecticForm.exists_isNondegenerateFixedPt_iterate_comp`: a $`C^1`-small
+  symplectic perturbation localized in $`W` makes the points of period $`k` in $`K` nondegenerate,
+  when all of them have least period $`k`.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the local perturbations making the periodic points of conservative maps
   nondegenerate and their combination over a cover by small balls.
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 3,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 3,
   §3, for the same scheme in the proof of the Kupka–Smale theorem.
 -/
 
@@ -76,9 +81,10 @@ open scoped Manifold NNReal
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- One ball of the induction: around a point `a` whose ball `closedBall a (2 * r)` is left by
-every orbit of `g` starting in it until time `k`, a localized Hamiltonian translation `η`-close to
-the identity in `C¹` makes the points of period `k` in `closedBall a r` nondegenerate. -/
+/-- One ball of the induction: around a point {lean}`a` whose ball {lean}`closedBall a (2 * r)` is
+left by every orbit of {lean}`g` starting in it until time {lean}`k`, a localized Hamiltonian
+translation {lean}`η`-close to the identity in $`C^1` makes the points of period {lean}`k` in
+{lean}`closedBall a r` nondegenerate. -/
 private theorem exists_isNearId_isNondegenerateFixedPt_iterate_comp_closedBall
     (ω : SymplecticForm V) {g : V → V} (hg : ContDiff ℝ 1 g) {k : ℕ} (hk : 0 < k) {a : V} {r : ℝ}
     (hr : 0 < r)
@@ -104,11 +110,13 @@ private theorem exists_isNearId_isNondegenerateFixedPt_iterate_comp_closedBall
     ⟨(hψs 0).differentiable (by simp), hdisp, hderiv⟩,
     ω.apply_fderiv_hamiltonianFlow H hX (by simpa using hH' 0) 1, hnd⟩
 
-/-- The invariant of the induction over the balls `closedBall x (r x)`, `x ∈ t`, after the balls of
-`s ⊆ t` have been treated by the perturbation `Ψ`: `Ψ` is a smooth symplectic map, equal to the
-identity outside a compact subset of `W` and `c * #s`-close to the identity in `C¹`, and the map
-`φ ∘ Ψ` has orbits leaving each ball `closedBall x (2 * r x)` until time `k`, no point of period `k`
-in `K'`, and only nondegenerate points of period `k` in the balls of `s`. -/
+/-- The invariant of the induction over the balls $`\operatorname{closedBall}(x, r(x))`, $`x \in t`,
+after the balls of $`s \subseteq t` have been treated by the perturbation {lean}`Ψ`: {lean}`Ψ` is a
+smooth symplectic map, equal to the identity outside a compact subset of {lean}`W` and
+$`c \cdot \#s`-close to the identity in $`C^1`, and the map $`\varphi \circ \Psi` has orbits leaving
+each ball $`\operatorname{closedBall}(x, 2 \cdot r(x))` until time {lean}`k`, no point of period
+{lean}`k` in {lean}`K'`, and only nondegenerate points of period {lean}`k` in the balls of
+{lean}`s`. -/
 private def IsPartialPerturbation (ω : SymplecticForm V) (φ : V → V) (k : ℕ) (W : Set V)
     (t : Finset V) (r : V → ℝ) (K' : Set V) (c : ℝ) (s : Finset V) (Ψ : V → V) : Prop :=
   ContDiff ℝ (⊤ : ℕ∞) Ψ ∧ (∃ S, IsCompact S ∧ S ⊆ W ∧ ∀ w ∉ S, Ψ w = w) ∧
@@ -119,9 +127,9 @@ private def IsPartialPerturbation (ω : SymplecticForm V) (φ : V → V) (k : �
     ∀ x ∈ s, ∀ y ∈ closedBall x (r x), IsFixedPt (φ ∘ Ψ)^[k] y →
       IsNondegenerateFixedPt 𝓘(ℝ, V) (φ ∘ Ψ)^[k] y
 
-/-- The inductive step: one more ball `closedBall a (r a)` is treated by composing `Ψ` with a
-localized Hamiltonian translation, chosen so close to the identity in `C¹` that the conditions
-already obtained persist. -/
+/-- The inductive step: one more ball {lean}`closedBall a (r a)` is treated by composing {lean}`Ψ`
+with a localized Hamiltonian translation, chosen so close to the identity in $`C^1` that the
+conditions already obtained persist. -/
 private theorem IsPartialPerturbation.exists_insert {ω : SymplecticForm V} {φ : V → V}
     (hφ : ContDiff ℝ 1 φ) {k : ℕ} (hk : 0 < k) {W : Set V} {t : Finset V} {r : V → ℝ}
     (hr : ∀ x ∈ t, 0 < r x) (hrW : ∀ x ∈ t, closedBall x (2 * r x) ⊆ W) {K' : Set V}
@@ -168,14 +176,16 @@ private theorem IsPartialPerturbation.exists_insert {ω : SymplecticForm V} {φ 
     · exact hψnd y hy hfix
     · exact h₃ ψ hψn y (mem_iUnion₂.2 ⟨x, hx, hy⟩) hfix
 
-/-- **A `C¹`-small symplectic perturbation makes the points of least period `k` in a compact set
-nondegenerate.** Let `φ` be a `C¹` self-map of a finite-dimensional symplectic vector space `V`,
-let `k > 0`, and let `K ⊆ W` be a compact subset of an open set every point of which of period `k`
-has least period exactly `k`. For every `ε > 0` there is a smooth map `ψ` preserving `ω`, equal to
-the identity outside a compact subset of `W`, moving no point by more than `ε` and with derivative
-within `ε` of the identity everywhere (`IsNearId ℝ ε ψ`), such that every point `x ∈ K` with
-`(φ ∘ ψ)^[k] x = x` is a nondegenerate fixed point of `(φ ∘ ψ)^[k]`. Since `ψ` preserves `ω`, the
-perturbed map `φ ∘ ψ` is symplectic whenever `φ` is. -/
+/-- *A $`C^1`-small symplectic perturbation makes the points of least period {lean}`k` in a compact
+set nondegenerate.* Let {lean}`φ` be a $`C^1` self-map of a finite-dimensional symplectic vector
+space {lean}`V`, let $`k > 0`, and let $`K \subseteq W` be a compact subset of an open set every
+point of which of period {lean}`k` has least period exactly {lean}`k`. For every $`\varepsilon > 0`
+there is a smooth map $`\psi` preserving {lean}`ω`, equal to the identity outside a compact subset
+of {lean}`W`, moving no point by more than {lean}`ε` and with derivative within {lean}`ε` of the
+identity everywhere ({name}`IsNearId` {lean}`ℝ` {lean}`ε` ψ), such that every point $`x \in K` with
+$`(\varphi \circ \psi)^k x = x` is a nondegenerate fixed point of $`(\varphi \circ \psi)^k`. Since
+$`\psi` preserves {lean}`ω`, the perturbed map $`\varphi \circ \psi` is symplectic whenever
+{lean}`φ` is. -/
 theorem exists_isNondegenerateFixedPt_iterate_comp (ω : SymplecticForm V) {φ : V → V}
     (hφ : ContDiff ℝ 1 φ) {k : ℕ} (hk : 0 < k) {K W : Set V} (hK : IsCompact K) (hW : IsOpen W)
     (hKW : K ⊆ W) (hmin : ∀ x ∈ K, IsPeriodicPt φ k x → minimalPeriod φ x = k) {ε : ℝ}

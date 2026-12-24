@@ -12,71 +12,77 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Basic
 
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RegularLevel
 import TauCeti.LinearAlgebra.Dual.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic cross-sections as embedded symplectic submanifolds
 
-Let `μ : M → 𝔤*` be a moment map of an infinitesimal action `Z ↦ Z_M` of a finite-dimensional real
-Lie algebra `𝔤` on a finite-dimensional boundaryless manifold `M` with a two-form `σ`
-(`TauCeti.SmoothTwoForm.IsMomentMap`), let `S` be a subspace of `𝔤` and let `U` be an open subset
-of `M`. The **cross-section** of `μ` along `S` in `U` is the set of points `x ∈ U` at which `μ(x)`
-vanishes on `S`,
+Let $`\mu : M \to \mathfrak{g}^*` be a moment map of an infinitesimal action $`Z \mapsto Z_M` of a
+finite-dimensional real Lie algebra $`\mathfrak{g}` on a finite-dimensional boundaryless manifold
+$`M` with a two-form $`\sigma` ({name}`TauCeti.SmoothTwoForm.IsMomentMap`), let $`S` be a subspace
+of $`\mathfrak{g}` and let $`U` be an open subset of $`M`. The *cross-section* of $`\mu` along $`S`
+in $`U` is the set of points $`x \in U` at which $`\mu(x)` vanishes on $`S`,
 
-`Y = {x ∈ U | μ(x) ∈ S°}`,
+$`Y = \{x \in U \mid \mu(x) \in S^{\circ}\}`,
 
-carried by the subtype `{x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}` with its subspace topology.
+carried by the subtype $`\{x : M \mid x \in U \land \mu(x) \in \operatorname{dualAnnihilator}(S)\}`
+with its subspace topology.
 
-* **Manifold structure.** If `v ↦ dμ_x(v)|_S` is surjective at every point of `Y`
-  (the transversality of `μ` to `S°`), then `Y` is the regular level of the coordinates of
-  `x ↦ μ(x)|_S` on the open submanifold `U`. Its atlas is the regular-level atlas
-  `TauCeti.regularLevelChartedSpace` of these coordinates on `U`, carried to `Y` along the identity
-  of points. It is the atlas `TauCeti.regularLevelOnChartedSpace` of a regular level on an open
-  set, which also gives the regular levels `μ⁻¹(c)`. With this atlas
-  `TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, modelled on `Fin n → ℝ` for
-  `n = dim M - dim S`, it is a smooth manifold
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isManifold_crossSection`), its inclusion is a smooth
-  embedding (`TauCeti.SmoothTwoForm.IsMomentMap.isSmoothEmbedding_coe_crossSection`), and its
-  tangent space at `x` is `ker (v ↦ dμ_x(v)|_S)`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.range_mfderiv_coe_crossSection`). When `σ` is
-  nondegenerate this is the `σ_x`-orthogonal `(S · x)^σ` of the orbit directions of `S`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.range_mfderiv_coe_crossSection_eq_orthogonal`). So, for
-  nondegenerate `σ`, the orbit directions `S' · x` of a subspace `S'` are tangent to `Y` at a point
-  where the cocycle of `μ` vanishes and `μ(x) ⁅S', S⁆ = 0`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.map_eval_le_range_mfderiv_coe_crossSection`).
-* **The symplectic cross-section.** Suppose `σ` is nondegenerate and, at every point `x` of `Y`,
-  the cocycle of `μ` vanishes and the Kirillov form `(Z, Z') ↦ μ(x) ⁅Z, Z'⁆` is nondegenerate on
-  `S`. Then the linear algebra of
-  `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Basic` supplies the
-  transversality, and makes each tangent space `(S · x)^σ` a symplectic subspace. So
-  the inclusion of `Y` is a symplectic submanifold embedding
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection`), and
-  `σ` restricts to a symplectic form on `Y` when it is symplectic on `M`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectic_mpullback_coe_crossSection`).
-* **The principal cross-section.** Let `𝔤 = t + Σ P_i` be a root-plane decomposition
-  (`TauCeti.IsRootPlaneDecomposition`) for an invariant form `B`, as for a maximal torus of a
-  compact Lie group, and take `S = 𝔪 = ⨆ i, P_i`. If at each point of `Y` the value `μ(x)` is the
-  covector `B p` of a regular point `p ∈ t`, `α_i(p) ≠ 0` for every root `α_i`, then the Kirillov
-  form of `μ(x)` is nondegenerate on `𝔪`
-  (`TauCeti.IsRootPlaneDecomposition.forall_eq_zero_of_forall_apply_lie_eq_zero`). So when `σ` is
-  nondegenerate and the cocycle of `μ` vanishes along `Y`, `Y` is a symplectic submanifold of
-  dimension `dim M - dim 𝔪`
-  (`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`, in the
-  namespace `TauCeti.SmoothTwoForm.IsMomentMap`). This is the situation over the interior of a
-  Weyl chamber, the principal symplectic cross-section of Guillemin–Sternberg used in the proof
-  of Kirwan's convexity theorem. When `σ` is nondegenerate, the torus directions `t · x` are
-  tangent to `Y` at every point where the cocycle of `μ` vanishes and `μ(x)` is a covector `B p`,
-  `p ∈ t` (`map_eval_le_range_mfderiv_coe_crossSection_of_isRootPlaneDecomposition`, in the same
-  namespace): infinitesimally, the torus action preserves the cross-section.
+* *Manifold structure.* If $`v \mapsto d\mu_x(v)|_S` is surjective at every point of $`Y` (the
+  transversality of $`\mu` to $`S^{\circ}`), then $`Y` is the regular level of the coordinates of
+  $`x \mapsto \mu(x)|_S` on the open submanifold $`U`. Its atlas is the regular-level atlas
+  {name}`TauCeti.regularLevelChartedSpace` of these coordinates on $`U`, carried to $`Y` along the
+  identity of points. It is the atlas {name}`TauCeti.regularLevelOnChartedSpace` of a regular level
+  on an open set, which also gives the regular levels $`\mu^{-1}(c)`. With this atlas
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, modelled on
+  {forward_lean}`Fin n → ℝ` for $`n = \dim M - \dim S`, it is a smooth manifold
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isManifold_crossSection`), its inclusion is a smooth
+  embedding ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isSmoothEmbedding_coe_crossSection`), and
+  its tangent space at $`x` is $`\ker (v \mapsto d\mu_x(v)|_S)`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.range_mfderiv_coe_crossSection`). When $`\sigma` is
+  nondegenerate this is the $`\sigma_x`-orthogonal $`(S \cdot x)^{\sigma}` of the orbit directions
+  of $`S`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.range_mfderiv_coe_crossSection_eq_orthogonal`). So,
+  for nondegenerate $`\sigma`, the orbit directions $`S' \cdot x` of a subspace $`S'` are tangent to
+  $`Y` at a point where the cocycle of $`\mu` vanishes and $`\mu(x)\,[S', S] = 0`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.map_eval_le_range_mfderiv_coe_crossSection`).
+* *The symplectic cross-section.* Suppose $`\sigma` is nondegenerate and, at every point $`x` of
+  $`Y`, the cocycle of $`\mu` vanishes and the Kirillov form $`(Z, Z') \mapsto \mu(x)\,[Z, Z']` is
+  nondegenerate on $`S`. Then the linear algebra of
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Basic` supplies the
+  transversality, and makes each tangent space $`(S \cdot x)^{\sigma}` a symplectic subspace. So the
+  inclusion of $`Y` is a symplectic submanifold embedding
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection`),
+  and $`\sigma` restricts to a symplectic form on $`Y` when it is symplectic on $`M`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectic_mpullback_coe_crossSection`).
+* *The principal cross-section.* Let $`\mathfrak{g} = t + \Sigma P_i` be a root-plane decomposition
+  ({name}`TauCeti.IsRootPlaneDecomposition`) for an invariant form $`B`, as for a maximal torus of a
+  compact Lie group, and take $`S = \mathfrak{m} = \bigvee_i P_i`. If at each point of $`Y` the
+  value $`\mu(x)` is the covector $`B(p)` of a regular point $`p \in t`, $`\alpha_i(p) \ne 0` for
+  every root $`\alpha_i`, then the Kirillov form of $`\mu(x)` is nondegenerate on $`\mathfrak{m}`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.forall_eq_zero_of_forall_apply_lie_eq_zero`). So when
+  $`\sigma` is nondegenerate and the cocycle of $`\mu` vanishes along $`Y`, $`Y` is a symplectic
+  submanifold of dimension $`\dim M - \dim \mathfrak{m}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition)}`isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). This is the situation over the
+  interior of a Weyl chamber, the principal symplectic cross-section of Guillemin–Sternberg used in
+  the proof of Kirwan's convexity theorem. When $`\sigma` is nondegenerate, the torus directions
+  $`t \cdot x` are tangent to $`Y` at every point where the cocycle of $`\mu` vanishes and $`\mu(x)`
+  is a covector $`B(p)`, $`p \in t`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.map_eval_le_range_mfderiv_coe_crossSection_of_isRootPlaneDecomposition)}`map_eval_le_range_mfderiv_coe_crossSection_of_isRootPlaneDecomposition`,
+  in the same namespace): infinitesimally, the torus action preserves the cross-section.
 
-The open set `U` localizes the hypotheses: away from `U` the level `μ⁻¹(S°)` may be singular, for
-instance where `μ(x) = B p` with `p` on a wall of the Weyl chamber. No closedness of `σ`, group
-action or compactness is needed for the submanifold statements.
+The open set $`U` localizes the hypotheses: away from $`U` the level $`\mu^{-1}(S^{\circ})` may be
+singular, for instance where $`\mu(x) = B p` with $`p` on a wall of the Weyl chamber. No closedness
+of $`\sigma`, group action or compactness is needed for the submanifold statements.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
 -/
 
@@ -94,11 +100,12 @@ namespace IsRootPlaneDecomposition
 variable {X 𝔤 ι : Type*} [LieRing 𝔤] [LieAlgebra ℝ 𝔤] [Finite ι] {B : LinearMap.BilinForm ℝ 𝔤}
   {t : Submodule ℝ 𝔤} {α : ι → Dual ℝ t} {P : ι → Submodule ℝ 𝔤} {J : ∀ i, Module.End ℝ (P i)}
 
-/-- **The Kirillov form is nondegenerate on the root planes over regular torus covectors.** Let
-`𝔤 = t + Σ P_i` be a root-plane decomposition for an invariant form `B`, with roots `α_i`, and
-`𝔪 = ⨆ i, P_i`. If at every point `x` satisfying `q` with `μ(x) ∈ 𝔪°` the value `μ(x)` is the
-covector `B p` of a regular point `p ∈ t`, `α_i(p) ≠ 0` for every `i`, then at each such point the
-Kirillov form `(Z, Z') ↦ μ(x) ⁅Z, Z'⁆` is nondegenerate on `𝔪`. -/
+/-- *The Kirillov form is nondegenerate on the root planes over regular torus covectors.* Let
+$`\mathfrak{g} = t + \Sigma P_i` be a root-plane decomposition for an invariant form {lean}`B`, with
+roots $`\alpha_i`, and $`\mathfrak{m} = \bigvee_i P_i`. If at every point {lean}`x` satisfying
+{lean}`q` with $`\mu(x) \in \mathfrak{m}^{\circ}` the value $`\mu(x)` is the covector $`B(p)` of a
+regular point $`p \in t`, $`\alpha_i(p) \ne 0` for every $`i`, then at each such point the Kirillov
+form $`(Z, Z') \mapsto \mu(x)\,[Z, Z']` is nondegenerate on $`\mathfrak{m}`. -/
 theorem forall_eq_zero_of_forall_apply_lie_eq_zero (hD : IsRootPlaneDecomposition B t α P J)
     (hB : B.lieInvariant 𝔤) {q : X → Prop} {μ : X → Dual ℝ 𝔤}
     (hp : ∀ x, q x → μ x ∈ (⨆ i, P i).dualAnnihilator →
@@ -131,8 +138,8 @@ private theorem mem_crossSection_iff {x : M} :
     ((Submodule.mem_dualAnnihilator_iff_forall_basis (Module.finBasis ℝ S) (μ x)).trans
       funext_iff.symm)
 
-/-- The components of `μ` along `Module.finBasis ℝ S` have a regular point at every point of the
-cross-section as soon as `v ↦ dμ_x(v)|_S` is surjective there. -/
+/-- The components of {lean}`μ` along {lean}`Module.finBasis ℝ S` have a regular point at every
+point of the cross-section as soon as $`v \mapsto d\mu_x(v)|_S` is surjective there. -/
 private theorem isRegularPoint_coords_of_mem (h : σ.IsMomentMap a μ)
     (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
     (x : M) (hx : x ∈ U ∧ μ x ∈ S.dualAnnihilator) :
@@ -150,10 +157,11 @@ section Atlas
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
-/-- The **atlas of a cross-section** `{x ∈ U | μ(x) ∈ S°}` of a moment map, modelled on
-`Fin n → ℝ` for `n = dim M - dim S`, when `v ↦ dμ_x(v)|_S` is surjective at each of its points:
-the atlas `TauCeti.regularLevelOnChartedSpace` of the level of the
-coordinates of `μ(x)|_S` in the basis `Module.finBasis ℝ S` on the open submanifold `U`. -/
+/-- The *atlas of a cross-section* $`\{x \in U \mid \mu(x) \in S^{\circ}\}` of a moment map,
+modelled on {lean}`Fin n → ℝ` for $`n = \dim M - \dim S`, when $`v \mapsto d\mu_x(v)|_S` is
+surjective at each of its points: the atlas {name}`TauCeti.regularLevelOnChartedSpace` of the level
+of the coordinates of $`\mu(x)|_S` in the basis {lean}`Module.finBasis ℝ S` on the open submanifold
+{lean}`U`. -/
 @[instance_reducible]
 def crossSectionChartedSpace (h : σ.IsMomentMap a μ)
     (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
@@ -167,8 +175,8 @@ variable (h : σ.IsMomentMap a μ)
   (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
   (hn : finrank ℝ E - finrank ℝ S = n)
 
-/-- **A cross-section of a moment map is a smooth manifold** of dimension `dim M - dim S`, for the
-atlas `TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
+/-- *A cross-section of a moment map is a smooth manifold* of dimension $`\dim M - \dim S`, for the
+atlas {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
 theorem isManifold_crossSection :
     letI := h.crossSectionChartedSpace hreg hn
     IsManifold 𝓘(ℝ, Fin n → ℝ) ∞ {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator} :=
@@ -176,9 +184,9 @@ theorem isManifold_crossSection :
     (fun _ ↦ mem_crossSection_iff) (h.isRegularPoint_coords_of_mem hreg)
     (finrank_sub_finrank_components hn)
 
-/-- **A cross-section of a moment map is an embedded submanifold**: for the atlas
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, the inclusion of the cross-section
-`{x ∈ U | μ(x) ∈ S°}` into `M` is a smooth embedding. -/
+/-- *A cross-section of a moment map is an embedded submanifold*: for the atlas
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, the inclusion of the
+cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}` into {lean}`M` is a smooth embedding. -/
 theorem isSmoothEmbedding_coe_crossSection :
     letI := h.crossSectionChartedSpace hreg hn
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin n → ℝ) I ∞
@@ -195,9 +203,10 @@ theorem contMDiff_coe_crossSection :
   letI := h.crossSectionChartedSpace hreg hn
   (h.isSmoothEmbedding_coe_crossSection hreg hn).contMDiff
 
-/-- **The tangent space of a cross-section.** At a point `x` of the cross-section
-`{x ∈ U | μ(x) ∈ S°}`, the differential of the inclusion has range the space of tangent vectors
-`v` with `dμ_x(v) ∈ S°`, that is, the kernel of `v ↦ dμ_x(v)|_S`. -/
+/-- *The tangent space of a cross-section.* At a point $`x` of the cross-section
+$`\{x \in U \mid \mu(x) \in S^{\circ}\}`, the differential of the inclusion has range the space of
+tangent vectors $`v` with $`d\mu_x(v) \in S^{\circ}`, that is, the kernel of
+$`v \mapsto d\mu_x(v)|_S`. -/
 theorem range_mfderiv_coe_crossSection (z : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}) :
     letI := h.crossSectionChartedSpace hreg hn
     LinearMap.range (mfderiv 𝓘(ℝ, Fin n → ℝ) I
@@ -210,9 +219,9 @@ theorem range_mfderiv_coe_crossSection (z : {x : M // x ∈ U ∧ μ x ∈ S.dua
   rw [← Submodule.dualRestrict_def, LinearMap.ker_comp,
     Submodule.dualRestrict_ker_eq_dualAnnihilator]
 
-/-- **The tangent space of a cross-section is a symplectic complement.** If `σ` is nondegenerate,
-the tangent space of the cross-section `{x ∈ U | μ(x) ∈ S°}` at `x` is the `σ_x`-orthogonal
-`(S · x)^σ` of the orbit directions of `S`. -/
+/-- *The tangent space of a cross-section is a symplectic complement.* If {lean}`σ` is
+nondegenerate, the tangent space of the cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}` at
+$`x` is the $`\sigma_x`-orthogonal $`(S \cdot x)^{\sigma}` of the orbit directions of {lean}`S`. -/
 theorem range_mfderiv_coe_crossSection_eq_orthogonal (hσ : σ.IsNondegenerate)
     (z : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}) :
     letI := h.crossSectionChartedSpace hreg hn
@@ -223,10 +232,11 @@ theorem range_mfderiv_coe_crossSection_eq_orthogonal (hσ : σ.IsNondegenerate)
   ext v
   rw [Submodule.mem_comap, Submodule.mem_dualAnnihilator, h.mem_orthogonal_map_eval_iff hσ]
 
-/-- **Orbit directions tangent to a cross-section.** Suppose `σ` is nondegenerate. Let `x` be a
-point of the cross-section `{x ∈ U | μ(x) ∈ S°}` at which the cocycle of `μ` vanishes, and let `S'`
-be a subspace of `𝔤` with `μ(x) ⁅Z', Z⁆ = 0` for `Z' ∈ S'` and `Z ∈ S`. Then the orbit directions
-`S' · x` of `S'` are tangent to the cross-section at `x`. -/
+/-- *Orbit directions tangent to a cross-section.* Suppose {lean}`σ` is nondegenerate. Let {lean}`x`
+be a point of the cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}` at which the cocycle of
+{lean}`μ` vanishes, and let {lean}`S'` be a subspace of {lean}`𝔤` with $`\mu(x)\,[Z', Z] = 0` for
+$`Z' \in S'` and $`Z \in S`. Then the orbit directions $`S' \cdot x` of {lean}`S'` are tangent to
+the cross-section at {lean}`x`. -/
 theorem map_eval_le_range_mfderiv_coe_crossSection (hσ : σ.IsNondegenerate)
     (z : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}) (hcz : σ.momentCocycle a μ z = 0)
     {S' : Submodule ℝ 𝔤} (hS' : ∀ Z' ∈ S', ∀ Z ∈ S, μ z ⁅Z', Z⁆ = 0) :
@@ -236,11 +246,13 @@ theorem map_eval_le_range_mfderiv_coe_crossSection (hσ : σ.IsNondegenerate)
   rw [h.range_mfderiv_coe_crossSection_eq_orthogonal hreg hn hσ]
   exact hσ.map_eval_le_orthogonal_map_eval hcz hS'
 
-/-- **The torus directions are tangent to the principal cross-section.** Suppose `σ` is
-nondegenerate. Let `𝔤 = t + Σ P_i` be a root-plane decomposition for an invariant form `B` and let
-`x` be a point of the cross-section `{x ∈ U | μ(x) ∈ 𝔪°}`, `𝔪 = ⨆ i, P_i`, at which `μ(x)` is the
-covector `B p` of a point `p ∈ t` and the cocycle of `μ` vanishes. Then the orbit directions
-`t · x` of `t` are tangent to the cross-section at `x`. -/
+/-- *The torus directions are tangent to the principal cross-section.* Suppose {lean}`σ` is
+nondegenerate. Let $`\mathfrak{g} = t + \Sigma P_i` be a root-plane decomposition for an invariant
+form {lean}`B` and let {lean}`x` be a point of the cross-section
+$`\{x \in U \mid \mu(x) \in \mathfrak{m}^{\circ}\}`, $`\mathfrak{m} = \bigvee_i P_i`, at which
+$`\mu(x)` is the covector {lean}`B p` of a point $`p \in t` and the cocycle of {lean}`μ` vanishes.
+Then the orbit directions $`t \cdot x` of {lean}`t` are tangent to the cross-section at {lean}`x`.
+-/
 theorem map_eval_le_range_mfderiv_coe_crossSection_of_isRootPlaneDecomposition {ι : Type*}
     {B : LinearMap.BilinForm ℝ 𝔤} {t : Submodule ℝ 𝔤} {α : ι → Dual ℝ t} {P : ι → Submodule ℝ 𝔤}
     {J : ∀ i, Module.End ℝ (P i)} (hD : IsRootPlaneDecomposition B t α P J)
@@ -267,11 +279,11 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] (h : σ.IsMomentMap a μ) (h
 
 omit [FiniteDimensional ℝ 𝔤] [I.Boundaryless] in
 include hσ in
-/-- **Transversality along a cross-section.** If `σ` is nondegenerate and, at every point `x` of
-the cross-section `{x ∈ U | μ(x) ∈ S°}`, the cocycle of `μ` vanishes and the Kirillov form
-`(Z, Z') ↦ μ(x) ⁅Z, Z'⁆` is nondegenerate on `S`, then `v ↦ dμ_x(v)|_S` is surjective at every
-point of the cross-section. These are the hypotheses of
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
+/-- *Transversality along a cross-section.* If {lean}`σ` is nondegenerate and, at every point
+{lean}`x` of the cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}`, the cocycle of {lean}`μ`
+vanishes and the Kirillov form $`(Z, Z') \mapsto \mu(x)\,[Z, Z']` is nondegenerate on {lean}`S`,
+then $`v \mapsto d\mu_x(v)|_S` is surjective at every point of the cross-section. These are the
+hypotheses of {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
 theorem forall_surjective_dualRestrict_comp_differential
     (hc : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → σ.momentCocycle a μ x = 0)
     (hS : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → ∀ Z ∈ S, (∀ Z' ∈ S, μ x ⁅Z, Z'⁆ = 0) → Z = 0) :
@@ -282,11 +294,11 @@ variable (hc : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → σ.momentCocycle a μ
   (hS : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → ∀ Z ∈ S, (∀ Z' ∈ S, μ x ⁅Z, Z'⁆ = 0) → Z = 0)
   (hn : finrank ℝ E - finrank ℝ S = n)
 
-/-- **The symplectic cross-section.** If `σ` is nondegenerate and, at every point `x` of the
-cross-section `{x ∈ U | μ(x) ∈ S°}`, the cocycle of `μ` vanishes and the Kirillov form
-`(Z, Z') ↦ μ(x) ⁅Z, Z'⁆` is nondegenerate on `S`, then the cross-section, with the atlas
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, is an embedded symplectic
-submanifold of `M` of dimension `dim M - dim S`. -/
+/-- *The symplectic cross-section.* If {lean}`σ` is nondegenerate and, at every point $`x` of the
+cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}`, the cocycle of {lean}`μ` vanishes and the
+Kirillov form $`(Z, Z') \mapsto \mu(x)\,[Z, Z']` is nondegenerate on {lean}`S`, then the
+cross-section, with the atlas {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, is
+an embedded symplectic submanifold of {lean}`M` of dimension $`\dim M - \dim S`. -/
 theorem isSymplecticSubmanifoldEmbedding_coe_crossSection :
     letI := h.crossSectionChartedSpace (h.forall_surjective_dualRestrict_comp_differential hσ hc hS)
       hn
@@ -302,10 +314,10 @@ theorem isSymplecticSubmanifoldEmbedding_coe_crossSection :
   exact hσ.isSymplectic_orthogonal_map_eval (hc z z.property.1 z.property.2)
     (hS z z.property.1 z.property.2)
 
-/-- **The symplectic form of a symplectic cross-section.** If `σ` is symplectic and, at every
-point `x` of the cross-section `{x ∈ U | μ(x) ∈ S°}`, the cocycle of `μ` vanishes and the Kirillov
-form of `μ(x)` is nondegenerate on `S`, then `σ` restricts to a symplectic form on the
-cross-section. -/
+/-- *The symplectic form of a symplectic cross-section.* If {lean}`σ` is symplectic and, at every
+point $`x` of the cross-section $`\{x \in U \mid \mu(x) \in S^{\circ}\}`, the cocycle of {lean}`μ`
+vanishes and the Kirillov form of $`\mu(x)` is nondegenerate on {lean}`S`, then {lean}`σ` restricts
+to a symplectic form on the cross-section. -/
 theorem isSymplectic_mpullback_coe_crossSection (hσs : σ.IsSymplectic) :
     letI := h.crossSectionChartedSpace
       (h.forall_surjective_dualRestrict_comp_differential hσs.isNondegenerate hc hS) hn
@@ -322,11 +334,13 @@ theorem isSymplectic_mpullback_coe_crossSection (hσs : σ.IsSymplectic) :
   exact (h.isSymplecticSubmanifoldEmbedding_coe_crossSection hσs.isNondegenerate hc hS
     hn).isSymplectic_mpullback hσs
 
-/-- **The principal symplectic cross-section.** Let `𝔤 = t + Σ P_i` be a root-plane decomposition
-for an invariant form `B`, with roots `α_i`, and `𝔪 = ⨆ i, P_i`. Suppose `σ` is nondegenerate and,
-at every point `x` of the cross-section `{x ∈ U | μ(x) ∈ 𝔪°}`, the cocycle of `μ` vanishes and
-`μ(x)` is the covector `B p` of a regular point `p ∈ t`, `α_i(p) ≠ 0` for every `i`. Then the
-cross-section is an embedded symplectic submanifold of `M` of dimension `dim M - dim 𝔪`. -/
+/-- *The principal symplectic cross-section.* Let $`\mathfrak{g} = t + \Sigma P_i` be a root-plane
+decomposition for an invariant form {lean}`B`, with roots $`\alpha_i`, and
+$`\mathfrak{m} = \bigvee_i P_i`. Suppose {lean}`σ` is nondegenerate and, at every point $`x` of the
+cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^{\circ}\}`, the cocycle of {lean}`μ` vanishes
+and $`\mu(x)` is the covector $`B(p)` of a regular point $`p \in t`, $`\alpha_i(p) \ne 0` for every
+$`i`. Then the cross-section is an embedded symplectic submanifold of {lean}`M` of dimension
+$`\dim M - \dim \mathfrak{m}`. -/
 theorem isSymplecticSubmanifoldEmbedding_coe_crossSection_of_isRootPlaneDecomposition
     {ι : Type*} [Finite ι] {B : LinearMap.BilinForm ℝ 𝔤} {t : Submodule ℝ 𝔤} {α : ι → Dual ℝ t}
     {P : ι → Submodule ℝ 𝔤} {J : ∀ i, Module.End ℝ (P i)}

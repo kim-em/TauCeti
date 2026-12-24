@@ -13,87 +13,98 @@ import Mathlib.Analysis.Convex.Strict.Extreme
 import TauCeti.Analysis.Convex.Extreme
 import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of a symplectic toric manifold are the vertices of its moment polytope
 
-Let a torus `G`, a compact connected commutative Lie group with Lie algebra `𝔤`, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic
-toric manifold. This file proves that the fixed points of `G` correspond exactly to the vertices
-of the moment polytope `conv μ(M) = conv μ(M^G)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.bijOn_fixedPoints_extremePoints_convexHull_range`).
+Let a torus $`G`, a compact connected commutative Lie group with Lie algebra $`\mathfrak{g}`, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold. This file proves that
+the fixed points of $`G` correspond exactly to the vertices of the moment polytope
+$`\operatorname{conv} \mu(M) = \operatorname{conv} \mu(M^G)`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.bijOn_fixedPoints_extremePoints_convexHull_range`).
 
-The argument reads the weights at a fixed point `p` off the weight normal form
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a chart `z = (q, p)` of `M` at
-`p` onto a ball of `ℂⁿ`, with `2 n = dim M`,
+The argument reads the weights at a fixed point $`p` off the weight normal form
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`): in a chart $`z = (q, p)` of
+$`M` at $`p` onto a ball of $`\mathbb{C}^n`, with $`2 n = \dim M`,
 
-`μ = μ(p) - ½ Σₖ (qₖ² + pₖ²) αₖ`
+$`\mu = \mu(p) - \frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k`
 
-for weights `α₁, …, αₙ ∈ 𝔤*`.
+for weights $`\alpha_1, \ldots, \alpha_n \in \mathfrak{g}^*`.
 
-* **The weights at a fixed point form a basis of `𝔤*`.** If `ξ` is killed by every weight, then
-  `ξ_M` vanishes on the whole chart. Since the action is effective, its isotropy algebras are
-  trivial on a dense set (`TauCeti.Lie.dense_setOf_isotropy_eq_bot`), so `ξ = 0`
-  (`MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero`). Hence the
-  `n = dim G` weights span `𝔤*` and are linearly independent
-  (`TauCeti.bijective_pi_of_mfderiv_eq`).
-* **Fixed points are isolated.** At a point of the chart other than `p`, some coordinate `zₖ` is
-  nonzero, and an element `ξ` with `αₖ(ξ) ≠ 0` does not fix it
-  (`TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_fixedPoints_imp_eq`). So there are finitely
-  many fixed points (`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_of_faithfulSMul`).
-* **A fixed point is the unique maximum of a component.** The elements `ξ` with `αₖ(ξ) > 0` for
-  every `k` form a nonempty open cone, and for each of them `μ^ξ ≤ μ^ξ(p)` on the chart: `p` is a
-  local maximum of `μ^ξ`. Choosing `ξ` in this cone with dense one-parameter subgroup, `μ^ξ` is a
-  Morse function with even indices (`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`), so
-  its local maximum `p` is its unique global maximum
-  (`TauCeti.SmoothTwoForm.IsMomentMap.subsingleton_setOf_isLocalMax`):
-  `μ^ξ(y) < μ^ξ(p)` for every `y ≠ p`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_lt_of_mem_fixedPoints`).
+* *The weights at a fixed point form a basis of $`\mathfrak{g}^*`.* If $`\xi` is killed by every
+  weight, then $`\xi_M` vanishes on the whole chart. Since the action is effective, its isotropy
+  algebras are trivial on a dense set ({name}`TauCeti.Lie.dense_setOf_isotropy_eq_bot`), so
+  $`\xi = 0` ({name}`MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero`). Hence the
+  $`n = \dim G` weights span $`\mathfrak{g}^*` and are linearly independent
+  ({forward}`TauCeti.bijective_pi_of_mfderiv_eq`).
+* *Fixed points are isolated.* At a point of the chart other than $`p`, some coordinate $`z_k` is
+  nonzero, and an element $`\xi` with $`\alpha_k(\xi) \ne 0` does not fix it
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_fixedPoints_imp_eq`). So there are
+  finitely many fixed points
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_of_faithfulSMul`).
+* *A fixed point is the unique maximum of a component.* The elements $`\xi` with
+  $`\alpha_k(\xi) > 0` for every $`k` form a nonempty open cone, and for each of them
+  $`\mu^{\xi} \le \mu^{\xi}(p)` on the chart: $`p` is a local maximum of $`\mu^{\xi}`. Choosing
+  $`\xi` in this cone with dense one-parameter subgroup, $`\mu^{\xi}` is a Morse function with even
+  indices ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`), so its local maximum $`p`
+  is its unique global maximum
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.subsingleton_setOf_isLocalMax`):
+  $`\mu^{\xi}(y) < \mu^{\xi}(p)` for every $`y \ne p`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_lt_of_mem_fixedPoints`).
 
-Consequently `μ(p)` is an exposed point of the moment image, hence a vertex of the moment polytope,
-the fibre of `μ` over `μ(p)` is the single point `p`
-(`TauCeti.SmoothTwoForm.IsMomentMap.preimage_singleton_eq_of_mem_fixedPoints`), and distinct fixed
-points have distinct images. Conversely every vertex of `conv μ(M^G)` is the image of a fixed
-point. When `dim G > 0`, the image of a fixed point is not an interior point of the moment
-polytope
-(`TauCeti.SmoothTwoForm.IsMomentMap.notMem_interior_convexHull_range_of_mem_fixedPoints`); for
-`dim G = 0` the manifold is a point, which is both a vertex and an interior point of its image.
+Consequently $`\mu(p)` is an exposed point of the moment image, hence a vertex of the moment
+polytope, the fibre of $`\mu` over $`\mu(p)` is the single point $`p`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.preimage_singleton_eq_of_mem_fixedPoints`), and
+distinct fixed points have distinct images. Conversely every vertex of
+$`\operatorname{conv} \mu(M^G)` is the image of a fixed point. When $`\dim G > 0`, the image of a
+fixed point is not an interior point of the moment polytope
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.notMem_interior_convexHull_range_of_mem_fixedPoints`);
+for $`\dim G = 0` the manifold is a point, which is both a vertex and an interior point of its
+image.
 
-These are complexity-zero statements. When `dim M > 2 dim G` there are more weights than the
-dimension of `𝔤*`, and a fixed point may map into the interior of the moment image, as for the
-effective circle action on `ℂ²` with weights `1` and `-1`
-(`TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`).
+These are complexity-zero statements. When $`\dim M > 2 \dim G` there are more weights than the
+dimension of $`\mathfrak{g}^*`, and a fixed point may map into the interior of the moment image, as
+for the effective circle action on $`\mathbb{C}^2` with weights $`1` and $`-1`
+({name}`TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`).
 
 ## Main results
 
-Apart from `TauCeti.bijective_pi_of_mfderiv_eq`, all declarations are in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`.
+Apart from {forward}`TauCeti.bijective_pi_of_mfderiv_eq`, all declarations are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `TauCeti.bijective_pi_of_mfderiv_eq`: in a weight chart of a symplectic toric manifold, the
-  weights are the coordinates of a linear isomorphism `𝔤 ≃ ℝⁿ`, so they form a basis of `𝔤*`.
-* `eventually_mem_fixedPoints_imp_eq`, `finite_fixedPoints_of_faithfulSMul`: the fixed points of
-  a symplectic toric manifold are isolated, hence finite in number.
-* `isMorse_of_eq_top_of_faithfulSMul`: a component `μ^ξ` whose one-parameter subgroup is dense in
-  `G` is a Morse function.
-* `apply_le_apply_of_mem_closure`: if `μ^ξ` has a local maximum at `p` for every `ξ` in an open
-  set `V`, then `μ^ξ` attains its maximum at `p` for every `ξ` in the closure of `V`.
-* `exists_forall_lt_of_mem_fixedPoints`: every fixed point is the unique maximum of some component
-  `μ^ξ` of the moment map.
-* `preimage_singleton_eq_of_mem_fixedPoints`: the fibre of `μ` through a fixed point is that
-  point.
-* `bijOn_fixedPoints_extremePoints_convexHull_range`: `μ` is a bijection from the fixed points
-  onto the vertices of the moment polytope `conv μ(M)`.
-* `notMem_interior_convexHull_range_of_mem_fixedPoints`: for `dim G > 0`, the image of a fixed
-  point is not an interior point of the moment polytope.
+* {forward}`TauCeti.bijective_pi_of_mfderiv_eq`: in a weight chart of a symplectic toric manifold,
+  the weights are the coordinates of a linear isomorphism $`\mathfrak{g} \simeq \mathbb{R}^n`, so
+  they form a basis of $`\mathfrak{g}^*`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.eventually_mem_fixedPoints_imp_eq)}`eventually_mem_fixedPoints_imp_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_of_faithfulSMul)}`finite_fixedPoints_of_faithfulSMul`:
+  the fixed points of a symplectic toric manifold are isolated, hence finite in number.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top_of_faithfulSMul)}`isMorse_of_eq_top_of_faithfulSMul`:
+  a component $`\mu^{\xi}` whose one-parameter subgroup is dense in $`G` is a Morse function.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.apply_le_apply_of_mem_closure)}`apply_le_apply_of_mem_closure`:
+  if $`\mu^{\xi}` has a local maximum at $`p` for every $`\xi` in an open set $`V`, then
+  $`\mu^{\xi}` attains its maximum at $`p` for every $`\xi` in the closure of $`V`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_lt_of_mem_fixedPoints)}`exists_forall_lt_of_mem_fixedPoints`:
+  every fixed point is the unique maximum of some component $`\mu^{\xi}` of the moment map.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.preimage_singleton_eq_of_mem_fixedPoints)}`preimage_singleton_eq_of_mem_fixedPoints`:
+  the fibre of $`\mu` through a fixed point is that point.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.bijOn_fixedPoints_extremePoints_convexHull_range)}`bijOn_fixedPoints_extremePoints_convexHull_range`:
+  $`\mu` is a bijection from the fixed points onto the vertices of the moment polytope
+  $`\operatorname{conv} \mu(M)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.notMem_interior_convexHull_range_of_mem_fixedPoints)}`notMem_interior_convexHull_range_of_mem_fixedPoints`:
+  for $`\dim G > 0`, the image of a fixed point is not an interior point of the moment polytope.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (the local form of the moment map at a fixed point).
 -/
 
@@ -122,14 +133,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [I.Boundaryless] [T2Space G] [IsTopologicalGroup G] [PreconnectedSpace G]
   [CompactSpace M] in
-/-- **The weights at a fixed point of a symplectic toric manifold form a basis of `𝔤*`.** Let a
-compact commutative Lie group `G` act smoothly and effectively on a connected manifold `M` without
-boundary with `dim M = 2 dim G`, and let `chart` be a chart of `M` with values in `ℂⁿ` whose
-differential sends each fundamental vector field `ξ_M` to the generator of the rotation by the
-angles `αₖ(ξ)`, as the weight normal form
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) provides at a fixed point. Then the
-weights are the coordinates of a linear isomorphism `𝔤 ≃ ℝⁿ`; in particular `n = dim G` and
-`α₁, …, αₙ` form a basis of `𝔤*`. -/
+/-- *The weights at a fixed point of a symplectic toric manifold form a basis of $`\mathfrak{g}^*`.*
+Let a compact commutative Lie group {lean}`G` act smoothly and effectively on a connected manifold
+{lean}`M` without boundary with $`\dim M = 2 \dim G`, and let {lean}`chart` be a chart of {lean}`M`
+with values in $`\mathbb{C}^n` whose differential sends each fundamental vector field $`\xi_M` to
+the generator of the rotation by the angles $`\alpha_k(\xi)`, as the weight normal form
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) provides at a fixed point. Then
+the weights are the coordinates of a linear isomorphism $`\mathfrak{g} \simeq \mathbb{R}^n`; in
+particular $`n = \dim G` and $`\alpha_1, \ldots, \alpha_n` form a basis of $`\mathfrak{g}^*`. -/
 theorem bijective_pi_of_mfderiv_eq {n : ℕ} {α : Fin n → StrongDual ℝ E}
     {chart : PartialDiffeomorph I' 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))
       M (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ∞}
@@ -162,9 +173,10 @@ theorem bijective_pi_of_mfderiv_eq {n : ℕ} {α : Fin n → StrongDual ℝ E}
 namespace SmoothTwoForm.IsMomentMap
 
 omit [PreconnectedSpace G] [CompactSpace M] in
-/-- **The local picture at a fixed point of a symplectic toric manifold.** Near a fixed point `p`,
-`p` is the only fixed point, and there is a nonempty open set of elements `ξ` of the Lie algebra,
-those on which every weight at `p` is positive, for which `μ^ξ ≤ μ^ξ(p)` near `p`. -/
+/-- *The local picture at a fixed point of a symplectic toric manifold.* Near a fixed point
+{lean}`p`, {lean}`p` is the only fixed point, and there is a nonempty open set of elements $`\xi` of
+the Lie algebra, those on which every weight at {lean}`p` is positive, for which
+$`\mu^{\xi} \le \mu^{\xi}(p)` near {lean}`p`. -/
 private theorem exists_nhds_of_mem_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -206,10 +218,10 @@ private theorem exists_nhds_of_mem_fixedPoints
     exact mul_nonneg (hA ξ k ▸ (hξ k).le) (by positivity)
 
 omit [PreconnectedSpace G] [CompactSpace M] in
-/-- **Fixed points of a symplectic toric manifold are isolated.** Let a torus `G` act smoothly and
-effectively on a connected symplectic manifold `(M, σ)` without boundary, preserving `σ`, with
-moment map `μ`, and with `dim M = 2 dim G`. Then near each fixed point there is no other fixed
-point. -/
+/-- *Fixed points of a symplectic toric manifold are isolated.* Let a torus {lean}`G` act smoothly
+and effectively on a connected symplectic manifold $`(M, \sigma)` without boundary, preserving
+{lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. Then near each fixed point
+there is no other fixed point. -/
 theorem eventually_mem_fixedPoints_imp_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -219,7 +231,7 @@ theorem eventually_mem_fixedPoints_imp_eq
   obtain ⟨U, hU, hUp, -⟩ := h.exists_nhds_of_mem_fixedPoints hσ hG hdim hp
   exact Filter.mem_of_superset hU hUp
 
-/-- **A symplectic toric manifold has finitely many fixed points.** -/
+/-- *A symplectic toric manifold has finitely many fixed points.* -/
 theorem finite_fixedPoints_of_faithfulSMul
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -231,10 +243,11 @@ theorem finite_fixedPoints_of_faithfulSMul
     h.eventually_mem_fixedPoints_imp_eq hσ hG hdim hp
 
 omit [PreconnectedSpace G] in
-/-- **Generic components on a symplectic toric manifold are Morse.** Let a torus `G` act smoothly
-and effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving
-`σ`, with moment map `μ`, and with `dim M = 2 dim G`. Then `μ^ξ` is a Morse function whenever the
-closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group. -/
+/-- *Generic components on a symplectic toric manifold are Morse.* Let a torus {lean}`G` act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. Then $`\mu^{\xi}` is
+a Morse function whenever the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole
+group. -/
 theorem isMorse_of_eq_top_of_faithfulSMul
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -246,11 +259,11 @@ theorem isMorse_of_eq_top_of_faithfulSMul
   exact h.isMorse_of_eq_top hσ.isNondegenerate hξ fun _ hq ↦
     h.eventually_mem_fixedPoints_imp_eq hσ hG hdim hq
 
-/-- **Local maxima of moment map components on an open set are global.** Let a torus `G` act
-smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. If `μ^ξ` has a local maximum at `p`
-for every `ξ` in an open set `V` of the Lie algebra, then `μ^ξ` attains its maximum at `p` for every
-`ξ` in the closure of `V`. -/
+/-- *Local maxima of moment map components on an open set are global.* Let a torus {lean}`G` act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. If $`\mu^{\xi}` has
+a local maximum at {lean}`p` for every {lean}`ξ` in an open set {lean}`V` of the Lie algebra, then
+$`\mu^{\xi}` attains its maximum at {lean}`p` for every {lean}`ξ` in the closure of {lean}`V`. -/
 theorem apply_le_apply_of_mem_closure
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -276,10 +289,11 @@ theorem apply_le_apply_of_mem_closure
       (closure_minimal hD hS)
   exact closure_minimal hVS hS hξ x
 
-/-- **A fixed point is the unique maximum of a moment map component.** Let a torus `G` act
-smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M = 2 dim G`. For every fixed point `p` there is
-an element `ξ` of the Lie algebra such that `μ^ξ(y) < μ^ξ(p)` for every `y ≠ p`. -/
+/-- *A fixed point is the unique maximum of a moment map component.* Let a torus {lean}`G` act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. For every fixed
+point {lean}`p` there is an element $`\xi` of the Lie algebra such that
+$`\mu^{\xi}(y) < \mu^{\xi}(p)` for every $`y \ne p`. -/
 theorem exists_forall_lt_of_mem_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -303,8 +317,8 @@ theorem exists_forall_lt_of_mem_fixedPoints
   exact h.subsingleton_setOf_isLocalMax hσ.isNondegenerate hσG hM
     (hymax.isLocalMax univ_mem) hmax
 
-/-- **The fibre through a fixed point is that point.** For a symplectic toric manifold, the only
-point mapped by the moment map to the image of a fixed point `p` is `p` itself. -/
+/-- *The fibre through a fixed point is that point.* For a symplectic toric manifold, the only
+point mapped by the moment map to the image of a fixed point {lean}`p` is {lean}`p` itself. -/
 theorem preimage_singleton_eq_of_mem_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -316,10 +330,11 @@ theorem preimage_singleton_eq_of_mem_fixedPoints
   by_contra hyp
   exact (hξ y hyp).ne (congrArg (· ξ) hy)
 
-/-- **Fixed points correspond exactly to vertices.** Let a torus `G` act smoothly and effectively
-on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment
-map `μ`, and with `dim M = 2 dim G`. Then `μ` maps the fixed-point set bijectively onto the set of
-extreme points of the moment polytope `conv μ(M)`. -/
+/-- *Fixed points correspond exactly to vertices.* Let a torus {lean}`G` act smoothly and
+effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary, preserving
+{lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`. Then {lean}`μ` maps the
+fixed-point set bijectively onto the set of extreme points of the moment polytope
+$`\operatorname{conv} \mu(M)`. -/
 theorem bijOn_fixedPoints_extremePoints_convexHull_range
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -338,9 +353,9 @@ theorem bijOn_fixedPoints_extremePoints_convexHull_range
   · rw [h.convexHull_range_eq_convexHull_image_fixedPoints hσ.isNondegenerate]
     exact extremePoints_convexHull_subset
 
-/-- **Images of fixed points are not interior.** For a symplectic toric manifold of positive
-dimension, the image of a fixed point under the moment map, read in the continuous dual `𝔤*`, is
-not an interior point of the moment polytope `conv μ(M)`. -/
+/-- *Images of fixed points are not interior.* For a symplectic toric manifold of positive
+dimension, the image of a fixed point under the moment map, read in the continuous dual
+$`\mathfrak{g}^*`, is not an interior point of the moment polytope $`\operatorname{conv} \mu(M)`. -/
 theorem notMem_interior_convexHull_range_of_mem_fixedPoints [Nontrivial E]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

@@ -9,44 +9,49 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Glue
 import TauCeti.Analysis.Convex.Caratheodory
 import TauCeti.Analysis.Convex.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delzant uniqueness
 
-Let a torus `G` act smoothly and effectively on two compact connected symplectic manifolds
-`(M₁, σ₁)` and `(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`,
-and with `dim M₁ = dim M₂ = 2 dim G`: two symplectic toric manifolds for the same torus. The
-uniqueness half of Delzant's classification says that if `μ₁` and `μ₂` have the same image, then
-there is a `G`-equivariant symplectomorphism `Φ : M₁ → M₂` with `μ₂ ∘ Φ = μ₁`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_of_range_eq`).
+Let a torus $`G` act smoothly and effectively on two compact connected symplectic manifolds
+$`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps
+$`\mu_1` and $`\mu_2`, and with $`\dim M_1 = \dim M_2 = 2 \dim G`: two symplectic toric manifolds
+for the same torus. The uniqueness half of Delzant's classification says that if $`\mu_1` and
+$`\mu_2` have the same image, then there is a $`G`-equivariant symplectomorphism
+$`\Phi : M_1 \to M_2` with $`\mu_2 \circ \Phi = \mu_1`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_of_range_eq`).
 
-Call a map `Θ : M₁ → M₂` a *local isomorphism over* an open set `O ⊆ 𝔤*` when at every point
-of `μ₁⁻¹(O)` it is smooth, pulls `σ₂` back to `σ₁`, commutes with the action and satisfies
-`μ₂ ∘ Θ = μ₁`. The proof assembles a local isomorphism over a neighbourhood of the moment polytope
-`Δ = conv μ₁(M₁)` from three facts.
+Call a map $`\Theta : M_1 \to M_2` a _local isomorphism over_ an open set
+$`O \subseteq \mathfrak{g}^*` when at every point of $`\mu_1^{-1}(O)` it is smooth, pulls
+$`\sigma_2` back to $`\sigma_1`, commutes with the action and satisfies
+$`\mu_2 \circ \Theta = \mu_1`. The proof assembles a local isomorphism over a neighbourhood of the
+moment polytope $`\Delta = \operatorname{conv} \mu_1(M_1)` from three facts.
 
-* **Local models.** Every point of `𝔤*` has a neighbourhood carrying a local isomorphism: over a
-  point of the common image `μ₁(M₁) = μ₂(M₂)` the local model is defined over the full preimages of
-  a neighbourhood
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_preimage_subset`), and
-  over the complement of the image there is nothing to map.
-* **Local isomorphisms are partial diffeomorphisms.** A local isomorphism over an open set `V` is
-  a partial diffeomorphism from `μ₁⁻¹(V)` onto `μ₂⁻¹(V)`
-  (`exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`, in the namespace
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData`).
-* **Gluing across convex overlaps.** Two local isomorphisms over convex open sets `U` and `V`
-  differ over `U ∩ V` by a moment twist by a single gradient, since `U ∩ V ∩ interior Δ` is
-  convex, and cutting off that twist glues them into a local isomorphism near `A ∪ B` for any
-  closed `A ⊆ U` and `B ⊆ V`
-  (`exists_gluing_of_starConvex_inter_interior_convexHull_range`, in the namespace
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData`).
+* *Local models.* Every point of $`\mathfrak{g}^*` has a neighbourhood carrying a local isomorphism:
+  over a point of the common image $`\mu_1(M_1) = \mu_2(M_2)` the local model is defined over the
+  full preimages of a neighbourhood
+  ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_preimage_subset`),
+  and over the complement of the image there is nothing to map.
+* *Local isomorphisms are partial diffeomorphisms.* A local isomorphism over an open set $`V` is a
+  partial diffeomorphism from $`\mu_1^{-1}(V)` onto $`\mu_2^{-1}(V)`
+  ({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn)}`exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`).
+* *Gluing across convex overlaps.* Two local isomorphisms over convex open sets $`U` and $`V` differ
+  over $`U \cap V` by a moment twist by a single gradient, since
+  $`U \cap V \cap \operatorname{interior}(\Delta)` is convex, and cutting off that twist glues them
+  into a local isomorphism near $`A \cup B` for any closed $`A \subseteq U` and $`B \subseteq V`
+  ({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_gluing_of_starConvex_inter_interior_convexHull_range)}`exists_gluing_of_starConvex_inter_interior_convexHull_range`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`).
 
 A property of open sets that holds locally, passes to subsets and glues across convex overlaps
 holds near every nonempty compact convex set
-(`IsCompact.exists_isOpen_superset_of_convex_glue`), which gives a local isomorphism over a
-neighbourhood of `Δ`, that is a smooth equivariant symplectic map `Θ : M₁ → M₂` with
-`μ₂ ∘ Θ = μ₁`. Such a map is a diffeomorphism
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_coe_eq_of_isSymplecticMap`).
+({name}`IsCompact.exists_isOpen_superset_of_convex_glue`), which gives a local isomorphism over a
+neighbourhood of $`\Delta`, that is a smooth equivariant symplectic map $`\Theta : M_1 \to M_2` with
+$`\mu_2 \circ \Theta = \mu_1`. Such a map is a diffeomorphism
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_coe_eq_of_isSymplecticMap`).
 
 This is the vanishing of the obstruction to gluing the local models on the convex polytope: over
 convex overlaps the comparison automorphisms are gradient twists, and the sweep of the polytope
@@ -54,18 +59,18 @@ only ever glues across convex overlaps.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_of_range_eq`:
-  **Delzant uniqueness.** Two symplectic toric manifolds for the same torus whose moment maps have
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_of_range_eq`:
+  *Delzant uniqueness.* Two symplectic toric manifolds for the same torus whose moment maps have
   the same image are equivariantly symplectomorphic, by a map intertwining the moment maps.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (uniqueness by gluing local models
   over the faces of the polytope).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29.
 -/
 
@@ -95,8 +100,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ₁ : SmoothTwoForm 𝓘(ℝ, E₁) M₁} {μ₁ : M₁ → Module.Dual ℝ (GroupLieAlgebra I G)}
   {σ₂ : SmoothTwoForm 𝓘(ℝ, E₂) M₂} {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- `Θ` is a local isomorphism over `O`: at every point over `O` it is smooth, commutes with the
-action and intertwines the moment maps, and it pulls `σ₂` back to `σ₁` there. -/
+/-- {lean}`Θ` is a local isomorphism over {lean}`O`: at every point over {lean}`O` it is smooth,
+commutes with the action and intertwines the moment maps, and it pulls {lean}`σ₂` back to {lean}`σ₁`
+there. -/
 private def IsLocalIso (σ₁ : SmoothTwoForm 𝓘(ℝ, E₁) M₁) (σ₂ : SmoothTwoForm 𝓘(ℝ, E₂) M₂)
     (μ₁ : M₁ → Module.Dual ℝ (GroupLieAlgebra I G)) (μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G))
     (Θ : M₁ → M₂) (O : Set (StrongDual ℝ E)) : Prop :=
@@ -106,9 +112,9 @@ private def IsLocalIso (σ₁ : SmoothTwoForm 𝓘(ℝ, E₁) M₁) (σ₂ : Smo
       ((fun x ↦ (LinearMap.toContinuousLinearMap (μ₁ x) : StrongDual ℝ E)) ⁻¹' O)
 
 omit [T2Space G] [IsTopologicalGroup G] in
-/-- **Local models.** If the moment maps have the same image, every point of `𝔤*` has an open
-neighbourhood carrying a local isomorphism: the local model over a point of the image, and any map
-away from the image. -/
+/-- *Local models.* If the moment maps have the same image, every point of $`\mathfrak{g}^*` has an
+open neighbourhood carrying a local isomorphism: the local model over a point of the image, and any
+map away from the image. -/
 private theorem exists_isLocalIso_nhds [Nonempty M₂] (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)
@@ -127,9 +133,9 @@ private theorem exists_isLocalIso_nhds [Nonempty M₂] (h₁ : σ₁.Hamiltonian
       fun _ ↦ Classical.arbitrary M₂, fun x hx ↦ absurd (mem_range_self x) hx,
       isSymplecticMapOn_iff.2 fun x hx ↦ absurd (mem_range_self x) hx⟩
 
-/-- **Gluing across a convex overlap.** If every value of `μ₂` is a value of `μ₁`, local
-isomorphisms over convex open sets `U` and `V` glue to a local isomorphism over a neighbourhood
-of `A ∪ B`, for all closed `A ⊆ U` and `B ⊆ V`. -/
+/-- *Gluing across a convex overlap.* If every value of {lean}`μ₂` is a value of {lean}`μ₁`, local
+isomorphisms over convex open sets {lean}`U` and {lean}`V` glue to a local isomorphism over a
+neighbourhood of $`A \cup B`, for all closed $`A \subseteq U` and $`B \subseteq V`. -/
 private theorem exists_isLocalIso_of_convex [Nonempty M₁] (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)
@@ -161,11 +167,11 @@ private theorem exists_isLocalIso_of_convex [Nonempty M₁] (h₁ : σ₁.Hamilt
       hA hB hAU hBV
   exact ⟨O, hO, hABO, Θ', fun x hx ↦ ⟨hΘ' x hx, hΘ'g x hx, hμΘ' x hx⟩, hΘ'σ⟩
 
-/-- **Delzant uniqueness.** Let a torus `G` act smoothly and effectively on two nonempty compact
-connected symplectic manifolds `(M₁, σ₁)` and `(M₂, σ₂)` without boundary, preserving the forms,
-with moment maps `μ₁` and `μ₂`, and with `dim M₁ = dim M₂ = 2 dim G`. If `μ₁` and `μ₂` have the
-same image, then there is a `G`-equivariant symplectomorphism `Φ : M₁ → M₂` with
-`μ₂ ∘ Φ = μ₁`. -/
+/-- *Delzant uniqueness.* Let a torus {lean}`G` act smoothly and effectively on two nonempty compact
+connected symplectic manifolds $`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary,
+preserving the forms, with moment maps {lean}`μ₁` and {lean}`μ₂`, and with
+$`\dim M_1 = \dim M_2 = 2 \dim G`. If {lean}`μ₁` and {lean}`μ₂` have the same image, then there is a
+{lean}`G`-equivariant symplectomorphism $`\Phi : M_1 \to M_2` with $`\mu_2 \circ \Phi = \mu_1`. -/
 theorem exists_diffeomorph_of_range_eq [Nonempty M₁]
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)

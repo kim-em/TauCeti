@@ -9,32 +9,39 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized Hamiltonian variations along a map
 
-Let `u : P → V` be a map from a finite-dimensional parameter space into a symplectic vector space,
-continuous on an open set `Ω`. A Hamiltonian `K : P → V → ℝ` depending on the parameter gives the
-field `z ↦ X_{K z}(u z)` of Hamiltonian vectors along `u`. This is how a variation `δK` of the
-Hamiltonian perturbation enters the linearized inhomogeneous Cauchy–Riemann operator at a map `u`.
+Let $`u : P \to V` be a map from a finite-dimensional parameter space into a symplectic vector
+space, continuous on an open set $`\Omega`. A Hamiltonian $`K : P \to V \to \mathbb{R}` depending on
+the parameter gives the field $`z \mapsto X_{K z}(u z)` of Hamiltonian vectors along $`u`. This is
+how a variation $`\delta K` of the Hamiltonian perturbation enters the linearized inhomogeneous
+Cauchy–Riemann operator at a map $`u`.
 
-* Every smooth compactly supported field `ξ` along `u` with support in `Ω` is of this form, for a
-  smooth compactly supported `K` localized in any prescribed neighborhood `W` of the graph of `u`
-  over `Ω` (`SymplecticForm.exists_contDiff_hamiltonianVectorField_comp_eq`). One may take
-  `K(z, y) = χ(z, y) ω(ξ z, y)` for a bump function `χ` equal to `1` near the graph of `u` over the
-  support of `ξ`, since the Hamiltonian vector field of the linear function `ω(a, ·)` is `a`.
-* Consequently these fields detect every locally integrable field `η` of covectors along `u`: if
-  `∫ η z (X_{K z}(u z)) dμ = 0` for all such `K`, then `η = 0` almost everywhere on `Ω`
-  (`SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero`). This is
-  the fundamental lemma of the calculus of variations,
-  `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`, applied to the components of `η`.
+* Every smooth compactly supported field $`\xi` along $`u` with support in $`\Omega` is of this
+  form, for a smooth compactly supported $`K` localized in any prescribed neighborhood $`W` of the
+  graph of $`u` over $`\Omega`
+  ({forward (full := TauCeti.SymplecticForm.exists_contDiff_hamiltonianVectorField_comp_eq)}`SymplecticForm.exists_contDiff_hamiltonianVectorField_comp_eq`).
+  One may take $`K(z, y) = \chi(z, y) \omega(\xi z, y)` for a bump function $`\chi` equal to $`1`
+  near the graph of $`u` over the support of $`\xi`, since the Hamiltonian vector field of the
+  linear function $`\omega(a, \cdot)` is $`a`.
+* Consequently these fields detect every locally integrable field $`\eta` of covectors along $`u`:
+  if $`\int \eta(z)\bigl(X_{K z}(u(z))\bigr) \, d\mu = 0` for all such $`K`, then $`\eta = 0` almost
+  everywhere on $`\Omega`
+  ({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero)}`SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero`).
+  This is the fundamental lemma of the calculus of variations,
+  {name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`, applied to the components of $`\eta`.
 
-No hypothesis is placed on `u` beyond continuity. In particular `u` may be constant, in contrast
-with variations of an almost complex structure, which act through the derivative of `u`.
+No hypothesis is placed on $`u` beyond continuity. In particular $`u` may be constant, in contrast
+with variations of an almost complex structure, which act through the derivative of $`u`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian variations in the universal inhomogeneous Cauchy–Riemann operator.
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
@@ -49,11 +56,11 @@ namespace TauCeti.SymplecticForm
 variable {P V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Hamiltonian variations realize every field along a map.** Let `u` be continuous on an open
-set `Ω`, and let `W` be a neighborhood of each point `(z, u z)` with `z ∈ Ω`. Every smooth
-compactly supported field `ξ` with support in `Ω` is the field `z ↦ X_{K z}(u z)` of Hamiltonian
-vectors of a smooth compactly supported Hamiltonian `K` supported in `W`. The identity holds at
-every parameter, not only on `Ω`. -/
+/-- *Hamiltonian variations realize every field along a map.* Let {lean}`u` be continuous on an open
+set {lean}`Ω`, and let {lean}`W` be a neighborhood of each point $`(z, u(z))` with $`z \in \Omega`.
+Every smooth compactly supported field {lean}`ξ` with support in {lean}`Ω` is the field
+$`z \mapsto X_{K z}(u z)` of Hamiltonian vectors of a smooth compactly supported Hamiltonian $`K`
+supported in {lean}`W`. The identity holds at every parameter, not only on {lean}`Ω`. -/
 theorem exists_contDiff_hamiltonianVectorField_comp_eq (ω : SymplecticForm V) {u : P → V}
     {Ω : Set P} (hu : ContinuousOn u Ω) {W : Set (P × V)} (hW : ∀ z ∈ Ω, W ∈ 𝓝 (z, u z))
     {ξ : P → V} (hξ : ContDiff ℝ (⊤ : ℕ∞) ξ) (hξc : HasCompactSupport ξ) (hξΩ : tsupport ξ ⊆ Ω) :
@@ -97,12 +104,13 @@ theorem exists_contDiff_hamiltonianVectorField_comp_eq (ω : SymplecticForm V) {
 
 variable [MeasurableSpace P] [BorelSpace P] {μ : Measure P}
 
-/-- **Localized Hamiltonian variations detect covector fields along a map.** Let `u` be
-continuous on an open set `Ω`, let `W` be a neighborhood of each point `(z, u z)` with `z ∈ Ω`,
-and let `η` be a locally integrable field of covectors on `Ω`. If `η` annihilates the Hamiltonian
-vector fields `z ↦ X_{K z}(u z)` of all smooth compactly supported Hamiltonians `K` supported in
-`W`, in the sense that `∫ η z (X_{K z}(u z)) dμ = 0`, then `η` vanishes almost everywhere
-on `Ω`. -/
+/-- *Localized Hamiltonian variations detect covector fields along a map.* Let {lean}`u` be
+continuous on an open set {lean}`Ω`, let {lean}`W` be a neighborhood of each point $`(z, u(z))` with
+$`z \in \Omega`, and let {lean}`η` be a locally integrable field of covectors on {lean}`Ω`. If
+{lean}`η` annihilates the Hamiltonian vector fields $`z \mapsto X_{K z}(u z)` of all smooth
+compactly supported Hamiltonians $`K` supported in {lean}`W`, in the sense that
+$`\int \eta(z)\bigl(X_{K z}(u(z))\bigr) \, d\mu = 0`, then {lean}`η` vanishes almost everywhere on
+{lean}`Ω`. -/
 theorem ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero
     (ω : SymplecticForm V) {u : P → V} {Ω : Set P} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
     {W : Set (P × V)} (hW : ∀ z ∈ Ω, W ∈ 𝓝 (z, u z)) {η : P → V →L[ℝ] ℝ}

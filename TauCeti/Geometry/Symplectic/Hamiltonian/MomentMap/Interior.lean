@@ -18,100 +18,114 @@ import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Convex.Separation
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus acts freely over the interior of the moment polytope
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic
-toric manifold; the results below only use `dim M ≤ 2 dim G`. This file proves that `G` acts
-freely at every point `x` whose image `μ(x)` lies in the interior of the moment polytope `conv μ(M)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`), and
-only there
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_mem_interior_convexHull_range`).
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold; the results below only
+use $`\dim M \le 2 \dim G`. This file proves that $`G` acts freely at every point $`x` whose image
+$`\mu(x)` lies in the interior of the moment polytope $`\operatorname{conv} \mu(M)`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`),
+and only there
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_mem_interior_convexHull_range`).
 
 Since locally free points of a symplectic toric manifold are free
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`), it suffices to show
-that a point `x` with nonzero isotropy algebra `𝔥 = 𝔤_x` maps to the boundary. Effectiveness is
-used only to pass from locally free to free; the boundary argument, and
-`TauCeti.SmoothTwoForm.IsMomentMap.isotropy_eq_bot_of_mem_interior_convexHull_range`, do not need
-it. Such a point is a global minimum of a component `μ^ξ` for some nonzero `ξ ∈ 𝔥`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_isMinOn_of_isotropy_ne_bot`):
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_isotropy_eq_bot`), it suffices to
+show that a point $`x` with nonzero isotropy algebra $`\mathfrak{h} = \mathfrak{g}_x` maps to the
+boundary. Effectiveness is used only to pass from locally free to free; the boundary argument, and
+{forward}`TauCeti.SmoothTwoForm.IsMomentMap.isotropy_eq_bot_of_mem_interior_convexHull_range`, do
+not need it. Such a point is a global minimum of a component $`\mu^{\xi}` for some nonzero
+$`\xi \in \mathfrak{h}`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_isMinOn_of_isotropy_ne_bot`):
 
-* **The linearized isotropy action.** Every `ξ ∈ 𝔥` acts on `T_x M` by the generator `A_ξ` of
-  `t ↦ d(exp (t ξ))_x` (`TauCeti.isotropyLinearization`). These operators are skew-adjoint for
-  `σ_x`, complex linear for the value at `x` of a `G`-invariant compatible almost complex
-  structure (`exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap` in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), and pairwise commuting, since `G` is
-  commutative. They vanish on the orbit tangent space `W = 𝔤 · x`, which is fixed by the
-  stabilizer, and `W` is isotropic with `dim W = dim G - dim 𝔥`, so
-  `dim T_x M = 2 (dim W + dim 𝔥)`.
-* **A semidefinite Hessian.** The linear algebra of
-  `TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg` gives `ξ ≠ 0` in `𝔥` with
-  `σ_x(A_ξ v, v) ≥ 0`. This is the Hessian of `μ^ξ` at its critical point `x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_forall_criticalHessian_nonneg`), so the Morse
-  index of `μ^ξ` there is zero.
-* **Local minima are global.** The Morse–Bott component `μ^ξ` has even indices and convexity
-  charts, so its local minimum `x` is a global minimum
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`).
+* *The linearized isotropy action.* Every $`\xi \in \mathfrak{h}` acts on $`T_x M` by the generator
+  $`A_{\xi}` of $`t \mapsto d(\exp(t \xi))_x` ({name}`TauCeti.isotropyLinearization`). These
+  operators are skew-adjoint for $`\sigma_x`, complex linear for the value at $`x` of a
+  $`G`-invariant compatible almost complex structure
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap)}`exists_compatible_forall_mem_skewAdjointLieSubalgebra_isComplexLinearMap`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), and pairwise commuting, since
+  $`G` is commutative. They vanish on the orbit tangent space $`W = \mathfrak{g} \cdot x`, which is
+  fixed by the stabilizer, and $`W` is isotropic with $`\dim W = \dim G - \dim \mathfrak{h}`, so
+  $`\dim T_x M = 2 (\dim W + \dim \mathfrak{h})`.
+* *A semidefinite Hessian.* The linear algebra of
+  {name}`TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg` gives $`\xi \ne 0` in
+  $`\mathfrak{h}` with $`\sigma_x(A_{\xi} v, v) \ge 0`. This is the Hessian of $`\mu^{\xi}` at its
+  critical point $`x`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_forall_criticalHessian_nonneg`), so
+  the Morse index of $`\mu^{\xi}` there is zero.
+* *Local minima are global.* The Morse–Bott component $`\mu^{\xi}` has even indices and convexity
+  charts, so its local minimum $`x` is a global minimum
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_manifoldMorseIndex_eq_zero`).
 
-Then `μ(x)` minimizes the nonzero linear functional `ν ↦ ν(ξ)` on `μ(M)`, hence on its convex hull,
-so it is not an interior point.
+Then $`\mu(x)` minimizes the nonzero linear functional $`\nu \mapsto \nu(\xi)` on $`\mu(M)`, hence
+on its convex hull, so it is not an interior point.
 
-For an effective action the same linear algebra gives more. If `A_ξ = 0`, every `exp (t ξ)` fixes
-`x` with derivative the identity, so it acts trivially and `ξ = 0`
-(`TauCeti.injective_isotropyLinearization`). For an injective `A` the semidefinite members span
-`𝔥` (`TauCeti.SymplecticForm.span_setOf_forall_apply_apply_nonneg`), so the `ξ` such that
-`μ^ξ` attains its minimum at `x` span the isotropy algebra
-(`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_isMinOn_eq_isotropy`). This identifies `𝔤_x` with
-the annihilator of the two-sided directions of the moment polytope at `μ(x)`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face`.
+For an effective action the same linear algebra gives more. If $`A_{\xi} = 0`, every $`\exp(t(\xi))`
+fixes $`x` with derivative the identity, so it acts trivially and $`\xi = 0`
+({name}`TauCeti.injective_isotropyLinearization`). For an injective $`A` the semidefinite members
+span $`\mathfrak{h}` ({name}`TauCeti.SymplecticForm.span_setOf_forall_apply_apply_nonneg`), so the
+$`\xi` such that $`\mu^{\xi}` attains its minimum at $`x` span the isotropy algebra
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_isMinOn_eq_isotropy`). This identifies
+$`\mathfrak{g}_x` with the annihilator of the two-sided directions of the moment polytope at
+$`\mu(x)`, in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face`.
 
-Conversely, a point `x` over the boundary of the moment polytope has nonzero isotropy algebra
-(`TauCeti.SmoothTwoForm.IsMomentMap.isotropy_ne_bot_of_notMem_interior_convexHull_range`). A
-supporting hyperplane of `conv μ(M)` at `μ(x)` is a level set of the evaluation at some nonzero
-`ξ ∈ 𝔤`, since `𝔤` is finite-dimensional, so the component `μ^ξ` is maximal at `x`. Then `x` is a
-critical point of `μ^ξ`, that is `ξ_M(x) = 0`. This direction uses neither compactness nor
-`dim M ≤ 2 dim G`.
+Conversely, a point $`x` over the boundary of the moment polytope has nonzero isotropy algebra
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isotropy_ne_bot_of_notMem_interior_convexHull_range`).
+A supporting hyperplane of $`\operatorname{conv} \mu(M)` at $`\mu(x)` is a level set of the
+evaluation at some nonzero $`\xi \in \mathfrak{g}`, since $`\mathfrak{g}` is finite-dimensional, so
+the component $`\mu^{\xi}` is maximal at $`x`. Then $`x` is a critical point of $`\mu^{\xi}`, that
+is $`\xi_M(x) = 0`. This direction uses neither compactness nor $`\dim M \le 2 \dim G`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_ne_zero_forall_criticalHessian_nonneg`: at a point with nonzero isotropy algebra some
-  nonzero component of the moment map has a positive semidefinite Hessian.
-* `span_setOf_forall_criticalHessian_nonneg`: if the linearized isotropy action at `x` is
-  injective, the members of `𝔤_x` with a positive semidefinite Hessian span `𝔤_x`.
-* `isMinOn_of_forall_criticalHessian_nonneg`: a component `μ^ξ`, `ξ ∈ 𝔤_x`, with a positive
-  semidefinite Hessian at `x` attains its minimum at `x`.
-* `exists_ne_zero_isMinOn_of_isotropy_ne_bot`: a point with nonzero isotropy algebra is a global
-  minimum of some nonzero component of the moment map.
-* `span_setOf_isMinOn_eq_isotropy`: for an effective action, the components of the moment map
-  minimized at `x` span the isotropy algebra `𝔤_x`.
-* `isotropy_eq_bot_of_mem_interior_convexHull_range`: over the interior of the moment polytope the
-  action is locally free.
-* `stabilizer_eq_bot_of_mem_interior_convexHull_range`: for an effective action, over the interior
-  of the moment polytope the action is free.
-* `eventually_stabilizer_eq_bot_of_mem_interior_convexHull_range`: for an effective action, the
-  action is free near every point over the interior of the moment polytope.
-* `isotropy_ne_bot_of_notMem_interior_convexHull_range`: over the boundary of the moment polytope
-  the isotropy algebra is nonzero.
-* `isotropy_eq_bot_iff_mem_interior_convexHull_range`,
-  `stabilizer_eq_bot_iff_mem_interior_convexHull_range`: the action is locally free, and for an
-  effective action free, exactly over the interior of the moment polytope.
-* `convexHull_range_subset_closure_interior`: for an effective action, the moment polytope lies in
-  the closure of its interior.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_forall_criticalHessian_nonneg)}`exists_ne_zero_forall_criticalHessian_nonneg`:
+  at a point with nonzero isotropy algebra some nonzero component of the moment map has a positive
+  semidefinite Hessian.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_forall_criticalHessian_nonneg)}`span_setOf_forall_criticalHessian_nonneg`:
+  if the linearized isotropy action at $`x` is injective, the members of $`\mathfrak{g}_x` with a
+  positive semidefinite Hessian span $`\mathfrak{g}_x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_forall_criticalHessian_nonneg)}`isMinOn_of_forall_criticalHessian_nonneg`:
+  a component $`\mu^{\xi}`, $`\xi \in \mathfrak{g}_x`, with a positive semidefinite Hessian at $`x`
+  attains its minimum at $`x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_ne_zero_isMinOn_of_isotropy_ne_bot)}`exists_ne_zero_isMinOn_of_isotropy_ne_bot`:
+  a point with nonzero isotropy algebra is a global minimum of some nonzero component of the moment
+  map.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_isMinOn_eq_isotropy)}`span_setOf_isMinOn_eq_isotropy`:
+  for an effective action, the components of the moment map minimized at $`x` span the isotropy
+  algebra $`\mathfrak{g}_x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isotropy_eq_bot_of_mem_interior_convexHull_range)}`isotropy_eq_bot_of_mem_interior_convexHull_range`:
+  over the interior of the moment polytope the action is locally free.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range)}`stabilizer_eq_bot_of_mem_interior_convexHull_range`:
+  for an effective action, over the interior of the moment polytope the action is free.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.eventually_stabilizer_eq_bot_of_mem_interior_convexHull_range)}`eventually_stabilizer_eq_bot_of_mem_interior_convexHull_range`:
+  for an effective action, the action is free near every point over the interior of the moment
+  polytope.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isotropy_ne_bot_of_notMem_interior_convexHull_range)}`isotropy_ne_bot_of_notMem_interior_convexHull_range`:
+  over the boundary of the moment polytope the isotropy algebra is nonzero.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.isotropy_eq_bot_iff_mem_interior_convexHull_range)}`isotropy_eq_bot_iff_mem_interior_convexHull_range`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_mem_interior_convexHull_range)}`stabilizer_eq_bot_iff_mem_interior_convexHull_range`:
+  the action is locally free, and for an effective action free, exactly over the interior of the
+  moment polytope.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.convexHull_range_subset_closure_interior)}`convexHull_range_subset_closure_interior`:
+  for an effective action, the moment polytope lies in the closure of its interior.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. **14** (1982),
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. *14* (1982),
   1–15.
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
 -/
 
@@ -137,12 +151,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [PreconnectedSpace M] [MulAction G M] [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M]
   {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The linear algebra of the isotropy action.** On a compact connected symplectic manifold
-without boundary with a smooth symplectic action of a compact commutative Lie group, with moment
-map `μ` and `dim M ≤ 2 dim G`, the linearized isotropy action `A : 𝔤_x → sp(T_x M, σ_x)` at `x`
-satisfies the hypotheses of `TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg`,
-with the orbit tangent space as the fixed isotropic subspace, and `σ_x(A_ξ v, v)` is the Hessian
-of `μ^ξ` at its critical point `x`. -/
+/-- *The linear algebra of the isotropy action.* On a compact connected symplectic manifold without
+boundary with a smooth symplectic action of a compact commutative Lie group, with moment map
+{lean}`μ` and $`\dim M \le 2 \dim G`, the linearized isotropy action
+$`A : \mathfrak{g}_x \to sp(T_x M, \sigma_x)` at {lean}`x` satisfies the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg`, with the orbit tangent
+space as the fixed isotropic subspace, and $`\sigma_x(A_{\xi} v, v)` is the Hessian of $`\mu^{\xi}`
+at its critical point {lean}`x`. -/
 private theorem exists_isotropyLinearization_data
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -207,11 +222,12 @@ private theorem exists_isotropyLinearization_data
     rw [finrank_tangentSpace (I := 𝓘(ℝ, E')) x, ha]
     omega
 
-/-- **A point with nonzero isotropy algebra has a semidefinite Hessian.** Let a compact commutative
-Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the isotropy algebra `𝔤_x` is
-nonzero, then there is a nonzero `ξ ∈ 𝔤_x` such that the Hessian of the component `μ^ξ` at its
-critical point `x` is positive semidefinite. -/
+/-- *A point with nonzero isotropy algebra has a semidefinite Hessian.* Let a compact commutative
+Lie group {lean}`G` act smoothly on a compact connected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. If the
+isotropy algebra $`\mathfrak{g}_x` is nonzero, then there is a nonzero $`\xi \in \mathfrak{g}_x`
+such that the Hessian of the component $`\mu^{\xi}` at its critical point {lean}`x` is positive
+semidefinite. -/
 theorem exists_ne_zero_forall_criticalHessian_nonneg
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -229,11 +245,12 @@ theorem exists_ne_zero_forall_criticalHessian_nonneg
     SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg hJ A hcomm hskew hAJ hW hAW hdim'
   exact ⟨ξ, ξ.property, fun h' ↦ hξ0 (Subtype.ext h'), fun v ↦ (hH ξ v).symm ▸ hξ v⟩
 
-/-- **The isotropy algebra is spanned by its members with semidefinite Hessians.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the linearized
-isotropy action of `𝔤_x` on `T_x M` is injective, then the `ξ ∈ 𝔤_x` for which the Hessian of
-`μ^ξ` at its critical point `x` is positive semidefinite span `𝔤_x`. -/
+/-- *The isotropy algebra is spanned by its members with semidefinite Hessians.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If the linearized isotropy action of $`\mathfrak{g}_x` on $`T_x M` is
+injective, then the $`\xi \in \mathfrak{g}_x` for which the Hessian of $`\mu^{\xi}` at its critical
+point {lean}`x` is positive semidefinite span $`\mathfrak{g}_x`. -/
 theorem span_setOf_forall_criticalHessian_nonneg
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -250,11 +267,12 @@ theorem span_setOf_forall_criticalHessian_nonneg
   simpa only [hH] using
     SymplecticForm.span_setOf_forall_apply_apply_nonneg hJ hA hcomm hskew hAJ hW hAW hdim'
 
-/-- **A component with a semidefinite Hessian is minimized at its critical point.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`. If `ξ` lies in the isotropy algebra `𝔤_x` and the
-Hessian of the component `μ^ξ` at its critical point `x` is positive semidefinite, then `μ^ξ`
-attains its minimum at `x`. -/
+/-- *A component with a semidefinite Hessian is minimized at its critical point.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`. If {lean}`ξ` lies
+in the isotropy algebra $`\mathfrak{g}_x` and the Hessian of the component $`\mu^{\xi}` at its
+critical point {lean}`x` is positive semidefinite, then $`\mu^{\xi}` attains its minimum at
+{lean}`x`. -/
 theorem isMinOn_of_forall_criticalHessian_nonneg
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -277,11 +295,12 @@ theorem isMinOn_of_forall_criticalHessian_nonneg
     ((h.mem_criticalPoints_iff_mem_isotropy (hσ.isNondegenerate.nondegenerate_bilinFormAt x) _).2
       hξx) h0
 
-/-- **A point with nonzero isotropy algebra is a minimum of a moment map component.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the isotropy
-algebra `𝔤_x` is nonzero, then there is a nonzero `ξ ∈ 𝔤_x` such that the component `μ^ξ` attains
-its minimum at `x`. -/
+/-- *A point with nonzero isotropy algebra is a minimum of a moment map component.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If the isotropy algebra $`\mathfrak{g}_x` is nonzero, then there is a
+nonzero $`\xi \in \mathfrak{g}_x` such that the component $`\mu^{\xi}` attains its minimum at
+{lean}`x`. -/
 theorem exists_ne_zero_isMinOn_of_isotropy_ne_bot
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -294,11 +313,11 @@ theorem exists_ne_zero_isMinOn_of_isotropy_ne_bot
   obtain ⟨ξ, hξx, hξ0, hξ⟩ := h.exists_ne_zero_forall_criticalHessian_nonneg hσ hG hdim hx
   exact ⟨ξ, hξx, hξ0, h.isMinOn_of_forall_criticalHessian_nonneg hσ hG hξx hξ⟩
 
-/-- **The components minimized at a point span its isotropy algebra.** Let a compact commutative
-Lie group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Then for every
-`x ∈ M` the elements `ξ` such that the component `μ^ξ` attains its minimum at `x` span the
-isotropy algebra `𝔤_x`. -/
+/-- *The components minimized at a point span its isotropy algebra.* Let a compact commutative Lie
+group {lean}`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. Then for every $`x \in M` the elements $`\xi` such that the component
+$`\mu^{\xi}` attains its minimum at {lean}`x` span the isotropy algebra $`\mathfrak{g}_x`. -/
 theorem span_setOf_isMinOn_eq_isotropy [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -323,11 +342,11 @@ theorem span_setOf_isMinOn_eq_isotropy [FaithfulSMul G M]
   exact Submodule.span_mono (Set.image_subset_iff.2 fun ξ hξ ↦
     h.isMinOn_of_forall_criticalHessian_nonneg hσ hG ξ.property hξ)
 
-/-- **The action is locally free over the interior of the moment polytope.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If `μ(x)`, read in the
-continuous dual `𝔤*`, is an interior point of the moment polytope `conv μ(M)`, then the isotropy
-algebra `𝔤_x` is trivial. -/
+/-- *The action is locally free over the interior of the moment polytope.* Let a compact commutative
+Lie group {lean}`G` act smoothly on a compact connected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. If
+$`\mu(x)`, read in the continuous dual $`\mathfrak{g}^*`, is an interior point of the moment
+polytope $`\operatorname{conv} \mu(M)`, then the isotropy algebra $`\mathfrak{g}_x` is trivial. -/
 theorem isotropy_eq_bot_of_mem_interior_convexHull_range
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -359,11 +378,12 @@ theorem isotropy_eq_bot_of_mem_interior_convexHull_range
   obtain ⟨ψ, hψ⟩ := SeparatingDual.exists_ne_zero (R := ℝ) (V := E) hξE
   exact hψ (congrArg (fun L : StrongDual ℝ E →L[ℝ] ℝ ↦ L ψ) hφ0)
 
-/-- **The torus acts freely over the interior of the moment polytope.** Let a compact commutative
-Lie group `G`, such as a torus, act smoothly and effectively on a compact connected symplectic
-manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with
-`dim M ≤ 2 dim G`. If `μ(x)`, read in the continuous dual `𝔤*`, is an interior point of the moment
-polytope `conv μ(M)`, then the stabilizer of `x` is trivial. -/
+/-- *The torus acts freely over the interior of the moment polytope.* Let a compact commutative Lie
+group {lean}`G`, such as a torus, act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If $`\mu(x)`, read in the continuous dual $`\mathfrak{g}^*`, is an interior
+point of the moment polytope $`\operatorname{conv} \mu(M)`, then the stabilizer of {lean}`x` is
+trivial. -/
 theorem stabilizer_eq_bot_of_mem_interior_convexHull_range [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -377,10 +397,10 @@ theorem stabilizer_eq_bot_of_mem_interior_convexHull_range [FaithfulSMul G M]
   h.stabilizer_eq_bot_of_isotropy_eq_bot hσ hG hdim
     (h.isotropy_eq_bot_of_mem_interior_convexHull_range hσ hG hdim hx)
 
-/-- **The torus acts freely near every point over the interior of the moment polytope.** Under the
-hypotheses of `stabilizer_eq_bot_of_mem_interior_convexHull_range`, the stabilizer is trivial at
-every point near `x`, since the points of `M` over the open interior of `conv μ(M)` form an open
-set. -/
+/-- *The torus acts freely near every point over the interior of the moment polytope.* Under the
+hypotheses of {name}`stabilizer_eq_bot_of_mem_interior_convexHull_range`, the stabilizer is trivial
+at every point near {lean}`x`, since the points of {lean}`M` over the open interior of
+$`\operatorname{conv} \mu(M)` form an open set. -/
 theorem eventually_stabilizer_eq_bot_of_mem_interior_convexHull_range [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -398,11 +418,12 @@ theorem eventually_stabilizer_eq_bot_of_mem_interior_convexHull_range [FaithfulS
 
 omit [T2Space G] [IsTopologicalGroup G] [CompactSpace G] [T2Space M] [CompactSpace M]
   [PreconnectedSpace M] in
-/-- **Points over the boundary of the moment polytope have nonzero isotropy.** Let a commutative
-Lie group `G` act smoothly on a symplectic manifold `(M, σ)` without boundary, with moment map
-`μ`. If `μ(x)`, read in the continuous dual `𝔤*`, is not an interior
-point of the moment polytope `conv μ(M)`, then the isotropy algebra `𝔤_x` is nonzero: some nonzero
-`ξ` has `μ^ξ` maximal at `x`, so `x` is a critical point of `μ^ξ` and `ξ_M(x) = 0`. -/
+/-- *Points over the boundary of the moment polytope have nonzero isotropy.* Let a commutative Lie
+group {lean}`G` act smoothly on a symplectic manifold $`(M, \sigma)` without boundary, with moment
+map {lean}`μ`. If $`\mu(x)`, read in the continuous dual $`\mathfrak{g}^*`, is not an interior point
+of the moment polytope $`\operatorname{conv} \mu(M)`, then the isotropy algebra $`\mathfrak{g}_x` is
+nonzero: some nonzero $`\xi` has $`\mu^{\xi}` maximal at {lean}`x`, so {lean}`x` is a critical point
+of $`\mu^{\xi}` and $`\xi_M(x) = 0`. -/
 theorem isotropy_ne_bot_of_notMem_interior_convexHull_range
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic) {x : M}
@@ -431,11 +452,12 @@ theorem isotropy_ne_bot_of_notMem_interior_convexHull_range
   rw [hbot, LieSubalgebra.mem_bot] at hmem
   exact hξ0 hmem
 
-/-- **The action is locally free exactly over the interior of the moment polytope.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. The isotropy algebra
-`𝔤_x` is trivial exactly when `μ(x)`, read in the continuous dual `𝔤*`, is an interior point of the
-moment polytope `conv μ(M)`. -/
+/-- *The action is locally free exactly over the interior of the moment polytope.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. The isotropy algebra $`\mathfrak{g}_x` is trivial exactly when $`\mu(x)`,
+read in the continuous dual $`\mathfrak{g}^*`, is an interior point of the moment polytope
+$`\operatorname{conv} \mu(M)`. -/
 theorem isotropy_eq_bot_iff_mem_interior_convexHull_range
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -449,11 +471,12 @@ theorem isotropy_eq_bot_iff_mem_interior_convexHull_range
   ⟨fun hx ↦ by_contra fun hint ↦ h.isotropy_ne_bot_of_notMem_interior_convexHull_range hσ hint hx,
     h.isotropy_eq_bot_of_mem_interior_convexHull_range hσ hG hdim⟩
 
-/-- **The torus acts freely exactly over the interior of the moment polytope.** Let a compact
-commutative Lie group `G`, such as a torus, act smoothly and effectively on a compact connected
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with
-`dim M ≤ 2 dim G`. The stabilizer of `x` is trivial exactly when `μ(x)`, read in the continuous
-dual `𝔤*`, is an interior point of the moment polytope `conv μ(M)`. -/
+/-- *The torus acts freely exactly over the interior of the moment polytope.* Let a compact
+commutative Lie group {lean}`G`, such as a torus, act smoothly and effectively on a compact
+connected symplectic manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map
+{lean}`μ`, and with $`\dim M \le 2 \dim G`. The stabilizer of {lean}`x` is trivial exactly when
+$`\mu(x)`, read in the continuous dual $`\mathfrak{g}^*`, is an interior point of the moment
+polytope $`\operatorname{conv} \mu(M)`. -/
 theorem stabilizer_eq_bot_iff_mem_interior_convexHull_range [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -467,10 +490,11 @@ theorem stabilizer_eq_bot_iff_mem_interior_convexHull_range [FaithfulSMul G M]
   rw [h.stabilizer_eq_bot_iff_isotropy_eq_bot hσ hG hdim]
   exact h.isotropy_eq_bot_iff_mem_interior_convexHull_range hσ hG hdim
 
-/-- **The interior of the moment polytope is dense in it.** Let a compact commutative Lie group
-`G`, such as a torus, act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Then
-the moment polytope `Δ = conv μ(M)` lies in the closure of its interior. -/
+/-- *The interior of the moment polytope is dense in it.* Let a compact commutative Lie group
+{lean}`G`, such as a torus, act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. Then the moment polytope $`\Delta = \operatorname{conv} \mu(M)` lies in the
+closure of its interior. -/
 theorem convexHull_range_subset_closure_interior [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)

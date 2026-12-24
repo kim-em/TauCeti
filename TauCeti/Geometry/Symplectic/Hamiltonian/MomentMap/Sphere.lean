@@ -14,66 +14,80 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotating two-sphere as a symplectic toric manifold
 
-The unit circle `Circle ⊆ ℂ` acts on the unit sphere `S² ⊆ ℝ³` by rotating about the first
-coordinate axis: `z • x = axisRotate z x` fixes the height `x₀` and multiplies `x₁ + i x₂` by `z`
-(`TauCeti.SphereRotation.coe_smul`). The action and its smoothness are scoped instances in the
-namespace `TauCeti.SphereRotation`, in `TauCeti.Geometry.Manifold.Instances.Sphere.AxisRotation`.
-With the area form `σ_x(v, w) = x ⬝ (v × w)` of the sphere (`TauCeti.sphereAreaForm`), this is the
-simplest symplectic toric manifold, of dimension `2` with a circle acting, and the standard test
-of the toric theory.
+The unit circle $`\operatorname{Circle} \subseteq \mathbb{C}` acts on the unit sphere
+$`S^2 \subseteq \mathbb{R}^3` by rotating about the first coordinate axis:
+$`z \cdot x = \operatorname{axisRotate}(z, x)` fixes the height $`x_0` and multiplies $`x_1 + i x_2`
+by $`z` ({name}`TauCeti.SphereRotation.coe_smul`). The action and its smoothness are scoped
+instances in the namespace TauCeti.SphereRotation, in
+{module}`TauCeti.Geometry.Manifold.Instances.Sphere.AxisRotation`. With the area form
+$`\sigma_x(v, w) = x \cdot (v \times w)` of the sphere ({name}`TauCeti.sphereAreaForm`), this is the
+simplest symplectic toric manifold, of dimension $`2` with a circle acting, and the standard test of
+the toric theory.
 
-* The rotations preserve `σ` (`TauCeti.SphereRotation.mpullback_smul_sphereAreaForm`), because a
-  rotation preserves the triple product (`TauCeti.dotProduct_cross_axisRotate`).
-* Read in `ℝ³`, the fundamental vector field of an element `ξ` of the Lie algebra of the circle is
-  the rotation field `x ↦ (s e₀) × x`, where `s = Im (ι_* ξ)` is the imaginary part of the image of
-  `ξ` under the derivative of the inclusion `ι : Circle → ℂ`
-  (`TauCeti.SphereRotation.mvfderiv_coe_fundamentalVectorField`). This is the Hamiltonian vector
-  field of the height `x ↦ s x₀` (`TauCeti.mvfderiv_hamiltonianVectorField_sphereAreaForm`).
-* So the **height** is the moment map: `μ(x)(ξ) = x₀ Im (ι_* ξ)`
-  (`TauCeti.SphereRotation.momentMap`, `TauCeti.SphereRotation.momentMap_apply`), whose
-  component along the generator of `t ↦ exp (t i)` is `x₀`
-  (`TauCeti.SphereRotation.momentMap_apply_mfderiv_circleExp`). The rotations with this moment
-  map are Hamiltonian torus data (`TauCeti.SphereRotation.hamiltonianTorusData_momentMap`).
+* The rotations preserve $`\sigma`
+  ({forward}`TauCeti.SphereRotation.mpullback_smul_sphereAreaForm`), because a rotation preserves
+  the triple product ({name}`TauCeti.dotProduct_cross_axisRotate`).
+* Read in $`\mathbb{R}^3`, the fundamental vector field of an element $`\xi` of the Lie algebra of
+  the circle is the rotation field $`x \mapsto (s e_0) \times x`, where
+  $`s = \operatorname{Im}(\iota_* \xi)` is the imaginary part of the image of $`\xi` under the
+  derivative of the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`
+  ({forward}`TauCeti.SphereRotation.mvfderiv_coe_fundamentalVectorField`). This is the Hamiltonian
+  vector field of the height $`x \mapsto s x_0`
+  ({name}`TauCeti.mvfderiv_hamiltonianVectorField_sphereAreaForm`).
+* So the *height* is the moment map: $`\mu(x)(\xi) = x_0 \operatorname{Im}(\iota_* \xi)`
+  ({forward}`TauCeti.SphereRotation.momentMap`, {forward}`TauCeti.SphereRotation.momentMap_apply`),
+  whose component along the generator of $`t \mapsto \exp(t i)` is $`x_0`
+  ({forward}`TauCeti.SphereRotation.momentMap_apply_mfderiv_circleExp`). The rotations with this
+  moment map are Hamiltonian torus data
+  ({forward}`TauCeti.SphereRotation.hamiltonianTorusData_momentMap`).
 
 The general theorems on symplectic toric manifolds then apply, and match the direct computation
 of the action.
 
-* **Fixed points and stabilizers.** A rotation other than the identity fixes exactly the two poles
-  `±e₀`, the points of height `±1` (`TauCeti.SphereRotation.smul_eq_self_iff`,
-  `TauCeti.SphereRotation.mem_fixedPoints_iff`). Every other point has trivial stabilizer
-  (`TauCeti.SphereRotation.stabilizer_eq_bot_iff`), and the action is effective.
-* **The moment polytope.** The image of the moment map is the segment from `-ℓ` to `ℓ`, where
-  `ℓ = Im ∘ ι_*` (`TauCeti.SphereRotation.range_momentMap`), by the convexity theorem of
-  Atiyah and Guillemin–Sternberg. The fixed points map onto its two endpoints
-  (`TauCeti.SphereRotation.image_momentMap_fixedPoints`), which are exactly the extreme points of
-  the moment polytope (`TauCeti.SphereRotation.extremePoints_convexHull_range_momentMap`).
-* **Fibres.** Two points have the same moment image exactly when one is a rotation of the other
-  (`TauCeti.SphereRotation.momentMap_eq_momentMap_iff`): points of equal height differ by a
-  rotation (`TauCeti.SphereRotation.exists_smul_eq_iff`). So the fibres over the interior of the
-  segment are free orbits, circles of latitude, and the fibres over its endpoints are the poles.
+* *Fixed points and stabilizers.* A rotation other than the identity fixes exactly the two poles
+  $`\pm e_0`, the points of height $`\pm1` ({name}`TauCeti.SphereRotation.smul_eq_self_iff`,
+  {name}`TauCeti.SphereRotation.mem_fixedPoints_iff`). Every other point has trivial stabilizer
+  ({name}`TauCeti.SphereRotation.stabilizer_eq_bot_iff`), and the action is effective.
+* *The moment polytope.* The image of the moment map is the segment from $`-\mathcal{l}` to
+  $`\mathcal{l}`, where $`\ell = \operatorname{Im} \circ \iota_*`
+  ({forward}`TauCeti.SphereRotation.range_momentMap`), by the convexity theorem of Atiyah and
+  Guillemin–Sternberg. The fixed points map onto its two endpoints
+  ({forward}`TauCeti.SphereRotation.image_momentMap_fixedPoints`), which are exactly the extreme
+  points of the moment polytope
+  ({forward}`TauCeti.SphereRotation.extremePoints_convexHull_range_momentMap`).
+* *Fibres.* Two points have the same moment image exactly when one is a rotation of the other
+  ({forward}`TauCeti.SphereRotation.momentMap_eq_momentMap_iff`): points of equal height differ by a
+  rotation ({forward}`TauCeti.SphereRotation.exists_smul_eq_iff`). So the fibres over the interior
+  of the segment are free orbits, circles of latitude, and the fibres over its endpoints are the
+  poles.
 
 ## Main definitions
 
-* `TauCeti.SphereRotation.momentMap`: the height moment map `μ(x)(ξ) = x₀ Im (ι_* ξ)`.
+* {forward}`TauCeti.SphereRotation.momentMap`: the height moment map
+  $`\mu(x)(\xi) = x_0 \operatorname{Im}(\iota_* \xi)`.
 
 ## Main results
 
-* `TauCeti.SphereRotation.hamiltonianTorusData_momentMap`: the rotations of `S²` about an axis are
-  a Hamiltonian circle action with the height as moment map.
-* `TauCeti.SphereRotation.range_momentMap`: the moment polytope is a segment.
-* `TauCeti.SphereRotation.extremePoints_convexHull_range_momentMap`: its extreme points are the
-  images `±ℓ` of the poles.
-* `TauCeti.SphereRotation.momentMap_eq_momentMap_iff`: the fibres of the moment map are orbits.
+* {forward}`TauCeti.SphereRotation.hamiltonianTorusData_momentMap`: the rotations of $`S^2` about an
+  axis are a Hamiltonian circle action with the height as moment map.
+* {forward}`TauCeti.SphereRotation.range_momentMap`: the moment polytope is a segment.
+* {forward}`TauCeti.SphereRotation.extremePoints_convexHull_range_momentMap`: its extreme points are
+  the images $`\pm\mathcal{l}` of the poles.
+* {forward}`TauCeti.SphereRotation.momentMap_eq_momentMap_iff`: the fibres of the moment map are
+  orbits.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Sections 22.2, 27.2 and 28.1 (the height function on `S²` as the moment map of
-  the rotations, and `S²` as a symplectic toric manifold with moment polytope a segment).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Sections 22.2, 27.2 and 28.1 (the height function on $`S^2` as the moment map of
+  the rotations, and $`S^2` as a symplectic toric manifold with moment polytope a segment).
 -/
 
 public section
@@ -103,7 +117,7 @@ local notation "ℓ" =>
 
 /-! ### Invariance of the area form -/
 
-/-- The derivative of a rotation of the sphere, read in `ℝ³`, is the rotation itself. -/
+/-- The derivative of a rotation of the sphere, read in $`\mathbb{R}^3`, is the rotation itself. -/
 private theorem mvfderiv_coe_mfderiv_smul (z : Circle) (x : S²) (v : TangentSpace (𝓡 2) x) :
     mvfderiv (𝓡 2) ι (z • x) (mfderiv (𝓡 2) (𝓡 2) (fun y : S² ↦ z • y) x v) =
       axisRotate z (mvfderiv (𝓡 2) ι x v) := by
@@ -117,8 +131,9 @@ private theorem mvfderiv_coe_mfderiv_smul (z : Circle) (x : S²) (v : TangentSpa
   rw [← mvfderiv_comp_apply_of_eq x (hι _) (hrot x) rfl, hcomp,
     ContinuousLinearMap.mvfderiv_comp_apply _ (hι x), coe_axisRotateCLM]
 
-/-- **The rotations preserve the area form of the sphere**: `z^* σ = σ` for every `z ∈ Circle`,
-since rotations preserve the triple product `x ⬝ (v × w)`. -/
+/-- *The rotations preserve the area form of the sphere*: $`z^* \sigma = \sigma` for every
+$`z \in \operatorname{Circle}`, since rotations preserve the triple product $`x \cdot (v \times w)`.
+-/
 theorem mpullback_smul_sphereAreaForm (z : Circle) :
     SmoothForm.mpullback (fun x : S² ↦ z • x)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓡 1) z) sphereAreaForm = sphereAreaForm := by
@@ -129,10 +144,10 @@ theorem mpullback_smul_sphereAreaForm (z : Circle) :
 
 /-! ### The fundamental vector fields and the moment map -/
 
-/-- Read in `ℝ³`, the fundamental vector field of an element `ξ` of the Lie algebra of the circle
-is the rotation field `x ↦ (s e₀) × x` about the first axis, at the angular speed
-`s = Im (ι_* ξ)`, where `ι_* ξ` is the image of `ξ` under the derivative at `1` of the inclusion
-`Circle → ℂ`. -/
+/-- Read in $`\mathbb{R}^3`, the fundamental vector field of an element {lean}`ξ` of the Lie algebra
+of the circle is the rotation field $`x \mapsto (s e_0) \times x` about the first axis, at the
+angular speed $`s = \operatorname{Im}(\iota_* \xi)`, where $`\iota_* \xi` is the image of {lean}`ξ`
+under the derivative at $`1` of the inclusion {lean}`Circle → ℂ`. -/
 theorem mvfderiv_coe_fundamentalVectorField (ξ : GroupLieAlgebra (𝓡 1) Circle) (x : S²) :
     mvfderiv (𝓡 2) ι x (fundamentalVectorField (𝓡 2) ξ x) =
       toLp 2 (![(mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ).im, 0, 0] ⨯₃
@@ -168,23 +183,26 @@ theorem mvfderiv_coe_fundamentalVectorField (ξ : GroupLieAlgebra (𝓡 1) Circl
 
 variable (x : S²)
 
-/-- **The height moment map** of the rotations of the sphere about the first axis:
-`μ(x)(ξ) = x₀ Im (ι_* ξ)`, where `ι_* ξ` is the image of `ξ` under the derivative at `1` of the
-inclusion `Circle → ℂ`. Along the generator of `t ↦ exp (t i)` it is the height `x₀`
-(`TauCeti.SphereRotation.momentMap_apply_mfderiv_circleExp`). -/
+/-- *The height moment map* of the rotations of the sphere about the first axis:
+$`\mu(x)(\xi) = x_0 \operatorname{Im}(\iota_* \xi)`, where $`\iota_* \xi` is the image of $`\xi`
+under the derivative at $`1` of the inclusion {lean}`Circle → ℂ`. Along the generator of
+$`t \mapsto \exp(t i)` it is the height $`x_0`
+({forward}`TauCeti.SphereRotation.momentMap_apply_mfderiv_circleExp`). -/
 def momentMap : Module.Dual ℝ (GroupLieAlgebra (𝓡 1) Circle) :=
   (x : ℝ³) 0 • ℓ
 
-/-- The height moment map is the height times the functional `ℓ = Im ∘ ι_*`. -/
+/-- The height moment map is the height times the functional
+$`\ell = \operatorname{Im} \circ \iota_*`. -/
 theorem momentMap_def : momentMap x = (x : ℝ³) 0 • ℓ :=
   (rfl)
 
-/-- The value of the height moment map on `ξ` is `x₀ Im (ι_* ξ)`. -/
+/-- The value of the height moment map on {lean}`ξ` is $`x_0 \operatorname{Im}(\iota_* \xi)`. -/
 theorem momentMap_apply (ξ : GroupLieAlgebra (𝓡 1) Circle) :
     momentMap x ξ = (x : ℝ³) 0 * (mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ).im := by
   simp [momentMap_def]
 
-/-- **The moment map along the generator of the rotations** `t ↦ exp (t i)` is the height `x₀`. -/
+/-- *The moment map along the generator of the rotations* $`t \mapsto \exp(t i)` is the height
+$`x_0`. -/
 @[simp]
 theorem momentMap_apply_mfderiv_circleExp :
     momentMap x (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 (1 : ℝ)) = (x : ℝ³) 0 := by
@@ -204,8 +222,9 @@ private theorem momentMap_eq_momentMap_iff_apply_zero_eq {y : S²} :
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [momentMap_def, momentMap_def, h]⟩
   simpa using congr($h (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 (1 : ℝ)))
 
-/-- **The height is a moment map of the rotations**: the fundamental vector field of `ξ` is the
-Hamiltonian vector field of `x ↦ μ(x)(ξ) = x₀ Im (ι_* ξ)` for the area form of the sphere. -/
+/-- *The height is a moment map of the rotations*: the fundamental vector field of $`\xi` is the
+Hamiltonian vector field of $`x \mapsto \mu(x)(\xi) = x_0 \operatorname{Im}(\iota_* \xi)` for the
+area form of the sphere. -/
 theorem isMomentMap_momentMap :
     sphereAreaForm.IsMomentMap (InfinitesimalAction.fundamental (𝓡 1) Circle (𝓡 2) S²)
       momentMap := by
@@ -231,9 +250,9 @@ theorem isMomentMap_momentMap :
   rw [hlin]
   exact (contMDiff_inner_coe_sphere _).of_le le_top
 
-/-- **The rotating sphere is a Hamiltonian circle space**: the rotations of `S²` about the first
-axis preserve the area form, and the height `μ(x)(ξ) = x₀ Im (ι_* ξ)` is an invariant moment map
-of them. -/
+/-- *The rotating sphere is a Hamiltonian circle space*: the rotations of $`S^2` about the first
+axis preserve the area form, and the height $`\mu(x)(\xi) = x_0 \operatorname{Im}(\iota_* \xi)` is
+an invariant moment map of them. -/
 theorem hamiltonianTorusData_momentMap : sphereAreaForm.HamiltonianTorusData momentMap :=
   SmoothTwoForm.hamiltonianTorusData_iff.2
     ⟨mpullback_smul_sphereAreaForm, isMomentMap_momentMap, fun z _ ↦ momentMap_smul z⟩
@@ -245,27 +264,27 @@ private theorem finrank_eq_two_mul_finrank :
     finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 * finrank ℝ (EuclideanSpace ℝ (Fin 1)) := by
   simp
 
-/-- **The fibres of the height moment map are the orbits**: two points of the sphere have the same
+/-- *The fibres of the height moment map are the orbits*: two points of the sphere have the same
 moment image exactly when one is a rotation of the other. -/
 theorem momentMap_eq_momentMap_iff {y : S²} : momentMap x = momentMap y ↔ ∃ z : Circle, z • x = y :=
   hamiltonianTorusData_momentMap.apply_eq_apply_iff_exists_smul_eq isSymplectic_sphereAreaForm
     finrank_eq_two_mul_finrank x y
 
-/-- **Points of equal height differ by a rotation**: two points of the sphere have the same height
+/-- *Points of equal height differ by a rotation*: two points of the sphere have the same height
 exactly when one is a rotation of the other about the first axis. -/
 theorem exists_smul_eq_iff {y : S²} : (∃ z : Circle, z • x = y) ↔ (x : ℝ³) 0 = (y : ℝ³) 0 := by
   rw [← momentMap_eq_momentMap_iff, momentMap_eq_momentMap_iff_apply_zero_eq]
 
-/-- The north pole `e₀` of the sphere. -/
+/-- The north pole $`e_0` of the sphere. -/
 private def northPole : S² :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
 
-/-- The south pole `-e₀` of the sphere. -/
+/-- The south pole $`-e_0` of the sphere. -/
 private def southPole : S² :=
   ⟨-EuclideanSpace.single 0 1, by simp⟩
 
-/-- **The fixed points map onto the endpoints `±ℓ`**: the moment images of the two poles are
-`ℓ = Im ∘ ι_*` and `-ℓ`. -/
+/-- *The fixed points map onto the endpoints $`\pm\mathcal{l}`*: the moment images of the two poles
+are $`\ell = \operatorname{Im} \circ \iota_*` and $`-\mathcal{l}`. -/
 theorem image_momentMap_fixedPoints : momentMap '' MulAction.fixedPoints Circle S² = {ℓ, -ℓ} := by
   have hneg (f : Module.Dual ℝ (GroupLieAlgebra (𝓡 1) Circle)) : (-1 : ℝ) • f = -f :=
     neg_one_smul ℝ f
@@ -280,14 +299,15 @@ theorem image_momentMap_fixedPoints : momentMap '' MulAction.fixedPoints Circle 
     · exact ⟨northPole, by simp [northPole], by simp [momentMap_def, northPole]⟩
     · exact ⟨southPole, by simp [southPole], by simp [momentMap_def, southPole, hneg]⟩
 
-/-- **The moment polytope of the rotating sphere is a segment**: the image of the height moment
-map is the segment from `-ℓ` to `ℓ`, where `ℓ = Im ∘ ι_*`. -/
+/-- *The moment polytope of the rotating sphere is a segment*: the image of the height moment map is
+the segment from $`-\mathcal{l}` to $`\mathcal{l}`, where $`\ell = \operatorname{Im} \circ \iota_*`.
+-/
 theorem range_momentMap : range momentMap = segment ℝ (-ℓ) ℓ := by
   rw [isMomentMap_momentMap.range_eq_convexHull_image_fixedPoints isSymplectic_sphereAreaForm
       mpullback_smul_sphereAreaForm, image_momentMap_fixedPoints, convexHull_pair, segment_symm]
 
-/-- **The vertices of the moment polytope are the images of the poles**: the extreme points of the
-moment polytope of the rotating sphere are its two endpoints `±ℓ`. -/
+/-- *The vertices of the moment polytope are the images of the poles*: the extreme points of the
+moment polytope of the rotating sphere are its two endpoints $`\pm\mathcal{l}`. -/
 theorem extremePoints_convexHull_range_momentMap :
     (convexHull ℝ (range momentMap)).extremePoints ℝ = {ℓ, -ℓ} := by
   rw [← (isMomentMap_momentMap.bijOn_fixedPoints_extremePoints_convexHull_range

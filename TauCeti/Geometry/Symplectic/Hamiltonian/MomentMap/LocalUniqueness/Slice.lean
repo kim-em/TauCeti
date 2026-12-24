@@ -14,77 +14,86 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Slice
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic slices of a symplectic toric manifold over a point of its polytope
 
-Let a compact connected commutative Lie group `G`, such as a torus, act smoothly and effectively on
-a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map
-`μ : M → 𝔤*` and `dim M = 2 dim G`: a symplectic toric manifold. At a point `x` with stabilizer
-`K = G_x` and isotropy algebra `𝔨 = 𝔤_x`, the orbit tangent space `W = 𝔤 · x` is isotropic, and
-`K` acts on the symplectic slice `V = W^σ ⧸ W`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`) by linear symplectomorphisms
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`). This file shows that this
-representation is determined by the moment polytope near `μ(x)`.
+Let a compact connected commutative Lie group $`G`, such as a torus, act smoothly and effectively on
+a compact connected symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with
+moment map $`\mu : M \to \mathfrak{g}^*` and $`\dim M = 2 \dim G`: a symplectic toric manifold. At a
+point $`x` with stabilizer $`K = G_x` and isotropy algebra $`\mathfrak{k} = \mathfrak{g}_x`, the
+orbit tangent space $`W = \mathfrak{g} \cdot x` is isotropic, and $`K` acts on the symplectic slice
+$`V = W^{\sigma} / W` ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`) by linear
+symplectomorphisms ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`).
+This file shows that this representation is determined by the moment polytope near $`\mu(x)`.
 
-**The slice in weight coordinates.** In a weight chart of `K` at `x`, in which `K` rotates the
-coordinates `z_k` of `ℂⁿ` by characters `χ_k` with real weights `β_k ∈ 𝔨*`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_localCone_eq_add_range_weightMomentMap`), the orbit
-directions have no coordinates of nonzero weight. So the coordinate space `ℂ^ι` of the nonzero
-weights lies in `W^σ`, and the standard symplectic form restricts to `σ_x` on it. There are
-`dim 𝔨` nonzero weights, forming a basis of `𝔨*` (`TauCeti.bijective_pi_of_weightChart`), and
-`dim V = 2 dim 𝔨`, so `ℂ^ι` maps isomorphically onto the slice: `V` is the weight model `ℂ^ι` with
-characters `χ_k`, `k ∈ ι`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_linearEquiv_symplecticSlice_weightRotation`).
-Effectiveness makes `K` act faithfully on it, and the local cone of Hilgert, Neeb and Plank at `x`
-(`TauCeti.localCone`) restricts on `𝔨` to the image of the weight moment map.
+*The slice in weight coordinates.* In a weight chart of $`K` at $`x`, in which $`K` rotates the
+coordinates $`z_k` of $`\mathbb{C}^n` by characters $`\chi_k` with real weights
+$`\beta_k \in \mathfrak{k}^*`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_localCone_eq_add_range_weightMomentMap`), the orbit
+directions have no coordinates of nonzero weight. So the coordinate space $`\mathbb{C}^{\iota}` of
+the nonzero weights lies in $`W^{\sigma}`, and the standard symplectic form restricts to $`\sigma_x`
+on it. There are $`\dim \mathfrak{k}` nonzero weights, forming a basis of $`\mathfrak{k}^*`
+({name}`TauCeti.bijective_pi_of_weightChart`), and $`\dim V = 2 \dim \mathfrak{k}`, so
+$`\mathbb{C}^{\iota}` maps isomorphically onto the slice: $`V` is the weight model
+$`\mathbb{C}^{\iota}` with characters $`\chi_k`, $`k \in \iota`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_linearEquiv_symplecticSlice_weightRotation`).
+Effectiveness makes $`K` act faithfully on it, and the local cone of Hilgert, Neeb and Plank at $`x`
+({name}`TauCeti.localCone`) restricts on $`\mathfrak{k}` to the image of the weight moment map.
 
-**Comparing two points.** Let `x₁ ∈ M₁` and `x₂ ∈ M₂` be points of two symplectic toric manifolds
-for the same group, with the same moment image `c`, near which the two polytopes agree. Then
-`x₁` and `x₂` have the same isotropy algebra, stabilizer and local cone
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.isotropy_eq_of_convexHull_range_eventuallyEq`,
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`). So
-the two weight bases of `𝔨*` have the same moment image, and since both actions are faithful, the
-same elements of `𝔨` act trivially through them. A weight basis is determined by these two data
-(`TauCeti.exists_equiv_apply_eq_of_range_weightMomentMap_eq`), so the weights at `x₁` and `x₂`
-agree up to relabelling, hence so do the characters, as `K` is the exponential of `𝔨`. Relabelling
-the coordinates gives a `K`-equivariant linear symplectomorphism between the two symplectic slices
-(`exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq` in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`).
+*Comparing two points.* Let $`x_1 \in M_1` and $`x_2 \in M_2` be points of two symplectic toric
+manifolds for the same group, with the same moment image $`c`, near which the two polytopes agree.
+Then $`x_1` and $`x_2` have the same isotropy algebra, stabilizer and local cone
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.isotropy_eq_of_convexHull_range_eventuallyEq`,
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`).
+So the two weight bases of $`\mathfrak{k}^*` have the same moment image, and since both actions are
+faithful, the same elements of $`\mathfrak{k}` act trivially through them. A weight basis is
+determined by these two data ({name}`TauCeti.exists_equiv_apply_eq_of_range_weightMomentMap_eq`), so
+the weights at $`x_1` and $`x_2` agree up to relabelling, hence so do the characters, as $`K` is the
+exponential of $`\mathfrak{k}`. Relabelling the coordinates gives a $`K`-equivariant linear
+symplectomorphism between the two symplectic slices
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq)}`exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq`
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`).
 
-**Local uniqueness at every point.** This is the linear datum that
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice`
-takes to compare neighbourhoods of the orbits of `x₁` and `x₂`. Together with the common
-stabilizer and moment value, it gives a `G`-equivariant symplectomorphism from an invariant
-neighbourhood of `x₁` into `M₂`, sending `x₁` to `x₂` and intertwining the moment maps
-(`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq` in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`). So a symplectic toric manifold is determined near
-each orbit by its moment polytope near the image of that orbit, at vertices, over the interior and
-over the relative interiors of all other faces alike: these are the local models glued in the
-uniqueness half of Delzant's classification.
+*Local uniqueness at every point.* This is the linear datum that
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice`
+takes to compare neighbourhoods of the orbits of $`x_1` and $`x_2`. Together with the common
+stabilizer and moment value, it gives a $`G`-equivariant symplectomorphism from an invariant
+neighbourhood of $`x_1` into $`M_2`, sending $`x_1` to $`x_2` and intertwining the moment maps
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq)}`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). So a symplectic toric manifold
+is determined near each orbit by its moment polytope near the image of that orbit, at vertices, over
+the interior and over the relative interiors of all other faces alike: these are the local models
+glued in the uniqueness half of Delzant's classification.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `finrank_symplecticSlice`: the symplectic slice at `x` has dimension `2 dim 𝔤_x`.
-* `exists_linearEquiv_symplecticSlice_weightRotation`: the symplectic slice at a point of a
-  symplectic toric manifold is a faithful weight model whose weights form a basis of the dual of
-  the isotropy algebra, and whose moment image is the local cone on the isotropy algebra.
-* `exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq`: polytopes agreeing near a
-  common value give equivariantly symplectomorphic symplectic slices there.
-* `exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`: polytopes agreeing near a common
-  value give equivariantly symplectomorphic neighbourhoods of the orbits over it, compatibly with
-  the moment maps.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.finrank_symplecticSlice)}`finrank_symplecticSlice`:
+  the symplectic slice at $`x` has dimension $`2 \dim \mathfrak{g}_x`.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_linearEquiv_symplecticSlice_weightRotation)}`exists_linearEquiv_symplecticSlice_weightRotation`:
+  the symplectic slice at a point of a symplectic toric manifold is a faithful weight model whose
+  weights form a basis of the dual of the isotropy algebra, and whose moment image is the local cone
+  on the isotropy algebra.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq)}`exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq`:
+  polytopes agreeing near a common value give equivariantly symplectomorphic symplectic slices
+  there.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq)}`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`:
+  polytopes agreeing near a common value give equivariantly symplectomorphic neighbourhoods of the
+  orbits over it, compatibly with the moment maps.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (local models over the faces of the
   polytope).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Theorem 4.1 (the local cones of a moment map).
 -/
 
@@ -123,9 +132,9 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ G] [CompactSpace
   [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] [T2Space M] [CompactSpace M]
   [PreconnectedSpace M] [FaithfulSMul G M] in
 include I in
-/-- **The differential of an equivariant weight chart.** If the stabilizer of `x` acts in a chart
-at `x` by the rotations of characters `χ_k`, the differential of the chart at `x` intertwines the
-tangent action of `g ∈ G_x` with the rotation by `χ(g)`. -/
+/-- *The differential of an equivariant weight chart.* If the stabilizer of {lean}`x` acts in a
+chart at {lean}`x` by the rotations of characters $`\chi_k`, the differential of the chart at
+{lean}`x` intertwines the tangent action of $`g \in G_x` with the rotation by $`\chi(g)`. -/
 private theorem mfderiv_chart_mfderiv_smul (hx : x ∈ chart.source)
     (hequiv : ∀ g : MulAction.stabilizer G x, ∀ y ∈ chart.source, (g : G) • y ∈ chart.source ∧
       chart ((g : G) • y) = weightRotation (fun k ↦ Complex.arg (χ k g)) (chart y))
@@ -161,11 +170,12 @@ private theorem mfderiv_chart_mfderiv_smul (hx : x ∈ chart.source)
 
 omit [I.Boundaryless] [CompactSpace G] [I'.Boundaryless] [T2Space M] [CompactSpace M]
   [PreconnectedSpace M] [FaithfulSMul G M] in
-/-- **The symplectic slice in a weight chart.** Let `chart` be a symplectic chart at `x` in which
-the stabilizer of `x` acts by the rotations of characters `χ_k`, and let `s` be a set of
-coordinates on which the orbit directions `d chart (ξ_M x)` vanish. If `ℂ^s` has the dimension of
-the symplectic slice, then `z ↦ [d chart⁻¹ z]` identifies `ℂ^s`, extended by zero, with the slice,
-symplectically and equivariantly for the rotations by `χ_k`, `k ∈ s`. -/
+/-- *The symplectic slice in a weight chart.* Let {lean}`chart` be a symplectic chart at {lean}`x`
+in which the stabilizer of {lean}`x` acts by the rotations of characters $`\chi_k`, and let
+{lean}`s` be a set of coordinates on which the orbit directions $`d\,\operatorname{chart}(\xi_M(x))`
+vanish. If $`\mathbb{C}^s` has the dimension of the symplectic slice, then
+$`z \mapsto [d\,\operatorname{chart}^{-1}(z)]` identifies $`\mathbb{C}^s`, extended by zero, with
+the slice, symplectically and equivariantly for the rotations by $`\chi_k`, $`k \in s`. -/
 private theorem exists_linearEquiv_symplecticSlice_of_weightChart (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) (hx : x ∈ chart.source)
@@ -240,10 +250,10 @@ private theorem exists_linearEquiv_symplecticSlice_of_weightChart (hσ : σ.IsNo
     by_cases hk : k ∈ s <;> simp [hk]
 
 omit [CompactSpace G] [T2Space M] [FaithfulSMul G M] in
-/-- **The dimension of the symplectic slice of a symplectic toric manifold.** Let a commutative
-Lie group `G` act smoothly on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with invariant moment map `μ` and `dim M = 2 dim G`. Then the symplectic slice at
-every point `x` has dimension `2 dim 𝔤_x`. -/
+/-- *The dimension of the symplectic slice of a symplectic toric manifold.* Let a commutative Lie
+group {lean}`G` act smoothly on a compact connected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with invariant moment map {lean}`μ` and $`\dim M = 2 \dim G`. Then
+the symplectic slice at every point {lean}`x` has dimension $`2 \dim \mathfrak{g}_x`. -/
 theorem finrank_symplecticSlice (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     finrank ℝ (hσ.isNondegenerate.SymplecticSlice (InfinitesimalAction.fundamental I G I' M) x) =
@@ -260,9 +270,9 @@ theorem finrank_symplecticSlice (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSym
   omega
 
 omit [CompactSpace G] [T2Space M] [FaithfulSMul G M] in
-/-- **The weights of nonzero weight form a basis.** In a weight chart at `x` of the stabilizer of
-`x`, in which the characters of nonzero weight separate the elements of the stabilizer, the
-nonzero weights read on the isotropy algebra `F` form a basis of `F*`. -/
+/-- *The weights of nonzero weight form a basis.* In a weight chart at {lean}`x` of the stabilizer
+of {lean}`x`, in which the characters of nonzero weight separate the elements of the stabilizer, the
+nonzero weights read on the isotropy algebra {lean}`F` form a basis of $`F^*`. -/
 private theorem bijective_pi_of_weightChart_stabilizer [T2Space G] (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {F : Submodule ℝ E}
     (hF : ∀ ξ, ξ ∈ (InfinitesimalAction.fundamental I G I' M).isotropy x ↔ ξ ∈ F)
@@ -304,11 +314,11 @@ private theorem bijective_pi_of_weightChart_stabilizer [T2Space G] (h : σ.Hamil
 
 omit [I.Boundaryless] [CompactSpace G] [I'.Boundaryless] [T2Space M] [CompactSpace M]
   [PreconnectedSpace M] [FaithfulSMul G M] in
-/-- **The local cone read on the isotropy algebra.** If the local cone at `x` is the annihilator
-of the isotropy algebra `F` plus the image of the weight moment map of weights `βₖ ∈ 𝔤*`, then a
-covector lies in it exactly when its restriction to `F` lies in the image of the weight moment map
-of the restricted weights `βₖ|_F`, of which only those with `k ∈ s` need to be kept when the others
-vanish. -/
+/-- *The local cone read on the isotropy algebra.* If the local cone at {lean}`x` is the annihilator
+of the isotropy algebra {lean}`F` plus the image of the weight moment map of weights
+$`\beta_k \in \mathfrak{g}^*`, then a covector lies in it exactly when its restriction to {lean}`F`
+lies in the image of the weight moment map of the restricted weights $`\beta_k|_F`, of which only
+those with $`k \in s` need to be kept when the others vanish. -/
 private theorem mem_localCone_iff_comp_mem_range {F : Submodule ℝ E}
     (hF : ∀ ξ, ξ ∈ (InfinitesimalAction.fundamental I G I' M).isotropy x ↔ ξ ∈ F)
     {βE : Fin n → StrongDual ℝ E} (hcone : localCone I' μ x =
@@ -330,20 +340,21 @@ private theorem mem_localCone_iff_comp_mem_range {F : Submodule ℝ E}
     range_weightMomentMap_of_forall_notMem_eq_zero s hs]
   exact Iff.rfl
 
-/-- **The symplectic slice of a symplectic toric manifold is a faithful weight model.** Let a
-compact commutative Lie group `G` act smoothly and effectively on a compact connected symplectic
-manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ` and `dim M = 2 dim G`, and
-let `x ∈ M`, with isotropy algebra `𝔤_x` given as a subspace `F` of the model space of `𝔤`. Then
-there are characters `χ_k` of the stabilizer `G_x` and weights `β_k ∈ F*`, indexed by a finite type
-`ι`, and a linear symplectomorphism `S` from `ℂ^ι` onto the symplectic slice at `x`, such that:
+/-- *The symplectic slice of a symplectic toric manifold is a faithful weight model.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ` and
+$`\dim M = 2 \dim G`, and let $`x \in M`, with isotropy algebra $`\mathfrak{g}_x` given as a
+subspace {lean}`F` of the model space of $`\mathfrak{g}`. Then there are characters $`\chi_k` of the
+stabilizer $`G_x` and weights $`\beta_k \in F^*`, indexed by a finite type $`\iota`, and a linear
+symplectomorphism $`S` from $`\mathbb{C}^{\iota}` onto the symplectic slice at {lean}`x`, such that:
 
-* `S` intertwines the rotation of `ℂ^ι` by the characters `χ_k(g)` with the action of `g ∈ G_x`
-  on the slice;
-* `χ_k (exp η) = e^{i β_k(η)}` for `η ∈ F`;
-* the characters separate the elements of `G_x`: only `1` is in the kernel of all of them;
-* the weights form a basis of `F*`;
-* a covector `ν ∈ 𝔤*` lies in the local cone at `x` exactly when its restriction to `F` lies in
-  the image of the weight moment map of the `β_k`. -/
+* $`S` intertwines the rotation of $`\mathbb{C}^{\iota}` by the characters $`\chi_k(g)` with the
+  action of $`g \in G_x` on the slice;
+* $`\chi_k(\exp(\eta)) = e^{i \beta_k(\eta)}` for $`\eta \in F`;
+* the characters separate the elements of $`G_x`: only $`1` is in the kernel of all of them;
+* the weights form a basis of $`F^*`;
+* a covector $`\nu \in \mathfrak{g}^*` lies in the local cone at {lean}`x` exactly when its
+  restriction to {lean}`F` lies in the image of the weight moment map of the $`\beta_k`. -/
 theorem exists_linearEquiv_symplecticSlice_weightRotation [T2Space G]
     (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) {F : Submodule ℝ E}
@@ -419,9 +430,9 @@ end Slice
 section Compare
 
 omit [TopologicalSpace G] [CompactSpace G] in
-/-- If the characters at a first point separate the elements of its stabilizer, an element `η` of
-the common isotropy algebra whose weights at the first point all lie in `2πℤ` has all its weights
-at a second point in `2πℤ`: its exponential is `1`. -/
+/-- If the characters at a first point separate the elements of its stabilizer, an element {lean}`η`
+of the common isotropy algebra whose weights at the first point all lie in $`2\pi\mathbb{Z}` has all
+its weights at a second point in $`2\pi\mathbb{Z}`: its exponential is $`1`. -/
 private theorem circleExp_eq_one_of_forall_circleExp_eq_one {F : Type*} {K₁ K₂ : Subgroup G}
     {ι₁ ι₂ : Type*} {χ₁ : ι₁ → K₁ →* Circle} {χ₂ : ι₂ → K₂ →* Circle} {β₁ : ι₁ → F → ℝ}
     {β₂ : ι₂ → F → ℝ} {exp : F → G} (h₁ : ∀ η, exp η ∈ K₁) (h₂ : ∀ η, exp η ∈ K₂)
@@ -435,10 +446,10 @@ private theorem circleExp_eq_one_of_forall_circleExp_eq_one {F : Type*} {K₁ K�
   rw [← hχ₂, h', map_one]
 
 omit [TopologicalSpace G] [CompactSpace G] in
-/-- **Faithful weight models with a common exponential have the same kernel.** If the characters
-at two points separate the elements of their stabilizers, and are read on a common space `F`
-through the same exponential with real weights `β₁` and `β₂`, then the same elements of `F` act
-trivially through the two weight models. -/
+/-- *Faithful weight models with a common exponential have the same kernel.* If the characters at
+two points separate the elements of their stabilizers, and are read on a common space {lean}`F`
+through the same exponential with real weights {lean}`β₁` and {lean}`β₂`, then the same elements of
+{lean}`F` act trivially through the two weight models. -/
 private theorem weightRotation_eq_id_iff_of_faithful {F : Type*} {K₁ K₂ : Subgroup G}
     {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {χ₁ : ι₁ → K₁ →* Circle} {χ₂ : ι₂ → K₂ →* Circle}
     {β₁ : ι₁ → F → ℝ} {β₂ : ι₂ → F → ℝ} {exp : F → G} (h₁ : ∀ η, exp η ∈ K₁)
@@ -466,13 +477,13 @@ variable [PreconnectedSpace G]
   [FaithfulSMul G M₂] {σ₂ : SmoothTwoForm 𝓘(ℝ, E₂) M₂}
   {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Polytopes agreeing near a common value have isomorphic symplectic slices there.** Let a
-compact connected commutative Lie group `G` act smoothly and effectively on compact connected
-symplectic manifolds `M₁` and `M₂` without boundary, preserving the forms, with moment maps `μ₁` and
-`μ₂` and `dim M₁ = dim M₂ = 2 dim G`, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same moment image
-`c`, near which the two moment polytopes agree. Then there is a linear symplectomorphism `B` from
-the symplectic slice at `x₁` onto the symplectic slice at `x₂` which intertwines the actions of
-their common stabilizer. -/
+/-- *Polytopes agreeing near a common value have isomorphic symplectic slices there.* Let a compact
+connected commutative Lie group {lean}`G` act smoothly and effectively on compact connected
+symplectic manifolds {lean}`M₁` and {lean}`M₂` without boundary, preserving the forms, with moment
+maps {lean}`μ₁` and {lean}`μ₂` and $`\dim M_1 = \dim M_2 = 2 \dim G`, and let $`x_1 \in M_1` and
+$`x_2 \in M_2` have the same moment image $`c`, near which the two moment polytopes agree. Then
+there is a linear symplectomorphism $`B` from the symplectic slice at {lean}`x₁` onto the symplectic
+slice at {lean}`x₂` which intertwines the actions of their common stabilizer. -/
 theorem exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)
@@ -544,13 +555,14 @@ theorem exists_linearEquiv_symplecticSlice_of_convexHull_range_eventuallyEq
       (stdSymplecticForm_weightReindex e))).trans hS₂, fun g hg₁ hg₂ ↦
       trans_weightReindex_trans_apply e S₁ S₂ (hθ g hg₁ hg₂) (hS₁g _) (hS₂g _)⟩
 
-/-- **Symplectic toric manifolds are locally determined by their polytopes.** Let a compact
-connected commutative Lie group `G` act smoothly and effectively on compact connected symplectic
-manifolds `M₁` and `M₂` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂` and
-`dim M₁ = dim M₂ = 2 dim G`, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same moment image, near
-which the two moment polytopes agree. Then there is a `G`-equivariant partial diffeomorphism `Φ`
-from a `G`-invariant neighbourhood of `x₁` into `M₂` with `Φ x₁ = x₂`, which pulls `σ₂` back to
-`σ₁` and satisfies `μ₂ ∘ Φ = μ₁` on its source. -/
+/-- *Symplectic toric manifolds are locally determined by their polytopes.* Let a compact connected
+commutative Lie group {lean}`G` act smoothly and effectively on compact connected symplectic
+manifolds {lean}`M₁` and {lean}`M₂` without boundary, preserving the forms, with moment maps
+{lean}`μ₁` and {lean}`μ₂` and $`\dim M_1 = \dim M_2 = 2 \dim G`, and let $`x_1 \in M_1` and
+$`x_2 \in M_2` have the same moment image, near which the two moment polytopes agree. Then there is
+a {lean}`G`-equivariant partial diffeomorphism $`\Phi` from a {lean}`G`-invariant neighbourhood of
+{lean}`x₁` into {lean}`M₂` with $`\Phi x_1 = x_2`, which pulls {lean}`σ₂` back to {lean}`σ₁` and
+satisfies $`\mu_2 \circ \Phi = \mu_1` on its source. -/
 theorem exists_partialDiffeomorph_of_convexHull_range_eventuallyEq
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)

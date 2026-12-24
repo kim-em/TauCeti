@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
 public import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyapunov stability at a strict minimum of the energy
 
-Let `H` be a Hamiltonian on a finite-dimensional symplectic vector space `(V, ω)`, continuous near
-a point `x` at which it has a strict local minimum. Then `x` is a **Lyapunov stable** point of the
-Hamiltonian vector field `X_H`: for every neighbourhood `U` of `x`, every integral curve of `X_H`
-along which `H` is differentiable, passing close enough to `x`, stays in `U` for all times at which
-it is defined, in the past as well as in the future
-(`TauCeti.SymplecticForm.eventually_forall_mem_of_strictLocalMin`). This is the
-Lagrange–Dirichlet theorem. It needs no nondegeneracy of the minimum and no completeness of `X_H`.
+Let $`H` be a Hamiltonian on a finite-dimensional symplectic vector space $`(V, \omega)`, continuous
+near a point $`x` at which it has a strict local minimum. Then $`x` is a *Lyapunov stable* point of
+the Hamiltonian vector field $`X_H`: for every neighbourhood $`U` of $`x`, every integral curve of
+$`X_H` along which $`H` is differentiable, passing close enough to $`x`, stays in $`U` for all times
+at which it is defined, in the past as well as in the future
+({forward}`TauCeti.SymplecticForm.eventually_forall_mem_of_strictLocalMin`). This is the
+Lagrange–Dirichlet theorem. It needs no nondegeneracy of the minimum and no completeness of $`X_H`.
 
 The proof combines conservation of energy along integral curves
-(`TauCeti.SymplecticForm.apply_eq_of_hasDerivWithinAt_hamiltonianVectorField`) with the topological
-fact that, near a strict local minimum, a connected set through `y` on which `H` stays at most
-`H y` cannot leave a given neighbourhood
-(`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`).
+({name}`TauCeti.SymplecticForm.apply_eq_of_hasDerivWithinAt_hamiltonianVectorField`) with the
+topological fact that, near a strict local minimum, a connected set through $`y` on which $`H` stays
+at most $`H(y)` cannot leave a given neighbourhood
+({name}`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`).
 
-When `H` is differentiable at `x`, a strict local minimum is a critical point, so `x` is an
-equilibrium of `X_H`. The same argument applies to a strict local maximum, by replacing `H` with
-`-H`, whose Hamiltonian vector field is `-X_H`.
+When $`H` is differentiable at $`x`, a strict local minimum is a critical point, so $`x` is an
+equilibrium of $`X_H`. The same argument applies to a strict local maximum, by replacing $`H` with
+$`-H`, whose Hamiltonian vector field is $`-X_H`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.eventually_forall_mem_of_strictLocalMin`: integral curves of `X_H`
-  starting near a strict local minimum of `H` stay in any given neighbourhood of it.
+* {forward}`TauCeti.SymplecticForm.eventually_forall_mem_of_strictLocalMin`: integral curves of
+  $`X_H` starting near a strict local minimum of $`H` stay in any given neighbourhood of it.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 25 (stability of equilibria at a minimum of the
   potential energy).
 * M. W. Hirsch, S. Smale, R. L. Devaney, *Differential Equations, Dynamical Systems, and an
@@ -51,10 +54,11 @@ open Filter Set Topology
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Lagrange–Dirichlet stability.** Let `H` be continuous on a neighbourhood `s` of `x` and have
-a strict local minimum at `x`. For every neighbourhood `U` of `x`, if `y` is close enough to `x`,
-every integral curve `γ` of the Hamiltonian vector field `X_H` on a preconnected open set of times
-`T` which passes through `y`, and along which `H` is differentiable, stays in `U` for all `t ∈ T`.
+/-- *Lagrange–Dirichlet stability.* Let {lean}`H` be continuous on a neighbourhood {lean}`s` of
+{lean}`x` and have a strict local minimum at {lean}`x`. For every neighbourhood {lean}`U` of
+{lean}`x`, if $`y` is close enough to {lean}`x`, every integral curve $`\gamma` of the Hamiltonian
+vector field $`X_H` on a preconnected open set of times $`T` which passes through $`y`, and along
+which {lean}`H` is differentiable, stays in {lean}`U` for all $`t \in T`.
 -/
 theorem eventually_forall_mem_of_strictLocalMin (ω : SymplecticForm V) {H : V → ℝ} {x : V}
     {s : Set V} (hs : s ∈ 𝓝 x) (hH : ContinuousOn H s) (hmin : ∀ᶠ y in 𝓝[≠] x, H x < H y)

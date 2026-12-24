@@ -14,80 +14,91 @@ import TauCeti.GroupTheory.GroupAction.SubMulAction
 import TauCeti.Topology.Algebra.GroupAction.OpenPartialHomeomorph
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 import TauCeti.Topology.Maps.IsEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local charts of a singular reduced space
 
-Let a Lie group `G` act smoothly and properly on a manifold `M`, preserving a closed two-form `σ`
-with a coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `p ∈ M` be a point at which `σ` is
-nondegenerate, with stabilizer `K = G_p` and moment value `ν = μ(p)` fixed by the coadjoint action
-of `G`, for instance `ν = 0`. The singular reduced space at `ν` is the orbit space `μ⁻¹(ν) / G`,
-here the orbit space of the preimage `μ⁻¹(O)` of the coadjoint orbit `O = {ν}`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`). It is in general not
-a manifold. This file shows, under the hypotheses of the Marle–Guillemin–Sternberg normal form
-at `p` (an adapted symplectic splitting of `T_pM` with complements `𝔪` and `𝔮` in the Lie
-algebra, and the conditions on the moment map of the local model), that near the orbit of `p` it
-is modelled on the reduced space of the symplectic slice: a neighbourhood of `G · p` in
-`μ⁻¹(ν) / G` is homeomorphic to a neighbourhood of the origin in `μ_V⁻¹(0) / K`, where `V` is
-the symplectic slice at `p` and `μ_V` the quadratic moment map of the linear action of `K` on it
-(`TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction`).
-The homeomorphism sends `G · p` to `K · 0` and preserves orbit types: if `G · x` goes to `K · v`,
-then the stabilizer `G_x` is conjugate in `G` to the stabilizer `K_v`. So `G_x` and `K_v` have the
-same conjugacy class in `G`, and a `G`-orbit-type stratum of the reduced space is carried into a
-union of `K`-orbit-type strata of the model.
+Let a Lie group $`G` act smoothly and properly on a manifold $`M`, preserving a closed two-form
+$`\sigma` with a coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`p \in M`
+be a point at which $`\sigma` is nondegenerate, with stabilizer $`K = G_p` and moment value
+$`\nu = \mu(p)` fixed by the coadjoint action of $`G`, for instance $`\nu = 0`. The singular reduced
+space at $`\nu` is the orbit space $`\mu^{-1}(\nu) / G`, here the orbit space of the preimage
+$`\mu^{-1}(O)` of the coadjoint orbit $`O = \{\nu\}`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitPreimageSubMulAction`). It is in general
+not a manifold. This file shows, under the hypotheses of the Marle–Guillemin–Sternberg normal form
+at $`p` (an adapted symplectic splitting of $`T_pM` with complements $`\mathfrak{m}` and
+$`\mathfrak{q}` in the Lie algebra, and the conditions on the moment map of the local model), that
+near the orbit of $`p` it is modelled on the reduced space of the symplectic slice: a neighbourhood
+of $`G \cdot p` in $`\mu^{-1}(\nu) / G` is homeomorphic to a neighbourhood of the origin in
+$`\mu_V^{-1}(0) / K`, where $`V` is the symplectic slice at $`p` and $`\mu_V` the quadratic moment
+map of the linear action of $`K` on it
+({forward}`TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction`).
+The homeomorphism sends $`G \cdot p` to $`K \cdot 0` and preserves orbit types: if $`G \cdot x` goes
+to $`K \cdot v`, then the stabilizer $`G_x` is conjugate in $`G` to the stabilizer $`K_v`. So $`G_x`
+and $`K_v` have the same conjugacy class in $`G`, and a $`G`-orbit-type stratum of the reduced space
+is carried into a union of $`K`-orbit-type strata of the model.
 
-**The model.** By the Marle–Guillemin–Sternberg normal form
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), a
-`G`-invariant open neighbourhood `U` of `p` is carried by a `G`-equivariant diffeomorphism `Φ` onto
-an open subset of the local model `Y = G ×_K (𝔪* × V)`, intertwining `μ` with the moment map `μ_Y`
-of the model. At a coadjoint-fixed value the level of `μ_Y` is `G ×_K ({0} × μ_V⁻¹(0))`
-(`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`). The orbit space `Y / G` is
-`(𝔪* × V) / K` (`TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`), and
-`v ↦ (0, v)` embeds `μ_V⁻¹(0) / K` into it (`MulActionHom.isEmbedding_orbitRelQuotientMap`). So
-`[v] ↦ G · [1, 0, v]` embeds `μ_V⁻¹(0) / K` into `Y / G`, with image the orbits in the level of
-`μ_Y`.
+*The model.* By the Marle–Guillemin–Sternberg normal form
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), a
+$`G`-invariant open neighbourhood $`U` of $`p` is carried by a $`G`-equivariant diffeomorphism
+$`\Phi` onto an open subset of the local model $`Y = G \times_K (\mathfrak{m}^* \times V)`,
+intertwining $`\mu` with the moment map $`\mu_Y` of the model. At a coadjoint-fixed value the level
+of $`\mu_Y` is $`G \times_K (\{0\} \times \mu_V^{-1}(0))`
+({name}`TauCeti.CotangentBundle.balancedProductInducedMomentMap_eq_iff`). The orbit space $`Y / G`
+is $`(\mathfrak{m}^* \times V) / K`
+({name}`TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`), and
+$`v \mapsto (0, v)` embeds $`\mu_V^{-1}(0) / K` into it
+({name}`MulActionHom.isEmbedding_orbitRelQuotientMap`). So $`[v] \mapsto G \cdot [1, 0, v]` embeds
+$`\mu_V^{-1}(0) / K` into $`Y / G`, with image the orbits in the level of $`\mu_Y`.
 
-**The chart.** The `G`-invariant set `μ⁻¹(ν) ∩ U` maps into `Y / G` by `x ↦ G · Φ(x)`. This induces
-an embedding of `(μ⁻¹(ν) ∩ U) / G` (`MulActionHom.isEmbedding_orbitRelQuotientMap`), whose image is
-the part of the image of `μ_V⁻¹(0) / K` lying in the open set of orbits meeting `Φ(U)`. The two
-embeddings therefore differ by an open embedding of `(μ⁻¹(ν) ∩ U) / G` into `μ_V⁻¹(0) / K`
-(`Topology.IsEmbedding.isOpenEmbedding_invFun_comp`), and `(μ⁻¹(ν) ∩ U) / G` is an open subset of
-`μ⁻¹(ν) / G` (`MulActionHom.isOpenEmbedding_orbitRelQuotientMap`). Composing the inverse of the
-second with the first gives the chart.
+*The chart.* The $`G`-invariant set $`\mu^{-1}(\nu) \cap U` maps into $`Y / G` by
+$`x \mapsto G \cdot \Phi(x)`. This induces an embedding of $`(\mu^{-1}(\nu) \cap U) / G`
+({name}`MulActionHom.isEmbedding_orbitRelQuotientMap`), whose image is the part of the image of
+$`\mu_V^{-1}(0) / K` lying in the open set of orbits meeting $`\Phi(U)`. The two embeddings
+therefore differ by an open embedding of $`(\mu^{-1}(\nu) \cap U) / G` into $`\mu_V^{-1}(0) / K`
+({name}`Topology.IsEmbedding.isOpenEmbedding_invFun_comp`), and $`(\mu^{-1}(\nu) \cap U) / G` is an
+open subset of $`\mu^{-1}(\nu) / G` ({name}`MulActionHom.isOpenEmbedding_orbitRelQuotientMap`).
+Composing the inverse of the second with the first gives the chart.
 
-**Orbit types.** `Φ` is injective and equivariant on `U`, so it preserves stabilizers
-(`TauCeti.MulAction.stabilizer_eq_of_injective`), and the stabilizer of `[1, 0, v]` in `G` is that
-of `(0, v)`, hence of `v`, in `K` (`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`).
+*Orbit types.* $`\Phi` is injective and equivariant on $`U`, so it preserves stabilizers
+({name}`TauCeti.MulAction.stabilizer_eq_of_injective`), and the stabilizer of $`[1, 0, v]` in $`G`
+is that of $`(0, v)`, hence of $`v`, in $`K`
+({name}`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`).
 
 ## At a locally closed coadjoint orbit
 
-When `ν` is not fixed by the coadjoint action, the reduced space is `μ⁻¹(O) / G` for the coadjoint
-orbit `O` of `ν`. If `O` is locally closed in `𝔤*`, `G` is σ-compact and the model is chosen with
-`R` vanishing on the complement `𝔮` (with `𝔤_ν + 𝔮 = 𝔤`), the normal form can be restricted so
-that it carries `μ⁻¹(O)` onto the same set `G ×_K ({0} × μ_V⁻¹(0))` of the model
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`). The chart
-construction above only uses this description of the points of `μ⁻¹(O)` in the source of `Φ`, so
-it gives a chart of `μ⁻¹(O) / G` at `G · p` with values in the same reduced space `μ_V⁻¹(0) / K`
-of the slice, again preserving orbit types
-(`exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed`, in
-the namespace `TauCeti.CotangentBundle`).
+When $`\nu` is not fixed by the coadjoint action, the reduced space is $`\mu^{-1}(O) / G` for the
+coadjoint orbit $`O` of $`\nu`. If $`O` is locally closed in $`\mathfrak{g}^*`, $`G` is σ-compact
+and the model is chosen with $`R` vanishing on the complement $`\mathfrak{q}` (with
+$`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`), the normal form can be restricted so that it
+carries $`\mu^{-1}(O)` onto the same set $`G \times_K (\{0\} \times \mu_V^{-1}(0))` of the model
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_apply_mem_range_orbitMap_iff`). The chart
+construction above only uses this description of the points of $`\mu^{-1}(O)` in the source of
+$`\Phi`, so it gives a chart of $`\mu^{-1}(O) / G` at $`G \cdot p` with values in the same reduced
+space $`\mu_V^{-1}(0) / K` of the slice, again preserving orbit types
+({forward (full := TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed)}`exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed`,
+in the namespace {name}`TauCeti.CotangentBundle`).
 
 ## Main results
 
-* `TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction`:
-  a chart of the singular reduced space `μ⁻¹(ν) / G` at `G · p` with values in the reduced space
-  `μ_V⁻¹(0) / K` of the symplectic slice, sending `G · p` to `K · 0` and preserving orbit types.
-* `exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed`, in
-  the namespace `TauCeti.CotangentBundle`: the same chart of `μ⁻¹(O) / G` for a locally closed
-  coadjoint orbit `O` of `ν`, which need not be fixed by the coadjoint action.
+* {forward}`TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction`:
+  a chart of the singular reduced space $`\mu^{-1}(\nu) / G` at $`G \cdot p` with values in the
+  reduced space $`\mu_V^{-1}(0) / K` of the symplectic slice, sending $`G \cdot p` to $`K \cdot 0`
+  and preserving orbit types.
+* {forward (full := TauCeti.CotangentBundle.exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed)}`exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed`,
+  in the namespace {name}`TauCeti.CotangentBundle`: the same chart of $`\mu^{-1}(O) / G` for a
+  locally closed coadjoint orbit $`O` of $`\nu`, which need not be fixed by the coadjoint action.
 
 ## References
 
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, p. 8 (reduction at a locally closed coadjoint orbit), Corollary 14 and
   Theorem 15 (the reduced space near an orbit is modelled on the reduced space of the symplectic
   slice).
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2 (the local model of the zero level and its reduced space).
 -/
 
@@ -110,7 +121,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {K : Subgroup G}
   {𝔪 : Type*} [NormedAddCommGroup 𝔪] [NormedSpace ℝ 𝔪] {V : Type*} [NormedAddCommGroup V]
   [DistribMulAction K V] [DistribMulAction K (StrongDual ℝ 𝔪)]
 
-/-- The inclusion `v ↦ (0, v)` of a `K`-invariant subset of the slice `V` into `𝔪* × V`. -/
+/-- The inclusion $`v \mapsto (0, v)` of a {lean}`K`-invariant subset of the slice {lean}`V` into
+$`\mathfrak{m}^* \times V`. -/
 private def zeroProdInclusion (L : SubMulAction K V) : L →[K] StrongDual ℝ 𝔪 × V where
   toFun v := (0, v)
   map_smul' k v := by simp
@@ -120,8 +132,8 @@ private theorem zeroProdInclusion_apply (L : SubMulAction K V) (v : L) :
     zeroProdInclusion (𝔪 := 𝔪) L v = ((0 : StrongDual ℝ 𝔪), (v : V)) :=
   (rfl)
 
-/-- For a `K`-invariant subset `L` of the slice, the map `L / K → (G ×_K (𝔪* × V)) / G`,
-`K · v ↦ G · [1, 0, v]`. -/
+/-- For a {lean}`K`-invariant subset {lean}`L` of the slice, the map
+$`L / K \to (G \times_K (\mathfrak{m}^* \times V)) / G`, $`K \cdot v \mapsto G \cdot [1, 0, v]`. -/
 private def orbitRelQuotientZeroProd (L : SubMulAction K V) :
     orbitRel.Quotient K L →
       orbitRel.Quotient G (BalancedProduct K K.RightTranslation (StrongDual ℝ 𝔪 × V)) :=
@@ -135,8 +147,8 @@ private theorem orbitRelQuotientZeroProd_mk (L : SubMulAction K V) (v : L) :
   rw [orbitRelQuotientZeroProd, comp_apply, MulActionHom.orbitRelQuotientMap_mk,
     BalancedProduct.orbitRelQuotientHomeomorphRightTranslation_symm_mk, zeroProdInclusion_apply]
 
-/-- `K · v ↦ G · [1, 0, v]` is a topological embedding of `L / K` into the orbit space of the
-local model. -/
+/-- $`K \cdot v \mapsto G \cdot [1, 0, v]` is a topological embedding of $`L / K` into the orbit
+space of the local model. -/
 private theorem isEmbedding_orbitRelQuotientZeroProd
     [ContinuousConstSMul K (StrongDual ℝ 𝔪 × V)] (L : SubMulAction K V) :
     IsEmbedding (orbitRelQuotientZeroProd (𝔪 := 𝔪) (G := G) L) := by
@@ -163,8 +175,8 @@ variable {Z : SubMulAction G M} {L : SubMulAction K V}
     ∃ g : G, ∃ v ∈ L, Φ x = BalancedProduct.mk K (K.toRightTranslation g) ((0 : StrongDual ℝ 𝔪), v))
 
 include hZ in
-/-- The orbits of the part of `Z` in the source of `Φ` are carried to the orbits of the model
-which come from `L` and meet the target of `Φ`. -/
+/-- The orbits of the part of {lean}`Z` in the source of {lean}`Φ` are carried to the orbits of the
+model which come from {lean}`L` and meet the target of {lean}`Φ`. -/
 private theorem range_orbitRelQuotientMap_restrictMulActionHom :
     range ((Z ⊓ Φ.sourceSubMulAction hΦs).restrictMulActionHom Φ
       fun g x hx ↦ hΦe g x (Φ.mem_sourceSubMulAction.1 hx.2)).orbitRelQuotientMap =
@@ -203,8 +215,9 @@ private theorem range_orbitRelQuotientMap_restrictMulActionHom :
     exact congrArg (Quotient.mk _) (Φ.right_inv hT)
 
 include hΦs hΦe in
-/-- **Orbit types along `Φ`.** If the orbit of a point `x` of the source of `Φ` is the image of
-`K · v`, that is, `Φ x` is a translate of `[1, 0, v]`, then `G_x` is conjugate to `K_v`. -/
+/-- *Orbit types along {lean}`Φ`.* If the orbit of a point {lean}`x` of the source of {lean}`Φ` is
+the image of $`K \cdot v`, that is, {lean}`Φ x` is a translate of $`[1, 0, v]`, then $`G_x` is
+conjugate to $`K_v`. -/
 private theorem exists_stabilizer_eq_map_conj {x : M} (hx : x ∈ Φ.source) {v : L}
     (h : orbitRelQuotientZeroProd (𝔪 := 𝔪) (G := G) L (Quotient.mk _ v) = Quotient.mk _ (Φ x)) :
     ∃ g : G, stabilizer G x =
@@ -228,10 +241,10 @@ private theorem exists_stabilizer_eq_map_conj {x : M} (hx : x ∈ Φ.source) {v 
   simp [mem_stabilizer_iff]
 
 include hΦs hΦe hZ in
-/-- **Charts from an equivariant partial homeomorphism into the model.** If `Φ` carries the points
-of `Z` in its source onto the classes `[g, 0, v]` with `v ∈ L`, and `p ∈ Z` to `[1, 0, 0]`, then
-`Z / G` has a chart at `G · p` with values in `L / K`, sending `G · p` to `K · 0` and preserving
-orbit types. -/
+/-- *Charts from an equivariant partial homeomorphism into the model.* If {lean}`Φ` carries the
+points of {lean}`Z` in its source onto the classes $`[g, 0, v]` with $`v \in L`, and $`p \in Z` to
+$`[1, 0, 0]`, then $`Z / G` has a chart at $`G \cdot p` with values in $`L / K`, sending
+$`G \cdot p` to $`K \cdot 0` and preserving orbit types. -/
 private theorem exists_openPartialHomeomorph_of_forall_mem_iff [IsTopologicalGroup G]
     [ContinuousConstSMul K (StrongDual ℝ 𝔪 × V)] [ContinuousConstSMul G M] {p : M}
     (hp : p ∈ Φ.source) (hpZ : p ∈ Z) (hΦp : Φ p = BalancedProduct.mk K (K.toRightTranslation 1) 0)
@@ -331,15 +344,16 @@ variable
       (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap)
 
 include hf hfK hσK hμ in
-/-- **Local charts of a singular reduced space** (Bates–Lerman). Under the hypotheses of the
-Marle–Guillemin–Sternberg normal form at `p`
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), let the
-moment value `ν = μ(p)` be fixed by the coadjoint action of `G`. Then there is a homeomorphism `χ`
-from an open neighbourhood of `G · p` in the reduced space `μ⁻¹(ν) / G` onto an open subset of the
-reduced space `μ_V⁻¹(0) / K` of the symplectic slice `V`, where `μ_V` is the quadratic moment map
-of the action of `K` on `V`. It sends `G · p` to `K · 0`, and whenever it sends `G · x` to `K · v`,
-the stabilizer `G_x` is conjugate in `G` to the stabilizer `K_v`. The two reduced spaces are the
-orbit spaces of the preimages of the coadjoint orbits `{ν}` and `{0}`. -/
+/-- *Local charts of a singular reduced space* (Bates–Lerman). Under the hypotheses of the
+Marle–Guillemin–Sternberg normal form at {lean}`p`
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), let
+the moment value $`\nu = \mu(p)` be fixed by the coadjoint action of {lean}`G`. Then there is a
+homeomorphism $`\chi` from an open neighbourhood of $`G \cdot p` in the reduced space
+$`\mu^{-1}(\nu) / G` onto an open subset of the reduced space $`\mu_V^{-1}(0) / K` of the symplectic
+slice {lean}`V`, where $`\mu_V` is the quadratic moment map of the action of {lean}`K` on {lean}`V`.
+It sends $`G \cdot p` to $`K \cdot 0`, and whenever it sends $`G \cdot x` to $`K \cdot v`, the
+stabilizer $`G_x` is conjugate in {lean}`G` to the stabilizer $`K_v`. The two reduced spaces are the
+orbit spaces of the preimages of the coadjoint orbits $`\{\nu\}` and $`\{0\}`. -/
 theorem exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction
     {σ : SmoothTwoForm IM M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} (hσc : σ.IsClosed)
     (hσ : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -411,16 +425,17 @@ theorem exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction
   exact ⟨χ, fun _ _ ↦ hχp, hχ⟩
 
 include hf hfK hσK hμ in
-/-- **Local charts of a singular reduced space at a locally closed coadjoint orbit**
-(Bates–Lerman). Under the hypotheses of the Marle–Guillemin–Sternberg normal form at `p`
-(`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), with `G`
-σ-compact, let the coadjoint orbit `O` of the moment value `ν = μ(p)` be locally closed in `𝔤*`,
-let `𝔤_ν + 𝔮 = 𝔤`, and let `R` vanish on `𝔮`; the value `ν` need not be fixed by the coadjoint
-action. Then there is a homeomorphism `χ` from an open neighbourhood of `G · p` in the reduced
-space `μ⁻¹(O) / G` onto an open subset of the reduced space `μ_V⁻¹(0) / K` of the symplectic slice
-`V`, where `μ_V` is the quadratic moment map of the action of `K` on `V`. It sends `G · p` to
-`K · 0`, and whenever it sends `G · x` to `K · v`, the stabilizer `G_x` is conjugate in `G` to the
-stabilizer `K_v`. -/
+/-- *Local charts of a singular reduced space at a locally closed coadjoint orbit* (Bates–Lerman).
+Under the hypotheses of the Marle–Guillemin–Sternberg normal form at {lean}`p`
+({name}`TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq`), with
+{lean}`G` σ-compact, let the coadjoint orbit $`O` of the moment value $`\nu = \mu(p)` be locally
+closed in $`\mathfrak{g}^*`, let $`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`, and let
+{lean}`R` vanish on {lean}`𝔮`; the value {lean}`ν` need not be fixed by the coadjoint action. Then
+there is a homeomorphism $`\chi` from an open neighbourhood of $`G \cdot p` in the reduced space
+$`\mu^{-1}(O) / G` onto an open subset of the reduced space $`\mu_V^{-1}(0) / K` of the symplectic
+slice {lean}`V`, where $`\mu_V` is the quadratic moment map of the action of {lean}`K` on {lean}`V`.
+It sends $`G \cdot p` to $`K \cdot 0`, and whenever it sends $`G \cdot x` to $`K \cdot v`, the
+stabilizer $`G_x` is conjugate in {lean}`G` to the stabilizer $`K_v`. -/
 theorem exists_openPartialHomeomorph_orbitRelQuotient_orbitPreimageSubMulAction_of_isLocallyClosed
     [SigmaCompactSpace G] [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))]

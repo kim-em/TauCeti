@@ -14,107 +14,123 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints.Isolated
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.MorseBott
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.MorseBottNormal
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect moment map components
 
-Let a compact Lie group `G` act smoothly by symplectomorphisms on a compact manifold `M` with a
-nondegenerate two-form `σ` and moment map `μ`. At every critical point, the component
-`μ^ξ = ⟨μ, ξ⟩` has even Morse index and even coindex
-(`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`). So whenever `μ^ξ` is a Morse
-function, the lacunary principle applies to it (`TauCeti.IsMorse.isPerfectMorse_of_even`), and
-neither `μ^ξ` nor `-μ^ξ` has a critical point of index one:
+Let a compact Lie group $`G` act smoothly by symplectomorphisms on a compact manifold $`M` with a
+nondegenerate two-form $`\sigma` and moment map $`\mu`. At every critical point, the component
+$`\mu^{\xi} = \langle\mu, \xi\rangle` has even Morse index and even coindex
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`). So whenever $`\mu^{\xi}` is a
+Morse function, the lacunary principle applies to it
+({name}`TauCeti.IsMorse.isPerfectMorse_of_even`), and neither $`\mu^{\xi}` nor $`-\mu^{\xi}` has a
+critical point of index one:
 
-* `μ^ξ` is a perfect Morse function for every division ring of coefficients `k`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isPerfectMorse`);
-* if `M` is connected, `μ^ξ` has a single local minimum, which is its global minimum, and a single
-  local maximum, which is its global maximum, since a Morse function without critical points of
-  index one has at most one local minimum
-  (`TauCeti.IsMorse.subsingleton_setOf_isLocalMin_of_manifoldMorseIndex_ne_one`):
-  see `TauCeti.SmoothTwoForm.IsMomentMap.subsingleton_setOf_isLocalMin`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_isLocalMin` and their counterparts for maxima.
+* $`\mu^{\xi}` is a perfect Morse function for every division ring of coefficients $`k`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isPerfectMorse`);
+* if $`M` is connected, $`\mu^{\xi}` has a single local minimum, which is its global minimum, and a
+  single local maximum, which is its global maximum, since a Morse function without critical points
+  of index one has at most one local minimum
+  ({name}`TauCeti.IsMorse.subsingleton_setOf_isLocalMin_of_manifoldMorseIndex_ne_one`): see
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.subsingleton_setOf_isLocalMin`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isMinOn_of_isLocalMin` and their counterparts for
+  maxima.
 
-When the closure `T_ξ` of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the critical points of `μ^ξ`
-are the fixed points of `G`. If moreover every fixed point is isolated, it has no nonzero tangent
-vector fixed by `G` (`TauCeti.eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace`), so `μ^ξ` is a
-Morse function (`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`), and the Betti number
-`bⱼ(M; k)` is the number of fixed points at which `μ^ξ` has index `j`
-(`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_ncard`). There are finitely many fixed points
-(`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_of_eq_top`), so finitely many of each index
-(`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_manifoldMorseIndex_eq`).
+When the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, the
+critical points of $`\mu^{\xi}` are the fixed points of $`G`. If moreover every fixed point is
+isolated, it has no nonzero tangent vector fixed by $`G`
+({name}`TauCeti.eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace`), so $`\mu^{\xi}` is a Morse
+function ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`), and the Betti number
+$`b_j(M; k)` is the number of fixed points at which $`\mu^{\xi}` has index $`j`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_ncard`). There are finitely many fixed
+points ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_of_eq_top`), so finitely many
+of each index
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints_manifoldMorseIndex_eq`).
 
-For a torus, that is a compact connected abelian Lie group, such `ξ` exist, and the Betti numbers
-of `M` are those of a space with only even cells, one for each fixed point:
+For a torus, that is a compact connected abelian Lie group, such $`\xi` exist, and the Betti numbers
+of $`M` are those of a space with only even cells, one for each fixed point:
 
 * the fixed points are finite in number
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints`);
-* the odd Betti numbers vanish (`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`);
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_fixedPoints`);
+* the odd Betti numbers vanish
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd`);
 * the sum of the Betti numbers is the number of fixed points
-  (`TauCeti.SmoothTwoForm.IsMomentMap.sum_bettiNumber_eq_ncard_fixedPoints`);
-* if `M` is connected, it is simply connected
-  (`TauCeti.SmoothTwoForm.IsMomentMap.simplyConnectedSpace`), as there are no critical points of
-  index one.
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.sum_bettiNumber_eq_ncard_fixedPoints`);
+* if $`M` is connected, it is simply connected
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.simplyConnectedSpace`), as there are no critical
+  points of index one.
 
-These conclusions use the isolation of the fixed points: a trivial action on a symplectic surface
-of positive genus has one fixed component and nonzero first Betti number. The homology here is
-singular homology with coefficients in a division ring. Since every index of a Morse `μ^ξ` is
-even, the integral homology of `M` is also free and vanishes in odd degrees, by the general results
-`TauCeti.IsMorse.free_singularHomology_int` and `TauCeti.IsMorse.isZero_singularHomology_int_of_odd`
-in `TauCeti.Geometry.Manifold.Morse.IntegralHomology`; no cell structure beyond finiteness is
-needed.
+These conclusions use the isolation of the fixed points: a trivial action on a symplectic surface of
+positive genus has one fixed component and nonzero first Betti number. The homology here is singular
+homology with coefficients in a division ring. Since every index of a Morse $`\mu^{\xi}` is even,
+the integral homology of $`M` is also free and vanishes in odd degrees, by the general results
+{name (scope := "TauCeti.Geometry.Manifold.Morse.IntegralHomology")}`TauCeti.IsMorse.free_singularHomology_int`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.IntegralHomology")}`TauCeti.IsMorse.isZero_singularHomology_int_of_odd`
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.IntegralHomology`; no cell structure beyond
+finiteness is needed.
 
-Without isolated fixed points, `μ^ξ` is still a Morse–Bott function
-(`TauCeti.SmoothTwoForm.IsMomentMap.isMorseBott`), and the indices of the pieces `S a` of every
-Morse–Bott family `i a : S a → M` of `μ^ξ` are even
-(`TauCeti.SmoothTwoForm.IsMomentMap.even_index`), as are their coindices. Hence, on a compact
-manifold modelled on a finite-dimensional space:
+Without isolated fixed points, $`\mu^{\xi}` is still a Morse–Bott function
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.isMorseBott`), and the indices of the pieces $`S(a)` of
+every Morse–Bott family $`i a : S a \to M` of $`\mu^{\xi}` are even
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.even_index`), as are their coindices. Hence, on a
+compact manifold modelled on a finite-dimensional space:
 
-* the Euler characteristic of `M` is the sum `χ(M) = ∑ₐ χ(S a)` of those of the critical
-  submanifolds (`TauCeti.SmoothTwoForm.IsMomentMap.eulerChar_eq_sum_eulerChar`); when the closure of
-  `{exp (t ξ) | t ∈ ℝ}` is the whole group, the critical set is the fixed-point set `M^G`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints_of_eq_top`), so the `S a` are
-  the connected components of `M^G` (`TauCeti.IsMorseBottFamily.range_eq_connectedComponentIn`);
-* the negative normal bundle of every nondegenerate critical submanifold of `μ^ξ` of constant
+* the Euler characteristic of $`M` is the sum $`\chi(M) = \sum_a \chi(S(a))` of those of the
+  critical submanifolds ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.eulerChar_eq_sum_eulerChar`);
+  when the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, the critical set
+  is the fixed-point set $`M^G`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints_of_eq_top`), so the
+  $`S(a)` are the connected components of $`M^G`
+  ({name}`TauCeti.IsMorseBottFamily.range_eq_connectedComponentIn`);
+* the negative normal bundle of every nondegenerate critical submanifold of $`\mu^{\xi}` of constant
   index is oriented relative to a suitable smooth fibre metric
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`), and so is
-  its positive normal bundle when `-μ^ξ` has constant index along it
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_positiveNormalBundleOrientation`); these
-  orientations come from complex structures
-  (`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure` and
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure`),
-  since an invariant compatible almost complex structure preserves the Hessian of `μ^ξ`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_apply_eq_of_invariant`);
-* hence Bott's attachment across a critical level holds with coefficients in every commutative
-  ring `K`, for instance `ℤ`: if `c` is the only critical value of `μ^ξ` in `[a, b]`, `a < c < b`
-  and the band `(μ^ξ)⁻¹[a, b]` is compact, then `Hₙ({μ^ξ ≤ b}, {μ^ξ ≤ a}; K)` is the direct sum of
-  the groups `H_{n - λ_j}(S j; K)` over the pieces `S j` on the level `c` of index `λ_j ≤ n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_sublevelPair_iso_sigma`), with no
-  orientability hypothesis on the critical submanifolds;
-* consequently, if every piece has vanishing odd Betti numbers over a field `K`, such as `ℚ` or
-  `𝔽₂`, then `μ^ξ` is perfect over `K`:
-  `bₙ(M; K) = ∑ b_{n - λ_a}(S a; K)` over the pieces of index `λ_a ≤ n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_sum`), and the odd Betti numbers of `M` over
-  `K` vanish (`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd_of_isMorseBottFamily`).
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`),
+  and so is its positive normal bundle when $`-\mu^{\xi}` has constant index along it
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_positiveNormalBundleOrientation`);
+  these orientations come from complex structures
+  ({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure`
+  and
+  {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure`),
+  since an invariant compatible almost complex structure preserves the Hessian of $`\mu^{\xi}`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_apply_eq_of_invariant`);
+* hence Bott's attachment across a critical level holds with coefficients in every commutative ring
+  $`K`, for instance $`\mathbb{Z}`: if $`c` is the only critical value of $`\mu^{\xi}` in $`[a, b]`,
+  $`a < c < b` and the band $`(\mu^{\xi})^{-1}[a, b]` is compact, then
+  $`H_n(\{\mu^{\xi} \le b\}, \{\mu^{\xi} \le a\}; K)` is the direct sum of the groups
+  $`H_{n - \lambda_j}(S(j); K)` over the pieces $`S(j)` on the level $`c` of index
+  $`\lambda_j \le n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_sublevelPair_iso_sigma`),
+  with no orientability hypothesis on the critical submanifolds;
+* consequently, if every piece has vanishing odd Betti numbers over a field $`K`, such as
+  $`\mathbb{Q}` or $`\mathbb{F}_2`, then $`\mu^{\xi}` is perfect over $`K`:
+  $`b_n(M; K) = \sum b_{n - \lambda_a}(S(a); K)` over the pieces of index $`\lambda_a \le n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_sum`), and the odd Betti numbers of
+  $`M` over $`K` vanish
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.bettiNumber_eq_zero_of_odd_of_isMorseBottFamily`).
 
-The Euler characteristic identity is the corresponding result for Morse–Bott families with pieces
-of even index (`TauCeti.IsMorseBottFamily.eulerChar_eq_sum_eulerChar_of_even`), as the sign
-`(-1)^λ_a` of every piece is `1`. The Betti number identities are the corresponding results for
-Morse–Bott families with oriented negative normal bundles and pieces of even index
-(`TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_orientation_of_even` and its odd-degree
+The Euler characteristic identity is the corresponding result for Morse–Bott families with pieces of
+even index ({name}`TauCeti.IsMorseBottFamily.eulerChar_eq_sum_eulerChar_of_even`), as the sign
+$`(-1)^{\lambda_a}` of every piece is $`1`. The Betti number identities are the corresponding
+results for Morse–Bott families with oriented negative normal bundles and pieces of even index
+({name}`TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_orientation_of_even` and its odd-degree
 companion), which follow from the lacunary principle for the Morse–Bott inequalities with oriented
-negative normal bundles: since every index is even, the counts `cₙ = ∑ b_{n - λ_a}(S a; K)` vanish
-in odd degrees. The hypothesis on the pieces cannot be dropped: a trivial action on a symplectic
-surface of positive genus has a single critical submanifold, the whole surface, which has nonzero
-first Betti number.
+negative normal bundles: since every index is even, the counts
+$`c_n = \sum b_{n - \lambda_a}(S(a); K)` vanish in odd degrees. The hypothesis on the pieces cannot
+be dropped: a trivial action on a symplectic surface of positive genus has a single critical
+submanifold, the whole surface, which has nonzero first Betti number.
 
-Closedness of `σ` and equivariance of `μ` are not used.
+Closedness of $`\sigma` and equivariance of $`\mu` are not used.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* F. C. Kirwan, *Cohomology of quotients in symplectic and algebraic geometry*, Mathematical Notes
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* F. C. Kirwan, _Cohomology of quotients in symplectic and algebraic geometry_, Mathematical Notes
   31, Princeton University Press, 1984, § 5.
 -/
 
@@ -151,9 +167,10 @@ include h hσ hσG
 
 /-! ### Morse components -/
 
-/-- **Morse components of a moment map are perfect.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, every component `μ^ξ` which is a
-Morse function is perfect for every division ring of coefficients: its indices are even. -/
+/-- *Morse components of a moment map are perfect.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, every component $`\mu^{\xi}`
+which is a Morse function is perfect for every division ring of coefficients: its indices are even.
+-/
 theorem isPerfectMorse (hξ : IsMorse I' fun y ↦ μ y ξ) :
     IsPerfectMorse I' k fun y ↦ μ y ξ :=
   hξ.isPerfectMorse_of_even fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp
@@ -167,34 +184,34 @@ private theorem manifoldMorseIndex_ne_one {f : M → ℝ}
   · rw [criticalPoints_neg] at hp
     exact Nat.not_even_one (h1 ▸ h.even_manifoldMorseIndex_neg hσ hσG hp)
 
-/-- **A Morse component has a single local minimum.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact connected manifold, with moment map `μ`, a component `μ^ξ` which
-is a Morse function has at most one local minimum. -/
+/-- *A Morse component has a single local minimum.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact connected manifold, with moment map {lean}`μ`, a component
+$`\mu^{\xi}` which is a Morse function has at most one local minimum. -/
 theorem subsingleton_setOf_isLocalMin [ConnectedSpace M] (hξ : IsMorse I' fun y ↦ μ y ξ) :
     {p | IsLocalMin (fun y ↦ μ y ξ) p}.Subsingleton :=
   hξ.subsingleton_setOf_isLocalMin_of_manifoldMorseIndex_ne_one
     fun _ ↦ h.manifoldMorseIndex_ne_one hσ hσG (.inl rfl)
 
-/-- **A local minimum of a Morse component is the global minimum.** For a compact Lie group acting
-smoothly by symplectomorphisms of a compact connected manifold, with moment map `μ`, every local
-minimum of a component `μ^ξ` which is a Morse function is a global minimum. -/
+/-- *A local minimum of a Morse component is the global minimum.* For a compact Lie group acting
+smoothly by symplectomorphisms of a compact connected manifold, with moment map {lean}`μ`, every
+local minimum of a component $`\mu^{\xi}` which is a Morse function is a global minimum. -/
 theorem isMinOn_of_isLocalMin [ConnectedSpace M] (hξ : IsMorse I' fun y ↦ μ y ξ) {p : M}
     (hp : IsLocalMin (fun y ↦ μ y ξ) p) : IsMinOn (fun y ↦ μ y ξ) univ p :=
   hξ.isMinOn_of_isLocalMin_of_manifoldMorseIndex_ne_one
     (fun _ ↦ h.manifoldMorseIndex_ne_one hσ hσG (.inl rfl)) hp
 
-/-- **A Morse component has a single local maximum.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact connected manifold, with moment map `μ`, a component `μ^ξ` which
-is a Morse function has at most one local maximum. -/
+/-- *A Morse component has a single local maximum.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact connected manifold, with moment map {lean}`μ`, a component
+$`\mu^{\xi}` which is a Morse function has at most one local maximum. -/
 theorem subsingleton_setOf_isLocalMax [ConnectedSpace M] (hξ : IsMorse I' fun y ↦ μ y ξ) :
     {p | IsLocalMax (fun y ↦ μ y ξ) p}.Subsingleton := fun _ hp _ hq ↦
   hξ.neg.subsingleton_setOf_isLocalMin_of_manifoldMorseIndex_ne_one
     (fun _ ↦ h.manifoldMorseIndex_ne_one hσ hσG (.inr rfl)) (IsLocalMax.neg hp)
     (IsLocalMax.neg hq)
 
-/-- **A local maximum of a Morse component is the global maximum.** For a compact Lie group acting
-smoothly by symplectomorphisms of a compact connected manifold, with moment map `μ`, every local
-maximum of a component `μ^ξ` which is a Morse function is a global maximum. -/
+/-- *A local maximum of a Morse component is the global maximum.* For a compact Lie group acting
+smoothly by symplectomorphisms of a compact connected manifold, with moment map {lean}`μ`, every
+local maximum of a component $`\mu^{\xi}` which is a Morse function is a global maximum. -/
 theorem isMaxOn_of_isLocalMax [ConnectedSpace M] (hξ : IsMorse I' fun y ↦ μ y ξ) {p : M}
     (hp : IsLocalMax (fun y ↦ μ y ξ) p) : IsMaxOn (fun y ↦ μ y ξ) univ p := fun y _ ↦
   neg_le_neg_iff.1 (hξ.neg.isMinOn_of_isLocalMin_of_manifoldMorseIndex_ne_one
@@ -203,21 +220,21 @@ theorem isMaxOn_of_isLocalMax [ConnectedSpace M] (hξ : IsMorse I' fun y ↦ μ 
 /-! ### Isolated fixed points -/
 
 omit hσG in
-/-- **Generic components are Morse when fixed points are isolated.** For a compact Lie group acting
-smoothly on a compact manifold, with moment map `μ`, all of whose fixed points are isolated, the
-component `μ^ξ` is a Morse function whenever the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole
-group. -/
+/-- *Generic components are Morse when fixed points are isolated.* For a compact Lie group acting
+smoothly on a compact manifold, with moment map {lean}`μ`, all of whose fixed points are isolated,
+the component $`\mu^{\xi}` is a Morse function whenever the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group. -/
 theorem isMorse_of_eq_top (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p) :
     IsMorse I' fun y ↦ μ y ξ :=
   (h.isMorse_iff_of_eq_top hσ hξ).2 fun p hp _ hv ↦
     eq_zero_of_forall_mfderiv_smul_eq_of_compactSpace I hp (hiso p hp) hv
 
-/-- **Betti numbers count fixed points.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-Betti number `bⱼ(M; k)` is the number of fixed points at which `μ^ξ` has Morse index `j`, for every
-division ring `k`. -/
+/-- *Betti numbers count fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the Betti number $`b_j(M; k)` is the number of fixed points at which $`\mu^{\xi}` has
+Morse index {lean}`j`, for every division ring {lean}`k`. -/
 theorem bettiNumber_eq_ncard (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (j : ℕ) :
@@ -227,9 +244,9 @@ theorem bettiNumber_eq_ncard (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     h.criticalPoints_eq_fixedPoints_of_eq_top hσ hξ]
 
 omit hσG in
-/-- **Isolated fixed points are finite in number.** If all fixed points are isolated and the
-closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, there are finitely many fixed points: they
-are the critical points of the Morse function `μ^ξ` on a compact manifold. -/
+/-- *Isolated fixed points are finite in number.* If all fixed points are isolated and the closure
+of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, there are finitely many fixed
+points: they are the critical points of the Morse function $`\mu^{\xi}` on a compact manifold. -/
 theorem finite_fixedPoints_of_eq_top (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p) :
     (MulAction.fixedPoints G M).Finite := by
@@ -237,9 +254,9 @@ theorem finite_fixedPoints_of_eq_top (hξ : Lie.closedOneParameterSubgroup ξ = 
   exact (h.isMorse_of_eq_top hσ hξ hiso).finite_criticalPoints
 
 omit hσG in
-/-- **Finitely many fixed points of each index.** If all fixed points are isolated and the closure
-of `{exp (t ξ) | t ∈ ℝ}` is the whole group, there are finitely many fixed points at which `μ^ξ` has
-a given Morse index. -/
+/-- *Finitely many fixed points of each index.* If all fixed points are isolated and the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, there are finitely many fixed points at
+which $`\mu^{\xi}` has a given Morse index. -/
 theorem finite_fixedPoints_manifoldMorseIndex_eq
     (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
@@ -252,7 +269,7 @@ section Torus
 variable [IsMulCommutative G] [PreconnectedSpace G]
 
 omit hσG in
-/-- **Isolated fixed points of a torus action are finite in number.** For a torus acting smoothly
+/-- *Isolated fixed points of a torus action are finite in number.* For a torus acting smoothly
 on a compact manifold with a moment map, if every fixed point is isolated, then there are finitely
 many fixed points. -/
 theorem finite_fixedPoints
@@ -261,7 +278,7 @@ theorem finite_fixedPoints
   obtain ⟨ξ, hξ⟩ := (Lie.dense_setOf_closedOneParameterSubgroup_eq_top I G).nonempty
   exact h.finite_fixedPoints_of_eq_top hσ hξ hiso
 
-/-- **Odd Betti numbers vanish.** For a torus acting smoothly by symplectomorphisms of a compact
+/-- *Odd Betti numbers vanish.* For a torus acting smoothly by symplectomorphisms of a compact
 manifold, with a moment map and isolated fixed points, the odd Betti numbers of the manifold
 vanish for every division ring of coefficients. -/
 theorem bettiNumber_eq_zero_of_odd
@@ -271,7 +288,7 @@ theorem bettiNumber_eq_zero_of_odd
   exact (h.isMorse_of_eq_top hσ hξ hiso).bettiNumber_eq_zero_of_odd
     (fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp) hj
 
-/-- **The total Betti number is the number of fixed points.** For a torus acting smoothly by
+/-- *The total Betti number is the number of fixed points.* For a torus acting smoothly by
 symplectomorphisms of a compact manifold, with a moment map and isolated fixed points, the sum of
 the Betti numbers of the manifold, for every division ring of coefficients, is the number of fixed
 points. -/
@@ -283,7 +300,7 @@ theorem sum_bettiNumber_eq_ncard_fixedPoints
   rw [(h.isPerfectMorse hσ hσG k (h.isMorse_of_eq_top hσ hξ hiso)).sum_bettiNumber_eq_ncard,
     h.criticalPoints_eq_fixedPoints_of_eq_top hσ hξ]
 
-/-- **Isolated fixed points force simple connectivity.** A compact connected manifold carrying a
+/-- *Isolated fixed points force simple connectivity.* A compact connected manifold carrying a
 smooth symplectic torus action with a moment map and isolated fixed points is simply
 connected. -/
 theorem simplyConnectedSpace [ConnectedSpace M]
@@ -319,13 +336,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include h hσ hσG
 
-/-- **The negative normal bundles of moment map components are orientable.** For a compact Lie
-group acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map `μ`, let `i` be
-a nondegenerate critical submanifold of a component `μ^ξ`, of constant index `r`. Then there is a
-smooth fibre metric `g` on the normal bundle of `i` relative to which the negative normal bundle of
-`i` is oriented. See also
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure` for the
-complex structure of the negative normal bundle. -/
+/-- *The negative normal bundles of moment map components are orientable.* For a compact Lie group
+acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map {lean}`μ`, let $`i`
+be a nondegenerate critical submanifold of a component $`\mu^{\xi}`, of constant index {lean}`r`.
+Then there is a smooth fibre metric $`g` on the normal bundle of $`i` relative to which the negative
+normal bundle of $`i` is oriented. See also
+{name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure`
+for the complex structure of the negative normal bundle. -/
 theorem exists_nonempty_negativeNormalBundleOrientation (hn : (∞ : ℕ∞ω) ≠ 0) {F₀ H₀ S₀ P₀ : Type*}
     [NormedAddCommGroup F₀] [NormedSpace ℝ F₀] [FiniteDimensional ℝ F₀] [TopologicalSpace H₀]
     {J₀ : ModelWithCorners ℝ F₀ H₀} [TopologicalSpace S₀] [ChartedSpace H₀ S₀]
@@ -344,13 +361,13 @@ theorem exists_nonempty_negativeNormalBundleOrientation (hn : (∞ : ℕ∞ω) �
     (fun s u v ↦ h.criticalHessian_apply_apply_eq_of_invariant hσ hK.invariant hKG
       (hi₀.mem_criticalPoints s) u v) hr
 
-/-- **The positive normal bundles of momentum map components are orientable.** For a compact Lie
-group acting smoothly by symplectomorphisms of a σ-compact manifold, with momentum map `μ`, let
-`i` be a nondegenerate critical submanifold of a component `μ^ξ`, along which `-μ^ξ` has constant
-index `r'`. Then there is a smooth fibre metric `g` on the normal bundle of `i` relative to which
-the positive normal bundle of `i` is oriented. See also
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure` for the
-complex structure of the positive normal bundle. -/
+/-- *The positive normal bundles of momentum map components are orientable.* For a compact Lie group
+acting smoothly by symplectomorphisms of a σ-compact manifold, with momentum map {lean}`μ`, let $`i`
+be a nondegenerate critical submanifold of a component $`\mu^{\xi}`, along which $`-\mu^{\xi}` has
+constant index {lean}`r'`. Then there is a smooth fibre metric $`g` on the normal bundle of $`i`
+relative to which the positive normal bundle of $`i` is oriented. See also
+{name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure`
+for the complex structure of the positive normal bundle. -/
 theorem exists_nonempty_positiveNormalBundleOrientation (hn : (∞ : ℕ∞ω) ≠ 0) {F₀ H₀ S₀ P₀ : Type*}
     [NormedAddCommGroup F₀] [NormedSpace ℝ F₀] [FiniteDimensional ℝ F₀] [TopologicalSpace H₀]
     {J₀ : ModelWithCorners ℝ F₀ H₀} [TopologicalSpace S₀] [ChartedSpace H₀ S₀]
@@ -398,16 +415,16 @@ section Index
 
 variable [SigmaCompactSpace M] {n : ℕ∞ω} {i : ∀ a, SmoothEmbedding (J a) I' n (S a) M}
 
-/-- **The pieces of a Morse–Bott family of a moment map component have even index.** For a compact
-Lie group acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map `μ`,
-every piece of a Morse–Bott family of a component `μ^ξ` has even index. -/
+/-- *The pieces of a Morse–Bott family of a moment map component have even index.* For a compact
+Lie group acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map {lean}`μ`,
+every piece of a Morse–Bott family of a component $`\mu^{\xi}` has even index. -/
 theorem even_index (hi : IsMorseBottFamily i fun y ↦ μ y ξ) (a : ι) : Even (hi.index a) := by
   rw [hi.index_def]
   exact h.even_manifoldMorseIndex hσ hσG (hi.range_subset_criticalPoints a (mem_range_self _))
 
-/-- **The pieces of a Morse–Bott family of a moment map component have even coindex.** For a
-compact Lie group acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map
-`μ`, every piece of a Morse–Bott family of a component `μ^ξ` has even index for `-μ^ξ`. -/
+/-- *The pieces of a Morse–Bott family of a moment map component have even coindex.* For a compact
+Lie group acting smoothly by symplectomorphisms of a σ-compact manifold, with moment map {lean}`μ`,
+every piece of a Morse–Bott family of a component $`\mu^{\xi}` has even index for $`-\mu^{\xi}`. -/
 theorem even_index_neg (hi : IsMorseBottFamily i fun y ↦ μ y ξ) (a : ι) :
     Even (hi.neg.index a) := by
   rw [hi.neg.index_def]
@@ -425,18 +442,19 @@ variable [SecondCountableTopology M] [∀ a, FiniteDimensional ℝ (F a)] [∀ a
 
 include hi
 
-/-- **The homology across a critical level of a moment map component.** For a compact Lie group
-acting smoothly by symplectomorphisms of a Hausdorff second-countable manifold, with moment map `μ`,
-let `i j : S j → M` be a Morse–Bott family of a component `μ^ξ`, the piece `S j` having index
-`λ_j`. Let `a < c < b` be such that the band `(μ^ξ)⁻¹[a, b]` is compact and `c` is its only
-critical value. Then for every commutative ring `K`, for instance `ℤ`,
-`Hₙ({μ^ξ ≤ b}, {μ^ξ ≤ a}; K)` is isomorphic to `∐ H_{n - λ_j}(S j; K)`, the coproduct running over
-the pieces on the level `μ^ξ = c` with `λ_j ≤ n`, in every degree `n`.
+/-- *The homology across a critical level of a moment map component.* For a compact Lie group acting
+smoothly by symplectomorphisms of a Hausdorff second-countable manifold, with moment map {lean}`μ`,
+let $`i j : S j \to M` be a Morse–Bott family of a component $`\mu^{\xi}`, the piece $`S(j)` having
+index $`\lambda_j`. Let $`a < c < b` be such that the band $`(\mu^{\xi})^{-1}[a, b]` is compact and
+{lean}`c` is its only critical value. Then for every commutative ring {lean}`K`, for instance
+$`\mathbb{Z}`, $`H_n(\{\mu^{\xi} \le b\}, \{\mu^{\xi} \le a\}; K)` is isomorphic to
+$`\coprod H_{n - \lambda_j}(S(j); K)`, the coproduct running over the pieces on the level
+$`\mu^{\xi} = c` with $`\lambda_j \le n`, in every degree {lean}`n`.
 
 No orientability hypothesis on the critical submanifolds is needed: the negative normal bundles are
 complex for an invariant compatible almost complex structure, so they are oriented
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`), and their
-Thom classes exist over every commutative ring. -/
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_nonempty_negativeNormalBundleOrientation`), and
+their Thom classes exist over every commutative ring. -/
 theorem nonempty_singularHomology_sublevelPair_iso_sigma (K : Type u) [CommRing K] {a b c : ℝ}
     (hac : a < c) (hcb : c < b) (hcompact : IsCompact ((fun y ↦ μ y ξ) ⁻¹' Icc a b))
     (hcrit : ∀ x ∈ criticalPoints I' (fun y ↦ μ y ξ), μ x ξ ∈ Icc a b → μ x ξ = c) (n : ℕ) :
@@ -464,19 +482,21 @@ variable [SecondCountableTopology M] [CompactSpace M] [Fintype ι] [∀ a, Finit
 include hi
 
 omit [SecondCountableTopology M] [∀ a, FiniteDimensional ℝ (F a)] in
-/-- **The Euler characteristic of a Hamiltonian manifold is that of the critical set.** For a
-compact Lie group acting smoothly by symplectomorphisms of a compact manifold, with moment map `μ`,
-let `i a : S a → M` be a Morse–Bott family of a component `μ^ξ`. Then `χ(M) = ∑ₐ χ(S a)`. -/
+/-- *The Euler characteristic of a Hamiltonian manifold is that of the critical set.* For a compact
+Lie group acting smoothly by symplectomorphisms of a compact manifold, with moment map {lean}`μ`,
+let $`i a : S a \to M` be a Morse–Bott family of a component $`\mu^{\xi}`. Then
+$`\chi(M) = \sum_a \chi(S(a))`.
+-/
 theorem eulerChar_eq_sum_eulerChar [FiniteCWType M] [∀ a, FiniteCWType (S a)] :
     eulerChar M = ∑ a, eulerChar (S a) :=
   hi.eulerChar_eq_sum_eulerChar_of_even (h.even_index hσ hσG hi)
 
-/-- **Moment map components are perfect over evenly graded critical submanifolds.** For a
-compact Lie group acting smoothly by symplectomorphisms of a compact manifold, with moment map `μ`,
-let `i a : S a → M` be a Morse–Bott family of a component `μ^ξ`, the piece `S a` having index
-`λ_a`, and let `K` be any field, such as `ℚ`. If the odd Betti numbers of every piece over `K`
-vanish, then `bₙ(M; K) = ∑ b_{n - λ_a}(S a; K)`, the sum running over the pieces of index at most
-`n`. -/
+/-- *Moment map components are perfect over evenly graded critical submanifolds.* For a compact Lie
+group acting smoothly by symplectomorphisms of a compact manifold, with moment map {lean}`μ`, let
+$`i a : S a \to M` be a Morse–Bott family of a component $`\mu^{\xi}`, the piece $`S(a)` having
+index $`\lambda_a`, and let {lean}`K` be any field, such as $`\mathbb{Q}`. If the odd Betti numbers
+of every piece over {lean}`K` vanish, then $`b_n(M; K) = \sum b_{n - \lambda_a}(S(a); K)`, the sum
+running over the pieces of index at most {lean}`n`. -/
 theorem bettiNumber_eq_sum (K : Type u) [Field K]
     (hodd : ∀ a j, Odd j → bettiNumber K (S a) j = 0) (n : ℕ) :
     bettiNumber K M n = ∑ a with hi.index a ≤ n, bettiNumber K (S a) (n - hi.index a) := by
@@ -489,10 +509,10 @@ theorem bettiNumber_eq_sum (K : Type u) [Field K]
     (fun _ ↦ finrank_euclideanSpace_fin) g hr (fun a ↦ (o a).some) (h.even_index hσ hσG hi) hodd n
 
 omit [Fintype ι] in
-/-- **Odd Betti numbers vanish over evenly graded critical submanifolds.** For a compact Lie group
-acting smoothly by symplectomorphisms of a compact manifold, with moment map `μ`, let
-`i a : S a → M` be a Morse–Bott family of a component `μ^ξ` and `K` any field. If the odd Betti
-numbers of every piece over `K` vanish, so do those of `M`. -/
+/-- *Odd Betti numbers vanish over evenly graded critical submanifolds.* For a compact Lie group
+acting smoothly by symplectomorphisms of a compact manifold, with moment map {lean}`μ`, let
+$`i a : S a \to M` be a Morse–Bott family of a component $`\mu^{\xi}` and {lean}`K` any field. If
+the odd Betti numbers of every piece over {lean}`K` vanish, so do those of {lean}`M`. -/
 theorem bettiNumber_eq_zero_of_odd_of_isMorseBottFamily (K : Type u) [Field K]
     (hodd : ∀ a j, Odd j → bettiNumber K (S a) j = 0) {n : ℕ} (hn : Odd n) :
     bettiNumber K M n = 0 := by

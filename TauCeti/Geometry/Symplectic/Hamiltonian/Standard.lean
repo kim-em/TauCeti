@@ -10,29 +10,36 @@ public import TauCeti.Geometry.Symplectic.Standard.Compatible
 import TauCeti.Geometry.Symplectic.Hamiltonian.Transport
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hamilton's equations on `V × V`
+# Hamilton's equations on $`V \times V`
 
-Let `V` be a finite-dimensional real inner product space, and give the phase space `V × V` of
-positions `q` and momenta `p` its standard symplectic form
-`ω₀((q₁, p₁), (q₂, p₂)) = ⟪q₁, p₂⟫ - ⟪p₁, q₂⟫`, that is `ω₀ = Σ dqᵢ ∧ dpᵢ`.
+Let $`V` be a finite-dimensional real inner product space, and give the phase space $`V \times V` of
+positions $`q` and momenta $`p` its standard symplectic form
+$`\omega_0((q_1, p_1), (q_2, p_2)) = \langle q_1, p_2 \rangle - \langle p_1, q_2 \rangle`, that is
+$`\omega_0 = \Sigma dq_i \land dp_i`.
 
-If a Hamiltonian `H` has derivative `(δq, δp) ↦ ⟪a, δq⟫ + ⟪b, δp⟫` at a point, so that `a` and
-`b` are its partial gradients `∇_q H` and `∇_p H`, then its Hamiltonian vector field there is
-`(b, -a)`. These are Hamilton's equations `q' = ∇_p H`, `p' = -∇_q H`
-(`TauCeti.stdSymplecticForm_hamiltonianVectorField`). In particular, a Hamiltonian
-`H(q, p) = h(q)` depending only on position has `X_H(q, p) = (0, -∇h(q))`
-(`TauCeti.stdSymplecticForm_hamiltonianVectorField_comp_fst`). Consequently the Poisson bracket
-is given by the classical formula `{F, G} = ⟪∇_q F, ∇_p G⟫ - ⟪∇_p F, ∇_q G⟫`
-(`TauCeti.stdSymplecticForm_poissonBracket`). For the linear coordinates `⟪a, q⟫` and `⟪b, p⟫`
-the Hamiltonian vector fields are the constants `(0, -a)` and `(b, 0)`, and their Poisson bracket
-is `⟪a, b⟫` (`TauCeti.stdSymplecticForm_poissonBracket_inner_fst_inner_snd`); for `V = ℝ` this is
-`{q, p} = 1`. If a group acts linearly and isometrically on `V`,
-the Hamiltonian vector field of an invariant Hamiltonian commutes with the action
-(`TauCeti.stdSymplecticForm_hamiltonianVectorField_smul`).
+If a Hamiltonian $`H` has derivative
+$`(\delta q, \delta p) \mapsto \langle a, \delta q \rangle + \langle b, \delta p \rangle` at a
+point, so that $`a` and $`b` are its partial gradients $`\nabla_q H` and $`\nabla_p H`, then its
+Hamiltonian vector field there is $`(b, -a)`. These are Hamilton's equations $`q' = \nabla_p H`,
+$`p' = -\nabla_q H` ({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField`). In particular, a
+Hamiltonian $`H(q, p) = h(q)` depending only on position has $`X_H(q, p) = (0, -\nabla h(q))`
+({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_comp_fst`). Consequently the Poisson
+bracket is given by the classical formula
+$`\{F, G\} = \langle \nabla_q F, \nabla_p G \rangle - \langle \nabla_p F, \nabla_q G \rangle`
+({forward}`TauCeti.stdSymplecticForm_poissonBracket`). For the linear coordinates
+$`\langle a, q \rangle` and $`\langle b, p \rangle` the Hamiltonian vector fields are the constants
+$`(0, -a)` and $`(b, 0)`, and their Poisson bracket is $`\langle a, b \rangle`
+({forward}`TauCeti.stdSymplecticForm_poissonBracket_inner_fst_inner_snd`); for $`V = \mathbb{R}`
+this is $`\{q, p\} = 1`. If a group acts linearly and isometrically on $`V`, the Hamiltonian vector
+field of an invariant Hamiltonian commutes with the action
+({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_smul`).
 
-See V. I. Arnold, *Mathematical Methods of Classical Mechanics*, Sections 15 and 40.
+See V. I. Arnold, _Mathematical Methods of Classical Mechanics_, Sections 15 and 40.
 -/
 
 public section
@@ -43,8 +50,8 @@ open scoped InnerProductSpace Gradient
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Hamilton's equations.** If `H` has partial gradients `∇_q H = a` and `∇_p H = b` at `x`,
-then its Hamiltonian vector field at `x` is `(b, -a)`. -/
+/-- *Hamilton's equations.* If {lean}`H` has partial gradients $`\nabla_q H = a` and
+$`\nabla_p H = b` at {lean}`x`, then its Hamiltonian vector field at {lean}`x` is $`(b, -a)`. -/
 theorem stdSymplecticForm_hamiltonianVectorField {H : V × V → ℝ} {x : V × V} {a b : V}
     (hH : HasFDerivAt H ((innerSL ℝ a).coprod (innerSL ℝ b)) x) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField H x = (b, -a) := by
@@ -52,9 +59,9 @@ theorem stdSymplecticForm_hamiltonianVectorField {H : V × V → ℝ} {x : V × 
   intro v
   simp [inner_neg_left, add_comm]
 
-/-- In the cotangent model `V × V`, the Hamiltonian vector field of `H(q, p) = h(q)` is
-`X_H(q, p) = (0, -∇h(q))`: the flow moves the momentum by `-∇h` and fixes the position. If `h` is
-not differentiable at `q`, both sides are `0` by convention. -/
+/-- In the cotangent model $`V \times V`, the Hamiltonian vector field of $`H(q, p) = h(q)` is
+$`X_H(q, p) = (0, -\nabla h(q))`: the flow moves the momentum by $`-\nabla h` and fixes the
+position. If {lean}`h` is not differentiable at $`q`, both sides are $`0` by convention. -/
 theorem stdSymplecticForm_hamiltonianVectorField_comp_fst {h : V → ℝ} {x : V × V} :
     (stdSymplecticForm (V := V)).hamiltonianVectorField (fun y ↦ h y.1) x = (0, -∇ h x.1) := by
   by_cases hh : DifferentiableAt ℝ h x.1
@@ -75,8 +82,8 @@ theorem stdSymplecticForm_hamiltonianVectorField_comp_fst {h : V → ℝ} {x : V
     rw [neg_zero]
     rfl
 
-/-- The Poisson bracket on `V × V` in terms of partial gradients:
-`{F, G} = ⟪∇_q F, ∇_p G⟫ - ⟪∇_p F, ∇_q G⟫`. -/
+/-- The Poisson bracket on $`V \times V` in terms of partial gradients:
+$`\{F, G\} = \langle \nabla_q F, \nabla_p G \rangle - \langle \nabla_p F, \nabla_q G \rangle`. -/
 theorem stdSymplecticForm_poissonBracket {F G : V × V → ℝ} {x : V × V} {a b c d : V}
     (hF : HasFDerivAt F ((innerSL ℝ a).coprod (innerSL ℝ b)) x)
     (hG : HasFDerivAt G ((innerSL ℝ c).coprod (innerSL ℝ d)) x) :
@@ -85,8 +92,8 @@ theorem stdSymplecticForm_poissonBracket {F G : V × V → ℝ} {x : V × V} {a 
     hF.fderiv]
   simp [inner_neg_right, sub_eq_add_neg]
 
-/-- The linear position coordinate `q ↦ ⟪a, q⟫` has the constant Hamiltonian vector field
-`(0, -a)`. -/
+/-- The linear position coordinate $`q \mapsto \langle a, q \rangle` has the constant Hamiltonian
+vector field $`(0, -a)`. -/
 @[simp]
 theorem stdSymplecticForm_hamiltonianVectorField_inner_fst (a : V) (x : V × V) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField (fun y ↦ ⟪a, y.1⟫_ℝ) x = (0, -a) := by
@@ -96,8 +103,8 @@ theorem stdSymplecticForm_hamiltonianVectorField_inner_fst (a : V) (x : V × V) 
     simp
   simp [stdSymplecticForm_hamiltonianVectorField h]
 
-/-- The linear momentum coordinate `p ↦ ⟪b, p⟫` has the constant Hamiltonian vector field
-`(b, 0)`. -/
+/-- The linear momentum coordinate $`p \mapsto \langle b, p \rangle` has the constant Hamiltonian
+vector field $`(b, 0)`. -/
 @[simp]
 theorem stdSymplecticForm_hamiltonianVectorField_inner_snd (b : V) (x : V × V) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField (fun y ↦ ⟪b, y.2⟫_ℝ) x = (b, 0) := by
@@ -107,18 +114,20 @@ theorem stdSymplecticForm_hamiltonianVectorField_inner_snd (b : V) (x : V × V) 
     simp
   simp [stdSymplecticForm_hamiltonianVectorField h]
 
-/-- **The canonical Poisson bracket.** The linear coordinates `⟪a, q⟫` and `⟪b, p⟫` have Poisson
-bracket `⟪a, b⟫`; for `V = ℝ` and `a = b = 1` this is `{q, p} = 1`. -/
+/-- *The canonical Poisson bracket.* The linear coordinates $`\langle a, q \rangle` and
+$`\langle b, p \rangle` have Poisson bracket $`\langle a, b \rangle`; for $`V = \mathbb{R}` and
+$`a = b = 1` this is $`\{q, p\} = 1`. -/
 @[simp]
 theorem stdSymplecticForm_poissonBracket_inner_fst_inner_snd (a b : V) (x : V × V) :
     (stdSymplecticForm (V := V)).poissonBracket (fun y ↦ ⟪a, y.1⟫_ℝ) (fun y ↦ ⟪b, y.2⟫_ℝ) x =
       ⟪a, b⟫_ℝ := by
   simp [SymplecticForm.poissonBracket_def]
 
-/-- **Hamiltonian vector fields of invariant Hamiltonians are equivariant.** Let a group act
-linearly and isometrically on `V`, and on positions and momenta of `V × V` alike. If a Hamiltonian
-`H` is invariant under `g`, then its Hamiltonian vector field satisfies `X_H(g • x) = g • X_H(x)`.
-For example, rotations commute with the Hamiltonian vector field of a central force. -/
+/-- *Hamiltonian vector fields of invariant Hamiltonians are equivariant.* Let a group act linearly
+and isometrically on {lean}`V`, and on positions and momenta of $`V \times V` alike. If a
+Hamiltonian {lean}`H` is invariant under {lean}`g`, then its Hamiltonian vector field satisfies
+$`X_H(g \cdot x) = g \cdot X_H(x)`. For example, rotations commute with the Hamiltonian vector field
+of a central force. -/
 theorem stdSymplecticForm_hamiltonianVectorField_smul {G : Type*} [Group G]
     [DistribMulAction G V] [SMulCommClass G ℝ V] [IsIsometricSMul G V] {H : V × V → ℝ} {g : G}
     (hH : ∀ y, H (g • y) = H y) (x : V × V) :

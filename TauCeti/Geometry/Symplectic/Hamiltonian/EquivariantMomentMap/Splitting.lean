@@ -9,58 +9,69 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 public import TauCeti.Geometry.Lie.Adjoint.Splitting
 public import TauCeti.Geometry.Lie.FundamentalVectorField.Isotropy
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.LevelAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant splitting of the Lie algebra at a point with compact stabilizer
 
-Let a Lie group `G` act on `(M, σ)` with a coadjoint-equivariant moment map `μ : M → 𝔤*`, and fix
-`p ∈ M` with moment value `ν = μ(p)`. Write `H = G_p` for the stabilizer of `p`, `K = G_ν` for the
-coadjoint stabilizer of `ν`, `𝔥 = 𝔤_p` for the isotropy algebra and `𝔨 = 𝔤_ν` for the infinitesimal
-coadjoint stabilizer. Equivariance gives `H ≤ K`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_le_stabilizer_coadjointRepresentation`)
-and, as its cocycle vanishes at `p`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`), `𝔥 ≤ 𝔨`
-(`TauCeti.SmoothTwoForm.isotropy_le_lieAnnihilator_of_momentCocycle_eq_zero`). Both `𝔥` and `𝔨`
-are subrepresentations of the adjoint representation of `H`
-(`TauCeti.isotropySubrepresentation`, `TauCeti.Lie.lieAnnihilatorSubrepresentation`), so `𝔥 ≤ 𝔨`
-also holds as subrepresentations, as their carriers are the isotropy algebra and the
-infinitesimal coadjoint stabilizer (`TauCeti.mem_isotropySubrepresentation_iff`,
-`TauCeti.Lie.mem_lieAnnihilatorSubrepresentation_iff`).
+Let a Lie group $`G` act on $`(M, \sigma)` with a coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*`, and fix $`p \in M` with moment value $`\nu = \mu(p)`. Write
+$`H = G_p` for the stabilizer of $`p`, $`K = G_{\nu}` for the coadjoint stabilizer of $`\nu`,
+$`\mathfrak{h} = \mathfrak{g}_p` for the isotropy algebra and $`\mathfrak{k} = \mathfrak{g}_{\nu}`
+for the infinitesimal coadjoint stabilizer. Equivariance gives $`H \le K`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_le_stabilizer_coadjointRepresentation`)
+and, as its cocycle vanishes at $`p`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`),
+$`\mathfrak{h} \le \mathfrak{k}`
+({name}`TauCeti.SmoothTwoForm.isotropy_le_lieAnnihilator_of_momentCocycle_eq_zero`). Both
+$`\mathfrak{h}` and $`\mathfrak{k}` are subrepresentations of the adjoint representation of $`H`
+({name}`TauCeti.isotropySubrepresentation`, {name}`TauCeti.Lie.lieAnnihilatorSubrepresentation`), so
+$`\mathfrak{h} \le \mathfrak{k}` also holds as subrepresentations, as their carriers are the
+isotropy algebra and the infinitesimal coadjoint stabilizer
+({name}`TauCeti.mem_isotropySubrepresentation_iff`,
+{name}`TauCeti.Lie.mem_lieAnnihilatorSubrepresentation_iff`).
 
-When `H` is compact, as it is for a proper action, `𝔤` therefore splits as
+When $`H` is compact, as it is for a proper action, $`\mathfrak{g}` therefore splits as
 
-`𝔤 = 𝔥 ⊕ 𝔪 ⊕ 𝔮`,  `𝔥 ⊕ 𝔪 = 𝔨`,
+$`\mathfrak{g} = \mathfrak{h} \oplus \mathfrak{m} \oplus \mathfrak{q}`,
+$`\mathfrak{h} \oplus \mathfrak{m} = \mathfrak{k}`,
 
-with `Ad(H)`-invariant `𝔪` and `𝔮`
-(`exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact`
-in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). No `Ad(G)`-invariant inner
-product is used, and `G` need be neither compact nor connected. The point-level splitting
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_subrepresentation_complements` gives such
-complements under other hypotheses: a nondegenerate two-form preserved by `H` and a vanishing
-moment cocycle at `p`, from which the symplectic linear algebra at `p` gives
-`𝔤_p ≤ 𝔤_{μ(p)}`. Here coadjoint equivariance of `μ` alone gives that inclusion, and `σ` need
-not be nondegenerate. This is the splitting of the Marle–Guillemin–Sternberg local model
-`G ×_H (𝔪* × V)` of the action near the orbit of `p`: `𝔪*` is included into `𝔤*` by extending
-forms by zero on `𝔥 ⊕ 𝔮`, which is equivariant for the coadjoint action
-(`(Subrepresentation.isIntertwiningMap_projectionOnto h).dualMap`, rewritten by
-`TauCeti.Lie.coadjointRepresentation_def` and `Representation.dual_comp`), and the
-`𝔮`-summand carries the Kirillov–Kostant–Souriau form of the coadjoint orbit of `ν`.
+with $`\operatorname{Ad}(H)`-invariant $`\mathfrak{m}` and $`\mathfrak{q}`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact)}`exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). No
+$`\operatorname{Ad}(G)`-invariant inner product is used, and $`G` need be neither compact nor
+connected. The point-level splitting
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LinearNormalForm")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_subrepresentation_complements`
+gives such complements under other hypotheses: a nondegenerate two-form preserved by $`H` and a
+vanishing moment cocycle at $`p`, from which the symplectic linear algebra at $`p` gives
+$`\mathfrak{g}_p \le \mathfrak{g}_{\mu(p)}`. Here coadjoint equivariance of $`\mu` alone gives that
+inclusion, and $`\sigma` need not be nondegenerate. This is the splitting of the
+Marle–Guillemin–Sternberg local model $`G \times_H (\mathfrak{m}^* \times V)` of the action near the
+orbit of $`p`: $`\mathfrak{m}^*` is included into $`\mathfrak{g}^*` by extending forms by zero on
+$`\mathfrak{h} \oplus \mathfrak{q}`, which is equivariant for the coadjoint action
+({name}`Subrepresentation.isIntertwiningMap_projectionOnto` applied to $`h`, followed by
+{name}`LinearMap.dualMap`, rewritten by {name}`TauCeti.Lie.coadjointRepresentation_def` and
+{name}`Representation.dual_comp`), and the $`\mathfrak{q}`-summand carries the
+Kirillov–Kostant–Souriau form of the coadjoint orbit of $`\nu`.
 
 ## Main results
 
-The following is in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`:
+The following is in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`:
 
-* For a compact stabilizer `G_p`, `Ad(G_p)`-invariant complements `𝔤 = 𝔤_p ⊕ 𝔪 ⊕ 𝔮` with
-  `𝔤_p ⊕ 𝔪 = 𝔤_{μ(p)}`:
-  `exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact`
+* For a compact stabilizer $`G_p`, $`\operatorname{Ad}(G_p)`-invariant complements
+  $`\mathfrak{g} = \mathfrak{g}_p \oplus \mathfrak{m} \oplus \mathfrak{q}` with
+  $`\mathfrak{g}_p \oplus \mathfrak{m} = \mathfrak{g}_{\mu(p)}`:
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact)}`exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact`
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Math. Phys. Stud. 6, Reidel (1984), 161–175.
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser (2004), Section 7.2.
 -/
 
@@ -79,20 +90,22 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ContMDiffSMul I I' ∞ G M]
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- A smooth Lie group has the finite regularity `minSmoothness ℝ 3` at which equivariant moment
-maps are stated. -/
+/-- A smooth Lie group has the finite regularity {lean}`minSmoothness ℝ 3` at which equivariant
+moment maps are stated. -/
 local instance lieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) G :=
   LieGroup.of_le (I := I) (G := G) (n := ∞) (by simp)
 
 
 namespace IsEquivariantMomentMap
 
-/-- **The invariant splitting of the Lie algebra at a point with compact stabilizer.** For a
-coadjoint-equivariant moment map `μ` and a point `p` whose stabilizer `H = G_p` is compact, there
-are subrepresentations `𝔪` and `𝔮` of the adjoint representation of `H` such that `𝔪`
-complements the isotropy algebra `𝔤_p` in the coadjoint stabilizer `𝔤_{μ(p)}` and `𝔮` complements
-`𝔤_{μ(p)}` in `𝔤`. Thus `𝔤 = 𝔤_p ⊕ 𝔪 ⊕ 𝔮`, with each summand complementary to the sum of the
-other two. -/
+/-- *The invariant splitting of the Lie algebra at a point with compact stabilizer.* For a
+coadjoint-equivariant moment map {lean}`μ` and a point {lean}`p` whose stabilizer $`H = G_p` is
+compact, there are subrepresentations $`\mathfrak{m}` and $`\mathfrak{q}` of the adjoint
+representation of {lean}`H` such that $`\mathfrak{m}` complements the isotropy algebra
+$`\mathfrak{g}_p` in the coadjoint stabilizer $`\mathfrak{g}_{\mu(p)}` and $`\mathfrak{q}`
+complements $`\mathfrak{g}_{\mu(p)}` in $`\mathfrak{g}`. Thus
+$`\mathfrak{g} = \mathfrak{g}_p \oplus \mathfrak{m} \oplus \mathfrak{q}`, with each summand
+complementary to the sum of the other two. -/
 theorem
     exists_isotropySubrepresentation_sup_eq_lieAnnihilatorSubrepresentation_and_isCompl_of_isCompact
     (h : σ.IsEquivariantMomentMap μ) (p : M) (hp : IsCompact (MulAction.stabilizer G p : Set G)) :

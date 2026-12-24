@@ -9,78 +9,87 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of Marsden–Weinstein–Meyer reduced spaces
 
-Let a Lie group `G` act smoothly and properly by symplectomorphisms on `(M, σ)` with
-coadjoint-equivariant moment map `μ`, and let `G₂` act likewise on `(M₂, σ₂)` with moment map
-`μ₂`. For regular values `c` and `c₂` whose coadjoint stabilizers act freely on the levels, the
-reduced spaces `μ⁻¹(c) / G_c` and `μ₂⁻¹(c₂) / G₂_{c₂}` are smooth manifolds carrying unique
-reduced symplectic forms
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitRelQuotient`, and
-`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback` in the same namespace).
-This file shows that they are symplectomorphic as soon as the data match.
+Let a Lie group $`G` act smoothly and properly by symplectomorphisms on $`(M, \sigma)` with
+coadjoint-equivariant moment map $`\mu`, and let $`G_2` act likewise on $`(M_2, \sigma_2)` with
+moment map $`\mu_2`. For regular values $`c` and $`c_2` whose coadjoint stabilizers act freely on
+the levels, the reduced spaces $`\mu^{-1}(c) / G_c` and $`\mu_2^{-1}(c_2) / {G_2}_{c_2}` are smooth
+manifolds carrying unique reduced symplectic forms
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_orbitRelQuotient`, and
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+in the same namespace). This file shows that they are symplectomorphic as soon as the data match.
 
-Let `φ : M ≃ M₂` be a diffeomorphism carrying the level `μ⁻¹(c)` onto `μ₂⁻¹(c₂)`, and let
-`ψ : G_c ≃* G₂_{c₂}` be a group isomorphism with `φ (k • x) = ψ k • φ x`. Then `φ` restricts to a
-diffeomorphism of the levels
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorph`), since both are embedded
-submanifolds, and this restriction descends to a diffeomorphism of the reduced spaces,
-`[z] ↦ [φ z]` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientDiffeomorph`). If
-moreover `φ^* σ₂ = σ`, it pulls the reduced form of `M₂` back to the reduced form of `M`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientDiffeomorph`). Neither `ψ`
-nor `φ` needs to be compatible with the Lie group structures chosen on the stabilizers.
+Let $`\varphi : M \simeq M_2` be a diffeomorphism carrying the level $`\mu^{-1}(c)` onto
+$`\mu_2^{-1}(c_2)`, and let $`\psi : G_c \simeq_{*} {G_2}_{c_2}` be a group isomorphism with
+$`\varphi (k \cdot x) = \psi k \cdot \varphi x`. Then $`\varphi` restricts to a diffeomorphism of
+the levels ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorph`), since both
+are embedded submanifolds, and this restriction descends to a diffeomorphism of the reduced spaces,
+$`[z] \mapsto [\varphi z]`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientDiffeomorph`). If moreover
+$`\varphi^* \sigma_2 = \sigma`, it pulls the reduced form of $`M_2` back to the reduced form of $`M`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientDiffeomorph`).
+Neither $`\psi` nor $`\varphi` needs to be compatible with the Lie group structures chosen on the
+stabilizers.
 
 Three instances of this are classical.
 
-* **Equivariant symplectomorphisms.** A `G`-equivariant symplectomorphism `φ : M ≃ M₂` with
-  `μ₂ ∘ φ = μ` induces a symplectomorphism of the reduced spaces at every regular value `c`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_of_map_smul`),
-  with `ψ` the identity of `G_c`.
-* **Points of one coadjoint orbit.** For `g ∈ G`, the action `x ↦ g • x` carries `μ⁻¹(c)` onto
-  `μ⁻¹(Ad*_g c)`, and conjugation by `g` carries `G_c` onto `G_{Ad*_g c} = g G_c g⁻¹`. So the
-  reduced spaces at `c` and at `Ad*_g c` are symplectomorphic
-  (`IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation`): the reduced
-  space depends only on the coadjoint orbit of `c`.
-* **Shifts by a coadjoint-fixed value.** If `ν ∈ 𝔤*` is fixed by the coadjoint action, then
-  `μ + ν` is again an equivariant moment map, with the same levels shifted by `ν` and the same
-  stabilizers, and the identity of `M` induces a symplectomorphism between the reduced space of
-  `μ + ν` at `c + ν` and that of `μ` at `c`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`,
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_add_const`). For
-  a coadjoint-fixed `c` and `ν = -c`, this compares reduction of `μ` at `c` with reduction of
-  `μ - c` at zero.
+* *Equivariant symplectomorphisms.* A $`G`-equivariant symplectomorphism $`\varphi : M \simeq M_2`
+  with $`\mu_2 \circ \varphi = \mu` induces a symplectomorphism of the reduced spaces at every
+  regular value $`c`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_of_map_smul`),
+  with $`\psi` the identity of $`G_c`.
+* *Points of one coadjoint orbit.* For $`g \in G`, the action $`x \mapsto g \cdot x` carries
+  $`\mu^{-1}(c)` onto $`\mu^{-1}(\operatorname{Ad}^*_g c)`, and conjugation by $`g` carries $`G_c`
+  onto $`G_{\operatorname{Ad}^*_g c} = g G_c g^{-1}`. So the reduced spaces at $`c` and at
+  $`\operatorname{Ad}^*_g c` are symplectomorphic
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation)}`IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation`):
+  the reduced space depends only on the coadjoint orbit of $`c`.
+* *Shifts by a coadjoint-fixed value.* If $`\nu \in \mathfrak{g}^*` is fixed by the coadjoint
+  action, then $`\mu + \nu` is again an equivariant moment map, with the same levels shifted by
+  $`\nu` and the same stabilizers, and the identity of $`M` induces a symplectomorphism between the
+  reduced space of $`\mu + \nu` at $`c + \nu` and that of $`\mu` at $`c`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`,
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_add_const`).
+  For a coadjoint-fixed $`c` and $`\nu = -c`, this compares reduction of $`\mu` at $`c` with
+  reduction of $`\mu - c` at zero.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorph`: the restriction of `φ` to the
-  regular levels.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientDiffeomorph`: the induced
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorph`: the restriction of
+  $`\varphi` to the regular levels.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientDiffeomorph`: the induced
   diffeomorphism of reduced spaces.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`: the
-  diffeomorphism of reduced spaces induced by the identity of `M` for a coadjoint-fixed shift.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.addConstOrbitRelQuotientDiffeomorph`: the
+  diffeomorphism of reduced spaces induced by the identity of $`M` for a coadjoint-fixed shift.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientDiffeomorph`: it pulls
-  the reduced form back to the reduced form.
-* `IsEquivariantMomentMap.mpullback_quotientMk_mpullback_orbitRelQuotientDiffeomorph`, in the
-  namespace `TauCeti.SmoothTwoForm`: the pullback of a reduced form of `M₂` is a reduced form of
-  `M`.
-* `IsEquivariantMomentMap.mpullback_addConstOrbitRelQuotientDiffeomorph` and
-  `IsEquivariantMomentMap.mpullback_quotientMk_mpullback_addConstOrbitRelQuotientDiffeomorph`, in
-  the namespace `TauCeti.SmoothTwoForm`: the same two statements for a coadjoint-fixed shift.
-* `IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_of_map_smul`,
-  `IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation`,
-  `IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_add_const`: the three instances above, in
-  the namespace `TauCeti.SmoothTwoForm`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitRelQuotientDiffeomorph`: it
+  pulls the reduced form back to the reduced form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_mpullback_orbitRelQuotientDiffeomorph)}`IsEquivariantMomentMap.mpullback_quotientMk_mpullback_orbitRelQuotientDiffeomorph`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`: the pullback of a reduced form of $`M_2` is a
+  reduced form of $`M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_addConstOrbitRelQuotientDiffeomorph)}`IsEquivariantMomentMap.mpullback_addConstOrbitRelQuotientDiffeomorph`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_mpullback_addConstOrbitRelQuotientDiffeomorph)}`IsEquivariantMomentMap.mpullback_quotientMk_mpullback_addConstOrbitRelQuotientDiffeomorph`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`: the same two statements for a coadjoint-fixed
+  shift.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_of_map_smul)}`IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_of_map_smul`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation)}`IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_coadjointRepresentation`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_add_const)}`IsEquivariantMomentMap.exists_diffeomorph_mpullback_eq_add_const`:
+  the three instances above, in the namespace {name}`TauCeti.SmoothTwoForm`.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* J.-P. Ortega, T. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics 222,
+* J.-P. Ortega, T. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics 222,
   Birkhäuser, 2004.
 -/
 
@@ -132,10 +141,10 @@ variable {E₂ H₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [F
 /-! ### The levels -/
 
 include φ hφ in
-/-- **A diffeomorphism matching two regular levels restricts to a diffeomorphism of the levels.**
-If `φ : M ≃ M₂` carries the level `μ⁻¹(c)` onto the level `μ₂⁻¹(c₂)`, then `z ↦ φ z` is a
-diffeomorphism between them, for their regular-level atlases
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`). -/
+/-- *A diffeomorphism matching two regular levels restricts to a diffeomorphism of the levels.* If
+$`\varphi : M \simeq M_2` carries the level $`\mu^{-1}(c)` onto the level $`\mu_2^{-1}(c_2)`, then
+$`z \mapsto \varphi z` is a diffeomorphism between them, for their regular-level atlases
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`). -/
 def levelDiffeomorph :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h₂.levelSubMulActionChartedSpace c₂ hreg₂ hn₂
@@ -151,7 +160,7 @@ def levelDiffeomorph :
       (h.isSmoothEmbedding_coe_levelSubMulAction hreg hn).contMDiff_iff_comp.2
         (φ.symm.contMDiff.comp (h₂.isSmoothEmbedding_coe_levelSubMulAction hreg₂ hn₂).contMDiff) }
 
-/-- The restriction of `φ` to the levels is `φ`. -/
+/-- The restriction of {lean}`φ` to the levels is {lean}`φ`. -/
 @[simp]
 theorem coe_levelDiffeomorph_apply (z : h.levelSubMulAction c) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -159,7 +168,8 @@ theorem coe_levelDiffeomorph_apply (z : h.levelSubMulAction c) :
     (h.levelDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ z : M₂) = φ z :=
   (rfl)
 
-/-- The inverse of the restriction of `φ` to the levels is the restriction of `φ⁻¹`. -/
+/-- The inverse of the restriction of {lean}`φ` to the levels is the restriction of $`\varphi^{-1}`.
+-/
 @[simp]
 theorem coe_levelDiffeomorph_symm_apply (z : h₂.levelSubMulAction c₂) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -167,8 +177,8 @@ theorem coe_levelDiffeomorph_symm_apply (z : h₂.levelSubMulAction c₂) :
     ((h.levelDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ).symm z : M) = φ.symm z :=
   (rfl)
 
-/-- The restriction of `φ` to the levels intertwines the two inclusions:
-`i₂ ∘ φ_Z = φ ∘ i`. -/
+/-- The restriction of {lean}`φ` to the levels intertwines the two inclusions:
+$`i_2 \circ \varphi_Z = \varphi \circ i`. -/
 theorem coe_comp_levelDiffeomorph :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h₂.levelSubMulActionChartedSpace c₂ hreg₂ hn₂
@@ -176,8 +186,8 @@ theorem coe_comp_levelDiffeomorph :
       φ ∘ (Subtype.val : h.levelSubMulAction c → M) :=
   (rfl)
 
-/-- If `φ (k • x) = ψ k • φ x` for a homomorphism `ψ : G_c →* G₂_{c₂}`, then the restriction of
-`φ` to the levels is `ψ`-equivariant. -/
+/-- If $`\varphi (k \cdot x) = \psi k \cdot \varphi x` for a homomorphism $`\psi` from $`G_c` to
+$`{G_2}_{c_2}`, then the restriction of {lean}`φ` to the levels is {lean}`ψ`-equivariant. -/
 theorem levelDiffeomorph_smul
     (ψ : (Lie.coadjointRepresentation ℝ I G).stabilizer c →*
       (Lie.coadjointRepresentation ℝ I₂ G₂).stabilizer c₂)
@@ -191,8 +201,9 @@ theorem levelDiffeomorph_smul
   Subtype.ext <| by
     simp only [coe_levelDiffeomorph_apply, SubMulAction.val_smul, hψ]
 
-/-- If `φ^* σ₂ = σ`, then the restriction of `φ` to the levels carries the restriction of `σ₂` to
-the restriction of `σ`: `φ_Z^* (i₂^* σ₂) = i^* σ`, since `i₂ ∘ φ_Z = φ ∘ i`. -/
+/-- If $`\varphi^* \sigma_2 = \sigma`, then the restriction of {lean}`φ` to the levels carries the
+restriction of {lean}`σ₂` to the restriction of {lean}`σ`:
+$`\varphi_Z^* (i_2^* \sigma_2) = i^* \sigma`, since $`i_2 \circ \varphi_Z = \varphi \circ i`. -/
 theorem mpullback_levelDiffeomorph_mpullback_coe
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ₂ = σ) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -226,12 +237,13 @@ variable [ProperSMul G M] [ProperSMul G₂ M₂]
   (hψ : ∀ (k : (Lie.coadjointRepresentation ℝ I G).stabilizer c) (x : M), φ (k • x) = ψ k • φ x)
 
 include φ hφ ψ hψ in
-/-- **Matching data induce a diffeomorphism of reduced spaces.** If `φ : M ≃ M₂` carries the
-level `μ⁻¹(c)` onto `μ₂⁻¹(c₂)` and intertwines the stabilizers along a group isomorphism
-`ψ : G_c ≃* G₂_{c₂}`, then `[z] ↦ [φ z]` is a diffeomorphism from the reduced space
-`μ⁻¹(c) / G_c` onto `μ₂⁻¹(c₂) / G₂_{c₂}`, for their atlases
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. Neither `ψ` nor the
-Lie group structures `d` and `d₂` of the stabilizers need to be compatible. -/
+/-- *Matching data induce a diffeomorphism of reduced spaces.* If $`\varphi : M \simeq M_2` carries
+the level $`\mu^{-1}(c)` onto $`\mu_2^{-1}(c_2)` and intertwines the stabilizers along a group
+isomorphism $`\psi : G_c \simeq_{*} {G_2}_{c_2}`, then $`[z] \mapsto [\varphi z]` is a
+diffeomorphism from the reduced space $`\mu^{-1}(c) / G_c` onto $`\mu_2^{-1}(c_2) / {G_2}_{c_2}`,
+for their atlases {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`.
+Neither {lean}`ψ` nor the Lie group structures {lean}`d` and {lean}`d₂` of the stabilizers need to
+be compatible. -/
 def orbitRelQuotientDiffeomorph :
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
     letI := h₂.orbitRelQuotientChartedSpace c₂ hreg₂ hn₂ d₂
@@ -264,7 +276,8 @@ def orbitRelQuotientDiffeomorph :
           (h.levelDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ).symm.contMDiff).congr fun z ↦
             TauCeti.MulAction.orbitRelQuotientCongr_symm_mk ψ _ _ z }
 
-/-- The diffeomorphism of reduced spaces sends the orbit of `z` to the orbit of `φ z`. -/
+/-- The diffeomorphism of reduced spaces sends the orbit of {lean}`z` to the orbit of {lean}`φ z`.
+-/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_mk (z : h.levelSubMulAction c) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -276,8 +289,8 @@ theorem orbitRelQuotientDiffeomorph_mk (z : h.levelSubMulAction c) :
       Quotient.mk (MulAction.orbitRel _ _) (h.levelDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ z) :=
   TauCeti.MulAction.orbitRelQuotientCongr_mk ψ _ _ z
 
-/-- The inverse of the diffeomorphism of reduced spaces sends the orbit of `z` to the orbit of
-`φ⁻¹ z`. -/
+/-- The inverse of the diffeomorphism of reduced spaces sends the orbit of {lean}`z` to the orbit of
+$`\varphi^{-1} z`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_symm_mk (z : h₂.levelSubMulAction c₂) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -291,7 +304,7 @@ theorem orbitRelQuotientDiffeomorph_symm_mk (z : h₂.levelSubMulAction c₂) :
   TauCeti.MulAction.orbitRelQuotientCongr_symm_mk ψ _ _ z
 
 /-- The diffeomorphism of reduced spaces intertwines the two orbit projections with the
-restriction of `φ` to the levels: `Φ ∘ π = π₂ ∘ φ_Z`. -/
+restriction of {lean}`φ` to the levels: $`\Phi \circ \pi = \pi_2 \circ \varphi_Z`. -/
 theorem orbitRelQuotientDiffeomorph_comp_quotientMk :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h₂.levelSubMulActionChartedSpace c₂ hreg₂ hn₂
@@ -302,10 +315,11 @@ theorem orbitRelQuotientDiffeomorph_comp_quotientMk :
       Quotient.mk (MulAction.orbitRel _ _) ∘ h.levelDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ :=
   funext <| h.orbitRelQuotientDiffeomorph_mk h₂ hreg hn hreg₂ hn₂ φ hφ d d₂ ψ hψ
 
-/-- **Symplectomorphisms induce symplectomorphisms of reduced spaces.** If moreover `φ^* σ₂ = σ`,
-then the diffeomorphism of reduced spaces induced by `φ` pulls a reduced form `η₂` of
-`μ₂⁻¹(c₂) / G₂_{c₂}`, characterized by `π₂^* η₂ = i₂^* σ₂`, back to the reduced form `η` of
-`μ⁻¹(c) / G_c`, characterized by `π^* η = i^* σ`. -/
+/-- *Symplectomorphisms induce symplectomorphisms of reduced spaces.* If moreover
+$`\varphi^* \sigma_2 = \sigma`, then the diffeomorphism of reduced spaces induced by {lean}`φ` pulls
+a reduced form {lean}`η₂` of $`\mu_2^{-1}(c_2) / {G_2}_{c_2}`, characterized by
+$`\pi_2^* \eta_2 = i_2^* \sigma_2`, back to the reduced form {lean}`η` of $`\mu^{-1}(c) / G_c`,
+characterized by $`\pi^* \eta = i^* \sigma`. -/
 theorem mpullback_orbitRelQuotientDiffeomorph (hσ : SmoothForm.mpullback φ φ.contMDiff σ₂ = σ) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h₂.levelSubMulActionChartedSpace c₂ hreg₂ hn₂
@@ -351,11 +365,12 @@ theorem mpullback_orbitRelQuotientDiffeomorph (hσ : SmoothForm.mpullback φ φ.
     (h.orbitRelQuotientDiffeomorph h₂ hreg hn hreg₂ hn₂ φ hφ d d₂ ψ hψ).contMDiff
     (h.orbitRelQuotientDiffeomorph_comp_quotientMk h₂ hreg hn hreg₂ hn₂ φ hφ d d₂ ψ hψ)
 
-/-- **Reduced forms transport along the induced diffeomorphism.** If `φ^* σ₂ = σ` and `η₂` is a
-reduced form of `μ₂⁻¹(c₂) / G₂_{c₂}`, that is `π₂^* η₂ = i₂^* σ₂`, then its pullback along the
-diffeomorphism `Φ` of reduced spaces induced by `φ` is a reduced form of `μ⁻¹(c) / G_c`:
-`π^* (Φ^* η₂) = i^* σ`. Unlike `mpullback_orbitRelQuotientDiffeomorph`, this does not presuppose a
-reduced form on `μ⁻¹(c) / G_c`: it produces one. -/
+/-- *Reduced forms transport along the induced diffeomorphism.* If $`\varphi^* \sigma_2 = \sigma`
+and {lean}`η₂` is a reduced form of $`\mu_2^{-1}(c_2) / {G_2}_{c_2}`, that is
+$`\pi_2^* \eta_2 = i_2^* \sigma_2`, then its pullback along the diffeomorphism $`\Phi` of reduced
+spaces induced by {lean}`φ` is a reduced form of $`\mu^{-1}(c) / G_c`:
+$`\pi^* (\Phi^* \eta_2) = i^* \sigma`. Unlike {name}`mpullback_orbitRelQuotientDiffeomorph`, this
+does not presuppose a reduced form on $`\mu^{-1}(c) / G_c`: it produces one. -/
 theorem mpullback_quotientMk_mpullback_orbitRelQuotientDiffeomorph
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ₂ = σ) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -409,11 +424,12 @@ variable {E₂' H₂' : Type*} [NormedAddCommGroup E₂'] [NormedSpace ℝ E₂'
   [MulAction G M₂] [ContMDiffSMul I I₂' ∞ G M₂] [ProperSMul G M] [ProperSMul G M₂]
   {σ₂ : SmoothTwoForm I₂' M₂} {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)} {n₂ : ℕ}
 
-/-- **Equivariant symplectomorphisms induce symplectomorphisms of reduced spaces.** Let
-`φ : M ≃ M₂` be a `G`-equivariant diffeomorphism with `φ^* σ₂ = σ` and `μ₂ ∘ φ = μ`. Then for every
-regular value `c` at which `G_c` acts freely on both levels, some diffeomorphism of the reduced
-spaces `μ⁻¹(c) / G_c ≃ μ₂⁻¹(c) / G_c`, namely `[z] ↦ [φ z]`, pulls the reduced form of `M₂` back
-to the reduced form of `M`. -/
+/-- *Equivariant symplectomorphisms induce symplectomorphisms of reduced spaces.* Let
+$`\varphi : M \simeq M_2` be a {lean}`G`-equivariant diffeomorphism with
+$`\varphi^* \sigma_2 = \sigma` and $`\mu_2 \circ \varphi = \mu`. Then for every regular value
+{lean}`c` at which $`G_c` acts freely on both levels, some diffeomorphism of the reduced spaces
+$`\mu^{-1}(c) / G_c \simeq \mu_2^{-1}(c) / G_c`, namely $`[z] \mapsto [\varphi z]`, pulls the
+reduced form of {lean}`M₂` back to the reduced form of {lean}`M`. -/
 theorem exists_diffeomorph_mpullback_eq_of_map_smul (h : σ.IsEquivariantMomentMap μ)
     (h₂ : σ₂.IsEquivariantMomentMap μ₂)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -465,11 +481,13 @@ section Coadjoint
 variable [ProperSMul G M] {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [FiniteDimensional ℝ F']
 
-/-- **The reduced space depends only on the coadjoint orbit.** For `g ∈ G`, the action
-`x ↦ g • x` carries the level `μ⁻¹(c)` onto `μ⁻¹(Ad*_g c)` and intertwines `G_c` with
-`G_{Ad*_g c} = g G_c g⁻¹` along conjugation by `g`. If `G` acts by symplectomorphisms, the induced
-diffeomorphism of reduced spaces `μ⁻¹(c) / G_c ≃ μ⁻¹(Ad*_g c) / G_{Ad*_g c}`, `[z] ↦ [g • z]`, pulls
-the reduced form at `Ad*_g c` back to the reduced form at `c`. -/
+/-- *The reduced space depends only on the coadjoint orbit.* For $`g \in G`, the action
+$`x \mapsto g \cdot x` carries the level $`\mu^{-1}(c)` onto $`\mu^{-1}(\operatorname{Ad}^*_g c)`
+and intertwines $`G_c` with $`G_{\operatorname{Ad}^*_g c} = g G_c g^{-1}` along conjugation by
+{lean}`g`. If {lean}`G` acts by symplectomorphisms, the induced diffeomorphism of reduced spaces
+$`\mu^{-1}(c) / G_c \simeq \mu^{-1}(\operatorname{Ad}^*_g c) / G_{\operatorname{Ad}^*_g c}`,
+$`[z] \mapsto [g \cdot z]`, pulls the reduced form at $`\operatorname{Ad}^*_g c` back to the reduced
+form at {lean}`c`. -/
 theorem exists_diffeomorph_mpullback_eq_coadjointRepresentation (h : σ.IsEquivariantMomentMap μ)
     (g : G)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -562,24 +580,27 @@ variable (h : σ.IsEquivariantMomentMap μ)
 
 omit [FiniteDimensional ℝ E] [LieGroup I ∞ G] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [IsManifold I' ∞ M] [MulAction G M] [ContMDiffSMul I I' ∞ G M] [ProperSMul G M] in
-/-- The identity of `M` carries the level `μ⁻¹(c)` onto the level `(μ + ν)⁻¹(c + ν)`. -/
+/-- The identity of {lean}`M` carries the level $`\mu^{-1}(c)` onto the level
+$`(\mu + \nu)^{-1}(c + \nu)`. -/
 private theorem refl_mem_level_iff_add_eq (hc' : c + ν = c') (x : M) :
     μ (Diffeomorph.refl I' M ∞ x) = c ↔ μ x + ν = c' :=
   hc' ▸ (add_left_inj ν).symm
 
 omit [TopologicalSpace G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [IsManifold I' ∞ M] [ContMDiffSMul I I' ∞ G M] [ProperSMul G M] in
-/-- The identity of `M` intertwines the actions of two equal subgroups of `G`. -/
+/-- The identity of {lean}`M` intertwines the actions of two equal subgroups of {lean}`G`. -/
 private theorem refl_smul_eq_subgroupCongr_smul {K K' : Subgroup G} (e : K = K') (k : K)
     (x : M) :
     Diffeomorph.refl I' M ∞ (k • x) = MulEquiv.subgroupCongr e k • Diffeomorph.refl I' M ∞ x := by
   simp only [Diffeomorph.coe_refl, id, Subgroup.smul_def, MulEquiv.subgroupCongr_apply]
 
 include hc' in
-/-- **The diffeomorphism of reduced spaces induced by a coadjoint-fixed shift.** If `ν ∈ 𝔤*` is
-fixed by the coadjoint action and `c + ν = c'`, then the level `(μ + ν)⁻¹(c')` is the level
-`μ⁻¹(c)`, and the stabilizers of `c'` and `c` are equal, as `Ad*_g (c + ν) = Ad*_g c + ν`. So the
-identity of `M` induces a diffeomorphism `(μ + ν)⁻¹(c') / G_{c'} ≃ μ⁻¹(c) / G_c`, `[z] ↦ [z]`. -/
+/-- *The diffeomorphism of reduced spaces induced by a coadjoint-fixed shift.* If
+$`\nu \in \mathfrak{g}^*` is fixed by the coadjoint action and $`c + \nu = c'`, then the level
+$`(\mu + \nu)^{-1}(c')` is the level $`\mu^{-1}(c)`, and the stabilizers of {lean}`c'` and {lean}`c`
+are equal, as $`\operatorname{Ad}^*_g (c + \nu) = \operatorname{Ad}^*_g c + \nu`. So the identity of
+{lean}`M` induces a diffeomorphism $`(\mu + \nu)^{-1}(c') / G_{c'} \simeq \mu^{-1}(c) / G_c`,
+$`[z] \mapsto [z]`. -/
 def addConstOrbitRelQuotientDiffeomorph :
     letI := (h.add_const hν).orbitRelQuotientChartedSpace c' hreg' hn d'
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
@@ -594,8 +615,8 @@ def addConstOrbitRelQuotientDiffeomorph :
     (MulEquiv.subgroupCongr (hc' ▸ Representation.stabilizer_add_of_forall hν c))
     (refl_smul_eq_subgroupCongr_smul _)
 
-/-- The diffeomorphism induced by a coadjoint-fixed shift sends the orbit of `w` to the orbit of the
-same point of `M`. -/
+/-- The diffeomorphism induced by a coadjoint-fixed shift sends the orbit of {lean}`w` to the orbit
+of the same point of {lean}`M`. -/
 theorem addConstOrbitRelQuotientDiffeomorph_mk (w : (h.add_const hν).levelSubMulAction c')
     (z : h.levelSubMulAction c) (hwz : (w : M) = z) :
     letI := (h.add_const hν).orbitRelQuotientChartedSpace c' hreg' hn d'
@@ -609,10 +630,10 @@ theorem addConstOrbitRelQuotientDiffeomorph_mk (w : (h.add_const hν).levelSubMu
     (refl_smul_eq_subgroupCongr_smul _) w).trans
     (congrArg _ (Subtype.ext hwz))
 
-/-- **Reduced forms transport along a coadjoint-fixed shift.** If `η` is a reduced form of
-`μ⁻¹(c) / G_c`, that is `π^* η = i^* σ`, then its pullback along the diffeomorphism
-`(μ + ν)⁻¹(c') / G_{c'} ≃ μ⁻¹(c) / G_c` induced by the identity of `M` is a reduced form of
-`μ + ν` at `c'`. -/
+/-- *Reduced forms transport along a coadjoint-fixed shift.* If {lean}`η` is a reduced form of
+$`\mu^{-1}(c) / G_c`, that is $`\pi^* \eta = i^* \sigma`, then its pullback along the diffeomorphism
+$`(\mu + \nu)^{-1}(c') / G_{c'} \simeq \mu^{-1}(c) / G_c` induced by the identity of {lean}`M` is a
+reduced form of $`\mu + \nu` at {lean}`c'`. -/
 theorem mpullback_quotientMk_mpullback_addConstOrbitRelQuotientDiffeomorph :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := (h.add_const hν).levelSubMulActionChartedSpace c' hreg' hn
@@ -641,9 +662,10 @@ theorem mpullback_quotientMk_mpullback_addConstOrbitRelQuotientDiffeomorph :
     (refl_smul_eq_subgroupCongr_smul _)
     (SmoothForm.mpullback_refl σ)
 
-/-- **A coadjoint-fixed shift preserves the reduced forms.** The diffeomorphism
-`(μ + ν)⁻¹(c') / G_{c'} ≃ μ⁻¹(c) / G_c` induced by the identity of `M` pulls the reduced form `η`
-of `μ` at `c` back to the reduced form `η'` of `μ + ν` at `c'`. -/
+/-- *A coadjoint-fixed shift preserves the reduced forms.* The diffeomorphism
+$`(\mu + \nu)^{-1}(c') / G_{c'} \simeq \mu^{-1}(c) / G_c` induced by the identity of {lean}`M` pulls
+the reduced form {lean}`η` of {lean}`μ` at {lean}`c` back to the reduced form {lean}`η'` of
+$`\mu + \nu` at {lean}`c'`. -/
 theorem mpullback_addConstOrbitRelQuotientDiffeomorph :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := (h.add_const hν).levelSubMulActionChartedSpace c' hreg' hn
@@ -678,12 +700,13 @@ theorem mpullback_addConstOrbitRelQuotientDiffeomorph :
 
 end AddConst
 
-/-- **Reduction commutes with coadjoint-fixed shifts.** If `ν ∈ 𝔤*` is fixed by the coadjoint
-action, then `μ + ν` is an equivariant moment map whose level at `c' = c + ν` is the level of `μ`
-at `c`, with the same stabilizer, and the identity of `M` induces a diffeomorphism of reduced spaces
-`μ⁻¹(c) / G_c ≃ (μ + ν)⁻¹(c') / G_{c'}` pulling the reduced form of `μ + ν` back to that of `μ`.
-For a coadjoint-fixed `c`, taking `ν = -c` and `c' = 0` compares reduction of `μ` at `c` with
-reduction of `μ - c` at zero. -/
+/-- *Reduction commutes with coadjoint-fixed shifts.* If $`\nu \in \mathfrak{g}^*` is fixed by the
+coadjoint action, then $`\mu + \nu` is an equivariant moment map whose level at $`c' = c + \nu` is
+the level of {lean}`μ` at {lean}`c`, with the same stabilizer, and the identity of {lean}`M` induces
+a diffeomorphism of reduced spaces $`\mu^{-1}(c) / G_c \simeq (\mu + \nu)^{-1}(c') / G_{c'}` pulling
+the reduced form of $`\mu + \nu` back to that of {lean}`μ`. For a coadjoint-fixed {lean}`c`, taking
+$`\nu = -c` and $`c' = 0` compares reduction of {lean}`μ` at {lean}`c` with reduction of $`\mu - c`
+at zero. -/
 theorem exists_diffeomorph_mpullback_eq_add_const (h : σ.IsEquivariantMomentMap μ)
     (hν : ∀ g : G, Lie.coadjointRepresentation ℝ I G g ν = ν) (hc' : c + ν = c')
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))

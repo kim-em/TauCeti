@@ -11,62 +11,68 @@ public import TauCeti.Geometry.Lie.Subgroup.OneParameter
 import TauCeti.Geometry.Lie.Subgroup.Stabilizer
 import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Topology.LocallyConstant.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment maps on the fixed-point set
 
-Let a Lie group `G` act smoothly on a manifold `M` with a two-form `σ`, and let
-`μ : M → 𝔤*` be a moment map, so that `dμ^ξ = ι_{ξ_M} σ` for every component `μ^ξ = ⟨μ, ξ⟩`. At a
-point `x` of the fixed-point set `M^G` every fundamental vector field `ξ_M` vanishes, so every
-component of `μ` is critical at `x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.fixedPoints_subset_criticalPoints`). For a nondegenerate `σ`
-and a generator `ξ` of a dense one-parameter subgroup this inclusion is an equality
-(`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints_of_eq_top`).
+Let a Lie group $`G` act smoothly on a manifold $`M` with a two-form $`\sigma`, and let
+$`\mu : M \to \mathfrak{g}^*` be a moment map, so that $`d\mu^{\xi} = \iota_{\xi_M} \sigma` for
+every component $`\mu^{\xi} = \langle\mu, \xi\rangle`. At a point $`x` of the fixed-point set $`M^G`
+every fundamental vector field $`\xi_M` vanishes, so every component of $`\mu` is critical at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.fixedPoints_subset_criticalPoints`). For a nondegenerate
+$`\sigma` and a generator $`\xi` of a dense one-parameter subgroup this inclusion is an equality
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_eq_fixedPoints_of_eq_top`).
 
-If the action preserves a smooth Riemannian metric, for instance if `G` is compact, the fixed-point
+If the action preserves a smooth Riemannian metric, for instance if $`G` is compact, the fixed-point
 set is an embedded submanifold, possibly with components of different dimensions, and a function
 whose differential vanishes along it is locally constant on it
-(`TauCeti.isLocallyConstant_domRestrict_fixedPoints`). Hence:
+({name}`TauCeti.isLocallyConstant_domRestrict_fixedPoints`). Hence:
 
-* if the action preserves a smooth Riemannian metric, every component `μ^ξ` is locally constant
-  on `M^G` (`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints`);
-* for a compact group acting on a σ-compact manifold, every component `μ^ξ` is locally constant
-  on `M^G`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`),
-  so `μ` is constant on each connected component of `M^G`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isPreconnected`);
-* more generally, for `β` in the Lie algebra the field `β_M` vanishes on the fixed-point set of the
-  closure `T_β` of the one-parameter subgroup of `β`, so the component `μ^β` is constant on each
-  connected subset of `M^{T_β}`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`);
-* for a compact group acting on a compact manifold, `M^G` has finitely many connected components
-  (`TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`), and `μ` takes only finitely
-  many values on `M^G` (`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`).
+* if the action preserves a smooth Riemannian metric, every component $`\mu^{\xi}` is locally
+  constant on $`M^G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints`);
+* for a compact group acting on a σ-compact manifold, every component $`\mu^{\xi}` is locally
+  constant on $`M^G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`),
+  so $`\mu` is constant on each connected component of $`M^G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isPreconnected`);
+* more generally, for $`\beta` in the Lie algebra the field $`\beta_M` vanishes on the fixed-point
+  set of the closure $`T_{\beta}` of the one-parameter subgroup of $`\beta`, so the component
+  $`\mu^{\beta}` is constant on each connected subset of $`M^{T_{\beta}}`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`);
+* for a compact group acting on a compact manifold, $`M^G` has finitely many connected components
+  ({name}`TauCeti.finite_connectedComponents_fixedPoints_of_compactSpace`), and $`\mu` takes only
+  finitely many values on $`M^G`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`).
 
 So for a torus acting on a compact symplectic manifold, the convex hull of the images of the fixed
 components is the convex hull of a finite set, a polytope. This is the set which the convexity
-theorem of Atiyah and Guillemin–Sternberg identifies with the image of `μ`. Neither closedness
-nor nondegeneracy of `σ` is used, and `μ` need not be equivariant.
+theorem of Atiyah and Guillemin–Sternberg identifies with the image of $`\mu`. Neither closedness
+nor nondegeneracy of $`\sigma` is used, and $`\mu` need not be equivariant.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`:
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace`:
   a moment map is locally constant on the fixed-point set, for an action preserving a smooth
   Riemannian metric and for a compact group.
-* `TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isPreconnected`: for a compact group acting on a
-  σ-compact manifold, a moment map is constant on each connected subset of the fixed-point set.
-* `TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`: for a compact group
-  acting on a σ-compact manifold, `μ^β` is constant on each connected subset of the fixed set of
-  `T_β`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`: for a compact group acting on a
-  compact manifold, a moment map has finite image on the fixed-point set.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isPreconnected`: for a compact group
+  acting on a σ-compact manifold, a moment map is constant on each connected subset of the
+  fixed-point set.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`: for a compact group
+  acting on a σ-compact manifold, $`\mu^{\beta}` is constant on each connected subset of the fixed
+  set of $`T_{\beta}`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`: for a compact group acting
+  on a compact manifold, a moment map has finite image on the fixed-point set.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the moment map is constant on each of the finitely many fixed components).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 27.1.
 -/
 
@@ -95,9 +101,9 @@ section Riemannian
 
 variable [FiniteDimensional ℝ E'] [I'.Boundaryless] [T2Space M]
 
-/-- **A moment map is locally constant on the fixed-point set.** For a smooth action preserving a
-smooth Riemannian metric, every component `μ^ξ` of a moment map is locally constant on the
-fixed-point set `M^G`, so it is constant on each connected component of `M^G`. -/
+/-- *A moment map is locally constant on the fixed-point set.* For a smooth action preserving a
+smooth Riemannian metric, every component $`\mu^{\xi}` of a moment map is locally constant on the
+fixed-point set $`M^G`, so it is constant on each connected component of $`M^G`. -/
 theorem isLocallyConstant_domRestrict_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     [RiemannianBundle (fun x : M ↦ TangentSpace I' x)]
@@ -112,9 +118,9 @@ theorem isLocallyConstant_domRestrict_fixedPoints
 
 variable [CompactSpace G] [T2Space G]
 
-/-- **A moment map of a compact group is locally constant on the fixed-point set.** For a smooth
-action of a compact Lie group on a σ-compact manifold, every component `μ^ξ` of a moment map is
-locally constant on the fixed-point set `M^G`. -/
+/-- *A moment map of a compact group is locally constant on the fixed-point set.* For a smooth
+action of a compact Lie group on a σ-compact manifold, every component $`\mu^{\xi}` of a moment map
+is locally constant on the fixed-point set $`M^G`. -/
 theorem isLocallyConstant_domRestrict_fixedPoints_of_compactSpace [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (ξ : GroupLieAlgebra I G) :
     IsLocallyConstant ((MulAction.fixedPoints G M).domRestrict fun y ↦ μ y ξ) :=
@@ -122,8 +128,8 @@ theorem isLocallyConstant_domRestrict_fixedPoints_of_compactSpace [SigmaCompactS
   TauCeti.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace I fun _ hx ↦
     h.hasMFDerivAt_zero_of_mem_fixedPoints ξ hx
 
-/-- **A moment map of a compact group is constant on each fixed component.** Any two points of a
-preconnected subset of the fixed-point set `M^G`, such as a connected component of `M^G`, have the
+/-- *A moment map of a compact group is constant on each fixed component.* Any two points of a
+preconnected subset of the fixed-point set $`M^G`, such as a connected component of $`M^G`, have the
 same image under a moment map. -/
 theorem apply_eq_of_isPreconnected [SigmaCompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) {C : Set M}
@@ -132,10 +138,11 @@ theorem apply_eq_of_isPreconnected [SigmaCompactSpace M]
   LinearMap.ext fun ξ ↦ (h.isLocallyConstant_domRestrict_fixedPoints_of_compactSpace
     ξ).apply_eq_of_isPreconnected_of_subset hC hCG hx hy
 
-/-- **A moment map component is constant on the fixed components of its one-parameter
-subgroup.** For `β` in the Lie algebra, the component `μ^β` takes the same value at any two points
-of a preconnected subset of the fixed set of the closure `T_β` of `{exp (t β) | t ∈ ℝ}`, such as a
-connected component of that fixed set, when `G` is compact and `M` is σ-compact. -/
+/-- *A moment map component is constant on the fixed components of its one-parameter subgroup.* For
+{lean}`β` in the Lie algebra, the component $`\mu^{\beta}` takes the same value at any two points of
+a preconnected subset of the fixed set of the closure $`T_{\beta}` of
+$`\{\exp(t \beta) \mid t \in \mathbb{R}\}`, such as a connected component of that fixed set, when
+{lean}`G` is compact and {lean}`M` is σ-compact. -/
 theorem apply_apply_eq_of_isPreconnected [FiniteDimensional ℝ E] [IsTopologicalGroup G]
     [SigmaCompactSpace M] (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (β : GroupLieAlgebra I G) {C : Set M} (hC : IsPreconnected C)
@@ -151,8 +158,8 @@ theorem apply_apply_eq_of_isPreconnected [FiniteDimensional ℝ E] [IsTopologica
         (Lie.mem_isotropy_fundamental_iff_closedOneParameterSubgroup_le.2 fun g hg ↦ hy ⟨g, hg⟩)
   exact hlc.apply_eq_of_isPreconnected_of_subset hC hCβ hx hy
 
-/-- **A moment map of a compact group takes finitely many values on the fixed-point set** of a
-compact manifold: it is constant on each of the finitely many connected components of `M^G`. -/
+/-- *A moment map of a compact group takes finitely many values on the fixed-point set* of a
+compact manifold: it is constant on each of the finitely many connected components of $`M^G`. -/
 theorem finite_image_fixedPoints [CompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) :
     (μ '' MulAction.fixedPoints G M).Finite := by

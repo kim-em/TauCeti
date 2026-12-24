@@ -10,45 +10,53 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lattice
 import Mathlib.Algebra.Group.Subgroup.Finsupp
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.Geometry.Manifold.RegularValue.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action coordinates on the base of a regular Lagrangian torus fibration
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-onto a boundaryless Hausdorff manifold `B` of dimension `n`, with period lattices
-`Λ_b ⊆ T*_b B` (`IsLagrangianTorusFibration.periodLattice`). This file proves that every point
-`b₀` of `B` has an open neighbourhood `V` and
-**action coordinates** `a = (a₁, …, aₙ) : B → ℝⁿ`, injective on `V` and a local diffeomorphism at
-every point of `V`, such that
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) onto a boundaryless
+Hausdorff manifold $`B` of dimension $`n`, with period lattices $`\Lambda_b \subseteq T^*_b B`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice)}`IsLagrangianTorusFibration.periodLattice`).
+This file proves that every point $`b_0` of $`B` has an open neighbourhood $`V` and *action
+coordinates* $`a = (a_1, \ldots, a_n) : B \to \mathbb{R}^n`, injective on $`V` and a local
+diffeomorphism at every point of $`V`, such that
 
-`Λ_b = 2π (ℤ da₁ + ⋯ + ℤ daₙ)` at every `b ∈ V`
+$`\Lambda_b = 2\pi (\mathbb{Z}\, da_1 + \cdots + \mathbb{Z}\, da_n)` at every $`b \in V`
 
-(`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`). So the period lattice is
-locally spanned by exact one-forms, and in the coordinates `a` it is the standard lattice
-`2π ℤⁿ ⊆ (ℝⁿ)*` at every point of `V`. These are the local action coordinates on the base of
-Duistermaat, Section 2.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv)}`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`).
+So the period lattice is locally spanned by exact one-forms, and in the coordinates $`a` it is the
+standard lattice $`2\pi \mathbb{Z}^n \subseteq (\mathbb{R}^n)^*` at every point of $`V`. These are
+the local action coordinates on the base of Duistermaat, Section 2.
 
-The proof chooses coordinates `κ : B → ℝⁿ` around the fibre over `b₀`
-(`IsLagrangianTorusFibration.exists_coordinates`) and a smooth local section `s` of
-`F = κ ∘ π` through a point of that fibre (`TauCeti.IsRegularPoint.exists_contMDiffOn_section`).
-The action variables `A` of the integrable system `F` along `s`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`) describe the
-periods of `s c` as the transpose lattice `2π (DA_c)ᵀ ℤⁿ`, and `a = A ∘ κ`. Near `b₀` the point
-`s (κ b)` lies over `b`, and the covector `v ⬝ᵥ dκ_b` acts on the fibre over `b` as the vector `v`
-acts on `s (κ b)` by the Hamiltonian flows of `F`, so it is a period exactly when `v` is a period of
-`s (κ b)`. Since `dκ_b` is invertible, this identifies `Λ_b` with the lattice of periods of
-`s (κ b)`, and the chain rule turns the generators of the latter into the covectors `2π daᵢ`.
+The proof chooses coordinates $`\kappa : B \to \mathbb{R}^n` around the fibre over $`b_0`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_coordinates)}`IsLagrangianTorusFibration.exists_coordinates`)
+and a smooth local section $`s` of $`F = \kappa \circ \pi` through a point of that fibre
+({name}`TauCeti.IsRegularPoint.exists_contMDiffOn_section`). The action variables $`A` of the
+integrable system $`F` along $`s`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`)
+describe the periods of $`s(c)` as the transpose lattice $`2\pi (DA_c)^{T} \mathbb{Z}^n`, and
+$`a = A \circ \kappa`. Near $`b_0` the point $`s(\kappa(b))` lies over $`b`, and the covector
+$`v \cdot d\kappa_b` acts on the fibre over $`b` as the vector $`v` acts on $`s(\kappa(b))` by the
+Hamiltonian flows of $`F`, so it is a period exactly when $`v` is a period of $`s(\kappa(b))`. Since
+$`d\kappa_b` is invertible, this identifies $`\Lambda_b` with the lattice of periods of
+$`s(\kappa(b))`, and the chain rule turns the generators of the latter into the covectors
+$`2\pi da_i`.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`: local action coordinates
-  on the base, in which `Λ_b = 2π (ℤ da₁ + ⋯ + ℤ daₙ)`. It is in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv)}`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`:
+  local action coordinates on the base, in which
+  $`\Lambda_b = 2\pi (\mathbb{Z}\, da_1 + \cdots + \mathbb{Z}\, da_n)`. It is in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the integral affine structure of the base).
 -/
 
@@ -71,11 +79,13 @@ variable {E H M F H' B : Type*}
 
 variable (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed)
 
-/-- **The period lattice in action coordinates, at one point.** Let `κ : B → ℝ^ι` be smooth with
-invertible differential `D` at `b`, let `y` be a point of the fibre over `b`, and suppose that the
-periods of `y` for the Hamiltonian flows of `κ ∘ π` are the integral combinations of vectors `p i`,
-and that `A : ℝ^ι → ℝ^ι` has differentials `dAᵢ = (2π)⁻¹ ∑ⱼ pᵢⱼ dcⱼ` at `κ b`. Then the period
-lattice at `b` is generated by the covectors `2π d(Aᵢ ∘ κ)_b`. -/
+/-- *The period lattice in action coordinates, at one point.* Let
+$`\kappa : B \to \mathbb{R}^{\iota}` be smooth with invertible differential {lean}`D` at {lean}`b`,
+let {lean}`y` be a point of the fibre over {lean}`b`, and suppose that the periods of {lean}`y` for
+the Hamiltonian flows of $`\kappa \circ \pi` are the integral combinations of vectors $`p(i)`, and
+that $`A : \mathbb{R}^{\iota} \to \mathbb{R}^{\iota}` has differentials
+$`dA_i = (2\pi)^{-1} \sum_j p_{ij}\, dc_j` at {lean}`κ b`. Then the period lattice at {lean}`b` is
+generated by the covectors $`2\pi d(A_i \circ \kappa)_b`. -/
 private theorem periodLattice_eq_closure_mvfderiv_comp {ι : Type*} [Fintype ι] {κ : B → ι → ℝ}
     (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     {b : B} (y : π ⁻¹' {b}) {D : F ≃L[ℝ] (ι → ℝ)}
@@ -126,15 +136,15 @@ private theorem periodLattice_eq_closure_mvfderiv_comp {ι : Type*} [Fintype ι]
 
 variable [BoundarylessManifold J B]
 
-/-- **Local action coordinates on the base of a regular Lagrangian torus fibration.** Every point
-`b₀` of the base has an open neighbourhood `V` and a map `a : B → ℝⁿ`, `n = dim B`, injective on
-`V` and a local diffeomorphism at every point of `V`, such that at every `b ∈ V` the period lattice
-is generated by the covectors `2π daᵢ`:
+/-- *Local action coordinates on the base of a regular Lagrangian torus fibration.* Every point
+{lean}`b₀` of the base has an open neighbourhood $`V` and a map $`a : B \to \mathbb{R}^n`,
+$`n = \dim B`, injective on $`V` and a local diffeomorphism at every point of $`V`, such that at
+every $`b \in V` the period lattice is generated by the covectors $`2\pi da_i`:
 
-`Λ_b = 2π (ℤ da₁ + ⋯ + ℤ daₙ)`.
+$`\Lambda_b = 2\pi (\mathbb{Z}\, da_1 + \cdots + \mathbb{Z}\, da_n)`.
 
-So the period lattice is locally spanned by exact one-forms, and in the coordinates `a` it is the
-standard lattice `2π ℤⁿ` at every point of `V`. -/
+So the period lattice is locally spanned by exact one-forms, and in the coordinates $`a` it is the
+standard lattice $`2\pi \mathbb{Z}^n` at every point of $`V`. -/
 theorem exists_periodLattice_eq_closure_mvfderiv (b₀ : B) :
     ∃ (a : B → Fin (finrank ℝ F) → ℝ) (V : Set B), IsOpen V ∧ b₀ ∈ V ∧ InjOn a V ∧
       (∀ b ∈ V, IsLocalDiffeomorphAt J 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) ∞ a b) ∧

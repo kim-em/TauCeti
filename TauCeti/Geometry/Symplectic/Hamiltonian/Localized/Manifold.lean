@@ -9,27 +9,29 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Localized
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Localized Hamiltonians on manifolds
 
-Smooth parameter-dependent Hamiltonians with compact support in any neighborhood of `(p, x)`
+Smooth parameter-dependent Hamiltonians with compact support in any neighborhood of $`(p, x)`
 realize arbitrary Hamiltonian vectors at that point. Only invertibility of the flat map at
-`x` is needed; closedness of the two-form and compactness of the target are not required.
+$`x` is needed; closedness of the two-form and compactness of the target are not required.
 The parameter can itself range over a manifold.
 
-Adding a real multiple of such a Hamiltonian gives an exact affine change of the Hamiltonian
-vector at `(p, x)`, and hence realizes the prescribed derivative in that real coefficient via
-`TauCeti.SmoothTwoForm.hasDerivAt_hamiltonianVectorField_add_smul`. Localization in the product
-separates distinct domain points even when their target images coincide. These are
-pointwise coefficient directions, not surjectivity or regularity theorems for a curve operator.
+Adding a real multiple of such a Hamiltonian gives an exact affine change of the Hamiltonian vector
+at $`(p, x)`, and hence realizes the prescribed derivative in that real coefficient via
+{name}`TauCeti.SmoothTwoForm.hasDerivAt_hamiltonianVectorField_add_smul`. Localization in the
+product separates distinct domain points even when their target images coincide. These are pointwise
+coefficient directions, not surjectivity or regularity theorems for a curve operator.
 
-The construction uses `TauCeti.exists_contMDiff_hasCompactSupport_mvfderiv_eq` on the product
-manifold, with differential zero in the parameter direction and `σ_x(v, ·)` in the target
+The construction uses {name}`TauCeti.exists_contMDiff_hasCompactSupport_mvfderiv_eq` on the product
+manifold, with differential zero in the parameter direction and $`\sigma_x(v, \cdot)` in the target
 direction.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   on localized Hamiltonian variations of the inhomogeneous Cauchy–Riemann equation.
 -/
 
@@ -48,7 +50,7 @@ variable {E H M Q G P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace P] [ChartedSpace G P] [IsManifold J ∞ P] [T2Space P]
   {σ : SmoothTwoForm I M}
 
-/-- A compactly supported smooth family of Hamiltonians realizes any vector at `(p, x)` and
+/-- A compactly supported smooth family of Hamiltonians realizes any vector at $`(p, x)` and
 vanishes there. Support can be confined to any neighborhood in the parameter/target product.
 The two-form need only have invertible flat at the chosen target point. -/
 theorem exists_contMDiff_hamiltonianVectorField_eq (p : P) (x : M)

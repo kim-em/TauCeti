@@ -14,123 +14,145 @@ import TauCeti.Geometry.Lie.FundamentalVectorField.Isotropy
 import TauCeti.Geometry.Manifold.GroupAction.IdentityPrinciple
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy algebras and subtori over the faces of the moment polytope
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a symplectic
-toric manifold; the results below only use `dim M ≤ 2 dim G`. Write the moment polytope
-`Δ = conv μ(M)` by finitely many inequalities `c j ≤ ⟨y, i (u j)⟩` with inward normals
-`i (u j) ∈ 𝔤`, as every symplectic toric moment polytope can be
-(`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`).
-This file proves that **the isotropy algebra of a point is spanned by the normals of the facets
-through its image**:
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`, and suppose that
+$`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold; the results below only
+use $`\dim M \le 2 \dim G`. Write the moment polytope $`\Delta = \operatorname{conv} \mu(M)` by
+finitely many inequalities $`c(j) \le \langle y, i(u(j)) \rangle` with inward normals
+$`i(u(j)) \in \mathfrak{g}`, as every symplectic toric moment polytope can be
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Delzant")}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`).
+This file proves that *the isotropy algebra of a point is spanned by the normals of the facets
+through its image*:
 
-`𝔤_x = span {i (u j) | ⟨μ(x), i (u j)⟩ = c j}`
+$`\mathfrak{g}_x = \operatorname{span} \{ i(u(j)) \mid \langle \mu(x), i(u(j)) \rangle = c(j) \}`
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_activeSet`). As
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_activeSet`). As
 stabilizers of a symplectic toric manifold are the exponentials of their isotropy algebras
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), the stabilizer of
-`x` is the subtorus `exp (span {i (u j)})` spanned by these normals. For a Delzant presentation the
-points over the relative interior of the face `F_s` cut out by a set `s` of facets are exactly the
-points lying on the facets in `s` and no others, so all of them have the same isotropy algebra
-`span {i (u j) | j ∈ s}`, of dimension `#s`, the codimension of the face. Over the interior of `Δ`
-(`s = ∅`) this is the freeness of the action
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`), and over
-a vertex (`#s = dim G`) the point is fixed.
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), the stabilizer
+of $`x` is the subtorus $`\exp(\operatorname{span} \{ i(u(j)) \})` spanned by these normals. For a
+Delzant presentation the points over the relative interior of the face $`F_s` cut out by a set $`s`
+of facets are exactly the points lying on the facets in $`s` and no others, so all of them have the
+same isotropy algebra $`\operatorname{span} \{ i(u(j)) \mid j \in s \}`, of dimension $`\#s`, the
+codimension of the face. Over the interior of $`\Delta` ($`s = \emptyset`) this is the freeness of
+the action
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`), and
+over a vertex ($`\#s = \dim G`) the point is fixed.
 
-* **Active normals lie in `𝔤_x`.** If the facet `j` passes through `μ(x)`, the component
-  `μ^{i (u j)}` attains its minimum `c j` at `x`, so `x` is a critical point of it, and
-  `i (u j) ∈ 𝔤_x` (`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_iff_mem_isotropy`).
-* **The linearized isotropy action is faithful.** If `ξ ∈ 𝔤_x` acts trivially on `T_x M`, every
-  `exp (t ξ)` fixes `x` with derivative the identity, so by the identity principle it acts
-  trivially, and effectiveness forces `ξ = 0` (`TauCeti.injective_isotropyLinearization`).
-* **`𝔤_x` is spanned by minimized directions.** Since the linearized action is faithful, the
-  `ξ ∈ 𝔤_x` with a positive semidefinite Hessian of `μ^ξ` at `x` span `𝔤_x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_forall_criticalHessian_nonneg`), and for each of
-  them `x` is a global minimum of `μ^ξ`. So `μ(x)` minimizes the pairing with `ξ` over `μ(M)`,
-  hence over `Δ`, and `ξ` is a linear combination of the normals of the facets through `μ(x)`
-  (`TauCeti.Toric.mem_span_image_activeSet_of_forall_le`).
+* *Active normals lie in $`\mathfrak{g}_x`.* If the facet $`j` passes through $`\mu(x)`, the
+  component $`\mu^{i(u(j))}` attains its minimum $`c(j)` at $`x`, so $`x` is a critical point of it,
+  and $`i(u(j)) \in \mathfrak{g}_x`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_iff_mem_isotropy`).
+* *The linearized isotropy action is faithful.* If $`\xi \in \mathfrak{g}_x` acts trivially on
+  $`T_x M`, every $`\exp(t(\xi))` fixes $`x` with derivative the identity, so by the identity
+  principle it acts trivially, and effectiveness forces $`\xi = 0`
+  ({name}`TauCeti.injective_isotropyLinearization`).
+* *$`\mathfrak{g}_x` is spanned by minimized directions.* Since the linearized action is faithful,
+  the $`\xi \in \mathfrak{g}_x` with a positive semidefinite Hessian of $`\mu^{\xi}` at $`x` span
+  $`\mathfrak{g}_x`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_forall_criticalHessian_nonneg`), and for each
+  of them $`x` is a global minimum of $`\mu^{\xi}`. So $`\mu(x)` minimizes the pairing with $`\xi`
+  over $`\mu(M)`, hence over $`\Delta`, and $`\xi` is a linear combination of the normals of the
+  facets through $`\mu(x)` ({name}`TauCeti.Toric.mem_span_image_activeSet_of_forall_le`).
 
-**Two-sided directions.** When `G` is moreover connected, the image `μ(M)` is itself the convex
-polytope `Δ` (`TauCeti.SmoothTwoForm.IsMomentMap.range_eq_convexHull_image_fixedPoints`), and the
-isotropy algebras can also be read off `Δ` without choosing an inequality presentation.
-At a point `x ∈ M`, call `v ∈ 𝔤*` a *two-sided direction* of `Δ` at `μ(x)` when
-`μ(x) + ε v` and `μ(x) - ε v` both lie in `Δ` for some `ε > 0`. For a convex polytope these
-directions form the direction of the face of `Δ` containing `μ(x)` in its relative interior, a
-fact of polytope geometry that the statements below do not use. This file proves that they are
-exactly the annihilator `𝔤_x⁰` of the isotropy algebra `𝔤_x = {ξ | ξ_M(x) = 0}`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_isotropy_iff`). Dually, `𝔤_x` consists
-of the `ξ` killed by every two-sided direction at `μ(x)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_isotropy_iff_forall`). Together with `G_x = exp(𝔤_x)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), this makes the
-stabilizer of every point the subtorus of `G` whose Lie algebra annihilates the two-sided
-directions of `Δ` at the image of that point
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp_setOf_forall`).
+*Two-sided directions.* When $`G` is moreover connected, the image $`\mu(M)` is itself the convex
+polytope $`\Delta`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.range_eq_convexHull_image_fixedPoints`), and the isotropy
+algebras can also be read off $`\Delta` without choosing an inequality presentation. At a point
+$`x \in M`, call $`v \in \mathfrak{g}^*` a _two-sided direction_ of $`\Delta` at $`\mu(x)` when
+$`\mu(x) + \varepsilon v` and $`\mu(x) - \varepsilon v` both lie in $`\Delta` for some
+$`\varepsilon > 0`. For a convex polytope these directions form the direction of the face of
+$`\Delta` containing $`\mu(x)` in its relative interior, a fact of polytope geometry that the
+statements below do not use. This file proves that they are exactly the annihilator
+$`\mathfrak{g}_x^0` of the isotropy algebra $`\mathfrak{g}_x = \{ \xi \mid \xi_M(x) = 0 \}`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_isotropy_iff`). Dually,
+$`\mathfrak{g}_x` consists of the $`\xi` killed by every two-sided direction at $`\mu(x)`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_isotropy_iff_forall`). Together with
+$`G_x = \exp(\mathfrak{g}_x)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), this makes the
+stabilizer of every point the subtorus of $`G` whose Lie algebra annihilates the two-sided
+directions of $`\Delta` at the image of that point
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp_setOf_forall`).
 
 The two inclusions use different hypotheses.
 
-* **Every direction in `𝔤_x⁰` is two-sided.** Here neither effectiveness nor the dimension bound
-  is needed, only that `G` is connected, so that `Δ = conv μ(M^G)` is the convex hull of a finite
-  set. By the characterization of feasible directions of a polytope
-  (`Set.Finite.exists_pos_add_smul_mem_convexHull_iff`), `v` is feasible at `μ(x)` as soon as
-  `v(ξ) ≥ 0` for every `ξ` such that `ν ↦ ν(ξ)` is minimized over `Δ` at `μ(x)`. Such a `ξ` makes
-  `x` a minimum, hence a critical point, of the component `μ^ξ = ⟨μ, ξ⟩`, so `ξ ∈ 𝔤_x`, and
-  `v(ξ) = 0` for `v ∈ 𝔤_x⁰`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_pos_add_smul_mem_range_of_mem_dualAnnihilator`).
-* **Every two-sided direction lies in `𝔤_x⁰`.** If `μ(x) ± v ∈ Δ` and `μ^ξ` is minimized at `x`,
-  then `±v(ξ) ≥ 0`, so `v(ξ) = 0`. For an effective action with `dim M ≤ 2 dim G` the `ξ` with
-  `μ^ξ` minimized at `x` span `𝔤_x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_isMinOn_eq_isotropy`), so `v` kills `𝔤_x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range`).
+* *Every direction in $`\mathfrak{g}_x^0` is two-sided.* Here neither effectiveness nor the
+  dimension bound is needed, only that $`G` is connected, so that
+  $`\Delta = \operatorname{conv} \mu(M^G)` is the convex hull of a finite set. By the
+  characterization of feasible directions of a polytope
+  ({name}`Set.Finite.exists_pos_add_smul_mem_convexHull_iff`), $`v` is feasible at $`\mu(x)` as soon
+  as $`v(\xi) \ge 0` for every $`\xi` such that $`\nu \mapsto \nu(\xi)` is minimized over $`\Delta`
+  at $`\mu(x)`. Such a $`\xi` makes $`x` a minimum, hence a critical point, of the component
+  $`\mu^{\xi} = \langle\mu, \xi\rangle`, so $`\xi \in \mathfrak{g}_x`, and $`v(\xi) = 0` for
+  $`v \in \mathfrak{g}_x^0`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_pos_add_smul_mem_range_of_mem_dualAnnihilator`).
+* *Every two-sided direction lies in $`\mathfrak{g}_x^0`.* If $`\mu(x) \pm v \in \Delta` and
+  $`\mu^{\xi}` is minimized at $`x`, then $`\pm v(\xi) \ge 0`, so $`v(\xi) = 0`. For an effective
+  action with $`\dim M \le 2 \dim G` the $`\xi` with $`\mu^{\xi}` minimized at $`x` span
+  $`\mathfrak{g}_x` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.span_setOf_isMinOn_eq_isotropy`), so
+  $`v` kills $`\mathfrak{g}_x`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range`).
 
 Both hypotheses of the second inclusion are needed. Let the circle rotate both factors of
-`S² × S²`, with moment map the sum of the two heights and image `[-2, 2]`. The point
-`x = (north, south)` is fixed, so `𝔤_x⁰ = 0`, but it maps to the midpoint `0` of the segment, at
-which every direction along the segment is two-sided. This action is effective, with
-`dim M = 4 > 2 dim G`. Letting `G = S¹ × S¹` act through its first factor instead satisfies the
-dimension bound, but is not effective, and has the same fixed point over the midpoint of the
-segment `[-2, 2] × {0}`.
+$`S^2 \times S^2`, with moment map the sum of the two heights and image $`[-2, 2]`. The point
+$`x = (\mathrm{north}, \mathrm{south})` is fixed, so $`\mathfrak{g}_x^0 = 0`, but it maps to the
+midpoint $`0` of the segment, at which every direction along the segment is two-sided. This action
+is effective, with $`\dim M = 4 > 2 \dim G`. Letting $`G = S^1 \times S^1` act through its first
+factor instead satisfies the dimension bound, but is not effective, and has the same fixed point
+over the midpoint of the segment $`[-2, 2] \times \{0\}`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `toSubmodule_isotropy_eq_span_image_activeSet`: the isotropy algebra of `x` is spanned by the
-  normals of the facets through `μ(x)`.
-* `coe_stabilizer_eq_image_mulInvariantExp_span_image_activeSet`: the stabilizer of `x` is the
-  exponential of that span.
-* `finrank_isotropy_eq_ncard_activeSet`: for a Delzant presentation, the isotropy algebra of `x`
-  has dimension the number of facets through `μ(x)`.
-* `toSubmodule_isotropy_eq_span_image_of_mem_intrinsicInterior_facetFace`,
-  `coe_stabilizer_eq_image_mulInvariantExp_span_image_of_mem_intrinsicInterior_facetFace`: for a
-  Delzant presentation, all points over the relative interior of the face `F_s` have isotropy
-  algebra `span {i (u j) | j ∈ s}` and stabilizer its exponential.
-* `exists_pos_add_smul_mem_range_of_mem_dualAnnihilator`: every `v ∈ 𝔤_x⁰` points into `Δ` from
-  `μ(x)`.
-* `mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range`: if `μ(x) + v` and `μ(x) - v` lie in
-  `Δ`, then `v ∈ 𝔤_x⁰`.
-* `mem_dualAnnihilator_isotropy_iff`: the two-sided directions of `Δ` at `μ(x)` are `𝔤_x⁰`.
-* `mem_isotropy_iff_forall`: `𝔤_x` is the annihilator of the two-sided directions of `Δ` at `μ(x)`.
-* `coe_stabilizer_eq_image_mulInvariantExp_setOf_forall`: `G_x` is the image under the exponential
-  map of the annihilator of the two-sided directions of `Δ` at `μ(x)`.
-* `exists_forall_smul_eq_and_mem_facetFace`: every nonempty face of a compact facet presentation
-  of `Δ` contains the image of a fixed point of `G`.
-* `exists_activeSet_eq`: for a Delzant presentation, every nonempty face `F_s` contains the image
-  of a point lying on exactly the facets in `s`.
-* `exists_coe_stabilizer_eq_image_mulInvariantExp_span_image`: for a Delzant presentation, every
-  nonempty face `F_s` contains the image of a point with stabilizer `exp (span {i (u j) | j ∈ s})`.
-* `image_preimage_facetFace`: the moment map sends the preimage of every face onto it.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_activeSet)}`toSubmodule_isotropy_eq_span_image_activeSet`:
+  the isotropy algebra of $`x` is spanned by the normals of the facets through $`\mu(x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp_span_image_activeSet)}`coe_stabilizer_eq_image_mulInvariantExp_span_image_activeSet`:
+  the stabilizer of $`x` is the exponential of that span.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finrank_isotropy_eq_ncard_activeSet)}`finrank_isotropy_eq_ncard_activeSet`:
+  for a Delzant presentation, the isotropy algebra of $`x` has dimension the number of facets
+  through $`\mu(x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_of_mem_intrinsicInterior_facetFace)}`toSubmodule_isotropy_eq_span_image_of_mem_intrinsicInterior_facetFace`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp_span_image_of_mem_intrinsicInterior_facetFace)}`coe_stabilizer_eq_image_mulInvariantExp_span_image_of_mem_intrinsicInterior_facetFace`:
+  for a Delzant presentation, all points over the relative interior of the face $`F_s` have isotropy
+  algebra $`\operatorname{span} \{ i(u(j)) \mid j \in s \}` and stabilizer its exponential.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_pos_add_smul_mem_range_of_mem_dualAnnihilator)}`exists_pos_add_smul_mem_range_of_mem_dualAnnihilator`:
+  every $`v \in \mathfrak{g}_x^0` points into $`\Delta` from $`\mu(x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range)}`mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range`:
+  if $`\mu(x) + v` and $`\mu(x) - v` lie in $`\Delta`, then $`v \in \mathfrak{g}_x^0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_dualAnnihilator_isotropy_iff)}`mem_dualAnnihilator_isotropy_iff`:
+  the two-sided directions of $`\Delta` at $`\mu(x)` are $`\mathfrak{g}_x^0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_isotropy_iff_forall)}`mem_isotropy_iff_forall`:
+  $`\mathfrak{g}_x` is the annihilator of the two-sided directions of $`\Delta` at $`\mu(x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp_setOf_forall)}`coe_stabilizer_eq_image_mulInvariantExp_setOf_forall`:
+  $`G_x` is the image under the exponential map of the annihilator of the two-sided directions of
+  $`\Delta` at $`\mu(x)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_forall_smul_eq_and_mem_facetFace)}`exists_forall_smul_eq_and_mem_facetFace`:
+  every nonempty face of a compact facet presentation of $`\Delta` contains the image of a fixed
+  point of $`G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_activeSet_eq)}`exists_activeSet_eq`:
+  for a Delzant presentation, every nonempty face $`F_s` contains the image of a point lying on
+  exactly the facets in $`s`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_coe_stabilizer_eq_image_mulInvariantExp_span_image)}`exists_coe_stabilizer_eq_image_mulInvariantExp_span_image`:
+  for a Delzant presentation, every nonempty face $`F_s` contains the image of a point with
+  stabilizer $`\exp(\operatorname{span} \{ i(u(j)) \mid j \in s \})`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_facetFace)}`image_preimage_facetFace`:
+  the moment map sends the preimage of every face onto it.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -156,11 +178,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {ι N : Type*} [AddCommGroup N] {i : N →+ E} {u : ι → N} {c : ι → ℝ}
 
-/-- **Isotropy algebras over the faces of the moment polytope.** Let a compact commutative Lie group
-`G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the moment polytope
-`conv μ(M)` is cut out by finitely many inequalities `c j ≤ ⟨y, i (u j)⟩`, then the isotropy
-algebra `𝔤_x` is spanned by the normals `i (u j)` of the facets through `μ(x)`. -/
+/-- *Isotropy algebras over the faces of the moment polytope.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+If the moment polytope $`\operatorname{conv} \mu(M)` is cut out by finitely many inequalities
+$`c(j) \le \langle y, i(u(j)) \rangle`, then the isotropy algebra $`\mathfrak{g}_x` is spanned by
+the normals $`i(u(j))` of the facets through $`\mu(x)`. -/
 theorem toSubmodule_isotropy_eq_span_image_activeSet [FaithfulSMul G M] [Finite ι]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -217,11 +240,12 @@ theorem toSubmodule_isotropy_eq_span_image_activeSet [FaithfulSMul G M] [Finite 
       (hσ.isNondegenerate.nondegenerate_bilinFormAt x) _).1
         (hmin.mem_criticalPoints BoundarylessManifold.isInteriorPoint)
 
-/-- **Stabilizers over the faces of the moment polytope.** Let a compact commutative Lie group `G`
-act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the moment polytope
-`conv μ(M)` is cut out by finitely many inequalities `c j ≤ ⟨y, i (u j)⟩`, then the stabilizer of
-`x` is the exponential of the span of the normals `i (u j)` of the facets through `μ(x)`. -/
+/-- *Stabilizers over the faces of the moment polytope.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+If the moment polytope $`\operatorname{conv} \mu(M)` is cut out by finitely many inequalities
+$`c(j) \le \langle y, i(u(j)) \rangle`, then the stabilizer of {lean}`x` is the exponential of the
+span of the normals $`i(u(j))` of the facets through $`\mu(x)`. -/
 theorem coe_stabilizer_eq_image_mulInvariantExp_span_image_activeSet [FaithfulSMul G M] [Finite ι]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -240,11 +264,11 @@ theorem coe_stabilizer_eq_image_mulInvariantExp_span_image_activeSet [FaithfulSM
   -- set; `LieSubalgebra.coe_toSubmodule` cannot be rewritten across this change of type.
   rfl
 
-/-- **Isotropy dimension over a Delzant polytope.** Let a compact commutative Lie group `G` act
-smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the moment polytope is the
-Delzant polytope of a facet presentation in an integral lattice, then the isotropy algebra `𝔤_x`
-has dimension the number of facets through `μ(x)`. -/
+/-- *Isotropy dimension over a Delzant polytope.* Let a compact commutative Lie group {lean}`G` act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. If the moment
+polytope is the Delzant polytope of a facet presentation in an integral lattice, then the isotropy
+algebra $`\mathfrak{g}_x` has dimension the number of facets through $`\mu(x)`. -/
 theorem finrank_isotropy_eq_ncard_activeSet [FaithfulSMul G M] [Finite ι]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -264,12 +288,12 @@ theorem finrank_isotropy_eq_ncard_activeSet [FaithfulSMul G M] [Finite ι]
   -- `𝔤_x` and its underlying submodule are the same real vector space.
   rfl
 
-/-- **Isotropy subalgebras over the relative interior of a face.** Let a compact commutative Lie
-group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the moment polytope
-is the Delzant polytope of a facet presentation in an integral lattice, then every point `x` with
-`μ(x)` in the relative interior of the face `F_s` cut out by a set `s` of facets has isotropy
-algebra `span {i (u j) | j ∈ s}`. -/
+/-- *Isotropy subalgebras over the relative interior of a face.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+If the moment polytope is the Delzant polytope of a facet presentation in an integral lattice, then
+every point {lean}`x` with $`\mu(x)` in the relative interior of the face $`F_s` cut out by a set
+{lean}`s` of facets has isotropy algebra $`\operatorname{span} \{ i(u(j)) \mid j \in s \}`. -/
 theorem toSubmodule_isotropy_eq_span_image_of_mem_intrinsicInterior_facetFace
     [FaithfulSMul G M] [Finite ι]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -288,12 +312,13 @@ theorem toSubmodule_isotropy_eq_span_image_of_mem_intrinsicInterior_facetFace
   rw [h.toSubmodule_isotropy_eq_span_image_activeSet hσ hG hdim hΔ x,
     ((hD.mem_intrinsicInterior_facetFace_iff hi ⟨_, intrinsicInterior_subset hx⟩).1 hx).2]
 
-/-- **Isotropy subtori over the relative interior of a face.** Let a compact commutative Lie group
-`G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the moment polytope
-is the Delzant polytope of a facet presentation in an integral lattice, then every point `x` with
-`μ(x)` in the relative interior of the face `F_s` cut out by a set `s` of facets has stabilizer the
-subtorus `exp (span {i (u j) | j ∈ s})`. -/
+/-- *Isotropy subtori over the relative interior of a face.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`.
+If the moment polytope is the Delzant polytope of a facet presentation in an integral lattice, then
+every point {lean}`x` with $`\mu(x)` in the relative interior of the face $`F_s` cut out by a set
+{lean}`s` of facets has stabilizer the subtorus
+$`\exp(\operatorname{span} \{ i(u(j)) \mid j \in s \})`. -/
 theorem coe_stabilizer_eq_image_mulInvariantExp_span_image_of_mem_intrinsicInterior_facetFace
     [FaithfulSMul G M] [Finite ι]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -316,10 +341,11 @@ theorem coe_stabilizer_eq_image_mulInvariantExp_span_image_of_mem_intrinsicInter
   rfl
 
 omit [IsTopologicalGroup G] in
-/-- **Directions annihilating the isotropy algebra point into the moment polytope.** Let a compact
-connected commutative Lie group `G` act smoothly on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`. If `v ∈ 𝔤*` vanishes on the
-isotropy algebra `𝔤_x`, then `μ(x) + ε v ∈ μ(M)` for some `ε > 0`. -/
+/-- *Directions annihilating the isotropy algebra point into the moment polytope.* Let a compact
+connected commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`. If
+$`v \in \mathfrak{g}^*` vanishes on the isotropy algebra $`\mathfrak{g}_x`, then
+$`\mu(x) + \varepsilon v \in \mu(M)` for some $`\varepsilon > 0`. -/
 theorem exists_pos_add_smul_mem_range_of_mem_dualAnnihilator [I.Boundaryless] [PreconnectedSpace G]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -346,11 +372,11 @@ theorem exists_pos_add_smul_mem_range_of_mem_dualAnnihilator [I.Boundaryless] [P
       (hmin.isLocalMin Filter.univ_mem) BoundarylessManifold.isInteriorPoint
   exact ((Submodule.mem_dualAnnihilator v).1 hv ξ hξ).ge
 
-/-- **Two-sided directions of the moment polytope annihilate the isotropy algebra.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If
-`μ(x) + v` and `μ(x) - v` both lie in `μ(M)`, then `v ∈ 𝔤*` vanishes on the isotropy algebra
-`𝔤_x`. -/
+/-- *Two-sided directions of the moment polytope annihilate the isotropy algebra.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If $`\mu(x) + v` and $`\mu(x) - v` both lie in $`\mu(M)`, then
+$`v \in \mathfrak{g}^*` vanishes on the isotropy algebra $`\mathfrak{g}_x`. -/
 theorem mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -372,11 +398,12 @@ theorem mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range [FaithfulSMul G M]
   simp only [hy, hz, LinearMap.add_apply, LinearMap.sub_apply] at hy' hz'
   exact le_antisymm (by linarith) (by linarith)
 
-/-- **The two-sided directions of a moment polytope.** Let a compact connected commutative Lie
-group `G`, a torus, act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Then
-`v ∈ 𝔤*` vanishes on the isotropy algebra `𝔤_x` exactly when `μ(x) + ε v` and `μ(x) - ε v` both
-lie in `μ(M)` for some `ε > 0`. -/
+/-- *The two-sided directions of a moment polytope.* Let a compact connected commutative Lie group
+{lean}`G`, a torus, act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. Then $`v \in \mathfrak{g}^*` vanishes on the isotropy algebra
+$`\mathfrak{g}_x` exactly when $`\mu(x) + \varepsilon v` and $`\mu(x) - \varepsilon v` both lie in
+$`\mu(M)` for some $`\varepsilon > 0`. -/
 theorem mem_dualAnnihilator_isotropy_iff [I.Boundaryless] [PreconnectedSpace G] [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -400,12 +427,13 @@ theorem mem_dualAnnihilator_isotropy_iff [I.Boundaryless] [PreconnectedSpace G] 
   · have h := h.mem_dualAnnihilator_of_add_mem_range_of_sub_mem_range hσ hG hdim hadd hsub
     exact (Submodule.smul_mem_iff _ hε.ne').1 h
 
-/-- **The isotropy algebra is the annihilator of the two-sided directions of the moment
-polytope.** Let a compact connected commutative Lie group `G`, a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ`, and with `dim M ≤ 2 dim G`. Then `ξ ∈ 𝔤` lies in the isotropy algebra `𝔤_x`
-exactly when `v(ξ) = 0` for every `v ∈ 𝔤*` such that `μ(x) + ε v` and `μ(x) - ε v` both lie in
-`μ(M)` for some `ε > 0`. -/
+/-- *The isotropy algebra is the annihilator of the two-sided directions of the moment polytope.*
+Let a compact connected commutative Lie group {lean}`G`, a torus, act smoothly and effectively on a
+compact connected symplectic manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with
+moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. Then $`\xi \in \mathfrak{g}` lies in the
+isotropy algebra $`\mathfrak{g}_x` exactly when $`v(\xi) = 0` for every $`v \in \mathfrak{g}^*` such
+that $`\mu(x) + \varepsilon v` and $`\mu(x) - \varepsilon v` both lie in $`\mu(M)` for some
+$`\varepsilon > 0`. -/
 theorem mem_isotropy_iff_forall [I.Boundaryless] [PreconnectedSpace G] [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -420,11 +448,12 @@ theorem mem_isotropy_iff_forall [I.Boundaryless] [PreconnectedSpace G] [Faithful
   exact (SetLike.ext_iff.1 Subspace.dualAnnihilator_dualCoannihilator_eq ξ).symm.trans
     (Submodule.mem_dualCoannihilator ξ)
 
-/-- **Isotropy subtori over the moment polytope.** Let a compact connected commutative Lie group
-`G`, a torus, act smoothly and effectively on a compact connected symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. The stabilizer
-of `x` is the image under the exponential map of the `ξ ∈ 𝔤` killed by every `v ∈ 𝔤*` such that
-`μ(x) + ε v` and `μ(x) - ε v` both lie in `μ(M)` for some `ε > 0`. -/
+/-- *Isotropy subtori over the moment polytope.* Let a compact connected commutative Lie group
+{lean}`G`, a torus, act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. The stabilizer of {lean}`x` is the image under the exponential map of the
+$`\xi \in \mathfrak{g}` killed by every $`v \in \mathfrak{g}^*` such that $`\mu(x) + \varepsilon v`
+and $`\mu(x) - \varepsilon v` both lie in $`\mu(M)` for some $`\varepsilon > 0`. -/
 theorem coe_stabilizer_eq_image_mulInvariantExp_setOf_forall [I.Boundaryless]
     [PreconnectedSpace G] [FaithfulSMul G M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -443,10 +472,10 @@ theorem coe_stabilizer_eq_image_mulInvariantExp_setOf_forall [I.Boundaryless]
 /-! ### Points over a face -/
 
 omit [PreconnectedSpace M] in
-/-- **Every face contains the image of a fixed point.** Let a compact connected commutative Lie
-group `G` act smoothly on a compact manifold `M` without boundary with a nondegenerate two-form
-`σ`, with moment map `μ`. If the moment polytope is a compact facet polyhedron, then every nonempty
-face `F_s` contains `μ(p)` for a fixed point `p` of `G`. -/
+/-- *Every face contains the image of a fixed point.* Let a compact connected commutative Lie group
+{lean}`G` act smoothly on a compact manifold {lean}`M` without boundary with a nondegenerate
+two-form {lean}`σ`, with moment map {lean}`μ`. If the moment polytope is a compact facet polyhedron,
+then every nonempty face $`F_s` contains $`\mu(p)` for a fixed point $`p` of {lean}`G`. -/
 theorem exists_forall_smul_eq_and_mem_facetFace [PreconnectedSpace G] {s : Set ι}
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsNondegenerate) (hc : IsCompact (Toric.facetPolyhedron i u c))
@@ -477,11 +506,12 @@ theorem exists_forall_smul_eq_and_mem_facetFace [PreconnectedSpace G] {s : Set �
   exact ⟨p, hp, hvs⟩
 
 omit [T2Space G] [IsTopologicalGroup G] in
-/-- **Every face contains the image of a point lying on exactly its facets.** Let a compact
-commutative Lie group `G` act smoothly on a compact connected symplectic manifold without boundary,
-preserving `σ`, with moment map `μ`. If the moment polytope is the Delzant polytope of a facet
-presentation in an integral lattice, then every nonempty face `F_s` contains `μ(y)` for a point `y`
-whose image lies on exactly the facets in `s`, that is, in the relative interior of `F_s`. -/
+/-- *Every face contains the image of a point lying on exactly its facets.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a compact connected symplectic manifold without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`. If the moment polytope is the Delzant
+polytope of a facet presentation in an integral lattice, then every nonempty face $`F_s` contains
+$`\mu(y)` for a point $`y` whose image lies on exactly the facets in {lean}`s`, that is, in the
+relative interior of $`F_s`. -/
 theorem exists_activeSet_eq [I.Boundaryless] [Finite ι] {s : Set ι}
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -497,12 +527,13 @@ theorem exists_activeSet_eq [I.Boundaryless] [Finite ι] {s : Set ι}
   obtain ⟨y, rfl⟩ := (h.convex_range_toContinuousLinearMap hσ hG).convexHull_eq.subset (hΔ ▸ hx)
   exact ⟨y, hxs⟩
 
-/-- **Every face contains the image of a point with stabilizer its subtorus.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. If the
-moment polytope is the Delzant polytope of a facet presentation in an integral lattice, then every
-nonempty face `F_s` contains `μ(y)` for a point `y` whose stabilizer is the subtorus
-`exp (span {i (u j) | j ∈ s})`: any point over the relative interior of `F_s` will do. -/
+/-- *Every face contains the image of a point with stabilizer its subtorus.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with
+$`\dim M \le 2 \dim G`. If the moment polytope is the Delzant polytope of a facet presentation in an
+integral lattice, then every nonempty face $`F_s` contains $`\mu(y)` for a point $`y` whose
+stabilizer is the subtorus $`\exp(\operatorname{span} \{ i(u(j)) \mid j \in s \})`: any point over
+the relative interior of $`F_s` will do. -/
 theorem exists_coe_stabilizer_eq_image_mulInvariantExp_span_image [I.Boundaryless]
     [FaithfulSMul G M] [Finite ι] {s : Set ι}
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
@@ -526,11 +557,13 @@ theorem exists_coe_stabilizer_eq_image_mulInvariantExp_span_image [I.Boundaryles
       hdim hi hD hΔ ((hD.mem_intrinsicInterior_facetFace_iff hi hs).2 ⟨hyΔ, hy⟩)⟩
 
 omit [T2Space G] [IsTopologicalGroup G] in
-/-- **The moment image of the preimage of a face is the face.** Let a compact commutative Lie group
-`G` act smoothly on a compact connected symplectic manifold `(M, σ)` without boundary, preserving
-`σ`, with moment map `μ`, and suppose that the moment polytope `conv μ(M)` is cut out by the
-inequalities `c j ≤ ⟨y, i (u j)⟩`. Then `μ` maps the preimage of every face `F_s` onto `F_s`
-(`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_of_subset_convexHull`). -/
+/-- *The moment image of the preimage of a face is the face.* Let a compact commutative Lie group
+{lean}`G` act smoothly on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and suppose that the moment polytope
+$`\operatorname{conv} \mu(M)` is cut out by the inequalities $`c(j) \le \langle y, i(u(j)) \rangle`.
+Then {lean}`μ` maps the preimage of every face $`F_s` onto $`F_s`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_of_subset_convexHull`).
+-/
 theorem image_preimage_facetFace [I.Boundaryless]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)

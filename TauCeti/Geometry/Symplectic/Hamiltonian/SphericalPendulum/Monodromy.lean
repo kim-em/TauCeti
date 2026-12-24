@@ -8,95 +8,106 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PeriodLattice
 import TauCeti.Topology.Circle.Degree
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian monodromy of the spherical pendulum
 
 Above the curve of relative equilibria, the period lattice of the spherical pendulum at a value
-`(h, j)` with `j ≠ 0` of the energy–momentum map `F = (H, J)`, the stabilizer of any point of the
-fibre `F⁻¹(h, j)` under the flow action of `F`, is the lattice of `ℝ²` spanned by
+$`(h, j)` with $`j \ne 0` of the energy–momentum map $`F = (H, J)`, the stabilizer of any point of
+the fibre $`F^{-1}(h, j)` under the flow action of $`F`, is the lattice of $`\mathbb{R}^2` spanned
+by
 
-* `γ₂ = (T(h, j), -Θ(h, j))`: the energy flow for the period `T` of the height, closed by the
-  rotation flow backwards through the rotation angle `Θ`;
-* `γ_J = (0, 2π)`: the rotation flow, the flow of `J`, for one full turn
+* $`\gamma_2 = (T(h, j), -\Theta(h, j))`: the energy flow for the period $`T` of the height, closed
+  by the rotation flow backwards through the rotation angle $`\Theta`;
+* $`\gamma_J = (0, 2\pi)`: the rotation flow, the flow of $`J`, for one full turn
 
-(`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`). Through the
-orbit map, these lattices are the first homology groups of the Liouville tori. This file
-transports them around the focus–focus value `(1, 0)` of `F` and derives what the **Hamiltonian
-monodromy** of the pendulum forces on continuous sections of these lattices: each gains `m γ_J`,
-where `m` is its `γ₂`-coordinate.
+({name}`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`). Through
+the orbit map, these lattices are the first homology groups of the Liouville tori. This file
+transports them around the focus–focus value $`(1, 0)` of $`F` and derives what the *Hamiltonian
+monodromy* of the pendulum forces on continuous sections of these lattices: each gains
+$`m \gamma_J`, where $`m` is its $`\gamma_2`-coordinate.
 
-Let `γ(t) = (1 + r cos t, r sin t)`, `t ∈ [0, 2π]`, be the counterclockwise circle of radius
-`r > 0` about `(1, 0)`, running above the curve of relative equilibria off the axis `j = 0`.
-A continuous section `b` of the period lattices along `γ` is a function continuous on
-`[0, 2π]` with `b(t)` in the lattice at `γ(t)` whenever `sin t ≠ 0`; nothing is assumed at the
-two times where `γ` crosses the axis. On each of the two open half-circles such a section has
-constant integer coordinates in the basis `(γ₂, γ_J)`, since the period `T` and the rotation angle
-`Θ` are continuous there and `T > 0`. Comparing the one-sided limits at the axis, where `Θ` tends
-to `±π` at `(1 - r, 0)` and to `±2π` at `(1 + r, 0)`
-(`TauCeti.tendsto_sphericalPendulumRotationAngle_circle`), and using that `T` is even in `j` and
-bounded away from `0`, the section returns to
+Let $`\gamma(t) = (1 + r \cos t, r \sin t)`, $`t \in [0, 2\pi]`, be the counterclockwise circle of
+radius $`r > 0` about $`(1, 0)`, running above the curve of relative equilibria off the axis
+$`j = 0`. A continuous section $`b` of the period lattices along $`\gamma` is a function continuous
+on $`[0, 2\pi]` with $`b(t)` in the lattice at $`\gamma(t)` whenever $`\sin t \ne 0`; nothing is
+assumed at the two times where $`\gamma` crosses the axis. On each of the two open half-circles such
+a section has constant integer coordinates in the basis $`(\gamma_2, \gamma_J)`, since the period
+$`T` and the rotation angle $`\Theta` are continuous there and $`T > 0`. Comparing the one-sided
+limits at the axis, where $`\Theta` tends to $`\pm\pi` at $`(1 - r, 0)` and to $`\pm2\pi` at
+$`(1 + r, 0)` ({name}`TauCeti.tendsto_sphericalPendulumRotationAngle_circle`), and using that $`T`
+is even in $`j` and bounded away from $`0`, the section returns to
 
-`b(2π) = b(0) + m γ_J`,
+$`b(2\pi) = b(0) + m \gamma_J`,
 
-where `m` is its `γ₂`-coordinate on the upper half-circle
-(`exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`,
-`TauCeti.apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod`).
-So a continuous section through `γ_J` on the upper half-circle, such as the constant one, returns
-to its initial value, and a continuous section through `γ₂` there gains `γ_J`
-(`TauCeti.apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod`,
-`TauCeti.apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPeriod`). The same
-holds for sections of the stabilizers themselves
-(`TauCeti.exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer`).
-The basis vector `γ₂` does extend to such a section. The period `T(γ(t))` is continuous in `t`,
-also where `γ` crosses the axis away from `(1, 0)`
-(`TauCeti.continuous_sphericalPendulumPeriod_circle`), and `Θ ∘ γ` on the upper half-circle joins
-`Θ ∘ γ + 2π` on the lower one to a continuous lift `L`
-(`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`). So `b(t) = (T(γ(t)), -L(t))`
-is a continuous section equal to `γ₂` on the upper half-circle, and it gains `γ_J`
-(`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`).
-Thus the transport fixes `γ_J` and sends `γ₂` to `γ₂ + γ_J`, so in the transported basis
-`(γ_J, γ₂)` the monodromy matrix is `[[1, 1], [0, 1]]`.
+where $`m` is its $`\gamma_2`-coordinate on the upper half-circle
+({forward (full := TauCeti.exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod)}`exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`,
+{forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod`).
+So a continuous section through $`\gamma_J` on the upper half-circle, such as the constant one,
+returns to its initial value, and a continuous section through $`\gamma_2` there gains $`\gamma_J`
+({forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod`,
+{forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPeriod`). The
+same holds for sections of the stabilizers themselves
+({forward}`TauCeti.exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer`).
+The basis vector $`\gamma_2` does extend to such a section. The period $`T(\gamma(t))` is continuous
+in $`t`, also where $`\gamma` crosses the axis away from $`(1, 0)`
+({forward}`TauCeti.continuous_sphericalPendulumPeriod_circle`), and $`\Theta \circ \gamma` on the
+upper half-circle joins $`\Theta \circ \gamma + 2\pi` on the lower one to a continuous lift $`L`
+({name}`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`). So
+$`b(t) = (T(\gamma(t)), -L(t))` is a continuous section equal to $`\gamma_2` on the upper
+half-circle, and it gains $`\gamma_J`
+({forward}`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`).
+Thus the transport fixes $`\gamma_J` and sends $`\gamma_2` to $`\gamma_2 + \gamma_J`, so in the
+transported basis $`(\gamma_J, \gamma_2)` the monodromy matrix is $`[[1, 1], [0, 1]]`.
 
-Consequently every closed continuous section, one with `b(2π) = b(0)`, is a multiple of `γ_J` on
-the upper half-circle (`TauCeti.exists_forall_eq_zsmul_of_mem_closure_sphericalPendulumPeriod`),
-and no two closed continuous sections span the period lattice at any time of the upper
-half-circle (`TauCeti.closure_pair_ne_closure_sphericalPendulumPeriod`). On both half-circles the
-energy component of a continuous section is `m T` for the one integer `m`
-(`TauCeti.exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`), so on the stabilizers a
-closed continuous section has zero energy component at every time off the axis, and two closed
-continuous sections span the stabilizer at no such time
-(`TauCeti.apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`,
-`TauCeti.closure_pair_ne_hamiltonianFlowStabilizer_sphericalPendulum`). The period lattices
+Consequently every closed continuous section, one with $`b(2\pi) = b(0)`, is a multiple of
+$`\gamma_J` on the upper half-circle
+({forward}`TauCeti.exists_forall_eq_zsmul_of_mem_closure_sphericalPendulumPeriod`), and no two
+closed continuous sections span the period lattice at any time of the upper half-circle
+({forward}`TauCeti.closure_pair_ne_closure_sphericalPendulumPeriod`). On both half-circles the
+energy component of a continuous section is $`m T` for the one integer $`m`
+({forward}`TauCeti.exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`), so on the
+stabilizers a closed continuous section has zero energy component at every time off the axis, and
+two closed continuous sections span the stabilizer at no such time
+({forward}`TauCeti.apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`,
+{forward}`TauCeti.closure_pair_ne_hamiltonianFlowStabilizer_sphericalPendulum`). The period lattices
 along the loop thus admit no continuous basis. This is Duistermaat's obstruction to global
-action–angle coordinates around `(1, 0)`, which would supply such a basis.
+action–angle coordinates around $`(1, 0)`, which would supply such a basis.
 
 ## Main results
 
-* `exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`:
-  a continuous section of the period lattices along the loop gains `m γ_J`, where `m` is its
-  `γ₂`-coordinate.
-* `TauCeti.apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod`: a
-  continuous section equal to `m γ₂ + n γ_J` at a time of the upper half-circle gains `m γ_J`.
-* `TauCeti.apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod`,
-  `TauCeti.apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPeriod`: continuous
-  sections through `γ_J` close up, and continuous sections through `γ₂` gain `γ_J`.
-* `TauCeti.continuous_sphericalPendulumPeriod_circle`: the period is continuous along the loop.
-* `TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`:
-  a continuous section through `γ₂` exists, so the monodromy sends `γ₂` to `γ₂ + γ_J`.
-* `TauCeti.closure_pair_ne_closure_sphericalPendulumPeriod`: closed continuous sections never span
-  the period lattice on the upper half-circle.
-* `TauCeti.exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`,
-  `TauCeti.exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`: the energy
-  component of a continuous section is `m T` on both half-circles, and the section gains `m γ_J`.
-* `TauCeti.closure_pair_ne_hamiltonianFlowStabilizer_sphericalPendulum`: closed continuous
+* {forward (full := TauCeti.exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod)}`exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`:
+  a continuous section of the period lattices along the loop gains $`m \gamma_J`, where $`m` is its
+  $`\gamma_2`-coordinate.
+* {forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod`:
+  a continuous section equal to $`m \gamma_2 + n \gamma_J` at a time of the upper half-circle gains
+  $`m \gamma_J`.
+* {forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod`,
+  {forward}`TauCeti.apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPeriod`:
+  continuous sections through $`\gamma_J` close up, and continuous sections through $`\gamma_2` gain
+  $`\gamma_J`.
+* {forward}`TauCeti.continuous_sphericalPendulumPeriod_circle`: the period is continuous along the
+  loop.
+* {forward}`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`:
+  a continuous section through $`\gamma_2` exists, so the monodromy sends $`\gamma_2` to
+  $`\gamma_2 + \gamma_J`.
+* {forward}`TauCeti.closure_pair_ne_closure_sphericalPendulumPeriod`: closed continuous sections
+  never span the period lattice on the upper half-circle.
+* {forward}`TauCeti.exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod`,
+  {forward}`TauCeti.exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`: the
+  energy component of a continuous section is $`m T` on both half-circles, and the section gains
+  $`m \gamma_J`.
+* {forward}`TauCeti.closure_pair_ne_hamiltonianFlowStabilizer_sphericalPendulum`: closed continuous
   sections of the stabilizers never span the stabilizer at any time off the axis.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706.
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum and its monodromy).
 * K. Efstathiou, A. Giacobbe, P. Mardešić and D. Sugny, *Rotation forms and local Hamiltonian
   monodromy*, arXiv:1608.01579, Section III.
@@ -113,9 +124,9 @@ section Monodromy
 
 variable {r : ℝ}
 
-/-- On a preconnected set of times where the circle `γ(t) = (1 + r cos t, r sin t)` runs above the
-curve of relative equilibria off the axis, a continuous section of the period lattices has
-constant integer coordinates in the basis `((T, -Θ), (0, 2π))`. -/
+/-- On a preconnected set of times where the circle $`\gamma(t) = (1 + r \cos t, r \sin t)` runs
+above the curve of relative equilibria off the axis, a continuous section of the period lattices has
+constant integer coordinates in the basis $`((T, -\Theta), (0, 2\pi))`. -/
 private theorem exists_forall_eq_of_isPreconnected {s : Set ℝ} (hs : IsPreconnected s)
     (hsne : s.Nonempty)
     (hγ : ∀ t ∈ s, (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
@@ -165,8 +176,8 @@ private theorem exists_forall_eq_of_isPreconnected {s : Set ℝ} (hs : IsPreconn
     simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, zsmul_eq_mul, Fin.isValue]
     linarith
 
-/-- On the upper half-circle the period is at least `2π / √(2 (r + 4))`, since there
-`h = 1 + r cos t ≤ 1 + r`. -/
+/-- On the upper half-circle the period is at least {lean}`2 * π / √(2 * (r + 4))`, since there
+$`h = 1 + r \cos t \le 1 + r`. -/
 private theorem two_mul_pi_div_sqrt_le_sphericalPendulumPeriod_of_mem_Ioo (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {t : ℝ} (ht : t ∈ Ioo 0 π) :
@@ -182,11 +193,11 @@ private theorem two_mul_pi_div_sqrt_le_sphericalPendulumPeriod_of_mem_Ioo (hr : 
     (Real.sqrt_le_sqrt (by nlinarith [cos_le_one t]))).trans
       (two_mul_pi_div_sqrt_le_sphericalPendulumPeriod hj hz hV)
 
-/-- Along the circle `γ(t) = (1 + r cos t, r sin t)` about the focus–focus value, a continuous
-section of the period lattices has the same `γ₂`-coordinate on the two half-circles, and the same
-first coordinate at both ends of `[0, 2π]`. The reflection `t ↦ 2π - t` swaps the half-circles and
-reflects `γ` in the axis `j = 0`, so it preserves the period `T`, which is even in `j`; and `T` is
-bounded below near the axis. -/
+/-- Along the circle $`\gamma(t) = (1 + r \cos t, r \sin t)` about the focus–focus value, a
+continuous section of the period lattices has the same $`\gamma_2`-coordinate on the two
+half-circles, and the same first coordinate at both ends of $`[0, 2\pi]`. The reflection
+$`t \mapsto 2\pi - t` swaps the half-circles and reflects $`\gamma` in the axis $`j = 0`, so it
+preserves the period $`T`, which is even in $`j`; and $`T` is bounded below near the axis. -/
 private theorem eq_and_apply_two_mul_pi_zero_eq (hr : 0 < r) (hγ : ∀ t, sin t ≠ 0 →
       (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {b : ℝ → Fin 2 → ℝ} (hb : ContinuousOn b (Icc 0 (2 * π))) {m₁ n₁ m₂ n₂ : ℤ}
@@ -240,13 +251,14 @@ private theorem eq_and_apply_two_mul_pi_zero_eq (hr : 0 < r) (hγ : ∀ t, sin t
     (eventually_nhdsWithin_of_forall fun t ht ↦ by rw [(hv t ht).1, (hv t ht).2]))
     (hlim₁ ⟨le_rfl, by linarith⟩)⟩
 
-/-- **The Hamiltonian monodromy of the spherical pendulum.** Let `γ(t) = (1 + r cos t, r sin t)`,
-`t ∈ [0, 2π]`, be the counterclockwise circle of radius `r > 0` about the focus–focus value
-`(1, 0)`, and suppose that off the axis `j = 0` it runs strictly above the curve of relative
-equilibria. Let `b` be continuous on `[0, 2π]`, with `b(t)` in the period lattice spanned by
-`γ₂ = (T, -Θ)` and `γ_J = (0, 2π)` at `γ(t)` whenever `sin t ≠ 0`. Then `b` has constant integer
-coordinates `(m, n)` in this basis on the upper half-circle, and after one turn it has gained
-`m γ_J`: `b(2π) = b(0) + m (0, 2π)`. -/
+/-- *The Hamiltonian monodromy of the spherical pendulum.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, $`t \in [0, 2\pi]`, be the counterclockwise circle of
+radius $`r > 0` about the focus–focus value $`(1, 0)`, and suppose that off the axis $`j = 0` it
+runs strictly above the curve of relative equilibria. Let {lean}`b` be continuous on $`[0, 2\pi]`,
+with $`b(t)` in the period lattice spanned by $`\gamma_2 = (T, -\Theta)` and $`\gamma_J = (0, 2\pi)`
+at $`\gamma(t)` whenever $`\sin t \ne 0`. Then {lean}`b` has constant integer coordinates $`(m, n)`
+in this basis on the upper half-circle, and after one turn it has gained $`m \gamma_J`:
+$`b(2\pi) = b(0) + m (0, 2\pi)`. -/
 theorem exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod
     (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
@@ -306,13 +318,14 @@ theorem exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_closure_spheri
     simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, zsmul_eq_mul, Fin.isValue]
     linear_combination e₂π - e₀ + eπ₁ - eπ₂
 
-/-- **The Hamiltonian monodromy of the spherical pendulum, on the stabilizers.** Let
-`γ(t) = (1 + r cos t, r sin t)`, `t ∈ [0, 2π]`, be a circle of radius `r > 0` about the focus–focus
-value `(1, 0)` running strictly above the curve of relative equilibria off the axis `j = 0`, and
-let `x(t)` be a point of the fibre `F⁻¹(γ(t))` for every `t` with `sin t ≠ 0`. If `b` is
-continuous on `[0, 2π]` and `b(t)` lies in the stabilizer of `x(t)` under the flow action of `F`
-whenever `sin t ≠ 0`, then `b` has constant integer coordinates `(m, n)` in the basis
-`((T, -Θ), (0, 2π))` on the upper half-circle, and `b(2π) = b(0) + m (0, 2π)`. -/
+/-- *The Hamiltonian monodromy of the spherical pendulum, on the stabilizers.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, $`t \in [0, 2\pi]`, be a circle of radius $`r > 0` about
+the focus–focus value $`(1, 0)` running strictly above the curve of relative equilibria off the axis
+$`j = 0`, and let $`x(t)` be a point of the fibre $`F^{-1}(\gamma(t))` for every $`t` with
+$`\sin t \ne 0`. If {lean}`b` is continuous on $`[0, 2\pi]` and $`b(t)` lies in the stabilizer of
+$`x(t)` under the flow action of $`F` whenever $`\sin t \ne 0`, then {lean}`b` has constant integer
+coordinates $`(m, n)` in the basis $`((T, -\Theta), (0, 2\pi))` on the upper half-circle, and
+$`b(2\pi) = b(0) + m (0, 2\pi)`. -/
 theorem exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer
     (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
@@ -335,10 +348,10 @@ theorem exists_forall_eq_and_apply_two_mul_pi_eq_add_zsmul_of_mem_hamiltonianFlo
         (hx t ht hs)]
       exact hbΛ t ht hs
 
-/-- **The monodromy on a section with given coordinates.** A continuous section of the period
-lattices along the circle `γ` about the focus–focus value that equals `m γ₂ + n γ_J`, with
-`γ₂ = (T, -Θ)` and `γ_J = (0, 2π)`, at some time of the upper half-circle gains `m γ_J` after one
-turn. -/
+/-- *The monodromy on a section with given coordinates.* A continuous section of the period lattices
+along the circle $`\gamma` about the focus–focus value that equals $`m \gamma_2 + n \gamma_J`, with
+$`\gamma_2 = (T, -\Theta)` and $`\gamma_J = (0, 2\pi)`, at some time of the upper half-circle gains
+$`m \gamma_J` after one turn. -/
 theorem apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod
     (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
@@ -360,9 +373,9 @@ theorem apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulu
   simp only [Matrix.cons_val_zero, smul_zero, add_zero, zsmul_eq_mul] at h₀
   rw [h2π, Int.cast_injective (mul_right_cancel₀ hT.ne' h₀)]
 
-/-- **The monodromy fixes `γ_J`.** A continuous section of the period lattices along the circle
-`γ` about the focus–focus value that equals `γ_J = (0, 2π)` at some time of the upper half-circle
-returns to its initial value after one turn. The constant section `γ_J` is one. -/
+/-- *The monodromy fixes $`\gamma_J`.* A continuous section of the period lattices along the circle
+$`\gamma` about the focus–focus value that equals $`\gamma_J = (0, 2\pi)` at some time of the upper
+half-circle returns to its initial value after one turn. The constant section $`\gamma_J` is one. -/
 theorem apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {b : ℝ → Fin 2 → ℝ} (hb : ContinuousOn b (Icc 0 (2 * π)))
@@ -374,11 +387,12 @@ theorem apply_two_mul_pi_eq_apply_zero_of_mem_closure_sphericalPendulumPeriod (h
   rw [apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod hr hγ hb
     hbΛ ht₀ (m := 0) (n := 1) (by rw [hbt₀, zero_smul, one_smul, zero_add]), zero_smul, add_zero]
 
-/-- **Sections through `γ₂` gain `γ_J`.** A continuous section of the period lattices along the
-circle `γ` about the focus–focus value that equals `γ₂ = (T, -Θ)` at some time of the upper
-half-circle gains `γ_J = (0, 2π)` after one turn. Such a section exists by
-`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`,
-so the monodromy sends `γ₂` to `γ₂ + γ_J`. -/
+/-- *Sections through $`\gamma_2` gain $`\gamma_J`.* A continuous section of the period lattices
+along the circle $`\gamma` about the focus–focus value that equals $`\gamma_2 = (T, -\Theta)` at
+some time of the upper half-circle gains $`\gamma_J = (0, 2\pi)` after one turn. Such a section
+exists by
+{forward}`TauCeti.exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add`,
+so the monodromy sends $`\gamma_2` to $`\gamma_2 + \gamma_J`. -/
 theorem apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {b : ℝ → Fin 2 → ℝ} (hb : ContinuousOn b (Icc 0 (2 * π)))
@@ -392,10 +406,11 @@ theorem apply_two_mul_pi_eq_apply_zero_add_of_mem_closure_sphericalPendulumPerio
   rw [apply_two_mul_pi_eq_apply_zero_add_zsmul_of_mem_closure_sphericalPendulumPeriod hr hγ hb
     hbΛ ht₀ (m := 1) (n := 0) (by rw [hbt₀, one_smul, zero_smul, add_zero]), one_smul]
 
-/-- **The period along the loop is continuous.** Along the circle `γ(t) = (1 + r cos t, r sin t)`
-about the focus–focus value `(1, 0)`, running above the curve of relative equilibria off the axis
-`j = 0`, the period `T(γ(t))` is continuous in `t`, also at the crossings `(1 ± r, 0)` of the
-axis, where it is continuous by `TauCeti.continuousAt_sphericalPendulumPeriod_zero_right`. -/
+/-- *The period along the loop is continuous.* Along the circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)` about the focus–focus value $`(1, 0)`, running above the
+curve of relative equilibria off the axis $`j = 0`, the period $`T(\gamma(t))` is continuous in
+$`t`, also at the crossings $`(1 \pm r, 0)` of the axis, where it is continuous by
+{name}`TauCeti.continuousAt_sphericalPendulumPeriod_zero_right`. -/
 theorem continuous_sphericalPendulumPeriod_circle
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain) :
     Continuous fun t ↦ sphericalPendulumPeriod (1 + r * cos t) (r * sin t) := by
@@ -422,15 +437,17 @@ theorem continuous_sphericalPendulumPeriod_circle
       (continuousOn_sphericalPendulumPeriod.continuousAt
         (isOpen_sphericalPendulumTurningPointDomain.mem_nhds (hγ t hs))) hc.continuousAt
 
-/-- **The monodromy of the spherical pendulum sends `γ₂` to `γ₂ + γ_J`.** Along the circle
-`γ(t) = (1 + r cos t, r sin t)`, `t ∈ [0, 2π]`, of radius `r > 0` about the focus–focus value
-`(1, 0)`, running above the curve of relative equilibria off the axis `j = 0`, there is a
-continuous section `b` of the period lattices spanned by `γ₂ = (T, -Θ)` and `γ_J = (0, 2π)` that
-equals `γ₂` on the upper half-circle, and it gains `γ_J` after one turn:
-`b(2π) = b(0) + (0, 2π)`. Explicitly `b(t) = (T(γ(t)), -L(t))` for the continuous lift `L` of the
-rotation angle of `TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`, which is
-`γ₂ - γ_J` on the lower half-circle. Since the constant section `γ_J` returns to itself, the
-transport around the loop is the matrix `[[1, 1], [0, 1]]` in the basis `(γ_J, γ₂)`. -/
+/-- *The monodromy of the spherical pendulum sends $`\gamma_2` to $`\gamma_2 + \gamma_J`.* Along the
+circle $`\gamma(t) = (1 + r \cos t, r \sin t)`, $`t \in [0, 2\pi]`, of radius $`r > 0` about the
+focus–focus value $`(1, 0)`, running above the curve of relative equilibria off the axis $`j = 0`,
+there is a continuous section $`b` of the period lattices spanned by $`\gamma_2 = (T, -\Theta)` and
+$`\gamma_J = (0, 2\pi)` that equals $`\gamma_2` on the upper half-circle, and it gains $`\gamma_J`
+after one turn: $`b(2\pi) = b(0) + (0, 2\pi)`. Explicitly $`b(t) = (T(\gamma(t)), -L(t))` for the
+continuous lift $`L` of the rotation angle of
+{name}`TauCeti.exists_continuousOn_eqOn_sphericalPendulumRotationAngle`, which is
+$`\gamma_2 - \gamma_J` on the lower half-circle. Since the constant section $`\gamma_J` returns to
+itself, the transport around the loop is the matrix $`[[1, 1], [0, 1]]` in the basis
+$`(\gamma_J, \gamma_2)`. -/
 theorem exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi_eq_add
     (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain) :
@@ -467,9 +484,9 @@ theorem exists_continuousOn_mem_closure_sphericalPendulumPeriod_apply_two_mul_pi
   · ext i
     fin_cases i <;> simp [hL0, hL2π]
 
-/-- **Closed sections are multiples of `γ_J`.** A continuous section of the period lattices along
-the circle `γ` about the focus–focus value that returns to its initial value after one turn is an
-integer multiple of `γ_J = (0, 2π)` on the upper half-circle. -/
+/-- *Closed sections are multiples of $`\gamma_J`.* A continuous section of the period lattices
+along the circle $`\gamma` about the focus–focus value that returns to its initial value after one
+turn is an integer multiple of $`\gamma_J = (0, 2\pi)` on the upper half-circle. -/
 theorem exists_forall_eq_zsmul_of_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {b : ℝ → Fin 2 → ℝ} (hb : ContinuousOn b (Icc 0 (2 * π)))
@@ -484,10 +501,10 @@ theorem exists_forall_eq_zsmul_of_mem_closure_sphericalPendulumPeriod (hr : 0 < 
   have hm : m = 0 := by simpa [pi_ne_zero] using congrFun (h2π.symm.trans hb₀) 1
   exact ⟨n, fun t ht ↦ by rw [h t ht, hm, zero_smul, zero_add]⟩
 
-/-- **The period lattices along the loop have no continuous basis.** No two continuous sections of
-the period lattices along the circle `γ` about the focus–focus value that return to their initial
+/-- *The period lattices along the loop have no continuous basis.* No two continuous sections of the
+period lattices along the circle $`\gamma` about the focus–focus value that return to their initial
 values after one turn span the period lattice at any time of the upper half-circle. Global
-action–angle coordinates around `(1, 0)` would provide two such sections. -/
+action–angle coordinates around $`(1, 0)` would provide two such sections. -/
 theorem closure_pair_ne_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {b₁ b₂ : ℝ → Fin 2 → ℝ} (hb₁ : ContinuousOn b₁ (Icc 0 (2 * π)))
@@ -519,13 +536,13 @@ theorem closure_pair_ne_closure_sphericalPendulumPeriod (hr : 0 < r)
   exact ((two_mul_pi_div_sqrt_le_sphericalPendulumPeriod_of_mem_Ioo hr hγ ht).trans_lt'
     (by positivity)).ne' h₀.symm
 
-/-- **The energy component of a continuous section along the whole loop.** Let
-`γ(t) = (1 + r cos t, r sin t)`, with `r > 0`, be the counterclockwise circle about the
-focus–focus value `(1, 0)`, running above the curve of relative equilibria off the axis `j = 0`,
-and let `v` be continuous on `[0, 2π]` with `v(t)` in the lattice spanned by `(T(γ(t)), -Θ(γ(t)))`
-and `(0, 2π)` whenever `sin t ≠ 0`. Then for one integer `m` the energy component of `v(t)` is
-`m T(γ(t))` at all these times, on both half-circles, and after one turn
-`v(2π) = v(0) + m (0, 2π)`. -/
+/-- *The energy component of a continuous section along the whole loop.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, with $`r > 0`, be the counterclockwise circle about the
+focus–focus value $`(1, 0)`, running above the curve of relative equilibria off the axis $`j = 0`,
+and let {lean}`v` be continuous on $`[0, 2\pi]` with $`v(t)` in the lattice spanned by
+$`(T(\gamma(t)), -\Theta(\gamma(t)))` and $`(0, 2\pi)` whenever $`\sin t \ne 0`. Then for one
+integer $`m` the energy component of $`v(t)` is $`m T(\gamma(t))` at all these times, on both
+half-circles, and after one turn $`v(2\pi) = v(0) + m (0, 2\pi)`. -/
 theorem exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {v : ℝ → Fin 2 → ℝ} (hv : ContinuousOn v (Icc 0 (2 * π)))
@@ -553,13 +570,14 @@ theorem exists_eq_add_zsmul_of_mem_closure_sphericalPendulumPeriod (hr : 0 < r)
   · simp at hs
   · simp [h₂ t ⟨htπ, ht.2.lt_of_ne (by rintro rfl; simp at hs)⟩]
 
-/-- **The energy component along the whole loop, on the stabilizers.** Let
-`γ(t) = (1 + r cos t, r sin t)`, with `r > 0`, be the counterclockwise circle about the
-focus–focus value `(1, 0)`, running above the curve of relative equilibria off the axis `j = 0`,
-let `x(t)` be a point of the fibre `F⁻¹(γ(t))` for every `t` with `sin t ≠ 0`, and let `v` be
-continuous on `[0, 2π]` with `v(t)` in the period lattice, the stabilizer of `x(t)` under the flow
-action of `F`, at all these times. Then for one integer `m`, the `γ₂`-coordinate of `v`, the
-energy component of `v(t)` is `m T(γ(t))`, and after one turn `v(2π) = v(0) + m (0, 2π)`. -/
+/-- *The energy component along the whole loop, on the stabilizers.* Let
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, with $`r > 0`, be the counterclockwise circle about the
+focus–focus value $`(1, 0)`, running above the curve of relative equilibria off the axis $`j = 0`,
+let $`x(t)` be a point of the fibre $`F^{-1}(\gamma(t))` for every $`t` with $`\sin t \ne 0`, and
+let {lean}`v` be continuous on $`[0, 2\pi]` with $`v(t)` in the period lattice, the stabilizer of
+$`x(t)` under the flow action of $`F`, at all these times. Then for one integer $`m`, the
+$`\gamma_2`-coordinate of {lean}`v`, the energy component of $`v(t)` is $`m T(\gamma(t))`, and after
+one turn $`v(2\pi) = v(0) + m (0, 2\pi)`. -/
 theorem exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {x : ℝ → sphericalPendulumPhaseSpace}
@@ -579,12 +597,12 @@ theorem exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum (
       (hx t ht hs)]
     exact hvΛ t ht hs
 
-/-- **Sections of the period lattice returning after one turn.** Along the circle
-`γ(t) = (1 + r cos t, r sin t)`, `r > 0`, about the focus–focus value `(1, 0)`, running above the
-curve of relative equilibria off the axis, a continuous section `v` of the period lattice with
-`v(2π) = v(0)` has zero energy component at every time off the axis: by the monodromy
-`TauCeti.exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum` its
-`γ₂`-coordinate vanishes. -/
+/-- *Sections of the period lattice returning after one turn.* Along the circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, $`r > 0`, about the focus–focus value $`(1, 0)`, running
+above the curve of relative equilibria off the axis, a continuous section {lean}`v` of the period
+lattice with $`v(2\pi) = v(0)` has zero energy component at every time off the axis: by the
+monodromy {name}`TauCeti.exists_eq_add_zsmul_of_mem_hamiltonianFlowStabilizer_sphericalPendulum` its
+$`\gamma_2`-coordinate vanishes. -/
 theorem apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {x : ℝ → sphericalPendulumPhaseSpace}
@@ -602,13 +620,13 @@ theorem apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum (h
   have hm0 : m = 0 := by simpa [pi_ne_zero] using congrFun (hper.symm.trans hv2π) 1
   simpa [hm0] using hm t ht hs
 
-/-- **The period lattice has no continuous basis around the focus–focus value.** Along the circle
-`γ(t) = (1 + r cos t, r sin t)`, `r > 0`, about the focus–focus value `(1, 0)`, running above the
-curve of relative equilibria off the axis, two continuous sections `v`, `w` of the period lattice
-that return to their initial values after one turn do not span the period lattice at any time off
-the axis: both have zero energy component
-(`TauCeti.apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`), while the
-period lattice contains `γ₂ = (T, -Θ)` with `T > 0`. -/
+/-- *The period lattice has no continuous basis around the focus–focus value.* Along the circle
+$`\gamma(t) = (1 + r \cos t, r \sin t)`, $`r > 0`, about the focus–focus value $`(1, 0)`, running
+above the curve of relative equilibria off the axis, two continuous sections {lean}`v`, {lean}`w` of
+the period lattice that return to their initial values after one turn do not span the period lattice
+at any time off the axis: both have zero energy component
+({name}`TauCeti.apply_zero_eq_zero_of_mem_hamiltonianFlowStabilizer_sphericalPendulum`), while the
+period lattice contains $`\gamma_2 = (T, -\Theta)` with $`T > 0`. -/
 theorem closure_pair_ne_hamiltonianFlowStabilizer_sphericalPendulum (hr : 0 < r)
     (hγ : ∀ t, sin t ≠ 0 → (1 + r * cos t, r * sin t) ∈ sphericalPendulumTurningPointDomain)
     {x : ℝ → sphericalPendulumPhaseSpace}

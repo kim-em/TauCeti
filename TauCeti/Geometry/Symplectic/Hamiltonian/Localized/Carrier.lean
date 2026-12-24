@@ -8,63 +8,71 @@ module
 public import TauCeti.Analysis.Distribution.TestFunction.SynthesisCarrier
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.AlongMap
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian variations from a separable Banach carrier
 
 Transversality for the inhomogeneous Cauchy–Riemann operator varies the Hamiltonian perturbation
-along a separable Banach space of smooth Hamiltonians, so that the Sard–Smale theorem applies to
-the universal moduli space. A variation `δK : P × V → ℝ` of the Hamiltonian, with `P` the domain
-of the curves and `V` the symplectic target, enters the linearized operator at a map `u : P → V`
-through the field `z ↦ X_{δK(z, ·)}(u z)` of Hamiltonian vectors along `u`.
+along a separable Banach space of smooth Hamiltonians, so that the Sard–Smale theorem applies to the
+universal moduli space. A variation $`\delta K : P \times V \to \mathbb{R}` of the Hamiltonian, with
+$`P` the domain of the curves and $`V` the symplectic target, enters the linearized operator at a
+map $`u : P \to V` through the field $`z \mapsto X_{\delta K(z, \cdot)}(u(z))` of Hamiltonian
+vectors along $`u`.
 
 This file takes the variations from the separable Banach carrier
-`TauCeti.SupportedInCarrier (P × V) ℝ n C` of `C^n` functions supported in a compact set `C` of
-`P × V` (`TauCeti.Analysis.Distribution.TestFunction.SynthesisCarrier`), for `1 ≤ n`, and shows
-that they still detect covector fields: if an integrable field `η` of covectors along `u`
-annihilates the Hamiltonian vector fields of every element of the carrier, then `η` vanishes almost
-everywhere on each open set `Ω` over which the graph of `u` lies in the interior of `C`
-(`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero`, in
-the namespace `TauCeti.SymplecticForm`, like the other declarations of this file). This is the
-cokernel-detection step of transversality, with a parameter space to which Sard–Smale applies.
-It holds whether `u` is constant or not.
+{forward_lean}`TauCeti.SupportedInCarrier (P × V) ℝ n C` of $`C^n` functions supported in a
+compact set $`C` of $`P \times V`
+({module}`TauCeti.Analysis.Distribution.TestFunction.SynthesisCarrier`), for
+$`1 \le n`, and shows that they still detect covector fields: if an integrable field $`\eta` of
+covectors along $`u` annihilates the Hamiltonian vector fields of every element of the carrier, then
+$`\eta` vanishes almost everywhere on each open set $`\Omega` over which the graph of $`u` lies in
+the interior of $`C`
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero)}`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`, like the other declarations of this file). This is
+the cokernel-detection step of transversality, with a parameter space to which Sard–Smale applies.
+It holds whether $`u` is constant or not.
 
-The pairing `δK ↦ ∫ η z (X_{δK(z, ·)}(u z)) dμ` is a continuous linear functional on
-`𝓓^{n}_{C}(P × V, ℝ)` (`TauCeti.SymplecticForm.hamiltonianPairing`), bounded by the `C¹`
-seminorm, since the Hamiltonian vector field of `δK(z, ·)` vanishes off `C` and is bounded by the
-derivative of `δK` (`TauCeti.SymplecticForm.norm_hamiltonianVectorField_le_seminorm`). So a
-functional vanishing on any family with dense range in `𝓓^{n}_{C}(P × V, ℝ)` vanishes on every
-`C^n` function supported in `C`, in particular on the smooth Hamiltonians supported in the interior
-of `C`, which detect `η` by
-`TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero`
-(`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange`). The carrier
-is such a family.
+The pairing $`\delta K \mapsto \int \eta(z)(X_{\delta K(z, \cdot)}(u(z)))\,d\mu` is a continuous
+linear functional on $`\mathcal{D}^n_C(P \times V, \mathbb{R})`
+({forward}`TauCeti.SymplecticForm.hamiltonianPairing`), bounded by the $`C^1` seminorm, since the
+Hamiltonian vector field of $`\delta K(z, \cdot)` vanishes off $`C` and is bounded by the derivative
+of $`\delta K` ({forward}`TauCeti.SymplecticForm.norm_hamiltonianVectorField_le_seminorm`). So a
+functional vanishing on any family with dense range in $`\mathcal{D}^n_C(P \times V, \mathbb{R})`
+vanishes on every $`C^n` function supported in $`C`, in particular on the smooth Hamiltonians
+supported in the interior of $`C`, which detect $`\eta` by
+{name}`TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero`
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange)}`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange`).
+The carrier is such a family.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.hamiltonianPairing`: the pairing of an integrable covector field along
-  `u` with Hamiltonian variations, as a continuous linear functional on `𝓓^{n}_{C}(P × V, ℝ)`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianPairing`: the pairing of an integrable covector field
+  along $`u` with Hamiltonian variations, as a continuous linear functional on
+  $`\mathcal{D}^n_C(P \times V, \mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.hamiltonianVectorField_eq_zero_of_notMem`,
-  `TauCeti.SymplecticForm.norm_hamiltonianVectorField_le_seminorm`: the Hamiltonian vector field
-  of a function supported in `C` vanishes off `C` and is bounded by its `C¹` seminorm.
-* `TauCeti.SymplecticForm.integrable_apply_hamiltonianVectorField`: the integrand of the pairing
-  is integrable.
-* `TauCeti.SymplecticForm.norm_hamiltonianPairing_apply_le`: the pairing is bounded by the `C¹`
-  seminorm times the integral of `‖η‖` over the projection of `C`.
-* In `TauCeti.SymplecticForm`,
-  `ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange`: Hamiltonian
-  variations from a family with dense range in `𝓓^{n}_{C}(P × V, ℝ)` detect covector fields along
-  a map.
-* In `TauCeti.SymplecticForm`,
-  `ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero`:
+* {forward}`TauCeti.SymplecticForm.hamiltonianVectorField_eq_zero_of_notMem`,
+  {forward}`TauCeti.SymplecticForm.norm_hamiltonianVectorField_le_seminorm`: the Hamiltonian vector
+  field of a function supported in $`C` vanishes off $`C` and is bounded by its $`C^1` seminorm.
+* {forward}`TauCeti.SymplecticForm.integrable_apply_hamiltonianVectorField`: the integrand of the
+  pairing is integrable.
+* {forward}`TauCeti.SymplecticForm.norm_hamiltonianPairing_apply_le`: the pairing is bounded by the
+  $`C^1` seminorm times the integral of $`\|\eta\|` over the projection of $`C`.
+* In {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange)}`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange`:
+  Hamiltonian variations from a family with dense range in
+  $`\mathcal{D}^n_C(P \times V, \mathbb{R})` detect covector fields along a map.
+* In {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero)}`ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero`:
   Hamiltonian variations from the carrier detect covector fields along a map.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.2
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.2
   (transversality with a separable Banach space of perturbations) and Section 8.1 (Hamiltonian
   variations in the universal inhomogeneous Cauchy–Riemann operator).
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
@@ -82,17 +90,17 @@ variable {P V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {n : ℕ∞}
   {C : Compacts (P × V)}
 
-/-- The Hamiltonian vector field of a slice of a function supported in `C` vanishes at the points
-off `C`, since such a point is off the topological support of the slice. -/
+/-- The Hamiltonian vector field of a slice of a function supported in {lean}`C` vanishes at the
+points off {lean}`C`, since such a point is off the topological support of the slice. -/
 theorem hamiltonianVectorField_eq_zero_of_notMem (ω : SymplecticForm V)
     (h : 𝓓^{n}_{C}(P × V, ℝ)) {z : P} {y : V} (hzy : (z, y) ∉ C) :
     ω.hamiltonianVectorField (fun y' ↦ h (z, y')) y = 0 :=
   ω.hamiltonianVectorField_eq_zero_of_notMem_tsupport fun hy ↦
     hzy (h.tsupport_subset (tsupport_comp_subset_preimage h (Continuous.prodMk_right z) hy))
 
-/-- The Hamiltonian vector field of a slice of a `C^n` function supported in `C`, `1 ≤ n`, is
-bounded by the `C¹` seminorm of the function, up to the norm of the inverse of the contraction by
-`ω`. -/
+/-- The Hamiltonian vector field of a slice of a $`C^n` function supported in {lean}`C`, $`1 \le n`,
+is bounded by the $`C^1` seminorm of the function, up to the norm of the inverse of the contraction
+by {lean}`ω`. -/
 theorem norm_hamiltonianVectorField_le_seminorm (ω : SymplecticForm V) (hn : 1 ≤ n)
     (h : 𝓓^{n}_{C}(P × V, ℝ)) (z : P) (y : V) :
     ‖ω.hamiltonianVectorField (fun y' ↦ h (z, y')) y‖ ≤
@@ -113,9 +121,9 @@ theorem norm_hamiltonianVectorField_le_seminorm (ω : SymplecticForm V) (hn : 1 
     _ ≤ ContDiffMapSupportedIn.seminorm ℝ (P × V) ℝ n C 1 h :=
         ContDiffMapSupportedIn.norm_iteratedFDeriv_apply_le_seminorm ℝ (by exact_mod_cast hn)
 
-/-- The pairing of a covector field along `u` with the Hamiltonian vector field of a `C^n`
-function `h` supported in `C`, `1 ≤ n`, is bounded on the projection of `C` by `‖η‖` times the
-`C¹` bound of `h`, and vanishes off it. -/
+/-- The pairing of a covector field along {lean}`u` with the Hamiltonian vector field of a $`C^n`
+function {lean}`h` supported in {lean}`C`, $`1 \le n`, is bounded on the projection of {lean}`C` by
+$`\|\eta\|` times the $`C^1` bound of {lean}`h`, and vanishes off it. -/
 private theorem norm_apply_hamiltonianVectorField_le_indicator (ω : SymplecticForm V)
     (hn : 1 ≤ n) (u : P → V) (η : P → V →L[ℝ] ℝ) (h : 𝓓^{n}_{C}(P × V, ℝ)) (z : P) :
     ‖η z (ω.hamiltonianVectorField (fun y ↦ h (z, y)) (u z))‖ ≤
@@ -133,8 +141,9 @@ section OpensMeasurable
 
 variable [MeasurableSpace P] [OpensMeasurableSpace P] {μ : Measure P}
 
-/-- Along a map continuous on the projection of `C`, the pairing of an integrable covector field
-with the Hamiltonian vector field of a `C^n` function supported in `C`, `1 ≤ n`, is integrable. -/
+/-- Along a map continuous on the projection of {lean}`C`, the pairing of an integrable covector
+field with the Hamiltonian vector field of a $`C^n` function supported in {lean}`C`, $`1 \le n`, is
+integrable. -/
 theorem integrable_apply_hamiltonianVectorField (ω : SymplecticForm V) (hn : 1 ≤ n)
     {u : P → V} (hu : ContinuousOn u (Prod.fst '' (C : Set (P × V)))) {η : P → V →L[ℝ] ℝ}
     (hη : IntegrableOn η (Prod.fst '' (C : Set (P × V))) μ) (h : 𝓓^{n}_{C}(P × V, ℝ)) :
@@ -163,9 +172,10 @@ theorem integrable_apply_hamiltonianVectorField (ω : SymplecticForm V) (hn : 1 
       simpa only [indicator_of_mem hz] using
         ω.norm_apply_hamiltonianVectorField_le_indicator hn u η h z)
 
-/-- The pairing of an integrable covector field along `u` with the Hamiltonian vector field of a
-`C^n` function supported in `C`, `1 ≤ n`, is bounded by its `C¹` seminorm times the integral of
-`‖η‖` over the projection of `C`, up to the norm of the inverse of the contraction by `ω`. -/
+/-- The pairing of an integrable covector field along {lean}`u` with the Hamiltonian vector field of
+a $`C^n` function supported in {lean}`C`, $`1 \le n`, is bounded by its $`C^1` seminorm times the
+integral of $`\|\eta\|` over the projection of {lean}`C`, up to the norm of the inverse of the
+contraction by {lean}`ω`. -/
 private theorem norm_integral_apply_hamiltonianVectorField_le (ω : SymplecticForm V) (hn : 1 ≤ n)
     {u : P → V} {η : P → V →L[ℝ] ℝ} (hη : IntegrableOn η (Prod.fst '' (C : Set (P × V))) μ)
     (h : 𝓓^{n}_{C}(P × V, ℝ)) :
@@ -187,8 +197,9 @@ private theorem norm_integral_apply_hamiltonianVectorField_le (ω : SymplecticFo
         rw [integral_indicator hS, integral_mul_const]
         ring
 
-/-- The pairing `δK ↦ ∫ η z (X_{δK(z, ·)}(u z)) dμ` of an integrable covector field along `u` with
-Hamiltonian variations, as a continuous linear functional on `𝓓^{n}_{C}(P × V, ℝ)`, `1 ≤ n`. -/
+/-- The pairing $`\delta K \mapsto \int \eta(z)(X_{\delta K(z, \cdot)}(u(z)))\,d\mu` of an
+integrable covector field along {lean}`u` with Hamiltonian variations, as a continuous linear
+functional on $`\mathcal{D}^n_C(P \times V, \mathbb{R})`, $`1 \le n`. -/
 noncomputable def hamiltonianPairing (ω : SymplecticForm V) (hn : 1 ≤ n) {u : P → V}
     (hu : ContinuousOn u (Prod.fst '' (C : Set (P × V)))) {η : P → V →L[ℝ] ℝ}
     (hη : IntegrableOn η (Prod.fst '' (C : Set (P × V))) μ) :
@@ -223,9 +234,9 @@ theorem hamiltonianPairing_apply (ω : SymplecticForm V) (hn : 1 ≤ n) {u : P �
       ∫ z, η z (ω.hamiltonianVectorField (fun y ↦ h (z, y)) (u z)) ∂μ :=
   (rfl)
 
-/-- The pairing of an integrable covector field along `u` with Hamiltonian variations is bounded
-by the `C¹` seminorm of the variation times the integral of `‖η‖` over the projection of `C`, up to
-the norm of the inverse of the contraction by `ω`. -/
+/-- The pairing of an integrable covector field along {lean}`u` with Hamiltonian variations is
+bounded by the $`C^1` seminorm of the variation times the integral of $`\|\eta\|` over the
+projection of {lean}`C`, up to the norm of the inverse of the contraction by {lean}`ω`. -/
 theorem norm_hamiltonianPairing_apply_le (ω : SymplecticForm V) (hn : 1 ≤ n) {u : P → V}
     (hu : ContinuousOn u (Prod.fst '' (C : Set (P × V)))) {η : P → V →L[ℝ] ℝ}
     (hη : IntegrableOn η (Prod.fst '' (C : Set (P × V))) μ) (h : 𝓓^{n}_{C}(P × V, ℝ)) :
@@ -240,13 +251,14 @@ end OpensMeasurable
 
 variable [MeasurableSpace P] [BorelSpace P] {μ : Measure P} [FiniteDimensional ℝ P]
 
-/-- **Dense families of Hamiltonian variations detect covector fields.** Let `C` be a compact set
-of `P × V`, let `u` be continuous on its projection to `P`, and let `η` be a field of covectors
-along `u`, integrable on that projection. If `η` annihilates the Hamiltonian vector fields
-`z ↦ X_{δK(z, ·)}(u z)` of every element `δK = ι x` of a family `ι` with dense range in
-`𝓓^{n}_{C}(P × V, ℝ)`, `1 ≤ n`, in the sense that `∫ η z (X_{δK(z, ·)}(u z)) dμ = 0`, then `η`
-vanishes almost everywhere on every open set `Ω` over which the graph of `u` lies in the interior
-of `C`. -/
+/-- *Dense families of Hamiltonian variations detect covector fields.* Let {lean}`C` be a compact
+set of $`P \times V`, let {lean}`u` be continuous on its projection to {lean}`P`, and let {lean}`η`
+be a field of covectors along {lean}`u`, integrable on that projection. If {lean}`η` annihilates the
+Hamiltonian vector fields $`z \mapsto X_{\delta K(z, \cdot)}(u(z))` of every element
+$`\delta K = \iota(x)` of a family {lean}`ι` with dense range in
+$`\mathcal{D}^n_C(P \times V, \mathbb{R})`, $`1 \le n`, in the sense that
+$`\int \eta(z)(X_{\delta K(z, \cdot)}(u(z)))\,d\mu = 0`, then {lean}`η` vanishes almost everywhere
+on every open set {lean}`Ω` over which the graph of {lean}`u` lies in the interior of {lean}`C`. -/
 theorem ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_denseRange
     (ω : SymplecticForm V) (hn : 1 ≤ n) {u : P → V}
     (hu : ContinuousOn u (Prod.fst '' (C : Set (P × V)))) {Ω : Set P} (hΩ : IsOpen Ω)
@@ -270,13 +282,14 @@ theorem ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_eq_zero_of_de
     congrFun hL (ContDiffMapSupportedIn.of_support_subset (hK.of_le (by exact_mod_cast le_top))
       (subset_tsupport _ |>.trans (hKC.trans interior_subset)))
 
-/-- **Hamiltonian variations from the separable Banach carrier detect covector fields.** Let `C`
-be a compact set of `P × V`, let `u` be continuous on its projection to `P`, and let `η` be a field
-of covectors along `u`, integrable on that projection. If `η` annihilates the Hamiltonian vector
-fields `z ↦ X_{δK(z, ·)}(u z)` of every element `δK` of the carrier
-`TauCeti.SupportedInCarrier (P × V) ℝ n C`, `1 ≤ n`, in the sense that
-`∫ η z (X_{δK(z, ·)}(u z)) dμ = 0`, then `η` vanishes almost everywhere on every open set `Ω` over
-which the graph of `u` lies in the interior of `C`. -/
+/-- *Hamiltonian variations from the separable Banach carrier detect covector fields.* Let {lean}`C`
+be a compact set of $`P \times V`, let {lean}`u` be continuous on its projection to {lean}`P`, and
+let {lean}`η` be a field of covectors along {lean}`u`, integrable on that projection. If {lean}`η`
+annihilates the Hamiltonian vector fields $`z \mapsto X_{\delta K(z, \cdot)}(u(z))` of every element
+$`\delta K` of the carrier {lean}`TauCeti.SupportedInCarrier (P × V) ℝ n C`, $`1 \le n`, in the
+sense that $`\int \eta(z)(X_{\delta K(z, \cdot)}(u(z)))\,d\mu = 0`, then {lean}`η` vanishes almost
+everywhere on every open set {lean}`Ω` over which the graph of {lean}`u` lies in the interior of
+{lean}`C`. -/
 theorem ae_eq_zero_of_forall_integral_apply_hamiltonianVectorField_supportedInCarrierMap_eq_zero
     (ω : SymplecticForm V) (hn : 1 ≤ n) {u : P → V}
     (hu : ContinuousOn u (Prod.fst '' (C : Set (P × V)))) {Ω : Set P} (hΩ : IsOpen Ω)

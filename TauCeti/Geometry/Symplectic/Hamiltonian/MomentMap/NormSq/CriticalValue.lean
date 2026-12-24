@@ -10,75 +10,83 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.FixedPoints
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Basic
 
 import TauCeti.Analysis.Convex.QuadraticMinimizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical values of the norm square of a torus moment map
 
-Let a torus `G`, a compact connected commutative Lie group, act smoothly on a compact boundaryless
-manifold `M` modelled on a finite-dimensional space, preserving a nondegenerate two-form `σ`, with
-moment map `μ : M → 𝔤*`. Fix a symmetric positive semidefinite linear map `K : 𝔤* → 𝔤`, such as
-the inverse of an inner product on `𝔤`, and write `‖ν‖² = ⟨ν, K ν⟩`, so that the norm square of `μ`
-is `TauCeti.momentNormSq μ K`. Kirwan's Morse theory of `‖μ‖²` is indexed by the values of `μ` at
-its critical points, and this file proves Kirwan's description of those values:
+Let a torus $`G`, a compact connected commutative Lie group, act smoothly on a compact boundaryless
+manifold $`M` modelled on a finite-dimensional space, preserving a nondegenerate two-form $`\sigma`,
+with moment map $`\mu : M \to \mathfrak{g}^*`. Fix a symmetric positive semidefinite linear map
+$`K : \mathfrak{g}^* \to \mathfrak{g}`, such as the inverse of an inner product on $`\mathfrak{g}`,
+and write $`\|\nu\|^2 = \langle \nu, K \nu \rangle`, so that the norm square of $`\mu` is
+$`\operatorname{momentNormSq}(\mu, K)`. Kirwan's Morse theory of $`\|\mu\|^2` is indexed by the
+values of $`\mu` at its critical points, and this file proves Kirwan's description of those values:
 
-*if `x` is a critical point of `‖μ‖²`, then `μ(x)` is a point of least norm of the convex hull of
-some set of values of `μ` at fixed points of `G`*
+*if $`x` is a critical point of $`\|\mu\|^2`, then $`\mu(x)` is a point of least norm of the convex
+hull of some set of values of $`\mu` at fixed points of $`G`*
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_isMinOn_convexHull`). Since `μ`
-takes only finitely many values on the fixed-point set
-(`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`), there are only finitely many such
-convex hulls, so:
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_isMinOn_convexHull`).
+Since $`\mu` takes only finitely many values on the fixed-point set
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_fixedPoints`), there are only finitely many
+such convex hulls, so:
 
-* `‖μ‖²` has finitely many critical values
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints_of_isNondegenerate`);
-* when `K` is positive definite, the point of least norm of a convex set is unique, so `μ` takes
-  only finitely many values on the critical set of `‖μ‖²`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq_of_isNondegenerate`,
-  using `QuadraticMap.PosDef.subsingleton_isMinOn`). These values, read in `𝔤` through `K`, lie in
-  Kirwan's finite set `B` of closest points to `0` of the convex hulls of subsets of `μ(M^G)`,
-  which indexes the critical sets `Z_β ∩ μ⁻¹(β)` and the strata of the norm-square
-  stratification.
+* $`\|\mu\|^2` has finitely many critical values
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints_of_isNondegenerate`);
+* when $`K` is positive definite, the point of least norm of a convex set is unique, so $`\mu` takes
+  only finitely many values on the critical set of $`\|\mu\|^2`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq_of_isNondegenerate`,
+  using {name}`QuadraticMap.PosDef.subsingleton_isMinOn`). These values, read in $`\mathfrak{g}`
+  through $`K`, lie in Kirwan's finite set $`B` of closest points to $`0` of the convex hulls of
+  subsets of $`\mu(M^G)`, which indexes the critical sets $`Z_{\beta} \cap \mu^{-1}(\beta)` and the
+  strata of the norm-square stratification.
 
-The proof starts from the critical points of `‖μ‖²`
-(`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_momentNormSq_eq_iUnion_fixedPoints`): with
-`β = K (μ x)`, the point `x` is fixed by the closure `T_β` of the one-parameter subgroup of `β`.
-Let `Z` be the connected component through `x` of the fixed set of `T_β`. Atiyah's argument on `Z`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`)
-places `μ(x)` in the convex hull of `S = μ(Z ∩ M^G)`, and the component `μ^β` is constant on `Z`
-(`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`), so the
-convex hull of `S` lies in the hyperplane `{ν | ⟨ν, β⟩ = ⟨μ(x), β⟩ = ‖μ(x)‖²}`. For `ν` in this
-hyperplane,
+The proof starts from the critical points of $`\|\mu\|^2`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalPoints_momentNormSq_eq_iUnion_fixedPoints`): with
+$`\beta = K(\mu(x))`, the point $`x` is fixed by the closure $`T_{\beta}` of the one-parameter
+subgroup of $`\beta`. Let $`Z` be the connected component through $`x` of the fixed set of
+$`T_{\beta}`. Atiyah's argument on $`Z`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_convexHull_image_connectedComponentIn_inter_fixedPoints`)
+places $`\mu(x)` in the convex hull of $`S = \mu(Z \cap M^G)`, and the component $`\mu^{\beta}` is
+constant on $`Z` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.apply_apply_eq_of_isPreconnected`), so
+the convex hull of $`S` lies in the hyperplane
+$`\{\nu \mid \langle \nu, \beta \rangle = \langle \mu(x), \beta \rangle = \|\mu(x)\|^2\}`. For
+$`\nu` in this hyperplane,
 
-`0 ≤ ‖ν - μ(x)‖² = ‖ν‖² - 2 ⟨ν, K μ(x)⟩ + ‖μ(x)‖² = ‖ν‖² - ‖μ(x)‖²`,
+$`0 \le \|\nu - \mu(x)\|^2 = \|\nu\|^2 - 2 \langle \nu, K \mu(x) \rangle + \|\mu(x)\|^2 = \|\nu\|^2 - \|\mu(x)\|^2`,
 
-so `μ(x)` has the least norm on the convex hull of `S`. The hyperplane is orthogonal to `μ(x)`, so
-`μ(x)` is the foot of the perpendicular from the origin: a closest point to `0` of the convex
-hull of `S`.
+so $`\mu(x)` has the least norm on the convex hull of $`S`. The hyperplane is orthogonal to
+$`\mu(x)`, so $`\mu(x)` is the foot of the perpendicular from the origin: a closest point to $`0` of
+the convex hull of $`S`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_subset_image_fixedPoints_isMinOn_convexHull`: at a critical point `x` of `‖μ‖²`, `μ(x)`
-  minimizes `‖·‖²` on the convex hull of some set of values of `μ` on `M^G`; `μ(x)` lies in that
-  hull.
-* `finite_image_momentNormSq_criticalPoints_of_isNondegenerate`: `‖μ‖²` has finitely many
-  critical values.
-* `finite_image_criticalPoints_momentNormSq_of_isNondegenerate`: for positive definite `K`, `μ`
-  takes finitely many values on the critical set of `‖μ‖²`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_isMinOn_convexHull)}`exists_subset_image_fixedPoints_isMinOn_convexHull`:
+  at a critical point $`x` of $`\|\mu\|^2`, $`\mu(x)` minimizes $`\|\cdot\|^2` on the convex hull of
+  some set of values of $`\mu` on $`M^G`; $`\mu(x)` lies in that hull.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints_of_isNondegenerate)}`finite_image_momentNormSq_criticalPoints_of_isNondegenerate`:
+  $`\|\mu\|^2` has finitely many critical values.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq_of_isNondegenerate)}`finite_image_criticalPoints_momentNormSq_of_isNondegenerate`:
+  for positive definite $`K`, $`\mu` takes finitely many values on the critical set of $`\|\mu\|^2`.
 
-For a symplectic form and positive definite `K`, both finiteness statements also hold without
-connectedness of `G` (`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`
-and `TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints`, by a local
-weight-model argument); the versions here need only a nondegenerate `σ`, and the first only a
-positive semidefinite `K`.
+For a symplectic form and positive definite $`K`, both finiteness statements also hold without
+connectedness of $`G`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Critical")}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Critical")}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints`,
+by a local weight-model argument); the versions here need only a nondegenerate $`\sigma`, and the
+first only a positive semidefinite $`K`.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
-  Notes 31, Princeton University Press, 1984, Chapter 3 (the finite set `B` of closest points to
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
+  Notes 31, Princeton University Press, 1984, Chapter 3 (the finite set $`B` of closest points to
   the origin of convex hulls of fixed-point weights).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, L'Enseignement
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, L'Enseignement
   Mathématique 51 (2005), 117–127.
 -/
 
@@ -105,12 +113,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **Kirwan's description of the critical points of the norm square.** Let a compact connected
-commutative Lie group `G` act smoothly on a compact boundaryless manifold, preserving a
-nondegenerate two-form `σ`, with moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric and positive
-semidefinite. If `x` is a critical point of `‖μ‖² = ⟨μ, K μ⟩`, then for some set `s` of values of
-`μ` at fixed points of `G`, `μ(x)` lies in the convex hull of `s` and minimizes `ν ↦ ⟨ν, K ν⟩`
-there. -/
+/-- *Kirwan's description of the critical points of the norm square.* Let a compact connected
+commutative Lie group {lean}`G` act smoothly on a compact boundaryless manifold, preserving a
+nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric and positive semidefinite. If {lean}`x` is a
+critical point of $`\|\mu\|^2 = \langle \mu, K \mu \rangle`, then for some set $`s` of values of
+{lean}`μ` at fixed points of {lean}`G`, $`\mu(x)` lies in the convex hull of $`s` and minimizes
+$`\nu \mapsto \langle\nu, K \nu\rangle` there. -/
 theorem exists_subset_image_fixedPoints_isMinOn_convexHull
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -142,10 +151,11 @@ theorem exists_subset_image_fixedPoints_isMinOn_convexHull
   simp only [mem_ofPred_eq]
   linarith
 
-/-- **The norm square of a torus moment map has finitely many critical values.** Let a compact
+/-- *The norm square of a torus moment map has finitely many critical values.* Let a compact
 connected commutative Lie group act smoothly on a compact boundaryless manifold, preserving a
-nondegenerate two-form `σ`, with moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric and positive
-semidefinite. Then `‖μ‖² = ⟨μ, K μ⟩` takes only finitely many values on its critical set. -/
+nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric and positive semidefinite. Then
+$`\|\mu\|^2 = \langle \mu, K \mu \rangle` takes only finitely many values on its critical set. -/
 theorem finite_image_momentNormSq_criticalPoints_of_isNondegenerate
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -165,12 +175,13 @@ theorem finite_image_momentNormSq_criticalPoints_of_isNondegenerate
   exact IsLeast.csInf_eq
     ⟨mem_image_of_mem (fun ν ↦ ν (K ν)) hxs, forall_mem_image.2 fun _ hy ↦ hmin hy⟩
 
-/-- **A torus moment map takes finitely many values on the critical set of its norm square.** Let
-a compact connected commutative Lie group act smoothly on a compact boundaryless manifold,
-preserving a nondegenerate two-form `σ`, with moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric
-and positive definite. Then `μ` takes only finitely many values on the critical set of
-`‖μ‖² = ⟨μ, K μ⟩`: each is the unique point of least norm of the convex hull of a set of values of
-`μ` on the fixed-point set. -/
+/-- *A torus moment map takes finitely many values on the critical set of its norm square.* Let a
+compact connected commutative Lie group act smoothly on a compact boundaryless manifold, preserving
+a nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric and positive definite. Then {lean}`μ` takes only
+finitely many values on the critical set of $`\|\mu\|^2 = \langle \mu, K \mu \rangle`: each is the
+unique point of least norm of the convex hull of a set of values of {lean}`μ` on the fixed-point
+set. -/
 theorem finite_image_criticalPoints_momentNormSq_of_isNondegenerate
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hσG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

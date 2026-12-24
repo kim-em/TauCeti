@@ -13,59 +13,69 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear monodromy of the period lattice
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-onto a boundaryless Hausdorff manifold `B` of dimension `n`, with period lattices
-`Λ_b ⊆ T*_b B` (`IsLagrangianTorusFibration.periodLattice`). The covectors lying in the period
-lattices form the **period lattice bundle** `Λ ⊆ T*B`, the domain of `TauCeti.latticeProj` for
-the family `b ↦ Λ_b`; its fibrewise quotient `T*B/Λ` is the torus bundle associated with the
-fibration.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) onto a boundaryless
+Hausdorff manifold $`B` of dimension $`n`, with period lattices $`\Lambda_b \subseteq T^*_b B`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice)}`IsLagrangianTorusFibration.periodLattice`).
+The covectors lying in the period lattices form the *period lattice bundle*
+$`\Lambda \subseteq T\cdot B`, the domain of {name}`TauCeti.latticeProj` for the family
+$`b \mapsto \Lambda_b`; its fibrewise quotient $`T\cdot B/\Lambda` is the torus bundle associated
+with the fibration.
 
-Near every point of `B` there are action coordinates `a : B → ℝⁿ` with
-`Λ_b = 2π (ℤ da₁(b) + ⋯ + ℤ daₙ(b))`
-(`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`).
-Their differentials are continuous covector fields, linearly independent because `Λ_b` is a full
-lattice. So the period lattice bundle is a covering space of `B`
-(`IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice`), by the general
-`TauCeti.isCoveringMap_latticeProj`. Lifting paths to this covering transports periods along paths
-in `B`: a homotopy class of paths from `x` to `y` gives a group isomorphism `Λ_x ≃+ Λ_y`
-(`TauCeti.latticeMonodromy`), and loops at `x` give the **linear monodromy** of the fibration, the
-representation `π₁(B, x) → GL(Λ_x) ≅ GL(n, ℤ)` (`TauCeti.latticeMonodromyHom`).
+Near every point of $`B` there are action coordinates $`a : B \to \mathbb{R}^n` with
+$`\Lambda_b = 2\pi (\mathbb{Z} da_1(b) + \cdots + \mathbb{Z} da_n(b))`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv)}`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_mvfderiv`).
+Their differentials are continuous covector fields, linearly independent because $`\Lambda_b` is a
+full lattice. So the period lattice bundle is a covering space of $`B`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice)}`IsLagrangianTorusFibration.isCoveringMap_latticeProj_periodLattice`),
+by the general {name}`TauCeti.isCoveringMap_latticeProj`. Lifting paths to this covering transports
+periods along paths in $`B`: a homotopy class of paths from $`x` to $`y` gives a group isomorphism
+$`\Lambda_x \simeq_{+} \Lambda_y` ({name}`TauCeti.latticeMonodromy`), and loops at $`x` give the
+*linear monodromy* of the fibration, the representation
+$`\pi_1(B, x) \to \operatorname{GL}(\Lambda_x) \cong \operatorname{GL}(n, \mathbb{Z})`
+({name}`TauCeti.latticeMonodromyHom`).
 
-Transport follows differentials of functions which are periods: if `dg_b ∈ Λ_b` for `b` in a set
-`U` on which `g` is `C¹`, then transport along a path in `U` carries `dg_x` to `dg_y`
-(`IsLagrangianTorusFibration.latticeMonodromy_mk_mvfderiv`). Hence a fibration admitting global
-action coordinates, whose period lattice is spanned over `ℤ` at every point by the differentials of
-`C¹` functions on all of `B`, has trivial linear monodromy
-(`IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`).
-Likewise, action coordinates on a set `U` of the base, whose differentials span the period lattice
-at every point of `U`, make the linear monodromy of every loop in `U` trivial
-(`latticeMonodromyHom_fromPath_eq_one_of_periodLattice_eq_closure_mvfderiv`).
+Transport follows differentials of functions which are periods: if $`dg_b \in \Lambda_b` for $`b` in
+a set $`U` on which $`g` is $`C^1`, then transport along a path in $`U` carries $`dg_x` to $`dg_y`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromy_mk_mvfderiv)}`IsLagrangianTorusFibration.latticeMonodromy_mk_mvfderiv`).
+Hence a fibration admitting global action coordinates, whose period lattice is spanned over
+$`\mathbb{Z}` at every point by the differentials of $`C^1` functions on all of $`B`, has trivial
+linear monodromy
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv)}`IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`).
+Likewise, action coordinates on a set $`U` of the base, whose differentials span the period lattice
+at every point of $`U`, make the linear monodromy of every loop in $`U` trivial
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromyHom_fromPath_eq_one_of_periodLattice_eq_closure_mvfderiv)}`latticeMonodromyHom_fromPath_eq_one_of_periodLattice_eq_closure_mvfderiv`).
 So nontrivial linear monodromy is an obstruction to global action coordinates.
 
 Conversely, over a connected base, trivial linear monodromy gives a global frame of the period
-lattice. A continuous covector field whose values are periods is locally exact: near every point
-it is the differential of a smooth function
-(`IsLagrangianTorusFibration.exists_contMDiffOn_eq_mvfderiv_of_continuous`). The proof takes an
-integer combination of `2π` times local action coordinates, using that two continuous lifts of a
-connected open set to the period lattice bundle which agree at one point agree everywhere.
-Trivial monodromy lifts the identity of `B` to continuous sections of periods through a basis of
-one period lattice, which span every period lattice
-(`TauCeti.exists_frame_of_latticeMonodromyHom_eq_one`). So they are closed one-forms
-`α_1, …, α_n` forming a smooth frame of `T*B` with `Λ_b = ℤ α_1(b) + ⋯ + ℤ α_n(b)` for every `b`
-(`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`), the
-global frame which identifies a fibration with a Lagrangian section with its model `T*B/Λ`
-(`IsLagrangianTorusFibration.exists_lagrangian_section_iff`). Hence the linear monodromy is trivial
-exactly when the period lattice has a global frame
-(`IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_iff_exists_periodLattice_eq_closure`).
+lattice. A continuous covector field whose values are periods is locally exact: near every point it
+is the differential of a smooth function
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_contMDiffOn_eq_mvfderiv_of_continuous)}`IsLagrangianTorusFibration.exists_contMDiffOn_eq_mvfderiv_of_continuous`).
+The proof takes an integer combination of $`2\pi` times local action coordinates, using that two
+continuous lifts of a connected open set to the period lattice bundle which agree at one point agree
+everywhere. Trivial monodromy lifts the identity of $`B` to continuous sections of periods through a
+basis of one period lattice, which span every period lattice
+({name}`TauCeti.exists_frame_of_latticeMonodromyHom_eq_one`). So they are closed one-forms
+$`\alpha_1, \ldots, \alpha_n` forming a smooth frame of $`T\cdot B` with
+$`\Lambda_b = \mathbb{Z} \alpha_1(b) + \cdots + \mathbb{Z} \alpha_n(b)` for every $`b`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one)}`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`),
+the global frame which identifies a fibration with a Lagrangian section with its model
+$`T\cdot B/\Lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Model")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_lagrangian_section_iff`).
+Hence the linear monodromy is trivial exactly when the period lattice has a global frame
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_iff_exists_periodLattice_eq_closure)}`IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_iff_exists_periodLattice_eq_closure`).
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the period lattice bundle and its monodromy).
 -/
 
@@ -88,10 +98,10 @@ variable {E H M F H' B : Type*}
 
 variable (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed)
 
-/-- **The period lattice bundle is a covering space of the base.** The covectors of `T*B` lying
-in the period lattices of a regular Lagrangian torus fibration form a covering space of `B`:
-near every point, the integer coordinates in the frame `2π da₁, …, 2π daₙ` of local action
-coordinates `a` identify it with the product of a neighbourhood and `ℤⁿ`. -/
+/-- *The period lattice bundle is a covering space of the base.* The covectors of $`T\cdot B` lying
+in the period lattices of a regular Lagrangian torus fibration form a covering space of {lean}`B`:
+near every point, the integer coordinates in the frame $`2\pi da_1, \ldots, 2\pi da_n` of local
+action coordinates $`a` identify it with the product of a neighbourhood and $`\mathbb{Z}^n`. -/
 theorem isCoveringMap_latticeProj_periodLattice [BoundarylessManifold J B] :
     IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
       (h.periodLattice hσc)) := by
@@ -108,10 +118,10 @@ theorem isCoveringMap_latticeProj_periodLattice [BoundarylessManifold J B] :
 
 variable {U : Set B} {g : B → ℝ}
 
-/-- **Transport of periods follows differentials.** Let `g` be a function on the base which is
-`C¹` at every point of a set `U`, and whose differential `dg_b` is a period at every `b ∈ U`, such
-as `2π` times an action coordinate. Then transporting periods along a path `γ` in `U` carries
-`dg` at the start of `γ` to `dg` at its end. -/
+/-- *Transport of periods follows differentials.* Let {lean}`g` be a function on the base which is
+$`C^1` at every point of a set {lean}`U`, and whose differential $`dg_b` is a period at every
+$`b \in U`, such as $`2\pi` times an action coordinate. Then transporting periods along a path
+{lean}`γ` in {lean}`U` carries $`dg` at the start of {lean}`γ` to $`dg` at its end. -/
 theorem latticeMonodromy_mk_mvfderiv
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
       (h.periodLattice hσc)))
@@ -125,10 +135,10 @@ theorem latticeMonodromy_mk_mvfderiv
       ContMDiffAt J 𝓘(ℝ) (0 + 1) g b).contMDiffAt_totalSpaceMk_mvfderiv.continuousAt
       |>.continuousWithinAt) hgΛ γ hγ
 
-/-- **Global action coordinates force trivial monodromy.** If the period lattice of a regular
-Lagrangian torus fibration is spanned over `ℤ` at every point of the base by the differentials of
-finitely many `C¹` functions on the whole base, such as `2π` times global action coordinates, then
-its linear monodromy is trivial. -/
+/-- *Global action coordinates force trivial monodromy.* If the period lattice of a regular
+Lagrangian torus fibration is spanned over $`\mathbb{Z}` at every point of the base by the
+differentials of finitely many $`C^1` functions on the whole base, such as $`2\pi` times global
+action coordinates, then its linear monodromy is trivial. -/
 theorem latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv {ι : Type*} [Finite ι]
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
       (h.periodLattice hσc)))
@@ -139,11 +149,11 @@ theorem latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv {ι : Ty
     (fun i ↦ ((zero_add (1 : WithTop ℕ∞)).symm ▸ hg i :
       ContMDiff J 𝓘(ℝ) (0 + 1) (g i)).contMDiff_totalSpaceMk_mvfderiv.continuous) hΛ x
 
-/-- **Local action coordinates force trivial monodromy around the loops where they are
-defined.** If the period lattice of a regular Lagrangian torus fibration is spanned over `ℤ`, at
-every point of a set `U` of the base, by the differentials of finitely many functions which are
-`C¹` at every point of `U`, such as `2π` times action coordinates on `U`, then the linear monodromy
-of every loop in `U` is trivial. -/
+/-- *Local action coordinates force trivial monodromy around the loops where they are defined.* If
+the period lattice of a regular Lagrangian torus fibration is spanned over $`\mathbb{Z}`, at every
+point of a set {lean}`U` of the base, by the differentials of finitely many functions which are
+$`C^1` at every point of {lean}`U`, such as $`2\pi` times action coordinates on {lean}`U`, then the
+linear monodromy of every loop in {lean}`U` is trivial. -/
 theorem latticeMonodromyHom_fromPath_eq_one_of_periodLattice_eq_closure_mvfderiv {ι : Type*}
     [Finite ι]
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
@@ -158,7 +168,7 @@ theorem latticeMonodromyHom_fromPath_eq_one_of_periodLattice_eq_closure_mvfderiv
       ContMDiffAt J 𝓘(ℝ) (0 + 1) (g i) b).contMDiffAt_totalSpaceMk_mvfderiv.continuousAt
       |>.continuousWithinAt) hΛ γ hγ
 
-/-- **Continuous sections of periods are locally exact.** A continuous covector field `s` on the
+/-- *Continuous sections of periods are locally exact.* A continuous covector field {lean}`s` on the
 base of a regular Lagrangian torus fibration whose values are periods is, near every point, the
 differential of a smooth function. -/
 theorem exists_contMDiffOn_eq_mvfderiv_of_continuous [BoundarylessManifold J B]
@@ -208,11 +218,11 @@ theorem exists_contMDiffOn_eq_mvfderiv_of_continuous [BoundarylessManifold J B]
     isPreconnected_connectedComponentIn hs.continuousOn (hcont.mono hWV) (fun b _ ↦ hsΛ b)
     (fun b hb ↦ hdgΛ b (hWV hb)) (mem_connectedComponentIn hb₀) (hk.trans (hdg b₀ hb₀).symm)
 
-/-- **Trivial linear monodromy gives a global frame of period one-forms.** Let the base `B` of a
+/-- *Trivial linear monodromy gives a global frame of period one-forms.* Let the base {lean}`B` of a
 regular Lagrangian torus fibration be connected, and let its linear monodromy at some point be
-trivial. Then there are closed one-forms `α_1, …, α_n` on `B`, `n = dim B`, forming a smooth frame
-of `T*B`, which span the period lattice over `ℤ` at every point:
-`Λ_b = ℤ α_1(b) + ⋯ + ℤ α_n(b)`. -/
+trivial. Then there are closed one-forms $`\alpha_1, \ldots, \alpha_n` on {lean}`B`, $`n = \dim B`,
+forming a smooth frame of $`T\cdot B`, which span the period lattice over $`\mathbb{Z}` at every
+point: $`\Lambda_b = \mathbb{Z} \alpha_1(b) + \cdots + \mathbb{Z} \alpha_n(b)`. -/
 theorem exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one [BoundarylessManifold J B]
     [PreconnectedSpace B]
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
@@ -264,10 +274,10 @@ theorem exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one [Boundaryl
     simp only [← hα] at hb
     exact hb
 
-/-- **The linear monodromy is trivial exactly when the period lattice has a global frame.** Over a
+/-- *The linear monodromy is trivial exactly when the period lattice has a global frame.* Over a
 connected base, the linear monodromy of a regular Lagrangian torus fibration at a point is trivial
-if and only if there are closed one-forms `α_1, …, α_n`, `n = dim B`, forming a smooth frame of
-`T*B` and spanning the period lattice over `ℤ` at every point. -/
+if and only if there are closed one-forms $`\alpha_1, \ldots, \alpha_n`, $`n = \dim B`, forming a
+smooth frame of $`T\cdot B` and spanning the period lattice over $`\mathbb{Z}` at every point. -/
 theorem latticeMonodromyHom_eq_one_iff_exists_periodLattice_eq_closure [BoundarylessManifold J B]
     [PreconnectedSpace B]
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)

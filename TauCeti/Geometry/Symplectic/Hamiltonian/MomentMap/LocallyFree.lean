@@ -9,52 +9,58 @@ public import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 public import TauCeti.Geometry.Manifold.Submersion.ConvexChart
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ConvexHull
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity charts of moment maps at locally free points
 
-Let a Lie group `G` act smoothly on a finite-dimensional boundaryless manifold `M` with a two-form
-`σ`, with moment map `μ : M → 𝔤*`. Read in the continuous dual `𝔤*`, `μ` is a smooth map whose
-differential at `x` is the moment-map differential `dμ_x`, `⟨dμ_x(v), ξ⟩ = σ(ξ_M x, v)`. Where `σ`
-is nondegenerate, `dμ_x` is surjective exactly when the isotropy algebra `𝔤_x` is trivial, that
-is, when the action is locally free at `x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff`). At such a point `μ` is a
-submersion, so the submersion normal form gives arbitrarily small convexity charts of `μ` around
-`x` (`ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`).
+Let a Lie group $`G` act smoothly on a finite-dimensional boundaryless manifold $`M` with a two-form
+$`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`. Read in the continuous dual
+$`\mathfrak{g}^*`, $`\mu` is a smooth map whose differential at $`x` is the moment-map differential
+$`d\mu_x`, $`\langle d\mu_x(v), \xi \rangle = \sigma(\xi_M(x), v)`. Where $`\sigma` is
+nondegenerate, $`d\mu_x` is surjective exactly when the isotropy algebra $`\mathfrak{g}_x` is
+trivial, that is, when the action is locally free at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_surjective_iff`). At such a point $`\mu` is a
+submersion, so the submersion normal form gives arbitrarily small convexity charts of $`\mu` around
+$`x` ({name}`ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`).
 
 At a fixed point of a compact commutative Lie group, the weight normal form gives convexity charts
-too (`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart_subset`). These are the two extreme
-cases of the convexity charts of a moment map of a compact commutative Lie group at an arbitrary
-point, built from the local normal form at points with nontrivial stabilizers
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity`), from which the convexity theorem
-for such moment maps follows.
+too ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart_subset`). These are the two
+extreme cases of the convexity charts of a moment map of a compact commutative Lie group at an
+arbitrary point, built from the local normal form at points with nontrivial stabilizers
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity`), from which the
+convexity theorem for such moment maps follows.
 
-For a circle, a compact connected commutative Lie group of dimension one, there are no other
-points: its isotropy algebras are `0` or all of `𝔤`, and a point whose isotropy algebra is `𝔤` is
-a critical point of every component of `μ`, hence fixed
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one`).
+For a circle, a compact connected commutative Lie group of dimension one, there are no other points:
+its isotropy algebras are $`0` or all of $`\mathfrak{g}`, and a point whose isotropy algebra is
+$`\mathfrak{g}` is a critical point of every component of $`\mu`, hence fixed
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `contMDiff_toContinuousLinearMap`, `mfderiv_toContinuousLinearMap_apply`: a moment map read
-  in the continuous dual is smooth, with differential `dμ_x`.
-* `surjective_mfderiv_toContinuousLinearMap_iff`: where `σ` is nondegenerate, a moment map is a
-  submersion exactly at the locally free points.
-* `exists_isConvexChart_subset_of_isotropy_eq_bot`: a moment map has arbitrarily small convexity
-  charts around every point where the action is locally free and `σ` is nondegenerate.
-* `mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one`: a circle action is locally free off its
-  fixed points.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.contMDiff_toContinuousLinearMap)}`contMDiff_toContinuousLinearMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mfderiv_toContinuousLinearMap_apply)}`mfderiv_toContinuousLinearMap_apply`:
+  a moment map read in the continuous dual is smooth, with differential $`d\mu_x`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.surjective_mfderiv_toContinuousLinearMap_iff)}`surjective_mfderiv_toContinuousLinearMap_iff`:
+  where $`\sigma` is nondegenerate, a moment map is a submersion exactly at the locally free points.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart_subset_of_isotropy_eq_bot)}`exists_isConvexChart_subset_of_isotropy_eq_bot`:
+  a moment map has arbitrarily small convexity charts around every point where the action is locally
+  free and $`\sigma` is nondegenerate.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one)}`mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one`:
+  a circle action is locally free off its fixed points.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (connectedness of the fibres of the moment map of a circle action).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Sections 3–4 (local convexity data of moment maps).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 27.
 -/
 
@@ -82,7 +88,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- A moment map, read in the continuous dual `𝔤*`, is smooth. -/
+/-- A moment map, read in the continuous dual $`\mathfrak{g}^*`, is smooth. -/
 theorem contMDiff_toContinuousLinearMap
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) :
     ContMDiff I' 𝓘(ℝ, StrongDual ℝ E) ∞
@@ -90,8 +96,8 @@ theorem contMDiff_toContinuousLinearMap
   -- The evaluations of `LinearMap.toContinuousLinearMap (μ x)` are the components `μ_ξ`.
   fun _ ↦ contMDiffAt_clm_apply.2 fun ξ ↦ (h.contMDiff ξ).contMDiffAt
 
-/-- The differential of a moment map, read in the continuous dual `𝔤*`, is the moment-map
-differential `dμ_x`. -/
+/-- The differential of a moment map, read in the continuous dual $`\mathfrak{g}^*`, is the
+moment-map differential $`d\mu_x`. -/
 theorem mfderiv_toContinuousLinearMap_apply
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (x : M)
     (v : TangentSpace I' x) :
@@ -132,9 +138,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
 omit [I'.Boundaryless] in
-/-- **A moment map is a submersion exactly at the locally free points.** At a point `x` where `σ`
-is nondegenerate, the differential of a moment map, read in the continuous dual `𝔤*`, is
-surjective exactly when the isotropy algebra `𝔤_x` is trivial. -/
+/-- *A moment map is a submersion exactly at the locally free points.* At a point {lean}`x` where
+{lean}`σ` is nondegenerate, the differential of a moment map, read in the continuous dual
+$`\mathfrak{g}^*`, is surjective exactly when the isotropy algebra $`\mathfrak{g}_x` is trivial. -/
 theorem surjective_mfderiv_toContinuousLinearMap_iff
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) {x : M}
     (hσ : (σ.bilinFormAt x).Nondegenerate) :
@@ -151,11 +157,12 @@ theorem surjective_mfderiv_toContinuousLinearMap_iff
   rw [hd]
   exact EquivLike.comp_surjective _ T
 
-/-- **Convexity charts at locally free points.** Let a Lie group `G` act smoothly on a
-finite-dimensional boundaryless manifold `M` with a two-form `σ`, with moment map `μ`. At a point
-`x` where `σ` is nondegenerate and the isotropy algebra `𝔤_x` is trivial, `μ` is a submersion, and
-every neighbourhood of `x` contains a convexity chart of `μ`, read in the continuous dual `𝔤*`,
-containing `x`. -/
+/-- *Convexity charts at locally free points.* Let a Lie group {lean}`G` act smoothly on a
+finite-dimensional boundaryless manifold {lean}`M` with a two-form {lean}`σ`, with moment map
+{lean}`μ`. At a point {lean}`x` where {lean}`σ` is nondegenerate and the isotropy algebra
+$`\mathfrak{g}_x` is trivial, {lean}`μ` is a submersion, and every neighbourhood of {lean}`x`
+contains a convexity chart of {lean}`μ`, read in the continuous dual $`\mathfrak{g}^*`, containing
+{lean}`x`. -/
 theorem exists_isConvexChart_subset_of_isotropy_eq_bot
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) {x : M}
     (hσ : (σ.bilinFormAt x).Nondegenerate)
@@ -182,10 +189,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **A circle action is locally free off its fixed points.** Let a compact connected commutative
-Lie group `G` of dimension one act smoothly on a boundaryless manifold `M` with a nondegenerate
-two-form `σ`, with moment map `μ`. Then every point of `M` is fixed by `G` or has trivial isotropy
-algebra. -/
+/-- *A circle action is locally free off its fixed points.* Let a compact connected commutative Lie
+group {lean}`G` of dimension one act smoothly on a boundaryless manifold {lean}`M` with a
+nondegenerate two-form {lean}`σ`, with moment map {lean}`μ`. Then every point of {lean}`M` is fixed
+by {lean}`G` or has trivial isotropy algebra. -/
 theorem mem_fixedPoints_or_isotropy_eq_bot_of_finrank_eq_one
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hE : Module.finrank ℝ E = 1) (x : M) :

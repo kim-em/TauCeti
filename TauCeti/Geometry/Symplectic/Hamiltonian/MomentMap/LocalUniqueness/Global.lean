@@ -12,87 +12,101 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Stabilizer
 public import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of symplectic toric manifolds over the whole polytope
 
-Let a torus `G` act smoothly and effectively on two compact connected symplectic manifolds
-`(M₁, σ₁)` and `(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`,
-and with `dim M₁ = 2 dim G` and `dim M₂ ≤ 2 dim G`: two symplectic toric manifolds for the same
-torus. Let `Θ : M₁ → M₂` be a smooth map which pulls `σ₂` back to `σ₁`, commutes with the action
-and satisfies `μ₂ ∘ Θ = μ₁` at every point: a local isomorphism over all of `𝔤*`, in the language
-of `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Glue`. This file proves that
-`Θ` is an equivariant symplectomorphism intertwining the moment maps
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_coe_eq_of_isSymplecticMap`).
+Let a torus $`G` act smoothly and effectively on two compact connected symplectic manifolds
+$`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps
+$`\mu_1` and $`\mu_2`, and with $`\dim M_1 = 2 \dim G` and $`\dim M_2 \le 2 \dim G`: two symplectic
+toric manifolds for the same torus. Let $`\Theta : M_1 \to M_2` be a smooth map which pulls
+$`\sigma_2` back to $`\sigma_1`, commutes with the action and satisfies
+$`\mu_2 \circ \Theta = \mu_1` at every point: a local isomorphism over all of $`\mathfrak{g}^*`, in
+the language of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Glue`. This file
+proves that $`\Theta` is an equivariant symplectomorphism intertwining the moment maps
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_coe_eq_of_isSymplecticMap`).
 
-The uniqueness half of Delzant's classification builds local isomorphisms over the pieces of a
-cover of the moment polytope and glues them into one map `Θ` defined over the whole polytope. This
+The uniqueness half of Delzant's classification builds local isomorphisms over the pieces of a cover
+of the moment polytope and glues them into one map $`\Theta` defined over the whole polytope. This
 file supplies the last step: such a map needs no further inverse construction.
 
-* **Local diffeomorphism.** The differential of a symplectic map out of a nondegenerate form is
-  injective (`TauCeti.SmoothTwoForm.IsSymplecticMap.mfderiv_injective`). This forces
-  `dim M₁ ≤ dim M₂ ≤ 2 dim G = dim M₁`, so the dimensions agree and `Θ` is a local diffeomorphism
-  by the inverse function theorem.
-* **Surjectivity.** The image of `Θ` is open, as `Θ` is a local diffeomorphism, and compact, hence
-  closed in the Hausdorff space `M₂`. As `M₂` is connected and `M₁` is nonempty, `Θ` is onto.
-* **Injectivity.** If `Θ x = Θ y`, then `μ₁ x = μ₁ y`, so `y = g • x` for some `g ∈ G`, because
-  the fibres of the moment map of a symplectic toric manifold are orbits
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`). Then
-  `g • Θ x = Θ x`, so `g` fixes `Θ x`. Stabilizers of a symplectic toric manifold are exponentials
-  of isotropy algebras, and the injective equivariant differential of `Θ` identifies the isotropy
-  algebras of `x` and `Θ x`, so `x` and `Θ x` have the same stabilizer
-  (`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_of_map_smul`), and `g` fixes `x`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.injective_of_isSymplecticMap`).
+* *Local diffeomorphism.* The differential of a symplectic map out of a nondegenerate form is
+  injective ({name}`TauCeti.SmoothTwoForm.IsSymplecticMap.mfderiv_injective`). This forces
+  $`\dim M_1 \le \dim M_2 \le 2 \dim G = \dim M_1`, so the dimensions agree and $`\Theta` is a local
+  diffeomorphism by the inverse function theorem.
+* *Surjectivity.* The image of $`\Theta` is open, as $`\Theta` is a local diffeomorphism, and
+  compact, hence closed in the Hausdorff space $`M_2`. As $`M_2` is connected and $`M_1` is
+  nonempty, $`\Theta` is onto.
+* *Injectivity.* If $`\Theta x = \Theta y`, then $`\mu_1 x = \mu_1 y`, so $`y = g \cdot x` for some
+  $`g \in G`, because the fibres of the moment map of a symplectic toric manifold are orbits
+  ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`). Then
+  $`g \cdot \Theta x = \Theta x`, so $`g` fixes $`\Theta x`. Stabilizers of a symplectic toric
+  manifold are exponentials of isotropy algebras, and the injective equivariant differential of
+  $`\Theta` identifies the isotropy algebras of $`x` and $`\Theta x`, so $`x` and $`\Theta x` have
+  the same stabilizer ({name}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_of_map_smul`), and
+  $`g` fixes $`x`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.injective_of_isSymplecticMap`).
 
-For injectivity, only `M₁` needs its fibres to be orbits; `M₂` enters only through its
-stabilizers. The other two steps use the bound `dim M₂ ≤ 2 dim G`, the connectedness of `M₂` and
-its Hausdorff property.
+For injectivity, only $`M_1` needs its fibres to be orbits; $`M_2` enters only through its
+stabilizers. The other two steps use the bound $`\dim M_2 \le 2 \dim G`, the connectedness of $`M_2`
+and its Hausdorff property.
 
 The local diffeomorphism and injectivity arguments are pointwise, so they also apply to a *local
-isomorphism over* an open set `V ⊆ 𝔤*`: a map with these properties at the points of `μ₁⁻¹(V)`. It
-is injective there (`TauCeti.SmoothTwoForm.HamiltonianTorusData.injOn_of_isSymplecticMapOn`), and
-when every value of `μ₂` is a value of `μ₁` it is a partial diffeomorphism from `μ₁⁻¹(V)` onto
-`μ₂⁻¹(V)`
-(`exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`, in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`):
-a point of `M₂` over `V` lies in the orbit of the image of a point of `M₁` over the same value.
-So local isomorphisms assembled by gluing can be compared with each other as local models are.
+isomorphism over* an open set $`V \subseteq \mathfrak{g}^*`: a map with these properties at the
+points of $`\mu_1^{-1}(V)`. It is injective there
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.injOn_of_isSymplecticMapOn`), and when every
+value of $`\mu_2` is a value of $`\mu_1` it is a partial diffeomorphism from $`\mu_1^{-1}(V)` onto
+$`\mu_2^{-1}(V)`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn)}`exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`,
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`): a point of $`M_2` over $`V`
+lies in the orbit of the image of a point of $`M_1` over the same value. So local isomorphisms
+assembled by gluing can be compared with each other as local models are.
 
-The pieces to be glued are local models defined over full preimages of open sets of `𝔤*`. A
-`G`-invariant open set contains the full preimage of a neighbourhood of the moment image of each of
-its points (`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_isOpen_preimage_subset_of_smul_mem`).
+The pieces to be glued are local models defined over full preimages of open sets of
+$`\mathfrak{g}^*`. A $`G`-invariant open set contains the full preimage of a neighbourhood of the
+moment image of each of its points
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_isOpen_preimage_subset_of_smul_mem`).
 Applied to the source and the target of an equivariant partial diffeomorphism intertwining the
-moment maps, this shows that they contain the preimages in `M₁` and in `M₂` of one open set `W`
-of `𝔤*`. In particular, when the two moment maps have the same image, the local model at any point
-(`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq` in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`) is defined over such a full preimage
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_preimage_subset`).
+moment maps, this shows that they contain the preimages in $`M_1` and in $`M_2` of one open set $`W`
+of $`\mathfrak{g}^*`. In particular, when the two moment maps have the same image, the local model
+at any point
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq)}`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`) is defined over such a full
+preimage
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_preimage_subset`).
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `injOn_of_isSymplecticMapOn`, `injective_of_isSymplecticMap`: a differentiable equivariant
-  symplectic map between symplectic toric manifolds intertwining the moment maps is injective, on
-  a set where it has these properties, or everywhere.
-* `exists_diffeomorph_coe_eq_of_isSymplecticMap`: a smooth one is an equivariant
-  symplectomorphism intertwining the moment maps.
-* `exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`: a local isomorphism over an open set
-  `V` is a partial diffeomorphism from `μ₁⁻¹(V)` onto `μ₂⁻¹(V)`.
-* `exists_isOpen_preimage_subset_source_target`: an equivariant partial diffeomorphism of symplectic
-  toric manifolds intertwining the moment maps is defined over a neighbourhood of the moment image
-  of each point of its source.
-* `exists_partialDiffeomorph_preimage_subset`: over every point of the common moment image, there
-  is a local model defined over the full preimages of a neighbourhood.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.injOn_of_isSymplecticMapOn)}`injOn_of_isSymplecticMapOn`,
+  {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.injective_of_isSymplecticMap)}`injective_of_isSymplecticMap`:
+  a differentiable equivariant symplectic map between symplectic toric manifolds intertwining the
+  moment maps is injective, on a set where it has these properties, or everywhere.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_diffeomorph_coe_eq_of_isSymplecticMap)}`exists_diffeomorph_coe_eq_of_isSymplecticMap`:
+  a smooth one is an equivariant symplectomorphism intertwining the moment maps.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn)}`exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn`:
+  a local isomorphism over an open set $`V` is a partial diffeomorphism from $`\mu_1^{-1}(V)` onto
+  $`\mu_2^{-1}(V)`.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_isOpen_preimage_subset_source_target)}`exists_isOpen_preimage_subset_source_target`:
+  an equivariant partial diffeomorphism of symplectic toric manifolds intertwining the moment maps
+  is defined over a neighbourhood of the moment image of each point of its source.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_preimage_subset)}`exists_partialDiffeomorph_preimage_subset`:
+  over every point of the common moment image, there is a local model defined over the full
+  preimages of a neighbourhood.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (uniqueness by gluing local models
   over the faces of the polytope).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29.
 -/
 
@@ -126,12 +140,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ₁ : SmoothTwoForm I₁ M₁} {μ₁ : M₁ → Module.Dual ℝ (GroupLieAlgebra I G)}
   {σ₂ : SmoothTwoForm I₂ M₂} {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)} {Θ : M₁ → M₂}
 
-/-- **Equivariant symplectic maps of symplectic toric manifolds are injective on a set.** Let a
-torus `G` act smoothly and effectively on compact connected symplectic manifolds `(M₁, σ₁)` and
-`(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, and with
-`dim M₁ = 2 dim G` and `dim M₂ ≤ 2 dim G`. A map `Θ : M₁ → M₂` which at every point of a set `s`
-is differentiable, pulls `σ₂` back to `σ₁`, commutes with the action and satisfies
-`μ₂ (Θ x) = μ₁ x` is injective on `s`. -/
+/-- *Equivariant symplectic maps of symplectic toric manifolds are injective on a set.* Let a torus
+{lean}`G` act smoothly and effectively on compact connected symplectic manifolds $`(M_1, \sigma_1)`
+and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps {lean}`μ₁` and
+{lean}`μ₂`, and with $`\dim M_1 = 2 \dim G` and $`\dim M_2 \le 2 \dim G`. A map
+$`\Theta : M_1 \to M_2` which at every point of a set {lean}`s` is differentiable, pulls {lean}`σ₂`
+back to {lean}`σ₁`, commutes with the action and satisfies $`\mu_2(\Theta(x)) = \mu_1(x)` is
+injective on {lean}`s`. -/
 theorem injOn_of_isSymplecticMapOn (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)
     (hσ₂ : σ₂.IsSymplectic) (hdim₂ : finrank ℝ E₂ ≤ 2 * finrank ℝ E) {s : Set M₁}
@@ -149,11 +164,12 @@ theorem injOn_of_isSymplecticMapOn (h₁ : σ₁.HamiltonianTorusData μ₁) (h�
     (hΘg x hx) (hΘσ.mfderiv_injective hσ₁.isNondegenerate hx)] at hg
   exact (MulAction.mem_stabilizer_iff.1 hg).symm
 
-/-- **Equivariant symplectic maps of symplectic toric manifolds are injective.** Let a torus `G`
-act smoothly and effectively on compact connected symplectic manifolds `(M₁, σ₁)` and `(M₂, σ₂)`
-without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, and with
-`dim M₁ = 2 dim G` and `dim M₂ ≤ 2 dim G`. A differentiable map `Θ : M₁ → M₂` which pulls `σ₂`
-back to `σ₁`, commutes with the action and satisfies `μ₂ ∘ Θ = μ₁` is injective. -/
+/-- *Equivariant symplectic maps of symplectic toric manifolds are injective.* Let a torus {lean}`G`
+act smoothly and effectively on compact connected symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps {lean}`μ₁` and
+{lean}`μ₂`, and with $`\dim M_1 = 2 \dim G` and $`\dim M_2 \le 2 \dim G`. A differentiable map
+$`\Theta : M_1 \to M_2` which pulls {lean}`σ₂` back to {lean}`σ₁`, commutes with the action and
+satisfies $`\mu_2 \circ \Theta = \mu_1` is injective. -/
 theorem injective_of_isSymplecticMap (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)
     (hσ₂ : σ₂.IsSymplectic) (hdim₂ : finrank ℝ E₂ ≤ 2 * finrank ℝ E)
@@ -163,12 +179,13 @@ theorem injective_of_isSymplecticMap (h₁ : σ₁.HamiltonianTorusData μ₁) (
   injOn_univ.1 <| injOn_of_isSymplecticMapOn h₁ hσ₁ hdim₁ h₂ hσ₂ hdim₂
     (fun x _ ↦ hΘ x) (hΘσ.isSymplecticMapOn univ) (fun x _ g ↦ hΘg g x) fun x _ ↦ hμΘ x
 
-/-- **Isomorphisms of symplectic toric manifolds over the whole polytope.** Let a torus `G` act
-smoothly and effectively on nonempty compact connected symplectic manifolds `(M₁, σ₁)` and
-`(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, and with
-`dim M₁ = 2 dim G` and `dim M₂ ≤ 2 dim G`. A smooth map `Θ : M₁ → M₂` which pulls `σ₂` back to
-`σ₁`, commutes with the action and satisfies `μ₂ ∘ Θ = μ₁` is a symplectomorphism, whose inverse
-also commutes with the action and intertwines the moment maps. -/
+/-- *Isomorphisms of symplectic toric manifolds over the whole polytope.* Let a torus {lean}`G` act
+smoothly and effectively on nonempty compact connected symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps {lean}`μ₁` and
+{lean}`μ₂`, and with $`\dim M_1 = 2 \dim G` and $`\dim M_2 \le 2 \dim G`. A smooth map
+$`\Theta : M_1 \to M_2` which pulls {lean}`σ₂` back to {lean}`σ₁`, commutes with the action and
+satisfies $`\mu_2 \circ \Theta = \mu_1` is a symplectomorphism, whose inverse also commutes with the
+action and intertwines the moment maps. -/
 theorem exists_diffeomorph_coe_eq_of_isSymplecticMap [Nonempty M₁]
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)
@@ -199,13 +216,14 @@ theorem exists_diffeomorph_coe_eq_of_isSymplecticMap [Nonempty M₁]
   · rw [← hΦ, Φ.apply_symm_apply, hΦ, hΘg, ← hΦ, Φ.apply_symm_apply]
   · rw [← hμΘ, ← hΦ, Φ.apply_symm_apply]
 
-/-- **Local isomorphisms of symplectic toric manifolds are partial diffeomorphisms.** Let a torus
-`G` act smoothly and effectively on two nonempty compact connected symplectic manifolds `(M₁, σ₁)`
-and `(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, with
-`dim M₁ = dim M₂ = 2 dim G`, and such that every value of `μ₂` is a value of `μ₁`. Let `V` be an
-open set of `𝔤*`, and let `Θ : M₁ → M₂` be smooth, pull `σ₂` back to `σ₁`, commute with the
-action and satisfy `μ₂ (Θ x) = μ₁ x` at every point `x` over `V`. Then `Θ` is a partial
-diffeomorphism from `μ₁⁻¹(V)` onto `μ₂⁻¹(V)`. -/
+/-- *Local isomorphisms of symplectic toric manifolds are partial diffeomorphisms.* Let a torus
+{lean}`G` act smoothly and effectively on two nonempty compact connected symplectic manifolds
+$`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps
+{lean}`μ₁` and {lean}`μ₂`, with $`\dim M_1 = \dim M_2 = 2 \dim G`, and such that every value of
+{lean}`μ₂` is a value of {lean}`μ₁`. Let {lean}`V` be an open set of $`\mathfrak{g}^*`, and let
+$`\Theta : M_1 \to M_2` be smooth, pull {lean}`σ₂` back to {lean}`σ₁`, commute with the action and
+satisfy $`\mu_2(\Theta(x)) = \mu_1(x)` at every point $`x` over {lean}`V`. Then {lean}`Θ` is a
+partial diffeomorphism from $`\mu_1^{-1}(V)` onto $`\mu_2^{-1}(V)`. -/
 theorem exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn [Nonempty M₁]
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)
@@ -248,13 +266,14 @@ theorem exists_partialDiffeomorph_coe_eq_of_isSymplecticMapOn [Nonempty M₁]
   rwa [mem_preimage, show p₁ (g • x) = p₁ x by simp only [p₁, h₁.apply_smul_eq]]
 
 omit [T2Space G] [IsTopologicalGroup G] in
-/-- **Local models of symplectic toric manifolds are defined over full preimages.** Let a torus `G`
-act smoothly and effectively on two compact connected symplectic manifolds `(M₁, σ₁)` and
-`(M₂, σ₂)` without boundary, preserving the forms, with moment maps `μ₁` and `μ₂`, and with
-`dim M₁ = dim M₂ = 2 dim G`. Let `Ψ` be a partial diffeomorphism from `M₁` to `M₂` which is
-`G`-equivariant and intertwines the moment maps on its source. Then for every `x` in the source of
-`Ψ` there is an open neighbourhood `W` of `μ₁(x)` whose preimages `μ₁⁻¹(W)` and `μ₂⁻¹(W)` lie in
-the source and in the target of `Ψ`. -/
+/-- *Local models of symplectic toric manifolds are defined over full preimages.* Let a torus
+{lean}`G` act smoothly and effectively on two compact connected symplectic manifolds
+$`(M_1, \sigma_1)` and $`(M_2, \sigma_2)` without boundary, preserving the forms, with moment maps
+{lean}`μ₁` and {lean}`μ₂`, and with $`\dim M_1 = \dim M_2 = 2 \dim G`. Let {lean}`Ψ` be a partial
+diffeomorphism from {lean}`M₁` to {lean}`M₂` which is {lean}`G`-equivariant and intertwines the
+moment maps on its source. Then for every {lean}`x` in the source of {lean}`Ψ` there is an open
+neighbourhood $`W` of $`\mu_1(x)` whose preimages $`\mu_1^{-1}(W)` and $`\mu_2^{-1}(W)` lie in the
+source and in the target of {lean}`Ψ`. -/
 theorem exists_isOpen_preimage_subset_source_target (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)
@@ -300,10 +319,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ₁ : SmoothTwoForm 𝓘(ℝ, E₁) M₁} {μ₁ : M₁ → Module.Dual ℝ (GroupLieAlgebra I G)}
   {σ₂ : SmoothTwoForm 𝓘(ℝ, E₂) M₂} {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Local models over full preimages.** Let `M₁` and `M₂` be symplectic toric manifolds for the
-same torus whose moment maps have the same image. Every point `x₁ ∈ M₁` lies over an equivariant
-partial diffeomorphism `Ψ` intertwining the moment maps whose source and target contain the
-preimages in `M₁` and in `M₂` of an open neighbourhood `W` of `μ₁(x₁)`. -/
+/-- *Local models over full preimages.* Let {lean}`M₁` and {lean}`M₂` be symplectic toric manifolds
+for the same torus whose moment maps have the same image. Every point $`x_1 \in M_1` lies over an
+equivariant partial diffeomorphism $`\Psi` intertwining the moment maps whose source and target
+contain the preimages in {lean}`M₁` and in {lean}`M₂` of an open neighbourhood $`W` of
+$`\mu_1(x_1)`. -/
 theorem exists_partialDiffeomorph_preimage_subset (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)

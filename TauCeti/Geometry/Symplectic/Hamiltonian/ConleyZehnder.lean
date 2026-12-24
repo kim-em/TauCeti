@@ -20,10 +20,10 @@ set_option doc.verso true
 
 Let $`(V, \omega)` be a finite-dimensional symplectic vector space,
 $`H : \mathbb{R} \to V \to \mathbb{R}` a jointly $`C^2` time-dependent Hamiltonian and $`x` a
-continuous path in $`V`. The propagator `Ψ(t) = TauCeti.dysonSeriesLeft S t` of the linearized
-Hamiltonian equation $`\zeta' = S_t \zeta`, `S_t = dX_{H_t}(x(t))`, preserves $`\omega`
+continuous path in $`V`. The propagator $`\Psi(t) = \operatorname{dysonSeriesLeft}(S, t)` of the
+linearized Hamiltonian equation $`\zeta' = S_t \zeta`, $`S_t = dX_{H_t}(x(t))`, preserves $`\omega`
 ({name}`TauCeti.SymplecticForm.apply_dysonSeriesLeft_fderiv_hamiltonianVectorField`), and along an
-orbit it is the derivative of the Hamiltonian evolution, `Ψ(t) = dφ_{0,t}(x(0))`
+orbit it is the derivative of the Hamiltonian evolution, $`\Psi(t) = d\varphi_{0,t}(x(0))`
 ({name}`TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`). On
 $`[0, 1]` it is therefore a path of linear symplectic maps from the identity
 ({forward}`TauCeti.SymplecticForm.linearizedFlowPath`), and its Conley–Zehnder index
@@ -41,13 +41,14 @@ point of the time-one map, the return map $`\Psi(1)` has no eigenvector for the 
 any basis has no eigenvalue $`1`
 ({forward}`TauCeti.SymplecticForm.finrank_eigenspace_toLin'_toMatrix_linearizedFlowPath_one_eq_zero`).
 This is the endpoint condition that makes the orbit nondegenerate, and under it the index of the
-orbit is an integer $`k` with `(-1) ^ (n - k) = sign det (1 - Ψ(1))`, $`2n = \dim V`
-({forward}`TauCeti.SymplecticForm.exists_int_orbitConleyZehnderIndex_eq`).
+orbit is an integer $`k` with $`(-1)^{n - k} = \operatorname{sign} \det(1 - \Psi(1))`,
+$`2n = \dim V` ({forward}`TauCeti.SymplecticForm.exists_int_orbitConleyZehnderIndex_eq`).
 
 Reversing time changes the sign of the index. For a Hamiltonian $`H` and a path $`x`, both of period
 one, the linearized flow $`\Psi\lor` of the reflected Hamiltonian $`H\lor(t, y) = -H(-t, y)` along
 the reflected path $`x\lor(t) = x(-t)` is $`\Psi\lor(t) = \Psi(-t) = \Psi(1 - t) \Psi(1)^{-1}`
-({name}`TauCeti.dysonSeriesLeft_neg_comp_neg_mul_of_periodic`), so `CZ(H∨, x∨) = -CZ(H, x)`
+({name}`TauCeti.dysonSeriesLeft_neg_comp_neg_mul_of_periodic`), so
+$`\operatorname{CZ}(H\lor, x\lor) = -\operatorname{CZ}(H, x)`
 ({forward}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_comp_neg`). This is the sign by which the
 gradings of the Floer theories of $`H` and $`H\lor` differ, as at the output end of a pair of pants
 read in the coordinates of a positive end.
@@ -63,7 +64,7 @@ read in the coordinates of a positive end.
 * {forward}`TauCeti.SymplecticForm.exists_int_orbitConleyZehnderIndex_eq`: the index of a
   nondegenerate orbit is an integer of the parity of its return map.
 * {forward}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_comp_neg`: the reflection identity
-  `CZ(H∨, x∨) = -CZ(H, x)`.
+  $`\operatorname{CZ}(H\lor, x\lor) = -\operatorname{CZ}(H, x)`.
 
 ## References
 
@@ -87,8 +88,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-- *The linearized Hamiltonian flow along a path.* For a jointly $`C^2` Hamiltonian {lean}`H` and a
 continuous path {lean}`x`, the propagator $`t \mapsto \Psi(t)` of the linearized Hamiltonian
-equation `ζ' = dX_{H_t}(x(t)) ζ` on $`[0, 1]`, a path of linear maps from the identity to the return
-map $`\Psi(1)`. Along an orbit of {lean}`H` it is `t ↦ dφ_{0,t}(x(0))`. -/
+equation $`\zeta' = dX_{H_t}(x(t)) \zeta` on $`[0, 1]`, a path of linear maps from the identity to
+the return map $`\Psi(1)`. Along an orbit of {lean}`H` it is $`t \mapsto d\varphi_{0,t}(x(0))`. -/
 def linearizedFlowPath (hH : ContDiff ℝ 2 (uncurry H)) (hx : Continuous x) :
     Path (1 : V →L[ℝ] V)
       (dysonSeriesLeft (fun t ↦ fderiv ℝ (ω.hamiltonianVectorField (H t)) (x t)) 1) where
@@ -160,7 +161,7 @@ theorem finrank_eigenspace_toLin'_toMatrix_linearizedFlowPath_one_eq_zero
 {lean}`x` of a jointly $`C^2` time-dependent Hamiltonian on a symplectic vector space of dimension
 $`2n`, whose suspended vector field is globally Lipschitz, if $`x(0)` is a nondegenerate fixed point
 of the time-one map, then the Conley–Zehnder index of {lean}`x` is an integer $`k` whose parity is
-that of the return map $`\Psi(1)`: `(-1) ^ (n - k) = sign det (1 - Ψ(1))`. -/
+that of the return map $`\Psi(1)`: $`(-1)^{n - k} = \operatorname{sign} \det(1 - \Psi(1))`. -/
 theorem exists_int_orbitConleyZehnderIndex_eq (hH : ContDiff ℝ 2 (uncurry H)) {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -189,9 +190,10 @@ theorem orbitConleyZehnderIndex_congr {H' : ℝ → V → ℝ} {x' : ℝ → V}
 of period one in time on a finite-dimensional symplectic vector space and {lean}`x` a continuous
 path of period one, for instance a one-periodic orbit of {lean}`H`. The reflected Hamiltonian
 $`H\lor(t, y) = -H(-t, y)` along the reflected path $`x\lor(t) = x(-t)` has the opposite
-Conley–Zehnder index: `CZ(H∨, x∨) = -CZ(H, x)`. When {lean}`x` is an orbit of {lean}`H`, $`x\lor` is
-an orbit of $`H\lor`, so this compares the gradings of the Floer theories of {lean}`H` and of
-$`H\lor`, as at the output end of a pair of pants read in its positive end chart. -/
+Conley–Zehnder index: $`\operatorname{CZ}(H\lor, x\lor) = -\operatorname{CZ}(H, x)`. When {lean}`x`
+is an orbit of {lean}`H`, $`x\lor` is an orbit of $`H\lor`, so this compares the gradings of the
+Floer theories of {lean}`H` and of $`H\lor`, as at the output end of a pair of pants read in its
+positive end chart. -/
 theorem orbitConleyZehnderIndex_comp_neg (hH : ContDiff ℝ 2 (uncurry H)) (hHp : Periodic H 1)
     (hx : Continuous x) (hxp : Periodic x 1) :
     ω.orbitConleyZehnderIndex (H := fun t y ↦ -H (-t) y) hH.uncurry_neg_comp_neg

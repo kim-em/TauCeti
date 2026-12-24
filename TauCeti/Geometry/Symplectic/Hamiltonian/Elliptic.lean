@@ -10,38 +10,47 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Quadratic
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptic blocks
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space with a Darboux basis
-`b = (q₁, p₁, …, qₙ, pₙ)` and dual coordinates `(x₁, y₁, …, xₙ, yₙ)`. The **elliptic blocks** of
-`b` are the `n` harmonic oscillators
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space with a Darboux basis
+$`b = (q_1, p_1, \ldots, q_n, p_n)` and dual coordinates $`(x_1, y_1, \ldots, x_n, y_n)`. The
+*elliptic blocks* of $`b` are the $`n` harmonic oscillators
 
-`Iₖ = (xₖ² + yₖ²) / 2`
+$`I_k = (x_k^2 + y_k^2) / 2`
 
-(`TauCeti.SymplecticForm.elliptic b`). The Hamiltonian endomorphism of `Iₖ` rotates the plane
-`span(qₖ, pₖ)`, `qₖ ↦ -pₖ` and `pₖ ↦ qₖ`, and kills the other basis vectors
-(`IsDarbouxBasis.hamiltonianEnd_elliptic_apply_fst`,
-`IsDarbouxBasis.hamiltonianEnd_elliptic_apply_snd`), so the `Iₖ` pairwise Poisson-commute
-(`IsDarbouxBasis.quadraticPoissonBracket_elliptic`). The Hamiltonian endomorphism of a combination
-`∑ₖ cₖ Iₖ` rotates each plane `span(qₖ, pₖ)` with angular frequency `cₖ`
-(`IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_fst`,
-`IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_snd`), and these rotations determine it
-(`IsDarbouxBasis.eq_sum_smul_elliptic_of_hamiltonianEnd_apply_eq`). For any basis the total
-oscillator `∑ₖ Iₖ` is positive definite (`TauCeti.SymplecticForm.posDef_sum_elliptic`).
+({forward}`TauCeti.SymplecticForm.elliptic` applied to $`b`). The Hamiltonian endomorphism of $`I_k`
+rotates the plane $`\operatorname{span}(q_k, p_k)`, $`q_k \mapsto -p_k` and $`p_k \mapsto q_k`, and
+kills the other basis vectors
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.hamiltonianEnd_elliptic_apply_fst)}`IsDarbouxBasis.hamiltonianEnd_elliptic_apply_fst`,
+{forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.hamiltonianEnd_elliptic_apply_snd)}`IsDarbouxBasis.hamiltonianEnd_elliptic_apply_snd`),
+so the $`I_k` pairwise Poisson-commute
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_elliptic)}`IsDarbouxBasis.quadraticPoissonBracket_elliptic`).
+The Hamiltonian endomorphism of a combination $`\sum_k c_k I_k` rotates each plane
+$`\operatorname{span}(q_k, p_k)` with angular frequency $`c_k`
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_fst)}`IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_fst`,
+{forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_snd)}`IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_snd`),
+and these rotations determine it
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.eq_sum_smul_elliptic_of_hamiltonianEnd_apply_eq)}`IsDarbouxBasis.eq_sum_smul_elliptic_of_hamiltonianEnd_apply_eq`).
+For any basis the total oscillator $`\sum_k I_k` is positive definite
+({forward}`TauCeti.SymplecticForm.posDef_sum_elliptic`).
 
-In the coordinates of `b` such a combination is a weighted sum of squares in which `cₖ / 2` is the
-weight of both `xₖ` and `yₖ` (`TauCeti.SymplecticForm.equivalent_sum_smul_elliptic`). By
-Sylvester's law of inertia its negative and positive indices of inertia are twice the numbers of
-negative and positive `cₖ` (`TauCeti.SymplecticForm.sigNeg_sum_smul_elliptic`,
-`TauCeti.SymplecticForm.sigPos_sum_smul_elliptic`); in particular both are even.
+In the coordinates of $`b` such a combination is a weighted sum of squares in which $`c_k / 2` is
+the weight of both $`x_k` and $`y_k`
+({forward}`TauCeti.SymplecticForm.equivalent_sum_smul_elliptic`). By Sylvester's law of inertia its
+negative and positive indices of inertia are twice the numbers of negative and positive $`c_k`
+({forward}`TauCeti.SymplecticForm.sigNeg_sum_smul_elliptic`,
+{forward}`TauCeti.SymplecticForm.sigPos_sum_smul_elliptic`); in particular both are even.
 
 These are the elliptic blocks of Williamson's normal forms of nondegenerate rank-zero singularities
 of integrable systems. That they form a nondegenerate family, in every dimension, is
-`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`, the case of
-elliptic blocks on every plane of
-`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic`.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Nondegenerate")}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`,
+the case of elliptic blocks on every plane of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Nondegenerate")}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic`.
 
 ## References
 
@@ -61,9 +70,9 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {n : ℕ}
 
-/-- The **elliptic blocks** of a basis `(q₁, p₁, …, qₙ, pₙ)` of `V`, indexed as a Darboux basis
-with `qₖ = b (k, 0)` and `pₖ = b (k, 1)`: the harmonic oscillators `Iₖ = (xₖ² + yₖ²) / 2` in
-the dual coordinates. -/
+/-- The *elliptic blocks* of a basis $`(q_1, p_1, \ldots, q_n, p_n)` of {lean}`V`, indexed as a
+Darboux basis with $`q_k = b (k, 0)` and $`p_k = b (k, 1)`: the harmonic oscillators
+$`I_k = (x_k^2 + y_k^2) / 2` in the dual coordinates. -/
 def elliptic (b : Basis (Fin n × Fin 2) ℝ V) (k : Fin n) : QuadraticForm ℝ V :=
   (2⁻¹ : ℝ) • (QuadraticMap.linMulLin (b.coord (k, 0)) (b.coord (k, 0)) +
     QuadraticMap.linMulLin (b.coord (k, 1)) (b.coord (k, 1)))
@@ -75,15 +84,15 @@ theorem elliptic_apply (b : Basis (Fin n × Fin 2) ℝ V) (k : Fin n) (x : V) :
     QuadraticMap.linMulLin_apply, Basis.coord_apply, smul_eq_mul]
   ring
 
-/-- The polar form of the elliptic block `Iₖ` is `xₖ(u) xₖ(v) + yₖ(u) yₖ(v)`. -/
+/-- The polar form of the elliptic block $`I_k` is $`x_k(u) x_k(v) + y_k(u) y_k(v)`. -/
 theorem polar_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (k : Fin n) (u v : V) :
     QuadraticMap.polar (elliptic b k) u v =
       b.repr u (k, 0) * b.repr v (k, 0) + b.repr u (k, 1) * b.repr v (k, 1) := by
   simp only [QuadraticMap.polar, elliptic_apply, map_add, add_apply]
   ring
 
-/-- The total oscillator `∑ₖ Iₖ = ∑ₖ (xₖ² + yₖ²) / 2` is positive definite: it is half the sum of
-the squares of all the coordinates. -/
+/-- The total oscillator $`\sum_k I_k = \sum_k (x_k^2 + y_k^2) / 2` is positive definite: it is half
+the sum of the squares of all the coordinates. -/
 theorem posDef_sum_elliptic (b : Basis (Fin n × Fin 2) ℝ V) : (∑ k, elliptic b k).PosDef := by
   intro x hx
   obtain ⟨⟨k, a⟩, hka⟩ : ∃ i, b.repr x i ≠ 0 := by
@@ -96,9 +105,9 @@ theorem posDef_sum_elliptic (b : Basis (Fin n × Fin 2) ℝ V) : (∑ k, ellipti
   obtain rfl | rfl : a = 0 ∨ a = 1 := by omega
   all_goals positivity
 
-/-- **Combinations of elliptic blocks are doubled weighted sums of squares.** In the coordinates
-`(x₁, y₁, …, xₙ, yₙ)` of `b`, the combination `∑ₖ cₖ Iₖ` is the weighted sum of squares in which
-`cₖ / 2` is the weight of both `xₖ` and `yₖ`. -/
+/-- *Combinations of elliptic blocks are doubled weighted sums of squares.* In the coordinates
+$`(x_1, y_1, \ldots, x_n, y_n)` of {lean}`b`, the combination $`\sum_k c_k I_k` is the weighted sum
+of squares in which $`c_k / 2` is the weight of both $`x_k` and $`y_k`. -/
 theorem equivalent_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin n → ℝ) :
     (∑ k, c k • elliptic b k).Equivalent
       (QuadraticMap.weightedSumSquares ℝ fun p : Fin n × Fin 2 ↦ c p.1 / 2) := by
@@ -112,8 +121,8 @@ theorem equivalent_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin
     exact Finset.sum_congr rfl fun k _ ↦ by ring
   exact ⟨h ▸ QuadraticMap.isometryEquivBasisRepr _ b⟩
 
-/-- **The negative index of a combination of elliptic blocks.** The negative index of inertia of
-`∑ₖ cₖ Iₖ` is twice the number of `k` with `cₖ < 0`. -/
+/-- *The negative index of a combination of elliptic blocks.* The negative index of inertia of
+$`\sum_k c_k I_k` is twice the number of $`k` with $`c_k < 0`. -/
 theorem sigNeg_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin n → ℝ) :
     sigNeg (∑ k, c k • elliptic b k) = 2 * {k | c k < 0}.ncard := by
   rw [QuadraticForm.sigNeg_of_equiv_weightedSumSquares (equivalent_sum_smul_elliptic b c),
@@ -123,8 +132,8 @@ theorem sigNeg_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin n �
   simp only [Set.mem_ofPred_eq]
   constructor <;> intro h <;> linarith
 
-/-- **The positive index of a combination of elliptic blocks.** The positive index of inertia of
-`∑ₖ cₖ Iₖ` is twice the number of `k` with `0 < cₖ`. -/
+/-- *The positive index of a combination of elliptic blocks.* The positive index of inertia of
+$`\sum_k c_k I_k` is twice the number of $`k` with $`0 < c_k`. -/
 theorem sigPos_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin n → ℝ) :
     sigPos (∑ k, c k • elliptic b k) = 2 * {k | 0 < c k}.ncard := by
   rw [QuadraticForm.sigPos_of_equiv_weightedSumSquares (equivalent_sum_smul_elliptic b c),
@@ -133,8 +142,8 @@ theorem sigPos_sum_smul_elliptic (b : Basis (Fin n × Fin 2) ℝ V) (c : Fin n �
 
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V} {b : Basis (Fin n × Fin 2) ℝ V}
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic block `Iₖ` sends `qₖ` to
-`-pₖ` and the other `qⱼ` to `0`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic block $`I_k` sends $`q_k` to
+$`-p_k` and the other $`q_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_elliptic_apply_fst (hb : ω.IsDarbouxBasis b)
     (k j : Fin n) :
     ω.hamiltonianEnd (elliptic b k) (b (j, 0)) = if j = k then -b (k, 1) else 0 := by
@@ -145,8 +154,8 @@ theorem IsDarbouxBasis.hamiltonianEnd_elliptic_apply_fst (hb : ω.IsDarbouxBasis
     simp [hb.apply_snd]
   · simp [Finsupp.single_apply, h]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic block `Iₖ` sends `pₖ` to
-`qₖ` and the other `pⱼ` to `0`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic block $`I_k` sends $`p_k` to
+$`q_k` and the other $`p_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_elliptic_apply_snd (hb : ω.IsDarbouxBasis b)
     (k j : Fin n) :
     ω.hamiltonianEnd (elliptic b k) (b (j, 1)) = if j = k then b (k, 0) else 0 := by
@@ -170,20 +179,23 @@ section Regular
 
 variable {c : Fin n → ℝ}
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Iₖ` sends `qⱼ` to `-cⱼ pⱼ`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k I_k` sends $`q_j` to
+$`-c_j p_j`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_fst (hb : ω.IsDarbouxBasis b)
     (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • elliptic b k) (b (j, 0)) = -c j • b (j, 1) := by
   simp [map_sum, LinearMap.sum_apply, hb.hamiltonianEnd_elliptic_apply_fst]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Iₖ` sends `pⱼ` to `cⱼ qⱼ`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k I_k` sends $`p_j` to
+$`c_j q_j`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_elliptic_apply_snd (hb : ω.IsDarbouxBasis b)
     (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • elliptic b k) (b (j, 1)) = c j • b (j, 0) := by
   simp [map_sum, LinearMap.sum_apply, hb.hamiltonianEnd_elliptic_apply_snd]
 
 /-- In a Darboux basis, a quadratic form whose Hamiltonian endomorphism rotates every plane
-`span(qₖ, pₖ)` with angular frequency `cₖ`, `qₖ ↦ -cₖ pₖ` and `pₖ ↦ cₖ qₖ`, is `∑ₖ cₖ Iₖ`. -/
+$`\operatorname{span}(q_k, p_k)` with angular frequency $`c_k`, $`q_k \mapsto -c_k p_k` and
+$`p_k \mapsto c_k q_k`, is $`\sum_k c_k I_k`. -/
 theorem IsDarbouxBasis.eq_sum_smul_elliptic_of_hamiltonianEnd_apply_eq (hb : ω.IsDarbouxBasis b)
     {R : QuadraticForm ℝ V}
     (hA : ∀ k, ω.hamiltonianEnd R (b (k, 0)) = -c k • b (k, 1) ∧

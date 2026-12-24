@@ -12,80 +12,89 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.PeriodicBump
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Integral
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variations of loops and the variational principle for periodic orbits
 
-Let `σ` be a nondegenerate two-form on a manifold `M` modelled on a finite-dimensional space and
-`H : ℝ → M → ℝ` a time-dependent Hamiltonian, with Hamiltonian vector fields `ι_{X_{H_t}} σ = dH_t`.
-A **variation through loops** is a map `w : ℝ × ℝ → M`, `1`-periodic in its second coordinate
-`t`; its loops are `γ_s = w (s, ·)`. An action functional on loops has the form
-`A_H(γ) = a(γ) - ∫₀¹ H(t, γ(t)) dt`, whose area term `a` is the integral of `σ` over a surface
-attached to the loop: a cap for contractible loops
-(`TauCeti.contractibleLoopAction`), a cylinder to a reference loop on all free loops
-(`TauCeti.SmoothTwoForm.referenceAction`). In either case moving the loop changes the area term by
-the area swept out by the variation, and this file collects what follows from that alone.
+Let $`\sigma` be a nondegenerate two-form on a manifold $`M` modelled on a finite-dimensional space
+and $`H : \mathbb{R} \to M \to \mathbb{R}` a time-dependent Hamiltonian, with Hamiltonian vector
+fields $`\iota_{X_{H_t}} \sigma = dH_t`. A *variation through loops* is a map
+$`w : \mathbb{R} \times \mathbb{R} \to M`, $`1`-periodic in its second coordinate $`t`; its loops
+are $`\gamma_s = w (s, \cdot)`. An action functional on loops has the form
+$`A_H(\gamma) = a(\gamma) - \int_0^1 H(t, \gamma(t))\, dt`, whose area term $`a` is the integral of
+$`\sigma` over a surface attached to the loop: a cap for contractible loops
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Basic")}`TauCeti.contractibleLoopAction`),
+a cylinder to a reference loop on all free loops
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic")}`TauCeti.SmoothTwoForm.referenceAction`).
+In either case moving the loop changes the area term by the area swept out by the variation, and
+this file collects what follows from that alone.
 
-* **The first variation formula.** If the area term of the loops `w (s, ·)` has derivative
-  `-∫₀¹ σ(∂_s w, ∂_t w) dt` at `s₀`, then
-  `d/ds A_H(γ_s) = ∫₀¹ σ(∂_t w - X_{H_t}(w), ∂_s w) dt`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_sub_intervalIntegral`).
-* **Orbits are critical.** Along a variation of a solution `γ` of `γ' = X_{H_t}(γ)`, such as a
-  `1`-periodic orbit of `X_H`, the integrand vanishes at `s = 0`
-  (`TauCeti.SmoothTwoForm.intervalIntegral_apply_sub_hamiltonianVectorField_eq_zero`).
-* **Critical loops are periodic orbits.** Conversely, for a Hamiltonian which is `1`-periodic in
-  time, if `γ' ≠ X_H(γ)` at some time `t₀`, pushing `γ` near `t₀ + ℤ` in a chart direction `e`
-  with `σ(γ' - X_H, e) > 0` gives a variation along which the integral is positive. So on a
-  manifold without boundary, a `C^n` loop, `n ≥ 1`, along all of whose `C^n` variations the
-  integral vanishes at `s = 0` is a `1`-periodic orbit of `X_H`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mem_periodicSolutions_of_forall_integral_eq_zero`).
-* **Critical paths solve Hamilton's equation.** The same argument, with variations supported in
-  `(0, 1)` and no periodicity, shows that a `C^n` path solves `γ' = X_{H_t}(γ)` on `[0, 1]` if
-  `∫₀¹ φ g = 0` for the profiles `φ` supported in `(0, 1)` of its chart variations, the integrals
-  of the first variation along them
-  (`IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero`, in
-  the namespace `TauCeti.SmoothTwoForm`); the final step is the bump-function test
-  `TauCeti.eq_zero_of_intervalIntegral_contDiffBump_mul_eq_zero`.
+* *The first variation formula.* If the area term of the loops $`w (s, \cdot)` has derivative
+  $`-\int_0^1 \sigma(\partial_s w, \partial_t w)\, dt` at $`s_0`, then
+  $`\frac{d}{ds} A_H(\gamma_s) = \int_0^1 \sigma(\partial_t w - X_{H_t}(w), \partial_s w)\, dt`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_sub_intervalIntegral`).
+* *Orbits are critical.* Along a variation of a solution $`\gamma` of $`\gamma' = X_{H_t}(\gamma)`,
+  such as a $`1`-periodic orbit of $`X_H`, the integrand vanishes at $`s = 0`
+  ({forward}`TauCeti.SmoothTwoForm.intervalIntegral_apply_sub_hamiltonianVectorField_eq_zero`).
+* *Critical loops are periodic orbits.* Conversely, for a Hamiltonian which is $`1`-periodic in
+  time, if $`\gamma' \ne X_H(\gamma)` at some time $`t_0`, pushing $`\gamma` near
+  $`t_0 + \mathbb{Z}` in a chart direction $`e` with $`\sigma(\gamma' - X_H, e) > 0` gives a
+  variation along which the integral is positive. So on a manifold without boundary, a $`C^n` loop,
+  $`n \ge 1`, along all of whose $`C^n` variations the integral vanishes at $`s = 0` is a
+  $`1`-periodic orbit of $`X_H`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_periodicSolutions_of_forall_integral_eq_zero`).
+* *Critical paths solve Hamilton's equation.* The same argument, with variations supported in
+  $`(0, 1)` and no periodicity, shows that a $`C^n` path solves $`\gamma' = X_{H_t}(\gamma)` on
+  $`[0, 1]` if $`\int_0^1 \varphi g = 0` for the profiles $`\varphi` supported in $`(0, 1)` of its
+  chart variations, the integrals of the first variation along them
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero)}`IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`); the final step is the bump-function test
+  {name}`TauCeti.eq_zero_of_intervalIntegral_contDiffBump_mul_eq_zero`.
 
-The converse follows the chart-variation argument of the variational characterization of
-geodesics, `TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`, and reuses its chart variations
-`TauCeti.Manifold.chartVariation` with amplitude `sin s`, `TauCeti.Manifold.sinChartVariation`, so
-that the displaced loops stay in a chart for every `s`, and the smooth `1`-periodic bump profile
-`TauCeti.periodicBump` so that the variations are again loops. The chart direction is supplied by
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_apply_and_eventually_add_smul_mem_target`.
-These results are the common part of the variational characterizations of the critical points of
-the contractible action
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleLoopActionCritical_iff`) and of the action
-relative to a reference loop
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isReferenceActionCritical_iff`), and of the
-characterizations of the critical points of the action of seamed paths
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isSeamedReferenceActionCritical_iff`) and of paths between
-Lagrangians (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`).
+The converse follows the chart-variation argument of the variational characterization of geodesics,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation")}`TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`,
+and reuses its chart variations {name}`TauCeti.Manifold.chartVariation` with amplitude $`\sin s`,
+{name}`TauCeti.Manifold.sinChartVariation`, so that the displaced loops stay in a chart for every
+$`s`, and the smooth $`1`-periodic bump profile {name}`TauCeti.periodicBump` so that the variations
+are again loops. The chart direction is supplied by
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_apply_and_eventually_add_smul_mem_target`.
+These results are the common part of the variational characterizations of the critical points of the
+contractible action
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.FirstVariation")}`TauCeti.SmoothTwoForm.IsNondegenerate.isContractibleLoopActionCritical_iff`)
+and of the action relative to a reference loop
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.FirstVariation")}`TauCeti.SmoothTwoForm.IsNondegenerate.isReferenceActionCritical_iff`),
+and of the characterizations of the critical points of the action of seamed paths
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.Seamed")}`TauCeti.SmoothTwoForm.IsNondegenerate.isSeamedReferenceActionCritical_iff`)
+and of paths between Lagrangians
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.StripAction.FirstVariation")}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.apply_mfderiv_sinChartVariation`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.apply_sub_hamiltonianVectorField`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.continuous_apply_sub_hamiltonianVectorField`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mul_apply_curveVelocity_sub`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_apply_and_eventually_add_smul_mem_target`:
+* {forward}`TauCeti.SmoothTwoForm.apply_mfderiv_sinChartVariation`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_sub_hamiltonianVectorField`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.continuous_apply_sub_hamiltonianVectorField`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mul_apply_curveVelocity_sub`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_apply_and_eventually_add_smul_mem_target`:
   pointwise, continuity, and test-direction lemmas for the first-variation integrand along chart
   variations.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_sub_intervalIntegral`: the first variation
-  formula, from the variation of the area term.
-* `TauCeti.SmoothTwoForm.intervalIntegral_apply_sub_hamiltonianVectorField_eq_zero`: the first
-  variation vanishes at an orbit.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mem_periodicSolutions_of_forall_integral_eq_zero`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_sub_intervalIntegral`: the first
+  variation formula, from the variation of the area term.
+* {forward}`TauCeti.SmoothTwoForm.intervalIntegral_apply_sub_hamiltonianVectorField_eq_zero`: the
+  first variation vanishes at an orbit.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_periodicSolutions_of_forall_integral_eq_zero`:
   a loop along all of whose variations the first variation vanishes is a periodic orbit.
-* `IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero`, in the
-  namespace `TauCeti.SmoothTwoForm`: a path along whose chart variations supported in `(0, 1)` the
-  first variation integral vanishes solves Hamilton's equation.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero)}`IsNondegenerate.curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`: a path along whose chart variations supported in
+  $`(0, 1)` the first variation integral vanishes solves Hamilton's equation.
 
 ## References
 
-* H. Hofer and E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer and E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 3 (the action functional on loops and its critical points).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1 (the first variation of the symplectic action).
 -/
 
@@ -107,10 +116,11 @@ section VariationHelpers
 
 variable [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
 
-/-- Along the chart variation `TauCeti.Manifold.sinChartVariation` of a `C^n` curve `γ`, `n ≥ 1`,
-for `C^n` data, the integrand `σ(∂_t w - X_{H_t}(w), ∂_s w)` of the first variation of an action
-functional at `s = 0` is `φ t` times the pairing of `γ' - X_{H_t}` with the tangent vector of chart
-coordinates `e` at `γ t`. -/
+/-- Along the chart variation {name}`TauCeti.Manifold.sinChartVariation` of a $`C^n` curve
+{lean}`γ`, $`n \ge 1`, for $`C^n` data, the integrand
+$`\sigma(\partial_t w - X_{H_t}(w), \partial_s w)` of the first variation of an action functional at
+$`s = 0` is {lean}`φ t` times the pairing of $`\gamma' - X_{H_t}` with the tangent vector of chart
+coordinates {lean}`e` at {lean}`γ t`. -/
 theorem SmoothTwoForm.apply_mfderiv_sinChartVariation [I.Boundaryless] {H : ℝ → M → ℝ}
     {γ : ℝ → M} {x₀ : M} {J : Set ℝ} {φ : ℝ → ℝ} {e : E} {n : ℕ∞} (hn : 1 ≤ n) (hJo : IsOpen J)
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source)
@@ -150,11 +160,11 @@ theorem SmoothTwoForm.apply_mfderiv_sinChartVariation [I.Boundaryless] {H : ℝ 
 
 namespace SmoothTwoForm.IsNondegenerate
 
-/-- **The test direction of a first variation argument.** For a nondegenerate `σ` on a manifold
-without boundary and a nonzero tangent vector `v` at `x₀`, there is a chart vector `e` such that
-`σ(v, ·)` is positive on the tangent vector at `x₀` of coordinates `e` in the tangent-bundle
-trivialization at `x₀`, and, near `x₀`, the points displaced by `c • e` with `|c| ≤ 1` stay in the
-target of the extended chart at `x₀`. -/
+/-- *The test direction of a first variation argument.* For a nondegenerate {lean}`σ` on a manifold
+without boundary and a nonzero tangent vector {lean}`v` at {lean}`x₀`, there is a chart vector $`e`
+such that $`\sigma(v, \cdot)` is positive on the tangent vector at {lean}`x₀` of coordinates $`e` in
+the tangent-bundle trivialization at {lean}`x₀`, and, near {lean}`x₀`, the points displaced by
+$`c \cdot e` with $`|c| \le 1` stay in the target of the extended chart at {lean}`x₀`. -/
 theorem exists_pos_apply_and_eventually_add_smul_mem_target [I.Boundaryless]
     (h : σ.IsNondegenerate) {x₀ : M} {v : TangentSpace I x₀} (hv : v ≠ 0) :
     ∃ e : E, 0 < σ.val x₀ ![v, (trivializationAt E (TangentSpace I) x₀).symmL ℝ x₀ e] ∧
@@ -207,16 +217,17 @@ theorem exists_pos_apply_and_eventually_add_smul_mem_target [I.Boundaryless]
 variable [FiniteDimensional ℝ E] (h : σ.IsNondegenerate)
 include h
 
-/-- Pairing `a - X_f` with `b` under `σ`: `σ(a - X_f, b) = -σ(b, a) - df(b)`. This is the
-integrand of the first variation of the action functional. -/
+/-- Pairing $`a - X_f` with {lean}`b` under {lean}`σ`:
+$`\sigma(a - X_f, b) = -\sigma(b, a) - df(b)`. This is the integrand of the first variation of the
+action functional. -/
 theorem apply_sub_hamiltonianVectorField (f : M → ℝ) (x : M) (a b : TangentSpace I x) :
     σ.val x ![a - σ.hamiltonianVectorField f x, b] = -σ.val x ![b, a] - mvfderiv I f x b := by
   rw [← SmoothBundleForm.eval₂_apply, ← SmoothBundleForm.eval₂_apply, ← flat_apply, map_sub,
     sub_apply, flat_apply, flat_apply, h.eval₂_hamiltonianVectorField, SmoothBundleForm.eval₂_swap]
 
-/-- For a jointly `C¹` time-dependent Hamiltonian `H` and a `C¹` map `w` of the plane, the
-integrand `t ↦ σ(∂_t w - X_{H_t}(w), ∂_s w)` of the first variation of an action functional,
-taken at `(s₀, t)`, is continuous. -/
+/-- For a jointly $`C^1` time-dependent Hamiltonian {lean}`H` and a $`C^1` map {lean}`w` of the
+plane, the integrand $`t \mapsto \sigma(\partial_t w - X_{H_t}(w), \partial_s w)` of the first
+variation of an action functional, taken at $`(s_0, t)`, is continuous. -/
 theorem continuous_apply_sub_hamiltonianVectorField {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (Function.uncurry H)) {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 w) (s₀ : ℝ) :
@@ -228,9 +239,9 @@ theorem continuous_apply_sub_hamiltonianVectorField {H : ℝ → M → ℝ}
     (Manifold.continuous_mvfderiv_apply_mfderiv hH hw s₀)).congr fun t ↦
     (h.apply_sub_hamiltonianVectorField (H t) (w (s₀, t)) _ _).symm
 
-/-- Along the chart variation `TauCeti.Manifold.sinChartVariation` of a `C^n` curve `γ`, `n ≥ 1`,
-for `C^n` data, the pairing of `γ' - X_{H_t}` with the tangent vectors of chart coordinates `e`,
-weighted by the profile `φ`, is continuous. -/
+/-- Along the chart variation {name}`TauCeti.Manifold.sinChartVariation` of a $`C^n` curve
+{lean}`γ`, $`n \ge 1`, for $`C^n` data, the pairing of $`\gamma' - X_{H_t}` with the tangent vectors
+of chart coordinates {lean}`e`, weighted by the profile {lean}`φ`, is continuous. -/
 theorem continuous_mul_apply_curveVelocity_sub [I.Boundaryless] {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (Function.uncurry H)) {γ : ℝ → M} {x₀ : M}
     {J : Set ℝ} {φ : ℝ → ℝ} {e : E} {n : ℕ∞} (hn : 1 ≤ n) (hJo : IsOpen J)
@@ -259,12 +270,13 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M}
 
 namespace SmoothTwoForm.IsNondegenerate
 
-/-- **The first variation of an action functional.** Let `σ` be a nondegenerate two-form, `H` a
-jointly `C¹` time-dependent Hamiltonian and `w` a `C¹` map of the plane. If a function `A`, the
-area term of an action functional along the loops `w (s, ·)`, has at `s₀` the derivative
-`-∫₀¹ σ(∂_s w, ∂_t w) dt` of the area swept out by these loops, then
-`A(s) - ∫₀¹ H(t, w(s, t)) dt` has derivative `∫₀¹ σ(∂_t w - X_{H_t}(w), ∂_s w) dt` at `s₀`, with
-all terms taken at `(s₀, t)`. -/
+/-- *The first variation of an action functional.* Let {lean}`σ` be a nondegenerate two-form,
+{lean}`H` a jointly $`C^1` time-dependent Hamiltonian and {lean}`w` a $`C^1` map of the plane. If a
+function {lean}`A`, the area term of an action functional along the loops $`w (s, \cdot)`, has at
+{lean}`s₀` the derivative $`-\int_0^1 \sigma(\partial_s w, \partial_t w)\, dt` of the area swept out
+by these loops, then $`A(s) - \int_0^1 H(t, w(s, t))\, dt` has derivative
+$`\int_0^1 \sigma(\partial_t w - X_{H_t}(w), \partial_s w)\, dt` at {lean}`s₀`, with all terms taken
+at $`(s_0, t)`. -/
 theorem hasDerivAt_sub_intervalIntegral (h : σ.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hwc : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 w)
     {A : ℝ → ℝ} {s₀ : ℝ}
@@ -287,8 +299,8 @@ theorem hasDerivAt_sub_intervalIntegral (h : σ.IsNondegenerate)
 end SmoothTwoForm.IsNondegenerate
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a variation of the loop `γ`, the first-variation integrand at `s = 0` is written with
-the velocity of `γ`. -/
+/-- Along a variation of the loop {lean}`γ`, the first-variation integrand at $`s = 0` is written
+with the velocity of {lean}`γ`. -/
 private theorem apply_eq_of_apply_zero {γ : ℝ → M} (h0 : ∀ t, w (0, t) = γ t) {t : ℝ}
     (hwd : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I w (0, t)) :
     σ.val (w (0, t))
@@ -303,11 +315,12 @@ private theorem apply_eq_of_apply_zero {γ : ℝ → M} (h0 : ∀ t, w (0, t) = 
   rw [hv, h0 t]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The first variation vanishes at an orbit.** Along a variation `w` of a curve `γ` solving
-`γ' = X_{H_t}(γ)` between the times `a` and `b`, such as a `1`-periodic orbit or a seamed solution,
-differentiable along `s = 0`, the integrand `σ(∂_t w - X_{H_t}(w), ∂_s w)` of the first variation
-formula vanishes at `s = 0` and those times, since `∂_t w(0, t) = γ'(t) = X_{H_t}(γ(t))`; so does
-its integral from `a` to `b`. -/
+/-- *The first variation vanishes at an orbit.* Along a variation {lean}`w` of a curve {lean}`γ`
+solving $`\gamma' = X_{H_t}(\gamma)` between the times {lean}`a` and {lean}`b`, such as a
+$`1`-periodic orbit or a seamed solution, differentiable along $`s = 0`, the integrand
+$`\sigma(\partial_t w - X_{H_t}(w), \partial_s w)` of the first variation formula vanishes at
+$`s = 0` and those times, since $`\partial_t w(0, t) = \gamma'(t) = X_{H_t}(\gamma(t))`; so does its
+integral from {lean}`a` to {lean}`b`. -/
 theorem SmoothTwoForm.intervalIntegral_apply_sub_hamiltonianVectorField_eq_zero {γ : ℝ → M}
     {a b : ℝ} (horbit : ∀ t ∈ uIoo a b, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (σ.hamiltonianVectorField (H t) (γ t))))
@@ -331,8 +344,8 @@ section ChartVariation
 
 variable {γ : ℝ → M} {x₀ : M} {J : Set ℝ} {φ : ℝ → ℝ} {e : E}
 
-/-- The chart variation of a `1`-periodic loop, with a `1`-periodic set of times and profile, is
-`1`-periodic in `t`. -/
+/-- The chart variation of a $`1`-periodic loop, with a $`1`-periodic set of times and profile, is
+$`1`-periodic in $`t`. -/
 private theorem sinChartVariation_add_one (hγ : ∀ t, γ (t + 1) = γ t)
     (hJ : ∀ t, t + 1 ∈ J ↔ t ∈ J) (hφ : ∀ t, φ (t + 1) = φ t) (z : ℝ × ℝ) :
     Manifold.sinChartVariation I γ x₀ J φ e (z.1, z.2 + 1) =
@@ -356,12 +369,14 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M}
 
 namespace SmoothTwoForm.IsNondegenerate
 
-/-- **The chart variations of a loop.** Let `γ` be a `C^n` loop, `n ≥ 1`, along all of whose `C^n`
-variations through loops the first variation vanishes at `s = 0`. Let `J` be an open `1`-periodic
-set of times on which `γ` stays in the chart at `x₀`, and `φ` a `C^n` `1`-periodic profile
-supported in `J` such that the points `ψ (γ t) + (c φ(t)) • e`, `|c| ≤ 1`, stay in the chart
-target. Write `g t` for the pairing of the obstruction `γ' - X_H` at `t` with the tangent vector of
-chart coordinates `e` at `γ t`. Then `∫₀¹ φ g = 0`, and `φ g` is continuous. -/
+/-- *The chart variations of a loop.* Let {lean}`γ` be a $`C^n` loop, $`n \ge 1`, along all of whose
+$`C^n` variations through loops the first variation vanishes at $`s = 0`. Let {lean}`J` be an open
+$`1`-periodic set of times on which {lean}`γ` stays in the chart at {lean}`x₀`, and {lean}`φ` a
+$`C^n` $`1`-periodic profile supported in {lean}`J` such that the points
+$`\psi(\gamma(t)) + (c\,\varphi(t)) \cdot e`, $`|c| \le 1`, stay in the chart target. Write $`g(t)`
+for the pairing of the obstruction $`\gamma' - X_H` at $`t` with the tangent vector of chart
+coordinates {lean}`e` at $`\gamma t`. Then $`\int_0^1 \varphi g = 0`, and $`\varphi g` is
+continuous. -/
 private theorem integral_mul_apply_eq_zero [I.Boundaryless] (h : σ.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hn : 1 ≤ n)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) (hγper : ∀ t, γ (t + 1) = γ t)
@@ -390,12 +405,12 @@ private theorem integral_mul_apply_eq_zero [I.Boundaryless] (h : σ.IsNondegener
       (Manifold.sinChartVariation_zero hJ)),
     h.continuous_mul_apply_curveVelocity_sub hH hn hJo hJ hT hφ hφJ hγ⟩
 
-/-- **Loops along which the first variation vanishes are periodic orbits.** Let `σ` be a
+/-- *Loops along which the first variation vanishes are periodic orbits.* Let {lean}`σ` be a
 nondegenerate two-form on a manifold without boundary modelled on a finite-dimensional space, and
-`H` a jointly `C¹` Hamiltonian, `1`-periodic in time. Let `γ` be a `1`-periodic `C^n` loop,
-`n ≥ 1`, such that for every `C^n` variation `w` through loops starting at `γ`,
-`∫₀¹ σ(∂_t w - X_{H_t}(w), ∂_s w) dt = 0` at `s = 0`. Then `γ` is a `1`-periodic orbit of
-`X_H`. -/
+{lean}`H` a jointly $`C^1` Hamiltonian, $`1`-periodic in time. Let {lean}`γ` be a $`1`-periodic
+$`C^n` loop, $`n \ge 1`, such that for every $`C^n` variation $`w` through loops starting at
+{lean}`γ`, $`\int_0^1 \sigma(\partial_t w - X_{H_t}(w), \partial_s w)\, dt = 0` at $`s = 0`. Then
+{lean}`γ` is a $`1`-periodic orbit of $`X_H`. -/
 theorem mem_periodicSolutions_of_forall_integral_eq_zero [I.Boundaryless]
     (h : σ.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hP : ∀ t, H (t + 1) = H t) (hn : 1 ≤ n) (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ)
@@ -510,16 +525,18 @@ theorem mem_periodicSolutions_of_forall_integral_eq_zero [I.Boundaryless]
   rw [(eventually_periodicBump_eq_one (hcos1 r hr hr2)).self_of_nhds, one_mul] at heq
   exact hg₀.ne' heq
 
-/-- **Paths along whose interior chart variations the first variation vanishes solve Hamilton's
-equation.** Let `σ` be a nondegenerate two-form on a manifold without boundary modelled on a
-finite-dimensional space, `H` a jointly `C¹` Hamiltonian and `γ` a `C^n` path, `n ≥ 1`. Suppose
-that `∫₀¹ φ g = 0` for every open set `J ⊆ (0, 1)` of times on which `γ` stays in the chart at
-`x₀`, every chart vector `e` and every `C^n` profile `φ` supported in `J` such that the points
-`ψ (γ t) + (c φ(t)) • e`, `|c| ≤ 1`, stay in the chart target, where `g t` is the pairing of the
-obstruction `γ' - X_H` at `t` with the tangent vector of chart coordinates `e` at `γ t`. This
+/-- *Paths along whose interior chart variations the first variation vanishes solve Hamilton's
+equation.* Let {lean}`σ` be a nondegenerate two-form on a manifold without boundary modelled on a
+finite-dimensional space, {lean}`H` a jointly $`C^1` Hamiltonian and {lean}`γ` a $`C^n` path,
+$`n \ge 1`. Suppose that $`\int_0^1 \varphi g = 0` for every open set $`J \subseteq (0, 1)` of times
+on which {lean}`γ` stays in the chart at $`x_0`, every chart vector $`e` and every $`C^n` profile
+$`\varphi` supported in $`J` such that the points $`\psi(\gamma(t)) + (c\,\varphi(t)) \cdot e`,
+$`|c| \le 1`, stay in the chart target, where $`g(t)` is the pairing of the obstruction
+$`\gamma' - X_H` at $`t` with the tangent vector of chart coordinates $`e` at $`\gamma t`. This
 holds when the first variation vanishes along the chart variations
-`TauCeti.Manifold.sinChartVariation`, which leave `γ` unchanged outside `J`, so in particular at
-the times `0` and `1`. Then `γ' = X_{H_t}(γ)` at every time `t₀ ∈ [0, 1]`. -/
+{name}`TauCeti.Manifold.sinChartVariation`, which leave {lean}`γ` unchanged outside $`J`, so in
+particular at the times $`0` and $`1`. Then $`\gamma' = X_{H_t}(\gamma)` at every time
+$`t_0 \in [0, 1]`. -/
 theorem curveVelocity_eq_hamiltonianVectorField_of_forall_integral_mul_eq_zero [I.Boundaryless]
     (h : σ.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hn : 1 ≤ n)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ)

@@ -10,70 +10,80 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Gauge
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.TorusFamily
 import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Algebra.Module.ZLattice.Family.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a second section through the Hamiltonian flows
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` of dimension `2 |ι|`, and let
-`F : M → (ι → ℝ)` be a smooth family of pairwise Poisson-commuting functions with complete
-Hamiltonian vector fields, with the conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g)`. Their
-flows generate an action `v • y` of `ι → ℝ` on `M`
-(`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` of dimension $`2 |\iota|`, and
+let $`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions
+with complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
 
-Let `s` be a smooth section of `F` over an open set `U` of values, and `P` a continuous family of
-lattices over `U` whose lattice at `c` is exactly the group of periods of `s c`. A second section
-`s'` through the same orbits, `s' c = v_c • s c`, determines `v_c` only up to the periods of
-`s c`. This file shows that over a simply connected `U` these vectors can be chosen as a function
-of `c` as regular as `s'`: there is a `Cⁿ` map `h` with
+Let $`s` be a smooth section of $`F` over an open set $`U` of values, and $`P` a continuous family
+of lattices over $`U` whose lattice at $`c` is exactly the group of periods of $`s(c)`. A second
+section $`s'` through the same orbits, $`s' c = v_c \cdot s c`, determines $`v_c` only up to the
+periods of $`s(c)`. This file shows that over a simply connected $`U` these vectors can be chosen as
+a function of $`c` as regular as $`s'`: there is a $`C^n` map $`h` with
 
-`s' c = h(c) • s c` on `U`
+$`s' c = h(c) \cdot s c` on $`U`
 
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hamiltonianFlowAction_section_eq`), and on a
-preconnected `U` two continuous such maps differ by a single lattice vector,
-`h' c = h c + P c l` (`exists_eq_add_of_hamiltonianFlowAction_section_eq`, in the same namespace).
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hamiltonianFlowAction_section_eq`),
+and on a preconnected $`U` two continuous such maps differ by a single lattice vector,
+$`h'(c) = h(c) + P(c)(l)`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_add_of_hamiltonianFlowAction_section_eq)}`exists_eq_add_of_hamiltonianFlowAction_section_eq`,
+in the same namespace).
 
-The sweep `[c, v] ↦ v • s c` is a homeomorphism from the family of tori `(U × ℝ^ι)/Λ` onto an open
-subset of `M` (`TauCeti.SmoothTwoForm.IsSymplectic.isOpenEmbedding_torusFamilyMap`), so `s'` is a
-continuous map into the family of tori. Its orbit projection `U × ℝ^ι → (U × ℝ^ι)/Λ` is a covering
-map, so `s'` lifts continuously over the simply connected `U`
-(`TauCeti.exists_continuous_lift_torusFamily`), and the lift is `Cⁿ` because the sweep
-`(v, c) ↦ v • s c` is a local diffeomorphism
-(`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphOn_hamiltonianFlowAction_section`).
-Simple connectivity cannot be dropped: over an annulus of values, a section winding once around
-the orbits relative to `s` has no continuous lift.
+The sweep $`[c, v] \mapsto v \cdot s c` is a homeomorphism from the family of tori
+$`(U \times \mathbb{R}^{\iota})/\Lambda` onto an open subset of $`M`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.isOpenEmbedding_torusFamilyMap`), so $`s'` is a
+continuous map into the family of tori. Its orbit projection
+$`U \times \mathbb{R}^{\iota} \to (U \times \mathbb{R}^{\iota})/\Lambda` is a covering map, so $`s'`
+lifts continuously over the simply connected $`U`
+({name}`TauCeti.exists_continuous_lift_torusFamily`), and the lift is $`C^n` because the sweep
+$`(v, c) \mapsto v \cdot s c` is a local diffeomorphism
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphOn_hamiltonianFlowAction_section`).
+Simple connectivity cannot be dropped: over an annulus of values, a section winding once around the
+orbits relative to $`s` has no continuous lift.
 
-This supplies the move `h` taken as given in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Gauge`, so the uniqueness there extends
-from a moved section `h • s` to any second isotropic section through the same orbits. Over a
-star-convex open set `D` of values, two systems of isotropic action-angle data `(s, λ, A)` and
-`(s', λ', A')`, whose sections pass through the same orbits, are related by an integral affine
-change of the actions and an angle gauge,
+This supplies the move $`h` taken as given in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Gauge`, so the uniqueness there
+extends from a moved section $`h \cdot s` to any second isotropic section through the same orbits.
+Over a star-convex open set $`D` of values, two systems of isotropic action-angle data
+$`(s, \lambda, A)` and $`(s', \lambda', A')`, whose sections pass through the same orbits, are
+related by an integral affine change of the actions and an angle gauge,
 
-`A' = P A + b` and `Ψ'(θ, c) = Ψ(θ P + g(c), c)` with `∑ᵢ gᵢ dAᵢ = dS`
+$`A' = P A + b` and $`\Psi'(\theta, c) = \Psi(\theta P + g(c), c)` with $`\sum_i g_i \, dA_i = dS`
 
-(`exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`). In action-angle coordinates `(θ, I)` this is the change
-`(θ, I) ↦ (P⁻ᵀ (θ + ∂φ/∂I), P I + b)` for a function `φ` of the actions.
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq)}`exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`). In action-angle coordinates
+$`(\theta, I)` this is the change
+$`(\theta, I) \mapsto (P^{-T} (\theta + \partial\varphi/\partial I), P I + b)` for a function
+$`\varphi` of the actions.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `exists_contDiffOn_hamiltonianFlowAction_section_eq`: a `Cⁿ` section through the orbits of `s`
-  over a simply connected set of values is `h • s` for a `Cⁿ` map `h`.
-* `exists_eq_add_of_hamiltonianFlowAction_section_eq`: two continuous such maps differ by a single
-  period.
-* `exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq`: action-angle data along
-  two isotropic sections through the same orbits are unique up to integral affine changes and angle
-  gauge.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hamiltonianFlowAction_section_eq)}`exists_contDiffOn_hamiltonianFlowAction_section_eq`:
+  a $`C^n` section through the orbits of $`s` over a simply connected set of values is $`h \cdot s`
+  for a $`C^n` map $`h`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_add_of_hamiltonianFlowAction_section_eq)}`exists_eq_add_of_hamiltonianFlowAction_section_eq`:
+  two continuous such maps differ by a single period.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq)}`exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq`:
+  action-angle data along two isotropic sections through the same orbits are unique up to integral
+  affine changes and angle gauge.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (Lagrangian sections and the ambiguity of action-angle coordinates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33 (the
   lifting criterion).
 -/
 
@@ -114,12 +124,12 @@ variable {U : TopologicalSpace.Opens (ι → ℝ)} {Λ : Type*} [AddCommGroup Λ
 include hσ hF hcomm hc hstab hcont hinj
 
 include hper hFs in
-/-- **A section through the same orbits is a move by the flows.** On a manifold of dimension
-`2 · |ι|`, let `s` be a smooth section of `F` over a simply connected open set `U` of values, and
-`P` a continuous family of full lattices over `U` whose lattice at `c` is exactly the group of
-periods of `s c`. Let `s'` be a `Cⁿ` map on `U` with `s' c` in the orbit of `s c` under the flows
-for every `c ∈ U`. Then there is a `Cⁿ` map `h` on `U` with `s' c = h(c) • s c` for every
-`c ∈ U`. -/
+/-- *A section through the same orbits is a move by the flows.* On a manifold of dimension
+$`2 \cdot |\iota|`, let {lean}`s` be a smooth section of {lean}`F` over a simply connected open set
+{lean}`U` of values, and {lean}`P` a continuous family of full lattices over {lean}`U` whose lattice
+at $`c` is exactly the group of periods of $`s(c)`. Let {lean}`s'` be a $`C^n` map on {lean}`U` with
+$`s'(c)` in the orbit of $`s(c)` under the flows for every $`c \in U`. Then there is a $`C^n` map
+$`h` on {lean}`U` with $`s' c = h(c) \cdot s c` for every $`c \in U`. -/
 theorem exists_contDiffOn_hamiltonianFlowAction_section_eq
     (hdim : 2 * Fintype.card ι = finrank ℝ E) (hU : IsSimplyConnected (U : Set (ι → ℝ)))
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s U) {n : ℕ∞} (hs' : ContMDiffOn 𝓘(ℝ, ι → ℝ) I n s' U)
@@ -165,11 +175,12 @@ theorem exists_contDiffOn_hamiltonianFlowAction_section_eq
     (hhc.prodMk continuousOn_id)).1 (hs'.congr fun c hcU ↦ (hhs c hcU).symm)
   exact contMDiffOn_iff_contDiffOn.1 (contMDiff_fst.comp_contMDiffOn hg)
 
-/-- **The move between two sections is unique up to a period.** Let `U` be a preconnected open set
-of values, `s` a map from `U` to `M`, and `P` a continuous family of lattices over `U` whose lattice
-at `c` contains every period of `s c`. If two continuous maps `h` and `h'` on `U` move `s` to the
-same map, `h'(c) • s c = h(c) • s c`, then they differ by a single lattice vector:
-`h' c = h c + P c l` for one `l : Λ` and every `c ∈ U`. -/
+/-- *The move between two sections is unique up to a period.* Let {lean}`U` be a preconnected open
+set of values, {lean}`s` a map from {lean}`U` to {lean}`M`, and {lean}`P` a continuous family of
+lattices over {lean}`U` whose lattice at $`c` contains every period of $`s(c)`. If two continuous
+maps {lean}`h` and {lean}`h'` on {lean}`U` move {lean}`s` to the same map,
+$`h'(c) \cdot s c = h(c) \cdot s c`, then they differ by a single lattice vector:
+$`h'(c) = h(c) + P(c)(l)` for one $`l : \Lambda` and every $`c \in U`. -/
 theorem exists_eq_add_of_hamiltonianFlowAction_section_eq
     (hU : IsPreconnected (U : Set (ι → ℝ))) {h h' : (ι → ℝ) → ι → ℝ} (hh : ContinuousOn h U)
     (hh' : ContinuousOn h' U)
@@ -189,21 +200,25 @@ end Lift
 
 /-! ### Uniqueness of action-angle data along two sections -/
 
-/-- **Action-angle data along two sections are unique up to integral affine changes and angle
-gauge.** On a manifold of dimension `2 · |ι|`, let `s` be a smooth isotropic section of `F` over a
-star-convex open set `D` of values, and `s'` a `C¹` isotropic map on `D` with `s' c` in the orbit
-of `s c` under the flows for every `c ∈ D`. Let `λ⁽ⁱ⁾` and `λ'⁽ⁱ⁾` be continuous families of
-vectors on `D`, the `λ⁽ⁱ⁾(c)` linearly independent, with action variables `A` and `A'`:
-`dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` and `dA'ᵢ = (2π)⁻¹ ∑ⱼ λ'⁽ⁱ⁾ⱼ dcⱼ`. Suppose both describe the period
-lattice: for every `c ∈ D`, the periods of `s c` form `2π (DA_c)ᵀ ℤ^ι`, and those of `s' c` form
-`2π (DA'_c)ᵀ ℤ^ι`. Then there are `P ∈ GL(ι, ℤ)`, `b : ι → ℝ`, a `C²` function `S` on `D` and
-angle shifts `g(c)` such that on `D`
+/-- *Action-angle data along two sections are unique up to integral affine changes and angle gauge.*
+On a manifold of dimension $`2 \cdot |\iota|`, let {lean}`s` be a smooth isotropic section of
+{lean}`F` over a star-convex open set {lean}`D` of values, and {lean}`s'` a $`C^1` isotropic map on
+{lean}`D` with $`s'(c)` in the orbit of $`s(c)` under the flows for every $`c \in D`. Let
+$`\lambda^{(i)}` and $`\lambda'^{(i)}` be continuous families of vectors on {lean}`D`, the
+$`\lambda^{(i)}(c)` linearly independent, with action variables {lean}`A` and {lean}`A'`:
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` and
+$`dA'_i = (2\pi)^{-1} \sum_j \lambda'^{(i)}_j \, dc_j`. Suppose both describe the period lattice:
+for every $`c \in D`, the periods of $`s(c)` form $`2\pi (DA_c)^{T} \mathbb{Z}^\iota`, and those of
+$`s'(c)` form $`2\pi (DA'_c)^{T} \mathbb{Z}^\iota`. Then there are
+$`P \in \operatorname{GL}(\iota, \mathbb{Z})`, $`b : \iota \to \mathbb{R}`, a $`C^2` function $`S`
+on {lean}`D` and angle shifts $`g(c)` such that on {lean}`D`
 
-* the actions change by the integral affine map `A' = P A + b`;
-* the periods change by `λ'⁽ⁱ⁾ = ∑ₖ Pᵢₖ λ⁽ᵏ⁾`;
-* the angle shift is a gradient in the actions: `∑ᵢ gᵢ dAᵢ = dS`, that is `g = ∂S/∂I`;
-* the angle maps `Ψ` of `(s, λ)` and `Ψ'` of `(s', λ')` are related by
-  `Ψ'(θ, c) = Ψ(θ P + g(c), c)`. -/
+* the actions change by the integral affine map $`A' = P A + b`;
+* the periods change by $`\lambda'^{(i)} = \sum_k P_{ik} \lambda^{(k)}`;
+* the angle shift is a gradient in the actions: $`\sum_i g_i \, dA_i = dS`, that is
+  $`g = \partial S/\partial I`;
+* the angle maps $`\Psi` of $`(s, \lambda)` and $`\Psi'` of $`(s', \lambda')` are related by
+  $`\Psi'(\theta, c) = \Psi(\theta P + g(c), c)`. -/
 theorem exists_eq_mulVec_add_and_angleMap_eq_of_exists_hamiltonianFlowAction_eq [DecidableEq ι]
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {D : Set (ι → ℝ)} {c₀ : ι → ℝ} (hDo : IsOpen D)
     (hD : StarConvex ℝ c₀ D) (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s D) (hFs : ∀ c ∈ D, F (s c) = c)

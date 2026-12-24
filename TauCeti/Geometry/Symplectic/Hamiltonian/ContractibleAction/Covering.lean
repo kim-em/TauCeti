@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Covering
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak exactness descends along coverings
 
-Let `p : M' → M` be a surjective covering map which is a `C²` local diffeomorphism, and let `φ`
-be a two-form on `M`. If the pullback `p^* φ` is weakly exact (`TauCeti.IsWeaklyExact`), the
-vanishing over every `C²` cylinder between two constant loops, then so is `φ`
-(`TauCeti.IsWeaklyExact.of_mpullback`). The companion statement for the other formulation of the
-area half of symplectic asphericity, vanishing on spheres, is
-`TauCeti.VanishesOnSpheres.of_mpullback`.
+Let $`p : M' \to M` be a surjective covering map which is a $`C^2` local diffeomorphism, and let
+$`\varphi` be a two-form on $`M`. If the pullback $`p^* \varphi` is weakly exact
+({name}`TauCeti.IsWeaklyExact`), the vanishing over every $`C^2` cylinder between two constant
+loops, then so is $`\varphi` ({forward}`TauCeti.IsWeaklyExact.of_mpullback`). The companion
+statement for the other formulation of the area half of symplectic asphericity, vanishing on
+spheres, is
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Covering")}`TauCeti.VanishesOnSpheres.of_mpullback`.
 
-The plane is simply connected, so a cylinder `w : ℝ × ℝ → M` lifts to a map `f : ℝ × ℝ → M'` with
-`p ∘ f = w`, as smooth as `w` (`IsCoveringMap.exists_contMDiff_lift`), and the integral of `φ` over
-`w` is that of `p^* φ` over `f`. The lift is again a cylinder between two constant loops: along
-each end it is a lift of a constant map, and it is periodic since its translate is a lift of the
-same map that agrees with it at one point, and two lifts through a covering map that agree at one
-point of a connected space agree everywhere.
+The plane is simply connected, so a cylinder $`w : \mathbb{R} \times \mathbb{R} \to M` lifts to a
+map $`f : \mathbb{R} \times \mathbb{R} \to M'` with $`p \circ f = w`, as smooth as $`w`
+({name}`IsCoveringMap.exists_contMDiff_lift`), and the integral of $`\varphi` over $`w` is that of
+$`p^* \varphi` over $`f`. The lift is again a cylinder between two constant loops: along each end it
+is a lift of a constant map, and it is periodic since its translate is a lift of the same map that
+agrees with it at one point, and two lifts through a covering map that agree at one point of a
+connected space agree everywhere.
 
-The main application is to a manifold `M` whose universal cover, or some covering space, carries a
+The main application is to a manifold $`M` whose universal cover, or some covering space, carries a
 primitive of the pulled back form, such as a torus with an invariant form, covered by a vector space
 on which every constant two-form is exact.
 
 ## Main results
 
-* `TauCeti.IsWeaklyExact.of_mpullback`: a form whose pullback along a covering local
+* {forward}`TauCeti.IsWeaklyExact.of_mpullback`: a form whose pullback along a covering local
   diffeomorphism is weakly exact is weakly exact.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   the chapter on Floer homology (symplectically aspherical manifolds).
 -/
 
@@ -55,10 +60,10 @@ variable {E H M E' H' M' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : M' → M} {φ : RoughForm I M F 2}
 
-/-- **Weak exactness descends along coverings.** If `p` is a surjective covering map and a `C²`
-local diffeomorphism, and the pullback `p^* φ` is weakly exact, then so is `φ`: a sphere in `M`,
-a cylinder between two constant loops, lifts to a sphere in `M'` over which the two integrals
-agree. -/
+/-- *Weak exactness descends along coverings.* If {lean}`p` is a surjective covering map and a
+$`C^2` local diffeomorphism, and the pullback $`p^* \varphi` is weakly exact, then so is {lean}`φ`:
+a sphere in {lean}`M`, a cylinder between two constant loops, lifts to a sphere in {lean}`M'` over
+which the two integrals agree. -/
 theorem IsWeaklyExact.of_mpullback (hcover : IsCoveringMap p) (hsurj : Function.Surjective p)
     (hp : IsLocalDiffeomorph I' I 2 p) (h : IsWeaklyExact (TauCeti.mpullback I' I p φ)) :
     IsWeaklyExact φ := by

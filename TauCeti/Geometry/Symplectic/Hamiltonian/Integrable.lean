@@ -17,77 +17,85 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.RegularValue.Factorization
 import TauCeti.Geometry.Symplectic.Hamiltonian.Bracket
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First integrals and completely integrable systems
 
-Let `σ` be a nondegenerate two-form on a manifold `M`, with the conventions `ι_{X_f} σ = df` and
-`{f, g} = σ(X_f, X_g) = df(X_g)`. A function `g` is a **first integral** of a Hamiltonian `f`
-when `{g, f} = 0` (`TauCeti.SmoothTwoForm.IsFirstIntegral`), that is when `g` is stationary along
-the Hamiltonian vector field `X_f`. A first integral which is differentiable at every point of an
-integral curve of `X_f` is constant along that curve
-(`TauCeti.SmoothTwoForm.IsFirstIntegral.apply_eq_of_isMIntegralCurve`). More generally a function
-`g` evolves along an integral curve `γ` of `X_f` by `d/dt g (γ t) = {g, f} (γ t)`
-(`TauCeti.SmoothTwoForm.hasDerivAt_comp_of_isMIntegralCurveAt`). Conversely, when `M` is a
-boundaryless Banach manifold on which every flat map of `σ` is invertible, local integral curves
-of `X_f` pass through every point when `f` is `C²`, so the first integrals of `f` are exactly the
-differentiable functions constant along every integral curve of `X_f` on an open interval
-(`TauCeti.SmoothTwoForm.isFirstIntegral_iff_forall_isMIntegralCurveOn_of_isInvertible`). This
-holds in particular for a nondegenerate form on a finite-dimensional manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn`). Being a
-first integral is a symmetric relation, by antisymmetry of the Poisson bracket. By **Poisson's
-theorem**, when `σ` is moreover closed the Poisson bracket of two `C²` first integrals of a `C²`
-Hamiltonian is again a first integral
-(`TauCeti.SmoothTwoForm.IsFirstIntegral.poissonBracket_of_isInvertible`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_poissonBracket`); this is the Jacobi
+Let $`\sigma` be a nondegenerate two-form on a manifold $`M`, with the conventions
+$`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. A function $`g` is a *first
+integral* of a Hamiltonian $`f` when $`\{g, f\} = 0`
+({forward}`TauCeti.SmoothTwoForm.IsFirstIntegral`), that is when $`g` is stationary along the
+Hamiltonian vector field $`X_f`. A first integral which is differentiable at every point of an
+integral curve of $`X_f` is constant along that curve
+({forward}`TauCeti.SmoothTwoForm.IsFirstIntegral.apply_eq_of_isMIntegralCurve`). More generally a
+function $`g` evolves along an integral curve $`\gamma` of $`X_f` by
+$`\frac{d}{dt} g(\gamma(t)) = \{g, f\}(\gamma(t))`
+({forward}`TauCeti.SmoothTwoForm.hasDerivAt_comp_of_isMIntegralCurveAt`). Conversely, when $`M` is a
+boundaryless Banach manifold on which every flat map of $`\sigma` is invertible, local integral
+curves of $`X_f` pass through every point when $`f` is $`C^2`, so the first integrals of $`f` are
+exactly the differentiable functions constant along every integral curve of $`X_f` on an open
+interval
+({forward}`TauCeti.SmoothTwoForm.isFirstIntegral_iff_forall_isMIntegralCurveOn_of_isInvertible`).
+This holds in particular for a nondegenerate form on a finite-dimensional manifold
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn`).
+Being a first integral is a symmetric relation, by antisymmetry of the Poisson bracket. By
+*Poisson's theorem*, when $`\sigma` is moreover closed the Poisson bracket of two $`C^2` first
+integrals of a $`C^2` Hamiltonian is again a first integral
+({forward}`TauCeti.SmoothTwoForm.IsFirstIntegral.poissonBracket_of_isInvertible`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_poissonBracket`); this is the Jacobi
 identity of the Poisson bracket.
 
-A **completely integrable system** on a `2n`-dimensional manifold is given by its **momentum
-map**, a smooth map `F : M → (ι → ℝ)` whose `n` components `F_i`, the **integrals** of the system,
-are pairwise in involution, `{F_i, F_j} = 0`, and have differentials `dF_i` independent on a dense
-set of points (`TauCeti.SmoothTwoForm.IsIntegrableSystem`). Smoothness and involution alone make
-`F` a momentum map (`TauCeti.SmoothTwoForm.IsMomentumMap`,
-`TauCeti.SmoothTwoForm.IsIntegrableSystem.isMomentumMap`). Independence at `x` means that
-`dF_x : T_x M → ℝⁿ` is surjective, that is `x` is a regular point of `F`. The regular points form
-an open set, so they form a dense open set
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.isOpen_setOf_isRegularPoint`).
+A *completely integrable system* on a $`2n`-dimensional manifold is given by its *momentum map*, a
+smooth map $`F : M \to (\iota \to \mathbb{R})` whose $`n` components $`F_i`, the *integrals* of the
+system, are pairwise in involution, $`\{F_i, F_j\} = 0`, and have differentials $`dF_i` independent
+on a dense set of points ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem`). Smoothness and
+involution alone make $`F` a momentum map ({name}`TauCeti.SmoothTwoForm.IsMomentumMap`,
+{forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isMomentumMap`). Independence at $`x` means that
+$`dF_x : T_x M \to \mathbb{R}^n` is surjective, that is $`x` is a regular point of $`F`. The regular
+points form an open set, so they form a dense open set
+({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isOpen_setOf_isRegularPoint`).
 
-At a regular point `x`, the kernel of `dF_x`, the tangent space of the common level of the `F_i`,
-is Lagrangian (`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangian_ker_mfderiv`). A function
-`f` Poisson-commutes at `x` with every `F_i` exactly when its differential vanishes on this
-kernel (`TauCeti.SmoothTwoForm.IsIntegrableSystem.ker_mfderiv_le_ker_iff`): a Hamiltonian belongs
-to the system exactly when, at regular points, its differential is a combination of the `dF_i`.
-Such a function is then locally a function of the integrals: near a regular point `x`, a `C^n`
-function `f` Poisson-commuting with every `F_i` is `ψ ∘ F` with `ψ` of class `C^n` at `F x`
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eventuallyEq_comp`). On an open set of regular
-points whose fibres under `F` are connected, it is a single such function of `F`
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp`); on disconnected fibres it may take
-different values on different components. At every point, the functions `ℓ ∘ F`, for `ℓ` a
-linear functional on `ℝ^ι`, pairwise Poisson-commute
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.poissonBracket_comp_eq_zero`).
+At a regular point $`x`, the kernel of $`dF_x`, the tangent space of the common level of the $`F_i`,
+is Lagrangian ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangian_ker_mfderiv`). A
+function $`f` Poisson-commutes at $`x` with every $`F_i` exactly when its differential vanishes on
+this kernel ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.ker_mfderiv_le_ker_iff`): a
+Hamiltonian belongs to the system exactly when, at regular points, its differential is a combination
+of the $`dF_i`. Such a function is then locally a function of the integrals: near a regular point
+$`x`, a $`C^n` function $`f` Poisson-commuting with every $`F_i` is $`\psi \circ F` with $`\psi` of
+class $`C^n` at $`F(x)`
+({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eventuallyEq_comp`). On an open set of
+regular points whose fibres under $`F` are connected, it is a single such function of $`F`
+({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eqOn_comp`); on disconnected fibres it
+may take different values on different components. At every point, the functions
+$`\mathcal{l} \circ F`, for $`\mathcal{l}` a linear functional on $`\mathbb{R}^{\iota}`, pairwise
+Poisson-commute ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.poissonBracket_comp_eq_zero`).
 
 Integrability does not depend on coordinates: it is preserved by pulling back along a local
 diffeomorphism which pulls the form back to the form, such as a symplectomorphism
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.comp_isLocalDiffeomorph`), and by reparametrizing the
-values of `F` by a smooth map with surjective derivatives between spaces of the same dimension
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.comp_left`).
+({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.comp_isLocalDiffeomorph`), and by
+reparametrizing the values of $`F` by a smooth map with surjective derivatives between spaces of the
+same dimension ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.comp_left`).
 
-The energy `(q² + p²) / 2` of the harmonic oscillator on the plane is an integrable system with a
-single critical point (`TauCeti.isIntegrableSystem_harmonicOscillator`).
+The energy $`(q^2 + p^2) / 2` of the harmonic oscillator on the plane is an integrable system with a
+single critical point ({forward}`TauCeti.isIntegrableSystem_harmonicOscillator`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsFirstIntegral σ f g`: `g` is a first integral of the Hamiltonian `f`.
-* `TauCeti.SmoothTwoForm.IsIntegrableSystem σ F`: `F` is the momentum map of a completely
-  integrable system.
+* {forward_lean}`TauCeti.SmoothTwoForm.IsFirstIntegral σ f g`: $`g` is a first integral of the
+  Hamiltonian $`f`.
+* {forward_lean}`TauCeti.SmoothTwoForm.IsIntegrableSystem σ F`: $`F` is the momentum map of a
+  completely integrable system.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 40 and 49.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.
-* Á. Pelayo and S. Vu Ngoc, *Symplectic theory of completely integrable Hamiltonian systems*,
+* Á. Pelayo and S. Vu Ngoc, _Symplectic theory of completely integrable Hamiltonian systems_,
   Bull. Amer. Math. Soc. (N.S.) 48 (2011), 409–455 (the momentum map of an integrable system).
 * A. V. Bolsinov and A. T. Fomenko, *Integrable Hamiltonian Systems: Geometry, Topology,
   Classification*, Chapman & Hall/CRC, 2004 (the momentum mapping of an integrable system).
@@ -108,19 +116,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### First integrals -/
 
-/-- A function `g` is a **first integral** of the Hamiltonian `f` when the Poisson bracket
-`{g, f}` vanishes everywhere. This says that `g` is stationary along the Hamiltonian vector field
-of `f` (`TauCeti.SmoothTwoForm.isFirstIntegral_iff_mvfderiv`), so that `g` is constant
-along every integral curve of the Hamiltonian vector field of `f` on which `g` is differentiable
-(`TauCeti.SmoothTwoForm.IsFirstIntegral.apply_eq_of_isMIntegralCurveOn`). -/
+/-- A function {lean}`g` is a *first integral* of the Hamiltonian {lean}`f` when the Poisson bracket
+$`\{g, f\}` vanishes everywhere. This says that {lean}`g` is stationary along the Hamiltonian vector
+field of {lean}`f` ({forward}`TauCeti.SmoothTwoForm.isFirstIntegral_iff_mvfderiv`), so that
+{lean}`g` is constant along every integral curve of the Hamiltonian vector field of {lean}`f` on
+which {lean}`g` is differentiable
+({forward}`TauCeti.SmoothTwoForm.IsFirstIntegral.apply_eq_of_isMIntegralCurveOn`). -/
 def IsFirstIntegral (σ : SmoothTwoForm I M) (f g : M → ℝ) : Prop :=
   ∀ x, σ.poissonBracket g f x = 0
 
 theorem isFirstIntegral_iff : σ.IsFirstIntegral f g ↔ ∀ x, σ.poissonBracket g f x = 0 :=
   Iff.rfl
 
-/-- Being a first integral is symmetric: `g` is a first integral of `f` exactly when `f` is a
-first integral of `g`. -/
+/-- Being a first integral is symmetric: {lean}`g` is a first integral of {lean}`f` exactly when
+{lean}`f` is a first integral of {lean}`g`. -/
 theorem isFirstIntegral_comm : σ.IsFirstIntegral f g ↔ σ.IsFirstIntegral g f := by
   simp only [isFirstIntegral_iff, ← neg_poissonBracket σ g f, neg_eq_zero]
 
@@ -155,9 +164,10 @@ theorem IsFirstIntegral.const_smul (hg : σ.IsFirstIntegral f g) (c : ℝ) :
     σ.IsFirstIntegral f (c • g) := fun x ↦ by
   rw [poissonBracket_const_smul_left, hg x, smul_zero]
 
-/-- **Poisson's theorem.** On a Banach manifold, if `σ` is closed and every flat map of `σ` is
-invertible, the Poisson bracket `{g, k}` of two first integrals `g` and `k` of `f` is a first
-integral of `f`, for `C²` functions `f`, `g` and `k`. -/
+/-- *Poisson's theorem.* On a Banach manifold, if {lean}`σ` is closed and every flat map of
+{lean}`σ` is invertible, the Poisson bracket $`\{g, k\}` of two first integrals {lean}`g` and
+{lean}`k` of {lean}`f` is a first integral of {lean}`f`, for $`C^2` functions {lean}`f`, {lean}`g`
+and {lean}`k`. -/
 theorem IsFirstIntegral.poissonBracket_of_isInvertible [CompleteSpace E]
     (hg : σ.IsFirstIntegral f g) (hk : σ.IsFirstIntegral f k)
     (hflat : ∀ x, (σ.flat x).IsInvertible) (hσ : σ.IsClosed) (hf' : ContMDiff I 𝓘(ℝ) 2 f)
@@ -170,22 +180,23 @@ theorem IsFirstIntegral.poissonBracket_of_isInvertible [CompleteSpace E]
     poissonBracket_const_left] at h
   linarith
 
-/-- **Poisson's theorem.** For a nondegenerate closed form on a finite-dimensional manifold, the
-Poisson bracket `{g, k}` of two first integrals `g` and `k` of `f` is a first integral of `f`, for
-`C²` functions `f`, `g` and `k`. -/
+/-- *Poisson's theorem.* For a nondegenerate closed form on a finite-dimensional manifold, the
+Poisson bracket $`\{g, k\}` of two first integrals {lean}`g` and {lean}`k` of {lean}`f` is a first
+integral of {lean}`f`, for $`C^2` functions {lean}`f`, {lean}`g` and {lean}`k`. -/
 theorem IsNondegenerate.isFirstIntegral_poissonBracket [FiniteDimensional ℝ E]
     (hσ : σ.IsNondegenerate) (hσc : σ.IsClosed) (hg : σ.IsFirstIntegral f g)
     (hk : σ.IsFirstIntegral f k) (hf' : ContMDiff I 𝓘(ℝ) 2 f) (hg' : ContMDiff I 𝓘(ℝ) 2 g)
     (hk' : ContMDiff I 𝓘(ℝ) 2 k) : σ.IsFirstIntegral f (σ.poissonBracket g k) :=
   hg.poissonBracket_of_isInvertible hk hσ.isInvertible_flat hσc hf' hg' hk'
 
-/-- A first integral of `f` is a function stationary along the Hamiltonian vector field of `f`. -/
+/-- A first integral of {lean}`f` is a function stationary along the Hamiltonian vector field of
+{lean}`f`. -/
 theorem isFirstIntegral_iff_mvfderiv :
     σ.IsFirstIntegral f g ↔ ∀ x, mvfderiv I g x (σ.hamiltonianVectorField f x) = 0 := by
   simp only [isFirstIntegral_iff, σ.poissonBracket_eq_mvfderiv]
 
-/-- **Conservation of first integrals.** A first integral `g` of `f`, differentiable along an
-integral curve of the Hamiltonian vector field of `f` on an interval of times (or any
+/-- *Conservation of first integrals.* A first integral {lean}`g` of {lean}`f`, differentiable along
+an integral curve of the Hamiltonian vector field of {lean}`f` on an interval of times (or any
 preconnected set of times), is constant along that curve. -/
 theorem IsFirstIntegral.apply_eq_of_isMIntegralCurveOn (hg : σ.IsFirstIntegral f g) {γ : ℝ → M}
     {s : Set ℝ} (hs' : IsPreconnected s)
@@ -195,9 +206,9 @@ theorem IsFirstIntegral.apply_eq_of_isMIntegralCurveOn (hg : σ.IsFirstIntegral 
   hγ.apply_eq_of_mvfderiv_apply_eq_zero hs' hgγ
     (fun u _ ↦ isFirstIntegral_iff_mvfderiv.1 hg (γ u)) ht₀ ht
 
-/-- **Conservation of first integrals** along a global integral curve: a first integral of `f`,
-differentiable along an integral curve of the Hamiltonian vector field of `f`, is constant along
-that curve. -/
+/-- *Conservation of first integrals* along a global integral curve: a first integral of {lean}`f`,
+differentiable along an integral curve of the Hamiltonian vector field of {lean}`f`, is constant
+along that curve. -/
 theorem IsFirstIntegral.apply_eq_of_isMIntegralCurve (hg : σ.IsFirstIntegral f g) {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ (σ.hamiltonianVectorField f))
     (hgγ : ∀ t, MDifferentiableAt I 𝓘(ℝ) g (γ t)) (s t : ℝ) :
@@ -205,9 +216,9 @@ theorem IsFirstIntegral.apply_eq_of_isMIntegralCurve (hg : σ.IsFirstIntegral f 
   hg.apply_eq_of_isMIntegralCurveOn isPreconnected_univ (hγ.isMIntegralCurveOn _)
     (fun t _ ↦ hgγ t) (Set.mem_univ s) (Set.mem_univ t)
 
-/-- **Evolution of an observable.** Along an integral curve `γ` of the Hamiltonian vector field of
-`f`, a function `g` differentiable at `γ t` evolves by the Poisson bracket:
-`d/dt g (γ t) = {g, f} (γ t)`. -/
+/-- *Evolution of an observable.* Along an integral curve {lean}`γ` of the Hamiltonian vector field
+of {lean}`f`, a function {lean}`g` differentiable at {lean}`γ t` evolves by the Poisson bracket:
+$`\frac{d}{dt} g(\gamma(t)) = \{g, f\}(\gamma(t))`. -/
 theorem hasDerivAt_comp_of_isMIntegralCurveAt {γ : ℝ → M} {t : ℝ}
     (hγ : IsMIntegralCurveAt γ (σ.hamiltonianVectorField f) t)
     (hg : MDifferentiableAt I 𝓘(ℝ) g (γ t)) :
@@ -215,10 +226,10 @@ theorem hasDerivAt_comp_of_isMIntegralCurveAt {γ : ℝ → M} {t : ℝ}
   rw [σ.poissonBracket_eq_mvfderiv]
   exact Manifold.hasDerivAt_comp_curve hg hγ.hasMFDerivAt
 
-/-- **First integrals are the functions constant along Hamiltonian trajectories.** On a
-boundaryless Banach manifold on which every flat map of `σ` is invertible, a differentiable
-function `g` is a first integral of a `C²` Hamiltonian `f` exactly when `g` is constant along
-every integral curve of the Hamiltonian vector field of `f` on an open interval. -/
+/-- *First integrals are the functions constant along Hamiltonian trajectories.* On a boundaryless
+Banach manifold on which every flat map of {lean}`σ` is invertible, a differentiable function
+{lean}`g` is a first integral of a $`C^2` Hamiltonian {lean}`f` exactly when {lean}`g` is constant
+along every integral curve of the Hamiltonian vector field of {lean}`f` on an open interval. -/
 theorem isFirstIntegral_iff_forall_isMIntegralCurveOn_of_isInvertible [CompleteSpace E]
     [BoundarylessManifold I M] (hσ : ∀ x, (σ.flat x).IsInvertible)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : MDifferentiable I 𝓘(ℝ) g) :
@@ -229,10 +240,10 @@ theorem isFirstIntegral_iff_forall_isMIntegralCurveOn_of_isInvertible [CompleteS
   exact forall_mvfderiv_apply_eq_zero_iff_forall_isMIntegralCurveOn
     (contMDiff_hamiltonianVectorField_of_isInvertible hσ (n := 1) (by simp) hf) hg
 
-/-- **First integrals are the functions constant along Hamiltonian trajectories.** On a
-finite-dimensional boundaryless manifold with a nondegenerate form, a differentiable function `g`
-is a first integral of a `C²` Hamiltonian `f` exactly when `g` is constant along every integral
-curve of the Hamiltonian vector field of `f` on an open interval. -/
+/-- *First integrals are the functions constant along Hamiltonian trajectories.* On a
+finite-dimensional boundaryless manifold with a nondegenerate form, a differentiable function
+{lean}`g` is a first integral of a $`C^2` Hamiltonian {lean}`f` exactly when {lean}`g` is constant
+along every integral curve of the Hamiltonian vector field of {lean}`f` on an open interval. -/
 theorem IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn [FiniteDimensional ℝ E]
     [BoundarylessManifold I M] (hσ : σ.IsNondegenerate)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : MDifferentiable I 𝓘(ℝ) g) :
@@ -245,16 +256,17 @@ theorem IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn [FiniteDim
 
 variable {ι : Type*} [Fintype ι] {F : M → ι → ℝ} {x : M}
 
-/-- A smooth map `F : M → (ι → ℝ)` is a **completely integrable system** for the two-form `σ` on
-a manifold of dimension twice the number of components of `F`, when the components `F_i`
-Poisson-commute pairwise and their differentials are independent on a dense set: the regular
-points of `F`, at which `dF_x` is surjective, are dense. They then form a dense open set
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.isOpen_setOf_isRegularPoint`). The definition is
-meant for a nondegenerate form; the results about it assume nondegeneracy.
+/-- A smooth map $`F : M \to (\iota \to \mathbb{R})` is a *completely integrable system* for the
+two-form {lean}`σ` on a manifold of dimension twice the number of components of {lean}`F`, when the
+components $`F_i` Poisson-commute pairwise and their differentials are independent on a dense set:
+the regular points of {lean}`F`, at which $`dF_x` is surjective, are dense. They then form a dense
+open set ({forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isOpen_setOf_isRegularPoint`). The
+definition is meant for a nondegenerate form; the results about it assume nondegeneracy.
 
-The map `F` is the **momentum map** of the system, and its components `F_i` are its
-**integrals**. The first two conditions say that `F` is a momentum map
-(`TauCeti.SmoothTwoForm.IsMomentumMap`, `TauCeti.SmoothTwoForm.IsIntegrableSystem.isMomentumMap`).
+The map {lean}`F` is the *momentum map* of the system, and its components $`F_i` are its
+*integrals*. The first two conditions say that {lean}`F` is a momentum map
+({name}`TauCeti.SmoothTwoForm.IsMomentumMap`,
+{forward}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isMomentumMap`).
 -/
 structure IsIntegrableSystem [FiniteDimensional ℝ E] (σ : SmoothTwoForm I M) (F : M → ι → ℝ) :
     Prop where
@@ -272,7 +284,7 @@ namespace IsIntegrableSystem
 variable [FiniteDimensional ℝ E] (h : σ.IsIntegrableSystem F)
 include h
 
-/-- The map `F` of an integrable system is a momentum map: it is smooth, and its integrals
+/-- The map {lean}`F` of an integrable system is a momentum map: it is smooth, and its integrals
 Poisson-commute pairwise. -/
 theorem isMomentumMap : σ.IsMomentumMap F :=
   ⟨h.contMDiff, h.poissonBracket_eq_zero⟩
@@ -281,14 +293,14 @@ theorem isMomentumMap : σ.IsMomentumMap F :=
 theorem isFirstIntegral (i j : ι) : σ.IsFirstIntegral (F · i) (F · j) :=
   h.poissonBracket_eq_zero j i
 
-/-- **The regular points of an integrable system form an open set**, which is dense by
+/-- *The regular points of an integrable system form an open set*, which is dense by
 definition. -/
 theorem isOpen_setOf_isRegularPoint : IsOpen {x | IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x} :=
   TauCeti.isOpen_setOf_isRegularPoint h.contMDiff (by simp)
 
-/-- **Linear combinations of the integrals of an integrable system Poisson-commute**: for
-continuous linear functionals `ℓ` and `ℓ'` on `ℝ^ι`, the functions `ℓ ∘ F` and `ℓ' ∘ F`
-Poisson-commute everywhere. -/
+/-- *Linear combinations of the integrals of an integrable system Poisson-commute*: for continuous
+linear functionals {lean}`ℓ` and {lean}`ℓ'` on $`\mathbb{R}^{\iota}`, the functions
+$`\mathcal{l} \circ F` and $`\mathcal{l}' \circ F` Poisson-commute everywhere. -/
 theorem poissonBracket_comp_eq_zero (ℓ ℓ' : (ι → ℝ) →L[ℝ] ℝ) (x : M) :
     σ.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) x = 0 :=
   SmoothTwoForm.poissonBracket_comp_eq_zero ((h.contMDiff x).mdifferentiableAt (by simp))
@@ -297,16 +309,16 @@ theorem poissonBracket_comp_eq_zero (ℓ ℓ' : (ι → ℝ) →L[ℝ] ℝ) (x :
 variable (hσ : σ.IsNondegenerate)
 include hσ
 
-/-- **Regular common levels of an integrable system are Lagrangian.** At a regular point `x` the
-kernel of `dF_x` is a Lagrangian subspace of `T_x M`. -/
+/-- *Regular common levels of an integrable system are Lagrangian.* At a regular point {lean}`x` the
+kernel of $`dF_x` is a Lagrangian subspace of $`T_x M`. -/
 theorem isLagrangian_ker_mfderiv (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) :
     (hσ.symplecticFormAt x).IsLagrangian (mfderiv I 𝓘(ℝ, ι → ℝ) F x).ker :=
   (hσ.isLagrangian_ker_mfderiv_iff hx (h.poissonBracket_eq_zero · · x)).2
     h.two_mul_card_eq_finrank
 
-/-- **The functions in involution with an integrable system.** At a regular point `x`, a function
-`f` Poisson-commutes with every integral `F_i` exactly when its differential vanishes on the
-kernel of `dF_x`, that is when `df_x` is a linear combination of the `dF_i`. -/
+/-- *The functions in involution with an integrable system.* At a regular point {lean}`x`, a
+function {lean}`f` Poisson-commutes with every integral $`F_i` exactly when its differential
+vanishes on the kernel of $`dF_x`, that is when $`df_x` is a linear combination of the $`dF_i`. -/
 theorem ker_mfderiv_le_ker_iff (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (f : M → ℝ) :
     (mfderiv I 𝓘(ℝ, ι → ℝ) F x).ker ≤ (mvfderiv I f x).ker ↔
       ∀ i, σ.poissonBracket (F · i) f x = 0 := by
@@ -315,8 +327,8 @@ theorem ker_mfderiv_le_ker_iff (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x)
   simp only [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
     σ.poissonBracket_eq_neg_mvfderiv, neg_eq_zero]
 
-/-- A Hamiltonian `f` of which every integral `F_i` is a first integral has, at each regular
-point `x`, a differential vanishing on the kernel of `dF_x`. -/
+/-- A Hamiltonian {lean}`f` of which every integral $`F_i` is a first integral has, at each regular
+point {lean}`x`, a differential vanishing on the kernel of $`dF_x`. -/
 theorem ker_mfderiv_le_ker_of_isFirstIntegral (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x)
     (hf : ∀ i, σ.IsFirstIntegral f (F · i)) :
     (mfderiv I 𝓘(ℝ, ι → ℝ) F x).ker ≤ (mvfderiv I f x).ker :=
@@ -326,11 +338,11 @@ section Boundaryless
 
 variable [I.Boundaryless] {n : ℕ∞ω}
 
-/-- **Functions in involution with an integrable system are locally functions of its
-integrals.** On a boundaryless manifold, let `x` be a regular point of an integrable system `F`,
-and let `f` be `C^n` at `x`, with `0 < n ≤ ∞`. If near `x` the function `f` Poisson-commutes with
-every integral `F_i`, then near `x` it is `ψ ∘ F` for a function `ψ` of the values of the
-integrals which is `C^n` at `F x`. -/
+/-- *Functions in involution with an integrable system are locally functions of its integrals.* On a
+boundaryless manifold, let {lean}`x` be a regular point of an integrable system {lean}`F`, and let
+{lean}`f` be $`C^n` at {lean}`x`, with $`0 < n \le \infty`. If near {lean}`x` the function {lean}`f`
+Poisson-commutes with every integral $`F_i`, then near {lean}`x` it is $`\psi \circ F` for a
+function $`\psi` of the values of the integrals which is $`C^n` at {lean}`F x`. -/
 theorem exists_eventuallyEq_comp (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (hn : n ≠ 0)
     (hn' : n ≤ ∞) (hf : ContMDiffAt I 𝓘(ℝ) n f x)
     (hfF : ∀ᶠ y in 𝓝 x, ∀ i, σ.poissonBracket (F · i) f y = 0) :
@@ -339,11 +351,12 @@ theorem exists_eventuallyEq_comp (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F 
   filter_upwards [h.isOpen_setOf_isRegularPoint.mem_nhds hx, hfF] with y hy hyf
   simpa only [TauCeti.ker_mvfderiv] using (h.ker_mfderiv_le_ker_iff hσ hy f).2 hyf
 
-/-- **Functions in involution with an integrable system are functions of its integrals on sets
-with connected fibres.** On a boundaryless manifold, let `U` be an open set of regular points of
-an integrable system `F` such that each fibre `U ∩ F ⁻¹' {c}` is preconnected, and let `f` be
-`C^n` on `U`, with `0 < n ≤ ∞`. If `f` Poisson-commutes on `U` with every integral `F_i`, then on
-`U` it is `ψ ∘ F` for a single function `ψ` which is `C^n` at every value of `F` on `U`. -/
+/-- *Functions in involution with an integrable system are functions of its integrals on sets with
+connected fibres.* On a boundaryless manifold, let {lean}`U` be an open set of regular points of an
+integrable system {lean}`F` such that each fibre {forward_lean}`U ∩ F ⁻¹' {c}` is preconnected, and
+let {lean}`f` be $`C^n` on {lean}`U`, with $`0 < n \le \infty`. If {lean}`f` Poisson-commutes on
+{lean}`U` with every integral $`F_i`, then on {lean}`U` it is $`\psi \circ F` for a single function
+$`\psi` which is $`C^n` at every value of {lean}`F` on {lean}`U`. -/
 theorem exists_eqOn_comp {U : Set M} (hU : IsOpen U)
     (hreg : ∀ y ∈ U, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y) (hn : n ≠ 0) (hn' : n ≤ ∞)
     (hf : ContMDiffOn I 𝓘(ℝ) n f U)
@@ -372,10 +385,11 @@ variable {E₂ H₂ M₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E�
   [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂] {σ₂ : SmoothTwoForm I₂ M₂} {G : M₂ → ι → ℝ}
   {φ : M → M₂}
 
-/-- **Integrable systems are invariant under canonical transformations.** Let `φ` be a local
-diffeomorphism, such as a symplectomorphism, pulling a nondegenerate form `σ₂` back to `σ`. Then
-`G ∘ φ` is an integrable system for `σ` whenever `G` is one for `σ₂`. The manifold `M` is assumed
-nonempty, so that `φ` relates the dimensions of the two manifolds. -/
+/-- *Integrable systems are invariant under canonical transformations.* Let {lean}`φ` be a local
+diffeomorphism, such as a symplectomorphism, pulling a nondegenerate form {lean}`σ₂` back to
+{lean}`σ`. Then $`G \circ \varphi` is an integrable system for {lean}`σ` whenever {lean}`G` is one
+for {lean}`σ₂`. The manifold {lean}`M` is assumed nonempty, so that {lean}`φ` relates the dimensions
+of the two manifolds. -/
 theorem comp_isLocalDiffeomorph [Nonempty M] (h : σ₂.IsIntegrableSystem G)
     (hσ₂ : σ₂.IsNondegenerate) (hφ : IsLocalDiffeomorph I I₂ ∞ φ)
     (hφσ : SmoothForm.mpullback φ hφ.contMDiff σ₂ = σ) : σ.IsIntegrableSystem (G ∘ φ) where
@@ -409,9 +423,9 @@ end LocalDiffeomorph
 
 variable {κ : Type*} [Fintype κ] {ψ : (ι → ℝ) → κ → ℝ}
 
-/-- **Integrable systems are invariant under reparametrization.** If `ψ` is smooth at the values of
-an integrable system `F`, with surjective derivatives there, between spaces of the same dimension,
-then `ψ ∘ F` is an integrable system. -/
+/-- *Integrable systems are invariant under reparametrization.* If {lean}`ψ` is smooth at the values
+of an integrable system {lean}`F`, with surjective derivatives there, between spaces of the same
+dimension, then $`\psi \circ F` is an integrable system. -/
 theorem comp_left (h : σ.IsIntegrableSystem F) (hψ : ∀ x, ContDiffAt ℝ ∞ ψ (F x))
     (hψF : ∀ x, Surjective (fderiv ℝ ψ (F x))) (hκ : Fintype.card κ = Fintype.card ι) :
     σ.IsIntegrableSystem (ψ ∘ F) where
@@ -434,9 +448,10 @@ end SmoothTwoForm
 
 /-! ### Example: the harmonic oscillator -/
 
-/-- **The harmonic oscillator is completely integrable.** On the plane `ℝ × ℝ` with its standard
-symplectic form, the energy `(q² + p²) / 2` of the harmonic oscillator is an integrable system
-with one integral. Its only critical point is the origin, so its regular points are dense. -/
+/-- *The harmonic oscillator is completely integrable.* On the plane $`\mathbb{R} \times \mathbb{R}`
+with its standard symplectic form, the energy $`(q^2 + p^2) / 2` of the harmonic oscillator is an
+integrable system with one integral. Its only critical point is the origin, so its regular points
+are dense. -/
 theorem isIntegrableSystem_harmonicOscillator :
     (stdSymplecticForm (V := ℝ)).constSmooth.IsIntegrableSystem
       fun z : ℝ × ℝ ↦ fun _ : Fin 1 ↦ (z.1 ^ 2 + z.2 ^ 2) / 2 where
@@ -474,9 +489,9 @@ theorem isIntegrableSystem_harmonicOscillator :
     ring
   two_mul_card_eq_finrank := by simp
 
-/-- **The energy of the harmonic oscillator is proper.** The map `(q, p) ↦ (q² + p²) / 2` on the
-plane, the integrable system of `TauCeti.isIntegrableSystem_harmonicOscillator`, is a proper map:
-it grows like the square of the norm. -/
+/-- *The energy of the harmonic oscillator is proper.* The map $`(q, p) \mapsto (q^2 + p^2) / 2` on
+the plane, the integrable system of {name}`TauCeti.isIntegrableSystem_harmonicOscillator`, is a
+proper map: it grows like the square of the norm. -/
 theorem isProperMap_harmonicOscillator :
     IsProperMap fun z : ℝ × ℝ ↦ fun _ : Fin 1 ↦ (z.1 ^ 2 + z.2 ^ 2) / 2 := by
   refine isProperMap_iff_tendsto_cocompact.2 ⟨by fun_prop, ?_⟩

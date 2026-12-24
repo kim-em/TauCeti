@@ -8,73 +8,81 @@ module
 public import TauCeti.Geometry.Lie.FundamentalVectorField.Linear
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of a linear symplectic representation
 
-Let a Lie group `G` act smoothly and linearly on a finite-dimensional real symplectic vector space
-`(V, ω)` by linear symplectomorphisms, `ω (g • u) (g • w) = ω u w`. Each element `ξ` of the Lie
-algebra `𝔤` of `G` then acts on `V` by the linear vector field `ξ_V`
-(`TauCeti.fundamentalLinearMap`), which lies in the symplectic Lie algebra `sp(V, ω)`
-(`TauCeti.SymplecticForm.fundamentalLinearMap_mem_skewAdjointLieSubalgebra`). The **quadratic
-moment map** of the representation is
+Let a Lie group $`G` act smoothly and linearly on a finite-dimensional real symplectic vector space
+$`(V, \omega)` by linear symplectomorphisms, $`\omega (g \cdot u) (g \cdot w) = \omega u w`. Each
+element $`\xi` of the Lie algebra $`\mathfrak{g}` of $`G` then acts on $`V` by the linear vector
+field $`\xi_V` ({name}`TauCeti.fundamentalLinearMap`), which lies in the symplectic Lie algebra
+$`sp(V, \omega)`
+({forward}`TauCeti.SymplecticForm.fundamentalLinearMap_mem_skewAdjointLieSubalgebra`). The
+*quadratic moment map* of the representation is
 
-`μ(v)(ξ) = ½ ω(ξ_V v, v)`
+$`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)`
 
-(`TauCeti.SymplecticForm.linearActionMomentMap`). Its component `μ_ξ` is the component
-`μ_{ξ_V}` of the moment map `TauCeti.SymplecticForm.linearMomentMap` of `sp(V, ω)` itself
-(`TauCeti.SymplecticForm.linearActionMomentMap_apply_eq_linearMomentMap`), so
-`d μ_ξ = ι_{ξ_V} ω`. Every element of `G` acts by a symplectomorphism of the constant form `ω`,
-and `μ` vanishes at the fixed point `0`, so `μ` is a coadjoint-equivariant group-level moment map
-(`TauCeti.SymplecticForm.isEquivariantMomentMap_linearActionMomentMap`):
+({forward}`TauCeti.SymplecticForm.linearActionMomentMap`). Its component $`\mu_{\xi}` is the
+component $`\mu_{\xi_V}` of the moment map {name}`TauCeti.SymplecticForm.linearMomentMap` of
+$`sp(V, \omega)` itself
+({forward}`TauCeti.SymplecticForm.linearActionMomentMap_apply_eq_linearMomentMap`), so
+$`d \mu_{\xi} = \iota_{\xi_V} \omega`. Every element of $`G` acts by a symplectomorphism of the
+constant form $`\omega`, and $`\mu` vanishes at the fixed point $`0`, so $`\mu` is a
+coadjoint-equivariant group-level moment map
+({forward}`TauCeti.SymplecticForm.isEquivariantMomentMap_linearActionMomentMap`):
 
-`μ (g • v) = Ad*_g (μ v)`.
+$`\mu(g \cdot v) = \operatorname{Ad}^*_g(\mu(v))`.
 
 For a commutative Lie group, such as a torus, the coadjoint action is trivial, so the quadratic
-moment map is invariant, `μ (g • v) = μ v`, and the representation is a Hamiltonian torus action
-(`TauCeti.SymplecticForm.hamiltonianTorusData_linearActionMomentMap`). For instance, the circle
-acting on `ℂⁿ` with integer weights is the standard model of a torus action near a fixed point.
+moment map is invariant, $`\mu (g \cdot v) = \mu v`, and the representation is a Hamiltonian torus
+action ({forward}`TauCeti.SymplecticForm.hamiltonianTorusData_linearActionMomentMap`). For instance,
+the circle acting on $`\mathbb{C}^n` with integer weights is the standard model of a torus action
+near a fixed point.
 
-This is the model moment map on the symplectic slice of a Hamiltonian action: at a point `p`, the
-stabilizer `G_p` acts linearly and symplectically on the symplectic normal space, and the local
-normal form of the action near the orbit of `p` is built from this quadratic moment map.
+This is the model moment map on the symplectic slice of a Hamiltonian action: at a point $`p`, the
+stabilizer $`G_p` acts linearly and symplectically on the symplectic normal space, and the local
+normal form of the action near the orbit of $`p` is built from this quadratic moment map.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.linearActionMomentMap I G ω`: the quadratic moment map
-  `μ(v)(ξ) = ½ ω(ξ_V v, v)` of a linear action of `G` on `(V, ω)`.
+* {forward}`TauCeti.SymplecticForm.linearActionMomentMap` applied to I, G and ω: the quadratic
+  moment map $`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)` of a linear action of $`G` on
+  $`(V, \omega)`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.contDiff_linearActionMomentMap_comp`: `v ↦ μ(v) ∘ R` is smooth, for
-  any linear action and any continuous linear map `R : X → 𝔤`.
-* `TauCeti.SymplecticForm.isClosed_setOf_linearActionMomentMap_eq_zero`: the zero level `μ⁻¹(0)`
-  is closed.
-* `TauCeti.SymplecticForm.fundamentalLinearMap_mem_skewAdjointLieSubalgebra`: for an action by
-  linear symplectomorphisms, each `ξ_V` lies in `sp(V, ω)`.
-* `TauCeti.SymplecticForm.mpullback_smul_constSmooth`: each element of `G` preserves the constant
-  two-form `ω`.
-* `TauCeti.SymplecticForm.isMomentMap_linearActionMomentMap`: `μ` is a moment map of the action of
-  `𝔤` by fundamental vector fields.
-* `TauCeti.SymplecticForm.isEquivariantMomentMap_linearActionMomentMap`: `μ` is a
+* {forward}`TauCeti.SymplecticForm.contDiff_linearActionMomentMap_comp`: $`v \mapsto \mu(v) \circ R`
+  is smooth, for any linear action and any continuous linear map $`R : X \to \mathfrak{g}`.
+* {forward}`TauCeti.SymplecticForm.isClosed_setOf_linearActionMomentMap_eq_zero`: the zero level
+  $`\mu^{-1}(0)` is closed.
+* {forward}`TauCeti.SymplecticForm.fundamentalLinearMap_mem_skewAdjointLieSubalgebra`: for an action
+  by linear symplectomorphisms, each $`\xi_V` lies in $`sp(V, \omega)`.
+* {forward}`TauCeti.SymplecticForm.mpullback_smul_constSmooth`: each element of $`G` preserves the
+  constant two-form $`\omega`.
+* {forward}`TauCeti.SymplecticForm.isMomentMap_linearActionMomentMap`: $`\mu` is a moment map of the
+  action of $`\mathfrak{g}` by fundamental vector fields.
+* {forward}`TauCeti.SymplecticForm.isEquivariantMomentMap_linearActionMomentMap`: $`\mu` is a
   coadjoint-equivariant group-level moment map.
-* `TauCeti.SymplecticForm.hamiltonianTorusData_linearActionMomentMap`,
-  `TauCeti.SymplecticForm.linearActionMomentMap_smul`: for a commutative Lie group, `μ` is the
-  invariant moment map of a Hamiltonian torus action.
-* `TauCeti.SymplecticForm.linearActionMomentMap_eq_zero_of_mem_fixedPoints`: the vectors fixed by
-  `G` lie on the zero level of the momentum map.
-* `TauCeti.SymplecticForm.linearActionMomentMap_real_smul`: the momentum map is homogeneous of
-  degree two, `μ(t v) = t² μ(v)`.
-* `TauCeti.SymplecticForm.linearActionMomentMap_add_of_forall_fundamentalLinearMap_eq_zero`: adding
-  a vector killed by every `ξ_V` does not change the momentum map.
-* `TauCeti.SymplecticForm.linearActionMomentMap_add_smul_of_mem_fixedPoints`: along the cone
-  `t ↦ u + t v` over a fixed vector `u`, `μ(u + t v) = t² μ(v)`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianTorusData_linearActionMomentMap`,
+  {forward}`TauCeti.SymplecticForm.linearActionMomentMap_smul`: for a commutative Lie group, $`\mu`
+  is the invariant moment map of a Hamiltonian torus action.
+* {forward}`TauCeti.SymplecticForm.linearActionMomentMap_eq_zero_of_mem_fixedPoints`: the vectors
+  fixed by $`G` lie on the zero level of the momentum map.
+* {forward}`TauCeti.SymplecticForm.linearActionMomentMap_real_smul`: the momentum map is homogeneous
+  of degree two, $`\mu(t v) = t^2 \mu(v)`.
+* {forward}`TauCeti.SymplecticForm.linearActionMomentMap_add_of_forall_fundamentalLinearMap_eq_zero`:
+  adding a vector killed by every $`\xi_V` does not change the momentum map.
+* {forward}`TauCeti.SymplecticForm.linearActionMomentMap_add_smul_of_mem_fixedPoints`: along the
+  cone $`t \mapsto u + t v` over a fixed vector $`u`, $`\mu(u + t v) = t^2 \mu(v)`.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (the moment map of a linear symplectic action).
-* E. Lerman, R. Sjamaar, *Stratified symplectic spaces and reduction*, Annals of Mathematics 134
+* E. Lerman, R. Sjamaar, _Stratified symplectic spaces and reduction_, Annals of Mathematics 134
   (1991), 375–422, Section 2 (the quadratic moment map on the symplectic slice).
 -/
 
@@ -101,8 +109,9 @@ section Linear
 variable [ContMDiffSMul I 𝓘(ℝ, V) 1 G V]
 
 variable (I G) in
-/-- The **quadratic moment map** of a linear action of a Lie group `G` on a symplectic vector space
-`(V, ω)`: `μ(v)(ξ) = ½ ω(ξ_V v, v)`, where `ξ_V` is the linear fundamental vector field of `ξ`. -/
+/-- The *quadratic moment map* of a linear action of a Lie group {lean}`G` on a symplectic vector
+space $`(V, \omega)`: $`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)`, where $`\xi_V` is the
+linear fundamental vector field of $`\xi`. -/
 def linearActionMomentMap (v : V) : Module.Dual ℝ (GroupLieAlgebra I G) where
   toFun ξ := ω (fundamentalLinearMap I G V ξ v) v / 2
   map_add' ξ η := by simp [add_div]
@@ -119,7 +128,7 @@ theorem linearActionMomentMap_zero : linearActionMomentMap I G ω 0 = 0 := by
   ext ξ
   simp
 
-/-- A vector fixed by `G` lies on the zero level of the quadratic momentum map. -/
+/-- A vector fixed by {lean}`G` lies on the zero level of the quadratic momentum map. -/
 theorem linearActionMomentMap_eq_zero_of_mem_fixedPoints {u : V}
     (hu : u ∈ MulAction.fixedPoints G V) : linearActionMomentMap I G ω u = 0 := by
   ext ξ
@@ -127,9 +136,9 @@ theorem linearActionMomentMap_eq_zero_of_mem_fixedPoints {u : V}
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The quadratic momentum map is smooth.** For a continuous linear map `R : X → 𝔤`, the map
-`v ↦ μ(v) ∘ R` is smooth, for any linear action: each component `v ↦ ½ ω((R x)_V v, v)` is a
-quadratic form in `v`. -/
+/-- *The quadratic momentum map is smooth.* For a continuous linear map $`R : X \to \mathfrak{g}`,
+the map $`v \mapsto \mu(v) \circ R` is smooth, for any linear action: each component
+$`v \mapsto \tfrac{1}{2}\,\omega((R(x))_V(v), v)` is a quadratic form in $`v`. -/
 theorem contDiff_linearActionMomentMap_comp {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ X] (R : X →L[ℝ] GroupLieAlgebra I G) :
     ContDiff ℝ (⊤ : ℕ∞) fun v ↦
@@ -158,9 +167,9 @@ theorem isClosed_setOf_linearActionMomentMap_eq_zero :
   rw [hset]
   exact isClosed_iInter fun ξ ↦ isClosed_eq (hc ξ) continuous_const
 
-/-- **Linear symplectic actions act infinitesimally through `sp(V, ω)`.** If every element of `G`
-acts by a linear symplectomorphism of `(V, ω)`, then the fundamental vector field `ξ_V` of every
-`ξ` is skew-adjoint for `ω`. -/
+/-- *Linear symplectic actions act infinitesimally through $`sp(V, \omega)`.* If every element of
+{lean}`G` acts by a linear symplectomorphism of $`(V, \omega)`, then the fundamental vector field
+$`\xi_V` of every {lean}`ξ` is skew-adjoint for {lean}`ω`. -/
 theorem fundamentalLinearMap_mem_skewAdjointLieSubalgebra
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) (ξ : GroupLieAlgebra I G) :
     fundamentalLinearMap I G V ξ ∈ skewAdjointLieSubalgebra ω.toBilinForm := by
@@ -170,8 +179,8 @@ theorem fundamentalLinearMap_mem_skewAdjointLieSubalgebra
   simp only [LinearMap.toContinuousBilinearMap_apply] at h
   rw [h, Pi.neg_apply, map_neg]
 
-/-- The component `μ_ξ` of the quadratic moment map of a linear symplectic action is the component
-`μ_{ξ_V}` of the moment map of the linear action of `sp(V, ω)`. -/
+/-- The component $`\mu_{\xi}` of the quadratic moment map of a linear symplectic action is the
+component $`\mu_{\xi_V}` of the moment map of the linear action of $`sp(V, \omega)`. -/
 theorem linearActionMomentMap_apply_eq_linearMomentMap
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) (v : V) (ξ : GroupLieAlgebra I G) :
     linearActionMomentMap I G ω v ξ =
@@ -180,15 +189,15 @@ theorem linearActionMomentMap_apply_eq_linearMomentMap
   rw [linearActionMomentMap_apply, linearMomentMap_apply]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The quadratic momentum map is homogeneous of degree two:** `μ(t v) = t² μ(v)`. -/
+/-- *The quadratic momentum map is homogeneous of degree two:* $`\mu(t v) = t^2 \mu(v)`. -/
 theorem linearActionMomentMap_real_smul (t : ℝ) (v : V) :
     linearActionMomentMap I G ω (t • v) = t ^ 2 • linearActionMomentMap I G ω v := by
   ext ξ
   simp only [linearActionMomentMap_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- **Translation by an infinitesimally fixed vector.** If every `ξ_V` kills `u`, then
-`μ(u + v) = μ(v)` for the quadratic momentum map of a linear symplectic action. -/
+/-- *Translation by an infinitesimally fixed vector.* If every $`\xi_V` kills {lean}`u`, then
+$`\mu(u + v) = \mu(v)` for the quadratic momentum map of a linear symplectic action. -/
 theorem linearActionMomentMap_add_of_forall_fundamentalLinearMap_eq_zero
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) {u : V}
     (hu : ∀ ξ, fundamentalLinearMap I G V ξ u = 0) (v : V) :
@@ -199,8 +208,8 @@ theorem linearActionMomentMap_add_of_forall_fundamentalLinearMap_eq_zero
     linearActionMomentMap_apply_eq_linearMomentMap ω hω, linearMomentMap_add]
   simp [hu]
 
-/-- **The momentum map along a cone over a fixed vector.** For a vector `u` fixed by `G` and any
-real `t`, `μ(u + t v) = t² μ(v)`. -/
+/-- *The momentum map along a cone over a fixed vector.* For a vector {lean}`u` fixed by {lean}`G`
+and any real {lean}`t`, $`\mu(u + t v) = t^2 \mu(v)`. -/
 theorem linearActionMomentMap_add_smul_of_mem_fixedPoints
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) {u : V}
     (hu : u ∈ MulAction.fixedPoints G V) (t : ℝ) (v : V) :
@@ -215,8 +224,9 @@ section Smooth
 variable [FiniteDimensional ℝ V] [ContMDiffSMul I 𝓘(ℝ, V) (⊤ : ℕ∞) G V]
 
 variable (I) in
-/-- **Linear symplectic actions preserve the constant symplectic form.** If `g` acts by a linear
-symplectomorphism of `(V, ω)`, then it pulls the constant two-form `ω` on `V` back to itself. -/
+/-- *Linear symplectic actions preserve the constant symplectic form.* If {lean}`g` acts by a linear
+symplectomorphism of $`(V, \omega)`, then it pulls the constant two-form {lean}`ω` on {lean}`V` back
+to itself. -/
 theorem mpullback_smul_constSmooth {g : G} (hg : ∀ u w : V, ω (g • u) (g • w) = ω u w) :
     SmoothForm.mpullback (fun v : V ↦ g • v) (ContMDiffSMul.contMDiff_const_smul (I := I) g)
       ω.constSmooth = ω.constSmooth := by
@@ -232,13 +242,14 @@ theorem mpullback_smul_constSmooth {g : G} (hg : ∀ u w : V, ω (g • u) (g �
 
 variable [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G]
 
-/-- The fundamental vector fields only need a `C¹` action. -/
+/-- The fundamental vector fields only need a $`C^1` action. -/
 local instance contMDiffSMulOne : ContMDiffSMul I 𝓘(ℝ, V) 1 G V :=
   ContMDiffSMul.of_le (M := V) ENat.LEInfty.out
 
-/-- **The quadratic moment map is a moment map.** For a linear action of `G` on `(V, ω)` by linear
-symplectomorphisms, `μ(v)(ξ) = ½ ω(ξ_V v, v)` is a moment map of the action of the Lie algebra by
-fundamental vector fields: `d μ_ξ = ι_{ξ_V} ω`. -/
+/-- *The quadratic moment map is a moment map.* For a linear action of {lean}`G` on $`(V, \omega)`
+by linear symplectomorphisms, $`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)` is a moment map of
+the action of the Lie algebra by fundamental vector fields: $`d \mu_{\xi} = \iota_{\xi_V} \omega`.
+-/
 theorem isMomentMap_linearActionMomentMap
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) :
     ω.constSmooth.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, V) V)
@@ -261,9 +272,9 @@ theorem isMomentMap_linearActionMomentMap
     rw [hX]
     exact hlin.isHamiltonianVectorField _
 
-/-- **The quadratic moment map is equivariant.** For a linear action of a Lie group `G` on
-`(V, ω)` by linear symplectomorphisms, `μ(v)(ξ) = ½ ω(ξ_V v, v)` is a coadjoint-equivariant
-group-level moment map: `μ (g • v) = Ad*_g (μ v)`. -/
+/-- *The quadratic moment map is equivariant.* For a linear action of a Lie group {lean}`G` on
+$`(V, \omega)` by linear symplectomorphisms, $`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)` is a
+coadjoint-equivariant group-level moment map: $`\mu(g \cdot v) = \operatorname{Ad}^*_g(\mu(v))`. -/
 theorem isEquivariantMomentMap_linearActionMomentMap
     (hω : ∀ (g : G) (u w : V), ω (g • u) (g • w) = ω u w) :
     ω.constSmooth.IsEquivariantMomentMap (linearActionMomentMap I G ω) := by
@@ -277,18 +288,18 @@ variable {T : Type*} [TopologicalSpace T] [ChartedSpace H T] [CommGroup T]
   [LieGroup I (minSmoothness ℝ 3) T] [DistribMulAction T V] [SMulCommClass T ℝ V]
   [ContMDiffSMul I 𝓘(ℝ, V) (⊤ : ℕ∞) T V]
 
-/-- **Linear symplectic representations of tori are Hamiltonian torus actions.** For a linear
-action of a commutative Lie group `T` on `(V, ω)` by linear symplectomorphisms, the quadratic
-moment map `μ(v)(ξ) = ½ ω(ξ_V v, v)` is the moment map of Hamiltonian torus data for the
-constant form `ω`. -/
+/-- *Linear symplectic representations of tori are Hamiltonian torus actions.* For a linear action
+of a commutative Lie group {lean}`T` on $`(V, \omega)` by linear symplectomorphisms, the quadratic
+moment map $`\mu(v)(\xi) = \tfrac{1}{2}\,\omega(\xi_V(v), v)` is the moment map of Hamiltonian torus
+data for the constant form {lean}`ω`. -/
 theorem hamiltonianTorusData_linearActionMomentMap
     (hω : ∀ (g : T) (u w : V), ω (g • u) (g • w) = ω u w) :
     ω.constSmooth.HamiltonianTorusData (linearActionMomentMap I T ω) where
   toIsEquivariantMomentMap := ω.isEquivariantMomentMap_linearActionMomentMap hω
   mpullback_smul g := ω.mpullback_smul_constSmooth I (hω g)
 
-/-- **The quadratic moment map of a torus representation is invariant.** For a linear action of
-a commutative Lie group by linear symplectomorphisms, `μ (g • v) = μ v`. -/
+/-- *The quadratic moment map of a torus representation is invariant.* For a linear action of
+a commutative Lie group by linear symplectomorphisms, $`\mu (g \cdot v) = \mu v`. -/
 theorem linearActionMomentMap_smul (hω : ∀ (g : T) (u w : V), ω (g • u) (g • w) = ω u w)
     (g : T) (v : V) : linearActionMomentMap I T ω (g • v) = linearActionMomentMap I T ω v :=
   (ω.hamiltonianTorusData_linearActionMomentMap hω).apply_smul_eq g v

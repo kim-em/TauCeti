@@ -14,59 +14,65 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Reparam
 import TauCeti.Topology.Homotopy.AddCircle
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Reeb orbits are closed characteristics
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M` and `θ` a one-form with
-`dθ = -σ`, and let `ι : S → M` be a hypersurface on which a function `K` takes the value `c`, in
-the sense that the tangent image of `ι` at each point is the kernel of `dK`. If the restriction
-`ι^* θ` is a contact form, its Reeb field `R` is carried by `dι` to the rescaled Hamiltonian field
-`X_K / θ(X_K)` (`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`), where
-`θ(X_K)` vanishes nowhere along `ι`. So the closed orbits of the Reeb flow of `ι^* θ` and the closed
-characteristics of the level `K⁻¹(c)` are the same loops, traced at different speeds.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M` and $`\theta` a
+one-form with $`d\theta = -\sigma`, and let $`\iota : S \to M` be a hypersurface on which a function
+$`K` takes the value $`c`, in the sense that the tangent image of $`\iota` at each point is the
+kernel of $`dK`. If the restriction $`\iota^* \theta` is a contact form, its Reeb field $`R` is
+carried by $`d\iota` to the rescaled Hamiltonian field $`X_K / \theta(X_K)`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`), where
+$`\theta(X_K)` vanishes nowhere along $`\iota`. So the closed orbits of the Reeb flow of
+$`\iota^* \theta` and the closed characteristics of the level $`K^{-1}(c)` are the same loops,
+traced at different speeds.
 
 This file proves this correspondence for closed characteristics in the sense of
-`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristic`, keeping track of contractibility in a
-set `W`:
+{name}`TauCeti.SmoothTwoForm.HasContractibleClosedCharacteristic`, keeping track of contractibility
+in a set $`W`:
 
-* a periodic Reeb orbit whose loop through `ι` is contractible in a set `W` is, after a change of
-  time, a closed characteristic of `K⁻¹(c)` contractible in `W`
-  (`IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField`);
-* conversely, when `S` is compact, `ι` is injective and the level `K⁻¹(c)` is the image of `ι`,
-  every closed characteristic of the level contractible in `W` is traced by a periodic Reeb orbit
-  whose loop through `ι` is contractible in `W`, see
-  `IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField`.
+* a periodic Reeb orbit whose loop through $`\iota` is contractible in a set $`W` is, after a change
+  of time, a closed characteristic of $`K^{-1}(c)` contractible in $`W`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField)}`IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField`);
+* conversely, when $`S` is compact, $`\iota` is injective and the level $`K^{-1}(c)` is the image of
+  $`\iota`, every closed characteristic of the level contractible in $`W` is traced by a periodic
+  Reeb orbit whose loop through $`\iota` is contractible in $`W`, see
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField)}`IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField`.
 
-The change of time has speed `θ(X_K)` along the orbit, which has a constant sign on it. When the
-sign is negative, replacing `K` by `-K` reverses the Hamiltonian field and makes it positive. For
-the converse, the Reeb orbit through a point of the closed characteristic is pushed to the level and
-reparametrized there into an orbit of `X_K`, which by uniqueness of integral curves is the closed
-characteristic itself; injectivity of `ι` then makes the Reeb orbit periodic. In both directions
-the loop of one curve over a period is a reparametrization of the loop of the other, so one is
-contractible exactly when the other is (`Function.Periodic.exists_nullhomotopic_comp_iff`).
+The change of time has speed $`\theta(X_K)` along the orbit, which has a constant sign on it. When
+the sign is negative, replacing $`K` by $`-K` reverses the Hamiltonian field and makes it positive.
+For the converse, the Reeb orbit through a point of the closed characteristic is pushed to the level
+and reparametrized there into an orbit of $`X_K`, which by uniqueness of integral curves is the
+closed characteristic itself; injectivity of $`\iota` then makes the Reeb orbit periodic. In both
+directions the loop of one curve over a period is a reparametrization of the loop of the other, so
+one is contractible exactly when the other is
+({name}`Function.Periodic.exists_nullhomotopic_comp_iff`).
 
 This is how existence statements for closed characteristics, such as those produced by almost
 existence on a hypersurface of contact type, become statements about closed Reeb orbits, and back.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm`:
+All in the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField`: a
-  contractible closed Reeb orbit gives a contractible closed characteristic.
-* `IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField)}`IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField`:
+  a contractible closed Reeb orbit gives a contractible closed characteristic.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField)}`IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField`:
   on a compact embedded level, contractible closed characteristics are contractible closed Reeb
   orbits.
-* `IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`:
-  for a primitive `dα = σ`, a contractible closed characteristic is a closed Reeb orbit of
-  `ι^* α`, run backwards at another speed, whose loop is contractible.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic)}`IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`:
+  for a primitive $`d\alpha = \sigma`, a contractible closed characteristic is a closed Reeb orbit
+  of $`\iota^* \alpha`, run backwards at another speed, whose loop is contractible.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Sections 1.1 and 4.2 (closed characteristics of hypersurfaces of contact type).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their characteristic line fields).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, the proof of Corollary E.
@@ -88,7 +94,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S]
   {σ : SmoothTwoForm I M} {θ : SmoothForm I M ℝ 1} {ι : S → M} {K : M → ℝ} {c : ℝ} {W : Set M}
 
-/-- The speed `θ(X_K)` is continuous when `K` is `C¹`. -/
+/-- The speed $`\theta(X_K)` is continuous when {lean}`K` is $`C^1`. -/
 private theorem continuous_apply_hamiltonianVectorField (hσ : σ.IsNondegenerate)
     (hKs : ContMDiff I 𝓘(ℝ) 1 K) :
     Continuous fun x ↦ θ.val x ![σ.hamiltonianVectorField K x] :=
@@ -96,7 +102,7 @@ private theorem continuous_apply_hamiltonianVectorField (hσ : σ.IsNondegenerat
     (hσ.contMDiff_hamiltonianVectorField (n := 0) (by simp) (by simpa using hKs))).continuous
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- Along a hypersurface where `dK` vanishes, so does `d(-K)`. -/
+/-- Along a hypersurface where $`dK` vanishes, so does $`d(-K)`. -/
 private theorem range_mfderiv_eq_ker_mvfderiv_neg
     (hK : ∀ s, (mfderiv J I ι s).range = (mvfderiv I K (ι s)).ker) (s : S) :
     (mfderiv J I ι s).range = (mvfderiv I (-K) (ι s)).ker := by
@@ -105,7 +111,7 @@ private theorem range_mfderiv_eq_ker_mvfderiv_neg
   simp
 
 omit [FiniteDimensional ℝ E] in
-/-- The speed of `-K` is the opposite of the speed of `K`. -/
+/-- The speed of $`-K` is the opposite of the speed of {lean}`K`. -/
 private theorem apply_hamiltonianVectorField_neg (x : M) :
     θ.val x ![σ.hamiltonianVectorField (-K) x] = -θ.val x ![σ.hamiltonianVectorField K x] := by
   rw [hamiltonianVectorField_neg, ← SmoothForm.degreeOneEquiv_coe_apply, map_neg,
@@ -115,8 +121,8 @@ section ReebToCharacteristic
 
 variable [IsManifold J 2 S]
 
-/-- Along the hypersurface `ι`, a Reeb trajectory of `ι^* θ` is mapped by `ι` to a trajectory of
-the rescaled Hamiltonian field `X_K / θ(X_K)`. -/
+/-- Along the hypersurface {lean}`ι`, a Reeb trajectory of $`\iota^* \theta` is mapped by {lean}`ι`
+to a trajectory of the rescaled Hamiltonian field $`X_K / \theta(X_K)`. -/
 private theorem isMIntegralCurve_comp_reebVectorField (hσ : σ.IsNondegenerate)
     (hι : ContMDiff J I ∞ ι) (hα : (SmoothForm.mpullback ι hι θ).IsContactForm)
     (hdθ : ∀ s, mextDeriv θ.val (ι s) = -σ.val (ι s))
@@ -128,9 +134,10 @@ private theorem isMIntegralCurve_comp_reebVectorField (hσ : σ.IsNondegenerate)
   exact hγ.map_of_mfderiv_eq (fun t _ ↦ (hι _).mdifferentiableAt (by simp))
     fun t _ ↦ hσ.mfderiv_reebVectorField_mpullback hι hα (hdθ _) (hK _)
 
-/-- The case of `hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField` where the
-speed `θ(X_K)` is positive along the orbit: the inverse of `t ↦ ∫₀ᵗ 1 / θ(X_K)` turns the orbit into
-a closed characteristic. -/
+/-- The case of
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField)}`hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField`
+where the speed $`\theta(X_K)` is positive along the orbit: the inverse of
+$`t \mapsto \int_0^t 1 / \theta(X_K)` turns the orbit into a closed characteristic. -/
 private theorem hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField_of_pos
     (hσ : σ.IsNondegenerate) (hι : ContMDiff J I ∞ ι)
     (hα : (SmoothForm.mpullback ι hι θ).IsContactForm)
@@ -180,13 +187,14 @@ private theorem hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVect
   exact hasContractibleClosedCharacteristic_iff.2 ⟨T, ι ∘ γ ∘ ψ, hT, hδ, hδper, hnc,
     fun t ↦ hKι _, g', hg', fun t ↦ by rw [hg'γ, hgγ, comp_apply, comp_apply]⟩
 
-/-- **A contractible closed Reeb orbit is a contractible closed characteristic.** Let `σ` be a
-nondegenerate two-form, `θ` a one-form with `dθ = -σ` along `ι : S → M`, and let the tangent image
-of `ι` at each point be the kernel of `dK`, for a `C¹` function `K` equal to `c` along `ι`. If the
-restriction `ι^* θ` is a contact form, then a `P`-periodic orbit `γ` of its Reeb field, `P > 0`,
-whose loop `ι ∘ γ : ℝ ⧸ Pℤ → W` is contractible in `W`, makes the level `K⁻¹(c)` carry a closed
-characteristic contractible in `W`: after a change of time, `ι ∘ γ` is an orbit of the Hamiltonian
-field `X_K`. -/
+/-- *A contractible closed Reeb orbit is a contractible closed characteristic.* Let {lean}`σ` be a
+nondegenerate two-form, {lean}`θ` a one-form with $`d\theta = -\sigma` along $`\iota : S \to M`, and
+let the tangent image of {lean}`ι` at each point be the kernel of $`dK`, for a $`C^1` function
+{lean}`K` equal to {lean}`c` along {lean}`ι`. If the restriction $`\iota^* \theta` is a contact
+form, then a {lean}`P`-periodic orbit {lean}`γ` of its Reeb field, $`P > 0`, whose loop
+$`\iota \circ \gamma : \mathbb{R} / P\mathbb{Z} \to W` is contractible in {lean}`W`, makes the level
+$`K^{-1}(c)` carry a closed characteristic contractible in {lean}`W`: after a change of time,
+$`\iota \circ \gamma` is an orbit of the Hamiltonian field $`X_K`. -/
 theorem IsNondegenerate.hasContractibleClosedCharacteristic_of_isMIntegralCurve_reebVectorField
     (hσ : σ.IsNondegenerate) (hι : ContMDiff J I ∞ ι)
     (hα : (SmoothForm.mpullback ι hι θ).IsContactForm)
@@ -215,9 +223,9 @@ section CharacteristicToReeb
 variable [IsManifold J ∞ S] [J.Boundaryless] [FiniteDimensional ℝ E'] [CompactSpace S]
   [I.Boundaryless] [T2Space M]
 
-/-- The converse for one closed characteristic `δ` along which the speed `θ(X_K)` is positive: the
-Reeb orbit through the point of `S` over `δ 0`, pushed to the level and reparametrized into an
-orbit of `X_K`, is `δ` itself, so it closes up. -/
+/-- The converse for one closed characteristic {lean}`δ` along which the speed $`\theta(X_K)` is
+positive: the Reeb orbit through the point of {lean}`S` over {lean}`δ 0`, pushed to the level and
+reparametrized into an orbit of $`X_K`, is {lean}`δ` itself, so it closes up. -/
 private theorem exists_isMIntegralCurve_reebVectorField_of_pos (hσ : σ.IsNondegenerate)
     (hι : ContMDiff J I ∞ ι)
     (hα : (SmoothForm.mpullback ι hι θ).IsContactForm)
@@ -279,13 +287,14 @@ private theorem exists_isMIntegralCurve_reebVectorField_of_pos (hσ : σ.IsNonde
       ⟨g, hg, fun t ↦ Subtype.ext <| by simp only [β, hgδ, heq']⟩
   exact ⟨ψ T, γ, hP, hγ, hγper, g', hg', fun t ↦ by rw [hg'β]⟩
 
-/-- **On a compact embedded level, contractible closed characteristics are contractible closed
-Reeb orbits.** Let `σ` be a nondegenerate two-form on a boundaryless manifold, `θ` a one-form with
-`dθ = -σ` along `ι : S → M`, and let `ι` be an injective map from a compact boundaryless manifold
-onto the level `K⁻¹(c)` of a `C²` function `K`, whose tangent image at each point is the kernel of
-`dK`. If the restriction `ι^* θ` is a contact form, then the level `K⁻¹(c)` carries a closed
-characteristic contractible in `W` exactly when the Reeb field of `ι^* θ` has a `P`-periodic orbit
-`γ`, `P > 0`, whose loop `ι ∘ γ : ℝ ⧸ Pℤ → W` is contractible in `W`. -/
+/-- *On a compact embedded level, contractible closed characteristics are contractible closed Reeb
+orbits.* Let {lean}`σ` be a nondegenerate two-form on a boundaryless manifold, {lean}`θ` a one-form
+with $`d\theta = -\sigma` along $`\iota : S \to M`, and let {lean}`ι` be an injective map from a
+compact boundaryless manifold onto the level $`K^{-1}(c)` of a $`C^2` function {lean}`K`, whose
+tangent image at each point is the kernel of $`dK`. If the restriction $`\iota^* \theta` is a
+contact form, then the level $`K^{-1}(c)` carries a closed characteristic contractible in {lean}`W`
+exactly when the Reeb field of $`\iota^* \theta` has a $`P`-periodic orbit $`\gamma`, $`P > 0`,
+whose loop $`\iota \circ \gamma : \mathbb{R} / P\mathbb{Z} \to W` is contractible in {lean}`W`. -/
 theorem
     IsNondegenerate.hasContractibleClosedCharacteristic_iff_exists_isMIntegralCurve_reebVectorField
     (hσ : σ.IsNondegenerate) (hι : ContMDiff J I ∞ ι)
@@ -332,17 +341,19 @@ section Primitive
 variable [IsManifold J ∞ S] [BoundarylessManifold I M] [T2Space M] [BoundarylessManifold J S]
   [CompactSpace S]
 
-/-- **Closed characteristics give closed Reeb orbits of a primitive, run backwards.** Let `σ` be a
-nondegenerate two-form, `α` a one-form with `dα = σ` along `ι`, and `ι : S → M` an injective smooth
-map from a compact boundaryless manifold, whose tangent images are the kernels of `dK` for a `C²`
-function `K`, with every point of the level `K⁻¹(c)` in its image. If the restriction `ι^* α` is
-a contact form and the level carries a closed characteristic contractible in `W`, then the Reeb
-field of `ι^* α` has a periodic orbit `γ`, of nonzero period, whose loop `ι ∘ γ`, run at another
-speed, is contractible in `W`.
+/-- *Closed characteristics give closed Reeb orbits of a primitive, run backwards.* Let {lean}`σ` be
+a nondegenerate two-form, {lean}`α` a one-form with $`d\alpha = \sigma` along {lean}`ι`, and
+$`\iota : S \to M` an injective smooth map from a compact boundaryless manifold, whose tangent
+images are the kernels of $`dK` for a $`C^2` function {lean}`K`, with every point of the level
+$`K^{-1}(c)` in its image. If the restriction $`\iota^* \alpha` is a contact form and the level
+carries a closed characteristic contractible in {lean}`W`, then the Reeb field of $`\iota^* \alpha`
+has a periodic orbit $`\gamma`, of nonzero period, whose loop $`\iota \circ \gamma`, run at another
+speed, is contractible in {lean}`W`.
 
-The closed characteristic is a closed Reeb orbit of `ι^* (-α)`, with `d(-α) = -σ`, run at another
-speed (`IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`), and reversing time
-turns it into one of `ι^* α`. -/
+The closed characteristic is a closed Reeb orbit of $`\iota^* (-\alpha)`, with
+$`d(-\alpha) = -\sigma`, run at another speed
+({name}`IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`), and reversing time turns
+it into one of $`\iota^* \alpha`. -/
 theorem
     IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic
     (hσ : σ.IsNondegenerate) {α : SmoothForm I M ℝ 1} (hι : ContMDiff J I ∞ ι) (hιi : Injective ι)

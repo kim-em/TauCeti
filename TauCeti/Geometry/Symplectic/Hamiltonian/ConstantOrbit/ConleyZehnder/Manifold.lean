@@ -10,85 +10,98 @@ public import TauCeti.Geometry.Symplectic.ConleyZehnder
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.Manifold
 import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Analysis.SpecialFunctions.Exponential.BilinForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index of the constant orbits of a small Hamiltonian on a manifold
 
-Let `σ` be a nondegenerate two-form on a boundaryless manifold `M` of dimension `2n`, for instance
-the symplectic form of a closed symplectic manifold, and `F : M → ℝ` a `C³` function with a
-nondegenerate critical point `p`. The point `p` is a zero of the Hamiltonian vector field of `ε F`
-for every `ε`, so it is a constant orbit of the autonomous Hamiltonian `ε F`, and the differentials
-`Ψ(t) = dφ_{0,t}(p)` of its flow maps are operators on the single tangent space `T_p M`. This file
-computes the Conley–Zehnder index of the path `t ↦ Ψ(t)`, `t ∈ [0, 1]`, of linear symplectic maps
-of `(T_p M, σ_p)` (`TauCeti.SymplecticForm.conleyZehnderIndex` for the tangent-space symplectic
-form `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt`): for small `ε > 0` it is
-`ind_p(F) - n`, where `ind_p(F)` is the Morse index `TauCeti.manifoldMorseIndex`. It is the manifold
-form of `TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_morseIndex_sub_card`.
+Let $`\sigma` be a nondegenerate two-form on a boundaryless manifold $`M` of dimension $`2n`, for
+instance the symplectic form of a closed symplectic manifold, and $`F : M \to \mathbb{R}` a $`C^3`
+function with a nondegenerate critical point $`p`. The point $`p` is a zero of the Hamiltonian
+vector field of $`\varepsilon F` for every $`\varepsilon`, so it is a constant orbit of the
+autonomous Hamiltonian $`\varepsilon F`, and the differentials $`\Psi(t) = d\varphi_{0,t}(p)` of its
+flow maps are operators on the single tangent space $`T_p M`. This file computes the Conley–Zehnder
+index of the path $`t \mapsto \Psi(t)`, $`t \in [0, 1]`, of linear symplectic maps of
+$`(T_p M, \sigma_p)` ({name}`TauCeti.SymplecticForm.conleyZehnderIndex` for the tangent-space
+symplectic form {name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt`): for small
+$`\varepsilon > 0` it is $`\operatorname{ind}_p(F) - n`, where $`\operatorname{ind}_p(F)` is the
+Morse index {name}`TauCeti.manifoldMorseIndex`. It is the manifold form of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_morseIndex_sub_card`.
 
 A constant orbit has the constant disc as a cap, and along the constant disc the tangent bundle is
-framed by any fixed symplectic basis of `T_p M`. The index of `Ψ` in such a basis is therefore the
-Conley–Zehnder grading of the constant orbit capped by the constant disc. The coordinate-free index
-reads `Ψ` in bases in which `σ_p` has the matrix `J`; in the complex coordinates of `ℂⁿ`, in which
-`σ_p` has the matrix `-J`, the index changes sign and is `n - ind_p(F)`
-(`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`). With the
-convention `μ = -CZ` of Hamiltonian Floer theory, in those complex coordinates, the critical point
-`p` thus has degree `μ = ind_p(F) - n`, which is the value computed here.
+framed by any fixed symplectic basis of $`T_p M`. The index of $`\Psi` in such a basis is therefore
+the Conley–Zehnder grading of the constant orbit capped by the constant disc. The coordinate-free
+index reads $`\Psi` in bases in which $`\sigma_p` has the matrix $`J`; in the complex coordinates of
+$`\mathbb{C}^n`, in which $`\sigma_p` has the matrix $`-J`, the index changes sign and is
+$`n - \operatorname{ind}_p(F)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`).
+With the convention $`\mu = -\operatorname{CZ}` of Hamiltonian Floer theory, in those complex
+coordinates, the critical point $`p` thus has degree $`\mu = \operatorname{ind}_p(F) - n`, which is
+the value computed here.
 
 The computation has three steps.
 
-* **The linearized flow is an exponential.** Let `L` be the derivative at the chart image of `p`
-  of the coordinate expression of `X_F` in the preferred chart at `p`, the linearization of `X_F`
-  at its rest point `p`. The field of `ε F` is `ε X_F`, whose linearization is `ε L`, so by the
-  variational equation at a rest point
-  (`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_of_forall_eq_zero`) `Ψ' = ε L Ψ` with `Ψ(0) = 1`,
-  and `Ψ(t) = exp (t ε L)` (`mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp`).
-* **The linearization is infinitesimally symplectic.** At a critical point the Hessian is
-  `Hess F (p) (w, u) = σ_p(L w, u)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv`). As the Hessian
-  is symmetric and `σ_p` antisymmetric, `L` is skew-adjoint for `σ_p`, so each `Ψ(t)` preserves
-  `σ_p`; this needs no closedness of `σ`.
-* **The normalization.** For an endomorphism `L` with `σ_p(L w, u) = Q(w, u)` for a nondegenerate
-  symmetric form `Q`, the path `exp (t ε L)` has index `ind(Q) - n` for small `ε > 0`
-  (`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub`, the coordinate-free form
-  of the signature axiom). Here `Q` is the Hessian, whose negative index of inertia is the Morse
-  index (`TauCeti.manifoldMorseIndex_eq_sigNeg_criticalHessian`).
+* *The linearized flow is an exponential.* Let $`L` be the derivative at the chart image of $`p` of
+  the coordinate expression of $`X_F` in the preferred chart at $`p`, the linearization of $`X_F` at
+  its rest point $`p`. The field of $`\varepsilon F` is $`\varepsilon X_F`, whose linearization is
+  $`\varepsilon L`, so by the variational equation at a rest point
+  ({name}`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_of_forall_eq_zero`)
+  $`\Psi' = \varepsilon L \Psi` with $`\Psi(0) = 1`, and $`\Psi(t) = \exp(t(\varepsilon, L))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp)}`mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp`).
+* *The linearization is infinitesimally symplectic.* At a critical point the Hessian is
+  $`\operatorname{Hess} F(p)(w, u) = \sigma_p(L w, u)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv`). As the
+  Hessian is symmetric and $`\sigma_p` antisymmetric, $`L` is skew-adjoint for $`\sigma_p`, so each
+  $`\Psi(t)` preserves $`\sigma_p`; this needs no closedness of $`\sigma`.
+* *The normalization.* For an endomorphism $`L` with $`\sigma_p(L w, u) = Q(w, u)` for a
+  nondegenerate symmetric form $`Q`, the path $`\exp(t(\varepsilon, L))` has index
+  $`\operatorname{ind}(Q) - n` for small $`\varepsilon > 0`
+  ({name}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_sigNeg_sub`, the coordinate-free
+  form of the signature axiom). Here $`Q` is the Hessian, whose negative index of inertia is the
+  Morse index ({name}`TauCeti.manifoldMorseIndex_eq_sigNeg_criticalHessian`).
 
-Combined with the description of the one-periodic orbits of `ε F` for a Morse function `F` on a
-compact manifold, this grades all the generators of the Floer complex of a small Morse
-Hamiltonian: for small `ε > 0`, every one-periodic orbit `γ` of `ε F` starts at a critical point
-`q = γ 0`, is nondegenerate, and has index `ind_q(F) - n`
-(`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
+Combined with the description of the one-periodic orbits of $`\varepsilon F` for a Morse function
+$`F` on a compact manifold, this grades all the generators of the Floer complex of a small Morse
+Hamiltonian: for small $`\varepsilon > 0`, every one-periodic orbit $`\gamma` of $`\varepsilon F`
+starts at a critical point $`q = \gamma 0`, is nondegenerate, and has index
+$`\operatorname{ind}_q(F) - n`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub)}`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp`: at a critical point, the
-  linearized flow of `ε F` is the exponential `exp (t ε L)` of the linearization of `X_F`.
-* `symplecticFormAt_fderiv_mpullbackWithin_hamiltonianVectorField_apply`: at a critical point,
-  `σ_p(L w, u)` is the critical Hessian `Hess F (p) (w, u)`.
-* `isSkewAdjoint_fderiv_mpullbackWithin_hamiltonianVectorField`: at a critical point, the
-  linearization of `X_F` is skew-adjoint for `σ_p`.
-* `symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`: the linearized flow
-  of `ε F` at a critical point preserves `σ_p`.
-* `exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`: these differentials form a
-  path starting at the identity.
-* `eventually_conleyZehnderIndex_eq_manifoldMorseIndex_sub`: for small `ε > 0`, its
-  Conley–Zehnder index is `ind_p(F) - n`.
-* `exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub`: for a Morse function on a
-  compact manifold and small `ε > 0`, every one-periodic orbit `γ` of `ε F` starts at a critical
-  point `q = γ 0`, is nondegenerate, and has index `ind_q(F) - n`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp)}`mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp`:
+  at a critical point, the linearized flow of $`\varepsilon F` is the exponential
+  $`\exp(t(\varepsilon, L))` of the linearization of $`X_F`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_fderiv_mpullbackWithin_hamiltonianVectorField_apply)}`symplecticFormAt_fderiv_mpullbackWithin_hamiltonianVectorField_apply`:
+  at a critical point, $`\sigma_p(L w, u)` is the critical Hessian
+  $`\operatorname{Hess} F(p)(w, u)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isSkewAdjoint_fderiv_mpullbackWithin_hamiltonianVectorField)}`isSkewAdjoint_fderiv_mpullbackWithin_hamiltonianVectorField`:
+  at a critical point, the linearization of $`X_F` is skew-adjoint for $`\sigma_p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul)}`symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`:
+  the linearized flow of $`\varepsilon F` at a critical point preserves $`\sigma_p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul)}`exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`:
+  these differentials form a path starting at the identity.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_conleyZehnderIndex_eq_manifoldMorseIndex_sub)}`eventually_conleyZehnderIndex_eq_manifoldMorseIndex_sub`:
+  for small $`\varepsilon > 0`, its Conley–Zehnder index is $`\operatorname{ind}_p(F) - n`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub)}`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub`:
+  for a Morse function on a compact manifold and small $`\varepsilon > 0`, every one-periodic orbit
+  $`\gamma` of $`\varepsilon F` starts at a critical point $`q = \gamma 0`, is nondegenerate, and
+  has index $`\operatorname{ind}_q(F) - n`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lectures 1 and 2 (the Hamiltonian `ε H` of a Morse function `H` and the
-  grading of its Floer complex).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lectures 1 and 2 (the Hamiltonian $`\varepsilon H` of a Morse function $`H`
+  and the grading of its Floer complex).
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 12.1 (the `C²`-small Morse Hamiltonians of the PSS
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 12.1 (the $`C^2`-small Morse Hamiltonians of the PSS
   comparison).
 -/
 
@@ -104,8 +117,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [IsManifold I ∞ M] {σ : SmoothTwoForm I M} {F : M → ℝ} {p : M}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The linearization of the Hamiltonian vector field of `ε F` at a point is `ε` times that of
-`X_F`, since the field of `ε F` is `ε X_F`. -/
+/-- The linearization of the Hamiltonian vector field of $`\varepsilon F` at a point is {lean}`ε`
+times that of $`X_F`, since the field of $`\varepsilon F` is $`\varepsilon X_F`. -/
 private theorem fderiv_mpullbackWithin_hamiltonianVectorField_smul (ε : ℝ) :
     fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I p).symm
         (σ.hamiltonianVectorField (ε • F)) (range I)) (extChartAt I p p) =
@@ -119,11 +132,12 @@ private theorem fderiv_mpullbackWithin_hamiltonianVectorField_smul (ε : ℝ) :
 
 variable [T2Space M]
 
-/-- **The linearized flow at a critical point is an exponential.** Let `σ` be a nondegenerate
-two-form, `F` a `C³` function and `p` a critical point of `F`, and let `L` be the derivative at the
-chart image of `p` of the coordinate expression of `X_F` in the preferred chart at `p`. For all
-`ε` and `t`, the differential at `p` of the flow of the autonomous Hamiltonian `ε F` from time `0`
-to time `t` is `exp (t ε L)`. -/
+/-- *The linearized flow at a critical point is an exponential.* Let {lean}`σ` be a nondegenerate
+two-form, {lean}`F` a $`C^3` function and {lean}`p` a critical point of {lean}`F`, and let $`L` be
+the derivative at the chart image of {lean}`p` of the coordinate expression of $`X_F` in the
+preferred chart at {lean}`p`. For all {lean}`ε` and {lean}`t`, the differential at {lean}`p` of the
+flow of the autonomous Hamiltonian $`\varepsilon F` from time $`0` to time {lean}`t` is
+$`\exp(t(\varepsilon, L))`. -/
 theorem mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 3 F) (hcrit : mvfderiv I F p = 0) (ε t : ℝ) :
     (mfderiv I I (timeDependentFlowOf (fun _ ↦ σ.hamiltonianVectorField (ε • F)) 0 t) p :
@@ -160,10 +174,11 @@ theorem mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp (h : σ.I
   exact hsol
 
 omit [T2Space M] in
-/-- **The linearization at a critical point contracts with `σ_p` to the Hessian.** For a
-nondegenerate two-form `σ`, a `C²` function `F` and a critical point `p` of `F`, let `L` be the
-derivative at the chart image of `p` of the coordinate expression of `X_F` in the preferred chart
-at `p`. Then `σ_p(L w, u) = Hess F (p) (w, u)`. -/
+/-- *The linearization at a critical point contracts with $`\sigma_p` to the Hessian.* For a
+nondegenerate two-form {lean}`σ`, a $`C^2` function {lean}`F` and a critical point {lean}`p` of
+{lean}`F`, let $`L` be the derivative at the chart image of {lean}`p` of the coordinate expression
+of $`X_F` in the preferred chart at {lean}`p`. Then
+$`\sigma_p(L w, u) = \operatorname{Hess} F(p)(w, u)`. -/
 theorem symplecticFormAt_fderiv_mpullbackWithin_hamiltonianVectorField_apply
     (h : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) 2 F) (hcrit : mvfderiv I F p = 0) (w u : E) :
     h.symplecticFormAt p (fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I p).symm
@@ -172,10 +187,10 @@ theorem symplecticFormAt_fderiv_mpullbackWithin_hamiltonianVectorField_apply
   (h.symplecticFormAt_apply p _ u).trans (criticalHessian_apply_eq_eval₂_fderiv h hF hcrit w u).symm
 
 omit [T2Space M] in
-/-- **The linearization at a critical point is infinitesimally symplectic.** For a nondegenerate
-two-form `σ`, a `C²` function `F` and a critical point `p` of `F`, the derivative at the chart
-image of `p` of the coordinate expression of `X_F` in the preferred chart at `p` is skew-adjoint
-for the symplectic form `σ_p` of `T_p M`. -/
+/-- *The linearization at a critical point is infinitesimally symplectic.* For a nondegenerate
+two-form {lean}`σ`, a $`C^2` function {lean}`F` and a critical point {lean}`p` of {lean}`F`, the
+derivative at the chart image of {lean}`p` of the coordinate expression of $`X_F` in the preferred
+chart at {lean}`p` is skew-adjoint for the symplectic form $`\sigma_p` of $`T_p M`. -/
 theorem isSkewAdjoint_fderiv_mpullbackWithin_hamiltonianVectorField (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 2 F) (hcrit : mvfderiv I F p = 0) :
     (h.symplecticFormAt p).toBilinForm.IsSkewAdjoint
@@ -193,10 +208,10 @@ theorem isSkewAdjoint_fderiv_mpullbackWithin_hamiltonianVectorField (h : σ.IsNo
   exact (h1.trans ((criticalHessian_apply_swap (hF p) w u).trans h2.symm)).trans
     (((h.symplecticFormAt p).neg_eq w (L u)).symm.trans h3.symm)
 
-/-- **The linearized flow at a critical point is symplectic.** For a nondegenerate two-form `σ`, a
-`C³` function `F` and a critical point `p` of `F`, the differential at `p` of the flow of `ε F`
-from time `0` to time `t` preserves the symplectic form `σ_p` of `T_p M`. No closedness of `σ` is
-needed. -/
+/-- *The linearized flow at a critical point is symplectic.* For a nondegenerate two-form {lean}`σ`,
+a $`C^3` function {lean}`F` and a critical point {lean}`p` of {lean}`F`, the differential at
+{lean}`p` of the flow of $`\varepsilon F` from time $`0` to time {lean}`t` preserves the symplectic
+form $`\sigma_p` of $`T_p M`. No closedness of {lean}`σ` is needed. -/
 theorem symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul
     (h : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) 3 F) (hcrit : mvfderiv I F p = 0)
     (ε t : ℝ) (u v : E) :
@@ -218,10 +233,10 @@ theorem symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul
   exact LinearMap.IsSkewAdjoint.apply_exp_apply_exp (V := E) hskew u v
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal in
-/-- **The path of linearized flows.** For a nondegenerate two-form `σ`, a `C³` function `F` with a
-critical point `p` and every `ε`, the differentials at `p` of the flow maps of `ε F` from time `0`
-to the times `t ∈ [0, 1]`, as operators of the model space `E` of `T_p M`, form a path starting at
-the identity. -/
+/-- *The path of linearized flows.* For a nondegenerate two-form {lean}`σ`, a $`C^3` function
+{lean}`F` with a critical point {lean}`p` and every {lean}`ε`, the differentials at {lean}`p` of the
+flow maps of $`\varepsilon F` from time $`0` to the times $`t \in [0, 1]`, as operators of the model
+space {lean}`E` of $`T_p M`, form a path starting at the identity. -/
 theorem exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul
     (h : σ.IsNondegenerate) (hF : ContMDiff I 𝓘(ℝ) 3 F) (hcrit : mvfderiv I F p = 0) (ε : ℝ) :
     ∃ (B : E →L[ℝ] E) (Ψ : Path 1 B), ∀ t : unitInterval, Ψ t =
@@ -238,14 +253,15 @@ theorem exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul
   exact ⟨_, Ψ, fun t ↦
     (mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul_eq_exp h hF hcrit ε t).symm⟩
 
-/-- **The Conley–Zehnder index of the constant orbits of a small Hamiltonian on a manifold.** Let
-`σ` be a nondegenerate two-form on a boundaryless manifold of dimension `2n` and `p` a
-nondegenerate critical point of a `C³` function `F`. For every small `ε > 0`, the path
-`t ↦ dφ_{0,t}(p)`, `t ∈ [0, 1]`, of the differentials at `p` of the flow maps of `ε F`, a path of
-linear symplectic maps of `(T_p M, σ_p)`, has Conley–Zehnder index `ind_p(F) - n`. The index is
-taken on the model space `E` of `T_p M`, which carries the norm. Such paths exist by
-`exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`, and preserve `σ_p` by
-`symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`. -/
+/-- *The Conley–Zehnder index of the constant orbits of a small Hamiltonian on a manifold.* Let
+{lean}`σ` be a nondegenerate two-form on a boundaryless manifold of dimension $`2n` and {lean}`p` a
+nondegenerate critical point of a $`C^3` function {lean}`F`. For every small $`\varepsilon > 0`, the
+path $`t \mapsto d\varphi_{0,t}(p)`, $`t \in [0, 1]`, of the differentials at {lean}`p` of the flow
+maps of $`\varepsilon F`, a path of linear symplectic maps of $`(T_p M, \sigma_p)`, has
+Conley–Zehnder index $`\operatorname{ind}_p(F) - n`. The index is taken on the model space {lean}`E`
+of $`T_p M`, which carries the norm. Such paths exist by
+{name}`exists_path_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`, and preserve
+$`\sigma_p` by {name}`symplecticFormAt_mfderiv_timeDependentFlowOf_hamiltonianVectorField_smul`. -/
 theorem eventually_conleyZehnderIndex_eq_manifoldMorseIndex_sub (h : σ.IsNondegenerate)
     (hF : ContMDiff I 𝓘(ℝ) 3 F) (hp : IsManifoldNondegenerateCriticalPoint I F p) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ {A B : E →L[ℝ] E} (Ψ : Path A B)
@@ -272,12 +288,13 @@ theorem eventually_conleyZehnderIndex_eq_manifoldMorseIndex_sub (h : σ.IsNondeg
   -- The two sides differ only in reading the model space `E` as `TangentSpace I p`.
   rfl
 
-/-- **The grading of the generators of the Floer complex of a small Morse Hamiltonian.** Let `σ`
-be a nondegenerate two-form on a compact boundaryless manifold of dimension `2n` and `F` a Morse
-function. There is `ε₀ > 0` such that for `0 < ε ≤ ε₀` every one-periodic orbit `γ` of the
-autonomous Hamiltonian `ε F` starts at a critical point `γ 0` of `F`, is nondegenerate, and the path
-of the differentials at `γ 0` of the flow maps of `ε F` from time `0` to the times `t ∈ [0, 1]`
-has Conley–Zehnder index `ind_{γ 0}(F) - n`. -/
+/-- *The grading of the generators of the Floer complex of a small Morse Hamiltonian.* Let {lean}`σ`
+be a nondegenerate two-form on a compact boundaryless manifold of dimension $`2n` and {lean}`F` a
+Morse function. There is $`\varepsilon_0 > 0` such that for $`0 < \varepsilon \le \varepsilon_0`
+every one-periodic orbit $`\gamma` of the autonomous Hamiltonian $`\varepsilon F` starts at a
+critical point $`\gamma 0` of {lean}`F`, is nondegenerate, and the path of the differentials at
+$`\gamma 0` of the flow maps of $`\varepsilon F` from time $`0` to the times $`t \in [0, 1]` has
+Conley–Zehnder index $`\operatorname{ind}_{\gamma 0}(F) - n`. -/
 theorem exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub [CompactSpace M]
     (h : σ.IsNondegenerate) (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →

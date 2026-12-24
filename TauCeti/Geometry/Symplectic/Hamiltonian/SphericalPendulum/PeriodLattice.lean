@@ -8,69 +8,79 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.FirstReturn
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Oscillation
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Arnold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice of the spherical pendulum
 
-The energy `H(q, p) = ‖p‖² / 2 + q₃` and the vertical angular momentum `J(q, p) = q₁ p₂ - q₂ p₁` of
-the spherical pendulum Poisson-commute and have complete Hamiltonian flows, so they generate an
-action of `ℝ²` on the phase space `T*S²` (`TauCeti.sphericalPendulumFlowAction`): the vector
-`(s, t)` acts by the time-`s` map of the energy flow after the time-`t` map of the rotation flow,
-the flow of `J`. This file determines the stabilizer of this action, the **period lattice**, at
-every point of a fibre `F⁻¹(h, j)` of `F = (H, J)` lying strictly above the curve of relative
-equilibria (`j ≠ 0` and `h` above the minimum of the effective potential). These are the values
-`(h, j)` with `j ≠ 0` whose fibres are nonempty and consist of regular points of `F`.
+The energy $`H(q, p) = \|p\|^2 / 2 + q_3` and the vertical angular momentum
+$`J(q, p) = q_1 p_2 - q_2 p_1` of the spherical pendulum Poisson-commute and have complete
+Hamiltonian flows, so they generate an action of $`\mathbb{R}^2` on the phase space $`T\cdot S^2`
+({forward}`TauCeti.sphericalPendulumFlowAction`): the vector $`(s, t)` acts by the time-$`s` map of
+the energy flow after the time-$`t` map of the rotation flow, the flow of $`J`. This file determines
+the stabilizer of this action, the *period lattice*, at every point of a fibre $`F^{-1}(h, j)` of
+$`F = (H, J)` lying strictly above the curve of relative equilibria ($`j \ne 0` and $`h` above the
+minimum of the effective potential). These are the values $`(h, j)` with $`j \ne 0` whose fibres are
+nonempty and consist of regular points of $`F`.
 
-* **The first return on the whole fibre.** Every motion defined at all times reaches the lower
-  turning point `z₋`
-  (`TauCeti.exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCurve`), and from
-  `z₋` the height rises to `z₊` and falls back to `z₋` in exactly the period `T(h, j)`
-  (`TauCeti.exists_mem_Ioo_apply_two_eq_sphericalPendulumUpperTurningPoint_of_isMIntegralCurve`,
-  in `SphericalPendulum/Oscillation.lean`). Combined with the first-return identity
-  `TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`, which
-  starts at the lower turning point, and the commutation of the two flows, the time-`T(h, j)` map
-  of the energy flow agrees with the rotation by the angle `Θ(h, j)` at every point of the fibre
-  (`TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply`).
-* **The period lattice.** The rotation flow multiplies the horizontal coordinates by `exp (t i)`
-  (`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one`), so it
-  has period `2π` (`TauCeti.sphericalPendulumFlowAction_single_one_two_mul_pi_apply`) and fixes a
-  point off the vertical axis only at the multiples of `2π`
-  (`TauCeti.exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq`); along the
-  energy flow the pair `(z, p₃)` returns to its initial value only at the multiples of `T(h, j)`.
-  So the stabilizer of every point of the fibre is the lattice spanned by `(T(h, j), -Θ(h, j))`
-  and `(0, 2π)` (`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`).
+* *The first return on the whole fibre.* Every motion defined at all times reaches the lower turning
+  point $`z_-`
+  ({name}`TauCeti.exists_apply_two_eq_sphericalPendulumLowerTurningPoint_of_isMIntegralCurve`), and
+  from $`z_-` the height rises to $`z_+` and falls back to $`z_-` in exactly the period $`T(h, j)`
+  ({name}`TauCeti.exists_mem_Ioo_apply_two_eq_sphericalPendulumUpperTurningPoint_of_isMIntegralCurve`,
+  in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Oscillation`). Combined with
+  the first-return identity
+  {name}`TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`, which
+  starts at the lower turning point, and the commutation of the two flows, the time-$`T(h, j)` map
+  of the energy flow agrees with the rotation by the angle $`\Theta(h, j)` at every point of the
+  fibre ({forward}`TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply`).
+* *The period lattice.* The rotation flow multiplies the horizontal coordinates by $`\exp(t(i))`
+  ({forward}`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one`),
+  so it has period $`2\pi`
+  ({forward}`TauCeti.sphericalPendulumFlowAction_single_one_two_mul_pi_apply`) and fixes a point off
+  the vertical axis only at the multiples of $`2\pi`
+  ({forward}`TauCeti.exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq`);
+  along the energy flow the pair $`(z, p_3)` returns to its initial value only at the multiples of
+  $`T(h, j)`. So the stabilizer of every point of the fibre is the lattice spanned by
+  $`(T(h, j), -\Theta(h, j))` and $`(0, 2\pi)`
+  ({forward}`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`).
 
-The second basis vector does not depend on `(h, j)`, while the first one varies with `(h, j)`
+The second basis vector does not depend on $`(h, j)`, while the first one varies with $`(h, j)`
 through the period and the rotation angle. Continuing the first one around the focus–focus value
-`(1, 0)` of `F` along a continuous lift of `Θ`, which decreases by `2π` once around that value
-(`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`), is the classical
-computation of the Hamiltonian monodromy of the pendulum. What it forces on continuous sections of
-the period lattices is derived in
-`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Monodromy`.
+$`(1, 0)` of $`F` along a continuous lift of $`\Theta`, which decreases by $`2\pi` once around that
+value ({name}`TauCeti.sub_eq_neg_two_mul_pi_of_coe_eq_sphericalPendulumRotationAngle`), is the
+classical computation of the Hamiltonian monodromy of the pendulum. What it forces on continuous
+sections of the period lattices is derived in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.Monodromy`.
 
 ## Main results
 
-* `TauCeti.sphericalPendulumFlowAction`: the action of `ℝ²` generated by the flows of `H` and `J`.
-* `TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one`,
-  `TauCeti.sphericalPendulumFlowAction_single_one_two_mul_pi_apply`,
-  `TauCeti.exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq`: the rotation
-  flow, the second axis of the action, rotates about the vertical axis with period `2π`.
-* `TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply`: on a regular
-  fibre the time-`T(h, j)` map of the energy flow is the rotation by `Θ(h, j)`.
-* `TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_rotation`: `(0, 2π)` fixes every
-  state.
-* `TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`: the period
-  lattice of a regular fibre with `j ≠ 0` is spanned by `(T(h, j), -Θ(h, j))` and `(0, 2π)`.
-* `TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_period`: `(T(h, j), -Θ(h, j))` fixes
-  every state over `(h, j)`.
-* `TauCeti.sphericalPendulumStabilizerBasis`: the `ℤ`-basis `(T(h, j), -Θ(h, j))`, `(0, 2π)` of
-  the period lattice of a fibre with `j ≠ 0` above the curve of relative equilibria.
+* {forward}`TauCeti.sphericalPendulumFlowAction`: the action of $`\mathbb{R}^2` generated by the
+  flows of $`H` and $`J`.
+* {forward}`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one`,
+  {forward}`TauCeti.sphericalPendulumFlowAction_single_one_two_mul_pi_apply`,
+  {forward}`TauCeti.exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq`: the
+  rotation flow, the second axis of the action, rotates about the vertical axis with period $`2\pi`.
+* {forward}`TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply`: on a
+  regular fibre the time-$`T(h, j)` map of the energy flow is the rotation by $`\Theta(h, j)`.
+* {forward}`TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_rotation`: $`(0, 2\pi)` fixes
+  every state.
+* {forward}`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure`: the
+  period lattice of a regular fibre with $`j \ne 0` is spanned by $`(T(h, j), -\Theta(h, j))` and
+  $`(0, 2\pi)`.
+* {forward}`TauCeti.mem_hamiltonianFlowStabilizer_sphericalPendulum_period`:
+  $`(T(h, j), -\Theta(h, j))` fixes every state over $`(h, j)`.
+* {forward}`TauCeti.sphericalPendulumStabilizerBasis`: the $`\mathbb{Z}`-basis
+  $`(T(h, j), -\Theta(h, j))`, $`(0, 2\pi)` of the period lattice of a fibre with $`j \ne 0` above
+  the curve of relative equilibria.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum, its rotation number and monodromy).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (the period lattice and the monodromy of the spherical pendulum).
 * K. Efstathiou, A. Giacobbe, P. Mardešić and D. Sugny, *Rotation forms and local Hamiltonian
   monodromy*, arXiv:1608.01579, Section III.
@@ -87,11 +97,12 @@ namespace TauCeti
 
 section PeriodLattice
 
-/-- The **flow action of the spherical pendulum**: the action of `ℝ²` on the phase space generated
-by the commuting Hamiltonian flows of the energy `H` and of the vertical angular momentum `J`.
-The vector `(s, t)` acts by the time-`s` map of the flow of `H` after the time-`t` map of the flow
-of `J` (`TauCeti.sphericalPendulumFlowAction_apply`). This is the Hamiltonian flow action of the
-energy–momentum map `F = (H, J)`, whose flows are complete because `F` is proper. -/
+/-- The *flow action of the spherical pendulum*: the action of $`\mathbb{R}^2` on the phase space
+generated by the commuting Hamiltonian flows of the energy $`H` and of the vertical angular momentum
+$`J`. The vector $`(s, t)` acts by the time-$`s` map of the flow of $`H` after the time-$`t` map of
+the flow of $`J` ({forward}`TauCeti.sphericalPendulumFlowAction_apply`). This is the Hamiltonian
+flow action of the energy–momentum map $`F = (H, J)`, whose flows are complete because $`F` is
+proper. -/
 noncomputable abbrev sphericalPendulumFlowAction :
     (Fin 2 → ℝ) →+ Additive (sphericalPendulumPhaseSpace ≃ₘ^∞⟮𝓘(ℝ, Fin 4 → ℝ), 𝓘(ℝ, Fin 4 → ℝ)⟯
       sphericalPendulumPhaseSpace) :=
@@ -100,7 +111,7 @@ noncomputable abbrev sphericalPendulumFlowAction :
     isIntegrableSystem_sphericalPendulumEnergyMomentumMapVec.poissonBracket_eq_zero
     isCompleteVectorField_hamiltonianVectorField_sphericalPendulumEnergyMomentumMapVec
 
-/-- The vector `(s, t)` acts by the time-`s` map of the energy flow after the time-`t` map of the
+/-- The vector $`(s, t)` acts by the time-$`s` map of the energy flow after the time-$`t` map of the
 rotation flow. -/
 theorem sphericalPendulumFlowAction_apply (v : Fin 2 → ℝ) (x : sphericalPendulumPhaseSpace) :
     (sphericalPendulumFlowAction v).toMul x =
@@ -123,8 +134,8 @@ theorem sphericalPendulumEnergyMomentumMap_sphericalPendulumFlowAction (v : Fin 
     isCompleteVectorField_hamiltonianVectorField_sphericalPendulumEnergyMomentumMapVec v x
   exact Prod.ext (by simpa using congrFun h 0) (by simpa using congrFun h 1)
 
-/-- The first axis of the flow action is the flow of the energy: `t ↦ (t, 0) • x` is a motion of the
-pendulum. -/
+/-- The first axis of the flow action is the flow of the energy: $`t \mapsto (t, 0) \cdot x` is a
+motion of the pendulum. -/
 theorem isMIntegralCurve_sphericalPendulumFlowAction_single_zero (x : sphericalPendulumPhaseSpace) :
     IsMIntegralCurve (fun t ↦ (sphericalPendulumFlowAction (Pi.single 0 t)).toMul x)
       (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -135,7 +146,7 @@ theorem isMIntegralCurve_sphericalPendulumFlowAction_single_zero (x : sphericalP
       (Pi.single 0 1) x
 
 /-- The second axis of the flow action is the flow of the vertical angular momentum, the rotation
-flow: `t ↦ (0, t) • x` is an integral curve of its Hamiltonian vector field. -/
+flow: $`t \mapsto (0, t) \cdot x` is an integral curve of its Hamiltonian vector field. -/
 theorem isMIntegralCurve_sphericalPendulumFlowAction_single_one (x : sphericalPendulumPhaseSpace) :
     IsMIntegralCurve (fun t ↦ (sphericalPendulumFlowAction (Pi.single 1 t)).toMul x)
       (sphericalPendulumSymplecticForm.hamiltonianVectorField fun y ↦
@@ -146,20 +157,20 @@ theorem isMIntegralCurve_sphericalPendulumFlowAction_single_one (x : sphericalPe
       _ _ isCompleteVectorField_hamiltonianVectorField_sphericalPendulumEnergyMomentumMapVec
       (Pi.single 1 1) x
 
-/-- The vector `0` acts as the identity. -/
+/-- The vector $`0` acts as the identity. -/
 private theorem flowAction_single_zero_apply (i : Fin 2) (x : sphericalPendulumPhaseSpace) :
     (sphericalPendulumFlowAction (Pi.single i 0)).toMul x = x := by
   rw [Pi.single_zero]
   exact isSymplectic_sphericalPendulumSymplecticForm.hamiltonianFlowAction_zero_apply _ _ _ x
 
-/-- The flow action preserves each fibre `F⁻¹(h, j)` of the energy–momentum map. -/
+/-- The flow action preserves each fibre $`F^{-1}(h, j)` of the energy–momentum map. -/
 private theorem energyMomentum_flowAction_eq {h j : ℝ} {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) (v : Fin 2 → ℝ) :
     sphericalPendulumEnergyMomentumMap ((sphericalPendulumFlowAction v).toMul x) = (h, j) := by
   rw [sphericalPendulumEnergyMomentumMap_sphericalPendulumFlowAction, hx]
 
-/-- The rotation flow multiplies the horizontal coordinates `x₁ + x₂ i` of positions and momenta
-by `exp (t i)` and fixes their vertical coordinates. -/
+/-- The rotation flow multiplies the horizontal coordinates $`x_1 + x_2 i` of positions and momenta
+by $`\exp(t(i))` and fixes their vertical coordinates. -/
 theorem horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one (t : ℝ)
     (x : sphericalPendulumPhaseSpace) :
     (((((sphericalPendulumFlowAction (Pi.single 1 t)).toMul x :
@@ -198,7 +209,7 @@ private theorem rotation_heightMomentum (t : ℝ) (x : sphericalPendulumPhaseSpa
   Prod.ext (horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one t x).1.2
     (horizontal_eq_exp_mul_and_apply_two_eq_sphericalPendulumFlowAction_single_one t x).2.2
 
-/-- **The rotation flow has period `2π`.** -/
+/-- *The rotation flow has period $`2\pi`.* -/
 theorem sphericalPendulumFlowAction_single_one_two_mul_pi_apply (x : sphericalPendulumPhaseSpace) :
     (sphericalPendulumFlowAction (Pi.single 1 (2 * π))).toMul x = x := by
   obtain ⟨⟨h₁, h₂⟩, h₃, h₄⟩ :=
@@ -216,7 +227,7 @@ theorem sphericalPendulumFlowAction_single_one_two_mul_pi_apply (x : sphericalPe
   · exact h₄
 
 /-- A point with nonzero vertical angular momentum is off the vertical axis, so the rotation flow
-fixes it only at the multiples of `2π`. -/
+fixes it only at the multiples of $`2\pi`. -/
 theorem exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq {t : ℝ}
     {x : sphericalPendulumPhaseSpace}
     (hJ : (sphericalPendulumEnergyMomentumMap x).2 ≠ 0)
@@ -246,9 +257,9 @@ theorem exists_eq_mul_two_pi_of_sphericalPendulumFlowAction_single_one_apply_eq 
   push_cast
   exact mul_right_cancel₀ I_ne_zero (hn.trans (by ring))
 
-/-- **The first return of the spherical pendulum, at every point of a regular fibre.** Above the
-curve of relative equilibria, the time-`T(h, j)` map of the energy flow agrees on the fibre
-`F⁻¹(h, j)` with the rotation by the angle `Θ(h, j)`. -/
+/-- *The first return of the spherical pendulum, at every point of a regular fibre.* Above the
+curve of relative equilibria, the time-$`T(h, j)` map of the energy flow agrees on the fibre
+$`F^{-1}(h, j)` with the rotation by the angle $`\Theta(h, j)`. -/
 theorem sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply {h j z₀ : ℝ}
     (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {x : sphericalPendulumPhaseSpace}
@@ -285,7 +296,7 @@ theorem sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply {h
   exact (sphericalPendulumFlowAction (Pi.single 0 t₁)).toMul.injective hret
 
 /-- Along the energy flow through a point of a regular fibre, the height and the vertical momentum
-are periodic with period `T(h, j)`: the first return is a rotation, which fixes them. -/
+are periodic with period $`T(h, j)`: the first return is a rotation, which fixes them. -/
 private theorem periodic_heightMomentum {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) :
@@ -303,7 +314,7 @@ private theorem periodic_heightMomentum {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ :
 
 /-- Over one oscillation of the height, starting from the lower turning point, the energy flow
 through a point of a regular fibre takes no value of the height and the vertical momentum twice:
-the height increases while `p₃ > 0` and decreases while `p₃ < 0`. -/
+the height increases while $`p_3 > 0` and decreases while $`p_3 < 0`. -/
 private theorem injOn_heightMomentum {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) {t₁ : ℝ}
@@ -355,7 +366,7 @@ private theorem injOn_heightMomentum {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z�
   · exact (hlt w v hw hv hvw' (congrArg Prod.fst hvw).symm (congrArg Prod.snd hvw).symm).elim
 
 /-- Along the energy flow through a point of a regular fibre, the height and the vertical momentum
-return to their initial values only at the multiples of the period `T(h, j)`. -/
+return to their initial values only at the multiples of the period $`T(h, j)`. -/
 private theorem exists_eq_mul_period {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h) {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) {u : ℝ}
@@ -380,7 +391,7 @@ private theorem exists_eq_mul_period {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z�
       rw [hmod, hmod, hu, flowAction_single_zero_apply]
   exact ⟨-n, by rw [zsmul_eq_mul] at hn; push_cast; linarith⟩
 
-/-- **`(0, 2π)` is a period.** A full turn of the rotation flow about the vertical axis fixes
+/-- *$`(0, 2\pi)` is a period.* A full turn of the rotation flow about the vertical axis fixes
 every state of the spherical pendulum. -/
 theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_rotation
     (x : sphericalPendulumPhaseSpace) :
@@ -393,16 +404,16 @@ theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_rotation
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   rw [sphericalPendulumFlowAction_single_one_two_mul_pi_apply, flowAction_single_zero_apply]
 
-/-- **The period lattice of the spherical pendulum.** Above the curve of relative equilibria, the
-stabilizer of every point `x` of the fibre `F⁻¹(h, j)` under the flow action of `F = (H, J)` is
-the lattice of `ℝ²` spanned by
+/-- *The period lattice of the spherical pendulum.* Above the curve of relative equilibria, the
+stabilizer of every point {lean}`x` of the fibre $`F^{-1}(h, j)` under the flow action of
+$`F = (H, J)` is the lattice of $`\mathbb{R}^2` spanned by
 
-* `(T(h, j), -Θ(h, j))`: flowing for the period `T` of the height under the energy flow and then
-  rotating back by the rotation angle `Θ` returns every point of the fibre to itself;
-* `(0, 2π)`: the rotation flow has period `2π`.
+* $`(T(h, j), -\Theta(h, j))`: flowing for the period $`T` of the height under the energy flow and
+  then rotating back by the rotation angle $`\Theta` returns every point of the fibre to itself;
+* $`(0, 2\pi)`: the rotation flow has period $`2\pi`.
 
-Equivalently, `(s, t)` fixes `x` exactly when `(s, t) = m (T, -Θ) + n (0, 2π)` for integers `m`
-and `n` (`AddSubgroup.mem_closure_pair`). -/
+Equivalently, $`(s, t)` fixes {lean}`x` exactly when $`(s, t) = m (T, -\Theta) + n (0, 2\pi)` for
+integers $`m` and $`n` ({name}`AddSubgroup.mem_closure_pair`). -/
 theorem hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure {h j z₀ : ℝ}
     (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h)
     {x : sphericalPendulumPhaseSpace} (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) :
@@ -454,9 +465,9 @@ theorem hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure 
   · have hv₁ : v 1 = m * -sphericalPendulumRotationAngle h j + n * (2 * π) := by linarith
     simp [hv₁]
 
-/-- **The period lattice of the spherical pendulum** on the domain of distinct nonpolar turning
-points: `TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure` for a
-value `(h, j)` in `TauCeti.sphericalPendulumTurningPointDomain`. -/
+/-- *The period lattice of the spherical pendulum* on the domain of distinct nonpolar turning
+points: {name}`TauCeti.hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure` for
+a value $`(h, j)` in {name}`TauCeti.sphericalPendulumTurningPointDomain`. -/
 theorem hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure_of_mem {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain)
     {x : sphericalPendulumPhaseSpace} (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) :
@@ -469,10 +480,10 @@ theorem hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure_
   let ⟨hj, _, hz₀, hV⟩ := mem_sphericalPendulumTurningPointDomain_iff.1 hc
   hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure hj hz₀ hV hx
 
-/-- **`(T, -Θ)` is a period.** For `j ≠ 0` above the curve of relative equilibria, that is for
-`(h, j)` in `sphericalPendulumTurningPointDomain`, flowing along the energy flow for the period
-`T(h, j)` of the height and then rotating back through the rotation angle `Θ(h, j)` fixes every
-state over `(h, j)`. -/
+/-- *$`(T, -\Theta)` is a period.* For $`j \ne 0` above the curve of relative equilibria, that is
+for $`(h, j)` in {name}`sphericalPendulumTurningPointDomain`, flowing along the energy flow for the
+period $`T(h, j)` of the height and then rotating back through the rotation angle $`\Theta(h, j)`
+fixes every state over $`(h, j)`. -/
 theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_period {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain) {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) :
@@ -484,10 +495,10 @@ theorem mem_hamiltonianFlowStabilizer_sphericalPendulum_period {h j : ℝ}
   rw [hamiltonianFlowStabilizer_sphericalPendulumEnergyMomentumMap_eq_closure_of_mem hc hx]
   exact AddSubgroup.subset_closure (mem_insert _ _)
 
-/-- **A basis of the period lattice.** For `(h, j)` with `j ≠ 0` above the curve of relative
-equilibria, the stabilizer of every state `x` over `(h, j)` is free over `ℤ` with basis
-`(T(h, j), -Θ(h, j))`, `(0, 2π)` (`sphericalPendulumStabilizerBasis_zero`,
-`sphericalPendulumStabilizerBasis_one`). -/
+/-- *A basis of the period lattice.* For $`(h, j)` with $`j \ne 0` above the curve of relative
+equilibria, the stabilizer of every state {lean}`x` over $`(h, j)` is free over $`\mathbb{Z}` with
+basis $`(T(h, j), -\Theta(h, j))`, $`(0, 2\pi)` ({forward}`sphericalPendulumStabilizerBasis_zero`,
+{forward}`sphericalPendulumStabilizerBasis_one`). -/
 noncomputable def sphericalPendulumStabilizerBasis {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain) {x : sphericalPendulumPhaseSpace}
     (hx : sphericalPendulumEnergyMomentumMap x = (h, j)) :
@@ -518,7 +529,7 @@ noncomputable def sphericalPendulumStabilizerBasis {h j : ℝ}
       exact add_mem (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
         (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩)))
 
-/-- The first vector of `sphericalPendulumStabilizerBasis` is `(T(h, j), -Θ(h, j))`. -/
+/-- The first vector of {name}`sphericalPendulumStabilizerBasis` is $`(T(h, j), -\Theta(h, j))`. -/
 @[simp]
 theorem sphericalPendulumStabilizerBasis_zero {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain) {x : sphericalPendulumPhaseSpace}
@@ -527,7 +538,7 @@ theorem sphericalPendulumStabilizerBasis_zero {h j : ℝ}
       ⟨_, mem_hamiltonianFlowStabilizer_sphericalPendulum_period hc hx⟩ := by
   simp [sphericalPendulumStabilizerBasis]
 
-/-- The second vector of `sphericalPendulumStabilizerBasis` is `(0, 2π)`. -/
+/-- The second vector of {name}`sphericalPendulumStabilizerBasis` is $`(0, 2\pi)`. -/
 @[simp]
 theorem sphericalPendulumStabilizerBasis_one {h j : ℝ}
     (hc : (h, j) ∈ sphericalPendulumTurningPointDomain) {x : sphericalPendulumPhaseSpace}

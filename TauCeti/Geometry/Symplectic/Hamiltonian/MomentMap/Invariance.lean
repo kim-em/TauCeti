@@ -12,6 +12,8 @@ import TauCeti.Geometry.Lie.Exponential.Generation
 import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 import TauCeti.Geometry.Symplectic.Hamiltonian.CommutingFlow
 
+set_option doc.verso true
+
 /-!
 # Invariance under the identity component
 
@@ -42,7 +44,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MulAction G M] [ContMDiffSMul I I' ∞ G M] {σ : SmoothTwoForm I' M}
   {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The identity component preserves a closed two-form admitting a moment map.** Each
+/-- *The identity component preserves a closed two-form admitting a moment map.* Each
 exponential acts by the time-one flow of the Hamiltonian vector field of a moment component,
 and the exponentials generate the identity component. Equivariance of the moment map is
 unnecessary. -/

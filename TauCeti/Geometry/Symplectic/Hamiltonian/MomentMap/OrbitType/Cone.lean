@@ -8,51 +8,58 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linear
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.OrbitPreimage
 public import TauCeti.Topology.Algebra.GroupAction.OpenCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced space of a linear symplectic representation is a cone
 
-Let a compact Lie group `K` act linearly by symplectomorphisms on a finite-dimensional real
-symplectic vector space `(V, ω)`, with quadratic moment map `μ(v)(ξ) = ½ ω(ξ_V v, v)`
-(`TauCeti.SymplecticForm.linearActionMomentMap`). This is the local model of singular symplectic
-reduction at a point of the zero level: by the Marle–Guillemin–Sternberg normal form, a
+Let a compact Lie group $`K` act linearly by symplectomorphisms on a finite-dimensional real
+symplectic vector space $`(V, \omega)`, with quadratic moment map
+$`\mu(v)(\xi) = \tfrac{1}{2} \omega(\xi_V v, v)`
+({name}`TauCeti.SymplecticForm.linearActionMomentMap`). This is the local model of singular
+symplectic reduction at a point of the zero level: by the Marle–Guillemin–Sternberg normal form, a
 neighbourhood of an orbit in a singular reduced space is modelled on the reduced space
-`μ⁻¹(0) / K` of the symplectic slice representation.
+$`\mu^{-1}(0) / K` of the symplectic slice representation.
 
-The zero level `μ⁻¹(0)` is the preimage `orbitPreimageSubMulAction 0` of the coadjoint orbit of `0`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_orbitPreimageSubMulAction_zero`). It is closed
-(`TauCeti.SymplecticForm.isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap`) and, as
-`μ` is homogeneous of degree two, it is a cone: it is preserved by the real dilations.
-The largest norm along an orbit, `‖v‖_K = sup_k ‖k • v‖` (`MulAction.orbitSupNorm`), is a cone
-gauge on it (`TauCeti.SymplecticForm.isConeGauge_orbitSupNorm_linearActionZeroLevel`), with
-compact link `L = {v ∈ μ⁻¹(0) | ‖v‖_K = 1}`. Hence **the reduced space is the open cone over the
-orbit space of the link**:
+The zero level $`\mu^{-1}(0)` is the preimage $`\operatorname{orbitPreimageSubMulAction}(0)` of the
+coadjoint orbit of $`0`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_orbitPreimageSubMulAction_zero`). It is
+closed
+({forward}`TauCeti.SymplecticForm.isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap`)
+and, as $`\mu` is homogeneous of degree two, it is a cone: it is preserved by the real dilations.
+The largest norm along an orbit, $`\|v\|_K = \sup_k \|k \cdot v\|` ({name}`MulAction.orbitSupNorm`),
+is a cone gauge on it
+({forward}`TauCeti.SymplecticForm.isConeGauge_orbitSupNorm_linearActionZeroLevel`), with compact
+link $`L = \{v \in \mu^{-1}(0) \mid \|v\|_K = 1\}`. Hence *the reduced space is the open cone over
+the orbit space of the link*:
 
-`μ⁻¹(0) / K ≃ₜ C(L / K)`, `[t • x] ↦ (t, [x])`
+$`\mu^{-1}(0) / K \simeq_{t} C(L / K)` (a homeomorphism), $`[t \cdot x] \mapsto (t, [x])`
 
-(`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphOpenCone`), the orbit of `0` going to the
-apex, and `L / K` is compact
-(`TauCeti.SymplecticForm.compactSpace_orbitRelQuotient_linearActionZeroLevelLink`). This is the
-conical structure in the definition of a stratified space: in the local model, the reduced space
+({forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphOpenCone`), the orbit of $`0` going
+to the apex, and $`L / K` is compact
+({forward}`TauCeti.SymplecticForm.compactSpace_orbitRelQuotient_linearActionZeroLevelLink`). This is
+the conical structure in the definition of a stratified space: in the local model, the reduced space
 is the open cone over a compact space. The reduced space here is the orbit space of
-`orbitPreimageSubMulAction 0`, the preimage of the coadjoint orbit of `0`.
+$`\operatorname{orbitPreimageSubMulAction}(0)`, the preimage of the coadjoint orbit of $`0`.
 
-When `0` is the only point of the zero level, as for the circle acting on `ℂ²` with weights `1`
-and `1`, the link is empty and the reduced space is a point, the open cone on the empty space
-(`TauCeti.OpenCone.instUniqueOfIsEmpty`).
+When $`0` is the only point of the zero level, as for the circle acting on $`\mathbb{C}^2` with
+weights $`1` and $`1`, the link is empty and the reduced space is a point, the open cone on the
+empty space ({name}`TauCeti.OpenCone.instUniqueOfIsEmpty`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isConeGauge_orbitSupNorm_linearActionZeroLevel`: the largest norm along
-  orbits is a cone gauge on the zero level, for a compact group.
-* `TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphOpenCone`: the reduced space is the open
-  cone over the orbit space of the link.
+* {forward}`TauCeti.SymplecticForm.isConeGauge_orbitSupNorm_linearActionZeroLevel`: the largest norm
+  along orbits is a cone gauge on the zero level, for a compact group.
+* {forward}`TauCeti.SymplecticForm.linearActionZeroLevelHomeomorphOpenCone`: the reduced space is
+  the open cone over the orbit space of the link.
 
 ## References
 
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. 134
   (1991), 375–422, Section 1 (cone-like stratified spaces) and Section 2 (the local model).
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Theorem 15.
 -/
 
@@ -80,8 +87,8 @@ variable (hω : ∀ (k : K) (u w : V), ω (k • u) (k • w) = ω u w)
 
 include hω in
 variable (I) in
-/-- The preimage of the coadjoint orbit of `0` under the quadratic moment map, the zero level
-`μ⁻¹(0)`, is closed in `V`. -/
+/-- The preimage of the coadjoint orbit of $`0` under the quadratic moment map, the zero level
+$`\mu^{-1}(0)`, is closed in {lean}`V`. -/
 theorem isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap :
     IsClosed ((ω.isEquivariantMomentMap_linearActionMomentMap (I := I) hω).orbitPreimageSubMulAction
       0 : Set V) := by
@@ -92,9 +99,9 @@ theorem isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap :
 variable [CompactSpace K]
 
 variable (I) in
-/-- **The largest norm along orbits is a cone gauge on the zero level.** For a compact group,
-the zero level `μ⁻¹(0)` of the quadratic moment map is a closed cone, since `μ` is homogeneous of
-degree two, and `‖v‖_K = sup_k ‖k • v‖` is a cone gauge on it. -/
+/-- *The largest norm along orbits is a cone gauge on the zero level.* For a compact group, the zero
+level $`\mu^{-1}(0)` of the quadratic moment map is a closed cone, since $`\mu` is homogeneous of
+degree two, and $`\|v\|_K = \sup_k \|k \cdot v\|` is a cone gauge on it. -/
 theorem isConeGauge_orbitSupNorm_linearActionZeroLevel :
     ((ω.isEquivariantMomentMap_linearActionMomentMap (I := I) hω).orbitPreimageSubMulAction
       0).IsConeGauge (orbitSupNorm K) :=
@@ -106,18 +113,19 @@ theorem isConeGauge_orbitSupNorm_linearActionZeroLevel :
     fun t _ v hv ↦ hmem.2 (by rw [linearActionMomentMap_real_smul, hmem.1 hv, smul_zero])
 
 variable (I) in
-/-- **The orbit space of the link is compact.** The link
-`L = {v ∈ μ⁻¹(0) | sup_k ‖k • v‖ = 1}` of the zero level is compact, hence so is `L / K`. -/
+/-- *The orbit space of the link is compact.* The link
+$`L = \{v \in \mu^{-1}(0) \mid \sup_k \|k \cdot v\| = 1\}` of the zero level is compact, hence so is
+$`L / K`. -/
 theorem compactSpace_orbitRelQuotient_linearActionZeroLevelLink :
     CompactSpace (orbitRel.Quotient K (isConeGauge_orbitSupNorm_linearActionZeroLevel I hω).link) :=
   (isConeGauge_orbitSupNorm_linearActionZeroLevel I hω).compactSpace_orbitRelQuotient_link
     (isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap I hω)
 
 variable (I) in
-/-- **The reduced space of a linear symplectic representation of a compact group is the open cone
-over the orbit space of its link.** With `L = {v ∈ μ⁻¹(0) | sup_k ‖k • v‖ = 1}`, the reduced space
-`μ⁻¹(0) / K` is homeomorphic to the open cone `C(L / K)`, by `[t • x] ↦ (t, [x])`; the orbit of
-`0` goes to the apex. -/
+/-- *The reduced space of a linear symplectic representation of a compact group is the open cone
+over the orbit space of its link.* With $`L = \{v \in \mu^{-1}(0) \mid \sup_k \|k \cdot v\| = 1\}`,
+the reduced space $`\mu^{-1}(0) / K` is homeomorphic to the open cone $`C(L / K)`, by
+$`[t \cdot x] \mapsto (t, [x])`; the orbit of $`0` goes to the apex. -/
 def linearActionZeroLevelHomeomorphOpenCone :
     orbitRel.Quotient K
         ((ω.isEquivariantMomentMap_linearActionMomentMap (I := I) hω).orbitPreimageSubMulAction
@@ -128,7 +136,7 @@ def linearActionZeroLevelHomeomorphOpenCone :
     (isClosed_orbitPreimageSubMulAction_zero_linearActionMomentMap I hω)
 
 variable (I) in
-/-- The inverse homeomorphism sends `(t, [x])` to `[t • x]`. -/
+/-- The inverse homeomorphism sends $`(t, [x])` to $`[t \cdot x]`. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphOpenCone_symm_mk
     (x : (isConeGauge_orbitSupNorm_linearActionZeroLevel I hω).link) (t : NNReal) :
@@ -140,7 +148,7 @@ theorem linearActionZeroLevelHomeomorphOpenCone_symm_mk
   SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone_symm_mk _ _ x t
 
 variable (I) in
-/-- The inverse homeomorphism sends the apex to the orbit of `0`. -/
+/-- The inverse homeomorphism sends the apex to the orbit of $`0`. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphOpenCone_symm_apex :
     (linearActionZeroLevelHomeomorphOpenCone I hω).symm (OpenCone.apex _) =
@@ -149,7 +157,7 @@ theorem linearActionZeroLevelHomeomorphOpenCone_symm_apex :
   SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone_symm_apex _ _
 
 variable (I) in
-/-- The homeomorphism sends `[t • x]` to `(t, [x])`. -/
+/-- The homeomorphism sends $`[t \cdot x]` to $`(t, [x])`. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphOpenCone_mk_smul
     (x : (isConeGauge_orbitSupNorm_linearActionZeroLevel I hω).link) (t : NNReal)
@@ -160,7 +168,7 @@ theorem linearActionZeroLevelHomeomorphOpenCone_mk_smul
   rw [← linearActionZeroLevelHomeomorphOpenCone_symm_mk I hω x t, Homeomorph.apply_symm_apply]
 
 variable (I) in
-/-- The homeomorphism sends the orbit of `0` to the apex. -/
+/-- The homeomorphism sends the orbit of $`0` to the apex. -/
 @[simp]
 theorem linearActionZeroLevelHomeomorphOpenCone_mk_zero :
     linearActionZeroLevelHomeomorphOpenCone I hω

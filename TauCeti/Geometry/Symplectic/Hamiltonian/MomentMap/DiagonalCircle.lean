@@ -18,72 +18,81 @@ import TauCeti.Geometry.Manifold.Morse.ComplexProjectiveSpace
 import TauCeti.Geometry.Manifold.Projectivization.Map
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ComplexProjectiveSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal circle actions on complex projective space
 
-For real weights `k₀, …, kₙ` the additive group `ℝ` acts on the projectivization
-`ℙ ℂ (Fin (n + 1) → ℂ)` by the diagonal rotations
+For real weights $`k_0, \ldots, k_n` the additive group $`\mathbb{R}` acts on the projectivization
+$`\mathbb{P}(\mathbb{C}^{n+1})` by the diagonal rotations
 
-`t • [z₀ : ⋯ : zₙ] = [e^{i k₀ t} z₀ : ⋯ : e^{i kₙ t} zₙ]`
+$`t \cdot [z_0 : \cdots : z_n] = [e^{i k_0 t} z_0 : \cdots : e^{i k_n t} z_n]`
 
-(`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction`). For integer weights this action is
-`2π`-periodic (`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`), so it
-is an action of the circle `ℝ / 2πℤ`: these are the diagonal circle actions with weights. For
-general real weights it need not factor through any circle. This file shows that these maps are
-symplectomorphisms of the Fubini–Study form `ω_FS`
-(`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`), and that, for the
-symplectic form `2π ω_FS` and the convention `ι_{X_f} σ = df`, the velocity `X` of the action at
-`t = 0` (`TauCeti.ComplexProjectiveSpace.projectiveDiagonalVectorField`) is the Hamiltonian vector
-field of the moment function
+({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction`). For integer weights this
+action is $`2\pi`-periodic
+({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`), so it is an
+action of the circle $`\mathbb{R} / 2\pi\mathbb{Z}`: these are the diagonal circle actions with
+weights. For general real weights it need not factor through any circle. This file shows that these
+maps are symplectomorphisms of the Fubini–Study form $`\omega_{FS}`
+({name}`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`), and that, for the
+symplectic form $`2\pi \omega_{FS}` and the convention $`\iota_{X_f} \sigma = df`, the velocity $`X`
+of the action at $`t = 0` ({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalVectorField`)
+is the Hamiltonian vector field of the moment function
 
-`[z] ↦ -(∑ⱼ kⱼ |zⱼ|²) / ∑ⱼ |zⱼ|²`,
+$`[z] \mapsto -(\sum_j k_j |z_j|^2) / \sum_j |z_j|^2`,
 
-the function `TauCeti.projectiveMomentFunction ℂ (-k)`. For integer weights these are the moment
-maps of the diagonal circle actions on projective spaces and on their products, and of their
-restrictions to invariant complex submanifolds, such as the blown-up plane.
+the function {forward_lean}`TauCeti.projectiveMomentFunction ℂ (-k)`. For integer weights these are
+the moment maps of the diagonal circle actions on projective spaces and on their products, and of
+their restrictions to invariant complex submanifolds, such as the blown-up plane.
 
-Both statements are read off the unitary action of `U(n + 1)` on the sphere-quotient model `CPⁿ`.
-The action of `t` is conjugate, by the biholomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between the two models, to the action
-of the diagonal unitary matrix `diag(e^{i kⱼ t})` (`TauCeti.unitaryTorusHom`), which preserves
-`ω_FS` (`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`). At the line spanned by
-a unit vector `y`, the velocity of `t ↦ [diag(e^{i kⱼ t}) y]` is the image under the Hopf
-projection of the velocity `X y` of `t ↦ diag(e^{i kⱼ t}) y` on the sphere, where `X = diag(i kⱼ)`
-is skew-Hermitian; this is the generator of the infinitesimal unitary action, the Hamiltonian vector
-field of `μ_X([y]) = Im ⟪y, X y⟫ = ∑ⱼ kⱼ |yⱼ|²` for `-2π ω_FS`
-(`TauCeti.ComplexProjectiveSpace.isMomentMap_unitaryMomentMap`). Changing the sign of the form
-changes the sign of the Hamiltonian.
+Both statements are read off the unitary action of $`U(n + 1)` on the sphere-quotient model $`CP^n`.
+The action of $`t` is conjugate, by the biholomorphism
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between the two models, to the
+action of the diagonal unitary matrix $`\operatorname{diag}(e^{i k_j t})`
+({name}`TauCeti.unitaryTorusHom`), which preserves $`\omega_{FS}`
+({name}`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`). At the line spanned by a
+unit vector $`y`, the velocity of $`t \mapsto [\operatorname{diag}(e^{i k_j t}) y]` is the image
+under the Hopf projection of the velocity $`X y` of $`t \mapsto \operatorname{diag}(e^{i k_j t}) y`
+on the sphere, where $`X = \operatorname{diag}(i(k_j))` is skew-Hermitian; this is the generator of
+the infinitesimal unitary action, the Hamiltonian vector field of
+$`\mu_X([y]) = \operatorname{Im} \langle y, X y \rangle = \sum_j k_j |y_j|^2` for
+$`-2\pi \omega_{FS}` ({name}`TauCeti.ComplexProjectiveSpace.isMomentMap_unitaryMomentMap`). Changing
+the sign of the form changes the sign of the Hamiltonian.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction`: the diagonal action of `ℝ` with
-  weights `k`, with `TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_mk` and the action laws
-  `TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_zero` and
-  `TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_add`; for integer weights it is
-  `2π`-periodic (`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`), a
-  circle action. Its rotations and its orbits are smooth
-  (`TauCeti.ComplexProjectiveSpace.contMDiff_projectiveDiagonalAction`,
-  `TauCeti.ComplexProjectiveSpace.contMDiff_projectiveDiagonalAction_apply`).
+* {forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction`: the diagonal action of
+  $`\mathbb{R}` with weights $`k`, with
+  {forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_mk` and the action laws
+  {forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_zero` and
+  {forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_add`; for integer weights it is
+  $`2\pi`-periodic
+  ({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`), a circle
+  action. Its rotations and its orbits are smooth
+  ({forward}`TauCeti.ComplexProjectiveSpace.contMDiff_projectiveDiagonalAction`,
+  {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_projectiveDiagonalAction_apply`).
 * The action preserves the Fubini–Study form:
-`TauCeti.ComplexProjectiveSpace.mpullback_projectiveDiagonalAction_projectivizationFubiniStudyForm`
-* The torus `Fin (n + 1) → Circle` acts on `ℙ ℂ (Fin (n + 1) → ℂ)` coordinatewise, its
-  one-parameter subgroups by diagonal actions
-  (`TauCeti.ComplexProjectiveSpace.circleExp_smul_eq_projectiveDiagonalAction`); it acts by smooth
-  maps preserving the Fubini–Study form
-  (`TauCeti.ComplexProjectiveSpace.contMDiff_const_smul_projectivization`,
-  `TauCeti.ComplexProjectiveSpace.mpullback_smul_projectivizationFubiniStudyForm`).
-* `TauCeti.ComplexProjectiveSpace.projectiveDiagonalVectorField`: the velocity of the action at
-  `t = 0`.
-* `TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`: it is the
-  Hamiltonian vector field of `TauCeti.projectiveMomentFunction ℂ (-k)` for `2π ω_FS`.
+  {forward}`TauCeti.ComplexProjectiveSpace.mpullback_projectiveDiagonalAction_projectivizationFubiniStudyForm`
+* The torus {forward_lean}`Fin (n + 1) → Circle` acts on $`\mathbb{P}(\mathbb{C}^{n+1})`
+  coordinatewise, its one-parameter subgroups by diagonal actions
+  ({forward}`TauCeti.ComplexProjectiveSpace.circleExp_smul_eq_projectiveDiagonalAction`); it acts by
+  smooth maps preserving the Fubini–Study form
+  ({forward}`TauCeti.ComplexProjectiveSpace.contMDiff_const_smul_projectivization`,
+  {forward}`TauCeti.ComplexProjectiveSpace.mpullback_smul_projectivizationFubiniStudyForm`).
+* {forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalVectorField`: the velocity of the
+  action at $`t = 0`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`:
+  it is the Hamiltonian vector field of {forward_lean}`TauCeti.projectiveMomentFunction ℂ (-k)` for
+  $`2\pi \omega_{FS}`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 27.1 (the moment maps of torus actions on complex projective space).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
-  University Press, 2017, Example 5.2.8 (the circle actions on `ℂPⁿ` with weights).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
+  University Press, 2017, Example 5.2.8 (the circle actions on $`\mathbb{C}P^n` with weights).
 -/
 
 public section
@@ -99,12 +108,12 @@ variable {n : ℕ}
 
 /-! ### The action -/
 
-/-- The **diagonal action** of the additive group `ℝ` with real weights `k` on
-`ℙ ℂ (Fin (n + 1) → ℂ)`: the rotation by `t` sends `[z₀ : ⋯ : zₙ]` to
-`[e^{i k₀ t} z₀ : ⋯ : e^{i kₙ t} zₙ]`
-(`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_mk`). For integer weights it is
-`2π`-periodic, a circle action
-(`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`). -/
+/-- The *diagonal action* of the additive group $`\mathbb{R}` with real weights {lean}`k` on
+{lean}`ℙ ℂ (Fin (n + 1) → ℂ)`: the rotation by {lean}`t` sends $`[z_0 : \cdots : z_n]` to
+$`[e^{i k_0 t} z_0 : \cdots : e^{i k_n t} z_n]`
+({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_mk`). For integer weights it is
+$`2\pi`-periodic, a circle action
+({forward}`TauCeti.ComplexProjectiveSpace.projectiveDiagonalAction_intCast_periodic`). -/
 def projectiveDiagonalAction (k : Fin (n + 1) → ℝ) (t : ℝ) :
     ℙ ℂ (Fin (n + 1) → ℂ) → ℙ ℂ (Fin (n + 1) → ℂ) :=
   map (LinearEquiv.piCongrRight fun j ↦
@@ -129,7 +138,7 @@ theorem projectiveDiagonalAction_zero (k : Fin (n + 1) → ℝ) (p : ℙ ℂ (Fi
   induction p using Projectivization.ind with | h z hz =>
   simp
 
-/-- The diagonal action is an action of the additive group `ℝ`. -/
+/-- The diagonal action is an action of the additive group $`\mathbb{R}`. -/
 theorem projectiveDiagonalAction_add (k : Fin (n + 1) → ℝ) (s t : ℝ) (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     projectiveDiagonalAction k (s + t) p =
       projectiveDiagonalAction k s (projectiveDiagonalAction k t p) := by
@@ -142,8 +151,8 @@ theorem projectiveDiagonalAction_add (k : Fin (n + 1) → ℝ) (s t : ℝ) (p : 
   push_cast
   ring
 
-/-- **For integer weights the diagonal action is a circle action**: it is `2π`-periodic, so it
-factors through the circle `ℝ / 2πℤ`. -/
+/-- *For integer weights the diagonal action is a circle action*: it is $`2\pi`-periodic, so it
+factors through the circle $`\mathbb{R} / 2\pi\mathbb{Z}`. -/
 theorem projectiveDiagonalAction_intCast_periodic (k : Fin (n + 1) → ℤ) :
     Function.Periodic (projectiveDiagonalAction fun j ↦ (k j : ℝ)) (2 * Real.pi) := by
   intro t
@@ -166,8 +175,8 @@ theorem contMDiff_projectiveDiagonalAction (k : Fin (n + 1) → ℝ) (t : ℝ) {
       LinearEquiv.smulOfNeZero ℂ ℂ (exp (k j * t * I)) (exp_ne_zero _)).toLinearMap
         (LinearEquiv.injective _) r).restrictScalars ℝ
 
-/-- The diagonal unitary matrix `diag(e^{i kⱼ t})` acts on a unit vector `y` by
-`y ↦ (e^{i kⱼ t} yⱼ)ⱼ`. -/
+/-- The diagonal unitary matrix $`\operatorname{diag}(e^{i k_j t})` acts on a unit vector {lean}`y`
+by $`y \mapsto (e^{i k_j t} y_j)_j`. -/
 private theorem coe_toLinearIsometryEquiv_unitaryTorusHom_smul (k : Fin (n + 1) → ℝ) (t : ℝ)
     (y : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     ((UnitaryGroup.toLinearIsometryEquiv
@@ -179,8 +188,9 @@ private theorem coe_toLinearIsometryEquiv_unitaryTorusHom_smul (k : Fin (n + 1) 
   refine congrArg (WithLp.toLp 2) (funext fun j ↦ ?_)
   rw [mulVec_diagonal, Circle.coe_exp, ofReal_mul]
 
-/-- The diagonal action is conjugate, by the biholomorphism between the two models of
-complex projective space, to the action of the diagonal unitary matrix `diag(e^{i kⱼ t})`. -/
+/-- The diagonal action is conjugate, by the biholomorphism between the two models of complex
+projective space, to the action of the diagonal unitary matrix $`\operatorname{diag}(e^{i k_j t})`.
+-/
 private theorem homeomorphProjectivization_symm_projectiveDiagonalAction (k : Fin (n + 1) → ℝ)
     (t : ℝ) (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     (homeomorphProjectivization n).symm (projectiveDiagonalAction k t p) =
@@ -195,7 +205,7 @@ private theorem homeomorphProjectivization_symm_projectiveDiagonalAction (k : Fi
   refine (Projectivization.mk_eq_mk_iff' ℂ _ _ _ _).2 ⟨1, ?_⟩
   rw [one_smul, coe_toLinearIsometryEquiv_unitaryTorusHom_smul]
 
-/-- **The diagonal action preserves the Fubini–Study form.** -/
+/-- *The diagonal action preserves the Fubini–Study form.* -/
 @[simp]
 theorem mpullback_projectiveDiagonalAction_projectivizationFubiniStudyForm (k : Fin (n + 1) → ℝ)
     (t : ℝ) :
@@ -210,12 +220,13 @@ theorem mpullback_projectiveDiagonalAction_projectivizationFubiniStudyForm (k : 
 
 /-! ### The action of the torus
 
-The torus `Fin (n + 1) → Circle` acts on `Fin (n + 1) → ℂ` coordinatewise, commuting with complex
-scalars (`Pi.smulCommClass'''`), so it acts on `ℙ ℂ (Fin (n + 1) → ℂ)` through the action of
-groups on projectivizations (`Projectivization.smul_mk`). -/
+The torus {forward_lean}`Fin (n + 1) → Circle` acts on {forward_lean}`Fin (n + 1) → ℂ`
+coordinatewise, commuting with complex scalars ({name}`Pi.smulCommClass'''`), so it acts on
+{forward_lean}`ℙ ℂ (Fin (n + 1) → ℂ)` through the action of groups on projectivizations
+({name}`Projectivization.smul_mk`). -/
 
-/-- The one-parameter subgroup `t ↦ (e^{i kⱼ t})ⱼ` of the torus acts on `ℙ ℂ (Fin (n + 1) → ℂ)`
-by the diagonal action with weights `k`. -/
+/-- The one-parameter subgroup $`t \mapsto (e^{i k_j t})_j` of the torus acts on
+{lean}`ℙ ℂ (Fin (n + 1) → ℂ)` by the diagonal action with weights {lean}`k`. -/
 theorem circleExp_smul_eq_projectiveDiagonalAction (k : Fin (n + 1) → ℝ) (t : ℝ)
     (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     (fun j ↦ Circle.exp (k j * t)) • p = projectiveDiagonalAction k t p := by
@@ -225,7 +236,7 @@ theorem circleExp_smul_eq_projectiveDiagonalAction (k : Fin (n + 1) → ℝ) (t 
   funext j
   rw [Pi.smul_apply', Circle.smul_def, Circle.coe_exp, smul_eq_mul, Complex.ofReal_mul]
 
-/-- Every element of the torus acts on `ℙ ℂ (Fin (n + 1) → ℂ)` as a rotation of a diagonal
+/-- Every element of the torus acts on {lean}`ℙ ℂ (Fin (n + 1) → ℂ)` as a rotation of a diagonal
 action, since every point of the circle is an exponential. -/
 theorem exists_smul_eq_projectiveDiagonalAction (z : Fin (n + 1) → Circle) :
     ∃ k : Fin (n + 1) → ℝ,
@@ -235,13 +246,13 @@ theorem exists_smul_eq_projectiveDiagonalAction (z : Fin (n + 1) → Circle) :
   rw [← circleExp_smul_eq_projectiveDiagonalAction]
   simp [← hk, Function.comp_def]
 
-/-- The torus acts on `ℙ ℂ (Fin (n + 1) → ℂ)` by smooth maps. -/
+/-- The torus acts on {lean}`ℙ ℂ (Fin (n + 1) → ℂ)` by smooth maps. -/
 theorem contMDiff_const_smul_projectivization (z : Fin (n + 1) → Circle) {r : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) r fun p : ℙ ℂ (Fin (n + 1) → ℂ) ↦ z • p := by
   obtain ⟨k, hk⟩ := exists_smul_eq_projectiveDiagonalAction z
   exact hk ▸ contMDiff_projectiveDiagonalAction k 1
 
-/-- **The torus preserves the Fubini–Study form.** -/
+/-- *The torus preserves the Fubini–Study form.* -/
 @[simp]
 theorem mpullback_smul_projectivizationFubiniStudyForm (z : Fin (n + 1) → Circle) :
     SmoothForm.mpullback (fun p : ℙ ℂ (Fin (n + 1) → ℂ) ↦ z • p)
@@ -251,8 +262,8 @@ theorem mpullback_smul_projectivizationFubiniStudyForm (z : Fin (n + 1) → Circ
   rw [SmoothForm.mpullback_congr _ (contMDiff_projectiveDiagonalAction k 1) hk,
     mpullback_projectiveDiagonalAction_projectivizationFubiniStudyForm]
 
-/-- Read in the sphere-quotient model `CPⁿ`, the orbit of `p` is the Hopf projection of the orbit of
-a unit vector `y` representing `p` under the diagonal unitary matrices. -/
+/-- Read in the sphere-quotient model $`CP^n`, the orbit of {lean}`p` is the Hopf projection of the
+orbit of a unit vector {lean}`y` representing {lean}`p` under the diagonal unitary matrices. -/
 private theorem homeomorphProjectivization_symm_projectiveDiagonalAction_eq_mk (k : Fin (n + 1) → ℝ)
     {p : ℙ ℂ (Fin (n + 1) → ℂ)} {y : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1}
     (hy : mk n y = (homeomorphProjectivization n).symm p) (t : ℝ) :
@@ -263,28 +274,28 @@ private theorem homeomorphProjectivization_symm_projectiveDiagonalAction_eq_mk (
 
 /-! ### The velocity of the action and its Hamiltonian -/
 
-/-- The **velocity of the diagonal action** with weights `k`: at `p`, the velocity at
-`t = 0` of the orbit `t ↦ t • p`. -/
+/-- The *velocity of the diagonal action* with weights {lean}`k`: at {lean}`p`, the velocity at
+$`t = 0` of the orbit $`t \mapsto t \cdot p`. -/
 def projectiveDiagonalVectorField (k : Fin (n + 1) → ℝ) (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     TangentSpace 𝓘(ℝ, Fin n → ℂ) p :=
   Manifold.curveVelocity 𝓘(ℝ, Fin n → ℂ) (fun t ↦ projectiveDiagonalAction k t p) 0
 
-/-- The velocity of the diagonal action is the velocity of the orbit at `t = 0`. -/
+/-- The velocity of the diagonal action is the velocity of the orbit at $`t = 0`. -/
 theorem projectiveDiagonalVectorField_def (k : Fin (n + 1) → ℝ) (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     projectiveDiagonalVectorField k p =
       Manifold.curveVelocity 𝓘(ℝ, Fin n → ℂ) (fun t ↦ projectiveDiagonalAction k t p) 0 :=
   (rfl)
 
-/-- The component of the unitary moment map along `diag(i kⱼ)` at the line spanned by a unit
-vector `y` is `∑ⱼ kⱼ |yⱼ|²`. -/
+/-- The component of the unitary moment map along $`\operatorname{diag}(i(k_j))` at the line spanned
+by a unit vector {lean}`y` is $`\sum_j k_j |y_j|^2`. -/
 private theorem unitaryMomentMap_mk_unitaryTorusLieMap (k : Fin (n + 1) → ℝ)
     (y : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     unitaryMomentMap n (mk n y) (unitaryTorusLieMap (Fin (n + 1)) k) =
       ∑ j, k j * ‖(y : EuclideanSpace ℂ (Fin (n + 1))) j‖ ^ 2 := by
   rw [apply_unitaryTorusLieMap, unitaryTorusRestriction_unitaryMomentMap_mk]
 
-/-- The moment function `TauCeti.projectiveMomentFunction ℂ (-k)` is `-μ_X`, read on the
-projectivization, for `X = diag(i kⱼ)`. -/
+/-- The moment function {lean}`TauCeti.projectiveMomentFunction ℂ (-k)` is $`-\mu_X`, read on the
+projectivization, for $`X = \operatorname{diag}(i(k_j))`. -/
 private theorem projectiveMomentFunction_neg_eq (k : Fin (n + 1) → ℝ) :
     projectiveMomentFunction ℂ (-k) =
       (fun q ↦ -unitaryMomentMap n q (unitaryTorusLieMap (Fin (n + 1)) k)) ∘
@@ -298,7 +309,7 @@ private theorem projectiveMomentFunction_neg_eq (k : Fin (n + 1) → ℝ) :
   simp only [Pi.neg_apply, neg_mul]
 
 /-- The orbit of a unit vector under the diagonal unitary matrices, a smooth curve in the sphere
-with velocity `diag(i kⱼ) y` at `t = 0`. -/
+with velocity $`\operatorname{diag}(i k_j) y` at $`t = 0`. -/
 private theorem exists_curve_sphere (k : Fin (n + 1) → ℝ)
     (y : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     ∃ s : ℝ → sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1,
@@ -336,7 +347,7 @@ private theorem exists_curve_sphere (k : Fin (n + 1) → ℝ)
   exact (Manifold.hasDerivAt_comp_curve hcoe
     (Manifold.hasMFDerivAt_curveVelocity ((hs 0).mdifferentiableAt (by simp)))).unique hd
 
-/-- **The orbits of the diagonal action are smooth curves.** -/
+/-- *The orbits of the diagonal action are smooth curves.* -/
 theorem contMDiff_projectiveDiagonalAction_apply (k : Fin (n + 1) → ℝ) (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ, Fin n → ℂ) ∞ fun t ↦ projectiveDiagonalAction k t p := by
   obtain ⟨y, hy⟩ := mk_surjective n ((homeomorphProjectivization n).symm p)
@@ -350,8 +361,8 @@ theorem contMDiff_projectiveDiagonalAction_apply (k : Fin (n + 1) → ℝ) (p : 
   exact (isLocalDiffeomorph_homeomorphProjectivization n ∞).contMDiff.comp
     ((contMDiff_mk ∞).comp hs)
 
-/-- **The velocity of the diagonal action**, read in the sphere-quotient model `CPⁿ`, is
-the generator of the infinitesimal unitary action of `diag(i kⱼ)`. -/
+/-- *The velocity of the diagonal action*, read in the sphere-quotient model $`CP^n`, is
+the generator of the infinitesimal unitary action of $`\operatorname{diag}(i(k_j))`. -/
 private theorem mfderiv_symm_projectiveDiagonalVectorField (k : Fin (n + 1) → ℝ)
     (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
     mfderiv 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) (homeomorphProjectivization n).symm p
@@ -376,9 +387,10 @@ private theorem mfderiv_symm_projectiveDiagonalVectorField (k : Fin (n + 1) → 
   rw [projectiveDiagonalVectorField_def, ← h₁, hcomp, h₂, ← hy]
   exact (unitaryAction_apply_mk (unitaryTorusLieMap (Fin (n + 1)) k) (s 0) hu).symm
 
-/-- **The diagonal action is Hamiltonian.** For the symplectic form `2π ω_FS`, the velocity
-of the diagonal action with weights `k` is the Hamiltonian vector field of the moment function
-`[z] ↦ -(∑ⱼ kⱼ |zⱼ|²) / ∑ⱼ |zⱼ|²`: `ι_X (2π ω_FS) = d(-(∑ⱼ kⱼ |zⱼ|²) / ∑ⱼ |zⱼ|²)`. -/
+/-- *The diagonal action is Hamiltonian.* For the symplectic form $`2\pi \omega_{FS}`, the velocity
+of the diagonal action with weights {lean}`k` is the Hamiltonian vector field of the moment function
+$`[z] \mapsto -(\sum_j k_j |z_j|^2) / \sum_j |z_j|^2`:
+$`\iota_X (2\pi \omega_{FS}) = d(-(\sum_j k_j |z_j|^2) / \sum_j |z_j|^2)`. -/
 theorem isHamiltonianVectorField_projectiveDiagonalVectorField (k : Fin (n + 1) → ℝ) :
     ((2 * Real.pi) • projectivizationFubiniStudyForm n).IsHamiltonianVectorField
       (projectiveMomentFunction ℂ (-k)) (projectiveDiagonalVectorField k) := by

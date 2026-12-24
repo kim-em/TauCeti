@@ -16,62 +16,69 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormSq
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal degeneracy of the norm square of a torus moment map
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a finite-dimensional
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ : M → 𝔤*`, and
-let `T : 𝔤* → V` be a linear map into a real inner product space, for instance an isometry for an
-inner product on `𝔤*`. The critical points of the norm square `f = ‖T ∘ μ‖²` are degenerate in
-general, but Kirwan showed that `f` is *minimally degenerate*: each component `C` of the critical
-set lies in a submanifold `Σ` on which `f` attains its minimum exactly along `C`, and whose
-tangent space at *every* point of `C` is a maximal subspace on which the Hessian of `f` is
-positive semidefinite. This is the local input to Kirwan's Morse theory of the norm-square
-stratification.
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a finite-dimensional
+symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*`, and let $`T : \mathfrak{g}^* \to V` be a linear map into a real inner
+product space, for instance an isometry for an inner product on $`\mathfrak{g}^*`. The critical
+points of the norm square $`f = \|T \circ \mu\|^2` are degenerate in general, but Kirwan showed that
+$`f` is _minimally degenerate_: each component $`C` of the critical set lies in a submanifold
+$`\Sigma` on which $`f` attains its minimum exactly along $`C`, and whose tangent space at _every_
+point of $`C` is a maximal subspace on which the Hessian of $`f` is positive semidefinite. This is
+the local input to Kirwan's Morse theory of the norm-square stratification.
 
-This file proves this condition, `TauCeti.IsMinimallyDegenerateAt`, near every critical point `x₀`
-(`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq`): there is a
-submanifold `Σ` through `x₀` on which, near `x₀`, `f` is bounded below by `f x₀`, which contains
-every nearby critical point, and on which the critical points are exactly the points where this
-minimum is attained; and at every critical point `y` near `x₀` the tangent space of `Σ` at `y` is
-a maximal subspace on which the Hessian of `f` at `y` is positive semidefinite.
+This file proves this condition, {name}`TauCeti.IsMinimallyDegenerateAt`, near every critical point
+$`x_0` ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isMinimallyDegenerateAt_norm_apply_sq`): there
+is a submanifold $`\Sigma` through $`x_0` on which, near $`x_0`, $`f` is bounded below by $`f x_0`,
+which contains every nearby critical point, and on which the critical points are exactly the points
+where this minimum is attained; and at every critical point $`y` near $`x_0` the tangent space of
+$`\Sigma` at $`y` is a maximal subspace on which the Hessian of $`f` at $`y` is positive
+semidefinite.
 
-The submanifold is cut out as `Σ = Ψ⁻¹ S` by a map `Ψ` into a Euclidean space, smooth at `x₀` with
-surjective differential at every point near `x₀`, and a linear subspace `S`; its tangent space at
-a point `y` is the preimage of `S` under the differential of `Ψ` at `y`, and at a critical point
-its dimension is that of `M` minus the Morse index of `f` at `y`.
-By `TauCeti.finrank_add_morseIndex_le`, applied to the Hessian in the preferred chart
-(`TauCeti.criticalHessian_apply_self`), no subspace of larger dimension carries a positive
+The submanifold is cut out as $`\Sigma = \Psi^{-1} S` by a map $`\Psi` into a Euclidean space,
+smooth at $`x_0` with surjective differential at every point near $`x_0`, and a linear subspace
+$`S`; its tangent space at a point $`y` is the preimage of $`S` under the differential of $`\Psi` at
+$`y`, and at a critical point its dimension is that of $`M` minus the Morse index of $`f` at $`y`.
+By {name}`TauCeti.finrank_add_morseIndex_le`, applied to the Hessian in the preferred chart
+({name}`TauCeti.criticalHessian_apply_self`), no subspace of larger dimension carries a positive
 semidefinite critical Hessian.
 
 ## The argument
 
-In the weight chart `ψ` of the stabilizer `G_{x₀}` at its fixed point `x₀`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), the moment map reads as the
-weight model on the isotropy algebra, so near `0 = ψ x₀` the function `f ∘ ψ⁻¹` is the polynomial
-`p(a, z) = ‖ν + a + ∑ₖ ‖zₖ‖² wₖ‖²` composed with a smooth map `Φ` whose derivative at `0` is onto
-(`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). The polynomial `p` is
-minimally degenerate along the linear subspace `Σ₀ = {zₖ = 0 whenever ⟪b, wₖ⟫ < 0}`, with `b` the
-residual at the critical point (`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff_and_eq`,
-`TauCeti.finrank_add_morseIndex_norm_add_sum_smul_sq`), and minimal degeneracy passes to `p ∘ Φ`
-along `Φ⁻¹ Σ₀` (`TauCeti.eventually_fderiv_eq_zero_iff_of_eventuallyEq_norm_add_sum_smul_sq_comp`,
-`TauCeti.finrank_comap_add_morseIndex_of_eventuallyEq_norm_add_sum_smul_sq_comp`). Finally `Ψ` is
-`Φ ∘ ψ` followed by a linear identification of the model space with a Euclidean space, and the
-critical Hessian of `f` at a critical point `y` of the chart is the Hessian of `f ∘ ψ⁻¹` at `ψ y`
-read through the differential of `ψ`
-(`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`). The same model
-statements apply at every critical point `y` near `x₀`, where `dΦ` is still onto, with the
-subspace `Σ₀` of the residual at `y`. This residual is that of `x₀`
-(`TauCeti.eventually_add_sum_smul_eq_of_eventuallyEq_norm_add_sum_smul_sq_comp`), so `Σ₀` and
-hence `Σ` serve all these critical points at once.
+In the weight chart $`\psi` of the stabilizer $`G_{x_0}` at its fixed point $`x_0`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), the moment map reads as
+the weight model on the isotropy algebra, so near $`0 = \psi x_0` the function $`f \circ \psi^{-1}`
+is the polynomial $`p(a, z) = \|\nu + a + \sum_k \|z_k\|^2 w_k\|^2` composed with a smooth map
+$`\Phi` whose derivative at $`0` is onto
+({name}`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). The polynomial $`p`
+is minimally degenerate along the linear subspace
+$`\Sigma_0 = \{z_k = 0 \text{ whenever } \langle b, w_k \rangle < 0\}`, with $`b` the residual at
+the critical point ({name}`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff_and_eq`,
+{name}`TauCeti.finrank_add_morseIndex_norm_add_sum_smul_sq`), and minimal degeneracy passes to
+$`p \circ \Phi` along $`\Phi^{-1} \Sigma_0`
+({name}`TauCeti.eventually_fderiv_eq_zero_iff_of_eventuallyEq_norm_add_sum_smul_sq_comp`,
+{name}`TauCeti.finrank_comap_add_morseIndex_of_eventuallyEq_norm_add_sum_smul_sq_comp`). Finally
+$`\Psi` is $`\Phi \circ \psi` followed by a linear identification of the model space with a
+Euclidean space, and the critical Hessian of $`f` at a critical point $`y` of the chart is the
+Hessian of $`f \circ \psi^{-1}` at $`\psi y` read through the differential of $`\psi`
+({name}`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`). The same
+model statements apply at every critical point $`y` near $`x_0`, where $`d\Phi` is still onto, with
+the subspace $`\Sigma_0` of the residual at $`y`. This residual is that of $`x_0`
+({name}`TauCeti.eventually_add_sum_smul_eq_of_eventuallyEq_norm_add_sum_smul_sq_comp`), so
+$`\Sigma_0` and hence $`\Sigma` serve all these critical points at once.
 
 ## References
 
-* F. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984 (minimally degenerate functions, and the minimal
   degeneracy of the norm square of a moment map).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (the local normal form of the norm square of a moment map).
 -/
 
@@ -97,9 +104,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- Read in the weight chart `ψ` of the stabilizer at `x₀`, the norm square `‖T ∘ μ‖²` is near
-`ψ x₀` the polynomial model `p(a, z) = ‖ν + a + ∑ₖ ‖zₖ‖² wₖ‖²` composed with a smooth map `Φ`
-whose derivative at `ψ x₀` has a continuous right inverse. -/
+/-- Read in the weight chart $`\psi` of the stabilizer at {lean}`x₀`, the norm square
+$`\|T \circ \mu\|^2` is near $`\psi x_0` the polynomial model
+$`p(a, z) = \|\nu + a + \sum_k \|z_k\|^2 w_k\|^2` composed with a smooth map $`\Phi` whose
+derivative at $`\psi x_0` has a continuous right inverse. -/
 private theorem exists_eventuallyEq_norm_add_sum_smul_sq_comp
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -136,9 +144,10 @@ variable {N : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimension
 
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] [T2Space M]
   [FiniteDimensional ℝ N] [FiniteDimensional ℝ W] in
-/-- If `f` reads near `ψ x₀` as the polynomial model composed with a submersion `Φ`, then near a
-critical point `x₀` it is bounded below by `f x₀` on `(Φ ∘ ψ)⁻¹ Σ₀`, and its critical points are
-the points there at which it takes the value `f x₀`. -/
+/-- If {lean}`f` reads near {lean}`ψ x₀` as the polynomial model composed with a submersion
+{lean}`Φ`, then near a critical point {lean}`x₀` it is bounded below by {lean}`f x₀` on
+$`(\Phi \circ \psi)^{-1} \Sigma_0`, and its critical points are the points there at which it takes
+the value {lean}`f x₀`. -/
 private theorem eventually_le_and_mvfderiv_eq_zero_iff (hx₀ψ : x₀ ∈ ψ.source)
     (hfM : ContMDiff I' 𝓘(ℝ) 2 f) (hΦ : ContDiffAt ℝ 2 Φ (ψ x₀))
     (hR : fderiv ℝ Φ (ψ x₀) ∘L R = .id ℝ _)
@@ -168,10 +177,10 @@ private theorem eventually_le_and_mvfderiv_eq_zero_iff (hx₀ψ : x₀ ∈ ψ.so
     ((hfM x).mdifferentiableAt two_ne_zero), h₂]
 
 omit [IsManifold I' ∞ M] [T2Space M] in
-/-- If `f` reads near `ψ x₀` as the polynomial model composed with a submersion `Φ`, then at a
-critical point `x₀` its critical Hessian is positive semidefinite on the preimage `K` under
-`d(Φ ∘ ψ)_{x₀}` of `Σ₀`, and `dim K + ind_{x₀} f = dim M`, for any description of `K` by
-membership. -/
+/-- If {lean}`f` reads near {lean}`ψ x₀` as the polynomial model composed with a submersion
+{lean}`Φ`, then at a critical point {lean}`x₀` its critical Hessian is positive semidefinite on the
+preimage $`K` under $`d(\Phi \circ \psi)_{x_0}` of $`\Sigma_0`, and
+$`\dim K + \operatorname{ind}_{x_0} f = \dim M`, for any description of $`K` by membership. -/
 private theorem criticalHessian_nonneg_and_finrank_comap_add_manifoldMorseIndex
     (hx₀ψ : x₀ ∈ ψ.source) (hfM : ContMDiff I' 𝓘(ℝ) 2 f) (hΦ : ContDiffAt ℝ 2 Φ (ψ x₀))
     (hR : fderiv ℝ Φ (ψ x₀) ∘L R = .id ℝ _)
@@ -214,11 +223,11 @@ private theorem criticalHessian_nonneg_and_finrank_comap_add_manifoldMorseIndex
   exact Lψ.finrank_eq.symm
 
 omit [IsManifold I' ∞ M] [T2Space M] in
-/-- If `f` reads near `ψ x₀` as the polynomial model composed with a submersion `Φ`, then near a
-critical point `x₀` the conclusions of
-`criticalHessian_nonneg_and_finrank_comap_add_manifoldMorseIndex` hold at every critical point `y`
-of `f`, for the preimage under `d(Φ ∘ ψ)_y` of the subspace `Σ₀` of the residual at `x₀`: the
-residual is the same at all these critical points. -/
+/-- If {lean}`f` reads near {lean}`ψ x₀` as the polynomial model composed with a submersion
+{lean}`Φ`, then near a critical point {lean}`x₀` the conclusions of
+{name}`criticalHessian_nonneg_and_finrank_comap_add_manifoldMorseIndex` hold at every critical point
+$`y` of {lean}`f`, for the preimage under $`d(\Phi \circ \psi)_y` of the subspace $`\Sigma_0` of the
+residual at {lean}`x₀`: the residual is the same at all these critical points. -/
 private theorem eventually_criticalHessian_nonneg_and_finrank_comap_add_manifoldMorseIndex
     (hx₀ψ : x₀ ∈ ψ.source) (hfM : ContMDiff I' 𝓘(ℝ) 2 f) (hΦ : ContDiffAt ℝ 2 Φ (ψ x₀))
     (hR : fderiv ℝ Φ (ψ x₀) ∘L R = .id ℝ _)
@@ -253,8 +262,9 @@ private theorem eventually_criticalHessian_nonneg_and_finrank_comap_add_manifold
 
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] [T2Space M]
   [FiniteDimensional ℝ N] [FiniteDimensional ℝ W] in
-/-- If `Φ` is `C¹` at `ψ x₀`, then near `x₀` the differential of `Ψ = e ∘ Φ ∘ ψ`, for a continuous
-linear equivalence `e`, is `e ∘ dΦ_{ψ y} ∘ dψ_y`. -/
+/-- If {lean}`Φ` is $`C^1` at {lean}`ψ x₀`, then near {lean}`x₀` the differential of
+$`\Psi = e \circ \Phi \circ \psi`, for a continuous linear equivalence {lean}`e`, is
+$`e \circ d\Phi_{\psi y} \circ d\psi_y`. -/
 private theorem eventually_mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : (W × (ι → ℂ)) ≃L[ℝ] F) (hx₀ψ : x₀ ∈ ψ.source) (hΦ : ContDiffAt ℝ 1 Φ (ψ x₀)) :
     ∀ᶠ y in 𝓝 x₀, ∀ v : TangentSpace I' y, mvfderiv I' (fun x ↦ e (Φ (ψ x))) y v =
@@ -274,15 +284,16 @@ private theorem eventually_mvfderiv_apply {F : Type*} [NormedAddCommGroup F] [No
 
 end Chart
 
-/-- **Minimal degeneracy of the norm square of a torus moment map.** Let a compact commutative Lie
-group `G` act smoothly on a finite-dimensional symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and let `T : 𝔤* → V` be a linear map into a real inner
-product space. Then `f = ‖T ∘ μ‖²` is minimally degenerate (`TauCeti.IsMinimallyDegenerateAt`) at
-each of its critical points `x₀`: there are a map `Ψ` from `M` to a Euclidean space, smooth at `x₀`
-with surjective differential near `x₀`, and a linear subspace `S` such that, near `x₀`, `f ≥ f x₀`
-on `Σ = Ψ⁻¹ S`, the critical points of `f` are the points of `Σ` where `f = f x₀`, and at each of
-them the tangent space `(dΨ_y)⁻¹ S` of `Σ` is a maximal subspace on which the critical Hessian of
-`f` is positive semidefinite. -/
+/-- *Minimal degeneracy of the norm square of a torus moment map.* Let a compact commutative Lie
+group {lean}`G` act smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and let $`T : \mathfrak{g}^* \to V` be a
+linear map into a real inner product space. Then $`f = \|T \circ \mu\|^2` is minimally degenerate
+({name}`TauCeti.IsMinimallyDegenerateAt`) at each of its critical points {lean}`x₀`: there are a map
+$`\Psi` from {lean}`M` to a Euclidean space, smooth at {lean}`x₀` with surjective differential near
+{lean}`x₀`, and a linear subspace $`S` such that, near {lean}`x₀`, $`f \ge f x_0` on
+$`\Sigma = \Psi^{-1} S`, the critical points of $`f` are the points of $`\Sigma` where $`f = f x_0`,
+and at each of them the tangent space $`(d\Psi_y)^{-1} S` of $`\Sigma` is a maximal subspace on
+which the critical Hessian of $`f` is positive semidefinite. -/
 theorem isMinimallyDegenerateAt_norm_apply_sq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

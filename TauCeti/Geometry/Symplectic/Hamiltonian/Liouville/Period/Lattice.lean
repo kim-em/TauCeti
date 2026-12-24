@@ -10,96 +10,120 @@ public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.Geometry.Manifold.ContMDiff.Pi
 import TauCeti.Geometry.Symplectic.Hamiltonian.LiouvilleArnold.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice of a regular Lagrangian torus fibration
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-onto a Hausdorff manifold `B` of dimension `n`. This file constructs the action of the cotangent
-space `T*_b B` on the fibre `π⁻¹(b)` and its stabilizer, the **period lattice** `Λ_b ⊆ T*_b B`.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) onto a Hausdorff manifold
+$`B` of dimension $`n`. This file constructs the action of the cotangent space $`T^*_b B` on the
+fibre $`\pi^{-1}(b)` and its stabilizer, the *period lattice* $`\Lambda_b \subseteq T^*_b B`.
 
-Covectors at `b` are the elements of `F →L[ℝ] ℝ`, the dual of the model space `F = T_b B`. A
-covector `α ∈ T*_b B` acts on the fibre over `b` by the time-one map of the Hamiltonian flow of
-`g ∘ π`, for any `C²` function `g` on `B` with `dg_b = α`
-(`IsLagrangianTorusFibration.fiberAction`,
-`IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf`). This does not depend on the choice of
-`g`: the Hamiltonian vector field of `g ∘ π` is vertical, and along the fibre over `b` it is
-determined by `d(g ∘ π) = dg_b ∘ dπ`
-(`IsLagrangianFibration.flowOf_hamiltonianVectorField_comp_eq`).
+Covectors at $`b` are the continuous $`\mathbb{R}`-linear maps $`F \to \mathbb{R}`, the dual of
+the model space $`F = T_b B`. A
+covector $`\alpha \in T^*_b B` acts on the fibre over $`b` by the time-one map of the Hamiltonian
+flow of $`g \circ \pi`, for any $`C^2` function $`g` on $`B` with $`dg_b = \alpha`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction)}`IsLagrangianTorusFibration.fiberAction`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf)}`IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf`).
+This does not depend on the choice of $`g`: the Hamiltonian vector field of $`g \circ \pi` is
+vertical, and along the fibre over $`b` it is determined by $`d(g \circ \pi) = dg_b \circ d\pi`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.flowOf_hamiltonianVectorField_comp_eq)}`IsLagrangianFibration.flowOf_hamiltonianVectorField_comp_eq`).
 The flows of pulled-back functions commute, since the fibres are Lagrangian, so this is an action of
-the vector group `T*_b B` (`IsLagrangianTorusFibration.fiberAction_add`), and it is transitive
-(`IsLagrangianTorusFibration.exists_fiberAction_eq`). It is packaged as an additive action
-(`IsLagrangianTorusFibration.fiberAddAction`), so that Mathlib's orbit and stabilizer API applies.
-More generally `t • dg_b` acts by the time-`t` map of the same flow
-(`IsLagrangianTorusFibration.coe_fiberAction_smul_eq_flowOf`). The orbit maps `α ↦ α • x` are
-smooth immersions of `T*_b B` into `M`, whose derivative sends `dg_b` to the Hamiltonian vector of
-`g ∘ π` (`IsLagrangianTorusFibration.mfderiv_fiberAction_apply`,
-`IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply`).
+the vector group $`T^*_b B`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction_add)}`IsLagrangianTorusFibration.fiberAction_add`),
+and it is transitive
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_fiberAction_eq)}`IsLagrangianTorusFibration.exists_fiberAction_eq`).
+It is packaged as an additive action
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAddAction)}`IsLagrangianTorusFibration.fiberAddAction`),
+so that Mathlib's orbit and stabilizer API applies. More generally $`t \cdot dg_b` acts by the
+time-$`t` map of the same flow
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.coe_fiberAction_smul_eq_flowOf)}`IsLagrangianTorusFibration.coe_fiberAction_smul_eq_flowOf`).
+The orbit maps $`\alpha \mapsto \alpha \cdot x` are smooth immersions of $`T^*_b B` into $`M`, whose
+derivative sends $`dg_b` to the Hamiltonian vector of $`g \circ \pi`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mfderiv_fiberAction_apply)}`IsLagrangianTorusFibration.mfderiv_fiberAction_apply`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply)}`IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply`).
 
-The period lattice `Λ_b` (`IsLagrangianTorusFibration.periodLattice`) is the subgroup of the
-covectors acting trivially on the fibre. Since the action is transitive and commutative, a covector
-lies in `Λ_b` as soon as it fixes one point of the fibre
-(`IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq`,
-`IsLagrangianTorusFibration.periodLattice_eq_stabilizer`), and two covectors act alike
-on a point exactly when they differ by an element of `Λ_b`
-(`IsLagrangianTorusFibration.fiberAction_eq_fiberAction_iff`). The period lattice is a discrete
-subgroup (`IsLagrangianTorusFibration.discreteTopology_periodLattice`) spanning `T*_b B`
-(`IsLagrangianTorusFibration.isZLattice_periodLattice`), hence a full lattice of rank `n`
-(`IsLagrangianTorusFibration.finrank_periodLattice`), and the orbit map through any point of the
-fibre descends to a homeomorphism `T*_b B / Λ_b ≃ₜ π⁻¹(b)`
-(`IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph`).
+The period lattice $`\Lambda_b`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice)}`IsLagrangianTorusFibration.periodLattice`)
+is the subgroup of the covectors acting trivially on the fibre. Since the action is transitive and
+commutative, a covector lies in $`\Lambda_b` as soon as it fixes one point of the fibre
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq)}`IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_stabilizer)}`IsLagrangianTorusFibration.periodLattice_eq_stabilizer`),
+and two covectors act alike on a point exactly when they differ by an element of $`\Lambda_b`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction_eq_fiberAction_iff)}`IsLagrangianTorusFibration.fiberAction_eq_fiberAction_iff`).
+The period lattice is a discrete subgroup
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.discreteTopology_periodLattice)}`IsLagrangianTorusFibration.discreteTopology_periodLattice`)
+spanning $`T^*_b B`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isZLattice_periodLattice)}`IsLagrangianTorusFibration.isZLattice_periodLattice`),
+hence a full lattice of rank $`n`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.finrank_periodLattice)}`IsLagrangianTorusFibration.finrank_periodLattice`),
+and the orbit map through any point of the fibre descends to a homeomorphism
+$`T^*_b B / \Lambda_b \simeq_t \pi^{-1}(b)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph)}`IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph`).
 
 The proofs transport the corresponding facts for the Hamiltonian flow action of coordinates
-`κ ∘ π` near the fibre (`IsLagrangianTorusFibration.exists_coordinates`), in which the vector `v`
-acts by the time-one flow of `v ⬝ᵥ (κ ∘ π)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`), that is, as the
-covector `d(v ⬝ᵥ κ)_b`.
+$`\kappa \circ \pi` near the fibre
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_coordinates)}`IsLagrangianTorusFibration.exists_coordinates`),
+in which the vector $`v` acts by the time-one flow of $`v \cdot (\kappa \circ \pi)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`), that is, as
+the covector $`d(v \cdot \kappa)_b`.
 
-These fibrewise lattices are the fibres of the period lattice `Λ ⊆ T*B` of the fibration, whose
-quotient `T*B / Λ` is the torus bundle associated with the fibration. The period lattice is locally
-spanned by closed one-forms
-(`IsLagrangianTorusFibration.isClosedLatticeFamily_periodLatticeFamily`), and its torus bundle is
-`IsLagrangianTorusFibration.periodTorusBundle`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient`.
+These fibrewise lattices are the fibres of the period lattice $`\Lambda \subseteq T\cdot B` of the
+fibration, whose quotient $`T\cdot B / \Lambda` is the torus bundle associated with the fibration.
+The period lattice is locally spanned by closed one-forms
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isClosedLatticeFamily_periodLatticeFamily`),
+and its torus bundle is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodTorusBundle`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient`.
 
 ## Main definitions
 
-* `IsLagrangianTorusFibration.hamiltonianFlowActionComp`: the Hamiltonian flow action of `ℝ^ι`
-  generated by the components of `κ ∘ π`, for a smooth map `κ : B → ℝ^ι`.
-* `IsLagrangianTorusFibration.fiberAction`: the action of `T*_b B` on the fibre over `b`.
-* `IsLagrangianTorusFibration.fiberAddAction`: the same action, as an `AddAction`.
-* `IsLagrangianTorusFibration.periodLattice`: the period lattice `Λ_b ⊆ T*_b B`.
-* `IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph`: the homeomorphism
-  `T*_b B / Λ_b ≃ₜ π⁻¹(b)` given by the orbit map through a point of the fibre.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.hamiltonianFlowActionComp)}`IsLagrangianTorusFibration.hamiltonianFlowActionComp`:
+  the Hamiltonian flow action of $`\mathbb{R}^{\iota}` generated by the components of
+  $`\kappa \circ \pi`, for a smooth map $`\kappa : B \to \mathbb{R}^{\iota}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction)}`IsLagrangianTorusFibration.fiberAction`:
+  the action of $`T^*_b B` on the fibre over $`b`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAddAction)}`IsLagrangianTorusFibration.fiberAddAction`:
+  the same action, as an {name}`AddAction`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice)}`IsLagrangianTorusFibration.periodLattice`:
+  the period lattice $`\Lambda_b \subseteq T^*_b B`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph)}`IsLagrangianTorusFibration.quotientPeriodLatticeHomeomorph`:
+  the homeomorphism $`T^*_b B / \Lambda_b \simeq_t \pi^{-1}(b)` given by the orbit map through a
+  point of the fibre.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf`: a covector `dg_b` acts by the time-one
-  map of the Hamiltonian flow of `g ∘ π`.
-* `IsLagrangianTorusFibration.fiberAction_add`, `IsLagrangianTorusFibration.exists_fiberAction_eq`:
-  the action is an action of the additive group `T*_b B`, and it is transitive.
-* `IsLagrangianTorusFibration.contMDiff_fiberAction_apply`,
-  `IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply`: the orbit maps are smooth
-  immersions.
-* `IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq`,
-  `IsLagrangianTorusFibration.mem_periodLattice_iff_flowOf_eq`: the period lattice is the
-  stabilizer of any point of the fibre.
-* `IsLagrangianTorusFibration.mem_periodLattice_iff_mem_hamiltonianFlowStabilizer`: for any smooth
-  coordinates `κ` on `B`, the period lattice is the stabilizer of the Hamiltonian flow action of
-  `κ ∘ π`, read through the covectors `d(v ⬝ᵥ κ)_b`.
-* `IsLagrangianTorusFibration.discreteTopology_periodLattice`,
-  `IsLagrangianTorusFibration.isZLattice_periodLattice`,
-  `IsLagrangianTorusFibration.finrank_periodLattice`: the period lattice is a full lattice in
-  `T*_b B`, of rank `dim B`. The first two are instances.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf)}`IsLagrangianTorusFibration.coe_fiberAction_eq_flowOf`:
+  a covector $`dg_b` acts by the time-one map of the Hamiltonian flow of $`g \circ \pi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction_add)}`IsLagrangianTorusFibration.fiberAction_add`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_fiberAction_eq)}`IsLagrangianTorusFibration.exists_fiberAction_eq`:
+  the action is an action of the additive group $`T^*_b B`, and it is transitive.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.contMDiff_fiberAction_apply)}`IsLagrangianTorusFibration.contMDiff_fiberAction_apply`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply)}`IsLagrangianTorusFibration.injective_mfderiv_fiberAction_apply`:
+  the orbit maps are smooth immersions.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq)}`IsLagrangianTorusFibration.mem_periodLattice_iff_fiberAction_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mem_periodLattice_iff_flowOf_eq)}`IsLagrangianTorusFibration.mem_periodLattice_iff_flowOf_eq`:
+  the period lattice is the stabilizer of any point of the fibre.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mem_periodLattice_iff_mem_hamiltonianFlowStabilizer)}`IsLagrangianTorusFibration.mem_periodLattice_iff_mem_hamiltonianFlowStabilizer`:
+  for any smooth coordinates $`\kappa` on $`B`, the period lattice is the stabilizer of the
+  Hamiltonian flow action of $`\kappa \circ \pi`, read through the covectors $`d(v \cdot \kappa)_b`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.discreteTopology_periodLattice)}`IsLagrangianTorusFibration.discreteTopology_periodLattice`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isZLattice_periodLattice)}`IsLagrangianTorusFibration.isZLattice_periodLattice`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.finrank_periodLattice)}`IsLagrangianTorusFibration.finrank_periodLattice`:
+  the period lattice is a full lattice in $`T^*_b B`, of rank $`\dim B`. The first two are
+  instances.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Section 1 (the action of `T*B` on the fibres and the period lattice).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Section 1 (the action of $`T\cdot B` on the fibres and the period lattice).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.
 -/
 
@@ -126,8 +150,9 @@ section FlowAction
 variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [IsManifold J 1 B]
   {ι : Type*} [Fintype ι] {κ : B → ι → ℝ}
 
-/-- The components of `κ ∘ π` have complete Hamiltonian vector fields, for a `C²` map
-`κ : B → ℝ^ι`: their integral curves stay in the compact fibres of `π`. -/
+/-- The components of $`\kappa \circ \pi` have complete Hamiltonian vector fields, for a $`C^2` map
+$`\kappa : B \to \mathbb{R}^{\iota}`: their integral curves stay in the compact fibres of {lean}`π`.
+-/
 theorem isCompleteVectorField_hamiltonianVectorField_comp_apply
     (h : hσ.IsLagrangianTorusFibration J π) (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) 2 κ) (i : ι) :
     IsCompleteVectorField (σ.hamiltonianVectorField ((κ ∘ π) · i)) :=
@@ -136,17 +161,19 @@ theorem isCompleteVectorField_hamiltonianVectorField_comp_apply
 
 variable [I.Boundaryless] (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed)
 
-/-- **The Hamiltonian flow action of functions on the base.** For a smooth map `κ : B → ℝ^ι`, the
-vector `v ∈ ℝ^ι` acts on `M` by the time-one map of the Hamiltonian flow of `v ⬝ᵥ (κ ∘ π)`
-(`hamiltonianFlowActionComp_apply`). The components of `κ ∘ π` Poisson-commute and have complete
-Hamiltonian vector fields, so this is `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`
-for them. -/
+/-- *The Hamiltonian flow action of functions on the base.* For a smooth map
+$`\kappa : B \to \mathbb{R}^{\iota}`, the vector $`v \in \mathbb{R}^{\iota}` acts on {lean}`M` by
+the time-one map of the Hamiltonian flow of $`v \cdot (\kappa \circ \pi)`
+({forward}`hamiltonianFlowActionComp_apply`). The components of $`\kappa \circ \pi` Poisson-commute
+and have complete Hamiltonian vector fields, so this is
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction` for them. -/
 def hamiltonianFlowActionComp (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) (v : ι → ℝ) : M → M :=
   ((⟨hσc, hσ⟩ : σ.IsSymplectic).hamiltonianFlowAction (hκ.comp h.contMDiff)
     (h.poissonBracket_comp_apply_eq_zero_of_mdifferentiable (hκ.mdifferentiable (by simp)))
     (h.isCompleteVectorField_hamiltonianVectorField_comp_apply (hκ.of_le (by simp))) v).toMul
 
-/-- The vector `v` acts by the time-one map of the Hamiltonian flow of `v ⬝ᵥ (κ ∘ π)`. -/
+/-- The vector {lean}`v` acts by the time-one map of the Hamiltonian flow of
+$`v \cdot (\kappa \circ \pi)`. -/
 theorem hamiltonianFlowActionComp_apply (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) (v : ι → ℝ) (x : M) :
     h.hamiltonianFlowActionComp hσc hκ v x =
       flowOf (σ.hamiltonianVectorField fun y ↦ v ⬝ᵥ (κ ∘ π) y) 1 x := by
@@ -159,13 +186,13 @@ theorem hamiltonianFlowActionComp_zero (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) 
     h.hamiltonianFlowActionComp hσc hκ 0 x = x :=
   (⟨hσc, hσ⟩ : σ.IsSymplectic).hamiltonianFlowAction_zero_apply _ _ _ x
 
-/-- The action of `v + w` is the action of `v` after that of `w`. -/
+/-- The action of $`v + w` is the action of {lean}`v` after that of {lean}`w`. -/
 theorem hamiltonianFlowActionComp_add (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) (v w : ι → ℝ) (x : M) :
     h.hamiltonianFlowActionComp hσc hκ (v + w) x =
       h.hamiltonianFlowActionComp hσc hκ v (h.hamiltonianFlowActionComp hσc hκ w x) :=
   (⟨hσc, hσ⟩ : σ.IsSymplectic).hamiltonianFlowAction_add_apply _ _ _ v w x
 
-/-- Two vectors act alike on `x` exactly when their difference fixes `x`. -/
+/-- Two vectors act alike on {lean}`x` exactly when their difference fixes {lean}`x`. -/
 theorem hamiltonianFlowActionComp_apply_eq_iff (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     {v w : ι → ℝ} {x : M} :
     h.hamiltonianFlowActionComp hσc hκ v x = h.hamiltonianFlowActionComp hσc hκ w x ↔
@@ -173,17 +200,19 @@ theorem hamiltonianFlowActionComp_apply_eq_iff (hκ : ContMDiff J 𝓘(ℝ, ι �
   ((⟨hσc, hσ⟩ : σ.IsSymplectic).hamiltonianFlowAction_apply_eq_iff _ _ _).trans
     (IsSymplectic.mem_hamiltonianFlowStabilizer _ _ _ _)
 
-/-- The Hamiltonian flow action of `κ ∘ π` is smooth jointly in the vector and the point. -/
+/-- The Hamiltonian flow action of $`\kappa \circ \pi` is smooth jointly in the vector and the
+point. -/
 theorem contMDiff_hamiltonianFlowActionComp_uncurry (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ) :
     ContMDiff (𝓘(ℝ, ι → ℝ).prod I) I ∞
       fun p : (ι → ℝ) × M ↦ h.hamiltonianFlowActionComp hσc hκ p.1 p.2 :=
   (⟨hσc, hσ⟩ : σ.IsSymplectic).contMDiff_hamiltonianFlowAction_uncurry _ _ _
 
-/-- **Moving a map by the Hamiltonian flow action of `κ ∘ π`.** For maps `f : N → ℝ^ι` and
-`g : N → M`, differentiable at `n`, the map `n ↦ f n • g n` pulls `σ` back to
-`g^* σ + ∑ᵢ dfᵢ ∧ d(κᵢ ∘ π ∘ g)` at `n`. This is
-`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp` for the components
-of `κ ∘ π`. -/
+/-- *Moving a map by the Hamiltonian flow action of $`\kappa \circ \pi`.* For maps
+$`f : N \to \mathbb{R}^{\iota}` and $`g : N \to M`, differentiable at {lean}`n`, the map
+$`n \mapsto f n \cdot g n` pulls {lean}`σ` back to
+$`g^* \sigma + \sum_i df_i \wedge d(\kappa_i \circ \pi \circ g)` at {lean}`n`. This is
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp` for the
+components of $`\kappa \circ \pi`. -/
 theorem eval₂_mfderiv_hamiltonianFlowActionComp_comp {E'' H'' N : Type*}
     [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
     {I' : ModelWithCorners ℝ E'' H''} [TopologicalSpace N] [ChartedSpace H'' N]
@@ -202,7 +231,7 @@ end FlowAction
 
 /-! ### Coordinates around a fibre and their Hamiltonian flow action -/
 
-/-- The number of coordinates is half the dimension of `M`. -/
+/-- The number of coordinates is half the dimension of {lean}`M`. -/
 private theorem two_mul_card_eq [FiniteDimensional ℝ E] (h : hσ.IsLagrangianTorusFibration J π)
     (x : M) : 2 * Fintype.card (Fin (finrank ℝ F)) = finrank ℝ E :=
   have : Nonempty M := ⟨x⟩
@@ -213,11 +242,11 @@ section Coordinates
 variable [FiniteDimensional ℝ F] [IsManifold J ∞ B] [T2Space B]
   (h : hσ.IsLagrangianTorusFibration J π) (b : B)
 
-/-- The coordinates around the fibre over `b` chosen by `exists_coordinates`. -/
+/-- The coordinates around the fibre over {lean}`b` chosen by {name}`exists_coordinates`. -/
 private def coord : B → Fin (finrank ℝ F) → ℝ :=
   (h.exists_coordinates b).choose
 
-/-- The differential at `b` of the coordinates `coord`. -/
+/-- The differential at {lean}`b` of the coordinates {name}`coord`. -/
 private def coordEquiv : F ≃L[ℝ] (Fin (finrank ℝ F) → ℝ) :=
   (h.exists_coordinates b).choose_spec.choose
 
@@ -230,19 +259,19 @@ private theorem coord_spec :
         connectedComponentIn ((h.coord b ∘ π) ⁻¹' {h.coord b (π x)}) x = π ⁻¹' {b} :=
   (h.exists_coordinates b).choose_spec.choose_spec
 
-/-- The fibre over `b` is the connected component of each of its points in its level of the
-coordinates `coord ∘ π`. -/
+/-- The fibre over {lean}`b` is the connected component of each of its points in its level of the
+coordinates {lean}`h.coord b ∘ π`. -/
 private theorem connectedComponentIn_coord_comp (x : π ⁻¹' {b}) :
     connectedComponentIn ((h.coord b ∘ π) ⁻¹' {(h.coord b ∘ π) x}) x = π ⁻¹' {b} :=
   (h.coord_spec b).2.2.2 x x.property
 
-/-- The coordinates `coord ∘ π` are regular along the fibre over `b`. -/
+/-- The coordinates $`\operatorname{coord} \circ \pi` are regular along the fibre over {lean}`b`. -/
 private theorem isRegularPoint_coord_comp {y : M} (hy : y ∈ π ⁻¹' {b}) :
     IsRegularPoint I 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) (h.coord b ∘ π) y :=
   (h.coord_spec b).2.2.1 y hy
 
-/-- The coordinates `coord ∘ π` are regular on the connected component of a point of the fibre
-in its level. -/
+/-- The coordinates $`\operatorname{coord} \circ \pi` are regular on the connected component of a
+point of the fibre in its level. -/
 private theorem isRegularPoint_coord_comp_of_mem_connectedComponentIn (x : π ⁻¹' {b}) :
     ∀ y ∈ connectedComponentIn ((h.coord b ∘ π) ⁻¹' {(h.coord b ∘ π) x}) x,
       IsRegularPoint I 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) (h.coord b ∘ π) y := fun _ hy ↦
@@ -252,7 +281,8 @@ private theorem contMDiff_coord_comp :
     ContMDiff I 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) ∞ (h.coord b ∘ π) :=
   (h.coord_spec b).1.comp h.contMDiff
 
-/-- The coordinates of a covector at `b` in the basis dual to the coordinates `coord`. -/
+/-- The coordinates of a covector at {lean}`b` in the basis dual to the coordinates {name}`coord`.
+-/
 private def dualCoord : (F →L[ℝ] ℝ) ≃L[ℝ] (Fin (finrank ℝ F) → ℝ) :=
   (((h.coordEquiv b).arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ)).toLinearEquiv.trans
     (LinearMap.toContinuousLinearMap.symm.trans
@@ -262,8 +292,8 @@ private theorem dualCoord_apply (α : F →L[ℝ] ℝ) (i : Fin (finrank ℝ F))
     h.dualCoord b α i = α ((h.coordEquiv b).symm (Pi.single i 1)) := by
   simp [dualCoord, dotProductEquiv]
 
-/-- A covector `α` at `b` is the differential at `b` of the function `v ⬝ᵥ coord`, where `v` are the
-dual coordinates of `α`. -/
+/-- A covector {lean}`α` at {lean}`b` is the differential at {lean}`b` of the function
+$`v \cdot \operatorname{coord}`, where $`v` are the dual coordinates of {lean}`α`. -/
 private theorem mvfderiv_dualCoord_dotProduct_coord (α : F →L[ℝ] ℝ) :
     mvfderiv J (fun c ↦ h.dualCoord b α ⬝ᵥ h.coord b c) b = α := by
   let φ : (Fin (finrank ℝ F) → ℝ) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
@@ -298,7 +328,8 @@ variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Bou
   [FiniteDimensional ℝ F] [IsManifold J ∞ B] [T2Space B]
   (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed) (b : B)
 
-/-- The stabilizer of `x` for the Hamiltonian flow action of the coordinates `coord ∘ π`. -/
+/-- The stabilizer of {lean}`x` for the Hamiltonian flow action of the coordinates
+{lean}`h.coord b ∘ π`. -/
 private abbrev coordStabilizer (x : M) : AddSubgroup (Fin (finrank ℝ F) → ℝ) :=
   (⟨hσc, hσ⟩ : σ.IsSymplectic).hamiltonianFlowStabilizer (h.contMDiff_coord_comp b)
     (h.poissonBracket_coord_comp b)
@@ -307,9 +338,9 @@ private abbrev coordStabilizer (x : M) : AddSubgroup (Fin (finrank ℝ F) → �
 
 /-! ### The action of the cotangent space on a fibre -/
 
-/-- **The action of `T*_b B` on the fibre over `b`.** A covector `α` acts on the fibre `π⁻¹(b)` by
-the time-one map of the Hamiltonian flow of `g ∘ π`, for any `C²` function `g` on `B` with
-`dg_b = α` (`coe_fiberAction_eq_flowOf`). -/
+/-- *The action of $`T^*_b B` on the fibre over {lean}`b`.* A covector {lean}`α` acts on the fibre
+$`\pi^{-1}(b)` by the time-one map of the Hamiltonian flow of $`g \circ \pi`, for any $`C^2`
+function $`g` on {lean}`B` with $`dg_b = \alpha` ({forward}`coe_fiberAction_eq_flowOf`). -/
 def fiberAction (α : F →L[ℝ] ℝ) (x : π ⁻¹' {b}) : π ⁻¹' {b} :=
   ⟨h.hamiltonianFlowActionComp hσc (h.coord_spec b).1 (h.dualCoord b α) x,
     (h.connectedComponentIn_coord_comp b x).subset <|
@@ -320,10 +351,10 @@ private theorem coe_fiberAction (α : F →L[ℝ] ℝ) (x : π ⁻¹' {b}) :
       h.hamiltonianFlowActionComp hσc (h.coord_spec b).1 (h.dualCoord b α) x :=
   rfl
 
-/-- **A line of covectors through `dg_b` acts by the Hamiltonian flow of `g ∘ π`.** For every
-`C²` function `g` on `B` with differential `α` at `b`, the action of `t • α` moves each point `x` of
-the fibre over `b` to the time-`t` image of `x` under the flow of the Hamiltonian vector field of
-`g ∘ π`. -/
+/-- *A line of covectors through $`dg_b` acts by the Hamiltonian flow of $`g \circ \pi`.* For every
+$`C^2` function {lean}`g` on {lean}`B` with differential {lean}`α` at {lean}`b`, the action of
+$`t \cdot \alpha` moves each point {lean}`x` of the fibre over {lean}`b` to the time-{lean}`t` image
+of {lean}`x` under the flow of the Hamiltonian vector field of $`g \circ \pi`. -/
 theorem coe_fiberAction_smul_eq_flowOf {α : F →L[ℝ] ℝ} {g : B → ℝ}
     (hg : ContMDiff J 𝓘(ℝ) 2 g) (hgα : mvfderiv J g b = α) (t : ℝ) (x : π ⁻¹' {b}) :
     (h.fiberAction hσc b (t • α) x : M) = flowOf (σ.hamiltonianVectorField (g ∘ π)) t x := by
@@ -335,10 +366,10 @@ theorem coe_fiberAction_smul_eq_flowOf {α : F →L[ℝ] ℝ} {g : B → ℝ}
   exact h.flowOf_hamiltonianVectorField_comp_eq h.isProperMap hφ hg
     (by rw [hx, h.mvfderiv_dualCoord_dotProduct_coord b α, hgα]) t
 
-/-- **A covector `dg_b` acts by the time-one map of the Hamiltonian flow of `g ∘ π`.** For every
-`C²` function `g` on `B` with differential `α` at `b`, the action of `α` moves each point `x` of
-the fibre over `b` to the time-one image of `x` under the flow of the Hamiltonian vector field of
-`g ∘ π`. -/
+/-- *A covector $`dg_b` acts by the time-one map of the Hamiltonian flow of $`g \circ \pi`.* For
+every $`C^2` function {lean}`g` on {lean}`B` with differential {lean}`α` at {lean}`b`, the action of
+{lean}`α` moves each point {lean}`x` of the fibre over {lean}`b` to the time-one image of {lean}`x`
+under the flow of the Hamiltonian vector field of $`g \circ \pi`. -/
 theorem coe_fiberAction_eq_flowOf {α : F →L[ℝ] ℝ} {g : B → ℝ}
     (hg : ContMDiff J 𝓘(ℝ) 2 g) (hgα : mvfderiv J g b = α) (x : π ⁻¹' {b}) :
     (h.fiberAction hσc b α x : M) = flowOf (σ.hamiltonianVectorField (g ∘ π)) 1 x := by
@@ -350,7 +381,8 @@ theorem fiberAction_zero (x : π ⁻¹' {b}) : h.fiberAction hσc b 0 x = x :=
   Subtype.ext <| by
     rw [coe_fiberAction, map_zero, hamiltonianFlowActionComp_zero]
 
-/-- **The action of `T*_b B` on the fibre is additive**: `α + β` acts as `α` after `β`. -/
+/-- *The action of $`T^*_b B` on the fibre is additive*: $`\alpha + \beta` acts as {lean}`α` after
+{lean}`β`. -/
 theorem fiberAction_add (α β : F →L[ℝ] ℝ) (x : π ⁻¹' {b}) :
     h.fiberAction hσc b (α + β) x = h.fiberAction hσc b α (h.fiberAction hσc b β x) :=
   Subtype.ext <| by
@@ -362,7 +394,7 @@ theorem fiberAction_comm (α β : F →L[ℝ] ℝ) (x : π ⁻¹' {b}) :
       h.fiberAction hσc b β (h.fiberAction hσc b α x) := by
   rw [← fiberAction_add, add_comm, fiberAction_add]
 
-/-- **The action of `T*_b B` on the fibre over `b` is transitive.** -/
+/-- *The action of $`T^*_b B` on the fibre over {lean}`b` is transitive.* -/
 theorem exists_fiberAction_eq (x y : π ⁻¹' {b}) : ∃ α, h.fiberAction hσc b α x = y := by
   obtain ⟨v, hv⟩ := (⟨hσc, hσ⟩ : σ.IsSymplectic).exists_hamiltonianFlowAction_apply_eq
     (h.contMDiff_coord_comp b)
@@ -375,21 +407,23 @@ theorem exists_fiberAction_eq (x y : π ⁻¹' {b}) : ∃ α, h.fiberAction hσc
   rw [coe_fiberAction, ContinuousLinearEquiv.apply_symm_apply]
   exact hv
 
-/-- **The action of `T*_b B` on the fibre over `b` as an additive action.** The covector `α` acts
-on `x` by `α +ᵥ x = fiberAction α x`. It depends on the hypotheses on `σ` and `π`, so it is not an
-instance; it makes Mathlib's orbit and stabilizer API available for this action. -/
+/-- *The action of $`T^*_b B` on the fibre over {lean}`b` as an additive action.* The covector
+$`\alpha` acts on $`x` by $`\alpha +_v x = \operatorname{fiberAction}(\alpha, x)`. It depends on the
+hypotheses on {lean}`σ` and {lean}`π`, so it is not an instance; it makes Mathlib's orbit and
+stabilizer API available for this action. -/
 abbrev fiberAddAction : AddAction (F →L[ℝ] ℝ) (π ⁻¹' {b}) where
   vadd := h.fiberAction hσc b
   zero_vadd := h.fiberAction_zero hσc b
   add_vadd := h.fiberAction_add hσc b
 
-/-- The covector `α` acts on `x` for `fiberAddAction` by `fiberAction α x`. -/
+/-- The covector {lean}`α` acts on {lean}`x` for {name}`fiberAddAction` by
+{lean}`h.fiberAction hσc b α x`. -/
 @[simp]
 theorem fiberAddAction_vadd (α : F →L[ℝ] ℝ) (x : π ⁻¹' {b}) :
     (letI := h.fiberAddAction hσc b; α +ᵥ x) = h.fiberAction hσc b α x :=
   rfl
 
-/-- The additive action of `T*_b B` on the fibre over `b` is transitive. -/
+/-- The additive action of $`T^*_b B` on the fibre over {lean}`b` is transitive. -/
 theorem isPretransitive_fiberAddAction :
     letI := h.fiberAddAction hσc b
     AddAction.IsPretransitive (F →L[ℝ] ℝ) (π ⁻¹' {b}) :=
@@ -417,21 +451,22 @@ private theorem hasMFDerivAt_fiberAction_apply (x : π ⁻¹' {b}) (α : F →L[
     x).mdifferentiableAt (by simp)).hasMFDerivAt.comp α
     (h.dualCoord b : (F →L[ℝ] ℝ) →L[ℝ] Fin (finrank ℝ F) → ℝ).hasMFDerivAt
 
-/-- **The orbit maps of the action of `T*_b B` are smooth.** -/
+/-- *The orbit maps of the action of $`T^*_b B` are smooth.* -/
 theorem contMDiff_fiberAction_apply (x : π ⁻¹' {b}) :
     ContMDiff 𝓘(ℝ, F →L[ℝ] ℝ) I ∞ fun α ↦ (h.fiberAction hσc b α x : M) := by
   rw [h.fiberAction_apply_eq_comp hσc b x]
   exact ((⟨hσc, hσ⟩ : σ.IsSymplectic).contMDiff_hamiltonianFlowAction_apply _ _ _ x).comp
     (h.dualCoord b : (F →L[ℝ] ℝ) →L[ℝ] Fin (finrank ℝ F) → ℝ).contMDiff
 
-/-- The orbit maps of the action of `T*_b B` are continuous. -/
+/-- The orbit maps of the action of $`T^*_b B` are continuous. -/
 theorem continuous_fiberAction_apply (x : π ⁻¹' {b}) :
     Continuous fun α ↦ h.fiberAction hσc b α x :=
   (h.contMDiff_fiberAction_apply hσc b x).continuous.subtype_mk _
 
-/-- **The derivative of an orbit map of the action of `T*_b B`.** For any `g : B → ℝ` with
-`dg_b = β`, the derivative at `α` of the orbit map `α ↦ fiberAction α x` sends `β` to the
-Hamiltonian vector of `g ∘ π` at `fiberAction α x`. -/
+/-- *The derivative of an orbit map of the action of $`T^*_b B`.* For any $`g : B \to \mathbb{R}`
+with $`dg_b = \beta`, the derivative at {lean}`α` of the orbit map
+{lean}`fun α ↦ h.fiberAction hσc b α x` sends {lean}`β` to the Hamiltonian vector of $`g \circ \pi`
+at {lean}`h.fiberAction hσc b α x`. -/
 theorem mfderiv_fiberAction_apply (x : π ⁻¹' {b}) (α : F →L[ℝ] ℝ) {β : F →L[ℝ] ℝ} {g : B → ℝ}
     (hgβ : mvfderiv J g b = β) :
     mfderiv 𝓘(ℝ, F →L[ℝ] ℝ) I (fun α ↦ (h.fiberAction hσc b α x : M)) α β =
@@ -462,7 +497,7 @@ theorem mfderiv_fiberAction_apply (x : π ⁻¹' {b}) (α : F →L[ℝ] ℝ) {β
     rw [hβ, σ.hamiltonianVectorField_eq_zero_of_not_mdifferentiableAt hgπ]
     exact map_zero _
 
-/-- **The orbit maps of the action of `T*_b B` are immersions.** -/
+/-- *The orbit maps of the action of $`T^*_b B` are immersions.* -/
 theorem injective_mfderiv_fiberAction_apply (x : π ⁻¹' {b}) (α : F →L[ℝ] ℝ) :
     Injective (mfderiv 𝓘(ℝ, F →L[ℝ] ℝ) I (fun α ↦ (h.fiberAction hσc b α x : M)) α) := by
   rw [(h.hasMFDerivAt_fiberAction_apply hσc b x α).mfderiv]
@@ -472,10 +507,11 @@ theorem injective_mfderiv_fiberAction_apply (x : π ⁻¹' {b}) (α : F →L[ℝ
 
 /-! ### The period lattice -/
 
-/-- **The period lattice** `Λ_b ⊆ T*_b B` of the fibration at `b`: the subgroup of the covectors
-acting trivially on the fibre over `b`, that is, the intersection of the stabilizers of the points
-of the fibre. It is the stabilizer of any single point of the fibre (`periodLattice_eq_stabilizer`),
-and it is a full lattice in `T*_b B` (`isZLattice_periodLattice`). -/
+/-- *The period lattice* $`\Lambda_b \subseteq T^*_b B` of the fibration at {lean}`b`: the subgroup
+of the covectors acting trivially on the fibre over {lean}`b`, that is, the intersection of the
+stabilizers of the points of the fibre. It is the stabilizer of any single point of the fibre
+({forward}`periodLattice_eq_stabilizer`), and it is a full lattice in $`T^*_b B`
+({forward}`isZLattice_periodLattice`). -/
 def periodLattice : AddSubgroup (F →L[ℝ] ℝ) :=
   letI := h.fiberAddAction hσc b
   ⨅ x : π ⁻¹' {b}, AddAction.stabilizer (F →L[ℝ] ℝ) x
@@ -487,7 +523,7 @@ theorem mem_periodLattice {α : F →L[ℝ] ℝ} :
   letI := h.fiberAddAction hσc b
   AddSubgroup.mem_iInf.trans (forall_congr' fun _ ↦ AddAction.mem_stabilizer_iff)
 
-/-- **The period lattice is the stabilizer of any point of the fibre.** A covector acts trivially
+/-- *The period lattice is the stabilizer of any point of the fibre.* A covector acts trivially
 on the fibre as soon as it fixes one of its points, since the action is transitive and
 commutative. -/
 theorem mem_periodLattice_iff_fiberAction_eq {α : F →L[ℝ] ℝ} (x : π ⁻¹' {b}) :
@@ -496,28 +532,30 @@ theorem mem_periodLattice_iff_fiberAction_eq {α : F →L[ℝ] ℝ} (x : π ⁻�
   obtain ⟨β, rfl⟩ := h.exists_fiberAction_eq hσc b x y
   rw [fiberAction_comm, hα]
 
-/-- **The period lattice is the stabilizer of any point of the fibre**, for the additive action
-`fiberAddAction`. -/
+/-- *The period lattice is the stabilizer of any point of the fibre*, for the additive action
+{name}`fiberAddAction`. -/
 theorem periodLattice_eq_stabilizer (x : π ⁻¹' {b}) :
     h.periodLattice hσc b = (letI := h.fiberAddAction hσc b; AddAction.stabilizer _ x) :=
   letI := h.fiberAddAction hσc b
   AddSubgroup.ext fun α ↦ (h.mem_periodLattice_iff_fiberAction_eq hσc b x).trans
     ((AddAction.mem_stabilizer_iff (a := x) (g := α)).trans (by rw [fiberAddAction_vadd])).symm
 
-/-- **The period lattice in terms of Hamiltonian flows.** The differential `α` at `b` of a `C²`
-function `g` on `B` lies in the period lattice exactly when the time-one map of the Hamiltonian
-flow of `g ∘ π` fixes some, equivalently every, point of the fibre over `b`. -/
+/-- *The period lattice in terms of Hamiltonian flows.* The differential {lean}`α` at {lean}`b` of a
+$`C^2` function {lean}`g` on {lean}`B` lies in the period lattice exactly when the time-one map of
+the Hamiltonian flow of $`g \circ \pi` fixes some, equivalently every, point of the fibre over
+{lean}`b`. -/
 theorem mem_periodLattice_iff_flowOf_eq {α : F →L[ℝ] ℝ} {g : B → ℝ} (hg : ContMDiff J 𝓘(ℝ) 2 g)
     (hgα : mvfderiv J g b = α) (x : π ⁻¹' {b}) :
     α ∈ h.periodLattice hσc b ↔ flowOf (σ.hamiltonianVectorField (g ∘ π)) 1 x = x := by
   rw [h.mem_periodLattice_iff_fiberAction_eq hσc b x, Subtype.ext_iff,
     h.coe_fiberAction_eq_flowOf hσc b hg hgα]
 
-/-- **The period lattice in terms of the Hamiltonian flow action of coordinates.** Let
-`κ : B → ℝ^ι` be smooth, so that the components of `κ ∘ π` are Poisson-commuting functions with
-complete Hamiltonian vector fields, and let `x` be a point of the fibre over `b`. Then the covector
-`α = d(v ⬝ᵥ κ)_b` lies in the period lattice at `b` exactly when `v` lies in the stabilizer of `x`
-for the Hamiltonian flow action of `κ ∘ π`. -/
+/-- *The period lattice in terms of the Hamiltonian flow action of coordinates.* Let
+$`\kappa : B \to \mathbb{R}^{\iota}` be smooth, so that the components of $`\kappa \circ \pi` are
+Poisson-commuting functions with complete Hamiltonian vector fields, and let {lean}`x` be a point of
+the fibre over {lean}`b`. Then the covector $`\alpha = d(v \cdot \kappa)_b` lies in the period
+lattice at {lean}`b` exactly when {lean}`v` lies in the stabilizer of {lean}`x` for the Hamiltonian
+flow action of $`\kappa \circ \pi`. -/
 theorem mem_periodLattice_iff_mem_hamiltonianFlowStabilizer {ι : Type*} [Fintype ι]
     {κ : B → ι → ℝ} (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
     (x : π ⁻¹' {b}) (v : ι → ℝ) {α : F →L[ℝ] ℝ} (hα : mvfderiv J (fun c ↦ v ⬝ᵥ κ c) b = α) :
@@ -561,7 +599,7 @@ private theorem discreteTopology_coordStabilizer (x : π ⁻¹' {b}) :
     (h.isCompleteVectorField_coord_comp b)
     (h.isRegularPoint_coord_comp b x.property)
 
-/-- **The period lattice is discrete.** -/
+/-- *The period lattice is discrete.* -/
 instance discreteTopology_periodLattice : DiscreteTopology (h.periodLattice hσc b) := by
   obtain ⟨x⟩ := (h.isConnected_preimage_singleton b).nonempty.to_subtype
   have := h.discreteTopology_coordStabilizer hσc b x
@@ -573,10 +611,10 @@ instance discreteTopology_periodLattice : DiscreteTopology (h.periodLattice hσc
     (((h.dualCoord b).continuous.comp continuous_subtypeVal).subtype_mk _)
     fun _ _ hαβ ↦ Subtype.ext ((h.dualCoord b).injective (congrArg Subtype.val hαβ))
 
-/-- **The period lattice is a full lattice.** The period lattice spans `T*_b B`, so with its
-discreteness (`discreteTopology_periodLattice`) it is a `ℤ`-lattice in `T*_b B`. Hence the fibre
-over `b`, which is homeomorphic to `T*_b B / Λ_b` (`quotientPeriodLatticeHomeomorph`), is a torus of
-dimension `dim B`. -/
+/-- *The period lattice is a full lattice.* The period lattice spans $`T^*_b B`, so with its
+discreteness ({name}`discreteTopology_periodLattice`) it is a $`\mathbb{Z}`-lattice in $`T^*_b B`.
+Hence the fibre over {lean}`b`, which is homeomorphic to $`T^*_b B / \Lambda_b`
+({forward}`quotientPeriodLatticeHomeomorph`), is a torus of dimension $`\dim B`. -/
 instance isZLattice_periodLattice : IsZLattice ℝ (h.periodLattice hσc b).toIntSubmodule := by
   obtain ⟨x⟩ := (h.isConnected_preimage_singleton b).nonempty.to_subtype
   have := h.discreteTopology_coordStabilizer hσc b x
@@ -596,18 +634,19 @@ instance isZLattice_periodLattice : IsZLattice ℝ (h.periodLattice hσc b).toIn
   rw [hcomap]
   exact IsZLattice.span_top
 
-/-- **The period lattice has rank `dim B`.** -/
+/-- *The period lattice has rank $`\dim B`.* -/
 theorem finrank_periodLattice :
     finrank ℤ (h.periodLattice hσc b).toIntSubmodule = finrank ℝ F := by
   rw [ZLattice.rank ℝ, (h.dualCoord b).toLinearEquiv.finrank_eq, finrank_fin_fun]
 
-/-! ### The fibre as the torus `T*_b B / Λ_b` -/
+/-! ### The fibre as the torus $`T^*_b B / \Lambda_b` -/
 
-/-- **The fibre over `b` is the torus `T*_b B / Λ_b`.** For a point `x` of the fibre, the orbit
-map `α ↦ fiberAction α x` of the action of `T*_b B` descends to a homeomorphism from the quotient of
-`T*_b B` by the period lattice onto the fibre over `b`. It is the quotient of the dual coordinates,
-followed by the identification of the quotient of `ℝⁿ` by the stabilizer of `x` for the coordinate
-flow action with the connected component of `x` in its level, which is the fibre. -/
+/-- *The fibre over {lean}`b` is the torus $`T^*_b B / \Lambda_b`.* For a point {lean}`x` of the
+fibre, the orbit map {lean}`fun α ↦ h.fiberAction hσc b α x` of the action of $`T^*_b B` descends to
+a homeomorphism from the quotient of $`T^*_b B` by the period lattice onto the fibre over {lean}`b`.
+It is the quotient of the dual coordinates, followed by the identification of the quotient of
+$`\mathbb{R}^n` by the stabilizer of {lean}`x` for the coordinate flow action with the connected
+component of {lean}`x` in its level, which is the fibre. -/
 def quotientPeriodLatticeHomeomorph (x : π ⁻¹' {b}) :
     (F →L[ℝ] ℝ) ⧸ h.periodLattice hσc b ≃ₜ π ⁻¹' {b} :=
   (Homeomorph.ofClass ((h.dualCoord b).toContinuousAddEquiv.quotientCongr _ _
@@ -620,7 +659,8 @@ def quotientPeriodLatticeHomeomorph (x : π ⁻¹' {b}) :
       (h.isRegularPoint_coord_comp_of_mem_connectedComponentIn b x)).trans <|
     Homeomorph.setCongr (h.connectedComponentIn_coord_comp b x)
 
-/-- The homeomorphism `T*_b B / Λ_b ≃ₜ π⁻¹(b)` sends the class of `α` to `fiberAction α x`. -/
+/-- The homeomorphism $`T^*_b B / \Lambda_b \simeq_t \pi^{-1}(b)` sends the class of {lean}`α` to
+{lean}`h.fiberAction hσc b α x`. -/
 @[simp]
 theorem quotientPeriodLatticeHomeomorph_mk (x : π ⁻¹' {b}) (α : F →L[ℝ] ℝ) :
     h.quotientPeriodLatticeHomeomorph hσc b x α = h.fiberAction hσc b α x :=

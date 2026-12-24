@@ -10,67 +10,72 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Fiber
 import TauCeti.Geometry.Lie.Subgroup.Stabilizer
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit space of a symplectic toric manifold and the preimages of its faces
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact preconnected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with invariant moment map `μ : M → 𝔤*`, and suppose that `dim M = 2 dim G`. So `(M, σ, μ)` is a
-symplectic toric manifold, and its moment polytope is `Δ = conv μ(M)`. This file identifies the
-orbit space `M / G` with `Δ`, and describes the preimage of each face of `Δ` through the
-stabilizers.
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact preconnected symplectic manifold $`(M, \sigma)` without
+boundary, preserving $`\sigma`, with invariant moment map $`\mu : M \to \mathfrak{g}^*`, and suppose
+that $`\dim M = 2 \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold, and its moment
+polytope is $`\Delta = \operatorname{conv} \mu(M)`. This file identifies the orbit space $`M / G`
+with $`\Delta`, and describes the preimage of each face of $`\Delta` through the stabilizers.
 
-* **The orbit space is the moment polytope.** The moment map descends to a homeomorphism
-  `M / G ≃ₜ Δ`, `[x] ↦ μ(x)`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.orbitRelQuotientHomeomorph`). It is a continuous
-  bijection from a compact space onto a Hausdorff space: it is onto because the image of `μ` is
-  convex (`TauCeti.SmoothTwoForm.IsMomentMap.convex_range_toContinuousLinearMap`), and injective
-  because the fibres of `μ` are orbits
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`).
-* **Free orbits lie over the interior.** The stabilizer of `x` is trivial exactly when `μ(x)` is
-  an interior point of `Δ`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_mem_interior_convexHull_range`), so
-  under this homeomorphism the free orbits correspond to the interior of `Δ`.
-* **Preimages of faces are components of fixed sets.** Write `Δ` by finitely many inequalities
-  `c j ≤ ⟨y, i (u j)⟩` with inward normals `i (u j) ∈ 𝔤`, a Delzant presentation in an integral
-  lattice. For a set `s` of facets, let `F_s` be the face of `Δ` cut out by them and
-  `T_s = exp (span {i (u j) | j ∈ s})` the subtorus spanned by their normals. If `F_s` is nonempty,
-  then `μ⁻¹(F_s)` is the connected component of the fixed set `M^{T_s}` through any of its points
-  (`TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`).
+* *The orbit space is the moment polytope.* The moment map descends to a homeomorphism
+  $`M / G \simeq_t \Delta`, $`[x] \mapsto \mu(x)`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.orbitRelQuotientHomeomorph`). It is a
+  continuous bijection from a compact space onto a Hausdorff space: it is onto because the image of
+  $`\mu` is convex ({name}`TauCeti.SmoothTwoForm.IsMomentMap.convex_range_toContinuousLinearMap`),
+  and injective because the fibres of $`\mu` are orbits
+  ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`).
+* *Free orbits lie over the interior.* The stabilizer of $`x` is trivial exactly when $`\mu(x)` is
+  an interior point of $`\Delta`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_iff_mem_interior_convexHull_range`),
+  so under this homeomorphism the free orbits correspond to the interior of $`\Delta`.
+* *Preimages of faces are components of fixed sets.* Write $`\Delta` by finitely many inequalities
+  $`c(j) \le \langle y, i(u(j)) \rangle` with inward normals $`i(u(j)) \in \mathfrak{g}`, a Delzant
+  presentation in an integral lattice. For a set $`s` of facets, let $`F_s` be the face of $`\Delta`
+  cut out by them and $`T_s = \exp(\operatorname{span} \{i(u(j)) \mid j \in s\})` the subtorus
+  spanned by their normals. If $`F_s` is nonempty, then $`\mu^{-1}(F_s)` is the connected component
+  of the fixed set $`M^{T_s}` through any of its points
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`).
 
-The last statement needs both halves of the face dictionary. The isotropy algebra of `x` is
-spanned by the normals of the facets through `μ(x)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_activeSet`), so every point
-over `F_s` is fixed by `T_s`. Conversely, near a point `y` over `F_s` the facets through `μ(z)`
-are among those through `μ(y)`, whose normals are linearly independent for a Delzant polytope; so a
-point `z` near `y` fixed by `T_s` has every facet of `s` through `μ(z)`, and lies over `F_s`. Thus
-`μ⁻¹(F_s)` is closed and relatively open in `M^{T_s}`, and it is connected, as is the preimage of
-every connected subset of the moment image
-(`TauCeti.SmoothTwoForm.IsMomentMap.isConnected_preimage`). A component, rather than
-all of `M^{T_s}`, is the right statement: for the product `S² × S²` of two rotated spheres, with
-moment polytope a square, the two opposite facets `{y₁ = 0}` and `{y₁ = 1}` have the same normal
-line, so the same circle fixes the preimages of both.
+The last statement needs both halves of the face dictionary. The isotropy algebra of $`x` is spanned
+by the normals of the facets through $`\mu(x)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.toSubmodule_isotropy_eq_span_image_activeSet`), so every
+point over $`F_s` is fixed by $`T_s`. Conversely, near a point $`y` over $`F_s` the facets through
+$`\mu(z)` are among those through $`\mu(y)`, whose normals are linearly independent for a Delzant
+polytope; so a point $`z` near $`y` fixed by $`T_s` has every facet of $`s` through $`\mu(z)`, and
+lies over $`F_s`. Thus $`\mu^{-1}(F_s)` is closed and relatively open in $`M^{T_s}`, and it is
+connected, as is the preimage of every connected subset of the moment image
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.isConnected_preimage`). A component, rather than all of
+$`M^{T_s}`, is the right statement: for the product $`S^2 \times S^2` of two rotated spheres, with
+moment polytope a square, the two opposite facets $`\{y_1 = 0\}` and $`\{y_1 = 1\}` have the same
+normal line, so the same circle fixes the preimages of both.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.orbitRelQuotientHomeomorph`: the homeomorphism
-  `M / G ≃ₜ conv μ(M)` induced by the moment map.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.orbitRelQuotientHomeomorph`: the
+  homeomorphism $`M / G \simeq_t \operatorname{conv} \mu(M)` induced by the moment map.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_orbitRelQuotientHomeomorph_mk`: it sends the
-  orbit of `x` to `μ(x)`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`: the preimage of a
-  nonempty face is a connected component of the fixed set of the subtorus spanned by its normals.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_orbitRelQuotientHomeomorph_mk`: it sends
+  the orbit of $`x` to $`\mu(x)`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.preimage_facetFace_eq_connectedComponentIn`: the
+  preimage of a nonempty face is a connected component of the fixed set of the subtorus spanned by
+  its normals.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -102,15 +107,15 @@ namespace HamiltonianTorusData
 variable [PreconnectedSpace M]
 
 variable (μ) in
-/-- The moment map, read in the continuous dual `𝔤*` and corestricted to the moment polytope
-`conv μ(M)`. -/
+/-- The moment map, read in the continuous dual $`\mathfrak{g}^*` and corestricted to the moment
+polytope $`\operatorname{conv} \mu(M)`. -/
 private def toMomentPolytope (y : M) :
     convexHull ℝ (range fun y ↦ (LinearMap.toContinuousLinearMap (μ y) : StrongDual ℝ E)) :=
   ⟨LinearMap.toContinuousLinearMap (μ y), subset_convexHull ℝ _ (mem_range_self y)⟩
 
 omit [FaithfulSMul G M] in
 /-- The moment map, corestricted to the moment polytope, is a quotient map: it is a continuous
-closed map, onto because the image of `μ` is convex. -/
+closed map, onto because the image of {lean}`μ` is convex. -/
 private theorem isQuotientMap_toMomentPolytope (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) : IsQuotientMap (toMomentPolytope μ) := by
   have hq : Continuous (toMomentPolytope μ) :=
@@ -130,11 +135,12 @@ private theorem toMomentPolytope_eq_iff (h : σ.HamiltonianTorusData μ) (hσ : 
   exact eq_comm.trans
     ((h.apply_eq_apply_iff_exists_smul_eq hσ hdim y x).trans MulAction.mem_orbit_iff.symm)
 
-/-- **The orbit space of a symplectic toric manifold is its moment polytope.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact preconnected symplectic manifold
-`(M, σ)` without boundary, preserving `σ`, with invariant moment map `μ`, and with
-`dim M = 2 dim G`. Then `[x] ↦ μ(x)` is a homeomorphism from the orbit space `M / G` onto the
-moment polytope `conv μ(M)`, with `μ(x)` read in the continuous dual `𝔤*`. -/
+/-- *The orbit space of a symplectic toric manifold is its moment polytope.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact preconnected symplectic
+manifold $`(M, \sigma)` without boundary, preserving {lean}`σ`, with invariant moment map {lean}`μ`,
+and with $`\dim M = 2 \dim G`. Then $`[x] \mapsto \mu(x)` is a homeomorphism from the orbit space
+$`M / G` onto the moment polytope $`\operatorname{conv} \mu(M)`, with $`\mu(x)` read in the
+continuous dual $`\mathfrak{g}^*`. -/
 def orbitRelQuotientHomeomorph (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) :
     MulAction.orbitRel.Quotient G M ≃ₜ
@@ -142,7 +148,7 @@ def orbitRelQuotientHomeomorph (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymp
   (h.isQuotientMap_toMomentPolytope hσ).orbitRelQuotientHomeomorph
     (h.toMomentPolytope_eq_iff hσ hdim)
 
-/-- The orbit space homeomorphism sends the orbit of `x` to `μ(x)`. -/
+/-- The orbit space homeomorphism sends the orbit of {lean}`x` to $`\mu(x)`. -/
 @[simp]
 theorem coe_orbitRelQuotientHomeomorph_mk (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
@@ -151,7 +157,7 @@ theorem coe_orbitRelQuotientHomeomorph_mk (h : σ.HamiltonianTorusData μ)
   rw [orbitRelQuotientHomeomorph, IsQuotientMap.orbitRelQuotientHomeomorph_mk]
   rfl
 
-/-- The inverse of the orbit space homeomorphism sends `μ(x)` to the orbit of `x`. -/
+/-- The inverse of the orbit space homeomorphism sends $`\mu(x)` to the orbit of {lean}`x`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorph_symm_apply (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
@@ -170,12 +176,13 @@ variable [T2Space G] [IsTopologicalGroup G] [PreconnectedSpace M]
   {ι N : Type*} [Finite ι] [AddCommGroup N] {i : N →+ E} {u : ι → N} {c : ι → ℝ}
 
 omit [I.Boundaryless] in
-/-- **Points over a face are fixed by its subtorus.** Let a compact commutative Lie group `G` act
-smoothly and effectively on a compact preconnected symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Suppose that the moment polytope
-`conv μ(M)` is cut out by finitely many inequalities `c j ≤ ⟨y, i (u j)⟩`. If `μ(y)` lies on the
-face `F_s` cut out by a set `s` of facets, then `y` is fixed by the subtorus
-`exp (span {i (u j) | j ∈ s})`. -/
+/-- *Points over a face are fixed by its subtorus.* Let a compact commutative Lie group {lean}`G`
+act smoothly and effectively on a compact preconnected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. Suppose
+that the moment polytope $`\operatorname{conv} \mu(M)` is cut out by finitely many inequalities
+$`c(j) \le \langle y, i(u(j)) \rangle`. If $`\mu(y)` lies on the face $`F_s` cut out by a set
+{lean}`s` of facets, then {lean}`y` is fixed by the subtorus
+$`\exp(\operatorname{span} \{i(u(j)) \mid j \in s\})`. -/
 theorem mulInvariantExp_smul_eq_of_mem_facetFace
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -200,8 +207,8 @@ theorem mulInvariantExp_smul_eq_of_mem_facetFace
   exact congrArg _ (one_smul ℝ (show GroupLieAlgebra I G from ξ)).symm
 
 omit [I.Boundaryless] in
-/-- Near a point `y` over the face `F_s` of a Delzant moment polytope, every point fixed by the
-subtorus `exp (span {i (u j) | j ∈ s})` lies over `F_s`. -/
+/-- Near a point {lean}`y` over the face $`F_s` of a Delzant moment polytope, every point fixed by
+the subtorus $`\exp(\operatorname{span} \{i(u(j)) \mid j \in s\})` lies over $`F_s`. -/
 private theorem eventually_mem_facetFace
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)
@@ -251,13 +258,14 @@ private theorem eventually_mem_facetFace
     (hlin.mono hzA).mem_span_iff.1 hjz (hlin.mono (insert_subset (hy.2 hj) hzA))
   rwa [mem_activeSet, Toric.facetPairing_apply] at hjB
 
-/-- **Preimages of faces are components of fixed sets.** Let a compact commutative Lie group `G`
-act smoothly and effectively on a compact preconnected symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and with `dim M ≤ 2 dim G`. Suppose that the moment
-polytope `conv μ(M)` is the Delzant polytope of a facet presentation `c j ≤ ⟨y, i (u j)⟩` in an
-integral lattice. If `μ(x)` lies on the face `F_s` cut out by a set `s` of facets, then the
-preimage of `F_s` is the connected component through `x` of the set of points fixed by the subtorus
-`exp (span {i (u j) | j ∈ s})`. -/
+/-- *Preimages of faces are components of fixed sets.* Let a compact commutative Lie group {lean}`G`
+act smoothly and effectively on a compact preconnected symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M \le 2 \dim G`. Suppose
+that the moment polytope $`\operatorname{conv} \mu(M)` is the Delzant polytope of a facet
+presentation $`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice. If $`\mu(x)` lies on the
+face $`F_s` cut out by a set {lean}`s` of facets, then the preimage of $`F_s` is the connected
+component through {lean}`x` of the set of points fixed by the subtorus
+$`\exp(\operatorname{span} \{i(u(j)) \mid j \in s\})`. -/
 theorem preimage_facetFace_eq_connectedComponentIn
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G 𝓘(ℝ, E') M) μ)
     (hσ : σ.IsSymplectic)

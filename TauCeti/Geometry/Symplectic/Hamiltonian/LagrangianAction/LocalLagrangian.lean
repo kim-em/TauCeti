@@ -10,13 +10,15 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # A Lagrangian in local coordinates
 
-For a time-dependent Lagrangian on the tangent bundle, `φ.localLagrangian L` reads
-position and velocity in the chart `φ`. Pullback uses the tangent map of the inverse
-chart. A chart of positive order recovers the original value on every vector over
-its source. Taking the tangent map costs one order of differentiability.
+For a time-dependent Lagrangian on the tangent bundle, the local Lagrangian of $`L` in the chart
+$`\varphi` reads position and velocity in the chart $`\varphi`. Pullback uses the tangent map of the
+inverse chart. A chart of positive order recovers the original value on every vector over its
+source. Taking the tangent map costs one order of differentiability.
 -/
 
 public section

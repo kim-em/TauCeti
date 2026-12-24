@@ -15,61 +15,69 @@ import TauCeti.Geometry.Lie.FundamentalVectorField.FixedTangentSubspace
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.LevelAction
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Level
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.ReducedForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced symplectic form on an orbit-type stratum
 
-Let a Lie group `G` act smoothly on a manifold `M` with a symplectic form `σ` and a moment map
-`μ : M → 𝔤*`, and let `K` be a compact subgroup of `G` preserving `σ`. At a singular value `c`
-the level `μ⁻¹(c)` is not a manifold, and neither is the singular reduced space `μ⁻¹(c) / G_c`.
-Following Lerman–Sjamaar and Bates–Lerman, it is stratified by orbit types: the points of the
-level with stabilizer `K` (and fixed tangent spaces of a given dimension) form a smooth piece
-`μ⁻¹(c) ∩ M_K` with tangent spaces `ker dμ ∩ (T M)^K`
-(`exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). The group `N_{G_c}(K) = N_G(K) ∩ G_c` acts on
-that piece (`IsEquivariantMomentMap.orbitTypeLevelSubMulAction`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Normalizer`), and the stratum of type
-`K` of the reduced space is its quotient by `N_{G_c}(K) / K`. This file proves that the form
-`j^* σ` on such a piece descends to a unique symplectic form on any quotient `p : N → Q` whose
-vertical directions are the null directions below; it does not construct the quotient itself.
+Let a Lie group $`G` act smoothly on a manifold $`M` with a symplectic form $`\sigma` and a moment
+map $`\mu : M \to \mathfrak{g}^*`, and let $`K` be a compact subgroup of $`G` preserving $`\sigma`.
+At a singular value $`c` the level $`\mu^{-1}(c)` is not a manifold, and neither is the singular
+reduced space $`\mu^{-1}(c) / G_c`. Following Lerman–Sjamaar and Bates–Lerman, it is stratified by
+orbit types: the points of the level with stabilizer $`K` (and fixed tangent spaces of a given
+dimension) form a smooth piece $`\mu^{-1}(c) \cap M_K` with tangent spaces $`\ker d\mu \cap (T M)^K`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq)}`exists_isSmoothEmbedding_setOf_stabilizer_eq_apply_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). The group
+$`N_{G_c}(K) = N_G(K) \cap G_c` acts on that piece
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Normalizer")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitTypeLevelSubMulAction`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Normalizer`), and
+the stratum of type $`K` of the reduced space is its quotient by $`N_{G_c}(K) / K`. This file proves
+that the form $`j^* \sigma` on such a piece descends to a unique symplectic form on any quotient
+$`p : N \to Q` whose vertical directions are the null directions below; it does not construct the
+quotient itself.
 
-**The reduced form.** As for the regular reduced space
-(`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`), the
-descent is proved for **stratum data** supplied as maps:
+*The reduced form.* As for the regular reduced space
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback`), the
+descent is proved for *stratum data* supplied as maps:
 
-* a manifold `N` with a smooth map `j : N → M` whose values all have stabilizer `K`, along which
-  the cocycle of `μ` vanishes, and whose tangent images are `ker dμ ∩ (T M)^K`;
-* a surjective smooth submersion `p : N → Q` whose vertical tangent vectors are exactly those sent
-  by `dj` into `𝔤_c · x ∩ (T_x M)^K`, `x = j z`, `c = μ x`;
-* an action of some `L` on `N` by smooth maps over `p`, transitive on the fibres of `p` and
-  preserving `j^* σ`.
+* a manifold $`N` with a smooth map $`j : N \to M` whose values all have stabilizer $`K`, along
+  which the cocycle of $`\mu` vanishes, and whose tangent images are $`\ker d\mu \cap (T M)^K`;
+* a surjective smooth submersion $`p : N \to Q` whose vertical tangent vectors are exactly those
+  sent by $`dj` into $`\mathfrak{g}_c \cdot x \cap (T_x M)^K`, $`x = j(z)`, $`c = \mu x`;
+* an action of some $`L` on $`N` by smooth maps over $`p`, transitive on the fibres of $`p` and
+  preserving $`j^* \sigma`.
 
-The null directions of `j^* σ` are the vectors sent into `𝔤_c · x ∩ (T_x M)^K`
-(`ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`), so they are the vertical vectors of `p`, and `j^* σ`
-descends to a unique symplectic form `ω_K` on `Q` with `p^* ω_K = j^* σ`
-(`IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`). For a
-coadjoint-equivariant moment map of an action by symplectomorphisms, the cocycle vanishes, `L`
-may act through any map `φ : L → G` compatible with `j`, and the vertical directions are the
-orbit directions `(𝔤_c ∩ 𝔤^K) · x` of the part of `𝔤_c` fixed by the adjoint action of `K`
-(`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`).
-These are the orbit directions at `x` of `N_{G_c}(K)`
-(`IsEquivariantMomentMap.mem_ker_differential_inf_invariants_inf_orthogonal_iff`).
+The null directions of $`j^* \sigma` are the vectors sent into
+$`\mathfrak{g}_c \cdot x \cap (T_x M)^K`
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace)}`ker_bilinFormAt_mpullback_of_range_eq_inf_fixedTangentSubspace`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), so they are the vertical vectors of
+$`p`, and $`j^* \sigma` descends to a unique symplectic form $`\omega_K` on $`Q` with
+$`p^* \omega_K = j^* \sigma`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace)}`IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`).
+For a coadjoint-equivariant moment map of an action by symplectomorphisms, the cocycle vanishes,
+$`L` may act through any map $`\varphi : L \to G` compatible with $`j`, and the vertical directions
+are the orbit directions $`(\mathfrak{g}_c \cap \mathfrak{g}^K) \cdot x` of the part of
+$`\mathfrak{g}_c` fixed by the adjoint action of $`K`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`).
+These are the orbit directions at $`x` of $`N_{G_c}(K)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitType.Normalizer")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_ker_differential_inf_invariants_inf_orthogonal_iff`).
 
-Unless stated otherwise, the names above are in the namespace `TauCeti.SmoothTwoForm`.
+Unless stated otherwise, the names above are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
 ## Main results
 
-* `IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`: the
-  reduced symplectic form on a stratum, for stratum data of a moment map.
-* `IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`:
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace)}`IsMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`:
+  the reduced symplectic form on a stratum, for stratum data of a moment map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace`:
   the reduced symplectic form on a stratum of a group-level moment map.
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Theorem 2.1.
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Corollary 12 and Theorem 15.
 -/
 
@@ -101,15 +109,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace SmoothTwoForm.IsMomentMap
 
-/-- **The reduced symplectic form on an orbit-type stratum.** Let `σ` be a symplectic form on `M`
-with a moment map `μ` of the action of `G`, and let `K` be a compact subgroup of `G` preserving
-`σ`. Let `j : N → M` be a smooth map whose values have stabilizer `K`, along which the cocycle of
-`μ` vanishes, and whose tangent images are `ker dμ ∩ (T M)^K`, such as the inclusion of an
-orbit-type piece of a level. Let `p : N → Q` be a surjective smooth submersion out of a
-boundaryless manifold whose vertical tangent vectors at `z` are exactly those sent by `dj` into
-`𝔤_c · x ∩ (T_x M)^K`, where `x = j z` and `c = μ x`. If `L` acts on `N` by smooth maps over `p`,
-transitively on the fibres of `p` and preserving `j^* σ`, then there is a unique symplectic form
-`ω_K` on `Q` with `p^* ω_K = j^* σ`. -/
+/-- *The reduced symplectic form on an orbit-type stratum.* Let {lean}`σ` be a symplectic form on
+{lean}`M` with a moment map {lean}`μ` of the action of {lean}`G`, and let {lean}`K` be a compact
+subgroup of {lean}`G` preserving {lean}`σ`. Let $`j : N \to M` be a smooth map whose values have
+stabilizer {lean}`K`, along which the cocycle of {lean}`μ` vanishes, and whose tangent images are
+$`\ker d\mu \cap (T M)^K`, such as the inclusion of an orbit-type piece of a level. Let
+$`p : N \to Q` be a surjective smooth submersion out of a boundaryless manifold whose vertical
+tangent vectors at $`z` are exactly those sent by $`dj` into
+$`\mathfrak{g}_c \cdot x \cap (T_x M)^K`, where $`x = j(z)` and $`c = \mu x`. If {lean}`L` acts on
+{lean}`N` by smooth maps over {lean}`p`, transitively on the fibres of {lean}`p` and preserving
+$`j^* \sigma`, then there is a unique symplectic form $`\omega_K` on {lean}`Q` with
+$`p^* \omega_K = j^* \sigma`. -/
 theorem existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace
     [J.Boundaryless] {L : Type*} [SMul L N]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
@@ -146,16 +156,18 @@ end SmoothTwoForm.IsMomentMap
 
 namespace SmoothTwoForm.IsEquivariantMomentMap
 
-/-- **The reduced symplectic form on an orbit-type stratum of a group-level moment map.** Let `G`
-act on `M` by symplectomorphisms of `σ`, with coadjoint-equivariant moment map `μ`, and let `K` be
-a compact subgroup of `G`. Let `j : N → M` be a smooth map whose values have stabilizer `K` and
-whose tangent images are `ker dμ ∩ (T M)^K`, and let `p : N → Q` be a surjective smooth submersion
-out of a boundaryless manifold whose vertical tangent vectors at `z` are exactly those sent by `dj`
-into the orbit directions `(𝔤_c ∩ 𝔤^K) · x` of the part of `𝔤_c` fixed by the adjoint action of
-`K`, where `x = j z` and `c = μ x`. Let `L` act on `N` by smooth maps over `p`, transitively on the
-fibres of `p`, through a map `φ : L → G` with `j (l • z) = φ l • j z`; for the orbit-type piece of
-a level, take `L = N_{G_c}(K)` and `φ` the inclusion. Then there is a unique symplectic form `ω_K`
-on `Q` with `p^* ω_K = j^* σ`. -/
+/-- *The reduced symplectic form on an orbit-type stratum of a group-level moment map.* Let
+{lean}`G` act on {lean}`M` by symplectomorphisms of {lean}`σ`, with coadjoint-equivariant moment map
+{lean}`μ`, and let {lean}`K` be a compact subgroup of {lean}`G`. Let $`j : N \to M` be a smooth map
+whose values have stabilizer {lean}`K` and whose tangent images are $`\ker d\mu \cap (T M)^K`, and
+let $`p : N \to Q` be a surjective smooth submersion out of a boundaryless manifold whose vertical
+tangent vectors at $`z` are exactly those sent by $`dj` into the orbit directions
+$`(\mathfrak{g}_c \cap \mathfrak{g}^K) \cdot x` of the part of $`\mathfrak{g}_c` fixed by the
+adjoint action of {lean}`K`, where $`x = j(z)` and $`c = \mu x`. Let {lean}`L` act on {lean}`N` by
+smooth maps over {lean}`p`, transitively on the fibres of {lean}`p`, through a map
+$`\varphi : L \to G` with $`j (l \cdot z) = \varphi l \cdot j z`; for the orbit-type piece of a
+level, take $`L = N_{G_c}(K)` and {lean}`φ` the inclusion. Then there is a unique symplectic form
+$`\omega_K` on {lean}`Q` with $`p^* \omega_K = j^* \sigma`. -/
 theorem existsUnique_isSymplectic_mpullback_eq_mpullback_of_fixedTangentSubspace
     [J.Boundaryless] {L : Type*} [SMul L N]
     (h : σ.IsEquivariantMomentMap μ) (hσ : σ.IsSymplectic)

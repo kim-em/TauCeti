@@ -8,70 +8,75 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap
 
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian dynamics on reduced spaces
 
-Symplectic reduction produces a manifold `Z` with two smooth maps out of it, a map `i : Z → M`
-into a manifold with a two-form `σ` and a map `p : Z → Q` onto a manifold with a two-form `η`,
-such that
+Symplectic reduction produces a manifold $`Z` with two smooth maps out of it, a map $`i : Z \to M`
+into a manifold with a two-form $`\sigma` and a map $`p : Z \to Q` onto a manifold with a two-form
+$`\eta`, such that
 
-`p^* η = i^* σ`.
+$`p^* \eta = i^* \sigma`.
 
-For Marsden–Weinstein–Meyer reduction, `Z = μ⁻¹(c)` is a regular level of a moment map, `i` its
-inclusion, `p : Z → Z / G_c` the orbit projection and `η` the reduced symplectic form
-(`TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq`). This file shows that Hamiltonian
-dynamics descends along such data. Let `f : M → ℝ` and `F : Q → ℝ` be related by `f ∘ i = F ∘ p`,
-as a function invariant under the symmetry is related to the function it induces on the reduced
-space.
+For Marsden–Weinstein–Meyer reduction, $`Z = \mu^{-1}(c)` is a regular level of a moment map, $`i`
+its inclusion, $`p : Z \to Z / G_c` the orbit projection and $`\eta` the reduced symplectic form
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Descent")}`TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq`).
+This file shows that Hamiltonian dynamics descends along such data. Let $`f : M \to \mathbb{R}` and
+$`F : Q \to \mathbb{R}` be related by $`f \circ i = F \circ p`, as a function invariant under the
+symmetry is related to the function it induces on the reduced space.
 
-* If a tangent vector `Y` of `Z` at `z` is carried by `di` to the value at `i z` of a Hamiltonian
-  vector field `X` of `f`, then `dp Y` satisfies the Hamiltonian equation of `F` at `p z` on the
-  image of `dp`: `η(dp Y, dp v) = dF(dp v)`
-  (`TauCeti.SmoothTwoForm.eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq`). Where `η` is
-  nondegenerate and `dp` is surjective, `dp Y = X_F(p z)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq`).
-* Hence **the bracket of reduced functions is the reduction of the bracket**: if moreover
-  `g ∘ i = G ∘ p` and `X_g(i z)` is tangent to `Z`, then `{F, G}(p z) = {f, g}(i z)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_eq_of_mpullback_eq`).
-* Hence **Hamiltonian flows descend**: if a differentiable curve `γ` in `Z` is carried by `i` to
-  an integral curve of `X`, then `p ∘ γ` is an integral curve of `X_F`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_of_mpullback_eq`).
+* If a tangent vector $`Y` of $`Z` at $`z` is carried by $`\operatorname{di}` to the value at
+  $`i(z)` of a Hamiltonian vector field $`X` of $`f`, then $`\operatorname{dp}(Y)` satisfies the
+  Hamiltonian equation of $`F` at $`p(z)` on the image of $`\operatorname{dp}`:
+  $`\eta(dp(Y), dp(v)) = \operatorname{dF}(dp(v))`
+  ({forward}`TauCeti.SmoothTwoForm.eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq`). Where $`\eta` is
+  nondegenerate and $`\operatorname{dp}` is surjective, $`dp Y = X_F(p z)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq`).
+* Hence *the bracket of reduced functions is the reduction of the bracket*: if moreover
+  $`g \circ i = G \circ p` and $`X_g(i z)` is tangent to $`Z`, then
+  $`\{F, G\}(p(z)) = \{f, g\}(i(z))`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_eq_of_mpullback_eq`).
+* Hence *Hamiltonian flows descend*: if a differentiable curve $`\gamma` in $`Z` is carried by $`i`
+  to an integral curve of $`X`, then $`p \circ \gamma` is an integral curve of $`X_F`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_of_mpullback_eq`).
 
-None of these statements needs `σ` to be closed, `p` to be a quotient map, or `i` to be an
-immersion, and the first two are pointwise. For `Z = M` and `i = id` they recover the naturality of
-Hamiltonian vector fields under a map pulling one form back to another
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`).
+None of these statements needs $`\sigma` to be closed, $`p` to be a quotient map, or $`i` to be an
+immersion, and the first two are pointwise. For $`Z = M` and $`i = \operatorname{id}` they recover
+the naturality of Hamiltonian vector fields under a map pulling one form back to another
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality")}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_hamiltonianVectorField_comp`).
 
-For a level of a moment map `μ`, whose tangent spaces are `ker dμ`, the tangency hypothesis is
-**Noether's theorem**: a Hamiltonian vector field of `f` lies in `ker dμ_x` exactly when `df_x`
-vanishes on all generated vector fields `ξ_M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_ker_differential_iff_of_isHamiltonianVectorField`). So
+For a level of a moment map $`\mu`, whose tangent spaces are $`\ker d\mu`, the tangency hypothesis
+is *Noether's theorem*: a Hamiltonian vector field of $`f` lies in $`\ker d\mu_x` exactly when
+$`df_x` vanishes on all generated vector fields $`\xi_M`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_ker_differential_iff_of_isHamiltonianVectorField`). So
 for infinitesimally invariant Hamiltonians the Hamiltonian vector field of the reduced function is
 the projection of a lift of the original one
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`),
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`),
 and the reduced bracket is the reduction of the bracket
-(`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`).
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq`:
-  `dp Y = X_F(p z)` when `di Y = X_f(i z)`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_eq_of_mpullback_eq`:
-  `{F, G}(p z) = {f, g}(i z)`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_of_mpullback_eq`: integral curves
-  of `X_f` through `Z` project to integral curves of `X_F`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`: the specialization to
-  invariant Hamiltonians on a level of a moment map.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq`:
+  $`dp Y = X_F(p z)` when $`di Y = X_f(i z)`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_eq_of_mpullback_eq`:
+  $`\{F, G\}(p(z)) = \{f, g\}(i(z))`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_comp_of_mpullback_eq`: integral
+  curves of $`X_f` through $`Z` project to integral curves of $`X_F`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_of_mpullback_eq`: the specialization
+  to invariant Hamiltonians on a level of a moment map.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130 (reduction of Hamiltonian dynamics).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction for invariant Hamiltonians).
-* J. Marsden, T. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Springer, 1999,
+* J. Marsden, T. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Springer, 1999,
   Section 1.2 and Chapter 10 (Poisson reduction of brackets).
 -/
 
@@ -100,10 +105,11 @@ variable {E H M E' H' Q E₀ H₀ Z : Type*}
 
 include hpi
 
-/-- **The Hamiltonian equation descends.** Let `p^* η = i^* σ`, let `X` be a Hamiltonian vector
-field of `f` for `σ`, and let `f ∘ i = F ∘ p`. If `di Y = X(i z)`, then `dp Y` satisfies the
-Hamiltonian equation of `F` on the image of `dp`: `η(dp Y, dp v) = dF(dp v)`. No nondegeneracy is
-needed. -/
+/-- *The Hamiltonian equation descends.* Let $`p^* \eta = i^* \sigma`, let {lean}`X` be a
+Hamiltonian vector field of {lean}`f` for {lean}`σ`, and let $`f \circ i = F \circ p`. If
+$`\operatorname{di}(Y) = X(i(z))`, then $`\operatorname{dp}(Y)` satisfies the Hamiltonian equation
+of {lean}`F` on the image of $`\operatorname{dp}`: $`\eta(dp(Y), dp(v)) = \operatorname{dF}(dp(v))`.
+No nondegeneracy is needed. -/
 theorem eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq (hX : σ.IsHamiltonianVectorField f X)
     (hfF : f ∘ i = F ∘ p) (hf : MDifferentiableAt I 𝓘(ℝ) f (i z))
     (hF : MDifferentiableAt J 𝓘(ℝ) F (p z)) {Y : TangentSpace I₀ z}
@@ -121,10 +127,11 @@ namespace IsNondegenerate
 variable [FiniteDimensional ℝ E'] (hη : η.IsNondegenerate)
 include hη
 
-/-- **Hamiltonian vector fields descend.** Let `p^* η = i^* σ` with `η` nondegenerate, let `X` be
-a Hamiltonian vector field of `f` for `σ`, and let `f ∘ i = F ∘ p`. At a point `z` where `dp` is
-surjective, a tangent vector `Y` with `di Y = X(i z)` projects to the Hamiltonian vector field of
-`F`: `dp Y = X_F(p z)`. -/
+/-- *Hamiltonian vector fields descend.* Let $`p^* \eta = i^* \sigma` with {lean}`η` nondegenerate,
+let {lean}`X` be a Hamiltonian vector field of {lean}`f` for {lean}`σ`, and let
+$`f \circ i = F \circ p`. At a point {lean}`z` where $`\operatorname{dp}` is surjective, a tangent
+vector {lean}`Y` with $`\operatorname{di}(Y) = X(i(z))` projects to the Hamiltonian vector field of
+{lean}`F`: $`dp Y = X_F(p z)`. -/
 theorem mfderiv_eq_hamiltonianVectorField_of_mpullback_eq (hX : σ.IsHamiltonianVectorField f X)
     (hfF : f ∘ i = F ∘ p) (hf : MDifferentiableAt I 𝓘(ℝ) f (i z))
     (hF : MDifferentiableAt J 𝓘(ℝ) F (p z)) (hsurj : Surjective (mfderiv I₀ J p z))
@@ -135,10 +142,11 @@ theorem mfderiv_eq_hamiltonianVectorField_of_mpullback_eq (hX : σ.IsHamiltonian
   rw [flat_apply, flat_apply, hη.eval₂_hamiltonianVectorField,
     eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq hi hp hpi hX hfF hf hF hY]
 
-/-- **The bracket of reduced functions is the reduction of the bracket.** Let `p^* η = i^* σ` with
-`σ` and `η` nondegenerate, and let `f ∘ i = F ∘ p` and `g ∘ i = G ∘ p`. At a point `z` where `dp`
-is surjective and the Hamiltonian vector field of `g` at `i z` is tangent to `Z`, that is, lies in
-the image of `di`, the Poisson brackets agree: `{F, G}(p z) = {f, g}(i z)`. -/
+/-- *The bracket of reduced functions is the reduction of the bracket.* Let $`p^* \eta = i^* \sigma`
+with {lean}`σ` and {lean}`η` nondegenerate, and let $`f \circ i = F \circ p` and
+$`g \circ i = G \circ p`. At a point {lean}`z` where $`\operatorname{dp}` is surjective and the
+Hamiltonian vector field of {lean}`g` at {lean}`i z` is tangent to {lean}`Z`, that is, lies in the
+image of $`\operatorname{di}`, the Poisson brackets agree: $`\{F, G\}(p(z)) = \{f, g\}(i(z))`. -/
 theorem poissonBracket_eq_of_mpullback_eq [FiniteDimensional ℝ E] (hσ : σ.IsNondegenerate)
     (hfF : f ∘ i = F ∘ p) (hgG : g ∘ i = G ∘ p) (hf : MDifferentiableAt I 𝓘(ℝ) f (i z))
     (hF : MDifferentiableAt J 𝓘(ℝ) F (p z)) (hg : MDifferentiableAt I 𝓘(ℝ) g (i z))
@@ -154,10 +162,11 @@ theorem poissonBracket_eq_of_mpullback_eq [FiniteDimensional ℝ E] (hσ : σ.Is
     mvfderiv_comp_apply z hf ((hi z).mdifferentiableAt (by simp))]
   exact congrArg _ hY
 
-/-- **Hamiltonian flows descend.** Let `p^* η = i^* σ` with `η` nondegenerate, let `X` be a
-Hamiltonian vector field of `f` for `σ`, and let `f ∘ i = F ∘ p`. If a differentiable curve `γ` in
-`Z` is carried by `i` to an integral curve of `X`, and `dp` is surjective along `γ`, then `p ∘ γ`
-is an integral curve of the Hamiltonian vector field of `F`. -/
+/-- *Hamiltonian flows descend.* Let $`p^* \eta = i^* \sigma` with {lean}`η` nondegenerate, let
+{lean}`X` be a Hamiltonian vector field of {lean}`f` for {lean}`σ`, and let
+$`f \circ i = F \circ p`. If a differentiable curve {lean}`γ` in {lean}`Z` is carried by {lean}`i`
+to an integral curve of {lean}`X`, and $`\operatorname{dp}` is surjective along {lean}`γ`, then
+$`p \circ \gamma` is an integral curve of the Hamiltonian vector field of {lean}`F`. -/
 theorem isMIntegralCurve_comp_of_mpullback_eq (hX : σ.IsHamiltonianVectorField f X)
     (hfF : f ∘ i = F ∘ p) {γ : ℝ → Z} (hγ : ∀ t, MDifferentiableAt 𝓘(ℝ) I₀ γ t)
     (hiγ : IsMIntegralCurve (i ∘ γ) X) (hsurj : ∀ t, Surjective (mfderiv I₀ J p (γ t)))
@@ -191,12 +200,14 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℝ 𝔤] {a : InfinitesimalA
   (hrange : LinearMap.range (mfderiv I₀ I i z).toLinearMap = LinearMap.ker (h.differential (i z)))
 include h hrange
 
-/-- **Invariant Hamiltonians on a level.** Let `i : Z → M` have tangent images the kernels of the
-differential of a moment map `μ`, as the inclusion of a level of `μ` does, let `p^* η = i^* σ` with
-`η` nondegenerate, and let `f ∘ i = F ∘ p`. If the derivative of `f` at `i z` vanishes along every
-generated vector field `ξ_M`, then a Hamiltonian vector field `X` of `f` lifts to a tangent vector
-`Y` of `Z` at `z`, and wherever `dp` is surjective every such lift projects to the Hamiltonian
-vector field of `F`. -/
+/-- *Invariant Hamiltonians on a level.* Let $`i : Z \to M` have tangent images the kernels of the
+differential of a moment map {lean}`μ`, as the inclusion of a level of {lean}`μ` does, let
+$`p^* \eta = i^* \sigma` with {lean}`η` nondegenerate, and let $`f \circ i = F \circ p`. If the
+derivative of {lean}`f` at {lean}`i z` vanishes along every generated vector field $`\xi_M`, then a
+Hamiltonian vector field {lean}`X` of {lean}`f` lifts to a tangent vector $`Y` of {lean}`Z` at
+{lean}`z`, and wherever $`\operatorname{dp}` is surjective every such lift projects to the
+Hamiltonian vector field of {lean}`F`.
+-/
 theorem exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField [FiniteDimensional ℝ E']
     (hη : η.IsNondegenerate) (hX : σ.IsHamiltonianVectorField f X) (hfF : f ∘ i = F ∘ p)
     (hf : MDifferentiableAt I 𝓘(ℝ) f (i z)) (hF : MDifferentiableAt J 𝓘(ℝ) F (p z))
@@ -208,11 +219,12 @@ theorem exists_mfderiv_eq_and_mfderiv_eq_hamiltonianVectorField [FiniteDimension
   exact ⟨Y, hY, hη.mfderiv_eq_hamiltonianVectorField_of_mpullback_eq hi hp hpi hX hfF hf hF hsurj
     hY⟩
 
-/-- **Reduction of Poisson brackets on a level.** Let `i : Z → M` have tangent images the kernels
-of the differential of a moment map `μ`, as the inclusion of a level of `μ` does, and let
-`p^* η = i^* σ` with `σ` and `η` nondegenerate. Let `f ∘ i = F ∘ p` and `g ∘ i = G ∘ p`, where the
-derivative of `g` at `i z` vanishes along every generated vector field `ξ_M`. At a point `z` where
-`dp` is surjective, `{F, G}(p z) = {f, g}(i z)`. -/
+/-- *Reduction of Poisson brackets on a level.* Let $`i : Z \to M` have tangent images the kernels
+of the differential of a moment map {lean}`μ`, as the inclusion of a level of {lean}`μ` does, and
+let $`p^* \eta = i^* \sigma` with {lean}`σ` and {lean}`η` nondegenerate. Let
+$`f \circ i = F \circ p` and $`g \circ i = G \circ p`, where the derivative of {lean}`g` at
+{lean}`i z` vanishes along every generated vector field $`\xi_M`. At a point {lean}`z` where
+$`\operatorname{dp}` is surjective, $`\{F, G\}(p(z)) = \{f, g\}(i(z))`. -/
 theorem poissonBracket_eq_of_mpullback_eq [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (hσ : σ.IsNondegenerate) (hη : η.IsNondegenerate) (hfF : f ∘ i = F ∘ p)
     (hgG : g ∘ i = G ∘ p) (hf : MDifferentiableAt I 𝓘(ℝ) f (i z))

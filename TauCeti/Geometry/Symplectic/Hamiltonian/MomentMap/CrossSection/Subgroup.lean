@@ -11,85 +11,108 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Pullb
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Transverse
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Wall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup actions on symplectic cross-sections
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `S` be a subspace of `𝔤`. The symplectic
-cross-section along `S` is
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`S` be a subspace of
+$`\mathfrak{g}`. The symplectic cross-section along $`S` is
 
-`Y = {x ∈ M | μ(x) ∈ S°, the Kirillov form of μ(x) is nondegenerate on S}`,
+$`Y = \{x \in M \mid \mu(x) \in S^\circ, \text{ the Kirillov form of } \mu(x) \text{ is nondegenerate on } S\}`,
 
-an embedded symplectic submanifold of dimension `dim M - dim S`
-(`isSymplecticSubmanifoldEmbedding_coe_crossSection_kirillovOpens`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`). This file studies the action of a subgroup `K` of `G`
-whose adjoint action preserves `S` on the cross-section `{x ∈ U | μ(x) ∈ S°}` of a `K`-invariant set
-`U`, such as `U = kirillovOpens S`, which gives `Y`, and the balanced product `G ×_K Y`. Unless
-stated otherwise, the declarations named below are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+an embedded symplectic submanifold of dimension $`\dim M - \dim S`
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.isSymplecticSubmanifoldEmbedding_coe_crossSection_kirillovOpens)}`isSymplecticSubmanifoldEmbedding_coe_crossSection_kirillovOpens`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). This file studies the action of a
+subgroup $`K` of $`G` whose adjoint action preserves $`S` on the cross-section
+$`\{x \in U \mid \mu(x) \in S^\circ\}` of a $`K`-invariant set $`U`, such as
+$`U = \operatorname{kirillovOpens}(S)`, which gives $`Y`, and the balanced product $`G \times_K Y`.
+Unless stated otherwise, the declarations named below are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* **The action.** The coadjoint action of `K` preserves `S°` and the nondegeneracy of Kirillov
-  forms on `S` (`TauCeti.Lie.coadjointRepresentation_apply_mem_dualAnnihilator`,
-  `TauCeti.Lie.eq_zero_of_forall_coadjointRepresentation_apply_lie_eq_zero`), so `K` preserves
-  `kirillovOpens S` (`smul_mem_kirillovOpens`) and acts on the cross-section of every `K`-invariant
-  set (`crossSectionMulAction`), smoothly for a manifold structure on `K` with smooth inclusion
-  when the set is open and the cross-section regular (`contMDiffSMul_crossSection`), and by
-  homeomorphisms of its subspace topology (`continuousConstSMul_crossSection`).
-* **The moment map.** The restriction `y ↦ μ(y) ∘ dι` of `μ` along the differential `dι` of the
-  inclusion `ι : K → G` is a coadjoint-equivariant moment map of the action of `K` on the
-  cross-section `Y` with the restricted form `σ|_Y` (`isEquivariantMomentMap_crossSection`).
-* **The balanced product.** If `dim K + dim S = dim G`, the action map `[g, y] ↦ g • y` from
-  `G ×_K Y` to `M` is a local diffeomorphism
-  (`isLocalDiffeomorph_liftRightTranslation_crossSection`, proved for any smooth action of a
-  closed subgroup on a regular cross-section in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Transverse`).
+* *The action.* The coadjoint action of $`K` preserves $`S^\circ` and the nondegeneracy of Kirillov
+  forms on $`S` ({name}`TauCeti.Lie.coadjointRepresentation_apply_mem_dualAnnihilator`,
+  {name}`TauCeti.Lie.eq_zero_of_forall_coadjointRepresentation_apply_lie_eq_zero`), so $`K`
+  preserves $`\operatorname{kirillovOpens}(S)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_kirillovOpens)}`smul_mem_kirillovOpens`)
+  and acts on the cross-section of every $`K`-invariant set
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.crossSectionMulAction)}`crossSectionMulAction`),
+  smoothly for a manifold structure on $`K` with smooth inclusion when the set is open and the
+  cross-section regular
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_crossSection)}`contMDiffSMul_crossSection`),
+  and by homeomorphisms of its subspace topology
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.continuousConstSMul_crossSection)}`continuousConstSMul_crossSection`).
+* *The moment map.* The restriction $`y \mapsto \mu(y) \circ d\iota` of $`\mu` along the
+  differential $`d\iota` of the inclusion $`\iota : K \to G` is a coadjoint-equivariant moment map
+  of the action of $`K` on the cross-section $`Y` with the restricted form $`\sigma|_Y`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEquivariantMomentMap_crossSection)}`isEquivariantMomentMap_crossSection`).
+* *The balanced product.* If $`\dim K + \dim S = \dim G`, the action map $`[g, y] \mapsto g \cdot y`
+  from $`G \times_K Y` to $`M` is a local diffeomorphism
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection)}`isLocalDiffeomorph_liftRightTranslation_crossSection`,
+  proved for any smooth action of a closed subgroup on a regular cross-section in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Transverse`).
 
-**Cross-sections at a point of `𝔤`.** For an `Ad`-invariant form `B` with trivial left radical and
-`p ∈ 𝔤`, the coadjoint stabilizer `G_p` of `B p` is the adjoint stabilizer of `p`
-(`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`), so it
-preserves the image `𝔪_p = ⁅p, 𝔤⁆` of `ad p`
-(`TauCeti.Lie.forall_adjointContinuousLinearMap_mem_range_ad`). Its Lie algebra is the
-centralizer `ker (ad p)` of `p`, so `dim G_p + dim 𝔪_p = dim G` for every embedded Lie subgroup
-structure on `G_p` (`TauCeti.Lie.finrank_add_finrank_range_ad`). Hence `G_p` acts on the
-cross-section `Y_p` along `𝔪_p`, with moment map the restriction of `μ` to the Lie algebra of
-`G_p`, and `G ×_{G_p} Y_p → M` is a local diffeomorphism
-(`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`).
+*Cross-sections at a point of $`\mathfrak{g}`.* For an {name}`TauCeti.Lie.Ad`-invariant form $`B`
+with trivial left radical and $`p \in \mathfrak{g}`, the coadjoint stabilizer $`G_p` of $`B(p)` is
+the adjoint stabilizer of $`p`
+({name}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`), so it
+preserves the image $`\mathfrak{m}_p = [p, \mathfrak{g}]` of $`\operatorname{ad}(p)`
+({name}`TauCeti.Lie.forall_adjointContinuousLinearMap_mem_range_ad`). Its Lie algebra is the
+centralizer $`\ker(\operatorname{ad}(p))` of $`p`, so $`\dim G_p + \dim \mathfrak{m}_p = \dim G` for
+every embedded Lie subgroup structure on $`G_p` ({name}`TauCeti.Lie.finrank_add_finrank_range_ad`).
+Hence $`G_p` acts on the cross-section $`Y_p` along $`\mathfrak{m}_p`, with moment map the
+restriction of $`\mu` to the Lie algebra of $`G_p`, and $`G \times_{G_p} Y_p \to M` is a local
+diffeomorphism
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad)}`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`).
 
-For a maximal torus of a compact connected group, a root-plane decomposition `𝔤 = t + Σ P_i` and
-`p` in a closed Weyl chamber, the symplectic cross-section at `p` of Guillemin–Sternberg is the
-cross-section along the sum `⨆ i ∈ s, P_i` of the root planes of the roots `α_i` with
-`α_i(p) ≠ 0`. It contains the fibres of `μ` over the open star of `p`
-(`mem_kirillovOpens_and_apply_mem_dualAnnihilator_of_apply_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`), and two points of these fibres in one `G`-orbit differ by an
-element of `G_p` (`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_stabilizer_of_smul_eq_smul`). That
-sum of root planes is `𝔪_p` (`TauCeti.IsRootPlaneDecomposition.range_ad_eq_biSup`), so these
-fibres lie in `Y_p` (`mem_kirillovOpens_range_ad_and_apply_mem_dualAnnihilator_of_apply_eq`, in the
-namespace `TauCeti.SmoothTwoForm.IsMomentMap`). The resulting identification of
-`G ×_{G_p} Y_p⁺` with the part of `M` over the open star of `p`, where `Y_p⁺` is the set of points
-of `Y_p` that some `k ∈ G_p` carries over the part of the closed chamber in the open star of `p`,
-is in `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.Wall`.
+For a maximal torus of a compact connected group, a root-plane decomposition
+$`\mathfrak{g} = t + \Sigma P_i` and $`p` in a closed Weyl chamber, the symplectic cross-section at
+$`p` of Guillemin–Sternberg is the cross-section along the sum $`\bigsqcup_{i \in s} P_i` of the
+root planes of the roots $`\alpha_i` with $`\alpha_i(p) \ne 0`. It contains the fibres of $`\mu`
+over the open star of $`p`
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_kirillovOpens_and_apply_mem_dualAnnihilator_of_apply_eq)}`mem_kirillovOpens_and_apply_mem_dualAnnihilator_of_apply_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), and two points of these fibres in one
+$`G`-orbit differ by an element of $`G_p`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.CrossSection")}`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_stabilizer_of_smul_eq_smul`).
+That sum of root planes is $`\mathfrak{m}_p`
+({name}`TauCeti.IsRootPlaneDecomposition.range_ad_eq_biSup`), so these fibres lie in $`Y_p`
+({name (full := TauCeti.SmoothTwoForm.IsMomentMap.mem_kirillovOpens_range_ad_and_apply_mem_dualAnnihilator_of_apply_eq)}`mem_kirillovOpens_range_ad_and_apply_mem_dualAnnihilator_of_apply_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). The resulting identification of
+$`G \times_{G_p} Y_p^+` with the part of $`M` over the open star of $`p`, where $`Y_p^+` is the set
+of points of $`Y_p` that some $`k \in G_p` carries over the part of the closed chamber in the open
+star of $`p`, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.Wall`.
 
 ## Main definitions
 
-* `crossSectionMulAction`: the action of `K` on the cross-section of a `K`-invariant set.
-* `crossSectionSubtypeVal`: the inclusion of the cross-section into `M`, as a `K`-equivariant map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.crossSectionMulAction)}`crossSectionMulAction`:
+  the action of $`K` on the cross-section of a $`K`-invariant set.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.crossSectionSubtypeVal)}`crossSectionSubtypeVal`:
+  the inclusion of the cross-section into $`M`, as a $`K`-equivariant map.
 
 ## Main results
 
-* `smul_mem_kirillovOpens`: `K` preserves the Kirillov locus along `S`.
-* `contMDiffSMul_crossSection`: `K` acts smoothly on the cross-section.
-* `continuousConstSMul_crossSection`: `K` acts on the cross-section by homeomorphisms.
-* `isEquivariantMomentMap_crossSection`: the cross-section is a Hamiltonian `K`-space.
-* `isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`: `G ×_{G_p} Y_p → M` is a local
-  diffeomorphism.
-* `isOpenMap_liftRightTranslation_crossSection_range_ad`: `G ×_{G_p} Y_p → M` is an open map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_kirillovOpens)}`smul_mem_kirillovOpens`:
+  $`K` preserves the Kirillov locus along $`S`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_crossSection)}`contMDiffSMul_crossSection`:
+  $`K` acts smoothly on the cross-section.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.continuousConstSMul_crossSection)}`continuousConstSMul_crossSection`:
+  $`K` acts on the cross-section by homeomorphisms.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEquivariantMomentMap_crossSection)}`isEquivariantMomentMap_crossSection`:
+  the cross-section is a Hamiltonian $`K`-space.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad)}`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`:
+  $`G \times_{G_p} Y_p \to M` is a local diffeomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpenMap_liftRightTranslation_crossSection_range_ad)}`isOpenMap_liftRightTranslation_crossSection_range_ad`:
+  $`G \times_{G_p} Y_p \to M` is an open map.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015) (cross-sections over the faces of
   the chamber).
 -/
@@ -122,20 +145,22 @@ variable [CompleteSpace E] {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 
   {μ : M → Dual ℝ (GroupLieAlgebra I G)} (h : σ.IsEquivariantMomentMap μ) {K : Subgroup G}
   (hK : ∀ g ∈ K, ∀ Z ∈ S, adjointContinuousLinearMap (I := I) g Z ∈ S)
 
-/-! ### The action of `K` on the cross-section -/
+/-! ### The action of $`K` on the cross-section -/
 
 section Action
 
 include h hK
 
 omit [FiniteDimensional ℝ E] in
-/-- If the adjoint action of `K` preserves `S`, then `K` preserves the level `μ⁻¹(S°)`. -/
+/-- If the adjoint action of {lean}`K` preserves {lean}`S`, then {lean}`K` preserves the level
+$`\mu^{-1}(S^\circ)`. -/
 theorem apply_smul_mem_dualAnnihilator {g : G} (hg : g ∈ K) {x : M}
     (hx : μ x ∈ S.dualAnnihilator) : μ (g • x) ∈ S.dualAnnihilator := by
   rw [h.apply_smul]
   exact coadjointRepresentation_apply_mem_dualAnnihilator (hK _ (K.inv_mem hg)) hx
 
-/-- If the adjoint action of `K` preserves `S`, then `K` preserves the Kirillov locus along `S`. -/
+/-- If the adjoint action of {lean}`K` preserves {lean}`S`, then {lean}`K` preserves the Kirillov
+locus along {lean}`S`. -/
 theorem smul_mem_kirillovOpens : ∀ g ∈ K, ∀ x ∈ h.kirillovOpens S, g • x ∈ h.kirillovOpens S := by
   intro g hg x hx
   rw [IsMomentMap.mem_kirillovOpens] at hx ⊢
@@ -145,10 +170,11 @@ theorem smul_mem_kirillovOpens : ∀ g ∈ K, ∀ x ∈ h.kirillovOpens S, g •
     (hK _ (K.inv_mem hg)) hx hZ h0
 
 omit [FiniteDimensional ℝ E] in
-/-- **The action of `K` on a cross-section.** If the adjoint action of `K` preserves `S` and the
-set `U` is `K`-invariant, then `K` acts on the cross-section `{x ∈ U | μ(x) ∈ S°}` by
-`g • y = (g : G) • y`. For `U = kirillovOpens S` the set `U` is `K`-invariant by
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_kirillovOpens`. -/
+/-- *The action of {lean}`K` on a cross-section.* If the adjoint action of {lean}`K` preserves
+{lean}`S` and the set {lean}`U` is {lean}`K`-invariant, then {lean}`K` acts on the cross-section
+$`\{x \in U \mid \mu(x) \in S^\circ\}` by $`g \cdot y = (g : G) \cdot y`. For
+$`U = \operatorname{kirillovOpens}(S)` the set {lean}`U` is {lean}`K`-invariant by
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_kirillovOpens`. -/
 @[instance_reducible]
 def crossSectionMulAction (U : Set M) (hU : ∀ g ∈ K, ∀ x ∈ U, g • x ∈ U) :
     MulAction K {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator} where
@@ -160,7 +186,7 @@ def crossSectionMulAction (U : Set M) (hU : ∀ g ∈ K, ∀ x ∈ U, g • x �
 variable (U : Set M) (hU : ∀ g ∈ K, ∀ x ∈ U, g • x ∈ U)
 
 omit [FiniteDimensional ℝ E] in
-/-- `K` acts on the cross-section as it acts on `M`. -/
+/-- {lean}`K` acts on the cross-section as it acts on {lean}`M`. -/
 @[simp]
 theorem coe_smul_crossSection (g : K) (y : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}) :
     letI := h.crossSectionMulAction hK U hU
@@ -168,9 +194,9 @@ theorem coe_smul_crossSection (g : K) (y : {x : M // x ∈ U ∧ μ x ∈ S.dual
   (rfl)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The inclusion of a cross-section** `{x ∈ U | μ(x) ∈ S°}` into `M`, as a map equivariant
-along the inclusion `K → G` for the action
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.crossSectionMulAction`. -/
+/-- *The inclusion of a cross-section* $`\{x \in U \mid \mu(x) \in S^\circ\}` into {lean}`M`, as a
+map equivariant along the inclusion $`K \to G` for the action
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.crossSectionMulAction`. -/
 def crossSectionSubtypeVal :
     letI := h.crossSectionMulAction hK U hU
     {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator} →ₑ[((↑) : K → G)] M :=
@@ -179,14 +205,14 @@ def crossSectionSubtypeVal :
     map_smul' := h.coe_smul_crossSection hK U hU }
 
 omit [FiniteDimensional ℝ E] in
-/-- The inclusion of a cross-section is `Subtype.val`. -/
+/-- The inclusion of a cross-section is {name}`Subtype.val`. -/
 @[simp]
 theorem coe_crossSectionSubtypeVal : ⇑(h.crossSectionSubtypeVal hK U hU) = Subtype.val :=
   (rfl)
 
 omit [FiniteDimensional ℝ E] in
-/-- `K` acts on the cross-section `{x ∈ U | μ(x) ∈ S°}`, with its subspace topology, by
-homeomorphisms, since `G` acts continuously on `M`. -/
+/-- {lean}`K` acts on the cross-section $`\{x \in U \mid \mu(x) \in S^\circ\}`, with its subspace
+topology, by homeomorphisms, since {lean}`G` acts continuously on {lean}`M`. -/
 theorem continuousConstSMul_crossSection :
     letI := h.crossSectionMulAction hK U hU
     ContinuousConstSMul K {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator} := by
@@ -198,16 +224,16 @@ theorem continuousConstSMul_crossSection :
 
 end Action
 
-/-! ### The Hamiltonian action of `K` on the cross-section -/
+/-! ### The Hamiltonian action of $`K` on the cross-section -/
 
 section Hamiltonian
 
 variable [FiniteDimensional ℝ E'] [I'.Boundaryless] {n : ℕ}
 
 omit [I'.Boundaryless] in
-/-- The cross-section `{x ∈ kirillovOpens S | μ(x) ∈ S°}` is regular: `v ↦ dμ_x(v)|_S` is
-surjective at each of its points, so it carries the submanifold structure
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
+/-- The cross-section $`\{x \in \operatorname{kirillovOpens}(S) \mid \mu(x) \in S^\circ\}` is
+regular: $`v \mapsto d\mu_x(v)|_S` is surjective at each of its points, so it carries the
+submanifold structure {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. -/
 theorem forall_surjective_dualRestrict_comp_differential_kirillovOpens (hσ : σ.IsNondegenerate) :
     ∀ x ∈ h.kirillovOpens S, μ x ∈ S.dualAnnihilator →
       Surjective (S.dualRestrict ∘ₗ h.differential x) :=
@@ -221,10 +247,10 @@ variable (U : TopologicalSpace.Opens M) (hU : ∀ g ∈ K, ∀ x ∈ U, g • x 
   {IF : ModelWithCorners ℝ F HF} [ChartedSpace HF K] (hKs : ContMDiff IF I ∞ (Subtype.val : K → G))
 
 include hKs in
-/-- **`K` acts smoothly on the cross-section.** For a manifold structure on `K` whose inclusion
-into `G` is smooth, such as an embedded Lie subgroup structure, and the submanifold structure of
-the regular cross-section `{x ∈ U | μ(x) ∈ S°}` of a `K`-invariant open set `U`, the action of `K`
-on the cross-section is smooth. -/
+/-- *{lean}`K` acts smoothly on the cross-section.* For a manifold structure on {lean}`K` whose
+inclusion into {lean}`G` is smooth, such as an embedded Lie subgroup structure, and the submanifold
+structure of the regular cross-section $`\{x \in U \mid \mu(x) \in S^\circ\}` of a
+{lean}`K`-invariant open set {lean}`U`, the action of {lean}`K` on the cross-section is smooth. -/
 theorem contMDiffSMul_crossSection :
     letI := h.crossSectionChartedSpace hreg hn
     letI := h.crossSectionMulAction hK U hU
@@ -234,11 +260,12 @@ theorem contMDiffSMul_crossSection :
   (h.isSmoothEmbedding_coe_crossSection hreg hn).contMDiffSMul hKs fun _ _ ↦ rfl
 
 include hKs in
-/-- **The cross-section is a Hamiltonian `K`-space.** Give `K` a Lie group structure whose
-inclusion `ι : K → G` is smooth. Then the restriction `y ↦ μ(y) ∘ dι` of `μ` along the differential
-`dι` of `ι` at the identity is a coadjoint-equivariant moment map for the action of `K` on the
-regular cross-section `Y = {x ∈ U | μ(x) ∈ S°}` of a `K`-invariant open set `U`, with its
-submanifold structure and the restricted form `σ|_Y`. -/
+/-- *The cross-section is a Hamiltonian {lean}`K`-space.* Give {lean}`K` a Lie group structure whose
+inclusion $`\iota : K \to G` is smooth. Then the restriction $`y \mapsto \mu(y) \circ d\iota` of
+{lean}`μ` along the differential $`d\iota` of $`\iota` at the identity is a coadjoint-equivariant
+moment map for the action of {lean}`K` on the regular cross-section
+$`Y = \{x \in U \mid \mu(x) \in S^\circ\}` of a {lean}`K`-invariant open set {lean}`U`, with its
+submanifold structure and the restricted form $`\sigma|_Y`. -/
 theorem isEquivariantMomentMap_crossSection [CompleteSpace F]
     [LieGroup IF (minSmoothness ℝ 3) K] :
     letI := h.crossSectionChartedSpace hreg hn
@@ -260,7 +287,7 @@ theorem isEquivariantMomentMap_crossSection [CompleteSpace F]
 
 end Hamiltonian
 
-/-! ### The cross-section at a point of `𝔤` -/
+/-! ### The cross-section at a point of $`\mathfrak{g}` -/
 
 section RangeAd
 
@@ -268,13 +295,15 @@ variable [FiniteDimensional ℝ E'] [I.Boundaryless] [I'.Boundaryless] (hσ : σ
   {n : ℕ} [T2Space M]
 
 include hσ in
-/-- **The cross-section at a point of `𝔤`: `G ×_{G_p} Y_p → M` is a local diffeomorphism.** Let `B`
-be an `Ad`-invariant form with trivial left radical, let `p ∈ 𝔤`, and give the coadjoint
-stabilizer `G_p` of `B p` an embedded Lie subgroup structure `d`, such as its closed-subgroup
-structure `TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`. Let
-`Y_p = {x ∈ kirillovOpens 𝔪_p | μ(x) ∈ 𝔪_p°}` be the symplectic cross-section along the image
-`𝔪_p = ⁅p, 𝔤⁆` of `ad p`, on which `G_p` acts. Then the action map `[g, y] ↦ g • y` of the
-balanced product `G ×_{G_p} Y_p` is a local diffeomorphism into `M`. -/
+/-- *The cross-section at a point of $`\mathfrak{g}`: $`G \times_{G_p} Y_p \to M` is a local
+diffeomorphism.* Let {lean}`B` be an {name}`Ad`-invariant form with trivial left radical, let
+$`p \in \mathfrak{g}`, and give the coadjoint stabilizer $`G_p` of {lean}`B p` an embedded Lie
+subgroup structure {lean}`d`, such as its closed-subgroup structure
+{name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`. Let
+$`Y_p = \{x \in \operatorname{kirillovOpens}(\mathfrak{m}_p) \mid \mu(x) \in \mathfrak{m}_p^\circ\}`
+be the symplectic cross-section along the image $`\mathfrak{m}_p = [p, \mathfrak{g}]` of
+$`\operatorname{ad}(p)`, on which $`G_p` acts. Then the action map $`[g, y] \mapsto g \cdot y` of
+the balanced product $`G \times_{G_p} Y_p` is a local diffeomorphism into {lean}`M`. -/
 theorem isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -328,11 +357,12 @@ theorem isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad
     (finrank_add_finrank_range_ad hB hsep p d)
 
 include hσ in
-/-- **The cross-section at a point of `𝔤`: `G ×_{G_p} Y_p → M` is open.** Let `B` be an
-`Ad`-invariant form with trivial left radical and `p ∈ 𝔤`. The action map `[g, y] ↦ g • y` of the
-balanced product `G ×_{G_p} Y_p` of the symplectic cross-section `Y_p` along the image of `ad p` is
-an open map into `M`, being a local diffeomorphism
-(`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`). -/
+/-- *The cross-section at a point of $`\mathfrak{g}`: $`G \times_{G_p} Y_p \to M` is open.* Let
+{lean}`B` be an {name}`Ad`-invariant form with trivial left radical and $`p \in \mathfrak{g}`. The
+action map $`[g, y] \mapsto g \cdot y` of the balanced product $`G \times_{G_p} Y_p` of the
+symplectic cross-section $`Y_p` along the image of $`\operatorname{ad}(p)` is an open map into
+{lean}`M`, being a local diffeomorphism
+({name}`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`). -/
 theorem isOpenMap_liftRightTranslation_crossSection_range_ad
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)

@@ -10,39 +10,51 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment maps for the converted right action
 
-Let a Lie group `G` act on the left on a manifold `M` with a two-form `σ`, and let
-`TauCeti.LeftToRightAction G M` be the copy of `M` on which `G` acts on the right by
-`y · g = g⁻¹ • y`. The identity map `TauCeti.LeftToRightAction.equiv` carries `σ` to the form
-`σ' = (equiv⁻¹)^* σ` and a map `μ : M → 𝔤*` to `μ' = μ ∘ equiv⁻¹`. The generator `ξ♯` of the right
-action is the opposite of the generator `ξ_M` of the left action
-(`TauCeti.LeftToRightAction.rightFundamentalVectorField_apply_eq_neg`), so a moment-map statement
-moved to the right action changes the sign of its contraction equation and keeps `σ` and `μ`:
+Let a Lie group $`G` act on the left on a manifold $`M` with a two-form $`\sigma`, and let
+{forward_lean}`TauCeti.LeftToRightAction G M` be the copy of $`M` on which $`G` acts on the right by
+$`y \cdot g = g^{-1} \cdot y`. The identity map {name}`TauCeti.LeftToRightAction.equiv` carries
+$`\sigma` to the form $`\sigma' = (\operatorname{equiv}^{-1})^* \sigma` and a map
+$`\mu : M \to \mathfrak{g}^*` to $`\mu' = \mu \circ \operatorname{equiv}^{-1}`. The generator
+$`\xi^\sharp` of the right action is the opposite of the generator $`\xi_M` of the left action
+({name}`TauCeti.LeftToRightAction.rightFundamentalVectorField_apply_eq_neg`), so a moment-map
+statement moved to the right action changes the sign of its contraction equation and keeps $`\sigma`
+and $`\mu`:
 
-* `σ'` evaluates as `σ` at the corresponding point
-  (`TauCeti.LeftToRightAction.eval₂_mpullback_equiv_symm`). Since `equiv` underlies the
-  diffeomorphism `TauCeti.LeftToRightAction.diffeomorph`, the general lemmas
-  `TauCeti.SmoothForm.mpullback_mpullback_symm` and `IsLocalDiffeomorph.isSymplectic_mpullback_iff`
-  show that `equiv^* σ' = σ` and that `σ'` is symplectic exactly when `σ` is;
-* if `μ` is a moment map, then `ξ♯` is the Hamiltonian vector field of `-⟨μ', ξ⟩` for `σ'`,
-  `ι_(ξ♯) σ' = -d⟨μ', ξ⟩`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isHamiltonianVectorField_rightFundamentalVectorField`);
-* if `μ` is moreover equivariant, then `μ'` is equivariant for the right coadjoint action,
-  `μ'(y · g) = μ'(y) ∘ Ad_g`
-  (`TauCeti.LeftToRightAction.apply_equiv_symm_op_smul_apply`, which holds for any
-  coadjoint-equivariant map, applied to `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_smul`),
-  the generators differentiate it by `⟨dμ'(ξ♯), η⟩ = ⟨μ', ⁅ξ, η⁆⟩`
-  (`mvfderiv_apply_equiv_symm_rightFundamentalVectorField`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), and the values of `σ'` on generators are those
-  of `σ`, `σ'(ξ♯, η♯) = ⟨μ', ⁅ξ, η⁆⟩` (`eval₂_mpullback_equiv_symm_rightFundamentalVectorField`, in
-  the same namespace).
+* $`\sigma'` evaluates as $`\sigma` at the corresponding point
+  ({forward}`TauCeti.LeftToRightAction.eval₂_mpullback_equiv_symm`). Since
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`equiv` underlies the diffeomorphism
+  {name}`TauCeti.LeftToRightAction.diffeomorph`, the general lemmas
+  {name}`TauCeti.SmoothForm.mpullback_mpullback_symm` and
+  {name}`IsLocalDiffeomorph.isSymplectic_mpullback_iff` show that
+  $`\operatorname{equiv}^* \sigma' = \sigma` and that $`\sigma'` is symplectic exactly when
+  $`\sigma` is;
+* if $`\mu` is a moment map, then $`\xi^\sharp` is the Hamiltonian vector field of
+  $`-\langle\mu', \xi\rangle` for $`\sigma'`,
+  $`\iota_{\xi^\sharp} \sigma' = -d\langle\mu', \xi\rangle`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isHamiltonianVectorField_rightFundamentalVectorField`);
+* if $`\mu` is moreover equivariant, then $`\mu'` is equivariant for the right coadjoint action,
+  $`\mu'(y \cdot g) = \mu'(y) \circ \operatorname{Ad}_g`
+  ({forward}`TauCeti.LeftToRightAction.apply_equiv_symm_op_smul_apply`, which holds for any
+  coadjoint-equivariant map, applied to
+  {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_smul`), the generators differentiate it
+  by $`\langle d\mu'(\xi^\sharp), \eta\rangle = \langle\mu', [\xi, \eta]\rangle`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mvfderiv_apply_equiv_symm_rightFundamentalVectorField)}`mvfderiv_apply_equiv_symm_rightFundamentalVectorField`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), and the values of
+  $`\sigma'` on generators are those of $`\sigma`,
+  $`\sigma'(\xi^\sharp, \eta^\sharp) = \langle\mu', [\xi, \eta]\rangle`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.eval₂_mpullback_equiv_symm_rightFundamentalVectorField)}`eval₂_mpullback_equiv_symm_rightFundamentalVectorField`,
+  in the same namespace).
 
 ## References
 
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 9.3, 11.2 and 12.1 (left and right infinitesimal
   generators, momentum maps and their equivariance).
 -/
@@ -62,8 +74,8 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {I' : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
   [IsManifold I' ∞ M] {G : Type*}
 
-/-- A two-form carried to `LeftToRightAction G M` evaluates as the original form at the
-corresponding point of `M`. -/
+/-- A two-form carried to {lean}`LeftToRightAction G M` evaluates as the original form at the
+corresponding point of {lean}`M`. -/
 theorem eval₂_mpullback_equiv_symm (σ : SmoothTwoForm I' M) (y : LeftToRightAction G M)
     (v w : TangentSpace I' y) :
     SmoothBundleForm.eval₂ (SmoothForm.mpullback (equiv G M).symm contMDiff_equiv_symm σ) y v w =
@@ -74,9 +86,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*} [NormedAddC
   [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I 1 G] {N : Type*} [MulAction G N]
 
-/-- **A coadjoint-equivariant map is equivariant for the converted right actions**: if
-`μ(g • x) = Ad*_g μ(x)`, then for the right action `y · g = g⁻¹ • y`, `μ'(y · g) = μ'(y) ∘ Ad_g`,
-the right coadjoint action `ν · g = ν ∘ Ad_g`. -/
+/-- *A coadjoint-equivariant map is equivariant for the converted right actions*: if
+$`\mu(g \cdot x) = \operatorname{Ad}^*_g \mu(x)`, then for the right action
+$`y \cdot g = g^{-1} \cdot y`, $`\mu'(y \cdot g) = \mu'(y) \circ \operatorname{Ad}_g`, the right
+coadjoint action $`\nu \cdot g = \nu \circ \operatorname{Ad}_g`. -/
 theorem apply_equiv_symm_op_smul_apply {μ : N → Module.Dual 𝕜 (GroupLieAlgebra I G)}
     (hμ : ∀ (g : G) (x : N), μ (g • x) = Lie.coadjointRepresentation 𝕜 I G g (μ x)) (g : G)
     (y : LeftToRightAction G N) (η : GroupLieAlgebra I G) :
@@ -99,10 +112,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 attribute [local instance] lieGroupOne
 
-/-- **The contraction equation for the converted right action.** If `μ` is a moment map of the
-left action for `σ`, then on `LeftToRightAction G M`, with neither the form nor the moment map
-negated, the generator `ξ♯` of the right action is the Hamiltonian vector field of `-⟨μ', ξ⟩`:
-`ι_(ξ♯) σ' = -d⟨μ', ξ⟩`. -/
+/-- *The contraction equation for the converted right action.* If {lean}`μ` is a moment map of the
+left action for {lean}`σ`, then on {lean}`LeftToRightAction G M`, with neither the form nor the
+moment map negated, the generator $`\xi^\sharp` of the right action is the Hamiltonian vector field
+of $`-\langle\mu', \xi\rangle`: $`\iota_{\xi^\sharp} \sigma' = -d\langle\mu', \xi\rangle`. -/
 theorem IsMomentMap.isHamiltonianVectorField_rightFundamentalVectorField
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (ξ : GroupLieAlgebra I G) :
     IsHamiltonianVectorField
@@ -119,9 +132,9 @@ namespace IsEquivariantMomentMap
 
 variable [FiniteDimensional ℝ E] [LieGroup I ∞ G]
 
-/-- **The right generators realize the literature's infinitesimal coadjoint action.** Along the
-generator `ξ♯` of the right action, the component `⟨μ', η⟩` of an equivariant moment map changes
-at the rate `⟨μ', ⁅ξ, η⁆⟩`. -/
+/-- *The right generators realize the literature's infinitesimal coadjoint action.* Along the
+generator $`\xi^\sharp` of the right action, the component $`\langle\mu', \eta\rangle` of an
+equivariant moment map changes at the rate $`\langle\mu', [\xi, \eta]\rangle`. -/
 theorem mvfderiv_apply_equiv_symm_rightFundamentalVectorField (h : σ.IsEquivariantMomentMap μ)
     (y : LeftToRightAction G M) (ξ η : GroupLieAlgebra I G) :
     mvfderiv I' (fun y' ↦ μ ((LeftToRightAction.equiv G M).symm y') η) y
@@ -138,9 +151,10 @@ theorem mvfderiv_apply_equiv_symm_rightFundamentalVectorField (h : σ.IsEquivari
   -- `rw [map_neg]` cannot match it syntactically; `map_neg` applies up to this identification.
   exact (map_neg _ _).trans (congrArg Neg.neg hc)
 
-/-- **The values of the form on generators are convention independent.** The carried form `σ'`
-pairs the generators `ξ♯` and `η♯` of the right action to `⟨μ', ⁅ξ, η⁆⟩`, as `σ` pairs `ξ_M`
-and `η_M`, because both generators change sign. -/
+/-- *The values of the form on generators are convention independent.* The carried form $`\sigma'`
+pairs the generators $`\xi^\sharp` and $`\eta^\sharp` of the right action to
+$`\langle\mu', [\xi, \eta]\rangle`, as {lean}`σ` pairs $`\xi_M` and $`\eta_M`, because both
+generators change sign. -/
 theorem eval₂_mpullback_equiv_symm_rightFundamentalVectorField (h : σ.IsEquivariantMomentMap μ)
     (y : LeftToRightAction G M) (ξ η : GroupLieAlgebra I G) :
     SmoothBundleForm.eval₂

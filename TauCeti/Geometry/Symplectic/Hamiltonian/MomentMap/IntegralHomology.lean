@@ -7,86 +7,91 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.CWModel.Cohomology
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral homology and cohomology of a Hamiltonian torus manifold with isolated fixed points
 
-Let a compact Lie group `G` act smoothly by symplectomorphisms on a compact boundaryless manifold
-`M` with a nondegenerate two-form `σ` and moment map `μ`, and suppose that every fixed point of the
-action is isolated. For `ξ` in the Lie algebra such that the closure of `{exp (t ξ) | t ∈ ℝ}` is
-the whole group, the component `μ^ξ = ⟨μ, ξ⟩` is a Morse function whose critical points are the
-fixed points, all of even Morse index (`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`,
-`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`). By Milnor's CW model, `M` is
+Let a compact Lie group $`G` act smoothly by symplectomorphisms on a compact boundaryless manifold
+$`M` with a nondegenerate two-form $`\sigma` and moment map $`\mu`, and suppose that every fixed
+point of the action is isolated. For $`\xi` in the Lie algebra such that the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, the component
+$`\mu^{\xi} = \langle\mu, \xi\rangle` is a Morse function whose critical points are the fixed
+points, all of even Morse index ({name}`TauCeti.SmoothTwoForm.IsMomentMap.isMorse_of_eq_top`,
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.even_manifoldMorseIndex`). By Milnor's CW model, $`M` is
 therefore homotopy equivalent to a finite CW complex with one cell of even dimension for each fixed
 point, and since no two cells have dimensions differing by one, all cellular differentials vanish
-(`TauCeti.IsMorse.nonempty_singularHomology_iso_sigma_of_even`). This file reads off the singular
-homology of `M`, with arbitrary coefficients and in particular integrally, by specializing the
-integral consequences of the lacunary principle for Morse functions in
-`TauCeti/Geometry/Manifold/Morse/CWModel/Lacunary.lean` to `μ^ξ`:
+({name}`TauCeti.IsMorse.nonempty_singularHomology_iso_sigma_of_even`). This file reads off the
+singular homology of $`M`, with arbitrary coefficients and in particular integrally, by specializing
+the integral consequences of the lacunary principle for Morse functions in
+{module}`TauCeti.Geometry.Manifold.Morse.CWModel.Lacunary` to $`\mu^{\xi}`:
 
-* for coefficients `R` in any abelian category with coproducts, `Hₙ(M; R)` is the coproduct of
-  one copy of `R` for each fixed point at which `μ^ξ` has Morse index `n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_iso_sigma`);
-* the integral homology `Hₙ(M; ℤ)` is the free abelian group `ℤ^F` on the set `F` of these fixed
-  points (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_int_linearEquiv_finsupp`),
-  so its rank is the number of fixed points of index `n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularHomology_int_eq_ncard`).
+* for coefficients $`R` in any abelian category with coproducts, $`H_n(M; R)` is the coproduct of
+  one copy of $`R` for each fixed point at which $`\mu^{\xi}` has Morse index $`n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_iso_sigma`);
+* the integral homology $`H_n(M; \mathbb{Z})` is the free abelian group $`\mathbb{Z}^F` on the set
+  $`F` of these fixed points
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_int_linearEquiv_finsupp`),
+  so its rank is the number of fixed points of index $`n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularHomology_int_eq_ncard`).
 
-For a torus, that is a compact connected abelian Lie group, such `ξ` exist, and isolated fixed
-points make the homology of `M` that of a space with only even cells:
+For a torus, that is a compact connected abelian Lie group, such $`\xi` exist, and isolated fixed
+points make the homology of $`M` that of a space with only even cells:
 
 * the homology vanishes in odd degrees, for every coefficient object
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularHomology_of_odd`);
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularHomology_of_odd`);
 * the integral homology is a finitely generated free abelian group in every degree
-  (`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology_int`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.finite_singularHomology_int`);
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology_int`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_singularHomology_int`);
 * its rank is the Betti number over every division ring
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularHomology_int_eq_bettiNumber`).
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularHomology_int_eq_bettiNumber`).
 
 Since the integral homology is free in every degree, the universal coefficient theorem computes the
 cohomology, through the integral cohomology results for Morse functions in
-`TauCeti/Geometry/Manifold/Morse/CWModel/Cohomology.lean`:
+{module}`TauCeti.Geometry.Manifold.Morse.CWModel.Cohomology`:
 
-* for every abelian group `A`, `Hⁿ(M; A)` is the group `A^F` of functions on the set `F` of fixed
-  points at which `μ^ξ` has Morse index `n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_int_linearEquiv_pi`), so the rank
-  of `Hⁿ(M; ℤ)` is the number of these fixed points
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularCohomology_int_eq_ncard`);
-* for a torus, `Hⁿ(M; A)` vanishes in odd degrees
-  (`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_int_of_odd`), it is free when `A` is
-  free and finitely generated when `A` is
-  (`TauCeti.SmoothTwoForm.IsMomentMap.free_singularCohomology_int`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.finite_singularCohomology_int`), and the rank of `Hⁿ(M; ℤ)` is
-  the Betti number over every division ring
-  (`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularCohomology_int_eq_bettiNumber`).
+* for every abelian group $`A`, $`H^n(M; A)` is the group $`A^F` of functions on the set $`F` of
+  fixed points at which $`\mu^{\xi}` has Morse index $`n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_int_linearEquiv_pi`), so
+  the rank of $`H^n(M; \mathbb{Z})` is the number of these fixed points
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularCohomology_int_eq_ncard`);
+* for a torus, $`H^n(M; A)` vanishes in odd degrees
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_int_of_odd`), it is free
+  when $`A` is free and finitely generated when $`A` is
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.free_singularCohomology_int`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_singularCohomology_int`), and the rank of
+  $`H^n(M; \mathbb{Z})` is the Betti number over every division ring
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_singularCohomology_int_eq_bettiNumber`).
 
-The same holds over an arbitrary commutative ring `k` in the universe of `M`, with coefficients in
-the monoidal unit of `k`-modules, the form used by the Leray–Hirsch theorem:
+The same holds over an arbitrary commutative ring $`k` in the universe of $`M`, with coefficients in
+the monoidal unit of $`k`-modules, the form used by the Leray–Hirsch theorem:
 
-* `Hₙ(M; k)` is the free `k`-module on the fixed points of index `n`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`), so it is
-  free, finitely generated and projective
-  (`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.finite_singularHomology`,
-  `TauCeti.SmoothTwoForm.IsMomentMap.projective_singularHomology`);
-* for every `k`-module `A`, `Hⁿ(M; k, A)` is the module `A^F` of functions on these fixed points
-  (`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_linearEquiv_pi`), and it vanishes
-  in odd degrees (`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd_of_eq_top`,
-  and `TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd` for a torus).
+* $`H_n(M; k)` is the free $`k`-module on the fixed points of index $`n`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`), so
+  it is free, finitely generated and projective
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_singularHomology`,
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.projective_singularHomology`);
+* for every $`k`-module $`A`, $`H^n(M; k, A)` is the module $`A^F` of functions on these fixed
+  points ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_linearEquiv_pi`),
+  and it vanishes in odd degrees
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd_of_eq_top`, and
+  {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd` for a torus).
 
-The integral coefficients are the integers lifted to the universe of `M`, as for the singular
+The integral coefficients are the integers lifted to the universe of $`M`, as for the singular
 homology of a space in an arbitrary universe. These conclusions use the isolation of the fixed
-points: a trivial action on a symplectic two-torus has one fixed component, but `H₁` and `H¹` have
-rank two.
-Closedness of `σ` and equivariance of `μ` are not used.
+points: a trivial action on a symplectic two-torus has one fixed component, but $`H_1` and $`H^1`
+have rank two. Closedness of $`\sigma` and equivariance of $`\mu` are not used.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
-* F. C. Kirwan, *Cohomology of quotients in symplectic and algebraic geometry*, Mathematical Notes
+* F. C. Kirwan, _Cohomology of quotients in symplectic and algebraic geometry_, Mathematical Notes
   31, Princeton University Press, 1984, § 5.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5 (the CW model).
 -/
 
@@ -127,11 +132,12 @@ private theorem forall_manifoldMorseIndex_ne_add_one :
 
 /-! ### Generic components -/
 
-/-- **The homology of a Hamiltonian manifold with isolated fixed points.** For a compact Lie
-group acting smoothly by symplectomorphisms of a compact manifold, with moment map `μ`, all of
-whose fixed points are isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the
-whole group, `Hₙ(M; R)` is the coproduct of one copy of `R` for each fixed point at which `μ^ξ` has
-Morse index `n`, for coefficients `R` in any abelian category with coproducts. -/
+/-- *The homology of a Hamiltonian manifold with isolated fixed points.* For a compact Lie group
+acting smoothly by symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose
+fixed points are isolated, and for {lean}`ξ` such that the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, $`H_n(M; R)` is the coproduct of one
+copy of {lean}`R` for each fixed point at which $`\mu^{\xi}` has Morse index {lean}`n`, for
+coefficients {lean}`R` in any abelian category with coproducts. -/
 theorem nonempty_singularHomology_iso_sigma (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     {A : Type v} [Category.{w} A] [Abelian A] [HasCoproducts.{u} A] (R : A) (n : ℕ) :
@@ -142,11 +148,11 @@ theorem nonempty_singularHomology_iso_sigma (hξ : Lie.closedOneParameterSubgrou
   exact (h.isMorse_of_eq_top hσ hξ hiso).nonempty_singularHomology_iso_sigma_of_even
     (fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp) R n
 
-/-- **Integral homology is free on the fixed points.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-integral homology `Hₙ(M; ℤ)` is the free abelian group on the fixed points at which `μ^ξ` has Morse
-index `n`. -/
+/-- *Integral homology is free on the fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the integral homology $`H_n(M; \mathbb{Z})` is the free abelian group on the fixed
+points at which $`\mu^{\xi}` has Morse index {lean}`n`. -/
 theorem nonempty_singularHomology_int_linearEquiv_finsupp
     (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
@@ -159,10 +165,11 @@ theorem nonempty_singularHomology_int_linearEquiv_finsupp
     |>.nonempty_singularHomology_int_linearEquiv_finsupp_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) n
 
-/-- **The rank of integral homology counts fixed points.** For a compact Lie group acting smoothly
-by symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the rank
-of `Hₙ(M; ℤ)` is the number of fixed points at which `μ^ξ` has Morse index `n`. -/
+/-- *The rank of integral homology counts fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the rank of $`H_n(M; \mathbb{Z})` is the number of fixed points at which $`\mu^{\xi}`
+has Morse index {lean}`n`. -/
 theorem finrank_singularHomology_int_eq_ncard (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -179,7 +186,7 @@ section Torus
 
 variable [IsMulCommutative G] [PreconnectedSpace G]
 
-/-- **Odd homology vanishes.** For a torus acting smoothly by symplectomorphisms of a compact
+/-- *Odd homology vanishes.* For a torus acting smoothly by symplectomorphisms of a compact
 manifold, with a moment map and isolated fixed points, the homology of the manifold vanishes in
 odd degrees, for coefficients in any abelian category with coproducts. -/
 theorem isZero_singularHomology_of_odd
@@ -190,7 +197,7 @@ theorem isZero_singularHomology_of_odd
   exact (h.isMorse_of_eq_top hσ hξ hiso).isZero_singularHomology_of_odd
     (fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp) R hn
 
-/-- **Integral homology is free.** For a torus acting smoothly by symplectomorphisms of a compact
+/-- *Integral homology is free.* For a torus acting smoothly by symplectomorphisms of a compact
 manifold, with a moment map and isolated fixed points, the integral homology of the manifold is a
 free abelian group in every degree. -/
 theorem free_singularHomology_int
@@ -202,7 +209,7 @@ theorem free_singularHomology_int
   exact (h.isMorse_of_eq_top hσ hξ hiso).free_singularHomology_int_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) n
 
-/-- **Integral homology is finitely generated.** For a torus acting smoothly by symplectomorphisms
+/-- *Integral homology is finitely generated.* For a torus acting smoothly by symplectomorphisms
 of a compact manifold, with a moment map and isolated fixed points, the integral homology of the
 manifold is finitely generated in every degree. -/
 theorem finite_singularHomology_int
@@ -214,9 +221,9 @@ theorem finite_singularHomology_int
   exact (h.isMorse_of_eq_top hσ hξ hiso).finite_singularHomology_int_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) n
 
-/-- **Integral ranks are Betti numbers.** For a torus acting smoothly by symplectomorphisms of a
+/-- *Integral ranks are Betti numbers.* For a torus acting smoothly by symplectomorphisms of a
 compact manifold, with a moment map and isolated fixed points, the rank of the integral homology in
-each degree is the Betti number over every division ring `k`. -/
+each degree is the Betti number over every division ring {lean}`k`. -/
 theorem finrank_singularHomology_int_eq_bettiNumber
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (k : Type u) [DivisionRing k] (n : ℕ) :
@@ -232,11 +239,12 @@ end Torus
 
 section Cohomology
 
-/-- **Cohomology is a product over the fixed points.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-cohomology `Hⁿ(M; A)` with coefficients in an abelian group `A` is the group `A^F` of functions on
-the set `F` of fixed points at which `μ^ξ` has Morse index `n`. -/
+/-- *Cohomology is a product over the fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the cohomology $`H^n(M; A)` with coefficients in an abelian group {lean}`A` is the
+group $`A^F` of functions on the set $`F` of fixed points at which $`\mu^{\xi}` has Morse index
+{lean}`n`. -/
 theorem nonempty_singularCohomology_int_linearEquiv_pi (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : Type u) [AddCommGroup A] (n : ℕ) :
@@ -248,10 +256,11 @@ theorem nonempty_singularCohomology_int_linearEquiv_pi (hξ : Lie.closedOneParam
     |>.nonempty_singularCohomology_int_linearEquiv_pi_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) A n
 
-/-- **The rank of integral cohomology counts fixed points.** For a compact Lie group acting
-smoothly by symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points
-are isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-rank of `Hⁿ(M; ℤ)` is the number of fixed points at which `μ^ξ` has Morse index `n`. -/
+/-- *The rank of integral cohomology counts fixed points.* For a compact Lie group acting smoothly
+by symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points
+are isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is
+the whole group, the rank of $`H^n(M; \mathbb{Z})` is the number of fixed points at which
+$`\mu^{\xi}` has Morse index {lean}`n`. -/
 theorem finrank_singularCohomology_int_eq_ncard (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -267,9 +276,9 @@ section Torus
 
 variable [IsMulCommutative G] [PreconnectedSpace G]
 
-/-- **Odd cohomology vanishes.** For a torus acting smoothly by symplectomorphisms of a compact
-manifold, with a moment map and isolated fixed points, the cohomology `Hⁿ(M; A)` vanishes in odd
-degrees `n`, for every abelian group `A` of coefficients. -/
+/-- *Odd cohomology vanishes.* For a torus acting smoothly by symplectomorphisms of a compact
+manifold, with a moment map and isolated fixed points, the cohomology $`H^n(M; A)` vanishes in odd
+degrees {lean}`n`, for every abelian group {lean}`A` of coefficients. -/
 theorem isZero_singularCohomology_int_of_odd
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : Type u) [AddCommGroup A] {n : ℕ} (hn : Odd n) :
@@ -279,9 +288,9 @@ theorem isZero_singularCohomology_int_of_odd
   exact (h.isMorse_of_eq_top hσ hξ hiso).isZero_singularCohomology_int_of_odd
     (fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp) A hn
 
-/-- **Cohomology is free.** For a torus acting smoothly by symplectomorphisms of a compact manifold,
-with a moment map and isolated fixed points, the cohomology `Hⁿ(M; A)` is a free abelian group in
-every degree when `A` is free; in particular the integral cohomology is free. -/
+/-- *Cohomology is free.* For a torus acting smoothly by symplectomorphisms of a compact manifold,
+with a moment map and isolated fixed points, the cohomology $`H^n(M; A)` is a free abelian group in
+every degree when {lean}`A` is free; in particular the integral cohomology is free. -/
 theorem free_singularCohomology_int
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : Type u) [AddCommGroup A] [Module.Free ℤ A] (n : ℕ) :
@@ -291,9 +300,9 @@ theorem free_singularCohomology_int
   exact (h.isMorse_of_eq_top hσ hξ hiso).free_singularCohomology_int_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) A n
 
-/-- **Cohomology is finitely generated.** For a torus acting smoothly by symplectomorphisms of a
-compact manifold, with a moment map and isolated fixed points, the cohomology `Hⁿ(M; A)` is a
-finitely generated abelian group in every degree when `A` is finitely generated. -/
+/-- *Cohomology is finitely generated.* For a torus acting smoothly by symplectomorphisms of a
+compact manifold, with a moment map and isolated fixed points, the cohomology $`H^n(M; A)` is a
+finitely generated abelian group in every degree when {lean}`A` is finitely generated. -/
 theorem finite_singularCohomology_int
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : Type u) [AddCommGroup A] [Module.Finite ℤ A] (n : ℕ) :
@@ -303,9 +312,9 @@ theorem finite_singularCohomology_int
   exact (h.isMorse_of_eq_top hσ hξ hiso).finite_singularCohomology_int_of_forall_ne_add_one
     (h.forall_manifoldMorseIndex_ne_add_one hσ hσG) A n
 
-/-- **Integral cohomology ranks are Betti numbers.** For a torus acting smoothly by
+/-- *Integral cohomology ranks are Betti numbers.* For a torus acting smoothly by
 symplectomorphisms of a compact manifold, with a moment map and isolated fixed points, the rank of
-the integral cohomology in each degree is the Betti number over every division ring `k`. -/
+the integral cohomology in each degree is the Betti number over every division ring {lean}`k`. -/
 theorem finrank_singularCohomology_int_eq_bettiNumber
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (k : Type u) [DivisionRing k] (n : ℕ) :
@@ -328,11 +337,11 @@ open MonoidalCategory
 variable {k : Type u} [CommRing k]
 
 variable (k) in
-/-- **Homology is free on the fixed points.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-homology `Hₙ(M; k)` over a commutative ring `k` is the free `k`-module on the fixed points at which
-`μ^ξ` has Morse index `n`. -/
+/-- *Homology is free on the fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the homology $`H_n(M; k)` over a commutative ring {lean}`k` is the free
+{lean}`k`-module on the fixed points at which $`\mu^{\xi}` has Morse index {lean}`n`. -/
 theorem nonempty_singularHomology_linearEquiv_finsupp (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -343,9 +352,9 @@ theorem nonempty_singularHomology_linearEquiv_finsupp (hξ : Lie.closedOneParame
   exact ⟨e.toLinearEquiv ≪≫ₗ ModuleCat.coprodLinearEquivFinsupp _ _⟩
 
 variable (k) in
-/-- **Homology is free.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the homology
-`Hₙ(M; k)` is a free `k`-module in every degree. -/
+/-- *Homology is free.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the
+homology $`H_n(M; k)` is a free {lean}`k`-module in every degree. -/
 theorem free_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -354,10 +363,10 @@ theorem free_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
   .of_equiv (h.nonempty_singularHomology_linearEquiv_finsupp hσ hσG k hξ hiso n).some.symm
 
 variable (k) in
-/-- **Homology is finitely generated.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the homology
-`Hₙ(M; k)` is a finitely generated `k`-module in every degree, there being finitely many fixed
-points of each index. -/
+/-- *Homology is finitely generated.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the
+homology $`H_n(M; k)` is a finitely generated {lean}`k`-module in every degree, there being finitely
+many fixed points of each index. -/
 theorem finite_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -367,10 +376,10 @@ theorem finite_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
   exact .equiv (h.nonempty_singularHomology_linearEquiv_finsupp hσ hσG k hξ hiso n).some.symm
 
 variable (k) in
-/-- **Homology is projective.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the homology
-`Hₙ(M; k)` is a projective `k`-module in every degree, being free
-(`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology`). -/
+/-- *Homology is projective.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`, the
+homology $`H_n(M; k)` is a projective {lean}`k`-module in every degree, being free
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.free_singularHomology`). -/
 theorem projective_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) :
@@ -379,11 +388,12 @@ theorem projective_singularHomology (hξ : Lie.closedOneParameterSubgroup ξ = �
   have := h.free_singularHomology hσ hσG k hξ hiso n
   infer_instance
 
-/-- **Cohomology is a product over the fixed points.** For a compact Lie group acting smoothly by
-symplectomorphisms of a compact manifold, with moment map `μ`, all of whose fixed points are
-isolated, and for `ξ` such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the
-cohomology `Hⁿ(M; k, A)` over a commutative ring `k`, with coefficients in a `k`-module `A`, is the
-module `A^F` of functions on the set `F` of fixed points at which `μ^ξ` has Morse index `n`. -/
+/-- *Cohomology is a product over the fixed points.* For a compact Lie group acting smoothly by
+symplectomorphisms of a compact manifold, with moment map {lean}`μ`, all of whose fixed points are
+isolated, and for {lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the
+whole group, the cohomology $`H^n(M; k, A)` over a commutative ring {lean}`k`, with coefficients in
+a {lean}`k`-module {lean}`A`, is the module $`A^F` of functions on the set $`F` of fixed points at
+which $`\mu^{\xi}` has Morse index {lean}`n`. -/
 theorem nonempty_singularCohomology_linearEquiv_pi (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : ModuleCat.{u} k) (n : ℕ) :
@@ -394,11 +404,11 @@ theorem nonempty_singularCohomology_linearEquiv_pi (hξ : Lie.closedOneParameter
   exact ⟨(TopCat.of M).singularKroneckerLinearEquivOfProjectiveHomology _ A n ≪≫ₗ
     e.arrowCongr (LinearEquiv.refl k A) ≪≫ₗ (Finsupp.llift A k k _).symm⟩
 
-/-- **Odd cohomology vanishes.** For a compact Lie group acting smoothly by symplectomorphisms of a
-compact manifold, with moment map `μ`, all of whose fixed points are isolated, and for `ξ` such
-that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group, the cohomology `Hⁿ(M; k, A)`
-vanishes in odd degrees `n`, over every commutative ring `k` and for every `k`-module `A`: all
-fixed points have even index. -/
+/-- *Odd cohomology vanishes.* For a compact Lie group acting smoothly by symplectomorphisms of a
+compact manifold, with moment map {lean}`μ`, all of whose fixed points are isolated, and for
+{lean}`ξ` such that the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group, the
+cohomology $`H^n(M; k, A)` vanishes in odd degrees {lean}`n`, over every commutative ring {lean}`k`
+and for every {lean}`k`-module {lean}`A`: all fixed points have even index. -/
 theorem isZero_singularCohomology_of_odd_of_eq_top
     (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
@@ -409,10 +419,10 @@ theorem isZero_singularCohomology_of_odd_of_eq_top
     ((h.isMorse_of_eq_top hσ hξ hiso).isZero_singularHomology_of_odd
       (fun _ hp ↦ h.even_manifoldMorseIndex hσ hσG hp) _ hn)
 
-/-- **Odd cohomology of a torus manifold vanishes.** For a torus acting smoothly by
-symplectomorphisms of a compact manifold, with a moment map and isolated fixed points, the
-cohomology `Hⁿ(M; k, A)` vanishes in odd degrees `n`, over every commutative ring `k` and for every
-`k`-module `A`. -/
+/-- *Odd cohomology of a torus manifold vanishes.* For a torus acting smoothly by symplectomorphisms
+of a compact manifold, with a moment map and isolated fixed points, the cohomology $`H^n(M; k, A)`
+vanishes in odd degrees {lean}`n`, over every commutative ring {lean}`k` and for every
+{lean}`k`-module {lean}`A`. -/
 theorem isZero_singularCohomology_of_odd [IsMulCommutative G] [PreconnectedSpace G]
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (A : ModuleCat.{u} k) {n : ℕ} (hn : Odd n) :

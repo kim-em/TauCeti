@@ -15,103 +15,119 @@ import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Invariant
 import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.CriticalValue
 import TauCeti.LinearAlgebra.Dual.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical values of the norm square of a nonabelian moment map
 
-Let a compact Lie group `G`, not necessarily commutative or connected, act smoothly on a compact
-finite-dimensional manifold `M` without boundary, preserving a nondegenerate two-form `σ`, with a
-coadjoint-equivariant moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Let `K : 𝔤* → 𝔤` be symmetric, positive
-definite and `Ad`-equivariant, `K (Ad*_g ν) = Ad_g (K ν)`, such as the inverse of an
-`Ad`-invariant inner product on `𝔤`. This file proves Kirwan's finiteness theorem for the norm
-square `f = ‖μ‖² = ⟨μ, K μ⟩` (`TauCeti.momentNormSq`) of a nonabelian moment map: on the critical
-set of `f`, the moment map meets only finitely many coadjoint orbits
-(`finite_image_mk_orbitRel_criticalPoints_momentNormSq`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), so `f` has finitely many critical values
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_momentNormSq_criticalPoints`). For a
-compact connected `G` with a root-plane decomposition, the chamber map `μ₊ : M → t*₊`
-(`TauCeti.IsRootPlaneDecomposition.chamberMap`) therefore takes only finitely many values on the
-critical set
-(`TauCeti.IsRootPlaneDecomposition.finite_image_chamberMap_criticalPoints_momentNormSq`): these
-values are Kirwan's index set `𝓑 ⊆ t*₊` of the critical sets `G · (Z_β ∩ μ⁻¹(β))` and of the
-strata of the norm-square stratification.
+Let a compact Lie group $`G`, not necessarily commutative or connected, act smoothly on a compact
+finite-dimensional manifold $`M` without boundary, preserving a nondegenerate two-form $`\sigma`,
+with a coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). Let $`K : \mathfrak{g}^* \to \mathfrak{g}`
+be symmetric, positive definite and {name}`TauCeti.Lie.Ad`-equivariant,
+$`K(\operatorname{Ad}^*_g \nu) = \operatorname{Ad}_g(K(\nu))`, such as the inverse of an
+{name}`TauCeti.Lie.Ad`-invariant inner product on $`\mathfrak{g}`. This file proves Kirwan's
+finiteness theorem for the norm square $`f = \|\mu\|^2 = \langle \mu, K \mu \rangle`
+({name}`TauCeti.momentNormSq`) of a nonabelian moment map: on the critical set of $`f`, the moment
+map meets only finitely many coadjoint orbits
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq)}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), so $`f` has finitely many
+critical values
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_momentNormSq_criticalPoints`).
+For a compact connected $`G` with a root-plane decomposition, the chamber map $`\mu_+ : M \to t^*_+`
+({name}`TauCeti.IsRootPlaneDecomposition.chamberMap`) therefore takes only finitely many values on
+the critical set
+({forward}`TauCeti.IsRootPlaneDecomposition.finite_image_chamberMap_criticalPoints_momentNormSq`):
+these values are Kirwan's index set $`\mathcal{B} \subseteq t^*_+` of the critical sets
+$`G \cdot (Z_{\beta} \cap \mu^{-1}(\beta))` and of the strata of the norm-square stratification.
 
-This file also proves Kirwan's description of that index set. Let `K` be the inverse of an
-`Ad`-invariant inner product `B` on `𝔤`, and read `t*` in `t` through `B`. For every critical
-point `x` of `f`, the chamber value `μ₊ x` is a closest point to the origin of the convex hull of a
-set of points of `t` whose covectors restrict on `t` to values of `μ` at fixed points of `T`
-(`TauCeti.IsRootPlaneDecomposition.exists_subset_isMinOn_convexHull_chamberMap`). So every element
-of Kirwan's index set is the closest point to the origin of the convex hull of a subset of the
-image `μ_T(M^T)` of the fixed-point set of `T` under the torus moment map, as in the abelian case
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_isMinOn_convexHull`).
+This file also proves Kirwan's description of that index set. Let $`K` be the inverse of an
+{name}`TauCeti.Lie.Ad`-invariant inner product $`B` on $`\mathfrak{g}`, and read $`t^*` in $`t`
+through $`B`. For every critical point $`x` of $`f`, the chamber value $`\mu_+ x` is a closest point
+to the origin of the convex hull of a set of points of $`t` whose covectors restrict on $`t` to
+values of $`\mu` at fixed points of $`T`
+({forward}`TauCeti.IsRootPlaneDecomposition.exists_subset_isMinOn_convexHull_chamberMap`). So every
+element of Kirwan's index set is the closest point to the origin of the convex hull of a subset of
+the image $`\mu_T(M^T)` of the fixed-point set of $`T` under the torus moment map, as in the abelian
+case ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_image_fixedPoints_isMinOn_convexHull`).
 
 ## The reduction to a maximal torus
 
-The critical set of `f` is `G`-invariant, since `f` is
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentNormSq_smul`,
-`TauCeti.smul_mem_criticalPoints_iff`). Fix a
-maximal torus `T` of `G` (`TauCeti.Lie.exists_isMaximalTorus`), with its closed-subgroup Lie
-group structure, and write `ι : T → G` for the inclusion and `𝔱` for the Lie algebra of `T`, on
-which `dι` is injective with image the Lie algebra of `T` in `𝔤`. Restriction of covectors gives
-the moment map `μ_T = dι^* ∘ μ` of the action of `T`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`).
+The critical set of $`f` is $`G`-invariant, since $`f` is
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentNormSq_smul`,
+{name}`TauCeti.smul_mem_criticalPoints_iff`). Fix a maximal torus $`T` of $`G`
+({name}`TauCeti.Lie.exists_isMaximalTorus`), with its closed-subgroup Lie group structure, and write
+$`\iota : T \to G` for the inclusion and $`\mathfrak{t}` for the Lie algebra of $`T`, on which
+$`d\iota` is injective with image the Lie algebra of $`T` in $`\mathfrak{g}`. Restriction of
+covectors gives the moment map $`\mu_T = d\iota^* \circ \mu` of the action of $`T`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`).
 
-* **The norm on `𝔱*`.** Restricting the form `⟨K⁻¹ ·, ·⟩` of `𝔤` to `𝔱` and inverting gives a
-  symmetric positive definite `L : 𝔱* → 𝔱` with `L (dι^* ν) = η` whenever `K ν = dι η`
-  (`LinearMap.exists_symm_posDef_apply_comp_eq`).
-* **Conjugation into `𝔱`.** Let `x` be critical for `f`. Every adjoint orbit meets the Lie algebra
-  of `T` (`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`), so for some `g`
-  the element `K (μ (g • x)) = Ad_g (K (μ x))` is `dι η` for some `η ∈ 𝔱`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_smul_apply_mem_range`), and `y = g • x` is
-  again critical.
-* **Criticality for the torus.** Since `σ` is nondegenerate, `y` is critical for `f` exactly when
-  `(K (μ y))_M y = 0` (`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_momentNormSq_iff`).
-  The fundamental vector field of `η` for the action of `T` is that of `dι η` for the action of
-  `G` (`MonoidHom.fundamentalVectorField_groupLieAlgebraMap`), and `L (μ_T y) = η`. So `y` is
-  critical for the norm square `‖μ_T‖² = ⟨μ_T, L μ_T⟩` of the torus moment map.
-* **Finiteness.** By Kirwan's theorem for the torus
-  (`finite_image_criticalPoints_momentNormSq_of_isNondegenerate`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`), `μ_T y` lies in a finite set. A covector `ν` with
-  `K ν ∈ dι 𝔱` is determined by its restriction `dι^* ν`
-  (`LinearMap.injOn_comp_setOf_apply_mem_range`). So `μ y` lies in a finite set, and `μ x` in one
-  of finitely many coadjoint orbits.
-* **Closest points.** If `μ y = B p` with `p ∈ t`, Kirwan's closest-point description for the
-  torus places `μ_T y` at a closest point to the origin, for `L`, of the convex hull of a
-  set of values of `μ_T` on `M^T`. The map `dι ∘ L : 𝔱* → t` inverts `q ↦ B q ∘ dι`, sends `μ_T y`
-  to `p` and satisfies `B (dι (L l)) (dι (L l)) = l (L l)`, so it transports this description to `p`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_isMinOn_convexHull_of_apply_eq`). Only the
-  action of `T` is used here, so neither equivariance of `μ` nor invariance of `σ` under all of
-  `G` is needed. For the chamber value, `y = g • x` with `μ (g • x) = B (μ₊ x)`.
+* *The norm on $`\mathfrak{t}^*`.* Restricting the form $`\langle K^{-1} \cdot, \cdot\rangle` of
+  $`\mathfrak{g}` to $`\mathfrak{t}` and inverting gives a symmetric positive definite
+  $`L : \mathfrak{t}^* \to \mathfrak{t}` with $`L(d\iota^* \nu) = \eta` whenever
+  $`K(\nu) = d\iota(\eta)` ({name}`LinearMap.exists_symm_posDef_apply_comp_eq`).
+* *Conjugation into $`\mathfrak{t}`.* Let $`x` be critical for $`f`. Every adjoint orbit meets the
+  Lie algebra of $`T` ({name}`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`), so
+  for some $`g` the element $`K(\mu(g \cdot x)) = \operatorname{Ad}_g(K(\mu(x)))` is $`d\iota(\eta)`
+  for some $`\eta \in \mathfrak{t}`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_smul_apply_mem_range`), and
+  $`y = g \cdot x` is again critical.
+* *Criticality for the torus.* Since $`\sigma` is nondegenerate, $`y` is critical for $`f` exactly
+  when $`(K (\mu y))_M y = 0`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_momentNormSq_iff`). The fundamental
+  vector field of $`\eta` for the action of $`T` is that of $`d\iota(\eta)` for the action of $`G`
+  ({name}`MonoidHom.fundamentalVectorField_groupLieAlgebraMap`), and $`L(\mu_T(y)) = \eta`. So $`y`
+  is critical for the norm square $`\|\mu_T\|^2 = \langle \mu_T, L \mu_T \rangle` of the torus
+  moment map.
+* *Finiteness.* By Kirwan's theorem for the torus
+  ({name (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq_of_isNondegenerate)}`finite_image_criticalPoints_momentNormSq_of_isNondegenerate`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`), $`\mu_T y` lies in a finite set. A
+  covector $`\nu` with $`K(\nu) \in d\iota(\mathfrak{t})` is determined by its restriction
+  $`d\iota^* \nu` ({name}`LinearMap.injOn_comp_setOf_apply_mem_range`). So $`\mu y` lies in a finite
+  set, and $`\mu x` in one of finitely many coadjoint orbits.
+* *Closest points.* If $`\mu y = B p` with $`p \in t`, Kirwan's closest-point description for the
+  torus places $`\mu_T y` at a closest point to the origin, for $`L`, of the convex hull of a set of
+  values of $`\mu_T` on $`M^T`. The map $`d\iota \circ L : \mathfrak{t}^* \to t` inverts
+  $`q \mapsto B(q) \circ d\iota`, sends $`\mu_T y` to $`p` and satisfies
+  $`B(d\iota(L(l)), d\iota(L(l))) = l(L(l))`, so it transports this description to $`p`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_isMinOn_convexHull_of_apply_eq`). Only
+  the action of $`T` is used here, so neither equivariance of $`\mu` nor invariance of $`\sigma`
+  under all of $`G` is needed. For the chamber value, $`y = g \cdot x` with
+  $`\mu (g \cdot x) = B (\mu_+ x)`.
 
 ## Main results
 
-The first four are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`; the others are
-written in full.
+The first four are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`; the others
+are written in full.
 
-* `finite_image_mk_orbitRel_criticalPoints_momentNormSq`: on the critical set of `‖μ‖²`, the
-  moment map meets only finitely many coadjoint orbits.
-* `finite_image_momentNormSq_criticalPoints`: `‖μ‖²` has finitely many critical values.
-* `exists_smul_apply_mem_range`: every orbit of `G` contains a point `y` with `K (μ y)` in the
-  Lie algebra of a given maximal torus.
-* `mvfderiv_momentNormSq_comp_subtype`: at a point `y` with `K (μ y) = dι η` and
-  `L (μ y ∘ dι) = η`, `‖μ‖²` has the differential of the norm square `⟨μ_T, L μ_T⟩` of the
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq)}`finite_image_mk_orbitRel_criticalPoints_momentNormSq`:
+  on the critical set of $`\|\mu\|^2`, the moment map meets only finitely many coadjoint orbits.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_momentNormSq_criticalPoints)}`finite_image_momentNormSq_criticalPoints`:
+  $`\|\mu\|^2` has finitely many critical values.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_smul_apply_mem_range)}`exists_smul_apply_mem_range`:
+  every orbit of $`G` contains a point $`y` with $`K(\mu(y))` in the Lie algebra of a given maximal
+  torus.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mvfderiv_momentNormSq_comp_subtype)}`mvfderiv_momentNormSq_comp_subtype`:
+  at a point $`y` with $`K(\mu(y)) = d\iota(\eta)` and $`L(\mu(y) \circ d\iota) = \eta`,
+  $`\|\mu\|^2` has the differential of the norm square $`\langle\mu_T, L \mu_T\rangle` of the
   restricted moment map.
-* `TauCeti.IsRootPlaneDecomposition.finite_image_chamberMap_criticalPoints_momentNormSq`: the
-  chamber map takes finitely many values on the critical set of `‖μ‖²`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_isMinOn_convexHull_of_apply_eq`: if the moment
-  map at a critical point of `‖μ‖²` is the covector `B p` of some `p ∈ t`, then `p` is the closest
-  point to the origin of the convex hull of a set of fixed-point values of the moment map of a
-  torus `T`.
-* `TauCeti.IsRootPlaneDecomposition.exists_subset_isMinOn_convexHull_chamberMap`: the chamber
-  values of the critical points of `‖μ‖²` are closest points of such convex hulls.
+* {forward}`TauCeti.IsRootPlaneDecomposition.finite_image_chamberMap_criticalPoints_momentNormSq`:
+  the chamber map takes finitely many values on the critical set of $`\|\mu\|^2`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_subset_isMinOn_convexHull_of_apply_eq`: if the
+  moment map at a critical point of $`\|\mu\|^2` is the covector $`B(p)` of some $`p \in t`, then
+  $`p` is the closest point to the origin of the convex hull of a set of fixed-point values of the
+  moment map of a torus $`T`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.exists_subset_isMinOn_convexHull_chamberMap`: the
+  chamber values of the critical points of $`\|\mu\|^2` are closest points of such convex hulls.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, Sections 3 and 4 (the reduction to a maximal torus
-  and the finite index set `𝓑` of closest points to the origin).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, L'Enseignement
+  and the finite index set $`\mathcal{B}` of closest points to the origin).
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, L'Enseignement
   Mathématique 51 (2005), 117–127.
 -/
 
@@ -140,12 +156,13 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Criticality for a subgroup.** Let `μ` be a moment map for a nondegenerate
-two-form `σ`, and let `K : 𝔤* → 𝔤` be symmetric. Let a subgroup `T` of `G` carry a Lie group
-structure whose inclusion `ι` is differentiable at `1`, and let `L : 𝔱* → 𝔱` be symmetric. If
-`y` is a critical point of `‖μ‖² = ⟨μ, K μ⟩` with `K (μ y) = dι η` and `L (μ y ∘ dι) = η`, then
-`y` is a critical point of the norm square `⟨μ_T, L μ_T⟩` of the restricted moment map
-`μ_T = μ ∘ dι`. -/
+/-- *Criticality for a subgroup.* Let {lean}`μ` be a moment map for a nondegenerate two-form
+{lean}`σ`, and let $`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric. Let a subgroup {lean}`T` of
+{lean}`G` carry a Lie group structure whose inclusion $`\iota` is differentiable at $`1`, and let
+$`L : \mathfrak{t}^* \to \mathfrak{t}` be symmetric. If {lean}`y` is a critical point of
+$`\|\mu\|^2 = \langle \mu, K \mu \rangle` with $`K(\mu(y)) = d\iota(\eta)` and
+$`L(\mu(y) \circ d\iota) = \eta`, then {lean}`y` is a critical point of the norm square
+$`\langle\mu_T, L \mu_T\rangle` of the restricted moment map $`\mu_T = \mu \circ d\iota`. -/
 theorem mem_criticalPoints_momentNormSq_comp_subtype
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν))
@@ -170,13 +187,16 @@ theorem mem_criticalPoints_momentNormSq_comp_subtype
 
 variable [I'.Boundaryless] [I.Boundaryless] [T2Space G] [T2Space M] [CompactSpace M]
 
-/-- **Kirwan's closest-point description for a nonabelian norm square.** Let a Lie group
-`G` act smoothly on a compact finite-dimensional manifold without boundary, with moment map `μ` for
-a nondegenerate two-form `σ`. Let `T` be a torus of `G` preserving `σ`, with Lie algebra
-`t ⊆ 𝔤`, let `B` be a symmetric positive definite form on `𝔤` and `K : 𝔤* → 𝔤` its inverse. If `y`
-is a critical point of `‖μ‖² = ⟨μ, K μ⟩` at which `μ` is the covector `B p` of a point `p ∈ t`,
-then `p` is a closest point to `0`, for `B`, of the convex hull of a set of points of `t` whose
-covectors restrict on `t` to values of `μ` at fixed points of `T`. -/
+/-- *Kirwan's closest-point description for a nonabelian norm square.* Let a Lie group {lean}`G` act
+smoothly on a compact finite-dimensional manifold without boundary, with moment map {lean}`μ` for a
+nondegenerate two-form {lean}`σ`. Let {lean}`T` be a torus of {lean}`G` preserving {lean}`σ`, with
+Lie algebra $`t \subseteq \mathfrak{g}`, let {lean}`B` be a symmetric positive definite form on
+$`\mathfrak{g}` and $`K : \mathfrak{g}^* \to \mathfrak{g}` its inverse. If {lean}`y` is a critical
+point of $`\|\mu\|^2 = \langle \mu, K \mu \rangle` at which {lean}`μ` is the covector {lean}`B p` of
+a point $`p \in t`, then {lean}`p` is a closest point to $`0`, for {lean}`B`, of the convex hull of
+a set of points of {lean}`t` whose covectors restrict on {lean}`t` to values of {lean}`μ` at fixed
+points of {lean}`T`.
+-/
 theorem exists_subset_isMinOn_convexHull_of_apply_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     {T : Subgroup G} (hT : IsTorus T)
@@ -248,12 +268,14 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The norm square of a moment map agrees to first order with that of a subgroup.** Let `μ` be
-an equivariant moment map and `K : 𝔤* → 𝔤` symmetric. Let a subgroup `T` of `G` carry a Lie group
-structure whose inclusion `ι` is differentiable at `1`, and let `L : 𝔱* → 𝔱` be symmetric. At a
-point `y` with `K (μ y) = dι η` and `L (μ y ∘ dι) = η`, the norm square `⟨μ_T, L μ_T⟩` of the
-restricted moment map `μ_T = μ ∘ dι` has the same differential as `‖μ‖² = ⟨μ, K μ⟩`: both are
-twice the differential of the component of `μ` along `K (μ y) = dι η`. -/
+/-- *The norm square of a moment map agrees to first order with that of a subgroup.* Let {lean}`μ`
+be an equivariant moment map and $`K : \mathfrak{g}^* \to \mathfrak{g}` symmetric. Let a subgroup
+{lean}`T` of {lean}`G` carry a Lie group structure whose inclusion $`\iota` is differentiable at
+$`1`, and let $`L : \mathfrak{t}^* \to \mathfrak{t}` be symmetric. At a point {lean}`y` with
+$`K(\mu(y)) = d\iota(\eta)` and $`L(\mu(y) \circ d\iota) = \eta`, the norm square
+$`\langle\mu_T, L \mu_T\rangle` of the restricted moment map $`\mu_T = \mu \circ d\iota` has the
+same differential as $`\|\mu\|^2 = \langle \mu, K \mu \rangle`: both are twice the differential of
+the component of {lean}`μ` along $`K(\mu(y)) = d\iota(\eta)`. -/
 theorem mvfderiv_momentNormSq_comp_subtype (h : σ.IsEquivariantMomentMap μ)
     (hK : ∀ ν ν' : Dual ℝ (GroupLieAlgebra I G), ν (K ν') = ν' (K ν))
     {F HF : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -270,9 +292,9 @@ theorem mvfderiv_momentNormSq_comp_subtype (h : σ.IsEquivariantMomentMap μ)
     h.toIsMomentMap.mvfderiv_momentNormSq hK, hLη, ← hη]
   simp
 
-/-- **The norm square of an equivariant moment map is invariant.** If `μ` is
-coadjoint-equivariant and `K : 𝔤* → 𝔤` is `Ad`-equivariant, then `‖μ‖² = ⟨μ, K μ⟩` is invariant
-under `G`. -/
+/-- *The norm square of an equivariant moment map is invariant.* If {lean}`μ` is
+coadjoint-equivariant and $`K : \mathfrak{g}^* \to \mathfrak{g}` is {name}`Ad`-equivariant, then
+$`\|\mu\|^2 = \langle \mu, K \mu \rangle` is invariant under {lean}`G`. -/
 theorem momentNormSq_smul (h : σ.IsEquivariantMomentMap μ)
     (hKG : ∀ (g : G) (ν : Dual ℝ (GroupLieAlgebra I G)),
       K (coadjointRepresentation ℝ I G g ν) = adjointRepresentation ℝ I G g (K ν))
@@ -281,9 +303,10 @@ theorem momentNormSq_smul (h : σ.IsEquivariantMomentMap μ)
     (by simpa only [coadjointRepresentation_def] using h.apply_smul)
     (by simpa only [coadjointRepresentation_def] using hKG) g x
 
-/-- **The norm square only depends on the coadjoint orbit.** If `μ` is coadjoint-equivariant and
-`K : 𝔤* → 𝔤` is `Ad`-equivariant, then two points whose moment values lie in one coadjoint orbit
-have the same value of `‖μ‖² = ⟨μ, K μ⟩`. -/
+/-- *The norm square only depends on the coadjoint orbit.* If {lean}`μ` is coadjoint-equivariant and
+$`K : \mathfrak{g}^* \to \mathfrak{g}` is {name}`Ad`-equivariant, then two points whose moment
+values lie in one coadjoint orbit have the same value of $`\|\mu\|^2 = \langle \mu, K \mu \rangle`.
+-/
 theorem momentNormSq_eq_of_orbitRel_mk_eq (h : σ.IsEquivariantMomentMap μ)
     (hKG : ∀ (g : G) (ν : Dual ℝ (GroupLieAlgebra I G)),
       K (coadjointRepresentation ℝ I G g ν) = adjointRepresentation ℝ I G g (K ν))
@@ -294,10 +317,11 @@ theorem momentNormSq_eq_of_orbitRel_mk_eq (h : σ.IsEquivariantMomentMap μ)
   rw [← h.momentNormSq_smul hKG g y, momentNormSq_apply, momentNormSq_apply, h.apply_smul g y, hg]
 
 attribute [local instance] ContMDiffMul.boundarylessManifold in
-/-- **Conjugation into a maximal torus.** For an equivariant moment map `μ` and an `Ad`-equivariant
-`K : 𝔤* → 𝔤`, every orbit of `G` contains a point `y` at which `K (μ y)` lies in the Lie algebra
-`dι 𝔱` of a given maximal torus `T`: every adjoint orbit meets `𝔱`, and
-`K (μ (g • x)) = Ad_g (K (μ x))`. -/
+/-- *Conjugation into a maximal torus.* For an equivariant moment map {lean}`μ` and an
+{name}`Ad`-equivariant $`K : \mathfrak{g}^* \to \mathfrak{g}`, every orbit of {lean}`G` contains a
+point $`y` at which $`K(\mu(y))` lies in the Lie algebra $`d\iota(\mathfrak{t})` of a given maximal
+torus {lean}`T`: every adjoint orbit meets $`\mathfrak{t}`, and
+$`K(\mu(g \cdot x)) = \operatorname{Ad}_g(K(\mu(x)))`. -/
 theorem exists_smul_apply_mem_range [CompactSpace G] [T2Space G]
     (h : σ.IsEquivariantMomentMap μ)
     (hKG : ∀ (g : G) (ν : Dual ℝ (GroupLieAlgebra I G)),
@@ -321,10 +345,10 @@ theorem exists_smul_apply_mem_range [CompactSpace G] [T2Space G]
 variable [I'.Boundaryless] [I.Boundaryless] [CompactSpace G] [T2Space G] [T2Space M]
   [CompactSpace M]
 
-/-- **Reduction to a maximal torus.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq`,
-some finite set of covectors meets the coadjoint orbit of `μ x` for every critical point `x` of
-`‖μ‖²`. -/
+/-- *Reduction to a maximal torus.* Under the hypotheses of
+{forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq`,
+some finite set of covectors meets the coadjoint orbit of $`\mu x` for every critical point $`x` of
+$`\|\mu\|^2`. -/
 private theorem exists_finite_forall_exists_apply_smul_mem (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -371,11 +395,13 @@ private theorem exists_finite_forall_exists_apply_smul_mem (h : σ.IsEquivariant
   exact ⟨g, ⟨⟨η, hη⟩, g • x, h.toIsMomentMap.mem_criticalPoints_momentNormSq_comp_subtype hσ hK
     hι hLs hy hη (hL _ η hη.symm), rfl⟩⟩
 
-/-- **Kirwan's finiteness theorem for a nonabelian moment map.** Let a compact Lie group `G` act
-smoothly on a compact finite-dimensional manifold `M` without boundary, preserving a nondegenerate
-two-form `σ`, with coadjoint-equivariant moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric, positive
-definite and `Ad`-equivariant, such as the inverse of an `Ad`-invariant inner product. Then on the
-critical set of `‖μ‖² = ⟨μ, K μ⟩` the moment map meets only finitely many coadjoint orbits. -/
+/-- *Kirwan's finiteness theorem for a nonabelian moment map.* Let a compact Lie group {lean}`G` act
+smoothly on a compact finite-dimensional manifold {lean}`M` without boundary, preserving a
+nondegenerate two-form {lean}`σ`, with coadjoint-equivariant moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric, positive definite and {name}`Ad`-equivariant,
+such as the inverse of an {name}`Ad`-invariant inner product. Then on the critical set of
+$`\|\mu\|^2 = \langle \mu, K \mu \rangle` the moment map meets only finitely many coadjoint orbits.
+-/
 theorem finite_image_mk_orbitRel_criticalPoints_momentNormSq (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -393,10 +419,11 @@ theorem finite_image_mk_orbitRel_criticalPoints_momentNormSq (h : σ.IsEquivaria
   exact ⟨μ (g • x), hg,
     Quotient.sound ((Representation.orbitRel_apply _).2 ⟨g, (h.apply_smul g x).symm⟩)⟩
 
-/-- **The norm square of a nonabelian moment map has finitely many critical values.** Under the
+/-- *The norm square of a nonabelian moment map has finitely many critical values.* Under the
 hypotheses of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq`,
-the function `‖μ‖² = ⟨μ, K μ⟩` takes only finitely many values on its critical set. -/
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finite_image_mk_orbitRel_criticalPoints_momentNormSq`,
+the function $`\|\mu\|^2 = \langle \mu, K \mu \rangle` takes only finitely many values on its
+critical set. -/
 theorem finite_image_momentNormSq_criticalPoints (h : σ.IsEquivariantMomentMap μ)
     (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -438,11 +465,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Kirwan's index set is finite.** Let a compact connected Lie group `G` act smoothly on a
+/-- *Kirwan's index set is finite.* Let a compact connected Lie group {lean}`G` act smoothly on a
 compact finite-dimensional manifold without boundary, preserving a nondegenerate two-form, with
-coadjoint-equivariant moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric, positive definite
-and `Ad`-equivariant. Then the chamber map `μ₊ : M → t*₊` takes only finitely many values on the
-critical set of `‖μ‖² = ⟨μ, K μ⟩`. -/
+coadjoint-equivariant moment map {lean}`μ`, and let $`K : \mathfrak{g}^* \to \mathfrak{g}` be
+symmetric, positive definite and {name}`Ad`-equivariant. Then the chamber map $`\mu_+ : M \to t^*_+`
+takes only finitely many values on the critical set of $`\|\mu\|^2 = \langle \mu, K \mu \rangle`. -/
 theorem finite_image_chamberMap_criticalPoints_momentNormSq
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -466,12 +493,14 @@ theorem finite_image_chamberMap_criticalPoints_momentNormSq
   exact ⟨_, ⟨x, hx, rfl⟩, ((hD.chamberMap_eq_iff hT hB hsep hF ht hX (μ := μ)).2
     (hD.orbitRel_chamberMap hT hB hsep hF ht hX (μ := id) (μ x))).symm⟩
 
-/-- **Kirwan's index set consists of closest points.** Let a compact connected Lie group `G` act
+/-- *Kirwan's index set consists of closest points.* Let a compact connected Lie group {lean}`G` act
 smoothly on a compact finite-dimensional manifold without boundary, preserving a nondegenerate
-two-form, with coadjoint-equivariant moment map `μ`. Let `B` be an `Ad`-invariant inner product on
-`𝔤` and `K : 𝔤* → 𝔤` its inverse. If `x` is a critical point of `‖μ‖² = ⟨μ, K μ⟩`, then its chamber
-value `μ₊ x` is a closest point to `0`, for `B`, of the convex hull of a set of points of `t` whose
-covectors restrict on `t` to values of `μ` at fixed points of the maximal torus `T`. -/
+two-form, with coadjoint-equivariant moment map {lean}`μ`. Let {lean}`B` be an {name}`Ad`-invariant
+inner product on $`\mathfrak{g}` and $`K : \mathfrak{g}^* \to \mathfrak{g}` its inverse. If
+{lean}`x` is a critical point of $`\|\mu\|^2 = \langle \mu, K \mu \rangle`, then its chamber value
+$`\mu_+ x` is a closest point to $`0`, for {lean}`B`, of the convex hull of a set of points of
+{lean}`t` whose covectors restrict on {lean}`t` to values of {lean}`μ` at fixed points of the
+maximal torus {lean}`T`. -/
 theorem exists_subset_isMinOn_convexHull_chamberMap
     (hD : IsRootPlaneDecomposition B t α F J) (hT : IsMaximalTorus T)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)

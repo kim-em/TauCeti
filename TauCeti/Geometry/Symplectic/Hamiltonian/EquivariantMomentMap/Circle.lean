@@ -10,48 +10,56 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Circle
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.LevelAction
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map of the diagonal circle action on a complex inner product space
 
-Give a complex inner product space `E`, such as `ℂ^ι = EuclideanSpace ℂ ι`, its symplectic form
-`ω(v, w) = Im ⟪v, w⟫_ℂ` (`TauCeti.imInnerSymplecticForm`), which in the coordinates
-`z_j = q_j + i p_j` of `ℂ^ι` is `Σ_j dq_j ∧ dp_j`, and let the circle `S¹ = Circle ⊆ ℂ` act by
-scalar multiplication, `g • z = g z`. Write `ψ₀` for the functional `ξ ↦ Im (ι_* ξ)` on the Lie
-algebra of the circle (`TauCeti.imCircleLieAlgebra`), where `ι_* ξ ∈ ℂ` is the image of `ξ` under
-the derivative of the inclusion `ι : S¹ → ℂ`; it takes the value `1` on the generator of
-`t ↦ exp (t i)`.
+Give a complex inner product space $`E`, such as $`\mathbb{C}^{\iota}` ({name}`EuclideanSpace`
+$`\mathbb{C}` $`\iota`), its symplectic form
+$`\omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`
+({name}`TauCeti.imInnerSymplecticForm`), which in the coordinates $`z_j = q_j + i p_j` of
+$`\mathbb{C}^{\iota}` is $`\Sigma_j dq_j \land dp_j`, and let the circle $`S^1` = {name}`Circle`
+$`\subseteq \mathbb{C}` act by scalar multiplication, $`g \cdot z = g z`. Write $`\psi_0` for the
+functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)` on the Lie algebra of the circle
+({name}`TauCeti.imCircleLieAlgebra`), where $`\iota_* \xi \in \mathbb{C}` is the image of $`\xi`
+under the derivative of the inclusion $`\iota : S^1 \to \mathbb{C}`; it takes the value $`1` on the
+generator of $`t \mapsto \exp(t i)`.
 
 The circle acts by unitary, hence symplectic, linear maps, and its moment map is
 
-`μ(z) = -(‖z‖² / 2) ψ₀`
+$`\mu(z) = -(\|z\|^2 / 2) \psi_0`
 
-(`TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`): it is the moment map of a
-Hamiltonian circle action (`TauCeti.hamiltonianTorusData_circle`), with the
-conventions `d⟨μ, ξ⟩ = ι_(ξ_M) ω` for the fundamental vector field `ξ_M(z) = (ι_* ξ) z`. The circle
-acts freely away from the origin (`TauCeti.stabilizer_circle_eq_bot_of_ne_zero`), so every value
-`-(r² / 2) ψ₀` with `r ≠ 0` is a regular value, its level is the sphere `‖z‖ = |r|`
-(`TauCeti.mem_levelSubMulAction_circle_iff`), and the circle acts freely on it
-(`TauCeti.isCancelSMul_levelSubMulAction_circle`). For `E = ℂⁿ⁺¹` the reduced spaces at these
-values are complex projective spaces, which
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ComplexProjectiveSpace` computes.
+({forward}`TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`): it is the moment map of a
+Hamiltonian circle action ({forward}`TauCeti.hamiltonianTorusData_circle`), with the conventions
+$`d\langle\mu, \xi\rangle = \iota_{\xi_M} \omega` for the fundamental vector field
+$`\xi_M(z) = (\iota_* \xi) z`. The circle acts freely away from the origin
+({name}`TauCeti.stabilizer_circle_eq_bot_of_ne_zero`), so every value $`-(r^2 / 2) \psi_0` with
+$`r \ne 0` is a regular value, its level is the sphere $`\|z\| = |r|`
+({forward}`TauCeti.mem_levelSubMulAction_circle_iff`), and the circle acts freely on it
+({forward}`TauCeti.isCancelSMul_levelSubMulAction_circle`). For $`E = \mathbb{C}^{n+1}` the reduced
+spaces at these values are complex projective spaces, which
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ComplexProjectiveSpace`
+computes.
 
 ## Main results
 
-* `TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`,
-  `TauCeti.hamiltonianTorusData_circle`: the diagonal circle action on a complex inner product
-  space is Hamiltonian with moment map `-(‖z‖² / 2) ψ₀`.
-* `TauCeti.mem_levelSubMulAction_circle_iff`: the level of `-(r² / 2) ψ₀` is the sphere
-  `‖z‖² = r²`.
-* `TauCeti.differential_surjective_circle_of_apply_eq`,
-  `TauCeti.isCancelSMul_levelSubMulAction_circle`: for `r ≠ 0` the value `-(r² / 2) ψ₀` is regular
-  and the circle acts freely on its level.
+* {forward}`TauCeti.imInnerSymplecticForm_linearActionMomentMap_circle`,
+  {forward}`TauCeti.hamiltonianTorusData_circle`: the diagonal circle action on a complex inner
+  product space is Hamiltonian with moment map $`-(\|z\|^2 / 2) \psi_0`.
+* {forward}`TauCeti.mem_levelSubMulAction_circle_iff`: the level of $`-(r^2 / 2) \psi_0` is the
+  sphere $`\|z\|^2 = r^2`.
+* {forward}`TauCeti.differential_surjective_circle_of_apply_eq`,
+  {forward}`TauCeti.isCancelSMul_levelSubMulAction_circle`: for $`r \ne 0` the value
+  $`-(r^2 / 2) \psi_0` is regular and the circle acts freely on its level.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (symplectic reduction, with the reduction of `ℂⁿ` by the diagonal
-  circle to `CPⁿ⁻¹` among its examples).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (symplectic reduction, with the reduction of $`\mathbb{C}^n` by the
+  diagonal circle to $`\mathrm{CP}^{n-1}` among its examples).
 -/
 
 public section
@@ -69,9 +77,11 @@ section MomentMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- **The moment map of the diagonal circle action.** For the circle acting on a complex inner
-product space by scalar multiplication, the quadratic moment map `μ(z)(ξ) = ½ ω(ξ_V z, z)` of the
-linear action, for `ω = Im ⟪·, ·⟫_ℂ`, is `-(‖z‖² / 2) ψ₀`, where `ψ₀(ξ) = Im (ι_* ξ)`. -/
+/-- *The moment map of the diagonal circle action.* For the circle acting on a complex inner product
+space by scalar multiplication, the quadratic moment map
+$`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of the linear action, for
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, is
+$`-(\|z\|^2 / 2) \psi_0`, where $`\psi_0(\xi) = \operatorname{Im}(\iota_* \xi)`. -/
 theorem imInnerSymplecticForm_linearActionMomentMap_circle (z : E) :
     (imInnerSymplecticForm E).linearActionMomentMap (𝓡 1) Circle z =
       (-(‖z‖ ^ 2 / 2)) • imCircleLieAlgebra := by
@@ -86,9 +96,10 @@ theorem imInnerSymplecticForm_linearActionMomentMap_circle (z : E) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The diagonal circle action is Hamiltonian.** The circle acting on a finite-dimensional
-complex inner product space by scalar multiplication is a Hamiltonian circle action for
-`ω = Im ⟪·, ·⟫_ℂ`, with moment map `z ↦ -(‖z‖² / 2) ψ₀`, where `ψ₀(ξ) = Im (ι_* ξ)`. -/
+/-- *The diagonal circle action is Hamiltonian.* The circle acting on a finite-dimensional complex
+inner product space by scalar multiplication is a Hamiltonian circle action for
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, with moment map
+$`z \mapsto -(\|z\|^2 / 2) \psi_0`, where $`\psi_0(\xi) = \operatorname{Im}(\iota_* \xi)`. -/
 theorem hamiltonianTorusData_circle :
     (imInnerSymplecticForm E).constSmooth.HamiltonianTorusData
       fun z ↦ (-(‖z‖ ^ 2 / 2)) • imCircleLieAlgebra := by
@@ -109,8 +120,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
   {h : (imInnerSymplecticForm E).constSmooth.IsEquivariantMomentMap
     fun z ↦ (-(‖z‖ ^ 2 / 2)) • imCircleLieAlgebra}
 
-/-- **The levels of the diagonal circle action are spheres.** A vector lies on the level of
-`-(r² / 2) ψ₀` exactly when its squared length is `r²`. -/
+/-- *The levels of the diagonal circle action are spheres.* A vector lies on the level of
+$`-(r^2 / 2) \psi_0` exactly when its squared length is $`r^2`. -/
 theorem mem_levelSubMulAction_circle_iff {r : ℝ} {z : E} :
     z ∈ h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra) ↔ ‖z‖ ^ 2 = r ^ 2 := by
   rw [h.mem_levelSubMulAction]
@@ -118,14 +129,15 @@ theorem mem_levelSubMulAction_circle_iff {r : ℝ} {z : E} :
   have := smul_left_injective ℝ imCircleLieAlgebra_ne_zero hz
   linarith
 
-/-- Every multiple `r u` of a unit vector `u` lies on the level of `-(r² / 2) ψ₀`. -/
+/-- Every multiple {lean}`r • (u : E)` of a unit vector {lean}`u` lies on the level of
+$`-(r^2 / 2) \psi_0`. -/
 theorem smul_mem_levelSubMulAction_circle (r : ℝ) (u : sphere (0 : E) 1) :
     r • (u : E) ∈ h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra) := by
   rw [mem_levelSubMulAction_circle_iff, norm_smul, norm_eq_of_mem_sphere u, mul_one,
     Real.norm_eq_abs, sq_abs]
 
-/-- For `r > 0`, a vector `z` on the level of `-(r² / 2) ψ₀` has length `r`, so `r⁻¹ z` is a unit
-vector. -/
+/-- For $`r > 0`, a vector {lean}`z` on the level of $`-(r^2 / 2) \psi_0` has length {lean}`r`, so
+$`r^{-1} z` is a unit vector. -/
 theorem inv_smul_mem_sphere_of_mem_levelSubMulAction_circle {r : ℝ} (hr : 0 < r) {z : E}
     (hz : z ∈ h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) :
     r⁻¹ • z ∈ sphere (0 : E) 1 := by
@@ -133,7 +145,7 @@ theorem inv_smul_mem_sphere_of_mem_levelSubMulAction_circle {r : ℝ} (hr : 0 < 
     (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).1 (mem_levelSubMulAction_circle_iff.1 hz),
     inv_mul_cancel₀ hr.ne']
 
-/-- For `r ≠ 0`, the level of `-(r² / 2) ψ₀` does not contain the origin. -/
+/-- For $`r \ne 0`, the level of $`-(r^2 / 2) \psi_0` does not contain the origin. -/
 theorem ne_zero_of_mem_levelSubMulAction_circle {r : ℝ} (hr : r ≠ 0) {z : E}
     (hz : z ∈ h.levelSubMulAction ((-(r ^ 2 / 2)) • imCircleLieAlgebra)) : z ≠ 0 := by
   rintro rfl
@@ -141,7 +153,7 @@ theorem ne_zero_of_mem_levelSubMulAction_circle {r : ℝ} (hr : r ≠ 0) {z : E}
   rw [norm_zero] at this
   exact hr (by simpa using this.symm)
 
-/-- **Nonzero vectors are regular points of the moment map.** At every `z ≠ 0` the differential of
+/-- *Nonzero vectors are regular points of the moment map.* At every $`z \ne 0` the differential of
 the moment map of the diagonal circle action is onto. -/
 theorem differential_surjective_circle_of_ne_zero {z : E} (hz : z ≠ 0) :
     Surjective (h.differential z) :=
@@ -149,16 +161,16 @@ theorem differential_surjective_circle_of_ne_zero {z : E} (hz : z ≠ 0) :
     ((SymplecticForm.isSymplectic_constSmooth _).isNondegenerate.nondegenerate_bilinFormAt z)
     (stabilizer_circle_eq_bot_of_ne_zero hz)
 
-/-- **Nonzero values are regular values.** For `r ≠ 0`, the differential of the moment map of the
-diagonal circle action is onto at every point of the level of `-(r² / 2) ψ₀`. -/
+/-- *Nonzero values are regular values.* For $`r \ne 0`, the differential of the moment map of the
+diagonal circle action is onto at every point of the level of $`-(r^2 / 2) \psi_0`. -/
 theorem differential_surjective_circle_of_apply_eq {r : ℝ} (hr : r ≠ 0) :
     ∀ z : E, (-(‖z‖ ^ 2 / 2)) • imCircleLieAlgebra = (-(r ^ 2 / 2)) • imCircleLieAlgebra →
       Surjective (h.differential z) := fun _ hz ↦
   differential_surjective_circle_of_ne_zero (h := h)
     (ne_zero_of_mem_levelSubMulAction_circle hr (h.mem_levelSubMulAction.2 hz))
 
-/-- **The circle acts freely on the levels of nonzero values.** For `r ≠ 0` the circle acts freely
-on the level of `-(r² / 2) ψ₀`, the sphere of radius `|r|`. -/
+/-- *The circle acts freely on the levels of nonzero values.* For $`r \ne 0` the circle acts freely
+on the level of $`-(r^2 / 2) \psi_0`, the sphere of radius $`|r|`. -/
 theorem isCancelSMul_levelSubMulAction_circle {r : ℝ} (hr : r ≠ 0) :
     IsCancelSMul
       ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer

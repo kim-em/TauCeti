@@ -9,47 +9,53 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Linearized
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.TimeDependentFlow
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
 import TauCeti.Geometry.Symplectic.Hamiltonian.CommutingFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized flow of a time-dependent Hamiltonian
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional boundaryless manifold `M`, and let
-`H : ℝ → M → ℝ` be a jointly `C³` time-dependent Hamiltonian, with Hamiltonian vector fields
-`X_{H_t}` (`ι_{X_{H_t}} σ = d(H t)`) and time-dependent Hamiltonian flow
-`φ_{s,t} = TauCeti.timeDependentFlowOf X_H s t`. For a torsion-free connection `∇` on `TM`, the
-linearized Hamiltonian flow `V(t) = dφ_{s,t}(x) v` along the trajectory `t ↦ φ_{s,t}(x)` solves
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless manifold $`M`, and
+let $`H : \mathbb{R} \to M \to \mathbb{R}` be a jointly $`C^3` time-dependent Hamiltonian, with
+Hamiltonian vector fields $`X_{H_t}` ($`\iota_{X_{H_t}} \sigma = d(H(t))`) and time-dependent
+Hamiltonian flow $`\varphi_{s,t}` given by {name}`TauCeti.timeDependentFlowOf` applied to $`X_H`,
+$`s` and $`t`. For a torsion-free connection $`\nabla` on $`TM`, the linearized Hamiltonian flow
+$`V(t) = d\varphi_{s,t}(x) v` along the trajectory $`t \mapsto \varphi_{s,t}(x)` solves
 
-`D_t V = ∇_V X_{H_t}`,  `V(s) = v`
+$`D_t V = \nabla_V X_{H_t}`,  $`V(s) = v`
 
-(`IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField`, with the initial
-value `TauCeti.mfderiv_timeDependentFlowOf_self`). The Hamiltonian vector fields of a jointly `C³`
-Hamiltonian are jointly `C²` (`IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry`), which is
-the regularity the variational equation of a general time-dependent flow
-(`CovariantDerivative.alongCurve_mfderiv_timeDependentFlowOf`) needs. The equation holds wherever
-the flow is defined; no completeness is assumed.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField)}`IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField`,
+with the initial value {name}`TauCeti.mfderiv_timeDependentFlowOf_self`). The Hamiltonian vector
+fields of a jointly $`C^3` Hamiltonian are jointly $`C^2`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry)}`IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry`),
+which is the regularity the variational equation of a general time-dependent flow
+({name}`CovariantDerivative.alongCurve_mfderiv_timeDependentFlowOf`) needs. The equation holds
+wherever the flow is defined; no completeness is assumed.
 
-Along a one-periodic orbit this is the equation of the linearized return map. Neither closedness
-of `σ` nor any property of the orbit is assumed for it. When `σ` is closed, the linearized flow
-`Φ(t) = dφ_{0,t}(γ 0) : T_(γ 0) M ≃ T_(γ t) M` along a solution `γ` of the Hamiltonian equation
-(`TauCeti.linearizedFlowAlong`) preserves `σ`:
-`σ(Φ(t) a, Φ(t) b) = σ(a, b)` (`eval₂_linearizedFlowAlong`), again with no completeness of the
-flow. So a unitary trivialization turns the linearized flow into a path of symplectic matrices;
-when the orbit is in addition nondegenerate, the Conley–Zehnder index of that path grades the
-orbit in Hamiltonian Floer homology, and the equation is the one compared with the asymptotic
-operator of the linearized Floer equation at the ends of a Floer cylinder.
+Along a one-periodic orbit this is the equation of the linearized return map. Neither closedness of
+$`\sigma` nor any property of the orbit is assumed for it. When $`\sigma` is closed, the linearized
+flow $`\Phi(t) = d\varphi_{0,t}(\gamma(0)) : T_{\gamma(0)} M \simeq T_{\gamma(t)} M` along a
+solution $`\gamma` of the Hamiltonian equation ({name}`TauCeti.linearizedFlowAlong`) preserves
+$`\sigma`: $`\sigma(\Phi(t) a, \Phi(t) b) = \sigma(a, b)`
+({forward (full := TauCeti.SmoothTwoForm.eval₂_linearizedFlowAlong)}`eval₂_linearizedFlowAlong`),
+again with no completeness of the flow. So a unitary trivialization turns the linearized flow into a
+path of symplectic matrices; when the orbit is in addition nondegenerate, the Conley–Zehnder index
+of that path grades the orbit in Hamiltonian Floer homology, and the equation is the one compared
+with the asymptotic operator of the linearized Floer equation at the ends of a Floer cylinder.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField`: the variational
-  equation of a time-dependent Hamiltonian flow.
-* `eval₂_linearizedFlowAlong`: the linearized Hamiltonian flow along a solution preserves a closed
-  two-form.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField)}`IsNondegenerate.alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField`:
+  the variational equation of a time-dependent Hamiltonian flow.
+* {forward (full := TauCeti.SmoothTwoForm.eval₂_linearizedFlowAlong)}`eval₂_linearizedFlowAlong`:
+  the linearized Hamiltonian flow along a solution preserves a closed two-form.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2.
@@ -67,11 +73,11 @@ variable {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [ChartedSpace H' M] [T2Space M] [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
   {H : ℝ → M → ℝ} {s t : ℝ} {x : M}
 
-/-- **The variational equation of a time-dependent Hamiltonian flow.** For a nondegenerate
-two-form `σ`, a jointly `C³` Hamiltonian `H` and a torsion-free connection `∇`, if the
-Hamiltonian flow from time `s` is defined at `x` up to time `t`, the linearized flow
-`V(u) = dφ_{s,u}(x) v` along the trajectory `u ↦ φ_{s,u}(x)` satisfies
-`D_t V = ∇_{V(t)} X_{H_t}` at `t`. -/
+/-- *The variational equation of a time-dependent Hamiltonian flow.* For a nondegenerate two-form
+{lean}`σ`, a jointly $`C^3` Hamiltonian {lean}`H` and a torsion-free connection $`\nabla`, if the
+Hamiltonian flow from time {lean}`s` is defined at {lean}`x` up to time {lean}`t`, the linearized
+flow $`V(u) = d\varphi_{s,u}(x) v` along the trajectory $`u \mapsto \varphi_{s,u}(x)` satisfies
+$`D_t V = \nabla_{V(t)} X_{H_t}` at {lean}`t`. -/
 theorem alongCurve_mfderiv_timeDependentFlowOf_hamiltonianVectorField (h : σ.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 3 (uncurry H))
@@ -96,11 +102,12 @@ variable {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [ChartedSpace H' M] [T2Space M] [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
   {H : ℝ → M → ℝ} {X : ℝ → (x : M) → TangentSpace I x}
 
-/-- **The linearized Hamiltonian flow along a solution preserves the form.** Let `σ` be a closed
-two-form and `X` a jointly `C²` time-dependent field such that each `X u` is a Hamiltonian vector
-field of a `C²` function `H u`. Along a solution `γ` of `X` defined for all time, the linearized
-flow `Φ(t) = dφ_{0,t}(γ 0)` satisfies `σ(Φ(t) a, Φ(t) b) = σ(a, b)`. Neither nondegeneracy of `σ`
-nor completeness of the flow is needed. -/
+/-- *The linearized Hamiltonian flow along a solution preserves the form.* Let {lean}`σ` be a closed
+two-form and {lean}`X` a jointly $`C^2` time-dependent field such that each $`X(u)` is a Hamiltonian
+vector field of a $`C^2` function $`H(u)`. Along a solution {lean}`γ` of {lean}`X` defined for all
+time, the linearized flow $`\Phi(t) = d\varphi_{0,t}(\gamma(0))` satisfies
+$`\sigma(\Phi(t) a, \Phi(t) b) = \sigma(a, b)`. Neither nondegeneracy of {lean}`σ` nor completeness
+of the flow is needed. -/
 theorem eval₂_linearizedFlowAlong (hσ : σ.IsClosed)
     (hXH : ∀ u, σ.IsHamiltonianVectorField (H u) (X u)) (hH : ∀ u, ContMDiff I 𝓘(ℝ) 2 (H u))
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
@@ -121,10 +128,10 @@ theorem eval₂_linearizedFlowAlong (hσ : σ.IsClosed)
       (mem_timeDependentFlowDomain_of_forall_hasMFDerivAt hγ 0 t) a b
   exact h _ (timeDependentFlowOf_eq_of_forall_hasMFDerivAt (hX.of_le one_le_two) hγ 0 t)
 
-/-- **The linearized Hamiltonian flow along the loop of an orbit preserves the form.** Under the
-hypotheses of `TauCeti.SmoothTwoForm.eval₂_linearizedFlowAlong`, along the loop of a contractible
-`1`-periodic solution `x` the linearized flow satisfies `σ(Φ(t) a, Φ(t) b) = σ(a, b)` for every
-`t ∈ [0, 1]`. -/
+/-- *The linearized Hamiltonian flow along the loop of an orbit preserves the form.* Under the
+hypotheses of {name}`TauCeti.SmoothTwoForm.eval₂_linearizedFlowAlong`, along the loop of a
+contractible $`1`-periodic solution {lean}`x` the linearized flow satisfies
+$`\sigma(\Phi(t) a, \Phi(t) b) = \sigma(a, b)` for every $`t \in [0, 1]`. -/
 theorem eval₂_orbitLinearizedFlow (hσ : σ.IsClosed)
     (hXH : ∀ u, σ.IsHamiltonianVectorField (H u) (X u)) (hH : ∀ u, ContMDiff I 𝓘(ℝ) 2 (H u))
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2

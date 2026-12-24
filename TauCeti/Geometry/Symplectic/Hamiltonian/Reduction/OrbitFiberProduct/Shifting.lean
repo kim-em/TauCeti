@@ -13,117 +13,150 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Subtype
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shifting theorem
 
-Let a Lie group `G` act smoothly and properly by symplectomorphisms on a symplectic manifold
-`(M, σ)`, with coadjoint-equivariant moment map `μ : M → 𝔤*`, let `c` be a regular value of `μ`
-whose coadjoint stabilizer `G_c` acts freely on the level `μ⁻¹(c)`, and let `O = G ⧸ G_c` be the
-coadjoint orbit of `c`, with its Kirillov–Kostant–Souriau form `ω_KKS` and orbit map
-`ι_O [g] = Ad*_g c`.
+Let a Lie group $`G` act smoothly and properly by symplectomorphisms on a symplectic manifold
+$`(M, \sigma)`, with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let $`c` be a
+regular value of $`\mu` whose coadjoint stabilizer $`G_c` acts freely on the level $`\mu^{-1}(c)`,
+and let $`O = G / G_c` be the coadjoint orbit of $`c`, with its Kirillov–Kostant–Souriau form
+$`\omega_{\mathrm{KKS}}` and orbit map $`\iota_O([g]) = \operatorname{Ad}^*_g c`.
 
-The **shifting theorem** says that reducing `M` at `c` is the same as reducing `M × O⁻` at zero,
-where `O⁻` is the orbit with the reversed form `-ω_KKS`. This file proves it for the
-Marsden–Weinstein–Meyer reduced spaces of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`.
+The *shifting theorem* says that reducing $`M` at $`c` is the same as reducing $`M \times O^-` at
+zero, where $`O^-` is the orbit with the reversed form $`-\omega_{\mathrm{KKS}}`. This file proves
+it for the Marsden–Weinstein–Meyer reduced spaces of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`.
 
 Unless stated otherwise, the declarations named below are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `Ψ(x, o) = μ(x) - ι_O(o)` is a coadjoint-equivariant moment map of `σ ⊞ (-ω_KKS)` for the
-  diagonal action of `G` on `M × O` (`prod_neg_coadjointOrbitForm`). Its zero level is the set
-  of pairs with `μ(x) = ι_O(o)` (`mem_levelSubMulAction_prod_neg_coadjointOrbitForm`).
-* The opposite sign `Ψ⁺(x, o) = μ(x) + ι_O(o)` is a coadjoint-equivariant moment map of
-  `σ ⊞ ω_KKS` (`prod_coadjointOrbitForm`), whose zero level is the set of pairs with
-  `μ(x) = -ι_O(o)` (`mem_levelSubMulAction_prod_coadjointOrbitForm`): it reduces `M` at the orbit
-  of `-c`. When `c` is fixed by the coadjoint action, as for a commutative group, `O` is the point
-  `c`, and the two zero levels are `μ⁻¹(c) × O` and `μ⁻¹(-c) × O`
-  (`mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall`,
-  `mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall`).
-* Zero is a regular value of `Ψ` (`forall_differential_surjective_prod_neg_coadjointOrbitForm`),
-  and the coadjoint stabilizer `G_0`, which is all of `G`, acts freely on `Ψ⁻¹(0)`
-  (`isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm`, and
-  `stabilizer_eq_bot_of_sub_orbitMap_eq_zero` for the stabilizers in `G`):
-  if `k` fixes `(x, g G_c)`, then `g⁻¹ k g` lies in `G_c` and fixes the point `g⁻¹ • x` of
-  `μ⁻¹(c)`. So the Marsden–Weinstein–Meyer theorem applies to `M × O⁻` at zero.
-* The map `Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c`, `(x, g G_c) ↦ [g⁻¹ • x]`, is a surjective smooth submersion
-  whose fibres are the orbits of `G_0`: on points it is the orbit projection of the orbit fibre
-  product `W_O`, whose transverse fibre-product atlas agrees with the regular-level atlas of
-  `Ψ⁻¹(0)`: the identity of points is a diffeomorphism `j : Ψ⁻¹(0) ≃ W_O`
-  (`levelDiffeomorphOrbitFiberProduct`). It therefore descends to a diffeomorphism of reduced
-  spaces
+* $`\Psi(x, o) = \mu(x) - \iota_O(o)` is a coadjoint-equivariant moment map of
+  $`\sigma \boxplus (-\omega_{\mathrm{KKS}})` for the diagonal action of $`G` on $`M \times O`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm)}`prod_neg_coadjointOrbitForm`).
+  Its zero level is the set of pairs with $`\mu(x) = \iota_O(o)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_neg_coadjointOrbitForm)}`mem_levelSubMulAction_prod_neg_coadjointOrbitForm`).
+* The opposite sign $`\Psi^+(x, o) = \mu(x) + \iota_O(o)` is a coadjoint-equivariant moment map of
+  $`\sigma \boxplus \omega_{\mathrm{KKS}}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_coadjointOrbitForm)}`prod_coadjointOrbitForm`),
+  whose zero level is the set of pairs with $`\mu(x) = -\iota_O(o)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_coadjointOrbitForm)}`mem_levelSubMulAction_prod_coadjointOrbitForm`):
+  it reduces $`M` at the orbit of $`-c`. When $`c` is fixed by the coadjoint action, as for a
+  commutative group, $`O` is the point $`c`, and the two zero levels are $`\mu^{-1}(c) \times O` and
+  $`\mu^{-1}(-c) \times O`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall)}`mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall)}`mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall`).
+* Zero is a regular value of $`\Psi`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_neg_coadjointOrbitForm)}`forall_differential_surjective_prod_neg_coadjointOrbitForm`),
+  and the coadjoint stabilizer $`G_0`, which is all of $`G`, acts freely on $`\Psi^{-1}(0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm)}`isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm`,
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_eq_bot_of_sub_orbitMap_eq_zero)}`stabilizer_eq_bot_of_sub_orbitMap_eq_zero`
+  for the stabilizers in $`G`): if $`k` fixes $`(x, g G_c)`, then $`g^{-1} k g` lies in $`G_c` and
+  fixes the point $`g^{-1} \cdot x` of $`\mu^{-1}(c)`. So the Marsden–Weinstein–Meyer theorem
+  applies to $`M \times O^-` at zero.
+* The map $`\Psi^{-1}(0) \to \mu^{-1}(c) / G_c`, $`(x, g G_c) \mapsto [g^{-1} \cdot x]`, is a
+  surjective smooth submersion whose fibres are the orbits of $`G_0`: on points it is the orbit
+  projection of the orbit fibre product $`W_O`, whose transverse fibre-product atlas agrees with the
+  regular-level atlas of $`\Psi^{-1}(0)`: the identity of points is a diffeomorphism
+  $`j : \Psi^{-1}(0) \simeq W_O`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct)}`levelDiffeomorphOrbitFiberProduct`).
+  It therefore descends to a diffeomorphism of reduced spaces
 
-  `Φ : Ψ⁻¹(0) ⧸ G_0 ≃ μ⁻¹(c) ⧸ G_c`, `Φ [(x, g G_c)] = [g⁻¹ • x]`
+  $`\Phi : \Psi^{-1}(0) / G_0 \simeq \mu^{-1}(c) / G_c`, $`\Phi [(x, g G_c)] = [g^{-1} \cdot x]`
 
-  (`shiftingReducedSpaceDiffeomorph`), with inverse `[z] ↦ [(z, G_c)]`, and `Φ ∘ π₀ = q_W ∘ j`
-  for the orbit projections `π₀` of `Ψ⁻¹(0)` and `q_W` of `W_O`
-  (`shiftingReducedSpaceDiffeomorph_comp_quotientMk`).
-* The map `q_W ∘ j : Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c` itself presents the reduction of `M × O⁻` at zero,
-  without passing through the quotient `Ψ⁻¹(0) ⧸ G_0`: it is a submersion
-  (`isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`), surjective since `q_W` is
-  (`orbitFiberProductProj_surjective`), whose fibres are the `G`-orbits
-  (`orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`), and for an action preserving `σ`
-  it pulls a reduced form `η` of `M` at `c`, `π^* η = i^* σ`, back to the restriction of
-  `σ ⊞ (-ω_KKS)` to `Ψ⁻¹(0)` (`mpullback_orbitFiberProductProj_comp_levelDiffeomorph`). These are
-  the inputs that reduction in stages
-  (`exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`) takes for the direct
-  reduction of `M × O⁻` at zero. Applying it to `Ψ` would compare reduction of `M × O⁻` in stages
-  with the reduction of `M` at `c`; that comparison is not proved here.
-* `Φ` pulls the reduced form of `M` at `c` back to the reduced form of `M × O⁻` at zero
-  (`mpullback_shiftingReducedSpaceDiffeomorph`):
-  the section `z ↦ (z, G_c)` of `Ψ⁻¹(0)` over `μ⁻¹(c)` satisfies `Φ⁻¹ ∘ π = π₀ ∘ (z ↦ (z, G_c))`,
-  and it pulls `σ ⊞ (-ω_KKS)` back to the restriction of `σ`, since its orbit component is
-  constant. So `Φ` is a symplectomorphism between the two reduced spaces. This comparison needs
-  neither closedness, nondegeneracy nor invariance of `σ`.
-* Conversely, for an action preserving `σ`, `Φ` carries a reduced form `η` of `M` at `c` to a
-  reduced form of `M × O⁻` at zero, `π₀^* (Φ^* η) = i₀^* (σ ⊞ (-ω_KKS))`
-  (`mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph`), because `Φ ∘ π₀ = q_W ∘ j`.
-  So the reduced form of `M` at `c` alone supplies the direct reduced form of `M × O⁻` at zero,
-  without invoking the existence part of the Marsden–Weinstein–Meyer theorem for `M × O⁻`; this
-  is the form that reduction in stages at zero
-  (`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`) takes
-  for `Ψ`.
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph)}`shiftingReducedSpaceDiffeomorph`),
+  with inverse $`[z] \mapsto [(z, G_c)]`, and $`\Phi \circ \pi_0 = q_W \circ j` for the orbit
+  projections $`\pi_0` of $`\Psi^{-1}(0)` and $`q_W` of $`W_O`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_comp_quotientMk)}`shiftingReducedSpaceDiffeomorph_comp_quotientMk`).
+* The map $`q_W \circ j : \Psi^{-1}(0) \to \mu^{-1}(c) / G_c` itself presents the reduction of
+  $`M \times O^-` at zero, without passing through the quotient $`\Psi^{-1}(0) / G_0`: it is a
+  submersion
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph)}`isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`),
+  surjective since $`q_W` is
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_surjective)}`orbitFiberProductProj_surjective`),
+  whose fibres are the $`G`-orbits
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul)}`orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`),
+  and for an action preserving $`\sigma` it pulls a reduced form $`\eta` of $`M` at $`c`,
+  $`\pi^* \eta = i^* \sigma`, back to the restriction of $`\sigma \boxplus (-\omega_{\mathrm{KKS}})`
+  to $`\Psi^{-1}(0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitFiberProductProj_comp_levelDiffeomorph)}`mpullback_orbitFiberProductProj_comp_levelDiffeomorph`).
+  These are the inputs that reduction in stages
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.Normal")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_ker_le_range`)
+  takes for the direct reduction of $`M \times O^-` at zero. Applying it to $`\Psi` would compare
+  reduction of $`M \times O^-` in stages with the reduction of $`M` at $`c`; that comparison is not
+  proved here.
+* $`\Phi` pulls the reduced form of $`M` at $`c` back to the reduced form of $`M \times O^-` at zero
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_shiftingReducedSpaceDiffeomorph)}`mpullback_shiftingReducedSpaceDiffeomorph`):
+  the section $`z \mapsto (z, G_c)` of $`\Psi^{-1}(0)` over $`\mu^{-1}(c)` satisfies
+  $`\Phi^{-1} \circ \pi = \pi_0 \circ (z \mapsto (z, G_c))`, and it pulls
+  $`\sigma \boxplus (-\omega_{\mathrm{KKS}})` back to the restriction of $`\sigma`, since its orbit
+  component is constant. So $`\Phi` is a symplectomorphism between the two reduced spaces. This
+  comparison needs neither closedness, nondegeneracy nor invariance of $`\sigma`.
+* Conversely, for an action preserving $`\sigma`, $`\Phi` carries a reduced form $`\eta` of $`M` at
+  $`c` to a reduced form of $`M \times O^-` at zero,
+  $`\pi_0^* (\Phi^* \eta) = i_0^* (\sigma \boxplus (-\omega_{\mathrm{KKS}}))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph)}`mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph`),
+  because $`\Phi \circ \pi_0 = q_W \circ j`. So the reduced form of $`M` at $`c` alone supplies the
+  direct reduced form of $`M \times O^-` at zero, without invoking the existence part of the
+  Marsden–Weinstein–Meyer theorem for $`M \times O^-`; this is the form that reduction in stages at
+  zero
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Stages.ReducedSpace")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`)
+  takes for $`\Psi`.
 
-All Lie group structures on the stabilizers `G_c` and `G_0` are arbitrary, and the theorem holds
-for every value `c`, whether or not it is fixed by the coadjoint action.
+All Lie group structures on the stabilizers $`G_c` and $`G_0` are arbitrary, and the theorem holds
+for every value $`c`, whether or not it is fixed by the coadjoint action.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `prod_neg_coadjointOrbitForm`: `Ψ` is a coadjoint-equivariant moment map on `M × O⁻`.
-* `prod_coadjointOrbitForm`, `mem_levelSubMulAction_prod_coadjointOrbitForm`: the moment map
-  `μ + ι_O` of the opposite sign on `M × O` and its zero level.
-* `mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall`,
-  `mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall`: the two zero levels for a
-  coadjoint-fixed value `c`, as for a commutative group.
-* `forall_differential_surjective_prod_neg_coadjointOrbitForm`: zero is a regular value of `Ψ`.
-* `isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm`: `G_0` acts freely on `Ψ⁻¹(0)`.
-* `levelDiffeomorphOrbitFiberProduct`: the identity of points `j : Ψ⁻¹(0) ≃ W_O` is a
-  diffeomorphism.
-* `levelDiffeomorphShiftingLevel`: the identity of points is a diffeomorphism from `Ψ⁻¹(0)` to
-  `TauCeti.ShiftingLevel`, the same zero level with `Ψ` read in a basis.
-* `shiftingReducedSpaceDiffeomorph`, `shiftingReducedSpaceDiffeomorph_mk`,
-  `shiftingReducedSpaceDiffeomorph_symm_mk`: the diffeomorphism of reduced spaces.
-* `shiftingReducedSpaceDiffeomorph_comp_quotientMk`: `Φ ∘ π₀ = q_W ∘ j`.
-* `stabilizer_eq_bot_of_sub_orbitMap_eq_zero`: `G` acts freely at the points of `Ψ⁻¹(0)`.
-* `isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`,
-  `orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`,
-  `mpullback_orbitFiberProductProj_comp_levelDiffeomorph`: `q_W ∘ j` is a surjective submersion
-  with the `G`-orbits as fibres, pulling a reduced form at `c` back to the restriction of
-  `σ ⊞ (-ω_KKS)`.
-* `mpullback_shiftingReducedSpaceDiffeomorph`: **the shifting theorem**, it is a symplectomorphism.
-* `mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph`: for an action preserving `σ`,
-  `Φ` carries a reduced form of `M` at `c` to a reduced form of `M × O⁻` at zero.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_neg_coadjointOrbitForm)}`prod_neg_coadjointOrbitForm`:
+  $`\Psi` is a coadjoint-equivariant moment map on $`M \times O^-`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_coadjointOrbitForm)}`prod_coadjointOrbitForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_coadjointOrbitForm)}`mem_levelSubMulAction_prod_coadjointOrbitForm`:
+  the moment map $`\mu + \iota_O` of the opposite sign on $`M \times O` and its zero level.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall)}`mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall)}`mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall`:
+  the two zero levels for a coadjoint-fixed value $`c`, as for a commutative group.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_neg_coadjointOrbitForm)}`forall_differential_surjective_prod_neg_coadjointOrbitForm`:
+  zero is a regular value of $`\Psi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm)}`isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm`:
+  $`G_0` acts freely on $`\Psi^{-1}(0)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct)}`levelDiffeomorphOrbitFiberProduct`:
+  the identity of points $`j : \Psi^{-1}(0) \simeq W_O` is a diffeomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphShiftingLevel)}`levelDiffeomorphShiftingLevel`:
+  the identity of points is a diffeomorphism from $`\Psi^{-1}(0)` to {name}`TauCeti.ShiftingLevel`,
+  the same zero level with $`\Psi` read in a basis.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph)}`shiftingReducedSpaceDiffeomorph`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_mk)}`shiftingReducedSpaceDiffeomorph_mk`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_symm_mk)}`shiftingReducedSpaceDiffeomorph_symm_mk`:
+  the diffeomorphism of reduced spaces.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_comp_quotientMk)}`shiftingReducedSpaceDiffeomorph_comp_quotientMk`:
+  $`\Phi \circ \pi_0 = q_W \circ j`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_eq_bot_of_sub_orbitMap_eq_zero)}`stabilizer_eq_bot_of_sub_orbitMap_eq_zero`:
+  $`G` acts freely at the points of $`\Psi^{-1}(0)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph)}`isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul)}`orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_orbitFiberProductProj_comp_levelDiffeomorph)}`mpullback_orbitFiberProductProj_comp_levelDiffeomorph`:
+  $`q_W \circ j` is a surjective submersion with the $`G`-orbits as fibres, pulling a reduced form
+  at $`c` back to the restriction of $`\sigma \boxplus (-\omega_{\mathrm{KKS}})`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_shiftingReducedSpaceDiffeomorph)}`mpullback_shiftingReducedSpaceDiffeomorph`:
+  *the shifting theorem*, it is a symplectomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph)}`mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph`:
+  for an action preserving $`\sigma`, $`\Phi` carries a reduced form of $`M` at $`c` to a reduced
+  form of $`M \times O^-` at zero.
 
 ## References
 
-* E. Meinrenken, *Symplectic geometry*, lecture notes, University of Toronto, 2000,
+* E. Meinrenken, _Symplectic geometry_, lecture notes, University of Toronto, 2000,
   Proposition 8.6 (the shifting trick).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.4 (the shifting trick for compact groups).
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (orbit reduction and the shifting theorem).
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages, for
@@ -159,26 +192,27 @@ section Level
 
 include h in
 variable (c) in
-/-- **The shifting moment map.** For the diagonal action of `G` on `M × O`, where `O = G ⧸ G_c`
-is the coadjoint orbit of `c`, the map `Ψ(x, o) = μ(x) - ι_O(o)` is a coadjoint-equivariant moment
-map of the product form `σ ⊞ (-ω_KKS)`: the sum of `μ` and of the moment map `-ι_O` of the
-reversed Kirillov–Kostant–Souriau form. -/
+/-- *The shifting moment map.* For the diagonal action of {lean}`G` on $`M \times O`, where
+$`O = G / G_c` is the coadjoint orbit of {lean}`c`, the map $`\Psi(x, o) = \mu(x) - \iota_O(o)` is a
+coadjoint-equivariant moment map of the product form $`\sigma \boxplus (-\omega_{\mathrm{KKS}})`:
+the sum of {lean}`μ` and of the moment map $`-\iota_O` of the reversed Kirillov–Kostant–Souriau
+form. -/
 theorem prod_neg_coadjointOrbitForm :
     (σ.prod (-c.coadjointOrbitForm)).IsEquivariantMomentMap
       fun p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c ↦
         μ p.1 - (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 := by
   simpa only [sub_eq_add_neg] using h.prod c.isEquivariantMomentMap_coadjointOrbitForm.neg
 
-/-- **The zero level of the shifting moment map** consists of the pairs `(x, o)` of `M × O` with
-`μ(x) = ι_O(o)`. -/
+/-- *The zero level of the shifting moment map* consists of the pairs $`(x, o)` of $`M \times O`
+with $`\mu(x) = \iota_O(o)`. -/
 theorem mem_levelSubMulAction_prod_neg_coadjointOrbitForm
     {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c} :
     p ∈ (h.prod_neg_coadjointOrbitForm c).levelSubMulAction 0 ↔
       μ p.1 = (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 := by
   rw [mem_levelSubMulAction, sub_eq_zero]
 
-/-- **The section of the zero level of the shifting moment map**: for `x` in the level `μ⁻¹(c)`,
-the pair `(x, G_c)` lies in `Ψ⁻¹(0)`, since `ι_O(G_c) = c = μ(x)`. -/
+/-- *The section of the zero level of the shifting moment map*: for {lean}`x` in the level
+$`\mu^{-1}(c)`, the pair $`(x, G_c)` lies in $`\Psi^{-1}(0)`, since $`\iota_O(G_c) = c = \mu(x)`. -/
 theorem prodMk_one_mem_levelSubMulAction_prod_neg_coadjointOrbitForm [FiniteDimensional ℝ E']
     (x : h.levelSubMulAction c) :
     ((x : M), ((1 : G) : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)) ∈
@@ -186,8 +220,8 @@ theorem prodMk_one_mem_levelSubMulAction_prod_neg_coadjointOrbitForm [FiniteDime
   h.mem_levelSubMulAction_prod_neg_coadjointOrbitForm.2 ((h.apply_eq_orbitMap_iff (g := 1)).2
     (by simpa using h.mem_levelSubMulAction.1 x.property))
 
-/-- **Zero is a regular value of the shifting moment map** `Ψ(x, o) = μ(x) - ι_O(o)` when `c` is a
-regular value of `μ`. -/
+/-- *Zero is a regular value of the shifting moment map* $`\Psi(x, o) = \mu(x) - \iota_O(o)` when
+{lean}`c` is a regular value of {lean}`μ`. -/
 theorem forall_differential_surjective_prod_neg_coadjointOrbitForm
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x)) :
     ∀ p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c,
@@ -202,34 +236,36 @@ theorem forall_differential_surjective_prod_neg_coadjointOrbitForm
 
 include h in
 variable (c) in
-/-- **The moment map of the opposite sign.** For the diagonal action of `G` on `M × O`, the map
-`Ψ⁺(x, o) = μ(x) + ι_O(o)` is a coadjoint-equivariant moment map of `σ ⊞ ω_KKS`, with the
-Kirillov–Kostant–Souriau form not reversed. Its zero level is `{(x, o) | μ(x) = -ι_O(o)}`
-(`mem_levelSubMulAction_prod_coadjointOrbitForm`), so reducing it at zero reduces `M` at the
-orbit of `-c`, not of `c`. -/
+/-- *The moment map of the opposite sign.* For the diagonal action of {lean}`G` on $`M \times O`,
+the map $`\Psi^+(x, o) = \mu(x) + \iota_O(o)` is a coadjoint-equivariant moment map of
+$`\sigma \boxplus \omega_{\mathrm{KKS}}`, with the Kirillov–Kostant–Souriau form not reversed. Its
+zero level is $`\{(x, o) \mid \mu(x) = -\iota_O(o)\}`
+({forward}`mem_levelSubMulAction_prod_coadjointOrbitForm`), so reducing it at zero reduces {lean}`M`
+at the orbit of $`-c`, not of {lean}`c`. -/
 theorem prod_coadjointOrbitForm :
     (σ.prod c.coadjointOrbitForm).IsEquivariantMomentMap
       fun p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c ↦
         μ p.1 + (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 :=
   h.prod c.isEquivariantMomentMap_coadjointOrbitForm
 
-/-- **The zero level of the moment map of the opposite sign** consists of the pairs `(x, o)` of
-`M × O` with `μ(x) = -ι_O(o)`. -/
+/-- *The zero level of the moment map of the opposite sign* consists of the pairs $`(x, o)` of
+$`M \times O` with $`\mu(x) = -\iota_O(o)`. -/
 theorem mem_levelSubMulAction_prod_coadjointOrbitForm
     {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c} :
     p ∈ (h.prod_coadjointOrbitForm c).levelSubMulAction 0 ↔
       μ p.1 = -(Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 := by
   rw [mem_levelSubMulAction, add_eq_zero_iff_eq_neg]
 
-/-! When `c` is fixed by the coadjoint action, for instance when the coadjoint action is trivial,
-as for a commutative group (`TauCeti.Lie.coadjointRepresentation_eq_one`), the coadjoint orbit `O`
-of `c` is the single point `c` (`Representation.orbitMap_eq_self_of_forall`,
-`Representation.subsingleton_quotient_stabilizer_of_forall`), so the shifting moment map is
-`Ψ(x, o) = μ(x) - c` and its zero level is `μ⁻¹(c) × O`, while the zero level of
-`Ψ⁺(x, o) = μ(x) + c` is `μ⁻¹(-c) × O`. -/
+/-! When $`c` is fixed by the coadjoint action, for instance when the coadjoint action is trivial,
+as for a commutative group ({name}`TauCeti.Lie.coadjointRepresentation_eq_one`), the coadjoint orbit
+$`O` of $`c` is the single point $`c` ({name}`Representation.orbitMap_eq_self_of_forall`,
+{name}`Representation.subsingleton_quotient_stabilizer_of_forall`), so the shifting moment map is
+$`\Psi(x, o) = \mu(x) - c` and its zero level is $`\mu^{-1}(c) \times O`, while the zero level of
+$`\Psi^+(x, o) = \mu(x) + c` is $`\mu^{-1}(-c) \times O`. -/
 
-/-- **The zero level of the shifting moment map at a coadjoint-fixed value** `c`, for instance of a
-commutative group, is `μ⁻¹(c) × O`, where the coadjoint orbit `O` of `c` is a point. -/
+/-- *The zero level of the shifting moment map at a coadjoint-fixed value* {lean}`c`, for instance
+of a commutative group, is $`\mu^{-1}(c) \times O`, where the coadjoint orbit $`O` of {lean}`c` is a
+point. -/
 theorem mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall
     (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c)
     {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c} :
@@ -237,9 +273,9 @@ theorem mem_levelSubMulAction_prod_neg_coadjointOrbitForm_of_forall
   rw [h.mem_levelSubMulAction_prod_neg_coadjointOrbitForm,
     Representation.orbitMap_eq_self_of_forall hc]
 
-/-- **The zero level of the moment map of the opposite sign at a coadjoint-fixed value** `c`, for
-instance of a commutative group, is `μ⁻¹(-c) × O`, where the coadjoint orbit `O` of `c` is a
-point. -/
+/-- *The zero level of the moment map of the opposite sign at a coadjoint-fixed value* {lean}`c`,
+for instance of a commutative group, is $`\mu^{-1}(-c) \times O`, where the coadjoint orbit $`O` of
+{lean}`c` is a point. -/
 theorem mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall
     (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c)
     {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c} :
@@ -249,7 +285,7 @@ theorem mem_levelSubMulAction_prod_coadjointOrbitForm_of_forall
 
 end Level
 
-/-! ### The reduced space of `M × O⁻` at zero -/
+/-! ### The reduced space of $`M \times O^-` at zero -/
 
 section Reduced
 
@@ -266,9 +302,10 @@ variable [FiniteDimensional ℝ E'] [I'.Boundaryless] [ProperSMul G M]
   {κ : Type*} [Fintype κ] (b : Basis κ ℝ (GroupLieAlgebra I G))
 
 omit [I'.Boundaryless] [ProperSMul G M] in
-/-- **The coadjoint stabilizer of zero acts freely on the zero level of the shifting moment map**
-when `G_c` acts freely on the level `μ⁻¹(c)`: the zero level is the orbit fibre product, on which
-`G` acts freely (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_orbitFiberProduct`). -/
+/-- *The coadjoint stabilizer of zero acts freely on the zero level of the shifting moment map* when
+$`G_c` acts freely on the level $`\mu^{-1}(c)`: the zero level is the orbit fibre product, on which
+{lean}`G` acts freely
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_orbitFiberProduct`). -/
 theorem isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm :
     IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer 0)
       ((h.prod_neg_coadjointOrbitForm c).levelSubMulAction 0) := by
@@ -285,10 +322,11 @@ theorem isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm :
 
 omit [I'.Boundaryless] [ProperSMul G M] in
 include h in
-/-- **`G` acts freely on the zero level of the shifting moment map** `Ψ(x, o) = μ(x) - ι_O(o)`
-when `G_c` acts freely on the level `μ⁻¹(c)`: the stabilizer in `G` of every point of `Ψ⁻¹(0)` is
-trivial. This is the freeness hypothesis of the reduction of `M × O⁻` at zero, stated for `G`
-itself rather than for the coadjoint stabilizer `G_0` of zero. -/
+/-- *{lean}`G` acts freely on the zero level of the shifting moment map*
+$`\Psi(x, o) = \mu(x) - \iota_O(o)` when $`G_c` acts freely on the level $`\mu^{-1}(c)`: the
+stabilizer in {lean}`G` of every point of $`\Psi^{-1}(0)` is trivial. This is the freeness
+hypothesis of the reduction of $`M \times O^-` at zero, stated for {lean}`G` itself rather than for
+the coadjoint stabilizer $`G_0` of zero. -/
 theorem stabilizer_eq_bot_of_sub_orbitMap_eq_zero
     (p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)
     (hp : μ p.1 - (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 = 0) :
@@ -301,13 +339,14 @@ theorem stabilizer_eq_bot_of_sub_orbitMap_eq_zero
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The zero level of the shifting moment map is the orbit fibre product.** The identity of
-points is a diffeomorphism `j` from the regular-level atlas of the zero level `Ψ⁻¹(0)` of the
-shifting moment map to the transverse fibre-product atlas of the orbit fibre product `W_O`, read in
-a basis `b` of `𝔤`: both make the inclusion into `M × O` a smooth embedding. Composed with
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`, it
-identifies `Ψ⁻¹(0)` with `TauCeti.ShiftingLevel`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphShiftingLevel`). -/
+/-- *The zero level of the shifting moment map is the orbit fibre product.* The identity of points
+is a diffeomorphism $`j` from the regular-level atlas of the zero level $`\Psi^{-1}(0)` of the
+shifting moment map to the transverse fibre-product atlas of the orbit fibre product $`W_O`, read in
+a basis {lean}`b` of $`\mathfrak{g}`: both make the inclusion into $`M \times O` a smooth embedding.
+Composed with
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`, it
+identifies $`\Psi^{-1}(0)` with {name}`TauCeti.ShiftingLevel`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphShiftingLevel`). -/
 def levelDiffeomorphOrbitFiberProduct :
     letI := (h.prod_neg_coadjointOrbitForm c).levelSubMulActionChartedSpace 0
       (h.forall_differential_surjective_prod_neg_coadjointOrbitForm hreg) hn₀
@@ -368,12 +407,12 @@ theorem coe_levelDiffeomorphOrbitFiberProduct_symm
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The two models of the zero level of the shifting moment map agree.** The identity of points
-is a diffeomorphism from the regular-level atlas of the zero level `Ψ⁻¹(0)` of the moment map `Ψ`
-of `M × O⁻` to the regular-fibre atlas of `TauCeti.ShiftingLevel`, with `Ψ` read in a basis `b`
-of `𝔤`: it is
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct` followed by
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`. -/
+/-- *The two models of the zero level of the shifting moment map agree.* The identity of points is a
+diffeomorphism from the regular-level atlas of the zero level $`\Psi^{-1}(0)` of the moment map
+$`\Psi` of $`M \times O^-` to the regular-fibre atlas of {name}`TauCeti.ShiftingLevel`, with $`\Psi`
+read in a basis {lean}`b` of $`\mathfrak{g}`: it is
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct` followed by
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`. -/
 def levelDiffeomorphShiftingLevel :
     letI := (h.prod_neg_coadjointOrbitForm c).levelSubMulActionChartedSpace 0
       (h.forall_differential_surjective_prod_neg_coadjointOrbitForm hreg) hn₀
@@ -411,7 +450,7 @@ theorem coe_levelDiffeomorphShiftingLevel
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- The inverse identification of `TauCeti.ShiftingLevel` with the zero level of the shifting
+/-- The inverse identification of {name}`TauCeti.ShiftingLevel` with the zero level of the shifting
 moment map is the identity of points. -/
 @[simp]
 theorem coe_levelDiffeomorphShiftingLevel_symm (q : ShiftingLevel μ c b) :
@@ -427,8 +466,9 @@ theorem coe_levelDiffeomorphShiftingLevel_symm (q : ShiftingLevel μ c b) :
   exact (h.coe_levelDiffeomorphOrbitFiberProduct_symm hreg hn₀ b _).trans
     (h.coe_orbitFiberProductDiffeomorphShiftingLevel_symm hreg b q)
 
-/-- The map `Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c`, `(x, g G_c) ↦ [g⁻¹ • x]`, is a smooth submersion: it is the
-orbit projection of the orbit fibre product read through the identification of points. -/
+/-- The map $`\Psi^{-1}(0) \to \mu^{-1}(c) / G_c`, $`(x, g G_c) \mapsto [g^{-1} \cdot x]`, is a
+smooth submersion: it is the orbit projection of the orbit fibre product read through the
+identification of points. -/
 theorem isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph :
     letI := (h.prod_neg_coadjointOrbitForm c).levelSubMulActionChartedSpace 0
       (h.forall_differential_surjective_prod_neg_coadjointOrbitForm hreg) hn₀
@@ -446,13 +486,15 @@ theorem isSubmersion_orbitFiberProductProj_comp_levelDiffeomorph :
   exact (h.isSubmersion_orbitFiberProductProj hreg hn d b).comp_diffeomorph
     (h.levelDiffeomorphOrbitFiberProduct hreg hn₀ b) (by simp)
 
-/-- **The reduced form on the zero level of the shifting moment map.** With the hypotheses of the
-Marsden–Weinstein–Meyer theorem at `c`, and for an action of `G` preserving `σ`, let `η` be a
-reduced form of `μ⁻¹(c) ⧸ G_c`, `π^* η = i^* σ`. Then `η` pulls back along the map
-`Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c`, `(x, g G_c) ↦ [g⁻¹ • x]`, to the restriction of the form
-`σ ⊞ (-ω_KKS)` of `M × O⁻` to the zero level `Ψ⁻¹(0)` of the shifting moment map. So this map is
-a presentation of the reduction of `M × O⁻` at zero, with reduced form `η`. Neither closedness nor
-nondegeneracy of `σ` or `η` is needed. -/
+/-- *The reduced form on the zero level of the shifting moment map.* With the hypotheses of the
+Marsden–Weinstein–Meyer theorem at {lean}`c`, and for an action of {lean}`G` preserving {lean}`σ`,
+let {lean}`η` be a reduced form of $`\mu^{-1}(c) / G_c`, $`\pi^* \eta = i^* \sigma`. Then {lean}`η`
+pulls back along the map $`\Psi^{-1}(0) \to \mu^{-1}(c) / G_c`,
+$`(x, g G_c) \mapsto [g^{-1} \cdot x]`, to the restriction of the form
+$`\sigma \boxplus (-\omega_{\mathrm{KKS}})` of $`M \times O^-` to the zero level $`\Psi^{-1}(0)` of
+the shifting moment map. So this map is a presentation of the reduction of $`M \times O^-` at zero,
+with reduced form {lean}`η`. Neither closedness nor nondegeneracy of {lean}`σ` or {lean}`η` is
+needed. -/
 theorem mpullback_orbitFiberProductProj_comp_levelDiffeomorph
     -- The basis is bound here rather than taken from the section: the unused section variable
     -- check searches the statement for each section variable without caching, and `κ`, its
@@ -517,9 +559,10 @@ theorem mpullback_orbitFiberProductProj_comp_levelDiffeomorph
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The fibres of `(x, g G_c) ↦ [g⁻¹ • x]` on the zero level of the shifting moment map are the
-`G`-orbits**: two points of `Ψ⁻¹(0)` have the same image in `μ⁻¹(c) ⧸ G_c` exactly when some
-element of `G` carries the second to the first in `M × O`. -/
+/-- *The fibres of $`(x, g G_c) \mapsto [g^{-1} \cdot x]` on the zero level of the shifting moment
+map are the {lean}`G`-orbits*: two points of $`\Psi^{-1}(0)` have the same image in
+$`\mu^{-1}(c) / G_c` exactly when some element of {lean}`G` carries the second to the first in
+$`M \times O`. -/
 theorem orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul
     (p p' : (h.prod_neg_coadjointOrbitForm c).levelSubMulAction 0) :
     h.orbitFiberProductProj c b (h.levelDiffeomorphOrbitFiberProduct hreg hn₀ b p) =
@@ -535,8 +578,8 @@ theorem orbitFiberProductProj_levelDiffeomorph_eq_iff_exists_smul
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- The fibres of `(x, g G_c) ↦ [g⁻¹ • x]` on the zero level of the shifting moment map are the
-orbits of the coadjoint stabilizer `G_0`, which is all of `G`. -/
+/-- The fibres of $`(x, g G_c) \mapsto [g^{-1} \cdot x]` on the zero level of the shifting moment
+map are the orbits of the coadjoint stabilizer $`G_0`, which is all of {lean}`G`. -/
 private theorem orbitFiberProductProj_levelDiffeomorph_eq_iff
     (p p' : (h.prod_neg_coadjointOrbitForm c).levelSubMulAction 0) :
     h.orbitFiberProductProj c b (h.levelDiffeomorphOrbitFiberProduct hreg hn₀ b p) =
@@ -550,19 +593,20 @@ private theorem orbitFiberProductProj_levelDiffeomorph_eq_iff
     exact ⟨k, rfl⟩
 
 variable (c) in
-/-- **The shifting diffeomorphism of reduced spaces.** With the hypotheses of the
-Marsden–Weinstein–Meyer theorem at `c` (`G` acts properly on `M`, `c` is a regular value of the
-coadjoint-equivariant moment map `μ`, and `G_c`, with the Lie group structure `d`, acts freely on
-the level `μ⁻¹(c)`), and any Lie group structure `d₀` on the coadjoint stabilizer `G_0` of zero,
-the map
+/-- *The shifting diffeomorphism of reduced spaces.* With the hypotheses of the
+Marsden–Weinstein–Meyer theorem at {lean}`c` ({lean}`G` acts properly on {lean}`M`, {lean}`c` is a
+regular value of the coadjoint-equivariant moment map {lean}`μ`, and $`G_c`, with the Lie group
+structure {lean}`d`, acts freely on the level $`\mu^{-1}(c)`), and any Lie group structure
+{lean}`d₀` on the coadjoint stabilizer $`G_0` of zero, the map
 
-`Φ : Ψ⁻¹(0) ⧸ G_0 ≃ μ⁻¹(c) ⧸ G_c`, `Φ [(x, g G_c)] = [g⁻¹ • x]`
+$`\Phi : \Psi^{-1}(0) / G_0 \simeq \mu^{-1}(c) / G_c`, $`\Phi [(x, g G_c)] = [g^{-1} \cdot x]`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_mk`) is a
-diffeomorphism from the reduced space of `M × O⁻` at zero, for the shifting moment map
-`Ψ(x, o) = μ(x) - ι_O(o)`, onto the reduced space of `M` at `c`. Its inverse sends `[z]` to the
-orbit of `(z, G_c)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_symm_mk`). -/
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_mk`) is a
+diffeomorphism from the reduced space of $`M \times O^-` at zero, for the shifting moment map
+$`\Psi(x, o) = \mu(x) - \iota_O(o)`, onto the reduced space of {lean}`M` at {lean}`c`. Its inverse
+sends $`[z]` to the orbit of $`(z, G_c)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph_symm_mk`).
+-/
 def shiftingReducedSpaceDiffeomorph :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := h.isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm (c := c)
@@ -593,10 +637,11 @@ def shiftingReducedSpaceDiffeomorph :
       (h.levelDiffeomorphOrbitFiberProduct hreg hn₀ _).surjective)
     (h.orbitFiberProductProj_levelDiffeomorph_eq_iff hreg hn₀ _)
 
-/-- **The shifting diffeomorphism on a point of the zero level**: `Φ [p] = q_W (j p)`, where `j`
-identifies `Ψ⁻¹(0)` with the orbit fibre product `W_O`, read in any basis `b` of `𝔤`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`), and
-`q_W (x, g G_c) = [g⁻¹ • x]` is the orbit projection of the orbit fibre product. -/
+/-- *The shifting diffeomorphism on a point of the zero level*: $`\Phi([p]) = q_W(j(p))`, where $`j`
+identifies $`\Psi^{-1}(0)` with the orbit fibre product $`W_O`, read in any basis {lean}`b` of
+$`\mathfrak{g}`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`), and
+$`q_W(x, g G_c) = [g^{-1} \cdot x]` is the orbit projection of the orbit fibre product. -/
 theorem shiftingReducedSpaceDiffeomorph_quotientMk
     (p : (h.prod_neg_coadjointOrbitForm c).levelSubMulAction 0) :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -635,10 +680,11 @@ theorem shiftingReducedSpaceDiffeomorph_quotientMk
     h.orbitFiberProductProj_eq _ _ ((QuotientGroup.out_eq' _).trans (congrArg Prod.snd hb).symm)]
   exact congrArg _ (Subtype.ext (congrArg (fun y ↦ (p.val.2.out)⁻¹ • y.1) (hfin.trans hb.symm)))
 
-/-- **The shifting diffeomorphism on the zero level**: `Φ ∘ π₀ = q_W ∘ j`, where `π₀` is the orbit
-projection of `Ψ⁻¹(0)`, `j` identifies `Ψ⁻¹(0)` with the orbit fibre product `W_O`, read in any
-basis `b` of `𝔤` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`),
-and `q_W (x, g G_c) = [g⁻¹ • x]` is the orbit projection of the orbit fibre product. -/
+/-- *The shifting diffeomorphism on the zero level*: $`\Phi \circ \pi_0 = q_W \circ j`, where
+$`\pi_0` is the orbit projection of $`\Psi^{-1}(0)`, $`j` identifies $`\Psi^{-1}(0)` with the orbit
+fibre product $`W_O`, read in any basis {lean}`b` of $`\mathfrak{g}`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`), and
+$`q_W(x, g G_c) = [g^{-1} \cdot x]` is the orbit projection of the orbit fibre product. -/
 theorem shiftingReducedSpaceDiffeomorph_comp_quotientMk :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := h.isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm (c := c)
@@ -654,9 +700,10 @@ theorem shiftingReducedSpaceDiffeomorph_comp_quotientMk :
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **The map `Ψ⁻¹(0) → μ⁻¹(c) ⧸ G_c` on an explicit point**: `q_W (j (x, g G_c)) = [g⁻¹ • x]`,
-where `j` identifies `Ψ⁻¹(0)` with the orbit fibre product `W_O`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`). -/
+/-- *The map $`\Psi^{-1}(0) \to \mu^{-1}(c) / G_c` on an explicit point*:
+$`q_W(j(x, g G_c)) = [g^{-1} \cdot x]`, where $`j` identifies $`\Psi^{-1}(0)` with the orbit fibre
+product $`W_O`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelDiffeomorphOrbitFiberProduct`). -/
 @[simp]
 theorem orbitFiberProductProj_levelDiffeomorphOrbitFiberProduct_mk (x : M) (g : G)
     (hx : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)) :
@@ -675,7 +722,7 @@ theorem orbitFiberProductProj_levelDiffeomorphOrbitFiberProduct_mk (x : M) (g : 
       (congrArg Prod.snd (h.coe_levelDiffeomorphOrbitFiberProduct hreg hn₀ _ ⟨_, hx⟩)).symm]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- **The formula for the shifting diffeomorphism**: `Φ [(x, g G_c)] = [g⁻¹ • x]`. -/
+/-- *The formula for the shifting diffeomorphism*: $`\Phi [(x, g G_c)] = [g^{-1} \cdot x]`. -/
 @[simp]
 theorem shiftingReducedSpaceDiffeomorph_mk (x : M) (g : G)
     (hx : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c)) :
@@ -701,8 +748,8 @@ theorem shiftingReducedSpaceDiffeomorph_mk (x : M) (g : G)
       (Module.finBasis ℝ (GroupLieAlgebra I G)),
     orbitFiberProductProj_levelDiffeomorphOrbitFiberProduct_mk]
 
-/-- **The inverse of the shifting diffeomorphism** sends the orbit `[z]` of a point `z` of the
-level `μ⁻¹(c)` to the orbit of `(z, G_c)`. -/
+/-- *The inverse of the shifting diffeomorphism* sends the orbit $`[z]` of a point {lean}`z` of the
+level $`\mu^{-1}(c)` to the orbit of $`(z, G_c)`. -/
 @[simp]
 theorem shiftingReducedSpaceDiffeomorph_symm_mk (z : h.levelSubMulAction c) :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -724,9 +771,9 @@ theorem shiftingReducedSpaceDiffeomorph_symm_mk (z : h.levelSubMulAction c) :
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- Along the section `z ↦ (z, G_c)` of the zero level of the shifting map over the level
-`μ⁻¹(c)`, the form `σ ⊞ (-ω_KKS)` of `M × O` pulls back to the restriction of `σ`, since the second
-component of the section is constant. -/
+/-- Along the section $`z \mapsto (z, G_c)` of the zero level of the shifting map over the level
+$`\mu^{-1}(c)`, the form $`\sigma \boxplus (-\omega_{\mathrm{KKS}})` of $`M \times O` pulls back to
+the restriction of {lean}`σ`, since the second component of the section is constant. -/
 private theorem mpullback_prodMk_one_prod_neg_coadjointOrbitForm :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     haveI := h.isManifold_levelSubMulAction hreg hn
@@ -746,18 +793,20 @@ private theorem mpullback_prodMk_one_prod_neg_coadjointOrbitForm :
   rw [SmoothForm.coe_mpullback]
   exact mpullback_const two_ne_zero _ _
 
-/-- **The shifting theorem.** Let a Lie group `G` act smoothly and properly on `(M, σ)` with
-coadjoint-equivariant moment map `μ`, let `c` be a regular value of `μ` at which `G_c` acts freely
-on the level, and let `O = G ⧸ G_c` be the coadjoint orbit of `c`, with its
-Kirillov–Kostant–Souriau form `ω_KKS`. Reduction of `M` at `c` is reduction at zero of
-`M × O⁻ = (M × O, σ ⊞ (-ω_KKS))`, for the shifting moment map `Ψ(x, o) = μ(x) - ι_O(o)`: the
-diffeomorphism `[(x, g G_c)] ↦ [g⁻¹ • x]` of reduced spaces
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph`) pulls a reduced
-form `η` of `μ⁻¹(c) ⧸ G_c`, characterized by `π^* η = i^* σ`, back to the reduced form `η₀` of
-`Ψ⁻¹(0) ⧸ G`, characterized by `π₀^* η₀ = i₀^* (σ ⊞ (-ω_KKS))`. In particular the
-Marsden–Weinstein–Meyer reduced spaces of `M` at `c` and of `M × O⁻` at zero are symplectomorphic.
-Neither closedness nor nondegeneracy of `σ`, nor invariance of `σ`, is needed for this
-comparison. -/
+/-- *The shifting theorem.* Let a Lie group {lean}`G` act smoothly and properly on $`(M, \sigma)`
+with coadjoint-equivariant moment map {lean}`μ`, let {lean}`c` be a regular value of {lean}`μ` at
+which $`G_c` acts freely on the level, and let $`O = G / G_c` be the coadjoint orbit of {lean}`c`,
+with its Kirillov–Kostant–Souriau form $`\omega_{\mathrm{KKS}}`. Reduction of {lean}`M` at {lean}`c`
+is reduction at zero of $`M \times O^- = (M \times O, \sigma \boxplus (-\omega_{\mathrm{KKS}}))`,
+for the shifting moment map $`\Psi(x, o) = \mu(x) - \iota_O(o)`: the diffeomorphism
+$`[(x, g G_c)] \mapsto [g^{-1} \cdot x]` of reduced spaces
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph`) pulls a
+reduced form {lean}`η` of $`\mu^{-1}(c) / G_c`, characterized by $`\pi^* \eta = i^* \sigma`, back to
+the reduced form {lean}`η₀` of $`\Psi^{-1}(0) / G`, characterized by
+$`\pi_0^* \eta_0 = i_0^* (\sigma \boxplus (-\omega_{\mathrm{KKS}}))`. In particular the
+Marsden–Weinstein–Meyer reduced spaces of {lean}`M` at {lean}`c` and of $`M \times O^-` at zero are
+symplectomorphic. Neither closedness nor nondegeneracy of {lean}`σ`, nor invariance of {lean}`σ`, is
+needed for this comparison. -/
 theorem mpullback_shiftingReducedSpaceDiffeomorph :
     haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     haveI := h.isCancelSMul_levelSubMulAction_prod_neg_coadjointOrbitForm (c := c)
@@ -832,13 +881,15 @@ theorem mpullback_shiftingReducedSpaceDiffeomorph :
       (h.shiftingReducedSpaceDiffeomorph c hreg hn d hn₀ d₀).symm.contMDiff hΦj
   rw [← hsymm, SmoothForm.mpullback_mpullback_symm]
 
-/-- **The shifting diffeomorphism carries reduced forms at `c` to reduced forms at zero.** With
-the hypotheses of the Marsden–Weinstein–Meyer theorem at `c`, and for an action of `G` preserving
-`σ`, let `η` be a reduced form of `μ⁻¹(c) ⧸ G_c`, `π^* η = i^* σ`. Then its pullback `Φ^* η` along
-the shifting diffeomorphism `Φ : Ψ⁻¹(0) ⧸ G_0 ≃ μ⁻¹(c) ⧸ G_c`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph`) is a reduced
-form of `M × O⁻` at zero: `π₀^* (Φ^* η) = i₀^* (σ ⊞ (-ω_KKS))`. Neither closedness nor
-nondegeneracy of `σ` or `η` is needed. -/
+/-- *The shifting diffeomorphism carries reduced forms at {lean}`c` to reduced forms at zero.* With
+the hypotheses of the Marsden–Weinstein–Meyer theorem at {lean}`c`, and for an action of {lean}`G`
+preserving {lean}`σ`, let {lean}`η` be a reduced form of $`\mu^{-1}(c) / G_c`,
+$`\pi^* \eta = i^* \sigma`. Then its pullback $`\Phi^* \eta` along the shifting diffeomorphism
+$`\Phi : \Psi^{-1}(0) / G_0 \simeq \mu^{-1}(c) / G_c`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.shiftingReducedSpaceDiffeomorph`) is a reduced
+form of $`M \times O^-` at zero:
+$`\pi_0^* (\Phi^* \eta) = i_0^* (\sigma \boxplus (-\omega_{\mathrm{KKS}}))`. Neither closedness nor
+nondegeneracy of {lean}`σ` or {lean}`η` is needed. -/
 theorem mpullback_quotientMk_mpullback_shiftingReducedSpaceDiffeomorph
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :

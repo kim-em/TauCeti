@@ -16,76 +16,83 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.MomentMap
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.Geometry.Lie.Subgroup.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction at zero
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`, so that the orbit
-projection `Q → Q ⧸ G` is a smooth submersion whose vertical tangent vectors are the orbit
-directions `𝔤 · q` (`ProperSMul.isSubmersion_quotientMk`, `ProperSMul.ker_mfderiv_quotientMk`). The
-cotangent-lifted action of `G` on `T*Q` has the moment map `⟨μ(q, p), ξ⟩ = p(ξ_Q(q))`
-(`TauCeti.CotangentBundle.momentMap`). This file proves the ingredients of the model case
-`T*Q //₀ G ≅ T*(Q ⧸ G)` of cotangent bundle reduction: a reduction map `Ψ` from the zero level
-`μ⁻¹(0)` onto `T*(Q ⧸ G)` whose fibres are exactly the `G`-orbits, and which pulls the canonical
-symplectic form of `T*(Q ⧸ G)` back to that of `T*Q` along smooth families in `μ⁻¹(0)`. The map
-descended to the reduced space `μ⁻¹(0) ⧸ G`, and the symplectomorphism with `T*(Q ⧸ G)`, are in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.ReducedSpace`.
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`, so that the orbit
+projection $`Q \to Q / G` is a smooth submersion whose vertical tangent vectors are the orbit
+directions $`\mathfrak{g} \cdot q` ({name}`ProperSMul.isSubmersion_quotientMk`,
+{name}`ProperSMul.ker_mfderiv_quotientMk`). The cotangent-lifted action of $`G` on $`T\cdot Q` has
+the moment map $`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))`
+({name}`TauCeti.CotangentBundle.momentMap`). This file proves the ingredients of the model case
+$`T^*Q /\!\!/_0 G \cong T^*(Q / G)` of cotangent bundle reduction: a reduction map $`\Psi` from the
+zero level $`\mu^{-1}(0)` onto $`T\cdot(Q / G)` whose fibres are exactly the $`G`-orbits, and which
+pulls the canonical symplectic form of $`T\cdot(Q / G)` back to that of $`T\cdot Q` along smooth
+families in $`\mu^{-1}(0)`. The map descended to the reduced space $`\mu^{-1}(0) / G`, and the
+symplectomorphism with $`T\cdot(Q / G)`, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.ReducedSpace`.
 
-Most statements are made for a map `ρ : Q → B` with the properties of the orbit projection that
-they use, and the final section applies them to the orbit projection itself. Write `Ψ` for the
-reduction map below.
+Most statements are made for a map $`\rho : Q \to B` with the properties of the orbit projection
+that they use, and the final section applies them to the orbit projection itself. Write $`\Psi` for
+the reduction map below.
 
-* **Horizontal covectors.** A covector `p` at `q` lies in `μ⁻¹(0)` exactly when it vanishes on the
-  orbit directions, that is on `ker dρ_q`
-  (`TauCeti.CotangentBundle.momentMap_eq_zero_iff_of_ker_eq`). Such a covector is the pullback
-  `p = p' ∘ dρ_q` of a covector `p'` at `ρ q`
-  (`TauCeti.CotangentBundle.momentMap_eq_zero_iff_exists_cotangentRel`), and of only one
-  (`TauCeti.CotangentBundle.eq_reductionMap_of_cotangentRel`); in terms of the cotangent
-  relation of `ρ`, `(q, p)` is related to `(ρ q, p')`. If `ρ = e ∘ π` for a diffeomorphism `e`,
-  the cotangent lift of `e` carries reduced covectors along `π` to those along `ρ`
-  (`Diffeomorph.cotangent_reductionMap`).
-* **The reduction map.** The map `(q, p) ↦ (ρ q, p ∘ R)`, for a right inverse `R` of `dρ_q`
-  (`TauCeti.CotangentBundle.reductionMap`), sends a horizontal covector to that `p'`
-  (`TauCeti.CotangentBundle.cotangentRel_reductionMap`); off the horizontal covectors its value
-  depends on the choice of `R` and carries no meaning. On `μ⁻¹(0)` it is invariant under `G`
-  (`TauCeti.CotangentBundle.reductionMap_smul`), its fibres are exactly the `G`-orbits
-  (`TauCeti.CotangentBundle.reductionMap_eq_reductionMap_iff`), and it is onto `T*B`
-  (`TauCeti.CotangentBundle.exists_momentMap_eq_zero_and_reductionMap_eq`).
-* **Smoothness.** If `ρ` is a smooth submersion with boundaryless source, the reduction map is
+* *Horizontal covectors.* A covector $`p` at $`q` lies in $`\mu^{-1}(0)` exactly when it vanishes on
+  the orbit directions, that is on $`\ker d\rho_q`
+  ({forward}`TauCeti.CotangentBundle.momentMap_eq_zero_iff_of_ker_eq`). Such a covector is the
+  pullback $`p = p' \circ d\rho_q` of a covector $`p'` at $`\rho q`
+  ({forward}`TauCeti.CotangentBundle.momentMap_eq_zero_iff_exists_cotangentRel`), and of only one
+  ({forward}`TauCeti.CotangentBundle.eq_reductionMap_of_cotangentRel`); in terms of the cotangent
+  relation of $`\rho`, $`(q, p)` is related to $`(\rho q, p')`. If $`\rho = e \circ \pi` for a
+  diffeomorphism $`e`, the cotangent lift of $`e` carries reduced covectors along $`\pi` to those
+  along $`\rho` ({forward}`Diffeomorph.cotangent_reductionMap`).
+* *The reduction map.* The map $`(q, p) \mapsto (\rho q, p \circ R)`, for a right inverse $`R` of
+  $`d\rho_q` ({forward}`TauCeti.CotangentBundle.reductionMap`), sends a horizontal covector to that
+  $`p'` ({forward}`TauCeti.CotangentBundle.cotangentRel_reductionMap`); off the horizontal covectors
+  its value depends on the choice of $`R` and carries no meaning. On $`\mu^{-1}(0)` it is invariant
+  under $`G` ({forward}`TauCeti.CotangentBundle.reductionMap_smul`), its fibres are exactly the
+  $`G`-orbits ({forward}`TauCeti.CotangentBundle.reductionMap_eq_reductionMap_iff`), and it is onto
+  $`T\cdot B` ({forward}`TauCeti.CotangentBundle.exists_momentMap_eq_zero_and_reductionMap_eq`).
+* *Smoothness.* If $`\rho` is a smooth submersion with boundaryless source, the reduction map is
   smooth along every smooth family of horizontal covectors
-  (`TauCeti.CotangentBundle.contMDiffAt_reductionMap_comp`): near any point it agrees with the
-  pullback of covectors along a smooth family of local sections of `ρ`.
-* **Descent of the tautological forms.** Along such a family `f`, the reduction map pulls the
-  Liouville form `λ` of `T*B` back to that of `T*Q`, `(Ψ ∘ f)^* λ_B = f^* λ_Q`
-  (`TauCeti.CotangentBundle.mpullback_reductionMap_comp_liouvilleForm`), and likewise the canonical
-  symplectic forms `ω = -dλ`
-  (`TauCeti.CotangentBundle.mpullback_reductionMap_comp_symplecticForm`). Applied to smooth
-  parametrizations of pieces of `μ⁻¹(0)`, this says that the restriction of `ω_Q` to the zero level,
-  the form that the reduced symplectic form of `μ⁻¹(0) ⧸ G` descends, is the pullback of
-  `ω_(Q ⧸ G)` along `Ψ`.
-* **Residual symmetries.** If a group `R` acts on `B` and `ρ (g • q) = φ g • ρ q` for a
-  homomorphism `φ : G →* R`, for instance the projection to `G ⧸ N` when `ρ` is the orbit
-  projection of a normal subgroup `N`, the reduction map intertwines the cotangent-lifted actions,
-  `Ψ (g • z) = φ g • Ψ z` on horizontal covectors
-  (`TauCeti.CotangentBundle.reductionMap_smul_of_apply_smul`), and it intertwines the cotangent
-  moment maps: `μ_R (Ψ z) ∘ dφ = μ_G z`
-  (`TauCeti.CotangentBundle.momentMap_reductionMap_comp_groupLieAlgebraMap`). These are the
+  ({forward}`TauCeti.CotangentBundle.contMDiffAt_reductionMap_comp`): near any point it agrees with
+  the pullback of covectors along a smooth family of local sections of $`\rho`.
+* *Descent of the tautological forms.* Along such a family $`f`, the reduction map pulls the
+  Liouville form $`\lambda` of $`T\cdot B` back to that of $`T\cdot Q`,
+  $`(\Psi \circ f)^* \lambda_B = f^* \lambda_Q`
+  ({forward}`TauCeti.CotangentBundle.mpullback_reductionMap_comp_liouvilleForm`), and likewise the
+  canonical symplectic forms $`\omega = -d\lambda`
+  ({forward}`TauCeti.CotangentBundle.mpullback_reductionMap_comp_symplecticForm`). Applied to smooth
+  parametrizations of pieces of $`\mu^{-1}(0)`, this says that the restriction of $`\omega_Q` to the
+  zero level, the form that the reduced symplectic form of $`\mu^{-1}(0) / G` descends, is the
+  pullback of $`\omega_{Q / G}` along $`\Psi`.
+* *Residual symmetries.* If a group $`R` acts on $`B` and
+  $`\rho (g \cdot q) = \varphi g \cdot \rho q` for a homomorphism $`\varphi : G \to R`, for instance
+  the projection to $`G / N` when $`\rho` is the orbit projection of a normal subgroup $`N`, the
+  reduction map intertwines the cotangent-lifted actions,
+  $`\Psi (g \cdot z) = \varphi g \cdot \Psi z` on horizontal covectors
+  ({forward}`TauCeti.CotangentBundle.reductionMap_smul_of_apply_smul`), and it intertwines the
+  cotangent moment maps: $`\mu_R(\Psi(z)) \circ d\varphi = \mu_G(z)`
+  ({forward}`TauCeti.CotangentBundle.momentMap_reductionMap_comp_groupLieAlgebraMap`). These are the
   residual data of cotangent reduction in stages.
 
 For the orbit projection of a free proper action, all these hypotheses hold
-(`ProperSMul.reductionMap_eq_reductionMap_iff_quotientMk`,
-`ProperSMul.exists_momentMap_eq_zero_and_reductionMap_eq_quotientMk`,
-`ProperSMul.mpullback_reductionMap_comp_symplecticForm_quotientMk`). The model space of
-`T*(Q ⧸ G)` has dimension `2 (dim Q - dim G)`, and so does the model space of the
-Marsden–Weinstein–Meyer reduced space of `T*Q` at any value `ν` fixed by `𝔤`, in particular at zero
-(`TauCeti.CotangentBundle.finrank_quotientModelSpace_level`).
+({forward}`ProperSMul.reductionMap_eq_reductionMap_iff_quotientMk`,
+{forward}`ProperSMul.exists_momentMap_eq_zero_and_reductionMap_eq_quotientMk`,
+{forward}`ProperSMul.mpullback_reductionMap_comp_symplecticForm_quotientMk`). The model space of
+$`T\cdot(Q / G)` has dimension $`2(\dim Q - \dim G)`, and so does the model space of the
+Marsden–Weinstein–Meyer reduced space of $`T\cdot Q` at any value $`\nu` fixed by $`\mathfrak{g}`,
+in particular at zero ({forward}`TauCeti.CotangentBundle.finrank_quotientModelSpace_level`).
 
 ## References
 
 * Jerrold Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 2
   (cotangent bundle reduction, in particular at zero).
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   Springer, 1999, Section 12.1 (momentum maps of cotangent lifts).
 -/
 
@@ -110,35 +117,38 @@ section Descent
 
 open Classical in
 variable (I IB ρ) in
-/-- The **reduction map** `(q, p) ↦ (ρ q, p ∘ R)` from `T*Q` to `T*B`, where `R` is a chosen
-continuous right inverse of `dρ_q` (and the covector is zero if there is none). On a covector `p`
-vanishing on `ker dρ_q` it does not depend on `R`: it is the unique covector `p'` at `ρ q` with
-`p = p' ∘ dρ_q` (`TauCeti.CotangentBundle.cotangentRel_reductionMap`). Elsewhere its value carries
-no meaning. -/
+/-- The *reduction map* $`(q, p) \mapsto (\rho q, p \circ R)` from $`T\cdot Q` to $`T\cdot B`, where
+$`R` is a chosen continuous right inverse of $`d\rho_q` (and the covector is zero if there is none).
+On a covector $`p` vanishing on $`\ker d\rho_q` it does not depend on $`R`: it is the unique
+covector $`p'` at $`\rho q` with $`p = p' \circ d\rho_q`
+({forward}`TauCeti.CotangentBundle.cotangentRel_reductionMap`). Elsewhere its value carries no
+meaning. -/
 def reductionMap (z : CotangentBundle I Q) : CotangentBundle IB B :=
   TotalSpace.mk' (EB →L[ℝ] ℝ) (ρ z.proj)
     (if h : (mfderiv I IB ρ z.proj).HasRightInverse then z.snd ∘L h.rightInverse else 0)
 
-/-- The reduction map lies over `ρ`. -/
+/-- The reduction map lies over {lean}`ρ`. -/
 @[simp]
 theorem proj_reductionMap (z : CotangentBundle I Q) : (reductionMap I IB ρ z).proj = ρ z.proj :=
   (rfl)
 
-/-- Where `dρ_q` has a continuous right inverse, the reduction map composes the covector with the
-chosen one. -/
+/-- Where $`d\rho_q` has a continuous right inverse, the reduction map composes the covector with
+the chosen one. -/
 theorem reductionMap_snd {z : CotangentBundle I Q} (hρ : (mfderiv I IB ρ z.proj).HasRightInverse) :
     (reductionMap I IB ρ z).snd = z.snd ∘L hρ.rightInverse :=
   dite_eq_left hρ
 
-/-- Where `dρ_q` has a continuous right inverse `R`, the reduction map evaluates as `p ∘ R`. -/
+/-- Where $`d\rho_q` has a continuous right inverse $`R`, the reduction map evaluates as
+$`p \circ R`.
+-/
 theorem reductionMap_snd_apply {z : CotangentBundle I Q}
     (hρ : (mfderiv I IB ρ z.proj).HasRightInverse) (w : TangentSpace IB (ρ z.proj)) :
     (reductionMap I IB ρ z).snd w = z.snd (hρ.rightInverse w) := by
   rw [reductionMap_snd hρ]
   rfl
 
-/-- On a covector `p` at `q` vanishing on `ker dρ_q`, the reduced covector `p'` satisfies
-`p' (dρ_q v) = p v`. -/
+/-- On a covector $`p` at $`q` vanishing on $`\ker d\rho_q`, the reduced covector $`p'` satisfies
+$`p'(d\rho_q(v)) = p(v)`. -/
 theorem reductionMap_snd_apply_mfderiv {z : CotangentBundle I Q}
     (hρ : (mfderiv I IB ρ z.proj).HasRightInverse)
     (hz : ∀ v, mfderiv I IB ρ z.proj v = 0 → z.snd v = 0) (v : TangentSpace I z.proj) :
@@ -147,8 +157,8 @@ theorem reductionMap_snd_apply_mfderiv {z : CotangentBundle I Q}
   refine hz _ ?_
   rw [map_sub, hρ.rightInverse_rightInverse, sub_self]
 
-/-- **The reduced covector is related to the original one.** A covector `p` at `q` vanishing on
-`ker dρ_q` is the pullback of its reduced covector: `p = p' ∘ dρ_q`. -/
+/-- *The reduced covector is related to the original one.* A covector $`p` at $`q` vanishing on
+$`\ker d\rho_q` is the pullback of its reduced covector: $`p = p' \circ d\rho_q`. -/
 theorem cotangentRel_reductionMap {z : CotangentBundle I Q}
     (hρ : (mfderiv I IB ρ z.proj).HasRightInverse)
     (hz : ∀ v, mfderiv I IB ρ z.proj v = 0 → z.snd v = 0) :
@@ -156,8 +166,8 @@ theorem cotangentRel_reductionMap {z : CotangentBundle I Q}
   (cotangentRel_iff I IB ρ _ _).2
     ⟨rfl, ContinuousLinearMap.ext fun v ↦ (reductionMap_snd_apply_mfderiv hρ hz v).symm⟩
 
-/-- **Uniqueness of the reduced covector.** If `dρ_q` has a continuous right inverse, every
-covector at `ρ q` whose pullback is `p` is the reduced covector. -/
+/-- *Uniqueness of the reduced covector.* If $`d\rho_q` has a continuous right inverse, every
+covector at $`\rho q` whose pullback is $`p` is the reduced covector. -/
 theorem eq_reductionMap_of_cotangentRel {z : CotangentBundle I Q} {w : CotangentBundle IB B}
     (hρ : (mfderiv I IB ρ z.proj).HasRightInverse) (h : cotangentRel I IB ρ z w) :
     w = reductionMap I IB ρ z := by
@@ -166,8 +176,10 @@ theorem eq_reductionMap_of_cotangentRel {z : CotangentBundle I Q} {w : Cotangent
   refine ext rfl fun v ↦ ?_
   rw [reductionMap_snd_apply hρ, cotangentRel_snd_apply h, hρ.rightInverse_rightInverse]
 
-/-- If `dρ_q` has a continuous right inverse, a covector `p` at `q` is related to a covector at
-`ρ q` exactly when `p` vanishes on `ker dρ_q`, and that covector is then the reduced covector. -/
+/-- If $`d\rho_q` has a continuous right inverse, a covector $`p` at $`q` is related to a covector
+at $`\rho q` exactly when $`p` vanishes on $`\ker d\rho_q`, and that covector is then the reduced
+covector.
+-/
 theorem cotangentRel_iff_eq_reductionMap {z : CotangentBundle I Q} {w : CotangentBundle IB B}
     (hρ : (mfderiv I IB ρ z.proj).HasRightInverse) :
     cotangentRel I IB ρ z w ↔
@@ -180,9 +192,9 @@ theorem cotangentRel_iff_eq_reductionMap {z : CotangentBundle I Q} {w : Cotangen
   · rintro ⟨hz, rfl⟩
     exact cotangentRel_reductionMap hρ hz
 
-/-- **The reduced covector through a local section.** Let `σ` be a map through `q` that is a right
-inverse of `ρ` near `ρ q`. For a covector `p` at `q` vanishing on `ker dρ_q`, the reduced covector
-is the pullback `p ∘ dσ_(ρ q)`. -/
+/-- *The reduced covector through a local section.* Let {lean}`σ` be a map through $`q` that is a
+right inverse of {lean}`ρ` near $`\rho q`. For a covector $`p` at $`q` vanishing on $`\ker d\rho_q`,
+the reduced covector is the pullback $`p \circ d\sigma_{\rho(q)}`. -/
 theorem reductionMap_eq_mk_comp_mfderiv {z : CotangentBundle I Q} {σ : B → Q}
     (hσ : σ (ρ z.proj) = z.proj) (hσd : MDifferentiableAt IB I σ (ρ z.proj))
     (hρd : MDifferentiableAt I IB ρ z.proj) (hρσ : ρ ∘ σ =ᶠ[𝓝 (ρ z.proj)] id)
@@ -202,9 +214,9 @@ theorem reductionMap_eq_mk_comp_mfderiv {z : CotangentBundle I Q} {σ : B → Q}
   -- The right-hand side is `z.2 (dσ (dρ v))`, the second component of `TotalSpace.mk'` applied.
   exact h0
 
-/-- **Reduced covectors and diffeomorphisms of the base.** If `ρ = e ∘ ψ` for a diffeomorphism
-`e : B' ≃ B`, the cotangent lift of `e` sends the reduced covector along `ψ` of a covector vanishing
-on `ker dψ_q` to its reduced covector along `ρ`. -/
+/-- *Reduced covectors and diffeomorphisms of the base.* If $`\rho = e \circ \psi` for a
+diffeomorphism $`e : B' \simeq B`, the cotangent lift of {lean}`e` sends the reduced covector along
+{lean}`ψ` of a covector vanishing on $`\ker d\psi_q` to its reduced covector along {lean}`ρ`. -/
 theorem _root_.Diffeomorph.cotangent_reductionMap {EB' HB' : Type*} [NormedAddCommGroup EB']
     [NormedSpace ℝ EB'] [TopologicalSpace HB'] {IB' : ModelWithCorners ℝ EB' HB'} {B' : Type*}
     [TopologicalSpace B'] [ChartedSpace HB' B'] [IsManifold IB' 2 B'] [IsManifold IB 2 B]
@@ -228,7 +240,7 @@ section Smooth
 variable [IsManifold I ∞ Q] [IsManifold IB ∞ B] [I.Boundaryless]
 
 /-- Near every covector, the reduction map agrees on horizontal covectors with a smooth map: the
-pullback of covectors along a smooth family of local sections of `ρ`. -/
+pullback of covectors along a smooth family of local sections of {lean}`ρ`. -/
 private theorem exists_contMDiffAt_eventuallyEq_reductionMap (hρ : IsSubmersion I IB ∞ ρ)
     (z₀ : CotangentBundle I Q) :
     ∃ Ψ : CotangentBundle I Q → CotangentBundle IB B,
@@ -282,10 +294,10 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   {IX : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
   {m : WithTop ℕ∞}
 
-/-- **The reduction map is smooth along smooth families of horizontal covectors.** If `ρ` is a
-smooth submersion with boundaryless source, and a `C^m` family `f` of covectors on `Q` near `x₀`
-vanishes on the vertical tangent vectors of `ρ`, then the family of reduced covectors of `f x` is
-`C^m` at `x₀`. -/
+/-- *The reduction map is smooth along smooth families of horizontal covectors.* If {lean}`ρ` is a
+smooth submersion with boundaryless source, and a $`C^m` family {lean}`f` of covectors on {lean}`Q`
+near {lean}`x₀` vanishes on the vertical tangent vectors of {lean}`ρ`, then the family of reduced
+covectors of $`f(x)` is $`C^m` at {lean}`x₀`. -/
 theorem contMDiffAt_reductionMap_comp (hρ : IsSubmersion I IB ∞ ρ) {f : X → CotangentBundle I Q}
     {x₀ : X} (hf : ContMDiffAt IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) m f x₀)
     (hz : ∀ᶠ x in 𝓝 x₀, ∀ v, mfderiv I IB ρ (f x).proj v = 0 → (f x).snd v = 0) (hm : m ≤ ∞) :
@@ -295,18 +307,18 @@ theorem contMDiffAt_reductionMap_comp (hρ : IsSubmersion I IB ∞ ρ) {f : X �
   filter_upwards [hf.continuousAt.eventually hΨeq, hz] with x hx hzx
   exact (hx hzx).symm
 
-/-- **The reduction map is smooth along smooth families of horizontal covectors.** The global
-version of `TauCeti.CotangentBundle.contMDiffAt_reductionMap_comp`. -/
+/-- *The reduction map is smooth along smooth families of horizontal covectors.* The global
+version of {name}`TauCeti.CotangentBundle.contMDiffAt_reductionMap_comp`. -/
 theorem contMDiff_reductionMap_comp (hρ : IsSubmersion I IB ∞ ρ) {f : X → CotangentBundle I Q}
     (hf : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) m f)
     (hz : ∀ x v, mfderiv I IB ρ (f x).proj v = 0 → (f x).snd v = 0) (hm : m ≤ ∞) :
     ContMDiff IX (IB.prod 𝓘(ℝ, EB →L[ℝ] ℝ)) m (reductionMap I IB ρ ∘ f) :=
   fun x ↦ contMDiffAt_reductionMap_comp hρ (hf x) (Eventually.of_forall (hz ·)) hm
 
-/-- **Descent of the Liouville form.** For a smooth submersion `ρ` with boundaryless source and a
-smooth family `f` of covectors on `Q` vanishing on the vertical tangent vectors of `ρ`, the
-reduction map pulls the Liouville form of `T*B` back along `f` to the Liouville form of `T*Q`:
-`(Ψ ∘ f)^* λ_B = f^* λ_Q`. -/
+/-- *Descent of the Liouville form.* For a smooth submersion {lean}`ρ` with boundaryless source and
+a smooth family {lean}`f` of covectors on {lean}`Q` vanishing on the vertical tangent vectors of
+{lean}`ρ`, the reduction map pulls the Liouville form of $`T\cdot B` back along {lean}`f` to the
+Liouville form of $`T\cdot Q`: $`(\Psi \circ f)^* \lambda_B = f^* \lambda_Q`. -/
 theorem mpullback_reductionMap_comp_liouvilleForm [IsManifold IX ∞ X] (hρ : IsSubmersion I IB ∞ ρ)
     {f : X → CotangentBundle I Q} (hf : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ f)
     (hz : ∀ x v, mfderiv I IB ρ (f x).proj v = 0 → (f x).snd v = 0) :
@@ -326,10 +338,11 @@ theorem mpullback_reductionMap_comp_liouvilleForm [IsManifold IX ∞ X] (hρ : I
       ((hq x).mdifferentiableAt (by simp))]
   exact reductionMap_snd_apply_mfderiv (hρ.hasRightInverse_mfderiv (by simp) _) (hz x) _
 
-/-- **Descent of the canonical symplectic form.** For a smooth submersion `ρ` with boundaryless
-source and a smooth family `f` of covectors on `Q` vanishing on the vertical tangent vectors of `ρ`,
-the reduction map pulls the canonical symplectic form `ω_B = -dλ_B` back along `f` to `ω_Q`:
-`(Ψ ∘ f)^* ω_B = f^* ω_Q`. -/
+/-- *Descent of the canonical symplectic form.* For a smooth submersion {lean}`ρ` with boundaryless
+source and a smooth family {lean}`f` of covectors on {lean}`Q` vanishing on the vertical tangent
+vectors of {lean}`ρ`, the reduction map pulls the canonical symplectic form
+$`\omega_B = -d\lambda_B` back along {lean}`f` to $`\omega_Q`:
+$`(\Psi \circ f)^* \omega_B = f^* \omega_Q`. -/
 theorem mpullback_reductionMap_comp_symplecticForm [IsManifold IX ∞ X] (hρ : IsSubmersion I IB ∞ ρ)
     {f : X → CotangentBundle I Q} (hf : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ f)
     (hz : ∀ x v, mfderiv I IB ρ (f x).proj v = 0 → (f x).snd v = 0) :
@@ -353,18 +366,18 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteS
   [ChartedSpace HG G] [Group G] [LieGroup IG ∞ G] [CompleteSpace E] [IsManifold I ∞ Q]
   [MulAction G Q] [ContMDiffSMul IG I ∞ G Q]
 
-/-- **Horizontal covectors.** If the vertical tangent vectors of `ρ` at `q` are the orbit
-directions `𝔤 · q`, a covector at `q` lies in the zero level of the cotangent moment map exactly
-when it vanishes on the vertical tangent vectors. -/
+/-- *Horizontal covectors.* If the vertical tangent vectors of {lean}`ρ` at $`q` are the orbit
+directions $`\mathfrak{g} \cdot q`, a covector at $`q` lies in the zero level of the cotangent
+moment map exactly when it vanishes on the vertical tangent vectors. -/
 theorem momentMap_eq_zero_iff_of_ker_eq {z : CotangentBundle I Q}
     (hker : (mfderiv I IB ρ z.proj).ker =
       (InfinitesimalAction.fundamental IG G I Q).orbitTangent z.proj) :
     momentMap IG G z = 0 ↔ ∀ v, mfderiv I IB ρ z.proj v = 0 → z.snd v = 0 := by
   simp only [momentMap_eq_zero_iff, ← hker, LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
 
-/-- **The zero level consists of pullbacks.** If `dρ_q` has a continuous right inverse and the
-vertical tangent vectors of `ρ` at `q` are the orbit directions, a covector at `q` lies in `μ⁻¹(0)`
-exactly when it is the pullback of a covector at `ρ q`. -/
+/-- *The zero level consists of pullbacks.* If $`d\rho_q` has a continuous right inverse and the
+vertical tangent vectors of {lean}`ρ` at $`q` are the orbit directions, a covector at $`q` lies in
+$`\mu^{-1}(0)` exactly when it is the pullback of a covector at $`\rho q`. -/
 theorem momentMap_eq_zero_iff_exists_cotangentRel {z : CotangentBundle I Q}
     (hker : (mfderiv I IB ρ z.proj).ker =
       (InfinitesimalAction.fundamental IG G I Q).orbitTangent z.proj)
@@ -374,9 +387,9 @@ theorem momentMap_eq_zero_iff_exists_cotangentRel {z : CotangentBundle I Q}
   exact ⟨fun hz ↦ ⟨_, cotangentRel_reductionMap hρ hz⟩,
     fun ⟨_, h⟩ ↦ ((cotangentRel_iff_eq_reductionMap hρ).1 h).1⟩
 
-/-- **The reduction map is onto.** If `ρ` is surjective and its differentials have continuous
-right inverses, every covector on `B` is the reduced covector of a covector in `μ⁻¹(0)`, namely
-of its pullback. -/
+/-- *The reduction map is onto.* If {lean}`ρ` is surjective and its differentials have continuous
+right inverses, every covector on {lean}`B` is the reduced covector of a covector in $`\mu^{-1}(0)`,
+namely of its pullback. -/
 theorem exists_momentMap_eq_zero_and_reductionMap_eq
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hsurj : Surjective ρ) (hρ : ∀ q, (mfderiv I IB ρ q).HasRightInverse)
@@ -392,9 +405,10 @@ theorem exists_momentMap_eq_zero_and_reductionMap_eq
 
 variable [ContMDiffConstSMul I ∞ G Q]
 
-/-- **The reduction map is invariant on the zero level.** For a `G`-invariant map `ρ` whose
-differentials have continuous right inverses and whose vertical tangent vectors are the orbit
-directions, the reduced covector of `g • (q, p)` is that of `(q, p)` whenever `μ(q, p) = 0`. -/
+/-- *The reduction map is invariant on the zero level.* For a {lean}`G`-invariant map {lean}`ρ`
+whose differentials have continuous right inverses and whose vertical tangent vectors are the orbit
+directions, the reduced covector of $`g \cdot (q, p)` is that of $`(q, p)` whenever
+$`\mu(q, p) = 0`. -/
 theorem reductionMap_smul
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hinv : ∀ (g : G) q, ρ (g • q) = ρ q) (hρd : ∀ q, MDifferentiableAt I IB ρ q)
@@ -404,10 +418,10 @@ theorem reductionMap_smul
   (eq_reductionMap_of_cotangentRel (hρ _) ((cotangentRel_smul_iff g (hinv g) z (hρd _) _).2
     (cotangentRel_reductionMap (hρ _) ((momentMap_eq_zero_iff_of_ker_eq (hker z.proj)).1 hz)))).symm
 
-/-- **The fibres of the reduction map on the zero level are the orbits.** Let the differentials
-of `ρ` have continuous right inverses, its vertical tangent vectors be the orbit directions, and
-its fibres be the `G`-orbits. Two covectors in `μ⁻¹(0)` have the same reduced covector exactly
-when they lie in one `G`-orbit. -/
+/-- *The fibres of the reduction map on the zero level are the orbits.* Let the differentials of
+{lean}`ρ` have continuous right inverses, its vertical tangent vectors be the orbit directions, and
+its fibres be the {lean}`G`-orbits. Two covectors in $`\mu^{-1}(0)` have the same reduced covector
+exactly when they lie in one {lean}`G`-orbit. -/
 theorem reductionMap_eq_reductionMap_iff
     (hker : ∀ q, (mfderiv I IB ρ q).ker = (InfinitesimalAction.fundamental IG G I Q).orbitTangent q)
     (hfib : ∀ q q', ρ q = ρ q' ↔ ∃ g : G, g • q = q') (hρd : ∀ q, MDifferentiableAt I IB ρ q)
@@ -434,10 +448,11 @@ section Residual
 
 variable {R : Type*} [Group R] [MulAction R B]
 
-/-- **The reduction map is equivariant.** Let `R` act on `B`, and let `ρ (g • q) = r • ρ q` for
-every `q`. If `ρ` is differentiable at `q` and `dρ_q` has a continuous right inverse, then for a
-covector `p` at `q` vanishing on `ker dρ_q` the reduced covector of `g • (q, p)` is `r` applied to
-the reduced covector of `(q, p)`. -/
+/-- *The reduction map is equivariant.* Let {lean}`R` act on {lean}`B`, and let
+$`\rho (g \cdot q) = r \cdot \rho q` for every $`q`. If {lean}`ρ` is differentiable at $`q` and
+$`d\rho_q` has a continuous right inverse, then for a covector $`p` at $`q` vanishing on
+$`\ker d\rho_q` the reduced covector of $`g \cdot (q, p)` is {lean}`r` applied to the reduced
+covector of $`(q, p)`. -/
 theorem reductionMap_smul_of_apply_smul {G : Type*} [Group G] [MulAction G Q]
     [ContMDiffConstSMul I ∞ G Q] [IsManifold I 2 Q] [ContMDiffConstSMul IB ∞ R B]
     [IsManifold IB 2 B] (g : G) (r : R) (hρg : ∀ q, ρ (g • q) = r • ρ q)
@@ -468,12 +483,14 @@ theorem reductionMap_smul_of_apply_smul {G : Type*} [Group G] [MulAction G Q]
   exact (eq_reductionMap_of_cotangentRel hρgz
     ((cotangentRel_smul_smul_iff g r hρg z hρd _).2 (cotangentRel_reductionMap hρ hz))).symm
 
-/-- **The reduction map intertwines the cotangent moment maps.** Let a group `R` act smoothly on
-`B`, let `φ : G →* R` be a homomorphism differentiable at the identity, and let
-`ρ (g • q) = φ g • ρ q` for every `g` and `q`. For a covector `p` at `q` vanishing on `ker dρ_q`,
-where `ρ` is differentiable with a continuous right inverse of its differential, the cotangent
-moment map of `R` at the reduced covector, composed with `dφ : 𝔤 → 𝔯`, is the cotangent moment
-map of `G` at `p`: `μ_R (Ψ (q, p)) ∘ dφ = μ_G (q, p)`. -/
+/-- *The reduction map intertwines the cotangent moment maps.* Let a group {lean}`R` act smoothly on
+{lean}`B`, let {lean}`φ : G →* R` be a homomorphism differentiable at the identity, and let
+$`\rho (g \cdot q) = \varphi g \cdot \rho q` for every $`g` and $`q`. For a covector $`p` at $`q`
+vanishing on $`\ker d\rho_q`, where {lean}`ρ` is differentiable with a continuous right inverse of
+its differential, the cotangent moment map of {lean}`R` at the reduced covector, composed with
+$`d\varphi : \mathfrak{g} \to \mathfrak{r}`, is the cotangent moment map of {lean}`G` at $`p`:
+$`\mu_R(\Psi(q, p)) \circ d\varphi = \mu_G(q, p)`.
+-/
 theorem momentMap_reductionMap_comp_groupLieAlgebraMap {EG HG : Type*} [NormedAddCommGroup EG]
     [NormedSpace ℝ EG] [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG} {G : Type*}
     [TopologicalSpace G] [ChartedSpace HG G] [Group G] [MulAction G Q] [ContMDiffSMul IG I 1 G Q]
@@ -516,16 +533,16 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDim
   [ContMDiffSMul IG I ∞ G Q] [ContMDiffConstSMul I ∞ G Q] [ProperSMul G Q] [IsCancelSMul G Q]
 
 omit [FiniteDimensional ℝ EG] [FiniteDimensional ℝ E] in
-/-- The model space `ℝ^(dim Q - dim G) × (ℝ^(dim Q - dim G))*` of the cotangent bundle of the orbit
-space `Q ⧸ G` has dimension `2 (dim Q - dim G)`. -/
+/-- The model space $`\mathbb{R}^{\dim Q - \dim G} \times (\mathbb{R}^{\dim Q - \dim G})^*` of the
+cotangent bundle of the orbit space $`Q / G` has dimension $`2(\dim Q - \dim G)`. -/
 theorem finrank_quotientModelSpace_prod_dual :
     finrank ℝ (QuotientModelSpace EG E × (QuotientModelSpace EG E →L[ℝ] ℝ)) =
       2 * (finrank ℝ E - finrank ℝ EG) := by
   rw [finrank_prod, ContinuousLinearMap.dual_finrank_eq, finrank_quotientModelSpace, two_mul]
 
-/-- **Cotangent reduction at zero: the fibres.** For a free proper action, two covectors in the zero
-level of the cotangent moment map have the same reduced covector on `Q ⧸ G` exactly when they lie in
-one `G`-orbit. -/
+/-- *Cotangent reduction at zero: the fibres.* For a free proper action, two covectors in the zero
+level of the cotangent moment map have the same reduced covector on $`Q / G` exactly when they lie
+in one {lean}`G`-orbit. -/
 theorem reductionMap_eq_reductionMap_iff_quotientMk {z z' : CotangentBundle I Q}
     (hz : momentMap IG G z = 0) (hz' : momentMap IG G z' = 0) :
     letI := orbitRelQuotientChartedSpace IG G I Q
@@ -539,8 +556,8 @@ theorem reductionMap_eq_reductionMap_iff_quotientMk {z z' : CotangentBundle I Q}
     (isSubmersion_quotientMk.hasRightInverse_mfderiv (by simp)) hz hz'
 
 omit [ContMDiffConstSMul I ∞ G Q] in
-/-- **Cotangent reduction at zero: surjectivity.** For a free proper action, every covector on the
-orbit space `Q ⧸ G` is the reduced covector of a covector in the zero level of the cotangent moment
+/-- *Cotangent reduction at zero: surjectivity.* For a free proper action, every covector on the
+orbit space $`Q / G` is the reduced covector of a covector in the zero level of the cotangent moment
 map. -/
 theorem exists_momentMap_eq_zero_and_reductionMap_eq_quotientMk :
     letI := orbitRelQuotientChartedSpace IG G I Q
@@ -557,10 +574,10 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   [IsManifold IX ∞ X]
 
 omit [ContMDiffConstSMul I ∞ G Q] in
-/-- **Cotangent reduction at zero: descent of the symplectic form.** For a free proper action and a
-smooth family `f` of covectors in the zero level of the cotangent moment map, the reduction map to
-`T*(Q ⧸ G)` is smooth along `f` and pulls the canonical symplectic form of `T*(Q ⧸ G)` back to that
-of `T*Q`. -/
+/-- *Cotangent reduction at zero: descent of the symplectic form.* For a free proper action and a
+smooth family {lean}`f` of covectors in the zero level of the cotangent moment map, the reduction
+map to $`T\cdot(Q / G)` is smooth along {lean}`f` and pulls the canonical symplectic form of
+$`T\cdot(Q / G)` back to that of $`T\cdot Q`. -/
 theorem mpullback_reductionMap_comp_symplecticForm_quotientMk {f : X → CotangentBundle I Q}
     (hf : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ f) (hz : ∀ x, momentMap IG G (f x) = 0) :
     letI := orbitRelQuotientChartedSpace IG G I Q
@@ -590,11 +607,13 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {n : ℕ}
   {ν : Module.Dual ℝ (GroupLieAlgebra IG G)}
 
-/-- **The dimension of the reduced space at an infinitesimally coadjoint-fixed value.** If every
-element of `𝔤` annihilates `ν`, `ν ⁅ξ, ·⁆ = 0`, as for a coadjoint-fixed `ν` such as `0`, the model
-space `ℝ^(n - dim G_ν)` of the reduced space `μ⁻¹(ν) / G_ν` of `T*Q`, where `n = 2 dim Q - dim G`
-is the dimension of the level `μ⁻¹(ν)` and `G_ν` carries the Lie group structure `d`, has dimension
-`2 (dim Q - dim G)`, that of `T*(Q ⧸ G)`: the coadjoint stabilizer of `ν` has the dimension of `G`.
+/-- *The dimension of the reduced space at an infinitesimally coadjoint-fixed value.* If every
+element of $`\mathfrak{g}` annihilates {lean}`ν`, $`\nu([\xi, \cdot]) = 0`, as for a coadjoint-fixed
+{lean}`ν` such as $`0`, the model space $`\mathbb{R}^{n - \dim G_{\nu}}` of the reduced space
+$`\mu^{-1}(\nu) / G_{\nu}` of $`T\cdot Q`, where $`n = 2 \dim Q - \dim G` is the dimension of the
+level $`\mu^{-1}(\nu)` and $`G_{\nu}` carries the Lie group structure {lean}`d`, has dimension
+$`2(\dim Q - \dim G)`, that of $`T\cdot(Q / G)`: the coadjoint stabilizer of {lean}`ν` has the
+dimension of {lean}`G`.
 -/
 theorem finrank_quotientModelSpace_level
     (hν : lieAnnihilator ℝ (GroupLieAlgebra IG G) ν = ⊤)

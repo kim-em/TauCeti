@@ -15,54 +15,72 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 -- `smoothBundleForms` and `SmoothForm.mpullback`. Without them the proofs take many minutes.
 import all TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import all TauCeti.Geometry.Manifold.DifferentialForm.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at zero for the Marsden–Weinstein–Meyer reduced spaces
 
-Let a Lie group `G` act smoothly and properly on a symplectic manifold `(M, σ)` with a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `N` be a closed normal subgroup of `G`,
-with restricted moment map `μ_N = μ ∘ dι` for the inclusion `ι : N → G`. Suppose that `N` acts
-freely on the level `μ_N⁻¹(0)` and that `G` acts freely on the level `μ⁻¹(0)`. Three reduced
-spaces at `0` are then defined as orbit spaces of regular levels:
+Let a Lie group $`G` act smoothly and properly on a symplectic manifold $`(M, \sigma)` with a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`N` be a closed normal
+subgroup of $`G`, with restricted moment map $`\mu_N = \mu \circ d\iota` for the inclusion
+$`\iota : N \to G`. Suppose that $`N` acts freely on the level $`\mu_N^{-1}(0)` and that $`G` acts
+freely on the level $`\mu^{-1}(0)`. Three reduced spaces at $`0` are then defined as orbit spaces of
+regular levels:
 
-* the **first stage** `Q₁ = μ_N⁻¹(0) / N`, a symplectic manifold with the reduced form `η₁`
-  (`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`), on which
-  the quotient Lie group `G ⧸ N` acts by `[g] • [z] = [g • z]`, with the residual moment map
-  `μ₁ : Q₁ → Lie(G ⧸ N)*`, `μ₁ [z] ∘ dπ = μ z`
-  (`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`);
-* the **second stage** `Q₂ = μ₁⁻¹(0) / (G ⧸ N)`, the reduction of `Q₁` at `0`;
-* the **direct reduction** `Q = μ⁻¹(0) / G`.
+* the *first stage* $`Q_1 = \mu_N^{-1}(0) / N`, a symplectic manifold with the reduced form
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.η₁)}`η₁`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_subtypeLevel`),
+  on which the quotient Lie group $`G / N` acts by $`[g] \cdot [z] = [g \cdot z]`, with the residual
+  moment map $`\mu_1 : Q_1 \to \operatorname{Lie}(G / N)^*`, $`\mu_1([z]) \circ d\pi = \mu(z)`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap)}`IsEquivariantMomentMap.existsUnique_comp_groupLieAlgebraMap_mk'_eq_and_isEquivariantMomentMap`);
+* the *second stage* $`Q_2 = \mu_1^{-1}(0) / (G / N)`, the reduction of $`Q_1` at $`0`;
+* the *direct reduction* $`Q = \mu^{-1}(0) / G`.
 
-To avoid repeating the manifold, chart, and action setup in every statement and proof, the
-two-stage setups are packaged in `NormalFirstStageData` and `NormalSecondStageData`, alongside
-`DirectReductionData` (from
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.DirectReductionData`), each exposing its level
-and reduced-space manifolds with their canonical instances.
+To avoid repeating the manifold, chart, and action setup in every statement and proof, the two-stage
+setups are packaged in
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalFirstStageData)}`NormalFirstStageData`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData)}`NormalSecondStageData`,
+alongside
+{name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.DirectReductionData)}`DirectReductionData`
+(from {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.DirectReductionData`), each
+exposing its level and reduced-space manifolds with their canonical instances.
 
-The level `μ₁⁻¹(0)` is regular
-(`IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel`), `G ⧸ N` acts
-properly on `Q₁` (`IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel`) and freely on
-`μ₁⁻¹(0)` (`IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot`), and if `G`
-preserves `σ`, then `G ⧸ N` preserves every form `η₁` on `Q₁` with `π₁^* η₁ = i₁^* σ`
-(`NormalFirstStageData.mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self`). So the second
-stage is itself a Marsden–Weinstein–Meyer reduction: for a symplectic `η₁`, such as the
-first-stage reduced form, it carries a unique symplectic form `η₂` with `π₂^* η₂ = i₂^* η₁`
-(`NormalSecondStageData.existsUnique_isSymplectic_mpullback_quotientMk_quotient_subtypeLevel`).
+The level $`\mu_1^{-1}(0)` is regular
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel)}`IsEquivariantMomentMap.forall_differential_surjective_iff_quotient_subtypeLevel`),
+$`G / N` acts properly on $`Q_1`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel)}`IsEquivariantMomentMap.properSMul_quotientGroup_subtypeLevel`)
+and freely on $`\mu_1^{-1}(0)`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot)}`IsEquivariantMomentMap.stabilizer_quotient_eq_bot_of_stabilizer_eq_bot`),
+and if $`G` preserves $`\sigma`, then $`G / N` preserves every form
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.η₁)}`η₁` on
+$`Q_1` with $`\pi_1^* \eta_1 = i_1^* \sigma`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalFirstStageData.mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self)}`NormalFirstStageData.mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self`).
+So the second stage is itself a Marsden–Weinstein–Meyer reduction: for a symplectic
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.η₁)}`η₁`, such
+as the first-stage reduced form, it carries a unique symplectic form $`\eta_2` with
+$`\pi_2^* \eta_2 = i_2^* \eta_1`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.existsUnique_isSymplectic_mpullback_quotientMk_quotient_subtypeLevel)}`NormalSecondStageData.existsUnique_isSymplectic_mpullback_quotientMk_quotient_subtypeLevel`).
 
-**Reduction in stages at zero** says that the two-stage reduction is the direct one: there is a
-diffeomorphism `Φ : Q → Q₂` with `Φ [z] = [[z]]` pulling `η₂` back to the reduced form `η` of the
-direct reduction
-(`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`).
+*Reduction in stages at zero* says that the two-stage reduction is the direct one: there is a
+diffeomorphism $`\Phi : Q \to Q_2` with $`\Phi [z] = [[z]]` pulling $`\eta_2` back to the reduced
+form $`\eta` of the direct reduction
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel)}`NormalSecondStageData.exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel`).
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap` and its
-sub-namespaces `NormalFirstStageData` and `NormalSecondStageData`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap` and its
+sub-namespaces
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalFirstStageData)}`NormalFirstStageData`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData)}`NormalSecondStageData`.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter and Tudor Ratiu, *Hamiltonian Reduction
   by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for
   a normal subgroup).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction in stages).
 -/
 
@@ -101,8 +119,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [FiniteDimensional ℝ F₂]
 
-/-- Membership condition `μ_N x = 0` for the first-stage level `μ_N⁻¹(0)` of a closed normal
-subgroup `N ≤ G`. -/
+/-- Membership condition $`\mu_N x = 0` for the first-stage level $`\mu_N^{-1}(0)` of a closed
+normal subgroup $`N \le G`. -/
 @[expose] def firstStageLevelCond (I : ModelWithCorners ℝ E H) [I.Boundaryless]
     {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
     {N : Subgroup G} (hN : IsClosed (N : Set G))
@@ -113,8 +131,8 @@ subgroup `N ≤ G`. -/
   (μ x).comp (N.subtype.groupLieAlgebraMap 𝓘(ℝ,
     (Lie.lieSubalgebraOfSubgroup (I := I) N).toSubmodule) I).toLinearMap = 0
 
-/-- Bundled data for the first-stage reduction `Q₁ = μ_N⁻¹(0) / N` by a closed normal subgroup `N`
-of `G`. -/
+/-- Bundled data for the first-stage reduction $`Q_1 = \mu_N^{-1}(0) / N` by a closed normal
+subgroup {lean}`N` of {lean}`G`. -/
 structure NormalFirstStageData
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]
     {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
@@ -123,15 +141,15 @@ structure NormalFirstStageData
     [MulAction G M] [ContMDiffSMul I I' ∞ G M] [ProperSMul G M]
     (σ : SmoothTwoForm I' M) (μ : M → Module.Dual ℝ (GroupLieAlgebra I G))
     (N : Subgroup G) [N.Normal] (n₁ : ℕ) where
-  /-- The normal subgroup `N` is closed in `G`. -/
+  /-- The normal subgroup {lean}`N` is closed in {lean}`G`. -/
   hN : IsClosed (N : Set G)
-  /-- `μ` is a coadjoint-equivariant moment map for `σ`. -/
+  /-- {lean}`μ` is a coadjoint-equivariant moment map for {lean}`σ`. -/
   hμ : σ.IsEquivariantMomentMap μ
-  /-- The 2-form `σ` is nondegenerate. -/
+  /-- The 2-form {lean}`σ` is nondegenerate. -/
   hσ : σ.IsNondegenerate
-  /-- `N` acts freely on the first-stage level `μ_N⁻¹(0)`. -/
+  /-- {lean}`N` acts freely on the first-stage level $`\mu_N^{-1}(0)`. -/
   hfree₁ : ∀ x, firstStageLevelCond I hN μ x → MulAction.stabilizer N x = ⊥
-  /-- Codimension count `dim M - dim N = n₁` giving the dimension of `μ_N⁻¹(0)`. -/
+  /-- Codimension count $`\dim M - \dim N = n_1` giving the dimension of $`\mu_N^{-1}(0)`. -/
   hn₁ :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hN).chartedSpace
@@ -141,11 +159,12 @@ structure NormalFirstStageData
 
 namespace NormalFirstStageData
 
-/-- Membership condition `μ_N x = 0` for the first-stage level `S.Level`. -/
+/-- Membership condition $`\mu_N x = 0` for the first-stage level {lean}`S.Level`. -/
 @[expose] def LevelCond (S : NormalFirstStageData I I' σ μ N n₁) (x : M) : Prop :=
   firstStageLevelCond I S.hN μ x
 
-/-- Every point of the first-stage level `μ_N⁻¹(0)` is regular because `N` acts freely on it. -/
+/-- Every point of the first-stage level $`\mu_N^{-1}(0)` is regular because {lean}`N` acts freely
+on it. -/
 theorem forall_differential_surjective (S : NormalFirstStageData I I' σ μ N n₁) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) S.hN).chartedSpace
@@ -158,7 +177,7 @@ theorem forall_differential_surjective (S : NormalFirstStageData I I' σ μ N n�
   exact (S.hμ.comp_subtype_ofIsClosed S.hN).forall_differential_surjective_of_stabilizer_eq_bot
     S.hσ S.hfree₁
 
-/-- The quotient Lie group `G ⧸ N`. -/
+/-- The quotient Lie group $`G / N`. -/
 @[expose] def GroupQuot (_S : NormalFirstStageData I I' σ μ N n₁) : Type _ :=
   G ⧸ N
 
@@ -184,7 +203,7 @@ instance instT2SpaceGroupQuot (S : NormalFirstStageData I I' σ μ N n₁) :
     T2Space S.GroupQuot :=
   ModelWithCorners.t2Space_of_lieGroup 𝓘(ℝ, Subgroup.QuotientModelSpace I N) ∞
 
-/-- The model space of the first-stage reduced space `Q₁`. -/
+/-- The model space of the first-stage reduced space $`Q_1`. -/
 @[expose] def QuotModel (_S : NormalFirstStageData I I' σ μ N n₁) : Type _ :=
   letI : T2Space G := I.t2Space_of_lieGroup ∞
   ProperSMul.QuotientModelSpace (Lie.lieSubalgebraOfSubgroup (I := I) N).toSubmodule (Fin n₁ → ℝ)
@@ -210,7 +229,7 @@ instance instFiniteDimensionalQuotModel (S : NormalFirstStageData I I' σ μ N n
     (ProperSMul.QuotientModelSpace (Lie.lieSubalgebraOfSubgroup (I := I) N).toSubmodule
       (Fin n₁ → ℝ)))
 
-/-- The first-stage level `μ_N⁻¹(0)`. -/
+/-- The first-stage level $`\mu_N^{-1}(0)`. -/
 @[expose] def Level (S : NormalFirstStageData I I' σ μ N n₁) : Type _ :=
   letI : T2Space G := I.t2Space_of_lieGroup ∞
   letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) S.hN).chartedSpace
@@ -261,7 +280,7 @@ instance instIsCancelSMulLevel (S : NormalFirstStageData I I' σ μ N n₁) :
   have : T2Space M := t2Space_of_properSMul_of_t1Group (G := G)
   exact S.hμ.isCancelSMul_subtypeLevelMulAction S.hN S.hfree₁
 
-/-- The first-stage reduced space `Q₁ = μ_N⁻¹(0) / N`. -/
+/-- The first-stage reduced space $`Q_1 = \mu_N^{-1}(0) / N`. -/
 @[expose] def ReducedSpace (S : NormalFirstStageData I I' σ μ N n₁) : Type _ :=
   MulAction.orbitRel.Quotient N S.Level
 
@@ -304,83 +323,84 @@ instance instT2SpaceReducedSpace (S : NormalFirstStageData I I' σ μ N n₁) :
     T2Space S.ReducedSpace :=
   t2Space_of_properSMul_of_t1Group (G := S.GroupQuot)
 
-/-- The orbit projection `μ_N⁻¹(0) → Q₁`. -/
+/-- The orbit projection $`\mu_N^{-1}(0) \to Q_1`. -/
 @[expose] def proj (S : NormalFirstStageData I I' σ μ N n₁) : S.Level → S.ReducedSpace :=
   Quotient.mk (MulAction.orbitRel N S.Level)
 
-/-- The inclusion `μ_N⁻¹(0) → M`. -/
+/-- The inclusion $`\mu_N^{-1}(0) \to M`. -/
 @[expose] def incl (S : NormalFirstStageData I I' σ μ N n₁) : S.Level → M :=
   Subtype.val
 
-/-- Construct a point of the first-stage level `S.Level` from `x : M` with `μ_N x = 0`. -/
+/-- Construct a point of the first-stage level {lean}`S.Level` from $`x : M` with $`\mu_N x = 0`. -/
 def mkLevel (S : NormalFirstStageData I I' σ μ N n₁) (x : M) (hx : S.LevelCond x) : S.Level := by
   install_normal_instances I, I', G, M, S
   exact ⟨x, (S.hμ.comp_subtype_ofIsClosed S.hN).mem_levelSubMulAction.2 hx⟩
 
-/-- Every point of `S.Level` satisfies `μ_N (S.incl z) = 0`. -/
+/-- Every point of {lean}`S.Level` satisfies $`\mu_N(x) = 0` for $`x =` {lean}`S.incl z`. -/
 theorem incl_mem (S : NormalFirstStageData I I' σ μ N n₁) (z : S.Level) :
     S.LevelCond (S.incl z) := by
   install_normal_instances I, I', G, M, S
   exact (S.hμ.comp_subtype_ofIsClosed S.hN).mem_levelSubMulAction.1 z.property
 
-/-- The inclusion of `S.mkLevel x hx` is `x`. -/
+/-- The inclusion of {lean}`S.mkLevel x hx` is {lean}`x`. -/
 @[simp] theorem incl_mkLevel (S : NormalFirstStageData I I' σ μ N n₁) (x : M)
     (hx : S.LevelCond x) : S.incl (S.mkLevel x hx) = x := by
   rfl
 
-/-- The inclusion `S.incl : S.Level → M` is injective. -/
+/-- The inclusion {lean}`S.incl : S.Level → M` is injective. -/
 theorem incl_injective (S : NormalFirstStageData I I' σ μ N n₁) : Injective S.incl :=
   Subtype.val_injective
 
-/-- Rebuilding a point of `S.Level` from its inclusion recovers the original point. -/
+/-- Rebuilding a point of {lean}`S.Level` from its inclusion recovers the original point. -/
 @[simp] theorem mkLevel_incl (S : NormalFirstStageData I I' σ μ N n₁) (z : S.Level) :
     S.mkLevel (S.incl z) (S.incl_mem z) = z :=
   S.incl_injective (S.incl_mkLevel _ _)
 
-/-- The inclusion `S.incl : S.Level → M` is `G`-equivariant. -/
+/-- The inclusion {lean}`S.incl : S.Level → M` is {lean}`G`-equivariant. -/
 @[simp] theorem incl_smul (S : NormalFirstStageData I I' σ μ N n₁) (g : G) (z : S.Level) :
     S.incl (g • z) = g • S.incl z := by
   install_normal_instances I, I', G, M, S
   exact S.hμ.coe_smul_subtypeLevelMulAction S.hN g z
 
-/-- The orbit projection `S.proj : S.Level → S.ReducedSpace` intertwines the `G`-action on
-`S.Level` with the `G ⧸ N`-action on `S.ReducedSpace`. -/
+/-- The orbit projection {lean}`S.proj : S.Level → S.ReducedSpace` intertwines the {lean}`G`-action
+on {lean}`S.Level` with the $`G / N`-action on {lean}`S.ReducedSpace`. -/
 @[simp] theorem proj_smul (S : NormalFirstStageData I I' σ μ N n₁) (g : G) (z : S.Level) :
     -- `S.GroupQuot` is definitionally `G ⧸ N`, so `QuotientGroup.mk' N g` has type `S.GroupQuot`.
     S.proj (g • z) = (show S.GroupQuot from QuotientGroup.mk' N g) • S.proj z := by
   install_normal_instances I, I', G, M, S
   exact S.hμ.quotientMk_eq_smul_quotientMk_subtypeLevel S.hN g z (g • z) (S.incl_smul g z)
 
-/-- The orbit projection `S.proj : S.Level → S.ReducedSpace` is surjective. -/
+/-- The orbit projection {lean}`S.proj : S.Level → S.ReducedSpace` is surjective. -/
 theorem proj_surjective (S : NormalFirstStageData I I' σ μ N n₁) : Surjective S.proj :=
   Quotient.mk_surjective
 
-/-- Two points of `S.Level` have the same image in `S.ReducedSpace` iff they lie in the same
-`N`-orbit. -/
+/-- Two points of {lean}`S.Level` have the same image in {lean}`S.ReducedSpace` iff they lie in the
+same {lean}`N`-orbit. -/
 theorem proj_eq_proj_iff (S : NormalFirstStageData I I' σ μ N n₁) (z z' : S.Level) :
     S.proj z = S.proj z' ↔ ∃ k : N, k • S.incl z' = S.incl z := by
   install_normal_instances I, I', G, M, S
   exact S.hμ.quotientMk_eq_quotientMk_iff_subtypeLevel S.hN z z'
 
-/-- Descend a map `f : S.Level → X` that is constant on fibres of `S.proj` to `S.ReducedSpace`. -/
+/-- Descend a map {lean}`f : S.Level → X` that is constant on fibres of {lean}`S.proj` to
+{lean}`S.ReducedSpace`. -/
 def lift (S : NormalFirstStageData I I' σ μ N n₁) {X : Type*} (f : S.Level → X)
     (hf : ∀ z z', S.proj z = S.proj z' → f z = f z') : S.ReducedSpace → X :=
   Quotient.lift f fun z z' h ↦ hf z z' (Quotient.sound h)
 
-/-- Evaluating `S.lift f hf` on `S.proj z` returns `f z`. -/
+/-- Evaluating {lean}`S.lift f hf` on {lean}`S.proj z` returns {lean}`f z`. -/
 @[simp] theorem lift_proj (S : NormalFirstStageData I I' σ μ N n₁) {X : Type*} (f : S.Level → X)
     (hf : ∀ z z', S.proj z = S.proj z' → f z = f z') (z : S.Level) :
     S.lift f hf (S.proj z) = f z := by
   rfl
 
-/-- Two maps out of `S.ReducedSpace` that agree on `S.proj` are equal. -/
+/-- Two maps out of {lean}`S.ReducedSpace` that agree on {lean}`S.proj` are equal. -/
 theorem ext_of_proj (S : NormalFirstStageData I I' σ μ N n₁) {X : Type*}
     {f g : S.ReducedSpace → X} (h : ∀ z : S.Level, f (S.proj z) = g (S.proj z)) : f = g := by
   funext q
   obtain ⟨z, rfl⟩ := S.proj_surjective q
   exact h z
 
-/-- The orbit projection `S.proj : S.Level → S.ReducedSpace` is a smooth submersion. -/
+/-- The orbit projection {lean}`S.proj : S.Level → S.ReducedSpace` is a smooth submersion. -/
 theorem isSubmersion_proj (S : NormalFirstStageData I I' σ μ N n₁) :
     IsSubmersion 𝓘(ℝ, Fin n₁ → ℝ) 𝓘(ℝ, S.QuotModel) ∞ S.proj := by
   let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -388,7 +408,7 @@ theorem isSubmersion_proj (S : NormalFirstStageData I I' σ μ N n₁) :
   exact Subgroup.isSubmersion_orbitRelQuotientMkOfIsClosed (I := I) (I' := 𝓘(ℝ, Fin n₁ → ℝ))
     (M := S.Level) S.hN
 
-/-- The inclusion `S.incl : S.Level → M` is a smooth embedding. -/
+/-- The inclusion {lean}`S.incl : S.Level → M` is a smooth embedding. -/
 theorem isSmoothEmbedding_incl (S : NormalFirstStageData I I' σ μ N n₁) :
     IsSmoothEmbedding 𝓘(ℝ, Fin n₁ → ℝ) I' ∞ S.incl := by
   install_normal_instances I, I', G, M, S
@@ -396,9 +416,9 @@ theorem isSmoothEmbedding_incl (S : NormalFirstStageData I I' σ μ N n₁) :
   exact (S.hμ.comp_subtype_ofIsClosed S.hN).isSmoothEmbedding_coe_levelSubMulAction
     S.forall_differential_surjective S.hn₁
 
-/-- **The residual action preserves the first-stage form.** If `G` acts on `M` preserving `σ`,
-then the quotient group `G ⧸ N` preserves every form `η₁` on the first-stage space
-`μ_N⁻¹(0) / N` with `π₁^* η₁ = i₁^* σ`, such as the first-stage reduced form. -/
+/-- *The residual action preserves the first-stage form.* If {lean}`G` acts on {lean}`M` preserving
+{lean}`σ`, then the quotient group $`G / N` preserves every form {lean}`η₁` on the first-stage space
+$`\mu_N^{-1}(0) / N` with $`\pi_1^* \eta_1 = i_1^* \sigma`, such as the first-stage reduced form. -/
 theorem mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self
     (S : NormalFirstStageData I I' σ μ N n₁)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -425,34 +445,41 @@ theorem mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self
 
 end NormalFirstStageData
 
-/-- Bundled data for the second stage `Q₂ = μ₁⁻¹(0) / (G ⧸ N)` on top of `S₁`. -/
+/-- Bundled data for the second stage $`Q_2 = \mu_1^{-1}(0) / (G / N)` on top of {lean}`S₁`. -/
 structure NormalSecondStageData
     (S₁ : NormalFirstStageData I I' σ μ N n₁) (n₂ : ℕ) (F₂ : Type*)
     [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [FiniteDimensional ℝ F₂] where
-  /-- `G` acts freely on the full level `μ⁻¹(0)`. -/
+  /-- {lean}`G` acts freely on the full level $`\mu^{-1}(0)`. -/
   hfree : ∀ x, μ x = 0 → MulAction.stabilizer G x = ⊥
-  /-- A 2-form on `S₁.ReducedSpace` with `π₁^* η₁ = i₁^* σ` carrying the residual moment map
-  `μ₁`, such as the first-stage reduced symplectic form. -/
+  /-- A 2-form on {lean}`S₁.ReducedSpace` with $`\pi_1^* \eta_1 = i_1^* \sigma` carrying the
+  residual moment map
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.μ₁)}`μ₁`,
+  such as the first-stage reduced symplectic form. -/
   η₁ : SmoothTwoForm 𝓘(ℝ, S₁.QuotModel) S₁.ReducedSpace
-  /-- Compatibility of `η₁` with `σ` on the first-stage level: `π₁^* η₁ = i₁^* σ`. -/
+  /-- Compatibility of
+  {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.η₁)}`η₁` with
+  {lean}`σ` on the first-stage level: $`\pi_1^* \eta_1 = i_1^* \sigma`. -/
   hη₁ : SmoothForm.mpullback S₁.proj S₁.isSubmersion_proj.contMDiff η₁ =
     SmoothForm.mpullback S₁.incl S₁.isSmoothEmbedding_incl.contMDiff σ
-  /-- The residual moment map for `G ⧸ N` on the first-stage space. -/
+  /-- The residual moment map for $`G / N` on the first-stage space. -/
   μ₁ : S₁.ReducedSpace →
     Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, Subgroup.QuotientModelSpace I N) S₁.GroupQuot)
-  /-- `μ₁` is a coadjoint-equivariant moment map for `η₁`. -/
+  /-- {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.μ₁)}`μ₁` is
+  a coadjoint-equivariant moment map for
+  {name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.NormalSecondStageData.η₁)}`η₁`. -/
   h₁ : η₁.IsEquivariantMomentMap μ₁
-  /-- Compatibility `μ₁ [z] ∘ dπ = μ z` along the first-stage projection. -/
+  /-- Compatibility $`\mu_1([z]) \circ d\pi = \mu(z)` along the first-stage projection. -/
   hμ₁ :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := Subgroup.quotientChartedSpaceOfIsClosed I S₁.hN
     haveI := Subgroup.lieGroup_quotientOfIsClosed (I := I) S₁.hN
     ∀ z : S₁.Level, (μ₁ (S₁.proj z)).comp ((QuotientGroup.mk' N).groupLieAlgebraMap I
       𝓘(ℝ, Subgroup.QuotientModelSpace I N)).toLinearMap = μ (S₁.incl z)
-  /-- Codimension count `dim Q₁ - dim (G ⧸ N) = n₂` giving the dimension of `μ₁⁻¹(0)`. -/
+  /-- Codimension count $`\dim Q_1 - \dim (G / N) = n_2` giving the dimension of $`\mu_1^{-1}(0)`.
+-/
   hn₂ : finrank ℝ S₁.QuotModel -
     finrank ℝ (GroupLieAlgebra 𝓘(ℝ, Subgroup.QuotientModelSpace I N) S₁.GroupQuot) = n₂
-  /-- The coadjoint stabilizer of `0` in `G ⧸ N` as an embedded Lie subgroup. -/
+  /-- The coadjoint stabilizer of $`0` in $`G / N` as an embedded Lie subgroup. -/
   d₂ : Lie.EmbeddedLieSubgroupData 𝓘(ℝ, Subgroup.QuotientModelSpace I N)
     ((Lie.coadjointRepresentation ℝ 𝓘(ℝ, Subgroup.QuotientModelSpace I N)
       S₁.GroupQuot).stabilizer 0) F₂
@@ -461,8 +488,8 @@ namespace NormalSecondStageData
 
 variable {S₁ : NormalFirstStageData I I' σ μ N n₁}
 
-/-- Every point of the second-stage level `μ₁⁻¹(0)` is regular because `G` acts freely on
-`μ⁻¹(0)`. -/
+/-- Every point of the second-stage level $`\mu_1^{-1}(0)` is regular because {lean}`G` acts freely
+on $`\mu^{-1}(0)`. -/
 theorem forall_differential_surjective (S₂ : NormalSecondStageData S₁ n₂ F₂) :
     ∀ x, S₂.μ₁ x = 0 → Surjective (S₂.h₁.differential x) := by
   install_normal_instances I, I', G, M, S₁
@@ -471,11 +498,11 @@ theorem forall_differential_surjective (S₂ : NormalSecondStageData S₁ n₂ F
     S₁.hn₁ S₂.h₁ S₂.hμ₁).1
       (S₁.hμ.forall_differential_surjective_of_stabilizer_eq_bot S₁.hσ S₂.hfree)
 
-/-- The second-stage level `μ₁⁻¹(0)`. -/
+/-- The second-stage level $`\mu_1^{-1}(0)`. -/
 @[expose] def Level (S₂ : NormalSecondStageData S₁ n₂ F₂) : Type _ :=
   S₂.h₁.levelSubMulAction 0
 
-/-- The second-stage reduced space `Q₂ = μ₁⁻¹(0) / (G ⧸ N)`. -/
+/-- The second-stage reduced space $`Q_2 = \mu_1^{-1}(0) / (G / N)`. -/
 @[expose] def ReducedSpace (S₂ : NormalSecondStageData S₁ n₂ F₂) : Type _ :=
   MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ
     𝓘(ℝ, Subgroup.QuotientModelSpace I N) S₁.GroupQuot).stabilizer 0)
@@ -525,71 +552,71 @@ instance instManifoldReducedSpace (S₂ : NormalSecondStageData S₁ n₂ F₂) 
       S₁.GroupQuot).stabilizer 0) (S₂.h₁.levelSubMulAction 0) := S₂.instIsCancelSMulLevel
   exact S₂.h₁.isManifold_orbitRelQuotient S₂.forall_differential_surjective S₂.hn₂ S₂.d₂
 
-/-- The orbit projection `μ₁⁻¹(0) → Q₂`. -/
+/-- The orbit projection $`\mu_1^{-1}(0) \to Q_2`. -/
 @[expose] def proj (S₂ : NormalSecondStageData S₁ n₂ F₂) : S₂.Level → S₂.ReducedSpace :=
   Quotient.mk (MulAction.orbitRel ((Lie.coadjointRepresentation ℝ
     𝓘(ℝ, Subgroup.QuotientModelSpace I N) S₁.GroupQuot).stabilizer 0)
       (S₂.h₁.levelSubMulAction 0))
 
-/-- The inclusion `μ₁⁻¹(0) → Q₁`. -/
+/-- The inclusion $`\mu_1^{-1}(0) \to Q_1`. -/
 @[expose] def incl (S₂ : NormalSecondStageData S₁ n₂ F₂) : S₂.Level → S₁.ReducedSpace :=
   Subtype.val
 
-/-- Construct a point of the second-stage level `S₂.Level` from `q : S₁.ReducedSpace` with
-`S₂.μ₁ q = 0`. -/
+/-- Construct a point of the second-stage level {lean}`S₂.Level` from {lean}`q : S₁.ReducedSpace`
+with {lean}`S₂.μ₁ q = 0`. -/
 def mkLevel (S₂ : NormalSecondStageData S₁ n₂ F₂) (q : S₁.ReducedSpace) (hq : S₂.μ₁ q = 0) :
     S₂.Level :=
   ⟨q, S₂.h₁.mem_levelSubMulAction.2 hq⟩
 
-/-- Every point of `S₂.Level` satisfies `S₂.μ₁ (S₂.incl y) = 0`. -/
+/-- Every point of {lean}`S₂.Level` satisfies {lean}`S₂.μ₁ (S₂.incl y) = 0`. -/
 @[simp] theorem incl_mem (S₂ : NormalSecondStageData S₁ n₂ F₂) (y : S₂.Level) :
     S₂.μ₁ (S₂.incl y) = 0 :=
   S₂.h₁.mem_levelSubMulAction.1 y.property
 
-/-- The inclusion of `S₂.mkLevel q hq` is `q`. -/
+/-- The inclusion of {lean}`S₂.mkLevel q hq` is {lean}`q`. -/
 @[simp] theorem incl_mkLevel (S₂ : NormalSecondStageData S₁ n₂ F₂) (q : S₁.ReducedSpace)
     (hq : S₂.μ₁ q = 0) : S₂.incl (S₂.mkLevel q hq) = q := by
   rfl
 
-/-- The inclusion `S₂.incl : S₂.Level → S₁.ReducedSpace` is injective. -/
+/-- The inclusion {lean}`S₂.incl : S₂.Level → S₁.ReducedSpace` is injective. -/
 theorem incl_injective (S₂ : NormalSecondStageData S₁ n₂ F₂) : Injective S₂.incl :=
   Subtype.val_injective
 
-/-- Rebuilding a point of `S₂.Level` from its inclusion recovers the original point. -/
+/-- Rebuilding a point of {lean}`S₂.Level` from its inclusion recovers the original point. -/
 @[simp] theorem mkLevel_incl (S₂ : NormalSecondStageData S₁ n₂ F₂) (y : S₂.Level) :
     S₂.mkLevel (S₂.incl y) (S₂.incl_mem y) = y :=
   S₂.incl_injective (S₂.incl_mkLevel _ _)
 
-/-- The orbit projection `S₂.proj : S₂.Level → S₂.ReducedSpace` is surjective. -/
+/-- The orbit projection {lean}`S₂.proj : S₂.Level → S₂.ReducedSpace` is surjective. -/
 theorem proj_surjective (S₂ : NormalSecondStageData S₁ n₂ F₂) : Surjective S₂.proj :=
   Quotient.mk_surjective
 
-/-- Two points of `S₂.Level` have the same image in `S₂.ReducedSpace` iff they lie in the same
-`(G ⧸ N)`-orbit. -/
+/-- Two points of {lean}`S₂.Level` have the same image in {lean}`S₂.ReducedSpace` iff they lie in
+the same $`(G / N)`-orbit. -/
 theorem proj_eq_proj_iff (S₂ : NormalSecondStageData S₁ n₂ F₂) (y y' : S₂.Level) :
     S₂.proj y = S₂.proj y' ↔ ∃ r : S₁.GroupQuot, r • S₂.incl y' = S₂.incl y :=
   S₂.h₁.quotientMk_eq_quotientMk_iff_levelSubMulAction y y'
 
-/-- Descend a map `f : S₂.Level → X` that is constant on fibres of `S₂.proj` to
-`S₂.ReducedSpace`. -/
+/-- Descend a map {lean}`f : S₂.Level → X` that is constant on fibres of {lean}`S₂.proj` to
+{lean}`S₂.ReducedSpace`. -/
 def lift (S₂ : NormalSecondStageData S₁ n₂ F₂) {X : Type*} (f : S₂.Level → X)
     (hf : ∀ y y', S₂.proj y = S₂.proj y' → f y = f y') : S₂.ReducedSpace → X :=
   Quotient.lift f fun y y' h ↦ hf y y' (Quotient.sound h)
 
-/-- Evaluating `S₂.lift f hf` on `S₂.proj y` returns `f y`. -/
+/-- Evaluating {lean}`S₂.lift f hf` on {lean}`S₂.proj y` returns {lean}`f y`. -/
 @[simp] theorem lift_proj (S₂ : NormalSecondStageData S₁ n₂ F₂) {X : Type*} (f : S₂.Level → X)
     (hf : ∀ y y', S₂.proj y = S₂.proj y' → f y = f y') (y : S₂.Level) :
     S₂.lift f hf (S₂.proj y) = f y := by
   rfl
 
-/-- Two maps out of `S₂.ReducedSpace` that agree on `S₂.proj` are equal. -/
+/-- Two maps out of {lean}`S₂.ReducedSpace` that agree on {lean}`S₂.proj` are equal. -/
 theorem ext_of_proj (S₂ : NormalSecondStageData S₁ n₂ F₂) {X : Type*}
     {f g : S₂.ReducedSpace → X} (h : ∀ y : S₂.Level, f (S₂.proj y) = g (S₂.proj y)) : f = g := by
   funext q
   obtain ⟨y, rfl⟩ := S₂.proj_surjective q
   exact h y
 
-/-- The orbit projection `S₂.proj : S₂.Level → S₂.ReducedSpace` is a smooth submersion. -/
+/-- The orbit projection {lean}`S₂.proj : S₂.Level → S₂.ReducedSpace` is a smooth submersion. -/
 theorem isSubmersion_proj (S₂ : NormalSecondStageData S₁ n₂ F₂) :
     IsSubmersion 𝓘(ℝ, Fin n₂ → ℝ) 𝓘(ℝ, ProperSMul.QuotientModelSpace F₂ (Fin n₂ → ℝ)) ∞
       S₂.proj := by
@@ -598,15 +625,15 @@ theorem isSubmersion_proj (S₂ : NormalSecondStageData S₁ n₂ F₂) :
   exact S₂.h₁.isSubmersion_quotientMk_levelSubMulAction S₂.forall_differential_surjective S₂.hn₂
     S₂.d₂
 
-/-- The inclusion `S₂.incl : S₂.Level → S₁.ReducedSpace` is a smooth embedding. -/
+/-- The inclusion {lean}`S₂.incl : S₂.Level → S₁.ReducedSpace` is a smooth embedding. -/
 theorem isSmoothEmbedding_incl (S₂ : NormalSecondStageData S₁ n₂ F₂) :
     IsSmoothEmbedding 𝓘(ℝ, Fin n₂ → ℝ) 𝓘(ℝ, S₁.QuotModel) ∞ S₂.incl :=
   S₂.h₁.isSmoothEmbedding_coe_levelSubMulAction S₂.forall_differential_surjective S₂.hn₂
 
-/-- **The second stage is a Marsden–Weinstein–Meyer reduction.** If `G` preserves `σ`, then for a
-symplectic `η₁` on `Q₁ = μ_N⁻¹(0) / N` with `π₁^* η₁ = i₁^* σ` and residual moment map `μ₁`, the
-second-stage space `Q₂ = μ₁⁻¹(0) / (G ⧸ N)` carries a unique symplectic form `η₂` with
-`π₂^* η₂ = i₂^* η₁`. -/
+/-- *The second stage is a Marsden–Weinstein–Meyer reduction.* If {lean}`G` preserves {lean}`σ`,
+then for a symplectic {name}`η₁` on $`Q_1 = \mu_N^{-1}(0) / N` with $`\pi_1^* \eta_1 = i_1^* \sigma`
+and residual moment map {name}`μ₁`, the second-stage space $`Q_2 = \mu_1^{-1}(0) / (G / N)` carries
+a unique symplectic form $`\eta_2` with $`\pi_2^* \eta_2 = i_2^* \eta_1`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_quotient_subtypeLevel
     (S₂ : NormalSecondStageData S₁ n₂ F₂)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -625,11 +652,12 @@ theorem existsUnique_isSymplectic_mpullback_quotientMk_quotient_subtypeLevel
     S₂.forall_differential_surjective S₂.hn₂ S₂.d₂ hη₁σ
     (S₁.mpullback_smul_orbitRelQuotient_subtypeLevel_eq_self hG S₂.hη₁)
 
-/-- **Reduction in stages at zero by a closed normal subgroup.** Given a 2-form `η₂` on
-`S₂.ReducedSpace` with `π₂^* η₂ = i₂^* S₂.η₁` and a 2-form `η` on `D.ReducedSpace` with
-`π^* η = i^* σ`, there is a diffeomorphism `Φ : D.ReducedSpace → S₂.ReducedSpace` from the direct
-reduction `μ⁻¹(0) / G` to the two-stage reduction `μ₁⁻¹(0) / (G ⧸ N)` with `Φ [z] = [[z]]` and
-`Φ^* η₂ = η`. -/
+/-- *Reduction in stages at zero by a closed normal subgroup.* Given a 2-form {lean}`η₂` on
+{lean}`S₂.ReducedSpace` with $`\pi_2^* \eta_2 = i_2^*` {lean}`S₂.η₁` and a 2-form {lean}`η` on
+{lean}`D.ReducedSpace` with $`\pi^* \eta = i^* \sigma`, there is a diffeomorphism $`\Phi :`
+{lean}`D.ReducedSpace → S₂.ReducedSpace` from the direct reduction $`\mu^{-1}(0) / G` to the
+two-stage reduction $`\mu_1^{-1}(0) / (G / N)` with $`\Phi [z] = [[z]]` and $`\Phi^* \eta_2 = \eta`.
+-/
 theorem exists_diffeomorph_quotientMk_eq_and_mpullback_eq_subtypeLevel
     (S₂ : NormalSecondStageData S₁ n₂ F₂)
     (D : DirectReductionData I I' σ μ 0 n F)

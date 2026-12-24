@@ -11,62 +11,68 @@ import TauCeti.Analysis.InnerProductSpace.Euclidean.VerticalRotation
 import TauCeti.Analysis.ODE.ScalarLinear
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first return of the spherical pendulum
 
-The phase space of the spherical pendulum is `T*S² = {(q, p) : ‖q‖ = 1, ⟪q, p⟫ = 0}` inside
-`ℝ³ × ℝ³`, with energy `H(q, p) = ‖p‖² / 2 + q₃` and vertical angular momentum
-`J(q, p) = q₁ p₂ - q₂ p₁`. The Hamiltonian flow of `J`, the **rotation flow**, rotates positions
-and momenta about the vertical axis with unit angular velocity. This file shows that, starting
-from the lower turning point of the height, one oscillation of the height under the energy flow
-moves the pendulum exactly as the rotation flow does in the time `Θ(h, j)`, the rotation angle
-(`TauCeti.sphericalPendulumRotationAngle`):
+The phase space of the spherical pendulum is
+$`T^*S^2 = \{(q, p) : \|q\| = 1, \langle q, p \rangle = 0\}` inside
+$`\mathbb{R}^3 \times \mathbb{R}^3`, with energy $`H(q, p) = \|p\|^2 / 2 + q_3` and vertical angular
+momentum $`J(q, p) = q_1 p_2 - q_2 p_1`. The Hamiltonian flow of $`J`, the *rotation flow*, rotates
+positions and momenta about the vertical axis with unit angular velocity. This file shows that,
+starting from the lower turning point of the height, one oscillation of the height under the energy
+flow moves the pendulum exactly as the rotation flow does in the time $`\Theta(h, j)`, the rotation
+angle ({name}`TauCeti.sphericalPendulumRotationAngle`):
 
-`φ_H^T(x) = φ_J^Θ(x)`,
+$`\varphi_H^T(x) = \varphi_J^{\Theta}(x)`,
 
-where `T = T(h, j)` is the period of the height (`TauCeti.sphericalPendulumPeriod`). This
-**first-return identity** is the input for the rotation number of the pendulum's Liouville tori
-and for its Hamiltonian monodromy around the focus–focus value `(1, 0)`.
+where $`T = T(h, j)` is the period of the height ({name}`TauCeti.sphericalPendulumPeriod`). This
+*first-return identity* is the input for the rotation number of the pendulum's Liouville tori
+and for its Hamiltonian monodromy around the focus–focus value $`(1, 0)`.
 
-* **The azimuth equation.** Write the horizontal position as the complex number `q₁ + q₂ i`. On the
-  phase space `(1 - q₃²) (p₁ + p₂ i) = (-q₃ p₃ + J i) (q₁ + q₂ i)`, which says that the horizontal
-  direction `(q₁ + q₂ i) / √(1 - q₃²)`, a point of the unit circle, turns with angular velocity
-  `J / (1 - q₃²)`. So along a motion off the poles it turns by `∫ j dt / (1 - q₃²)`
-  (`TauCeti.div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendulum`).
-* **The rotation integral.** Changing variables from time to height, `dt = dz / |p₃|`, as for the
+* *The azimuth equation.* Write the horizontal position as the complex number $`q_1 + q_2 i`. On the
+  phase space $`(1 - q_3^2) (p_1 + p_2 i) = (-q_3 p_3 + J i) (q_1 + q_2 i)`, which says that the
+  horizontal direction $`(q_1 + q_2 i) / \sqrt{1 - q_3^2}`, a point of the unit circle, turns with
+  angular velocity $`J / (1 - q_3^2)`. So along a motion off the poles it turns by
+  $`\int j \, dt / (1 - q_3^2)`
+  ({forward}`TauCeti.div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendulum`).
+* *The rotation integral.* Changing variables from time to height, $`dt = dz / |p_3|`, as for the
   period, the angle swept during one oscillation of the height is
-  `2 ∫_{z₋}^{z₊} j dz / ((1 - z²) √(2 (h - z) (1 - z²) - j²)) = Θ(h, j)`
-  (`TauCeti.integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegralCurveOn`).
-* **The first return.** At a turning point `p₃ = 0`, so the point of the phase space is determined
-  by its height, its horizontal position and `J`. After one oscillation the height and `J` are
-  back, and the horizontal position has been rotated by `Θ(h, j)`; the rotation flow does the same
-  in the time `Θ(h, j)`
-  (`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMomentum`,
-  `TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`).
+  $`2 \int_{z_-}^{z_+} j \, dz / ((1 - z^2) \sqrt{2 (h - z) (1 - z^2) - j^2}) = \Theta(h, j)`
+  ({forward}`TauCeti.integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegralCurveOn`).
+* *The first return.* At a turning point $`p_3 = 0`, so the point of the phase space is determined
+  by its height, its horizontal position and $`J`. After one oscillation the height and $`J` are
+  back, and the horizontal position has been rotated by $`\Theta(h, j)`; the rotation flow does the
+  same in the time $`\Theta(h, j)`
+  ({forward}`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMomentum`,
+  {forward}`TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`).
 
 The motions here are integral curves on intervals of times, and no completeness of the flows is
 used. The identity is stated for a motion starting at the lower turning point; for the complete
 flows it holds at every point of a regular fibre
-(`TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply` in
-`SphericalPendulum/PeriodLattice.lean`).
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PeriodLattice")}`TauCeti.sphericalPendulumFlowAction_single_zero_sphericalPendulumPeriod_apply`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.SphericalPendulum.PeriodLattice`).
 
 ## Main declarations
 
-* `TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMomentum`:
+* {forward}`TauCeti.horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMomentum`:
   the rotation flow rotates positions and momenta about the vertical axis with unit angular
-  velocity, multiplying their horizontal coordinates `x₁ + x₂ i` by `exp ((b - a) i)`
-  (via `TauCeti.isIntegralCurveOn_angularMomentum_of_isMIntegralCurveOn`, its motions in `ℝ³ × ℝ³`).
-* `TauCeti.div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendulum`: the
-  horizontal direction turns by `∫ j dt / (1 - q₃²)`.
-* `TauCeti.integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegralCurveOn`: over
-  one oscillation of the height this angle is the rotation angle `Θ(h, j)`.
-* `TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`: the
-  first-return identity `φ_H^T(x) = φ_J^Θ(x)`.
+  velocity, multiplying their horizontal coordinates $`x_1 + x_2 i` by $`\exp((b - a)(i))` (via
+  {forward}`TauCeti.isIntegralCurveOn_angularMomentum_of_isMIntegralCurveOn`, its motions in
+  $`\mathbb{R}^3 \times \mathbb{R}^3`).
+* {forward}`TauCeti.div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendulum`: the
+  horizontal direction turns by $`\int j \, dt / (1 - q_3^2)`.
+* {forward}`TauCeti.integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegralCurveOn`:
+  over one oscillation of the height this angle is the rotation angle $`\Theta(h, j)`.
+* {forward}`TauCeti.apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle`: the
+  first-return identity $`\varphi_H^T(x) = \varphi_J^{\Theta}(x)`.
 
 ## References
 
-* R. H. Cushman and L. M. Bates, *Global Aspects of Classical Integrable Systems*, 2nd ed.,
+* R. H. Cushman and L. M. Bates, _Global Aspects of Classical Integrable Systems_, 2nd ed.,
   Birkhäuser, 2015, Chapter IV (the spherical pendulum, its rotation number and monodromy).
 * K. Efstathiou, A. Giacobbe, P. Mardešić and D. Sugny, *Rotation forms and local Hamiltonian
   monodromy*, arXiv:1608.01579, Section III (the first-return map of the spherical pendulum).
@@ -79,9 +85,9 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- On the phase space the horizontal momentum is determined by the position, the vertical
-momentum `p₃` and the vertical angular momentum `J`: in the horizontal coordinates `q₁ + q₂ i` and
-`p₁ + p₂ i`, `(1 - q₃²) (p₁ + p₂ i) = (-q₃ p₃ + J i) (q₁ + q₂ i)`. -/
+/-- On the phase space the horizontal momentum is determined by the position, the vertical momentum
+$`p_3` and the vertical angular momentum $`J`: in the horizontal coordinates $`q_1 + q_2 i` and
+$`p_1 + p_2 i`, $`(1 - q_3^2) (p_1 + p_2 i) = (-q_3 p_3 + J i) (q_1 + q_2 i)`. -/
 private theorem one_sub_sq_mul_horizontal_snd
     {x : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)}
     (hx : x ∈ sphericalPendulumPhaseSpace) :
@@ -100,8 +106,10 @@ private theorem one_sub_sq_mul_horizontal_snd
     ((q 0 : ℂ) * p 1 - q 1 * p 0) * q 1 * I_sq
 
 /-- The motions of the rotation flow of the spherical pendulum, the integral curves of the
-Hamiltonian vector field of the vertical angular momentum `J` on the phase space, solve
-`q' = ⟪q, e₁⟫ e₂ - ⟪q, e₂⟫ e₁`, `p' = ⟪p, e₁⟫ e₂ - ⟪p, e₂⟫ e₁` in `ℝ³ × ℝ³`. -/
+Hamiltonian vector field of the vertical angular momentum $`J` on the phase space, solve
+$`q' = \langle q, e_1 \rangle e_2 - \langle q, e_2 \rangle e_1`,
+$`p' = \langle p, e_1 \rangle e_2 - \langle p, e_2 \rangle e_1` in
+$`\mathbb{R}^3 \times \mathbb{R}^3`. -/
 theorem isIntegralCurveOn_angularMomentum_of_isMIntegralCurveOn
     {β : ℝ → sphericalPendulumPhaseSpace} {s : Set ℝ}
     (hβ : IsMIntegralCurveOn β (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -118,11 +126,11 @@ theorem isIntegralCurveOn_angularMomentum_of_isMIntegralCurveOn
         (β t)).mdifferentiableAt (by simp))
       fun t _ ↦ mfderiv_coe_sphericalPendulumPhaseSpace_hamiltonianVectorField_angularMomentum (β t)
 
-/-- **The rotation flow of the spherical pendulum.** Along a motion `β` of the Hamiltonian vector
-field of the vertical angular momentum on a preconnected set of times, between times `a` and `b`
-the position and the momentum are rotated about the vertical axis by the angle `b - a`: their
-horizontal coordinates are multiplied by `exp ((b - a) i)` and their vertical components are
-unchanged. -/
+/-- *The rotation flow of the spherical pendulum.* Along a motion {lean}`β` of the Hamiltonian
+vector field of the vertical angular momentum on a preconnected set of times, between times
+{lean}`a` and {lean}`b` the position and the momentum are rotated about the vertical axis by the
+angle $`b - a`: their horizontal coordinates are multiplied by $`\exp((b - a)(i))` and their
+vertical components are unchanged. -/
 theorem horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMomentum
     {β : ℝ → sphericalPendulumPhaseSpace} {s : Set ℝ} (hs : IsPreconnected s)
     (hβ : IsMIntegralCurveOn β (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -155,9 +163,9 @@ theorem horizontal_eq_exp_mul_and_apply_two_eq_of_isMIntegralCurveOn_angularMome
   · simpa [Function.comp_def, stdSymplecticForm_hamiltonianVectorField_angularMomentum] using
       (ContinuousLinearMap.snd ℝ _ _).hasFDerivAt.comp_hasDerivWithinAt t (hx t ht)
 
-/-- Along a motion of the spherical pendulum, at a time `t` off the poles, the horizontal direction
-`(q₁ + q₂ i) / √(1 - q₃²)` turns with angular velocity `J / (1 - q₃²)`: its derivative at `t` is
-its value times `J i / (1 - q₃²)`. -/
+/-- Along a motion of the spherical pendulum, at a time {lean}`t` off the poles, the horizontal
+direction $`(q_1 + q_2 i) / \sqrt{1 - q_3^2}` turns with angular velocity $`J / (1 - q_3^2)`: its
+derivative at {lean}`t` is its value times $`J i / (1 - q_3^2)`. -/
 private theorem hasDerivWithinAt_div_sqrt_of_isMIntegralCurveOn
     {γ : ℝ → sphericalPendulumPhaseSpace} {s : Set ℝ} {t : ℝ}
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -197,13 +205,14 @@ private theorem hasDerivWithinAt_div_sqrt_of_isMIntegralCurveOn
   linear_combination (ρ : ℂ)⁻¹ ^ 3 * key -
     ((y.2 0 : ℂ) + y.2 1 * I) * ρ * (ρ : ℂ)⁻¹ ^ 2 * hρρ
 
-/-- **The azimuth of the spherical pendulum turns with angular velocity `J / (1 - q₃²)`.** Let a
-motion of the spherical pendulum on `[t₁, t₂]` have vertical angular momentum `j` and stay off the
-poles, `q₃² < 1`. Then its horizontal direction `(q₁ + q₂ i) / √(1 - q₃²)`, a point of the unit
-circle, turns by the angle `∫_{t₁}^{t₂} j dt / (1 - q₃²)`:
+/-- *The azimuth of the spherical pendulum turns with angular velocity $`J / (1 - q_3^2)`.* Let a
+motion of the spherical pendulum on $`[t_1, t_2]` have vertical angular momentum {lean}`j` and stay
+off the poles, $`q_3^2 < 1`. Then its horizontal direction $`(q_1 + q_2 i) / \sqrt{1 - q_3^2}`, a
+point of the unit circle, turns by the angle $`\int_{t_1}^{t_2} j dt / (1 - q_3^2)`:
 
-`(q₁ + q₂ i)(t₂) / √(1 - q₃(t₂)²) =`
-`exp (i ∫_{t₁}^{t₂} j dt / (1 - q₃(t)²)) · (q₁ + q₂ i)(t₁) / √(1 - q₃(t₁)²)`. -/
+$`(q_1 + q_2 i)(t_2) / \sqrt{1 - q_3(t_2)^2} =`
+$`\exp\left(i \int_{t_1}^{t_2} j \, dt / (1 - q_3(t)^2)\right) \cdot (q_1 + q_2 i)(t_1) / \sqrt{1 - q_3(t_1)^2}`.
+-/
 theorem div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendulum
     {γ : ℝ → sphericalPendulumPhaseSpace} {t₁ t₂ j : ℝ} (ht : t₁ ≤ t₂)
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -253,7 +262,7 @@ theorem div_sqrt_eq_exp_integral_mul_I_mul_of_isMIntegralCurveOn_sphericalPendul
     sub_zero] at h
 
 /-- Along a motion of the spherical pendulum on a preconnected set of times, with nonzero vertical
-angular momentum at one time, the pendulum stays off the poles: `q₃² < 1`. -/
+angular momentum at one time, the pendulum stays off the poles: $`q_3^2 < 1`. -/
 private theorem sq_lt_one_of_isMIntegralCurveOn {γ : ℝ → sphericalPendulumPhaseSpace} {s : Set ℝ}
     (hs : IsPreconnected s)
     (hγ : IsMIntegralCurveOn γ (sphericalPendulumSymplecticForm.hamiltonianVectorField
@@ -264,12 +273,12 @@ private theorem sq_lt_one_of_isMIntegralCurveOn {γ : ℝ → sphericalPendulumP
     (by rwa [sphericalPendulumEnergyMomentumMap_eq_of_isMIntegralCurveOn hs hγ ht₀ ht])
   nlinarith [hI.1, hI.2]
 
-/-- **The rotation integral of the spherical pendulum.** Above the curve of relative equilibria,
-let a motion of the spherical pendulum with energy `h` and vertical angular momentum `j` start at
-the lower turning point `z₋` at time `t₁`, reach the upper turning point `z₊` at time `t₂` and
-return to `z₋` at time `t₃`, with its height strictly between the turning points at all other
-times. Then the angle `∫_{t₁}^{t₃} j dt / (1 - q₃²)` swept by its azimuth is the rotation angle
-`Θ(h, j)`. -/
+/-- *The rotation integral of the spherical pendulum.* Above the curve of relative equilibria, let a
+motion of the spherical pendulum with energy {lean}`h` and vertical angular momentum {lean}`j` start
+at the lower turning point $`z_-` at time {lean}`t₁`, reach the upper turning point $`z_+` at time
+{lean}`t₂` and return to $`z_-` at time {lean}`t₃`, with its height strictly between the turning
+points at all other times. Then the angle $`\int_{t_1}^{t_3} j dt / (1 - q_3^2)` swept by its
+azimuth is the rotation angle $`\Theta(h, j)`. -/
 theorem integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegralCurveOn
     {γ : ℝ → sphericalPendulumPhaseSpace} {h j z₀ t₁ t₂ t₃ : ℝ} (hj : j ≠ 0)
     (hz₀ : z₀ ∈ Ioo (-1) 1) (hV : sphericalPendulumEffectivePotential j z₀ < h)
@@ -312,9 +321,9 @@ theorem integral_div_one_sub_sq_eq_sphericalPendulumRotationAngle_of_isMIntegral
   ring
 
 /-- At the lower turning point the vertical momentum vanishes, so the horizontal momentum is
-determined by the horizontal position: on the fibre over `(h, j)` above the curve of relative
-equilibria, two points at the height `z₋` whose horizontal positions differ by a factor `c` also
-have horizontal momenta differing by `c`. -/
+determined by the horizontal position: on the fibre over $`(h, j)` above the curve of relative
+equilibria, two points at the height $`z_-` whose horizontal positions differ by a factor {lean}`c`
+also have horizontal momenta differing by {lean}`c`. -/
 private theorem horizontal_snd_eq_mul_of_apply_two_eq_sphericalPendulumLowerTurningPoint
     {h j z₀ : ℝ} (hj : j ≠ 0) (hz₀ : z₀ ∈ Ioo (-1) 1)
     (hV : sphericalPendulumEffectivePotential j z₀ < h)
@@ -344,18 +353,19 @@ private theorem horizontal_snd_eq_mul_of_apply_two_eq_sphericalPendulumLowerTurn
   refine ⟨mul_left_cancel₀ hs ?_, (hp y hy hFy hzy).trans (hp x hx hFx hzx).symm⟩
   linear_combination keyy - c * keyx
 
-/-- **The first return of the spherical pendulum.** Above the curve of relative equilibria, let a
-motion `γ` of the spherical pendulum with energy `h` and vertical angular momentum `j` start at the
-lower turning point `z₋` at time `t₁`, reach the upper turning point `z₊` at time `t₂` and return to
-`z₋` at time `t₃`, with its height strictly between the turning points at all other times, so that
-`t₃ - t₁` is the period `T(h, j)` of the height. Let `β` be a motion of the rotation flow, the
-Hamiltonian flow of the vertical angular momentum `J`, through the same initial point, defined for
-the times between `0` and the rotation angle `Θ(h, j)`. Then after one period the pendulum is where
-the rotation flow takes it in the time `Θ(h, j)`:
+/-- *The first return of the spherical pendulum.* Above the curve of relative equilibria, let a
+motion {lean}`γ` of the spherical pendulum with energy {lean}`h` and vertical angular momentum
+{lean}`j` start at the lower turning point $`z_-` at time {lean}`t₁`, reach the upper turning point
+$`z_+` at time {lean}`t₂` and return to $`z_-` at time {lean}`t₃`, with its height strictly between
+the turning points at all other times, so that $`t_3 - t_1` is the period $`T(h, j)` of the height.
+Let {lean}`β` be a motion of the rotation flow, the Hamiltonian flow of the vertical angular
+momentum $`J`, through the same initial point, defined for the times between $`0` and the rotation
+angle $`\Theta(h, j)`. Then after one period the pendulum is where the rotation flow takes it in the
+time $`\Theta(h, j)`:
 
-`φ_H^T(x) = φ_J^Θ(x)`.
+$`\varphi_H^T(x) = \varphi_J^{\Theta}(x)`.
 
-In other words, during one oscillation of the height the azimuth advances by `Θ(h, j)`, while
+In other words, during one oscillation of the height the azimuth advances by $`\Theta(h, j)`, while
 the height and the vertical momentum return to their initial values. -/
 theorem apply_add_sphericalPendulumPeriod_eq_apply_sphericalPendulumRotationAngle
     {γ β : ℝ → sphericalPendulumPhaseSpace} {h j z₀ t₁ t₂ t₃ : ℝ} (hj : j ≠ 0)

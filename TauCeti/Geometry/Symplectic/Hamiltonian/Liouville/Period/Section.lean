@@ -9,80 +9,95 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lattice
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.CoordinateCover
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The section map of a regular Lagrangian torus fibration
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-onto a boundaryless Hausdorff manifold `B` of dimension `n`. Every cotangent space `T*_b B` acts on
-the fibre `π⁻¹(b)` (`IsLagrangianTorusFibration.fiberAction`): a covector `dg_b` acts by the
-time-one map of the Hamiltonian flow of `g ∘ π`. Given a section `s` of `π`, this file studies the
-**section map**
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) onto a boundaryless
+Hausdorff manifold $`B` of dimension $`n`. Every cotangent space $`T^*_b B` acts on the fibre
+$`\pi^{-1}(b)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.fiberAction)}`IsLagrangianTorusFibration.fiberAction`):
+a covector $`dg_b` acts by the time-one map of the Hamiltonian flow of $`g \circ \pi`. Given a
+section $`s` of $`\pi`, this file studies the *section map*
 
-`Φ_s : T*B → M`, `Φ_s(ξ) = (-ξ) • s(b)` for a covector `ξ` at `b`
+$`\Phi_s : T\cdot B \to M`, $`\Phi_s(\xi) = (-\xi) \cdot s(b)` for a covector $`\xi` at $`b`
 
-(`IsLagrangianTorusFibration.sectionMap`). It lies over `B`, sends the zero section to `s`, is
-equivariant for the actions of the cotangent spaces, and is onto. Its fibre over `b` is a coset
-space of the period lattice `Λ_b`: two covectors at `b` have the same image exactly when they
-differ by an element of `Λ_b` (`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap)}`IsLagrangianTorusFibration.sectionMap`).
+It lies over $`B`, sends the zero section to $`s`, is equivariant for the actions of the cotangent
+spaces, and is onto. Its fibre over $`b` is a coset space of the period lattice $`\Lambda_b`: two
+covectors at $`b` have the same image exactly when they differ by an element of $`\Lambda_b`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff)}`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`).
 
-For a smooth section `s`, the section map is a smooth local diffeomorphism
-(`IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap`), and it pulls `σ` back to
+For a smooth section $`s`, the section map is a smooth local diffeomorphism
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap)}`IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap`),
+and it pulls $`\sigma` back to
 
-`Φ_s^* σ = ω + π^* (s^* σ)`
+$`\Phi_s^* \sigma = \omega + \pi^* (s^* \sigma)`
 
-(`IsLagrangianTorusFibration.mpullback_sectionMap`), where `ω = -dλ` is the canonical symplectic
-form of `T*B` and `π : T*B → B` is the bundle projection. The sign in `(-ξ) • s(b)` is the one for
-which the canonical form appears with a plus sign. In particular, if `s` is a Lagrangian section,
-`s^* σ = 0`, then `Φ_s` is a symplectic local diffeomorphism from `(T*B, ω)` onto `M`
-(`IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm`). Together with the
-description of its fibres, this says that `Φ_s` induces a bijective symplectic local
-diffeomorphism from `T*B / Λ` onto `M`, which is how Duistermaat identifies a regular Lagrangian
-torus fibration with a Lagrangian section with its period torus bundle
-(`IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMap)}`IsLagrangianTorusFibration.mpullback_sectionMap`),
+where $`\omega = -d\lambda` is the canonical symplectic form of $`T\cdot B` and
+$`\pi : T\cdot B \to B` is the bundle projection. The sign in $`(-\xi) \cdot s(b)` is the one for
+which the canonical form appears with a plus sign. In particular, if $`s` is a Lagrangian section,
+$`s^* \sigma = 0`, then $`\Phi_s` is a symplectic local diffeomorphism from $`(T\cdot B, \omega)`
+onto $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm)}`IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm`).
+Together with the description of its fibres, this says that $`\Phi_s` induces a bijective symplectic
+local diffeomorphism from $`T\cdot B / \Lambda` onto $`M`, which is how Duistermaat identifies a
+regular Lagrangian torus fibration with a Lagrangian section with its period torus bundle
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.torusBundleSectionDiffeomorph`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Quotient`).
 
 ## Implementation notes
 
-The statements are proved in coordinates `κ : B → ℝⁿ` around a point of the base. On the covers
-`(c, x) ↦ ∑ j, c_j dκ_j` of `T*B` (`TauCeti.CotangentBundle.coordinateCover`) and
-`(c, x) ↦ (-c) • s x` of `M`, the second being the Hamiltonian flow action of `κ ∘ π`
-(`IsLagrangianTorusFibration.hamiltonianFlowActionComp`), the section map is the second cover read
-through the first. The pullback of `σ` along the second cover is computed by
-`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`, and the pullback of
-`ω` along the first cover is `∑ j, dκ_j ∧ dc_j`
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_coordinateCover`).
+The statements are proved in coordinates $`\kappa : B \to \mathbb{R}^n` around a point of the base.
+On the covers $`(c, x) \mapsto \sum_j c_j \, d\kappa_j` of $`T\cdot B`
+({name}`TauCeti.CotangentBundle.coordinateCover`) and $`(c, x) \mapsto (-c) \cdot s x` of $`M`, the
+second being the Hamiltonian flow action of $`\kappa \circ \pi`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.hamiltonianFlowActionComp)}`IsLagrangianTorusFibration.hamiltonianFlowActionComp`),
+the section map is the second cover read through the first. The pullback of $`\sigma` along the
+second cover is computed by
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`, and the
+pullback of $`\omega` along the first cover is $`\sum_j d\kappa_j \wedge dc_j`
+({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_coordinateCover`).
 
 ## Main definitions
 
-* `IsLagrangianTorusFibration.sectionMap`: the section map `Φ_s : T*B → M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap)}`IsLagrangianTorusFibration.sectionMap`:
+  the section map $`\Phi_s : T\cdot B \to M`.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.proj_sectionMap`, `IsLagrangianTorusFibration.sectionMap_mk_zero`,
-  `IsLagrangianTorusFibration.sectionMap_mk_add`: `Φ_s` lies over `B`, extends `s` and is
-  equivariant.
-* `IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`,
-  `IsLagrangianTorusFibration.surjective_sectionMap`,
-  `IsLagrangianTorusFibration.exists_sectionMap_mk_eq`: the fibres of `Φ_s` are the cosets of the
-  period lattice, and `Φ_s` maps the covectors at `b` onto the fibre over `b`.
-* `IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap`,
-  `IsLagrangianTorusFibration.contMDiff_sectionMap`: for a smooth section, `Φ_s` is a smooth local
-  diffeomorphism.
-* `IsLagrangianTorusFibration.eval₂_mfderiv_sectionMap`,
-  `IsLagrangianTorusFibration.mpullback_sectionMap`: `Φ_s^* σ = ω + π^* (s^* σ)`.
-* `IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm`: for a Lagrangian section,
-  `Φ_s^* σ = ω`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.proj_sectionMap)}`IsLagrangianTorusFibration.proj_sectionMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_zero)}`IsLagrangianTorusFibration.sectionMap_mk_zero`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_add)}`IsLagrangianTorusFibration.sectionMap_mk_add`:
+  $`\Phi_s` lies over $`B`, extends $`s` and is equivariant.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff)}`IsLagrangianTorusFibration.sectionMap_mk_eq_sectionMap_mk_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.surjective_sectionMap)}`IsLagrangianTorusFibration.surjective_sectionMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_sectionMap_mk_eq)}`IsLagrangianTorusFibration.exists_sectionMap_mk_eq`:
+  the fibres of $`\Phi_s` are the cosets of the period lattice, and $`\Phi_s` maps the covectors at
+  $`b` onto the fibre over $`b`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap)}`IsLagrangianTorusFibration.isLocalDiffeomorph_sectionMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.contMDiff_sectionMap)}`IsLagrangianTorusFibration.contMDiff_sectionMap`:
+  for a smooth section, $`\Phi_s` is a smooth local diffeomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.eval₂_mfderiv_sectionMap)}`IsLagrangianTorusFibration.eval₂_mfderiv_sectionMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMap)}`IsLagrangianTorusFibration.mpullback_sectionMap`:
+  $`\Phi_s^* \sigma = \omega + \pi^* (s^* \sigma)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm)}`IsLagrangianTorusFibration.mpullback_sectionMap_eq_symplecticForm`:
+  for a Lagrangian section, $`\Phi_s^* \sigma = \omega`.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Sections 1 and 2 (the action of `T*B` on the fibres, and the symplectic
-  identification of a fibration with a Lagrangian section with `T*B / Λ`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Sections 1 and 2 (the action of $`T\cdot B` on the fibres, and the symplectic
+  identification of a fibration with a Lagrangian section with $`T\cdot B / \Lambda`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.
 -/
 
@@ -110,29 +125,33 @@ variable (h : hσ.IsLagrangianTorusFibration J π) (hσc : σ.IsClosed) {s : B �
 
 /-! ### The section map -/
 
-/-- **The section map** `Φ_s : T*B → M` of a section `s` of the fibration: a covector `ξ` at `b`
-goes to the point `(-ξ) • s(b)` of the fibre over `b`, for the action of `T*_b B` on that fibre
-(`fiberAction`). With this sign it pulls `σ` back to `ω + π^* (s^* σ)` for the canonical form
-`ω = -dλ` of `T*B` (`mpullback_sectionMap`). -/
+/-- *The section map* $`\Phi_s : T\cdot B \to M` of a section {lean}`s` of the fibration: a covector
+{lean}`ξ` at $`b` goes to the point $`(-\xi) \cdot s(b)` of the fibre over $`b`, for the action of
+$`T^*_b B` on that fibre ({name}`fiberAction`). With this sign it pulls {lean}`σ` back to
+$`\omega + \pi^* (s^* \sigma)` for the canonical form $`\omega = -d\lambda` of $`T\cdot B`
+({forward}`mpullback_sectionMap`).
+-/
 def sectionMap (ξ : CotangentBundle J B) : M :=
   h.fiberAction hσc ξ.proj (-ξ.snd) ⟨s ξ.proj, hs ξ.proj⟩
 
-/-- The section map at a covector `α` at `b` is the action of `-α` on `s b`. -/
+/-- The section map at a covector {lean}`α` at {lean}`b` is the action of $`-\alpha` on {lean}`s b`.
+-/
 theorem sectionMap_mk (b : B) (α : F →L[ℝ] ℝ) :
     h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b α) =
       (h.fiberAction hσc b (-α) ⟨s b, hs b⟩ : M) :=
   (rfl)
 
-/-- **The section map lies over the base**: `π (Φ_s ξ)` is the base point of `ξ`. -/
+/-- *The section map lies over the base*: $`\pi(\Phi_s(\xi))` is the base point of {lean}`ξ`. -/
 theorem proj_sectionMap (ξ : CotangentBundle J B) : π (h.sectionMap hσc hs ξ) = ξ.proj :=
   (h.fiberAction hσc ξ.proj (-ξ.snd) ⟨s ξ.proj, hs ξ.proj⟩).property
 
-/-- **The section map lies over the base**: `π ∘ Φ_s` is the bundle projection of `T*B`. -/
+/-- *The section map lies over the base*: $`\pi \circ \Phi_s` is the bundle projection of
+$`T\cdot B`. -/
 @[simp]
 theorem proj_comp_sectionMap : π ∘ h.sectionMap hσc hs = TotalSpace.proj :=
   funext (h.proj_sectionMap hσc hs)
 
-/-- **The section map sends the zero section to the section `s`.** -/
+/-- *The section map sends the zero section to the section {lean}`s`.* -/
 @[simp]
 theorem sectionMap_mk_zero (b : B) :
     h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b 0) = s b :=
@@ -140,8 +159,8 @@ theorem sectionMap_mk_zero (b : B) :
   congrArg Subtype.val ((congrArg (h.fiberAction hσc b · ⟨s b, hs b⟩)
     (neg_zero : -(0 : F →L[ℝ] ℝ) = 0)).trans (h.fiberAction_zero hσc b _))
 
-/-- **The section map is equivariant**: adding `α` to a covector at `b` moves its image by the
-action of `-α`. -/
+/-- *The section map is equivariant*: adding {lean}`α` to a covector at {lean}`b` moves its image by
+the action of $`-\alpha`. -/
 theorem sectionMap_mk_add (b : B) (α β : F →L[ℝ] ℝ) :
     h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b (α + β)) =
       (h.fiberAction hσc b (-α)
@@ -149,8 +168,8 @@ theorem sectionMap_mk_add (b : B) (α β : F →L[ℝ] ℝ) :
   congrArg Subtype.val ((congrArg (h.fiberAction hσc b · ⟨s b, hs b⟩) (neg_add α β)).trans
     (h.fiberAction_add hσc b _ _ _))
 
-/-- **The fibres of the section map are the cosets of the period lattice**: two covectors at `b`
-have the same image exactly when they differ by an element of `Λ_b`. -/
+/-- *The fibres of the section map are the cosets of the period lattice*: two covectors at {lean}`b`
+have the same image exactly when they differ by an element of $`\Lambda_b`. -/
 theorem sectionMap_mk_eq_sectionMap_mk_iff (b : B) (α β : F →L[ℝ] ℝ) :
     h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b α) =
         h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b β) ↔
@@ -159,20 +178,20 @@ theorem sectionMap_mk_eq_sectionMap_mk_iff (b : B) (α β : F →L[ℝ] ℝ) :
     (Iff.of_eq (congrArg (· ∈ h.periodLattice hσc b)
       (by rw [neg_neg, ← sub_eq_add_neg] : - -α + -β = α - β))))
 
-/-- **Periods do not move the section map.** Translating a covector at `b` by an element of the
-period lattice `Λ_b` does not change its image under the section map. -/
+/-- *Periods do not move the section map.* Translating a covector at {lean}`b` by an element of the
+period lattice $`\Lambda_b` does not change its image under the section map. -/
 theorem sectionMap_mk_add_of_mem (b : B) (α β : F →L[ℝ] ℝ) (hβ : β ∈ h.periodLattice hσc b) :
     h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b (α + β)) =
       h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b α) :=
   (h.sectionMap_mk_eq_sectionMap_mk_iff hσc hs b _ _).2 (by rwa [add_sub_cancel_left])
 
-/-- **The section map is surjective.** -/
+/-- *The section map is surjective.* -/
 theorem surjective_sectionMap : Surjective (h.sectionMap hσc hs) := fun y ↦ by
   obtain ⟨α, hα⟩ := h.exists_fiberAction_eq hσc (π y) ⟨s (π y), hs (π y)⟩ ⟨y, rfl⟩
   refine ⟨TotalSpace.mk' (F →L[ℝ] ℝ) (π y) (-α), ?_⟩
   exact congrArg Subtype.val ((congrArg (h.fiberAction hσc (π y) · _) (neg_neg α)).trans hα)
 
-/-- **Every point over `b` is the image of a covector at `b`** under the section map. -/
+/-- *Every point over {lean}`b` is the image of a covector at {lean}`b`* under the section map. -/
 theorem exists_sectionMap_mk_eq {y : M} {b : B} (hy : π y = b) :
     ∃ ξ : TangentSpace J b →L[ℝ] ℝ, h.sectionMap hσc hs (TotalSpace.mk' (F →L[ℝ] ℝ) b ξ) = y := by
   obtain ⟨⟨p, ξ⟩, hξ⟩ := h.surjective_sectionMap hσc hs y
@@ -190,8 +209,8 @@ open CotangentBundle (coordinateCover coordinateCover_snd_apply contMDiff_coordi
 
 variable {ι : Type*} [Fintype ι] {κ : B → ι → ℝ} (hκ : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ κ)
 
-/-- **The section map on `∑ j, c_j dκ_j`** is the action of `-c` on `s x` for the Hamiltonian
-flow action of `κ ∘ π`. -/
+/-- *The section map on $`\sum_j c_j \, d\kappa_j`* is the action of $`-c` on $`s(x)` for the
+Hamiltonian flow action of $`\kappa \circ \pi`. -/
 private theorem sectionMap_coordinateCover (q : (ι → ℝ) × B) :
     h.sectionMap hσc hs (coordinateCover J κ q) =
       h.hamiltonianFlowActionComp hσc hκ (-q.1) (s q.2) := by
@@ -217,15 +236,15 @@ private theorem sectionMap_coordinateCover (q : (ι → ℝ) × B) :
   exact congrArg (fun b ↦ flowOf _ 1 (s b)) (CotangentBundle.proj_coordinateCover J κ q)
 
 variable (s) in
-/-- The point `(-c) • s x` of the Hamiltonian flow action of `κ ∘ π`, as a function of
-`(c, x)`. -/
+/-- The point $`(-c) \cdot s x` of the Hamiltonian flow action of $`\kappa \circ \pi`, as a function
+of $`(c, x)`. -/
 private def coverSection (q : (ι → ℝ) × B) : M :=
   h.hamiltonianFlowActionComp hσc hκ (-q.1) (s q.2)
 
 omit [FiniteDimensional ℝ F] [T2Space B] in
 include hs in
-/-- **The pullback along `(c, x) ↦ (-c) • s x`.** It pulls `σ` back to `s^* σ` plus the form
-`(w, u), (w', u') ↦ w' ⬝ᵥ dκ u - w ⬝ᵥ dκ u'`. -/
+/-- *The pullback along $`(c, x) \mapsto (-c) \cdot s x`.* It pulls {lean}`σ` back to $`s^* \sigma`
+plus the form $`(w, u), (w', u') \mapsto w' \cdot d\kappa(u) - w \cdot d\kappa(u')`. -/
 private theorem eval₂_mfderiv_coverSection (hsm : ContMDiff J I ∞ s) (q : (ι → ℝ) × B)
     (v v' : TangentSpace (𝓘(ℝ, ι → ℝ).prod J) q) :
     SmoothBundleForm.eval₂ σ (h.coverSection hσc s hκ q)
@@ -271,7 +290,7 @@ private theorem eval₂_mfderiv_coverSection (hsm : ContMDiff J I ∞ s) (q : (�
   exact congrArg₂ (· + ·) rfl (e _ _ _ _)
 
 omit [FiniteDimensional ℝ F] [T2Space B] in
-/-- The map `(c, x) ↦ (-c) • s x` is smooth. -/
+/-- The map $`(c, x) \mapsto (-c) \cdot s x` is smooth. -/
 private theorem contMDiff_coverSection (hsm : ContMDiff J I ∞ s) :
     ContMDiff (𝓘(ℝ, ι → ℝ).prod J) I ∞ (h.coverSection hσc s hκ) :=
   (h.contMDiff_hamiltonianFlowActionComp_uncurry hσc hκ).comp
@@ -280,8 +299,8 @@ private theorem contMDiff_coverSection (hsm : ContMDiff J I ∞ s) :
 variable [BoundarylessManifold J B]
 
 include hs hκ in
-/-- **The section map is a local diffeomorphism** at the image `∑ j, c_j dκ_j` of every point
-`(c, x)` where `dκ_x` is bijective, when `ι` has `dim B` elements. -/
+/-- *The section map is a local diffeomorphism* at the image $`\sum_j c_j \, d\kappa_j` of every
+point $`(c, x)` where $`d\kappa_x` is bijective, when {lean}`ι` has $`\dim B` elements. -/
 private theorem isLocalDiffeomorphAt_sectionMap_coordinateCover (hsm : ContMDiff J I ∞ s)
     {q : (ι → ℝ) × B} (hq : Bijective (mfderiv J 𝓘(ℝ, ι → ℝ) κ q.2))
     (hι : Fintype.card ι = finrank ℝ F) :
@@ -332,7 +351,7 @@ private theorem isLocalDiffeomorphAt_sectionMap_coordinateCover (hsm : ContMDiff
     ring
 
 include hs hκ in
-/-- **The pullback formula at the image of the cover.** -/
+/-- *The pullback formula at the image of the cover.* -/
 private theorem eval₂_mfderiv_sectionMap_coordinateCover (hsm : ContMDiff J I ∞ s)
     {q : (ι → ℝ) × B} (hq : Bijective (mfderiv J 𝓘(ℝ, ι → ℝ) κ q.2))
     (hι : Fintype.card ι = finrank ℝ F)
@@ -388,8 +407,9 @@ end Coordinates
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 include h in
-/-- Every covector `ξ` is `∑ j, c_j dκ_j` at its base point, for smooth coordinates
-`κ : B → ℝⁿ`, `n = dim B`, with bijective differential at the base point of `ξ`. -/
+/-- Every covector {lean}`ξ` is $`\sum_j c_j \, d\kappa_j` at its base point, for smooth coordinates
+$`\kappa : B \to \mathbb{R}^n`, $`n = \dim B`, with bijective differential at the base point of
+{lean}`ξ`. -/
 private theorem exists_coordinateCover_eq_self (ξ : CotangentBundle J B) :
     ∃ (κ : B → Fin (finrank ℝ F) → ℝ) (c : Fin (finrank ℝ F) → ℝ),
       ContMDiff J 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) ∞ κ ∧
@@ -403,25 +423,26 @@ private theorem exists_coordinateCover_eq_self (ξ : CotangentBundle J B) :
 
 variable [BoundarylessManifold J B]
 
-/-- **The section map of a smooth section is a local diffeomorphism** `T*B → M`. -/
+/-- *The section map of a smooth section is a local diffeomorphism* $`T\cdot B \to M`. -/
 theorem isLocalDiffeomorph_sectionMap (hsm : ContMDiff J I ∞ s) :
     IsLocalDiffeomorph (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) I ∞ (h.sectionMap hσc hs) := fun ξ ↦ by
   obtain ⟨κ, c, hκ, hb, hξ⟩ := h.exists_coordinateCover_eq_self ξ
   rw [← hξ]
   exact h.isLocalDiffeomorphAt_sectionMap_coordinateCover hσc hs hκ hsm hb (Fintype.card_fin _)
 
-/-- **The section map of a smooth section is smooth.** -/
+/-- *The section map of a smooth section is smooth.* -/
 theorem contMDiff_sectionMap (hsm : ContMDiff J I ∞ s) :
     ContMDiff (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) I ∞ (h.sectionMap hσc hs) :=
   (h.isLocalDiffeomorph_sectionMap hσc hs hsm).contMDiff
 
-/-- **The section map pulls `σ` back to the canonical form plus the pullback of `s^* σ`.** For a
-smooth section `s`, at every covector `ξ` and on tangent vectors `V` and `W` of `T*B`,
+/-- *The section map pulls {lean}`σ` back to the canonical form plus the pullback of $`s^* \sigma`.*
+For a smooth section {lean}`s`, at every covector {lean}`ξ` and on tangent vectors {lean}`V` and
+{lean}`W` of $`T\cdot B`,
 
-`σ(dΦ_s V, dΦ_s W) = ω(V, W) + σ(ds (dπ V), ds (dπ W))`,
+$`\sigma(d\Phi_s(V), d\Phi_s(W)) = \omega(V, W) + \sigma(ds(d\pi(V)), ds(d\pi(W)))`,
 
-where `ω = -dλ` is the canonical symplectic form of `T*B` and `π : T*B → B` is the bundle
-projection. -/
+where $`\omega = -d\lambda` is the canonical symplectic form of $`T\cdot B` and
+$`\pi : T\cdot B \to B` is the bundle projection. -/
 theorem eval₂_mfderiv_sectionMap (hsm : ContMDiff J I ∞ s) (ξ : CotangentBundle J B)
     (V W : TangentSpace (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ξ) :
     SmoothBundleForm.eval₂ σ (h.sectionMap hσc hs ξ)
@@ -436,9 +457,9 @@ theorem eval₂_mfderiv_sectionMap (hsm : ContMDiff J I ∞ s) (ξ : CotangentBu
   rw [← hξ]
   exact h.eval₂_mfderiv_sectionMap_coordinateCover hσc hs hκ hsm hb (Fintype.card_fin _)
 
-/-- **The section map pulls `σ` back to the canonical form plus the pullback of `s^* σ`**:
-`Φ_s^* σ = ω + π^* (s^* σ)`, where `ω = -dλ` is the canonical symplectic form of `T*B` and
-`π : T*B → B` is the bundle projection. -/
+/-- *The section map pulls {lean}`σ` back to the canonical form plus the pullback of $`s^* \sigma`*:
+$`\Phi_s^* \sigma = \omega + \pi^* (s^* \sigma)`, where $`\omega = -d\lambda` is the canonical
+symplectic form of $`T\cdot B` and $`\pi : T\cdot B \to B` is the bundle projection. -/
 theorem mpullback_sectionMap (hsm : ContMDiff J I ∞ s) :
     SmoothForm.mpullback (h.sectionMap hσc hs) (h.contMDiff_sectionMap hσc hs hsm) σ =
       CotangentBundle.symplecticForm J B +
@@ -449,9 +470,9 @@ theorem mpullback_sectionMap (hsm : ContMDiff J I ∞ s) :
     rw [SmoothForm.eval₂_mpullback, h.eval₂_mfderiv_sectionMap hσc hs hsm,
       SmoothBundleForm.eval₂_add, SmoothForm.eval₂_mpullback, SmoothForm.eval₂_mpullback]
 
-/-- **A Lagrangian section gives a symplectic section map.** If the smooth section `s` pulls `σ`
-back to zero, as the section of a Lagrangian submanifold does, then `Φ_s` pulls `σ` back to the
-canonical symplectic form `ω = -dλ` of `T*B`. -/
+/-- *A Lagrangian section gives a symplectic section map.* If the smooth section {lean}`s` pulls
+{lean}`σ` back to zero, as the section of a Lagrangian submanifold does, then $`\Phi_s` pulls
+{lean}`σ` back to the canonical symplectic form $`\omega = -d\lambda` of $`T\cdot B`. -/
 theorem mpullback_sectionMap_eq_symplecticForm (hsm : ContMDiff J I ∞ s)
     (hsσ : SmoothForm.mpullback s hsm σ = 0) :
     SmoothForm.mpullback (h.sectionMap hσc hs) (h.contMDiff_sectionMap hσc hs hsm) σ =

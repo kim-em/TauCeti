@@ -9,72 +9,81 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.TorusActi
 public import TauCeti.Geometry.Manifold.GroupAction.Slice.Theorem
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Transverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal cross-section: `G ×_T Y ≅ μ₊⁻¹(C°)`
+# The principal cross-section: $`G \times_T Y \cong \mu_+^{-1}(C^\circ)`
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, let `B` be an `Ad`-invariant form
-with trivial left radical on `𝔤`, and let `𝔤 = t + Σ F_i` be a root-plane decomposition over the
-image `t` of the Lie algebra of `T`, with roots `α_i` and `𝔪 = ⨆ i, F_i`. Fix `X ∈ t` at which no
-root vanishes, with open Weyl chamber `C°`. Let `G` act smoothly on a manifold `M` with a
-nondegenerate two-form `σ` and a coadjoint-equivariant moment map `μ`, and let `μ₊` be the chamber
-map (`TauCeti.IsRootPlaneDecomposition.chamberMap`).
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, let $`B` be an
+{name}`TauCeti.Lie.Ad`-invariant form with trivial left radical on $`\mathfrak{g}`, and let
+$`\mathfrak{g} = t + \Sigma F_i` be a root-plane decomposition over the image $`t` of the Lie
+algebra of $`T`, with roots $`\alpha_i` and $`\mathfrak{m} = \bigsqcup_i F_i`. Fix $`X \in t` at
+which no root vanishes, with open Weyl chamber $`C^\circ`. Let $`G` act smoothly on a manifold $`M`
+with a nondegenerate two-form $`\sigma` and a coadjoint-equivariant moment map $`\mu`, and let
+$`\mu_+` be the chamber map ({name}`TauCeti.IsRootPlaneDecomposition.chamberMap`).
 
-For a `T`-invariant open set `U` on which `μ₊` takes values in `C°`, the cross-section
-`Y = {x ∈ U | μ(x) ∈ 𝔪°}` is a manifold on which `T` acts smoothly
-(`TauCeti.IsRootPlaneDecomposition.contMDiffSMul_crossSection`). This file compares the balanced
-product `G ×_T Y` with `M` through the action map `[g, y] ↦ g • y`
-(`TauCeti.BalancedProduct.liftRightTranslation`).
+For a $`T`-invariant open set $`U` on which $`\mu_+` takes values in $`C^\circ`, the cross-section
+$`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` is a manifold on which $`T` acts smoothly
+({name}`TauCeti.IsRootPlaneDecomposition.contMDiffSMul_crossSection`). This file compares the
+balanced product $`G \times_T Y` with $`M` through the action map $`[g, y] \mapsto g \cdot y`
+({name}`TauCeti.BalancedProduct.liftRightTranslation`).
 
-* **The action map is a local diffeomorphism**
-  (`TauCeti.IsRootPlaneDecomposition.isLocalDiffeomorph_liftRightTranslation_crossSection`). Its
-  differential at `[1, y]` is `(ξ, v) ↦ ξ_M(y) + v` on `𝔤 × T_y Y`. The orbit directions
-  `𝔪 · y` form a symplectic subspace whose `σ`-orthogonal is `T_y Y`, so the differential is onto;
-  and `dim 𝔤 = dim t + dim 𝔪` (`TauCeti.IsRootPlaneDecomposition.isCompl_iSup`) makes the
-  dimensions of `G ×_T Y` and `M` agree. This is the case `K = T`, `S = 𝔪` of
-  `isLocalDiffeomorph_liftRightTranslation_crossSection` in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
-* **On the principal part it is injective.** Every point of `Y` has `μ(y) = B p` with `p` regular,
-  but `p` need not lie in `C°` itself: it lies in some open Weyl chamber, and the Weyl group moves
-  it to `C°`. The points with `p ∈ C°` form an open subset `Y₊` of `Y`
-  (`TauCeti.IsRootPlaneDecomposition.isOpen_setOf_exists_mem_openChamber_apply_eq`), the principal
-  cross-section `Y₊ = μ⁻¹(B(C°)) ∩ U`. On `G ×_T Y₊` the action map is injective
-  (`TauCeti.IsRootPlaneDecomposition.injOn_liftRightTranslation_crossSection`), because an element
-  of `G` carrying a point of `Y₊` to a point of `Y₊` lies in `T`
-  (`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_torus_of_smul_eq_smul`).
-* **The identification.** The action map is therefore a `G`-equivariant diffeomorphism from
-  `G ×_T Y₊` onto the saturation `G • Y₊`
-  (`TauCeti.IsRootPlaneDecomposition.exists_partialDiffeomorph_liftRightTranslation_crossSection`).
-  For `U = μ₊⁻¹(C°)`, which is open since `μ` is continuous
-  (`TauCeti.SmoothTwoForm.IsMomentMap.continuous`,
-  `TauCeti.IsRootPlaneDecomposition.isOpen_setOf_chamberMap_mem_openChamber`), the saturation
-  `G • Y₊` is `μ₊⁻¹(C°)` itself
-  (`TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_eq`).
+* *The action map is a local diffeomorphism*
+  ({forward}`TauCeti.IsRootPlaneDecomposition.isLocalDiffeomorph_liftRightTranslation_crossSection`).
+  Its differential at $`[1, y]` is $`(\xi, v) \mapsto \xi_M(y) + v` on $`\mathfrak{g} \times T_y Y`.
+  The orbit directions $`\mathfrak{m} \cdot y` form a symplectic subspace whose $`\sigma`-orthogonal
+  is $`T_y Y`, so the differential is onto; and $`\dim \mathfrak{g} = \dim t + \dim \mathfrak{m}`
+  ({name}`TauCeti.IsRootPlaneDecomposition.isCompl_iSup`) makes the dimensions of $`G \times_T Y`
+  and $`M` agree. This is the case $`K = T`, $`S = \mathfrak{m}` of
+  {forward (full := TauCeti.IsRootPlaneDecomposition.isLocalDiffeomorph_liftRightTranslation_crossSection)}`isLocalDiffeomorph_liftRightTranslation_crossSection`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+* *On the principal part it is injective.* Every point of $`Y` has $`\mu(y) = B p` with $`p`
+  regular, but $`p` need not lie in $`C^\circ` itself: it lies in some open Weyl chamber, and the
+  Weyl group moves it to $`C^\circ`. The points with $`p \in C^\circ` form an open subset $`Y_+` of
+  $`Y` ({forward}`TauCeti.IsRootPlaneDecomposition.isOpen_setOf_exists_mem_openChamber_apply_eq`),
+  the principal cross-section $`Y_+ = \mu^{-1}(B(C^\circ)) \cap U`. On $`G \times_T Y_+` the action
+  map is injective
+  ({forward}`TauCeti.IsRootPlaneDecomposition.injOn_liftRightTranslation_crossSection`), because an
+  element of $`G` carrying a point of $`Y_+` to a point of $`Y_+` lies in $`T`
+  ({name}`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_torus_of_smul_eq_smul`).
+* *The identification.* The action map is therefore a $`G`-equivariant diffeomorphism from
+  $`G \times_T Y_+` onto the saturation $`G \cdot Y_+`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.exists_partialDiffeomorph_liftRightTranslation_crossSection`).
+  For $`U = \mu_+^{-1}(C^\circ)`, which is open since $`\mu` is continuous
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.continuous`,
+  {name}`TauCeti.IsRootPlaneDecomposition.isOpen_setOf_chamberMap_mem_openChamber`), the saturation
+  $`G \cdot Y_+` is $`\mu_+^{-1}(C^\circ)` itself
+  ({forward}`TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_eq`).
 
-So every point of `M` over the open chamber has a `G`-invariant neighbourhood diffeomorphic to
-`G ×_T W` for an open subset `W` of the principal cross-section, on which the torus action is
-Hamiltonian when `T` preserves `σ`
-(`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`). This is how Kirwan's
+So every point of $`M` over the open chamber has a $`G`-invariant neighbourhood diffeomorphic to
+$`G \times_T W` for an open subset $`W` of the principal cross-section, on which the torus action is
+Hamiltonian when $`T` preserves $`\sigma`
+({name}`TauCeti.IsRootPlaneDecomposition.hamiltonianTorusData_crossSection`). This is how Kirwan's
 convexity theorem over the open chamber is reduced to the torus action on the principal
 cross-section.
 
 ## Main results
 
-All in the namespace `TauCeti.IsRootPlaneDecomposition`.
+All in the namespace {name}`TauCeti.IsRootPlaneDecomposition`.
 
-* `isLocalDiffeomorph_liftRightTranslation_crossSection`: `[g, y] ↦ g • y` is a local
-  diffeomorphism `G ×_T Y → M`.
-* `isOpen_setOf_exists_mem_openChamber_apply_eq`: the principal part `Y₊` of `Y` is open.
-* `injOn_liftRightTranslation_crossSection`: the action map is injective on `G ×_T Y₊`.
-* `exists_partialDiffeomorph_liftRightTranslation_crossSection`: the `G`-equivariant
-  diffeomorphism `G ×_T Y₊ ≅ G • Y₊`.
-* `setOf_exists_smul_crossSection_eq`: for `U ⊇ μ₊⁻¹(C°)`, `G • Y₊ = μ₊⁻¹(C°)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isLocalDiffeomorph_liftRightTranslation_crossSection)}`isLocalDiffeomorph_liftRightTranslation_crossSection`:
+  $`[g, y] \mapsto g \cdot y` is a local diffeomorphism $`G \times_T Y \to M`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isOpen_setOf_exists_mem_openChamber_apply_eq)}`isOpen_setOf_exists_mem_openChamber_apply_eq`:
+  the principal part $`Y_+` of $`Y` is open.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.injOn_liftRightTranslation_crossSection)}`injOn_liftRightTranslation_crossSection`:
+  the action map is injective on $`G \times_T Y_+`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.exists_partialDiffeomorph_liftRightTranslation_crossSection)}`exists_partialDiffeomorph_liftRightTranslation_crossSection`:
+  the $`G`-equivariant diffeomorphism $`G \times_T Y_+ \cong G \cdot Y_+`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_eq)}`setOf_exists_smul_crossSection_eq`:
+  for $`U \supseteq \mu_+^{-1}(C^\circ)`, $`G \cdot Y_+ = \mu_+^{-1}(C^\circ)`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
 -/
 
@@ -115,11 +124,12 @@ variable [CompactSpace G] [ConnectedSpace G] {M : Type*} [MulAction G M]
   (U : Set M) (hU : ∀ g ∈ T, ∀ x ∈ U, g • x ∈ U)
 
 include hT hF hX in
-/-- **The action map is injective on the principal part.** On the classes `[g, y]` of the
-balanced product `G ×_T Y` of the cross-section `Y = {x ∈ U | μ(x) ∈ 𝔪°}` with `μ(y) = B p` for a
-point `p` of the open Weyl chamber, the action map `[g, y] ↦ g • y` is injective: if
-`g • y = g' • y'`, then `g'⁻¹ g ∈ T`
-(`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_torus_of_smul_eq_smul`), so `[g, y] = [g', y']`. -/
+/-- *The action map is injective on the principal part.* On the classes $`[g, y]` of the balanced
+product $`G \times_T Y` of the cross-section $`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}`
+with $`\mu(y) = B p` for a point $`p` of the open Weyl chamber, the action map
+$`[g, y] \mapsto g \cdot y` is injective: if $`g \cdot y = g' \cdot y'`, then $`g'^{-1} g \in T`
+({name}`TauCeti.IsRootPlaneDecomposition.inv_mul_mem_torus_of_smul_eq_smul`), so
+$`[g, y] = [g', y']`. -/
 theorem injOn_liftRightTranslation_crossSection :
     letI := hD.crossSectionMulAction hB hsep ht (ne_zero_of_forall_apply_ne_zero hX) hμ U hU
     InjOn (liftRightTranslation (hD.crossSectionSubtype hB hsep ht
@@ -137,10 +147,10 @@ theorem injOn_liftRightTranslation_crossSection :
   simp [mul_smul, ← heq]
 
 include hT hF hX hμ in
-/-- **The image of the principal part is the saturation.** If `U` contains every point whose
-chamber map lies in the open Weyl chamber, then the translates `g • y` of the points `y` of the
-cross-section `{x ∈ U | μ(x) ∈ 𝔪°}` with `μ(y) = B p` for some `p` in the open chamber are
-exactly the points of `μ₊⁻¹(C°)`. -/
+/-- *The image of the principal part is the saturation.* If {lean}`U` contains every point whose
+chamber map lies in the open Weyl chamber, then the translates $`g \cdot y` of the points $`y` of
+the cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` with $`\mu(y) = B p` for some
+$`p` in the open chamber are exactly the points of $`\mu_+^{-1}(C^\circ)`. -/
 theorem setOf_exists_smul_crossSection_eq
     (hUsup : ∀ x, ((hD.chamberMap hT hB hsep hF ht hX μ x : closedChamber α X) : t) ∈
       openChamber α X → x ∈ U) :
@@ -174,10 +184,10 @@ variable {M : Type*} [TopologicalSpace M] {μ : M → Dual ℝ (GroupLieAlgebra 
   [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))]
 
 omit [I.Boundaryless] [T2Space G] in
-/-- **The principal part of a cross-section is open.** For a continuous `μ`, the points `y` of the
-cross-section `{x ∈ U | μ(x) ∈ 𝔪°}` with `μ(y) = B p` for some `p` in the open Weyl chamber form
-an open subset of the cross-section: since `B` is injective, `p` is a continuous function of
-`μ(y)`. -/
+/-- *The principal part of a cross-section is open.* For a continuous {lean}`μ`, the points $`y` of
+the cross-section $`\{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` with $`\mu(y) = B p` for some
+$`p` in the open Weyl chamber form an open subset of the cross-section: since {lean}`B` is
+injective, $`p` is a continuous function of $`\mu(y)`. -/
 theorem isOpen_setOf_exists_mem_openChamber_apply_eq (hD : IsRootPlaneDecomposition B t α F J)
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) {X : t} (hX : ∀ i, α i X ≠ 0) (hμc : Continuous μ) (U : Set M) :
@@ -239,13 +249,14 @@ variable [CompleteSpace E] [CompactSpace G] [ConnectedSpace G]
   {n : ℕ} (hn : finrank ℝ E' - finrank ℝ (⨆ i, F i : Submodule ℝ (GroupLieAlgebra I G)) = n)
 
 include hσn in
-/-- **The action map `G ×_T Y → M` is a local diffeomorphism.** Let `U` be a `T`-invariant open
-set on which the chamber map takes values in the open Weyl chamber, let `Y = {x ∈ U | μ(x) ∈ 𝔪°}`
-be its cross-section, with the manifold structure of
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace` and the action of `T`, and give `T` a
-Lie group structure acting smoothly on `G` whose model has dimension `dim t`, such as its
-closed-subgroup structure. Then the action map `[g, y] ↦ g • y` of the balanced product `G ×_T Y`
-is a local diffeomorphism into `M`. -/
+/-- *The action map $`G \times_T Y \to M` is a local diffeomorphism.* Let {lean}`U` be a
+{lean}`T`-invariant open set on which the chamber map takes values in the open Weyl chamber, let
+$`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}` be its cross-section, with the manifold
+structure of {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace` and the action of
+{lean}`T`, and give {lean}`T` a Lie group structure acting smoothly on {lean}`G` whose model has
+dimension $`\dim t`, such as its closed-subgroup structure. Then the action map
+$`[g, y] \mapsto g \cdot y` of the balanced product $`G \times_T Y` is a local diffeomorphism into
+{lean}`M`. -/
 theorem isLocalDiffeomorph_liftRightTranslation_crossSection
     (hTF : finrank ℝ ET = finrank ℝ t) :
     letI := h.crossSectionChartedSpace
@@ -290,23 +301,25 @@ theorem isLocalDiffeomorph_liftRightTranslation_crossSection
     _ (coe_crossSectionSubtype ..) (fun z ↦ hS z z.property.1 z.property.2) hdim
 
 include hσn in
-/-- **The principal cross-section: `G ×_T Y₊ ≅ G • Y₊`.** Let `U` be a `T`-invariant open set on
-which the chamber map takes values in the open Weyl chamber, with nonempty cross-section
-`Y = {x ∈ U | μ(x) ∈ 𝔪°}`, and give `T` a Lie group structure acting smoothly on `G` whose model
-has dimension `dim t`, such as its closed-subgroup structure. Let `Y₊` be the open `T`-invariant
-set of points `y ∈ Y` with `μ(y) = B p` for some `p` in the open Weyl chamber. Then there is a
-partial diffeomorphism `Φ` of `G ×_T Y` into `M` such that
+/-- *The principal cross-section: $`G \times_T Y_+ \cong G \cdot Y_+`.* Let {lean}`U` be a
+{lean}`T`-invariant open set on which the chamber map takes values in the open Weyl chamber, with
+nonempty cross-section $`Y = \{x \in U \mid \mu(x) \in \mathfrak{m}^\circ\}`, and give {lean}`T` a
+Lie group structure acting smoothly on {lean}`G` whose model has dimension $`\dim t`, such as its
+closed-subgroup structure. Let $`Y_+` be the open {lean}`T`-invariant set of points $`y \in Y` with
+$`\mu(y) = B p` for some $`p` in the open Weyl chamber. Then there is a partial diffeomorphism
+$`\Phi` of $`G \times_T Y` into {lean}`M` such that
 
-* `Φ` is the action map `[g, y] ↦ g • y`;
-* its source is the open subset `G ×_T Y₊` of the classes `[g, y]` with `y ∈ Y₊`;
-* its target is the saturation `G • Y₊`;
-* its inverse is `G`-equivariant.
+* $`\Phi` is the action map $`[g, y] \mapsto g \cdot y`;
+* its source is the open subset $`G \times_T Y_+` of the classes $`[g, y]` with $`y \in Y_+`;
+* its target is the saturation $`G \cdot Y_+`;
+* its inverse is {lean}`G`-equivariant.
 
-When `U` contains every point whose chamber map lies in the open chamber, as `U = μ₊⁻¹(C°)` does,
-`G • Y₊` is `μ₊⁻¹(C°)`
-(`TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_eq`), so that
-`[g, y] ↦ g • y` is a `G`-equivariant diffeomorphism `G ×_T Y₊ ≅ μ₊⁻¹(C°)`. The cross-section must
-be nonempty because a partial diffeomorphism has an inverse defined on all of `M`. -/
+When {lean}`U` contains every point whose chamber map lies in the open chamber, as
+$`U = \mu_+^{-1}(C^\circ)` does, $`G \cdot Y_+` is $`\mu_+^{-1}(C^\circ)`
+({name}`TauCeti.IsRootPlaneDecomposition.setOf_exists_smul_crossSection_eq`), so that
+$`[g, y] \mapsto g \cdot y` is a {lean}`G`-equivariant diffeomorphism
+$`G \times_T Y_+ \cong \mu_+^{-1}(C^\circ)`. The cross-section must be nonempty because a partial
+diffeomorphism has an inverse defined on all of {lean}`M`. -/
 theorem exists_partialDiffeomorph_liftRightTranslation_crossSection
     [TopologicalSpace (Dual ℝ (GroupLieAlgebra I G))]
     [IsModuleTopology ℝ (Dual ℝ (GroupLieAlgebra I G))]

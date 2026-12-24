@@ -9,75 +9,84 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Isotropy
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Slice
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Analysis.Calculus.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy algebra on the symplectic slice and the slice moment map
 
-Let a Lie group `G` act smoothly on a finite-dimensional boundaryless manifold `M` with a
-nondegenerate two-form `σ`, and let the stabilizer `H = G_p` of a point `p` preserve `σ`. Write
-`W = 𝔤 · p` for the orbit tangent space, `W^σ` for its `σ_p`-orthogonal and
+Let a Lie group $`G` act smoothly on a finite-dimensional boundaryless manifold $`M` with a
+nondegenerate two-form $`\sigma`, and let the stabilizer $`H = G_p` of a point $`p` preserve
+$`\sigma`. Write $`W = \mathfrak{g} \cdot p` for the orbit tangent space, $`W^{\sigma}` for its
+$`\sigma_p`-orthogonal and
 
-`V = W^σ ⧸ (W ∩ W^σ)`
+$`V = W^{\sigma} / (W \cap W^{\sigma})`
 
-for the symplectic slice (`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`), with its reduced
-symplectic form `ω_V`. The group `H` acts on `V` by linear symplectomorphisms
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`). This file constructs the
-corresponding action of the isotropy algebra `𝔥 = 𝔤_p` and its quadratic moment map
+for the symplectic slice ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`), with its
+reduced symplectic form $`\omega_V`. The group $`H` acts on $`V` by linear symplectomorphisms
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`). This file constructs
+the corresponding action of the isotropy algebra $`\mathfrak{h} = \mathfrak{g}_p` and its quadratic
+moment map
 
-`μ_V : V → 𝔥*`, `μ_V(v)(ξ) = ½ ω_V(ξ v, v)`,
+$`\mu_V : V \to \mathfrak{h}^*`, $`\mu_V(v)(\xi) = \tfrac{1}{2} \omega_V(\xi v, v)`,
 
-the moment map of the slice in the local normal form `G ×_H (𝔪* × V)` of a Hamiltonian action
-near the orbit of `p`.
+the moment map of the slice in the local normal form $`G \times_H (\mathfrak{m}^* \times V)` of a
+Hamiltonian action near the orbit of $`p`.
 
-An element `ξ ∈ 𝔥` acts on `T_p M` by the generator `A_ξ` of the one-parameter group
-`t ↦ d(exp (t ξ))_p` (`TauCeti.isotropyLinearization`). Each `d(exp (t ξ))_p` preserves `σ_p` and
-`W^σ`, so differentiating at `t = 0`:
+An element $`\xi \in \mathfrak{h}` acts on $`T_p M` by the generator $`A_{\xi}` of the one-parameter
+group $`t \mapsto d(\exp(t \xi))_p` ({name}`TauCeti.isotropyLinearization`). Each
+$`d(\exp (t \xi))_p` preserves $`\sigma_p` and $`W^{\sigma}`, so differentiating at $`t = 0`:
 
-* `A_ξ` is skew-adjoint for `σ_p`, `σ_p(A_ξ u, v) = -σ_p(u, A_ξ v)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_isotropyLinearization_apply`);
-* `A_ξ` preserves `W^σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isotropyLinearization_apply_mem_orthogonal`).
+* $`A_{\xi}` is skew-adjoint for $`\sigma_p`, $`\sigma_p(A_{\xi} u, v) = -\sigma_p(u, A_{\xi} v)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_isotropyLinearization_apply`);
+* $`A_{\xi}` preserves $`W^{\sigma}`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isotropyLinearization_apply_mem_orthogonal`).
 
-Hence `ξ ↦ A_ξ` descends to a linear map `𝔥 → sp(V, ω_V)`, `ξ ↦ ([u] ↦ [A_ξ u])`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction`, through
-`TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`), and `μ_V` is the linear symplectic moment map
-`TauCeti.SymplecticForm.linearMomentMap` composed with it
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap`). It has the two properties
-of a moment map:
+Hence $`\xi \mapsto A_{\xi}` descends to a linear map $`\mathfrak{h} \to sp(V, \omega_V)`,
+$`\xi \mapsto ([u] \mapsto [A_{\xi} u])`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction`, through
+{name}`TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`), and $`\mu_V` is the linear symplectic
+moment map {name}`TauCeti.SymplecticForm.linearMomentMap` composed with it
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap`). It has the two
+properties of a moment map:
 
-* **The moment equation** `dμ_V^ξ = ι_(ξ v) ω_V`. Since `ξ` acts skew-adjointly, `μ_V^ξ` is a
-  quadratic form whose polarization is `ω_V(ξ v, w)`
-  (`TauCeti.SymplecticForm.linearMomentMap_add`), so the derivative of `μ_V^ξ` at `v` in the
-  direction `w` is `ω_V(ξ v, w)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_symplecticSliceMomentMap_add_smul`). This is
-  stated along lines, as `V` carries no preferred norm.
-* **`H`-equivariance.** Let `h ∈ H` and `ξ, η ∈ 𝔥` with `η = Ad_h ξ`. Then
-  `dh_p ∘ A_ξ = A_η ∘ dh_p` (`TauCeti.tangentRepresentation_comp_isotropyLinearization`), so `h`
-  intertwines the actions of `ξ` and `η` on `V`, and as `h` preserves `ω_V`,
-  `μ_V(h v)(η) = μ_V(v)(ξ)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap_symplecticSliceRepresentation`).
-  The element `η` of `𝔥` is supplied by the caller; this file does not prove that `Ad_h`
-  preserves `𝔥`, nor define a coadjoint action of `H` on `𝔥*`.
+* *The moment equation* $`d\mu_V^{\xi} = \iota_{\xi v} \omega_V`. Since $`\xi` acts skew-adjointly,
+  $`\mu_V^{\xi}` is a quadratic form whose polarization is $`\omega_V(\xi v, w)`
+  ({name}`TauCeti.SymplecticForm.linearMomentMap_add`), so the derivative of $`\mu_V^{\xi}` at $`v`
+  in the direction $`w` is $`\omega_V(\xi v, w)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_symplecticSliceMomentMap_add_smul`).
+  This is stated along lines, as $`V` carries no preferred norm.
+* *$`H`-equivariance.* Let $`h \in H` and $`\xi, \eta \in \mathfrak{h}` with
+  $`\eta = \operatorname{Ad}_h \xi`. Then $`dh_p \circ A_{\xi} = A_{\eta} \circ dh_p`
+  ({name}`TauCeti.tangentRepresentation_comp_isotropyLinearization`), so $`h` intertwines the
+  actions of $`\xi` and $`\eta` on $`V`, and as $`h` preserves $`\omega_V`,
+  $`\mu_V(h v)(\eta) = \mu_V(v)(\xi)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap_symplecticSliceRepresentation`).
+  The element $`\eta` of $`\mathfrak{h}` is supplied by the caller; this file does not prove that
+  $`\operatorname{Ad}_h` preserves $`\mathfrak{h}`, nor define a coadjoint action of $`H` on
+  $`\mathfrak{h}^*`.
 
-No moment map on `M`, no closedness of `σ` and no compactness of `H` is used.
+No moment map on $`M`, no closedness of $`\sigma` and no compactness of $`H` is used.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isotropySkewAdjoint hσ hσG`: the linear map
-  `𝔥 → sp(T_p M, σ_p)`, `ξ ↦ A_ξ`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction hσ hσG`: the linear map
-  `𝔥 → sp(V, ω_V)`, `ξ ↦ ([u] ↦ [A_ξ u])`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap hσ hσG`: the slice moment map
-  `μ_V : V → 𝔥*`, `μ_V(v)(ξ) = ½ ω_V(ξ v, v)`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isotropySkewAdjoint` applied to hσ and hσG: the
+  linear map $`\mathfrak{h} \to sp(T_p M, \sigma_p)`, $`\xi \mapsto A_{\xi}`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction` applied to hσ and
+  hσG: the linear map $`\mathfrak{h} \to sp(V, \omega_V)`, $`\xi \mapsto ([u] \mapsto [A_{\xi} u])`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceMomentMap` applied to hσ and hσG:
+  the slice moment map $`\mu_V : V \to \mathfrak{h}^*`,
+  $`\mu_V(v)(\xi) = \tfrac{1}{2} \omega_V(\xi v, v)`.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (Jerusalem, 1982), Math. Phys. Stud. 6, Reidel, 1984,
   161–175.
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 7.1 (the symplectic slice and its moment map).
 -/
 
@@ -104,20 +113,21 @@ omit [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [Boundar
   [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] [T2Space M] in
 include I in
 variable (I G I' p) in
-/-- Every element of the stabilizer of `p` acts differentiably at `p`, the differentiability
-hypothesis of `TauCeti.tangentRepresentation`. -/
+/-- Every element of the stabilizer of {lean}`p` acts differentiably at {lean}`p`, the
+differentiability hypothesis of {name}`TauCeti.tangentRepresentation`. -/
 private theorem mdifferentiableAt_smul_of_mem_stabilizer :
     ∀ g ∈ stabilizer G p, MDifferentiableAt I' I' (fun y : M ↦ g • y) p :=
   fun g _ ↦ ContMDiffSMul.mdifferentiable_const_smul (I := I) (n := ∞) (by simp) g p
 
 include hσG
 
-/-! ### The isotropy algebra on `(T_p M, σ_p)` -/
+/-! ### The isotropy algebra on $`(T_p M, \sigma_p)` -/
 
-/-- **The isotropy algebra acts skew-adjointly.** If the stabilizer of `p` preserves a
-nondegenerate two-form `σ`, then for `ξ` in the isotropy algebra of `p` the generator `A_ξ` of
-`t ↦ d(exp (t ξ))_p` is skew-adjoint for `σ_p`: `σ_p(A_ξ u, v) = -σ_p(u, A_ξ v)`. This is the
-derivative at `t = 0` of `σ_p(d(exp (t ξ))_p u, d(exp (t ξ))_p v) = σ_p(u, v)`. -/
+/-- *The isotropy algebra acts skew-adjointly.* If the stabilizer of {lean}`p` preserves a
+nondegenerate two-form {lean}`σ`, then for {lean}`ξ` in the isotropy algebra of {lean}`p` the
+generator $`A_{\xi}` of $`t \mapsto d(\exp(t \xi))_p` is skew-adjoint for $`\sigma_p`:
+$`\sigma_p(A_{\xi} u, v) = -\sigma_p(u, A_{\xi} v)`. This is the derivative at $`t = 0` of
+$`\sigma_p(d(\exp (t \xi))_p u, d(\exp (t \xi))_p v) = \sigma_p(u, v)`. -/
 theorem symplecticFormAt_isotropyLinearization_apply
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (u v : TangentSpace I' p) :
     hσ.symplecticFormAt p (isotropyLinearization I' p ξ u) v =
@@ -154,10 +164,10 @@ theorem symplecticFormAt_isotropyLinearization_apply
     LinearMap.toContinuousBilinearMap_apply] at h0
   exact eq_neg_of_add_eq_zero_left h0
 
-/-- **The isotropy algebra preserves the symplectic complement of the orbit.** If the stabilizer of
-`p` preserves a nondegenerate two-form `σ`, then for `ξ` in the isotropy algebra of `p` the
-generator `A_ξ` of `t ↦ d(exp (t ξ))_p` maps the `σ_p`-orthogonal `W^σ` of the orbit tangent space
-into itself. -/
+/-- *The isotropy algebra preserves the symplectic complement of the orbit.* If the stabilizer of
+{lean}`p` preserves a nondegenerate two-form {lean}`σ`, then for {lean}`ξ` in the isotropy algebra
+of {lean}`p` the generator $`A_{\xi}` of $`t \mapsto d(\exp(t \xi))_p` maps the
+$`\sigma_p`-orthogonal $`W^{\sigma}` of the orbit tangent space into itself. -/
 theorem isotropyLinearization_apply_mem_orthogonal
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) {u : TangentSpace I' p}
     (hu : u ∈ (hσ.symplecticFormAt p).orthogonal
@@ -174,8 +184,8 @@ theorem isotropyLinearization_apply_mem_orthogonal
   rw [tangentRepresentation_apply] at h
   exact h
 
-/-- The isotropy algebra of `p` acting on `T_p M` by the skew-adjoint endomorphisms `A_ξ` of
-`σ_p`, where `A_ξ` is the generator of `t ↦ d(exp (t ξ))_p`. -/
+/-- The isotropy algebra of {lean}`p` acting on $`T_p M` by the skew-adjoint endomorphisms
+$`A_{\xi}` of $`\sigma_p`, where $`A_{\xi}` is the generator of $`t \mapsto d(\exp(t \xi))_p`. -/
 def isotropySkewAdjoint :
     (InfinitesimalAction.fundamental I G I' M).isotropy p →ₗ[ℝ]
       skewAdjointLieSubalgebra (hσ.symplecticFormAt p).toBilinForm :=
@@ -185,7 +195,7 @@ def isotropySkewAdjoint :
       (LinearMap.mem_skewAdjointSubmodule _).2 fun u v ↦
         (hσ.symplecticFormAt_isotropyLinearization_apply hσG ξ u v).trans (map_neg _ _).symm
 
-/-- The isotropy algebra acts on `T_p M` by `u ↦ A_ξ u`. -/
+/-- The isotropy algebra acts on $`T_p M` by $`u \mapsto A_{\xi} u`. -/
 @[simp]
 theorem coe_isotropySkewAdjoint_apply
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (u : TangentSpace I' p) :
@@ -193,7 +203,8 @@ theorem coe_isotropySkewAdjoint_apply
       isotropyLinearization I' p ξ u :=
   LinearMap.congr_fun (LinearMap.codRestrict_apply _ _ ξ) u
 
-/-- The endomorphism of `T_p M` by which `ξ` acts is the linearized isotropy action `A_ξ`. -/
+/-- The endomorphism of $`T_p M` by which {lean}`ξ` acts is the linearized isotropy action
+$`A_{\xi}`. -/
 theorem coe_isotropySkewAdjoint
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
     (isotropySkewAdjoint hσ hσG ξ : Module.End ℝ (TangentSpace I' p)) =
@@ -202,11 +213,12 @@ theorem coe_isotropySkewAdjoint
 
 /-! ### The isotropy algebra on the symplectic slice -/
 
-/-- **The isotropy algebra acts on the symplectic slice.** If the stabilizer of `p` preserves a
-nondegenerate two-form `σ`, the isotropy algebra `𝔥` of `p` acts on the symplectic slice
-`V = W^σ ⧸ (W ∩ W^σ)` by skew-adjoint endomorphisms of its reduced form, `ξ ↦ ([u] ↦ [A_ξ u])`,
-where `A_ξ` is the generator of `t ↦ d(exp (t ξ))_p`. It is the infinitesimal counterpart of
-`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`. -/
+/-- *The isotropy algebra acts on the symplectic slice.* If the stabilizer of {lean}`p` preserves a
+nondegenerate two-form {lean}`σ`, the isotropy algebra $`\mathfrak{h}` of {lean}`p` acts on the
+symplectic slice $`V = W^{\sigma} / (W \cap W^{\sigma})` by skew-adjoint endomorphisms of its
+reduced form, $`\xi \mapsto ([u] \mapsto [A_{\xi} u])`, where $`A_{\xi}` is the generator of
+$`t \mapsto d(\exp(t \xi))_p`. It is the infinitesimal counterpart of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceRepresentation`. -/
 def symplecticSliceIsotropyAction :
     (InfinitesimalAction.fundamental I G I' M).isotropy p →ₗ[ℝ]
       skewAdjointLieSubalgebra ((hσ.symplecticFormAt p).reduction
@@ -216,7 +228,7 @@ def symplecticSliceIsotropyAction :
     rw [coe_isotropySkewAdjoint_apply]
     exact hσ.isotropyLinearization_apply_mem_orthogonal hσG ξ hu
 
-/-- The isotropy algebra acts on the symplectic slice by `[u] ↦ [A_ξ u]`. -/
+/-- The isotropy algebra acts on the symplectic slice by $`[u] \mapsto [A_{\xi} u]`. -/
 @[simp]
 theorem symplecticSliceIsotropyAction_mk
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p)
@@ -230,9 +242,9 @@ theorem symplecticSliceIsotropyAction_mk
   rw [symplecticSliceIsotropyAction, SymplecticForm.reducedSpaceSkewAdjoint_mk]
   exact congrArg Submodule.Quotient.mk (Subtype.ext (coe_isotropySkewAdjoint_apply hσ hσG ξ u))
 
-/-- **Equivariance of the slice action.** For `g` in the stabilizer of `p` and `η = Ad_g ξ`, the
-action of `g` on the symplectic slice intertwines the actions of `ξ` and `η`:
-`g (ξ v) = η (g v)`. -/
+/-- *Equivariance of the slice action.* For {lean}`g` in the stabilizer of {lean}`p` and
+$`\eta = \operatorname{Ad}_g \xi`, the action of {lean}`g` on the symplectic slice intertwines the
+actions of {lean}`ξ` and {lean}`η`: $`g(\xi v) = \eta(g v)`. -/
 theorem symplecticSliceRepresentation_symplecticSliceIsotropyAction (g : stabilizer G p)
     (ξ η : (InfinitesimalAction.fundamental I G I' M).isotropy p)
     (hη : (η : GroupLieAlgebra I G) = Lie.tangentAd (I := I) (g : G) ξ)
@@ -253,17 +265,18 @@ theorem symplecticSliceRepresentation_symplecticSliceIsotropyAction (g : stabili
 
 /-! ### The slice moment map -/
 
-/-- The **slice moment map** `μ_V : V → 𝔥*`, `μ_V(v)(ξ) = ½ ω_V(ξ v, v)`, of the action of the
-isotropy algebra `𝔥` of `p` on the symplectic slice `V`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction`): the linear symplectic
-moment map of `(V, ω_V)` restricted along that action. -/
+/-- The *slice moment map* $`\mu_V : V \to \mathfrak{h}^*`,
+$`\mu_V(v)(\xi) = \tfrac{1}{2} \omega_V(\xi v, v)`, of the action of the isotropy algebra
+$`\mathfrak{h}` of {lean}`p` on the symplectic slice $`V`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticSliceIsotropyAction`): the linear symplectic
+moment map of $`(V, \omega_V)` restricted along that action. -/
 def symplecticSliceMomentMap (v : hσ.SymplecticSlice (InfinitesimalAction.fundamental I G I' M) p) :
     Module.Dual ℝ ((InfinitesimalAction.fundamental I G I' M).isotropy p) :=
   (((hσ.symplecticFormAt p).reduction ((hσ.symplecticFormAt p).orthogonal
     ((InfinitesimalAction.fundamental I G I' M).orbitTangent p))).linearMomentMap v).comp
       (hσ.symplecticSliceIsotropyAction hσG)
 
-/-- `μ_V(v)(ξ) = ½ ω_V(ξ v, v)`. -/
+/-- $`\mu_V(v)(\xi) = \tfrac{1}{2} \omega_V(\xi v, v)`. -/
 @[simp]
 theorem symplecticSliceMomentMap_apply
     (v : hσ.SymplecticSlice (InfinitesimalAction.fundamental I G I' M) p)
@@ -276,8 +289,9 @@ theorem symplecticSliceMomentMap_apply
         2 := by
   rw [symplecticSliceMomentMap, LinearMap.comp_apply, SymplecticForm.linearMomentMap_apply]
 
-/-- **The moment equation of the slice moment map.** The derivative of `μ_V^ξ` at `v` in the
-direction `w` is `ω_V(ξ v, w)`, that is, `dμ_V^ξ = ι_(ξ v) ω_V`. -/
+/-- *The moment equation of the slice moment map.* The derivative of $`\mu_V^{\xi}` at {lean}`v` in
+the direction {lean}`w` is $`\omega_V(\xi v, w)`, that is, $`d\mu_V^{\xi} = \iota_{\xi v} \omega_V`.
+-/
 theorem hasDerivAt_symplecticSliceMomentMap_add_smul
     (v w : hσ.SymplecticSlice (InfinitesimalAction.fundamental I G I' M) p)
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
@@ -290,8 +304,9 @@ theorem hasDerivAt_symplecticSliceMomentMap_add_smul
   simp only [symplecticSliceMomentMap, LinearMap.comp_apply]
   exact SymplecticForm.hasDerivAt_linearMomentMap_add_smul _ v w _
 
-/-- **Equivariance of the slice moment map.** For `g` in the stabilizer of `p` and `ξ, η` in the
-isotropy algebra with `η = Ad_g ξ`, `μ_V(g v)(η) = μ_V(v)(ξ)`. -/
+/-- *Equivariance of the slice moment map.* For {lean}`g` in the stabilizer of {lean}`p` and
+$`\xi, \eta` in the isotropy algebra with $`\eta = \operatorname{Ad}_g \xi`,
+$`\mu_V(g v)(\eta) = \mu_V(v)(\xi)`. -/
 theorem symplecticSliceMomentMap_symplecticSliceRepresentation (g : stabilizer G p)
     (ξ η : (InfinitesimalAction.fundamental I G I' M).isotropy p)
     (hη : (η : GroupLieAlgebra I G) = Lie.tangentAd (I := I) (g : G) ξ)

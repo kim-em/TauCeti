@@ -12,72 +12,79 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Nondegenerate
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making periodic orbits nondegenerate by Hamiltonian twists
 
-Let `φ` be a map of the plane `ℂ` and `p` a periodic point of period `k`, whose linearized return
-map `A`, the derivative of `φ^[k]` at `p`, has determinant one, as for an area-preserving map. The
-orbit is *nondegenerate in all iterates* when no positive power of `A` has eigenvalue `1`, that
-is, `det (1 - A ^ n) ≠ 0` for every `n ≥ 1`. This is the condition under which the periodic
-orbits of an area-preserving surface map give the orbit tori, with their four-twist labels, in
-Taubes's count of pseudoholomorphic curves in the product of a circle with the mapping torus.
+Let $`\varphi` be a map of the plane $`\mathbb{C}` and $`p` a periodic point of period $`k`, whose
+linearized return map $`A`, the derivative of $`\varphi^k` at $`p`, has determinant one, as for an
+area-preserving map. The orbit is _nondegenerate in all iterates_ when no positive power of $`A` has
+eigenvalue $`1`, that is, $`\det (1 - A^n) \ne 0` for every $`n \ge 1`. This is the condition under
+which the periodic orbits of an area-preserving surface map give the orbit tori, with their
+four-twist labels, in Taubes's count of pseudoholomorphic curves in the product of a circle with the
+mapping torus.
 
-This file shows that the condition can always be reached, simultaneously for finitely many
-periodic orbits, by an arbitrarily small Hamiltonian perturbation localized near one point of each
-orbit (`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`). Let `p i` be
-finitely many periodic points on pairwise distinct orbits and take `r > 0` such that the disc of
-radius `r` about each `p i` contains no point of these orbits other than `p i` itself. There is a
-smooth compactly supported Hamiltonian `H` whose time-one map `ψ`
+This file shows that the condition can always be reached, simultaneously for finitely many periodic
+orbits, by an arbitrarily small Hamiltonian perturbation localized near one point of each orbit
+({forward}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`). Let $`p(i)` be
+finitely many periodic points on pairwise distinct orbits and take $`r > 0` such that the disc of
+radius $`r` about each $`p(i)` contains no point of these orbits other than $`p(i)` itself. There is
+a smooth compactly supported Hamiltonian $`H` whose time-one map $`\psi`
 
-* fixes every `p i` and every point outside the discs, so that the orbits are unchanged and so is
-  `φ` near their other points;
-* moves no point by more than a prescribed `ε > 0`, and has derivative within `ε` of the
-  identity at every point, so that it is `ε`-close to the identity in `C¹`;
-* turns each `p i` into a periodic point of `φ ∘ ψ`, of the same period `k i`, whose linearized
-  return map `B` satisfies `det (1 - B ^ n) ≠ 0` for every `n ≥ 1`.
+* fixes every $`p(i)` and every point outside the discs, so that the orbits are unchanged and so is
+  $`\varphi` near their other points;
+* moves no point by more than a prescribed $`\varepsilon > 0`, and has derivative within
+  $`\varepsilon` of the identity at every point, so that it is $`\varepsilon`-close to the identity
+  in $`C^1`;
+* turns each $`p(i)` into a periodic point of $`\varphi \circ \psi`, of the same period $`k(i)`,
+  whose linearized return map $`B` satisfies $`\det (1 - B^n) \ne 0` for every $`n \ge 1`.
 
-Since `ψ` is the time-one map of a Hamiltonian flow it preserves the area form
-(`TauCeti.SymplecticForm.apply_fderiv_hamiltonianFlow`), so `φ ∘ ψ` is area preserving whenever
-`φ` is.
+Since $`\psi` is the time-one map of a Hamiltonian flow it preserves the area form
+({name}`TauCeti.SymplecticForm.apply_fderiv_hamiltonianFlow`), so $`\varphi \circ \psi` is area
+preserving whenever $`\varphi` is.
 
-The Hamiltonian is a sum of radial twists `w ↦ -θ i G(‖w - p i‖²) / 2`
-(`TauCeti.radialHamiltonian`) for a smooth profile `G` equal to the identity near `0` and
-vanishing on `[r² / 9, ∞)` (`TauCeti.exists_contDiff_cutoff_id`). Their supports are disjoint, so
-the time-one map of the sum is the rotation by the angle `θ i` near `p i` and the identity near the
-other orbit points (`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`). The linearized return
-map of `φ ∘ ψ` at `p i` is therefore `A i` composed with multiplication by `exp (I * θ i)`
-(`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). For each orbit only countably many angles make
-some power of that map degenerate
-(`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`), and the angles of
+The Hamiltonian is a sum of radial twists $`w \mapsto -\theta(i) G(\|w - p(i)\|^2) / 2`
+({name}`TauCeti.radialHamiltonian`) for a smooth profile $`G` equal to the identity near $`0` and
+vanishing on $`[r^2 / 9, \infty)` ({name}`TauCeti.exists_contDiff_cutoff_id`). Their supports are
+disjoint, so the time-one map of the sum is the rotation by the angle $`\theta i` near $`p(i)` and
+the identity near the other orbit points
+({forward}`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`). The linearized return map of
+$`\varphi \circ \psi` at $`p(i)` is therefore $`A(i)` composed with multiplication by
+$`\exp(I \cdot \theta(i))` ({name}`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). For each orbit
+only countably many angles make some power of that map degenerate
+({name}`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`), and the angles of
 different orbits can be chosen independently, as small as the displacement bound
-`‖ψ w - w‖ ≤ max |θ i| sup |G'| r / 3` requires
-(`TauCeti.norm_hamiltonianFlow_radialHamiltonian_sub_le_mul_sqrt`). The derivative of `ψ` is
-controlled in the same way: near the disc about `p i` the map `ψ` is the time-one map of the `i`-th
-twist alone, whose vector field is `θ i` times that of the twist with profile `G`, hence
-`|θ i| L`-Lipschitz for a constant `L` independent of the angles, so the derivative of `ψ` is
-within `exp (|θ i| L) - 1` of the identity there
-(`TauCeti.SymplecticForm.norm_fderiv_hamiltonianFlow_sub_id_le`); elsewhere `ψ` is the identity.
-A single orbit is the special case `TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`.
+$`\|\psi w - w\| \le \max |\theta i| \sup |G'| r / 3` requires
+({name}`TauCeti.norm_hamiltonianFlow_radialHamiltonian_sub_le_mul_sqrt`). The derivative of $`\psi`
+is controlled in the same way: near the disc about $`p(i)` the map $`\psi` is the time-one map of
+the $`i`-th twist alone, whose vector field is $`\theta i` times that of the twist with profile
+$`G`, hence $`|\theta i| L`-Lipschitz for a constant $`L` independent of the angles, so the
+derivative of $`\psi` is within $`\exp (|\theta i| L) - 1` of the identity there
+({name}`TauCeti.SymplecticForm.norm_fderiv_hamiltonianFlow_sub_id_le`); elsewhere $`\psi` is the
+identity. A single orbit is the special case
+{forward}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`.
 
 The statements concern finitely many given orbits of a map of the plane. Points of other periodic
-orbits within distance `r` of some `p i` may be moved by `ψ`, and `φ ∘ ψ` may have periodic orbits
-that `φ` does not have.
+orbits within distance $`r` of some $`p(i)` may be moved by $`\psi`, and $`\varphi \circ \psi` may
+have periodic orbits that $`\varphi` does not have.
 
 ## Main results
 
-* `TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`: disjoint Hamiltonian twists rotating
-  finitely many points by prescribed angles.
-* `TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`: localized,
+* {forward}`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`: disjoint Hamiltonian twists
+  rotating finitely many points by prescribed angles.
+* {forward}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`: localized,
   arbitrarily small Hamiltonian twists make finitely many periodic orbits nondegenerate in all
   iterates.
-* `TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`: the case of one orbit.
+* {forward}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`: the case of one orbit.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, for Hamiltonian flows of the standard symplectic plane.
 -/
 
@@ -90,17 +97,16 @@ namespace TauCeti
 open Complex Filter Metric Topology
 open scoped ContDiff
 
-/-- **Disjoint Hamiltonian twists rotating finitely many points by prescribed angles.** Let
-`p i` be finitely many points of the plane at mutual distance at least `r > 0`. There is a
-constant `C` such that for all angles `θ i` some smooth compactly supported Hamiltonian `H`,
-vanishing at distance at least `r` from all the `p i`, has a time-one map `ψ` that agrees near
-each `p i` with the rotation by `θ i` about `p i`, is the identity near every point at distance at
-least `r` from all the `p i`, and, when all
-`|θ i| ≤ D`, moves no point by more than `C D r` and has derivative within `exp (C D) - 1` of the
-identity everywhere. So `ψ` tends to the identity in `C¹` as the angles tend to `0`. The
-Hamiltonian is a sum of radial twists supported in the discs of radius `r / 3` about the `p i`.
-The conclusions hold for every Lipschitz constant of the Hamiltonian vector field, one of which
-exists. -/
+/-- *Disjoint Hamiltonian twists rotating finitely many points by prescribed angles.* Let $`p(i)` be
+finitely many points of the plane at mutual distance at least $`r > 0`. There is a constant $`C`
+such that for all angles $`\theta i` some smooth compactly supported Hamiltonian $`H`, vanishing at
+distance at least {lean}`r` from all the $`p(i)`, has a time-one map $`\psi` that agrees near each
+$`p(i)` with the rotation by $`\theta i` about $`p(i)`, is the identity near every point at distance
+at least {lean}`r` from all the $`p(i)`, and, when all $`|\theta i| \le D`, moves no point by more
+than $`C D r` and has derivative within $`\exp(C(D)) - 1` of the identity everywhere. So $`\psi`
+tends to the identity in $`C^1` as the angles tend to $`0`. The Hamiltonian is a sum of radial
+twists supported in the discs of radius $`r / 3` about the $`p(i)`. The conclusions hold for every
+Lipschitz constant of the Hamiltonian vector field, one of which exists. -/
 theorem exists_hamiltonianFlow_eventuallyEq_rotation {ι : Type*} [Finite ι] {p : ι → ℂ} {r : ℝ}
     (hr : 0 < r) (hp : Pairwise fun i j ↦ r ≤ ‖p i - p j‖) :
     ∃ C : ℝ, ∀ θ : ι → ℝ, ∃ H : ℂ → ℝ, ContDiff ℝ ∞ H ∧ HasCompactSupport H ∧
@@ -184,21 +190,21 @@ theorem exists_hamiltonianFlow_eventuallyEq_rotation {ι : Type*} [Finite ι] {p
     exact mul_le_mul (hθD i) ((Finset.single_le_sum (fun j _ ↦ (K₁ j).coe_nonneg)
       (Finset.mem_univ i)).trans (le_max_right _ _)) (K₁ i).coe_nonneg hD
 
-/-- **Localized Hamiltonian twists make finitely many periodic orbits nondegenerate in all
-iterates.** Let `p i` be finitely many periodic points on pairwise distinct orbits, of periods
-`k i > 0`, of a map `φ` of the plane, continuous along their orbits, whose linearized return maps
-`A i` have determinant one. Let `r > 0` be at most the distance from each `p i` to every other
-point of its own orbit and to every point of the other orbits. For every `ε > 0` there is a smooth
-compactly supported Hamiltonian `H` whose time-one map `ψ` fixes every `p i` and every point at
-distance at least `r` from all the `p i`, moves no point by more than `ε`, has derivative within
-`ε` of the identity everywhere, and makes each `p i` a
-periodic point of `φ ∘ ψ` of period `k i` whose linearized return map `B` has
-`det (1 - B ^ n) ≠ 0` for every `n ≠ 0`. The conclusions hold for every Lipschitz constant of the
-Hamiltonian vector field, one of which exists.
+/-- *Localized Hamiltonian twists make finitely many periodic orbits nondegenerate in all iterates.*
+Let $`p(i)` be finitely many periodic points on pairwise distinct orbits, of periods $`k(i) > 0`, of
+a map {lean}`φ` of the plane, continuous along their orbits, whose linearized return maps $`A(i)`
+have determinant one. Let $`r > 0` be at most the distance from each $`p(i)` to every other point of
+its own orbit and to every point of the other orbits. For every $`\varepsilon > 0` there is a smooth
+compactly supported Hamiltonian $`H` whose time-one map $`\psi` fixes every $`p(i)` and every point
+at distance at least {lean}`r` from all the $`p(i)`, moves no point by more than {lean}`ε`, has
+derivative within {lean}`ε` of the identity everywhere, and makes each $`p(i)` a periodic point of
+$`\varphi \circ \psi` of period $`k(i)` whose linearized return map $`B` has $`\det (1 - B^n) \ne 0`
+for every $`n \ne 0`. The conclusions hold for every Lipschitz constant of the Hamiltonian vector
+field, one of which exists.
 
-Since `ψ` is the identity near the points of the orbits other than the `p i`, the orbits of `φ`
-are orbits of `φ ∘ ψ`. Points of other periodic orbits of `φ` within `r` of some `p i` may be
-moved. -/
+Since $`\psi` is the identity near the points of the orbits other than the $`p(i)`, the orbits of
+{lean}`φ` are orbits of $`\varphi \circ \psi`. Points of other periodic orbits of {lean}`φ` within
+{lean}`r` of some $`p(i)` may be moved. -/
 theorem exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite {ι : Type*} [Finite ι]
     {φ : ℂ → ℂ} {p : ι → ℂ} {k : ι → ℕ} {A : ι → ℂ →L[ℝ] ℂ} (hk : ∀ i, 0 < k i)
     (hp : ∀ i, φ^[k i] (p i) = p i) (hA : ∀ i, HasFDerivAt φ^[k i] (A i) (p i))
@@ -257,16 +263,17 @@ theorem exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite {ι : Ty
     convert h using 2
     simp
 
-/-- **A localized Hamiltonian twist makes a periodic orbit nondegenerate in all iterates.** Let
-`p` be a periodic point of period `k > 0` of a map `φ` of the plane, continuous along the orbit,
-whose linearized return map `A` has determinant one, and let `r > 0` be at most the distance from
-`p` to the other points of its orbit. For every `ε > 0` there is a smooth compactly supported
-Hamiltonian `H` whose time-one map `ψ` fixes `p` and every point at distance at least `r` from `p`,
-moves no point by more than `ε`, has derivative within `ε` of the identity everywhere, and makes
-`p` a periodic point of `φ ∘ ψ` of period `k` whose
-linearized return map `B` has `det (1 - B ^ n) ≠ 0` for every `n ≠ 0`. The conclusions hold for
-every Lipschitz constant of the Hamiltonian vector field, one of which exists. This is the case of
-a single orbit in `TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`. -/
+/-- *A localized Hamiltonian twist makes a periodic orbit nondegenerate in all iterates.* Let
+{lean}`p` be a periodic point of period $`k > 0` of a map {lean}`φ` of the plane, continuous along
+the orbit, whose linearized return map {lean}`A` has determinant one, and let $`r > 0` be at most
+the distance from {lean}`p` to the other points of its orbit. For every $`\varepsilon > 0` there is
+a smooth compactly supported Hamiltonian $`H` whose time-one map $`\psi` fixes {lean}`p` and every
+point at distance at least {lean}`r` from {lean}`p`, moves no point by more than {lean}`ε`, has
+derivative within {lean}`ε` of the identity everywhere, and makes {lean}`p` a periodic point of
+$`\varphi \circ \psi` of period {lean}`k` whose linearized return map $`B` has
+$`\det (1 - B^n) \ne 0` for every $`n \ne 0`. The conclusions hold for every Lipschitz constant of
+the Hamiltonian vector field, one of which exists. This is the case of a single orbit in
+{name}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite`. -/
 theorem exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero {φ : ℂ → ℂ} {p : ℂ} {k : ℕ}
     {A : ℂ →L[ℝ] ℂ} (hk : 0 < k) (hp : φ^[k] p = p) (hA : HasFDerivAt φ^[k] A p)
     (hdet : A.det = 1) (hφ : ∀ j < k, ContinuousAt φ (φ^[j] p)) {r : ℝ} (hr : 0 < r)

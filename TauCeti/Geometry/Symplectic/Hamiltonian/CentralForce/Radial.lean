@@ -72,8 +72,9 @@ Two consequences describe the qualitative radial motion:
 * {forward}`TauCeti.radialProjection`: the radial projection $`(q, p) \mapsto (\|q\|, p_r)`.
 * {forward_lean}`TauCeti.effectivePotential m ℓ U`: the effective potential
   $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`.
-* {forward_lean}`TauCeti.circularMotion m r₀ ω u w`: the uniform circular motion of radius $`r_0` and angular
-  velocity $`\omega` in the plane of orthonormal vectors $`u` and $`w`, with momentum $`m q'`.
+* {forward_lean}`TauCeti.circularMotion m r₀ ω u w`: the uniform circular motion of radius $`r_0`
+  and angular velocity $`\omega` in the plane of orthonormal vectors $`u` and $`w`, with momentum
+  $`m q'`.
 
 ## Main results
 

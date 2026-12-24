@@ -10,75 +10,83 @@ public import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint
 public import TauCeti.Geometry.Symplectic.Hamiltonian.TimeDependent
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate constant orbits of small autonomous Hamiltonians
 
-Let `(V, ω)` be a symplectic vector space and `F : V → ℝ` a `C²` function, with the convention
-`ι_{X_F} ω = dF`. A critical point `p` of `F` is a rest point of the Hamiltonian vector field
-`X_{εF} = ε X_F` for every `ε`, so its orbit is constant and `p` is a fixed point of every time map
-of the Hamiltonian evolution of the autonomous Hamiltonian `εF`. This file decides when this fixed
-point is nondegenerate, which is the nondegeneracy required of the generators of a Hamiltonian
-Floer complex.
+Let $`(V, \omega)` be a symplectic vector space and $`F : V \to \mathbb{R}` a $`C^2` function, with
+the convention $`\iota_{X_F} \omega = dF`. A critical point $`p` of $`F` is a rest point of the
+Hamiltonian vector field $`X_{\varepsilon F} = \varepsilon X_F` for every $`\varepsilon`, so its
+orbit is constant and $`p` is a fixed point of every time map of the Hamiltonian evolution of the
+autonomous Hamiltonian $`\varepsilon F`. This file decides when this fixed point is nondegenerate,
+which is the nondegeneracy required of the generators of a Hamiltonian Floer complex.
 
-Write `A = dX_F(p)`. Along the constant orbit the linearized Hamiltonian equation `ζ' = ε A ζ` has
-constant coefficients, so its propagator is an exponential: the derivative at `p` of the evolution
-of `εF` from time `s` to time `t` is `exp ((t - s) ε A)`
-(`SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul`), by
-`TauCeti.dysonSeriesLeft_const`. Contracting `A` with `ω` gives the Hessian,
-`ω(A u, v) = d²F(p)(u, v)`, so `A` has the same kernel as the Hessian
-(`SymplecticForm.fderiv_hamiltonianVectorField_apply_eq_zero_iff`).
+Write $`A = dX_F(p)`. Along the constant orbit the linearized Hamiltonian equation
+$`\zeta' = \varepsilon A \zeta` has constant coefficients, so its propagator is an exponential: the
+derivative at $`p` of the evolution of $`\varepsilon F` from time $`s` to time $`t` is
+$`\exp ((t - s) \varepsilon A)`
+({forward (full := TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul)}`SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul`),
+by {name}`TauCeti.dysonSeriesLeft_const`. Contracting $`A` with $`\omega` gives the Hessian,
+$`\omega(A u, v) = d^2F(p)(u, v)`, so $`A` has the same kernel as the Hessian
+({name (full := TauCeti.SymplecticForm.fderiv_hamiltonianVectorField_apply_eq_zero_iff)}`SymplecticForm.fderiv_hamiltonianVectorField_apply_eq_zero_iff`).
 
-* A vector annihilated by the Hessian is annihilated by `A`, hence fixed by `exp ((t - s) ε A)`.
-  So a nondegenerate fixed point comes from a nondegenerate critical point, for every `ε`, `s` and
-  `t` (`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`).
-* Conversely, if `ε (t - s) ≠ 0` and `|ε (t - s)| ‖A‖ < log 2`, the fixed vectors of
-  `exp ((t - s) ε A)` are exactly the kernel of `A`
-  (`ContinuousLinearMap.exp_apply_eq_self_iff`). In this range the fixed point is nondegenerate
-  exactly when `p` is a nondegenerate critical point of `F`
-  (`SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff`).
+* A vector annihilated by the Hessian is annihilated by $`A`, hence fixed by
+  $`\exp ((t - s) \varepsilon A)`. So a nondegenerate fixed point comes from a nondegenerate
+  critical point, for every $`\varepsilon`, $`s` and $`t`
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt)}`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`).
+* Conversely, if $`\varepsilon (t - s) \ne 0` and $`|\varepsilon (t - s)| \|A\| < \log 2`, the fixed
+  vectors of $`\exp ((t - s) \varepsilon A)` are exactly the kernel of $`A`
+  ({name}`ContinuousLinearMap.exp_apply_eq_self_iff`). In this range the fixed point is
+  nondegenerate exactly when $`p` is a nondegenerate critical point of $`F`
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff)}`SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff`).
 
-The smallness is necessary. For `F = π (x² + y²)` on `ℝ²` the critical point `0` is nondegenerate,
-but the time-one map of `F` is a full rotation, the identity, and every fixed point is degenerate.
+The smallness is necessary. For $`F = \pi (x^2 + y^2)` on $`\mathbb{R}^2` the critical point $`0` is
+nondegenerate, but the time-one map of $`F` is a full rotation, the identity, and every fixed point
+is degenerate.
 
-The threshold is uniform over a compact set, since `‖dX_F‖` is bounded there. For every compact
-`C ⊆ V` there is `ε₀ > 0` such that for `0 < |ε| < ε₀` the constant orbit of `εF` at a critical
-point `p ∈ C` is a nondegenerate fixed point of the time-one map exactly when `p` is a
-nondegenerate critical point of `F`
-(`SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff`). This
-is the step of the comparison between Hamiltonian Floer theory and Morse theory for a `C²`-small
-Morse Hamiltonian `εF` which shows that the constant orbits at the critical points are admissible
-generators. That the constant orbits are the only one-periodic orbits is a separate statement
-(Yorke's period bound). The Conley–Zehnder index of these generators, `n - ind(F)` in the
-coordinates of `ℂⁿ`, is computed in
-`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder`.
+The threshold is uniform over a compact set, since $`\|dX_F\|` is bounded there. For every compact
+$`C \subseteq V` there is $`\varepsilon_0 > 0` such that for $`0 < |\varepsilon| < \varepsilon_0`
+the constant orbit of $`\varepsilon F` at a critical point $`p \in C` is a nondegenerate fixed point
+of the time-one map exactly when $`p` is a nondegenerate critical point of $`F`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff)}`SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff`).
+This is the step of the comparison between Hamiltonian Floer theory and Morse theory for a
+$`C^2`-small Morse Hamiltonian $`\varepsilon F` which shows that the constant orbits at the critical
+points are admissible generators. That the constant orbits are the only one-periodic orbits is a
+separate statement (Yorke's period bound). The Conley–Zehnder index of these generators,
+$`n - \operatorname{ind}(F)` in the coordinates of $`\mathbb{C}^n`, is computed in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder`.
 
 The evolution is the global time-dependent Hamiltonian flow
-`TauCeti.SymplecticForm.timeDependentHamiltonianFlow`, so a globally Lipschitz Hamiltonian vector
-field is assumed, as for that flow. The target is a symplectic vector space, the local model of a
-symplectic manifold at a critical point; the manifold statement is not proved here.
+{name}`TauCeti.SymplecticForm.timeDependentHamiltonianFlow`, so a globally Lipschitz Hamiltonian
+vector field is assumed, as for that flow. The target is a symplectic vector space, the local model
+of a symplectic manifold at a critical point; the manifold statement is not proved here.
 
 ## Main results
 
-* `SymplecticForm.hasDerivAt_const_hamiltonianVectorField`: the constant curve at a critical point
-  of `F` is an integral curve of `X_F`.
-* `SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul`: at a critical point `p`, the
-  derivative of the evolution of `εF` from `s` to `t` is `exp ((t - s) ε dX_F(p))`.
-* `SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`: a nondegenerate constant
-  orbit sits at a nondegenerate critical point, for every `ε`.
-* `SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt'`: the same for the
-  autonomous Hamiltonian `F` itself, written `fun _ ↦ F`.
-* `SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff`: for
-  `ε (t - s) ≠ 0` and `|ε (t - s)| ‖dX_F(p)‖ < log 2`, the constant orbit is nondegenerate exactly
-  at a nondegenerate critical point.
-* `SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff`: the
-  uniform statement for the time-one maps of `εF` over a compact set of critical points.
+* {forward (full := TauCeti.SymplecticForm.hasDerivAt_const_hamiltonianVectorField)}`SymplecticForm.hasDerivAt_const_hamiltonianVectorField`:
+  the constant curve at a critical point of $`F` is an integral curve of $`X_F`.
+* {forward (full := TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul)}`SymplecticForm.fderiv_timeDependentHamiltonianFlow_const_mul`:
+  at a critical point $`p`, the derivative of the evolution of $`\varepsilon F` from $`s` to $`t` is
+  $`\exp((t - s) \varepsilon \, dX_F(p))`.
+* {forward (full := TauCeti.SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt)}`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`:
+  a nondegenerate constant orbit sits at a nondegenerate critical point, for every $`\varepsilon`.
+* {forward (full := TauCeti.SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt')}`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt'`:
+  the same for the autonomous Hamiltonian $`F` itself, written {forward_lean}`fun _ ↦ F`.
+* {forward (full := TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff)}`SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff`:
+  for $`\varepsilon (t - s) \ne 0` and $`|\varepsilon (t - s)| \, \|dX_F(p)\| < \log 2`, the
+  constant orbit is nondegenerate exactly at a nondegenerate critical point.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff)}`SymplecticForm.exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff`:
+  the uniform statement for the time-one maps of $`\varepsilon F` over a compact set of critical
+  points.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
-  575–611, on `C²`-small Hamiltonians whose one-periodic orbits are the critical points.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
+  575–611, on $`C^2`-small Hamiltonians whose one-periodic orbits are the critical points.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on the Floer complex of a small Morse function.
 -/
 
@@ -92,25 +100,26 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V) {F : V → ℝ} {p : V}
 
-/-- At a critical point `p` of `F` the Hamiltonian vector field `X_F` vanishes, so the constant
-curve at `p` is an integral curve of `X_F`. -/
+/-- At a critical point {lean}`p` of {lean}`F` the Hamiltonian vector field $`X_F` vanishes, so the
+constant curve at {lean}`p` is an integral curve of $`X_F`. -/
 theorem hasDerivAt_const_hamiltonianVectorField (hp : fderiv ℝ F p = 0) (t : ℝ) :
     HasDerivAt (fun _ : ℝ ↦ p) (ω.hamiltonianVectorField F p) t := by
   rw [(ω.hamiltonianVectorField_eq_zero_iff F p).2 hp]
   exact hasDerivAt_const t p
 
-/-- At a critical point of `F` the Hamiltonian vector field of `εF` vanishes, so the constant curve
-is an integral curve. -/
+/-- At a critical point of {lean}`F` the Hamiltonian vector field of $`\varepsilon F` vanishes, so
+the constant curve is an integral curve. -/
 private theorem hasDerivAt_const_hamiltonianVectorField_const_mul (hp : fderiv ℝ F p = 0)
     (ε r : ℝ) : HasDerivAt (fun _ : ℝ ↦ p) (ω.hamiltonianVectorField (fun y ↦ ε * F y) p) r := by
   rw [ω.hamiltonianVectorField_const_mul, (ω.hamiltonianVectorField_eq_zero_iff F p).2 hp,
     smul_zero]
   exact hasDerivAt_const r p
 
-/-- **The linearized evolution at a critical point.** If `p` is a critical point of a `C²`
-function `F`, the derivative at `p` of the Hamiltonian evolution of `εF` from time `s` to time `t`
-is `exp ((t - s) ε dX_F(p))`: along the constant orbit at `p` the linearized Hamiltonian equation
-has the constant coefficient `ε dX_F(p)`. -/
+/-- *The linearized evolution at a critical point.* If {lean}`p` is a critical point of a $`C^2`
+function {lean}`F`, the derivative at {lean}`p` of the Hamiltonian evolution of $`\varepsilon F`
+from time {lean}`s` to time {lean}`t` is $`\exp((t - s) \varepsilon \, dX_F(p))`: along the constant
+orbit at {lean}`p` the linearized Hamiltonian equation has the constant coefficient
+$`\varepsilon \, dX_F(p)`. -/
 theorem fderiv_timeDependentHamiltonianFlow_const_mul (hF : ContDiff ℝ 2 F)
     (hp : fderiv ℝ F p = 0) (ε : ℝ) {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ y ↦ ε * F y)) (s t : ℝ) :
@@ -122,16 +131,17 @@ theorem fderiv_timeDependentHamiltonianFlow_const_mul (hF : ContDiff ℝ 2 F)
     fderiv_const_smul_field,
     dysonSeriesLeft_const, Pi.smul_apply, smul_smul]
 
-/-- The constant orbit at a critical point of `F` is fixed by every time map of the evolution of
-`εF`. -/
+/-- The constant orbit at a critical point of {lean}`F` is fixed by every time map of the evolution
+of $`\varepsilon F`. -/
 theorem isFixedPt_timeDependentHamiltonianFlow_const_mul (hp : fderiv ℝ F p = 0) (ε : ℝ)
     {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ y ↦ ε * F y))
     (s t : ℝ) : IsFixedPt (ω.timeDependentHamiltonianFlow (fun _ y ↦ ε * F y) hX s t) p := by
   exact (ω.eq_timeDependentHamiltonianFlow _ hX
     (ω.hasDerivAt_const_hamiltonianVectorField_const_mul hp ε) s t).symm
 
-/-- The constant orbit at a critical point of `F` is a nondegenerate fixed point of the evolution
-of `εF` from `s` to `t` exactly when `exp ((t - s) ε dX_F(p))` fixes no nonzero vector. -/
+/-- The constant orbit at a critical point of {lean}`F` is a nondegenerate fixed point of the
+evolution of $`\varepsilon F` from {lean}`s` to {lean}`t` exactly when
+$`\exp((t - s) \varepsilon \, dX_F(p))` fixes no nonzero vector. -/
 private theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff_exp
     (hF : ContDiff ℝ 2 F)
     (hp : fderiv ℝ F p = 0) (ε : ℝ) {K : ℝ≥0}
@@ -148,11 +158,12 @@ private theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_if
   -- The tangent space `TangentSpace 𝓘(ℝ, V) p` is `V` by definition.
   exact Iff.rfl
 
-/-- **A nondegenerate constant orbit sits at a nondegenerate critical point.** If the constant
-orbit at a critical point `p` of a `C²` function `F` is a nondegenerate fixed point of the
-evolution of `εF` from some time `s` to some time `t`, then `p` is a nondegenerate critical point of
-`F`. No smallness is needed: a vector in the kernel of the Hessian is in the kernel of `dX_F(p)`,
-and is therefore fixed by `exp ((t - s) ε dX_F(p))`. -/
+/-- *A nondegenerate constant orbit sits at a nondegenerate critical point.* If the constant orbit
+at a critical point {lean}`p` of a $`C^2` function {lean}`F` is a nondegenerate fixed point of the
+evolution of $`\varepsilon F` from some time {lean}`s` to some time {lean}`t`, then {lean}`p` is a
+nondegenerate critical point of {lean}`F`. No smallness is needed: a vector in the kernel of the
+Hessian is in the kernel of $`dX_F(p)`, and is therefore fixed by
+$`\exp((t - s) \varepsilon \, dX_F(p))`. -/
 theorem isNondegenerateCriticalPoint_of_isNondegenerateFixedPt (hF : ContDiff ℝ 2 F)
     (hp : fderiv ℝ F p = 0) {ε : ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ y ↦ ε * F y)) {s t : ℝ}
@@ -168,10 +179,10 @@ theorem isNondegenerateCriticalPoint_of_isNondegenerateFixedPt (hF : ContDiff �
     h u ?_
   exact ContinuousLinearMap.exp_apply_of_apply_eq_zero (by rw [_root_.smul_apply, hA, smul_zero])
 
-/-- A nondegenerate constant orbit of the autonomous Hamiltonian `F` itself sits at a
-nondegenerate critical point: the case `ε = 1` of
-`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`, for the Hamiltonian
-written `fun _ ↦ F` rather than `fun _ y ↦ 1 * F y`. -/
+/-- A nondegenerate constant orbit of the autonomous Hamiltonian {lean}`F` itself sits at a
+nondegenerate critical point: the case $`\varepsilon = 1` of
+{name}`SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt`, for the Hamiltonian
+written {lean}`fun _ ↦ F` rather than {lean}`fun _ y ↦ 1 * F y`. -/
 theorem isNondegenerateCriticalPoint_of_isNondegenerateFixedPt' (hF : ContDiff ℝ 2 F)
     (hp : fderiv ℝ F p = 0) {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ ↦ F)) {s t : ℝ}
@@ -185,10 +196,12 @@ theorem isNondegenerateCriticalPoint_of_isNondegenerateFixedPt' (hF : ContDiff �
   rw [← e]
   exact fun hX h ↦ ω.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt hF hp hX h
 
-/-- **Constant orbits of small Hamiltonians.** Let `p` be a critical point of a `C²` function `F`,
-and let `ε (t - s) ≠ 0` with `|ε (t - s)| ‖dX_F(p)‖ < log 2`. Then the constant orbit at `p` is a
-nondegenerate fixed point of the evolution of `εF` from time `s` to time `t` exactly when `p` is a
-nondegenerate critical point of `F`. -/
+/-- *Constant orbits of small Hamiltonians.* Let {lean}`p` be a critical point of a $`C^2` function
+{lean}`F`, and let $`\varepsilon (t - s) \ne 0` with
+$`|\varepsilon (t - s)| \, \|dX_F(p)\| < \log 2`. Then the constant orbit at {lean}`p` is a
+nondegenerate fixed point of the evolution of $`\varepsilon F` from time {lean}`s` to time {lean}`t`
+exactly when {lean}`p` is a nondegenerate critical point of {lean}`F`.
+-/
 theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff (hF : ContDiff ℝ 2 F)
     (hp : fderiv ℝ F p = 0) {ε : ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ y ↦ ε * F y)) {s t : ℝ}
@@ -209,11 +222,12 @@ theorem isNondegenerateFixedPt_timeDependentHamiltonianFlow_const_mul_iff (hF : 
       ((hF.fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero p) v).1
       (hv.resolve_left hε))
 
-/-- **Small multiples of a function have nondegenerate constant orbits at its nondegenerate
-critical points, uniformly on compact sets.** For a `C²` function `F` and a compact set `C`, there
-is `ε₀ > 0` such that for every `ε` with `0 < |ε| < ε₀` and every critical point `p ∈ C` of `F`,
-the constant orbit at `p` is a nondegenerate fixed point of the time-one map of the Hamiltonian
-evolution of `εF` exactly when `p` is a nondegenerate critical point of `F`. -/
+/-- *Small multiples of a function have nondegenerate constant orbits at its nondegenerate critical
+points, uniformly on compact sets.* For a $`C^2` function {lean}`F` and a compact set {lean}`C`,
+there is $`\varepsilon_0 > 0` such that for every $`\varepsilon` with
+$`0 < |\varepsilon| < \varepsilon_0` and every critical point $`p \in C` of {lean}`F`, the constant
+orbit at $`p` is a nondegenerate fixed point of the time-one map of the Hamiltonian evolution of
+$`\varepsilon F` exactly when $`p` is a nondegenerate critical point of {lean}`F`. -/
 theorem exists_pos_forall_isNondegenerateFixedPt_timeDependentHamiltonianFlow_iff
     (hF : ContDiff ℝ 2 F) {C : Set V} (hC : IsCompact C) :
     ∃ ε₀ > 0, ∀ ε : ℝ, 0 < |ε| → |ε| < ε₀ → ∀ {K : ℝ≥0}

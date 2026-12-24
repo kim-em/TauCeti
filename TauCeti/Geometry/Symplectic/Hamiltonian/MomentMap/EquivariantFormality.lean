@@ -7,70 +7,75 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.TorusBorel
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.IntegralHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant formality of Hamiltonian torus manifolds with isolated fixed points
 
-Let a compact Lie group `G` act smoothly by symplectomorphisms on a compact boundaryless manifold
-`M` with a nondegenerate two-form `σ` and moment map `μ`, all of whose fixed points are isolated,
-and let `ξ` be an element of the Lie algebra such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the
-whole group. The component `μ^ξ = ⟨μ, ξ⟩` is then a Morse function whose critical points are the
-fixed points, all of even index, and `M` has the homology of a finite CW complex with one even
-cell for each fixed point
-(`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_iso_sigma`). Write `F_d` for the set
-of fixed points at which `μ^ξ` has Morse index `d`.
+Let a compact Lie group $`G` act smoothly by symplectomorphisms on a compact boundaryless manifold
+$`M` with a nondegenerate two-form $`\sigma` and moment map $`\mu`, all of whose fixed points are
+isolated, and let $`\xi` be an element of the Lie algebra such that the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group. The component
+$`\mu^{\xi} = \langle\mu, \xi\rangle` is then a Morse function whose critical points are the fixed
+points, all of even index, and $`M` has the homology of a finite CW complex with one even cell for
+each fixed point ({name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_iso_sigma`).
+Write $`F_d` for the set of fixed points at which $`\mu^{\xi}` has Morse index $`d`.
 
-Over an arbitrary commutative ring `k` in the universe of `M`, the homology `H_d(M; k)` is then
-free on `F_d` and the cohomology `H^d(M; k)` is a product over `F_d`, vanishing in odd degrees
-(`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`,
-`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_linearEquiv_pi`,
-`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd_of_eq_top`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.IntegralHomology`). This file transfers these
-facts to the finite Borel constructions.
+Over an arbitrary commutative ring $`k` in the universe of $`M`, the homology $`H_d(M; k)` is then
+free on $`F_d` and the cohomology $`H^d(M; k)` is a product over $`F_d`, vanishing in odd degrees
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularHomology_linearEquiv_finsupp`,
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.nonempty_singularCohomology_linearEquiv_pi`,
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_of_odd_of_eq_top`, in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.IntegralHomology`). This file transfers
+these facts to the finite Borel constructions.
 
-**Equivariant formality.** Let the torus `T = (S¹)^ι` act continuously on `M`, for instance
-through a continuous homomorphism to `G`, and let `ETₙ ×_T M → (CPⁿ)^ι` be the `n`-th finite
-Borel construction (`TauCeti.ComplexProjectiveSpace.TorusBorel`), with total space
-`ETₙ = (S²ⁿ⁺¹)^ι`. Since `M` has no odd cohomology, neither does `ETₙ ×_T M`
-(`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd_of_eq_top`, and
-`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd` for a torus
-`G`). Moreover the Leray–Hirsch theorem holds with classes indexed by the fixed points: there are a
-basis `b_p` of `H^*(M; k)`, indexed by the fixed points `p` and with `b_p` of degree the index of
-`p`, and lifts `e_p ∈ H^{ind p}(ETₙ ×_T M; k)` of these classes along the fibre inclusion
-`v ↦ [x₀, v]`, such that
+*Equivariant formality.* Let the torus $`T = (S^1)^{\iota}` act continuously on $`M`, for instance
+through a continuous homomorphism to $`G`, and let $`ET_n \times_T M \to (\mathrm{CP}^n)^{\iota}` be
+the $`n`-th finite Borel construction ({name}`TauCeti.ComplexProjectiveSpace.TorusBorel`), with
+total space $`ET_n = (S^{2n+1})^{\iota}`. Since $`M` has no odd cohomology, neither does
+$`ET_n \times_T M`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd_of_eq_top`,
+and {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd` for a
+torus $`G`). Moreover the Leray–Hirsch theorem holds with classes indexed by the fixed points: there
+are a basis $`b_p` of $`H^*(M; k)`, indexed by the fixed points $`p` and with $`b_p` of degree the
+index of $`p`, and lifts $`e_p \in H^{\operatorname{ind} p}(ET_n \times_T M; k)` of these classes
+along the fibre inclusion $`v \mapsto [x_0, v]`, such that
 
-`⨁_{d + q = m} ⨁_{p ∈ F_d} H^q((CPⁿ)^ι; k) ⟶ Hᵐ(ETₙ ×_T M; k)`,
-`(a_p) ↦ ∑ π^* a_p ⌣ e_p`,
+$`\bigoplus_{d + q = m} \bigoplus_{p \in F_d} H^q((\mathrm{CP}^n)^{\iota}; k) \longrightarrow H^m(ET_n \times_T M; k)`,
+$`(a_p) \mapsto \sum \pi^* a_p \smile e_p`,
 
-is bijective in every degree `m`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_lerayHirsch_torusBorel_bijective`). So at every finite
-stage the equivariant cohomology of `M` is a free module over the cohomology of `(CPⁿ)^ι`, with
-one generator in degree `2j` for each fixed point of index `2j`. For `k` the integers, lifted to
-the universe of `M`, this is integral equivariant formality. The isolation of the fixed points
-cannot be dropped: a trivial action on a symplectic two-torus has one fixed component, and `H¹` of
-the two-torus has rank two.
+is bijective in every degree $`m`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_lerayHirsch_torusBorel_bijective`). So at every
+finite stage the equivariant cohomology of $`M` is a free module over the cohomology of
+$`(\mathrm{CP}^n)^{\iota}`, with one generator in degree $`2j` for each fixed point of index $`2j`.
+For $`k` the integers, lifted to the universe of $`M`, this is integral equivariant formality. The
+isolation of the fixed points cannot be dropped: a trivial action on a symplectic two-torus has one
+fixed component, and $`H^1` of the two-torus has rank two.
 
-The Borel construction only uses the continuous action of `(S¹)^ι`. The Hamiltonian action of `G`
-enters through the cohomology of `M`: freeness of `H_*(M; k)` and vanishing of `H^odd(M; k)` are
-the inputs of `TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective` and
-`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`.
+The Borel construction only uses the continuous action of $`(S^1)^{\iota}`. The Hamiltonian action
+of $`G` enters through the cohomology of $`M`: freeness of $`H_*(M; k)` and vanishing of
+$`H^{\mathrm{odd}}(M; k)` are the inputs of
+{name}`TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective` and
+{name}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd_of_eq_top`: the
-  finite Borel constructions have no odd cohomology.
-* `TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd`: the same for a
-  torus acting with isolated fixed points.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_lerayHirsch_torusBorel_bijective`: equivariant
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd_of_eq_top`:
+  the finite Borel constructions have no odd cohomology.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.isZero_singularCohomology_torusBorel_of_odd`: the same
+  for a torus acting with isolated fixed points.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_lerayHirsch_torusBorel_bijective`: equivariant
   formality at the finite stages, with Leray–Hirsch classes indexed by the fixed points.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984),
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984),
   1–28, §2 and §3.
-* F. C. Kirwan, *Cohomology of quotients in symplectic and algebraic geometry*, Mathematical Notes
+* F. C. Kirwan, _Cohomology of quotients in symplectic and algebraic geometry_, Mathematical Notes
   31, Princeton University Press, 1984, §5.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -111,11 +116,12 @@ include h hσ hσG
 variable {ι : Type u} [Finite ι] [MulAction (ι → sphere (0 : ℂ) 1) M]
   [ContinuousSMul (ι → sphere (0 : ℂ) 1) M]
 
-/-- **The Borel constructions have no odd cohomology.** Let a compact Lie group act smoothly by
-symplectomorphisms of a compact manifold `M`, with moment map `μ`, all of whose fixed points are
-isolated, and let `ξ` be such that the closure of `{exp (t ξ) | t ∈ ℝ}` is the whole group. For
-every continuous action of `(S¹)^ι` on `M`, the finite Borel construction `ETₙ ×_T M` has no
-cohomology in odd degrees, over every commutative ring `k` and for every `k`-module `A`. -/
+/-- *The Borel constructions have no odd cohomology.* Let a compact Lie group act smoothly by
+symplectomorphisms of a compact manifold {lean}`M`, with moment map {lean}`μ`, all of whose fixed
+points are isolated, and let {lean}`ξ` be such that the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group. For every continuous action of
+$`(S^1)^{\iota}` on {lean}`M`, the finite Borel construction $`ET_n \times_T M` has no cohomology in
+odd degrees, over every commutative ring {lean}`k` and for every {lean}`k`-module {lean}`A`. -/
 theorem isZero_singularCohomology_torusBorel_of_odd_of_eq_top
     (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
@@ -125,10 +131,11 @@ theorem isZero_singularCohomology_torusBorel_of_odd_of_eq_top
   ComplexProjectiveSpace.isZero_singularCohomology_torusBorel_of_odd
     (fun _ hq ↦ h.isZero_singularCohomology_of_odd_of_eq_top hσ hσG hξ hiso A hq) hm
 
-/-- **The Borel constructions of a torus manifold have no odd cohomology.** Let a torus act
-smoothly by symplectomorphisms of a compact manifold `M`, with a moment map and isolated fixed
-points. For every continuous action of `(S¹)^ι` on `M`, the finite Borel construction `ETₙ ×_T M`
-has no cohomology in odd degrees, over every commutative ring `k` and for every `k`-module `A`. -/
+/-- *The Borel constructions of a torus manifold have no odd cohomology.* Let a torus act smoothly
+by symplectomorphisms of a compact manifold {lean}`M`, with a moment map and isolated fixed points.
+For every continuous action of $`(S^1)^{\iota}` on {lean}`M`, the finite Borel construction
+$`ET_n \times_T M` has no cohomology in odd degrees, over every commutative ring {lean}`k` and for
+every {lean}`k`-module {lean}`A`. -/
 theorem isZero_singularCohomology_torusBorel_of_odd [IsMulCommutative G] [PreconnectedSpace G]
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) (A : ModuleCat.{u} k) {m : ℕ} (hm : Odd m) :
@@ -139,15 +146,16 @@ theorem isZero_singularCohomology_torusBorel_of_odd [IsMulCommutative G] [Precon
 
 variable (k) in
 open scoped Classical in
-/-- **Equivariant formality of a Hamiltonian manifold with isolated fixed points.** Let a compact
-Lie group act smoothly by symplectomorphisms of a compact manifold `M`, with moment map `μ`, all of
-whose fixed points are isolated, and let `ξ` be such that the closure of `{exp (t ξ) | t ∈ ℝ}` is
-the whole group. Let `(S¹)^ι` act continuously on `M`. Then over every commutative ring `k` there
-are a basis `b d` of `Hᵈ(M; k)` indexed by the fixed points at which `μ^ξ` has Morse index `d`, and
-lifts `e d p` of these classes along the fibre inclusion `v ↦ [x₀, v]` to the finite Borel
-construction `ETₙ ×_T M`, such that the Leray–Hirsch map
-`⨁_{d + q = m} ⨁_{p} H^q((CPⁿ)^ι; k) ⟶ Hᵐ(ETₙ ×_T M; k)`, `(a_p) ↦ ∑ π^* a_p ⌣ e_p`, is bijective
-in every degree `m`. -/
+/-- *Equivariant formality of a Hamiltonian manifold with isolated fixed points.* Let a compact Lie
+group act smoothly by symplectomorphisms of a compact manifold {lean}`M`, with moment map {lean}`μ`,
+all of whose fixed points are isolated, and let {lean}`ξ` be such that the closure of
+$`\{\exp(t \xi) \mid t \in \mathbb{R}\}` is the whole group. Let $`(S^1)^{\iota}` act continuously
+on {lean}`M`. Then over every commutative ring {lean}`k` there are a basis $`b(d)` of $`H^d(M; k)`
+indexed by the fixed points at which $`\mu^{\xi}` has Morse index $`d`, and lifts $`e(d, p)` of
+these classes along the fibre inclusion $`v \mapsto [x_0, v]` to the finite Borel construction
+$`ET_n \times_T M`, such that the Leray–Hirsch map
+$`\bigoplus_{d + q = m} \bigoplus_{p} H^q((\mathrm{CP}^n)^{\iota}; k) \longrightarrow H^m(ET_n \times_T M; k)`,
+$`(a_p) \mapsto \sum \pi^* a_p \smile e_p`, is bijective in every degree $`m`. -/
 theorem exists_lerayHirsch_torusBorel_bijective (hξ : Lie.closedOneParameterSubgroup ξ = ⊤)
     (hiso : ∀ p ∈ MulAction.fixedPoints G M, ∀ᶠ q in 𝓝 p, q ∈ MulAction.fixedPoints G M → q = p)
     (n : ℕ) (x₀ : ι → sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :

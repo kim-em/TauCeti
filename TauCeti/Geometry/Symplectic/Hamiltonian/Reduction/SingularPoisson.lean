@@ -11,99 +11,108 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Dynamics
 
 import TauCeti.Algebra.Lie.Quotient
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson bracket on a singular reduced space
 
-Let a Lie group `G` act smoothly on a finite-dimensional boundaryless manifold `M` with a
-symplectic form `σ`, and let `μ : M → 𝔤*` be a moment map of the action by fundamental vector
-fields, `d⟨μ, ξ⟩ = ι_{ξ_M} σ`. For a set `S ⊆ 𝔤*` of values, such as a single value `c` or a
-coadjoint orbit `O`, the level `Z = μ⁻¹(S)` need not be a submanifold when `S` contains singular
-values, and when `G` acts on `Z` (for an equivariant `μ` and a coadjoint-invariant `S`) the orbit
-space `Z / G` need not be a manifold. Following Arms, Cushman and Gotay, the smooth
-functions on the singular reduced space `Z / G` are then *defined* algebraically: they are the
-quotient
+Let a Lie group $`G` act smoothly on a finite-dimensional boundaryless manifold $`M` with a
+symplectic form $`\sigma`, and let $`\mu : M \to \mathfrak{g}^*` be a moment map of the action by
+fundamental vector fields, $`d\langle\mu, \xi\rangle = \iota_{\xi_M} \sigma`. For a set
+$`S \subseteq \mathfrak{g}^*` of values, such as a single value $`c` or a coadjoint orbit $`O`, the
+level $`Z = \mu^{-1}(S)` need not be a submanifold when $`S` contains singular values, and when $`G`
+acts on $`Z` (for an equivariant $`\mu` and a coadjoint-invariant $`S`) the orbit space $`Z / G`
+need not be a manifold. Following Arms, Cushman and Gotay, the smooth functions on the singular
+reduced space $`Z / G` are then _defined_ algebraically: they are the quotient
 
-`C^∞(M)^G / I_Z`
+$`C^{\infty}(M)^G / I_Z`
 
-of the smooth `G`-invariant functions by those vanishing on `Z`. This file shows that this
-quotient carries the Poisson bracket of `M`:
+of the smooth $`G`-invariant functions by those vanishing on $`Z`. This file shows that this
+quotient carries the Poisson bracket of $`M`:
 
-* when `G` acts by symplectomorphisms, the invariant smooth functions form a Lie subalgebra of the
-  Poisson Lie algebra of `(M, σ)` (`TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`, from
-  `TauCeti.Geometry.Symplectic.Hamiltonian.LieAlgebra.Invariant`);
-* the invariant smooth functions vanishing on `Z` form a Lie ideal of it
-  (`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`), so the quotient
-  `C^∞(M)^G / I_Z` is a Lie algebra, with bracket `[f], [g] ↦ [{f, g}]`.
+* when $`G` acts by symplectomorphisms, the invariant smooth functions form a Lie subalgebra of the
+  Poisson Lie algebra of $`(M, \sigma)`
+  ({name}`TauCeti.SmoothTwoForm.invariantPoissonLieSubalgebra`, from
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.LieAlgebra.Invariant`);
+* the invariant smooth functions vanishing on $`Z` form a Lie ideal of it
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`), so the quotient
+  $`C^{\infty}(M)^G / I_Z` is a Lie algebra, with bracket $`[f], [g] \mapsto [\{f, g\}]`.
 
 The ideal property is the pointwise statement
-`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`: if `f`
-is a `C²` invariant function and `g` vanishes on `Z`, then `{f, g} = 0` on `Z`. Indeed
-`{f, g} = -dg(X_f)`, and by Noether's theorem
-(`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isMIntegralCurveOn_of_smul_invariant`) the moment
-map is constant along the integral curves of the Hamiltonian vector field `X_f`, so an integral
-curve through a point of `Z` stays in `Z`, where `g` vanishes; the derivative of `g` along it is
-zero. No regularity of the values in `S`, freeness or properness of the action, or equivariance of
-`μ` is needed, and the argument never differentiates along `Z` itself.
+{forward}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`:
+if $`f` is a $`C^2` invariant function and $`g` vanishes on $`Z`, then $`\{f, g\} = 0` on $`Z`.
+Indeed $`\{f, g\} = -dg(X_f)`, and by Noether's theorem
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.apply_eq_of_isMIntegralCurveOn_of_smul_invariant`) the
+moment map is constant along the integral curves of the Hamiltonian vector field $`X_f`, so an
+integral curve through a point of $`Z` stays in $`Z`, where $`g` vanishes; the derivative of $`g`
+along it is zero. No regularity of the values in $`S`, freeness or properness of the action, or
+equivariance of $`\mu` is needed, and the argument never differentiates along $`Z` itself.
 
-At a regular value `c` of a group-level moment map, with a free proper action of the coadjoint
-stabilizer `G_c` on the level, the reduced space `Z / G_c` is a symplectic manifold, and the bracket
-of reduced functions is the reduction of the bracket
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.poissonBracket_comp_coe_eq_comp_quotientMk`). There
-the algebraic construction agrees with the geometric one: passing to reduced functions is a Lie
-algebra homomorphism from the invariant Poisson Lie subalgebra to the Poisson Lie algebra of the
+At a regular value $`c` of a group-level moment map, with a free proper action of the coadjoint
+stabilizer $`G_c` on the level, the reduced space $`Z / G_c` is a symplectic manifold, and the
+bracket of reduced functions is the reduction of the bracket
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.poissonBracket_comp_coe_eq_comp_quotientMk`).
+There the algebraic construction agrees with the geometric one: passing to reduced functions is a
+Lie algebra homomorphism from the invariant Poisson Lie subalgebra to the Poisson Lie algebra of the
 reduced form, whose kernel is exactly the vanishing ideal of the level
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`). So
-`C^∞(M)^G / I_Z` is identified with the Lie algebra of reduced functions of invariant functions.
-The homomorphism comes from the general criterion for reduction homomorphisms between Poisson Lie
-algebras (`TauCeti.SmoothTwoForm.exists_lieHom_of_forall_exists_comp_eq`).
-When moreover `G` is compact and `M` is σ-compact, every smooth function `f'` on the reduced
-space `Z / G_c` is such a reduced function, whether or not `c` is fixed by the coadjoint action:
-the function `(x, g G_c) ↦ f' [g⁻¹ • x]` on the preimage `μ⁻¹(O)` of the coadjoint orbit `O` of
-`c` has a smooth extension to `M`, and averaging that extension over `G` gives an invariant smooth
-function on `M` with the same restriction to `Z`
-(`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So reduction is onto
-(`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective`, in the same namespace), and
-`C^∞(M)^G / I_Z` is isomorphic as a Lie algebra to the Poisson Lie algebra of the reduced space
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal`).
-For a proper action of a group that need not be compact, both statements hold at values `c` fixed
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`).
+So $`C^{\infty}(M)^G / I_Z` is identified with the Lie algebra of reduced functions of invariant
+functions. The homomorphism comes from the general criterion for reduction homomorphisms between
+Poisson Lie algebras ({name}`TauCeti.SmoothTwoForm.exists_lieHom_of_forall_exists_comp_eq`). When
+moreover $`G` is compact and $`M` is σ-compact, every smooth function $`f'` on the reduced space
+$`Z / G_c` is such a reduced function, whether or not $`c` is fixed by the coadjoint action: the
+function $`(x, g G_c) \mapsto f' [g^{-1} \cdot x]` on the preimage $`\mu^{-1}(O)` of the coadjoint
+orbit $`O` of $`c` has a smooth extension to $`M`, and averaging that extension over $`G` gives an
+invariant smooth function on $`M` with the same restriction to $`Z`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk)}`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So reduction is onto
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective)}`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective`,
+in the same namespace), and $`C^{\infty}(M)^G / I_Z` is isomorphic as a Lie algebra to the Poisson
+Lie algebra of the reduced space
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal`).
+For a proper action of a group that need not be compact, both statements hold at values $`c` fixed
 by the coadjoint action, where the level is itself a closed invariant submanifold
-(`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall` and
-`nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall`, in the same namespace).
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall)}`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall)}`nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall`,
+in the same namespace).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`: the Lie ideal of the invariant
-  Poisson Lie subalgebra formed by the functions vanishing on `μ⁻¹(S)`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`: the Lie ideal of the
+  invariant Poisson Lie subalgebra formed by the functions vanishing on $`\mu^{-1}(S)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`: the
-  Poisson bracket of an invariant function with a function vanishing on `μ⁻¹(S)` vanishes on
-  `μ⁻¹(S)`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`: at a
-  regular value with a free proper stabilizer action, the vanishing ideal of the level is the
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`:
+  the Poisson bracket of an invariant function with a function vanishing on $`\mu^{-1}(S)` vanishes
+  on $`\mu^{-1}(S)`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal`:
+  at a regular value with a free proper stabilizer action, the vanishing ideal of the level is the
   kernel of the reduction homomorphism to the Poisson Lie algebra of the reduced space.
-* `exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: for a compact group `G` and a σ-compact `M`, at
-  any regular value with a free `G_c`-action on the level, this homomorphism is moreover
-  surjective.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal`:
-  for a compact group `G` and a σ-compact `M`, at any regular value with a free `G_c`-action on the
-  level, `C^∞(M)^G / I_Z` is isomorphic to the Poisson Lie algebra of the reduced space `Z / G_c`.
-* `exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall` and
-  `nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the same for a proper action of a possibly
-  noncompact group `G`, at regular values fixed by the coadjoint action.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective)}`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: for a compact group $`G`
+  and a σ-compact $`M`, at any regular value with a free $`G_c`-action on the level, this
+  homomorphism is moreover surjective.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal`:
+  for a compact group $`G` and a σ-compact $`M`, at any regular value with a free $`G_c`-action on
+  the level, $`C^{\infty}(M)^G / I_Z` is isomorphic to the Poisson Lie algebra of the reduced space
+  $`Z / G_c`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall)}`exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall)}`nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the same for a proper
+  action of a possibly noncompact group $`G`, at regular values fixed by the coadjoint action.
 
 ## References
 
 * J. M. Arms, R. H. Cushman, M. J. Gotay, *A universal reduction procedure for Hamiltonian group
-  actions*, in *The Geometry of Hamiltonian Systems* (T. Ratiu, ed.), MSRI Publications 22,
+  actions*, in _The Geometry of Hamiltonian Systems_ (T. Ratiu, ed.), MSRI Publications 22,
   Springer, 1991, 33–51.
-* R. Sjamaar, E. Lerman, *Stratified symplectic spaces and reduction*, Annals of Mathematics 134
-  (1991), 375–422, Section 3 (the Poisson algebra `C^∞(M)^G / I^G` of the reduced space).
+* R. Sjamaar, E. Lerman, _Stratified symplectic spaces and reduction_, Annals of Mathematics 134
+  (1991), 375–422, Section 3 (the Poisson algebra $`C^{\infty}(M)^G / I^G` of the reduced space).
 -/
 
 public section
@@ -132,10 +141,11 @@ namespace IsMomentMap
 
 variable [BoundarylessManifold I' M]
 
-/-- **Invariant functions preserve the vanishing ideal of a level.** Let `μ` be a moment map of
-the action by fundamental vector fields of a nondegenerate two-form `σ`, let `f` be a `C²`
-`G`-invariant function, and let `g` vanish on the level `μ⁻¹(S)` of a set of values `S`. Then the
-Poisson bracket `{f, g}` vanishes on `μ⁻¹(S)`. The level may contain singular points of `μ`. -/
+/-- *Invariant functions preserve the vanishing ideal of a level.* Let {lean}`μ` be a moment map of
+the action by fundamental vector fields of a nondegenerate two-form {lean}`σ`, let {lean}`f` be a
+$`C^2` {lean}`G`-invariant function, and let {lean}`g` vanish on the level $`\mu^{-1}(S)` of a set
+of values {lean}`S`. Then the Poisson bracket {lean}`σ.poissonBracket f g` vanishes on
+$`\mu^{-1}(S)`. The level may contain singular points of {lean}`μ`. -/
 theorem poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsNondegenerate)
     {f g : M → ℝ} (hf : ContMDiff I' 𝓘(ℝ) 2 f) (hfG : ∀ (a : G) x, f (a • x) = f x)
@@ -166,11 +176,11 @@ namespace IsMomentMap
 
 variable [BoundarylessManifold I' M]
 
-/-- The **vanishing ideal of a level**: the `G`-invariant smooth functions vanishing on the level
-`Z = μ⁻¹(S)` of a moment map, a Lie ideal of the invariant Poisson Lie subalgebra. When `G`
-preserves `Z`, for instance for an equivariant `μ` and a coadjoint-invariant `S`, the quotient
-`C^∞(M)^G / I_Z` serves, following Arms, Cushman and Gotay, as the Lie algebra of smooth functions
-on the possibly singular reduced space `Z / G`. -/
+/-- The *vanishing ideal of a level*: the {lean}`G`-invariant smooth functions vanishing on the
+level $`Z = \mu^{-1}(S)` of a moment map, a Lie ideal of the invariant Poisson Lie subalgebra. When
+{lean}`G` preserves $`Z`, for instance for an equivariant {lean}`μ` and a coadjoint-invariant
+{lean}`S`, the quotient $`C^{\infty}(M)^G / I_Z` serves, following Arms, Cushman and Gotay, as the
+Lie algebra of smooth functions on the possibly singular reduced space $`Z / G`. -/
 def levelVanishingLieIdeal (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
@@ -223,14 +233,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) E₀)
 
-/-- **At a regular value the vanishing ideal is the kernel of reduction.** Let `c` be a regular
-value of a group-level moment map with a free proper action of the coadjoint stabilizer `G_c` on
-the level `Z = μ⁻¹(c)`, and let `η` be a symplectic form on the reduced space `Z / G_c` with
-`π^* η = i^* σ`, such as the reduced symplectic form. Then passing to reduced functions,
-`f ↦ f'` with `f ∘ i = f' ∘ π`, is a Lie algebra homomorphism from the invariant Poisson Lie
-subalgebra to the Poisson Lie algebra of `η`, and its kernel is the vanishing ideal of the level.
-So the Lie algebra `C^∞(M)^G / I_Z` of the singular construction is identified with the reduced
-functions of invariant functions, with their Poisson bracket for `η`. -/
+/-- *At a regular value the vanishing ideal is the kernel of reduction.* Let {lean}`c` be a regular
+value of a group-level moment map with a free proper action of the coadjoint stabilizer $`G_c` on
+the level $`Z = \mu^{-1}(c)`, and let {lean}`η` be a symplectic form on the reduced space $`Z / G_c`
+with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic form. Then passing to reduced
+functions, $`f \mapsto f'` with $`f \circ i = f' \circ \pi`, is a Lie algebra homomorphism from the
+invariant Poisson Lie subalgebra to the Poisson Lie algebra of {lean}`η`, and its kernel is the
+vanishing ideal of the level. So the Lie algebra $`C^{\infty}(M)^G / I_Z` of the singular
+construction is identified with the reduced functions of invariant functions, with their Poisson
+bracket for {lean}`η`. -/
 theorem exists_lieHom_ker_eq_levelVanishingLieIdeal (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) a) σ = σ) :
@@ -274,10 +285,10 @@ theorem exists_lieHom_ker_eq_levelVanishingLieIdeal (hσ : σ.IsSymplectic)
   exact ⟨fun h0 x hx ↦ h0 ⟨x, (h.mem_levelSubMulAction (c := c)).2 hx⟩,
     fun h0 z ↦ h0 ((h.mem_levelSubMulAction (c := c)).1 z.property)⟩
 
-/-- **Reduction is onto once reduced functions lift.** If every smooth function on the reduced space
-`Z / G_c` is the reduced function of a `G`-invariant smooth function on `M`, then the reduction
-homomorphism of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is
+/-- *Reduction is onto once reduced functions lift.* If every smooth function on the reduced space
+$`Z / G_c` is the reduced function of a {lean}`G`-invariant smooth function on {lean}`M`, then the
+reduction homomorphism of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is
 onto, with the same kernel. -/
 private theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_lift
     (hσ : σ.IsSymplectic)
@@ -328,11 +339,12 @@ private theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_li
   rw [hψ f₀ z, LinearEquiv.apply_symm_apply]
   exact congrFun hfF z
 
-/-- **For a compact group the reduction of invariant functions is onto.** Let moreover `G` be
-compact and `M` σ-compact. Then the reduction homomorphism of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is also
-surjective: every smooth function on the reduced space `Z / G_c` is the reduced function of a
-`G`-invariant smooth function on `M`. The value `c` need not be fixed by the coadjoint action. -/
+/-- *For a compact group the reduction of invariant functions is onto.* Let moreover {lean}`G` be
+compact and {lean}`M` σ-compact. Then the reduction homomorphism of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is
+also surjective: every smooth function on the reduced space $`Z / G_c` is the reduced function of a
+{lean}`G`-invariant smooth function on {lean}`M`. The value {lean}`c` need not be fixed by the
+coadjoint action. -/
 theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective [I.Boundaryless]
     [CompactSpace G] [T2Space G] [SigmaCompactSpace M] (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
@@ -358,11 +370,12 @@ theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective [I.Boundaryle
   exact h.exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_lift hreg hn d hσ hσG
     fun _ hF ↦ h.exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk hreg hn d (k := ⊤) hF
 
-/-- **The algebraic and the geometric reduced Lie algebras agree.** For a compact group `G`, a
-σ-compact manifold `M` and a regular value `c` with a free action of the coadjoint stabilizer
-`G_c` on the level `Z = μ⁻¹(c)`, the Lie algebra `C^∞(M)^G / I_Z` of Arms, Cushman and Gotay is
-isomorphic to the Poisson Lie algebra of the reduced space `Z / G_c`, for any symplectic form `η`
-on it with `π^* η = i^* σ`, such as the reduced symplectic form. -/
+/-- *The algebraic and the geometric reduced Lie algebras agree.* For a compact group {lean}`G`, a
+σ-compact manifold {lean}`M` and a regular value {lean}`c` with a free action of the coadjoint
+stabilizer $`G_c` on the level $`Z = \mu^{-1}(c)`, the Lie algebra $`C^{\infty}(M)^G / I_Z` of Arms,
+Cushman and Gotay is isomorphic to the Poisson Lie algebra of the reduced space $`Z / G_c`, for any
+symplectic form {lean}`η` on it with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic
+form. -/
 theorem nonempty_lieEquiv_quotient_levelVanishingLieIdeal [I.Boundaryless] [CompactSpace G]
     [T2Space G] [SigmaCompactSpace M] (hσ : σ.IsSymplectic)
     (hσG : ∀ a : G, SmoothForm.mpullback (fun x : M ↦ a • x)
@@ -389,12 +402,13 @@ theorem nonempty_lieEquiv_quotient_levelVanishingLieIdeal [I.Boundaryless] [Comp
   rw [← hker]
   exact ⟨ψ.quotKerEquivOfSurjective hsurj⟩
 
-/-- **For a proper action the reduction of invariant functions is onto at coadjoint-fixed
-values.** Let `M` be σ-compact and let `c` be fixed by the coadjoint action of `G`, as is every
-value for a commutative group. The group `G` need not be compact. Then the reduction homomorphism
-of `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is
-also surjective: every smooth function on the reduced space `Z / G` is the reduced function of a
-`G`-invariant smooth function on `M`. -/
+/-- *For a proper action the reduction of invariant functions is onto at coadjoint-fixed values.*
+Let {lean}`M` be σ-compact and let {lean}`c` be fixed by the coadjoint action of {lean}`G`, as is
+every value for a commutative group. The group {lean}`G` need not be compact. Then the reduction
+homomorphism of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_lieHom_ker_eq_levelVanishingLieIdeal` is
+also surjective: every smooth function on the reduced space $`Z / G` is the reduced function of a
+{lean}`G`-invariant smooth function on {lean}`M`. -/
 theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall [T2Space G]
     [SigmaCompactSpace M] (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c)
     (hσ : σ.IsSymplectic)
@@ -423,12 +437,13 @@ theorem exists_lieHom_ker_eq_levelVanishingLieIdeal_and_surjective_of_forall [T2
       h.exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk_of_forall hreg hn d hc
         (k := ⊤) hF
 
-/-- **The algebraic and the geometric reduced Lie algebras agree for proper actions at
-coadjoint-fixed values.** For a proper action of a possibly noncompact group `G` on a σ-compact
-manifold `M`, and a regular value `c` fixed by the coadjoint action with a free action of `G` on
-the level `Z = μ⁻¹(c)`, the Lie algebra `C^∞(M)^G / I_Z` of Arms, Cushman and Gotay is isomorphic
-to the Poisson Lie algebra of the reduced space `Z / G`, for any symplectic form `η` on it with
-`π^* η = i^* σ`, such as the reduced symplectic form. -/
+/-- *The algebraic and the geometric reduced Lie algebras agree for proper actions at
+coadjoint-fixed values.* For a proper action of a possibly noncompact group {lean}`G` on a σ-compact
+manifold {lean}`M`, and a regular value {lean}`c` fixed by the coadjoint action with a free action
+of {lean}`G` on the level $`Z = \mu^{-1}(c)`, the Lie algebra $`C^{\infty}(M)^G / I_Z` of Arms,
+Cushman and Gotay is isomorphic to the Poisson Lie algebra of the reduced space $`Z / G`, for any
+symplectic form {lean}`η` on it with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic
+form. -/
 theorem nonempty_lieEquiv_quotient_levelVanishingLieIdeal_of_forall [T2Space G]
     [SigmaCompactSpace M] (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c)
     (hσ : σ.IsSymplectic)

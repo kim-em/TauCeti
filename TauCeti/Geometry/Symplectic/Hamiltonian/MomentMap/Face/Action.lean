@@ -7,62 +7,67 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face.Submanifold
 import TauCeti.Geometry.Manifold.GroupAction.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on the preimage of a face of a moment polytope
 
-Let a compact commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, with Hamiltonian
-torus data and moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and suppose
-that `dim M = 2 dim G`, so that `(M, σ, μ)` is a symplectic toric manifold. Write the moment
-polytope `Δ = conv μ(M)` as the Delzant polytope of a facet presentation `c j ≤ ⟨y, i (u j)⟩` in an
-integral lattice `i : N →+ 𝔤`. For a set `s` of facets let `F_s` be the face of `Δ` cut out by
-them, `W_s = span {i (u j) | j ∈ s}`, of dimension `#s`, and `T_s = exp W_s` the corresponding
-subtorus.
+Let a compact commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+with Hamiltonian torus data and moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and suppose that $`\dim M = 2 \dim G`, so that
+$`(M, \sigma, \mu)` is a symplectic toric manifold. Write the moment polytope
+$`\Delta = \operatorname{conv} \mu(M)` as the Delzant polytope of a facet presentation
+$`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice $`i : N \to \mathfrak{g}`, an additive
+group homomorphism,. For a set $`s` of facets let $`F_s` be the face of $`\Delta` cut out by them,
+$`W_s = \operatorname{span} \{i(u(j)) \mid j \in s\}`, of dimension $`\#s`, and $`T_s = \exp W_s`
+the corresponding subtorus.
 
-The preimage `Z_s = μ⁻¹(F_s)` of a nonempty face is an embedded symplectic submanifold of dimension
-`2 (dim G - #s)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`).
-This file equips it with the residual torus action of `G`:
+The preimage $`Z_s = \mu^{-1}(F_s)` of a nonempty face is an embedded symplectic submanifold of
+dimension $`2 (\dim G - \#s)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isSymplecticSubmanifoldEmbedding_preimage_facetFace`).
+This file equips it with the residual torus action of $`G`:
 
-* **The action.** The moment map of Hamiltonian torus data is invariant, so `G` preserves the
-  preimage of every subset of `𝔤*` and acts on it
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimageMulAction`).
-* **Hamiltonian torus data on the face.** For the submanifold structure of `Z_s`, the action of
-  `G` on `Z_s` is smooth, and the restricted form `σ|_{Z_s}`, which is symplectic, carries
-  Hamiltonian torus data with moment map `μ|_{Z_s}`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hamiltonianTorusData_preimage_facetFace`).
-  Its moment image is `F_s` (`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_facetFace`).
-* **The kernel is the subtorus of the face.** An element of `G` fixes every point of `Z_s` exactly
-  when it lies in `T_s`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`): every
-  point over `F_s` is fixed by `T_s`, and `T_s` is the whole stabilizer of a point over the
-  relative interior of `F_s`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.exists_coe_stabilizer_eq_image_mulInvariantExp_span_image`).
-  So the action of `G` on `Z_s` factors through an effective action of `G ⧸ T_s`.
+* *The action.* The moment map of Hamiltonian torus data is invariant, so $`G` preserves the
+  preimage of every subset of $`\mathfrak{g}^*` and acts on it
+  ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimageMulAction`).
+* *Hamiltonian torus data on the face.* For the submanifold structure of $`Z_s`, the action of $`G`
+  on $`Z_s` is smooth, and the restricted form $`\sigma|_{Z_s}`, which is symplectic, carries
+  Hamiltonian torus data with moment map $`\mu|_{Z_s}`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hamiltonianTorusData_preimage_facetFace`).
+  Its moment image is $`F_s` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_facetFace`).
+* *The kernel is the subtorus of the face.* An element of $`G` fixes every point of $`Z_s` exactly
+  when it lies in $`T_s`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`):
+  every point over $`F_s` is fixed by $`T_s`, and $`T_s` is the whole stabilizer of a point over the
+  relative interior of $`F_s`
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_coe_stabilizer_eq_image_mulInvariantExp_span_image`).
+  So the action of $`G` on $`Z_s` factors through an effective action of $`G / T_s`.
 
-That `Z_s` is a connected symplectic toric manifold for `G ⧸ T_s`, and its symplectic volume, are
-in `TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face.Volume`.
+That $`Z_s` is a connected symplectic toric manifold for $`G / T_s`, and its symplectic volume, are
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face.Volume`.
 
-The face submanifolds `μ⁻¹(F_s)`, with their residual torus actions, are the pieces of the
+The face submanifolds $`\mu^{-1}(F_s)`, with their residual torus actions, are the pieces of the
 face-by-face description of a symplectic toric manifold used in Delzant's classification: the
-neighbourhood of `μ⁻¹(F_s)` is modelled on its symplectic normal bundle, on which `T_s` acts.
+neighbourhood of $`\mu^{-1}(F_s)` is modelled on its symplectic normal bundle, on which $`T_s` acts.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hamiltonianTorusData_preimage_facetFace`:
-  the preimage of a face is a symplectic submanifold with a smooth action of `G` carrying
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hamiltonianTorusData_preimage_facetFace`:
+  the preimage of a face is a symplectic submanifold with a smooth action of $`G` carrying
   Hamiltonian torus data.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`: the kernel of
-  that action is the subtorus `T_s`.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`: the
+  kernel of that action is the subtorus $`T_s`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 27–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -96,13 +101,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ι N : Type*} [Finite ι] [AddCommGroup N] {i : N →+ E} {u : ι → N} {c : ι → ℝ} {s : Set ι}
 
 omit [PreconnectedSpace G] in
-/-- **The kernel of the torus action on the preimage of a face is its subtorus.** Let a compact
-commutative Lie group `G` act smoothly and effectively on a compact connected symplectic manifold
-`(M, σ)` without boundary, with Hamiltonian torus data and moment map `μ`, and with
-`dim M ≤ 2 dim G`. Suppose that the moment polytope is the Delzant polytope of a facet presentation
-`c j ≤ ⟨y, i (u j)⟩` in an integral lattice. Then an element of `G` fixes every point of the
-preimage of a nonempty face `F_s` exactly when it lies in the subtorus
-`T_s = exp (span {i (u j) | j ∈ s})`. So `G ⧸ T_s` acts effectively on `μ⁻¹(F_s)`. -/
+/-- *The kernel of the torus action on the preimage of a face is its subtorus.* Let a compact
+commutative Lie group {lean}`G` act smoothly and effectively on a compact connected symplectic
+manifold $`(M, \sigma)` without boundary, with Hamiltonian torus data and moment map {lean}`μ`, and
+with $`\dim M \le 2 \dim G`. Suppose that the moment polytope is the Delzant polytope of a facet
+presentation $`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice. Then an element of
+{lean}`G` fixes every point of the preimage of a nonempty face $`F_s` exactly when it lies in the
+subtorus $`T_s = \exp (\operatorname{span} \{i(u(j)) \mid j \in s\})`. So $`G / T_s` acts
+effectively on $`\mu^{-1}(F_s)`. -/
 theorem coe_ker_toPermHom_preimage_facetFace (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' ≤ 2 * finrank ℝ E)
     (hi : Toric.IsIntegralLattice i) (hD : Toric.IsDelzant i u c)
@@ -134,20 +140,22 @@ theorem coe_ker_toPermHom_preimage_facetFace (h : σ.HamiltonianTorusData μ)
     exact h.toIsMomentMap.mulInvariantExp_smul_eq_of_mem_facetFace hσ h.mpullback_smul hdim hΔ
       y.property hξ
 
-/-- **The preimage of a face is a Hamiltonian torus manifold.** Let a compact commutative Lie
-group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)` without
-boundary, with Hamiltonian torus data and moment map `μ`, and with `dim M = 2 dim G`. Suppose that
-the moment polytope is the Delzant polytope of a facet presentation `c j ≤ ⟨y, i (u j)⟩` in an
-integral lattice. Then the preimage of a nonempty face `F_s` is a smooth manifold of dimension
-`2 (dim G - #s)`, modelled on any subspace `L` of the model of that dimension, whose inclusion into
-`M` is a symplectic submanifold embedding, with tangent space at `y` the tangent vectors fixed by
-the differential of `exp ξ` for every `ξ ∈ span {i (u j) | j ∈ s}`, and on which the action of `G`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimageMulAction`) is smooth. The restricted form
-`σ|_{μ⁻¹(F_s)}` is symplectic and carries Hamiltonian torus data with moment map `μ|_{μ⁻¹(F_s)}`.
+/-- *The preimage of a face is a Hamiltonian torus manifold.* Let a compact commutative Lie group
+{lean}`G` act smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)`
+without boundary, with Hamiltonian torus data and moment map {lean}`μ`, and with
+$`\dim M = 2 \dim G`. Suppose that the moment polytope is the Delzant polytope of a facet
+presentation $`c(j) \le \langle y, i(u(j)) \rangle` in an integral lattice. Then the preimage of a
+nonempty face $`F_s` is a smooth manifold of dimension $`2 (\dim G - \#s)`, modelled on any subspace
+{lean}`L` of the model of that dimension, whose inclusion into {lean}`M` is a symplectic submanifold
+embedding, with tangent space at $`y` the tangent vectors fixed by the differential of $`\exp \xi`
+for every $`\xi \in \operatorname{span} \{i(u(j)) \mid j \in s\}`, and on which the action of
+{lean}`G` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimageMulAction`) is smooth. The
+restricted form $`\sigma|_{\mu^{-1}(F_s)}` is symplectic and carries Hamiltonian torus data with
+moment map $`\mu|_{\mu^{-1}(F_s)}`.
 
-The kernel of this action is the subtorus `T_s` of the face
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`), and its
-moment image is `F_s` (`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_facetFace`).
+The kernel of this action is the subtorus $`T_s` of the face
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.coe_ker_toPermHom_preimage_facetFace`), and its
+moment image is $`F_s` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.image_preimage_facetFace`).
 -/
 theorem exists_hamiltonianTorusData_preimage_facetFace (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)

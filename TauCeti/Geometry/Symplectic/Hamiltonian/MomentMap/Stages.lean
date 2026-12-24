@@ -7,67 +7,78 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
 public import TauCeti.Geometry.Symplectic.LinearReduction.Stages
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages at a point of a level of a moment map
 
-Let `μ : M → 𝔤*` be a moment map of an infinitesimal action `Z ↦ Z_M` of a Lie algebra `𝔤` on a
-manifold `M` with a nondegenerate two-form `σ`, in the convention `ι_{Z_M} σ = d⟨μ, Z⟩`, and let
-`𝔫` be a Lie subalgebra of `𝔤`. Restricting the action to `𝔫` gives the moment map
-`μ_𝔫 = μ|_𝔫 : M → 𝔫*`. Symplectic reduction in stages first reduces by `𝔫`, using a level of
-`μ_𝔫`, and then reduces the result by the residual symmetry `𝔤 / 𝔫`, whose moment map is induced
-by `μ` with values in the annihilator `𝔫⁰ ≅ (𝔤 / 𝔫)*`. This file carries out both stages on
-tangent spaces at one point `x`.
+Let $`\mu : M \to \mathfrak{g}^*` be a moment map of an infinitesimal action $`Z \mapsto Z_M` of a
+Lie algebra $`\mathfrak{g}` on a manifold $`M` with a nondegenerate two-form $`\sigma`, in the
+convention $`\iota_{Z_M} \sigma = d\langle\mu, Z\rangle`, and let $`\mathfrak{n}` be a Lie
+subalgebra of $`\mathfrak{g}`. Restricting the action to $`\mathfrak{n}` gives the moment map
+$`\mu_{\mathfrak{n}} = \mu|_{\mathfrak{n}} : M \to \mathfrak{n}^*`. Symplectic reduction in stages
+first reduces by $`\mathfrak{n}`, using a level of $`\mu_{\mathfrak{n}}`, and then reduces the
+result by the residual symmetry $`\mathfrak{g} / \mathfrak{n}`, whose moment map is induced by
+$`\mu` with values in the annihilator $`\mathfrak{n}^0 \cong (\mathfrak{g} / \mathfrak{n})^*`. This
+file carries out both stages on tangent spaces at one point $`x`.
 
-Fix `x` at which the cocycle of `μ` vanishes and `μ(x)` vanishes on all brackets `⁅𝔫, 𝔤⁆`, that is
-`𝔫 ≤ 𝔤_{μ(x)}`; for an infinitesimally equivariant moment map this holds on the zero level and at
-every point over a coadjoint-fixed value. Write `σ_x` for the symplectic form on
-`T_x M`, `U = ker dμ_𝔫,x` for the tangent space of the first-stage level and
-`U_red = U ⧸ (U ∩ U^σ)` for its reduced space (`TauCeti.SymplecticForm.ReducedSpace`).
+Fix $`x` at which the cocycle of $`\mu` vanishes and $`\mu(x)` vanishes on all brackets
+$`[\mathfrak{n}, \mathfrak{g}]`, that is $`\mathfrak{n} \le \mathfrak{g}_{\mu(x)}`; for an
+infinitesimally equivariant moment map this holds on the zero level and at every point over a
+coadjoint-fixed value. Write $`\sigma_x` for the symplectic form on $`T_x M`,
+$`U = \ker d\mu_{\mathfrak{n},x}` for the tangent space of the first-stage level and
+$`U_{\mathrm{red}} = U / (U \cap U^{\sigma})` for its reduced space
+({name}`TauCeti.SymplecticForm.ReducedSpace`).
 
-* The whole orbit tangent space `𝔤 · x` lies in `U`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.orbitTangent_le_ker_differential_comp`), and the null
-  directions `U ∩ U^σ` are the `𝔫`-orbit directions `𝔫 · x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_comp_inf_orthogonal`).
-* So `𝔤` acts on `U_red` by the **residual orbit map** `Z ↦ [Z_M x]`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.residualOrbitMap`), and `dμ_x` descends to the **residual
-  differential** `U_red → 𝔤*`, `[v] ↦ dμ_x(v)`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential`), with values in `𝔫⁰`. They satisfy
-  the moment-map identity of the residual stage, `σ_red([Z_M x], [v]) = ⟨dμ_x(v), Z⟩`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.reduction_residualOrbitMap_apply`).
-* The residual orbit map kills exactly `𝔫 + 𝔤_x`
-  (`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualOrbitMap`), so the residual action of `𝔤 / 𝔫`
-  is locally free where the action of `𝔤` is. If `dμ_x` is onto, the residual differential is
-  onto `𝔫⁰` (`TauCeti.SmoothTwoForm.IsMomentMap.range_residualDifferential`). These are the
-  pointwise regularity and freeness hypotheses of the residual stage.
-* The kernel of the residual differential is the image in `U_red` of the level tangent space
-  `ker dμ_x` (`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualDifferential`), and its symplectic
-  complement is the residual orbit tangent space
-  (`TauCeti.SmoothTwoForm.IsMomentMap.orthogonal_ker_residualDifferential`).
+* The whole orbit tangent space $`\mathfrak{g} \cdot x` lies in $`U`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.orbitTangent_le_ker_differential_comp`), and the null
+  directions $`U \cap U^{\sigma}` are the $`\mathfrak{n}`-orbit directions $`\mathfrak{n} \cdot x`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_comp_inf_orthogonal`).
+* So $`\mathfrak{g}` acts on $`U_{\mathrm{red}}` by the *residual orbit map* $`Z \mapsto [Z_M x]`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.residualOrbitMap`), and $`d\mu_x` descends to the
+  *residual differential* $`U_{\mathrm{red}} \to \mathfrak{g}^*`, $`[v] \mapsto d\mu_x(v)`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential`), with values in
+  $`\mathfrak{n}^0`. They satisfy the moment-map identity of the residual stage,
+  $`\sigma_{\mathrm{red}}([Z_M x], [v]) = \langle d\mu_x(v), Z \rangle`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.reduction_residualOrbitMap_apply`).
+* The residual orbit map kills exactly $`\mathfrak{n} + \mathfrak{g}_x`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualOrbitMap`), so the residual action of
+  $`\mathfrak{g} / \mathfrak{n}` is locally free where the action of $`\mathfrak{g}` is. If
+  $`d\mu_x` is onto, the residual differential is onto $`\mathfrak{n}^0`
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.range_residualDifferential`). These are the pointwise
+  regularity and freeness hypotheses of the residual stage.
+* The kernel of the residual differential is the image in $`U_{\mathrm{red}}` of the level tangent
+  space $`\ker d\mu_x` ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualDifferential`), and
+  its symplectic complement is the residual orbit tangent space
+  ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.orthogonal_ker_residualDifferential`).
 
-Since `ker dμ_x ≤ U`
-(`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_le_ker_differential_comp`), linear reduction
-in stages (`TauCeti.SymplecticForm.reducedSpaceStagesEquiv`) then identifies the reduced space of
-`ker dμ_x` with the reduction of `U_red` along the kernel of the residual differential,
-symplectically (`TauCeti.SmoothTwoForm.IsMomentMap.reducedSpaceStagesEquiv`,
-`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectomorphism_reducedSpaceStagesEquiv`): the tangent
-space of the direct reduction is that of the two-stage reduction.
+Since $`\ker d\mu_x \le U`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.ker_differential_le_ker_differential_comp`), linear
+reduction in stages ({name}`TauCeti.SymplecticForm.reducedSpaceStagesEquiv`) then identifies the
+reduced space of $`\ker d\mu_x` with the reduction of $`U_{\mathrm{red}}` along the kernel of the
+residual differential, symplectically
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.reducedSpaceStagesEquiv`,
+{forward}`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectomorphism_reducedSpaceStagesEquiv`): the
+tangent space of the direct reduction is that of the two-stage reduction.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.residualOrbitMap`: the residual orbit map `Z ↦ [Z_M x]`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential`: the residual differential
-  `[v] ↦ dμ_x(v)`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.reducedSpaceStagesEquiv`: reduction in stages at `x`, the
-  symplectic identification `[v] ↦ [[v]]` of the direct reduced tangent space with the two-stage
-  one.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.residualOrbitMap`: the residual orbit map
+  $`Z \mapsto [Z_M x]`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential`: the residual differential
+  $`[v] \mapsto d\mu_x(v)`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.reducedSpaceStagesEquiv`: reduction in stages at $`x`,
+  the symplectic identification $`[v] \mapsto [[v]]` of the direct reduced tangent space with the
+  two-stage one.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for a
   normal subgroup, and the induced moment map of the residual group).
-* V. Guillemin, S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin, S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 26 (the differential of a moment map).
 -/
 
@@ -90,8 +101,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The two levels -/
 
-/-- A tangent vector lies in the level tangent space `ker dμ_𝔫,x` of the restricted moment map
-`μ|_𝔫` exactly when `dμ_x` maps it into the annihilator `𝔫⁰`. -/
+/-- A tangent vector lies in the level tangent space $`\ker d\mu_{\mathfrak{n},x}` of the restricted
+moment map $`\mu|_{\mathfrak{n}}` exactly when $`d\mu_x` maps it into the annihilator
+$`\mathfrak{n}^0`. -/
 theorem mem_ker_differential_comp_iff {v : TangentSpace I x} :
     v ∈ LinearMap.ker ((h.comp 𝔫.incl).differential x) ↔
       h.differential x v ∈ 𝔫.toSubmodule.dualAnnihilator := by
@@ -99,8 +111,9 @@ theorem mem_ker_differential_comp_iff {v : TangentSpace I x} :
   exact ⟨fun hv W hW ↦ LinearMap.congr_fun hv ⟨W, hW⟩,
     fun hv ↦ LinearMap.ext fun W ↦ hv W W.property⟩
 
-/-- If `μ(x)` vanishes on the brackets `⁅𝔫, 𝔤⁆` and the cocycle of `μ` vanishes at `x`, the whole
-orbit tangent space `𝔤 · x` is tangent to the level of the restricted moment map `μ|_𝔫`. -/
+/-- If $`\mu(x)` vanishes on the brackets $`[\mathfrak{n}, \mathfrak{g}]` and the cocycle of
+{lean}`μ` vanishes at {lean}`x`, the whole orbit tangent space $`\mathfrak{g} \cdot x` is tangent to
+the level of the restricted moment map $`\mu|_{\mathfrak{n}}`. -/
 theorem orbitTangent_le_ker_differential_comp (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     a.orbitTangent x ≤ LinearMap.ker ((h.comp 𝔫.incl).differential x) := by
@@ -115,10 +128,11 @@ theorem orbitTangent_le_ker_differential_comp (hc : σ.momentCocycle a μ x = 0)
 
 /-! ### The residual orbit map -/
 
-/-- The **residual orbit map** `Z ↦ [Z_M x]` from `𝔤` to the reduced space
-`U ⧸ (U ∩ U^σ)` of the level tangent space `U = ker dμ_𝔫,x` of the restricted moment map
-`μ|_𝔫`. It is the orbit map of the residual action of `𝔤 / 𝔫` on the first-stage reduced space:
-it vanishes on `𝔫` (`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualOrbitMap`). -/
+/-- The *residual orbit map* $`Z \mapsto [Z_M x]` from {lean}`𝔤` to the reduced space
+$`U / (U \cap U^{\sigma})` of the level tangent space $`U = \ker d\mu_{\mathfrak{n},x}` of the
+restricted moment map $`\mu|_{\mathfrak{n}}`. It is the orbit map of the residual action of
+$`\mathfrak{g} / \mathfrak{n}` on the first-stage reduced space: it vanishes on {lean}`𝔫`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.ker_residualOrbitMap`). -/
 noncomputable def residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     𝔤 →ₗ[ℝ] (hσ.symplecticFormAt x).ReducedSpace
@@ -126,7 +140,7 @@ noncomputable def residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
   Submodule.mkQ _ ∘ₗ (a.eval x).codRestrict _ fun Z ↦
     h.orbitTangent_le_ker_differential_comp 𝔫 hc hμ (a.orbitTangent_eq_range x ▸ ⟨Z, rfl⟩)
 
-/-- The residual orbit map sends `Z` to the class of `Z_M x`. -/
+/-- The residual orbit map sends {lean}`Z` to the class of $`Z_M x`. -/
 @[simp]
 theorem residualOrbitMap_apply (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) (Z : 𝔤) :
@@ -136,8 +150,8 @@ theorem residualOrbitMap_apply (hc : σ.momentCocycle a μ x = 0)
   congr 1
   exact Subtype.ext (a.eval_apply x Z)
 
-/-- The range of the residual orbit map is the image of the orbit tangent space `𝔤 · x` in the
-first-stage reduced space. -/
+/-- The range of the residual orbit map is the image of the orbit tangent space
+$`\mathfrak{g} \cdot x` in the first-stage reduced space. -/
 theorem range_residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     LinearMap.range (h.residualOrbitMap hσ 𝔫 hc hμ) =
@@ -150,8 +164,8 @@ theorem range_residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
 variable [FiniteDimensional ℝ E]
 
 include hσ in
-/-- The symplectic complement of the level tangent space of the restricted moment map `μ|_𝔫` is
-the `𝔫`-orbit tangent space `𝔫 · x`. -/
+/-- The symplectic complement of the level tangent space of the restricted moment map
+$`\mu|_{\mathfrak{n}}` is the {lean}`𝔫`-orbit tangent space $`\mathfrak{n} \cdot x`. -/
 theorem symplecticFormAt_orthogonal_ker_differential_comp :
     (hσ.symplecticFormAt x).orthogonal (LinearMap.ker ((h.comp 𝔫.incl).differential x)) =
       𝔫.toSubmodule.map (a.eval x) := by
@@ -162,9 +176,10 @@ theorem symplecticFormAt_orthogonal_ker_differential_comp :
   simp
 
 include hσ in
-/-- **The null directions of the first stage are the `𝔫`-orbit directions.** If `μ(x)` vanishes on
-`⁅𝔫, 𝔤⁆` and the cocycle of `μ` vanishes at `x`, the kernel of `σ_x` restricted to the level
-tangent space `ker dμ_𝔫,x` of the restricted moment map is `𝔫 · x`. -/
+/-- *The null directions of the first stage are the {lean}`𝔫`-orbit directions.* If $`\mu(x)`
+vanishes on $`[\mathfrak{n}, \mathfrak{g}]` and the cocycle of {lean}`μ` vanishes at {lean}`x`, the
+kernel of $`\sigma_x` restricted to the level tangent space $`\ker d\mu_{\mathfrak{n},x}` of the
+restricted moment map is $`\mathfrak{n} \cdot x`. -/
 theorem ker_differential_comp_inf_orthogonal (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     LinearMap.ker ((h.comp 𝔫.incl).differential x) ⊓
@@ -176,8 +191,8 @@ theorem ker_differential_comp_inf_orthogonal (hc : σ.momentCocycle a μ x = 0)
   exact LinearMap.map_le_range
 
 include hσ in
-/-- If `μ(x)` vanishes on `⁅𝔫, 𝔤⁆` and the cocycle of `μ` vanishes at `x`, the null directions of
-the first stage are tangent to the level of `μ`. -/
+/-- If $`\mu(x)` vanishes on $`[\mathfrak{n}, \mathfrak{g}]` and the cocycle of {lean}`μ` vanishes
+at {lean}`x`, the null directions of the first stage are tangent to the level of {lean}`μ`. -/
 private theorem orthogonal_ker_differential_comp_le_ker_differential
     (hc : σ.momentCocycle a μ x = 0) (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     (hσ.symplecticFormAt x).orthogonal (LinearMap.ker ((h.comp 𝔫.incl).differential x)) ≤
@@ -189,8 +204,10 @@ private theorem orthogonal_ker_differential_comp_le_ker_differential
   exact (mem_lieAnnihilator ℝ 𝔤).1 (hμ hZ)
 
 include hσ in
-/-- If `μ(x)` vanishes on `⁅𝔫, 𝔤⁆` and the cocycle of `μ` vanishes at `x`, the null directions
-`U ∩ U^σ` of the first stage `U = ker dμ_𝔫,x` lie in the level of `μ`. -/
+/-- If $`\mu(x)` vanishes on $`[\mathfrak{n}, \mathfrak{g}]` and the cocycle of {lean}`μ` vanishes
+at {lean}`x`, the null directions $`U \cap U^{\sigma}` of the first stage
+$`U = \ker d\mu_{\mathfrak{n},x}` lie in the level of {lean}`μ`.
+-/
 private theorem ker_restrict_le_comap_ker_differential (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     LinearMap.ker ((hσ.symplecticFormAt x).toBilinForm.restrict
@@ -202,10 +219,12 @@ private theorem ker_restrict_le_comap_ker_differential (hc : σ.momentCocycle a 
 
 /-! ### The residual differential -/
 
-/-- The **residual differential** `[v] ↦ dμ_x(v)` on the reduced space `U ⧸ (U ∩ U^σ)` of the
-level tangent space `U = ker dμ_𝔫,x` of the restricted moment map `μ|_𝔫`. It is the differential
-of the moment map of the residual stage, with values in the annihilator `𝔫⁰ ≅ (𝔤 / 𝔫)*`
-(`TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential_mem_dualAnnihilator`). -/
+/-- The *residual differential* $`[v] \mapsto d\mu_x(v)` on the reduced space
+$`U / (U \cap U^{\sigma})` of the level tangent space $`U = \ker d\mu_{\mathfrak{n},x}` of the
+restricted moment map $`\mu|_{\mathfrak{n}}`. It is the differential of the moment map of the
+residual stage, with values in the annihilator
+$`\mathfrak{n}^0 \cong (\mathfrak{g} / \mathfrak{n})^*`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.residualDifferential_mem_dualAnnihilator`). -/
 noncomputable def residualDifferential (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     (hσ.symplecticFormAt x).ReducedSpace (LinearMap.ker ((h.comp 𝔫.incl).differential x)) →ₗ[ℝ]
@@ -213,7 +232,7 @@ noncomputable def residualDifferential (hc : σ.momentCocycle a μ x = 0)
   Submodule.liftQ _ ((h.differential x).domRestrict _)
     (h.ker_restrict_le_comap_ker_differential hσ 𝔫 hc hμ)
 
-/-- The residual differential sends the class of `u` to `dμ_x(u)`. -/
+/-- The residual differential sends the class of {lean}`u` to $`d\mu_x(u)`. -/
 @[simp]
 theorem residualDifferential_mk (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x))
@@ -221,8 +240,8 @@ theorem residualDifferential_mk (hc : σ.momentCocycle a μ x = 0)
     h.residualDifferential hσ 𝔫 hc hμ (Submodule.Quotient.mk u) = h.differential x u :=
   (rfl)
 
-/-- **The moment-map identity of the residual stage**: `σ_red([Z_M x], y)` is the residual
-differential of `y` evaluated at `Z`. -/
+/-- *The moment-map identity of the residual stage*: $`\sigma_{\mathrm{red}}([Z_M x], y)` is the
+residual differential of {lean}`y` evaluated at {lean}`Z`. -/
 theorem reduction_residualOrbitMap_apply (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) (Z : 𝔤)
     (y : (hσ.symplecticFormAt x).ReducedSpace
@@ -234,8 +253,8 @@ theorem reduction_residualOrbitMap_apply (hc : σ.momentCocycle a μ x = 0)
   rw [residualOrbitMap_apply, SymplecticForm.reduction_mk, residualDifferential_mk,
     IsNondegenerate.symplecticFormAt_apply, h.differential_apply_eq_eval₂]
 
-/-- The residual differential takes values in the annihilator `𝔫⁰` of `𝔫`, which is the dual of
-`𝔤 / 𝔫`. -/
+/-- The residual differential takes values in the annihilator $`\mathfrak{n}^0` of {lean}`𝔫`, which
+is the dual of $`\mathfrak{g} / \mathfrak{n}`. -/
 theorem residualDifferential_mem_dualAnnihilator (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x))
     (y : (hσ.symplecticFormAt x).ReducedSpace
@@ -245,8 +264,9 @@ theorem residualDifferential_mem_dualAnnihilator (hc : σ.momentCocycle a μ x =
   | H u =>
   exact (h.mem_ker_differential_comp_iff 𝔫).1 u.property
 
-/-- **The kernel of the residual orbit map** is `𝔫 + 𝔤_x`: the residual action of `𝔤 / 𝔫` has
-isotropy algebra `(𝔫 + 𝔤_x) / 𝔫` at the class of `x`. -/
+/-- *The kernel of the residual orbit map* is $`\mathfrak{n} + \mathfrak{g}_x`: the residual action
+of $`\mathfrak{g} / \mathfrak{n}` has isotropy algebra
+$`(\mathfrak{n} + \mathfrak{g}_x) / \mathfrak{n}` at the class of {lean}`x`. -/
 theorem ker_residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     LinearMap.ker (h.residualOrbitMap hσ 𝔫 hc hμ) =
@@ -259,15 +279,15 @@ theorem ker_residualOrbitMap (hc : σ.momentCocycle a μ x = 0)
     SymplecticForm.mem_ker_restrict_iff, h.symplecticFormAt_orthogonal_ker_differential_comp hσ,
     Submodule.mem_comap, InfinitesimalAction.eval_apply]
 
-/-- **The residual action is locally free where the action is.** If the action of `𝔤` is locally
-free at `x`, the residual orbit map has kernel exactly `𝔫`. -/
+/-- *The residual action is locally free where the action is.* If the action of {lean}`𝔤` is locally
+free at {lean}`x`, the residual orbit map has kernel exactly {lean}`𝔫`. -/
 theorem ker_residualOrbitMap_of_isotropy_eq_bot (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) (hfree : a.isotropy x = ⊥) :
     LinearMap.ker (h.residualOrbitMap hσ 𝔫 hc hμ) = 𝔫.toSubmodule := by
   rw [h.ker_residualOrbitMap hσ 𝔫 hc hμ, hfree, LieSubalgebra.bot_toSubmodule, sup_bot_eq]
 
-/-- **The residual level is the image of the level.** The kernel of the residual differential is
-the image in the first-stage reduced space of the level tangent space `ker dμ_x`. -/
+/-- *The residual level is the image of the level.* The kernel of the residual differential is
+the image in the first-stage reduced space of the level tangent space $`\ker d\mu_x`. -/
 theorem ker_residualDifferential (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     LinearMap.ker (h.residualDifferential hσ 𝔫 hc hμ) =
@@ -283,7 +303,7 @@ theorem ker_residualDifferential (hc : σ.momentCocycle a μ x = 0)
     LinearMap.mem_ker, residualDifferential_mk,
     Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_ker]
 
-/-- **The residual orbit is the symplectic complement of the residual level.** The symplectic
+/-- *The residual orbit is the symplectic complement of the residual level.* The symplectic
 complement, in the first-stage reduced space, of the kernel of the residual differential is the
 range of the residual orbit map. -/
 theorem orthogonal_ker_residualDifferential (hc : σ.momentCocycle a μ x = 0)
@@ -295,8 +315,9 @@ theorem orthogonal_ker_residualDifferential (hc : σ.momentCocycle a μ x = 0)
     inf_eq_left.2 (h.ker_differential_le_ker_differential_comp 𝔫.incl x),
     h.symplecticFormAt_orthogonal_ker_differential hσ, range_residualOrbitMap]
 
-/-- **The residual stage is regular where the level is.** If `dμ_x` is onto `𝔤*`, the residual
-differential is onto the annihilator `𝔫⁰ ≅ (𝔤 / 𝔫)*`. -/
+/-- *The residual stage is regular where the level is.* If $`d\mu_x` is onto $`\mathfrak{g}^*`, the
+residual differential is onto the annihilator
+$`\mathfrak{n}^0 \cong (\mathfrak{g} / \mathfrak{n})^*`. -/
 theorem range_residualDifferential (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) (hreg : Function.Surjective (h.differential x)) :
     LinearMap.range (h.residualDifferential hσ 𝔫 hc hμ) = 𝔫.toSubmodule.dualAnnihilator := by
@@ -308,12 +329,12 @@ theorem range_residualDifferential (hc : σ.momentCocycle a μ x = 0)
 
 /-! ### Reduction in stages -/
 
-/-- **Reduction in stages at a point.** The reduced space of the level tangent space `ker dμ_x` is
-linearly equivalent, by `[v] ↦ [[v]]`, to the reduction of the first-stage reduced space
-`U ⧸ (U ∩ U^σ)`, `U = ker dμ_𝔫,x`, along the kernel of the residual differential. It is a
-symplectomorphism
-(`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectomorphism_reducedSpaceStagesEquiv`): the tangent
-space of the direct reduction is that of the two-stage reduction. -/
+/-- *Reduction in stages at a point.* The reduced space of the level tangent space $`\ker d\mu_x` is
+linearly equivalent, by $`[v] \mapsto [[v]]`, to the reduction of the first-stage reduced space
+$`U / (U \cap U^{\sigma})`, $`U = \ker d\mu_{\mathfrak{n},x}`, along the kernel of the residual
+differential. It is a symplectomorphism
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.isSymplectomorphism_reducedSpaceStagesEquiv`): the
+tangent space of the direct reduction is that of the two-stage reduction. -/
 noncomputable def reducedSpaceStagesEquiv (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :
     (hσ.symplecticFormAt x).ReducedSpace (LinearMap.ker (h.differential x)) ≃ₗ[ℝ]
@@ -326,7 +347,7 @@ noncomputable def reducedSpaceStagesEquiv (hc : σ.momentCocycle a μ x = 0)
       (SymplecticForm.IsSymplectomorphism.refl _) (by
         rw [LinearEquiv.refl_toLinearMap, Submodule.map_id, h.ker_residualDifferential hσ 𝔫 hc hμ]))
 
-/-- The reduction-in-stages equivalence at a point sends `[v]` to `[[v]]`. -/
+/-- The reduction-in-stages equivalence at a point sends $`[v]` to $`[[v]]`. -/
 @[simp]
 theorem reducedSpaceStagesEquiv_mk (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) (v : LinearMap.ker (h.differential x)) :
@@ -338,7 +359,7 @@ theorem reducedSpaceStagesEquiv_mk (hc : σ.momentCocycle a μ x = 0)
     SymplecticForm.reducedSpaceStagesEquiv_mk, SymplecticForm.reducedSpaceCongr_mk,
     LinearEquiv.refl_apply]
 
-/-- **Reduction in stages at a point** is a symplectomorphism: the reduced form on the tangent
+/-- *Reduction in stages at a point* is a symplectomorphism: the reduced form on the tangent
 space of the direct reduction agrees with the reduced form of the residual stage. -/
 theorem isSymplectomorphism_reducedSpaceStagesEquiv (hc : σ.momentCocycle a μ x = 0)
     (hμ : 𝔫 ≤ lieAnnihilator ℝ 𝔤 (μ x)) :

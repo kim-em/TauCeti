@@ -15,73 +15,83 @@ import TauCeti.Geometry.Manifold.FiberProduct.Submersion
 import TauCeti.Geometry.Symplectic.Coadjoint.LiePoisson
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.OrbitLevel
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RegularLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orbit fibre product `W_O` and the balanced product `G ×_{G_c} μ⁻¹(c)`
+# The orbit fibre product $`W_O` and the balanced product $`G \times_{G_c} \mu^{-1}(c)`
 
-Let a Lie group `G` act smoothly on a manifold `M` with a coadjoint-equivariant moment map
-`μ : M → 𝔤*`, let `c` be a regular value of `μ`, and let `O = G ⧸ G_c` be the coadjoint orbit of
-`c` with its homogeneous smooth structure and the injective orbit map `ι_O [g] = Ad*_g c`. The
-**orbit fibre product**
+Let a Lie group $`G` act smoothly on a manifold $`M` with a coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*`, let $`c` be a regular value of $`\mu`, and let $`O = G / G_c` be the
+coadjoint orbit of $`c` with its homogeneous smooth structure and the injective orbit map
+$`\iota_O[g] = \operatorname{Ad}^*_g c`. The *orbit fibre product*
 
-`W_O = {(x, o) ∈ M × O | μ(x) = ι_O(o)}`
+$`W_O = \{(x, o) \in M \times O \mid \mu(x) = \iota_O(o)\}`
 
-(`TauCeti.OrbitFiberProduct`, with `μ` and `ι_O` read in a basis `b` of `𝔤`, which does not
-change its points: `TauCeti.components_eq_orbitMap_iff_apply_eq`) parametrizes the preimage
-`μ⁻¹(O)`, a point `x` with `μ(x) = Ad*_g c` being recorded together with the unique point
-`g G_c` of `O` over `μ(x)`. By equivariance `μ` is a submersion at every point over `O`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_surjective_of_apply_eq`), so `μ` and
-`ι_O` are transverse and `W_O` is an embedded submanifold of `M × O`, with the atlas of the
-transverse fibre-product theorem
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`). The diagonal action
-`k • (x, o) = (k • x, k • o)` of `G` on `M × O` preserves `W_O`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_orbitFiberProduct`).
+({forward}`TauCeti.OrbitFiberProduct`, with $`\mu` and $`\iota_O` read in a basis $`b` of
+$`\mathfrak{g}`, which does not change its points:
+{forward}`TauCeti.components_eq_orbitMap_iff_apply_eq`) parametrizes the preimage $`\mu^{-1}(O)`, a
+point $`x` with $`\mu(x) = \operatorname{Ad}^*_g c` being recorded together with the unique point
+$`g G_c` of $`O` over $`\mu(x)`. By equivariance $`\mu` is a submersion at every point over $`O`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_surjective_of_apply_eq`), so
+$`\mu` and $`\iota_O` are transverse and $`W_O` is an embedded submanifold of $`M \times O`, with
+the atlas of the transverse fibre-product theorem
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`). The
+diagonal action $`k \cdot (x, o) = (k \cdot x, k \cdot o)` of $`G` on $`M \times O` preserves $`W_O`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.smul_mem_orbitFiberProduct`).
 
-This file identifies `W_O` with the balanced product `Y_O = G ×_{G_c} μ⁻¹(c)`, the quotient of
-`G × μ⁻¹(c)` by `(g, z) ∼ (g h, h⁻¹ • z)` for `h ∈ G_c`, through
+This file identifies $`W_O` with the balanced product $`Y_O = G \times_{G_c} \mu^{-1}(c)`, the
+quotient of $`G \times \mu^{-1}(c)` by $`(g, z) \sim (g h, h^{-1} \cdot z)` for $`h \in G_c`,
+through
 
-`Φ : Y_O → W_O`, `Φ [g, z] = (g • z, g G_c)`
+$`\Phi : Y_O \to W_O`, $`\Phi [g, z] = (g \cdot z, g G_c)`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`). It is a
-diffeomorphism with inverse `(x, g G_c) ↦ [g, g⁻¹ • x]`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph_symm_apply`):
-`g⁻¹ • x` lies in the level because `μ(g⁻¹ • x) = Ad*_(g⁻¹) μ(x) = c`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_eq_orbitMap_iff`). The map `Φ` is
-equivariant for the action `k • [g, z] = [k g, z]` on `Y_O` and the diagonal action on `M × O`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_smul`). Its
-general form, for any equivariant embedding of a `G_c`-manifold into `M`, is
-`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`.
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`). It is a
+diffeomorphism with inverse $`(x, g G_c) \mapsto [g, g^{-1} \cdot x]`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph_symm_apply`):
+$`g^{-1} \cdot x` lies in the level because
+$`\mu(g^{-1} \cdot x) = \operatorname{Ad}^*_{g^{-1}} \mu(x) = c`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.apply_eq_orbitMap_iff`). The map $`\Phi` is
+equivariant for the action $`k \cdot [g, z] = [k g, z]` on $`Y_O` and the diagonal action on
+$`M \times O`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_smul`). Its
+general form, for any equivariant embedding of a $`G_c`-manifold into $`M`, is
+{name}`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`.
 
-On `Y_O` the reduced form of reduction at `c` satisfies the orbit-reduction identity
-`q_Y^* ω_red = i_Y^* σ - pr_Y^* ω_KKS` (`existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`, in
-the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), where `i_Y` and `pr_Y` are the two
-components of `Φ`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_mk`).
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm` transports this
-identity across `Φ` to `W_O` (`existsUnique_isSymplectic_mpullback_orbitFiberProductProj_eq_sub`,
-in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) and identifies `W_O` with the zero
-level of the shifting map on `M × O⁻`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`).
+On $`Y_O` the reduced form of reduction at $`c` satisfies the orbit-reduction identity
+$`q_Y^* \omega_{red} = i_Y^* \sigma - pr_Y^* \omega_{KKS}`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.BalancedProduct")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitProj_eq_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), where $`i_Y` and $`pr_Y` are
+the two components of $`\Phi`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_mk`).
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm`
+transports this identity across $`\Phi` to $`W_O`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_orbitFiberProductProj_eq_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) and identifies $`W_O` with
+the zero level of the shifting map on $`M \times O^-`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorphShiftingLevel`).
 
 ## Main definitions
 
-* `TauCeti.OrbitFiberProduct`: the orbit fibre product
-  `W_O`, as a subtype of `M × G ⧸ G_c`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`: its atlas as a
-  transverse fibre product. Since `ι_O` is an immersion, the projection `pr_M : W_O → M` is an
-  immersion (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isImmersion_fst_orbitFiberProduct`)
-  with tangent image `dμ_x⁻¹(𝔤 · μ(x))` at `(x, o)`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`).
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`: the diffeomorphism
-  `G ×_{G_c} μ⁻¹(c) ≃ W_O`, `[g, z] ↦ (g • z, g G_c)`.
+* {forward}`TauCeti.OrbitFiberProduct`: the orbit fibre product
+  $`W_O`, as a subtype of $`M \times G / G_c`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`: its atlas
+  as a transverse fibre product. Since $`\iota_O` is an immersion, the projection
+  $`pr_M : W_O \to M` is an immersion
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isImmersion_fst_orbitFiberProduct`) with
+  tangent image $`d\mu_x^{-1}(\mathfrak{g} \cdot \mu(x))` at $`(x, o)`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.range_mfderiv_fst_orbitFiberProduct`).
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`: the
+  diffeomorphism $`G \times_{G_c} \mu^{-1}(c) \simeq W_O`, $`[g, z] \mapsto (g \cdot z, g G_c)`.
 
 ## References
 
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (orbit reduction and the shifting theorem).
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Section 1.2 (orbit reduction
-  through `G ×_{G_c} μ⁻¹(c)`).
+  through $`G \times_{G_c} \mu^{-1}(c)`).
 -/
 
 public section
@@ -107,18 +117,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {c : Module.Dual ℝ (GroupLieAlgebra I G)} {κ : Type*}
 
 variable (μ c) in
-/-- **The orbit fibre product** `W_O = {(x, o) ∈ M × O | μ(x) = ι_O(o)}` of a moment map `μ` and
-the orbit map `ι_O [g] = Ad*_g c` of the coadjoint orbit `O = G ⧸ G_c`, with both maps read in a
-basis `b` of `𝔤`. For a coadjoint-equivariant moment map and a regular value `c`, it is a manifold
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`) diffeomorphic to
-`G ×_{G_c} μ⁻¹(c)` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`). -/
+/-- *The orbit fibre product* $`W_O = \{(x, o) \in M \times O \mid \mu(x) = \iota_O(o)\}` of a
+moment map {lean}`μ` and the orbit map $`\iota_O[g] = \operatorname{Ad}^*_g c` of the coadjoint
+orbit $`O = G / G_c`, with both maps read in a basis {lean}`b` of $`\mathfrak{g}`. For a
+coadjoint-equivariant moment map and a regular value {lean}`c`, it is a manifold
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`)
+diffeomorphic to $`G \times_{G_c} \mu^{-1}(c)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`). -/
 abbrev OrbitFiberProduct (b : Basis κ ℝ (GroupLieAlgebra I G)) : Type _ :=
   {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c //
     (fun i ↦ μ p.1 (b i)) = fun i ↦ (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 (b i)}
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace M] [MulAction G M] in
-/-- A pair `(x, o)` lies in the orbit fibre product exactly when `μ(x) = ι_O(o)`, whatever the
-basis `b` used to read `μ` and `ι_O`. -/
+/-- A pair $`(x, o)` lies in the orbit fibre product exactly when $`\mu(x) = \iota_O(o)`, whatever
+the basis {lean}`b` used to read {lean}`μ` and $`\iota_O`. -/
 theorem components_eq_orbitMap_iff_apply_eq (b : Basis κ ℝ (GroupLieAlgebra I G))
     {p : M × G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c} :
     ((fun i ↦ μ p.1 (b i)) = fun i ↦ (Lie.coadjointRepresentation ℝ I G).orbitMap c p.2 (b i)) ↔
@@ -129,8 +141,9 @@ namespace SmoothTwoForm
 
 namespace IsEquivariantMomentMap
 
-/-- **The points of `M` over a point of the coadjoint orbit.** For a coadjoint-equivariant moment
-map, `μ(x) = Ad*_g c` exactly when `g⁻¹ • x` lies in the level `μ⁻¹(c)`. -/
+/-- *The points of {lean}`M` over a point of the coadjoint orbit.* For a coadjoint-equivariant
+moment map, $`\mu(x) = \operatorname{Ad}^*_g c` exactly when $`g^{-1} \cdot x` lies in the level
+$`\mu^{-1}(c)`. -/
 theorem apply_eq_orbitMap_iff (h : σ.IsEquivariantMomentMap μ) {x : M} {g : G} :
     μ x = (Lie.coadjointRepresentation ℝ I G).orbitMap c
       (g : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c) ↔ μ (g⁻¹ • x) = c := by
@@ -141,8 +154,8 @@ theorem apply_eq_orbitMap_iff (h : σ.IsEquivariantMomentMap μ) {x : M} {g : G}
   · intro hx
     rw [← hx, Representation.self_inv_apply]
 
-/-- A pair `(x, g G_c)` lies in the orbit fibre product exactly when `g⁻¹ • x` lies in the level
-`μ⁻¹(c)`. -/
+/-- A pair $`(x, g G_c)` lies in the orbit fibre product exactly when $`g^{-1} \cdot x` lies in the
+level $`\mu^{-1}(c)`. -/
 theorem components_eq_orbitMap_iff (h : σ.IsEquivariantMomentMap μ)
     (b : Basis κ ℝ (GroupLieAlgebra I G)) {x : M} {g : G} :
     ((fun i ↦ μ x (b i)) = fun i ↦ (Lie.coadjointRepresentation ℝ I G).orbitMap c
@@ -152,9 +165,10 @@ theorem components_eq_orbitMap_iff (h : σ.IsEquivariantMomentMap μ)
 
 omit [FiniteDimensional ℝ E'] in
 variable [CompleteSpace E'] in
-/-- **The diagonal action preserves the orbit fibre product**: if `(x, o)` lies in `W_O`, so does
-`k • (x, o) = (k • x, k • o)`, since `μ(k • x) = Ad*_k μ(x) = Ad*_k ι_O(o) = ι_O(k • o)`. In
-particular the preimage `μ⁻¹(O)` of the coadjoint orbit `O` is `G`-invariant. -/
+/-- *The diagonal action preserves the orbit fibre product*: if $`(x, o)` lies in $`W_O`, so does
+$`k \cdot (x, o) = (k \cdot x, k \cdot o)`, since
+$`\mu(k \cdot x) = \operatorname{Ad}^*_k \mu(x) = \operatorname{Ad}^*_k \iota_O(o) = \iota_O(k \cdot o)`.
+In particular the preimage $`\mu^{-1}(O)` of the coadjoint orbit $`O` is {lean}`G`-invariant. -/
 theorem smul_mem_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (b : Basis κ ℝ (GroupLieAlgebra I G)) (k : G) (p : OrbitFiberProduct μ c b) :
     (fun i ↦ μ (k • p.val).1 (b i)) =
@@ -163,7 +177,7 @@ theorem smul_mem_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
   rw [Prod.smul_fst, Prod.smul_snd, h.apply_smul, Representation.orbitMap_smul,
     (components_eq_orbitMap_iff_apply_eq b).1 p.property]
 
-/-- The image of `[g, z] ↦ (g • z, g G_c)` is the orbit fibre product. -/
+/-- The image of $`[g, z] \mapsto (g \cdot z, g G_c)` is the orbit fibre product. -/
 private theorem range_coe_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (b : Basis κ ℝ (GroupLieAlgebra I G)) :
     Set.range (Subtype.val : OrbitFiberProduct μ c b → _) =
@@ -177,12 +191,12 @@ private theorem range_coe_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
 
 variable [Fintype κ] [I.Boundaryless]
 
-/-- **The moment map is transverse to the orbit map** when `c` is a regular value and `μ` is
-coadjoint-equivariant: at every point `(x, o)` of the orbit fibre product, the ranges of the
-differentials of the components of `μ` at `x` and of `ι_O` at `o`, read in the basis `b`, span
-`ℝ^κ`. Indeed `dμ_x` alone is surjective, by
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_surjective_of_apply_eq`. This is the
-transversality hypothesis of `TauCeti.transverseFiberProductChartedSpace`. -/
+/-- *The moment map is transverse to the orbit map* when {lean}`c` is a regular value and {lean}`μ`
+is coadjoint-equivariant: at every point $`(x, o)` of the orbit fibre product, the ranges of the
+differentials of the components of {lean}`μ` at $`x` and of $`\iota_O` at $`o`, read in the basis
+{lean}`b`, span $`\mathbb{R}^{\kappa}`. Indeed $`d\mu_x` alone is surjective, by
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.differential_surjective_of_apply_eq`. This is
+the transversality hypothesis of {name}`TauCeti.transverseFiberProductChartedSpace`. -/
 theorem range_mfderiv_components_sup_eq_top (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
     (b : Basis κ ℝ (GroupLieAlgebra I G))
@@ -208,10 +222,11 @@ theorem range_mfderiv_components_sup_eq_top (h : σ.IsEquivariantMomentMap μ)
 variable [I'.Boundaryless]
 
 variable (c) in
-/-- **The atlas of the orbit fibre product** `W_O`, modelled on `ℝ^(dim M + dim O - dim 𝔤)`: the
-atlas of the transverse fibre product `TauCeti.transverseFiberProductChartedSpace` of the
-components of `μ` and of the orbit map `ι_O` in the basis `b`. They are transverse because `c` is a
-regular value and `μ` is equivariant. -/
+/-- *The atlas of the orbit fibre product* $`W_O`, modelled on
+$`\mathbb{R}^{\dim M + \dim O - \dim \mathfrak{g}}`: the atlas of the transverse fibre product
+{name}`TauCeti.transverseFiberProductChartedSpace` of the components of {lean}`μ` and of the orbit
+map $`\iota_O` in the basis {lean}`b`. They are transverse because {lean}`c` is a regular value and
+{lean}`μ` is equivariant. -/
 @[instance_reducible]
 def orbitFiberProductChartedSpace (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -224,8 +239,8 @@ def orbitFiberProductChartedSpace (h : σ.IsEquivariantMomentMap μ)
     (c.contMDiff_orbitMap_coadjointRepresentation_components b)
     (h.range_mfderiv_components_sup_eq_top hreg b)
 
-/-- **The orbit fibre product is a smooth manifold**, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`. -/
+/-- *The orbit fibre product is a smooth manifold*, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductChartedSpace`. -/
 theorem isManifold_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
     (b : Basis κ ℝ (GroupLieAlgebra I G)) :
@@ -238,7 +253,7 @@ theorem isManifold_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (c.contMDiff_orbitMap_coadjointRepresentation_components b)
     (h.range_mfderiv_components_sup_eq_top hreg b)
 
-/-- **The orbit fibre product is an embedded submanifold** of `M × G ⧸ G_c`: its inclusion is a
+/-- *The orbit fibre product is an embedded submanifold* of $`M \times G / G_c`: its inclusion is a
 smooth embedding. -/
 theorem isSmoothEmbedding_coe_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -254,12 +269,12 @@ theorem isSmoothEmbedding_coe_orbitFiberProduct (h : σ.IsEquivariantMomentMap �
     (c.contMDiff_orbitMap_coadjointRepresentation_components b)
     (h.range_mfderiv_components_sup_eq_top hreg b)
 
-/-! ### The projection to `M` -/
+/-! ### The projection to $`M` -/
 
-/-- **The projection of the orbit fibre product to `M` has injective differential.** A tangent
-vector of `W_O` with projections `v` and `w` satisfies `dμ(v) = dι_O(w)`, and `dι_O` is injective
-(`Module.Dual.injective_mfderiv_orbitMap_coadjointRepresentation_components`), so `v = 0` forces
-`w = 0`. -/
+/-- *The projection of the orbit fibre product to {lean}`M` has injective differential.* A tangent
+vector of $`W_O` with projections $`v` and $`w` satisfies $`d\mu(v) = d\iota_O(w)`, and $`d\iota_O`
+is injective ({name}`Module.Dual.injective_mfderiv_orbitMap_coadjointRepresentation_components`), so
+$`v = 0` forces $`w = 0`. -/
 theorem injective_mfderiv_fst_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
     (b : Basis κ ℝ (GroupLieAlgebra I G)) (p : OrbitFiberProduct μ c b) :
@@ -273,8 +288,8 @@ theorem injective_mfderiv_fst_orbitFiberProduct (h : σ.IsEquivariantMomentMap �
     (h.range_mfderiv_components_sup_eq_top hreg b) p
     (c.injective_mfderiv_orbitMap_coadjointRepresentation_components b p.val.2)
 
-/-- **The projection of the orbit fibre product to `M` is an immersion**, since the orbit map
-`ι_O` is one. -/
+/-- *The projection of the orbit fibre product to {lean}`M` is an immersion*, since the orbit map
+$`\iota_O` is one. -/
 theorem isImmersion_fst_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
     (b : Basis κ ℝ (GroupLieAlgebra I G)) :
@@ -288,12 +303,14 @@ theorem isImmersion_fst_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (h.range_mfderiv_components_sup_eq_top hreg b)
     fun p ↦ c.injective_mfderiv_orbitMap_coadjointRepresentation_components b p.val.2
 
-/-- **The tangent images of the projection of the orbit fibre product to `M`.** At `(x, o)`, the
-differential of `pr_M` has as image the space `dμ_x⁻¹(𝔤 · μ(x)) = ker dμ_x + 𝔤 · x` of vectors that
-`dμ_x` sends into the tangent space of the coadjoint orbit `O` at `μ(x)`: the tangent space of the
-preimage `μ⁻¹(O)`. It is the tangent image `dμ_x⁻¹(range dι_O)` of the first projection of any
-transverse fibre product, with the tangent image of `ι_O` at `o` computed by
-`Module.Dual.range_mfderiv_orbitMap_coadjointRepresentation_components`. -/
+/-- *The tangent images of the projection of the orbit fibre product to {lean}`M`.* At $`(x, o)`,
+the differential of $`pr_M` has as image the space
+$`d\mu_x^{-1}(\mathfrak{g} \cdot \mu(x)) = \ker d\mu_x + \mathfrak{g} \cdot x` of vectors that
+$`d\mu_x` sends into the tangent space of the coadjoint orbit $`O` at $`\mu(x)`: the tangent space
+of the preimage $`\mu^{-1}(O)`. It is the tangent image
+$`d\mu_x^{-1}(\operatorname{range} d\iota_O)` of the first projection of any transverse fibre
+product, with the tangent image of $`\iota_O` at $`o` computed by
+{name}`Module.Dual.range_mfderiv_orbitMap_coadjointRepresentation_components`. -/
 theorem range_mfderiv_fst_orbitFiberProduct (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
     (b : Basis κ ℝ (GroupLieAlgebra I G)) (p : OrbitFiberProduct μ c b) :
@@ -325,18 +342,17 @@ variable [T2Space M] (h : σ.IsEquivariantMomentMap μ) {n : ℕ}
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
   (b : Basis κ ℝ (GroupLieAlgebra I G))
 
-/-- **The balanced product `G ×_{G_c} μ⁻¹(c)` is the orbit fibre product `W_O`.** Let a Lie group
-`G` act smoothly on a Hausdorff manifold `M` with a coadjoint-equivariant moment map `μ`, let `c`
-be a regular value of `μ`, and give the coadjoint stabilizer `G_c` an embedded Lie subgroup
-structure `d`. Then
+/-- *The balanced product $`G \times_{G_c} \mu^{-1}(c)` is the orbit fibre product $`W_O`.* Let a
+Lie group {lean}`G` act smoothly on a Hausdorff manifold {lean}`M` with a coadjoint-equivariant
+moment map {lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and give the coadjoint
+stabilizer $`G_c` an embedded Lie subgroup structure {lean}`d`. Then
 
-`Φ : G ×_{G_c} μ⁻¹(c) → W_O`, `[g, z] ↦ (g • z, g G_c)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_mk`),
+$`\Phi : G \times_{G_c} \mu^{-1}(c) \to W_O`, $`[g, z] \mapsto (g \cdot z, g G_c)`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_orbitFiberProductDiffeomorph_mk`),
 
-is a diffeomorphism with inverse
-`(x, g G_c) ↦ [g, g⁻¹ • x]`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph_symm_apply`), for the
-atlas of the balanced product and the transverse fibre-product atlas of `W_O`. -/
+is a diffeomorphism with inverse $`(x, g G_c) \mapsto [g, g^{-1} \cdot x]`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph_symm_apply`),
+for the atlas of the balanced product and the transverse fibre-product atlas of $`W_O`. -/
 def orbitFiberProductDiffeomorph :
     letI := d.chartedSpace
     haveI := d.lieGroup
@@ -369,7 +385,7 @@ def orbitFiberProductDiffeomorph :
     (by rw [coe_levelSubMulActionSubtype]; exact h.isSmoothEmbedding_coe_levelSubMulAction hreg hn)
     (h.isSmoothEmbedding_coe_orbitFiberProduct hreg b) (h.range_coe_orbitFiberProduct b)
 
-/-- `Φ` sends `[g, z]` to `(g • z, g G_c)`. -/
+/-- $`\Phi` sends $`[g, z]` to $`(g \cdot z, g G_c)`. -/
 @[simp]
 theorem coe_orbitFiberProductDiffeomorph_mk (g : G) (z : h.levelSubMulAction c) :
     letI := d.chartedSpace
@@ -399,8 +415,9 @@ theorem coe_orbitFiberProductDiffeomorph_mk (g : G) (z : h.levelSubMulAction c) 
     BalancedProduct.apply_liftProjDiffeomorphRightTranslation (e := Subtype.val),
     BalancedProduct.liftProjRightTranslation_mk, coe_levelSubMulActionSubtype]
 
-/-- **`Φ` is `G`-equivariant**, for the action `k • [g, z] = [k g, z]` on the balanced product and
-the diagonal action `k • (x, o) = (k • x, k • o)` on `M × G ⧸ G_c`. -/
+/-- *$`\Phi` is {lean}`G`-equivariant*, for the action $`k \cdot [g, z] = [k g, z]` on the balanced
+product and the diagonal action $`k \cdot (x, o) = (k \cdot x, k \cdot o)` on $`M \times G / G_c`.
+-/
 @[simp]
 theorem coe_orbitFiberProductDiffeomorph_smul (k : G)
     (y : BalancedProduct ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
@@ -434,7 +451,7 @@ theorem coe_orbitFiberProductDiffeomorph_smul (k : G)
     BalancedProduct.apply_liftProjDiffeomorphRightTranslation (e := Subtype.val),
     BalancedProduct.liftProjRightTranslation_smul]
 
-/-- **The inverse of `Φ`** sends `(x, g G_c)` to `[g, g⁻¹ • x]`. -/
+/-- *The inverse of $`\Phi`* sends $`(x, g G_c)` to $`[g, g^{-1} \cdot x]`. -/
 theorem orbitFiberProductDiffeomorph_symm_apply (p : OrbitFiberProduct μ c b) {g : G}
     (hg : (g : G ⧸ (Lie.coadjointRepresentation ℝ I G).stabilizer c) = p.val.2) :
     letI := d.chartedSpace

@@ -7,55 +7,61 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Gauge
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of action–angle coordinates on a saturated neighbourhood
 
-Let `σ` be a nondegenerate two-form on a boundaryless Hausdorff manifold `M`, let `F : M → ℝ^ι` be
-an integrable system for `σ`, and let `U ⊆ ℝ^ι` be an open set of regular values of `F` with
-connected fibres, over which `F` is proper. The open set `F⁻¹(U)` is then a saturated neighbourhood
-of each of its fibres, and `F` restricts to a regular Lagrangian torus fibration `F⁻¹(U) → U`
-(`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`).
+Let $`\sigma` be a nondegenerate two-form on a boundaryless Hausdorff manifold $`M`, let
+$`F : M \to \mathbb{R}^{\iota}` be an integrable system for $`\sigma`, and let
+$`U \subseteq \mathbb{R}^{\iota}` be an open set of regular values of $`F` with connected fibres,
+over which $`F` is proper. The open set $`F^{-1}(U)` is then a saturated neighbourhood of each of
+its fibres, and $`F` restricts to a regular Lagrangian torus fibration $`F^{-1}(U) \to U`
+({name}`TauCeti.SmoothTwoForm.IsIntegrableSystem.isLagrangianTorusFibration_restrictPreimage`).
 
-Action–angle coordinates on `F⁻¹(U)` with period `p` are maps `Φ : M → T*(ι → ℝ/pℤ)` which, on
-`F⁻¹(U)`, are injective local diffeomorphisms pulling the canonical form back to `σ`, and whose
-actions are a function `a ∘ F` of the integrals. This is the form of the local action–angle
-coordinates near a compact regular component of a level
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`), restricted to a saturated
-neighbourhood inside their domain. This file proves that such coordinates are unique up to the
-two expected ambiguities. If `Φ` and `Φ'` are action–angle coordinates on `F⁻¹(U)` with actions
-`a ∘ F` and `a' ∘ F`, and the set of actions `a'(U)` is star-convex, for instance a ball, then there
-are `P ∈ GL(ι, ℤ)`, `b₀ : ι → ℝ` and a smooth function `S` on `a'(U)` such that `a' = P a + b₀` on
-`U` and, at every point `y ∈ F⁻¹(U)` with coordinates `Φ y = κ(θ, a(F y))`,
+Action–angle coordinates on $`F^{-1}(U)` with period $`p` are maps
+$`\Phi : M \to T^*(\iota \to \mathbb{R}/p\mathbb{Z})` which, on $`F^{-1}(U)`, are injective local
+diffeomorphisms pulling the canonical form back to $`\sigma`, and whose actions are a function
+$`a \circ F` of the integrals. This is the form of the local action–angle coordinates near a compact
+regular component of a level
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.NormalForm")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`),
+restricted to a saturated neighbourhood inside their domain. This file proves that such coordinates
+are unique up to the two expected ambiguities. If $`\Phi` and $`\Phi'` are action–angle coordinates
+on $`F^{-1}(U)` with actions $`a \circ F` and $`a' \circ F`, and the set of actions $`a'(U)` is
+star-convex, for instance a ball, then there are $`P \in \operatorname{GL}(\iota, \mathbb{Z})`,
+$`b_0 : \iota \to \mathbb{R}` and a smooth function $`S` on $`a'(U)` such that $`a' = P a + b_0` on
+$`U` and, at every point $`y \in F^{-1}(U)` with coordinates $`\Phi y = \kappa(\theta, a(F y))`,
 
-`Φ' y = κ(θ P⁻¹ + ∇S(a'(F y)), a'(F y))`
+$`\Phi' y = \kappa(\theta P^{-1} + \nabla S(a'(F y)), a'(F y))`
 
-(`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle`, in the namespace
-`TauCeti.SmoothTwoForm.IsIntegrableSystem`). In action–angle coordinates this is the change
-`(θ, I) ↦ (P⁻ᵀ θ + ∇S(I'), P I + b₀)`: an integral affine change of the actions followed by the
-angle gauge of a function of the actions. No section of `F` is chosen, and the two coordinate
-systems need not come from the same section.
+({forward (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle)}`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsIntegrableSystem`). In action–angle coordinates this
+is the change $`(\theta, I) \mapsto (P^{-T} \theta + \nabla S(I'), P I + b_0)`: an integral affine
+change of the actions followed by the angle gauge of a function of the actions. No section of $`F`
+is chosen, and the two coordinate systems need not come from the same section.
 
-The proof restricts both coordinate systems to the open submanifold `F⁻¹(U)`, where they become
-action–angle charts for the regular Lagrangian torus fibration `F⁻¹(U) → U`, and
-applies the uniqueness theorem over a ball of actions. Only `Φ'` needs to be injective
-on the whole neighbourhood. The first chart need only be injective on each fibre
-(`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle_of_starConvex` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
+The proof restricts both coordinate systems to the open submanifold $`F^{-1}(U)`, where they become
+action–angle charts for the regular Lagrangian torus fibration $`F^{-1}(U) \to U`, and applies the
+uniqueness theorem over a ball of actions. Only $`\Phi'` needs to be injective on the whole
+neighbourhood. The first chart need only be injective on each fibre
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle_of_starConvex)}`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle_of_starConvex`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsIntegrableSystem`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsIntegrableSystem`:
 
-* `exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle`: two systems of
-  action–angle coordinates on a saturated neighbourhood over a ball of actions differ by an
-  integral affine change of the actions and the gradient of a function of the actions.
+* {forward (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle)}`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle`:
+  two systems of action–angle coordinates on a saturated neighbourhood over a ball of actions differ
+  by an integral affine change of the actions and the gradient of a function of the actions.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the ambiguity of action-angle coordinates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
 -/
 
@@ -78,9 +84,9 @@ variable {E H M : Type*}
   (p : ℝ) [Fact (0 < p)]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] in
-/-- Action–angle coordinates on the open set `V ⊆ M`, given pointwise on `V`, restrict to the open
-submanifold `V` as a local diffeomorphism pulling the canonical form back to the restriction of
-`σ`. -/
+/-- Action–angle coordinates on the open set $`V \subseteq M`, given pointwise on {lean}`V`,
+restrict to the open submanifold {lean}`V` as a local diffeomorphism pulling the canonical form back
+to the restriction of {lean}`σ`. -/
 private theorem mpullback_comp_subtype_val_symplecticForm {V : Opens M}
     {Φ : M → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p)}
     (hΦ : ∀ y ∈ V, IsLocalDiffeomorphAt I
@@ -111,20 +117,22 @@ private theorem mpullback_comp_subtype_val_symplecticForm {V : Opens M}
     Manifold.mfderiv_subtype_val_apply, Manifold.mfderiv_subtype_val_apply]
   exact hΦσ x x.property v w
 
-/-- **Uniqueness of action–angle coordinates on a saturated neighbourhood.** Let `F` be an
-integrable system for a nondegenerate form `σ`, and let `U` be an open set of regular values of `F`
-with connected fibres, over which `F` is proper. Let `Φ` and `Φ'` be action–angle coordinates with
-period `p` on `F⁻¹(U)`, local diffeomorphisms into `T*(ι → ℝ/pℤ)` pulling the canonical form back
-to `σ`, with actions `a ∘ F` and `a' ∘ F`. Assume `Φ` is injective on each fibre over `U` and
-`Φ'` is injective on `F⁻¹(U)`. If the set of actions
-`a'(U)` is star-convex, for instance a ball, then there are `P ∈ GL(ι, ℤ)`, `b₀ : ι → ℝ` and a
-function `S`, smooth on `a'(U)`, such that `a' = P a + b₀` on `U` and, at every point `y ∈ F⁻¹(U)`
-with coordinates `Φ y = κ(θ, a(F y))`,
+/-- *Uniqueness of action–angle coordinates on a saturated neighbourhood.* Let {lean}`F` be an
+integrable system for a nondegenerate form {lean}`σ`, and let {lean}`U` be an open set of regular
+values of {lean}`F` with connected fibres, over which {lean}`F` is proper. Let {lean}`Φ` and
+{lean}`Φ'` be action–angle coordinates with period {lean}`p` on $`F^{-1}(U)`, local diffeomorphisms
+into $`T^*(\iota \to \mathbb{R}/p\mathbb{Z})` pulling the canonical form back to {lean}`σ`, with
+actions $`a \circ F` and $`a' \circ F`. Assume {lean}`Φ` is injective on each fibre over {lean}`U`
+and {lean}`Φ'` is injective on $`F^{-1}(U)`. If the set of actions $`a'(U)` is star-convex, for
+instance a ball, then there are $`P \in \operatorname{GL}(\iota, \mathbb{Z})`,
+$`b_0 : \iota \to \mathbb{R}` and a function $`S`, smooth on $`a'(U)`, such that $`a' = P a + b_0`
+on {lean}`U` and, at every point $`y \in F^{-1}(U)` with coordinates
+$`\Phi y = \kappa(\theta, a(F y))`,
 
-`Φ' y = κ(θ P⁻¹ + ∇S(a'(F y)), a'(F y))`,
+$`\Phi' y = \kappa(\theta P^{-1} + \nabla S(a'(F y)), a'(F y))`,
 
-that is, `(θ, I) ↦ (P⁻ᵀ θ + ∇S(I'), P I + b₀)` in action–angle coordinates, where
-`∇S(c) = (∂S/∂cᵢ)ᵢ`. -/
+that is, $`(\theta, I) \mapsto (P^{-T} \theta + \nabla S(I'), P I + b_0)` in action–angle
+coordinates, where $`\nabla S(c) = (\partial S/\partial c_i)_i`. -/
 theorem exists_eq_mulVec_add_and_apply_eq_actionAngleCover_fderiv_of_actionAngle [DecidableEq ι]
     (h : σ.IsIntegrableSystem F) (hσ : σ.IsNondegenerate) (U : Opens (ι → ℝ))
     (hreg : ∀ c ∈ U, IsRegularValue I 𝓘(ℝ, ι → ℝ) F c)

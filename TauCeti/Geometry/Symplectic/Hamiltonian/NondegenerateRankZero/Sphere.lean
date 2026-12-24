@@ -8,22 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero.Manifold
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The poles of the height function on the two-sphere
 
-Let `E` be an oriented real inner product space of dimension three, and give its unit sphere the
-symplectic area form `vol(u, ·, ·)` (`Orientation.sphereVolumeForm`). For a unit vector `v`, the
-height function `h_v(x) = ⟪x, v⟫` (`TauCeti.sphereHeight`) has exactly the two poles `±v` as
-critical points.
+Let $`E` be an oriented real inner product space of dimension three, and give its unit sphere the
+symplectic area form $`\operatorname{vol}(u, \cdot, \cdot)` ({name}`Orientation.sphereVolumeForm`).
+For a unit vector $`v`, the height function $`h_v(x) = \langle x, v \rangle`
+({name}`TauCeti.sphereHeight`) has exactly the two poles $`\pm v` as critical points.
 
-Both poles are nondegenerate rank-zero points of `h_v` for the area form
-(`Orientation.isNondegenerateRankZeroPoint_sphereHeight_self`,
-`Orientation.isNondegenerateRankZeroPoint_sphereHeight_neg`). On a surface, nondegenerate
+Both poles are nondegenerate rank-zero points of $`h_v` for the area form
+({forward}`Orientation.isNondegenerateRankZeroPoint_sphereHeight_self`,
+{forward}`Orientation.isNondegenerateRankZeroPoint_sphereHeight_neg`). On a surface, nondegenerate
 rank-zero points of a single Hamiltonian are the nondegenerate critical points of Morse theory
-(`IsNondegenerate.isNondegenerateRankZeroPoint_iff_isManifoldNondegenerateCriticalPoint`, in the
-namespace `TauCeti.SmoothTwoForm`), and the poles are nondegenerate critical points of `h_v`, a
-maximum and a minimum.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.isNondegenerateRankZeroPoint_iff_isManifoldNondegenerateCriticalPoint)}`IsNondegenerate.isNondegenerateRankZeroPoint_iff_isManifoldNondegenerateCriticalPoint`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), and the poles are nondegenerate critical points of
+$`h_v`, a maximum and a minimum.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2 + 1)]
 
 open SmoothTwoForm.IsNondegenerate in
-/-- The north pole `v` of the unit sphere is a nondegenerate rank-zero point of the height function
-`x ↦ ⟪x, v⟫` for the area form of the sphere. -/
+/-- The north pole {lean}`v` of the unit sphere is a nondegenerate rank-zero point of the height
+function {lean}`fun x : E => inner ℝ x (v : E)` for the area form of the sphere. -/
 theorem _root_.Orientation.isNondegenerateRankZeroPoint_sphereHeight_self
     (o : Orientation ℝ E (Fin (2 + 1))) (v : sphere (0 : E) 1) :
     o.isSymplectic_sphereVolumeForm.isNondegenerate.IsNondegenerateRankZeroPoint
@@ -46,8 +49,8 @@ theorem _root_.Orientation.isNondegenerateRankZeroPoint_sphereHeight_self
     finrank_euclideanSpace_fin).2 (isManifoldNondegenerateCriticalPoint_sphereHeight_self v)
 
 open SmoothTwoForm.IsNondegenerate in
-/-- The south pole `-v` of the unit sphere is a nondegenerate rank-zero point of the height function
-`x ↦ ⟪x, v⟫` for the area form of the sphere. -/
+/-- The south pole $`-v` of the unit sphere is a nondegenerate rank-zero point of the height
+function {lean}`fun x : E => inner ℝ x (v : E)` for the area form of the sphere. -/
 theorem _root_.Orientation.isNondegenerateRankZeroPoint_sphereHeight_neg
     (o : Orientation ℝ E (Fin (2 + 1))) (v : sphere (0 : E) 1) :
     o.isSymplectic_sphereVolumeForm.isNondegenerate.IsNondegenerateRankZeroPoint

@@ -12,53 +12,56 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Geometry.Manifold.Flow.Straightening
 import TauCeti.Geometry.Symplectic.Hamiltonian.Bracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending involutive families of independent functions
 
-Let `σ` be a symplectic form on a boundaryless Hausdorff manifold `M` of dimension `2n`, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. A family `F = (F₁, …, F_k)` of
-smooth functions which pairwise Poisson-commute near a point `x`, and whose differentials are
-independent at `x`, has at most `n` members
-(`TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`). This file proves that the
-bound is the only obstruction: every such family extends near `x` to a family of exactly `n`
+Let $`\sigma` be a symplectic form on a boundaryless Hausdorff manifold $`M` of dimension $`2n`,
+with the conventions $`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. A
+family $`F = (F_1, \ldots, F_k)` of smooth functions which pairwise Poisson-commute near a point
+$`x`, and whose differentials are independent at $`x`, has at most $`n` members
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`). This file proves that the
+bound is the only obstruction: every such family extends near $`x` to a family of exactly $`n`
 functions with the same properties
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`). This is the first step of the
-Carathéodory–Jacobi–Lie theorem, which then chooses the `n` functions as the momenta of a Darboux
-chart.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`). This is the first step
+of the Carathéodory–Jacobi–Lie theorem, which then chooses the $`n` functions as the momenta of a
+Darboux chart.
 
 The extension adds one function at a time
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_finSnoc`). Since the `F_i`
-Poisson-commute near `x`, their Hamiltonian vector fields `X_i` commute there
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mlieBracket_hamiltonianVectorField_eq_zero`), and they are
-independent at `x`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.linearIndependent_hamiltonianVectorField`). So some
-chart `φ` around `x` straightens all of them at once: `dφ(X_i) = u_i` for constant vectors `u_i`
-(`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`). A function
-`g = ℓ ∘ φ`, for a linear form `ℓ` vanishing on every `u_i`, then satisfies
-`{F_i, g} = -dg(X_i) = -ℓ(u_i) = 0` on the domain of `φ`. The `X_i(x)` span a subspace of
-dimension `k` of `ker dF_x`, which has dimension `2n - k > k` when `k < n`. So there is a vector
-`w ∈ ker dF_x` outside that span
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_ker_mfderiv_notMem_span`), and `ℓ` can be
-chosen with `ℓ(dφ_x w) = 1`, which makes `dg_x` independent of the `dF_i(x)`
-(`TauCeti.IsRegularPoint.finSnoc`). A bump function extends `g` from a neighbourhood of `x` to a
-smooth function on `M`.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_finSnoc`). Since the $`F_i`
+Poisson-commute near $`x`, their Hamiltonian vector fields $`X_i` commute there
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mlieBracket_hamiltonianVectorField_eq_zero`), and they
+are independent at $`x`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.linearIndependent_hamiltonianVectorField`). So some
+chart $`\varphi` around $`x` straightens all of them at once: $`d\varphi(X_i) = u_i` for constant
+vectors $`u_i` ({name}`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`). A
+function $`g = \mathcal{l} \circ \varphi`, for a linear form $`\mathcal{l}` vanishing on every
+$`u_i`, then satisfies $`\{F_i, g\} = -dg(X_i) = -\ell(u_i) = 0` on the domain of $`\varphi`. The
+$`X_i(x)` span a subspace of dimension $`k` of $`\ker dF_x`, which has dimension $`2n - k > k` when
+$`k < n`. So there is a vector $`w \in \ker dF_x` outside that span
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_ker_mfderiv_notMem_span`), and
+$`\mathcal{l}` can be chosen with $`\ell(d\varphi_x w) = 1`, which makes $`dg_x` independent of the
+$`dF_i(x)` ({name}`TauCeti.IsRegularPoint.finSnoc`). A bump function extends $`g` from a
+neighbourhood of $`x` to a smooth function on $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_poissonBracket_eventuallyEq_zero_mvfderiv_eq_one`: a
-  function Poisson-commuting with the `F_i` near `x` whose differential at `x` is `1` on a given
-  vector outside the span of the `X_{F_i}(x)`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_finSnoc`: fewer than `n` independent
-  functions which Poisson-commute near `x` can be extended by one more.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`: at most `n` independent
-  functions which Poisson-commute near `x` extend to `n` such functions.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_poissonBracket_eventuallyEq_zero_mvfderiv_eq_one`:
+  a function Poisson-commuting with the $`F_i` near $`x` whose differential at $`x` is $`1` on a
+  given vector outside the span of the $`X_{F_i}(x)`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_finSnoc`: fewer than $`n`
+  independent functions which Poisson-commute near $`x` can be extended by one more.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`: at most $`n`
+  independent functions which Poisson-commute near $`x` extend to $`n` such functions.
 
 ## References
 
-* P. Libermann and C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, Mathematics and
+* P. Libermann and C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, Mathematics and
   its Applications 35, D. Reidel, 1987 (the Carathéodory–Jacobi–Lie theorem).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.46 (canonical form for commuting vector fields).
 -/
 
@@ -80,11 +83,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 include hσ
 
-/-- **A function commuting with an involutive family, with prescribed derivative.** Let the
-smooth functions `F₁, …, F_k` pairwise Poisson-commute near `x` and have independent differentials
-at `x`. For every tangent vector `w` at `x` outside the span of the Hamiltonian vectors
-`X_{F_i}(x)` there is a smooth function `g` which Poisson-commutes with every `F_i` near `x` and
-whose differential at `x` takes the value `1` on `w`. -/
+/-- *A function commuting with an involutive family, with prescribed derivative.* Let the smooth
+functions $`F_1, \ldots, F_k` pairwise Poisson-commute near {lean}`x` and have independent
+differentials at {lean}`x`. For every tangent vector {lean}`w` at {lean}`x` outside the span of the
+Hamiltonian vectors $`X_{F_i}(x)` there is a smooth function $`g` which Poisson-commutes with every
+$`F_i` near {lean}`x` and whose differential at {lean}`x` takes the value $`1` on {lean}`w`. -/
 theorem exists_poissonBracket_eventuallyEq_zero_mvfderiv_eq_one {ι : Type*} [Fintype ι]
     {F : M → ι → ℝ} (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F)
     (hcomm : ∀ i j, σ.poissonBracket (F · i) (F · j) =ᶠ[𝓝 x] fun _ ↦ 0)
@@ -137,10 +140,11 @@ theorem exists_poissonBracket_eventuallyEq_zero_mvfderiv_eq_one {ι : Type*} [Fi
       hℓu i, neg_zero]
   · rw [hdg.self_of_nhds, hℓ_apply, inv_mul_cancel₀ hfw]
 
-/-- **Extending an involutive family by one function.** On a symplectic manifold of dimension
-`2n`, let `F₁, …, F_k` be smooth functions which pairwise Poisson-commute near `x` and have
-independent differentials at `x`. If `k < n`, there is a smooth function `g` which Poisson-commutes
-with every `F_i` near `x` and whose differential at `x` is independent of those of the `F_i`. -/
+/-- *Extending an involutive family by one function.* On a symplectic manifold of dimension $`2n`,
+let $`F_1, \ldots, F_k` be smooth functions which pairwise Poisson-commute near {lean}`x` and have
+independent differentials at {lean}`x`. If $`k < n`, there is a smooth function $`g` which
+Poisson-commutes with every $`F_i` near {lean}`x` and whose differential at {lean}`x` is independent
+of those of the $`F_i`. -/
 theorem exists_isRegularPoint_finSnoc {k : ℕ} {F : M → Fin k → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ F)
     (hcomm : ∀ i j, σ.poissonBracket (F · i) (F · j) =ᶠ[𝓝 x] fun _ ↦ 0)
@@ -155,12 +159,13 @@ theorem exists_isRegularPoint_finSnoc {k : ℕ} {F : M → Fin k → ℝ}
     hσ.exists_poissonBracket_eventuallyEq_zero_mvfderiv_eq_one hF hcomm hreg hwS
   exact ⟨g, hg, hgF, hreg.finSnoc (hg.mdifferentiableAt (by simp)) hwK (hgw ▸ one_ne_zero)⟩
 
-/-- **Extending an involutive family to `n` functions.** On a symplectic manifold `M`, let
-`F₁, …, F_k` be smooth functions which pairwise Poisson-commute near `x` and have independent
-differentials at `x`. Then for any `n` with `k ≤ n` and `2n ≤ dim M` they are the first `k` of `n`
-smooth functions `G₁, …, G_n` which pairwise Poisson-commute near `x` and have independent
-differentials at `x`. When `dim M = 2n` the hypothesis `k ≤ n` always holds
-(`TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`). -/
+/-- *Extending an involutive family to {lean}`n` functions.* On a symplectic manifold {lean}`M`, let
+$`F_1, \ldots, F_k` be smooth functions which pairwise Poisson-commute near {lean}`x` and have
+independent differentials at {lean}`x`. Then for any {lean}`n` with $`k \le n` and $`2n \le \dim M`
+they are the first {lean}`k` of {lean}`n` smooth functions $`G_1, \ldots, G_n` which pairwise
+Poisson-commute near {lean}`x` and have independent differentials at {lean}`x`. When $`\dim M = 2n`
+the hypothesis $`k \le n` always holds
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`). -/
 theorem exists_isRegularPoint_castLE {n k : ℕ} (hn : 2 * n ≤ finrank ℝ E) (hkn : k ≤ n)
     {F : M → Fin k → ℝ} (hF : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ F)
     (hcomm : ∀ i j, σ.poissonBracket (F · i) (F · j) =ᶠ[𝓝 x] fun _ ↦ 0)

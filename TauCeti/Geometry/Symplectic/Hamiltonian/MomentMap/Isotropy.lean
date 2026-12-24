@@ -6,33 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy algebras of a torus action are upper semicontinuous
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a finite-dimensional
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ : M → 𝔤*`. This
-file proves that the isotropy algebras `𝔤_y = {ξ | ξ_M(y) = 0}` are upper semicontinuous: every
-point `x` has a neighbourhood whose points `y` have isotropy algebras `𝔤_y` contained in `𝔤_x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`).
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a finite-dimensional
+symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*`. This file proves that the isotropy algebras
+$`\mathfrak{g}_y = \{\xi \mid \xi_M(y) = 0\}` are upper semicontinuous: every point $`x` has a
+neighbourhood whose points $`y` have isotropy algebras $`\mathfrak{g}_y` contained in
+$`\mathfrak{g}_x` ({forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`).
 
-The statement is read in the weight chart of the stabilizer `G_x` at `x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), with coordinates `z ∈ ℂⁿ`
-and weights `βₖ`. Write `ψ = μ ∘ chart⁻¹`. On `𝔤_x` it is `μ(x) + μ_β(z)`, where the weight model
-`μ_β` does not depend on the coordinates of weight zero. So on the subspace `W` of vectors with
-only weight-zero coordinates, the differential `dψ_z` takes values in the annihilator `𝔤_x⁰` of
-`𝔤_x`, at every `z`. At `z = 0` it is onto `𝔤_x⁰`, and the rank of `dψ_z` on `W` can only increase
-near `0` (`isOpen_setOfPred_nat_le_rank`), so `dψ_z(W) = 𝔤_x⁰` for `z` near `0`. An element `ξ`
-of `𝔤_y` has `dμ^ξ_y = ι_{ξ_M} σ = 0`, so it is killed by `𝔤_x⁰`, hence lies in `𝔤_x`.
+The statement is read in the weight chart of the stabilizer $`G_x` at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), with coordinates
+$`z \in \mathbb{C}^n` and weights $`\beta_k`. Write $`\psi = \mu \circ \operatorname{chart}^{-1}`.
+On $`\mathfrak{g}_x` it is $`\mu(x) + \mu_{\beta}(z)`, where the weight model $`\mu_{\beta}` does
+not depend on the coordinates of weight zero. So on the subspace $`W` of vectors with only
+weight-zero coordinates, the differential $`d\psi_z` takes values in the annihilator
+$`\mathfrak{g}_x^0` of $`\mathfrak{g}_x`, at every $`z`. At $`z = 0` it is onto $`\mathfrak{g}_x^0`,
+and the rank of $`d\psi_z` on $`W` can only increase near $`0`
+({name}`isOpen_setOfPred_nat_le_rank`), so $`d\psi_z(W) = \mathfrak{g}_x^0` for $`z` near $`0`. An
+element $`\xi` of $`\mathfrak{g}_y` has $`d\mu^{\xi}_y = \iota_{\xi_M} \sigma = 0`, so it is killed
+by $`\mathfrak{g}_x^0`, hence lies in $`\mathfrak{g}_x`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`: the isotropy algebras of the
-  points near `x` are contained in `𝔤_x`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`: the isotropy algebras of the
+  points near $`x` are contained in $`\mathfrak{g}_x`.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical
   Notes 31, Princeton University Press, 1984, Section 3.
 -/
 
@@ -65,8 +72,8 @@ variable {n : ℕ} {F : Submodule ℝ E} {β : Fin n → StrongDual ℝ F}
   {z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)}
 
 omit [I'.Boundaryless] [I.Boundaryless] in
-/-- The moment map read through the inverse of a chart, `μ ∘ chart⁻¹`, is smooth on the target of
-the chart. -/
+/-- The moment map read through the inverse of a chart, $`\mu \circ \operatorname{chart}^{-1}`, is
+smooth on the target of the chart. -/
 private theorem contDiffOn_comp_symm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) :
     ContDiffOn ℝ ∞ ((fun y ↦ (LinearMap.toContinuousLinearMap (μ y) : StrongDual ℝ E)) ∘
@@ -75,8 +82,9 @@ private theorem contDiffOn_comp_symm
     (h.contMDiff_toContinuousLinearMap.comp_contMDiffOn chart.symm.contMDiffOn)
 
 omit [I'.Boundaryless] [I.Boundaryless] in
-/-- The derivative of `μ ∘ chart⁻¹` at `z` kills the isotropy algebra of `chart⁻¹ z`: for `ξ` in
-it, `dμ^ξ = ι_{ξ_M} σ` vanishes there. -/
+/-- The derivative of $`\mu \circ \operatorname{chart}^{-1}` at {lean}`z` kills the isotropy algebra
+of $`\operatorname{chart}^{-1}(z)`: for {lean}`ξ` in it, $`d\mu^{\xi} = \iota_{\xi_M} \sigma`
+vanishes there. -/
 private theorem fderiv_comp_symm_apply_eq_zero_of_mem_isotropy
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hz : z ∈ chart.target)
     (w : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) {ξ : GroupLieAlgebra I G} {y : M}
@@ -89,9 +97,9 @@ private theorem fderiv_comp_symm_apply_eq_zero_of_mem_isotropy
   exact SmoothBundleForm.eval₂_zero_left _ _ _
 
 omit [I'.Boundaryless] [I.Boundaryless] in
-/-- In a chart in which `μ = μ(x) + μ_β ∘ chart` on `F`, the derivative of the weight model
-component `μ_β^η` at a point `z` of the target is the derivative of `μ ∘ chart⁻¹` followed by
-evaluation at `η`. -/
+/-- In a chart in which $`\mu = \mu(x) + \mu_{\beta} \circ \operatorname{chart}` on {lean}`F`, the
+derivative of the weight model component $`\mu_{\beta}^{\eta}` at a point {lean}`z` of the target is
+the derivative of $`\mu \circ \operatorname{chart}^{-1}` followed by evaluation at {lean}`η`. -/
 private theorem fderiv_weightMomentMap_apply_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hμ : ∀ y ∈ chart.source, ∀ η : F, μ y (η : E) = μ x (η : E) + weightMomentMap β (chart y) η)
@@ -114,8 +122,9 @@ private theorem fderiv_weightMomentMap_apply_eq
     hd.hasFDerivAt).sub_const (μ x (η : E))).congr_of_eventuallyEq heq.symm).fderiv
 
 omit [I'.Boundaryless] [I.Boundaryless] in
-/-- On the vectors whose coordinates of nonzero weight vanish, the derivative of `μ ∘ chart⁻¹` at
-every point of the target kills `F`: the weight model does not see these coordinates. -/
+/-- On the vectors whose coordinates of nonzero weight vanish, the derivative of
+$`\mu \circ \operatorname{chart}^{-1}` at every point of the target kills {lean}`F`: the weight
+model does not see these coordinates. -/
 private theorem fderiv_comp_symm_apply_eq_zero_of_mem_coordSubmodule
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hμ : ∀ y ∈ chart.source, ∀ η : F, μ y (η : E) = μ x (η : E) + weightMomentMap β (chart y) η)
@@ -144,10 +153,11 @@ end Chart
 
 variable [CompactSpace G] [T2Space G] [T2Space M]
 
-/-- **Isotropy algebras are upper semicontinuous.** Let a compact commutative Lie group `G` act
-smoothly on a finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ`. Then the isotropy algebra `𝔤_y = {ξ | ξ_M(y) = 0}` of every point `y` near
-`x` is contained in the isotropy algebra `𝔤_x` of `x`. -/
+/-- *Isotropy algebras are upper semicontinuous.* Let a compact commutative Lie group {lean}`G` act
+smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving
+{lean}`σ`, with moment map {lean}`μ`. Then the isotropy algebra
+$`\mathfrak{g}_y = \{\xi \mid \xi_M(y) = 0\}` of every point $`y` near {lean}`x` is contained in the
+isotropy algebra $`\mathfrak{g}_x` of {lean}`x`. -/
 theorem eventually_isotropy_le
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

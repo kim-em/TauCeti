@@ -11,48 +11,53 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 import TauCeti.Geometry.Manifold.GroupAction.Restrict
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting symmetries of the Marsden–Weinstein–Meyer reduced space
 
-Let a Lie group `G` act smoothly and properly by symplectomorphisms on a symplectic manifold
-`(M, σ)`, with coadjoint-equivariant moment map `μ : M → 𝔤*`, let `c` be a regular value of `μ`
-such that the coadjoint stabilizer `G_c` acts freely on the level `Z = μ⁻¹(c)`, and let
-`π : Z → Z / G_c` be the projection onto the reduced space, which carries the reduced symplectic
-form `ω_red` with `π^* ω_red = i^* σ`
-(`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`).
+Let a Lie group $`G` act smoothly and properly by symplectomorphisms on a symplectic manifold
+$`(M, \sigma)`, with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let $`c` be a
+regular value of $`\mu` such that the coadjoint stabilizer $`G_c` acts freely on the level
+$`Z = \mu^{-1}(c)`, and let $`\pi : Z \to Z / G_c` be the projection onto the reduced space, which
+carries the reduced symplectic form $`\omega_{\mathrm{red}}` with
+$`\pi^* \omega_{\mathrm{red}} = i^* \sigma`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`).
 
-A second group `L` acting on `M` by symplectomorphisms which commute with the action of `G` and
-preserve `μ` is a symmetry of the reduction. This file shows that it acts on the reduced space:
+A second group $`L` acting on $`M` by symplectomorphisms which commute with the action of $`G` and
+preserve $`\mu` is a symmetry of the reduction. This file shows that it acts on the reduced space:
 
-* `L` preserves the level `Z`, and its restriction to `Z`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelMulAction`) commutes with the action of
-  `G_c`, so it descends to an action `l • [z] = [l • z]` on `Z / G_c`
-  (`MulAction.orbitRel.Quotient.instMulActionOfSMulCommClass`).
-* If `L` acts on `M` by smooth maps, so does it on the reduced space
-  (`IsEquivariantMomentMap.contMDiffConstSMul_orbitRelQuotient_levelMulAction`), and if `L` is a
-  Lie group acting smoothly on `M`, its action on the reduced space is smooth
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitRelQuotient_levelMulAction`),
-  being descended along the submersion `(l, z) ↦ (l, [z])`.
-* If `L` acts by smooth maps preserving `σ`, it preserves the reduced form
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_orbitRelQuotient_eq_self`): every
-  form `η` on `Z / G_c` with `π^* η = i^* σ` is `L`-invariant.
-* If the action of `L` on `(M, σ)` is Hamiltonian, with a group-level moment map `ν : M → 𝔩*`
-  invariant under `G_c` along the level, then `ν` descends to the unique map `ν'` on `Z / G_c`
-  with `ν' ∘ π = ν ∘ i`, and `ν'` is a group-level moment map of the reduced action for `ω_red`
-  (`IsEquivariantMomentMap.existsUnique_comp_quotientMk_eq_and_isEquivariantMomentMap`).
+* $`L` preserves the level $`Z`, and its restriction to $`Z`
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelMulAction`) commutes with the action of
+  $`G_c`, so it descends to an action $`l \cdot [z] = [l \cdot z]` on $`Z / G_c`
+  ({name}`MulAction.orbitRel.Quotient.instMulActionOfSMulCommClass`).
+* If $`L` acts on $`M` by smooth maps, so does it on the reduced space
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffConstSMul_orbitRelQuotient_levelMulAction)}`IsEquivariantMomentMap.contMDiffConstSMul_orbitRelQuotient_levelMulAction`),
+  and if $`L` is a Lie group acting smoothly on $`M`, its action on the reduced space is smooth
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiffSMul_orbitRelQuotient_levelMulAction`),
+  being descended along the submersion $`(l, z) \mapsto (l, [z])`.
+* If $`L` acts by smooth maps preserving $`\sigma`, it preserves the reduced form
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_orbitRelQuotient_eq_self`):
+  every form $`\eta` on $`Z / G_c` with $`\pi^* \eta = i^* \sigma` is $`L`-invariant.
+* If the action of $`L` on $`(M, \sigma)` is Hamiltonian, with a group-level moment map
+  $`\nu : M \to \mathfrak{l}^*` invariant under $`G_c` along the level, then $`\nu` descends to the
+  unique map $`\nu'` on $`Z / G_c` with $`\nu' \circ \pi = \nu \circ i`, and $`\nu'` is a
+  group-level moment map of the reduced action for $`\omega_{\mathrm{red}}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_comp_quotientMk_eq_and_isEquivariantMomentMap)}`IsEquivariantMomentMap.existsUnique_comp_quotientMk_eq_and_isEquivariantMomentMap`).
 
 Typical instances are the residual symmetries of reduction: for a Hamiltonian action of a product
-`G × L`, the factor `L` acts on the reduction by `G`, and for a Hamiltonian torus action, the
-torus acts on the reduction by any subtorus. Freeness and properness of the action of `L` are not
-needed, and `L` may be any monoid acting by smooth maps, with no topology, until the joint
+$`G \times L`, the factor $`L` acts on the reduction by $`G`, and for a Hamiltonian torus action,
+the torus acts on the reduction by any subtorus. Freeness and properness of the action of $`L` are
+not needed, and $`L` may be any monoid acting by smooth maps, with no topology, until the joint
 smoothness of its action or its moment map enters.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
-* J.-P. Ortega, T. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics 222,
+* J.-P. Ortega, T. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics 222,
   Birkhäuser, 2004, Section 6.1 (residual symmetries of reduced spaces).
 -/
 
@@ -92,9 +97,9 @@ variable [Monoid L] [MulAction L M]
 /-! ### The action on the level -/
 
 variable (c) in
-/-- **The symmetry acts by smooth maps on a regular level.** If `L` acts on `M` by smooth maps, it
-acts by smooth maps on the regular level `μ⁻¹(c)`, with the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. -/
+/-- *The symmetry acts by smooth maps on a regular level.* If {lean}`L` acts on {lean}`M` by smooth
+maps, it acts by smooth maps on the regular level $`\mu^{-1}(c)`, with the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`. -/
 theorem contMDiffConstSMul_levelMulAction [ContMDiffConstSMul I' ∞ L M]
     (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
@@ -110,9 +115,9 @@ theorem contMDiffConstSMul_levelMulAction [ContMDiffConstSMul I' ∞ L M]
   exact (contMDiff_const_smul l).comp hi.contMDiff
 
 variable (c) in
-/-- **The symmetry acts smoothly on a regular level.** If `L` acts smoothly on `M`, its action on
-the regular level `μ⁻¹(c)`, with the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, is smooth. -/
+/-- *The symmetry acts smoothly on a regular level.* If {lean}`L` acts smoothly on {lean}`M`, its
+action on the regular level $`\mu^{-1}(c)`, with the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, is smooth. -/
 theorem contMDiffSMul_levelMulAction [TopologicalSpace L] [ChartedSpace HL L]
     [ContMDiffSMul IL I' ∞ L M]
     (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x)
@@ -138,10 +143,10 @@ variable [ProperSMul G M]
   (d : Lie.EmbeddedLieSubgroupData I ((Lie.coadjointRepresentation ℝ I G).stabilizer c) F)
   [SMulCommClass L G M] (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x)
 
-/-- **The symmetry acts smoothly on the reduced space.** A smooth action of `L` on `M` commuting
-with that of `G` and preserving `μ` descends to a smooth action `l • [z] = [l • z]` on the reduced
-space `μ⁻¹(c) / G_c`, for its atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
+/-- *The symmetry acts smoothly on the reduced space.* A smooth action of {lean}`L` on {lean}`M`
+commuting with that of {lean}`G` and preserving {lean}`μ` descends to a smooth action
+$`l \cdot [z] = [l \cdot z]` on the reduced space $`\mu^{-1}(c) / G_c`, for its atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
 theorem contMDiffSMul_orbitRelQuotient_levelMulAction [TopologicalSpace L]
     [ChartedSpace HL L] [ContMDiffSMul IL I' ∞ L M] :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -156,10 +161,10 @@ theorem contMDiffSMul_orbitRelQuotient_levelMulAction [TopologicalSpace L]
   exact h.contMDiffSMul_orbitRelQuotient hreg hn d
     (h.contMDiffSMul_levelMulAction (IL := IL) c hμL hreg hn)
 
-/-- **The symmetry acts by smooth maps on the reduced space.** An action of `L` on `M` by smooth
-maps commuting with the action of `G` and preserving `μ` descends to an action
-`l • [z] = [l • z]` on the reduced space `μ⁻¹(c) / G_c` by smooth maps, for its atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
+/-- *The symmetry acts by smooth maps on the reduced space.* An action of {lean}`L` on {lean}`M` by
+smooth maps commuting with the action of {lean}`G` and preserving {lean}`μ` descends to an action
+$`l \cdot [z] = [l \cdot z]` on the reduced space $`\mu^{-1}(c) / G_c` by smooth maps, for its atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`. -/
 theorem contMDiffConstSMul_orbitRelQuotient_levelMulAction [ContMDiffConstSMul I' ∞ L M] :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
@@ -173,10 +178,10 @@ theorem contMDiffConstSMul_orbitRelQuotient_levelMulAction [ContMDiffConstSMul I
   exact h.contMDiffConstSMul_orbitRelQuotient hreg hn d
     (h.contMDiffConstSMul_levelMulAction c hμL hreg hn)
 
-/-- **The symmetry preserves the reduced form.** If `L` acts on `M` by symplectomorphisms
-commuting with the action of `G` and preserving `μ`, then every form `η` on the reduced space
-`μ⁻¹(c) / G_c` with `π^* η = i^* σ`, such as the reduced symplectic form, is invariant under the
-descended action of `L`. -/
+/-- *The symmetry preserves the reduced form.* If {lean}`L` acts on {lean}`M` by symplectomorphisms
+commuting with the action of {lean}`G` and preserving {lean}`μ`, then every form {lean}`η` on the
+reduced space $`\mu^{-1}(c) / G_c` with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic
+form, is invariant under the descended action of {lean}`L`. -/
 theorem mpullback_smul_orbitRelQuotient_eq_self [ContMDiffConstSMul I' ∞ L M]
     (hLσ : ∀ l : L, SmoothForm.mpullback (fun x : M ↦ l • x) (contMDiff_const_smul l) σ = σ) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
@@ -231,13 +236,14 @@ variable [ProperSMul G M]
   [LieGroup IL ∞ L] [MulAction L M] [ContMDiffSMul IL I' ∞ L M] [SMulCommClass L G M]
   (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x)
 
-/-- **The reduced moment map of a commuting Hamiltonian symmetry.** Let `L` be a Lie group acting
-smoothly on `M` by maps commuting with the action of `G` and preserving `μ`, and let `ν : M → 𝔩*`
-be a group-level moment map of this action for `σ` which is invariant under the coadjoint
-stabilizer `G_c` along the level `μ⁻¹(c)`. If `η` is a form on the reduced space `μ⁻¹(c) / G_c`
-with `π^* η = i^* σ`, such as the reduced symplectic form, there is a unique map `ν'` on the
-reduced space with `ν' ∘ π = ν ∘ i`, and it is a group-level moment map of the descended action of
-`L` for `η`. -/
+/-- *The reduced moment map of a commuting Hamiltonian symmetry.* Let {lean}`L` be a Lie group
+acting smoothly on {lean}`M` by maps commuting with the action of {lean}`G` and preserving
+{lean}`μ`, and let $`\nu : M \to \mathfrak{l}^*` be a group-level moment map of this action for
+{lean}`σ` which is invariant under the coadjoint stabilizer $`G_c` along the level $`\mu^{-1}(c)`.
+If {lean}`η` is a form on the reduced space $`\mu^{-1}(c) / G_c` with $`\pi^* \eta = i^* \sigma`,
+such as the reduced symplectic form, there is a unique map $`\nu'` on the reduced space with
+$`\nu' \circ \pi = \nu \circ i`, and it is a group-level moment map of the descended action of
+{lean}`L` for {lean}`η`. -/
 theorem existsUnique_comp_quotientMk_eq_and_isEquivariantMomentMap
     {ν : M → Module.Dual ℝ (GroupLieAlgebra IL L)} (hν : σ.IsEquivariantMomentMap ν)
     (hνG : ∀ (k : (Lie.coadjointRepresentation ℝ I G).stabilizer c)

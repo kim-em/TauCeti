@@ -8,71 +8,82 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Angle
 import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.IsotropicSection
 import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local action-angle coordinates near a regular Liouville torus
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` of dimension `2 |ι|`, and let
-`F : M → (ι → ℝ)` be a smooth family of pairwise Poisson-commuting functions with complete
-Hamiltonian vector fields, generating the Hamiltonian flow action `v • y` of `ι → ℝ` on `M`
-(`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`). For a section `s` of `F` and periods
-`λ⁽ⁱ⁾(c)` of `s c`, the angle map (`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) is
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` of dimension $`2 |\iota|`, and
+let $`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions
+with complete Hamiltonian vector fields, generating the Hamiltonian flow action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
+For a section $`s` of $`F` and periods $`\lambda^{(i)}(c)` of $`s(c)`, the angle map
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) is
 
-`Ψ(θ, c) = (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)`.
+$`\Psi(\theta, c) = \left(\sum_i \frac{\theta_i}{2\pi} \lambda^{(i)}(c)\right) \cdot s(c)`.
 
-This file proves that `Ψ` is a local diffeomorphism, injective modulo `2πℤ^ι` across nearby
-levels, in which the Liouville–Arnold normal form holds.
+This file proves that $`\Psi` is a local diffeomorphism, injective modulo $`2\pi\mathbb{Z}^{\iota}`
+across nearby levels, in which the Liouville–Arnold normal form holds.
 
-If the section `s` is isotropic, `s^* σ = 0`, then `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_of_eval₂_eq_zero`). When the periods
-`λ⁽ⁱ⁾(c)` are linearly independent this form is nondegenerate, so the differential of `Ψ` is
-injective (`TauCeti.SmoothTwoForm.IsSymplectic.injective_mfderiv_angleMap`), hence invertible since
-both sides have dimension `2 |ι|`, and `Ψ` is a local diffeomorphism at every `(θ, c)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_angleMap`). Since `F (Ψ(θ, c)) = c`, two
-points `(θ, c)` and `(θ', c')` have the same image exactly when `c = c'` and `θ' - θ ∈ 2πℤ^ι`, as
-soon as the `λ⁽ⁱ⁾(c)` form a basis of the period lattice of `s c`
-(`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_eq_angleMap_iff_of_section`). The Hamiltonian flows
-translate the angles, which in action variables `I = A` is the statement
-`X_H = ∑ᵢ (∂K / ∂Iᵢ) ∂_{θᵢ}` for `H = K(I)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_angleMap_of_fderiv`).
+If the section $`s` is isotropic, $`s^* \sigma = 0`, then
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_of_eval₂_eq_zero`). When the
+periods $`\lambda^{(i)}(c)` are linearly independent this form is nondegenerate, so the differential
+of $`\Psi` is injective ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.injective_mfderiv_angleMap`),
+hence invertible since both sides have dimension $`2 |\iota|`, and $`\Psi` is a local diffeomorphism
+at every $`(\theta, c)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_angleMap`). Since
+$`F (\Psi(\theta, c)) = c`, two points $`(\theta, c)` and $`(\theta', c')` have the same image
+exactly when $`c = c'` and $`\theta' - \theta \in 2\pi\mathbb{Z}^{\iota}`, as soon as the
+$`\lambda^{(i)}(c)` form a basis of the period lattice of $`s(c)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_eq_angleMap_iff_of_section`). The Hamiltonian
+flows translate the angles, which in action variables $`I = A` is the statement
+$`X_H = \sum_i \frac{\partial K}{\partial I_i} \partial_{\theta_i}` for $`H = K(I)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_angleMap_of_fderiv`).
 
 Near a compact connected component of a level consisting of regular points, with an isotropic
-section through it, all these hypotheses hold on a neighbourhood `U` of the level value
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_angleMap_of_isCompact`). Then
-`Ψ` is a local diffeomorphism on `ℝ^ι × U` whose fibres are exactly the orbits of `2πℤ^ι` acting on
-the angles, and it pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ` for action variables `A` that are a local
-diffeomorphism at the level value. These are the properties saying that `(θ mod 2π, A)` are
-action-angle coordinates near the torus, in which `σ = ∑ᵢ dθᵢ ∧ dIᵢ` with `I = A`; the map induced
-on the torus `(ℝ / 2πℤ)^ι` itself is not constructed in this file. At the level value the angles
-sweep out the whole component, since a basis of periods spans `ι → ℝ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.range_angleMap`).
+section through it, all these hypotheses hold on a neighbourhood $`U` of the level value
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_angleMap_of_isCompact`).
+Then $`\Psi` is a local diffeomorphism on $`\mathbb{R}^{\iota} \times U` whose fibres are exactly
+the orbits of $`2\pi\mathbb{Z}^{\iota}` acting on the angles, and it pulls $`\sigma` back to
+$`\sum_i d\theta_i \wedge dA_i` for action variables $`A` that are a local diffeomorphism at the
+level value. These are the properties saying that $`(\theta \bmod 2\pi, A)` are action-angle
+coordinates near the torus, in which $`\sigma = \sum_i d\theta_i \wedge dI_i` with $`I = A`; the map
+induced on the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` itself is not constructed in this
+file. At the level value the angles sweep out the whole component, since a basis of periods spans
+$`\iota \to \mathbb{R}` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.range_angleMap`).
 
 No completeness of the Hamiltonian vector fields is needed for these coordinates. They are complete
-on an open neighbourhood `W` of a compact component of a level
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`),
-so the angle map built on `W`, followed by the inclusion `W → M`, gives action-angle coordinates
+on an open neighbourhood $`W` of a compact component of a level
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`),
+so the angle map built on $`W`, followed by the inclusion $`W \to M`, gives action-angle coordinates
 near the component for any smooth family of Poisson-commuting functions
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`).
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`).
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `injective_mfderiv_angleMap`, `isLocalDiffeomorphAt_angleMap`: for an isotropic section and
-  independent periods, the angle map is a local diffeomorphism.
-* `exists_isLocalDiffeomorphAt_angleMap_of_isCompact`: local action-angle coordinates near a
-  compact regular component of a level, given by the angle map of complete commuting flows.
-* `exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`: local action-angle coordinates
-  near a compact regular component of a level, with no completeness hypothesis.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.injective_mfderiv_angleMap)}`injective_mfderiv_angleMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_angleMap)}`isLocalDiffeomorphAt_angleMap`:
+  for an isotropic section and independent periods, the angle map is a local diffeomorphism.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_angleMap_of_isCompact)}`exists_isLocalDiffeomorphAt_angleMap_of_isCompact`:
+  local action-angle coordinates near a compact regular component of a level, given by the angle map
+  of complete commuting flows.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact)}`exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`:
+  local action-angle coordinates near a compact regular component of a level, with no completeness
+  hypothesis.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49–50 (the Liouville–Arnold theorem and action-angle
   variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (action-angle coordinates from a Lagrangian section).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -102,10 +113,11 @@ variable {s : (ι → ℝ) → M} {p : ι → (ι → ℝ) → ι → ℝ} {c : 
 
 /-! ### The angle map is a local diffeomorphism -/
 
-/-- **The differential of the angle map is injective.** Let `s` be a section of `F` near `c`,
-differentiable and isotropic at `c`, and let the `λ⁽ⁱ⁾`, differentiable at `c`, be periods along
-it near `c`. If the vectors `λ⁽ⁱ⁾(c)` are linearly independent, then the differential of the angle
-map at `(θ, c)` is injective: it pulls `σ` back to the nondegenerate form `∑ᵢ dθᵢ ∧ dAᵢ`. -/
+/-- *The differential of the angle map is injective.* Let {lean}`s` be a section of {lean}`F` near
+{lean}`c`, differentiable and isotropic at {lean}`c`, and let the $`\lambda^{(i)}`, differentiable
+at {lean}`c`, be periods along it near {lean}`c`. If the vectors $`\lambda^{(i)}(c)` are linearly
+independent, then the differential of the angle map at $`(\theta, c)` is injective: it pulls
+{lean}`σ` back to the nondegenerate form $`\sum_i d\theta_i \wedge dA_i`. -/
 theorem injective_mfderiv_angleMap (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c)
     (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hL : ∀ b b', SmoothBundleForm.eval₂ σ (s c) (mfderiv 𝓘(ℝ, ι → ℝ) I s c b)
@@ -158,10 +170,11 @@ theorem injective_mfderiv_angleMap (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ)
   rw [ha, hb]
   rfl
 
-/-- **The angle map is a local diffeomorphism.** On a manifold of dimension `2 · |ι|`, let `s` be a
-smooth section of `F` over an open set `t`, isotropic at `c ∈ t`, and let the `λ⁽ⁱ⁾`, smooth on
-`t`, be periods along `s` near `c` that are linearly independent at `c`. Then the angle map is a
-smooth local diffeomorphism at `(θ, c)` for every `θ`. -/
+/-- *The angle map is a local diffeomorphism.* On a manifold of dimension $`2 \cdot |\iota|`, let
+{lean}`s` be a smooth section of {lean}`F` over an open set {lean}`t`, isotropic at $`c \in t`, and
+let the $`\lambda^{(i)}`, smooth on {lean}`t`, be periods along {lean}`s` near {lean}`c` that are
+linearly independent at {lean}`c`. Then the angle map is a smooth local diffeomorphism at
+$`(\theta, c)` for every {lean}`θ`. -/
 theorem isLocalDiffeomorphAt_angleMap (hdim : 2 * Fintype.card ι = finrank ℝ E)
     {t : Set (ι → ℝ)} (ht : IsOpen t) (hct : c ∈ t) (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t)
     (hFs : ∀ c ∈ t, F (s c) = c)
@@ -183,21 +196,24 @@ theorem isLocalDiffeomorphAt_angleMap (hdim : 2 * Fintype.card ι = finrank ℝ 
 
 /-! ### Local action-angle coordinates near a compact regular component -/
 
-/-- **Local action-angle coordinates near a Liouville torus.** On a manifold of dimension
-`2 · |ι|`, let the connected component of `x` in its level `F⁻¹(F x)` be compact and consist of
-regular points of `F`, and let `s` be a smooth isotropic section of `F` through `x`, defined on an
-open set `t`.
-Then there are periods `λ⁽ⁱ⁾`, action variables `A`, a local diffeomorphism at `F x`, and an open
-neighbourhood `U ⊆ t` of `F x` such that the angles `θ ↦ Ψ(θ, F x)` sweep out the component of `x`,
-and for all `c, c' ∈ U`:
+/-- *Local action-angle coordinates near a Liouville torus.* On a manifold of dimension
+$`2 \cdot |\iota|`, let the connected component of {lean}`x` in its level $`F^{-1}(F x)` be compact
+and consist of regular points of {lean}`F`, and let {lean}`s` be a smooth isotropic section of
+{lean}`F` through {lean}`x`, defined on an open set {lean}`t`. Then there are periods
+$`\lambda^{(i)}`, action variables $`A`, a local diffeomorphism at {lean}`F x`, and an open
+neighbourhood $`U \subseteq t` of {lean}`F x` such that the angles
+$`\theta \mapsto \Psi(\theta, F x)` sweep out the component of {lean}`x`, and for all
+$`c, c' \in U`:
 
-* the differential of `Aᵢ` at `c` is `(2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ(c) dcⱼ`;
-* the angle map `Ψ` is a local diffeomorphism at `(θ, c)` for every `θ`;
-* it pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ` at `(θ, c)`;
-* `Ψ(θ, c) = Ψ(θ', c')` exactly when `c' = c` and `θ' - θ ∈ 2πℤ^ι`.
+* the differential of $`A_i` at $`c` is $`(2\pi)^{-1} \sum_j \lambda^{(i)}_j(c)\, dc_j`;
+* the angle map $`\Psi` is a local diffeomorphism at $`(\theta, c)` for every $`\theta`;
+* it pulls {lean}`σ` back to $`\sum_i d\theta_i \wedge dA_i` at $`(\theta, c)`;
+* $`\Psi(\theta, c) = \Psi(\theta', c')` exactly when $`c' = c` and
+  $`\theta' - \theta \in 2\pi\mathbb{Z}^{\iota}`.
 
-So `Ψ` is a local diffeomorphism on `ℝ^ι × U` that identifies points exactly when their angles
-differ by `2πℤ^ι`, and `σ = ∑ᵢ dθᵢ ∧ dIᵢ` in the angles `θ` and the actions `I = A`. -/
+So $`\Psi` is a local diffeomorphism on $`\mathbb{R}^{\iota} \times U` that identifies points
+exactly when their angles differ by $`2\pi\mathbb{Z}^{\iota}`, and
+$`\sigma = \sum_i d\theta_i \wedge dI_i` in the angles $`\theta` and the actions $`I = A`. -/
 theorem exists_isLocalDiffeomorphAt_angleMap_of_isCompact
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M} {t : Set (ι → ℝ)}
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
@@ -260,21 +276,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
   {σ : SmoothTwoForm I M} {ι : Type*} [Fintype ι] {F : M → ι → ℝ}
 
-/-- **Local action-angle coordinates near a compact regular component of a level.** On a
-symplectic manifold of dimension `2 · |ι|`, let `F` be a smooth family of pairwise
-Poisson-commuting functions, and let the connected component `L` of `x` in its level `F⁻¹(F x)` be
-compact and consist of regular points of `F`. The Hamiltonian vector fields of the `F_i` need not
-be complete. Then there are a map `Ψ : ℝ^ι × ℝ^ι → M`, action variables `A`, a local
-diffeomorphism at `F x`, and an open neighbourhood `U` of `F x` such that the angles
-`θ ↦ Ψ(θ, F x)` sweep out `L`, and for all `c, c' ∈ U` and all angles `θ`:
+/-- *Local action-angle coordinates near a compact regular component of a level.* On a symplectic
+manifold of dimension $`2 \cdot |\iota|`, let {lean}`F` be a smooth family of pairwise
+Poisson-commuting functions, and let the connected component $`L` of {lean}`x` in its level
+$`F^{-1}(F x)` be compact and consist of regular points of {lean}`F`. The Hamiltonian vector fields
+of the $`F_i` need not be complete. Then there are a map
+$`\Psi : \mathbb{R}^{\iota} \times \mathbb{R}^{\iota} \to M`, action variables $`A`, a local
+diffeomorphism at {lean}`F x`, and an open neighbourhood $`U` of {lean}`F x` such that the angles
+$`\theta \mapsto \Psi(\theta, F x)` sweep out $`L`, and for all $`c, c' \in U` and all angles
+$`\theta`:
 
-* `F (Ψ(θ, c)) = c`;
-* `Ψ` is a local diffeomorphism at `(θ, c)`;
-* `Ψ` pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ` at `(θ, c)`;
-* `Ψ(θ, c) = Ψ(θ', c')` exactly when `c' = c` and `θ' - θ ∈ 2πℤ^ι`.
+* $`F (\Psi(\theta, c)) = c`;
+* $`\Psi` is a local diffeomorphism at $`(\theta, c)`;
+* $`\Psi` pulls {lean}`σ` back to $`\sum_i d\theta_i \wedge dA_i` at $`(\theta, c)`;
+* $`\Psi(\theta, c) = \Psi(\theta', c')` exactly when $`c' = c` and
+  $`\theta' - \theta \in 2\pi\mathbb{Z}^{\iota}`.
 
-So `(θ mod 2π, A)` are action-angle coordinates on a neighbourhood of `L`, in which
-`σ = ∑ᵢ dθᵢ ∧ dIᵢ` with `I = A`. -/
+So $`(\theta \bmod 2\pi, A)` are action-angle coordinates on a neighbourhood of $`L`, in which
+$`\sigma = \sum_i d\theta_i \wedge dI_i` with $`I = A`. -/
 theorem exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact (hσ : σ.IsSymplectic)
     (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F) (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
     (hdim : 2 * Fintype.card ι = finrank ℝ E) {x : M}

@@ -13,66 +13,78 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.RegularLevel
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Projection
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.ReducedForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian dynamics on the Marsden–Weinstein–Meyer reduced space
 
-Let a Lie group `G` act smoothly and properly by symplectomorphisms on a symplectic manifold
-`(M, σ)` with coadjoint-equivariant moment map `μ`, let `c` be a regular value of `μ` such that
-the coadjoint stabilizer `G_c` acts freely on the level `Z = μ⁻¹(c)`, and let
-`π : Z → Z / G_c` be the orbit projection onto the reduced space and `i : Z → M` the inclusion.
-The reduced space carries the reduced symplectic form `ω_red`, with `π^* ω_red = i^* σ`
-(`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`). This file shows that the
-Hamiltonian dynamics of invariant functions passes to the reduced space. All declarations named
-here are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+Let a Lie group $`G` act smoothly and properly by symplectomorphisms on a symplectic manifold
+$`(M, \sigma)` with coadjoint-equivariant moment map $`\mu`, let $`c` be a regular value of $`\mu`
+such that the coadjoint stabilizer $`G_c` acts freely on the level $`Z = \mu^{-1}(c)`, and let
+$`\pi : Z \to Z / G_c` be the orbit projection onto the reduced space and $`i : Z \to M` the
+inclusion. The reduced space carries the reduced symplectic form $`\omega_{\mathrm{red}}`, with
+$`\pi^* \omega_{\mathrm{red}} = i^* \sigma`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`).
+This file shows that the Hamiltonian dynamics of invariant functions passes to the reduced space.
+All declarations named here are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* A `C^m` map `f` on `M` whose restriction to `Z` is `G_c`-invariant descends to a unique `C^m`
-  map `f'` on `Z / G_c` with `f ∘ i = f' ∘ π`
-  (`existsUnique_contMDiff_comp_coe_eq_comp_quotientMk`). Conversely, any map `f'` with
-  `f ∘ i = f' ∘ π` is `C^m` when `f` is (`contMDiff_of_comp_coe_eq_comp_quotientMk`), so the
-  reduced function of a smooth function needs no separate smoothness hypothesis below. For a
-  compact group `G` and a σ-compact `M`, every `C^k` map `f'` on `Z / G_c` arises in this way from
-  a `G`-invariant `C^k` map `f` on `M`
-  (`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk`), whether or not `c` is fixed by
-  the coadjoint action. The function `(x, g G_c) ↦ f' [g⁻¹ • x]` on
-  the preimage `μ⁻¹(O)` of the coadjoint orbit `O` of `c`, parametrized by the orbit fibre product
-  `W_O ≅ G ×_{G_c} Z` (`orbitFiberProductDiffeomorph`), is smooth and invariant, and `μ⁻¹(O)` is a
-  closed embedded submanifold of `M` because `O` is compact
-  (`isSmoothEmbedding_fst_orbitFiberProduct_of_compactSpace`); averaging a smooth extension of it
-  over `G` gives `f`. For a proper action of a group `G` that need not be compact, the same holds
-  at every value `c` fixed by the coadjoint action
-  (`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk_of_forall`): the level is then a
-  closed `G`-invariant submanifold, and the average over `G` is weighted by a Bruhat function of
-  the proper action (`Manifold.IsSmoothEmbedding.exists_contMDiff_smul_invariant_comp_eq`).
-* For a `G`-invariant differentiable function `f`, every Hamiltonian vector field `X` of `f` is
-  tangent to the level (**Noether's theorem**,
-  `mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant`), and for a `C¹` function `f` with
-  reduced function `f'`, the projection of any lift of `X` is the Hamiltonian vector field of `f'`
-  for `ω_red` (`mfderiv_quotientMk_eq_hamiltonianVectorField`).
-* **The bracket of reduced functions is the reduced function of the bracket**: for `C¹`
-  functions `f` and `g` with reduced functions `f'` and `g'`, where `g` is `G`-invariant,
-  `{f, g} ∘ i = {f', g'} ∘ π` (`poissonBracket_comp_coe_eq_comp_quotientMk`).
-* **Hamiltonian flows descend**: an integral curve `γ` of a Hamiltonian vector field of a
-  `G`-invariant `C¹` function `f` which meets the level stays in it, since `μ` is conserved, and
-  its projection to the reduced space is an integral curve of the Hamiltonian vector field of the
-  reduced function `f'` (`exists_isMIntegralCurve_quotientMk_comp`).
+* A $`C^m` map $`f` on $`M` whose restriction to $`Z` is $`G_c`-invariant descends to a unique
+  $`C^m` map $`f'` on $`Z / G_c` with $`f \circ i = f' \circ \pi`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_contMDiff_comp_coe_eq_comp_quotientMk)}`existsUnique_contMDiff_comp_coe_eq_comp_quotientMk`).
+  Conversely, any map $`f'` with $`f \circ i = f' \circ \pi` is $`C^m` when $`f` is
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiff_of_comp_coe_eq_comp_quotientMk)}`contMDiff_of_comp_coe_eq_comp_quotientMk`),
+  so the reduced function of a smooth function needs no separate smoothness hypothesis below. For a
+  compact group $`G` and a σ-compact $`M`, every $`C^k` map $`f'` on $`Z / G_c` arises in this way
+  from a $`G`-invariant $`C^k` map $`f` on $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk)}`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk`),
+  whether or not $`c` is fixed by the coadjoint action. The function
+  $`(x, g G_c) \mapsto f' [g^{-1} \cdot x]` on the preimage $`\mu^{-1}(O)` of the coadjoint orbit
+  $`O` of $`c`, parametrized by the orbit fibre product $`W_O \cong G \times_{G_c} Z`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductDiffeomorph`), is smooth
+  and invariant, and $`\mu^{-1}(O)` is a closed embedded submanifold of $`M` because $`O` is compact
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSmoothEmbedding_fst_orbitFiberProduct_of_compactSpace)}`isSmoothEmbedding_fst_orbitFiberProduct_of_compactSpace`);
+  averaging a smooth extension of it over $`G` gives $`f`. For a proper action of a group $`G` that
+  need not be compact, the same holds at every value $`c` fixed by the coadjoint action
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk_of_forall)}`exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk_of_forall`):
+  the level is then a closed $`G`-invariant submanifold, and the average over $`G` is weighted by a
+  Bruhat function of the proper action
+  ({name}`Manifold.IsSmoothEmbedding.exists_contMDiff_smul_invariant_comp_eq`).
+* For a $`G`-invariant differentiable function $`f`, every Hamiltonian vector field $`X` of $`f` is
+  tangent to the level (*Noether's theorem*,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant)}`mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant`),
+  and for a $`C^1` function $`f` with reduced function $`f'`, the projection of any lift of $`X` is
+  the Hamiltonian vector field of $`f'` for $`\omega_{\mathrm{red}}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mfderiv_quotientMk_eq_hamiltonianVectorField)}`mfderiv_quotientMk_eq_hamiltonianVectorField`).
+* *The bracket of reduced functions is the reduced function of the bracket*: for $`C^1` functions
+  $`f` and $`g` with reduced functions $`f'` and $`g'`, where $`g` is $`G`-invariant,
+  $`\{f, g\} \circ i = \{f', g'\} \circ \pi`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.poissonBracket_comp_coe_eq_comp_quotientMk)}`poissonBracket_comp_coe_eq_comp_quotientMk`).
+* *Hamiltonian flows descend*: an integral curve $`\gamma` of a Hamiltonian vector field of a
+  $`G`-invariant $`C^1` function $`f` which meets the level stays in it, since $`\mu` is conserved,
+  and its projection to the reduced space is an integral curve of the Hamiltonian vector field of
+  the reduced function $`f'`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_isMIntegralCurve_quotientMk_comp)}`exists_isMIntegralCurve_quotientMk_comp`).
 
-The module `TauCeti.Geometry.Symplectic.Hamiltonian.Reduction` states these facts for arbitrary
-reduction data `p^* η = i^* σ`, with the differentiability of the functions on `Q` and the
-tangency of Hamiltonian vector fields to `Z` as hypotheses. Here they are stated for the actual
-reduced manifold of `TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`, where the
-reduced functions of smooth functions are smooth and invariance gives the tangency.
+The module {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction` states these facts for
+arbitrary reduction data $`p^* \eta = i^* \sigma`, with the differentiability of the functions on
+$`Q` and the tangency of Hamiltonian vector fields to $`Z` as hypotheses. Here they are stated for
+the actual reduced manifold of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`, where the reduced
+functions of smooth functions are smooth and invariance gives the tangency.
 
 ## References
 
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130 (reduction of Hamiltonian dynamics).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction for invariant Hamiltonians).
-* J. Marsden, T. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Springer, 1999,
+* J. Marsden, T. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Springer, 1999,
   Section 1.2 (reduction of dynamics and of Poisson brackets).
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
-  222, Birkhäuser, 2004, Section 6.1 (orbit reduction and the preimage `μ⁻¹(O)`).
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
+  222, Birkhäuser, 2004, Section 6.1 (orbit reduction and the preimage $`\mu^{-1}(O)`).
 -/
 
 public section
@@ -114,9 +126,10 @@ section Descent
 variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {K : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P] {m : ℕ∞ω}
 
-/-- **Reduced functions of smooth functions are smooth.** If `f` is a `C^m` map on `M` with
-`m ≤ ∞` and `f ∘ i = f' ∘ π` for the inclusion `i` of the level `μ⁻¹(c)` and the orbit projection
-`π` onto the reduced space `μ⁻¹(c) / G_c`, then `f'` is `C^m`. -/
+/-- *Reduced functions of smooth functions are smooth.* If {lean}`f` is a $`C^m` map on {lean}`M`
+with $`m \le \infty` and $`f \circ i = f' \circ \pi` for the inclusion $`i` of the level
+$`\mu^{-1}(c)` and the orbit projection $`\pi` onto the reduced space $`\mu^{-1}(c) / G_c`, then
+{lean}`f'` is $`C^m`. -/
 theorem contMDiff_of_comp_coe_eq_comp_quotientMk (hm : m ≤ ∞) {f : M → P}
     (hf : ContMDiff I' K m f)
     {f' : MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
@@ -133,10 +146,10 @@ theorem contMDiff_of_comp_coe_eq_comp_quotientMk (hm : m ≤ ∞) {f : M → P}
   rw [← hff']
   exact hf.comp ((h.isSmoothEmbedding_coe_levelSubMulAction hreg hn).contMDiff.of_le hm)
 
-/-- **Invariant functions descend to the reduced space.** A `C^m` map `f` on `M`, with `m ≤ ∞`,
-whose restriction to the level `μ⁻¹(c)` is invariant under the coadjoint stabilizer `G_c` has a
-unique reduced function: a map `f'` on the reduced space `μ⁻¹(c) / G_c` with `f ∘ i = f' ∘ π`, and
-`f'` is `C^m`. -/
+/-- *Invariant functions descend to the reduced space.* A $`C^m` map {lean}`f` on {lean}`M`, with
+$`m \le \infty`, whose restriction to the level $`\mu^{-1}(c)` is invariant under the coadjoint
+stabilizer $`G_c` has a unique reduced function: a map $`f'` on the reduced space
+$`\mu^{-1}(c) / G_c` with $`f \circ i = f' \circ \pi`, and $`f'` is $`C^m`. -/
 theorem existsUnique_contMDiff_comp_coe_eq_comp_quotientMk (hm : m ≤ ∞) {f : M → P}
     (hf : ContMDiff I' K m f)
     (hfc : ∀ (k : (Lie.coadjointRepresentation ℝ I G).stabilizer c) (z : h.levelSubMulAction c),
@@ -160,10 +173,11 @@ theorem existsUnique_contMDiff_comp_coe_eq_comp_quotientMk (hm : m ≤ ∞) {f :
         exact (hfc k z).symm)
   exact ⟨f', ⟨hf', hcomp.symm⟩, fun f'' hf'' ↦ huniq f'' ⟨hf''.1, hf''.2.symm⟩⟩
 
-/-- **Every smooth function on the reduced space is a reduced function.** Let `G` be compact and
-`M` σ-compact. Then every `C^k` map `f'` on the reduced space `μ⁻¹(c) / G_c`, with values in a
-Banach space, is the reduced function of a `G`-invariant `C^k` map `f` on `M`:
-`f ∘ i = f' ∘ π`. The value `c` need not be fixed by the coadjoint action. -/
+/-- *Every smooth function on the reduced space is a reduced function.* Let {lean}`G` be compact and
+{lean}`M` σ-compact. Then every $`C^k` map {lean}`f'` on the reduced space $`\mu^{-1}(c) / G_c`,
+with values in a Banach space, is the reduced function of a {lean}`G`-invariant $`C^k` map $`f` on
+{lean}`M`: $`f \circ i = f' \circ \pi`. The value {lean}`c` need not be fixed by the coadjoint
+action. -/
 theorem exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk [I.Boundaryless]
     [CompactSpace G] [T2Space G] [SigmaCompactSpace M]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {k : ℕ∞}
@@ -209,12 +223,13 @@ theorem exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk [I.Boundaryl
   rw [Function.comp_apply, h.orbitFiberProductProj_eq b _ rfl]
   simp
 
-/-- **Every smooth function on the reduced space is a reduced function, for proper actions of
-noncompact groups.** Let `M` be σ-compact, and let `c` be fixed by the coadjoint action of `G`, as
-is every value for a commutative group, so that `G_c = G` preserves the level `μ⁻¹(c)`. The group
-`G` need not be compact: its action is only assumed proper. Then every `C^k` map `f'` on the
-reduced space `μ⁻¹(c) / G`, with values in a Banach space, is the reduced function of a
-`G`-invariant `C^k` map `f` on `M`: `f ∘ i = f' ∘ π`. -/
+/-- *Every smooth function on the reduced space is a reduced function, for proper actions of
+noncompact groups.* Let {lean}`M` be σ-compact, and let {lean}`c` be fixed by the coadjoint action
+of {lean}`G`, as is every value for a commutative group, so that $`G_c = G` preserves the level
+$`\mu^{-1}(c)`. The group {lean}`G` need not be compact: its action is only assumed proper. Then
+every $`C^k` map {lean}`f'` on the reduced space $`\mu^{-1}(c) / G`, with values in a Banach space,
+is the reduced function of a {lean}`G`-invariant $`C^k` map $`f` on {lean}`M`:
+$`f \circ i = f' \circ \pi`. -/
 theorem exists_contMDiff_smul_invariant_comp_coe_eq_comp_quotientMk_of_forall [T2Space G]
     [SigmaCompactSpace M] (hc : ∀ g : G, Lie.coadjointRepresentation ℝ I G g c = c)
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {k : ℕ∞}
@@ -251,9 +266,9 @@ section Hamiltonian
 
 omit [ProperSMul G M]
   [IsCancelSMul ((Lie.coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] in
-/-- **Noether's theorem on the level.** A Hamiltonian vector field `X` of a `G`-invariant function
-`f` differentiable at a point `z` of the level `μ⁻¹(c)` is tangent to the level at `z`: `X z` lies
-in the image of the differential of the inclusion. -/
+/-- *Noether's theorem on the level.* A Hamiltonian vector field {lean}`X` of a {lean}`G`-invariant
+function {lean}`f` differentiable at a point {lean}`z` of the level $`\mu^{-1}(c)` is tangent to the
+level at {lean}`z`: {lean}`X z` lies in the image of the differential of the inclusion. -/
 theorem mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant {f : M → ℝ}
     (hfG : ∀ (g : G) (x : M), f (g • x) = f x) {X : (x : M) → TangentSpace I' x}
     (hX : σ.IsHamiltonianVectorField f X) (z : h.levelSubMulAction c)
@@ -269,12 +284,13 @@ theorem mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant {f : M → ℝ
     ((ContMDiffSMul.contMDiff_smul_const (n := ∞) (z : M)).mdifferentiableAt (by simp))
     (fun g ↦ hfG g z) ξ
 
-/-- **The reduced Hamiltonian vector field.** Let `η` be a nondegenerate two-form on the reduced
-space with `π^* η = i^* σ`, such as the reduced symplectic form, let `X` be a Hamiltonian vector
-field of a `C¹` function `f`, and let `f'` be its reduced function, `f ∘ i = f' ∘ π`. If a tangent
-vector `Y` of the level at `z` is a lift of `X z`, then `dπ Y` is the Hamiltonian vector field of
-`f'` at `π z`. For `G`-invariant `f` such a lift exists
-(`mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant`). -/
+/-- *The reduced Hamiltonian vector field.* Let {lean}`η` be a nondegenerate two-form on the reduced
+space with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic form, let {lean}`X` be a
+Hamiltonian vector field of a $`C^1` function {lean}`f`, and let {lean}`f'` be its reduced function,
+$`f \circ i = f' \circ \pi`. If a tangent vector {lean}`Y` of the level at {lean}`z` is a lift of
+{lean}`X z`, then $`d\pi(Y)` is the Hamiltonian vector field of {lean}`f'` at $`\pi z`. For
+{lean}`G`-invariant {lean}`f` such a lift exists
+({name}`mem_range_mfderiv_coe_levelSubMulAction_of_smul_invariant`). -/
 theorem mfderiv_quotientMk_eq_hamiltonianVectorField {f : M → ℝ} (hf : ContMDiff I' 𝓘(ℝ) 1 f)
     {X : (x : M) → TangentSpace I' x} (hX : σ.IsHamiltonianVectorField f X)
     {f' : MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
@@ -311,11 +327,12 @@ theorem mfderiv_quotientMk_eq_hamiltonianVectorField {f : M → ℝ} (hf : ContM
       one_ne_zero)
     (hsub.surjective_mfderiv (by simp) z) hY
 
-/-- **The bracket of reduced functions is the reduced function of the bracket.** Let `η` be a
-nondegenerate two-form on the reduced space with `π^* η = i^* σ`, such as the reduced symplectic
-form, and let `f'` and `g'` be the reduced functions of `C¹` functions `f` and `g`,
-`f ∘ i = f' ∘ π` and `g ∘ i = g' ∘ π`. If `g` is `G`-invariant, then
-`{f, g} ∘ i = {f', g'} ∘ π`: the Poisson bracket `{f', g'}` is the reduced function of `{f, g}`. -/
+/-- *The bracket of reduced functions is the reduced function of the bracket.* Let {lean}`η` be a
+nondegenerate two-form on the reduced space with $`\pi^* \eta = i^* \sigma`, such as the reduced
+symplectic form, and let {lean}`f'` and {lean}`g'` be the reduced functions of $`C^1` functions
+{lean}`f` and {lean}`g`, $`f \circ i = f' \circ \pi` and $`g \circ i = g' \circ \pi`. If {lean}`g`
+is {lean}`G`-invariant, then $`\{f, g\} \circ i = \{f', g'\} \circ \pi`: the Poisson bracket
+$`\{f', g'\}` is the reduced function of $`\{f, g\}`. -/
 theorem poissonBracket_comp_coe_eq_comp_quotientMk (hσ : σ.IsNondegenerate) {f g : M → ℝ}
     (hf : ContMDiff I' 𝓘(ℝ) 1 f) (hg : ContMDiff I' 𝓘(ℝ) 1 g)
     (hgG : ∀ (a : G) (x : M), g (a • x) = g x)
@@ -366,12 +383,13 @@ end Hamiltonian
 
 /-! ### Hamiltonian flows -/
 
-/-- **Hamiltonian flows descend to the reduced space.** Let `η` be a nondegenerate two-form on the
-reduced space with `π^* η = i^* σ`, such as the reduced symplectic form, let `X` be a Hamiltonian
-vector field of a `G`-invariant `C¹` function `f`, and let `f'` be the reduced function of `f`,
-`f ∘ i = f' ∘ π`. An integral curve `γ` of `X` which meets the level `μ⁻¹(c)` stays in it, since
-`μ` is conserved, so it is a curve `γ'` in the level, and `π ∘ γ'` is an integral curve of the
-Hamiltonian vector field of `f'`. -/
+/-- *Hamiltonian flows descend to the reduced space.* Let {lean}`η` be a nondegenerate two-form on
+the reduced space with $`\pi^* \eta = i^* \sigma`, such as the reduced symplectic form, let
+{lean}`X` be a Hamiltonian vector field of a {lean}`G`-invariant $`C^1` function {lean}`f`, and let
+{lean}`f'` be the reduced function of {lean}`f`, $`f \circ i = f' \circ \pi`. An integral curve
+{lean}`γ` of {lean}`X` which meets the level $`\mu^{-1}(c)` stays in it, since {lean}`μ` is
+conserved, so it is a curve $`\gamma'` in the level, and $`\pi \circ \gamma'` is an integral curve
+of the Hamiltonian vector field of {lean}`f'`. -/
 theorem exists_isMIntegralCurve_quotientMk_comp {f : M → ℝ} (hf : ContMDiff I' 𝓘(ℝ) 1 f)
     (hfG : ∀ (g : G) (x : M), f (g • x) = f x) {X : (x : M) → TangentSpace I' x}
     (hX : σ.IsHamiltonianVectorField f X)

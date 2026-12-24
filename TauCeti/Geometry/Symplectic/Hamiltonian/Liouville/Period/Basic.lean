@@ -7,57 +7,62 @@ module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.LiouvilleArnold.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth period functions near a regular Liouville component
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` of dimension `2n`, and let
-`F : M → (ι → ℝ)`, `|ι| = n`, be a smooth family of pairwise Poisson-commuting functions with
-complete Hamiltonian vector fields. Their flows generate an action `v • y` of `ι → ℝ` on `M`
-(`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`), and the stabilizer `Λ_y` of a point
-`y` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer`) is the group of its
-**periods**: the `v` with `v • y = y`.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` of dimension $`2n`, and let
+$`F : M \to (\iota \to \mathbb{R})`, $`|\iota| = n`, be a smooth family of pairwise
+Poisson-commuting functions with complete Hamiltonian vector fields. Their flows generate an action
+$`v \cdot y` of $`\iota \to \mathbb{R}` on $`M`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`), and the stabilizer $`\Lambda_y`
+of a point $`y` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowStabilizer`) is the group
+of its *periods*: the $`v` with $`v \cdot y = y`.
 
-Fix a regular point `x` of `F` and a smooth local section `s` of `F` through `x`, defined on an
-open set `t` of values: `F (s c) = c` for `c ∈ t` and `s (F x) = x`. This file shows that the
-periods of the points `s c` depend smoothly on `c`, by the inverse function theorem applied to the
-sweep `(v, c) ↦ v • s c`
-(`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_hamiltonianFlowAction_section`).
+Fix a regular point $`x` of $`F` and a smooth local section $`s` of $`F` through $`x`, defined on an
+open set $`t` of values: $`F(s(c)) = c` for $`c \in t` and $`s(F(x)) = x`. This file shows that the
+periods of the points $`s(c)` depend smoothly on $`c`, by the inverse function theorem applied to
+the sweep $`(v, c) \mapsto v \cdot s c`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_hamiltonianFlowAction_section`).
 
-* The stabilizers of the points `s c` are uniformly discrete near `x`: for `c` near `F x`, no
-  period of `s c` other than `0` lies near `0`.
-* Every period `v₀` of `x` continues to a smooth function `c ↦ λ(c)`, defined near `F x`, with
-  `λ(F x) = v₀` and `λ(c)` a period of `s c`. Two such continuations which are continuous at
-  `F x` and agree there coincide near `F x`.
-* If the periods of `x` form a lattice with a basis `(bᵢ)`, the continuations `λ⁽ⁱ⁾` of the `bᵢ`
-  form a basis of the period lattice of `s c` for every `c` near `F x`.
-* In particular this applies when the connected component of `x` in its level is compact and
-  consists of regular points, so that the periods of `x` form a lattice of rank `n`.
+* The stabilizers of the points $`s(c)` are uniformly discrete near $`x`: for $`c` near $`F(x)`, no
+  period of $`s(c)` other than $`0` lies near $`0`.
+* Every period $`v_0` of $`x` continues to a smooth function $`c \mapsto \lambda(c)`, defined near
+  $`F(x)`, with $`\lambda(F(x)) = v_0` and $`\lambda(c)` a period of $`s(c)`. Two such continuations
+  which are continuous at $`F(x)` and agree there coincide near $`F(x)`.
+* If the periods of $`x` form a lattice with a basis $`(b_i)`, the continuations $`\lambda^{(i)}` of
+  the $`b_i` form a basis of the period lattice of $`s(c)` for every $`c` near $`F(x)`.
+* In particular this applies when the connected component of $`x` in its level is compact and
+  consists of regular points, so that the periods of $`x` form a lattice of rank $`n`.
 
 These smooth period functions are the input to the action-angle coordinates near a compact
 Liouville torus, where the action variables are primitives of the one-forms
-`(1 / 2π) ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`.
+$`\frac{1}{2\pi} \sum_j \lambda^{(i)}_j \, dc_j`.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `eventually_eq_zero_of_mem_hamiltonianFlowStabilizer_section`: the stabilizers of the points
-  of a section are uniformly discrete.
-* `exists_contDiffAt_mem_hamiltonianFlowStabilizer_section`: a period of `x` continues to a
-  smooth family of periods of the points of a section.
-* `eventuallyEq_of_mem_hamiltonianFlowStabilizer_section`: continuations of a period are locally
-  unique.
-* `exists_hamiltonianFlowStabilizer_section_eq_closure`: a basis of the period lattice of `x`
-  continues to bases of the period lattices of the points of a section.
-* `exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact`: smooth period lattices near
-  a compact regular component.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eventually_eq_zero_of_mem_hamiltonianFlowStabilizer_section)}`eventually_eq_zero_of_mem_hamiltonianFlowStabilizer_section`:
+  the stabilizers of the points of a section are uniformly discrete.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffAt_mem_hamiltonianFlowStabilizer_section)}`exists_contDiffAt_mem_hamiltonianFlowStabilizer_section`:
+  a period of $`x` continues to a smooth family of periods of the points of a section.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eventuallyEq_of_mem_hamiltonianFlowStabilizer_section)}`eventuallyEq_of_mem_hamiltonianFlowStabilizer_section`:
+  continuations of a period are locally unique.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_hamiltonianFlowStabilizer_section_eq_closure)}`exists_hamiltonianFlowStabilizer_section_eq_closure`:
+  a basis of the period lattice of $`x` continues to bases of the period lattices of the points of a
+  section.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact)}`exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact`:
+  smooth period lattices near a compact regular component.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (the period lattice depends smoothly on the base point).
 -/
 
@@ -83,9 +88,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 include hσ hF hcomm hc hdim
 
-/-- **The stabilizers along a section are uniformly discrete.** Let `s` be a smooth local section
-of `F` through a regular point `x`, defined on an open set `t`. For `(c, v)` near `(F x, 0)`, a
-period `v` of `s c` is zero. -/
+/-- *The stabilizers along a section are uniformly discrete.* Let {lean}`s` be a smooth local
+section of {lean}`F` through a regular point {lean}`x`, defined on an open set {lean}`t`. For
+$`(c, v)` near {lean}`(F x, 0)`, a period $`v` of $`s(c)` is zero. -/
 theorem eventually_eq_zero_of_mem_hamiltonianFlowStabilizer_section
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (ht : IsOpen t) (hxt : F x ∈ t) (hsx : s (F x) = x)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c) :
@@ -111,10 +116,10 @@ theorem eventually_eq_zero_of_mem_hamiltonianFlowStabilizer_section
   rw [hL.localInverse_left_inv h₁, hL.localInverse_left_inv h₂] at h
   exact (Prod.ext_iff.1 h).1
 
-/-- **Periods continue smoothly along a section.** Let `s` be a smooth local section of `F`
-through a regular point `x`, defined on an open set `t`. Every period `v₀` of `x` is the value at
-`F x` of a function `λ`, smooth near `F x`, such that `λ c` is a period of `s c` for every `c`
-near `F x`. -/
+/-- *Periods continue smoothly along a section.* Let {lean}`s` be a smooth local section of
+{lean}`F` through a regular point {lean}`x`, defined on an open set {lean}`t`. Every period
+{lean}`v₀` of {lean}`x` is the value at {lean}`F x` of a function $`\lambda`, smooth near
+{lean}`F x`, such that $`\lambda(c)` is a period of $`s(c)` for every $`c` near {lean}`F x`. -/
 theorem exists_contDiffAt_mem_hamiltonianFlowStabilizer_section
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (ht : IsOpen t) (hxt : F x ∈ t) (hsx : s (F x) = x)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c) {v₀ : ι → ℝ}
@@ -175,10 +180,10 @@ theorem exists_contDiffAt_mem_hamiltonianFlowStabilizer_section
     rw [sub_eq_neg_add]
     exact (hσ.hamiltonianFlowAction_apply_eq_iff hF hcomm hc).1 h
 
-/-- **Continuations of a period are locally unique.** Let `s` be a smooth local section of `F`
-through a regular point `x`, defined on an open set `t`. Two functions `p` and `p'`, continuous at
-`F x` and equal there, such that `p c` and `p' c` are periods of `s c` for `c` near `F x`, agree
-near `F x`. -/
+/-- *Continuations of a period are locally unique.* Let {lean}`s` be a smooth local section of
+{lean}`F` through a regular point {lean}`x`, defined on an open set {lean}`t`. Two functions
+{lean}`p` and {lean}`p'`, continuous at {lean}`F x` and equal there, such that $`p(c)` and $`p'(c)`
+are periods of $`s(c)` for $`c` near {lean}`F x`, agree near {lean}`F x`. -/
 theorem eventuallyEq_of_mem_hamiltonianFlowStabilizer_section
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (ht : IsOpen t) (hxt : F x ∈ t) (hsx : s (F x) = x)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c)
@@ -195,11 +200,12 @@ theorem eventuallyEq_of_mem_hamiltonianFlowStabilizer_section
     hF hcomm hc hdim hx ht hxt hsx hs hFs), hps, hps'] with c hc hpc hpc'
   exact sub_eq_zero.1 (hc (sub_mem hpc hpc'))
 
-/-- The local step of the proof of `exists_hamiltonianFlowStabilizer_section_eq_closure`: let the
-`λ⁽ⁱ⁾` continue a basis `b` of the periods of `x`. For `(c, a)` near `(F x, a₀)`, if
-`∑ aᵢ λ⁽ⁱ⁾ c` is a period of `s c`, then `a` has integer entries. When `a₀` is integral this is
-the uniform discreteness of the stabilizers; otherwise `∑ a₀ᵢ bᵢ` does not fix `x`, and so
-`∑ aᵢ λ⁽ⁱ⁾ c` does not fix `s c`. -/
+/-- The local step of the proof of {forward}`exists_hamiltonianFlowStabilizer_section_eq_closure`:
+let the $`\lambda^{(i)}` continue a basis {lean}`b` of the periods of {lean}`x`. For $`(c, a)` near
+{lean}`(F x, a₀)`, if $`\sum_i a_i \lambda^{(i)}(c)` is a period of $`s(c)`, then $`a` has integer
+entries. When {lean}`a₀` is integral this is the uniform discreteness of the stabilizers; otherwise
+$`\sum_i a_{0i} b_i` does not fix {lean}`x`, and so $`\sum_i a_i \lambda^{(i)}(c)` does not fix
+$`s(c)`. -/
 private theorem eventually_exists_intCast_of_sum_smul_mem
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (ht : IsOpen t) (hxt : F x ∈ t) (hsx : s (F x) = x)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c)
@@ -258,11 +264,12 @@ private theorem eventually_exists_intCast_of_sum_smul_mem
       hne)] with z hz hmem
     exact (hz (mem_diagonal_iff.2 ((hσ.mem_hamiltonianFlowStabilizer hF hcomm hc).1 hmem))).elim
 
-/-- **A basis of periods continues to a basis of the nearby period lattices.** Let `s` be a smooth
-local section of `F` through a regular point `x`, defined on an open set `t`, and let `b` be a basis
-of `ι → ℝ` whose integer span is the stabilizer of `x`. Then there are functions `λ⁽ⁱ⁾`, smooth near
-`F x`, with `λ⁽ⁱ⁾ (F x) = bᵢ`, such that for every `c` near `F x` the vectors `λ⁽ⁱ⁾ c` are linearly
-independent and generate the stabilizer of `s c`. -/
+/-- *A basis of periods continues to a basis of the nearby period lattices.* Let {lean}`s` be a
+smooth local section of {lean}`F` through a regular point {lean}`x`, defined on an open set
+{lean}`t`, and let {lean}`b` be a basis of $`\iota \to \mathbb{R}` whose integer span is the
+stabilizer of {lean}`x`. Then there are functions $`\lambda^{(i)}`, smooth near {lean}`F x`, with
+$`\lambda^{(i)}(F(x)) = b_i`, such that for every $`c` near {lean}`F x` the vectors
+$`\lambda^{(i)}(c)` are linearly independent and generate the stabilizer of $`s(c)`. -/
 theorem exists_hamiltonianFlowStabilizer_section_eq_closure
     (hx : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (ht : IsOpen t) (hxt : F x ∈ t) (hsx : s (F x) = x)
     (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t) (hFs : ∀ c ∈ t, F (s c) = c)
@@ -316,12 +323,13 @@ theorem exists_hamiltonianFlowStabilizer_section_eq_closure
   rw [ZSpan.fract_apply, sub_eq_zero] at h0
   exact h0 ▸ hfl
 
-/-- **Smooth period lattices near a compact Liouville torus.** On a manifold of dimension
-`2 · |ι|`, let the connected component of `x` in its level `F⁻¹(F x)` be compact and consist of
-regular points of `F`, and let `s` be a smooth local section of `F` through `x`, defined on an open
-set `t`. Then there are functions `λ⁽ⁱ⁾`, smooth near `F x`, such that for every `c` near `F x` the
-vectors `λ⁽ⁱ⁾ c` are linearly independent and generate the stabilizer of `s c`. At `c = F x` they
-form a basis of the period lattice of `x`. -/
+/-- *Smooth period lattices near a compact Liouville torus.* On a manifold of dimension
+$`2 \cdot |\iota|`, let the connected component of {lean}`x` in its level $`F^{-1}(F x)` be compact
+and consist of regular points of {lean}`F`, and let {lean}`s` be a smooth local section of {lean}`F`
+through {lean}`x`, defined on an open set {lean}`t`. Then there are functions $`\lambda^{(i)}`,
+smooth near {lean}`F x`, such that for every $`c` near {lean}`F x` the vectors $`\lambda^{(i)}(c)`
+are linearly independent and generate the stabilizer of $`s(c)`. At $`c = F(x)` they form a basis of
+the period lattice of {lean}`x`. -/
 theorem exists_hamiltonianFlowStabilizer_section_eq_closure_of_isCompact
     (hreg : ∀ y ∈ connectedComponentIn (F ⁻¹' {F x}) x, IsRegularPoint I 𝓘(ℝ, ι → ℝ) F y)
     (hK : IsCompact (connectedComponentIn (F ⁻¹' {F x}) x)) (ht : IsOpen t) (hxt : F x ∈ t)

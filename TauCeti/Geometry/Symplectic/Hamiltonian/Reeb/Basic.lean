@@ -12,54 +12,60 @@ import TauCeti.Geometry.Contact.Flat
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reeb fields of energy hypersurfaces
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M`, let `θ` be a one-form
-with `dθ = -σ`, and let `ι : S → M` be a hypersurface on which a function `K` is constant, in the
-sense that the tangent image of `ι` at `s` is exactly the kernel of `dK`. If the restriction
-`ι^* θ` is a contact form, then its Reeb vector field is a rescaling of the Hamiltonian vector
-field `X_K` of `K`:
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M`, let $`\theta` be a
+one-form with $`d\theta = -\sigma`, and let $`\iota : S \to M` be a hypersurface on which a function
+$`K` is constant, in the sense that the tangent image of $`\iota` at $`s` is exactly the kernel of
+$`dK`. If the restriction $`\iota^* \theta` is a contact form, then its Reeb vector field is a
+rescaling of the Hamiltonian vector field $`X_K` of $`K`:
 
-`dι (R_(ι^* θ)) = θ(X_K)⁻¹ • X_K`
+$`d\iota(R_{\iota^* \theta}) = \theta(X_K)^{-1} \cdot X_K`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`); the contact
-condition forces `θ(X_K)` not to vanish
-(`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_ne_zero`). Indeed `X_K` is
-tangent to the level, since `dK(X_K) = σ(X_K, X_K) = 0`, and for every vector `w` tangent to the
-level, `dθ(X_K, w) = -σ(X_K, w) = -dK(w) = 0`. So the lift of `X_K / θ(X_K)` satisfies the two
-Reeb equations, which determine the Reeb vector field.
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`); the contact
+condition forces $`\theta(X_K)` not to vanish
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_ne_zero`). Indeed
+$`X_K` is tangent to the level, since $`\operatorname{dK}(X_K) = \sigma(X_K, X_K) = 0`, and for
+every vector $`w` tangent to the level, $`d\theta(X_K, w) = -\sigma(X_K, w) = -dK(w) = 0`. So the
+lift of $`X_K / \theta(X_K)` satisfies the two Reeb equations, which determine the Reeb vector
+field.
 
-This is how Reeb flows on hypersurfaces of contact type are reparametrized Hamiltonian flows: on
-the unit cosphere bundle of a Riemannian manifold, with `θ` the Liouville form and `K` the kinetic
-energy, the factor `θ(X_K)` is identically `1`, and the Reeb flow is the cogeodesic flow.
+This is how Reeb flows on hypersurfaces of contact type are reparametrized Hamiltonian flows: on the
+unit cosphere bundle of a Riemannian manifold, with $`\theta` the Liouville form and $`K` the
+kinetic energy, the factor $`\theta(X_K)` is identically $`1`, and the Reeb flow is the cogeodesic
+flow.
 
-Conversely, on a compact hypersurface every closed characteristic is a closed Reeb orbit. If `S`
-is compact and `ι` is injective, every periodic integral curve `δ` of `X_K` starting on the image
-of `ι` is `ι ∘ γ ∘ ψ` for a periodic integral curve `γ` of the Reeb field and a homeomorphism `ψ`
-of `ℝ` fixing `0`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`). The
-Reeb orbit `γ` through the starting point, run with the time change `ψ' = θ(X_K) ∘ ι ∘ γ ∘ ψ`,
-whose factor has a constant sign along `γ` and is bounded on the compact `S`, is carried by `ι`
-to an integral curve of `X_K`; uniqueness of integral curves identifies it with `δ`, and since `δ`
-closes up and `ι` is injective, so does `γ`.
+Conversely, on a compact hypersurface every closed characteristic is a closed Reeb orbit. If $`S` is
+compact and $`\iota` is injective, every periodic integral curve $`\delta` of $`X_K` starting on the
+image of $`\iota` is $`\iota \circ \gamma \circ \psi` for a periodic integral curve $`\gamma` of the
+Reeb field and a homeomorphism $`\psi` of $`\mathbb{R}` fixing $`0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`).
+The Reeb orbit $`\gamma` through the starting point, run with the time change
+$`\psi' = \theta(X_K) \circ \iota \circ \gamma \circ \psi`, whose factor has a constant sign along
+$`\gamma` and is bounded on the compact $`S`, is carried by $`\iota` to an integral curve of $`X_K`;
+uniqueness of integral curves identifies it with $`\delta`, and since $`\delta` closes up and
+$`\iota` is injective, so does $`\gamma`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_ne_zero`: on a hypersurface
-  of contact type, `θ(X_K)` does not vanish.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`: the Reeb field of
-  `ι^* θ` is carried to `X_K / θ(X_K)`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`: the
-  closed characteristics of a compact hypersurface of contact type are its closed Reeb orbits, up
-  to a change of time.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_ne_zero`: on a
+  hypersurface of contact type, $`\theta(X_K)` does not vanish.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`: the Reeb field
+  of $`\iota^* \theta` is carried to $`X_K / \theta(X_K)`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`:
+  the closed characteristics of a compact hypersurface of contact type are its closed Reeb orbits,
+  up to a change of time.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their characteristic line fields).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.4 (Reeb vector fields).
 -/
 
@@ -82,8 +88,8 @@ section EnergyHypersurface
 
 variable [IsManifold J 2 S]
 
-/-- Exterior-derivative identity: if `dθ = -σ` at `x`, then
-`dθ(a • X_K, u) = -σ(a • X_K, u) = -a dK(u)`. -/
+/-- Exterior-derivative identity: if $`d\theta = -\sigma` at {lean}`x`, then
+$`d\theta(a \cdot X_K, u) = -\sigma(a \cdot X_K, u) = -a \, dK(u)`. -/
 private theorem mextDeriv_smul_hamiltonianVectorField (hσ : σ.IsNondegenerate)
     {θ : SmoothForm I M ℝ 1} {K : M → ℝ} {x : M} (hdθ : mextDeriv θ.val x = -σ.val x) (a : ℝ)
     (u : TangentSpace I x) :
@@ -92,17 +98,18 @@ private theorem mextDeriv_smul_hamiltonianVectorField (hσ : σ.IsNondegenerate)
     SmoothBundleForm.eval₂_smul_left, hσ.eval₂_hamiltonianVectorField, smul_eq_mul]
 
 omit [IsManifold J 2 S] in
-/-- The Hamiltonian vector field is tangent to the level, since `dK(X_K) = σ(X_K, X_K) = 0`. -/
+/-- The Hamiltonian vector field is tangent to the level, since
+$`\operatorname{dK}(X_K) = \sigma(X_K, X_K) = 0`. -/
 private theorem smul_hamiltonianVectorField_mem_range (hσ : σ.IsNondegenerate) {ι : S → M}
     {K : M → ℝ} {s : S} (hK : (mfderiv J I ι s).range = (mvfderiv I K (ι s)).ker) (a : ℝ) :
     a • σ.hamiltonianVectorField K (ι s) ∈ (mfderiv J I ι s).range := by
   rw [hK, LinearMap.mem_ker, map_smul, ContinuousLinearMap.coe_coe,
     (hσ.isHamiltonianVectorField_hamiltonianVectorField K).mvfderiv_apply_self (ι s), smul_zero]
 
-/-- **On a hypersurface of contact type, `θ(X_K)` does not vanish.** Let `σ` be a nondegenerate
-two-form and `θ` a one-form with `dθ = -σ` at `ι s`, and suppose that the tangent image of
-`ι : S → M` at `s` is the kernel of `dK`. If the restriction `ι^* θ` is a contact form, then
-`θ(X_K) ≠ 0` at `ι s`. -/
+/-- *On a hypersurface of contact type, $`\theta(X_K)` does not vanish.* Let {lean}`σ` be a
+nondegenerate two-form and {lean}`θ` a one-form with $`d\theta = -\sigma` at {lean}`ι s`, and
+suppose that the tangent image of $`\iota : S \to M` at {lean}`s` is the kernel of $`dK`. If the
+restriction $`\iota^* \theta` is a contact form, then $`\theta(X_K) \ne 0` at {lean}`ι s`. -/
 theorem IsNondegenerate.apply_hamiltonianVectorField_ne_zero (hσ : σ.IsNondegenerate)
     {θ : SmoothForm I M ℝ 1} {ι : S → M} (hι : ContMDiff J I ∞ ι)
     (hα : (SmoothForm.mpullback ι hι θ).IsContactForm) {K : M → ℝ} {s : S}
@@ -146,11 +153,12 @@ theorem IsNondegenerate.apply_hamiltonianVectorField_ne_zero (hσ : σ.IsNondege
   rw [SmoothForm.mpullback_apply_one, hR, ← SmoothForm.degreeOneEquiv_coe_apply, map_zero] at h1
   exact zero_ne_one h1
 
-/-- **The Reeb field of an energy hypersurface is a rescaled Hamiltonian field.** Let `σ` be a
-nondegenerate two-form and `θ` a one-form with `dθ = -σ` at `ι s`, and suppose that the tangent
-image of `ι : S → M` at `s` is the kernel of `dK`. If the restriction `ι^* θ` is a contact form,
-then `θ(X_K)` does not vanish at `ι s` (`IsNondegenerate.apply_hamiltonianVectorField_ne_zero`),
-and the differential of `ι` sends the Reeb vector field of `ι^* θ` to `X_K / θ(X_K)`. -/
+/-- *The Reeb field of an energy hypersurface is a rescaled Hamiltonian field.* Let {lean}`σ` be a
+nondegenerate two-form and {lean}`θ` a one-form with $`d\theta = -\sigma` at {lean}`ι s`, and
+suppose that the tangent image of $`\iota : S \to M` at {lean}`s` is the kernel of $`dK`. If the
+restriction $`\iota^* \theta` is a contact form, then $`\theta(X_K)` does not vanish at {lean}`ι s`
+({name}`IsNondegenerate.apply_hamiltonianVectorField_ne_zero`), and the differential of {lean}`ι`
+sends the Reeb vector field of $`\iota^* \theta` to $`X_K / \theta(X_K)`. -/
 theorem IsNondegenerate.mfderiv_reebVectorField_mpullback (hσ : σ.IsNondegenerate)
     {θ : SmoothForm I M ℝ 1} {ι : S → M} (hι : ContMDiff J I ∞ ι)
     (hα : (SmoothForm.mpullback ι hι θ).IsContactForm) {K : M → ℝ} {s : S}
@@ -190,13 +198,14 @@ variable [IsManifold J ∞ S]
 
 variable [BoundarylessManifold I M] [T2Space M] [BoundarylessManifold J S] [CompactSpace S]
 
-/-- **Closed characteristics of a compact hypersurface of contact type are closed Reeb orbits.**
-Let `σ` be a nondegenerate two-form, `θ` a one-form with `dθ = -σ` along `ι`, and `ι : S → M` an
-injective smooth map from a compact manifold whose tangent images are the kernels of `dK`, for a
-`C²` function `K`, and along which `ι^* θ` is a contact form. Then every periodic integral curve
-`δ` of `X_K`, of nonzero period, starting on the image of `ι` is a closed Reeb orbit of `ι^* θ`
-run at another speed: `δ = ι ∘ γ ∘ ψ` for a periodic integral curve `γ` of the Reeb field, of
-nonzero period, and a homeomorphism `ψ` of `ℝ` fixing `0`. -/
+/-- *Closed characteristics of a compact hypersurface of contact type are closed Reeb orbits.* Let
+{lean}`σ` be a nondegenerate two-form, {lean}`θ` a one-form with $`d\theta = -\sigma` along
+{lean}`ι`, and $`\iota : S \to M` an injective smooth map from a compact manifold whose tangent
+images are the kernels of $`dK`, for a $`C^2` function {lean}`K`, and along which $`\iota^* \theta`
+is a contact form. Then every periodic integral curve {lean}`δ` of $`X_K`, of nonzero period,
+starting on the image of {lean}`ι` is a closed Reeb orbit of $`\iota^* \theta` run at another speed:
+$`\delta = \iota \circ \gamma \circ \psi` for a periodic integral curve $`\gamma` of the Reeb field,
+of nonzero period, and a homeomorphism $`\psi` of $`\mathbb{R}` fixing $`0`. -/
 theorem IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq
     (hσ : σ.IsNondegenerate) {θ : SmoothForm I M ℝ 1} {ι : S → M} (hι : ContMDiff J I ∞ ι)
     (hιi : Function.Injective ι) (hα : (SmoothForm.mpullback ι hι θ).IsContactForm)

@@ -9,27 +9,31 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Standard
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic oscillator flow
 
-`TauCeti.oscillatorEvolution` is the evolution of the Hamiltonian `(q² + p²) / 2` on the
-standard symplectic plane. It is smooth jointly in time and initial point, satisfies the flow
-law, is inverted by reversing time, and preserves the standard symplectic form. Its velocity
-is `(p, -q)`, the Hamiltonian vector field of the oscillator energy. As a family of linear maps
-it is `R(t) = cos t · 1 + sin t · A` (`TauCeti.oscillatorEvolution_eq_cos_smul_add_sin_smul`)
-and solves the variational equation `R' = A R` for its generator `A = [[0, 1], [-1, 0]]`
-(`TauCeti.hasDerivAt_oscillatorEvolution_comp`).
+{forward}`TauCeti.oscillatorEvolution` is the evolution of the Hamiltonian $`(q^2 + p^2) / 2` on the
+standard symplectic plane. It is smooth jointly in time and initial point, satisfies the flow law,
+is inverted by reversing time, and preserves the standard symplectic form. Its velocity is
+$`(p, -q)`, the Hamiltonian vector field of the oscillator energy. As a family of linear maps it is
+$`R(t) = \cos t \cdot 1 + \sin t \cdot A`
+({forward}`TauCeti.oscillatorEvolution_eq_cos_smul_add_sin_smul`) and solves the variational
+equation $`R' = A R` for its generator $`A = [[0, 1], [-1, 0]]`
+({forward}`TauCeti.hasDerivAt_oscillatorEvolution_comp`).
 
-More generally, `TauCeti.oscillatorHamiltonian m ν` is the energy `p² / (2m) + m ν² q² / 2` of a
-harmonic oscillator of mass `m` and angular frequency `ν`, and
-`TauCeti.stdSymplecticForm_hamiltonianVectorField_oscillatorHamiltonian` states its Hamilton's
-equations `q' = p / m`, `p' = -m ν² q`. For nonzero mass and frequency the energy vanishes only
-at the equilibrium `0` (`TauCeti.oscillatorHamiltonian_eq_zero_iff`).
+More generally, {forward_lean}`TauCeti.oscillatorHamiltonian m ν` is the energy
+$`p^2 / (2m) + m \nu^2 q^2 / 2` of a harmonic oscillator of mass $`m` and angular frequency $`\nu`,
+and {forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_oscillatorHamiltonian` states its
+Hamilton's equations $`q' = p / m`, $`p' = -m \nu^2 q`. For nonzero mass and frequency the energy
+vanishes only at the equilibrium $`0` ({forward}`TauCeti.oscillatorHamiltonian_eq_zero_iff`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, §§15 and 40.
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, §§15 and 40.
 -/
 
 public section
@@ -40,7 +44,7 @@ namespace TauCeti
 
 open ContinuousLinearMap
 
-/-- The time-`t` evolution of the unit harmonic oscillator. -/
+/-- The time-{lean}`t` evolution of the unit harmonic oscillator. -/
 def oscillatorEvolution (t : ℝ) : (ℝ × ℝ) →L[ℝ] ℝ × ℝ :=
   (Real.cos t • fst ℝ ℝ ℝ + Real.sin t • snd ℝ ℝ ℝ).prod
     (-Real.sin t • fst ℝ ℝ ℝ + Real.cos t • snd ℝ ℝ ℝ)
@@ -54,7 +58,7 @@ theorem oscillatorEvolution_apply (t : ℝ) (x : ℝ × ℝ) :
 theorem oscillatorEvolution_zero (x : ℝ × ℝ) : oscillatorEvolution 0 x = x := by
   simp [oscillatorEvolution_apply]
 
-/-- Evolution for a quarter period is the quarter turn `(q, p) ↦ (p, -q)`. -/
+/-- Evolution for a quarter period is the quarter turn $`(q, p) \mapsto (p, -q)`. -/
 @[simp]
 theorem oscillatorEvolution_pi_div_two_apply (x : ℝ × ℝ) :
     oscillatorEvolution (Real.pi / 2) x = (x.2, -x.1) := by
@@ -79,7 +83,7 @@ theorem contDiff_oscillatorEvolution {n : WithTop ℕ∞} :
       ((((Real.contDiff_sin.comp contDiff_fst).neg).mul contDiff_snd.fst).add
         ((Real.contDiff_cos.comp contDiff_fst).mul contDiff_snd.snd))
 
-/-- The evolution solves `q' = p`, `p' = -q` at every time. -/
+/-- The evolution solves $`q' = p`, $`p' = -q` at every time. -/
 theorem hasDerivAt_oscillatorEvolution (t : ℝ) (x : ℝ × ℝ) :
     HasDerivAt (fun s ↦ oscillatorEvolution s x)
       ((oscillatorEvolution t x).2, -(oscillatorEvolution t x).1) t := by
@@ -90,15 +94,15 @@ theorem hasDerivAt_oscillatorEvolution (t : ℝ) (x : ℝ × ℝ) :
       ((((Real.hasDerivAt_sin t).neg).mul_const x.1).add
         ((Real.hasDerivAt_cos t).mul_const x.2))
 
-/-- The evolution is `R(t) = cos t · 1 + sin t · A` for the generator `A = [[0, 1], [-1, 0]]`,
-`A (q, p) = (p, -q)`. -/
+/-- The evolution is $`R(t) = \cos t \cdot 1 + \sin t \cdot A` for the generator
+$`A = [[0, 1], [-1, 0]]`, $`A(q, p) = (p, -q)`. -/
 theorem oscillatorEvolution_eq_cos_smul_add_sin_smul (t : ℝ) :
     oscillatorEvolution t = Real.cos t • ContinuousLinearMap.id ℝ (ℝ × ℝ) +
       Real.sin t • (snd ℝ ℝ ℝ).prod (-fst ℝ ℝ ℝ) := by
   ext <;> simp [oscillatorEvolution_apply, add_comm]
 
-/-- **The variational equation of the oscillator.** As a family of linear maps, the evolution
-`R(t)` solves `R' = A R` for its generator `A = [[0, 1], [-1, 0]]`. -/
+/-- *The variational equation of the oscillator.* As a family of linear maps, the evolution
+$`R(t)` solves $`R' = A R` for its generator $`A = [[0, 1], [-1, 0]]`. -/
 theorem hasDerivAt_oscillatorEvolution_comp (t : ℝ) :
     HasDerivAt oscillatorEvolution (((snd ℝ ℝ ℝ).prod (-fst ℝ ℝ ℝ)).comp (oscillatorEvolution t))
       t := by
@@ -108,7 +112,7 @@ theorem hasDerivAt_oscillatorEvolution_comp (t : ℝ) :
     (Filter.Eventually.of_forall oscillatorEvolution_eq_cos_smul_add_sin_smul)).congr_deriv
       (ContinuousLinearMap.ext fun x ↦ Prod.ext ?_ ?_) <;> simp [oscillatorEvolution_apply]
 
-/-- Hamilton's vector field of the oscillator energy is `(p, -q)`. -/
+/-- Hamilton's vector field of the oscillator energy is $`(p, -q)`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_oscillator (x : ℝ × ℝ) :
     (stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (fun y ↦ (y.1 ^ 2 + y.2 ^ 2) / 2) x = (x.2, -x.1) := by
@@ -137,8 +141,9 @@ theorem stdSymplecticForm_oscillatorEvolution (t : ℝ) (u v : ℝ × ℝ) :
 
 /-! ### Mass and frequency: the Hamiltonian and Hamilton's equations -/
 
-/-- The energy `H(q, p) = p² / (2m) + m ν² q² / 2` of a harmonic oscillator of mass `m` and angular
-frequency `ν`, on the phase space `ℝ × ℝ` of positions and momenta. -/
+/-- The energy $`H(q, p) = p^2 / (2m) + m \nu^2 q^2 / 2` of a harmonic oscillator of mass {lean}`m`
+and angular frequency {lean}`ν`, on the phase space $`\mathbb{R} \times \mathbb{R}` of positions and
+momenta. -/
 def oscillatorHamiltonian (m ν : ℝ) (x : ℝ × ℝ) : ℝ :=
   x.2 ^ 2 / (2 * m) + m * ν ^ 2 * x.1 ^ 2 / 2
 
@@ -150,7 +155,7 @@ theorem oscillatorHamiltonian_apply (m ν : ℝ) (x : ℝ × ℝ) :
 theorem oscillatorHamiltonian_zero (m ν : ℝ) : oscillatorHamiltonian m ν 0 = 0 := by
   simp [oscillatorHamiltonian_apply]
 
-/-- For nonzero mass and frequency, the equilibrium `0` is the only state of zero energy. -/
+/-- For nonzero mass and frequency, the equilibrium $`0` is the only state of zero energy. -/
 theorem oscillatorHamiltonian_eq_zero_iff {m ν : ℝ} (hm : m ≠ 0) (hν : ν ≠ 0) {x : ℝ × ℝ} :
     oscillatorHamiltonian m ν x = 0 ↔ x = 0 := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ hx ▸ oscillatorHamiltonian_zero m ν⟩
@@ -164,7 +169,7 @@ theorem oscillatorHamiltonian_eq_zero_iff {m ν : ℝ} (hm : m ≠ 0) (hν : ν 
   simp only [pow_eq_zero_iff two_ne_zero, mul_eq_zero, hm, hν, false_or] at hp hq
   exact Prod.ext hq hp
 
-/-- The derivative of the oscillator energy at `(q, p)` is `m ν² q dq + (p / m) dp`. -/
+/-- The derivative of the oscillator energy at $`(q, p)` is $`m \nu^2 q dq + (p / m) dp`. -/
 theorem hasFDerivAt_oscillatorHamiltonian (m ν : ℝ) (x : ℝ × ℝ) :
     HasFDerivAt (oscillatorHamiltonian m ν)
       ((m * ν ^ 2 * x.1) • fst ℝ ℝ ℝ + (x.2 / m) • snd ℝ ℝ ℝ) x := by
@@ -185,7 +190,7 @@ theorem contDiff_oscillatorHamiltonian {n : WithTop ℕ∞} (m ν : ℝ) :
     from funext (oscillatorHamiltonian_apply m ν)]
   fun_prop
 
-/-- **Hamilton's equations** of the harmonic oscillator: `q' = p / m`, `p' = -m ν² q`. -/
+/-- *Hamilton's equations* of the harmonic oscillator: $`q' = p / m`, $`p' = -m \nu^2 q`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_oscillatorHamiltonian (m ν : ℝ) (x : ℝ × ℝ) :
     (stdSymplecticForm (V := ℝ)).hamiltonianVectorField (oscillatorHamiltonian m ν) x =
       (x.2 / m, -(m * ν ^ 2 * x.1)) := by

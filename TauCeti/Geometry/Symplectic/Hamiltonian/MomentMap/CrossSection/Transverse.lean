@@ -9,42 +9,48 @@ public import TauCeti.Geometry.Manifold.GroupAction.Slice.Theorem
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Submanifold
 import TauCeti.Geometry.Manifold.GroupAction.TransverseSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit directions transverse to a symplectic cross-section
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, let `S` be a subspace of `𝔤`, and let
-`Y = {x ∈ U | μ(x) ∈ S°}` be a regular cross-section of an open set `U`, with the submanifold
-structure `TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. At a point `z ∈ Y` where
-the Kirillov form of `μ(z)` is nondegenerate on `S`, the orbit directions `S · z` form a
-symplectic subspace whose `σ`-orthogonal is `T_z Y`, so `T_z M = S · z ⊕ T_z Y`. Hence the
-differential `(ξ, v) ↦ ξ_M(z) + v` at `(1, z)` of the map `(g, y) ↦ g • y` from `G × Y` to `M` is
-onto (`surjective_mfderiv_smul_crossSection`; the declarations named in this file are in the
-namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, let $`S` be a subspace of
+$`\mathfrak{g}`, and let $`Y = \{x \in U \mid \mu(x) \in S^\circ\}` be a regular cross-section of an
+open set $`U`, with the submanifold structure
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`. At a point $`z \in Y` where the
+Kirillov form of $`\mu(z)` is nondegenerate on $`S`, the orbit directions $`S \cdot z` form a
+symplectic subspace whose $`\sigma`-orthogonal is $`T_z Y`, so $`T_z M = S \cdot z \oplus T_z Y`.
+Hence the differential $`(\xi, v) \mapsto \xi_M(z) + v` at $`(1, z)` of the map
+$`(g, y) \mapsto g \cdot y` from $`G \times Y` to $`M` is onto
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.surjective_mfderiv_smul_crossSection)}`surjective_mfderiv_smul_crossSection`;
+the declarations named in this file are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
 
-If a closed subgroup `K` of `G`, with a Lie group structure acting smoothly on `G`, acts smoothly
-on `Y` through its inclusion into `G`, if these Kirillov forms are nondegenerate at every point
-of `Y`, and if `dim K + dim S = dim G`, then the dimensions of `G ×_K Y` and `M` agree and the
-action map `[g, y] ↦ g • y` from `G ×_K Y` to `M` is a local diffeomorphism
-(`isLocalDiffeomorph_liftRightTranslation_crossSection`).
-This covers both the principal cross-section `G ×_T Y → M` over the open Weyl chamber and the
-cross-sections `G ×_{G_p} Y_p → M` at the walls.
+If a closed subgroup $`K` of $`G`, with a Lie group structure acting smoothly on $`G`, acts smoothly
+on $`Y` through its inclusion into $`G`, if these Kirillov forms are nondegenerate at every point of
+$`Y`, and if $`\dim K + \dim S = \dim G`, then the dimensions of $`G \times_K Y` and $`M` agree and
+the action map $`[g, y] \mapsto g \cdot y` from $`G \times_K Y` to $`M` is a local diffeomorphism
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection)}`isLocalDiffeomorph_liftRightTranslation_crossSection`).
+This covers both the principal cross-section $`G \times_T Y \to M` over the open Weyl chamber and
+the cross-sections $`G \times_{G_p} Y_p \to M` at the walls.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `surjective_mfderiv_smul_crossSection`: the differential at `(1, z)` of `(g, y) ↦ g • y` is
-  onto.
-* `isLocalDiffeomorph_liftRightTranslation_crossSection`: `G ×_K Y → M` is a local
-  diffeomorphism when `dim K + dim S = dim G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.surjective_mfderiv_smul_crossSection)}`surjective_mfderiv_smul_crossSection`:
+  the differential at $`(1, z)` of $`(g, y) \mapsto g \cdot y` is onto.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection)}`isLocalDiffeomorph_liftRightTranslation_crossSection`:
+  $`G \times_K Y \to M` is a local diffeomorphism when $`\dim K + \dim S = \dim G`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015).
 -/
 
@@ -74,11 +80,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {n : ℕ}
 
 include hσ in
-/-- **Orbit directions and a cross-section span the tangent space.** Let `z` be a point of a
-regular cross-section `Y = {x ∈ U | μ(x) ∈ S°}`, with the manifold structure of
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, at which the Kirillov form of `μ(z)`
-is nondegenerate on `S`. Then the differential at `(1, z)` of the map `(g, y) ↦ g • y` from
-`G × Y` to `M` is onto: it is `(ξ, v) ↦ ξ_M(z) + v`, and `T_z M = S · z ⊕ T_z Y`. -/
+/-- *Orbit directions and a cross-section span the tangent space.* Let {lean}`z` be a point of a
+regular cross-section $`Y = \{x \in U \mid \mu(x) \in S^\circ\}`, with the manifold structure of
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, at which the Kirillov form of
+$`\mu(z)` is nondegenerate on {lean}`S`. Then the differential at $`(1, z)` of the map
+$`(g, y) \mapsto g \cdot y` from $`G \times Y` to {lean}`M` is onto: it is
+$`(\xi, v) \mapsto \xi_M(z) + v`, and $`T_z M = S \cdot z \oplus T_z Y`. -/
 theorem surjective_mfderiv_smul_crossSection {U : TopologicalSpace.Opens M}
     (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
     (hn : finrank ℝ E' - finrank ℝ S = n) (z : {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator})
@@ -108,13 +115,14 @@ variable [I.Boundaryless] [T2Space M] {K : Subgroup G} [IsClosed (K : Set G)]
   [LieGroup 𝓘(ℝ, F) ∞ K] [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G]
 
 include hσ in
-/-- **The action map `G ×_K Y → M` is a local diffeomorphism.** Let `Y = {x ∈ U | μ(x) ∈ S°}` be a
-regular cross-section of an open set `U`, with the manifold structure of
-`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, such that the Kirillov form of
-`μ(y)` is nondegenerate on `S` at every point `y ∈ Y`. Let a closed subgroup `K`, with a Lie group
-structure acting smoothly on `G` and `dim K + dim S = dim G`, act smoothly on `Y`, and let
-`ι : Y → M` be the inclusion, equivariant along the inclusion `K → G`. Then the action map
-`[g, y] ↦ g • ι y` of the balanced product `G ×_K Y` is a local diffeomorphism into `M`. -/
+/-- *The action map $`G \times_K Y \to M` is a local diffeomorphism.* Let
+$`Y = \{x \in U \mid \mu(x) \in S^\circ\}` be a regular cross-section of an open set {lean}`U`, with
+the manifold structure of {name}`TauCeti.SmoothTwoForm.IsMomentMap.crossSectionChartedSpace`, such
+that the Kirillov form of $`\mu(y)` is nondegenerate on {lean}`S` at every point $`y \in Y`. Let a
+closed subgroup {lean}`K`, with a Lie group structure acting smoothly on {lean}`G` and
+$`\dim K + \dim S = \dim G`, act smoothly on $`Y`, and let $`\iota : Y \to M` be the inclusion,
+equivariant along the inclusion $`K \to G`. Then the action map $`[g, y] \mapsto g \cdot \iota y` of
+the balanced product $`G \times_K Y` is a local diffeomorphism into {lean}`M`. -/
 theorem isLocalDiffeomorph_liftRightTranslation_crossSection {U : TopologicalSpace.Opens M}
     (hreg : ∀ x ∈ U, μ x ∈ S.dualAnnihilator → Surjective (S.dualRestrict ∘ₗ h.differential x))
     (hn : finrank ℝ E' - finrank ℝ S = n) [MulAction K {x : M // x ∈ U ∧ μ x ∈ S.dualAnnihilator}]

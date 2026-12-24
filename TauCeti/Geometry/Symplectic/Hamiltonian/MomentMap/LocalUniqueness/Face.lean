@@ -8,72 +8,79 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Face
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Fiber
 import TauCeti.Analysis.Convex.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local data of a symplectic toric manifold over a point of its moment polytope
 
-Let a compact commutative Lie group `G` act smoothly and effectively on a compact connected
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ : M → 𝔤*` and
-`dim M = 2 dim G`: a symplectic toric manifold. Its moment polytope is `Δ = conv μ(M)`, which is
-`μ(M)` itself by the convexity theorem. This file shows that near a point `μ(x)` the polytope is
-the translated local cone of Hilgert, Neeb and Plank,
+Let a compact commutative Lie group $`G` act smoothly and effectively on a compact connected
+symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*` and $`\dim M = 2 \dim G`: a symplectic toric manifold. Its moment
+polytope is $`\Delta = \operatorname{conv} \mu(M)`, which is $`\mu(M)` itself by the convexity
+theorem. This file shows that near a point $`\mu(x)` the polytope is the translated local cone of
+Hilgert, Neeb and Plank,
 
-`Δ = μ(x) + C_x` near `μ(x)`
+$`\Delta = \mu(x) + C_x` near $`\mu(x)`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.convexHull_range_eventuallyEq_vadd_localCone`), where
-the local cone `C_x` (`TauCeti.localCone`) consists of the covectors whose values on the isotropy
-algebra `𝔤_x` are half the Hessians at `x` of the components `μ^ξ`, `ξ ∈ 𝔤_x`, on a single tangent
-vector. The moment map sends the neighbourhoods of `x` onto the neighbourhoods of `μ(x)` in
-`μ(x) + C_x` (`TauCeti.SmoothTwoForm.IsMomentMap.map_nhds_eq_nhdsWithin_vadd_localCone`); since the
-fibre of `μ` through `x` is the orbit of `x`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimage_singleton_eq_orbit`) and `μ` is invariant,
-compactness of `M` makes every point of `M` with image near `μ(x)` a translate of a point near `x`.
-So the image of all of `M` near `μ(x)` is the image of a neighbourhood of `x`.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.convexHull_range_eventuallyEq_vadd_localCone`),
+where the local cone $`C_x` ({name}`TauCeti.localCone`) consists of the covectors whose values on
+the isotropy algebra $`\mathfrak{g}_x` are half the Hessians at $`x` of the components $`\mu^{\xi}`,
+$`\xi \in \mathfrak{g}_x`, on a single tangent vector. The moment map sends the neighbourhoods of
+$`x` onto the neighbourhoods of $`\mu(x)` in $`\mu(x) + C_x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.map_nhds_eq_nhdsWithin_vadd_localCone`); since the fibre
+of $`\mu` through $`x` is the orbit of $`x`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.preimage_singleton_eq_orbit`) and $`\mu` is
+invariant, compactness of $`M` makes every point of $`M` with image near $`\mu(x)` a translate of a
+point near $`x`. So the image of all of $`M` near $`\mu(x)` is the image of a neighbourhood of $`x`.
 
 Consequently the polytope near a value determines the linear data of the action over it. Let
-`(M₁, σ₁, μ₁)` and `(M₂, σ₂, μ₂)` be two symplectic toric manifolds for the same group, and let
-`x₁ ∈ M₁` and `x₂ ∈ M₂` have the same image `c = μ₁(x₁) = μ₂(x₂)`, near which the two polytopes
-agree. Then:
+$`(M_1, \sigma_1, \mu_1)` and $`(M_2, \sigma_2, \mu_2)` be two symplectic toric manifolds for the
+same group, and let $`x_1 \in M_1` and $`x_2 \in M_2` have the same image
+$`c = \mu_1(x_1) = \mu_2(x_2)`, near which the two polytopes agree. Then:
 
-* **the local cones agree**, `C_{x₁} = C_{x₂}`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`):
-  the translated cones `c + C_{x₁}` and `c + C_{x₂}` agree near `c`, and the local cones are cones
-  (`TauCeti.smul_mem_localCone`), so they agree everywhere (`TauCeti.eq_of_vadd_eventuallyEq`);
-* **the isotropy algebras and the stabilizers agree**, `𝔤_{x₁} = 𝔤_{x₂}` and `G_{x₁} = G_{x₂}`, for
-  a connected group
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.isotropy_eq_of_convexHull_range_eventuallyEq`,
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData.stabilizer_eq_of_convexHull_range_eventuallyEq`):
-  the isotropy algebra of a point is the annihilator of the two-sided directions of the polytope
-  at its image (`TauCeti.SmoothTwoForm.IsMomentMap.mem_isotropy_iff_forall`), and the two-sided
+* *the local cones agree*, $`C_{x_1} = C_{x_2}`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`):
+  the translated cones $`c + C_{x_1}` and $`c + C_{x_2}` agree near $`c`, and the local cones are
+  cones ({name}`TauCeti.smul_mem_localCone`), so they agree everywhere
+  ({name}`TauCeti.eq_of_vadd_eventuallyEq`);
+* *the isotropy algebras and the stabilizers agree*, $`\mathfrak{g}_{x_1} = \mathfrak{g}_{x_2}` and
+  $`G_{x_1} = G_{x_2}`, for a connected group
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.isotropy_eq_of_convexHull_range_eventuallyEq`,
+  {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.stabilizer_eq_of_convexHull_range_eventuallyEq`):
+  the isotropy algebra of a point is the annihilator of the two-sided directions of the polytope at
+  its image ({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_isotropy_iff_forall`), and the two-sided
   directions only depend on the polytope near that image
-  (`StarConvex.exists_add_sub_smul_mem_of_eventuallyEq`). This comparison only uses
-  `dim M ≤ 2 dim G`, and is stated for manifolds modelled on their model vector spaces, as is that
-  characterization.
+  ({name}`StarConvex.exists_add_sub_smul_mem_of_eventuallyEq`). This comparison only uses
+  $`\dim M \le 2 \dim G`, and is stated for manifolds modelled on their model vector spaces, as is
+  that characterization.
 
 These are the comparisons of the linear data at two points over the same point of a face of the
 polytope, the first step of the local models over the faces in the uniqueness half of Delzant's
 classification. At a vertex the stabilizer is the whole group and the comparison of the weights is
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Basic")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`.
 The local model at every point of the polytope, which combines these comparisons, is
-`exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`, in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Slice")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `convexHull_range_eventuallyEq_vadd_localCone`: near `μ(x)` the moment polytope is
-  `μ(x) + C_x`.
-* `localCone_eq_of_convexHull_range_eventuallyEq`: polytopes agreeing near a common value give
-  equal local cones there.
-* `isotropy_eq_of_convexHull_range_eventuallyEq`, `stabilizer_eq_of_convexHull_range_eventuallyEq`:
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.convexHull_range_eventuallyEq_vadd_localCone)}`convexHull_range_eventuallyEq_vadd_localCone`:
+  near $`\mu(x)` the moment polytope is $`\mu(x) + C_x`.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq)}`localCone_eq_of_convexHull_range_eventuallyEq`:
+  polytopes agreeing near a common value give equal local cones there.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.isotropy_eq_of_convexHull_range_eventuallyEq)}`isotropy_eq_of_convexHull_range_eventuallyEq`,
+  {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.stabilizer_eq_of_convexHull_range_eventuallyEq)}`stabilizer_eq_of_convexHull_range_eventuallyEq`:
   they give equal isotropy algebras and equal stabilizers.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Theorem 4.1 (the local cones of a moment map).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (uniqueness by gluing local models
@@ -104,11 +111,12 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   [CompactSpace M] [PreconnectedSpace M] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
   [FaithfulSMul G M] {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The moment polytope near a point is the translated local cone.** Let a compact commutative
-Lie group `G` act smoothly and effectively on a compact connected symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with invariant moment map `μ` and `dim M = 2 dim G`. Then near
-`μ(x)` the moment polytope `conv μ(M)`, read in the continuous dual `𝔤*`, is the translate
-`μ(x) + C_x` of the local cone at `x` (`TauCeti.localCone`). -/
+/-- *The moment polytope near a point is the translated local cone.* Let a compact commutative Lie
+group {lean}`G` act smoothly and effectively on a compact connected symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with invariant moment map {lean}`μ` and
+$`\dim M = 2 \dim G`. Then near $`\mu(x)` the moment polytope $`\operatorname{conv} \mu(M)`, read in
+the continuous dual $`\mathfrak{g}^*`, is the translate $`\mu(x) + C_x` of the local cone at
+{lean}`x` ({name}`TauCeti.localCone`). -/
 theorem convexHull_range_eventuallyEq_vadd_localCone (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     convexHull ℝ (range fun y ↦ (LinearMap.toContinuousLinearMap (μ y) : StrongDual ℝ E))
@@ -168,10 +176,10 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [Finite
   [CompactSpace M₂] [PreconnectedSpace M₂] [MulAction G M₂] [ContMDiffSMul I I₂ ∞ G M₂]
   [FaithfulSMul G M₂] {σ₂ : SmoothTwoForm I₂ M₂} {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Polytopes agreeing near a common value have the same local cones there.** Let `M₁` and `M₂`
-be symplectic toric manifolds for the same compact commutative Lie group `G`, and let `x₁ ∈ M₁` and
-`x₂ ∈ M₂` have the same moment image `c`, near which the two moment polytopes agree. Then the local
-cones at `x₁` and `x₂` are equal. -/
+/-- *Polytopes agreeing near a common value have the same local cones there.* Let {lean}`M₁` and
+{lean}`M₂` be symplectic toric manifolds for the same compact commutative Lie group {lean}`G`, and
+let $`x_1 \in M_1` and $`x_2 \in M_2` have the same moment image $`c`, near which the two moment
+polytopes agree. Then the local cones at {lean}`x₁` and {lean}`x₂` are equal. -/
 theorem localCone_eq_of_convexHull_range_eventuallyEq (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)
@@ -207,11 +215,12 @@ variable [PreconnectedSpace G]
   [FaithfulSMul G M₂] {σ₂ : SmoothTwoForm 𝓘(ℝ, E₂) M₂}
   {μ₂ : M₂ → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Polytopes agreeing near a common value have the same isotropy algebras there.** Let a compact
-connected commutative Lie group `G` act smoothly and effectively on compact connected symplectic
-manifolds `M₁` and `M₂` without boundary, with moment maps `μ₁` and `μ₂` and
-`dim Mⱼ ≤ 2 dim G`, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same moment image `c`, near which
-the two moment polytopes agree. Then the isotropy algebras of `x₁` and `x₂` are equal. -/
+/-- *Polytopes agreeing near a common value have the same isotropy algebras there.* Let a compact
+connected commutative Lie group {lean}`G` act smoothly and effectively on compact connected
+symplectic manifolds {lean}`M₁` and {lean}`M₂` without boundary, with moment maps {lean}`μ₁` and
+{lean}`μ₂` and $`\dim M_j \le 2 \dim G`, and let $`x_1 \in M_1` and $`x_2 \in M_2` have the same
+moment image $`c`, near which the two moment polytopes agree. Then the isotropy algebras of
+{lean}`x₁` and {lean}`x₂` are equal. -/
 theorem isotropy_eq_of_convexHull_range_eventuallyEq (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ ≤ 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)
@@ -245,9 +254,10 @@ theorem isotropy_eq_of_convexHull_range_eventuallyEq (h₁ : σ₁.HamiltonianTo
     h₂.toIsMomentMap.mem_isotropy_iff_forall hσ₂ h₂.mpullback_smul hdim₂]
   simp only [hdir]
 
-/-- **Polytopes agreeing near a common value have the same stabilizers there.** Under the
-hypotheses of `isotropy_eq_of_convexHull_range_eventuallyEq`, the points `x₁` and `x₂` have the
-same stabilizer: both are the image under the exponential map of their common isotropy algebra. -/
+/-- *Polytopes agreeing near a common value have the same stabilizers there.* Under the hypotheses
+of {name}`isotropy_eq_of_convexHull_range_eventuallyEq`, the points {lean}`x₁` and {lean}`x₂` have
+the same stabilizer: both are the image under the exponential map of their common isotropy algebra.
+-/
 theorem stabilizer_eq_of_convexHull_range_eventuallyEq (h₁ : σ₁.HamiltonianTorusData μ₁)
     (hσ₁ : σ₁.IsSymplectic) (hdim₁ : finrank ℝ E₁ ≤ 2 * finrank ℝ E)
     (h₂ : σ₂.HamiltonianTorusData μ₂) (hσ₂ : σ₂.IsSymplectic)

@@ -20,123 +20,142 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Vertex
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Twist
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment twists of Hamiltonian torus actions
 
-Let a commutative Lie group `G` with Lie algebra `𝔤 = E` act on a manifold `M` with a closed
-two-form `σ`, preserving it, with moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`), with the convention `ι_{ξ_M} σ = dμ_ξ`. For a map
-`k : 𝔤* → 𝔤`, the **moment twist**
+Let a commutative Lie group $`G` with Lie algebra $`\mathfrak{g} = E` act on a manifold $`M` with a
+closed two-form $`\sigma`, preserving it, with moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), with the convention
+$`\iota_{\xi_M} \sigma = d\mu_\xi`. For a map $`k : \mathfrak{g}^* \to \mathfrak{g}`, the *moment
+twist*
 
-`φ_k x = exp (k (μ x)) • x`
+$`\varphi_k(x) = \exp(k(\mu(x))) \cdot x`
 
-(`TauCeti.momentTwist`) moves each point by the group element that `k` assigns to its moment value.
-Since `G` is commutative and `μ` is invariant, moment twists preserve `μ`, commute with the action
-and compose by adding, `φ_k ∘ φ_k' = φ_(k + k')`, so each is a bijection with inverse `φ_(-k)`.
+({forward}`TauCeti.momentTwist`) moves each point by the group element that $`k` assigns to its
+moment value. Since $`G` is commutative and $`\mu` is invariant, moment twists preserve $`\mu`,
+commute with the action and compose by adding, $`\varphi_k \circ \varphi_k' = \varphi_{k + k'}`, so
+each is a bijection with inverse $`\varphi_{-k}`.
 
-**Moment twists by gradients are symplectic.** The differential of a moment twist is
-`dφ_k v = d(g •) v + (dk (dμ v))_M`, for `g = exp (k (μ x))` (`TauCeti.mfderiv_momentTwist`). The
-element `g` preserves `σ`, the orbits are isotropic and `σ(ξ_M, d(g •) v) = dμ(v)(ξ)`, so `φ_k`
-pulls `σ` back to
+*Moment twists by gradients are symplectic.* The differential of a moment twist is
+$`d\varphi_k(v) = d(g \cdot)(v) + (\operatorname{dk}(d\mu(v)))_M`, for $`g = \exp(k(\mu(x)))`
+({forward}`TauCeti.mfderiv_momentTwist`). The element $`g` preserves $`\sigma`, the orbits are
+isotropic and $`\sigma(\xi_M, d(g \cdot)(v)) = d\mu(v)(\xi)`, so $`\varphi_k` pulls $`\sigma` back
+to
 
-`σ(v, w) + b' (dk b) - b (dk b')`, where `b = dμ(v)` and `b' = dμ(w)`
+$`\sigma(v, w) + b'(\operatorname{dk}(b)) - b(\operatorname{dk}(b'))`, where $`b = d\mu(v)` and
+$`b' = d\mu(w)`
 
-(`eval₂_mfderiv_momentTwist`). Hence `φ_k` preserves `σ` wherever `dk` is symmetric
-(`eval₂_mfderiv_momentTwist_of_symm`), for instance when `k` is the gradient of a function
-`F : 𝔤* → ℝ`, with `dF_c = (b ↦ b (k c))` (`eval₂_mfderiv_momentTwist_of_hasFDerivAt`).
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist)}`eval₂_mfderiv_momentTwist`).
+Hence $`\varphi_k` preserves $`\sigma` wherever $`\operatorname{dk}` is symmetric
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist_of_symm)}`eval₂_mfderiv_momentTwist_of_symm`),
+for instance when $`k` is the gradient of a function $`F : \mathfrak{g}^* \to \mathbb{R}`, with
+$`dF_c = (b \mapsto b(k(c)))`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist_of_hasFDerivAt)}`eval₂_mfderiv_momentTwist_of_hasFDerivAt`).
 
-**Conversely, near free points of maximal rank these are all.** Let `σ` be symplectic,
-`dim M = 2 dim G`, `G` connected and the action free near `x₀`. If `Φ` is smooth, preserves `σ`,
-commutes with the action and preserves `μ` near `x₀`, and moves `x₀` within its orbit, then near
-`x₀` it is the moment twist by the gradient of a smooth function `F` on a neighbourhood of `μ x₀`
-(`exists_hasFDerivAt_eventually_eq_momentTwist`). The proof uses the angle coordinates
-`Ψ(X, c) = exp X • s c` of an isotropic section `s` through `x₀` (`TauCeti.torusAngleMap`). Since
-`Φ` keeps the action coordinate, `Φ (s c) = exp (k c) • s c` for a smooth `k`, and equivariance
-gives `Φ = φ_k` near `x₀`. The section `Φ ∘ s` is isotropic like `s`, while moving `s` by `k` adds
-`b' (dk b) - b (dk b')` to its pulled back form
-(`eval₂_mfderiv_torusAngleMap_section`), so `dk` is symmetric and `k` is a gradient on a ball
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`, in the root namespace).
+*Conversely, near free points of maximal rank these are all.* Let $`\sigma` be symplectic,
+$`\dim M = 2 \dim G`, $`G` connected and the action free near $`x_0`. If $`\Phi` is smooth,
+preserves $`\sigma`, commutes with the action and preserves $`\mu` near $`x_0`, and moves $`x_0`
+within its orbit, then near $`x_0` it is the moment twist by the gradient of a smooth function $`F`
+on a neighbourhood of $`\mu x_0`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eventually_eq_momentTwist)}`exists_hasFDerivAt_eventually_eq_momentTwist`).
+The proof uses the angle coordinates $`\Psi(X, c) = \exp X \cdot s c` of an isotropic section $`s`
+through $`x_0` ({name}`TauCeti.torusAngleMap`). Since $`\Phi` keeps the action coordinate,
+$`\Phi(s(c)) = \exp(k(c)) \cdot s(c)` for a smooth $`k`, and equivariance gives $`\Phi = \varphi_k`
+near $`x_0`. The section $`\Phi \circ s` is isotropic like $`s`, while moving $`s` by $`k` adds
+$`b'(\operatorname{dk}(b)) - b(\operatorname{dk}(b'))` to its pulled back form
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_torusAngleMap_section)}`eval₂_mfderiv_torusAngleMap_section`),
+so $`\operatorname{dk}` is symmetric and $`k` is a gradient on a ball
+({name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_symmetric`, in the root
+namespace).
 
-**Globally over star-convex sets of free orbits.** Let `U` be an open star-convex set of moment
-values, all attained, such that the action is free over `U` and every fibre of `μ` over `U` is a
-single orbit. Then every smooth `Φ` over `U` which preserves `σ` and `μ` and commutes with the
-action is the moment twist by the gradient of a smooth function on all of `U`
-(`exists_hasFDerivAt_eqOn_momentTwist`). Since `Φ` preserves the fibres, which are orbits, and
-commutes with the commutative group `G`, it moves each point `x` by a group element `γ (μ x)`
-depending only on `μ x`. By the local result `γ` is near each point `exp ∘ k'` for a smooth `k'`
-with symmetric derivative, so `γ` is continuous. As `U` is simply connected and `exp : 𝔤 → G` is a
-covering map, `γ = exp ∘ k` for a continuous `k` on `U`
-(`TauCeti.exists_continuous_mulInvariantExp_eq`). Near each point `k - k'` is a continuous map into
-the discrete kernel of `exp`, hence constant, so `k` is smooth with symmetric derivative, and on the
-star-convex set `U` it is the gradient of a smooth function.
+*Globally over star-convex sets of free orbits.* Let $`U` be an open star-convex set of moment
+values, all attained, such that the action is free over $`U` and every fibre of $`\mu` over $`U` is
+a single orbit. Then every smooth $`\Phi` over $`U` which preserves $`\sigma` and $`\mu` and
+commutes with the action is the moment twist by the gradient of a smooth function on all of $`U`
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist)}`exists_hasFDerivAt_eqOn_momentTwist`).
+Since $`\Phi` preserves the fibres, which are orbits, and commutes with the commutative group $`G`,
+it moves each point $`x` by a group element $`\gamma(\mu(x))` depending only on $`\mu x`. By the
+local result $`\gamma` is near each point $`\exp \circ k'` for a smooth $`k'` with symmetric
+derivative, so $`\gamma` is continuous. As $`U` is simply connected and $`\exp : \mathfrak{g} \to G`
+is a covering map, $`\gamma = \exp \circ k` for a continuous $`k` on $`U`
+({name}`TauCeti.exists_continuous_mulInvariantExp_eq`). Near each point $`k - k'` is a continuous
+map into the discrete kernel of $`\exp`, hence constant, so $`k` is smooth with symmetric
+derivative, and on the star-convex set $`U` it is the gradient of a smooth function.
 
 For a symplectic toric manifold the action is free over the interior of the moment polytope, each
-fibre of the moment map is a single orbit (`apply_eq_apply_iff_exists_smul_eq`), and the polytope is
-the image of the moment map. So over every open star-convex subset of the interior of the
-polytope, every equivariant symplectomorphism preserving the moment map is a moment twist by a
-gradient (`exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range`). In the
-uniqueness half of Delzant's classification, local equivariant symplectomorphisms between two toric
-manifolds over the faces of the polytope are glued, and over the interior two of them differ by
-such an automorphism.
+fibre of the moment map is a single orbit
+({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq)}`apply_eq_apply_iff_exists_smul_eq`),
+and the polytope is the image of the moment map. So over every open star-convex subset of the
+interior of the polytope, every equivariant symplectomorphism preserving the moment map is a moment
+twist by a gradient
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range)}`exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range`).
+In the uniqueness half of Delzant's classification, local equivariant symplectomorphisms between two
+toric manifolds over the faces of the polytope are glued, and over the interior two of them differ
+by such an automorphism.
 
-**Near the fixed points of a symplectic toric manifold.** The same holds near a fixed point `p`,
-where the action is not free: if `Φ` is smooth, preserves `σ`, commutes with the action and
-preserves `μ` near `p`, and fixes `p`, then near `p` it is the moment twist by the gradient of a
-smooth function on a neighbourhood of `μ p`
-(`exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`). In a weight chart at `p`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) the torus acts by rotating the
-coordinates of `ℂⁿ` by its characters, the form is the standard one and `μ = μ p + μ_α` for the
-moment map `μ_α` of the weight model, whose weights `α` form a basis of `𝔤*`
-(`TauCeti.bijective_pi_of_mfderiv_eq`). Read in this chart, `Φ` is an automorphism of the weight
-model, hence a rotation by the gradient of a smooth function of `μ_α`
-(`TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`), and rotations in the chart are
-the action of `exp` of the corresponding element of `𝔤`. These are the automorphisms of the local
-models at the vertices of the moment polytope, which govern the comparison of local isomorphisms
-of toric manifolds near the vertices.
+*Near the fixed points of a symplectic toric manifold.* The same holds near a fixed point $`p`,
+where the action is not free: if $`\Phi` is smooth, preserves $`\sigma`, commutes with the action
+and preserves $`\mu` near $`p`, and fixes $`p`, then near $`p` it is the moment twist by the
+gradient of a smooth function on a neighbourhood of $`\mu p`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints)}`exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). In a weight chart at $`p`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) the torus acts by rotating the
+coordinates of $`\mathbb{C}^n` by its characters, the form is the standard one and
+$`\mu = \mu p + \mu_{\alpha}` for the moment map $`\mu_{\alpha}` of the weight model, whose weights
+$`\alpha` form a basis of $`\mathfrak{g}^*` ({name}`TauCeti.bijective_pi_of_mfderiv_eq`). Read in
+this chart, $`\Phi` is an automorphism of the weight model, hence a rotation by the gradient of a
+smooth function of $`\mu_{\alpha}`
+({name}`TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`), and rotations in the chart
+are the action of $`\exp` of the corresponding element of $`\mathfrak{g}`. These are the
+automorphisms of the local models at the vertices of the moment polytope, which govern the
+comparison of local isomorphisms of toric manifolds near the vertices.
 
-Unqualified names above are in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+Unqualified names above are in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
 ## Main definitions
 
-* `TauCeti.momentTwist I G μ k`: the moment twist `x ↦ exp (k (μ x)) • x`.
+* {forward}`TauCeti.momentTwist`, applied to $`I`, $`G`, $`\mu` and $`k`: the moment twist
+  $`x \mapsto \exp(k(\mu(x))) \cdot x`.
 
 ## Main results
 
-* `TauCeti.mfderiv_momentTwist`: the differential of a moment twist.
-* `TauCeti.momentTwist_smul`, `TauCeti.momentTwist_momentTwist`: moment twists of an invariant
-  moment map are equivariant and compose by adding.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist`: the pullback of `σ` by a
-  moment twist.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist_of_hasFDerivAt`: moment
-  twists by gradients are symplectic.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eventually_eq_momentTwist`: near
-  free points of maximal rank, equivariant symplectomorphisms preserving the moment map are moment
-  twists by gradients.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist`: over an open
-  star-convex set of moment values with free orbits as fibres, they are moment twists by gradients
-  on the whole set.
-* `exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range`, in the namespace
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData`: on a symplectic toric manifold, this holds over
-  every open star-convex subset of the interior of the moment polytope.
-* `exists_hasFDerivAt_eq_smul_of_weightChart`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`: read in a weight chart, automorphisms over an open set of
-  moment values are moment twists by gradients near every point `z₀` of the chart with
-  `μ_α z₀ ∈ U`.
-* `exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`: near a fixed point of a symplectic toric manifold,
-  equivariant symplectomorphisms preserving the moment map and fixing the point are moment twists
-  by gradients.
+* {forward}`TauCeti.mfderiv_momentTwist`: the differential of a moment twist.
+* {forward}`TauCeti.momentTwist_smul`, {forward}`TauCeti.momentTwist_momentTwist`: moment twists of
+  an invariant moment map are equivariant and compose by adding.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist`: the pullback of
+  $`\sigma` by a moment twist.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_mfderiv_momentTwist_of_hasFDerivAt`:
+  moment twists by gradients are symplectic.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eventually_eq_momentTwist`:
+  near free points of maximal rank, equivariant symplectomorphisms preserving the moment map are
+  moment twists by gradients.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist`: over an
+  open star-convex set of moment values with free orbits as fibres, they are moment twists by
+  gradients on the whole set.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range)}`exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`: on a symplectic toric
+  manifold, this holds over every open star-convex subset of the interior of the moment polytope.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eq_smul_of_weightChart)}`exists_hasFDerivAt_eq_smul_of_weightChart`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: read in a weight chart, automorphisms
+  over an open set of moment values are moment twists by gradients near every point $`z_0` of the
+  chart with $`\mu_{\alpha} z_0 \in U`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints)}`exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: near a fixed point of a symplectic
+  toric manifold, equivariant symplectomorphisms preserving the moment map and fixing the point are
+  moment twists by gradients.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (uniqueness by gluing local models
   over the faces of the polytope).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 18.4 and 28–29.
 -/
 
@@ -160,16 +179,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
 variable (I G) in
-/-- The **moment twist** `x ↦ exp (k (μ x)) • x` of a map `k : 𝔤* → 𝔤`, for an action of a
-commutative Lie group `G` with Lie algebra `𝔤 = E` on `M` with moment map `μ : M → 𝔤*`: each point
-is moved by the group element that `k` assigns to its moment value. -/
+/-- The *moment twist* $`x \mapsto \exp(k(\mu(x))) \cdot x` of a map
+$`k : \mathfrak{g}^* \to \mathfrak{g}`, for an action of a commutative Lie group {lean}`G` with Lie
+algebra $`\mathfrak{g} = E` on {lean}`M` with moment map $`\mu : M \to \mathfrak{g}^*`: each point
+is moved by the group element that {lean}`k` assigns to its moment value. -/
 def momentTwist (μ : M → Module.Dual ℝ (GroupLieAlgebra I G)) (k : StrongDual ℝ E → E) (x : M) :
     M :=
   mulInvariantExp (I := I) (G := G)
     (k (LinearMap.toContinuousLinearMap (μ x)) : GroupLieAlgebra I G) • x
 
 omit [TopologicalSpace M] in
-/-- The moment twist of `k` moves `x` by `exp (k (μ x))`. -/
+/-- The moment twist of {lean}`k` moves {lean}`x` by $`\exp(k(\mu(x)))`. -/
 @[simp]
 theorem momentTwist_apply (μ : M → Module.Dual ℝ (GroupLieAlgebra I G)) (k : StrongDual ℝ E → E)
     (x : M) :
@@ -178,7 +198,8 @@ theorem momentTwist_apply (μ : M → Module.Dual ℝ (GroupLieAlgebra I G)) (k 
   (rfl)
 
 omit [TopologicalSpace M] in
-/-- The moment twist of `k` fixes every point `x` at whose moment value `k` vanishes. -/
+/-- The moment twist of {lean}`k` fixes every point {lean}`x` at whose moment value {lean}`k`
+vanishes. -/
 theorem momentTwist_apply_of_eq_zero {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
     {k : StrongDual ℝ E → E} {x : M} (hx : k (LinearMap.toContinuousLinearMap (μ x)) = 0) :
     momentTwist I G μ k x = x := by
@@ -194,8 +215,8 @@ theorem momentTwist_zero (μ : M → Module.Dual ℝ (GroupLieAlgebra I G)) :
   funext fun _ ↦ momentTwist_apply_of_eq_zero rfl
 
 omit [FiniteDimensional ℝ E'] [IsManifold I' ∞ M] in
-/-- The moment twist of a map `k` is smooth at `x` when the moment map is smooth at `x` and `k` is
-smooth at `μ x`. -/
+/-- The moment twist of a map {lean}`k` is smooth at {lean}`x` when the moment map is smooth at
+{lean}`x` and {lean}`k` is smooth at {lean}`μ x`. -/
 theorem contMDiffAt_momentTwist {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
     {k : StrongDual ℝ E → E} {x : M} {n : ℕ∞}
     (hμ : ContMDiffAt I' 𝓘(ℝ, StrongDual ℝ E) n
@@ -210,14 +231,15 @@ theorem contMDiffAt_momentTwist {μ : M → Module.Dual ℝ (GroupLieAlgebra I G
     (hexp.prodMk contMDiffAt_id)
 
 omit [FiniteDimensional ℝ E'] [IsManifold I' ∞ M] in
-/-- **The differential of a moment twist.** If the moment map `μ`, read in `𝔤*`, is differentiable
-at `x` and `k` is differentiable at `μ x`, the moment twist `φ x = exp (k (μ x)) • x` has
-differential
+/-- *The differential of a moment twist.* If the moment map {lean}`μ`, read in $`\mathfrak{g}^*`, is
+differentiable at {lean}`x` and {lean}`k` is differentiable at {lean}`μ x`, the moment twist
+$`\varphi(x) = \exp(k(\mu(x))) \cdot x` has differential
 
-`dφ_x v = d(g •)_x v + (dk (dμ_x v))_M (φ x)`, where `g = exp (k (μ x))`.
+$`d\varphi_x(v) = d(g \cdot)_x(v) + (\operatorname{dk}(d\mu_x(v)))_M(\varphi(x))`, where
+$`g = \exp(k(\mu(x)))`.
 
-The first term moves `v` by the group element `g`, and the second is the fundamental vector field
-of the variation of the twisting angle. -/
+The first term moves {lean}`v` by the group element $`g`, and the second is the fundamental vector
+field of the variation of the twisting angle. -/
 theorem mfderiv_momentTwist {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
     {k : StrongDual ℝ E → E} {x : M}
     (hμ : MDifferentiableAt I' 𝓘(ℝ, StrongDual ℝ E)
@@ -272,15 +294,15 @@ theorem apply_momentTwist_eq (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x) (k
   hμ _ x
 
 omit [TopologicalSpace M] in
-/-- **Moment twists are equivariant** for an invariant moment map, since the group is
+/-- *Moment twists are equivariant* for an invariant moment map, since the group is
 commutative. -/
 theorem momentTwist_smul (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x) (k : StrongDual ℝ E → E)
     (g : G) (x : M) : momentTwist I G μ k (g • x) = g • momentTwist I G μ k x := by
   rw [momentTwist_apply, momentTwist_apply, hμ, smul_smul, smul_smul, mul_comm]
 
 omit [TopologicalSpace M] in
-/-- **Moment twists compose by adding their maps**: `φ_k ∘ φ_k' = φ_(k + k')` for an invariant
-moment map. -/
+/-- *Moment twists compose by adding their maps*: $`\varphi_k \circ \varphi_k' = \varphi_{k + k'}`
+for an invariant moment map. -/
 theorem momentTwist_momentTwist (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x)
     (k k' : StrongDual ℝ E → E) (x : M) :
     momentTwist I G μ k (momentTwist I G μ k' x) = momentTwist I G μ (k + k') x := by
@@ -290,14 +312,14 @@ theorem momentTwist_momentTwist (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x)
   exact congrArg (· • x) (GroupLieAlgebra.mulInvariantExp_add (I := I) (G := G) _ _).symm
 
 omit [TopologicalSpace M] in
-/-- For an invariant moment map, the moment twist of `-k` inverts the moment twist of `k`. -/
+/-- For an invariant moment map, the moment twist of $`-k` inverts the moment twist of {lean}`k`. -/
 theorem momentTwist_neg_momentTwist (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x)
     (k : StrongDual ℝ E → E) (x : M) : momentTwist I G μ (-k) (momentTwist I G μ k x) = x := by
   rw [momentTwist_momentTwist hμ, neg_add_cancel, momentTwist_zero, id]
 
 omit [TopologicalSpace M] in
-/-- For an invariant moment map, a moment twist is a bijection of `M`, with inverse the moment
-twist of `-k`. -/
+/-- For an invariant moment map, a moment twist is a bijection of {lean}`M`, with inverse the moment
+twist of $`-k`. -/
 theorem momentTwist_bijective (hμ : ∀ (g : G) (x : M), μ (g • x) = μ x)
     (k : StrongDual ℝ E → E) : Bijective (momentTwist I G μ k) :=
   bijective_iff_has_inverse.2 ⟨momentTwist I G μ (-k), momentTwist_neg_momentTwist hμ k,
@@ -311,13 +333,13 @@ namespace SmoothTwoForm.HamiltonianTorusData
 
 variable {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The symplectic form under a moment twist.** If `k` is differentiable at `μ x`, the moment
-twist `φ` pulls `σ` back at `x` to
+/-- *The symplectic form under a moment twist.* If {lean}`k` is differentiable at {lean}`μ x`, the
+moment twist $`\varphi` pulls {lean}`σ` back at {lean}`x` to
 
-`(φ^* σ)(v, w) = σ(v, w) + b' (dk b) - b (dk b')`, where `b = dμ_x(v)` and `b' = dμ_x(w)` are
-read in `𝔤*`.
+$`(\varphi^* \sigma)(v, w) = \sigma(v, w) + b'(\operatorname{dk}(b)) - b(\operatorname{dk}(b'))`,
+where $`b = d\mu_x(v)` and $`b' = d\mu_x(w)` are read in $`\mathfrak{g}^*`.
 
-The group element `exp (k (μ x))` preserves `σ`, the orbits are isotropic, and the orbit
+The group element $`\exp(k(\mu(x)))` preserves {lean}`σ`, the orbits are isotropic, and the orbit
 directions pair with the moved vectors through the differential of the moment map. -/
 theorem eval₂_mfderiv_momentTwist (h : σ.HamiltonianTorusData μ) {k : StrongDual ℝ E → E}
     {x : M} (hk : DifferentiableAt ℝ k (LinearMap.toContinuousLinearMap (μ x)))
@@ -375,9 +397,9 @@ theorem eval₂_mfderiv_momentTwist (h : σ.HamiltonianTorusData μ) {k : Strong
   rw [e, e]
   ring
 
-/-- **Moment twists with symmetric differential are symplectic.** If `k` is differentiable at `μ x`
-with `b' (dk b) = b (dk b')` for all covectors `b` and `b'`, then the moment twist of `k` pulls `σ`
-back to itself at `x`. -/
+/-- *Moment twists with symmetric differential are symplectic.* If {lean}`k` is differentiable at
+{lean}`μ x` with $`b'(\operatorname{dk}(b)) = b(\operatorname{dk}(b'))` for all covectors $`b` and
+$`b'`, then the moment twist of {lean}`k` pulls {lean}`σ` back to itself at {lean}`x`. -/
 theorem eval₂_mfderiv_momentTwist_of_symm (h : σ.HamiltonianTorusData μ)
     {k : StrongDual ℝ E → E} {x : M}
     (hk : DifferentiableAt ℝ k (LinearMap.toContinuousLinearMap (μ x)))
@@ -391,10 +413,11 @@ theorem eval₂_mfderiv_momentTwist_of_symm (h : σ.HamiltonianTorusData μ)
     hsym (LinearMap.toContinuousLinearMap (h.toIsMomentMap.differential x v) : StrongDual ℝ E),
     add_sub_cancel_right]
 
-/-- **Moment twists by gradients are symplectic.** Let `F : 𝔤* → ℝ` have differential
-`dF_c = (b ↦ b (k c))` near `μ x`, so that `k` is the gradient of `F` read in `𝔤 = 𝔤**`, and let
-`k` be differentiable at `μ x`. Then the moment twist `x ↦ exp (dF (μ x)) • x` pulls `σ` back to
-itself at `x`. -/
+/-- *Moment twists by gradients are symplectic.* Let $`F : \mathfrak{g}^* \to \mathbb{R}` have
+differential $`dF_c = (b \mapsto b(k(c)))` near {lean}`μ x`, so that {lean}`k` is the gradient of
+{lean}`F` read in $`\mathfrak{g} = \mathfrak{g}\cdot\cdot`, and let {lean}`k` be differentiable at
+{lean}`μ x`. Then the moment twist $`x \mapsto \exp(dF(\mu(x))) \cdot x` pulls {lean}`σ` back to
+itself at {lean}`x`. -/
 theorem eval₂_mfderiv_momentTwist_of_hasFDerivAt (h : σ.HamiltonianTorusData μ)
     {k : StrongDual ℝ E → E} {F : StrongDual ℝ E → ℝ} {x : M}
     (hF : ∀ᶠ c in 𝓝 (LinearMap.toContinuousLinearMap (μ x) : StrongDual ℝ E),
@@ -415,11 +438,12 @@ theorem eval₂_mfderiv_momentTwist_of_hasFDerivAt (h : σ.HamiltonianTorusData 
 
 /-! ### Local classification over free points -/
 
-/-- **Moving a section by a map preserving the moment map.** Let `s` be an isotropic section of the
-moment map over an open set `U`, with `dim M = 2 dim G`, and let `Φ` be smooth and preserve the
-moment map near `s c₀`, with `Φ (s c₀) = exp X₀ • s c₀`. Then near `c₀` there is a smooth map `k`
-with `Φ (s c) = exp (k c) • s c`: the angle map identifies a neighbourhood of `Φ (s c₀)` with angle
-and action coordinates, and `Φ` keeps the action coordinate. -/
+/-- *Moving a section by a map preserving the moment map.* Let {lean}`s` be an isotropic section of
+the moment map over an open set {lean}`U`, with $`\dim M = 2 \dim G`, and let {lean}`Φ` be smooth
+and preserve the moment map near {lean}`s c₀`, with $`\Phi(s(c_0)) = \exp(X_0) \cdot s(c_0)`. Then
+near {lean}`c₀` there is a smooth map $`k` with $`\Phi(s(c)) = \exp(k(c)) \cdot s(c)`: the angle map
+identifies a neighbourhood of {lean}`Φ (s c₀)` with angle and action coordinates, and {lean}`Φ`
+keeps the action coordinate. -/
 private theorem exists_eventually_apply_eq_torusAngleMap (h : σ.HamiltonianTorusData μ)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) {s : StrongDual ℝ E → M} {U : Set (StrongDual ℝ E)}
     (hU : IsOpen U) (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E) I' ∞ s U)
@@ -463,11 +487,12 @@ private theorem exists_eventually_apply_eq_torusAngleMap (h : σ.HamiltonianToru
   subst hμr
   exact hr.symm
 
-/-- **The angle function of a symplectic map is a gradient.** Let `s` be an isotropic section of
-the moment map over an open set `U`, and let `Φ` be differentiable at `s c` and preserve `σ` there,
-with `Φ (s c') = exp (k c') • s c'` for `c'` near `c`. Then `b' (dk b) = b (dk b')` at `c`: the
-moved section `Φ ∘ s` is isotropic like `s`, while moving `s` by `k` adds `b' (dk b) - b (dk b')`
-to the pulled back form. -/
+/-- *The angle function of a symplectic map is a gradient.* Let {lean}`s` be an isotropic section of
+the moment map over an open set {lean}`U`, and let {lean}`Φ` be differentiable at {lean}`s c` and
+preserve {lean}`σ` there, with $`\Phi(s(c')) = \exp(k(c')) \cdot s(c')` for $`c'` near {lean}`c`.
+Then $`b'(\operatorname{dk}(b)) = b(\operatorname{dk}(b'))` at {lean}`c`: the moved section
+$`\Phi \circ s` is isotropic like {lean}`s`, while moving {lean}`s` by {lean}`k` adds
+$`b'(\operatorname{dk}(b)) - b(\operatorname{dk}(b'))` to the pulled back form. -/
 private theorem apply_fderiv_eq_of_eventually_apply_eq_torusAngleMap
     (h : σ.HamiltonianTorusData μ) {s : StrongDual ℝ E → M} {U : Set (StrongDual ℝ E)}
     (hU : IsOpen U) (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E) I' ∞ s U)
@@ -496,10 +521,11 @@ private theorem apply_fderiv_eq_of_eventually_apply_eq_torusAngleMap
   rw [hd.mfderiv, ← hfun.eq_of_nhds, hiso, hL c hc b b', add_zero] at hmove
   linarith
 
-/-- **Extending from the section to a neighbourhood.** If `Φ (s c) = exp (k c) • s c` and `Φ`
-commutes with the action at `s c` for `c` near `c₀`, along an isotropic section `s` through `x₀`
-with `dim M = 2 dim G`, then `Φ` is the moment twist of `k` near `x₀`: every point near `x₀` is
-`exp X • s c` for some `X` and `c` near `c₀`. -/
+/-- *Extending from the section to a neighbourhood.* If $`\Phi(s(c)) = \exp(k(c)) \cdot s(c)` and
+{lean}`Φ` commutes with the action at $`s(c)` for $`c` near $`c_0`, along an isotropic section
+{lean}`s` through {lean}`x₀` with $`\dim M = 2 \dim G`, then {lean}`Φ` is the moment twist of
+{lean}`k` near {lean}`x₀`: every point near {lean}`x₀` is $`\exp X \cdot s c` for some $`X` and $`c`
+near $`c_0`. -/
 private theorem eventually_eq_momentTwist_of_eventually (h : σ.HamiltonianTorusData μ)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) {s : StrongDual ℝ E → M} {U : Set (StrongDual ℝ E)}
     (hU : IsOpen U) (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E) I' ∞ s U)
@@ -536,16 +562,18 @@ private theorem eventually_eq_momentTwist_of_eventually (h : σ.HamiltonianTorus
   rw [torusAngleMap_apply] at hr hΦs
   rw [← hr, momentTwist_apply, h.apply_smul_eq, hμs c hcU, hΦg, hΦs, smul_smul, smul_smul, mul_comm]
 
-/-- **Equivariant symplectomorphisms preserving the moment map are moment twists by gradients.**
-Let a connected commutative Lie group `G` act on a symplectic manifold `(M, σ)` of dimension
-`2 dim G`, preserving `σ`, with moment map `μ`, and let the action be free near `x₀`. Let `Φ` be
-smooth near `x₀`, preserve `σ`, commute with the action and preserve the moment map near `x₀`, and
-move `x₀` within its orbit. Then there are an open set `V ∋ μ x₀` of `𝔤*` and a smooth function
-`F` on `V` with differential `dF_c = (b ↦ b (k c))` for a smooth `k : 𝔤* → 𝔤`, such that near `x₀`
+/-- *Equivariant symplectomorphisms preserving the moment map are moment twists by gradients.* Let a
+connected commutative Lie group {lean}`G` act on a symplectic manifold $`(M, \sigma)` of dimension
+$`2 \dim G`, preserving {lean}`σ`, with moment map {lean}`μ`, and let the action be free near
+{lean}`x₀`. Let {lean}`Φ` be smooth near {lean}`x₀`, preserve {lean}`σ`, commute with the action and
+preserve the moment map near {lean}`x₀`, and move {lean}`x₀` within its orbit. Then there are an
+open set $`V \ni \mu x_0` of $`\mathfrak{g}^*` and a smooth function $`F` on $`V` with differential
+$`dF_c = (b \mapsto b(k(c)))` for a smooth $`k : \mathfrak{g}^* \to \mathfrak{g}`, such that near
+{lean}`x₀`
 
-`Φ x = exp (k (μ x)) • x`,
+$`\Phi(x) = \exp(k(\mu(x))) \cdot x`,
 
-the moment twist by the gradient of `F`. -/
+the moment twist by the gradient of $`F`. -/
 theorem exists_hasFDerivAt_eventually_eq_momentTwist [I'.Boundaryless] [T2Space M]
     [PreconnectedSpace G] (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) {x₀ : M}
@@ -610,9 +638,10 @@ theorem exists_hasFDerivAt_eventually_eq_momentTwist [I'.Boundaryless] [T2Space 
 /-! ### Global classification over star-convex sets of free orbits -/
 
 omit [I.Boundaryless] [LieGroup I ∞ G] [T2Space G] [TopologicalSpace M] in
-/-- **The angle function of an equivariant map preserving the moment map.** Over a set `U` of
-moment values whose fibres are orbits, a map `Φ` which preserves `μ` and commutes with the action
-moves every point by a group element `γ (μ x)` depending only on its moment value. -/
+/-- *The angle function of an equivariant map preserving the moment map.* Over a set {lean}`U` of
+moment values whose fibres are orbits, a map {lean}`Φ` which preserves {lean}`μ` and commutes with
+the action moves every point by a group element $`\gamma(\mu(x))` depending only on its moment
+value. -/
 private theorem exists_forall_eq_smul_apply {U : Set (StrongDual ℝ E)}
     (horb : ∀ x y : M, (LinearMap.toContinuousLinearMap (μ x) : StrongDual ℝ E) ∈ U →
       μ x = μ y → ∃ g : G, g • x = y) {Φ : M → M}
@@ -643,10 +672,11 @@ private theorem exists_forall_eq_smul_apply {U : Set (StrongDual ℝ E)}
     rw [← ha, hΦg y hyU, ← hg y hyU, smul_smul, smul_smul, mul_comm]
   exact hΦx
 
-/-- **The angle function is locally the exponential of a gradient.** Let `Φ` move each point `x`
-over an open set `U` of moment values by `γ (μ x)`, preserve `σ` and `μ` and commute with the
-action, which is free over `U`. Near every value `μ x₁ ∈ U`, `γ = exp ∘ k` for a smooth `k` whose
-derivative is symmetric, read in `𝔤**`. -/
+/-- *The angle function is locally the exponential of a gradient.* Let {lean}`Φ` move each point
+$`x` over an open set {lean}`U` of moment values by $`\gamma(\mu(x))`, preserve {lean}`σ` and
+{lean}`μ` and commute with the action, which is free over {lean}`U`. Near every value
+$`\mu x_1 \in U`, $`\gamma = \exp \circ k` for a smooth $`k` whose derivative is symmetric, read in
+$`\mathfrak{g}\cdot\cdot`. -/
 private theorem exists_eventually_eq_mulInvariantExp [I'.Boundaryless] [T2Space M]
     [PreconnectedSpace G] (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) {U : Set (StrongDual ℝ E)} (hU : IsOpen U)
@@ -701,10 +731,11 @@ private theorem exists_eventually_eq_mulInvariantExp [I'.Boundaryless] [T2Space 
       rw [hΦc, momentTwist_apply, hμs c hcW]
     exact MulAction.smul_left_injective_of_stabilizer_eq_bot (hsfree c hcW) (h₁.symm.trans h₂)
 
-/-- **Continuous lifts of locally smooth lifts are smooth.** Let `k` be continuous on a
-neighbourhood `U` of `c₁`, and near `c₁` let `exp ∘ k = exp ∘ k₁` for a smooth `k₁` whose
-derivative is symmetric, read in `𝔤**`. Then `k` is smooth at `c₁` with symmetric derivative: near
-`c₁`, `k - k₁` is a continuous map into the discrete kernel of `exp`, hence constant. -/
+/-- *Continuous lifts of locally smooth lifts are smooth.* Let {lean}`k` be continuous on a
+neighbourhood {lean}`U` of {lean}`c₁`, and near {lean}`c₁` let $`\exp \circ k = \exp \circ k_1` for
+a smooth {lean}`k₁` whose derivative is symmetric, read in $`\mathfrak{g}\cdot\cdot`. Then {lean}`k`
+is smooth at {lean}`c₁` with symmetric derivative: near {lean}`c₁`, $`k - k_1` is a continuous map
+into the discrete kernel of $`\exp`, hence constant. -/
 private theorem contDiffAt_and_fderiv_symmetric_of_eventually {U : Set (StrongDual ℝ E)}
     {k k₁ : StrongDual ℝ E → E} (hkc : ContinuousOn k U) {c₁ : StrongDual ℝ E}
     (hU : ∀ᶠ c in 𝓝 c₁, c ∈ U)
@@ -747,17 +778,18 @@ private theorem contDiffAt_and_fderiv_symmetric_of_eventually {U : Set (StrongDu
   rw [hD.fderiv, ← hD₁.fderiv]
   exact hk₁.self_of_nhds.2.1 v w
 
-/-- **Equivariant symplectomorphisms preserving the moment map over a star-convex set of free
-orbits are moment twists by gradients.** Let a connected commutative Lie group `G` act on a
-symplectic manifold `(M, σ)` of dimension `2 dim G`, preserving `σ`, with moment map `μ`. Let `U`
-be an open star-convex set of moment values, all attained, such that the action is free over `U`
-and the fibre of `μ` over each point of `U` is a single orbit. Let `Φ` be smooth over `U`, preserve
-`σ` and `μ` there and commute with the action. Then there are smooth `k : 𝔤* → 𝔤` and `F` on `U`
-with `dF_c = (b ↦ b (k c))` such that over `U`
+/-- *Equivariant symplectomorphisms preserving the moment map over a star-convex set of free orbits
+are moment twists by gradients.* Let a connected commutative Lie group {lean}`G` act on a symplectic
+manifold $`(M, \sigma)` of dimension $`2 \dim G`, preserving {lean}`σ`, with moment map {lean}`μ`.
+Let {lean}`U` be an open star-convex set of moment values, all attained, such that the action is
+free over {lean}`U` and the fibre of {lean}`μ` over each point of {lean}`U` is a single orbit. Let
+{lean}`Φ` be smooth over {lean}`U`, preserve {lean}`σ` and {lean}`μ` there and commute with the
+action. Then there are smooth $`k : \mathfrak{g}^* \to \mathfrak{g}` and $`F` on {lean}`U` with
+$`dF_c = (b \mapsto b(k(c)))` such that over {lean}`U`
 
-`Φ x = exp (k (μ x)) • x`,
+$`\Phi(x) = \exp(k(\mu(x))) \cdot x`,
 
-the moment twist by the gradient of `F`. -/
+the moment twist by the gradient of $`F`. -/
 theorem exists_hasFDerivAt_eqOn_momentTwist [I'.Boundaryless] [T2Space M] [PreconnectedSpace G]
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {U : Set (StrongDual ℝ E)} (hU : IsOpen U) {c₀ : StrongDual ℝ E} (hUc : StarConvex ℝ c₀ U)
@@ -838,13 +870,14 @@ variable [IsTopologicalGroup G] [CompactSpace G] [PreconnectedSpace G]
   [FaithfulSMul G N] {θ : SmoothTwoForm 𝓘(ℝ, E') N}
   {ν : N → Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **Automorphisms of a symplectic toric manifold over the interior of its moment polytope are
-moment twists by gradients.** Let a torus `G` act smoothly and effectively on a compact connected
-symplectic manifold `(N, θ)` without boundary, preserving `θ`, with moment map `ν`, and with
-`dim N = 2 dim G`. Let `U` be an open star-convex subset of the interior of the moment polytope
-`conv ν(N)`, and let `Φ` be smooth over `U`, preserve `θ` and `ν` there and commute with the
-action. Then there are smooth `k : 𝔤* → 𝔤` and `F` on `U` with `dF_c = (b ↦ b (k c))` such that
-`Φ x = exp (k (ν x)) • x` over `U`. -/
+/-- *Automorphisms of a symplectic toric manifold over the interior of its moment polytope are
+moment twists by gradients.* Let a torus {lean}`G` act smoothly and effectively on a compact
+connected symplectic manifold $`(N, \theta)` without boundary, preserving {lean}`θ`, with moment map
+{lean}`ν`, and with $`\dim N = 2 \dim G`. Let {lean}`U` be an open star-convex subset of the
+interior of the moment polytope $`\operatorname{conv} \nu(N)`, and let {lean}`Φ` be smooth over
+{lean}`U`, preserve {lean}`θ` and {lean}`ν` there and commute with the action. Then there are smooth
+$`k : \mathfrak{g}^* \to \mathfrak{g}` and $`F` on {lean}`U` with $`dF_c = (b \mapsto b(k(c)))` such
+that $`\Phi(x) = \exp(k(\nu(x))) \cdot x` over {lean}`U`. -/
 theorem exists_hasFDerivAt_eqOn_momentTwist_of_subset_interior_convexHull_range
     (h : θ.HamiltonianTorusData ν) (hθ : θ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {U : Set (StrongDual ℝ E)} (hU : IsOpen U) {c₀ : StrongDual ℝ E} (hUc : StarConvex ℝ c₀ U)
@@ -887,8 +920,9 @@ variable {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ G] [T2Space G]
   [FiniteDimensional ℝ E'] [ContMDiffSMul I I' ∞ G M] in
-/-- A map `Φ` preserving `σ` at `chart⁻¹ z`, read in a chart pulling the standard symplectic form
-back to `σ`, preserves the standard symplectic form at `z`. -/
+/-- A map {lean}`Φ` preserving {lean}`σ` at $`\operatorname{chart}^{-1}(z)`, read in a chart pulling
+the standard symplectic form back to {lean}`σ`, preserves the standard symplectic form at {lean}`z`.
+-/
 private theorem stdSymplecticForm_fderiv_comp_symm
     (hform : ∀ x ∈ chart.source, ∀ v w : TangentSpace I' x, SmoothBundleForm.eval₂ σ x v w =
       stdSymplecticForm (mvfderiv I' chart x v) (mvfderiv I' chart x w))
@@ -918,14 +952,17 @@ private theorem stdSymplecticForm_fderiv_comp_symm
   rw [hd, hd, ← hform _ hΦz, hΦσ, hform _ hy, hid, hid]
 
 omit [FiniteDimensional ℝ E'] [ContMDiffSMul I I' ∞ G M] in
-/-- **Automorphisms read in a weight chart.** Let `chart` be a chart of `M` with values in `ℂⁿ`,
-for weights `α` mapping `𝔤` onto `ℝⁿ`, in which `exp ξ` acts by the rotation by the angles
-`α_k(ξ)`, which pulls the standard symplectic form back to `σ`, and in which `μ = c₀ + μ_α` for
-the moment map `μ_α` of the weight model. Let `U` be open with `μ_α⁻¹ U` inside the chart, and at
-the points `chart⁻¹ z` for `z ∈ μ_α⁻¹ U` let `Φ` be smooth, preserve `σ` and `μ`, commute with the
-action, and stay in the chart. Then near every `z₀ ∈ μ_α⁻¹ U` there are an open set
-`V ∋ μ_α z₀` and a smooth `k = ∇F` on `V` such that `Φ x = exp (k (μ_α (chart x))) • x` at the
-points `x` of the chart with `μ_α (chart x) ∈ V`. -/
+/-- *Automorphisms read in a weight chart.* Let {lean}`chart` be a chart of {lean}`M` with values in
+$`\mathbb{C}^n`, for weights {lean}`α` mapping $`\mathfrak{g}` onto $`\mathbb{R}^n`, in which
+$`\exp \xi` acts by the rotation by the angles $`\alpha_k(\xi)`, which pulls the standard symplectic
+form back to {lean}`σ`, and in which $`\mu = c_0 + \mu_{\alpha}` for the moment map $`\mu_{\alpha}`
+of the weight model. Let {lean}`U` be open with $`\mu_{\alpha}^{-1} U` inside the chart, and at the
+points $`\operatorname{chart}^{-1}(z)` for $`z \in \mu_{\alpha}^{-1} U` let {lean}`Φ` be smooth,
+preserve {lean}`σ` and {lean}`μ`, commute with the action, and stay in the chart. Then near every
+$`z_0 \in \mu_{\alpha}^{-1} U` there are an open set $`V \ni \mu_{\alpha} z_0` and a smooth
+$`k = \nabla F` on $`V` such that
+$`\Phi(x) = \exp(k(\mu_{\alpha}(\operatorname{chart}(x)))) \cdot x` at the points $`x` of the chart
+with $`\mu_{\alpha}(\operatorname{chart}(x)) \in V`. -/
 theorem exists_hasFDerivAt_eq_smul_of_weightChart {α : Fin n → StrongDual ℝ E}
     (hα : Function.Surjective (LinearMap.pi fun j ↦ (α j : E →ₗ[ℝ] ℝ))) {c₀ : StrongDual ℝ E}
     (hrot : ∀ (ξ : E), ∀ y ∈ chart.source, mulInvariantExp (I := I) (G := G) ξ • y ∈ chart.source ∧
@@ -994,17 +1031,19 @@ theorem exists_hasFDerivAt_eq_smul_of_weightChart {α : Fin n → StrongDual ℝ
 variable [IsTopologicalGroup G] [CompactSpace G] [I'.Boundaryless] [T2Space M]
   [PreconnectedSpace M] [FaithfulSMul G M]
 
-/-- **Equivariant symplectomorphisms preserving the moment map are moment twists by gradients near
-the fixed points of a symplectic toric manifold.** Let a compact commutative Lie group `G` act
-smoothly and effectively on a connected symplectic manifold `(M, σ)` without boundary, preserving
-`σ`, with moment map `μ`, and with `dim M = 2 dim G`, and let `p` be a fixed point. Let `Φ` be
-smooth near `p`, preserve `σ`, commute with the action and preserve the moment map near `p`, and
-fix `p`. Then there are an open set `V ∋ μ p` of `𝔤*` and a smooth function `F` on `V` with
-differential `dF_c = (b ↦ b (k c))` for a smooth `k : 𝔤* → 𝔤`, such that near `p`
+/-- *Equivariant symplectomorphisms preserving the moment map are moment twists by gradients near
+the fixed points of a symplectic toric manifold.* Let a compact commutative Lie group {lean}`G` act
+smoothly and effectively on a connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and with $`\dim M = 2 \dim G`, and let {lean}`p` be
+a fixed point. Let {lean}`Φ` be smooth near {lean}`p`, preserve {lean}`σ`, commute with the action
+and preserve the moment map near {lean}`p`, and fix {lean}`p`. Then there are an open set
+$`V \ni \mu p` of $`\mathfrak{g}^*` and a smooth function $`F` on $`V` with differential
+$`dF_c = (b \mapsto b(k(c)))` for a smooth $`k : \mathfrak{g}^* \to \mathfrak{g}`, such that near
+{lean}`p`
 
-`Φ x = exp (k (μ x)) • x`,
+$`\Phi(x) = \exp(k(\mu(x))) \cdot x`,
 
-the moment twist by the gradient of `F`. -/
+the moment twist by the gradient of $`F`. -/
 theorem exists_hasFDerivAt_eventually_eq_momentTwist_of_mem_fixedPoints
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

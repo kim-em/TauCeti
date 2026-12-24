@@ -13,72 +13,82 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Submersion.Diffeomorph
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.MomentMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction in stages for a product group
 
-Let Lie groups `G` and `L` act on a symplectic manifold `(M, σ)` with coadjoint-equivariant moment
-maps `μ : M → 𝔤*` and `ν : M → 𝔩*`, where `μ` is invariant under `L` and `ν` under `G`, and let
-`G × L` act by `(g, l) • x = g • l • x`. Then `x ↦ (μ x, ν x)` is a coadjoint-equivariant moment
-map of `G × L` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_of_smul_eq_smul_smul`), and the
-symplectic manifold can be reduced in two ways at a pair of values `(c, b)`:
+Let Lie groups $`G` and $`L` act on a symplectic manifold $`(M, \sigma)` with coadjoint-equivariant
+moment maps $`\mu : M \to \mathfrak{g}^*` and $`\nu : M \to \mathfrak{l}^*`, where $`\mu` is
+invariant under $`L` and $`\nu` under $`G`, and let $`G \times L` act by
+$`(g, l) \cdot x = g \cdot l \cdot x`. Then $`x \mapsto (\mu x, \nu x)` is a coadjoint-equivariant
+moment map of $`G \times L`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod_of_smul_eq_smul_smul`), and the symplectic
+manifold can be reduced in two ways at a pair of values $`(c, b)`:
 
-* **directly**, by the coadjoint stabilizer `G_c × L_b` of `(c, b)` acting on the level
-  `Z = μ⁻¹(c) ∩ ν⁻¹(b)`, with orbit projection `π : Z → Q`;
-* **in stages**, first by `G_c` acting on `Z₁ = μ⁻¹(c)`, with projection `π₁ : Z₁ → Q₁` and reduced
-  form `η₁`, on which `L` still acts, with the moment map `ν₁` induced by `ν`; then by `L_b` acting
-  on the level `Z₂ = ν₁⁻¹(b)` of `Q₁`, with projection `π₂ : Z₂ → Q₂` and reduced form `η₂`.
+* *directly*, by the coadjoint stabilizer $`G_c \times L_b` of $`(c, b)` acting on the level
+  $`Z = \mu^{-1}(c) \cap \nu^{-1}(b)`, with orbit projection $`\pi : Z \to Q`;
+* *in stages*, first by $`G_c` acting on $`Z_1 = \mu^{-1}(c)`, with projection
+  $`\pi_1 : Z_1 \to Q_1` and reduced form $`\eta_1`, on which $`L` still acts, with the moment map
+  $`\nu_1` induced by $`\nu`; then by $`L_b` acting on the level $`Z_2 = \nu_1^{-1}(b)` of $`Q_1`,
+  with projection $`\pi_2 : Z_2 \to Q_2` and reduced form $`\eta_2`.
 
-**Reduction in stages** says that the two results agree: there is a diffeomorphism `Φ : Q → Q₂`
-with `Φ [z] = [[z]]` pulling `η₂` back to the direct reduced form `η`
-(`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`).
+*Reduction in stages* says that the two results agree: there is a diffeomorphism $`\Phi : Q \to Q_2`
+with $`\Phi [z] = [[z]]` pulling $`\eta_2` back to the direct reduced form $`\eta`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`).
 
-The theorem is stated for arbitrary presentations of the three reduced spaces: `π`, `π₁` and `π₂`
-are surjective submersions out of the regular levels, with the submanifold structures of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, whose fibres are the
-orbits of `G × L`, of `G` and of `L`, and the forms are related by `π^* η = i^* σ`,
-`π₁^* η₁ = i₁^* σ` and `π₂^* η₂ = i₂^* η₁` for the inclusions `i`, `i₁`, `i₂` of the levels. The
-theorem assumes regularity only at the two stages: regularity of `(c, b)` for `(μ, ν)` follows
-(`SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`).
+The theorem is stated for arbitrary presentations of the three reduced spaces: $`\pi`, $`\pi_1` and
+$`\pi_2` are surjective submersions out of the regular levels, with the submanifold structures of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelSubMulActionChartedSpace`, whose fibres are
+the orbits of $`G \times L`, of $`G` and of $`L`, and the forms are related by
+$`\pi^* \eta = i^* \sigma`, $`\pi_1^* \eta_1 = i_1^* \sigma` and $`\pi_2^* \eta_2 = i_2^* \eta_1`
+for the inclusions $`i`, $`i_1`, $`i_2` of the levels. The theorem assumes regularity only at the
+two stages: regularity of $`(c, b)` for $`(\mu, \nu)` follows
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion)}`SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`).
 No freeness, properness or nondegeneracy is assumed beyond what these presentations provide. The
 Marsden–Weinstein–Meyer reduced spaces of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace` are candidate presentations,
-under their own hypotheses: freeness of the stabilizers and properness of the actions at each
-stage, and for the first stage the action of `L` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Symmetry`. This file does not check them
-against the hypotheses of the theorem, and does not construct the second-stage reduced space.
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace` are candidate
+presentations, under their own hypotheses: freeness of the stabilizers and properness of the actions
+at each stage, and for the first stage the action of $`L` of
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Symmetry`. This file does not
+check them against the hypotheses of the theorem, and does not construct the second-stage reduced
+space.
 
-The proof compares the two presentations of `Q` and `Q₂` through the map
-`Z → Z₂`, `z ↦ π₁ z`, which is well defined because a point of `Z` lies in `Z₁` and its image
-in `Q₁` lies in `ν₁⁻¹(b)`. Its composite `Ψ : Z → Q₂` with `π₂` is surjective, has the fibres of
-`π`, and pulls `η₂` back to `i^* σ`. It is a submersion: a tangent vector of `Z₂` lifts along
-`dπ₁` to a tangent vector `v` of `Z₁`, with `dμ v = 0`, and with `dν v = dν₁ (dπ₁ v) = 0`
-(`TauCeti.SmoothTwoForm.IsMomentMap.differential_mfderiv_eq_of_comp_eq`), so `v` is tangent to
-`Z`, the level of `(μ, ν)`
-(`TauCeti.SmoothTwoForm.IsMomentMap.differential_prod_of_smul_eq_smul_smul`). Two surjective
-submersions with the same fibres induce a diffeomorphism (`Equiv.diffeomorphOfSubmersions`).
+The proof compares the two presentations of $`Q` and $`Q_2` through the map $`Z \to Z_2`,
+$`z \mapsto \pi_1 z`, which is well defined because a point of $`Z` lies in $`Z_1` and its image in
+$`Q_1` lies in $`\nu_1^{-1}(b)`. Its composite $`\Psi : Z \to Q_2` with $`\pi_2` is surjective, has
+the fibres of $`\pi`, and pulls $`\eta_2` back to $`i^* \sigma`. It is a submersion: a tangent
+vector of $`Z_2` lifts along $`d\pi_1` to a tangent vector $`v` of $`Z_1`, with $`d\mu(v) = 0`, and
+with $`d\nu(v) = d\nu_1(d\pi_1(v)) = 0`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_mfderiv_eq_of_comp_eq`), so $`v` is tangent
+to $`Z`, the level of $`(\mu, \nu)`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.differential_prod_of_smul_eq_smul_smul`). Two surjective
+submersions with the same fibres induce a diffeomorphism ({name}`Equiv.diffeomorphOfSubmersions`).
 This comparison uses only the maps of levels and the pullback equations, not the groups, and is
 stated for any such data
-(`TauCeti.SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`), so that other
-reductions in stages, such as the one by a normal subgroup, share it.
+({forward}`TauCeti.SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`), so that
+other reductions in stages, such as the one by a normal subgroup, share it.
 
 ## Main results
 
-* `SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`: reduction in stages for
-  reduction data, given maps of the levels compatible with the projections and the inclusions.
-* `SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_of_smul_eq_smul_smul_iff`: the
-  level of `(μ, ν)` at `(c, b)` is `μ⁻¹(c) ∩ ν⁻¹(b)`.
-* `SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`:
-  regularity at both stages gives regularity of `(c, b)` for `(μ, ν)`.
-* `IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`:
-  **reduction in stages**.
+* {forward (full := TauCeti.SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq)}`SmoothForm.exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq`:
+  reduction in stages for reduction data, given maps of the levels compatible with the projections
+  and the inclusions.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_of_smul_eq_smul_smul_iff)}`SmoothTwoForm.IsEquivariantMomentMap.mem_levelSubMulAction_prod_of_smul_eq_smul_smul_iff`:
+  the level of $`(\mu, \nu)` at $`(c, b)` is $`\mu^{-1}(c) \cap \nu^{-1}(b)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion)}`SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`:
+  regularity at both stages gives regularity of $`(c, b)` for $`(\mu, \nu)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul)}`IsEquivariantMomentMap.exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul`:
+  *reduction in stages*.
 
 ## References
 
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (reduction by stages for a
-  normal subgroup, here the factor `G` of `G × L`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+  normal subgroup, here the factor $`G` of $`G \times L`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 24 (reduction for product groups).
 -/
 
@@ -118,13 +128,15 @@ variable {E H M EZ HZ Z EQ HQ Q EZ₁ HZ₁ Z₁ EQ₁ HQ₁ Q₁ EZ₂ HZ₂ Z�
   {η : SmoothForm IQ Q F m} {i : Z → M} {i₁ : Z₁ → M} {i₂ : Z₂ → Q₁} {π : Z → Q} {π₁ : Z₁ → Q₁}
   {π₂ : Z₂ → Q₂} {j : Z → Z₁} {k : Z → Z₂}
 
-/-- **Reduction in stages for reduction data.** Let `π₁^* η₁ = i₁^* σ` for a submersion
-`π₁ : Z₁ → Q₁` and an embedding `i₁ : Z₁ → M`, let `π₂^* η₂ = i₂^* η₁` for a submersion
-`π₂ : Z₂ → Q₂` and an embedding `i₂ : Z₂ → Q₁`, and let `π^* η = i^* σ` for a surjective
-submersion `π : Z → Q` out of a boundaryless manifold. Let `j : Z → Z₁` and `k : Z → Z₂` satisfy
-`i₁ ∘ j = i` and `i₂ ∘ k = π₁ ∘ j`, such that `π₂ ∘ k` is surjective with the fibres of `π`, and
-such that every tangent vector `v` of `Z₁` with `dπ₁ v` tangent to `Z₂` has `di₁ v` tangent to `Z`.
-Then there is a diffeomorphism `Φ : Q → Q₂` with `Φ ∘ π = π₂ ∘ k` and `Φ^* η₂ = η`. -/
+/-- *Reduction in stages for reduction data.* Let $`\pi_1^* \eta_1 = i_1^* \sigma` for a submersion
+$`\pi_1 : Z_1 \to Q_1` and an embedding $`i_1 : Z_1 \to M`, let $`\pi_2^* \eta_2 = i_2^* \eta_1` for
+a submersion $`\pi_2 : Z_2 \to Q_2` and an embedding $`i_2 : Z_2 \to Q_1`, and let
+$`\pi^* \eta = i^* \sigma` for a surjective submersion $`\pi : Z \to Q` out of a boundaryless
+manifold. Let $`j : Z \to Z_1` and $`k : Z \to Z_2` satisfy $`i_1 \circ j = i` and
+$`i_2 \circ k = \pi_1 \circ j`, such that $`\pi_2 \circ k` is surjective with the fibres of
+{lean}`π`, and such that every tangent vector $`v` of {lean}`Z₁` with $`d\pi_1(v)` tangent to
+{lean}`Z₂` has $`di_1 v` tangent to {lean}`Z`. Then there is a diffeomorphism $`\Phi : Q \to Q_2`
+with $`\Phi \circ \pi = \pi_2 \circ k` and $`\Phi^* \eta_2 = \eta`. -/
 theorem exists_diffeomorph_comp_eq_and_mpullback_eq_of_comp_eq
     (hπ : Manifold.IsSubmersion IZ IQ ∞ π) (hπsurj : Surjective π)
     (hπ₁ : Manifold.IsSubmersion IZ₁ IQ₁ ∞ π₁) (hπ₂ : Manifold.IsSubmersion IZ₂ IQ₂ ∞ π₂)
@@ -205,16 +217,17 @@ variable (hμ : σ.IsEquivariantMomentMap μ) (hν : σ.IsEquivariantMomentMap �
   (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x) (hνG : ∀ (g : G) (x : M), ν (g • x) = ν x)
 
 omit [I'.Boundaryless] in
-/-- **The level of a pair of moment maps.** For commuting Hamiltonian actions of `G` and `L`, a
-point lies in the level of the moment map `x ↦ (μ x, ν x)` of `G × L` at `(c, b)` exactly when it
-lies in both levels `μ⁻¹(c)` and `ν⁻¹(b)`. -/
+/-- *The level of a pair of moment maps.* For commuting Hamiltonian actions of {lean}`G` and
+{lean}`L`, a point lies in the level of the moment map $`x \mapsto (\mu x, \nu x)` of $`G \times L`
+at $`(c, b)` exactly when it lies in both levels $`\mu^{-1}(c)` and $`\nu^{-1}(b)`. -/
 theorem mem_levelSubMulAction_prod_of_smul_eq_smul_smul_iff {x : M} :
     x ∈ (hμ.prod_of_smul_eq_smul_smul hν hsmul hμL hνG).levelSubMulAction
         (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G IL L (c, b)) ↔ μ x = c ∧ ν x = b := by
   rw [(hμ.prod_of_smul_eq_smul_smul hν hsmul hμL hνG).mem_levelSubMulAction,
     (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G IL L).injective.eq_iff, Prod.mk.injEq]
 
-/-- The inclusion of the level of `(μ, ν)` at `(c, b)` into the level of `μ` at `c`. -/
+/-- The inclusion of the level of $`(\mu, \nu)` at $`(c, b)` into the level of {lean}`μ` at
+{lean}`c`. -/
 private abbrev levelProdToLevel
     (z : (hμ.prod_of_smul_eq_smul_smul hν hsmul hμL hνG).levelSubMulAction
       (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G IL L (c, b))) :
@@ -226,8 +239,8 @@ variable {η₁ : SmoothTwoForm IQ₁ Q₁} {ν₁ : Q₁ → Module.Dual ℝ (G
   (h₁ : η₁.IsEquivariantMomentMap ν₁) {π₁ : hμ.levelSubMulAction c → Q₁}
   (hν₁ : ν₁ ∘ π₁ = ν ∘ Subtype.val)
 
-/-- The map from the level of `(μ, ν)` at `(c, b)` to the level of the induced moment map `ν₁` at
-`b` in the first-stage reduced space, `z ↦ π₁ z`. -/
+/-- The map from the level of $`(\mu, \nu)` at $`(c, b)` to the level of the induced moment map
+{lean}`ν₁` at {lean}`b` in the first-stage reduced space, $`z \mapsto \pi_1 z`. -/
 private abbrev levelProdToLevelSnd
     (z : (hμ.prod_of_smul_eq_smul_smul hν hsmul hμL hνG).levelSubMulAction
       (Lie.groupLieAlgebraDualProdDualEquivDual ℝ I G IL L (c, b))) :
@@ -238,7 +251,7 @@ private abbrev levelProdToLevelSnd
 
 omit [I'.Boundaryless] [IQ₁.Boundaryless] [TopologicalSpace Q₂] in
 /-- Every point of the second-stage reduced space is the image of a point of the level of
-`(μ, ν)`. -/
+$`(\mu, \nu)`. -/
 private theorem surjective_comp_levelProdToLevelSnd {π₂ : h₁.levelSubMulAction b → Q₂}
     (hπ₁surj : Surjective π₁) (hπ₂surj : Surjective π₂) :
     Surjective (π₂ ∘ levelProdToLevelSnd hμ hν hsmul hμL hνG h₁ hν₁) := by
@@ -252,9 +265,10 @@ private theorem surjective_comp_levelProdToLevelSnd {π₂ : h₁.levelSubMulAct
     ⟨hμ.mem_levelSubMulAction.1 z₁.property, hb⟩⟩, congrArg π₂ (Subtype.ext hz₁)⟩
 
 omit [I'.Boundaryless] [IQ₁.Boundaryless] [TopologicalSpace Q₂] in
-/-- Two points of the level of `(μ, ν)` have the same image in the second-stage reduced space
-exactly when they lie in the same orbit of `G × L`: `[[z]] = [[z']]` exactly when `l • [z'] = [z]`
-for some `l : L`, that is when `g • l • z' = z` for some `g : G`. -/
+/-- Two points of the level of $`(\mu, \nu)` have the same image in the second-stage reduced space
+exactly when they lie in the same orbit of $`G \times L`: $`[[z]] = [[z']]` exactly when
+$`l \cdot [z'] = [z]` for some $`l : L`, that is when $`g \cdot l \cdot z' = z` for some $`g : G`.
+-/
 private theorem comp_levelProdToLevelSnd_eq_iff {π₂ : h₁.levelSubMulAction b → Q₂}
     (hπ₁fib : ∀ z z', π₁ z = π₁ z' ↔ ∃ g : G, g • (z' : M) = z)
     (hπ₁L : ∀ (l : L) (z z' : hμ.levelSubMulAction c), (z' : M) = l • (z : M) →
@@ -279,10 +293,11 @@ private theorem comp_levelProdToLevelSnd_eq_iff {π₂ : h₁.levelSubMulAction 
 end Level
 
 omit [IQ₁.Boundaryless] in
-/-- **Regularity in stages gives regularity of the pair.** Let `c` be a regular value of `μ`, let
-`π₁ : μ⁻¹(c) → Q₁` be a submersion out of the level with its submanifold structure, and let `ν₁` be
-a moment map on `Q₁` with `ν₁ ∘ π₁ = ν ∘ i₁` having `b` as a regular value. Then `(c, b)` is a
-regular value of the moment map `x ↦ (μ x, ν x)` of `G × L`. -/
+/-- *Regularity in stages gives regularity of the pair.* Let {lean}`c` be a regular value of
+{lean}`μ`, let $`\pi_1 : \mu^{-1}(c) \to Q_1` be a submersion out of the level with its submanifold
+structure, and let {lean}`ν₁` be a moment map on {lean}`Q₁` with
+$`\nu_1 \circ \pi_1 = \nu \circ i_1` having {lean}`b` as a regular value. Then $`(c, b)` is a
+regular value of the moment map $`x \mapsto (\mu x, \nu x)` of $`G \times L`. -/
 theorem forall_differential_surjective_prod_of_isSubmersion (hμ : σ.IsEquivariantMomentMap μ)
     (hν : σ.IsEquivariantMomentMap ν) (hsmul : ∀ (g : G × L) (x : M), g • x = g.1 • g.2 • x)
     (hμL : ∀ (l : L) (x : M), μ (l • x) = μ x) (hνG : ∀ (g : G) (x : M), ν (g • x) = ν x)
@@ -321,25 +336,31 @@ theorem forall_differential_surjective_prod_of_isSubmersion (hμ : σ.IsEquivari
     map_add, map_add, hv₀, hμu, hνu, add_zero, add_sub_cancel, Prod.mk.eta,
     LinearEquiv.apply_symm_apply]
 
-/-- **Reduction in stages for a product group.** Let `G` and `L` act on `(M, σ)` with
-coadjoint-equivariant moment maps `μ` and `ν`, where `μ` is invariant under `L` and `ν` under `G`,
-and let `G × L` act by `(g, l) • x = g • l • x`, with the moment map `x ↦ (μ x, ν x)`. Let `c` be a
-regular value of `μ`, with the level `Z₁ = μ⁻¹(c)` carrying its submanifold structure.
+/-- *Reduction in stages for a product group.* Let {lean}`G` and {lean}`L` act on $`(M, \sigma)`
+with coadjoint-equivariant moment maps {lean}`μ` and {lean}`ν`, where {lean}`μ` is invariant under
+{lean}`L` and {lean}`ν` under {lean}`G`, and let $`G \times L` act by
+$`(g, l) \cdot x = g \cdot l \cdot x`, with the moment map $`x \mapsto (\mu x, \nu x)`. Let
+{lean}`c` be a regular value of {lean}`μ`, with the level $`Z_1 = \mu^{-1}(c)` carrying its
+submanifold structure.
 
-* Let `π₁ : Z₁ → Q₁` be a surjective submersion onto a manifold with an action of `L`, whose fibres
-  are the `G`-orbits, with `π₁ (l • z) = l • π₁ z`, carrying a form `η₁` with `π₁^* η₁ = i₁^* σ` and
-  a coadjoint-equivariant moment map `ν₁` of `L` with `ν₁ ∘ π₁ = ν ∘ i₁`. These are the first stage
-  of the reduction, by `G` at `c`.
-* Let `b` be a regular value of `ν₁`, and `π₂ : Z₂ → Q₂` a surjective submersion out of the level
-  `Z₂ = ν₁⁻¹(b)` whose fibres are the `L`-orbits, carrying a form `η₂` with `π₂^* η₂ = i₂^* η₁`.
-  This is the second stage, by `L` at `b`.
-* Then `(c, b)` is a regular value of `(μ, ν)`
-  (`SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`),
-  so the level `Z = μ⁻¹(c) ∩ ν⁻¹(b)` carries its submanifold structure. Let `π : Z → Q` be a
-  surjective submersion whose fibres are the `G × L`-orbits, carrying a form `η` with
-  `π^* η = i^* σ`. This is the direct reduction by `G × L` at `(c, b)`.
+* Let $`\pi_1 : Z_1 \to Q_1` be a surjective submersion onto a manifold with an action of {lean}`L`,
+  whose fibres are the {lean}`G`-orbits, with $`\pi_1 (l \cdot z) = l \cdot \pi_1 z`, carrying a
+  form {lean}`η₁` with $`\pi_1^* \eta_1 = i_1^* \sigma` and a coadjoint-equivariant moment map
+  {lean}`ν₁` of {lean}`L` with $`\nu_1 \circ \pi_1 = \nu \circ i_1`. These are the first stage of
+  the reduction, by {lean}`G` at {lean}`c`.
+* Let {lean}`b` be a regular value of {lean}`ν₁`, and $`\pi_2 : Z_2 \to Q_2` a surjective submersion
+  out of the level $`Z_2 = \nu_1^{-1}(b)` whose fibres are the {lean}`L`-orbits, carrying a form
+  {lean}`η₂` with $`\pi_2^* \eta_2 = i_2^* \eta_1`. This is the second stage, by {lean}`L` at
+  {lean}`b`.
+* Then $`(c, b)` is a regular value of $`(\mu, \nu)`
+  ({name}`SmoothTwoForm.IsEquivariantMomentMap.forall_differential_surjective_prod_of_isSubmersion`),
+  so the level $`Z = \mu^{-1}(c) \cap \nu^{-1}(b)` carries its submanifold structure. Let
+  $`\pi : Z \to Q` be a surjective submersion whose fibres are the $`G \times L`-orbits, carrying a
+  form {lean}`η` with $`\pi^* \eta = i^* \sigma`. This is the direct reduction by $`G \times L` at
+  $`(c, b)`.
 
-Then there is a diffeomorphism `Φ : Q → Q₂` with `Φ [z] = [[z]]` and `Φ^* η₂ = η`. -/
+Then there is a diffeomorphism $`\Phi : Q \to Q_2` with $`\Phi [z] = [[z]]` and
+$`\Phi^* \eta_2 = \eta`. -/
 theorem exists_diffeomorph_apply_eq_and_mpullback_eq_of_smul_eq_smul_smul
     (hμ : σ.IsEquivariantMomentMap μ) (hν : σ.IsEquivariantMomentMap ν)
     (hsmul : ∀ (g : G × L) (x : M), g • x = g.1 • g.2 • x)

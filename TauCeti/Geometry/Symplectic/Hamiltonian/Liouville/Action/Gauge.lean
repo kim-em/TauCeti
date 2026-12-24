@@ -7,78 +7,90 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Uniqueness
 public import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle gauge of action-angle coordinates
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, and let `F : M → (ι → ℝ)` be a smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Their flows generate an action
-`v • y` of `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, and let
+$`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions with
+complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
 
-Action-angle coordinates are built from an isotropic section `s` of `F`, periods `λ⁽ⁱ⁾` along it
-and action variables `A`, `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`, through the angle map
-`Ψ(θ, c) = (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)` (`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`), which
-pulls `σ` back to `∑ᵢ dθᵢ ∧ dAᵢ`. Along a fixed section these data are unique up to integral affine
-changes `(θ, I) ↦ (P⁻ᵀ θ, P I + b)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`). This file accounts for
-the choice of the section, which contributes the second ambiguity, the **angle gauge**
-`(θ, I) ↦ (θ + ∂S/∂I, I)` for a function `S` of the actions alone.
+Action-angle coordinates are built from an isotropic section $`s` of $`F`, periods $`\lambda^{(i)}`
+along it and action variables $`A`, $`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`, through
+the angle map $`\Psi(\theta, c) = \left(\sum_i (\theta_i / 2\pi) \lambda^{(i)}(c)\right) \cdot s(c)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`), which pulls $`\sigma` back to
+$`\sum_i d\theta_i \wedge dA_i`. Along a fixed section these data are unique up to integral affine
+changes $`(\theta, I) \mapsto (P^{-T} \theta, P I + b)`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_eq`). This file
+accounts for the choice of the section, which contributes the second ambiguity, the *angle gauge*
+$`(\theta, I) \mapsto (\theta + \partial S/\partial I, I)` for a function $`S` of the actions alone.
 
-This file takes a second section through the same orbits as `s` in the form `h • s` for a given
-differentiable map `h : (ι → ℝ) → (ι → ℝ)`. This loses nothing in the following situation: `M`
-has dimension `2 |ι|`, `s` is smooth over a simply connected open set `U` of values, and a
-continuous, injectively parametrized family of lattices over `U` is exactly the group of periods of
-`s c` at each `c`. Then every `Cⁿ` section through the same orbits is `h • s` for a `Cⁿ` map `h`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hamiltonianFlowAction_section_eq`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.SectionLift`). Moving `s` by `h` changes
-`s^* σ` by `∑ᵢ dhᵢ ∧ dcᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). So for an
-isotropic `s`, the moved section is isotropic exactly when the one-form `∑ᵢ hᵢ dcᵢ` is closed
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff`). On
-a star-convex set of values this makes `h` a gradient, `∑ᵢ hᵢ dcᵢ = dS`, by the Poincaré lemma
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`,
-`exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`), and
-conversely every gradient keeps an isotropic section isotropic
-(`eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt`).
+This file takes a second section through the same orbits as $`s` in the form $`h \cdot s` for a
+given differentiable map $`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})`. This loses
+nothing in the following situation: $`M` has dimension $`2 |\iota|`, $`s` is smooth over a simply
+connected open set $`U` of values, and a continuous, injectively parametrized family of lattices
+over $`U` is exactly the group of periods of $`s(c)` at each $`c`. Then every $`C^n` section through
+the same orbits is $`h \cdot s` for a $`C^n` map $`h`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.SectionLift")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hamiltonianFlowAction_section_eq`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.SectionLift`). Moving
+$`s` by $`h` changes $`s^* \sigma` by $`\sum_i dh_i \wedge dc_i`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). So for an
+isotropic $`s`, the moved section is isotropic exactly when the one-form $`\sum_i h_i \, dc_i` is
+closed
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff`).
+On a star-convex set of values this makes $`h` a gradient, $`\sum_i h_i \, dc_i = dS`, by the
+Poincaré lemma ({name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm`,
+{forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero)}`exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`),
+and conversely every gradient keeps an isotropic section isotropic
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt)}`eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt`).
 
-The angle map of `h • s` is the angle map of `s` followed by the action of `h`
-(`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_hamiltonianFlowAction_section`), since the action is
-commutative. If `∑ᵢ gᵢ dAᵢ = ∑ⱼ hⱼ dcⱼ`, this shifts the angles by `g`:
+The angle map of $`h \cdot s` is the angle map of $`s` followed by the action of $`h`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_hamiltonianFlowAction_section`), since the
+action is commutative. If $`\sum_i g_i \, dA_i = \sum_j h_j \, dc_j`, this shifts the angles by
+$`g`:
 
-`Ψ_{h • s}(θ, c) = Ψ_s(θ + g, c)`
+$`\Psi_{h \cdot s}(\theta, c) = \Psi_s(\theta + g, c)`
 
-(`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_hamiltonianFlowAction_section_of_fderiv`). For a
-gradient `h`, the condition reads `∑ᵢ gᵢ dAᵢ = dS`, that is `g = ∂S/∂I` in the actions `I = A`.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_hamiltonianFlowAction_section_of_fderiv`).
+For a gradient $`h`, the condition reads $`\sum_i g_i \, dA_i = dS`, that is
+$`g = \partial S/\partial I` in the actions $`I = A`.
 
 Combining both ambiguities: two systems of isotropic action-angle data over a star-convex set of
-values, the second section being the move `h • s` of the first by a `C¹` map `h`, are related by
-an integral affine change of the actions and an angle gauge,
+values, the second section being the move $`h \cdot s` of the first by a $`C^1` map $`h`, are
+related by an integral affine change of the actions and an angle gauge,
 
-`A' = P A + b` and `Ψ'(θ, c) = Ψ(θ P + g(c), c)` with `∑ᵢ gᵢ dAᵢ = dS`
+$`A' = P A + b` and $`\Psi'(\theta, c) = \Psi(\theta P + g(c), c)` with $`\sum_i g_i \, dA_i = dS`
 
-(`exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq`, in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`).
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq)}`exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`).
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff`: an isotropic section moved by `h`
-  stays isotropic exactly when the derivative of `h` is symmetric.
-* `exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`: over a
-  star-convex set, if `s` and `h • s` are both isotropic, then `∑ⱼ hⱼ dcⱼ = dS`.
-* `eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt`: moving an isotropic
-  section along a gradient keeps it isotropic.
-* `angleMap_hamiltonianFlowAction_section_of_fderiv`: the angle gauge `θ ↦ θ + g`.
-* `exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq`: action-angle data are
-  unique up to integral affine changes and angle gauge.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff)}`eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff`:
+  an isotropic section moved by $`h` stays isotropic exactly when the derivative of $`h` is
+  symmetric.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero)}`exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero`:
+  over a star-convex set, if $`s` and $`h \cdot s` are both isotropic, then
+  $`\sum_j h_j \, dc_j = dS`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt)}`eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt`:
+  moving an isotropic section along a gradient keeps it isotropic.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.angleMap_hamiltonianFlowAction_section_of_fderiv)}`angleMap_hamiltonianFlowAction_section_of_fderiv`:
+  the angle gauge $`\theta \mapsto \theta + g`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq)}`exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq`:
+  action-angle data are unique up to integral affine changes and angle gauge.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (Lagrangian sections and the ambiguity of action-angle coordinates).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
 -/
 
@@ -107,10 +119,11 @@ include hσ hF hcomm hc
 
 /-! ### Moving isotropic sections -/
 
-/-- **When a moved isotropic section is isotropic.** Let `s` be a section of `F` near `c`,
-differentiable and isotropic at `c`, and let `h` be differentiable at `c`. Then the moved section
-`h • s` is isotropic at `c` exactly when the one-form `∑ᵢ hᵢ dcᵢ` is closed at `c`, that is, when
-the derivative of `h` at `c` is symmetric: `∂ⱼ hᵢ = ∂ᵢ hⱼ`. -/
+/-- *When a moved isotropic section is isotropic.* Let {lean}`s` be a section of {lean}`F` near
+{lean}`c`, differentiable and isotropic at {lean}`c`, and let {lean}`h` be differentiable at
+{lean}`c`. Then the moved section $`h \cdot s` is isotropic at {lean}`c` exactly when the one-form
+$`\sum_i h_i \, dc_i` is closed at {lean}`c`, that is, when the derivative of {lean}`h` at {lean}`c`
+is symmetric: $`\partial_j h_i = \partial_i h_j`. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff
     (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c) (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hL : ∀ b b' : ι → ℝ, SmoothBundleForm.eval₂ σ (s c) (mfderiv 𝓘(ℝ, ι → ℝ) I s c b)
@@ -126,10 +139,11 @@ theorem eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_iff
   simp only [hσ.eval₂_mfderiv_hamiltonianFlowAction_section hF hcomm hc hs hFs hh, hL, zero_add,
     sub_eq_zero]
 
-/-- **A move between isotropic sections is a gradient.** Let `s` be an isotropic differentiable
-section of `F` over an open set `D`, star-convex with respect to `c₀`, and let `h` be a `Cʳ` map
-on `D`, `r ≥ 1`, such that the moved section `h • s` is isotropic on `D` as well. Then `h` is the
-gradient of a `Cʳ⁺¹` function `S` on `D`: `dS = ∑ⱼ hⱼ dcⱼ`. -/
+/-- *A move between isotropic sections is a gradient.* Let {lean}`s` be an isotropic differentiable
+section of {lean}`F` over an open set {lean}`D`, star-convex with respect to {lean}`c₀`, and let
+{lean}`h` be a $`C^r` map on {lean}`D`, $`r \ge 1`, such that the moved section $`h \cdot s` is
+isotropic on {lean}`D` as well. Then {lean}`h` is the gradient of a $`C^{r+1}` function $`S` on
+{lean}`D`: $`dS = \sum_j h_j \, dc_j`. -/
 theorem exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero
     {D : Set (ι → ℝ)} {c₀ : ι → ℝ} (hDo : IsOpen D) (hD : StarConvex ℝ c₀ D)
     (hs : MDifferentiableOn 𝓘(ℝ, ι → ℝ) I s D) (hFs : ∀ c ∈ D, F (s c) = c)
@@ -153,10 +167,10 @@ theorem exists_contDiffOn_hasFDerivAt_of_eval₂_mfderiv_hamiltonianFlowAction_s
     ((hs c hcD).mdifferentiableAt hcn) (eventually_of_mem hcn hFs) (hL c hcD)
     ((hh.differentiableOn hr' c hcD).differentiableAt hcn)).1 (hL' c hcD)
 
-/-- **Moving an isotropic section along a gradient keeps it isotropic.** Let `s` be a section of
-`F` near `c`, differentiable and isotropic at `c`, and let `h`, differentiable at `c`, be a
-gradient near `c`: `dS = ∑ⱼ hⱼ dcⱼ` near `c` for a function `S`. Then the moved section `h • s` is
-isotropic at `c`. -/
+/-- *Moving an isotropic section along a gradient keeps it isotropic.* Let {lean}`s` be a section of
+{lean}`F` near {lean}`c`, differentiable and isotropic at {lean}`c`, and let {lean}`h`,
+differentiable at {lean}`c`, be a gradient near {lean}`c`: $`dS = \sum_j h_j \, dc_j` near {lean}`c`
+for a function {lean}`S`. Then the moved section $`h \cdot s` is isotropic at {lean}`c`. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt
     (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c) (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hL : ∀ b b' : ι → ℝ, SmoothBundleForm.eval₂ σ (s c) (mfderiv 𝓘(ℝ, ι → ℝ) I s c b)
@@ -174,8 +188,9 @@ theorem eval₂_mfderiv_hamiltonianFlowAction_section_eq_zero_of_hasFDerivAt
 
 /-! ### The angle gauge -/
 
-/-- **Moving the section moves the angle map.** The angle map of the moved map `h • s` is the angle
-map of `s` followed by the action of `h`: `Ψ_{h • s}(θ, c) = h(c) • Ψ_s(θ, c)`. -/
+/-- *Moving the section moves the angle map.* The angle map of the moved map $`h \cdot s` is the
+angle map of {lean}`s` followed by the action of {lean}`h`:
+$`\Psi_{h \cdot s}(\theta, c) = h(c) \cdot \Psi_s(\theta, c)`. -/
 theorem angleMap_hamiltonianFlowAction_section (p : ι → (ι → ℝ) → ι → ℝ)
     (q : (ι → ℝ) × (ι → ℝ)) :
     hσ.angleMap hF hcomm hc (fun c ↦ (hσ.hamiltonianFlowAction hF hcomm hc (h c)).toMul (s c)) p
@@ -184,14 +199,15 @@ theorem angleMap_hamiltonianFlowAction_section (p : ι → (ι → ℝ) → ι �
   rw [angleMap_apply, angleMap_apply, ← hσ.hamiltonianFlowAction_add_apply hF hcomm hc, add_comm,
     hσ.hamiltonianFlowAction_add_apply hF hcomm hc]
 
-/-- **The angle gauge.** Let `A` be action variables at `c`, `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`, and let
-`g` satisfy `∑ᵢ gᵢ dAᵢ = ∑ⱼ hⱼ(c) dcⱼ` at `c`. Then the angle map of the moved section `h • s` is
-the angle map of `s` with the angles shifted by `g`:
+/-- *The angle gauge.* Let {lean}`A` be action variables at {lean}`c`,
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`, and let {lean}`g` satisfy
+$`\sum_i g_i \, dA_i = \sum_j h_j(c) \, dc_j` at {lean}`c`. Then the angle map of the moved section
+$`h \cdot s` is the angle map of {lean}`s` with the angles shifted by {lean}`g`:
 
-`Ψ_{h • s}(θ, c) = Ψ_s(θ + g, c)`.
+$`\Psi_{h \cdot s}(\theta, c) = \Psi_s(\theta + g, c)`.
 
-When `dS = ∑ⱼ hⱼ dcⱼ`, the condition says `∑ᵢ gᵢ dAᵢ = dS`, that is `g = ∂S/∂I` in the actions
-`I = A`. -/
+When $`dS = \sum_j h_j \, dc_j`, the condition says $`\sum_i g_i \, dA_i = dS`, that is
+$`g = \partial S/\partial I` in the actions $`I = A`. -/
 theorem angleMap_hamiltonianFlowAction_section_of_fderiv {p : ι → (ι → ℝ) → ι → ℝ}
     {A : (ι → ℝ) → ι → ℝ}
     (hA : ∀ i, HasFDerivAt (fun c ↦ A c i)
@@ -203,24 +219,30 @@ theorem angleMap_hamiltonianFlowAction_section_of_fderiv {p : ι → (ι → ℝ
   rw [hσ.angleMap_hamiltonianFlowAction_section hF hcomm hc,
     hσ.hamiltonianFlowAction_apply_angleMap_of_fderiv hF hcomm hc hA hg]
 
-/-- **Action-angle data are unique up to integral affine changes and angle gauge.** Let `s` be an
-isotropic differentiable section of `F` over an open set `D` of values, star-convex with respect
-to `c₀`, and let `h` be a `C¹` map on `D` such that the moved section `s' = h • s`, through the
-same orbits, is isotropic as well. Let `λ⁽ⁱ⁾` and `λ'⁽ⁱ⁾` be continuous families of vectors on `D`,
-the `λ⁽ⁱ⁾(c)` linearly independent, with action variables `A` and `A'`:
-`dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` and `dA'ᵢ = (2π)⁻¹ ∑ⱼ λ'⁽ⁱ⁾ⱼ dcⱼ`. Suppose both describe the period
-lattice: for every `c ∈ D`, the periods of `s c` form the transpose lattice `2π (DA_c)ᵀ ℤ^ι`, and
-the periods of `s' c` form `2π (DA'_c)ᵀ ℤ^ι`. Then there are `P ∈ GL(ι, ℤ)`, `b : ι → ℝ`, a `C²`
-function `S` on `D` and angle shifts `g(c)` such that on `D`
+/-- *Action-angle data are unique up to integral affine changes and angle gauge.* Let {lean}`s` be
+an isotropic differentiable section of {lean}`F` over an open set {lean}`D` of values, star-convex
+with respect to {lean}`c₀`, and let {lean}`h` be a $`C^1` map on {lean}`D` such that the moved
+section $`s' = h \cdot s`, through the same orbits, is isotropic as well. Let $`\lambda^{(i)}` and
+$`\lambda'^{(i)}` be continuous families of vectors on {lean}`D`, the $`\lambda^{(i)}(c)` linearly
+independent, with action variables {lean}`A` and {lean}`A'`:
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j` and
+$`dA'_i = (2\pi)^{-1} \sum_j \lambda'^{(i)}_j \, dc_j`. Suppose both describe the period lattice:
+for every $`c \in D`, the periods of $`s(c)` form the transpose lattice
+$`2\pi (DA_c)^T \mathbb{Z}^\iota`, and the periods of $`s'(c)` form
+$`2\pi (DA'_c)^T \mathbb{Z}^\iota`. Then there are $`P \in \operatorname{GL}(\iota, \mathbb{Z})`,
+$`b : \iota \to \mathbb{R}`, a $`C^2` function $`S` on {lean}`D` and angle shifts $`g(c)` such that
+on {lean}`D`
 
-* the actions change by the integral affine map `A' = P A + b`;
-* the periods change by `λ'⁽ⁱ⁾ = ∑ₖ Pᵢₖ λ⁽ᵏ⁾`;
-* the angle shift is a gradient in the actions: `∑ᵢ gᵢ dAᵢ = dS`, that is `g = ∂S/∂I`;
-* the angle maps `Ψ` of `(s, λ)` and `Ψ'` of `(s', λ')` are related by
-  `Ψ'(θ, c) = Ψ(θ P + g(c), c)`.
+* the actions change by the integral affine map $`A' = P A + b`;
+* the periods change by $`\lambda'^{(i)} = \sum_k P_{ik} \lambda^{(k)}`;
+* the angle shift is a gradient in the actions: $`\sum_i g_i \, dA_i = dS`, that is
+  $`g = \partial S/\partial I`;
+* the angle maps $`\Psi` of $`(s, \lambda)` and $`\Psi'` of $`(s', \lambda')` are related by
+  $`\Psi'(\theta, c) = \Psi(\theta P + g(c), c)`.
 
-In action-angle coordinates `(θ, I)` this is the composite of the integral affine change
-`(θ, I) ↦ (P⁻ᵀ θ, P I + b)` with the angle gauge `(θ, I) ↦ (θ + ∂S/∂I, I)`. -/
+In action-angle coordinates $`(\theta, I)` this is the composite of the integral affine change
+$`(\theta, I) \mapsto (P^{-T} \theta, P I + b)` with the angle gauge
+$`(\theta, I) \mapsto (\theta + \partial S/\partial I, I)`. -/
 theorem exists_eq_mulVec_add_and_angleMap_hamiltonianFlowAction_section_eq [DecidableEq ι]
     {D : Set (ι → ℝ)} {c₀ : ι → ℝ} (hDo : IsOpen D) (hD : StarConvex ℝ c₀ D)
     (hs : MDifferentiableOn 𝓘(ℝ, ι → ℝ) I s D) (hFs : ∀ c ∈ D, F (s c) = c)

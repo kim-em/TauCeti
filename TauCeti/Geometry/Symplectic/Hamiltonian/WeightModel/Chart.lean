@@ -11,62 +11,68 @@ import TauCeti.Analysis.Normed.Group.Prod
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Convexity
 import TauCeti.Topology.OpenPartialHomeomorph.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moment map near a fixed point, read through a weight chart
 
-Let a compact commutative Lie group `G`, such as a torus, act on a symplectic manifold `(M, σ)`
-with moment map `μ`, and let `p` be a fixed point. The weight normal form
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) gives a chart `z = (q, p)` of `M` at
-`p` onto a round ball `‖q‖² + ‖p‖² < r` of `ℂⁿ`, in which `g` acts by `zₖ ↦ χₖ(g) zₖ`, the
-fundamental vector fields are those of the weight model, and
+Let a compact commutative Lie group $`G`, such as a torus, act on a symplectic manifold
+$`(M, \sigma)` with moment map $`\mu`, and let $`p` be a fixed point. The weight normal form
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`) gives a chart $`z = (q, p)` of
+$`M` at $`p` onto a round ball $`\|q\|^2 + \|p\|^2 < r` of $`\mathbb{C}^n`, in which $`g` acts by
+$`z_k \mapsto \chi_k(g) z_k`, the fundamental vector fields are those of the weight model, and
 
-`μ = μ(p) - ½ Σₖ (qₖ² + pₖ²) αₖ`
+$`\mu = \mu(p) - \tfrac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k`
 
-for the weights `αₖ` of the characters `χₖ`. This file reads the local properties of the weight
-model (`TauCeti.weightMomentMap`) on `M` through such a chart.
+for the weights $`\alpha_k` of the characters $`\chi_k`. This file reads the local properties of the
+weight model ({name}`TauCeti.weightMomentMap`) on $`M` through such a chart.
 
-* **The local moment cone.** On the chart, `μ` takes values in `μ(p) - cone{αₖ}`, and it sends
-  every neighbourhood of a point `x` of the chart onto a neighbourhood of `μ(x)` in this cone. So
-  the germ of `μ` at `x` is the germ of the cone at `μ(x)`: `μ` maps the neighbourhood filter of
-  `x` onto that of `μ(x)` within the cone
-  (`TauCeti.map_nhds_eq_nhdsWithin_vadd_range_weightMomentMap`).
-* **Local convexity.** The part of the chart over each smaller ball `‖q‖² + ‖p‖² < r'` is a
-  convexity chart of `μ` (`TauCeti.isConvexChart_source_inter_preimage_setOf_lt`, in the sense of
-  `TauCeti.IsConvexChart`): `μ` maps it onto a convex set, it is open onto that image, and the
-  points of the ball mapped into a convex set form a preconnected set
-  (`TauCeti.isPreconnected_source_inter_preimage_setOf_lt_inter_preimage`).
-* **Stabilizers.** `g` fixes a point `x` of the chart exactly when `χₖ(g) = 1` for every
-  coordinate `zₖ(x)` that is nonzero (`TauCeti.smul_eq_self_iff_of_weightRotation`).
-* **Isotropy algebras and orbit rank.** `ξ` generates a vector field vanishing at `x` exactly
-  when `αₖ(ξ) = 0` for every such coordinate, and the orbit tangent space `𝔤·x` has dimension the
-  rank of those weights (`TauCeti.mem_isotropy_fundamental_iff_of_mfderiv_eq`,
-  `TauCeti.finrank_orbitTangent_fundamental_of_mfderiv_eq`).
+* *The local moment cone.* On the chart, $`\mu` takes values in
+  $`\mu(p) - \operatorname{cone}\{\alpha_k\}`, and it sends every neighbourhood of a point $`x` of
+  the chart onto a neighbourhood of $`\mu(x)` in this cone. So the germ of $`\mu` at $`x` is the
+  germ of the cone at $`\mu(x)`: $`\mu` maps the neighbourhood filter of $`x` onto that of $`\mu(x)`
+  within the cone ({forward}`TauCeti.map_nhds_eq_nhdsWithin_vadd_range_weightMomentMap`).
+* *Local convexity.* The part of the chart over each smaller ball $`\|q\|^2 + \|p\|^2 < r'` is a
+  convexity chart of $`\mu` ({forward}`TauCeti.isConvexChart_source_inter_preimage_setOf_lt`, in the
+  sense of {name}`TauCeti.IsConvexChart`): $`\mu` maps it onto a convex set, it is open onto that
+  image, and the points of the ball mapped into a convex set form a preconnected set
+  ({forward}`TauCeti.isPreconnected_source_inter_preimage_setOf_lt_inter_preimage`).
+* *Stabilizers.* $`g` fixes a point $`x` of the chart exactly when $`\chi_k(g) = 1` for every
+  coordinate $`z_k(x)` that is nonzero ({forward}`TauCeti.smul_eq_self_iff_of_weightRotation`).
+* *Isotropy algebras and orbit rank.* $`\xi` generates a vector field vanishing at $`x` exactly when
+  $`\alpha_k(\xi) = 0` for every such coordinate, and the orbit tangent space $`\mathfrak{g}\cdot x`
+  has dimension the rank of those weights
+  ({forward}`TauCeti.mem_isotropy_fundamental_iff_of_mfderiv_eq`,
+  {forward}`TauCeti.finrank_orbitTangent_fundamental_of_mfderiv_eq`).
 
-These hold for any chart with the stated properties, and the corresponding properties of the
-model are `TauCeti.image_mem_nhdsWithin_range_weightMomentMap`,
-`TauCeti.isPreconnected_preimage_weightMomentMap_inter`,
-`TauCeti.weightRotation_arg_apply_eq_self_iff`, `TauCeti.mem_ker_weightInfinitesimalAction_iff`
-and `TauCeti.finrank_range_weightInfinitesimalAction`.
+These hold for any chart with the stated properties, and the corresponding properties of the model
+are {name}`TauCeti.image_mem_nhdsWithin_range_weightMomentMap`,
+{name}`TauCeti.isPreconnected_preimage_weightMomentMap_inter`,
+{name}`TauCeti.weightRotation_arg_apply_eq_self_iff`,
+{name}`TauCeti.mem_ker_weightInfinitesimalAction_iff` and
+{name}`TauCeti.finrank_range_weightInfinitesimalAction`.
 
-Applied to the weight normal form, they give, at every fixed point `p`, arbitrarily small
-`G`-invariant convexity charts of `μ` containing `p`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart_subset`), and the germ of the image of
-`μ` at `p` is that of the cone `μ(p) - cone{αₖ}`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_map_nhds_eq_nhdsWithin_vadd_hull`). These are the local
-data that the local-to-global principle (`IsProperMap.convex_range_of_isConvexChart`) consumes at
-fixed points in the convexity theorem of Atiyah and Guillemin–Sternberg. Since `μ` takes values in
-the algebraic dual `𝔤*` while convexity charts are stated for maps to normed spaces, these
-statements read `μ` in the continuous dual, through `LinearMap.toContinuousLinearMap`.
+Applied to the weight normal form, they give, at every fixed point $`p`, arbitrarily small
+$`G`-invariant convexity charts of $`\mu` containing $`p`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_isConvexChart_subset`), and the germ of the
+image of $`\mu` at $`p` is that of the cone $`\mu(p) - \operatorname{cone}\{\alpha_k\}`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_map_nhds_eq_nhdsWithin_vadd_hull`). These are
+the local data that the local-to-global principle
+({name}`IsProperMap.convex_range_of_isConvexChart`) consumes at fixed points in the convexity
+theorem of Atiyah and Guillemin–Sternberg. Since $`\mu` takes values in the algebraic dual
+$`\mathfrak{g}^*` while convexity charts are stated for maps to normed spaces, these statements read
+$`\mu` in the continuous dual, through {name}`LinearMap.toContinuousLinearMap`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (the local form of the moment map at a fixed point).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Lemmas 2.1–2.2 and Theorem 4.1 (the local convexity data
   of moment maps).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 27.
 -/
 
@@ -86,17 +92,19 @@ variable {X : Type*} [TopologicalSpace X] {ι : Type*} [Fintype ι]
   {e : OpenPartialHomeomorph X (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)}
   {f : X → StrongDual ℝ 𝔱} {ν : StrongDual ℝ 𝔱}
 
-/-- A map that is the weight model moment map read through a chart `e`, up to the constant `ν`,
-takes values in the cone `ν - cone{α_i}` on the source of `e`. -/
+/-- A map that is the weight model moment map read through a chart {lean}`e`, up to the constant
+{lean}`ν`, takes values in the cone $`\nu - \operatorname{cone}\{\alpha_i\}` on the source of
+{lean}`e`. -/
 theorem mapsTo_source_vadd_range_weightMomentMap
     (hf : ∀ x ∈ e.source, f x = ν + weightMomentMap α (e x)) :
     MapsTo f e.source (ν +ᵥ range (weightMomentMap α)) := fun x hx ↦ by
   rw [hf x hx]
   exact vadd_mem_vadd_set (mem_range_self _)
 
-/-- **Local openness onto the moment cone.** A map that is the weight model moment map read through
-a chart `e`, up to the constant `ν`, sends every neighbourhood of a point `x` of the source of `e`
-onto a neighbourhood of its value at `x` in the cone `ν - cone{α_i}`. -/
+/-- *Local openness onto the moment cone.* A map that is the weight model moment map read through a
+chart {lean}`e`, up to the constant {lean}`ν`, sends every neighbourhood of a point {lean}`x` of the
+source of {lean}`e` onto a neighbourhood of its value at {lean}`x` in the cone
+$`\nu - \operatorname{cone}\{\alpha_i\}`. -/
 theorem image_mem_nhdsWithin_vadd_range_weightMomentMap
     (hf : ∀ x ∈ e.source, f x = ν + weightMomentMap α (e x)) {x : X} (hx : x ∈ e.source)
     {N : Set X} (hN : N ∈ 𝓝 x) :
@@ -115,9 +123,10 @@ theorem image_mem_nhdsWithin_vadd_range_weightMomentMap
   rintro _ ⟨_, ⟨_, ⟨y, ⟨hyN, hy⟩, rfl⟩, rfl⟩, rfl⟩
   exact ⟨y, hyN, hf y hy⟩
 
-/-- **The germ of the image is the moment cone.** A map that is the weight model moment map read
-through a chart `e`, up to the constant `ν`, maps the neighbourhood filter of a point `x` of the
-source of `e` onto the neighbourhood filter of its value at `x` within the cone `ν - cone{α_i}`.
+/-- *The germ of the image is the moment cone.* A map that is the weight model moment map read
+through a chart {lean}`e`, up to the constant {lean}`ν`, maps the neighbourhood filter of a point
+{lean}`x` of the source of {lean}`e` onto the neighbourhood filter of its value at {lean}`x` within
+the cone $`\nu - \operatorname{cone}\{\alpha_i\}`.
 -/
 theorem map_nhds_eq_nhdsWithin_vadd_range_weightMomentMap
     (hf : ∀ x ∈ e.source, f x = ν + weightMomentMap α (e x)) {x : X} (hx : x ∈ e.source) :
@@ -129,17 +138,17 @@ theorem map_nhds_eq_nhdsWithin_vadd_range_weightMomentMap
     fun _ ↦ image_mem_nhdsWithin_vadd_range_weightMomentMap (e := OpenPartialHomeomorph.refl _)
       (fun _ _ ↦ rfl) (mem_univ _)
 
-/-- For a chart `e` onto the ball `‖q‖² + ‖p‖² < r`, the ball of radius `min r r'` lies in the
-target of `e`. -/
+/-- For a chart {lean}`e` onto the ball $`\|q\|^2 + \|p\|^2 < r`, the ball of radius
+{lean}`min r r'` lies in the target of {lean}`e`. -/
 private theorem setOf_lt_min_subset_target {r : ℝ}
     (htarget : e.target = {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < r}) (r' : ℝ) :
     {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < min r r'} ⊆ e.target := fun _ hz ↦ by
   rw [htarget]
   exact lt_of_lt_of_le hz (min_le_left r r')
 
-/-- The points of the source of a chart `e` onto the ball `‖q‖² + ‖p‖² < r` lying over the ball
-`‖q‖² + ‖p‖² < r'` and over a set `T` are the image under `e⁻¹` of the points of the smaller of the
-two balls lying over `T`. -/
+/-- The points of the source of a chart {lean}`e` onto the ball $`\|q\|^2 + \|p\|^2 < r` lying over
+the ball $`\|q\|^2 + \|p\|^2 < r'` and over a set {lean}`T` are the image under $`e^{-1}` of the
+points of the smaller of the two balls lying over {lean}`T`. -/
 private theorem source_inter_preimage_setOf_lt_eq_symm_image {r : ℝ}
     (htarget : e.target = {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < r}) (r' : ℝ)
     (T : Set (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)) :
@@ -154,9 +163,10 @@ private theorem source_inter_preimage_setOf_lt_eq_symm_image {r : ℝ}
     simpa only [htarget, mem_ofPred_eq] using e.map_source hx
   tauto
 
-/-- **Preconnected preimages of convex sets.** Let `f` be the weight model moment map read through a
-chart `e` onto the ball `‖q‖² + ‖p‖² < r`, up to a constant. Inside the part of the chart over
-every ball `‖q‖² + ‖p‖² < r'`, the points mapped into a convex set `S` form a preconnected set. -/
+/-- *Preconnected preimages of convex sets.* Let {lean}`f` be the weight model moment map read
+through a chart {lean}`e` onto the ball $`\|q\|^2 + \|p\|^2 < r`, up to a constant. Inside the part
+of the chart over every ball $`\|q\|^2 + \|p\|^2 < r'`, the points mapped into a convex set
+{lean}`S` form a preconnected set. -/
 theorem isPreconnected_source_inter_preimage_setOf_lt_inter_preimage
     (hf : ∀ x ∈ e.source, f x = ν + weightMomentMap α (e x)) {r : ℝ}
     (htarget : e.target = {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < r}) (r' : ℝ) {S : Set (StrongDual ℝ 𝔱)}
@@ -178,10 +188,10 @@ theorem isPreconnected_source_inter_preimage_setOf_lt_inter_preimage
     (min r r')).image _
     (e.continuousOn_symm.mono (inter_subset_right.trans (setOf_lt_min_subset_target htarget r')))
 
-/-- **Convexity charts from a weight chart.** Let `f` be the weight model moment map read through a
-chart `e` onto the ball `‖q‖² + ‖p‖² < r`, up to a constant. Then the part of the chart over every
-ball `‖q‖² + ‖p‖² < r'` is a convexity chart of `f`: `f` maps it onto a convex set, it is open
-onto this image, and its fibres are preconnected. -/
+/-- *Convexity charts from a weight chart.* Let {lean}`f` be the weight model moment map read
+through a chart {lean}`e` onto the ball $`\|q\|^2 + \|p\|^2 < r`, up to a constant. Then the part of
+the chart over every ball $`\|q\|^2 + \|p\|^2 < r'` is a convexity chart of {lean}`f`: {lean}`f`
+maps it onto a convex set, it is open onto this image, and its fibres are preconnected. -/
 theorem isConvexChart_source_inter_preimage_setOf_lt
     (hf : ∀ x ∈ e.source, f x = ν + weightMomentMap α (e x)) {r : ℝ}
     (htarget : e.target = {z | ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 < r}) (r' : ℝ) :
@@ -204,9 +214,9 @@ theorem isConvexChart_source_inter_preimage_setOf_lt
     isPreconnected_source_inter_preimage_setOf_lt_inter_preimage hf htarget r'
       (convex_singleton v)
 
-/-- **Stabilizers in a weight chart.** If `g` acts at a point `x` of the source of a chart `e` by
-the rotation `zₖ ↦ uₖ zₖ` by unit complex numbers, then `g` fixes `x` exactly when `uₖ = 1` for
-every coordinate `zₖ(x)` that is nonzero. -/
+/-- *Stabilizers in a weight chart.* If {lean}`g` acts at a point {lean}`x` of the source of a chart
+{lean}`e` by the rotation $`z_k \mapsto u_k z_k` by unit complex numbers, then {lean}`g` fixes
+{lean}`x` exactly when $`u_k = 1` for every coordinate $`z_k(x)` that is nonzero. -/
 theorem smul_eq_self_iff_of_weightRotation {G : Type*} [SMul G X] {g : G} {u : ι → Circle}
     {x : X} (hx : x ∈ e.source) (hgx : g • x ∈ e.source)
     (he : e (g • x) = weightRotation (fun k ↦ Complex.arg (u k : ℂ)) (e x)) :
@@ -234,10 +244,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpac
     M (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ∞}
   {x : M}
 
-/-- **Isotropy algebras in a weight chart.** If the differential of a chart at a point `x` of its
-source carries the fundamental vector field of `ξ` to that of the weight model, then `ξ` generates
-a vector field vanishing at `x` exactly when `αₖ(ξ) = 0` for every coordinate `zₖ(x)` that is
-nonzero. -/
+/-- *Isotropy algebras in a weight chart.* If the differential of a chart at a point {lean}`x` of
+its source carries the fundamental vector field of {lean}`ξ` to that of the weight model, then
+{lean}`ξ` generates a vector field vanishing at {lean}`x` exactly when $`\alpha_k(\xi) = 0` for
+every coordinate $`z_k(x)` that is nonzero. -/
 theorem mem_isotropy_fundamental_iff_of_mfderiv_eq (hx : x ∈ chart.source)
     {ξ : GroupLieAlgebra I G}
     (hgen : mfderiv I' 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) chart x
@@ -249,10 +259,10 @@ theorem mem_isotropy_fundamental_iff_of_mfderiv_eq (hx : x ∈ chart.source)
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply, hgen]
   exact LinearMap.mem_ker.symm.trans (mem_ker_weightInfinitesimalAction_iff α (chart x) ξ)
 
-/-- **Orbit rank in a weight chart.** In a chart whose differential carries the fundamental vector
-fields of the action to those of the weight model, the orbit tangent space `𝔤·x` at a point `x` of
-the source has dimension the rank of the weights `αₖ` for which the coordinate `zₖ(x)` is
-nonzero. -/
+/-- *Orbit rank in a weight chart.* In a chart whose differential carries the fundamental vector
+fields of the action to those of the weight model, the orbit tangent space $`\mathfrak{g}\cdot x` at
+a point {lean}`x` of the source has dimension the rank of the weights $`\alpha_k` for which the
+coordinate $`z_k(x)` is nonzero. -/
 theorem finrank_orbitTangent_fundamental_of_mfderiv_eq (hx : x ∈ chart.source)
     (hgen : ∀ ξ : GroupLieAlgebra I G,
       mfderiv I' 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) chart x
@@ -279,8 +289,8 @@ end Infinitesimal
 
 /-! ### Convexity charts at a fixed point -/
 
-/-- The moment map identity `μ(x) = μ(p) + μ_model(chart x)` of a weight chart, read in the
-continuous dual. -/
+/-- The moment map identity $`\mu(x) = \mu(p) + \mu_{\mathrm{model}}(\operatorname{chart}(x))` of a
+weight chart, read in the continuous dual. -/
 private theorem toContinuousLinearMap_eq_add_weightMomentMap
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
@@ -311,10 +321,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Small invariant convexity charts at a fixed point.** Let a compact commutative Lie group `G`
-act smoothly on a finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving
-`σ`, with moment map `μ`, and let `p` be a fixed point. Then every neighbourhood of `p` contains a
-`G`-invariant convexity chart of `μ`, read in the continuous dual `𝔤*`, containing `p`. -/
+/-- *Small invariant convexity charts at a fixed point.* Let a compact commutative Lie group
+{lean}`G` act smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)` without boundary,
+preserving {lean}`σ`, with moment map {lean}`μ`, and let {lean}`p` be a fixed point. Then every
+neighbourhood of {lean}`p` contains a {lean}`G`-invariant convexity chart of {lean}`μ`, read in the
+continuous dual $`\mathfrak{g}^*`, containing {lean}`p`. -/
 theorem exists_isConvexChart_subset
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -341,13 +352,15 @@ theorem exists_isConvexChart_subset
       (hequiv g x hx).2, norm_fst_sq_add_norm_snd_sq_weightRotation]
     exact hxr
 
-/-- **The local moment cone at a fixed point.** Let a compact commutative Lie group `G` act
-smoothly on a finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ`, and let `p` be a fixed point. Then there are continuous characters
-`χₖ : G → S¹`, with real weights `αₖ ∈ 𝔤*` determined by `χₖ (exp ξ) = e^{i αₖ(ξ)}`, such that `μ`,
-read in the continuous dual `𝔤*`, maps the neighbourhood filter of `p` onto the neighbourhood
-filter of `μ(p)` within the cone `μ(p) - cone{αₖ}`. In other words, near `p` the image of `μ` lies
-in this cone, and `μ` maps every neighbourhood of `p` onto a neighbourhood of `μ(p)` in it. -/
+/-- *The local moment cone at a fixed point.* Let a compact commutative Lie group {lean}`G` act
+smoothly on a finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving
+{lean}`σ`, with moment map {lean}`μ`, and let {lean}`p` be a fixed point. Then there are continuous
+characters $`\chi_k : G \to S^1`, with real weights $`\alpha_k \in \mathfrak{g}^*` determined by
+$`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`, such that {lean}`μ`, read in the continuous dual
+$`\mathfrak{g}^*`, maps the neighbourhood filter of {lean}`p` onto the neighbourhood filter of
+$`\mu(p)` within the cone $`\mu(p) - \operatorname{cone}\{\alpha_k\}`. In other words, near
+{lean}`p` the image of {lean}`μ` lies in this cone, and {lean}`μ` maps every neighbourhood of
+{lean}`p` onto a neighbourhood of $`\mu(p)` in it. -/
 theorem exists_map_nhds_eq_nhdsWithin_vadd_hull
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

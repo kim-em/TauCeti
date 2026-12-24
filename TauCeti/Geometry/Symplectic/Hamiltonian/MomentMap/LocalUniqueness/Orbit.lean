@@ -10,55 +10,61 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LinearNormalForm
 public import TauCeti.Geometry.Symplectic.Manifold.RelativeMoser.Orbit
 import TauCeti.Geometry.Manifold.GroupAction.EquivariantSlice
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian actions are locally determined by their linear data at an orbit
 
-Let a compact Lie group `G` act on two symplectic manifolds `(M₁, σ₁)` and `(M₂, σ₂)`, preserving
-the forms, with coadjoint-equivariant moment maps `μ₁` and `μ₂`. The linear data of a point
-`x ∈ M_j` are its stabilizer `K = G_x`, its moment value `μ_j(x)` and the representation of `K` on
-its symplectic slice `V = W^σ ⧸ (W ∩ W^σ)`, where `W = 𝔤 · x` is the orbit tangent space
-(`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`). This file proves that these data
-determine the action near the orbit (`exists_partialDiffeomorph_apply_eq_of_symplecticSlice`, in
-the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`): if `x₁ ∈ M₁` and `x₂ ∈ M₂` have the
-same stabilizer and the same moment value, and their slices are identified by a `K`-equivariant
-linear symplectomorphism, then a `G`-equivariant symplectomorphism `Φ` from a `G`-invariant
-neighbourhood of `x₁` into `M₂`, with `Φ x₁ = x₂`, intertwines the moment maps: `μ₂ ∘ Φ = μ₁`.
+Let a compact Lie group $`G` act on two symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)`, preserving the forms, with coadjoint-equivariant moment maps $`\mu_1` and
+$`\mu_2`. The linear data of a point $`x \in M_j` are its stabilizer $`K = G_x`, its moment value
+$`\mu_j(x)` and the representation of $`K` on its symplectic slice
+$`V = W^{\sigma} / (W \cap W^{\sigma})`, where $`W = \mathfrak{g} \cdot x` is the orbit tangent
+space ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.SymplecticSlice`). This file proves that these
+data determine the action near the orbit
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice)}`exists_partialDiffeomorph_apply_eq_of_symplecticSlice`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`): if $`x_1 \in M_1` and
+$`x_2 \in M_2` have the same stabilizer and the same moment value, and their slices are identified
+by a $`K`-equivariant linear symplectomorphism, then a $`G`-equivariant symplectomorphism $`\Phi`
+from a $`G`-invariant neighbourhood of $`x_1` into $`M_2`, with $`\Phi x_1 = x_2`, intertwines the
+moment maps: $`\mu_2 \circ \Phi = \mu_1`.
 
 This is the uniqueness statement behind the local normal form of Marle and of Guillemin and
 Sternberg, and the form in which local models of Hamiltonian spaces are compared, for instance
 over the faces of the moment polytope of a symplectic toric manifold. The proof has three steps.
 
-* **Linear comparison.** The equivariant linear normal forms at `x₁` and `x₂` give a linear
-  symplectomorphism `A : T_{x₁} M₁ ≃ T_{x₂} M₂` sending each orbit direction `ξ_{M₁}(x₁)` to
-  `ξ_{M₂}(x₂)` and intertwining the tangent representations of `K`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousLinearEquiv_of_symplecticSlice`).
-* **Moser's argument along the orbit.** Such an `A` is the differential at `x₁` of a
-  `G`-equivariant symplectomorphism between invariant neighbourhoods of the two orbits
-  (`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`), built from a linear
-  slice at `x₁` as in the tubular comparison of orbits. Here `K` is a compact Lie group by Cartan's
-  closed-subgroup theorem, and the linear slice is a `K`-invariant complement `V` of the orbit
-  tangent space, on which `K` acts smoothly by the tangent representation
-  (`TauCeti.exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer`).
-* **Matching the moment maps.** `μ₂ ∘ Φ` and `μ₁` are equivariant moment maps of the same action
-  for `σ₁` which agree at `x₁`, so `Φ` restricts to an invariant neighbourhood of the orbit of
-  `x₁` on which they agree
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
+* *Linear comparison.* The equivariant linear normal forms at $`x_1` and $`x_2` give a linear
+  symplectomorphism $`A : T_{x_1} M_1 \simeq T_{x_2} M_2` sending each orbit direction
+  $`\xi_{M_1}(x_1)` to $`\xi_{M_2}(x_2)` and intertwining the tangent representations of $`K`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousLinearEquiv_of_symplecticSlice`).
+* *Moser's argument along the orbit.* Such an $`A` is the differential at $`x_1` of a
+  $`G`-equivariant symplectomorphism between invariant neighbourhoods of the two orbits
+  ({name}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`), built from a
+  linear slice at $`x_1` as in the tubular comparison of orbits. Here $`K` is a compact Lie group by
+  Cartan's closed-subgroup theorem, and the linear slice is a $`K`-invariant complement $`V` of the
+  orbit tangent space, on which $`K` acts smoothly by the tangent representation
+  ({name}`TauCeti.exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer`).
+* *Matching the moment maps.* $`\mu_2 \circ \Phi` and $`\mu_1` are equivariant moment maps of the
+  same action for $`\sigma_1` which agree at $`x_1`, so $`\Phi` restricts to an invariant
+  neighbourhood of the orbit of $`x_1` on which they agree
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_restrOpen_apply_eq`).
 
 ## Main results
 
-* `exists_partialDiffeomorph_apply_eq_of_symplecticSlice`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: points with the same stabilizer, moment value
-  and slice representation have equivariantly symplectomorphic neighbourhoods, by a map
-  intertwining the moment maps.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice)}`exists_partialDiffeomorph_apply_eq_of_symplecticSlice`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: points with the same
+  stabilizer, moment value and slice representation have equivariantly symplectomorphic
+  neighbourhoods, by a map intertwining the moment maps.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (S. Sternberg, ed.), Reidel, 1984, 161–175.
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Section 7.2.
 -/
 
@@ -83,14 +89,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂] [T2Space M₂]
   [MulAction G M₂] [ContMDiffSMul I I₂ ∞ G M₂]
 
-/-- **Points with the same linear data have isomorphic Hamiltonian neighbourhoods.** Let a compact
-Lie group `G` act smoothly on boundaryless Hausdorff manifolds `M₁` and `M₂` with symplectic forms
-`σ₁` and `σ₂`, preserving them, with coadjoint-equivariant moment maps `μ₁` and `μ₂`. Let
-`x₁ ∈ M₁` and `x₂ ∈ M₂` have the same stabilizer `K` and the same moment value
-`μ₁(x₁) = μ₂(x₂)`, and let `B` be a `K`-equivariant linear symplectomorphism between their
-symplectic slices. Then there is a `G`-equivariant partial diffeomorphism `Φ` from a `G`-invariant
-neighbourhood of `x₁` into `M₂`, with `Φ x₁ = x₂`, which pulls `σ₂` back to `σ₁` and satisfies
-`μ₂ ∘ Φ = μ₁` on its source. -/
+/-- *Points with the same linear data have isomorphic Hamiltonian neighbourhoods.* Let a compact Lie
+group {lean}`G` act smoothly on boundaryless Hausdorff manifolds {lean}`M₁` and {lean}`M₂` with
+symplectic forms {lean}`σ₁` and {lean}`σ₂`, preserving them, with coadjoint-equivariant moment maps
+{lean}`μ₁` and {lean}`μ₂`. Let $`x_1 \in M_1` and $`x_2 \in M_2` have the same stabilizer $`K` and
+the same moment value $`\mu_1(x_1) = \mu_2(x_2)`, and let {lean}`B` be a $`K`-equivariant linear
+symplectomorphism between their symplectic slices. Then there is a {lean}`G`-equivariant partial
+diffeomorphism $`\Phi` from a {lean}`G`-invariant neighbourhood of {lean}`x₁` into {lean}`M₂`, with
+$`\Phi x_1 = x_2`, which pulls {lean}`σ₂` back to {lean}`σ₁` and satisfies
+$`\mu_2 \circ \Phi = \mu_1` on its source. -/
 theorem exists_partialDiffeomorph_apply_eq_of_symplecticSlice
     {σ₁ : SmoothTwoForm I₁ M₁} {σ₂ : SmoothTwoForm I₂ M₂}
     {μ₁ : M₁ → Dual ℝ (GroupLieAlgebra I G)} {μ₂ : M₂ → Dual ℝ (GroupLieAlgebra I G)}

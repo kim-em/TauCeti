@@ -9,62 +9,74 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Isotropy
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Index
 import TauCeti.LinearAlgebra.Dual.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical values of the norm square of a torus moment map are finite
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a compact
-finite-dimensional symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map
-`μ : M → 𝔤*`, and let `K : 𝔤* → 𝔤` be symmetric and positive definite, `⟨ν, K ν⟩ > 0` for
-`ν ≠ 0`, such as the inverse of an inner product on `𝔤`. This file proves Kirwan's finiteness
-theorem for the norm square `f = ‖μ‖² = ⟨μ, K μ⟩` (`TauCeti.momentNormSq`): the moment map takes
-only finitely many values on the critical set of `f`
-(`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`), so `f` has finitely
-many critical values
-(`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints`). The values
-`λ = μ(x) ∈ 𝔤*` of `μ` at critical points `x` index the critical sets
-`C_λ = μ⁻¹(λ) ∩ Crit(f)` and the strata of the norm-square stratification.
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a compact
+finite-dimensional symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with
+moment map $`\mu : M \to \mathfrak{g}^*`, and let $`K : \mathfrak{g}^* \to \mathfrak{g}` be
+symmetric and positive definite, $`\langle\nu, K \nu\rangle > 0` for $`\nu \ne 0`, such as the
+inverse of an inner product on $`\mathfrak{g}`. This file proves Kirwan's finiteness theorem for the
+norm square $`f = \|\mu\|^2 = \langle\mu, K \mu\rangle` ({name}`TauCeti.momentNormSq`): the moment
+map takes only finitely many values on the critical set of $`f`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`), so $`f` has
+finitely many critical values
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints`). The values
+$`\lambda = \mu(x) \in \mathfrak{g}^*` of $`\mu` at critical points $`x` index the critical sets
+$`C_{\lambda} = \mu^{-1}(\lambda) \cap \operatorname{Crit}(f)` and the strata of the norm-square
+stratification.
 
 ## Isotropy algebras near a point
 
-The first ingredient is the upper semicontinuity of isotropy algebras: every point `x` has a
-neighbourhood whose points `y` have isotropy algebras `𝔤_y` contained in `𝔤_x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`). It is read in the weight chart of
-the stabilizer `G_x` at `x` (`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`),
-with coordinates `z ∈ ℂⁿ` and weights `βₖ`, in which `μ = μ(x) + μ_β(z)` on `𝔤_x`.
+The first ingredient is the upper semicontinuity of isotropy algebras: every point $`x` has a
+neighbourhood whose points $`y` have isotropy algebras $`\mathfrak{g}_y` contained in
+$`\mathfrak{g}_x` ({name}`TauCeti.SmoothTwoForm.IsMomentMap.eventually_isotropy_le`). It is read in
+the weight chart of the stabilizer $`G_x` at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), with coordinates
+$`z \in \mathbb{C}^n` and weights $`\beta_k`, in which $`\mu = \mu(x) + \mu_{\beta}(z)` on
+$`\mathfrak{g}_x`.
 
 ## Finiteness
 
-Now let `y` near `x` be critical for `f`. Since `σ` is nondegenerate, `K μ(y) ∈ 𝔤` lies in `𝔤_y`
-(`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_momentNormSq_iff`), and so in `𝔤_x`. For
-`η ∈ 𝔤_y ⊆ 𝔤_x` the component `μ^η = μ^η(x) + μ_β^η` is critical at `y`, which in the weight
-model says `βₖ(η) = 0` for every coordinate `k` with `zₖ ≠ 0` (`TauCeti.weightGenerator`). Writing
-`S` for the set of these coordinates and `L_S ⊆ 𝔤_x` for the common kernel of the `βₖ`, `k ∈ S`,
-this gives `K μ(y) ∈ L_S`, and `μ_β^η(z) = 0` for `η ∈ L_S`, so `μ(y) = μ(x)` on `L_S`. A covector
-`ν` with `K ν ∈ L_S` is determined by its restriction to `L_S`: if `ν` and `ν'` are two such, with
-equal restrictions, then `d = ν - ν'` has `⟨d, K d⟩ = 0`. So `μ(y)` is determined by the set `S`
-of coordinates, which takes finitely many values. This gives finiteness of `μ(Crit f)` near each
-point, and compactness of `M` concludes.
+Now let $`y` near $`x` be critical for $`f`. Since $`\sigma` is nondegenerate,
+$`K \mu(y) \in \mathfrak{g}` lies in $`\mathfrak{g}_y`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.mem_criticalPoints_momentNormSq_iff`), and so in
+$`\mathfrak{g}_x`. For $`\eta \in \mathfrak{g}_y \subseteq \mathfrak{g}_x` the component
+$`\mu^{\eta} = \mu^{\eta}(x) + \mu_{\beta}^{\eta}` is critical at $`y`, which in the weight model
+says $`\beta_k(\eta) = 0` for every coordinate $`k` with $`z_k \ne 0`
+({name}`TauCeti.weightGenerator`). Writing $`S` for the set of these coordinates and
+$`L_S \subseteq \mathfrak{g}_x` for the common kernel of the $`\beta_k`, $`k \in S`, this gives
+$`K \mu(y) \in L_S`, and $`\mu_{\beta}^{\eta}(z) = 0` for $`\eta \in L_S`, so $`\mu(y) = \mu(x)` on
+$`L_S`. A covector $`\nu` with $`K \nu \in L_S` is determined by its restriction to $`L_S`: if
+$`\nu` and $`\nu'` are two such, with equal restrictions, then $`d = \nu - \nu'` has
+$`\langle d, K d\rangle = 0`. So $`\mu(y)` is determined by the set $`S` of coordinates, which takes
+finitely many values. This gives finiteness of $`\mu(\operatorname{Crit}(f))` near each point, and
+compactness of $`M` concludes.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_mem_nhds_finite_image_criticalPoints_momentNormSq`: near every point, `μ` takes
-  finitely many values on the critical set of `‖μ‖²`.
-* `finite_image_criticalPoints_momentNormSq`: on a compact manifold, `μ` takes finitely many
-  values on the critical set of `‖μ‖²`.
-* `finite_image_criticalPoints_norm_apply_sq`: the same for `‖T ∘ μ‖²`, where `T : 𝔤* → V` is
-  an injective linear map into a real inner product space.
-* `finite_image_momentNormSq_criticalPoints`: on a compact manifold, `‖μ‖²` has finitely many
-  critical values.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mem_nhds_finite_image_criticalPoints_momentNormSq)}`exists_mem_nhds_finite_image_criticalPoints_momentNormSq`:
+  near every point, $`\mu` takes finitely many values on the critical set of $`\|\mu\|^2`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq)}`finite_image_criticalPoints_momentNormSq`:
+  on a compact manifold, $`\mu` takes finitely many values on the critical set of $`\|\mu\|^2`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_norm_apply_sq)}`finite_image_criticalPoints_norm_apply_sq`:
+  the same for $`\|T \circ \mu\|^2`, where $`T : \mathfrak{g}^* \to V` is an injective linear map
+  into a real inner product space.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.finite_image_momentNormSq_criticalPoints)}`finite_image_momentNormSq_criticalPoints`:
+  on a compact manifold, $`\|\mu\|^2` has finitely many critical values.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical
-  Notes 31, Princeton University Press, 1984, Sections 3 and 4 (the critical sets, written `C_β`
-  there and `C_λ` here, indexed by finitely many values).
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, L'Enseignement
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
+  31, Princeton University Press, 1984, Sections 3 and 4 (the critical sets, written $`C_{\beta}`
+  there and $`C_{\lambda}` here, indexed by finitely many values).
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, L'Enseignement
   Mathématique 51 (2005), 117–127.
 -/
 
@@ -92,10 +104,11 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 variable [CompactSpace G] [T2Space G] [T2Space M]
   {K : Module.Dual ℝ (GroupLieAlgebra I G) →ₗ[ℝ] GroupLieAlgebra I G}
 
-/-- **Near a point, `μ` takes finitely many values on the critical set of `‖μ‖²`.** For a compact
-commutative Lie group acting on a symplectic manifold with moment map `μ`, and a symmetric
-positive definite `K : 𝔤* → 𝔤`, every point has a neighbourhood on whose critical points of the
-norm square `‖μ‖² = ⟨μ, K μ⟩` the moment map takes only finitely many values. -/
+/-- *Near a point, {lean}`μ` takes finitely many values on the critical set of $`\|\mu\|^2`.* For a
+compact commutative Lie group acting on a symplectic manifold with moment map {lean}`μ`, and a
+symmetric positive definite $`K : \mathfrak{g}^* \to \mathfrak{g}`, every point has a neighbourhood
+on whose critical points of the norm square $`\|\mu\|^2 = \langle\mu, K \mu\rangle` the moment map
+takes only finitely many values. -/
 theorem exists_mem_nhds_finite_image_criticalPoints_momentNormSq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -147,11 +160,12 @@ theorem exists_mem_nhds_finite_image_criticalPoints_momentNormSq
       · simp only [not_or, not_not] at hk
         simp [hk.1, hk.2]
 
-/-- **Kirwan's critical values are finite.** Let a compact commutative Lie group `G`, such as a
-torus, act smoothly on a compact finite-dimensional symplectic manifold `(M, σ)` without boundary,
-preserving `σ`, with moment map `μ`, and let `K : 𝔤* → 𝔤` be symmetric and positive definite.
-Then `μ` takes only finitely many values on the critical set of the norm square
-`‖μ‖² = ⟨μ, K μ⟩`. -/
+/-- *Kirwan's critical values are finite.* Let a compact commutative Lie group {lean}`G`, such as a
+torus, act smoothly on a compact finite-dimensional symplectic manifold $`(M, \sigma)` without
+boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and let
+$`K : \mathfrak{g}^* \to \mathfrak{g}` be symmetric and positive definite. Then {lean}`μ` takes only
+finitely many values on the critical set of the norm square $`\|\mu\|^2 = \langle\mu, K \mu\rangle`.
+-/
 theorem finite_image_criticalPoints_momentNormSq [CompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -166,10 +180,10 @@ theorem finite_image_criticalPoints_momentNormSq [CompactSpace M]
   obtain ⟨x, hxt, hyx⟩ := mem_iUnion₂.1 (by rw [ht]; trivial : y ∈ ⋃ x ∈ t, U x)
   exact mem_biUnion hxt ⟨y, ⟨hy, hyx⟩, rfl⟩
 
-/-- **Kirwan's index set is finite.** Let a compact commutative Lie group act smoothly on a
-compact symplectic manifold without boundary, preserving the symplectic form, with moment map
-`μ`, and let `T : 𝔤* → V` be an injective linear map into a real inner product space. Then `μ`
-takes only finitely many values on the critical set of `‖T ∘ μ‖²`. -/
+/-- *Kirwan's index set is finite.* Let a compact commutative Lie group act smoothly on a compact
+symplectic manifold without boundary, preserving the symplectic form, with moment map {lean}`μ`, and
+let $`T : \mathfrak{g}^* \to V` be an injective linear map into a real inner product space. Then
+{lean}`μ` takes only finitely many values on the critical set of $`\|T \circ \mu\|^2`. -/
 theorem finite_image_criticalPoints_norm_apply_sq [CompactSpace M]
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
@@ -192,9 +206,9 @@ theorem finite_image_criticalPoints_norm_apply_sq [CompactSpace M]
   rw [hK, real_inner_self_eq_norm_sq]
   exact pow_pos (norm_pos_iff.2 ((map_ne_zero_iff T hT).2 hν)) 2
 
-/-- **The norm square of a torus moment map has finitely many critical values.** Under the
-hypotheses of `TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`, the
-function `‖μ‖² = ⟨μ, K μ⟩` takes only finitely many values on its critical set. -/
+/-- *The norm square of a torus moment map has finitely many critical values.* Under the hypotheses
+of {name}`TauCeti.SmoothTwoForm.IsMomentMap.finite_image_criticalPoints_momentNormSq`, the function
+$`\|\mu\|^2 = \langle\mu, K \mu\rangle` takes only finitely many values on its critical set. -/
 theorem finite_image_momentNormSq_criticalPoints [CompactSpace M]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

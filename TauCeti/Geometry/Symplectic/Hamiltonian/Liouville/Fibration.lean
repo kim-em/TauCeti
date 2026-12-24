@@ -9,32 +9,39 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Torus
 public import TauCeti.Geometry.Symplectic.Lagrangian.Fibration
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of a regular Lagrangian torus fibration are tori
 
-Let `σ` be a symplectic form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`): a
-proper smooth submersion with connected Lagrangian fibres, onto a Hausdorff manifold `B` of
-dimension `n`. This file proves that every fibre `π⁻¹(b)` is homeomorphic to the torus
-`(ℝ / ℤ)ⁿ` (`IsLagrangianTorusFibration.nonempty_homeomorph_unitAddTorus`), which justifies the
-name of the notion.
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M` and let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`): a proper smooth
+submersion with connected Lagrangian fibres, onto a Hausdorff manifold $`B` of dimension $`n`. This
+file proves that every fibre $`\pi^{-1}(b)` is homeomorphic to the torus
+$`(\mathbb{R} / \mathbb{Z})^n`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.nonempty_homeomorph_unitAddTorus)}`IsLagrangianTorusFibration.nonempty_homeomorph_unitAddTorus`),
+which justifies the name of the notion.
 
-The proof reduces to the topological Liouville–Arnold theorem for `n` Poisson-commuting functions
-(`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`). A smooth map
-`κ : B → ℝⁿ` which near `b` is a chart of `B` (localized by a bump function) pulls back to the
-family `F = κ ∘ π`. Its components Poisson-commute because the fibres are Lagrangian
-(`IsLagrangianFibration.poissonBracket_comp_eq_zero`); `F` is regular along
-`π⁻¹(b)` because `dκ_b` is invertible and `π` is a submersion; and since `κ` is injective near `b`,
-the connected compact fibre `π⁻¹(b)` is exactly the connected component of the level
-`F⁻¹(F x)` through any of its points `x`. These coordinates around a fibre are
-`IsLagrangianTorusFibration.exists_coordinates`.
+The proof reduces to the topological Liouville–Arnold theorem for $`n` Poisson-commuting functions
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`). A smooth map
+$`\kappa : B \to \mathbb{R}^n` which near $`b` is a chart of $`B` (localized by a bump function)
+pulls back to the family $`F = \kappa \circ \pi`. Its components Poisson-commute because the fibres
+are Lagrangian
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.poissonBracket_comp_eq_zero)}`IsLagrangianFibration.poissonBracket_comp_eq_zero`);
+$`F` is regular along $`\pi^{-1}(b)` because $`d\kappa_b` is invertible and $`\pi` is a submersion;
+and since $`\kappa` is injective near $`b`, the connected compact fibre $`\pi^{-1}(b)` is exactly
+the connected component of the level $`F^{-1}(F x)` through any of its points $`x`. These
+coordinates around a fibre are
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_coordinates)}`IsLagrangianTorusFibration.exists_coordinates`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
 -/
 
@@ -56,10 +63,10 @@ variable {E H M F H' B : Type*}
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
   [FiniteDimensional ℝ F] [IsManifold J ∞ B] in
-/-- If a map `κ` on the base is injective near `b`, each point `x` of the fibre over `b` has this
-fibre as its connected component in the level `(κ ∘ π)⁻¹(κ (π x))`: the level splits into the
-closed sets over `b` and over the complement of a neighbourhood of `b` on which `κ` is
-injective. -/
+/-- If a map {lean}`κ` on the base is injective near {lean}`b`, each point {lean}`x` of the fibre
+over {lean}`b` has this fibre as its connected component in the level
+$`(\kappa \circ \pi)^{-1}(\kappa (\pi x))`: the level splits into the closed sets over {lean}`b` and
+over the complement of a neighbourhood of {lean}`b` on which {lean}`κ` is injective. -/
 private theorem connectedComponentIn_comp_preimage_eq (h : hσ.IsLagrangianTorusFibration J π)
     {X : Type*} {κ : B → X} {b : B} {W : Set B} (hWo : IsOpen W) (hbW : b ∈ W)
     (hinj : ∀ c ∈ W, κ c = κ b → c = b) {x : M} (hx : x ∈ π ⁻¹' {b}) :
@@ -91,12 +98,12 @@ private theorem connectedComponentIn_comp_preimage_eq (h : hσ.IsLagrangianTorus
     simp [hy, hx]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
-/-- **Coordinates around a fibre.** For every `b : B` there are a smooth map
-`κ : B → ℝⁿ`, `n = dim B`, whose differential at `b` is a linear isomorphism `e`, such that the
-components of `κ ∘ π` are regular along the fibre `π⁻¹(b)`, and this fibre is the connected
-component of each of its points `x` in the level `(κ ∘ π)⁻¹(κ (π x))`. For instance, `κ` can be
-taken to be a chart of `B` at `b`, localized by a bump function and composed with a linear
-isomorphism. -/
+/-- *Coordinates around a fibre.* For every $`b : B` there are a smooth map
+$`\kappa : B \to \mathbb{R}^n`, $`n = \dim B`, whose differential at {lean}`b` is a linear
+isomorphism $`e`, such that the components of $`\kappa \circ \pi` are regular along the fibre
+$`\pi^{-1}(b)`, and this fibre is the connected component of each of its points $`x` in the level
+$`(\kappa \circ \pi)^{-1}(\kappa (\pi x))`. For instance, $`\kappa` can be taken to be a chart of
+{lean}`B` at {lean}`b`, localized by a bump function and composed with a linear isomorphism. -/
 theorem exists_coordinates (h : hσ.IsLagrangianTorusFibration J π) (b : B) :
     ∃ (κ : B → Fin (finrank ℝ F) → ℝ) (e : F ≃L[ℝ] (Fin (finrank ℝ F) → ℝ)),
       ContMDiff J 𝓘(ℝ, Fin (finrank ℝ F) → ℝ) ∞ κ ∧
@@ -143,9 +150,9 @@ theorem exists_coordinates (h : hσ.IsLagrangianTorusFibration J π) (b : B) :
   exact ⟨κ, e, hκ, hdκ, hreg, fun x hx ↦
     h.connectedComponentIn_comp_preimage_eq hWo hbW hinj hx⟩
 
-/-- **The fibres of a regular Lagrangian torus fibration are tori.** If `σ` is closed, so
-symplectic, every fibre of a regular Lagrangian torus fibration `π : M → B` over a Hausdorff
-manifold of dimension `n` is homeomorphic to the torus `(ℝ / ℤ)ⁿ`. -/
+/-- *The fibres of a regular Lagrangian torus fibration are tori.* If {lean}`σ` is closed, so
+symplectic, every fibre of a regular Lagrangian torus fibration $`\pi : M \to B` over a Hausdorff
+manifold of dimension $`n` is homeomorphic to the torus $`(\mathbb{R} / \mathbb{Z})^n`. -/
 theorem nonempty_homeomorph_unitAddTorus (h : hσ.IsLagrangianTorusFibration J π)
     (hσc : σ.IsClosed) (b : B) :
     Nonempty (π ⁻¹' {b} ≃ₜ UnitAddTorus (Fin (finrank ℝ F))) := by

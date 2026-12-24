@@ -7,60 +7,71 @@ module
 
 public import TauCeti.Analysis.Convex.LocalToGlobal.Operations
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.CrossSection.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariant maps near the symplectic cross-section at a point of `𝔤`
+# Invariant maps near the symplectic cross-section at a point of $`\mathfrak{g}`
 
-Let a Lie group `G` act smoothly on a manifold `M` with a nondegenerate two-form `σ` and a
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `B` be an `Ad`-invariant form on `𝔤` with
-trivial left radical. For `p ∈ 𝔤` let `G_p` be the coadjoint stabilizer of `B p` and
+Let a Lie group $`G` act smoothly on a manifold $`M` with a nondegenerate two-form $`\sigma` and a
+coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`B` be an
+{name}`TauCeti.Lie.Ad`-invariant form on $`\mathfrak{g}` with trivial left radical. For
+$`p \in \mathfrak{g}` let $`G_p` be the coadjoint stabilizer of $`B(p)` and
 
-`Y_p = {x ∈ M | μ(x) ∈ 𝔪_p°, the Kirillov form of μ(x) is nondegenerate on 𝔪_p}`
+$`Y_p = \{x \in M \mid \mu(x) \in \mathfrak{m}_p^\circ,\ \text{the Kirillov form of } \mu(x) \text{ is nondegenerate on } \mathfrak{m}_p\}`
 
-the symplectic cross-section along the image `𝔪_p = ⁅p, 𝔤⁆` of `ad p`, with its subspace topology.
-The action map `G ×_{G_p} Y_p → M` is a local diffeomorphism
-(`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), hence an open map
-(`isOpenMap_liftRightTranslation_crossSection_range_ad`). This file draws the
-consequences for `G`-invariant maps `f` on `M`, such as the chamber map of `μ` in Kirwan's
-convexity theorem.
+the symplectic cross-section along the image $`\mathfrak{m}_p = [p, \mathfrak{g}]` of
+$`\operatorname{ad}(p)`, with its subspace topology. The action map $`G \times_{G_p} Y_p \to M` is a
+local diffeomorphism
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad)}`isLocalDiffeomorph_liftRightTranslation_crossSection_range_ad`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), hence an open map
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpenMap_liftRightTranslation_crossSection_range_ad)}`isOpenMap_liftRightTranslation_crossSection_range_ad`).
+This file draws the consequences for $`G`-invariant maps $`f` on $`M`, such as the chamber map of
+$`\mu` in Kirwan's convexity theorem.
 
-* **Saturations are open.** For every open subset `V` of `Y_p` the saturation `G • V` is open in
-  `M` (`isOpen_univ_smul_image_coe_crossSection_range_ad`): it is the image of the open set
-  `G × V` under `(g, y) ↦ [g, y] ↦ g • y`.
-* **The local image is read on the cross-section.** At every point `y` of `Y_p`, an invariant `f`
-  maps the neighbourhoods of `y` in `M` and the neighbourhoods of `y` in `Y_p` to the same filter
-  (`map_nhds_eq_map_coe_crossSection_range_ad`): every neighbourhood of `y` in `Y_p` has an open
-  saturation with the same image under `f`. So the image under `f` of small neighbourhoods of `y`
-  (for instance its local cone at `f y`) is that of the restriction of `f` to `Y_p`.
-* **Convexity charts saturate.** For a connected group `G`, a convexity chart `V` of the restriction
-  of `f` to `Y_p` (`TauCeti.IsConvexChart`) has as saturation `G • V` a convexity chart of `f`
-  (`isConvexChart_univ_smul_image_coe_crossSection_range_ad`).
+* *Saturations are open.* For every open subset $`V` of $`Y_p` the saturation $`G \cdot V` is open
+  in $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_univ_smul_image_coe_crossSection_range_ad)}`isOpen_univ_smul_image_coe_crossSection_range_ad`):
+  it is the image of the open set $`G \times V` under $`(g, y) \mapsto [g, y] \mapsto g \cdot y`.
+* *The local image is read on the cross-section.* At every point $`y` of $`Y_p`, an invariant $`f`
+  maps the neighbourhoods of $`y` in $`M` and the neighbourhoods of $`y` in $`Y_p` to the same
+  filter
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_nhds_eq_map_coe_crossSection_range_ad)}`map_nhds_eq_map_coe_crossSection_range_ad`):
+  every neighbourhood of $`y` in $`Y_p` has an open saturation with the same image under $`f`. So
+  the image under $`f` of small neighbourhoods of $`y` (for instance its local cone at $`f(y)`) is
+  that of the restriction of $`f` to $`Y_p`.
+* *Convexity charts saturate.* For a connected group $`G`, a convexity chart $`V` of the restriction
+  of $`f` to $`Y_p` ({name}`TauCeti.IsConvexChart`) has as saturation $`G \cdot V` a convexity chart
+  of $`f`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isConvexChart_univ_smul_image_coe_crossSection_range_ad)}`isConvexChart_univ_smul_image_coe_crossSection_range_ad`).
 
 The declarations named here without a namespace are in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-No compactness of `G` is used, and `p` is arbitrary. For `p = 0` the subspace `𝔪_0` is zero, the
-cross-section is all of `M` and the statements are trivial. For a compact connected `G` and a
-regular `p` in the Lie algebra of a maximal torus, `G_p` is that torus. Local convexity of a map
-on `M` near the `G`-orbit of a point of `Y_p` is thereby reduced to local convexity of its
-restriction to `Y_p`, on which the smaller group `G_p` acts.
+No compactness of $`G` is used, and $`p` is arbitrary. For $`p = 0` the subspace $`\mathfrak{m}_0`
+is zero, the cross-section is all of $`M` and the statements are trivial. For a compact connected
+$`G` and a regular $`p` in the Lie algebra of a maximal torus, $`G_p` is that torus. Local convexity
+of a map on $`M` near the $`G`-orbit of a point of $`Y_p` is thereby reduced to local convexity of
+its restriction to $`Y_p`, on which the smaller group $`G_p` acts.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `isOpen_univ_smul_image_coe_crossSection_range_ad`: `G • V` is open for open `V ⊆ Y_p`.
-* `map_nhds_eq_map_coe_crossSection_range_ad`: an invariant map has the same image filter at a
-  point of `Y_p` in `M` and in `Y_p`.
-* `isConvexChart_univ_smul_image_coe_crossSection_range_ad`: a convexity chart of the restriction of
-  an invariant map to `Y_p` saturates to a convexity chart of the map.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isOpen_univ_smul_image_coe_crossSection_range_ad)}`isOpen_univ_smul_image_coe_crossSection_range_ad`:
+  $`G \cdot V` is open for open $`V \subseteq Y_p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.map_nhds_eq_map_coe_crossSection_range_ad)}`map_nhds_eq_map_coe_crossSection_range_ad`:
+  an invariant map has the same image filter at a point of $`Y_p` in $`M` and in $`Y_p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isConvexChart_univ_smul_image_coe_crossSection_range_ad)}`isConvexChart_univ_smul_image_coe_crossSection_range_ad`:
+  a convexity chart of the restriction of an invariant map to $`Y_p` saturates to a convexity chart
+  of the map.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping, II*, Invent. Math.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping, II_, Invent. Math.
   77 (1984), 533–546 (the symplectic cross-section).
-* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, *Nonabelian convexity by symplectic cuts*,
+* E. Lerman, E. Meinrenken, S. Tolman and C. Woodward, _Nonabelian convexity by symplectic cuts_,
   Topology 37 (1998), 245–259, Section 3 (arXiv:dg-ga/9603015) (local convexity of the moment map
   read on cross-sections).
 -/
@@ -92,9 +103,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (hsep : B.SeparatingLeft) (p : GroupLieAlgebra I G)
 
 include hσ hB hsep in
-/-- **Saturations of open subsets of the cross-section are open.** For every open subset `V` of
-the symplectic cross-section `Y_p` along the image of `ad p`, the saturation `G • V` is open in
-`M`. -/
+/-- *Saturations of open subsets of the cross-section are open.* For every open subset {lean}`V` of
+the symplectic cross-section $`Y_p` along the image of $`\operatorname{ad}(p)`, the saturation
+$`G \cdot V` is open in {lean}`M`. -/
 theorem isOpen_univ_smul_image_coe_crossSection_range_ad
     {V : Set {x : M //
       x ∈ h.kirillovOpens (LinearMap.range (LieAlgebra.ad ℝ (GroupLieAlgebra I G) p)) ∧
@@ -117,10 +128,10 @@ theorem isOpen_univ_smul_image_coe_crossSection_range_ad
     isOpenQuotientMap_mk_toRightTranslation.isOpenMap) _ (isOpen_univ.prod hV)
 
 include hσ hB hsep in
-/-- **An invariant map near the cross-section is read on the cross-section.** Let `f` be a
-`G`-invariant map on `M`. At every point `y` of the symplectic cross-section `Y_p` along the image
-of `ad p`, `f` maps the neighbourhood filter of `y` in `M` and that of `y` in `Y_p` to the same
-filter. -/
+/-- *An invariant map near the cross-section is read on the cross-section.* Let {lean}`f` be a
+{lean}`G`-invariant map on {lean}`M`. At every point {lean}`y` of the symplectic cross-section
+$`Y_p` along the image of $`\operatorname{ad}(p)`, {lean}`f` maps the neighbourhood filter of
+{lean}`y` in {lean}`M` and that of {lean}`y` in $`Y_p` to the same filter. -/
 theorem map_nhds_eq_map_coe_crossSection_range_ad {Z : Type*} {f : M → Z}
     (hf : ∀ (g : G) x, f (g • x) = f x)
     (y : {x : M //
@@ -141,10 +152,10 @@ theorem map_nhds_eq_map_coe_crossSection_range_ad {Z : Type*} {f : M → Z}
     exact map_mono (continuous_subtypeVal.tendsto y)
 
 include hσ hB hsep in
-/-- **Convexity charts on the cross-section saturate.** Let `G` be connected and `f` a `G`-invariant
-map from `M` to a real normed space. If `V` is a convexity chart of the restriction of `f` to the
-symplectic cross-section `Y_p` along the image of `ad p`, then its saturation `G • V` is a convexity
-chart of `f`. -/
+/-- *Convexity charts on the cross-section saturate.* Let {lean}`G` be connected and {lean}`f` a
+{lean}`G`-invariant map from {lean}`M` to a real normed space. If {lean}`V` is a convexity chart of
+the restriction of {lean}`f` to the symplectic cross-section $`Y_p` along the image of
+$`\operatorname{ad}(p)`, then its saturation $`G \cdot V` is a convexity chart of {lean}`f`. -/
 theorem isConvexChart_univ_smul_image_coe_crossSection_range_ad [PreconnectedSpace G]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F}
     (hf : ∀ (g : G) x, f (g • x) = f x)

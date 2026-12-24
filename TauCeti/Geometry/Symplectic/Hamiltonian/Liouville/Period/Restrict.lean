@@ -15,50 +15,57 @@ import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a regular Lagrangian torus fibration to an open subset of the base
 
-Let `σ` be a nondegenerate two-form on a boundaryless manifold `M` and let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
-Over an open subset `V` of the base, the restriction `π⁻¹(V) → V` of `π`, with the restriction of
-`σ` to the open set `π⁻¹(V)`, is again a regular Lagrangian torus fibration
-(`IsLagrangianTorusFibration.restrictPreimage`): it is a proper submersion, with the same
-Lagrangian fibres. Its fibrewise action of the cotangent spaces is the restriction of that of `π`
-(`IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage`), since the inclusion of `π⁻¹(V)` is
-a symplectic map over the inclusion of `V`, whose differential is the identity; so the two
-fibrations have the same period lattices
-(`IsLagrangianTorusFibration.periodLattice_restrictPreimage`).
+Let $`\sigma` be a nondegenerate two-form on a boundaryless manifold $`M` and let $`\pi : M \to B`
+be a regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`). Over an open subset $`V`
+of the base, the restriction $`\pi^{-1}(V) \to V` of $`\pi`, with the restriction of $`\sigma` to
+the open set $`\pi^{-1}(V)`, is again a regular Lagrangian torus fibration
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.restrictPreimage)}`IsLagrangianTorusFibration.restrictPreimage`):
+it is a proper submersion, with the same Lagrangian fibres. Its fibrewise action of the cotangent
+spaces is the restriction of that of $`\pi`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage)}`IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage`),
+since the inclusion of $`\pi^{-1}(V)` is a symplectic map over the inclusion of $`V`, whose
+differential is the identity; so the two fibrations have the same period lattices
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_restrictPreimage)}`IsLagrangianTorusFibration.periodLattice_restrictPreimage`).
 
-Sections of `π` over `V` are sections of the restricted fibration
-(`IsLagrangianTorusFibration.restrictSection`), which carries the whole theory
-of sections of regular Lagrangian torus fibrations: section maps, moving a section by a one-form,
-local primitives. Applied over a neighbourhood on which `π` has a smooth section, this gives
-**local Lagrangian sections without a global section**: every point `b₀` of `B` has an open
-neighbourhood `W` over which `π` has a smooth section `s` with `s^* σ = 0` on `W`
-(`IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero`). A smooth
-local section `s₀` exists near `b₀` because `π` is a surjective submersion; over its domain, `s₀`
-moved by a local primitive of the closed form `s₀^* σ` is Lagrangian near `b₀`
-(`IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`, for the
-restricted fibration). These local Lagrangian sections `s_i` over the members of an open cover are
-the data of Duistermaat's torsor cocycle `s_j = s_i + t_ij`, whose class is the Lagrangian class of
-a fibration that need not have any global section.
+Sections of $`\pi` over $`V` are sections of the restricted fibration
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.restrictSection)}`IsLagrangianTorusFibration.restrictSection`),
+which carries the whole theory of sections of regular Lagrangian torus fibrations: section maps,
+moving a section by a one-form, local primitives. Applied over a neighbourhood on which $`\pi` has a
+smooth section, this gives *local Lagrangian sections without a global section*: every point $`b_0`
+of $`B` has an open neighbourhood $`W` over which $`\pi` has a smooth section $`s` with
+$`s^* \sigma = 0` on $`W`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero)}`IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero`).
+A smooth local section $`s_0` exists near $`b_0` because $`\pi` is a surjective submersion; over its
+domain, $`s_0` moved by a local primitive of the closed form $`s_0^* \sigma` is Lagrangian near
+$`b_0`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero)}`IsLagrangianTorusFibration.exists_eventually_eval₂_mfderiv_sectionMapGraph_eq_zero`,
+for the restricted fibration). These local Lagrangian sections $`s_i` over the members of an open
+cover are the data of Duistermaat's torsor cocycle $`s_j = s_i + t_{ij}`, whose class is the
+Lagrangian class of a fibration that need not have any global section.
 
 ## Main results
 
-* `IsLagrangianTorusFibration.restrictPreimage`: the restriction `π⁻¹(V) → V` is a regular
-  Lagrangian torus fibration.
-* `IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage`,
-  `IsLagrangianTorusFibration.periodLattice_restrictPreimage`: it has the fibre action and the
-  period lattices of `π`.
-* `IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero`: `π` has
-  smooth Lagrangian sections over a neighbourhood of every point of the base.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.restrictPreimage)}`IsLagrangianTorusFibration.restrictPreimage`:
+  the restriction $`\pi^{-1}(V) \to V` is a regular Lagrangian torus fibration.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage)}`IsLagrangianTorusFibration.coe_fiberAction_restrictPreimage`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_restrictPreimage)}`IsLagrangianTorusFibration.periodLattice_restrictPreimage`:
+  it has the fibre action and the period lattices of $`\pi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero)}`IsLagrangianTorusFibration.exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero`:
+  $`\pi` has smooth Lagrangian sections over a neighbourhood of every point of the base.
 
-All in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (local Lagrangian sections and the Lagrangian class).
 * N. T. Zung, *Symplectic topology of integrable Hamiltonian systems, II: Topological
   classification*, Compositio Math. 138 (2003), 125–156, Section 2.3.
@@ -82,9 +89,9 @@ variable {E H M F H' B : Type*}
   {σ : SmoothTwoForm I M} {hσ : σ.IsNondegenerate} {π : M → B}
   (h : hσ.IsLagrangianTorusFibration J π)
 
-/-- **Restriction to an open subset of the base.** Over an open set `V` of the base of a regular
-Lagrangian torus fibration `π`, the restriction `π⁻¹(V) → V` of `π` is a regular Lagrangian torus
-fibration for the restriction of `σ` to the open set `π⁻¹(V)`. -/
+/-- *Restriction to an open subset of the base.* Over an open set {lean}`V` of the base of a regular
+Lagrangian torus fibration {lean}`π`, the restriction $`\pi^{-1}(V) \to V` of {lean}`π` is a regular
+Lagrangian torus fibration for the restriction of {lean}`σ` to the open set $`\pi^{-1}(V)`. -/
 theorem restrictPreimage (V : Opens B) :
     (hσ.mpullback_subtype_val (V.comap ⟨π, h.contMDiff.continuous⟩)).IsLagrangianTorusFibration J
       (fun x : V.comap ⟨π, h.contMDiff.continuous⟩ ↦ (⟨π x, x.property⟩ : V)) := by
@@ -126,28 +133,30 @@ section RestrictSection
 
 variable {V : Opens B} {s : B → M}
 
-/-- **A section of `π` over `V` as a section of the restriction.** A map `s` with `π (s b) = b` for
-`b ∈ V`, read as a map `V → π⁻¹(V)`, a section of the restriction `π⁻¹(V) → V` of `π`
-(`IsLagrangianTorusFibration.restrictPreimage`). -/
+/-- *A section of {lean}`π` over {lean}`V` as a section of the restriction.* A map {lean}`s` with
+{lean}`π (s b) = b` for $`b \in V`, read as a map $`V \to \pi^{-1}(V)`, a section of the restriction
+$`\pi^{-1}(V) \to V` of {lean}`π` ({name}`IsLagrangianTorusFibration.restrictPreimage`). -/
 def restrictSection (hs : ∀ b ∈ V, π (s b) = b) (b : V) :
     V.comap ⟨π, h.contMDiff.continuous⟩ :=
   ⟨s b, Opens.mem_comap.2 (by rw [ContinuousMap.coe_mk, hs b b.property]; exact b.property)⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [IsManifold J ∞ B] in
-/-- The point `restrictSection hs b` of `π⁻¹(V)` is `s b`. -/
+/-- The point {lean}`h.restrictSection hs b` of $`\pi^{-1}(V)` is {lean}`s b`. -/
 @[simp]
 theorem coe_restrictSection (hs : ∀ b ∈ V, π (s b) = b) (b : V) :
     (h.restrictSection hs b : M) = s b :=
   (rfl)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [IsManifold J ∞ B] in
-/-- `restrictSection hs` is a section of the restriction `π⁻¹(V) → V` of `π`. -/
+/-- {lean}`h.restrictSection hs` is a section of the restriction $`\pi^{-1}(V) \to V` of {lean}`π`.
+-/
 theorem proj_restrictSection (hs : ∀ b ∈ V, π (s b) = b) (b : V) :
     (⟨π (h.restrictSection hs b), (h.restrictSection hs b).property⟩ : V) = b :=
   Subtype.ext (hs b b.property)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [IsManifold J ∞ B] in
-/-- A section of `π` smooth on `V` gives a smooth section of the restriction over `V`. -/
+/-- A section of {lean}`π` smooth on {lean}`V` gives a smooth section of the restriction over
+{lean}`V`. -/
 theorem contMDiff_restrictSection (hsm : ContMDiffOn J I ∞ s V) (hs : ∀ b ∈ V, π (s b) = b) :
     ContMDiff J I ∞ (h.restrictSection hs) := fun b ↦
   (ContMDiffAt.subtypeVal_comp_iff _ _ b).1 <| contMDiffAt_subtype_iff.2 <|
@@ -157,9 +166,9 @@ end RestrictSection
 
 variable [T2Space M] [BoundarylessManifold I M] [T2Space B] (hσc : σ.IsClosed) (V : Opens B)
 
-/-- **The fibre action of the restriction.** Over an open set `V` of the base, the action of a
-covector `α` at `b ∈ V` on the fibre of the restriction `π⁻¹(V) → V` is the action of `α` on the
-fibre of `π` over `b`. -/
+/-- *The fibre action of the restriction.* Over an open set {lean}`V` of the base, the action of a
+covector {lean}`α` at $`b \in V` on the fibre of the restriction $`\pi^{-1}(V) \to V` is the action
+of {lean}`α` on the fibre of {lean}`π` over {lean}`b`. -/
 @[simp]
 theorem coe_fiberAction_restrictPreimage (b : V) (α : F →L[ℝ] ℝ)
     (x : (fun x : V.comap ⟨π, h.contMDiff.continuous⟩ ↦ (⟨π x, x.property⟩ : V)) ⁻¹' {b}) :
@@ -173,8 +182,8 @@ theorem coe_fiberAction_restrictPreimage (b : V) (α : F →L[ℝ] ℝ)
     α.comp_mfderiv_subtype_val
   rwa [hα] at this
 
-/-- **The period lattice of the restriction.** Over an open set `V` of the base, the restriction
-`π⁻¹(V) → V` has the period lattices of `π`. -/
+/-- *The period lattice of the restriction.* Over an open set {lean}`V` of the base, the restriction
+$`\pi^{-1}(V) \to V` has the period lattices of {lean}`π`. -/
 @[simp]
 theorem periodLattice_restrictPreimage (b : V) :
     (h.restrictPreimage V).periodLattice (hσc.mpullback _ _) b = h.periodLattice hσc b := by
@@ -187,9 +196,9 @@ theorem periodLattice_restrictPreimage (b : V) :
   exact iff_of_eq (congrArg (· ∈ _) (α.comp_mfderiv_subtype_val (J := J) (x := b)).symm)
 
 include h hσc in
-/-- **Local Lagrangian sections exist.** Every point `b₀` of the base of a regular Lagrangian torus
-fibration `π` has an open neighbourhood `W` over which `π` has a smooth section `s` pulling `σ` back
-to zero. No global section of `π` is needed. -/
+/-- *Local Lagrangian sections exist.* Every point {lean}`b₀` of the base of a regular Lagrangian
+torus fibration {lean}`π` has an open neighbourhood $`W` over which {lean}`π` has a smooth section
+$`s` pulling {lean}`σ` back to zero. No global section of {lean}`π` is needed. -/
 theorem exists_isOpen_contMDiffOn_section_eval₂_mfderiv_eq_zero [BoundarylessManifold J B]
     (b₀ : B) :
     ∃ W : Set B, IsOpen W ∧ b₀ ∈ W ∧ ∃ s : B → M, ContMDiffOn J I ∞ s W ∧

@@ -8,35 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields and gradients for compatible metrics
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `M` with a Riemannian metric
-`g`, and let `J` be an almost complex structure on a tangent space `T_x M` for which
-`g(u, v) = σ(u, J v)`. This is the relation between a symplectic form, a compatible almost complex
-structure and its metric `g_J = σ(·, J ·)`; given `g` and `σ`, such a `J` is unique, since
-`σ(u, J v) = g(u, v)` for all `u` determines `J v` by nondegeneracy of `σ` at `x`. Then the
-Hamiltonian vector field of every function `f`, with the convention `ι_{X_f} σ = df`, and the
-gradient of `f` for `g` are related by
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`M` with a Riemannian
+metric $`g`, and let $`J` be an almost complex structure on a tangent space $`T_x M` for which
+$`g(u, v) = \sigma(u, J v)`. This is the relation between a symplectic form, a compatible almost
+complex structure and its metric $`g_J = \sigma(\cdot, J \cdot)`; given $`g` and $`\sigma`, such a
+$`J` is unique, since $`\sigma(u, J v) = g(u, v)` for all $`u` determines $`J v` by nondegeneracy of
+$`\sigma` at $`x`. Then the Hamiltonian vector field of every function $`f`, with the convention
+$`\iota_{X_f} \sigma = df`, and the gradient of $`f` for $`g` are related by
 
-`J X_f(x) = ∇f(x)`, equivalently `X_f(x) = -J ∇f(x)`
+$`J X_f(x) = \nabla f(x)`, equivalently $`X_f(x) = -J \nabla f(x)`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_eq_mgradient`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_eq_neg_apply_mgradient`). Indeed
-`g(J X_f, v) = g(v, J X_f) = σ(v, J J X_f) = σ(X_f, v) = df(v)`. Only the relation at the single
-point `x` is used, and neither closedness of `σ` nor smoothness of `J` is needed.
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_eq_mgradient`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_eq_neg_apply_mgradient`).
+Indeed $`g(J X_f, v) = g(v, J X_f) = \sigma(v, J J X_f) = \sigma(X_f, v) = df(v)`. Only the relation
+at the single point $`x` is used, and neither closedness of $`\sigma` nor smoothness of $`J` is
+needed.
 
 This is the identity behind the comparison of Floer theory for a small autonomous Hamiltonian with
-Morse theory: the Floer equation `∂_s u + J (∂_t u - X_H(u)) = 0` for maps independent of `t`
-becomes the gradient equation `∂_s u = ∇H(u)` for the metric `g_J`.
+Morse theory: the Floer equation $`\partial_s u + J (\partial_t u - X_H(u)) = 0` for maps
+independent of $`t` becomes the gradient equation $`\partial_s u = \nabla H(u)` for the metric
+$`g_J`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford (2017),
-  Section 4.1, on compatible almost complex structures and the metric `σ(·, J ·)`.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 1, on `X_H = -J ∇H` and the gradient flow of the action.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford (2017),
+  Section 4.1, on compatible almost complex structures and the metric $`\sigma(\cdot, J \cdot)`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 1, on $`X_H = -J \nabla H` and the gradient flow of the action.
 -/
 
 public section
@@ -51,8 +56,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {σ : SmoothTwoForm I M} {x : M} {J : AlmostComplexStructure (TangentSpace I x)}
 
-/-- **`J X_f` is the gradient of `f`.** If the metric at `x` is `g(u, v) = σ(u, J v)`, then
-`J X_f(x)` is the gradient of `f` at `x`. -/
+/-- *$`J X_f` is the gradient of {lean}`f`.* If the metric at {lean}`x` is
+$`g(u, v) = \sigma(u, J v)`, then $`J X_f(x)` is the gradient of {lean}`f` at {lean}`x`. -/
 theorem apply_hamiltonianVectorField_eq_mgradient (h : σ.IsNondegenerate)
     (hJ : ∀ u v : TangentSpace I x, ⟪u, v⟫ = σ.eval₂ x u (J v)) (f : M → ℝ) :
     J (σ.hamiltonianVectorField f x) = Manifold.mgradient I f x := by
@@ -63,8 +68,8 @@ theorem apply_hamiltonianVectorField_eq_mgradient (h : σ.IsNondegenerate)
     SmoothBundleForm.eval₂_neg_right, SmoothBundleForm.eval₂_swap, neg_neg,
     h.eval₂_hamiltonianVectorField]
 
-/-- **The Hamiltonian vector field is `-J` times the gradient.** If the metric at `x` is
-`g(u, v) = σ(u, J v)`, then `X_f(x) = -J ∇f(x)`. -/
+/-- *The Hamiltonian vector field is $`-J` times the gradient.* If the metric at {lean}`x` is
+$`g(u, v) = \sigma(u, J v)`, then $`X_f(x) = -J \nabla f(x)`. -/
 theorem hamiltonianVectorField_eq_neg_apply_mgradient (h : σ.IsNondegenerate)
     (hJ : ∀ u v : TangentSpace I x, ⟪u, v⟫ = σ.eval₂ x u (J v)) (f : M → ℝ) :
     σ.hamiltonianVectorField f x = -J (Manifold.mgradient I f x) := by

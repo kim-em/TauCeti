@@ -8,58 +8,66 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting moment maps to subgroups and along homomorphisms
 
-Let a Lie group `G` act on a manifold `M` with a moment map `μ : M → 𝔤*` for a two-form `σ`, and
-let a second Lie group `K` act on `M` through a homomorphism `φ : K →* G` that is differentiable at
-the identity: `k • x = φ k • x`. Write `dφ : 𝔨 → 𝔤` for the differential of `φ` at the identity
-(`MonoidHom.groupLieAlgebraMap`). Then the composite of `μ` with the dual map `dφ^* : 𝔤* → 𝔨*`,
+Let a Lie group $`G` act on a manifold $`M` with a moment map $`\mu : M \to \mathfrak{g}^*` for a
+two-form $`\sigma`, and let a second Lie group $`K` act on $`M` through a homomorphism $`\varphi`
+from $`K` to $`G` that is differentiable at the identity: $`k \cdot x = \varphi k \cdot x`. Write
+$`d\varphi : \mathfrak{k} \to \mathfrak{g}` for the differential of $`\varphi` at the identity
+({name}`MonoidHom.groupLieAlgebraMap`). Then the composite of $`\mu` with the dual map
+$`d\varphi^* : \mathfrak{g}^* \to \mathfrak{k}^*`,
 
-`x ↦ μ x ∘ dφ`,
+$`x \mapsto \mu(x) \circ d\varphi`,
 
-is a moment map of the action of `K`. Indeed, the fundamental vector field of `ξ ∈ 𝔨` is that of
-`dφ ξ ∈ 𝔤` (`MonoidHom.fundamentalVectorField_groupLieAlgebraMap`), so the component
-`⟨μ ∘ dφ, ξ⟩` is the component `⟨μ, dφ ξ⟩`, whose Hamiltonian vector field is `(dφ ξ)_M = ξ_M`.
+is a moment map of the action of $`K`. Indeed, the fundamental vector field of
+$`\xi \in \mathfrak{k}` is that of $`d\varphi(\xi) \in \mathfrak{g}`
+({name}`MonoidHom.fundamentalVectorField_groupLieAlgebraMap`), so the component
+$`\langle \mu \circ d\varphi, \xi \rangle` is the component $`\langle \mu, d\varphi(\xi) \rangle`,
+whose Hamiltonian vector field is $`(d\varphi(\xi))_M = \xi_M`.
 
-Coadjoint equivariance is preserved, because `dφ` intertwines the adjoint actions,
-`dφ (Ad_k ξ) = Ad_{φ k} (dφ ξ)` (`MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`), so
-pulling back along `dφ` intertwines the coadjoint actions
-(`MonoidHom.coadjointRepresentation_comp_groupLieAlgebraMap`).
-More precisely, the defect from equivariance of the restricted map is the restriction of the
-defect of `μ`,
+Coadjoint equivariance is preserved, because $`d\varphi` intertwines the adjoint actions,
+$`d\varphi(\operatorname{Ad}_k \xi) = \operatorname{Ad}_{\varphi(k)}(d\varphi(\xi))`
+({name}`MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`), so pulling back along $`d\varphi`
+intertwines the coadjoint actions
+({name}`MonoidHom.coadjointRepresentation_comp_groupLieAlgebraMap`). More precisely, the defect from
+equivariance of the restricted map is the restriction of the defect of $`\mu`,
 
-`θ_K(k, x) = θ_G(φ k, x) ∘ dφ`
+$`\theta_K(k, x) = \theta_G(\varphi(k), x) \circ d\varphi`
 
-(`TauCeti.momentDefect_comp_groupLieAlgebraMap`), so a coadjoint-equivariant moment map restricts
-to a coadjoint-equivariant moment map
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`). The main instance is the
-restriction of a Hamiltonian action to a Lie subgroup `L ≤ G`, where `φ` is the inclusion and
-`μ ∘ dφ` is `μ` followed by restriction of covectors from `𝔤` to the Lie algebra of `L`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`). This is the moment map of a normal
-subgroup used in reduction in stages, and the moment map of a subtorus of a torus action.
+({forward}`TauCeti.momentDefect_comp_groupLieAlgebraMap`), so a coadjoint-equivariant moment map
+restricts to a coadjoint-equivariant moment map
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`). The main instance is the
+restriction of a Hamiltonian action to a Lie subgroup $`L \le G`, where $`\varphi` is the inclusion
+and $`\mu \circ d\varphi` is $`\mu` followed by restriction of covectors from $`\mathfrak{g}` to the
+Lie algebra of $`L` ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`). This is
+the moment map of a normal subgroup used in reduction in stages, and the moment map of a subtorus of
+a torus action.
 
 ## Main results
 
-* `TauCeti.momentDefect_comp_groupLieAlgebraMap`: the defect of `μ ∘ dφ` is the restriction of
-  the defect of `μ`.
-* `TauCeti.SmoothTwoForm.IsMomentMap.comp_monoidHom`: `μ ∘ dφ` is a moment map of the action of
-  `K` by fundamental vector fields.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`: restriction of a group-level
-  moment map along a homomorphism.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`: restriction of a group-level moment
-  map to a Lie subgroup.
-* `TauCeti.SmoothTwoForm.isMomentMap_comp_monoidHom_iff`,
-  `TauCeti.SmoothTwoForm.isEquivariantMomentMap_comp_monoidHom_iff`: conversely, along a surjective
-  homomorphism with surjective differential, `μ` is a (group-level) moment map as soon as
-  `μ ∘ dφ` is one.
+* {forward}`TauCeti.momentDefect_comp_groupLieAlgebraMap`: the defect of $`\mu \circ d\varphi` is
+  the restriction of the defect of $`\mu`.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.comp_monoidHom`: $`\mu \circ d\varphi` is a moment map
+  of the action of $`K` by fundamental vector fields.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`: restriction of a
+  group-level moment map along a homomorphism.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_subtype`: restriction of a group-level
+  moment map to a Lie subgroup.
+* {forward}`TauCeti.SmoothTwoForm.isMomentMap_comp_monoidHom_iff`,
+  {forward}`TauCeti.SmoothTwoForm.isEquivariantMomentMap_comp_monoidHom_iff`: conversely, along a
+  surjective homomorphism with surjective differential, $`\mu` is a (group-level) moment map as soon
+  as $`\mu \circ d\varphi` is one.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, §22 (restriction of Hamiltonian actions
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, §22 (restriction of Hamiltonian actions
   to subgroups).
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §12.3 (momentum maps of subgroup actions).
 -/
 
@@ -80,9 +88,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [LieGroup J 1 K]
   {M : Type*} [MulAction G M] [MulAction K M] {μ : M → Module.Dual 𝕜 (GroupLieAlgebra I G)}
 
-/-- **The defect of a restricted map.** If `K` acts through a homomorphism `φ : K →* G`, the defect
-from coadjoint equivariance of `x ↦ μ x ∘ dφ` is the defect of `μ` at `φ k`, restricted along
-`dφ`. -/
+/-- *The defect of a restricted map.* If {lean}`K` acts through a homomorphism {lean}`φ : K →* G`,
+the defect from coadjoint equivariance of $`x \mapsto \mu(x) \circ d\varphi` is the defect of
+{lean}`μ` at {lean}`φ k`, restricted along $`d\varphi`. -/
 theorem momentDefect_comp_groupLieAlgebraMap {φ : K →* G}
     (hsmul : ∀ (k : K) (x : M), k • x = φ k • x) (k : K) (x : M) :
     momentDefect (fun y ↦ (μ y).comp (φ.groupLieAlgebraMap J I).toLinearMap) k x =
@@ -108,10 +116,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 attribute [local instance] lieGroupOne
 
-/-- **Restriction of a moment map along a homomorphism.** If `K` acts through a homomorphism
-`φ : K →* G` that is differentiable at the identity, and `μ` is a moment map of the action of `G`
-by fundamental vector fields, then `x ↦ μ x ∘ dφ` is a moment map of the action of `K` by
-fundamental vector fields. -/
+/-- *Restriction of a moment map along a homomorphism.* If {lean}`K` acts through a homomorphism
+{lean}`φ : K →* G` that is differentiable at the identity, and {lean}`μ` is a moment map of the
+action of {lean}`G` by fundamental vector fields, then $`x \mapsto \mu(x) \circ d\varphi` is a
+moment map of the action of {lean}`K` by fundamental vector fields. -/
 theorem IsMomentMap.comp_monoidHom
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (φ : K →* G)
     (hφ : MDifferentiableAt J I φ 1) (hsmul : ∀ (k : K) (x : M), k • x = φ k • x) :
@@ -127,10 +135,10 @@ theorem IsMomentMap.comp_monoidHom
     simpa only [LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
       InfinitesimalAction.fundamental_apply] using hX
 
-/-- **Moment maps along a homomorphism with surjective differential.** Let `K` act through a
-homomorphism `φ : K →* G` that is differentiable at the identity, with surjective differential
-`dφ`. If `x ↦ μ x ∘ dφ` is a moment map of the action of `K` by fundamental vector fields, then `μ`
-is a moment map of the action of `G`. -/
+/-- *Moment maps along a homomorphism with surjective differential.* Let {lean}`K` act through a
+homomorphism {lean}`φ : K →* G` that is differentiable at the identity, with surjective differential
+$`d\varphi`. If $`x \mapsto \mu(x) \circ d\varphi` is a moment map of the action of {lean}`K` by
+fundamental vector fields, then {lean}`μ` is a moment map of the action of {lean}`G`. -/
 theorem IsMomentMap.of_comp_monoidHom (φ : K →* G) (hφ : MDifferentiableAt J I φ 1)
     (hsmul : ∀ (k : K) (x : M), k • x = φ k • x)
     (hdφ : Function.Surjective (φ.groupLieAlgebraMap J I))
@@ -148,10 +156,10 @@ theorem IsMomentMap.of_comp_monoidHom (φ : K →* G) (hφ : MDifferentiableAt J
     simpa only [LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
       InfinitesimalAction.fundamental_apply] using hX
 
-/-- **Moment maps along a homomorphism with surjective differential.** For an action through a
-homomorphism `φ : K →* G` that is differentiable at the identity with surjective differential `dφ`,
-the map `μ` is a moment map of the action of `G` exactly when `x ↦ μ x ∘ dφ` is a moment map of the
-action of `K`. -/
+/-- *Moment maps along a homomorphism with surjective differential.* For an action through a
+homomorphism {lean}`φ : K →* G` that is differentiable at the identity with surjective differential
+$`d\varphi`, the map {lean}`μ` is a moment map of the action of {lean}`G` exactly when
+$`x \mapsto \mu(x) \circ d\varphi` is a moment map of the action of {lean}`K`. -/
 theorem isMomentMap_comp_monoidHom_iff (φ : K →* G) (hφ : MDifferentiableAt J I φ 1)
     (hsmul : ∀ (k : K) (x : M), k • x = φ k • x)
     (hdφ : Function.Surjective (φ.groupLieAlgebraMap J I)) :
@@ -162,11 +170,11 @@ theorem isMomentMap_comp_monoidHom_iff (φ : K →* G) (hφ : MDifferentiableAt 
 
 namespace IsEquivariantMomentMap
 
-/-- **Restriction of a group-level moment map along a homomorphism.** If `K` acts through a
-homomorphism `φ : K →* G` that is differentiable at the identity, `k • x = φ k • x`, and `μ` is a
-coadjoint-equivariant moment map of the action of `G`, then `x ↦ μ x ∘ dφ` is a
-coadjoint-equivariant moment map of the action of `K`, where `dφ` is the differential of `φ` at the
-identity. -/
+/-- *Restriction of a group-level moment map along a homomorphism.* If {lean}`K` acts through a
+homomorphism {lean}`φ : K →* G` that is differentiable at the identity,
+$`k \cdot x = \varphi k \cdot x`, and {lean}`μ` is a coadjoint-equivariant moment map of the action
+of {lean}`G`, then $`x \mapsto \mu(x) \circ d\varphi` is a coadjoint-equivariant moment map of the
+action of {lean}`K`, where $`d\varphi` is the differential of {lean}`φ` at the identity. -/
 theorem comp_monoidHom (h : σ.IsEquivariantMomentMap μ) (φ : K →* G)
     (hφ : MDifferentiableAt J I φ 1) (hsmul : ∀ (k : K) (x : M), k • x = φ k • x) :
     σ.IsEquivariantMomentMap fun x ↦
@@ -176,10 +184,11 @@ theorem comp_monoidHom (h : σ.IsEquivariantMomentMap μ) (φ : K →* G)
     ⟨h.toIsMomentMap.comp_monoidHom φ hφ hsmul, fun k x ↦ ?_⟩
   rw [momentDefect_comp_groupLieAlgebraMap hsmul, hμ, LinearMap.zero_comp]
 
-/-- **Group-level moment maps along a surjective homomorphism.** Let `K` act through a surjective
-homomorphism `φ : K →* G` that is differentiable at the identity, with surjective differential
-`dφ`. If `x ↦ μ x ∘ dφ` is a coadjoint-equivariant moment map of the action of `K`, then `μ` is a
-coadjoint-equivariant moment map of the action of `G`. -/
+/-- *Group-level moment maps along a surjective homomorphism.* Let {lean}`K` act through a
+surjective homomorphism {lean}`φ : K →* G` that is differentiable at the identity, with surjective
+differential $`d\varphi`. If $`x \mapsto \mu(x) \circ d\varphi` is a coadjoint-equivariant moment
+map of the action of {lean}`K`, then {lean}`μ` is a coadjoint-equivariant moment map of the action
+of {lean}`G`. -/
 theorem of_comp_monoidHom (φ : K →* G) (hφ : MDifferentiableAt J I φ 1)
     (hsmul : ∀ (k : K) (x : M), k • x = φ k • x) (hφs : Function.Surjective φ)
     (hdφ : Function.Surjective (φ.groupLieAlgebraMap J I))
@@ -194,11 +203,11 @@ theorem of_comp_monoidHom (φ : K →* G) (hφ : MDifferentiableAt J I φ 1)
     (φ.groupLieAlgebraMap J I).toLinearMap] at hk
   exact (LinearMap.cancel_right hdφ).1 hk
 
-/-- **Restriction of a group-level moment map to a Lie subgroup.** If a subgroup `L` of `G` carries
-a Lie group structure for which the inclusion is differentiable at the identity, a
-coadjoint-equivariant moment map `μ` of the action of `G` restricts to the coadjoint-equivariant
-moment map `x ↦ μ x ∘ dι` of the action of `L`, where `dι` is the differential of the inclusion
-`ι : L → G` at the identity. -/
+/-- *Restriction of a group-level moment map to a Lie subgroup.* If a subgroup {lean}`L` of
+{lean}`G` carries a Lie group structure for which the inclusion is differentiable at the identity, a
+coadjoint-equivariant moment map {lean}`μ` of the action of {lean}`G` restricts to the
+coadjoint-equivariant moment map $`x \mapsto \mu(x) \circ d\iota` of the action of {lean}`L`, where
+$`d\iota` is the differential of the inclusion $`\iota : L \to G` at the identity. -/
 theorem comp_subtype {L : Subgroup G} [ChartedSpace HK L] [LieGroup J (minSmoothness ℝ 3) L]
     [ContMDiffSMul J I' ∞ L M] (h : σ.IsEquivariantMomentMap μ)
     (hL : MDifferentiableAt J I (Subtype.val : L → G) 1) :
@@ -208,10 +217,10 @@ theorem comp_subtype {L : Subgroup G} [ChartedSpace HK L] [LieGroup J (minSmooth
 
 end IsEquivariantMomentMap
 
-/-- **Group-level moment maps along a surjective homomorphism.** For an action through a surjective
-homomorphism `φ : K →* G` that is differentiable at the identity with surjective differential `dφ`,
-the map `μ` is a coadjoint-equivariant moment map of the action of `G` exactly when
-`x ↦ μ x ∘ dφ` is one of the action of `K`. -/
+/-- *Group-level moment maps along a surjective homomorphism.* For an action through a surjective
+homomorphism {lean}`φ : K →* G` that is differentiable at the identity with surjective differential
+$`d\varphi`, the map {lean}`μ` is a coadjoint-equivariant moment map of the action of {lean}`G`
+exactly when $`x \mapsto \mu(x) \circ d\varphi` is one of the action of {lean}`K`. -/
 theorem isEquivariantMomentMap_comp_monoidHom_iff (φ : K →* G)
     (hφ : MDifferentiableAt J I φ 1) (hsmul : ∀ (k : K) (x : M), k • x = φ k • x)
     (hφs : Function.Surjective φ) (hdφ : Function.Surjective (φ.groupLieAlgebraMap J I)) :

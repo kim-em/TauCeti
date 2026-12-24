@@ -13,47 +13,53 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Lojasiewicz
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz's inequality for the norm square of a torus moment map
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a finite-dimensional
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map `μ : M → 𝔤*`, and
-let `T : 𝔤* → V` be a linear map into a real inner product space, for instance an isometry for an
-inner product on `𝔤*`. The function `f = ‖T ∘ μ‖²` is the norm square of the moment map whose
-negative gradient flow drives Kirwan's stratification. Its critical points are in general
-degenerate, so the Morse–Bott form of Łojasiewicz's gradient inequality, with exponent `1 / 2`,
-fails. This file proves that `f` satisfies the inequality with exponent `3 / 4` near every point
-`x₀` of `M`, read in the preferred chart at `x₀`:
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a finite-dimensional
+symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*`, and let $`T : \mathfrak{g}^* \to V` be a linear map into a real inner
+product space, for instance an isometry for an inner product on $`\mathfrak{g}^*`. The function
+$`f = \|T \circ \mu\|^2` is the norm square of the moment map whose negative gradient flow drives
+Kirwan's stratification. Its critical points are in general degenerate, so the Morse–Bott form of
+Łojasiewicz's gradient inequality, with exponent $`1 / 2`, fails. This file proves that $`f`
+satisfies the inequality with exponent $`3 / 4` near every point $`x_0` of $`M`, read in the
+preferred chart at $`x_0`:
 
-`c |f x - f x₀| ^ (3 / 4) ≤ ‖D(f ∘ φ⁻¹)(φ x)‖` for `x` near `x₀`, with `φ = extChartAt I' x₀`
+$`c |f x - f x_0|^{3 / 4} \le \|D(f \circ \varphi^{-1})(\varphi x)\|` for $`x` near $`x_0`, with
+$`\varphi = \operatorname{extChartAt}(I', x_0)`
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`).
-The exponent `3 / 4` does not depend on the point, the action or `T`. No compactness of `M` and no
-condition on the isotropy of the action are needed.
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm`).
+The exponent $`3 / 4` does not depend on the point, the action or $`T`. No compactness of $`M` and
+no condition on the isotropy of the action are needed.
 
 ## The argument
 
-The weight chart `ψ` of the stabilizer `G_{x₀}` at its fixed point `x₀`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`) has coordinates `z ∈ ℂⁿ` in
-which `μ = μ(x₀) + μ_β(z)` on the isotropy algebra `F = 𝔤_{x₀}`, for weights `βₖ ∈ F*`, and in which
-the derivative of `μ` at `x₀` is onto the covectors vanishing on `𝔤_{x₀}` and does not see the
-coordinates of nonzero weight. A map reading so in a chart has norm square satisfying the
-inequality at `0` (`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap`):
-there `‖T ∘ μ‖² ∘ ψ⁻¹` is the polynomial model of
-`TauCeti.Analysis.Calculus.Lojasiewicz.WeightMomentNormSq` composed with a submersion. Finally
-the change of coordinates from `ψ` to the preferred chart is `C¹`, so it distorts the differential
-by a bounded factor
-(`PartialDiffeomorph.exists_norm_fderiv_comp_symm_le_mul_norm_fderiv_comp_extChartAt_symm`).
+The weight chart $`\psi` of the stabilizer $`G_{x_0}` at its fixed point $`x_0`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`) has coordinates
+$`z \in \mathbb{C}^n` in which $`\mu = \mu(x_0) + \mu_{\beta}(z)` on the isotropy algebra
+$`F = \mathfrak{g}_{x_0}`, for weights $`\beta_k \in F^*`, and in which the derivative of $`\mu` at
+$`x_0` is onto the covectors vanishing on $`\mathfrak{g}_{x_0}` and does not see the coordinates of
+nonzero weight. A map reading so in a chart has norm square satisfying the inequality at $`0`
+({name}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap`): there
+$`\|T \circ \mu\|^2 \circ \psi^{-1}` is the polynomial model of
+{module}`TauCeti.Analysis.Calculus.Lojasiewicz.WeightMomentNormSq` composed with a submersion.
+Finally the change of coordinates from $`\psi` to the preferred chart is $`C^1`, so it distorts the
+differential by a bounded factor
+({name}`PartialDiffeomorph.exists_norm_fderiv_comp_symm_le_mul_norm_fderiv_comp_extChartAt_symm`).
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (Łojasiewicz's inequality for the norm square of a moment map,
   through the local normal form).
-* F. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984 (the norm square of a moment map).
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
 -/
 
@@ -79,8 +85,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The norm square `‖T ∘ μ‖²` read in the weight chart `ψ` of the stabilizer at `x₀` satisfies
-Łojasiewicz's gradient inequality with exponent `3 / 4` at `0 = ψ x₀`. -/
+/-- The norm square $`\|T \circ \mu\|^2` read in the weight chart $`\psi` of the stabilizer at
+{lean}`x₀` satisfies Łojasiewicz's gradient inequality with exponent $`3 / 4` at $`0 = \psi x_0`. -/
 private theorem exists_chart_mul_abs_sub_rpow_le_norm_fderiv
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -100,16 +106,18 @@ private theorem exists_chart_mul_abs_sub_rpow_le_norm_fderiv
     exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap (hg.of_le (by simp)) hgF
       hrange hvan T
 
-/-- **Łojasiewicz's gradient inequality for the norm square of a torus moment map.** Let a compact
-commutative Lie group `G` act smoothly on a finite-dimensional symplectic manifold `(M, σ)`
-without boundary, preserving `σ`, with moment map `μ`, and let `T : 𝔤* → V` be a linear map into
-a real inner product space. Near every point `x₀`, the function `f = ‖T ∘ μ‖²` satisfies the
-gradient inequality with exponent `3 / 4`, read in the preferred chart `φ` at `x₀`:
+/-- *Łojasiewicz's gradient inequality for the norm square of a torus moment map.* Let a compact
+commutative Lie group {lean}`G` act smoothly on a finite-dimensional symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and let
+$`T : \mathfrak{g}^* \to V` be a linear map into a real inner product space. Near every point
+{lean}`x₀`, the function $`f = \|T \circ \mu\|^2` satisfies the gradient inequality with exponent
+$`3 / 4`, read in the preferred chart $`\varphi` at {lean}`x₀`:
 
-`c |f x - f x₀| ^ (3 / 4) ≤ ‖D(f ∘ φ⁻¹)(φ x)‖` for `x` near `x₀`, for some `c > 0`.
+$`c |f x - f x_0|^{3 / 4} \le \|D(f \circ \varphi^{-1})(\varphi x)\|` for $`x` near {lean}`x₀`, for
+some $`c > 0`.
 
-The exponent `1 / 2` of a Morse–Bott critical point fails in general: for the circle acting on
-`ℂ` by rotation, `f = |z|⁴ / 4`, whose differential has norm `|z|³`. -/
+The exponent $`1 / 2` of a Morse–Bott critical point fails in general: for the circle acting on
+$`\mathbb{C}` by rotation, $`f = |z|^4 / 4`, whose differential has norm $`|z|^3`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_fderiv_comp_extChartAt_symm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

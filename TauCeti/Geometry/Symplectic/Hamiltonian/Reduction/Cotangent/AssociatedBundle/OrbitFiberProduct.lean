@@ -7,83 +7,92 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.AssociatedBundle
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent reduction through the orbit fibre product
 
-Let a Lie group `G` act smoothly, freely and properly on a manifold `Q`, with orbit projection
-`ρ : Q → Q ⧸ G` and cotangent moment map `⟨μ(q, p), ξ⟩ = p(ξ_Q(q))`
-(`TauCeti.CotangentBundle.momentMap`), and let `c ∈ 𝔤*` be any value, with coadjoint stabilizer
-`G_c` and coadjoint orbit `O = G ⧸ G_c`. The reduced space of `T*Q` at `c` can be presented in two
-ways.
+Let a Lie group $`G` act smoothly, freely and properly on a manifold $`Q`, with orbit projection
+$`\rho : Q \to Q / G` and cotangent moment map $`\langle\mu(q, p), \xi\rangle = p(\xi_Q(q))`
+({name}`TauCeti.CotangentBundle.momentMap`), and let $`c \in \mathfrak{g}^*` be any value, with
+coadjoint stabilizer $`G_c` and coadjoint orbit $`O = G / G_c`. The reduced space of $`T\cdot Q` at
+$`c` can be presented in two ways.
 
-* **The orbit model.** The orbit fibre product
-  `W_O = {(z, o) ∈ T*Q × O | μ(z) = Ad*_o c}` (`TauCeti.OrbitFiberProduct`) parametrizes the
-  preimage `μ⁻¹(O)` of the whole orbit. Its quotient `W_O ⧸ G` by the diagonal action is the
-  orbit-reduced space, identified with `μ⁻¹(c) ⧸ G_c` by
-  `e [(z, g G_c)] = [g⁻¹ • z]`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`), and
-  its reduced form `η` is characterized by `π_W^* η = pr_M^* ω - pr_O^* ω_KKS` on `W_O`
-  (`existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-* **The Sternberg model.** The pullback of `T*(Q ⧸ G)` to the associated coadjoint-orbit bundle
-  `Q ×_G O → Q ⧸ G`, with the Sternberg form, the restriction of `pr₁^* ω + pr₂^* β`, where `β` is
-  the two-form on `Q ×_G O` whose pullback along `q ↦ [q, G_c]` is `dα`, for a `G_c`-invariant
-  one-form `α` on `Q` pairing every fundamental vector field with `-c`
-  (`TauCeti.CotangentBundle.associatedBundleReducedSpaceDiffeomorph`).
+* *The orbit model.* The orbit fibre product
+  $`W_O = \{(z, o) \in T^*Q \times O \mid \mu(z) = \operatorname{Ad}^*_o c\}`
+  ({name}`TauCeti.OrbitFiberProduct`) parametrizes the preimage $`\mu^{-1}(O)` of the whole orbit.
+  Its quotient $`W_O / G` by the diagonal action is the orbit-reduced space, identified with
+  $`\mu^{-1}(c) / G_c` by $`e [(z, g G_c)] = [g^{-1} \cdot z]`
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph`), and
+  its reduced form $`\eta` is characterized by
+  $`\pi_W^* \eta = \operatorname{pr}_M^* \omega - \operatorname{pr}_O^* \omega_{KKS}` on $`W_O`
+  ({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub)}`existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+* *The Sternberg model.* The pullback of $`T\cdot(Q / G)` to the associated coadjoint-orbit bundle
+  $`Q \times_G O \to Q / G`, with the Sternberg form, the restriction of
+  $`\operatorname{pr}_1^* \omega + \operatorname{pr}_2^* \beta`, where $`\beta` is the two-form on
+  $`Q \times_G O` whose pullback along $`q \mapsto [q, G_c]` is $`d\alpha`, for a $`G_c`-invariant
+  one-form $`\alpha` on $`Q` pairing every fundamental vector field with $`-c`
+  ({name}`TauCeti.CotangentBundle.associatedBundleReducedSpaceDiffeomorph`).
 
 This file identifies the two, as the diffeomorphism
 
-`W_O ⧸ G ≃ T*(Q ⧸ G) ×_{Q ⧸ G} (Q ×_G O)`
+$`W_O / G \simeq T^*(Q / G) \times_{Q / G} (Q \times_G O)`
 
-(`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`), the composite of `e` with the
-associated-bundle diffeomorphism. Its geometry is read off on the orbit model itself:
+({forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`), the composite of $`e`
+with the associated-bundle diffeomorphism. Its geometry is read off on the orbit model itself:
 
-* it lies over the natural map `W_O → Q ×_G O`, `(z, o) ↦ [π z, o]`, where `π z` is the base
-  point of the covector `z`
-  (`TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`): the
-  coadjoint-orbit coordinate of `W_O` becomes the fibre coordinate of the orbit bundle;
-* its covector part at `[(z, g G_c)]` is the unique covector `p'` at `[π z] ∈ Q ⧸ G` with
-  `g⁻¹ • z + α = p' ∘ dρ` at `g⁻¹ • π z`
-  (`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`);
-* it pulls the Sternberg form back, along the quotient map `π_W : W_O → W_O ⧸ G`, to the
-  orbit-reduction form `pr_M^* ω - pr_O^* ω_KKS` of `μ⁻¹(O)`, for the canonical form `ω` of `T*Q`
-  and the Kirillov–Kostant–Souriau form `ω_KKS` of `O`
-  (`mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`, in the
-  namespace `TauCeti.CotangentBundle`). Pullback along the surjective submersion `π_W` is injective
-  (`TauCeti.SmoothForm.mpullback_injective_of_surjective`), so this identity says that the
-  pullback of the Sternberg form along the diffeomorphism satisfies the equation characterizing
-  the reduced form `η` of `W_O ⧸ G`.
+* it lies over the natural map $`W_O \to Q \times_G O`, $`(z, o) \mapsto [\pi z, o]`, where $`\pi z`
+  is the base point of the covector $`z`
+  ({forward}`TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`): the
+  coadjoint-orbit coordinate of $`W_O` becomes the fibre coordinate of the orbit bundle;
+* its covector part at $`[(z, g G_c)]` is the unique covector $`p'` at $`[\pi z] \in Q / G` with
+  $`g^{-1} \cdot z + \alpha = p' \circ d\rho` at $`g^{-1} \cdot \pi z`
+  ({forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`);
+* it pulls the Sternberg form back, along the quotient map $`\pi_W : W_O \to W_O / G`, to the
+  orbit-reduction form $`\operatorname{pr}_M^* \omega - \operatorname{pr}_O^* \omega_{KKS}` of
+  $`\mu^{-1}(O)`, for the canonical form $`\omega` of $`T\cdot Q` and the Kirillov–Kostant–Souriau
+  form $`\omega_{KKS}` of $`O`
+  ({forward (full := TauCeti.CotangentBundle.mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm)}`mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`,
+  in the namespace {name}`TauCeti.CotangentBundle`). Pullback along the surjective submersion
+  $`\pi_W` is injective ({name}`TauCeti.SmoothForm.mpullback_injective_of_surjective`), so this
+  identity says that the pullback of the Sternberg form along the diffeomorphism satisfies the
+  equation characterizing the reduced form $`\eta` of $`W_O / G`.
 
 So the reduced space of cotangent reduction at a value that need not be coadjoint-invariant is the
-Sternberg space of the coadjoint-orbit bundle through the orbit model, the form `ω - μ^* ω_KKS` on
-`μ⁻¹(O)` becoming the minimal-coupling form `pr₁^* ω + pr₂^* β`. As for the associated-bundle
-picture, the statements take as arguments the data `h`, `hreg`, `n` and `d` from which the
-Marsden–Weinstein–Meyer theorem builds the atlas of the reduced space, and a basis `b` of `𝔤`
-in which the orbit fibre product is cut out.
+Sternberg space of the coadjoint-orbit bundle through the orbit model, the form
+$`\omega - \mu^* \omega_{KKS}` on $`\mu^{-1}(O)` becoming the minimal-coupling form
+$`\operatorname{pr}_1^* \omega + \operatorname{pr}_2^* \beta`. As for the associated-bundle picture,
+the statements take as arguments the data $`h`, the regularity hypothesis (the differential of $`h`
+is surjective on $`\mu^{-1}(c)`), $`n` and $`d` from which the Marsden–Weinstein–Meyer theorem
+builds the atlas of the reduced space, and a basis $`b` of $`\mathfrak{g}` in which the orbit fibre
+product is cut out.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`: the diffeomorphism from the
-  orbit-reduced space `W_O ⧸ G` onto the pullback of `T*(Q ⧸ G)` to `Q ×_G O`.
+* {forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph`: the diffeomorphism
+  from the orbit-reduced space $`W_O / G` onto the pullback of $`T\cdot(Q / G)` to $`Q \times_G O`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`: the formula on
-  representatives `(z, g G_c)`.
-* `TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`: the base
-  point of the image of `[(z, o)]` is `[π z, o]`.
-* `mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`: the
-  Sternberg form pulls back to `pr_M^* ω - pr_O^* ω_KKS` on the orbit fibre product.
+* {forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`: the formula on
+  representatives $`(z, g G_c)`.
+* {forward}`TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`: the
+  base point of the image of $`[(z, o)]` is $`[\pi z, o]`.
+* {forward (full := TauCeti.CotangentBundle.mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm)}`mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`:
+  the Sternberg form pulls back to
+  $`\operatorname{pr}_M^* \omega - \operatorname{pr}_O^* \omega_{KKS}` on the orbit fibre product.
 
 ## References
 
 * Jerrold E. Marsden and Matthew Perlmutter, *The orbit bundle picture of cotangent bundle
   reduction*, C. R. Math. Acad. Sci. Soc. R. Can. 22 (2000), 33–54.
 * Jerrold E. Marsden, Gerard Misiołek, Juan-Pablo Ortega, Matthew Perlmutter and Tudor S. Ratiu,
-  *Hamiltonian Reduction by Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, §1.2
+  _Hamiltonian Reduction by Stages_, Lecture Notes in Mathematics 1913, Springer, 2007, §1.2
   (orbit reduction) and §2.3 (cotangent bundle reduction, bundle version, and the Sternberg form).
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 6.1 (orbit reduction).
 * Shlomo Sternberg, *Minimal coupling and the symplectic mechanics of a classical particle in the
   presence of a Yang–Mills field*, Proc. Nat. Acad. Sci. U.S.A. 74 (1977), 5253–5254.
@@ -124,24 +133,26 @@ variable (hreg : ∀ z, momentMap IG G z = c → Surjective (h.differential z))
   (b : Basis κ ℝ (GroupLieAlgebra IG G))
 
 variable (h hαinv hα) in
-/-- **Cotangent reduction through the orbit fibre product.** For a free and proper smooth action
-of a Lie group `G` on `Q`, a value `c ∈ 𝔤*` with coadjoint stabilizer `G_c` and coadjoint orbit
-`O = G ⧸ G_c`, and a `G_c`-invariant one-form `α` on `Q` pairing every fundamental vector field
-with `-c`, the quotient `W_O ⧸ G` of the orbit fibre product
-`W_O = {(z, o) ∈ T*Q × O | μ(z) = Ad*_o c}` by the diagonal action is diffeomorphic to the pullback
-of `T*(Q ⧸ G)` along the projection `[q, o] ↦ [q]` of the associated coadjoint-orbit bundle
-`Q ×_G O`. It sends the orbit of `(z, g G_c)` to the point over `[π z, g G_c]` given by the unique
-covector `p'` at `[π z] ∈ Q ⧸ G` with `g⁻¹ • z + α = p' ∘ dρ` at `g⁻¹ • π z`
-(`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`,
-`TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`), and it
+/-- *Cotangent reduction through the orbit fibre product.* For a free and proper smooth action of a
+Lie group {lean}`G` on {lean}`Q`, a value $`c \in \mathfrak{g}^*` with coadjoint stabilizer $`G_c`
+and coadjoint orbit $`O = G / G_c`, and a $`G_c`-invariant one-form {lean}`α` on {lean}`Q` pairing
+every fundamental vector field with $`-c`, the quotient $`W_O / G` of the orbit fibre product
+$`W_O = \{(z, o) \in T^*Q \times O \mid \mu(z) = \operatorname{Ad}^*_o c\}` by the diagonal action
+is diffeomorphic to the pullback of $`T\cdot(Q / G)` along the projection $`[q, o] \mapsto [q]` of
+the associated coadjoint-orbit bundle $`Q \times_G O`. It sends the orbit of $`(z, g G_c)` to the
+point over $`[\pi z, g G_c]` given by the unique covector $`p'` at $`[\pi z] \in Q / G` with
+$`g^{-1} \cdot z + \alpha = p' \circ d\rho` at $`g^{-1} \cdot \pi z`
+({forward}`TauCeti.CotangentBundle.orbitFiberProductReducedSpaceDiffeomorph_mk`,
+{forward}`TauCeti.CotangentBundle.proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk`), and it
 carries the Sternberg form to the orbit-reduced form
-(`mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`).
+({forward}`mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm`).
 
-It is the diffeomorphism `W_O ⧸ G ≃ μ⁻¹(c) ⧸ G_c`, `[(z, g G_c)] ↦ [g⁻¹ • z]`, followed by the
-associated-bundle picture of cotangent reduction. The hypotheses `h` and `hreg` hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`; `n` and `d` only fix the atlas of the
-intermediate reduced space `μ⁻¹(c) ⧸ G_c`. -/
+It is the diffeomorphism $`W_O / G \simeq \mu^{-1}(c) / G_c`,
+$`[(z, g G_c)] \mapsto [g^{-1} \cdot z]`, followed by the associated-bundle picture of cotangent
+reduction. The hypotheses {lean}`h` and {lean}`hreg` hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`; {lean}`n` and {lean}`d` only fix
+the atlas of the intermediate reduced space $`\mu^{-1}(c) / G_c`. -/
 def orbitFiberProductReducedSpaceDiffeomorph :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -177,9 +188,9 @@ def orbitFiberProductReducedSpaceDiffeomorph :
   (h.orbitFiberProductQuotientDiffeomorph hreg b hn d).trans
     (associatedBundleReducedSpaceDiffeomorph h hαinv hα hreg hn d)
 
-/-- The diffeomorphism `W_O ⧸ G ≃ T*(Q ⧸ G) ×_{Q ⧸ G} (Q ×_G O)` sends the orbit of `p ∈ W_O` to
-the image under the associated-bundle diffeomorphism of the point `q_W p = [g⁻¹ • z]` of
-`μ⁻¹(c) ⧸ G_c`, for `p = (z, g G_c)`. -/
+/-- The diffeomorphism $`W_O / G \simeq T^*(Q / G) \times_{Q / G} (Q \times_G O)` sends the orbit of
+$`p \in W_O` to the image under the associated-bundle diffeomorphism of the point
+$`q_W p = [g^{-1} \cdot z]` of $`\mu^{-1}(c) / G_c`, for $`p = (z, g G_c)`. -/
 @[simp]
 theorem orbitFiberProductReducedSpaceDiffeomorph_quotientMk
     (p : OrbitFiberProduct (momentMap IG G : CotangentBundle I Q → _) c b) :
@@ -208,10 +219,11 @@ theorem orbitFiberProductReducedSpaceDiffeomorph_quotientMk
   rw [orbitFiberProductReducedSpaceDiffeomorph, Diffeomorph.coe_trans, Function.comp_apply,
     SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientDiffeomorph_quotientMk]
 
-/-- **The formula for cotangent reduction through the orbit fibre product.** The orbit of
-`(z, g G_c) ∈ W_O` goes to the image of `g⁻¹ • z ∈ μ⁻¹(c)` under the fibration reduction map into
-the pullback of `T*(Q ⧸ G)` to `Q ×_G O`: the point over `[g⁻¹ • π z, G_c]` given by the unique
-covector `p'` at `[π z] ∈ Q ⧸ G` with `g⁻¹ • z + α = p' ∘ dρ` at `g⁻¹ • π z`. -/
+/-- *The formula for cotangent reduction through the orbit fibre product.* The orbit of
+$`(z, g G_c) \in W_O` goes to the image of $`g^{-1} \cdot z \in \mu^{-1}(c)` under the fibration
+reduction map into the pullback of $`T\cdot(Q / G)` to $`Q \times_G O`: the point over
+$`[g^{-1} \cdot \pi z, G_c]` given by the unique covector $`p'` at $`[\pi z] \in Q / G` with
+$`g^{-1} \cdot z + \alpha = p' \circ d\rho` at $`g^{-1} \cdot \pi z`. -/
 theorem orbitFiberProductReducedSpaceDiffeomorph_mk (x : CotangentBundle I Q) (g : G)
     (hp : ((x, (g : G ⧸ (Lie.coadjointRepresentation ℝ IG G).stabilizer c)) :
       CotangentBundle I Q × G ⧸ (Lie.coadjointRepresentation ℝ IG G).stabilizer c) ∈
@@ -238,10 +250,10 @@ theorem orbitFiberProductReducedSpaceDiffeomorph_mk (x : CotangentBundle I Q) (g
     SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductProj_mk,
     associatedBundleReducedSpaceDiffeomorph_mk]
 
-/-- **Cotangent reduction through the orbit fibre product lies over `(z, o) ↦ [π z, o]`.** The
-orbit of `(z, o) ∈ W_O` goes to a point over `[π z, o] ∈ Q ×_G O`, where `π z` is the base point of
-the covector `z`: the coadjoint-orbit coordinate of the orbit fibre product becomes the fibre
-coordinate of the associated coadjoint-orbit bundle. -/
+/-- *Cotangent reduction through the orbit fibre product lies over $`(z, o) \mapsto [\pi z, o]`.*
+The orbit of $`(z, o) \in W_O` goes to a point over $`[\pi z, o] \in Q \times_G O`, where $`\pi z`
+is the base point of the covector $`z`: the coadjoint-orbit coordinate of the orbit fibre product
+becomes the fibre coordinate of the associated coadjoint-orbit bundle. -/
 theorem proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk
     (p : OrbitFiberProduct (momentMap IG G : CotangentBundle I Q → _) c b) :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
@@ -260,8 +272,9 @@ theorem proj_orbitFiberProductReducedSpaceDiffeomorph_quotientMk
   let := ProperSMul.orbitRelQuotientChartedSpace IG G I Q
   simp
 
-/-- Pulling a form back along `[·] ∘ π_W` and the diffeomorphism of this file is pulling it back
-along the associated-bundle diffeomorphism and the orbit projection `q_W : W_O → μ⁻¹(c) ⧸ G_c`. -/
+/-- Pulling a form back along $`[\cdot] \circ \pi_W` and the diffeomorphism of this file is pulling
+it back along the associated-bundle diffeomorphism and the orbit projection
+$`q_W : W_O \to \mu^{-1}(c) / G_c`. -/
 private theorem mpullback_comp_quotientMk_orbitFiberProductReducedSpaceDiffeomorph {k : ℕ} :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞
@@ -340,23 +353,25 @@ private theorem mpullback_comp_quotientMk_orbitFiberProductReducedSpaceDiffeomor
     ((associatedBundleReducedSpaceDiffeomorph h hαinv hα hreg hn d).contMDiff.comp
       (h.isSubmersion_orbitFiberProductProj hreg hn d b).contMDiff) he S
 
-/-- **Cotangent reduction through the orbit fibre product: the symplectic forms.** Let `β` be
-the two-form on `Q ×_G O` whose pullback along `q ↦ [q, G_c]` is `dα`
-(`Subgroup.existsUnique_mpullback_balancedProductMk_eq_mextDerivₗ`). The diffeomorphism
-`W_O ⧸ G ≃ T*(Q ⧸ G) ×_{Q ⧸ G} (Q ×_G O)`, composed with the quotient map `π_W : W_O → W_O ⧸ G`,
-pulls the Sternberg form, the restriction of `pr₁^* ω + pr₂^* β` along
-`w ↦ (Bundle.Pullback.lift p w, w.proj)` for the bundle projection `p : Q ×_G O → Q ⧸ G`, back to
-the orbit-reduction form
+/-- *Cotangent reduction through the orbit fibre product: the symplectic forms.* Let {lean}`β` be
+the two-form on $`Q \times_G O` whose pullback along $`q \mapsto [q, G_c]` is $`d\alpha`
+({name}`Subgroup.existsUnique_mpullback_balancedProductMk_eq_mextDerivₗ`). The diffeomorphism
+$`W_O / G \simeq T^*(Q / G) \times_{Q / G} (Q \times_G O)`, composed with the quotient map
+$`\pi_W : W_O \to W_O / G`, pulls the Sternberg form, the restriction of
+$`\operatorname{pr}_1^* \omega + \operatorname{pr}_2^* \beta` along
+$`w \mapsto (\operatorname{lift}(p, w), \operatorname{proj}(w))`, with lift given by
+{name}`Bundle.Pullback.lift` for the bundle projection $`p : Q \times_G O \to Q / G`, back to the
+orbit-reduction form
 
-`pr_M^* ω - pr_O^* ω_KKS`
+$`\operatorname{pr}_M^* \omega - \operatorname{pr}_O^* \omega_{KKS}`
 
-on `W_O`, for the canonical symplectic form `ω` of `T*Q`, the Kirillov–Kostant–Souriau form
-`ω_KKS` of `O` and the two projections `pr_M (z, o) = z` and `pr_O (z, o) = o`. This is the
-equation `π_W^* η = pr_M^* ω - pr_O^* ω_KKS` characterizing the reduced form `η` of the
-orbit-reduced space `W_O ⧸ G`
-(`existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), for the pullback of the Sternberg form along the
-diffeomorphism. -/
+on $`W_O`, for the canonical symplectic form $`\omega` of $`T\cdot Q`, the Kirillov–Kostant–Souriau
+form $`\omega_{KKS}` of $`O` and the two projections $`pr_M (z, o) = z` and $`pr_O (z, o) = o`. This
+is the equation $`\pi_W^* \eta = \operatorname{pr}_M^* \omega - \operatorname{pr}_O^* \omega_{KKS}`
+characterizing the reduced form $`\eta` of the orbit-reduced space $`W_O / G`
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub)}`existsUnique_isSymplectic_mpullback_quotientMk_orbitFiberProduct_eq_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), for the pullback of the
+Sternberg form along the diffeomorphism. -/
 theorem mpullback_orbitFiberProductReducedSpaceDiffeomorph_quotientMk_prod_symplecticForm :
     haveI := properSMul (IG := IG) (G := G) (I := I) (M := Q)
     letI : T2Space G := IG.t2Space_of_lieGroup ∞

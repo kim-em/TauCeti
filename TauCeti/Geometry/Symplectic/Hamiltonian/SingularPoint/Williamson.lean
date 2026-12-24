@@ -8,67 +8,76 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Classification
 import TauCeti.Analysis.Calculus.FDeriv.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Williamson type of a nondegenerate singular point
 
-Let `F : E → G` be a `C²` map on a finite-dimensional symplectic vector space `(E, ω)`, the local
-model of an integrable system near a point `x`, and write `U = ker dF_x`. The point `x` is
-nondegenerate (`TauCeti.SymplecticForm.IsNondegeneratePoint`) when the Hessians at `x` of the
-critical functions `ℓ ∘ F` descend to the transversal space `U ⧸ (U ∩ U^ω)` and form a
-nondegenerate family there. By Williamson's classification, this family has a **Williamson type**
-`(k_e, k_h, k_f)` (`TauCeti.SymplecticForm.HasWilliamsonType`): in suitable linear symplectic
-coordinates on the transversal space its span is spanned by `k_e` elliptic blocks
-`(xₖ² + yₖ²) / 2`, `k_h` hyperbolic blocks `xₖ yₖ` and `k_f` focus-focus pairs. This file defines
-the type of the point as the type of this family
-(`TauCeti.SymplecticForm.HasWilliamsonTypeAt ω F x k_e k_h k_f`), and proves:
+Let $`F : E \to G` be a $`C^2` map on a finite-dimensional symplectic vector space $`(E, \omega)`,
+the local model of an integrable system near a point $`x`, and write $`U = \ker dF_x`. The point
+$`x` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegeneratePoint`) when the Hessians at
+$`x` of the critical functions $`\mathcal{l} \circ F` descend to the transversal space
+$`U / (U \cap U^{\omega})` and form a nondegenerate family there. By Williamson's classification,
+this family has a *Williamson type* $`(k_e, k_h, k_f)`
+({name}`TauCeti.SymplecticForm.HasWilliamsonType`): in suitable linear symplectic coordinates on the
+transversal space its span is spanned by $`k_e` elliptic blocks $`(x_k^2 + y_k^2) / 2`, $`k_h`
+hyperbolic blocks $`x_k y_k` and $`k_f` focus-focus pairs. This file defines the type of the point
+as the type of this family ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt`, applied to
+$`\omega`, $`F`, $`x`, $`k_e`, $`k_h` and $`k_f`), and proves:
 
 * every nondegenerate point has a Williamson type
-  (`TauCeti.SymplecticForm.IsNondegeneratePoint.exists_hasWilliamsonTypeAt`), and a point with a
-  type is nondegenerate (`TauCeti.SymplecticForm.HasWilliamsonTypeAt.isNondegeneratePoint`);
-* the type is unique (`TauCeti.SymplecticForm.HasWilliamsonTypeAt.unique`), and depends only on
-  the germ of `F` at `x` (`TauCeti.SymplecticForm.HasWilliamsonTypeAt.congr_of_eventuallyEq`);
-* if the functions `ℓ ∘ F` Poisson-commute at `x`, `dim E = 2 n` and `dF_x` has rank `r`, then
-  `k_e + k_h + 2 k_f = n - r`
-  (`TauCeti.SymplecticForm.HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank`);
-* the type does not depend on the choice of coordinates on the target: it is unchanged when `F`
-  is composed with a `C²` map `g` whose differential at `F x` has a continuous linear left inverse
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_iff`), and in particular with a continuous
-  linear equivalence `A`
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff`), for instance the
-  matrix `A ∈ GL(n, ℝ)` that makes the first `r` components of `A ∘ F` independent at `x` and the
-  others critical;
-* at a critical point the transversal space is `E` itself, and the type of the point is the type
-  of the family of Hessians of the functions `ℓ ∘ F` on `E`
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_iff_of_fderiv_eq_zero`), with
-  `k_e + k_h + 2 k_f = n`
-  (`TauCeti.SymplecticForm.HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_fderiv_eq_zero`); for
-  a quadratic form `Q`, it is the type of the line of `Q`
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_quadraticForm_iff`);
+  ({forward}`TauCeti.SymplecticForm.IsNondegeneratePoint.exists_hasWilliamsonTypeAt`), and a point
+  with a type is nondegenerate
+  ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt.isNondegeneratePoint`);
+* the type is unique ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt.unique`), and depends
+  only on the germ of $`F` at $`x`
+  ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt.congr_of_eventuallyEq`);
+* if the functions $`\mathcal{l} \circ F` Poisson-commute at $`x`, $`\dim E = 2n` and $`dF_x` has
+  rank $`r`, then $`k_e + k_h + 2 k_f = n - r`
+  ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank`);
+* the type does not depend on the choice of coordinates on the target: it is unchanged when $`F` is
+  composed with a $`C^2` map $`g` whose differential at $`F(x)` has a continuous linear left inverse
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_iff`), and in particular with a
+  continuous linear equivalence $`A`
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff`), for
+  instance the matrix $`A \in \operatorname{GL}(n, \mathbb{R})` that makes the first $`r` components
+  of $`A \circ F` independent at $`x` and the others critical;
+* at a critical point the transversal space is $`E` itself, and the type of the point is the type of
+  the family of Hessians of the functions $`\mathcal{l} \circ F` on $`E`
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_iff_of_fderiv_eq_zero`), with
+  $`k_e + k_h + 2 k_f = n`
+  ({forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_fderiv_eq_zero`);
+  for a quadratic form $`Q`, it is the type of the line of $`Q`
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_quadraticForm_iff`);
 * the type does not depend on the choice of symplectic coordinates on the source either: if
-  `φ : E' → E` is `C²` at `y` and its differential there is a linear symplectomorphism, for
-  instance a canonical transformation, then `y` has type `(k_e, k_h, k_f)` for `F ∘ φ` exactly when
-  `φ y` has this type for `F`
-  (`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff_of_isSymplectomorphism`).
+  $`\varphi : E' \to E` is $`C^2` at $`y` and its differential there is a linear symplectomorphism,
+  for instance a canonical transformation, then $`y` has type $`(k_e, k_h, k_f)` for
+  $`F \circ \varphi` exactly when $`\varphi y` has this type for $`F`
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonTypeAt_comp_right_iff_of_isSymplectomorphism`).
 
-The type is a property of the differential `dF_x` and of the Hessians of the functions `ℓ ∘ F`
-alone. This unbundled content
-(`TauCeti.SymplecticForm.HasTransversalWilliamsonType ω T Q k_e k_h k_f`, for a linear map `T` and
-a family `Q` of quadratic forms) is shared with the Williamson type of a point of a map on a
-symplectic manifold (`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt`), and it is
-transported along linear symplectomorphisms
-(`TauCeti.SymplecticForm.hasTransversalWilliamsonType_comp_iff`): a linear symplectomorphism
-`e` carries `ker (T ∘ e)` onto `ker T` and induces a symplectomorphism of the reduced spaces through
-which the reduced forms correspond, and the Williamson type of a family is invariant under
-symplectomorphisms (`TauCeti.SymplecticForm.hasWilliamsonType_comp_iff`).
+The type is a property of the differential $`dF_x` and of the Hessians of the functions
+$`\mathcal{l} \circ F` alone. This unbundled content
+({forward}`TauCeti.SymplecticForm.HasTransversalWilliamsonType`, applied to $`\omega`, a linear map
+$`T`, a family $`Q` of quadratic forms and $`k_e`, $`k_h`, $`k_f`) is shared with the Williamson
+type of a point of a map on a symplectic manifold
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.HasWilliamsonTypeAt`),
+and it is transported along linear symplectomorphisms
+({forward}`TauCeti.SymplecticForm.hasTransversalWilliamsonType_comp_iff`): a linear
+symplectomorphism $`e` carries $`\ker (T \circ e)` onto $`\ker T` and induces a symplectomorphism of
+the reduced spaces through which the reduced forms correspond, and the Williamson type of a family
+is invariant under symplectomorphisms ({name}`TauCeti.SymplecticForm.hasWilliamsonType_comp_iff`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.HasTransversalWilliamsonType ω T Q k_e k_h k_f`: the forms `Q ℓ` with
-  `ℓ ∘ T = 0` descend to the reduced space of `ker T` and have Williamson type `(k_e, k_h, k_f)`
-  there.
-* `TauCeti.SymplecticForm.HasWilliamsonTypeAt ω F x k_e k_h k_f`: `x` is a nondegenerate point of
-  `F` with `k_e` elliptic, `k_h` hyperbolic and `k_f` focus-focus components.
+* {forward}`TauCeti.SymplecticForm.HasTransversalWilliamsonType` (applied to
+  $`\omega`, $`T`, $`Q`, $`k_e`, $`k_h` and $`k_f`): the forms
+  $`Q \mathcal{l}` with $`\mathcal{l} \circ T = 0` descend to the reduced space of $`\ker T` and
+  have Williamson type $`(k_e, k_h, k_f)` there.
+* {forward}`TauCeti.SymplecticForm.HasWilliamsonTypeAt` (applied to $`\omega`, $`F`, $`x`,
+  $`k_e`, $`k_h` and $`k_f`): $`x` is a nondegenerate point of
+  $`F` with $`k_e` elliptic, $`k_h` hyperbolic and $`k_f` focus-focus components.
 
 ## References
 
@@ -96,10 +105,11 @@ variable {V V' G : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [FiniteDimensional ℝ V] [AddCommGroup V'] [Module ℝ V'] [TopologicalSpace V']
   [FiniteDimensional ℝ V'] [NormedAddCommGroup G] [NormedSpace ℝ G] {kₑ kₕ k_f : ℕ}
 
-/-- The common content of the linear and the manifold notion of the Williamson type of a point,
-for the differential `T` of the map and the Hessians `Q ℓ` of the functions `ℓ ∘ F`: `(T, Q)` is
-transversally nondegenerate, and the forms `Q ℓ` with `ℓ ∘ T = 0`, descended to the reduced space
-of `ker T`, have Williamson type `(kₑ, kₕ, k_f)`. -/
+/-- The common content of the linear and the manifold notion of the Williamson type of a point, for
+the differential {lean}`T` of the map and the Hessians $`Q \mathcal{l}` of the functions
+$`\mathcal{l} \circ F`: $`(T, Q)` is transversally nondegenerate, and the forms $`Q \mathcal{l}`
+with $`\mathcal{l} \circ T = 0`, descended to the reduced space of $`\ker T`, have Williamson type
+$`(k_e, k_h, k_f)`. -/
 def HasTransversalWilliamsonType (ω₁ : SymplecticForm V) (T : V →L[ℝ] G)
     (Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V) (kₑ kₕ k_f : ℕ) : Prop :=
   ∃ h : IsTransversallyNondegenerate ω₁ T Q,
@@ -107,7 +117,7 @@ def HasTransversalWilliamsonType (ω₁ : SymplecticForm V) (T : V →L[ℝ] G)
       (fun ℓ : {ℓ : G →L[ℝ] ℝ // ℓ.comp T = 0} ↦
         ω₁.reducedQuadraticForm _ (Q ℓ.val) (h.polar_eq_zero ℓ.val ℓ.property)) kₑ kₕ k_f
 
-/-- Unfolding `HasTransversalWilliamsonType`. -/
+/-- Unfolding {name}`HasTransversalWilliamsonType`. -/
 theorem hasTransversalWilliamsonType_iff {ω₁ : SymplecticForm V} {T : V →L[ℝ] G}
     {Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V} :
     HasTransversalWilliamsonType ω₁ T Q kₑ kₕ k_f ↔ ∃ h : IsTransversallyNondegenerate ω₁ T Q,
@@ -122,12 +132,13 @@ theorem HasTransversalWilliamsonType.isTransversallyNondegenerate {ω₁ : Sympl
     (h : HasTransversalWilliamsonType ω₁ T Q kₑ kₕ k_f) : IsTransversallyNondegenerate ω₁ T Q :=
   h.1
 
-/-- **Transport of the transversal Williamson type along a linear symplectomorphism.** Let
-`e : V ≃ V'` carry `ω₁` to `ω₂` and let `T : V' → G` be linear. If the forms `Q' ℓ` on `V` are the
-pullbacks along `e` of the forms `Q ℓ` on `V'` whenever `ℓ ∘ T = 0`, then `(T ∘ e, Q')` has
-Williamson type `(kₑ, kₕ, k_f)` for `ω₁` exactly when `(T, Q)` has this type for `ω₂`: `e`
-induces a symplectomorphism of the reduced spaces of `ker (T ∘ e)` and `ker T` through which the
-reduced forms correspond. -/
+/-- *Transport of the transversal Williamson type along a linear symplectomorphism.* Let
+$`e : V \simeq V'` carry {lean}`ω₁` to {lean}`ω₂` and let $`T : V' \to G` be linear. If the forms
+$`Q' \mathcal{l}` on {lean}`V` are the pullbacks along {lean}`e` of the forms $`Q \mathcal{l}` on
+{lean}`V'` whenever $`\mathcal{l} \circ T = 0`, then $`(T \circ e, Q')` has Williamson type
+$`(k_e, k_h, k_f)` for {lean}`ω₁` exactly when $`(T, Q)` has this type for {lean}`ω₂`: {lean}`e`
+induces a symplectomorphism of the reduced spaces of $`\ker (T \circ e)` and $`\ker T` through which
+the reduced forms correspond. -/
 theorem hasTransversalWilliamsonType_comp_iff {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm V'}
     (e : V ≃L[ℝ] V') (he : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv) (T : V' →L[ℝ] G)
     {Q : (G →L[ℝ] ℝ) → QuadraticForm ℝ V'} {Q' : (G →L[ℝ] ℝ) → QuadraticForm ℝ V}
@@ -160,12 +171,12 @@ variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup G] [NormedSpace ℝ G] {ι : Type*} {kₑ kₕ k_f : ℕ}
 
 variable (ω : SymplecticForm E) in
-/-- A point `x` has **Williamson type** `(kₑ, kₕ, k_f)` for a `C²` map `F : E → G` on a symplectic
-vector space `(E, ω)` when it is a nondegenerate point of `F` and the family of transversal
-Hessians, the Hessians at `x` of the critical functions `ℓ ∘ F` descended to the transversal space
-`U ⧸ (U ∩ U^ω)`, `U = ker dF_x`, has Williamson type `(kₑ, kₕ, k_f)`: in suitable Darboux
-coordinates of the transversal space it spans the same space as `kₑ` elliptic blocks, `kₕ`
-hyperbolic blocks and `k_f` focus-focus pairs. -/
+/-- A point {lean}`x` has *Williamson type* $`(k_e, k_h, k_f)` for a $`C^2` map $`F : E \to G` on a
+symplectic vector space $`(E, \omega)` when it is a nondegenerate point of {lean}`F` and the family
+of transversal Hessians, the Hessians at {lean}`x` of the critical functions $`\mathcal{l} \circ F`
+descended to the transversal space $`U / (U \cap U^{\omega})`, $`U = \ker dF_x`, has Williamson type
+$`(k_e, k_h, k_f)`: in suitable Darboux coordinates of the transversal space it spans the same space
+as {lean}`kₑ` elliptic blocks, {lean}`kₕ` hyperbolic blocks and {lean}`k_f` focus-focus pairs. -/
 def HasWilliamsonTypeAt (F : E → G) (x : E) (kₑ kₕ k_f : ℕ) : Prop :=
   ∃ h : ω.IsNondegeneratePoint F x,
     (ω.reduction (fderiv ℝ F x).ker).HasWilliamsonType
@@ -175,7 +186,7 @@ def HasWilliamsonTypeAt (F : E → G) (x : E) (kₑ kₕ k_f : ℕ) : Prop :=
 
 variable {ω : SymplecticForm E} {F : E → G} {x : E}
 
-/-- Unfolding `HasWilliamsonTypeAt`. -/
+/-- Unfolding {name}`HasWilliamsonTypeAt`. -/
 theorem hasWilliamsonTypeAt_iff :
     ω.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ∃ h : ω.IsNondegeneratePoint F x,
       (ω.reduction (fderiv ℝ F x).ker).HasWilliamsonType
@@ -189,9 +200,9 @@ theorem HasWilliamsonTypeAt.isNondegeneratePoint (h : ω.HasWilliamsonTypeAt F x
     ω.IsNondegeneratePoint F x :=
   h.1
 
-/-- **Existence of the Williamson type of a nondegenerate point.** Every nondegenerate point of `F`
-has a Williamson type: by Williamson's classification on the transversal space, its transversal
-Hessians span the same space as elliptic, hyperbolic and focus-focus blocks. -/
+/-- *Existence of the Williamson type of a nondegenerate point.* Every nondegenerate point of
+{lean}`F` has a Williamson type: by Williamson's classification on the transversal space, its
+transversal Hessians span the same space as elliptic, hyperbolic and focus-focus blocks. -/
 theorem IsNondegeneratePoint.exists_hasWilliamsonTypeAt (h : ω.IsNondegeneratePoint F x) :
     ∃ kₑ kₕ k_f, ω.HasWilliamsonTypeAt F x kₑ kₕ k_f :=
   let ⟨kₑ, kₕ, k_f, ht⟩ := h.isNondegenerateQuadraticFamily.exists_hasWilliamsonType
@@ -203,15 +214,16 @@ theorem isNondegeneratePoint_iff_exists_hasWilliamsonTypeAt :
   ⟨IsNondegeneratePoint.exists_hasWilliamsonTypeAt,
     fun ⟨_, _, _, h⟩ ↦ h.isNondegeneratePoint⟩
 
-/-- **Uniqueness of the Williamson type of a point.** The numbers of elliptic, hyperbolic and
+/-- *Uniqueness of the Williamson type of a point.* The numbers of elliptic, hyperbolic and
 focus-focus components of a nondegenerate point are well defined. -/
 theorem HasWilliamsonTypeAt.unique {kₑ' kₕ' k_f' : ℕ} (h : ω.HasWilliamsonTypeAt F x kₑ kₕ k_f)
     (h' : ω.HasWilliamsonTypeAt F x kₑ' kₕ' k_f') : kₑ = kₑ' ∧ kₕ = kₕ' ∧ k_f = k_f' :=
   h.2.unique h'.2
 
-/-- **The Williamson type and the rank.** If the functions `ℓ ∘ F` Poisson-commute at `x`, a
-point of Williamson type `(kₑ, kₕ, k_f)` at which `dF_x` has rank `r` on a space of dimension
-`2 n` satisfies `kₑ + kₕ + 2 k_f = n - r`: the transversal space has dimension `2 (n - r)`. -/
+/-- *The Williamson type and the rank.* If the functions $`\mathcal{l} \circ F` Poisson-commute at
+{lean}`x`, a point of Williamson type $`(k_e, k_h, k_f)` at which $`dF_x` has rank $`r` on a space
+of dimension $`2n` satisfies $`k_e + k_h + 2 k_f = n - r`: the transversal space has dimension
+$`2(n - r)`. -/
 theorem HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank
     (h : ω.HasWilliamsonTypeAt F x kₑ kₕ k_f)
     (hcomm : ∀ ℓ ℓ' : G →L[ℝ] ℝ, ω.poissonBracket (ℓ ∘ F) (ℓ' ∘ F) x = 0) :
@@ -221,9 +233,10 @@ theorem HasWilliamsonTypeAt.two_mul_add_add_add_finrank_range_eq_finrank
   have ht := h.2.two_mul_add_add_eq_finrank
   omega
 
-/-- **Williamson types of critical points.** At a critical point of `F`, `x` has Williamson type
-`(kₑ, kₕ, k_f)` exactly when it is a nondegenerate rank-zero point and the Hessians of the
-functions `ℓ ∘ F`, on the whole space `E`, form a family of Williamson type `(kₑ, kₕ, k_f)`. -/
+/-- *Williamson types of critical points.* At a critical point of {lean}`F`, {lean}`x` has
+Williamson type $`(k_e, k_h, k_f)` exactly when it is a nondegenerate rank-zero point and the
+Hessians of the functions $`\mathcal{l} \circ F`, on the whole space {lean}`E`, form a family of
+Williamson type $`(k_e, k_h, k_f)`. -/
 theorem hasWilliamsonTypeAt_iff_of_fderiv_eq_zero (h0 : fderiv ℝ F x = 0) :
     ω.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ω.IsNondegenerateRankZeroPoint F x ∧
       ω.HasWilliamsonType (fun ℓ : G →L[ℝ] ℝ ↦ hessianQuadraticForm (ℓ ∘ F) x) kₑ kₕ k_f := by
@@ -239,8 +252,9 @@ theorem hasWilliamsonTypeAt_iff_of_fderiv_eq_zero (h0 : fderiv ℝ F x = 0) :
   exact ⟨fun ⟨hx, ht⟩ ↦ ⟨hnd.1 hx, (key hx).1 ht⟩,
     fun ⟨hx, ht⟩ ↦ ⟨hnd.2 hx, (key (hnd.2 hx)).2 ht⟩⟩
 
-/-- **Quadratic forms.** A critical point `x` of a quadratic form `Q` has Williamson type
-`(kₑ, kₕ, k_f)` for `Q` exactly when the line of `Q` is a nondegenerate family of this type. -/
+/-- *Quadratic forms.* A critical point {lean}`x` of a quadratic form {lean}`Q` has Williamson type
+$`(k_e, k_h, k_f)` for {lean}`Q` exactly when the line of {lean}`Q` is a nondegenerate family of
+this type. -/
 theorem hasWilliamsonTypeAt_quadraticForm_iff {Q : QuadraticForm ℝ E} (h : fderiv ℝ Q x = 0) :
     ω.HasWilliamsonTypeAt Q x kₑ kₕ k_f ↔ ω.IsNondegenerateQuadraticFamily (fun _ : Unit ↦ Q) ∧
       ω.HasWilliamsonType (fun _ : Unit ↦ Q) kₑ kₕ k_f := by
@@ -249,15 +263,15 @@ theorem hasWilliamsonTypeAt_quadraticForm_iff {Q : QuadraticForm ℝ E} (h : fde
     isNondegeneratePoint_quadraticForm_iff h,
     hasWilliamsonType_iff_of_span_eq (span_range_hessianQuadraticForm_comp_quadraticForm Q x)]
 
-/-- **The Williamson type of a critical point fills the dimension.** At a critical point of
-Williamson type `(kₑ, kₕ, k_f)` on a space of dimension `2 n`, `kₑ + kₕ + 2 k_f = n`. -/
+/-- *The Williamson type of a critical point fills the dimension.* At a critical point of
+Williamson type $`(k_e, k_h, k_f)` on a space of dimension $`2n`, $`k_e + k_h + 2 k_f = n`. -/
 theorem HasWilliamsonTypeAt.two_mul_add_add_eq_finrank_of_fderiv_eq_zero
     (h : ω.HasWilliamsonTypeAt F x kₑ kₕ k_f) (h0 : fderiv ℝ F x = 0) :
     2 * (kₑ + kₕ + 2 * k_f) = finrank ℝ E :=
   ((hasWilliamsonTypeAt_iff_of_fderiv_eq_zero h0).1 h).2.two_mul_add_add_eq_finrank
 
-/-- Unbundled form of `HasWilliamsonTypeAt`, with the kernel of `dF_x` replaced by any `U` equal
-to it. -/
+/-- Unbundled form of {name}`HasWilliamsonTypeAt`, with the kernel of $`dF_x` replaced by any
+{lean}`U` equal to it. -/
 private theorem hasWilliamsonTypeAt_iff_of_ker_eq {U : Submodule ℝ E}
     (hU : (fderiv ℝ F x).ker = U) :
     ω.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ω.IsNondegeneratePoint F x ∧
@@ -269,9 +283,9 @@ private theorem hasWilliamsonTypeAt_iff_of_ker_eq {U : Submodule ℝ E}
   subst hU
   exact ⟨fun ⟨h, ht⟩ ↦ ⟨h, h.polar_hessianQuadraticForm_eq_zero, ht⟩, fun ⟨h, _, ht⟩ ↦ ⟨h, ht⟩⟩
 
-/-- Unbundled form of `HasWilliamsonTypeAt`, with the derivative `dF_x` replaced by any `T` equal
-to it: `F` is `C²` at `x` and `(T, Q)` has Williamson type `(kₑ, kₕ, k_f)` for the Hessians `Q ℓ`
-of the functions `ℓ ∘ F`. -/
+/-- Unbundled form of {name}`HasWilliamsonTypeAt`, with the derivative $`dF_x` replaced by any
+{lean}`T` equal to it: {lean}`F` is $`C^2` at {lean}`x` and $`(T, Q)` has Williamson type
+$`(k_e, k_h, k_f)` for the Hessians $`Q \mathcal{l}` of the functions $`\mathcal{l} \circ F`. -/
 theorem hasWilliamsonTypeAt_iff_of_fderiv_eq {T : E →L[ℝ] G} (hT : fderiv ℝ F x = T) :
     ω.HasWilliamsonTypeAt F x kₑ kₕ k_f ↔ ContDiffAt ℝ 2 F x ∧
       HasTransversalWilliamsonType ω T (fun ℓ : G →L[ℝ] ℝ ↦ hessianQuadraticForm (ℓ ∘ F) x)
@@ -293,11 +307,12 @@ theorem HasWilliamsonTypeAt.congr_of_eventuallyEq {F' : E → G}
   exact (hasWilliamsonTypeAt_iff_of_fderiv_eq hF.fderiv_eq.symm).2
     ⟨h₁.congr_of_eventuallyEq hF.symm, h₂⟩
 
-/-- **Invariance of the Williamson type under reparametrization of the values.** Composing `F` with
-a `C²` map `g` whose differential `Dg` at `F x` has a continuous linear left inverse does not change
-the Williamson type of a point: the kernel of the differential, and hence the transversal space, is
-the same, and the transversal Hessians of `g ∘ F` span the same space as those of `F`
-(`TauCeti.SymplecticForm.span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq`). -/
+/-- *Invariance of the Williamson type under reparametrization of the values.* Composing {lean}`F`
+with a $`C^2` map {lean}`g` whose differential $`Dg` at {lean}`F x` has a continuous linear left
+inverse does not change the Williamson type of a point: the kernel of the differential, and hence
+the transversal space, is the same, and the transversal Hessians of $`g \circ F` span the same space
+as those of {lean}`F`
+({name}`TauCeti.SymplecticForm.span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq`). -/
 theorem hasWilliamsonTypeAt_comp_iff {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G']
     {g : G → G'} (hg : ContDiffAt ℝ 2 g (F x)) (hD : (fderiv ℝ g (F x)).HasLeftInverse)
     (hF : ContDiffAt ℝ 2 F x) :
@@ -310,10 +325,10 @@ theorem hasWilliamsonTypeAt_comp_iff {G' : Type*} [NormedAddCommGroup G'] [Norme
       fun hQ' ↦ hasWilliamsonType_iff_of_span_eq
         (span_range_reducedQuadraticForm_hessianQuadraticForm_comp_eq hg hD hF hQ' _))
 
-/-- **Invariance of the Williamson type under linear changes of the values.** Composing `F` with a
-continuous linear equivalence `A : G ≃ G'` does not change the Williamson type of a point. Unlike
-`hasWilliamsonTypeAt_comp_iff`, no regularity of `F` is assumed: `F` is `C²` at `x` exactly when
-`A ∘ F` is. -/
+/-- *Invariance of the Williamson type under linear changes of the values.* Composing {lean}`F` with
+a continuous linear equivalence $`A : G \simeq G'` does not change the Williamson type of a point.
+Unlike {name}`hasWilliamsonTypeAt_comp_iff`, no regularity of {lean}`F` is assumed: {lean}`F` is
+$`C^2` at {lean}`x` exactly when $`A \circ F` is. -/
 @[simp]
 theorem hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff {G' : Type*} [NormedAddCommGroup G']
     [NormedSpace ℝ G'] (A : G ≃L[ℝ] G') :
@@ -324,13 +339,15 @@ theorem hasWilliamsonTypeAt_continuousLinearEquiv_comp_iff {G' : Type*} [NormedA
   exact iff_of_false (fun h ↦ hF (A.comp_contDiffAt_iff.1 h.isNondegeneratePoint.contDiffAt))
     fun h ↦ hF h.isNondegeneratePoint.contDiffAt
 
-/-- **Invariance of the Williamson type under canonical transformations.** Let `φ : E' → E` be
-`C²` at `y`, with differential at `y` a linear symplectomorphism `e` from `(E', ω')` to `(E, ω)`.
-Then `y` has Williamson type `(kₑ, kₕ, k_f)` for `F ∘ φ` and `ω'` exactly when `φ y` has this type
-for `F` and `ω`: `e` carries the kernel of the differential of `F ∘ φ` onto that of `F`, and the
-induced symplectomorphism of transversal spaces carries the transversal Hessians of `F` to those
-of `F ∘ φ`. Only the differential of `φ` at `y` enters, so this applies in particular to a `C²`
-canonical transformation `φ`, and to a linear change of symplectic coordinates. -/
+/-- *Invariance of the Williamson type under canonical transformations.* Let $`\varphi : E' \to E`
+be $`C^2` at {lean}`y`, with differential at {lean}`y` a linear symplectomorphism {lean}`e` from
+$`(E', \omega')` to $`(E, \omega)`. Then {lean}`y` has Williamson type $`(k_e, k_h, k_f)` for
+$`F \circ \varphi` and {lean}`ω'` exactly when {lean}`φ y` has this type for {lean}`F` and
+{lean}`ω`: {lean}`e` carries the kernel of the differential of $`F \circ \varphi` onto that of
+{lean}`F`, and the induced symplectomorphism of transversal spaces carries the transversal Hessians
+of {lean}`F` to those of $`F \circ \varphi`. Only the differential of {lean}`φ` at {lean}`y` enters,
+so this applies in particular to a $`C^2` canonical transformation {lean}`φ`, and to a linear change
+of symplectic coordinates. -/
 theorem hasWilliamsonTypeAt_comp_right_iff_of_isSymplectomorphism {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {ω' : SymplecticForm E'}
     {φ : E' → E} {y : E'} {e : E' ≃ₗ[ℝ] E} (he : IsSymplectomorphism ω' ω e)

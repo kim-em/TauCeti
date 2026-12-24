@@ -13,62 +13,72 @@ import TauCeti.Geometry.Manifold.RegularValue.Section
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.LinearAlgebra.LinearMap.Coprod
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of sections of a torus moment map through free orbits
 
-Let a commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly and properly on
-a boundaryless manifold `M` of dimension `2 (r + dim G)`, preserving a two-form `σ`, with moment
-map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.HamiltonianTorusData`). A *family of sections* of `μ`
-over an open set `U ⊆ 𝔤* × ℝ^{2r}` is a map `s`, smooth on `U`, with `μ (s (c, b)) = c`: for each
-value `c` the map `b ↦ s (c, b)` is a slice of the level `μ⁻¹(c)` transverse to the orbits, which
-`2r` parameters `b` chart near a point of the reduced space `μ⁻¹(c) / G`. Families of sections that
-land in free orbits and meet every orbit at most once are the input of the computation of the
-Liouville and Duistermaat–Heckman measures in angle coordinates
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`).
+Let a commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act smoothly and
+properly on a boundaryless manifold $`M` of dimension $`2(r + \dim G)`, preserving a two-form
+$`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). A _family of sections_ of $`\mu` over an open
+set $`U \subseteq \mathfrak{g}^* \times \mathbb{R}^{2r}` is a map $`s`, smooth on $`U`, with
+$`\mu (s (c, b)) = c`: for each value $`c` the map $`b \mapsto s (c, b)` is a slice of the level
+$`\mu^{-1}(c)` transverse to the orbits, which $`2r` parameters $`b` chart near a point of the
+reduced space $`\mu^{-1}(c) / G`. Families of sections that land in free orbits and meet every orbit
+at most once are the input of the computation of the Liouville and Duistermaat–Heckman measures in
+angle coordinates
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Section.Basic")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`).
 
-This file constructs them. Let `x` be a point with trivial stabilizer at which `σ` is
-nondegenerate. Then over an open neighbourhood `U` of `(μ x, 0)`, inside any prescribed
-neighbourhood, there is a family of sections `s` through `s (μ x, 0) = x`, landing in free orbits
-and meeting every orbit at most once, whose saturation `{g • s p | g ∈ G, p ∈ U}` is open
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_contMDiffOn_section_prod_injOn_smul`). So
-countably many of them sweep out the free points over any open set of values of `μ`, when `M` is
-second countable
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
+This file constructs them. Let $`x` be a point with trivial stabilizer at which $`\sigma` is
+nondegenerate. Then over an open neighbourhood $`U` of $`(\mu x, 0)`, inside any prescribed
+neighbourhood, there is a family of sections $`s` through $`s(\mu(x), 0) = x`, landing in free
+orbits and meeting every orbit at most once, whose saturation
+$`\{g \bullet s(p) \mid g \in G,\ p \in U\}` is open
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_contMDiffOn_section_prod_injOn_smul`).
+So countably many of them sweep out the free points over any open set of values of $`\mu`, when $`M`
+is second countable
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
 
-**The slice.** The action is locally free at `x`, so `μ` is a submersion at `x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.surjective_mfderiv_toContinuousLinearMap_iff`), and its
-differential `dμ_x` vanishes on the orbit tangent space `𝔤 · x`, since `μ` is invariant. Choose a
-right inverse `R` of `dμ_x` and a complement `C ≅ ℝ^{2r}` of `𝔤 · x` in `ker dμ_x`; then
-`L (a, b) = R a + b` is injective, `dμ_x (L (a, b)) = a`, and its range is a complement of
-`𝔤 · x` (`LinearMap.exists_prod_isCompl_of_surjective`). Along the chart slice
-`ψ v = φ⁻¹(φ x + L v)` through `x`, the map `v ↦ (μ (ψ v), v.2)` has differential the identity at
-`0`, so by the inverse function theorem it has a smooth local inverse `Φ⁻¹`, and `s = ψ ∘ Φ⁻¹`
-satisfies `μ (s (c, b)) = c` (`TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`). Its
-differential at `(μ x, 0)` is `L` precomposed with a linear isomorphism, so the slice map
-`(g, p) ↦ g • s p` is a local diffeomorphism at `(1, (μ x, 0))`
-(`TauCeti.isLocalDiffeomorphAt_smul_slice_iff`), and properness of the action makes it injective
-on `G × U` for a smaller `U` (`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`). Injectivity gives
-the freeness of the orbits through `s` and that `s` meets each orbit at most once, and the slice
-map is open on `G × U`.
+*The slice.* The action is locally free at $`x`, so $`\mu` is a submersion at $`x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.surjective_mfderiv_toContinuousLinearMap_iff`), and its
+differential $`d\mu_x` vanishes on the orbit tangent space $`\mathfrak{g} \cdot x`, since $`\mu` is
+invariant. Choose a right inverse $`R` of $`d\mu_x` and a complement $`C \cong \mathbb{R}^{2r}` of
+$`\mathfrak{g} \cdot x` in $`\ker d\mu_x`; then $`L(a, b) = R(a) + b` is injective,
+$`d\mu_x(L(a, b)) = a`, and its range is a complement of $`\mathfrak{g} \cdot x`
+({name}`LinearMap.exists_prod_isCompl_of_surjective`). Along the chart slice
+$`\psi v = \varphi^{-1}(\varphi x + L v)` through $`x`, the map $`v \mapsto (\mu(\psi(v)), v_2)` has
+differential the identity at $`0`, so by the inverse function theorem it has a smooth local inverse
+$`\Phi^{-1}`, and $`s = \psi \circ \Phi^{-1}` satisfies $`\mu (s (c, b)) = c`
+({name}`TauCeti.exists_contMDiffOn_section_prod_mfderiv_eq_comp`). Its differential at $`(\mu x, 0)`
+is $`L` precomposed with a linear isomorphism, so the slice map $`(g, p) \mapsto g \cdot s p` is a
+local diffeomorphism at $`(1, (\mu x, 0))` ({name}`TauCeti.isLocalDiffeomorphAt_smul_slice_iff`),
+and properness of the action makes it injective on $`G \times U` for a smaller $`U`
+({name}`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`). Injectivity gives the freeness of the
+orbits through $`s` and that $`s` meets each orbit at most once, and the slice map is open on
+$`G \times U`.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `exists_contMDiffOn_section_prod_injOn_smul`: a family of sections through a free point, landing
-  in free orbits, meeting every orbit at most once and with open saturation.
-* `exists_countable_contMDiffOn_section_prod_iUnion_eq`: countably many such families, with open
-  saturations, sweep out the free points over an open set of values of the moment map.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_contMDiffOn_section_prod_injOn_smul)}`exists_contMDiffOn_section_prod_injOn_smul`:
+  a family of sections through a free point, landing in free orbits, meeting every orbit at most
+  once and with open saturation.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq)}`exists_countable_contMDiffOn_section_prod_iUnion_eq`:
+  countably many such families, with open saturations, sweep out the free points over an open set of
+  values of the moment map.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268, Section 2 (local coordinates
   near a free orbit).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, proof of Theorem 21.10 (slices
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, proof of Theorem 21.10 (slices
   transverse to the orbits of a free proper action).
 -/
 
@@ -95,10 +105,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} {r : ℕ}
 
 omit [I.Boundaryless] [I'.Boundaryless] in
-/-- **The linear slice at a locally free point.** At a point `x` where the action is locally free
-and `σ` is nondegenerate, on a manifold of dimension `2 (r + dim G)`, some injective linear
-`L : 𝔤* × ℝ^{2r} → T_x M` has `dμ_x (L (a, b)) = a` and range a complement of the orbit tangent
-space `𝔤 · x`. -/
+/-- *The linear slice at a locally free point.* At a point {lean}`x` where the action is locally
+free and {lean}`σ` is nondegenerate, on a manifold of dimension $`2(r + \dim G)`, some injective
+linear $`L : \mathfrak{g}^* \times \mathbb{R}^{2r} \to T_x M` has $`d\mu_x(L(a, b)) = a` and range a
+complement of the orbit tangent space $`\mathfrak{g} \cdot x`. -/
 private theorem exists_continuousLinearMap_prod_isCompl (h : σ.HamiltonianTorusData μ)
     (hdim : finrank ℝ E' = 2 * (r + finrank ℝ E)) {x : M}
     (hσx : (σ.bilinFormAt x).Nondegenerate)
@@ -127,11 +137,11 @@ private theorem exists_continuousLinearMap_prod_isCompl (h : σ.HamiltonianTorus
   exact ⟨LinearMap.toContinuousLinearMap L₀, hDL, hLinj, hLc⟩
 
 omit [I.Boundaryless] in
-/-- **A transverse family of sections through a locally free point.** At a point `x` where the
-action is locally free and `σ` is nondegenerate, on a manifold of dimension `2 (r + dim G)`, there
-is a family of sections `s` of the moment map over an open neighbourhood of `(μ x, 0)` in
-`𝔤* × ℝ^{2r}`, through `s (μ x, 0) = x`, whose differential there is injective with range a
-complement of the orbit tangent space. -/
+/-- *A transverse family of sections through a locally free point.* At a point {lean}`x` where the
+action is locally free and {lean}`σ` is nondegenerate, on a manifold of dimension $`2(r + \dim G)`,
+there is a family of sections $`s` of the moment map over an open neighbourhood of {lean}`(μ x, 0)`
+in $`\mathfrak{g}^* \times \mathbb{R}^{2r}`, through $`s(\mu(x), 0) = x`, whose differential there
+is injective with range a complement of the orbit tangent space. -/
 private theorem exists_contMDiffOn_section_prod_isCompl (h : σ.HamiltonianTorusData μ)
     (hdim : finrank ℝ E' = 2 * (r + finrank ℝ E)) {x : M}
     (hσx : (σ.bilinFormAt x).Nondegenerate)
@@ -162,13 +172,14 @@ private theorem exists_contMDiffOn_section_prod_isCompl (h : σ.HamiltonianTorus
     rw [hT]
     exact hrange ▸ hLc
 
-/-- **Families of sections through a free orbit.** Let a commutative Lie group `G` act properly on
-a boundaryless manifold `M` of dimension `2 (r + dim G)`, with Hamiltonian torus data `(σ, μ)`, and
-let `x` be a point with trivial stabilizer at which `σ` is nondegenerate. Then inside any
-neighbourhood `V` of `(μ x, 0)` in `𝔤* × ℝ^{2r}` there are an open neighbourhood `U` of `(μ x, 0)`
-and a smooth family `s` of sections of the moment map over `U`, `μ (s (c, b)) = c`, through
-`s (μ x, 0) = x`, landing in free orbits and meeting every orbit at most once, whose saturation
-`{g • s p | g ∈ G, p ∈ U}` is open. -/
+/-- *Families of sections through a free orbit.* Let a commutative Lie group {lean}`G` act properly
+on a boundaryless manifold {lean}`M` of dimension $`2(r + \dim G)`, with Hamiltonian torus data
+$`(\sigma, \mu)`, and let {lean}`x` be a point with trivial stabilizer at which {lean}`σ` is
+nondegenerate. Then inside any neighbourhood {lean}`V` of {lean}`(μ x, 0)` in
+$`\mathfrak{g}^* \times \mathbb{R}^{2r}` there are an open neighbourhood $`U` of {lean}`(μ x, 0)`
+and a smooth family $`s` of sections of the moment map over $`U`, $`\mu (s (c, b)) = c`, through
+$`s(\mu(x), 0) = x`, landing in free orbits and meeting every orbit at most once, whose saturation
+$`\{g \bullet s(p) \mid g \in G,\ p \in U\}` is open. -/
 theorem exists_contMDiffOn_section_prod_injOn_smul [ProperSMul G M]
     (h : σ.HamiltonianTorusData μ)
     (hdim : finrank ℝ E' = 2 * (r + finrank ℝ E)) {x : M}
@@ -212,13 +223,14 @@ theorem exists_contMDiffOn_section_prod_injOn_smul [ProperSMul G M]
       (IsLocalDiffeomorphOn.isLocalHomeomorphOn fun q ↦ hlocU ⟨q.val, mem_univ _, q.property.2.1.1⟩)
       (isOpen_univ.prod hUo)
 
-/-- **Countably many families of sections sweep out the free points.** Let a commutative Lie group
-`G` act properly on a second-countable boundaryless manifold `M` of dimension `2 (r + dim G)`, with
-Hamiltonian torus data `(σ, μ)` and `σ` nondegenerate, and let `C ⊆ 𝔤*` be open. Then there is a
-countable set `T ⊆ M` and, for each `y ∈ T`, a smooth family `s y` of sections
-of the moment map over an open set `U y ⊆ C × ℝ^{2r}`, landing in free orbits and meeting every
-orbit at most once, such that the saturations `{g • s y p | g ∈ G, p ∈ U y}`, `y ∈ T`, are open
-and cover exactly the points with trivial stabilizer and moment value in `C`. -/
+/-- *Countably many families of sections sweep out the free points.* Let a commutative Lie group
+{lean}`G` act properly on a second-countable boundaryless manifold {lean}`M` of dimension
+$`2(r + \dim G)`, with Hamiltonian torus data $`(\sigma, \mu)` and {lean}`σ` nondegenerate, and let
+$`C \subseteq \mathfrak{g}^*` be open. Then there is a countable set $`T \subseteq M` and, for each
+$`y \in T`, a smooth family $`s(y)` of sections of the moment map over an open set
+$`U y \subseteq C \times \mathbb{R}^{2r}`, landing in free orbits and meeting every orbit at most
+once, such that the saturations $`\{g \bullet s(y, p) \mid g \in G,\ p \in U(y)\}`, $`y \in T`, are
+open and cover exactly the points with trivial stabilizer and moment value in {lean}`C`. -/
 theorem exists_countable_contMDiffOn_section_prod_iUnion_eq [ProperSMul G M]
     [SecondCountableTopology M] (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsNondegenerate)

@@ -20,117 +20,136 @@ import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.LinearAlgebra.Matrix.TransposeLattice
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action–angle coordinates: Duistermaat's criterion and uniqueness
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, let `π : M → B` be a regular
-Lagrangian torus fibration (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`)
-and let `p > 0`. **Global action–angle coordinates** are an injective local diffeomorphism
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, let $`\pi : M \to B` be a
+regular Lagrangian torus fibration
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`) and let $`p > 0`. *Global
+action–angle coordinates* are an injective local diffeomorphism
 
-`Φ : M → T*(ι → ℝ/pℤ)`
+$`\Phi : M \to T^*(\iota \to \mathbb{R}/p\mathbb{Z})`
 
-into the cotangent bundle of the torus which pulls the canonical form `ω = ∑ j, dθ_j ∧ dI_j` back
-to `σ` and whose actions are functions on the base, `I ∘ Φ = a ∘ π` for a map `a : B → ℝ^ι`
-(`TauCeti.CotangentBundle.torusActions`). Without injectivity of `Φ`, we call a symplectic local
-diffeomorphism with actions `a ∘ π` which is only injective on every fibre of `π`
-**action–angle coordinates on `B × Tⁿ`**: such a `Φ` gives a diffeomorphism `M ≃ B × Tⁿ` over `B`,
-the map `y ↦ (π y, θ(Φ y))` recording the base point and the angles of `Φ y`
-(`IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle`). Here `a` is a local
-diffeomorphism but need not be injective.
+into the cotangent bundle of the torus which pulls the canonical form
+$`\omega = \sum_j d\theta_j \wedge dI_j` back to $`\sigma` and whose actions are functions on the
+base, $`I \circ \Phi = a \circ \pi` for a map $`a : B \to \mathbb{R}^{\iota}`
+({name}`TauCeti.CotangentBundle.torusActions`). Without injectivity of $`\Phi`, we call a symplectic
+local diffeomorphism with actions $`a \circ \pi` which is only injective on every fibre of $`\pi`
+*action–angle coordinates on $`B \times T^n`*: such a $`\Phi` gives a diffeomorphism
+$`M \simeq B \times T^n` over $`B`, the map $`y \mapsto (\pi y, \theta(\Phi y))` recording the base
+point and the angles of $`\Phi y`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle)}`IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle`).
+Here $`a` is a local diffeomorphism but need not be injective.
 
-`IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section` is the sufficiency half of
-Duistermaat's criterion. This file proves the necessity half: coordinates on `B × Tⁿ` force
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section)}`IsLagrangianTorusFibration.exists_actionAngle_of_lagrangian_section`
+is the sufficiency half of Duistermaat's criterion. This file proves the necessity half: coordinates
+on $`B \times T^n` force
 
-* **exact periods**: the period lattice at `b` is spanned by the covectors `p • da_j(b)`
-  (`IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle`), so the period forms are
-  exact and globally framed, and the linear monodromy is trivial;
-* **a Lagrangian section**: the zero angles `θ = 0` give a smooth section `s` of `π` with
-  `s^* σ = 0` (`IsLagrangianFibration.exists_lagrangian_section_of_actionAngle`), so the
-  Lagrangian class of `π` vanishes;
+* *exact periods*: the period lattice at $`b` is spanned by the covectors $`p \cdot da_j(b)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle)}`IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle`),
+  so the period forms are exact and globally framed, and the linear monodromy is trivial;
+* *a Lagrangian section*: the zero angles $`\theta = 0` give a smooth section $`s` of $`\pi` with
+  $`s^* \sigma = 0`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.exists_lagrangian_section_of_actionAngle)}`IsLagrangianFibration.exists_lagrangian_section_of_actionAngle`),
+  so the Lagrangian class of $`\pi` vanishes;
 
 and global action–angle coordinates moreover force
 
-* **injective actions**: the developing map `a` is injective
-  (`IsLagrangianFibration.injective_of_actionAngle`).
+* *injective actions*: the developing map $`a` is injective
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.injective_of_actionAngle)}`IsLagrangianFibration.injective_of_actionAngle`).
 
 The local product coordinates and their consequences are proved in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Fibration`. The obstruction over a
-compact base is in `TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Descent`.
+{module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Fibration`. The obstruction over a
+compact base is in {module}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.ActionAngle.Descent`.
 
-Together these are **Duistermaat's criterion**: for a local diffeomorphism `a`, there are
-action–angle coordinates on `B × Tⁿ` with actions `a` exactly when the period lattice is spanned by
-the `p • da_j` and `π` has a smooth Lagrangian section
-(`IsLagrangianTorusFibration.exists_actionAngle_iff`), and global action–angle coordinates exactly
-when moreover `a` is injective (`IsLagrangianTorusFibration.exists_injective_actionAngle_iff`,
-which over a base of dimension `|ι|` asks only that `a` be smooth). A globally framed period lattice
-has trivial linear monodromy, and conversely trivial monodromy over a connected base gives a global
-frame of closed one-forms
-(`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`).
+Together these are *Duistermaat's criterion*: for a local diffeomorphism $`a`, there are
+action–angle coordinates on $`B \times T^n` with actions $`a` exactly when the period lattice is
+spanned by the $`p \cdot da_j` and $`\pi` has a smooth Lagrangian section
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_actionAngle_iff)}`IsLagrangianTorusFibration.exists_actionAngle_iff`),
+and global action–angle coordinates exactly when moreover $`a` is injective
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_injective_actionAngle_iff)}`IsLagrangianTorusFibration.exists_injective_actionAngle_iff`,
+which over a base of dimension $`|\iota|` asks only that $`a` be smooth). A globally framed period
+lattice has trivial linear monodromy, and conversely trivial monodromy over a connected base gives a
+global frame of closed one-forms
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one)}`IsLagrangianTorusFibration.exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`).
 
-The Hamiltonian flows of `(c ⬝ᵥ a) ∘ π` on `M` and `c ⬝ᵥ I` on `T*Tⁿ` are related by `Φ`,
-since `Φ` is symplectic and `(c ⬝ᵥ a) ∘ π = (c ⬝ᵥ I) ∘ Φ`,
-and the latter turns the angles linearly, `κ(θ, I) ↦ κ(θ + t c, I)`
-(`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). The covector
-`∑ j, c_j da_j(b)` acts on the fibre over `b` by the time-one map of the first flow, so in the
-chart it translates the angles by `c`
-(`IsLagrangianTorusFibration.apply_fiberAction_of_actionAngle`). A covector is a period exactly
-when this translation fixes a point, that is, by injectivity of `Φ` on the fibre, when
-`c ∈ p ℤ^ι`. Every covector at `b` has this form, because `da_b` is invertible
-(`IsLagrangianFibration.bijective_mfderiv_of_actionAngle`): the actions are a submersion and
-`B` has half the dimension of `M`.
+The Hamiltonian flows of $`(c \cdot a) \circ \pi` on $`M` and $`c \cdot I` on $`T\cdot T^n` are
+related by $`\Phi`, since $`\Phi` is symplectic and
+$`(c \cdot a) \circ \pi = (c \cdot I) \circ \Phi`, and the latter turns the angles linearly,
+$`\kappa(\theta, I) \mapsto \kappa(\theta + t c, I)`
+({name}`TauCeti.CotangentBundle.isMIntegralCurve_actionAngleCover_add_smul`). The covector
+$`\sum_j c_j \, da_j(b)` acts on the fibre over $`b` by the time-one map of the first flow, so in
+the chart it translates the angles by $`c`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.apply_fiberAction_of_actionAngle)}`IsLagrangianTorusFibration.apply_fiberAction_of_actionAngle`).
+A covector is a period exactly when this translation fixes a point, that is, by injectivity of
+$`\Phi` on the fibre, when $`c \in p \mathbb{Z}^{\iota}`. Every covector at $`b` has this form,
+because $`da_b` is invertible
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianFibration.bijective_mfderiv_of_actionAngle)}`IsLagrangianFibration.bijective_mfderiv_of_actionAngle`):
+the actions are a submersion and $`B` has half the dimension of $`M`.
 
-Coordinates on `B × Tⁿ` are **unique up to integral affine changes and an angle gauge**.
-Assume only that each chart is injective on the fibres of `π`. If `Φ'` is a second chart with
-actions `a'` over a preconnected base, then `a' = P a + b₀` for some
-`P ∈ GL(ι, ℤ)` and `b₀ : ι → ℝ` (`IsLagrangianTorusFibration.exists_eq_mulVec_add_of_actionAngle`),
-and on each fibre the change is `(θ, I) ↦ (P⁻ᵀ θ + g, P I + b₀)` for angles `g`,
-smooth modulo `p ℤ^ι`, with `∑ i, dg_i ∧ da'_i = 0`
-(`IsLagrangianTorusFibration.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle`).
-So for local real lifts of `g` the one-form `∑ i, g_i dI'_i` in the actions `I' = a'` is closed, and
-by the Poincaré lemma `g` is locally a gradient `∂S/∂I'` of a function of the actions: the angle
-gauge of local action–angle coordinates.
+Coordinates on $`B \times T^n` are *unique up to integral affine changes and an angle gauge*. Assume
+only that each chart is injective on the fibres of $`\pi`. If $`\Phi'` is a second chart with
+actions $`a'` over a preconnected base, then $`a' = P a + b_0` for some
+$`P \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b_0 : \iota \to \mathbb{R}`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eq_mulVec_add_of_actionAngle)}`IsLagrangianTorusFibration.exists_eq_mulVec_add_of_actionAngle`),
+and on each fibre the change is $`(\theta, I) \mapsto (P^{-T} \theta + g, P I + b_0)` for angles
+$`g`, smooth modulo $`p \mathbb{Z}^{\iota}`, with $`\sum_i dg_i \wedge da'_i = 0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle)}`IsLagrangianTorusFibration.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle`).
+So for local real lifts of $`g` the one-form $`\sum_i g_i \, dI'_i` in the actions $`I' = a'` is
+closed, and by the Poincaré lemma $`g` is locally a gradient $`\partial S/\partial I'` of a function
+of the actions: the angle gauge of local action–angle coordinates.
 
-The proof compares the period lattices. At each point both `p • da_j(b)` and `p • da'_j(b)` span
-the period lattice, so `da' = N da` with `N ∈ GL(ι, ℤ)`
-(`IsLagrangianTorusFibration.exists_mfderiv_eq_mulVec_of_actionAngle`). The matrix is locally
-constant since `da` is invertible, hence constant on the preconnected base. This gives the
-affine relation by `TauCeti.exists_eq_mulVec_add_of_forall_exists_mfderiv_eq`.
-The covector `θ ⬝ᵥ da` then equals
-`θ P⁻¹ ⬝ᵥ da'`, so the fibre action that moves the point `s(b)` with zero angles in `Φ` to the point
-with angles `θ` translates the angles in `Φ'` by `θ P⁻¹`; the gauge `g(b)` is the angle of `s(b)`
-in `Φ'`. Since `s` is Lagrangian, `Φ' ∘ s` pulls the canonical form back to zero, which in angle and
-action differentials (`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_dotProduct_sub`) is the
+The proof compares the period lattices. At each point both $`p \cdot da_j(b)` and
+$`p \cdot da'_j(b)` span the period lattice, so $`da' = N \, da` with
+$`N \in \operatorname{GL}(\iota, \mathbb{Z})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_mfderiv_eq_mulVec_of_actionAngle)}`IsLagrangianTorusFibration.exists_mfderiv_eq_mulVec_of_actionAngle`).
+The matrix is locally constant since $`da` is invertible, hence constant on the preconnected base.
+This gives the affine relation by {name}`TauCeti.exists_eq_mulVec_add_of_forall_exists_mfderiv_eq`.
+The covector $`\theta \cdot da` then equals $`\theta P^{-1} \cdot da'`, so the fibre action that
+moves the point $`s(b)` with zero angles in $`\Phi` to the point with angles $`\theta` translates
+the angles in $`\Phi'` by $`\theta P^{-1}`; the gauge $`g(b)` is the angle of $`s(b)` in $`\Phi'`.
+Since $`s` is Lagrangian, $`\Phi' \circ s` pulls the canonical form back to zero, which in angle and
+action differentials ({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_eq_dotProduct_sub`) is the
 closedness of the gauge.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`:
 
-* `apply_fiberAction_of_actionAngle`: in global action–angle coordinates the covector
-  `∑ j, c_j da_j(b)` translates the angles by `c`.
-* `periodLattice_eq_closure_of_actionAngle`: the period lattice is spanned by the `p • da_j`.
-* `periodLattice_eq_closure_developingForm`: exact period forms `p • da_j` spanning the period
-  lattice are the developing forms of `a`.
-* `latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_smul_mfderiv`: exact period forms
-  `p • da_j` spanning the period lattice force trivial linear monodromy.
-* `exists_actionAngle_iff`, `exists_injective_actionAngle_iff`: Duistermaat's criterion for
-  action–angle coordinates on `B × Tⁿ` and for global action–angle coordinates.
-* `exists_mfderiv_eq_mulVec_of_actionAngle`: the differentials of the actions of two charts differ
-  by an element of `GL(ι, ℤ)` at every point.
-* `exists_eq_mulVec_add_of_actionAngle`: over a preconnected base, the actions of two charts differ
-  by an integral affine change.
-* `exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle`: over a preconnected base,
-  two charts differ by an integral affine change of the actions and an angle gauge.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.apply_fiberAction_of_actionAngle)}`apply_fiberAction_of_actionAngle`:
+  in global action–angle coordinates the covector $`\sum_j c_j \, da_j(b)` translates the angles by
+  $`c`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_closure_of_actionAngle)}`periodLattice_eq_closure_of_actionAngle`:
+  the period lattice is spanned by the $`p \cdot da_j`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice_eq_closure_developingForm)}`periodLattice_eq_closure_developingForm`:
+  exact period forms $`p \cdot da_j` spanning the period lattice are the developing forms of $`a`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_smul_mfderiv)}`latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_smul_mfderiv`:
+  exact period forms $`p \cdot da_j` spanning the period lattice force trivial linear monodromy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_actionAngle_iff)}`exists_actionAngle_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_injective_actionAngle_iff)}`exists_injective_actionAngle_iff`:
+  Duistermaat's criterion for action–angle coordinates on $`B \times T^n` and for global
+  action–angle coordinates.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_mfderiv_eq_mulVec_of_actionAngle)}`exists_mfderiv_eq_mulVec_of_actionAngle`:
+  the differentials of the actions of two charts differ by an element of
+  $`\operatorname{GL}(\iota, \mathbb{Z})` at every point.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eq_mulVec_add_of_actionAngle)}`exists_eq_mulVec_add_of_actionAngle`:
+  over a preconnected base, the actions of two charts differ by an integral affine change.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle)}`exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle`:
+  over a preconnected base, two charts differ by an integral affine change of the actions and an
+  angle gauge.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Sections 1–2 (the integral affine structure of the actions, and the obstructions to
   global action–angle coordinates).
-* R. Sjamaar, *Hans Duistermaat's contributions to Poisson geometry*, Bull. Braz. Math. Soc.
+* R. Sjamaar, _Hans Duistermaat's contributions to Poisson geometry_, Bull. Braz. Math. Soc.
   (N.S.) 42 (2011), 783–803, arXiv:1110.5627, pp. 6–10 (Duistermaat's criterion for action–angle
-  coordinates on `B × Tⁿ` with a locally diffeomorphic action map).
+  coordinates on $`B \times T^n` with a locally diffeomorphic action map).
 -/
 
 public section
@@ -180,10 +199,10 @@ section Necessity
 
 include h hΦσ hΦa
 
-/-- **The fibre action translates the angles.** Let `Φ` be a symplectic local diffeomorphism with
-actions `a ∘ π`, and let `α` be the covector
-`v ↦ c ⬝ᵥ da_b(v)` at `b`. If a point `x` of the fibre over `b` has coordinates `κ(θ, a(b))`, then
-the action of `α` moves it to the point with coordinates `κ(θ + c, a(b))`. -/
+/-- *The fibre action translates the angles.* Let {lean}`Φ` be a symplectic local diffeomorphism
+with actions $`a \circ \pi`, and let {lean}`α` be the covector $`v \mapsto c \cdot da_b(v)` at
+{lean}`b`. If a point {lean}`x` of the fibre over {lean}`b` has coordinates $`\kappa(\theta, a(b))`,
+then the action of {lean}`α` moves it to the point with coordinates $`\kappa(\theta + c, a(b))`. -/
 theorem apply_fiberAction_of_actionAngle (b : B) (c : ι → ℝ) {α : F →L[ℝ] ℝ}
     (hα : ∀ v, α v = c ⬝ᵥ mfderiv J 𝓘(ℝ, ι → ℝ) a b v) (x : π ⁻¹' {b}) (θ : ι → ℝ)
     (hx : Φ x = actionAngleCover p (θ, a b)) :
@@ -226,9 +245,9 @@ theorem apply_fiberAction_of_actionAngle (b : B) (c : ι → ℝ) {α : F →L[�
 
 /-! ### Exact periods -/
 
-/-- **The period lattice at a single fibre.** Let `Φ` be a symplectic local diffeomorphism with
-period `p` and actions `a ∘ π`. If `Φ` is injective on the fibre over `b`, then the covectors
-`p • da_j(b)` span the period lattice at `b`. -/
+/-- *The period lattice at a single fibre.* Let {lean}`Φ` be a symplectic local diffeomorphism with
+period {lean}`p` and actions $`a \circ \pi`. If {lean}`Φ` is injective on the fibre over {lean}`b`,
+then the covectors $`p \cdot da_j(b)` span the period lattice at {lean}`b`. -/
 theorem periodLattice_eq_closure_of_actionAngle (b : B) (hΦi : InjOn Φ (π ⁻¹' {b})) :
     h.periodLattice hσc b = AddSubgroup.closure (range fun j ↦
       p • ((ContinuousLinearMap.proj j : (ι → ℝ) →L[ℝ] ℝ).comp
@@ -273,9 +292,11 @@ section ExactForms
 
 omit [DecidableEq ι] [Fact (0 < p)]
 
-/-- **The exact period forms as developing forms.** If the period lattice at `b` is spanned by the
-exact one-forms `p • da_j` of a smooth map `a : B → ℝ^ι`, then it is spanned by the values at `b` of
-the closed one-forms `TauCeti.CotangentBundle.developingForm p a j`, which are these forms. -/
+/-- *The exact period forms as developing forms.* If the period lattice at {lean}`b` is spanned by
+the exact one-forms $`p \cdot da_j` of a smooth map $`a : B \to \mathbb{R}^{\iota}`, then it is
+spanned by the values at {lean}`b` of the closed one-forms
+{name}`TauCeti.CotangentBundle.developingForm` applied to $`p`, $`a` and $`j`, which are these
+forms. -/
 theorem periodLattice_eq_closure_developingForm (ha : ContMDiff J 𝓘(ℝ, ι → ℝ) ∞ a) {b : B}
     (hΛ : h.periodLattice hσc b = AddSubgroup.closure (range fun j ↦
       p • ((ContinuousLinearMap.proj j : (ι → ℝ) →L[ℝ] ℝ).comp
@@ -292,10 +313,10 @@ theorem periodLattice_eq_closure_developingForm (ha : ContMDiff J 𝓘(ℝ, ι �
   -- `comp_apply` (by `rw` or `simp`) produces a motive that is not type-correct.
   exact (degreeOneEquiv_developingForm_apply p ⟨a, ha⟩ j b v).symm
 
-/-- **Exact period forms force trivial monodromy.** If the period lattice is spanned at every point
-by the exact one-forms `p • da_j` of a `C¹` map `a : B → ℝ^ι`, then its linear monodromy is
-trivial: these are the differentials of the `C¹` functions `p • a_j`
-(`latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`). -/
+/-- *Exact period forms force trivial monodromy.* If the period lattice is spanned at every point by
+the exact one-forms $`p \cdot da_j` of a $`C^1` map $`a : B \to \mathbb{R}^{\iota}`, then its linear
+monodromy is trivial: these are the differentials of the $`C^1` functions $`p \cdot a_j`
+({name}`latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`). -/
 theorem latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_smul_mfderiv
     (hL : IsCoveringMap (latticeProj (F →L[ℝ] ℝ) (E := fun b : B ↦ TangentSpace J b →L[ℝ] ℝ)
       (h.periodLattice hσc)))
@@ -320,8 +341,9 @@ end ExactForms
 
 section Criterion
 
-/-- The sufficiency half of Duistermaat's criterion, with `exists_actionAngle_of_lagrangian_section`
-stated for the exact frame of a local diffeomorphism `a`. -/
+/-- The sufficiency half of Duistermaat's criterion, with
+{name}`exists_actionAngle_of_lagrangian_section` stated for the exact frame of a local
+diffeomorphism {lean}`a`. -/
 private theorem exists_actionAngle_of_periodLattice_eq (hσc : σ.IsClosed)
     (ha : IsLocalDiffeomorph J 𝓘(ℝ, ι → ℝ) ∞ a)
     (hΛ : ∀ b, h.periodLattice hσc b = AddSubgroup.closure (range fun j ↦
@@ -349,18 +371,19 @@ private theorem exists_actionAngle_of_periodLattice_eq (hσc : σ.IsClosed)
     ha.contMDiff (degreeOneEquiv_developingForm_apply p a')
   exact ⟨Φ, hΦ, hΦi, hΦa', hΦσ, hΦa⟩
 
-/-- **Duistermaat's criterion for action–angle coordinates.** Let `σ` be closed and let
-`a : B → ℝ^ι` be a local diffeomorphism. There is a symplectic local diffeomorphism
-`Φ : M → T*Tⁿ` with actions `a ∘ π` which is injective on every fibre of `π` (action–angle
-coordinates on `B × Tⁿ` with actions `a`, which give a diffeomorphism `M ≃ B × Tⁿ` over `B` by
-`IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle`) exactly when
+/-- *Duistermaat's criterion for action–angle coordinates.* Let {lean}`σ` be closed and let
+$`a : B \to \mathbb{R}^{\iota}` be a local diffeomorphism. There is a symplectic local
+diffeomorphism $`\Phi : M \to T\cdot T^n` with actions $`a \circ \pi` which is injective on every
+fibre of {lean}`π` (action–angle coordinates on $`B \times T^n` with actions {lean}`a`, which give a
+diffeomorphism $`M \simeq B \times T^n` over {lean}`B` by
+{name}`IsLagrangianFibration.exists_diffeomorph_prod_of_actionAngle`) exactly when
 
-* the period lattice is spanned at every point by the exact forms `p • da_j`: the linear monodromy
-  is trivial and the period forms are exact, with developing map `a`; and
-* `π` has a smooth Lagrangian section, the vanishing of its Lagrangian class.
+* the period lattice is spanned at every point by the exact forms $`p \cdot da_j`: the linear
+  monodromy is trivial and the period forms are exact, with developing map {lean}`a`; and
+* {lean}`π` has a smooth Lagrangian section, the vanishing of its Lagrangian class.
 
-The developing map `a` need not be injective; with it injective this is
-`exists_injective_actionAngle_iff`. -/
+The developing map {lean}`a` need not be injective; with it injective this is
+{forward}`exists_injective_actionAngle_iff`. -/
 theorem exists_actionAngle_iff (hσc : σ.IsClosed)
     (ha : IsLocalDiffeomorph J 𝓘(ℝ, ι → ℝ) ∞ a) :
     (∃ (Φ : M → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
@@ -386,15 +409,15 @@ theorem exists_actionAngle_iff (hσc : σ.IsClosed)
       h.exists_actionAngle_of_periodLattice_eq p hσc ha hΛ hsm hs hsσ
     exact ⟨Φ, hΦ, hΦi, hΦσ, hΦa⟩
 
-/-- **Duistermaat's criterion for global action–angle coordinates.** Let `π` be a regular
-Lagrangian torus fibration over a base of dimension `|ι|`. There are global action–angle
-coordinates with period `p` and actions `a ∘ π` exactly when `a` is smooth and injective, the period
-lattice is spanned at every point by the exact one-forms `p • da_j`, and `π` has a smooth Lagrangian
-section. A period lattice spanned by a global frame has trivial linear monodromy
-(`latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`), and conversely trivial
-monodromy over a connected base gives a closed global frame
-(`exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`); the period condition asks that
-it can be chosen exact with an injective developing map. -/
+/-- *Duistermaat's criterion for global action–angle coordinates.* Let {lean}`π` be a regular
+Lagrangian torus fibration over a base of dimension $`|\iota|`. There are global action–angle
+coordinates with period {lean}`p` and actions $`a \circ \pi` exactly when {lean}`a` is smooth and
+injective, the period lattice is spanned at every point by the exact one-forms $`p \cdot da_j`, and
+{lean}`π` has a smooth Lagrangian section. A period lattice spanned by a global frame has trivial
+linear monodromy ({name}`latticeMonodromyHom_eq_one_of_periodLattice_eq_closure_mvfderiv`), and
+conversely trivial monodromy over a connected base gives a closed global frame
+({name}`exists_periodLattice_eq_closure_of_latticeMonodromyHom_eq_one`); the period condition asks
+that it can be chosen exact with an injective developing map. -/
 theorem exists_injective_actionAngle_iff (hι : Fintype.card ι = Module.finrank ℝ F) :
     (∃ (Φ : M → CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p))
         (hΦ : IsLocalDiffeomorph I
@@ -458,8 +481,9 @@ include hΦ'σ hΦ'a
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
   [FiniteDimensional ℝ F] [T2Space B] in
-/-- Along a Lagrangian section `s` of `π`, the angles `θ` of `Φ' ∘ s` and the actions `a'` satisfy
-`dθ(v) ⬝ᵥ da'(w) = dθ(w) ⬝ᵥ da'(v)`, since `(Φ' ∘ s)^* ω = s^* σ = 0`. -/
+/-- Along a Lagrangian section {lean}`s` of {lean}`π`, the angles $`\theta` of $`\Phi' \circ s` and
+the actions {lean}`a'` satisfy $`d\theta(v) \cdot da'(w) = d\theta(w) \cdot da'(v)`, since
+$`(\Phi' \circ s)^* \omega = s^* \sigma = 0`. -/
 private theorem mfderiv_proj_dotProduct_comm_of_lagrangian {s : B → M}
     (hsm : ContMDiff J I ∞ s) (hs : ∀ b, π (s b) = b) (hsσ : SmoothForm.mpullback s hsm σ = 0)
     (b : B) (v w : TangentSpace J b) :
@@ -496,10 +520,10 @@ private theorem mfderiv_proj_dotProduct_comm_of_lagrangian {s : B → M}
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [BoundarylessManifold I M]
 include h hΦσ hΦa
 
-/-- **The actions of two charts differ by `GL(ι, ℤ)` to first order.** If both symplectic local
-diffeomorphisms with actions `a ∘ π` and `a' ∘ π` are injective on the fibre over `b`, then
-`da'_b = N da_b` for an invertible integer matrix `N`. The covectors `p • da_j(b)` and
-`p • da'_j(b)` are two bases of the same period lattice. -/
+/-- *The actions of two charts differ by $`\operatorname{GL}(\iota, \mathbb{Z})` to first order.* If
+both symplectic local diffeomorphisms with actions $`a \circ \pi` and $`a' \circ \pi` are injective
+on the fibre over {lean}`b`, then $`da'_b = N da_b` for an invertible integer matrix $`N`. The
+covectors $`p \cdot da_j(b)` and $`p \cdot da'_j(b)` are two bases of the same period lattice. -/
 theorem exists_mfderiv_eq_mulVec_of_actionAngle (b : B) (hΦi : InjOn Φ (π ⁻¹' {b}))
     (hΦ'i : InjOn Φ' (π ⁻¹' {b})) :
     ∃ N : GL ι ℤ, ∀ v, mfderiv J 𝓘(ℝ, ι → ℝ) a' b v =
@@ -532,10 +556,11 @@ variable (hΦi : ∀ b, InjOn Φ (π ⁻¹' {b})) (hΦ'i : ∀ b, InjOn Φ' (π 
 
 include hΦi hΦ'i
 
-/-- **Actions are unique up to integral affine changes.** If `Φ` and `Φ'` are action–angle
-coordinates on `B × Tⁿ` with period `p` for the same fibration over a preconnected base, with
-actions `a ∘ π` and `a' ∘ π`, then `a' = P a + b₀` for some `P ∈ GL(ι, ℤ)` and `b₀ : ι → ℝ`, and
-hence `da' = P da` at every point. -/
+/-- *Actions are unique up to integral affine changes.* If {lean}`Φ` and {lean}`Φ'` are action–angle
+coordinates on $`B \times T^n` with period {lean}`p` for the same fibration over a preconnected
+base, with actions $`a \circ \pi` and $`a' \circ \pi`, then $`a' = P a + b_0` for some
+$`P \in \operatorname{GL}(\iota, \mathbb{Z})` and $`b_0 : \iota \to \mathbb{R}`, and hence
+$`da' = P \, da` at every point. -/
 theorem exists_eq_mulVec_add_of_actionAngle [PreconnectedSpace B] :
     ∃ (P : GL ι ℤ) (b₀ : ι → ℝ), (∀ b, a' b = (P : Matrix ι ι ℤ).map (↑) *ᵥ a b + b₀) ∧
       ∀ b v, mfderiv J 𝓘(ℝ, ι → ℝ) a' b v =
@@ -570,19 +595,21 @@ theorem exists_eq_mulVec_add_of_actionAngle [PreconnectedSpace B] :
   subst A
   exact ⟨N b₁, b₀, hA, hd⟩
 
-/-- **Uniqueness of action–angle coordinates on `B × Tⁿ`.** Let `Φ` and `Φ'` be action–angle
-coordinates injective on the fibres of the same fibration over a preconnected base, with
-period `p` and actions `a ∘ π` and `a' ∘ π`. Then they differ by an integral affine change of the
-actions, the corresponding change of the angles and an angle gauge. There are `P ∈ GL(ι, ℤ)`,
-`b₀ : ι → ℝ` and angles `g : B → ι → ℝ`, smooth modulo `p ℤ^ι`, such that `a' = P a + b₀` and,
-at every point with coordinates `Φ x = κ(θ, a(π x))`,
+/-- *Uniqueness of action–angle coordinates on $`B \times T^n`.* Let {lean}`Φ` and {lean}`Φ'` be
+action–angle coordinates injective on the fibres of the same fibration over a preconnected base,
+with period {lean}`p` and actions $`a \circ \pi` and $`a' \circ \pi`. Then they differ by an
+integral affine change of the actions, the corresponding change of the angles and an angle gauge.
+There are $`P \in \operatorname{GL}(\iota, \mathbb{Z})`, $`b_0 : \iota \to \mathbb{R}` and angles
+$`g : B \to \iota \to \mathbb{R}`, smooth modulo $`p \mathbb{Z}^{\iota}`, such that
+$`a' = P a + b_0` and, at every point with coordinates $`\Phi x = \kappa(\theta, a(\pi x))`,
 
-`Φ' x = κ(θ P⁻¹ + g(π x), P a(π x) + b₀)`,
+$`\Phi' x = \kappa(\theta P^{-1} + g(\pi x), P a(\pi x) + b_0)`,
 
-that is, `(θ, I) ↦ (P⁻ᵀ θ + g, P I + b₀)` in action–angle coordinates: the integral affine change
-`TauCeti.CotangentBundle.integralAffineDiffeomorph P⁻ᵀ b₀` followed by a translation of the angles
-by `g`. The gauge `g(b)` is the angle in `Φ'` of the point with zero angles in `Φ` over `b`, and it
-is closed in the actions: `dg(v) ⬝ᵥ da'(w) = dg(w) ⬝ᵥ da'(v)`, that is, `∑ i, dg_i ∧ da'_i = 0`. -/
+that is, $`(\theta, I) \mapsto (P^{-T} \theta + g, P I + b_0)` in action–angle coordinates: the
+integral affine change $`\operatorname{integralAffineDiffeomorph}(P^{-T}, b_0)` followed by a
+translation of the angles by $`g`. The gauge $`g(b)` is the angle in {lean}`Φ'` of the point with
+zero angles in {lean}`Φ` over $`b`, and it is closed in the actions:
+$`dg(v) \cdot da'(w) = dg(w) \cdot da'(v)`, that is, $`\sum_i dg_i \wedge da'_i = 0`. -/
 theorem exists_eq_mulVec_add_and_apply_eq_actionAngleCover_of_actionAngle [PreconnectedSpace B] :
     ∃ (P : GL ι ℤ) (b₀ : ι → ℝ) (g : B → ι → ℝ),
       (∀ b, a' b = (P : Matrix ι ι ℤ).map (↑) *ᵥ a b + b₀) ∧

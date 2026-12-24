@@ -15,94 +15,107 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a Lagrangian and the principle of stationary action
 
-Let `E` be a real normed space, the configuration space of a mechanical system, and let
-`L : ℝ → E × E → ℝ` be a possibly time-dependent Lagrangian, a function `L t (q, v)` of time,
-positions and velocities. The **action** of a curve `q : ℝ → E` between the times `a` and `b` is
+Let $`E` be a real normed space, the configuration space of a mechanical system, and let
+$`L : \mathbb{R} \to E \times E \to \mathbb{R}` be a possibly time-dependent Lagrangian, a function
+$`L(t, (q, v))` of time, positions and velocities. The *action* of a curve $`q : \mathbb{R} \to E`
+between the times $`a` and $`b` is
 
-`S(q) = ∫_a^b L(t, q(t), q'(t)) dt` (`TauCeti.lagrangianAction`).
+$`S(q) = \int_a^b L(t, q(t), q'(t)) dt` ({forward}`TauCeti.lagrangianAction`).
 
-A variation of `q` is a two-parameter family `Q s t` with `Q 0 = q`, and its variation field is
-`η(t) = ∂_s Q(0, t)`. This file computes the derivative of the action along a variation. When the
-uncurried family `(s, t) ↦ Q s t` is `C²` and `L` is `C¹` along `q`, differentiation under the
-integral sign and the symmetry of the mixed partial derivatives of `Q` give
+A variation of $`q` is a two-parameter family $`Q(s, t)` with $`Q(0) = q`, and its variation field
+is $`\eta(t) = \partial_s Q(0, t)`. This file computes the derivative of the action along a
+variation. When the uncurried family $`(s, t) \mapsto Q s t` is $`C^2` and $`L` is $`C^1` along
+$`q`, differentiation under the integral sign and the symmetry of the mixed partial derivatives of
+$`Q` give
 
-`d/ds S(Q s)|₀ = ∫_a^b DL_t(q, q')(η, η') dt` (`TauCeti.hasDerivAt_lagrangianAction`),
+$`\frac{d}{ds} S(Q(s))\big|_0 = \int_a^b DL_t(q, q')(\eta, \eta') \, dt`
+({forward}`TauCeti.hasDerivAt_lagrangianAction`),
 
-the integral of the derivative of `L` along the first prolongation `(η, η')` of the variation
-field; pointwise, the action density at a time `t` has derivative `DL_t(q, q')(η, η')` at
-`s = 0` (`TauCeti.hasDerivAt_lagrangian_variation`). Along a `C¹` curve `q`, the force
-`∂_q L(t, q, q')` is continuous (`TauCeti.continuousAt_force`). When `L` is moreover `C²`, the
-momentum `p(t) = ∂_v L(t, q, q')` is `C¹` (`TauCeti.contDiffAt_momentum`), and an integration by
-parts produces the **first variation formula with its endpoint boundary term**
+the integral of the derivative of $`L` along the first prolongation $`(\eta, \eta')` of the
+variation field; pointwise, the action density at a time $`t` has derivative
+$`DL_t(q, q')(\eta, \eta')` at $`s = 0` ({forward}`TauCeti.hasDerivAt_lagrangian_variation`). Along
+a $`C^1` curve $`q`, the force $`\partial_q L(t, q, q')` is continuous
+({forward}`TauCeti.continuousAt_force`). When $`L` is moreover $`C^2`, the momentum
+$`p(t) = \partial_v L(t, q, q')` is $`C^1` ({forward}`TauCeti.contDiffAt_momentum`), and an
+integration by parts produces the *first variation formula with its endpoint boundary term*
 
-`d/ds S(Q s)|₀ = p(b)(η(b)) - p(a)(η(a)) + ∫_a^b (∂_q L(t, q, q') - p'(t))(η(t)) dt`
+$`\frac{d}{ds} S(Q(s))\big|_0 = p(b)(\eta(b)) - p(a)(\eta(a)) + \int_a^b (\partial_q L(t, q, q') - p'(t))(\eta(t)) \, dt`
 
-(`TauCeti.hasDerivAt_lagrangianAction_of_contDiffAt_two`). For a variation with fixed endpoints
-(`TauCeti.Manifold.IsFixedEndpointVariation`, in the normed space `E`) the variation field vanishes
-at `a` and `b`, so only the integral of the Euler–Lagrange expression `∂_q L - p'` remains
-(`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace`).
+({forward}`TauCeti.hasDerivAt_lagrangianAction_of_contDiffAt_two`). For a variation with fixed
+endpoints ({name}`TauCeti.Manifold.IsFixedEndpointVariation`, in the normed space $`E`) the
+variation field vanishes at $`a` and $`b`, so only the integral of the Euler–Lagrange expression
+$`\partial_q L - p'` remains
+({forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace`).
 
-A curve is a **stationary point of the action** among `C^n` variations
-(`TauCeti.IsActionStationary`) when it is `C^n` on `[a, b]` and the action of every `C^n`
-variation with fixed endpoints has derivative zero at `s = 0`. **Hamilton's principle of
-stationary action** says that, for `2 ≤ n ≤ ∞`, a `C^n` curve along which `L` is `C²` is
-stationary exactly when it solves the Euler–Lagrange equations
+A curve is a *stationary point of the action* among $`C^n` variations
+({forward}`TauCeti.IsActionStationary`) when it is $`C^n` on $`[a, b]` and the action of every
+$`C^n` variation with fixed endpoints has derivative zero at $`s = 0`. *Hamilton's principle of
+stationary action* says that, for $`2 \le n \le \infty`, a $`C^n` curve along which $`L` is $`C^2`
+is stationary exactly when it solves the Euler–Lagrange equations
 
-`d/dt ∂_v L(t, q, q') = ∂_q L(t, q, q')`
+$`\frac{d}{dt} \partial_v L(t, q, q') = \partial_q L(t, q, q')`
 
-on the open interval between `a` and `b` (`TauCeti.isActionStationary_iff_eulerLagrange`). The
-forward direction tests the first variation formula against the variations
-`q + s ψ e`, with `ψ` a smooth function supported in the open interval and `e ∈ E`, and applies the
-fundamental lemma of the calculus of variations
-(`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`), in the form
-`TauCeti.eulerLagrange_of_forall_integral_smul_eq_zero`: if all these tested integrals vanish, the
-Euler–Lagrange equations hold. The manifold version, with the chart variations of a curve in a
-manifold as tests, is `TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction.Manifold`. The
-Euler–Lagrange equations are stated
-in the form of the hypothesis of Noether's theorem `TauCeti.hasDerivAt_noetherCharge`, with the
-velocity `deriv q`, so stationary curves feed it directly.
+on the open interval between $`a` and $`b`
+({forward}`TauCeti.isActionStationary_iff_eulerLagrange`). The forward direction tests the first
+variation formula against the variations $`q + s \psi e`, with $`\psi` a smooth function supported
+in the open interval and $`e \in E`, and applies the fundamental lemma of the calculus of variations
+({name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`), in the form
+{forward}`TauCeti.eulerLagrange_of_forall_integral_smul_eq_zero`: if all these tested integrals
+vanish, the Euler–Lagrange equations hold. The manifold version, with the chart variations of a
+curve in a manifold as tests, is
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.LagrangianAction.Manifold`. The
+Euler–Lagrange equations are stated in the form of the hypothesis of Noether's theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Noether")}`TauCeti.hasDerivAt_noetherCharge`,
+with the velocity $`\operatorname{deriv}(q)`, so stationary curves feed it directly.
 
-No finite dimensionality of `E` is needed, and the endpoints `a` and `b` may come in either order.
-When `a = b` every curve that is `C^n` at `a` is stationary and the open interval is empty.
+No finite dimensionality of $`E` is needed, and the endpoints $`a` and $`b` may come in either
+order. When $`a = b` every curve that is $`C^n` at $`a` is stationary and the open interval is
+empty.
 
 The structure of the variation computation, and of the stationarity predicate carrying the
 regularity of the curve as a field, follows the Riemannian first variation of energy
-`TauCeti.Manifold.hasDerivAt_energy` and `TauCeti.Manifold.IsEnergyCritical` in
-`TauCeti.Geometry.Manifold.Riemannian.FirstVariation`.
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic")}`TauCeti.Manifold.hasDerivAt_energy`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Basic")}`TauCeti.Manifold.IsEnergyCritical`
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.FirstVariation`.
 
 ## Main definitions
 
-* `TauCeti.lagrangianAction L q a b`: the action `∫_a^b L(t, q(t), q'(t)) dt`.
-* `TauCeti.IsActionStationary n L q a b`: `q` is a stationary point of the action among `C^n`
-  variations with fixed endpoints.
+* {forward_lean}`TauCeti.lagrangianAction L q a b`: the action $`\int_a^b L(t, q(t), q'(t)) dt`.
+* {forward_lean}`TauCeti.IsActionStationary n L q a b`: $`q` is a stationary point of the action
+  among $`C^n` variations with fixed endpoints.
 
 ## Main results
 
-* `TauCeti.contDiffAt_momentum`, `TauCeti.continuousAt_force`: regularity of the momentum along a
-  `C²` curve and of the force along a `C¹` curve.
-* `TauCeti.hasDerivAt_lagrangian_variation`: the derivative of the action density at one time
-  along a variation.
-* `TauCeti.hasDerivAt_lagrangianAction`: the derivative of the action along a variation.
-* `TauCeti.hasDerivAt_lagrangianAction_of_contDiffAt_two`: the first variation formula with the
-  endpoint boundary term.
-* `TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace`: the first
-  variation formula for a variation with fixed endpoints in the model space `E`.
-* `TauCeti.eventually_continuousOn_lagrangian_add_smul`: continuity of the action density along
-  the displaced curves `q + s φ e` for `s` near `0`.
-* `TauCeti.eulerLagrange_of_forall_integral_smul_eq_zero`: the Euler–Lagrange equations from the
-  vanishing of the tested first variations.
-* `TauCeti.isActionStationary_iff_eulerLagrange`: Hamilton's principle of stationary action.
+* {forward}`TauCeti.contDiffAt_momentum`, {forward}`TauCeti.continuousAt_force`: regularity of the
+  momentum along a $`C^2` curve and of the force along a $`C^1` curve.
+* {forward}`TauCeti.hasDerivAt_lagrangian_variation`: the derivative of the action density at one
+  time along a variation.
+* {forward}`TauCeti.hasDerivAt_lagrangianAction`: the derivative of the action along a variation.
+* {forward}`TauCeti.hasDerivAt_lagrangianAction_of_contDiffAt_two`: the first variation formula with
+  the endpoint boundary term.
+* {forward}`TauCeti.Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace`: the
+  first variation formula for a variation with fixed endpoints in the model space $`E`.
+* {forward}`TauCeti.eventually_continuousOn_lagrangian_add_smul`: continuity of the action density
+  along the displaced curves $`q + s \varphi e` for $`s` near $`0`.
+* {forward}`TauCeti.eulerLagrange_of_forall_integral_smul_eq_zero`: the Euler–Lagrange equations
+  from the vanishing of the tested first variations.
+* {forward}`TauCeti.isActionStationary_iff_eulerLagrange`: Hamilton's principle of stationary
+  action.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 12.
-* I. M. Gelfand, S. V. Fomin, *Calculus of Variations*, Prentice–Hall, 1963, Sections 3 and 4.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* I. M. Gelfand, S. V. Fomin, _Calculus of Variations_, Prentice–Hall, 1963, Sections 3 and 4.
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 8.1.
 -/
 
@@ -117,8 +130,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The action -/
 
-/-- The **action** of a time-dependent Lagrangian `L` along a curve `q` between the times `a` and
-`b`: the integral `∫_a^b L(t, q(t), q'(t)) dt`. -/
+/-- The *action* of a time-dependent Lagrangian {lean}`L` along a curve {lean}`q` between the times
+{lean}`a` and {lean}`b`: the integral $`\int_a^b L(t, q(t), q'(t)) dt`. -/
 noncomputable def lagrangianAction (L : ℝ → E × E → ℝ) (q : ℝ → E) (a b : ℝ) : ℝ :=
   ∫ t in a..b, L t (q t, deriv q t)
 
@@ -148,7 +161,9 @@ section Curve
 
 variable {L : ℝ → E × E → ℝ} {q : ℝ → E} {t : ℝ}
 
-/-- Along a `C²` curve, where `L` is `C²`, the momentum `t ↦ ∂_v L(t, q, q')` is `C¹`. -/
+/-- Along a $`C^2` curve, where {lean}`L` is $`C^2`, the momentum
+$`t \mapsto \partial_v L(t, q, q')` is $`C^1`.
+-/
 theorem contDiffAt_momentum (hq : ContDiffAt ℝ 2 q t)
     (hL : ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t))) :
     ContDiffAt ℝ 1 (fun r ↦ fderiv ℝ (fun u ↦ L r (q r, u)) (deriv q r)) t := by
@@ -157,7 +172,9 @@ theorem contDiffAt_momentum (hq : ContDiffAt ℝ 2 q t)
   exact hL.comp (t, deriv q t)
     (contDiffAt_fst.prodMk ((hq.comp _ contDiffAt_fst).prodMk contDiffAt_snd))
 
-/-- Along a `C¹` curve, where `L` is `C¹`, the force `t ↦ ∂_q L(t, q, q')` is continuous. -/
+/-- Along a $`C^1` curve, where {lean}`L` is $`C^1`, the force $`t \mapsto \partial_q L(t, q, q')`
+is continuous.
+-/
 theorem continuousAt_force (hq : ContDiffAt ℝ 1 q t)
     (hL : ContDiffAt ℝ 1 (uncurry L) (t, (q t, deriv q t))) :
     ContinuousAt (fun r ↦ fderiv ℝ (fun y ↦ L r (y, deriv q r)) (q r)) t := by
@@ -178,10 +195,11 @@ end Curve
 
 variable {L : ℝ → E × E → ℝ} {Q : ℝ → ℝ → E} {a b : ℝ}
 
-/-- **The variation of the action density at one time.** Let the uncurried family
-`(s, t) ↦ Q s t` be `C²` at `(0, t)` and let `L t` be differentiable at `(Q 0 t, (Q 0)'(t))`. Then
-the action density `L(t, Q s t, (Q s)'(t))` at time `t` has derivative at `s = 0` the derivative of
-`L t` along the first prolongation `(η(t), η'(t))` of the variation field `η(r) = ∂_s Q(0, r)`. -/
+/-- *The variation of the action density at one time.* Let the uncurried family
+$`(s, t) \mapsto Q s t` be $`C^2` at $`(0, t)` and let {lean}`L t` be differentiable at
+$`(Q(0, t), Q(0)'(t))`. Then the action density $`L(t, Q(s, t), Q(s)'(t))` at time {lean}`t` has
+derivative at $`s = 0` the derivative of {lean}`L t` along the first prolongation
+$`(\eta(t), \eta'(t))` of the variation field $`\eta(r) = \partial_s Q(0, r)`. -/
 theorem hasDerivAt_lagrangian_variation {t : ℝ} (hQ : ContDiffAt ℝ 2 (uncurry Q) (0, t))
     (hL : DifferentiableAt ℝ (L t) (Q 0 t, deriv (Q 0) t)) :
     HasDerivAt (fun s ↦ L t (Q s t, deriv (Q s) t))
@@ -199,11 +217,11 @@ theorem hasDerivAt_lagrangian_variation {t : ℝ} (hQ : ContDiffAt ℝ 2 (uncurr
     (hη.prodMk ((hasDerivAt_fderiv_apply_fst hD (0, 1)).congr_of_eventuallyEq
       (eventually_deriv_eq_fderiv_slice (hQ.of_le one_le_two))))
 
-/-- **The pointwise derivative of the action integrand.** If `ι` is the first prolongation of the
-family `Q` (position, curve parameter and velocity written through the partial derivative of the
-family in the curve parameter), and `L ∘ ι` is `C¹` at `(0, t)`, then its derivative in the
-variation parameter is the derivative of `L` along the prolongation `(η, η')` of the variation
-field. -/
+/-- *The pointwise derivative of the action integrand.* If {lean}`ι` is the first prolongation of
+the family {lean}`Q` (position, curve parameter and velocity written through the partial derivative
+of the family in the curve parameter), and $`L \circ \iota` is $`C^1` at $`(0, t)`, then its
+derivative in the variation parameter is the derivative of {lean}`L` along the prolongation
+$`(\eta, \eta')` of the variation field. -/
 private theorem fderiv_uncurry_comp_apply_one_zero {ι : ℝ × ℝ → ℝ × (E × E)} {t : ℝ}
     (hι : ι = fun z ↦ (z.2, (uncurry Q z, fderiv ℝ (uncurry Q) z (0, 1))))
     (hQt : ContDiffAt ℝ 2 (uncurry Q) (0, t))
@@ -225,11 +243,12 @@ private theorem fderiv_uncurry_comp_apply_one_zero {ι : ℝ × ℝ → ℝ × (
       ((differentiableAt_const t).prodMk differentiableAt_id)
   exact hGs.unique ((hasDerivAt_lagrangian_variation hQt hLd).congr_of_eventuallyEq hev)
 
-/-- **The derivative of the action along a variation.** Let the uncurried family
-`(s, t) ↦ Q s t` be `C²` at every point of `{0} × [a, b]`, and let `L` be jointly `C¹` in time,
-position and velocity along the central curve `Q 0`. Then the action of `Q s` between `a` and `b`
-is differentiable at `s = 0`, with derivative the integral of the derivative of `L` along the first
-prolongation `(η, η')` of the variation field `η(t) = ∂_s Q(0, t)`. -/
+/-- *The derivative of the action along a variation.* Let the uncurried family
+$`(s, t) \mapsto Q s t` be $`C^2` at every point of $`\{0\} \times [a, b]`, and let {lean}`L` be
+jointly $`C^1` in time, position and velocity along the central curve {lean}`Q 0`. Then the action
+of $`Q(s)` between {lean}`a` and {lean}`b` is differentiable at $`s = 0`, with derivative the
+integral of the derivative of {lean}`L` along the first prolongation $`(\eta, \eta')` of the
+variation field $`\eta(t) = \partial_s Q(0, t)`. -/
 theorem hasDerivAt_lagrangianAction
     (hQ : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry Q) (0, t))
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 1 (uncurry L) (t, (Q 0 t, deriv (Q 0) t))) :
@@ -277,14 +296,15 @@ theorem hasDerivAt_lagrangianAction
   -- `s ↦ (s, t)`; the symmetry of the second derivative of the family identifies the result.
   exact fderiv_uncurry_comp_apply_one_zero hι (hQ t ht) (hL t ht) (hG t ht)
 
-/-- **The first variation formula, with the endpoint boundary term.** Let the uncurried family
-`(s, t) ↦ Q s t` be `C²` at every point of `{0} × [a, b]`, and let `L` be jointly `C²` along the
-central curve `q = Q 0`. Then the action of `Q s` between `a` and `b` is differentiable at `s = 0`,
-with derivative
+/-- *The first variation formula, with the endpoint boundary term.* Let the uncurried family
+$`(s, t) \mapsto Q s t` be $`C^2` at every point of $`\{0\} \times [a, b]`, and let {lean}`L` be
+jointly $`C^2` along the central curve $`q = Q(0)`. Then the action of $`Q(s)` between {lean}`a` and
+{lean}`b` is differentiable at $`s = 0`, with derivative
 
-`p(b)(η(b)) - p(a)(η(a)) + ∫_a^b (∂_q L(t, q, q') - p'(t))(η(t)) dt`,
+$`p(b)(\eta(b)) - p(a)(\eta(a)) + \int_a^b (\partial_q L(t, q, q') - p'(t))(\eta(t)) \, dt`,
 
-where `η(t) = ∂_s Q(0, t)` is the variation field and `p(t) = ∂_v L(t, q, q')` the momentum. -/
+where $`\eta(t) = \partial_s Q(0, t)` is the variation field and $`p(t) = \partial_v L(t, q, q')`
+the momentum. -/
 theorem hasDerivAt_lagrangianAction_of_contDiffAt_two
     (hQ : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry Q) (0, t))
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (Q 0 t, deriv (Q 0) t))) :
@@ -346,10 +366,11 @@ theorem hasDerivAt_lagrangianAction_of_contDiffAt_two
     simp only [fderiv_apply_eq_fderiv_slice_left_add_fderiv_slice_right hLt, sub_apply]
     ring
 
-/-- **The first variation formula for a variation with fixed endpoints.** For a `C²` variation `Q`
-of `q = Q 0` with fixed endpoints between `a` and `b`, along which `L` is `C²`, the derivative at
-`s = 0` of the action of `Q s` is the integral of the Euler–Lagrange expression
-`∂_q L(t, q, q') - d/dt ∂_v L(t, q, q')` against the variation field `η(t) = ∂_s Q(0, t)`. -/
+/-- *The first variation formula for a variation with fixed endpoints.* For a $`C^2` variation
+{lean}`Q` of $`q = Q(0)` with fixed endpoints between {lean}`a` and {lean}`b`, along which {lean}`L`
+is $`C^2`, the derivative at $`s = 0` of the action of $`Q(s)` is the integral of the Euler–Lagrange
+expression $`\partial_q L(t, q, q') - \frac{d}{dt} \partial_v L(t, q, q')` against the variation
+field $`\eta(t) = \partial_s Q(0, t)`. -/
 theorem Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace
     (hQ : Manifold.IsFixedEndpointVariation 𝓘(ℝ, E) 2 Q a b)
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (Q 0 t, deriv (Q 0) t))) :
@@ -365,11 +386,12 @@ theorem Manifold.IsFixedEndpointVariation.hasDerivAt_lagrangianAction_modelSpace
   rw [ha.deriv_eq, hb.deriv_eq]
   simp
 
-/-- **The first variation along `q + s ψ e`.** Let `q` be `C²` at every point of `[a, b]`, let `L`
-be jointly `C²` along `q`, and let `ψ` be a `C²` function vanishing at `a` and `b`. Then the action
-of the curves `q + s ψ e` between `a` and `b` has derivative at `s = 0` the integral of `ψ` against
-the Euler–Lagrange expression `∂_q L(t, q, q') - d/dt ∂_v L(t, q, q')` in the direction `e`. These
-are the test variations of Hamilton's principle. -/
+/-- *The first variation along $`q + s \psi e`.* Let {lean}`q` be $`C^2` at every point of
+$`[a, b]`, let {lean}`L` be jointly $`C^2` along {lean}`q`, and let {lean}`ψ` be a $`C^2` function
+vanishing at {lean}`a` and {lean}`b`. Then the action of the curves $`q + s \psi e` between
+{lean}`a` and {lean}`b` has derivative at $`s = 0` the integral of {lean}`ψ` against the
+Euler–Lagrange expression $`\partial_q L(t, q, q') - \frac{d}{dt} \partial_v L(t, q, q')` in the
+direction {lean}`e`. These are the test variations of Hamilton's principle. -/
 theorem hasDerivAt_lagrangianAction_add_smul {q : ℝ → E} (hq : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 q t)
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t))) {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ 2 ψ) (ha : ψ a = 0) (hb : ψ b = 0) (e : E) :
@@ -390,9 +412,10 @@ theorem hasDerivAt_lagrangianAction_add_smul {q : ℝ → E} (hq : ∀ t ∈ uIc
       (q t)).deriv
   simp only [hη, map_smul]
 
-/-- If `L` is jointly `C²` at `(t, q t, q' t)` for every `t` in a compact set `K` along which `q`
-is `C¹`, then for a `C¹` profile `φ`, a direction `e` and `s` near `0`, the action density
-`t ↦ L(t, Q t, Q' t)` of the displaced curve `Q = q + (s φ) • e` is continuous on `K`. -/
+/-- If {lean}`L` is jointly $`C^2` at $`(t, q(t), q'(t))` for every $`t` in a compact set {lean}`K`
+along which {lean}`q` is $`C^1`, then for a $`C^1` profile {lean}`φ`, a direction {lean}`e` and $`s`
+near $`0`, the action density $`t \mapsto L(t, Q t, Q' t)` of the displaced curve
+$`Q = q + (s \varphi) \cdot e` is continuous on {lean}`K`. -/
 theorem eventually_continuousOn_lagrangian_add_smul {q : ℝ → E} {K : Set ℝ} (hK : IsCompact K)
     (hq : ∀ t ∈ K, ContDiffAt ℝ 1 q t)
     (hL : ∀ t ∈ K, ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t))) {φ : ℝ → ℝ}
@@ -429,25 +452,28 @@ theorem eventually_continuousOn_lagrangian_add_smul {q : ℝ → E} {K : Set ℝ
 
 /-! ### Hamilton's principle of stationary action -/
 
-/-- A curve `q` is a **stationary point of the action** of `L` among `C^n` variations between the
-times `a` and `b` when it is `C^n` at every point of `[a, b]` and every `C^n` variation of `q` with
-fixed endpoints (`TauCeti.Manifold.IsFixedEndpointVariation`, in the normed space `E`) leaves the
-action stationary to first order: the action of `Q s` has derivative `0` at `s = 0`. The regularity
-of `q` is part of the definition, since a curve which is not `C^n` admits no `C^n` variation. -/
+/-- A curve {lean}`q` is a *stationary point of the action* of {lean}`L` among $`C^n` variations
+between the times {lean}`a` and {lean}`b` when it is $`C^n` at every point of $`[a, b]` and every
+$`C^n` variation of {lean}`q` with fixed endpoints
+({name}`TauCeti.Manifold.IsFixedEndpointVariation`, in the normed space {lean}`E`) leaves the action
+stationary to first order: the action of $`Q(s)` has derivative $`0` at $`s = 0`. The regularity of
+{lean}`q` is part of the definition, since a curve which is not $`C^n` admits no $`C^n` variation.
+-/
 structure IsActionStationary (n : WithTop ℕ∞) (L : ℝ → E × E → ℝ) (q : ℝ → E) (a b : ℝ) :
     Prop where
-  /-- A stationary point of the action among `C^n` variations is `C^n` on `[a, b]`. -/
+  /-- A stationary point of the action among $`C^n` variations is $`C^n` on $`[a, b]`. -/
   contDiffAt : ∀ t ∈ uIcc a b, ContDiffAt ℝ n q t
-  /-- The action of a `C^n` fixed-endpoint variation of a stationary point has derivative `0` at
-  `s = 0`. -/
+  /-- The action of a $`C^n` fixed-endpoint variation of a stationary point has derivative $`0` at
+  $`s = 0`. -/
   hasDerivAt : ∀ {Q : ℝ → ℝ → E}, Q 0 = q → Manifold.IsFixedEndpointVariation 𝓘(ℝ, E) n Q a b →
     HasDerivAt (fun s ↦ lagrangianAction L (Q s) a b) 0 0
 
 variable {n : WithTop ℕ∞} {q : ℝ → E}
 
-/-- Testing stationarity against the fixed-endpoint variations `q + s ψ e`, for a smooth `ψ`
-supported in the open interval between `a` and `b` and a direction `e`, shows that the
-Euler–Lagrange expression of `q` in the direction `e` integrates to zero against `ψ`. -/
+/-- Testing stationarity against the fixed-endpoint variations $`q + s \psi e`, for a smooth
+{lean}`ψ` supported in the open interval between {lean}`a` and {lean}`b` and a direction {lean}`e`,
+shows that the Euler–Lagrange expression of {lean}`q` in the direction {lean}`e` integrates to zero
+against {lean}`ψ`. -/
 private theorem integral_smul_eulerLagrange_eq_zero (h : IsActionStationary n L q a b)
     (hn : 2 ≤ n) (hn' : n ≤ ∞)
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t))) {ψ : ℝ → ℝ}
@@ -474,13 +500,15 @@ private theorem integral_smul_eulerLagrange_eq_zero (h : IsActionStationary n L 
   subst hQ
   exact hform.unique (h.hasDerivAt hQ0 hvar)
 
-/-- **The fundamental lemma for the Euler–Lagrange expression.** Let `q` be `C²` at every point of
-`[a, b]` and let `L` be jointly `C²` along `q`. If, for every smooth `ψ` supported in the open
-interval between `a` and `b` and every direction `e`, the Euler–Lagrange expression of `q` in the
-direction `e` integrates to zero against `ψ`, then `q` solves the Euler–Lagrange equations
-`d/dt ∂_v L(t, q, q') = ∂_q L(t, q, q')` at every time strictly between `a` and `b`. These are the
-integrals produced by the first variation formula along the variations `q + s ψ e`, and by their
-chart versions on a manifold. -/
+/-- *The fundamental lemma for the Euler–Lagrange expression.* Let {lean}`q` be $`C^2` at every
+point of $`[a, b]` and let {lean}`L` be jointly $`C^2` along {lean}`q`. If, for every smooth $`\psi`
+supported in the open interval between {lean}`a` and {lean}`b` and every direction $`e`, the
+Euler–Lagrange expression of {lean}`q` in the direction $`e` integrates to zero against $`\psi`,
+then {lean}`q` solves the Euler–Lagrange equations
+$`\frac{d}{dt} \partial_v L(t, q, q') = \partial_q L(t, q, q')` at every time strictly between
+{lean}`a` and {lean}`b`. These are the integrals produced by the first variation formula along the
+variations $`q + s \psi e`, and by their chart versions on a manifold.
+-/
 theorem eulerLagrange_of_forall_integral_smul_eq_zero (hq : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 q t)
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t)))
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → tsupport ψ ⊆ uIoo a b → ∀ e : E,
@@ -526,11 +554,12 @@ theorem eulerLagrange_of_forall_integral_smul_eq_zero (hq : ∀ t ∈ uIcc a b, 
     ((ae_restrict_iff' measurableSet_Ioo).mpr hae) isOpen_Ioo hgcont continuousOn_const ht₀
   simpa [hg] using hEq
 
-/-- **Hamilton's principle of stationary action.** For `2 ≤ n ≤ ∞`, let `q` be `C^n` at every
-point of `[a, b]` and let `L` be jointly `C²` along `q`. Then `q` is a stationary point of the
-action of `L` among `C^n` variations with fixed endpoints between `a` and `b` exactly when it
-solves the Euler–Lagrange equations `d/dt ∂_v L(t, q, q') = ∂_q L(t, q, q')` at every time strictly
-between `a` and `b`. -/
+/-- *Hamilton's principle of stationary action.* For $`2 \le n \le \infty`, let {lean}`q` be $`C^n`
+at every point of $`[a, b]` and let {lean}`L` be jointly $`C^2` along {lean}`q`. Then {lean}`q` is a
+stationary point of the action of {lean}`L` among $`C^n` variations with fixed endpoints between
+{lean}`a` and {lean}`b` exactly when it solves the Euler–Lagrange equations
+$`\frac{d}{dt} \partial_v L(t, q, q') = \partial_q L(t, q, q')` at every time strictly between
+{lean}`a` and {lean}`b`. -/
 theorem isActionStationary_iff_eulerLagrange (hn : 2 ≤ n) (hn' : n ≤ ∞)
     (hq : ∀ t ∈ uIcc a b, ContDiffAt ℝ n q t)
     (hL : ∀ t ∈ uIcc a b, ContDiffAt ℝ 2 (uncurry L) (t, (q t, deriv q t))) :

@@ -11,63 +11,72 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Darboux.EuclideanBasis
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Stabilizer
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy representations of a symplectic toric manifold over a point of its polytope
 
-Let a compact connected commutative Lie group `G` act on two symplectic toric manifolds
-`(M₁, σ₁, μ₁)` and `(M₂, σ₂, μ₂)`, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same moment image `c`,
-near which the two moment polytopes agree. The two points then have the same stabilizer `K`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.stabilizer_eq_of_convexHull_range_eventuallyEq`).
-This file proves that the isotropy representations of `K` on `(T_{x₁} M₁, σ₁)` and
-`(T_{x₂} M₂, σ₂)`, by the differentials `dg` of `g ∈ K`, are isomorphic: some linear
-symplectomorphism `T_{x₁} M₁ ≃ T_{x₂} M₂` intertwines them
-(`exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq`, in the namespace
-`TauCeti.SmoothTwoForm.HamiltonianTorusData`). So the polytope near `c` determines the linear data
-of the action over `c`, the input of the comparison of Hamiltonian neighbourhoods of orbits by
-their linear data (`exists_partialDiffeomorph_apply_eq_of_symplecticSlice`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) in the construction of local models over the faces
-of the polytope. At a vertex, where `K = G`, the comparison of the weights is part of
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`.
+Let a compact connected commutative Lie group $`G` act on two symplectic toric manifolds
+$`(M_1, \sigma_1, \mu_1)` and $`(M_2, \sigma_2, \mu_2)`, and let $`x_1 \in M_1` and $`x_2 \in M_2`
+have the same moment image $`c`, near which the two moment polytopes agree. The two points then have
+the same stabilizer $`K`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.stabilizer_eq_of_convexHull_range_eventuallyEq`).
+This file proves that the isotropy representations of $`K` on $`(T_{x_1} M_1, \sigma_1)` and
+$`(T_{x_2} M_2, \sigma_2)`, by the differentials $`dg` of $`g \in K`, are isomorphic: some linear
+symplectomorphism $`T_{x_1} M_1 \simeq T_{x_2} M_2` intertwines them
+({forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq)}`exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq`,
+in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). So the polytope near $`c`
+determines the linear data of the action over $`c`, the input of the comparison of Hamiltonian
+neighbourhoods of orbits by their linear data
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Orbit")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`) in the construction of local
+models over the faces of the polytope. At a vertex, where $`K = G`, the comparison of the weights is
+part of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Slice")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_partialDiffeomorph_of_convexHull_range_eventuallyEq`.
 
-The proof compares weight charts of `K` at the two points
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_localCone_eq_add_range_weightMomentMap`). The
-differential at `x` of such a chart identifies `(T_x M, σ_x)` with `ℂⁿ`, `n = dim G`, intertwining
-`dg_x` with the rotation of each coordinate `z_k` by a character `χ_k(g)`, where
-`χ_k(exp ξ) = e^{i β_k(ξ)}` for real weights `β_k` on the isotropy algebra `𝔤_x`. So it suffices to
-show that the two families of real weights agree after reindexing; the reindexing of `ℂⁿ` then
-gives the symplectomorphism. The weights are pinned down by three properties of each family.
+The proof compares weight charts of $`K` at the two points
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_localCone_eq_add_range_weightMomentMap`). The
+differential at $`x` of such a chart identifies $`(T_x M, \sigma_x)` with $`\mathbb{C}^n`,
+$`n = \dim G`, intertwining $`dg_x` with the rotation of each coordinate $`z_k` by a character
+$`\chi_k(g)`, where $`\chi_k(\exp \xi) = e^{i \beta_k(\xi)}` for real weights $`\beta_k` on the
+isotropy algebra $`\mathfrak{g}_x`. So it suffices to show that the two families of real weights
+agree after reindexing; the reindexing of $`\mathbb{C}^n` then gives the symplectomorphism. The
+weights are pinned down by three properties of each family.
 
-* **The cone.** The local cone at `x` is the annihilator of `𝔤_x` plus the cone spanned by the
-  `-β_k`. The two local cones agree
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`), so
-  on `𝔤_x` every weight of either family is a nonnegative combination of the weights of the other.
-* **The lattice.** The action is effective, so an element of `K` is determined by its characters
-  (`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`). Hence `ξ ∈ 𝔤_x` has `exp ξ = 1`
-  exactly when every `β_k(ξ)` lies in `2πℤ`, and the two families have the same integral points.
-  The same argument shows that each family separates the points of `𝔤_x`.
-* **The count.** At most `dim 𝔤_x` characters are nontrivial. The orbit tangent space, of dimension
-  `n - dim 𝔤_x`, is isotropic and fixed by `K` because `G` is commutative, so it has no component
-  along the planes of the nontrivial characters
-  (`TauCeti.SmoothTwoForm.IsMomentMap.card_le_finrank_isotropy`).
+* *The cone.* The local cone at $`x` is the annihilator of $`\mathfrak{g}_x` plus the cone spanned
+  by the $`-\beta_k`. The two local cones agree
+  ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.localCone_eq_of_convexHull_range_eventuallyEq`),
+  so on $`\mathfrak{g}_x` every weight of either family is a nonnegative combination of the weights
+  of the other.
+* *The lattice.* The action is effective, so an element of $`K` is determined by its characters
+  ({name}`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`). Hence $`\xi \in \mathfrak{g}_x`
+  has $`\exp \xi = 1` exactly when every $`\beta_k(\xi)` lies in $`2\pi\mathbb{Z}`, and the two
+  families have the same integral points. The same argument shows that each family separates the
+  points of $`\mathfrak{g}_x`.
+* *The count.* At most $`\dim \mathfrak{g}_x` characters are nontrivial. The orbit tangent space, of
+  dimension $`n - \dim \mathfrak{g}_x`, is isotropic and fixed by $`K` because $`G` is commutative,
+  so it has no component along the planes of the nontrivial characters
+  ({name}`TauCeti.SmoothTwoForm.IsMomentMap.card_le_finrank_isotropy`).
 
 These are the hypotheses of
-`TauCeti.exists_equiv_forall_apply_eq_of_add_range_weightMomentMap_eq`, which gives the
-reindexing. Since `K = exp 𝔤_x`
-(`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), equal weights give
-equal characters.
+{name}`TauCeti.exists_equiv_forall_apply_eq_of_add_range_weightMomentMap_eq`, which gives the
+reindexing. Since $`K = \exp \mathfrak{g}_x`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.coe_stabilizer_eq_image_mulInvariantExp`), equal weights
+give equal characters.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.HamiltonianTorusData`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`.
 
-* `exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq`: points of two symplectic toric
-  manifolds over a common value, near which the polytopes agree, have isomorphic isotropy
-  representations.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq)}`exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq`:
+  points of two symplectic toric manifolds over a common value, near which the polytopes agree, have
+  isomorphic isotropy representations.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, Section 7 (the local models over the
@@ -91,8 +100,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 section Chart
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ G] [CompactSpace G] in
-/-- A covector on the model space `E` is linear on the Lie algebra `GroupLieAlgebra I G`, the
-tangent space of `G` at `1`, whose underlying vector space is `E`. -/
+/-- A covector on the model space {lean}`E` is linear on the Lie algebra
+{lean}`GroupLieAlgebra I G`, the tangent space of {lean}`G` at $`1`, whose underlying vector space
+is {lean}`E`. -/
 private theorem apply_smul_groupLieAlgebra (β : StrongDual ℝ E) (c : ℝ) (ξ : GroupLieAlgebra I G) :
     β (c • ξ) = c * β ξ :=
   β.map_smul c ξ
@@ -106,9 +116,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace G] [FiniteDimensional ℝ E']
   [IsManifold 𝓘(ℝ, E') ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M] [FaithfulSMul G M]
   [T2Space G] in
-/-- Let `L` identify `T_x M` with `ℂⁿ`, intertwining the differentials `dg_x`, `g ∈ G_x`, with the
-rotations by the characters `χₖ(g)`. Then `dg_x` rotates every plane of the preimage under `L` of
-the standard Darboux basis by the character `χₖ(g)`. -/
+/-- Let {lean}`L` identify $`T_x M` with $`\mathbb{C}^n`, intertwining the differentials $`dg_x`,
+$`g \in G_x`, with the rotations by the characters $`\chi_k(g)`. Then $`dg_x` rotates every plane of
+the preimage under {lean}`L` of the standard Darboux basis by the character $`\chi_k(g)`. -/
 private theorem tangentRepresentation_map_stdDarbouxBasis {x : M} {n : ℕ}
     {χ : Fin n → MulAction.stabilizer G x →ₜ* Circle}
     (hd : ∀ g ∈ MulAction.stabilizer G x,
@@ -139,11 +149,12 @@ private theorem tangentRepresentation_map_stdDarbouxBasis {x : M} {n : ℕ}
     simp [b, hcos, hsin]
 
 omit [I.Boundaryless] [CompactSpace G] [T2Space M] [FaithfulSMul G M] in
-/-- **At most `dim 𝔤_x` characters are nontrivial.** Let `L` identify `(T_x M, σ_x)`
-symplectically with `ℂⁿ`, intertwining the differentials `dg_x`, `g ∈ G_x`, with the rotations by
-the characters `χₖ(g)`. The preimage under `L` of the standard Darboux basis is a Darboux basis
-of `(T_x M, σ_x)` whose planes are rotated by the `χₖ`, so the count of
-`TauCeti.SmoothTwoForm.IsMomentMap.card_le_finrank_isotropy` applies. -/
+/-- *At most $`\dim \mathfrak{g}_x` characters are nontrivial.* Let {lean}`L` identify
+$`(T_x M, \sigma_x)` symplectically with $`\mathbb{C}^n`, intertwining the differentials $`dg_x`,
+$`g \in G_x`, with the rotations by the characters $`\chi_k(g)`. The preimage under {lean}`L` of the
+standard Darboux basis is a Darboux basis of $`(T_x M, \sigma_x)` whose planes are rotated by the
+$`\chi_k`, so the count of {name}`TauCeti.SmoothTwoForm.IsMomentMap.card_le_finrank_isotropy`
+applies. -/
 private theorem card_le_finrank_isotropy_of_continuousLinearEquiv
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E)
     {x : M} {n : ℕ} {χ : Fin n → MulAction.stabilizer G x →ₜ* Circle}
@@ -167,12 +178,12 @@ private theorem card_le_finrank_isotropy_of_continuousLinearEquiv
   obtain ⟨g, hg⟩ := hs k hk
   exact ⟨g, fun h' ↦ hg (Circle.ext (by simpa using h'))⟩
 
-/-- The linear data of a weight chart of the stabilizer `G_x` at a point `x` of a symplectic toric
-manifold: its differential `L` at `x` identifies `(T_x M, σ_x)` symplectically with `ℂⁿ`,
-`n = dim G`, intertwining the differentials `dg_x`, `g ∈ G_x`, with the rotations by the
-characters `χₖ(g)`; the characters determine the elements of `G_x`; at most `dim 𝔤_x` of them are
-nontrivial; and the local cone at `x` is the annihilator of `𝔤_x` plus the image of the weight
-model of the `βₖ`. -/
+/-- The linear data of a weight chart of the stabilizer $`G_x` at a point {lean}`x` of a symplectic
+toric manifold: its differential $`L` at {lean}`x` identifies $`(T_x M, \sigma_x)` symplectically
+with $`\mathbb{C}^n`, $`n = \dim G`, intertwining the differentials $`dg_x`, $`g \in G_x`, with the
+rotations by the characters $`\chi_k(g)`; the characters determine the elements of $`G_x`; at most
+$`\dim \mathfrak{g}_x` of them are nontrivial; and the local cone at {lean}`x` is the annihilator of
+$`\mathfrak{g}_x` plus the image of the weight model of the $`\beta_k`. -/
 private theorem exists_weightChart_linearData (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hdim : finrank ℝ E' = 2 * finrank ℝ E) (x : M) :
     ∃ (n : ℕ) (χ : Fin n → MulAction.stabilizer G x →ₜ* Circle) (β : Fin n → StrongDual ℝ E)
@@ -236,8 +247,9 @@ private theorem exists_weightChart_linearData (h : σ.HamiltonianTorusData μ) (
     card_le_finrank_isotropy_of_continuousLinearEquiv h hσ hdim L hL hequivL, hcone⟩
 
 omit [CompactSpace G] [CompactSpace M] [PreconnectedSpace M] [FaithfulSMul G M] in
-/-- The real weights `βₖ` of a weight chart of `G_x` at `x` read off the elements of `𝔤_x` that
-exponentiate to `1`: `exp ξ = 1` exactly when every `βₖ(ξ)` lies in `2πℤ`. -/
+/-- The real weights $`\beta_k` of a weight chart of $`G_x` at {lean}`x` read off the elements of
+$`\mathfrak{g}_x` that exponentiate to $`1`: $`\exp \xi = 1` exactly when every $`\beta_k(\xi)` lies
+in $`2\pi\mathbb{Z}`. -/
 private theorem mulInvariantExp_eq_one_iff {n : ℕ} {x : M}
     {χ : Fin n → MulAction.stabilizer G x →ₜ* Circle} {β : Fin n → StrongDual ℝ E}
     (hχ : ∀ k (g : MulAction.stabilizer G x),
@@ -258,7 +270,8 @@ private theorem mulInvariantExp_eq_one_iff {n : ℕ} {x : M}
     rw [hχξ k, show β k ξ = m * (2 * π) by rw [hm]; field_simp, Circle.exp_int_mul_two_pi]
 
 omit [CompactSpace G] [CompactSpace M] [PreconnectedSpace M] [FaithfulSMul G M] in
-/-- The real weights of a weight chart of `G_x` at `x` separate the points of `𝔤_x`. -/
+/-- The real weights of a weight chart of $`G_x` at {lean}`x` separate the points of
+$`\mathfrak{g}_x`. -/
 private theorem eq_zero_of_forall_weight_eq_zero {n : ℕ} {x : M}
     {χ : Fin n → MulAction.stabilizer G x →ₜ* Circle} {β : Fin n → StrongDual ℝ E}
     (hχ : ∀ k (g : MulAction.stabilizer G x),
@@ -272,8 +285,9 @@ private theorem eq_zero_of_forall_weight_eq_zero {n : ℕ} {x : M}
   rw [apply_smul_groupLieAlgebra, h0 k, mul_zero, mul_zero, Int.cast_zero]
 
 omit [CompactSpace G] [CompactSpace M] [PreconnectedSpace M] [FaithfulSMul G M] in
-/-- A weight `βₖ` of a weight chart of `G_x` at `x` which does not vanish on `𝔤_x` belongs to a
-nontrivial character `χₖ`: some `exp ξ`, `ξ ∈ 𝔤_x`, has `βₖ(ξ) = π`, so `χₖ(exp ξ) = -1`. -/
+/-- A weight $`\beta_k` of a weight chart of $`G_x` at {lean}`x` which does not vanish on
+$`\mathfrak{g}_x` belongs to a nontrivial character $`\chi_k`: some $`\exp \xi`,
+$`\xi \in \mathfrak{g}_x`, has $`\beta_k(\xi) = \pi`, so $`\chi_k(\exp \xi) = -1`. -/
 private theorem exists_apply_ne_one_of_weight_ne_zero {n : ℕ} {x : M}
     {χ : Fin n → MulAction.stabilizer G x →ₜ* Circle} {β : Fin n → StrongDual ℝ E}
     (hχ : ∀ k (g : MulAction.stabilizer G x),
@@ -320,11 +334,12 @@ variable [PreconnectedSpace G]
 omit [CompactSpace G] [PreconnectedSpace G] [FiniteDimensional ℝ E₁] [T2Space M₁]
   [CompactSpace M₁] [PreconnectedSpace M₁] [FaithfulSMul G M₁] [FiniteDimensional ℝ E₂]
   [T2Space M₂] [CompactSpace M₂] [PreconnectedSpace M₂] [FaithfulSMul G M₂] in
-/-- **Linear charts with the same characters give an isomorphism of isotropy representations.**
-Let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same stabilizer, and let `Lⱼ` identify `(T_{xⱼ} Mⱼ, σⱼ)`
-symplectically with `ℂ^{nⱼ}`, intertwining each `dg` with the rotation by the characters
-`χⱼₖ(g)`. If `χ₂ (e k) = χ₁ k` for a bijection `e`, then `L₂⁻¹ ∘ (reindexing along e) ∘ L₁` is a
-linear symplectomorphism intertwining the two isotropy representations. -/
+/-- *Linear charts with the same characters give an isomorphism of isotropy representations.* Let
+$`x_1 \in M_1` and $`x_2 \in M_2` have the same stabilizer, and let $`L_j` identify
+$`(T_{x_j} M_j, \sigma_j)` symplectically with $`\mathbb{C}^{n_j}`, intertwining each $`dg` with the
+rotation by the characters $`\chi_{jk}(g)`. If $`\chi_2(e(k)) = \chi_1(k)` for a bijection
+{lean}`e`, then $`L_2^{-1} \circ (\text{reindexing along } e) \circ L_1` is a linear
+symplectomorphism intertwining the two isotropy representations. -/
 private theorem exists_continuousLinearEquiv_of_apply_eq {x₁ : M₁} {x₂ : M₂}
     (hstab : MulAction.stabilizer G x₁ = MulAction.stabilizer G x₂) {n₁ n₂ : ℕ}
     (e : Fin n₁ ≃ Fin n₂) {χ₁ : Fin n₁ → MulAction.stabilizer G x₁ →ₜ* Circle}
@@ -367,13 +382,14 @@ private theorem exists_continuousLinearEquiv_of_apply_eq {x₁ : M₁} {x₂ : M
       _ = L₂ (mfderiv 𝓘(ℝ, E₂) 𝓘(ℝ, E₂) (fun y : M₂ ↦ g • y) x₂ (A v)) :=
         (heq₂ ⟨g, hg₂⟩ (A v)).symm
 
-/-- **Points over a common value have isomorphic isotropy representations.** Let a compact
-connected commutative Lie group `G` act on two symplectic toric manifolds `(M₁, σ₁, μ₁)` and
-`(M₂, σ₂, μ₂)`, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same moment image `c`, near which the two
-moment polytopes agree. Then `x₁` and `x₂` have the same stabilizer `K`
-(`stabilizer_eq_of_convexHull_range_eventuallyEq`), and there is a linear symplectomorphism
-`A : (T_{x₁} M₁, σ₁) ≃ (T_{x₂} M₂, σ₂)` intertwining the differentials `dg` of every `g ∈ K`: the
-isotropy representations of `K` at `x₁` and `x₂` are isomorphic symplectic representations. -/
+/-- *Points over a common value have isomorphic isotropy representations.* Let a compact connected
+commutative Lie group {lean}`G` act on two symplectic toric manifolds $`(M_1, \sigma_1, \mu_1)` and
+$`(M_2, \sigma_2, \mu_2)`, and let $`x_1 \in M_1` and $`x_2 \in M_2` have the same moment image
+$`c`, near which the two moment polytopes agree. Then {lean}`x₁` and {lean}`x₂` have the same
+stabilizer $`K` ({name}`stabilizer_eq_of_convexHull_range_eventuallyEq`), and there is a linear
+symplectomorphism $`A : (T_{x_1} M_1, \sigma_1) \simeq (T_{x_2} M_2, \sigma_2)` intertwining the
+differentials $`dg` of every $`g \in K`: the isotropy representations of $`K` at {lean}`x₁` and
+{lean}`x₂` are isomorphic symplectic representations. -/
 theorem exists_continuousLinearEquiv_of_convexHull_range_eventuallyEq
     (h₁ : σ₁.HamiltonianTorusData μ₁) (hσ₁ : σ₁.IsSymplectic)
     (hdim₁ : finrank ℝ E₁ = 2 * finrank ℝ E) (h₂ : σ₂.HamiltonianTorusData μ₂)

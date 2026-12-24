@@ -15,55 +15,65 @@ import TauCeti.Geometry.Manifold.MFDeriv.Basic
 -- Access the body of `IsLocalDiffeomorphAt` to destructure the partial diffeomorphism witnessing
 -- that the actions are a local diffeomorphism.
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville–Arnold normal form on the cotangent bundle of a torus
 
-Let `σ` be a symplectic form on a boundaryless Hausdorff manifold `M` of dimension `2 |ι|`, and let
-`F : M → (ι → ℝ)` be a smooth family of pairwise Poisson-commuting functions, with the conventions
-`ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Let `L` be the connected component of a point
-`x` in its level `F⁻¹(F x)`, and suppose that `L` is compact and consists of regular points of `F`.
-The Hamiltonian vector fields of the `F_i` need not be complete.
+Let $`\sigma` be a symplectic form on a boundaryless Hausdorff manifold $`M` of dimension
+$`2 |\iota|`, and let $`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise
+Poisson-commuting functions, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Let $`L` be the connected component of a point $`x` in its
+level $`F^{-1}(F x)`, and suppose that $`L` is compact and consists of regular points of $`F`. The
+Hamiltonian vector fields of the $`F_i` need not be complete.
 
-The **Liouville–Arnold theorem** in action–angle form says that a neighbourhood of `L` is
-symplectomorphic to an open piece of the cotangent bundle `T*Tⁿ` of the torus
-`Tⁿ = ι → AddCircle p`, with its canonical symplectic form `ω = -dλ = ∑ j, dθ_j ∧ dI_j`
-(`TauCeti.CotangentBundle.symplecticForm`), in such a way that `F` becomes a function of the
-actions `I_j = ξ(e_j)` alone (`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`). Precisely,
-for every period `p > 0` there are an open set `U ⊇ L`, an open set `D ⊆ ℝ^ι`, a map
-`Φ : M → T*Tⁿ` and a smooth function `h` on `D` such that
+The *Liouville–Arnold theorem* in action–angle form says that a neighbourhood of $`L` is
+symplectomorphic to an open piece of the cotangent bundle $`T\cdot T^n` of the torus
+$`T^n = \iota \to \operatorname{AddCircle}(p)`, with its canonical symplectic form
+$`\omega = -d\lambda = \sum_j d\theta_j \wedge dI_j`
+({name}`TauCeti.CotangentBundle.symplecticForm`), in such a way that $`F` becomes a function of the
+actions $`I_j = \xi(e_j)` alone ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_actionAngle`).
+Precisely, for every period $`p > 0` there are an open set $`U \supseteq L`, an open set
+$`D \subseteq \mathbb{R}^{\iota}`, a map $`\Phi : M \to T\cdot T^n` and a smooth function $`h` on
+$`D` such that
 
-* `Φ` is injective on `U` and a local diffeomorphism at every point of `U`;
-* `Φ` maps `U` onto the open set of covectors whose actions lie in `D`;
-* `Φ` pulls `ω` back to `σ` on `U`;
-* `F = h ∘ (actions of Φ)` on `U`, the actions being `TauCeti.CotangentBundle.torusActions`;
-* the Hamiltonian vector field of each `F_i` is `∑ j, (∂h_i / ∂I_j) ∂θ_j` in these coordinates:
-  the differential of `Φ` carries it to the image of `(∇h_i(I), 0)` under the differential of
-  the action–angle covering map `κ` at `(θ, I)`
-  (`TauCeti.CotangentBundle.mfderiv_hamiltonianVectorField_eq_mfderiv_actionAngleCover`).
+* $`\Phi` is injective on $`U` and a local diffeomorphism at every point of $`U`;
+* $`\Phi` maps $`U` onto the open set of covectors whose actions lie in $`D`;
+* $`\Phi` pulls $`\omega` back to $`\sigma` on $`U`;
+* $`F = h \circ (\operatorname{actions}(of, \Phi))` on $`U`, the actions being
+  {name}`TauCeti.CotangentBundle.torusActions`;
+* the Hamiltonian vector field of each $`F_i` is
+  $`\sum_j (\partial h_i / \partial I_j) \, \partial_{\theta_j}` in these coordinates: the
+  differential of $`\Phi` carries it to the image of $`(\nabla h_i(I), 0)` under the differential of
+  the action–angle covering map $`\kappa` at $`(\theta, I)`
+  ({name}`TauCeti.CotangentBundle.mfderiv_hamiltonianVectorField_eq_mfderiv_actionAngleCover`).
 
-The map `Φ` is assembled from the local action-angle coordinates near `L`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`):
-a local diffeomorphism `Ψ(θ, c)` on `ℝ^ι × U₀`, `2π`-periodic in the angles `θ` and injective
-modulo `2πℤ^ι`, pulling `σ` back to `∑ i, dθ_i ∧ dA_i` for action variables `A`. On the image of
-`Ψ` set
+The map $`\Phi` is assembled from the local action-angle coordinates near $`L`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_eval₂_mfderiv_eq_of_isCompact`):
+a local diffeomorphism $`\Psi(\theta, c)` on $`\mathbb{R}^{\iota} \times U_0`, $`2\pi`-periodic in
+the angles $`\theta` and injective modulo $`2\pi\mathbb{Z}^{\iota}`, pulling $`\sigma` back to
+$`\sum_i d\theta_i \wedge dA_i` for action variables $`A`. On the image of $`\Psi` set
 
-`Φ(Ψ(θ, c)) = κ((p / 2π) θ, (2π / p) A(c))`,
+$`\Phi(\Psi(\theta, c)) = \kappa((p / 2\pi) \theta, (2\pi / p) A(c))`,
 
-where `κ(θ, I) = ∑ j, I_j dθ_j` at `[θ]` is the action–angle covering map of `T*Tⁿ`
-(`TauCeti.CotangentBundle.actionAngleCover`). This is well defined because `κ` is `p`-periodic in
-the angles, and it pulls `ω` back to `σ` because `κ` pulls `ω` back to `∑ j, dθ_j ∧ dI_j`
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`); the factors `p / 2π` and
-`2π / p` cancel. Taking `p = 2π` gives the classical angles of period `2π` and the actions `A`.
+where $`\kappa(\theta, I) = \sum_j I_j \, d\theta_j` at $`[\theta]` is the action–angle covering map
+of $`T\cdot T^n` ({name}`TauCeti.CotangentBundle.actionAngleCover`). This is well defined because
+$`\kappa` is $`p`-periodic in the angles, and it pulls $`\omega` back to $`\sigma` because $`\kappa`
+pulls $`\omega` back to $`\sum_j d\theta_j \wedge dI_j`
+({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_actionAngleCover`); the factors
+$`p / 2\pi` and $`2\pi / p` cancel. Taking $`p = 2\pi` gives the classical angles of period $`2\pi`
+and the actions $`A`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 49–50 (the Liouville–Arnold theorem and action-angle
   variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 1.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -86,16 +96,17 @@ section Model
 
 variable {ι : Type*} [Fintype ι] (p : ℝ) [Fact (0 < p)] (a : ℝ) (A : (ι → ℝ) → ι → ℝ)
 
-/-- The action–angle covering map of `T*(ι → AddCircle p)` composed with the rescaling
-`(θ, c) ↦ (a θ, a⁻¹ A(c))` of angles and actions. With `a = p / 2π` it converts angles of period
-`2π` and actions `A` into the coordinates of `T*(ι → AddCircle p)`. -/
+/-- The action–angle covering map of $`T^*(\iota \to \operatorname{AddCircle}(p))` composed with the
+rescaling $`(\theta, c) \mapsto (a \theta, a^{-1} A(c))` of angles and actions. With $`a = p / 2\pi`
+it converts angles of period $`2\pi` and actions {lean}`A` into the coordinates of
+$`T^*(\iota \to \operatorname{AddCircle}(p))`. -/
 private def rescaledCover (q : (ι → ℝ) × (ι → ℝ)) :
     CotangentBundle (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) :=
   CotangentBundle.actionAngleCover p (a • q.1, a⁻¹ • A q.2)
 
 variable {p a A}
 
-/-- The actions of `rescaledCover p a A (θ, c)` are `a⁻¹ A(c)`. -/
+/-- The actions of $`\operatorname{rescaledCover}(p, a, A, (\theta, c))` are $`a^{-1} A(c)`. -/
 private theorem torusActions_rescaledCover [DecidableEq ι] (q : (ι → ℝ) × (ι → ℝ)) :
     CotangentBundle.torusActions p (rescaledCover p a A q) = a⁻¹ • A q.2 :=
   CotangentBundle.torusActions_actionAngleCover p _
@@ -108,8 +119,8 @@ private theorem contMDiffAt_rescaledCover {q : (ι → ℝ) × (ι → ℝ)}
   (CotangentBundle.contMDiff_actionAngleCover p _).comp q (contMDiffAt_iff_contDiffAt.2
     ((contDiffAt_fst.const_smul a).prodMk ((hA.comp q contDiffAt_snd).const_smul a⁻¹)))
 
-/-- The differential of `rescaledCover p a A` is that of the action–angle covering map after the
-rescaling `(u, w) ↦ (a u, a⁻¹ dA(w))`. -/
+/-- The differential of {lean}`rescaledCover p a A` is that of the action–angle covering map after
+the rescaling $`(u, w) \mapsto (a u, a^{-1} dA(w))`. -/
 private theorem mfderiv_rescaledCover_apply {q : (ι → ℝ) × (ι → ℝ)}
     {A' : (ι → ℝ) →L[ℝ] ι → ℝ} (hA : HasFDerivAt A A' q.2)
     (u : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) q) :
@@ -128,8 +139,8 @@ private theorem mfderiv_rescaledCover_apply {q : (ι → ℝ) × (ι → ℝ)}
   -- `rescaledCover p a A` is the composite of the covering map and the rescaling.
   exact DFunLike.congr_fun (hκ.comp q hS.hasMFDerivAt).mfderiv u
 
-/-- **The rescaled model pulls back the canonical form to `∑ i, dθ_i ∧ dA_i`.** The factors `a`
-and `a⁻¹` cancel. -/
+/-- *The rescaled model pulls back the canonical form to $`\sum_i d\theta_i \wedge dA_i`.* The
+factors {lean}`a` and $`a^{-1}` cancel. -/
 private theorem eval₂_symplecticForm_mfderiv_rescaledCover (ha : a ≠ 0)
     {q : (ι → ℝ) × (ι → ℝ)} {A' : (ι → ℝ) →L[ℝ] ι → ℝ} (hA : HasFDerivAt A A' q.2)
     (v w : TangentSpace 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) q) :
@@ -150,9 +161,9 @@ private theorem eval₂_symplecticForm_mfderiv_rescaledCover (ha : a ≠ 0)
   simp only [Pi.smul_apply, smul_eq_mul]
   field_simp
 
-/-- **The fibres of the rescaled model.** For `a = p / 2π` and `A` injective on a set containing
-`c` and `c'`, the points `(θ, c)` and `(θ', c')` have the same image exactly when `c' = c` and
-`θ' - θ ∈ 2πℤ^ι`. -/
+/-- *The fibres of the rescaled model.* For $`a = p / 2\pi` and {lean}`A` injective on a set
+containing {lean}`c` and {lean}`c'`, the points $`(\theta, c)` and $`(\theta', c')` have the same
+image exactly when $`c' = c` and $`\theta' - \theta \in 2\pi\mathbb{Z}^{\iota}`. -/
 private theorem rescaledCover_eq_rescaledCover_iff (hpa : a = p / (2 * π)) {s : Set (ι → ℝ)}
     (hA : InjOn A s) {θ θ' c c' : ι → ℝ} (hc : c ∈ s) (hc' : c' ∈ s) :
     rescaledCover p a A (θ, c) = rescaledCover p a A (θ', c') ↔
@@ -167,7 +178,7 @@ private theorem rescaledCover_eq_rescaledCover_iff (hpa : a = p / (2 * π)) {s :
   simp only [funext_iff, Pi.add_apply, Pi.smul_apply, smul_eq_mul, ← hap, ← mul_add,
     (mul_right_injective₀ ha).eq_iff]
 
-/-- The rescaled model has injective differential where `dA` is injective. -/
+/-- The rescaled model has injective differential where $`dA` is injective. -/
 private theorem injective_mfderiv_rescaledCover (ha : a ≠ 0) {q : (ι → ℝ) × (ι → ℝ)}
     {A' : (ι → ℝ) →L[ℝ] ι → ℝ} (hA : HasFDerivAt A A' q.2) (hA' : Injective A') :
     Injective (mfderiv 𝓘(ℝ, (ι → ℝ) × (ι → ℝ))
@@ -180,7 +191,8 @@ private theorem injective_mfderiv_rescaledCover (ha : a ≠ 0) {q : (ι → ℝ)
   obtain ⟨h₁, h₂⟩ := Prod.mk.inj (hκ huu')
   exact Prod.ext (smul_right_injective _ ha h₁) (hA' (smul_right_injective _ (inv_ne_zero ha) h₂))
 
-/-- The rescaled model is smooth on `ℝ^ι × t` when `A` is smooth on the open set `t`. -/
+/-- The rescaled model is smooth on $`\mathbb{R}^{\iota} \times t` when {lean}`A` is smooth on the
+open set {lean}`t`. -/
 private theorem contMDiffOn_rescaledCover {t : Set (ι → ℝ)} (ht : IsOpen t)
     (hA : ContDiffOn ℝ ∞ A t) :
     ContMDiffOn 𝓘(ℝ, (ι → ℝ) × (ι → ℝ))
@@ -197,7 +209,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {σ : SmoothTwoForm I M} {ι : Type*} [Fintype ι] [DecidableEq ι] {F : M → ι → ℝ}
 
 /-- The Liouville–Arnold normal form without the Hamiltonian vector fields: the construction of the
-chart `Φ` and of the function `h` of the actions. -/
+chart $`\Phi` and of the function $`h` of the actions. -/
 private theorem exists_actionAngle_aux (hσ : σ.IsSymplectic) (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F)
     (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
     (hdim : 2 * Fintype.card ι = Module.finrank ℝ E) {x : M}
@@ -336,18 +348,20 @@ private theorem exists_actionAngle_aux (hσ : σ.IsSymplectic) (hF : ContMDiff I
     rw [hΦΨ q hq, hκ_def, torusActions_rescaledCover, smul_inv_smul₀ ha, hAeq hq.2.2]
     exact ((ΦA.toPartialEquiv.left_inv hq.2.2).trans ((hΨ q.2 hq.2.1).1 q.1).symm).symm
 
-/-- **The Liouville–Arnold theorem in action–angle form.** On a symplectic manifold of dimension
-`2 · |ι|`, let `F` be a smooth family of pairwise Poisson-commuting functions, and let the
-connected component `L` of `x` in its level `F⁻¹(F x)` be compact and consist of regular points of
-`F`. The Hamiltonian vector fields of the `F_i` need not be complete. Then for every period `p > 0`
-there are an open neighbourhood `U` of `L`, an open set `D` of actions, a map `Φ` into the
-cotangent bundle of the torus `ι → AddCircle p` and a smooth function `h` on `D` such that `Φ` is
-injective on `U`, a local diffeomorphism at every point of `U`, maps `U` onto the covectors whose
-actions `ξ(e_j)` lie in `D`, pulls the canonical symplectic form back to `σ` on `U`, and turns `F`
-into the function `h` of the actions. In these coordinates the Hamiltonian vector field of each
-`F_i` is `∑ j, (∂h_i / ∂I_j) ∂θ_j`: at `y ∈ U` with `Φ y = κ(θ, I)`, the differential of `Φ` carries
-it to the image of `(∇h_i(I), 0)` under the differential at `(θ, I)` of the action–angle covering
-map `κ`. -/
+/-- *The Liouville–Arnold theorem in action–angle form.* On a symplectic manifold of dimension
+$`2 \cdot |\iota|`, let {lean}`F` be a smooth family of pairwise Poisson-commuting functions, and
+let the connected component $`L` of {lean}`x` in its level $`F^{-1}(F x)` be compact and consist of
+regular points of {lean}`F`. The Hamiltonian vector fields of the $`F_i` need not be complete. Then
+for every period $`p > 0` there are an open neighbourhood $`U` of $`L`, an open set $`D` of actions,
+a map $`\Phi` into the cotangent bundle of the torus {lean}`ι → AddCircle p` and a smooth function
+$`h` on $`D` such that $`\Phi` is injective on $`U`, a local diffeomorphism at every point of $`U`,
+maps $`U` onto the covectors whose actions $`\xi(e_j)` lie in $`D`, pulls the canonical symplectic
+form back to {lean}`σ` on $`U`, and turns {lean}`F` into the function $`h` of the actions. In these
+coordinates the Hamiltonian vector field of each $`F_i` is
+$`\sum_j (\partial h_i / \partial I_j) \, \partial_{\theta_j}`: at $`y \in U` with
+$`\Phi y = \kappa(\theta, I)`, the differential of $`\Phi` carries it to the image of
+$`(\nabla h_i(I), 0)` under the differential at $`(\theta, I)` of the action–angle covering map
+$`\kappa`. -/
 theorem exists_actionAngle (hσ : σ.IsSymplectic) (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F)
     (hcomm : ∀ i j x, σ.poissonBracket (F · i) (F · j) x = 0)
     (hdim : 2 * Fintype.card ι = Module.finrank ℝ E) {x : M}

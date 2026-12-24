@@ -10,80 +10,92 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Circle
 public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Magnetic.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The magnetic term of the Hopf fibration
 
-Let the circle act on the unit sphere `S³ ⊂ ℂ²` by `z ↦ e^(-iθ) z`, whose orbits are the fibres
-of the Hopf map `h : S³ → S²` (`TauCeti.hopfMap`), and give `ℂ²` its Kähler form
-`Ω(v, w) = Im ⟪v, w⟫_ℂ`. This file computes the magnetic term of cotangent reduction of `T*S³` by
-this action at a nonzero value, and shows that it is not exact.
+Let the circle act on the unit sphere $`S^3 \subset \mathbb{C}^2` by $`z \mapsto e^{-i\theta} z`,
+whose orbits are the fibres of the Hopf map $`h : S^3 \to S^2` ({name}`TauCeti.hopfMap`), and give
+$`\mathbb{C}^2` its Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w\rangle_{\mathbb{C}}`. This file computes the
+magnetic term of cotangent reduction of $`T\cdot S^3` by this action at a nonzero value, and shows
+that it is not exact.
 
-The **Hopf connection** is the one-form `A = 2 λ|S³` on `S³`, where `λ|S³` is the contact form of
-the sphere (`TauCeti.SymplecticForm.sphereContactForm`), so that `A_z(v) = Im ⟪z, v⟫_ℂ`. It is
-invariant under the circle action
-(`TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`) and takes the value `1` on the generator
-`i z` of the rotation `z ↦ e^(iθ) z`
-(`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`). Its curvature is half the
-area form `σ` of `S²`:
+The *Hopf connection* is the one-form $`A = 2 \lambda|_{S^3}` on $`S^3`, where $`\lambda|_{S^3}` is
+the contact form of the sphere ({name}`TauCeti.SymplecticForm.sphereContactForm`), so that
+$`A_z(v) = \operatorname{Im} \langle z, v\rangle_{\mathbb{C}}`. It is invariant under the circle
+action ({name}`TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`) and takes the value $`1` on
+the generator $`i z` of the rotation $`z \mapsto e^{i\theta} z`
+({name}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`). Its curvature is
+half the area form $`\sigma` of $`S^2`:
 
-`dA = h^* (σ / 2)`
+$`dA = h^* (\sigma / 2)`
 
-(`TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`), so `∫_(S²) σ / 2 = 2π`.
+({forward}`TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`), so
+$`\int_{S^2} \sigma / 2 = 2\pi`.
 
-For a value `c ∈ ℝ`, the magnetic one-form of cotangent reduction is `α = c A = 2c λ|S³`, which
-pairs the generator `-i z` of the action `z ↦ e^(-iθ) z` with `-c`. Its **magnetic term** is the
-two-form `β_c` on `S²` with `h^* β_c = dα`, and
+For a value $`c \in \mathbb{R}`, the magnetic one-form of cotangent reduction is
+$`\alpha = c A = 2c \lambda|_{S^3}`, which pairs the generator $`-i z` of the action
+$`z \mapsto e^{-i\theta} z` with $`-c`. Its *magnetic term* is the two-form $`\beta_c` on $`S^2`
+with $`h^* \beta_c = d\alpha`, and
 
-`β_c = (c / 2) σ`
+$`\beta_c = (c / 2) \sigma`
 
-(`TauCeti.mpullback_hopfMap_eq_mextDerivₗ_iff`), `c` times the curvature of the Hopf connection.
-For `c > 0`, this is also the reduced form of the Hopf reduction of `ℂ²` at the level
-`‖z‖² / 2 = c` (`TauCeti.mpullback_hopfMap_eq_iff`). Its integral over `S²` is `2πc`
-(`TauCeti.integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ`), so for `c ≠ 0` the magnetic term is
-not exact (`TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`): no change of connection,
-which changes `β_c` by an exact form, removes it. In the standard picture of cotangent reduction,
-the reduced space `T*S³ //_c S¹` is then `T*S²` with a twisted, not a canonical, symplectic form,
-and this file constructs that identification.
+({forward}`TauCeti.mpullback_hopfMap_eq_mextDerivₗ_iff`), $`c` times the curvature of the Hopf
+connection. For $`c > 0`, this is also the reduced form of the Hopf reduction of $`\mathbb{C}^2` at
+the level $`\|z\|^2 / 2 = c` ({name}`TauCeti.mpullback_hopfMap_eq_iff`). Its integral over $`S^2` is
+$`2\pi c` ({forward}`TauCeti.integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ`), so for $`c \ne 0`
+the magnetic term is not exact
+({forward}`TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`): no change of connection,
+which changes $`\beta_c` by an exact form, removes it. In the standard picture of cotangent
+reduction, the reduced space $`T^*S^3 /\!/_c S^1` is then $`T\cdot S^2` with a twisted, not a
+canonical, symplectic form, and this file constructs that identification.
 
-Concretely, along a smooth family `f` of covectors `p` at `z` on the level `p(-i z) = c` of the
-cotangent moment map, the magnetic reduction map of `α` along the Hopf map
-(`TauCeti.CotangentBundle.magneticReductionMap`) pulls the twisted form `ω_(S²) + π^* β_c` back to
-the canonical symplectic form of `T*S³`. This is
-`TauCeti.CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticForm_add_mpullback`.
+Concretely, along a smooth family $`f` of covectors $`p` at $`z` on the level $`p(-i z) = c` of the
+cotangent moment map, the magnetic reduction map of $`\alpha` along the Hopf map
+({name}`TauCeti.CotangentBundle.magneticReductionMap`) pulls the twisted form
+$`\omega_{S^2} + \pi^* \beta_c` back to the canonical symplectic form of $`T\cdot S^3`. This is
+{forward}`TauCeti.CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticForm_add_mpullback`.
 
-**The reduced space.** Read in `ℂ` by the derivative at `1` of the inclusion `ι : Circle → ℂ`,
-an element `ξ` of the Lie algebra of the circle is `s i` for the real number
-`s = Im (ι_* ξ)` (`TauCeti.imCircleLieAlgebra`). Its fundamental vector field for the action
-`z ↦ u z` on `S³` is `z ↦ s i z` (`TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`), on
-which `2c λ|S³` takes the value `c s`
-(`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`). So the level
-`p(-i z) = c` is the level `μ⁻¹(-c Im ∘ ι_*)` of the cotangent moment map, and magnetic
-cotangent reduction along the Hopf map, whose fibres are the circle orbits, identifies the
-Marsden–Weinstein–Meyer reduced space `T*S³ //_c S¹` with `T*S²`
-(`TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph`). This diffeomorphism carries the reduced
-symplectic form to `ω + π^* ((c / 2) σ)`
-(`TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`).
+*The reduced space.* Read in $`\mathbb{C}` by the derivative at $`1` of the inclusion
+$`\iota : \operatorname{Circle} \to \mathbb{C}`, an element $`\xi` of the Lie algebra of the circle
+is $`s i` for the real number $`s = \operatorname{Im}(\iota_* \xi)`
+({name}`TauCeti.imCircleLieAlgebra`). Its fundamental vector field for the action $`z \mapsto u z`
+on $`S^3` is $`z \mapsto s i z` ({name}`TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`), on
+which $`2c \lambda|_{S^3}` takes the value $`c s`
+({name}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`). So the level
+$`p(-i z) = c` is the level $`\mu^{-1}(-c \operatorname{Im} \circ \iota_*)` of the cotangent moment
+map, and magnetic cotangent reduction along the Hopf map, whose fibres are the circle orbits,
+identifies the Marsden–Weinstein–Meyer reduced space $`T^*S^3 /\!/_c S^1` with $`T\cdot S^2`
+({forward}`TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph`). This diffeomorphism carries the
+reduced symplectic form to $`\omega + \pi^* ((c / 2) \sigma)`
+({forward}`TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`).
 
 ## Main results
 
-* `TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`: the curvature of the Hopf
+* {forward}`TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`: the curvature of the Hopf
   connection.
-* `TauCeti.mpullback_hopfMap_eq_mextDerivₗ_iff`: the magnetic term at `c` is `(c / 2) σ`.
-* `TauCeti.integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ`: it integrates to `2πc`.
-* `TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`: it is not exact for `c ≠ 0`.
-* magnetic reduction of `T*S³` along the Hopf map at `c`:
-  `TauCeti.CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticForm_add_mpullback`
-* `TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph`,
-  `TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`: the
-  reduced space `T*S³ //_c S¹` is `T*S²` with the twisted form `ω + π^* ((c / 2) σ)`.
+* {forward}`TauCeti.mpullback_hopfMap_eq_mextDerivₗ_iff`: the magnetic term at $`c` is
+  $`(c / 2) \sigma`.
+* {forward}`TauCeti.integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ`: it integrates to $`2\pi c`.
+* {forward}`TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`: it is not exact for
+  $`c \ne 0`.
+* magnetic reduction of $`T\cdot S^3` along the Hopf map at $`c`:
+  {forward}`TauCeti.CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticForm_add_mpullback`
+* {forward}`TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph`,
+  {forward}`TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`:
+  the reduced space $`T^*S^3 /\!/_c S^1` is $`T\cdot S^2` with the twisted form
+  $`\omega + \pi^* ((c / 2) \sigma)`.
 
 ## References
 
-* Juan-Pablo Ortega and Tudor S. Ratiu, *Cotangent bundle reduction*, in *Encyclopedia of
+* Juan-Pablo Ortega and Tudor S. Ratiu, _Cotangent bundle reduction_, in *Encyclopedia of
   Mathematical Physics*, Elsevier, 2006 (the embedding version of cotangent reduction at a
   coadjoint-invariant value, with its magnetic term).
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   Springer, 1999, Section 6.6 (magnetic terms).
 -/
 
@@ -107,10 +119,11 @@ variable {Ω : SymplecticForm ℂ²}
 
 /-! ### The curvature of the Hopf connection -/
 
-/-- **The curvature of the Hopf connection.** For the Kähler form `Ω(v, w) = Im ⟪v, w⟫_ℂ` of
-`ℂ²`, the exterior derivative of the contact form `λ|S³` of the unit sphere is the pullback along
-the Hopf map of a quarter of the area form `σ` of `S²`. So the Hopf connection `A = 2 λ|S³` has
-curvature `dA = h^* (σ / 2)`. -/
+/-- *The curvature of the Hopf connection.* For the Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w\rangle_{\mathbb{C}}` of $`\mathbb{C}^2`, the
+exterior derivative of the contact form $`\lambda|_{S^3}` of the unit sphere is the pullback along
+the Hopf map of a quarter of the area form $`\sigma` of $`S^2`. So the Hopf connection
+$`A = 2 \lambda|_{S^3}` has curvature $`dA = h^* (\sigma / 2)`. -/
 theorem mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) :
     mextDerivₗ (𝓡 3) 1 (Ω.sphereContactForm 3) =
       SmoothForm.mpullback hopfMap contMDiff_hopfMap ((4⁻¹ : ℝ) • sphereAreaForm) := by
@@ -126,10 +139,11 @@ theorem mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap (hΩ : ∀ v w, Ω v
 
 /-! ### The magnetic term -/
 
-/-- **The magnetic term of the Hopf fibration.** For the Kähler form `Ω(v, w) = Im ⟪v, w⟫_ℂ` of
-`ℂ²` and a real number `c`, a two-form `β` on `S²` pulls back along the Hopf map to the exterior
-derivative of the magnetic one-form `c A = 2c λ|S³` exactly when `β = (c / 2) σ`, `c` times the
-curvature of the Hopf connection. -/
+/-- *The magnetic term of the Hopf fibration.* For the Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w\rangle_{\mathbb{C}}` of $`\mathbb{C}^2` and a real
+number {lean}`c`, a two-form {lean}`β` on $`S^2` pulls back along the Hopf map to the exterior
+derivative of the magnetic one-form $`c A = 2c \lambda|_{S^3}` exactly when
+$`\beta = (c / 2) \sigma`, {lean}`c` times the curvature of the Hopf connection. -/
 theorem mpullback_hopfMap_eq_mextDerivₗ_iff (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) (c : ℝ)
     {β : SmoothTwoForm (𝓡 2) S²} :
     SmoothForm.mpullback hopfMap contMDiff_hopfMap β =
@@ -140,9 +154,9 @@ theorem mpullback_hopfMap_eq_mextDerivₗ_iff (hΩ : ∀ v w, Ω v w = (⟪v, w�
   exact (SmoothForm.mpullback_injective_of_surjective contMDiff_hopfMap hopfMap_surjective
     mfderiv_hopfMap_surjective).eq_iff
 
-/-- **The magnetic term of the Hopf fibration integrates to `2πc`.** If a two-form `β` on `S²`
-pulls back along the Hopf map to the exterior derivative of `2c λ|S³`, its integral over `S²`, with
-its outward-normal orientation, is `2πc`. -/
+/-- *The magnetic term of the Hopf fibration integrates to $`2\pi c`.* If a two-form {lean}`β` on
+$`S^2` pulls back along the Hopf map to the exterior derivative of $`2c \lambda|_{S^3}`, its
+integral over $`S^2`, with its outward-normal orientation, is $`2\pi c`. -/
 theorem integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im)
     {c : ℝ} {β : SmoothTwoForm (𝓡 2) S²}
     (hβ : SmoothForm.mpullback hopfMap contMDiff_hopfMap β =
@@ -152,9 +166,9 @@ theorem integralTopForm_of_mpullback_hopfMap_eq_mextDerivₗ (hΩ : ∀ v w, Ω 
   rw [(mpullback_hopfMap_eq_mextDerivₗ_iff hΩ c).1 hβ, integralTopForm_smul_sphereAreaForm]
   ring
 
-/-- **The magnetic term of the Hopf fibration is not exact.** For `c ≠ 0`, a two-form `β` on `S²`
-that pulls back along the Hopf map to the exterior derivative of `2c λ|S³` is not exact: it is
-`(c / 2) σ`, whose integral `2πc` over `S²` does not vanish. -/
+/-- *The magnetic term of the Hopf fibration is not exact.* For $`c \ne 0`, a two-form {lean}`β` on
+$`S^2` that pulls back along the Hopf map to the exterior derivative of $`2c \lambda|_{S^3}` is not
+exact: it is $`(c / 2) \sigma`, whose integral $`2\pi c` over $`S^2` does not vanish. -/
 theorem notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ
     (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) {c : ℝ} (hc : c ≠ 0) {β : SmoothTwoForm (𝓡 2) S²}
     (hβ : SmoothForm.mpullback hopfMap contMDiff_hopfMap β =
@@ -163,11 +177,11 @@ theorem notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ
   rw [(mpullback_hopfMap_eq_mextDerivₗ_iff hΩ c).1 hβ]
   exact smul_sphereAreaForm_notMem_exactForms (div_ne_zero hc two_ne_zero)
 
-/-! ### Magnetic reduction of `T*S³` along the Hopf map -/
+/-! ### Magnetic reduction of $`T\cdot S^3` along the Hopf map -/
 
-/-- **The level condition of Hopf magnetic reduction.** Let `p` be a covector at `z ∈ S³` that
-takes the value `-c` on the generator `i z` of the circle action, that is `p(-i z) = c`. Then
-`p + 2c λ|S³` vanishes on the vertical tangent vectors of the Hopf map. -/
+/-- *The level condition of Hopf magnetic reduction.* Let {lean}`p` be a covector at $`z \in S^3`
+that takes the value $`-c` on the generator $`i z` of the circle action, that is $`p(-i z) = c`.
+Then $`p + 2c \lambda|_{S^3}` vanishes on the vertical tangent vectors of the Hopf map. -/
 theorem add_smul_sphereContactForm_apply_eq_zero_of_mfderiv_hopfMap_eq_zero
     (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) {c : ℝ} {z : S³} {p : TangentSpace (𝓡 3) z →L[ℝ] ℝ}
     (hp : ∀ v, mvfderiv (𝓡 3) ((↑) : S³ → ℂ²) z v = I • (z : ℂ²) → p v = -c)
@@ -193,11 +207,11 @@ variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topologic
   {IX : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
   [IsManifold IX ∞ X]
 
-/-- **Magnetic reduction of `T*S³` along the Hopf map.** Let `f` be a smooth family of covectors
-`p` at `z ∈ S³` on the level `p(-i z) = c` of the moment map of the circle action
-`z ↦ e^(-iθ) z`. Then the magnetic reduction map of the one-form `2c λ|S³` along the Hopf map pulls
-the twisted form `ω_(S²) + π^* ((c / 2) σ)` of `T*S²` back along `f` to the canonical symplectic
-form of `T*S³`. -/
+/-- *Magnetic reduction of $`T\cdot S^3` along the Hopf map.* Let {lean}`f` be a smooth family of
+covectors $`p` at $`z \in S^3` on the level $`p(-i z) = c` of the moment map of the circle action
+$`z \mapsto e^{-i\theta} z`. Then the magnetic reduction map of the one-form $`2c \lambda|_{S^3}`
+along the Hopf map pulls the twisted form $`\omega_{S^2} + \pi^* ((c / 2) \sigma)` of $`T\cdot S^2`
+back along {lean}`f` to the canonical symplectic form of $`T\cdot S^3`. -/
 theorem CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticForm_add_mpullback
     (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) (c : ℝ) {f : X → CotangentBundle (𝓡 3) S³}
     (hf : ContMDiff IX ((𝓡 3).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)) ∞ f)
@@ -217,12 +231,12 @@ theorem CotangentBundle.mpullback_magneticReductionMap_hopfMap_comp_symplecticFo
     isSubmersion_hopfMap ((mpullback_hopfMap_eq_mextDerivₗ_iff hΩ c).2 rfl) hf
     fun x _ hv ↦ add_smul_sphereContactForm_apply_eq_zero_of_mfderiv_hopfMap_eq_zero hΩ (hc x) hv
 
-/-! ### The Hopf reduced space of `T*S³` -/
+/-! ### The Hopf reduced space of $`T\cdot S^3` -/
 
 section ReducedSpace
 
-/-- Each element of the circle acts on `S³` by a smooth map, so `Circle` acts on `T*S³` by the
-cotangent lift. -/
+/-- Each element of the circle acts on $`S^3` by a smooth map, so {name}`Circle` acts on
+$`T\cdot S^3` by the cotangent lift. -/
 local instance contMDiffConstSMulSphere : ContMDiffConstSMul (𝓡 3) ∞ Circle S³ :=
   ContMDiffSMul.contMDiffConstSMul (𝓡 1)
 
@@ -236,22 +250,24 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
     ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer (-c • imCircleLieAlgebra)) F)
 
 variable (Ω h) in
-/-- **The Hopf reduced space of `T*S³`.** Let the circle act on `S³` by `z ↦ u z`, with cotangent
-moment map `⟨μ(z, p), ξ⟩ = p(ξ_(S³)(z))`. Its level `μ⁻¹(-c Im ∘ ι_*)` consists of the covectors
-`p` at `z` with `p(i z) = -c`, and the reduced space `T*S³ //_c S¹` of this level, with the atlas
-of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to `T*S²`. The orbit of a covector `p` at
-`z` goes to the covector `p'` at `hopfMap z` with `p + 2c λ_z = p' ∘ d(hopfMap)_z`
-(`TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph_mk`), and the reduced symplectic form
-corresponds to the twisted form `ω + π^* ((c / 2) σ)` of `T*S²`
-(`TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`). This is
-magnetic cotangent reduction along the Hopf map
-(`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`) for the one-form
-`2c λ|S³`, `c` times the Hopf connection.
+/-- *The Hopf reduced space of $`T\cdot S^3`.* Let the circle act on $`S^3` by $`z \mapsto u z`,
+with cotangent moment map $`\langle\mu(z, p), \xi\rangle = p(\xi_{S^3}(z))`. Its level
+$`\mu^{-1}(-c \operatorname{Im} \circ \iota_*)` consists of the covectors $`p` at $`z` with
+$`p(i z) = -c`, and the reduced space $`T^*S^3 /\!/_c S^1` of this level, with the atlas of the
+Marsden–Weinstein–Meyer theorem, is diffeomorphic to $`T\cdot S^2`. The orbit of a covector $`p` at
+$`z` goes to the covector $`p'` at {forward_lean}`hopfMap z` with
+$`p + 2c \lambda_z = p' \circ d(\operatorname{hopfMap})_z`
+({forward}`TauCeti.CotangentBundle.hopfReducedSpaceDiffeomorph_mk`), and the reduced symplectic form
+corresponds to the twisted form $`\omega + \pi^* ((c / 2) \sigma)` of $`T\cdot S^2`
+({forward}`TauCeti.CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm`).
+This is magnetic cotangent reduction along the Hopf map
+({name}`TauCeti.CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph`) for the one-form
+$`2c \lambda|_{S^3}`, {lean}`c` times the Hopf connection.
 
-The hypotheses `h` and `hreg` and the data `n` and `d` are those of the atlas of the
-Marsden–Weinstein–Meyer theorem; `h` and `hreg` hold by
-`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
-`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
+The hypotheses {lean}`h` and {lean}`hreg` and the data {lean}`n` and {lean}`d` are those of the
+atlas of the Marsden–Weinstein–Meyer theorem; {lean}`h` and {lean}`hreg` hold by
+{name}`TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` and
+{name}`TauCeti.CotangentBundle.differential_momentMap_surjective`. -/
 def CotangentBundle.hopfReducedSpaceDiffeomorph (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) :
     haveI := CotangentBundle.properSMul (IG := 𝓡 1) (G := Circle) (I := 𝓡 3) (M := S³)
     letI := h.orbitRelQuotientChartedSpace (-c • imCircleLieAlgebra) hreg hn d
@@ -273,8 +289,9 @@ def CotangentBundle.hopfReducedSpaceDiffeomorph (hΩ : ∀ v w, Ω v w = (⟪v, 
     hreg hn d isSubmersion_hopfMap hopfMap_surjective
     fun _ _ ↦ hopfMap_eq_hopfMap_iff_exists_smul_eq
 
-/-- **The Hopf reduced space sends the orbit of a covector to its magnetic reduced covector**: the
-covector `p'` at `hopfMap z` with `p + 2c λ_z = p' ∘ d(hopfMap)_z`. -/
+/-- *The Hopf reduced space sends the orbit of a covector to its magnetic reduced covector*: the
+covector $`p'` at {forward_lean}`hopfMap z` with
+$`p + 2c \lambda_z = p' \circ d(\operatorname{hopfMap})_z`. -/
 @[simp]
 theorem CotangentBundle.hopfReducedSpaceDiffeomorph_mk (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im)
     (z : h.levelSubMulAction (-c • imCircleLieAlgebra)) :
@@ -286,9 +303,10 @@ theorem CotangentBundle.hopfReducedSpaceDiffeomorph_mk (hΩ : ∀ v w, Ω v w = 
   CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph_mk hreg hn d isSubmersion_hopfMap
     hopfMap_surjective _ z
 
-/-- **The Hopf reduced covector.** The diffeomorphism `T*S³ //_c S¹ ≅ T*S²` sends the orbit of a
-covector `p` at `z` in the level to a covector `p'` at `hopfMap z` with
-`p'(d(hopfMap)_z v) = p(v) + 2c λ_z(v)`; since `d(hopfMap)_z` is onto, this determines `p'`. -/
+/-- *The Hopf reduced covector.* The diffeomorphism $`T^*S^3 /\!/_c S^1 \cong T^*S^2` sends the
+orbit of a covector $`p` at {lean}`z` in the level to a covector $`p'` at {forward_lean}`hopfMap z`
+with $`p'(d(\operatorname{hopfMap})_z v) = p(v) + 2c \lambda_z(v)`; since
+$`d(\operatorname{hopfMap})_z` is onto, this determines $`p'`. -/
 theorem CotangentBundle.hopfReducedSpaceDiffeomorph_mk_snd_apply_mfderiv
     (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) (z : h.levelSubMulAction (-c • imCircleLieAlgebra))
     (v : TangentSpace (𝓡 3) (z : CotangentBundle (𝓡 3) S³).proj) :
@@ -301,12 +319,13 @@ theorem CotangentBundle.hopfReducedSpaceDiffeomorph_mk_snd_apply_mfderiv
   CotangentBundle.magneticOrbitSubmersionReducedSpaceDiffeomorph_mk_snd_apply_mfderiv hreg hn d
     isSubmersion_hopfMap hopfMap_surjective _ z v
 
-/-- **The Hopf reduced space of `T*S³` is `T*S²` with a magnetic term.** The diffeomorphism
-`T*S³ //_c S¹ ≅ T*S²` pulls the twisted form `ω + π^* ((c / 2) σ)` of `T*S²` back to the reduced
-symplectic form `η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with
-`π^* η = i^* ω` for the orbit projection `π` and the inclusion `i` of the level into `T*S³`. The
-magnetic term `(c / 2) σ` is `c` times the curvature of the Hopf connection, and for `c ≠ 0` it is
-not exact (`TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`). -/
+/-- *The Hopf reduced space of $`T\cdot S^3` is $`T\cdot S^2` with a magnetic term.* The
+diffeomorphism $`T^*S^3 /\!/_c S^1 \cong T^*S^2` pulls the twisted form
+$`\omega + \pi^* ((c / 2) \sigma)` of $`T\cdot S^2` back to the reduced symplectic form {lean}`η` of
+the Marsden–Weinstein–Meyer theorem, the form on the reduced space with $`\pi^* \eta = i^* \omega`
+for the orbit projection $`\pi` and the inclusion $`i` of the level into $`T\cdot S^3`. The magnetic
+term $`(c / 2) \sigma` is {lean}`c` times the curvature of the Hopf connection, and for $`c \ne 0`
+it is not exact ({name}`TauCeti.notMem_exactForms_of_mpullback_hopfMap_eq_mextDerivₗ`). -/
 theorem CotangentBundle.mpullback_hopfReducedSpaceDiffeomorph_twistedSymplecticForm
     (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) :
     haveI := CotangentBundle.properSMul (IG := 𝓡 1) (G := Circle) (I := 𝓡 3) (M := S³)

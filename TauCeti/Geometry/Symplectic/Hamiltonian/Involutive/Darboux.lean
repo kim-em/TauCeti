@@ -17,53 +17,59 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Darboux.Momenta
 import TauCeti.Geometry.Symplectic.Hamiltonian.Bracket
 import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux charts in which commuting functions are the momenta
 
-Let `σ` be a symplectic form on a manifold `M` of dimension `2n`, with the conventions
-`ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`, and let `F = (F₁, …, Fₙ) : M → ℝⁿ` be smooth,
-with pairwise Poisson-commuting components near a point `x` and independent differentials at `x`.
-This file proves the case `k = n` of the **Carathéodory–Jacobi–Lie theorem**: near `x` there are
-Darboux coordinates `(q, p)` with momenta `p = F`. Precisely, there is a smooth partial
-diffeomorphism `chart` from `M` to `(ι → ℝ) × (ι → ℝ)` with `chart x = (0, F x)`, second component
-`F`, and pulling `∑ᵢ dqᵢ ∧ dpᵢ` back to `σ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_eq`). No compactness of the levels of
-`F` and no completeness of the Hamiltonian vector fields is needed, in contrast with the local
-action-angle coordinates near a compact regular level.
+Let $`\sigma` be a symplectic form on a manifold $`M` of dimension $`2n`, with the conventions
+$`\iota_{X_f} \sigma = df` and $`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`, and let
+$`F = (F_1, \ldots, F_n) : M \to \mathbb{R}^n` be smooth, with pairwise Poisson-commuting components
+near a point $`x` and independent differentials at $`x`. This file proves the case $`k = n` of the
+*Carathéodory–Jacobi–Lie theorem*: near $`x` there are Darboux coordinates $`(q, p)` with momenta
+$`p = F`. Precisely, there is a smooth partial diffeomorphism $`\operatorname{chart}` from $`M` to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` with $`\operatorname{chart}(x) = (0, F(x))`,
+second component $`F`, and pulling $`\sum_i dq_i \wedge dp_i` back to $`\sigma`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_snd_eq`). No compactness of the
+levels of $`F` and no completeness of the Hamiltonian vector fields is needed, in contrast with the
+local action-angle coordinates near a compact regular level.
 
-The general theorem allows any number `k ≤ n` of functions: `k` smooth functions `F₁, …, F_k`
-which Poisson-commute near `x` and have independent differentials at `x` are the first `k` momenta
-`p₁, …, p_k` of Darboux coordinates near `x`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_castLE_eq`). On a boundaryless Hausdorff
-manifold the family extends to `n` such functions
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`), to which the case `k = n`
-applies. The conjugate coordinates `q_i` are canonical: in any Darboux chart the Hamiltonian vector
-field of the momentum `p_j` is the coordinate field `∂/∂q_j`
-(`PartialDiffeomorph.mvfderiv_hamiltonianVectorField_eq_of_eval₂_eq`): the differential of the
-chart sends `X_{F_i}` to the constant vector `(e_i, 0)`.
+The general theorem allows any number $`k \le n` of functions: $`k` smooth functions
+$`F_1, \ldots, F_k` which Poisson-commute near $`x` and have independent differentials at $`x` are
+the first $`k` momenta $`p_1, \ldots, p_k` of Darboux coordinates near $`x`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_castLE_eq`). On a boundaryless
+Hausdorff manifold the family extends to $`n` such functions
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isRegularPoint_castLE`), to which the case
+$`k = n` applies. The conjugate coordinates $`q_i` are canonical: in any Darboux chart the
+Hamiltonian vector field of the momentum $`p_j` is the coordinate field $`\partial/\partial q_j`
+({forward}`PartialDiffeomorph.mvfderiv_hamiltonianVectorField_eq_of_eval₂_eq`): the differential of
+the chart sends $`X_{F_i}` to the constant vector $`(e_i, 0)`.
 
 The proof has two steps.
 
-* **A flow box.** The Hamiltonian vector fields `X_{Fᵢ}` commute near `x`, since
-  `[X_{Fᵢ}, X_{Fⱼ}] = -X_{{Fᵢ, Fⱼ}}`, and they are independent at `x`. A chart `φ` straightening
-  them to constant vectors `uᵢ`, followed by a linear form `T` with `T uᵢ = eᵢ`, gives the map
-  `y ↦ (T(φ y), F y)`. Its differential sends `X_{Fᵢ}` to `(eᵢ, 0)`, because `dFⱼ(X_{Fᵢ}) =
-  {Fⱼ, Fᵢ} = 0`, and it is injective at `x` because `ker dF_x` is spanned by the `X_{Fᵢ}(x)`. By the
-  inverse function theorem it is a partial diffeomorphism (`TauCeti.SmoothTwoForm.IsSymplectic.`
-  `exists_partialDiffeomorph_mvfderiv_hamiltonianVectorField_eq_of_isInteriorPoint`).
-* **A shear.** In this flow box, `σ` becomes a closed two-form `μ` on `(ι → ℝ) × (ι → ℝ)` with
-  `μ(∂_{tᵢ}, ·) = dcᵢ`, which is `∑ᵢ d(tᵢ + aᵢ(c)) ∧ dcᵢ` near the image of `x`
-  (`TauCeti.exists_apply_eq_sum_of_apply_inl_single_eq_snd`). Composing with the shear
-  `(t, c) ↦ (t - t₀ + a(c), c)` gives the Darboux chart.
+* *A flow box.* The Hamiltonian vector fields $`X_{F_i}` commute near $`x`, since
+  $`[X_{F_i}, X_{F_j}] = -X_{\{F_i, F_j\}}`, and they are independent at $`x`. A chart $`\varphi`
+  straightening them to constant vectors $`u_i`, followed by a linear form $`T` with $`T u_i = e_i`,
+  gives the map $`y \mapsto (T(\varphi y), F y)`. Its differential sends $`X_{F_i}` to $`(e_i, 0)`,
+  because $`dF_j(X_{F_i}) = \{F_j, F_i\} = 0`, and it is injective at $`x` because $`\ker dF_x` is
+  spanned by the $`X_{F_i}(x)`. By the inverse function theorem it is a partial diffeomorphism
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic`.
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_partialDiffeomorph_mvfderiv_hamiltonianVectorField_eq_of_isInteriorPoint)}`exists_partialDiffeomorph_mvfderiv_hamiltonianVectorField_eq_of_isInteriorPoint`).
+* *A shear.* In this flow box, $`\sigma` becomes a closed two-form $`\mu` on
+  $`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` with $`\mu(\partial_{t_i}, \cdot) = dc_i`,
+  which is $`\sum_i d(t_i + a_i(c)) \wedge dc_i` near the image of $`x`
+  ({name}`TauCeti.exists_apply_eq_sum_of_apply_inl_single_eq_snd`). Composing with the shear
+  $`(t, c) \mapsto (t - t_0 + a(c), c)` gives the Darboux chart.
 
 ## References
 
-* P. Libermann and C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, Reidel, 1987,
+* P. Libermann and C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, Reidel, 1987,
   Chapter III (the Carathéodory–Jacobi–Lie theorem).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49 (Liouville's theorem on integrable systems).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 9.46 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 9.46 (the
   canonical form for commuting vector fields).
 -/
 
@@ -85,7 +91,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {σ : SmoothTwoForm I M} {ι : Type*} [Fintype ι] {F : M → ι → ℝ} {x : M}
 
 omit [Fintype ι] in
-/-- The derivative of the shear `(t, c) ↦ (t - t₀ + a(c), c)` of `(ι → ℝ) × (ι → ℝ)`. -/
+/-- The derivative of the shear $`(t, c) \mapsto (t - t_0 + a(c), c)` of
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})`. -/
 private theorem fderiv_shear_apply [Finite ι] {a : (ι → ℝ) → ι → ℝ} {t₀ : ι → ℝ}
     {q : (ι → ℝ) × (ι → ℝ)} (ha : DifferentiableAt ℝ a q.2) (u : (ι → ℝ) × (ι → ℝ)) :
     fderiv ℝ (fun q : (ι → ℝ) × (ι → ℝ) ↦ (q.1 - t₀ + a q.2, q.2)) q u =
@@ -105,9 +112,10 @@ variable (hσ : σ.IsSymplectic) (hF : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ F)
   (hcomm : ∀ i j, ∀ᶠ y in 𝓝 x, σ.poissonBracket (F · i) (F · j) y = 0)
 
 include hσ in
-/-- At a regular point `x` of `n` functions Poisson-commuting at `x` on a `2n`-dimensional
-symplectic manifold, the map `y ↦ (T (g y), F y)` has injective differential as soon as `T ∘ dg_x`
-sends each Hamiltonian vector `X_{Fᵢ}(x)` to `eᵢ`: `ker dF_x` is spanned by these vectors. -/
+/-- At a regular point {lean}`x` of $`n` functions Poisson-commuting at {lean}`x` on a
+$`2n`-dimensional symplectic manifold, the map {lean}`fun y ↦ (T (g y), F y)` has injective
+differential as soon as $`T \circ dg_x` sends each Hamiltonian vector $`X_{F_i}(x)` to $`e_i`:
+$`\ker dF_x` is spanned by these vectors. -/
 private theorem injective_mvfderiv_prodMk [DecidableEq ι]
     (hreg : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x)
     (hcommx : ∀ i j, σ.poissonBracket (F · i) (F · j) x = 0)
@@ -140,11 +148,13 @@ private theorem injective_mvfderiv_prodMk [DecidableEq ι]
   simp [hc]
 
 include hσ hF hcomm in
-/-- **A flow box for commuting Hamiltonians.** Let `σ` be symplectic on a manifold of dimension
-`2n` and let `F : M → (ι → ℝ)`, with `n` components, be smooth, with components Poisson-commuting
-near an interior point `x` and with independent differentials at `x`. Then there is a smooth
-partial diffeomorphism `Φ` from `M` to `(ι → ℝ) × (ι → ℝ)` defined near `x`, with second component
-`F`, sending each Hamiltonian vector field `X_{Fᵢ}` to the constant vector field `(eᵢ, 0)`. -/
+/-- *A flow box for commuting Hamiltonians.* Let {lean}`σ` be symplectic on a manifold of dimension
+$`2n` and let $`F : M \to (\iota \to \mathbb{R})`, with $`n` components, be smooth, with components
+Poisson-commuting near an interior point {lean}`x` and with independent differentials at {lean}`x`.
+Then there is a smooth partial diffeomorphism $`\Phi` from {lean}`M` to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` defined near {lean}`x`, with second
+component {lean}`F`, sending each Hamiltonian vector field $`X_{F_i}` to the constant vector field
+$`(e_i, 0)`. -/
 theorem exists_partialDiffeomorph_mvfderiv_hamiltonianVectorField_eq_of_isInteriorPoint
     [DecidableEq ι] (hx : I.IsInteriorPoint x) (hreg : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x)
     (hdim : 2 * Fintype.card ι = finrank ℝ E) :
@@ -200,10 +210,11 @@ theorem exists_partialDiffeomorph_mvfderiv_hamiltonianVectorField_eq_of_isInteri
   exact interior_subset hyU.2 k i
 
 include hσ in
-/-- **Composing a flow box with a shear.** If a partial diffeomorphism `Φ` defined near `x` has
-second component `F` and pulls `∑ᵢ d(tᵢ + aᵢ(c)) ∧ dcᵢ` back to `σ` near `x`, with `a` vanishing at
-`(Φ x).2`, then the shear `(t, c) ↦ (t - (Φ x).1 + a(c), c)` after `Φ` is a Darboux chart near
-`x` with momenta `F`, sending `x` to `(0, F x)`. -/
+/-- *Composing a flow box with a shear.* If a partial diffeomorphism {lean}`Φ` defined near
+{lean}`x` has second component {lean}`F` and pulls $`\sum_i d(t_i + a_i(c)) \wedge dc_i` back to
+{lean}`σ` near {lean}`x`, with {lean}`a` vanishing at {lean}`(Φ x).2`, then the shear
+{lean}`fun (t, c) ↦ (t - (Φ x).1 + a c, c)` after {lean}`Φ` is a Darboux chart near {lean}`x` with
+momenta {lean}`F`, sending {lean}`x` to {lean}`(0, F x)`. -/
 private theorem exists_darbouxChart_of_shear (hx : I.IsInteriorPoint x)
     (hdim : 2 * Fintype.card ι = finrank ℝ E)
     (Φ : PartialDiffeomorph I 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) M ((ι → ℝ) × (ι → ℝ)) ∞)
@@ -261,12 +272,14 @@ private theorem exists_darbouxChart_of_shear (hx : I.IsInteriorPoint x)
     exact hform' (hcS hy) v w
 
 include hσ hF hcomm in
-/-- **The Carathéodory–Jacobi–Lie theorem for `n` functions, at an interior point.** Let `σ` be a
-symplectic form on a manifold of dimension `2n` and let `F : M → (ι → ℝ)`, with `n` components, be
-smooth, with components Poisson-commuting near an interior point `x` and with independent
-differentials at `x`. Then there are Darboux coordinates near `x` whose momenta are the `Fᵢ`: a
-smooth partial diffeomorphism `chart` from `M` to `(ι → ℝ) × (ι → ℝ)` with `chart x = (0, F x)`
-and second component `F`, pulling the standard form `∑ᵢ dqᵢ ∧ dpᵢ` back to `σ`. -/
+/-- *The Carathéodory–Jacobi–Lie theorem for $`n` functions, at an interior point.* Let {lean}`σ` be
+a symplectic form on a manifold of dimension $`2n` and let $`F : M \to (\iota \to \mathbb{R})`, with
+$`n` components, be smooth, with components Poisson-commuting near an interior point {lean}`x` and
+with independent differentials at {lean}`x`. Then there are Darboux coordinates near {lean}`x` whose
+momenta are the $`F_i`: a smooth partial diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` with $`\operatorname{chart}(x) = (0, F(x))`
+and second component {lean}`F`, pulling the standard form $`\sum_i dq_i \wedge dp_i` back to
+{lean}`σ`. -/
 theorem exists_darbouxChart_snd_eq_of_isInteriorPoint (hx : I.IsInteriorPoint x)
     (hreg : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (hdim : 2 * Fintype.card ι = finrank ℝ E) :
     ∃ chart : PartialDiffeomorph I 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) M ((ι → ℝ) × (ι → ℝ)) ∞,
@@ -312,12 +325,14 @@ theorem exists_darbouxChart_snd_eq_of_isInteriorPoint (hx : I.IsInteriorPoint x)
     fun y hy hyr v w ↦ by rw [← hpull hy, hμa _ hyr]
 
 include hσ hF hcomm in
-/-- **The Carathéodory–Jacobi–Lie theorem for `n` functions.** On a boundaryless symplectic
-manifold of dimension `2n`, let `F : M → (ι → ℝ)`, with `n` components, be smooth, with components
-Poisson-commuting near `x` and with independent differentials at `x`. Then there are Darboux
-coordinates near `x` whose momenta are the `Fᵢ`: a smooth partial diffeomorphism `chart` from `M`
-to `(ι → ℝ) × (ι → ℝ)` with `chart x = (0, F x)` and second component `F`, pulling the standard form
-`∑ᵢ dqᵢ ∧ dpᵢ` back to `σ`. -/
+/-- *The Carathéodory–Jacobi–Lie theorem for $`n` functions.* On a boundaryless symplectic manifold
+of dimension $`2n`, let $`F : M \to (\iota \to \mathbb{R})`, with $`n` components, be smooth, with
+components Poisson-commuting near {lean}`x` and with independent differentials at {lean}`x`. Then
+there are Darboux coordinates near {lean}`x` whose momenta are the $`F_i`: a smooth partial
+diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` with $`\operatorname{chart}(x) = (0, F(x))`
+and second component {lean}`F`, pulling the standard form $`\sum_i dq_i \wedge dp_i` back to
+{lean}`σ`. -/
 theorem exists_darbouxChart_snd_eq [BoundarylessManifold I M]
     (hreg : IsRegularPoint I 𝓘(ℝ, ι → ℝ) F x) (hdim : 2 * Fintype.card ι = finrank ℝ E) :
     ∃ chart : PartialDiffeomorph I 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) M ((ι → ℝ) × (ι → ℝ)) ∞,
@@ -327,11 +342,12 @@ theorem exists_darbouxChart_snd_eq [BoundarylessManifold I M]
     hreg hdim
 
 omit [FiniteDimensional ℝ E] in
-/-- **In a Darboux chart, the Hamiltonian vector field of a momentum is the conjugate coordinate
-field.** Let `chart` be a smooth partial diffeomorphism from `M` to `(ι → ℝ) × (ι → ℝ)` pulling the
-standard form `∑ᵢ dqᵢ ∧ dpᵢ` back to `σ` at a point `y` of its source. If a function `f` agrees
-near `y` with the momentum `p_j`, then the Hamiltonian vector field of `f` at `y` is sent to
-`(e_j, 0)`: in the chart, `X_f = ∂/∂q_j`. -/
+/-- *In a Darboux chart, the Hamiltonian vector field of a momentum is the conjugate coordinate
+field.* Let {lean}`chart` be a smooth partial diffeomorphism from {lean}`M` to
+$`(\iota \to \mathbb{R}) \times (\iota \to \mathbb{R})` pulling the standard form
+$`\sum_i dq_i \wedge dp_i` back to {lean}`σ` at a point {lean}`y` of its source. If a function
+{lean}`f` agrees near {lean}`y` with the momentum $`p_j`, then the Hamiltonian vector field of
+{lean}`f` at {lean}`y` is sent to $`(e_j, 0)`: in the chart, $`X_f = \partial/\partial q_j`. -/
 theorem _root_.PartialDiffeomorph.mvfderiv_hamiltonianVectorField_eq_of_eval₂_eq
     [DecidableEq ι]
     (chart : PartialDiffeomorph I 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) M ((ι → ℝ) × (ι → ℝ)) ∞) {y : M}
@@ -367,14 +383,15 @@ theorem _root_.PartialDiffeomorph.mvfderiv_hamiltonianVectorField_eq_of_eval₂_
   simp [hp, Pi.single_apply]
 
 include hσ in
-/-- **The Carathéodory–Jacobi–Lie theorem.** On a boundaryless Hausdorff symplectic manifold of
-dimension `2n`, let `F₁, …, F_k` be smooth functions, `k ≤ n`, which pairwise Poisson-commute near
-`x` and have independent differentials at `x`. Then they are the first `k` momenta of Darboux
-coordinates near `x`: there is a smooth partial diffeomorphism `chart` from `M` to
-`(Fin n → ℝ) × (Fin n → ℝ)`, with `x` in its source and `(chart x).1 = 0`, whose momentum
-coordinates `p_i` for `i < k` are the `F_i`, and which pulls the standard form `∑ᵢ dqᵢ ∧ dpᵢ`
-back to `σ`. The conjugate coordinates `q_i` are canonical: in the chart, the Hamiltonian vector
-field of each `F_i` is the coordinate field `∂/∂q_i`. -/
+/-- *The Carathéodory–Jacobi–Lie theorem.* On a boundaryless Hausdorff symplectic manifold of
+dimension $`2n`, let $`F_1, \ldots, F_k` be smooth functions, $`k \le n`, which pairwise
+Poisson-commute near {lean}`x` and have independent differentials at {lean}`x`. Then they are the
+first {lean}`k` momenta of Darboux coordinates near {lean}`x`: there is a smooth partial
+diffeomorphism $`\operatorname{chart}` from {lean}`M` to {lean}`(Fin n → ℝ) × (Fin n → ℝ)`, with
+{lean}`x` in its source and $`(\operatorname{chart}(x))_1 = 0`, whose momentum coordinates $`p_i`
+for $`i < k` are the $`F_i`, and which pulls the standard form $`\sum_i dq_i \wedge dp_i` back to
+{lean}`σ`. The conjugate coordinates $`q_i` are canonical: in the chart, the Hamiltonian vector
+field of each $`F_i` is the coordinate field $`\partial/\partial q_i`. -/
 theorem exists_darbouxChart_castLE_eq [BoundarylessManifold I M] [T2Space M] {n k : ℕ}
     (hdim : 2 * n = finrank ℝ E) (hkn : k ≤ n) {F : M → Fin k → ℝ}
     (hF : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ F)

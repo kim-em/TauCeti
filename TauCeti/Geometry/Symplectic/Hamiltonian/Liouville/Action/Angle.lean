@@ -6,91 +6,108 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle map and its pullback of the symplectic form
 
-Let `σ` be a symplectic form on a boundaryless manifold `M`, and let `F : M → (ι → ℝ)` be a smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. Their flows generate an action
-`v • y` of `ι → ℝ` on `M` (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
+Let $`\sigma` be a symplectic form on a boundaryless manifold $`M`, and let
+$`F : M \to (\iota \to \mathbb{R})` be a smooth family of pairwise Poisson-commuting functions with
+complete Hamiltonian vector fields, with the conventions $`\iota_{X_f} \sigma = df` and
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`. Their flows generate an action $`v \cdot y` of
+$`\iota \to \mathbb{R}` on $`M` ({name}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`).
 
 ## Moving a section by the flow action
 
-For a section `s` of `F`, so that `F ∘ s = id`, moving `s` by a map `h : (ι → ℝ) → (ι → ℝ)`
-changes `s^* σ` by the exact form `∑ᵢ dhᵢ ∧ dcᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`); the moved map
-`h • s` is again a section. Choosing `h` with `∑ᵢ dhᵢ ∧ dcᵢ = -s^* σ` therefore turns `s` into an
-isotropic section, `s^* σ = 0`, which is Lagrangian when `M` has dimension `2 |ι|`.
+For a section $`s` of $`F`, so that $`F \circ s = id`, moving $`s` by a map
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` changes $`s^* \sigma` by the exact form
+$`\sum_i dh_i \wedge dc_i`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`); the moved
+map $`h \cdot s` is again a section. Choosing $`h` with $`\sum_i dh_i \wedge dc_i = -s^* \sigma`
+therefore turns $`s` into an isotropic section, $`s^* \sigma = 0`, which is Lagrangian when $`M` has
+dimension $`2 |\iota|`.
 
 ## The angle map
 
-Let `λ⁽ⁱ⁾` be a family of periods along `s`, `λ⁽ⁱ⁾(c) • s(c) = s(c)`, and let `A` be action
-variables for it, `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`). The
-**angle map** (`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) is
+Let $`\lambda^{(i)}` be a family of periods along $`s`, $`\lambda^{(i)}(c) \cdot s(c) = s(c)`, and
+let $`A` be action variables for it, $`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_isLocalDiffeomorphAt_action_of_isCompact`). The
+*angle map* ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`) is
 
-`Ψ(θ, c) = (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)`.
+$`\Psi(\theta, c) = \left(\sum_i (\theta_i / 2\pi) \lambda^{(i)}(c)\right) \cdot s(c)`.
 
-It maps `(θ, c)` into the level `F⁻¹(c)`, and it is `2π`-periodic in each angle `θᵢ`. More
-generally, the Hamiltonian flows translate the angles: moving `Ψ(θ, c)` by `∑ᵢ wᵢ λ⁽ⁱ⁾(c)` adds
-`2π w` to them. When the `λ⁽ⁱ⁾(c)` are a basis of the period lattice of `s(c)`, two angles have the
-same image exactly when they differ by `2π ℤ^ι`, so `θ ↦ Ψ(θ, c)` descends to an injective map from
-the torus `(ℝ / 2πℤ)^ι`; for a section `s`, points of different levels never have the same image.
-Since the period one-forms `∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` are closed, the pullback of `σ` along
-`Ψ` is
+It maps $`(\theta, c)` into the level $`F^{-1}(c)`, and it is $`2\pi`-periodic in each angle
+$`\theta_i`. More generally, the Hamiltonian flows translate the angles: moving $`\Psi(\theta, c)`
+by $`\sum_i w_i \lambda^{(i)}(c)` adds $`2\pi w` to them. When the $`\lambda^{(i)}(c)` are a basis
+of the period lattice of $`s(c)`, two angles have the same image exactly when they differ by
+$`2\pi \mathbb{Z}^{\iota}`, so $`\theta \mapsto \Psi(\theta, c)` descends to an injective map from
+the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`; for a section $`s`, points of different levels
+never have the same image. Since the period one-forms $`\sum_j \lambda^{(i)}_j \, dc_j` are closed,
+the pullback of $`\sigma` along $`\Psi` is
 
-`Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ + s^* σ`
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i + s^* \sigma`
 
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`), and for an isotropic section `s`
-it is `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ`. Reading this as the Liouville–Arnold normal form
-`σ = ∑ᵢ dθᵢ ∧ dIᵢ` needs `(θ, c) ↦ Ψ(θ, c)` to be a local diffeomorphism, so that `(θ, A)` are
-coordinates; this is proved in `TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Chart`.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`), and for an isotropic section
+$`s` it is $`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i`. Reading this as the Liouville–Arnold
+normal form $`\sigma = \sum_i d\theta_i \wedge dI_i` needs $`(\theta, c) \mapsto \Psi(\theta, c)` to
+be a local diffeomorphism, so that $`(\theta, A)` are coordinates; this is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Chart`.
 
 ## Action-angle coordinates
 
-Writing the values as `c = g(I)` for a local right inverse `g` of the action map `A`, the map
-`(θ, I) ↦ Ψ(θ, g I)` pulls `σ` back to
+Writing the values as $`c = g(I)` for a local right inverse $`g` of the action map $`A`, the map
+$`(\theta, I) \mapsto \Psi(\theta, g I)` pulls $`\sigma` back to
 
-`∑ᵢ dθᵢ ∧ dIᵢ + (s ∘ g)^* σ`
+$`\sum_i d\theta_i \wedge dI_i + (s \circ g)^* \sigma`
 
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap`), which is
-`∑ᵢ dθᵢ ∧ dIᵢ` when `s` is isotropic: in the parameters `(θ, I)` the pullback of `σ` is the
-standard form.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap`), which is
+$`\sum_i d\theta_i \wedge dI_i` when $`s` is isotropic: in the parameters $`(\theta, I)` the
+pullback of $`\sigma` is the standard form.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.angleMap`: the angle map `(θ, c) ↦ Ψ(θ, c)`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap`: the angle map
+  $`(\theta, c) \mapsto \Psi(\theta, c)`.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsSymplectic`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`:
 
-* `apply_angleMap`, `contMDiffOn_angleMap`, `mdifferentiableAt_angleMap`: the angle map takes
-  values in the levels of `F`, it is smooth, and it is differentiable wherever `s` and the
-  `λ⁽ⁱ⁾` are.
-* `angleMap_add_two_pi_mul_intCast`, `angleMap_eq_angleMap_iff`: the angle map is `2π`-periodic in
-  the angles, and injective modulo `2π ℤ^ι` for a basis of periods.
-* `hamiltonianFlowAction_apply_angleMap`, `hamiltonianFlowAction_apply_angleMap_of_fderiv`: the
-  Hamiltonian flows act on the angles by translations.
-* `angleMap_eq_angleMap_iff_of_section`: for a section, the angle map is injective modulo
-  `2π ℤ^ι` across levels.
-* `range_angleMap`: for a basis of periods, the angles sweep out the whole orbit of `s c` under
-  the Hamiltonian flow action.
-* `eval₂_mfderiv_angleMap`: `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ + s^* σ`.
-* `eval₂_mfderiv_angleMap_of_eval₂_eq_zero`: `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ` for an isotropic section.
-* `eval₂_mfderiv_angleMap_comp_prodMap`: in the parameters `(θ, I)`, with `c = g(I)` for a local
-  right inverse `g` of `A`, the pullback of `σ` is `∑ᵢ dθᵢ ∧ dIᵢ + (s ∘ g)^* σ`;
-  `eval₂_mfderiv_angleMap_comp_prodMap_of_eval₂_eq_zero`: for an isotropic section, it is
-  `∑ᵢ dθᵢ ∧ dIᵢ`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.apply_angleMap)}`apply_angleMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.contMDiffOn_angleMap)}`contMDiffOn_angleMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.mdifferentiableAt_angleMap)}`mdifferentiableAt_angleMap`:
+  the angle map takes values in the levels of $`F`, it is smooth, and it is differentiable wherever
+  $`s` and the $`\lambda^{(i)}` are.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.angleMap_add_two_pi_mul_intCast)}`angleMap_add_two_pi_mul_intCast`,
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.angleMap_eq_angleMap_iff)}`angleMap_eq_angleMap_iff`:
+  the angle map is $`2\pi`-periodic in the angles, and injective modulo $`2\pi \mathbb{Z}^{\iota}`
+  for a basis of periods.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_angleMap)}`hamiltonianFlowAction_apply_angleMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_angleMap_of_fderiv)}`hamiltonianFlowAction_apply_angleMap_of_fderiv`:
+  the Hamiltonian flows act on the angles by translations.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.angleMap_eq_angleMap_iff_of_section)}`angleMap_eq_angleMap_iff_of_section`:
+  for a section, the angle map is injective modulo $`2\pi \mathbb{Z}^{\iota}` across levels.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.range_angleMap)}`range_angleMap`: for a basis
+  of periods, the angles sweep out the whole orbit of $`s(c)` under the Hamiltonian flow action.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap)}`eval₂_mfderiv_angleMap`:
+  $`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i + s^* \sigma`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_of_eval₂_eq_zero)}`eval₂_mfderiv_angleMap_of_eval₂_eq_zero`:
+  $`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i` for an isotropic section.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap)}`eval₂_mfderiv_angleMap_comp_prodMap`:
+  in the parameters $`(\theta, I)`, with $`c = g(I)` for a local right inverse $`g` of $`A`, the
+  pullback of $`\sigma` is $`\sum_i d\theta_i \wedge dI_i + (s \circ g)^* \sigma`;
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap_of_eval₂_eq_zero)}`eval₂_mfderiv_angleMap_comp_prodMap_of_eval₂_eq_zero`:
+  for an isotropic section, it is $`\sum_i d\theta_i \wedge dI_i`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (action-angle variables).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706 (Lagrangian sections and the symplectic form in action-angle coordinates).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.4.
 -/
 
@@ -118,15 +135,16 @@ include hσ hF hcomm hc
 
 /-! ### The angle map -/
 
-/-- The **angle map** of a map `s : (ι → ℝ) → M` and a family of vectors `λ⁽ⁱ⁾(c)`, `i : ι`,
-depending on `c : ι → ℝ`:
+/-- The *angle map* of a map $`s : (\iota \to \mathbb{R}) \to M` and a family of vectors
+$`\lambda^{(i)}(c)`, $`i : \iota`, depending on $`c : \iota \to \mathbb{R}`:
 
-`(θ, c) ↦ (∑ᵢ (θᵢ / 2π) λ⁽ⁱ⁾(c)) • s(c)`.
+$`(\theta, c) \mapsto \left(\sum_i (\theta_i / 2\pi) \lambda^{(i)}(c)\right) \cdot s(c)`.
 
-When `s` is a section of `F` and the `λ⁽ⁱ⁾` are periods along it, this map is `2π`-periodic in
-each angle `θᵢ` (`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_add_two_pi_mul_intCast`), and it pulls
-`σ` back to `∑ᵢ dθᵢ ∧ dAᵢ + s^* σ` for action variables `A`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`). -/
+When {lean}`s` is a section of {lean}`F` and the $`\lambda^{(i)}` are periods along it, this map is
+$`2\pi`-periodic in each angle $`\theta_i`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.angleMap_add_two_pi_mul_intCast`), and it pulls
+{lean}`σ` back to $`\sum_i d\theta_i \wedge dA_i + s^* \sigma` for action variables $`A`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`). -/
 noncomputable def angleMap (s : (ι → ℝ) → M) (p : ι → (ι → ℝ) → ι → ℝ) (q : (ι → ℝ) × (ι → ℝ)) :
     M :=
   (hσ.hamiltonianFlowAction hF hcomm hc (∑ i, ((2 * π)⁻¹ * q.1 i) • p i q.2)).toMul (s q.2)
@@ -138,14 +156,16 @@ theorem angleMap_apply (q : (ι → ℝ) × (ι → ℝ)) :
       (hσ.hamiltonianFlowAction hF hcomm hc (∑ i, ((2 * π)⁻¹ * q.1 i) • p i q.2)).toMul (s q.2) :=
   (rfl)
 
-/-- The angle map takes values in the levels of `F`: `F (Ψ(θ, c)) = F (s c)`. In particular, for a
-section `s` of `F` near `c`, the angle map sends `(θ, c)` into the level `F⁻¹(c)`. -/
+/-- The angle map takes values in the levels of {lean}`F`: $`F(\Psi(\theta, c)) = F(s(c))`. In
+particular, for a section {lean}`s` of {lean}`F` near $`c`, the angle map sends $`(\theta, c)` into
+the level $`F^{-1}(c)`. -/
 theorem apply_angleMap (q : (ι → ℝ) × (ι → ℝ)) :
     F (hσ.angleMap hF hcomm hc s p q) = F (s q.2) :=
   hσ.apply_hamiltonianFlowAction hF hcomm hc _ _
 
-/-- **The angle map is `2π`-periodic in the angles.** If the `λ⁽ⁱ⁾(c)` are periods of `s c`, then
-shifting the angles by `2π m`, `m ∈ ℤ^ι`, does not change the image. -/
+/-- *The angle map is $`2\pi`-periodic in the angles.* If the $`\lambda^{(i)}(c)` are periods of
+{lean}`s c`, then shifting the angles by $`2\pi m`, $`m \in \mathbb{Z}^{\iota}`, does not change the
+image. -/
 theorem angleMap_add_two_pi_mul_intCast
     (hp : ∀ i, p i c ∈ hσ.hamiltonianFlowStabilizer hF hcomm hc (s c)) (θ : ι → ℝ)
     (m : ι → ℤ) :
@@ -162,8 +182,8 @@ theorem angleMap_add_two_pi_mul_intCast
   rw [angleMap_apply, angleMap_apply, hsum, hσ.hamiltonianFlowAction_add_apply hF hcomm hc,
     (hσ.mem_hamiltonianFlowStabilizer hF hcomm hc).1 hmem]
 
-/-- **The Hamiltonian flows translate the angles.** Moving `Ψ(θ, c)` by the combination
-`∑ᵢ wᵢ λ⁽ⁱ⁾(c)` of the vectors `λ⁽ⁱ⁾(c)` adds `2π w` to the angles. -/
+/-- *The Hamiltonian flows translate the angles.* Moving $`\Psi(\theta, c)` by the combination
+$`\sum_i w_i \lambda^{(i)}(c)` of the vectors $`\lambda^{(i)}(c)` adds $`2\pi w` to the angles. -/
 theorem hamiltonianFlowAction_apply_angleMap (θ w : ι → ℝ) :
     (hσ.hamiltonianFlowAction hF hcomm hc (∑ i, w i • p i c)).toMul
         (hσ.angleMap hF hcomm hc s p (θ, c)) =
@@ -179,13 +199,16 @@ theorem hamiltonianFlowAction_apply_angleMap (θ w : ι → ℝ) :
     ring
   rw [angleMap_apply, angleMap_apply, ← hσ.hamiltonianFlowAction_add_apply hF hcomm hc, hsum]
 
-/-- **The Hamiltonian flows in action-angle coordinates.** Let `A` be action variables at `c`,
-`dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`. If `∑ᵢ uᵢ dAᵢ = v ⬝ᵥ dc` at `c`, then moving `Ψ(θ, c)` by `v`
-adds `u` to the angles.
+/-- *The Hamiltonian flows in action-angle coordinates.* Let {lean}`A` be action variables at
+{lean}`c`, $`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`. If
+$`\sum_i u_i \, dA_i = v \cdot dc` at {lean}`c`, then moving $`\Psi(\theta, c)` by {lean}`v` adds
+{lean}`u` to the angles.
 
-For a Hamiltonian `H = h ∘ F`, whose Hamiltonian vector field is `∑ⱼ (∂ⱼ h) X_{Fⱼ}`, the vector `v`
-is the gradient of `h` at `c`. Writing `h = K ∘ A`, the condition says that `uᵢ = ∂K / ∂Iᵢ`, so
-this is the integrated form of `X_H = ∑ᵢ (∂K / ∂Iᵢ) ∂_{θᵢ}`. -/
+For a Hamiltonian $`H = h \circ F`, whose Hamiltonian vector field is
+$`\sum_j (\partial_j h) X_{F_j}`, the vector {lean}`v` is the gradient of $`h` at {lean}`c`. Writing
+$`h = K \circ A`, the condition says that $`u_i = \partial K / \partial I_i`, so this is the
+integrated form of $`X_H = \sum_i (\partial K / \partial I_i) \partial_{\theta_i}`.
+-/
 theorem hamiltonianFlowAction_apply_angleMap_of_fderiv {A : (ι → ℝ) → ι → ℝ}
     (hA : ∀ i, HasFDerivAt (fun c ↦ A c i)
       ((2 * π)⁻¹ • ∑ j, p i c j • (proj j : (ι → ℝ) →L[ℝ] ℝ)) c)
@@ -209,10 +232,11 @@ theorem hamiltonianFlowAction_apply_angleMap_of_fderiv {A : (ι → ℝ) → ι 
     field_simp
   rw [hθ, ← hσ.hamiltonianFlowAction_apply_angleMap hF hcomm hc, hv]
 
-/-- **The angle map is injective modulo `2π ℤ^ι`.** If the `λ⁽ⁱ⁾(c)` are linearly independent and
-generate the period lattice of `s c`, then two angles have the same image under the angle map
-exactly when they differ by `2π m` for some `m ∈ ℤ^ι`. Thus `θ ↦ Ψ(θ, c)` descends to an injective
-map from the torus `(ℝ / 2πℤ)^ι`. -/
+/-- *The angle map is injective modulo $`2\pi \mathbb{Z}^{\iota}`.* If the $`\lambda^{(i)}(c)` are
+linearly independent and generate the period lattice of {lean}`s c`, then two angles have the same
+image under the angle map exactly when they differ by $`2\pi m` for some
+$`m \in \mathbb{Z}^{\iota}`. Thus $`\theta \mapsto \Psi(\theta, c)` descends to an injective map
+from the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. -/
 theorem angleMap_eq_angleMap_iff (hli : LinearIndependent ℝ fun i ↦ p i c)
     (hcl : hσ.hamiltonianFlowStabilizer hF hcomm hc (s c) =
       AddSubgroup.closure (range fun i ↦ p i c)) {θ θ' : ι → ℝ} :
@@ -240,9 +264,11 @@ theorem angleMap_eq_angleMap_iff (hli : LinearIndependent ℝ fun i ↦ p i c)
     rw [Pi.add_apply, add_sub_cancel_left, ← mul_assoc, inv_mul_cancel₀ h2π, one_mul,
       Int.cast_smul_eq_zsmul]
 
-/-- **The angle map is injective modulo `2πℤ^ι` across levels.** Let `s c` and `s c'` lie in the
-levels `c` and `c'` of `F`, and let the `λ⁽ⁱ⁾(c)` be linearly independent and generate the period
-lattice of `s c`. Then `Ψ(θ, c) = Ψ(θ', c')` exactly when `c' = c` and `θ' - θ ∈ 2πℤ^ι`. -/
+/-- *The angle map is injective modulo $`2\pi\mathbb{Z}^{\iota}` across levels.* Let {lean}`s c` and
+{lean}`s c'` lie in the levels {lean}`c` and {lean}`c'` of {lean}`F`, and let the
+$`\lambda^{(i)}(c)` be linearly independent and generate the period lattice of {lean}`s c`. Then
+$`\Psi(\theta, c) = \Psi(\theta', c')` exactly when $`c' = c` and
+$`\theta' - \theta \in 2\pi\mathbb{Z}^{\iota}`. -/
 theorem angleMap_eq_angleMap_iff_of_section {c' : ι → ℝ} (hFc : F (s c) = c)
     (hFc' : F (s c') = c') (hli : LinearIndependent ℝ fun i ↦ p i c)
     (hcl : hσ.hamiltonianFlowStabilizer hF hcomm hc (s c) =
@@ -259,9 +285,9 @@ theorem angleMap_eq_angleMap_iff_of_section {c' : ι → ℝ} (hFc : F (s c) = c
   · rintro ⟨rfl, h⟩
     exact (hσ.angleMap_eq_angleMap_iff hF hcomm hc hli hcl).2 h
 
-/-- **The angle map sweeps out the orbit.** If the `λ⁽ⁱ⁾(c)` are linearly independent, so a basis
-of `ι → ℝ`, then the angles `θ ↦ Ψ(θ, c)` reach every point `v • s(c)` of the orbit of `s c` under
-the Hamiltonian flow action. -/
+/-- *The angle map sweeps out the orbit.* If the $`\lambda^{(i)}(c)` are linearly independent, so a
+basis of $`\iota \to \mathbb{R}`, then the angles $`\theta \mapsto \Psi(\theta, c)` reach every
+point $`v \cdot s(c)` of the orbit of {lean}`s c` under the Hamiltonian flow action. -/
 theorem range_angleMap (hli : LinearIndependent ℝ fun i ↦ p i c) :
     range (fun θ ↦ hσ.angleMap hF hcomm hc s p (θ, c)) =
       range fun v ↦ (hσ.hamiltonianFlowAction hF hcomm hc v).toMul (s c) := by
@@ -274,8 +300,8 @@ theorem range_angleMap (hli : LinearIndependent ℝ fun i ↦ p i c) :
   have h2π : (2 * π) ≠ 0 := by positivity
   simp only [angleMap_apply, ← mul_assoc, inv_mul_cancel₀ h2π, one_mul, ha]
 
-/-- **The angle map is smooth.** If `s` and the `λ⁽ⁱ⁾` are smooth on `t`, the angle map is smooth
-on `(ι → ℝ) × t`. -/
+/-- *The angle map is smooth.* If {lean}`s` and the $`\lambda^{(i)}` are smooth on {lean}`t`, the
+angle map is smooth on $`(\iota \to \mathbb{R}) \times t`. -/
 theorem contMDiffOn_angleMap {t : Set (ι → ℝ)} (hs : ContMDiffOn 𝓘(ℝ, ι → ℝ) I ∞ s t)
     (hp : ∀ i, ContDiffOn ℝ ∞ (p i) t) :
     ContMDiffOn 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) I ∞ (hσ.angleMap hF hcomm hc s p) (univ ×ˢ t) := by
@@ -291,16 +317,18 @@ theorem contMDiffOn_angleMap {t : Set (ι → ℝ)} (hs : ContMDiffOn 𝓘(ℝ, 
   exact (hσ.contMDiff_hamiltonianFlowAction_uncurry hF hcomm hc).comp_contMDiffOn
     (hu.contMDiffOn.prodMk hsn)
 
-/-- **The pullback of `σ` along the angle map.** Let `s` be a section of `F` near `c`,
-differentiable at `c`, let the `λ⁽ⁱ⁾`, differentiable at `c`, be periods along it near `c`, and
-let `A` be action variables for them at `c`, `dAᵢ = (2π)⁻¹ ∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ`. Then at `(θ, c)` the
-angle map pulls `σ` back to
+/-- *The pullback of {lean}`σ` along the angle map.* Let {lean}`s` be a section of {lean}`F` near
+{lean}`c`, differentiable at {lean}`c`, let the $`\lambda^{(i)}`, differentiable at {lean}`c`, be
+periods along it near {lean}`c`, and let {lean}`A` be action variables for them at {lean}`c`,
+$`dA_i = (2\pi)^{-1} \sum_j \lambda^{(i)}_j \, dc_j`. Then at $`(\theta, c)` the angle map pulls
+{lean}`σ` back to
 
-`Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ + s^* σ`.
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i + s^* \sigma`.
 
-The terms coming from the variation of the periods with `c` cancel because the period one-forms
-`∑ⱼ λ⁽ⁱ⁾ⱼ dcⱼ` are closed
-(`TauCeti.SmoothTwoForm.IsSymplectic.fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`). -/
+The terms coming from the variation of the periods with {lean}`c` cancel because the period
+one-forms $`\sum_j \lambda^{(i)}_j \, dc_j` are closed
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.fderiv_dotProduct_comm_of_mem_hamiltonianFlowStabilizer`).
+-/
 theorem eval₂_mfderiv_angleMap {A : (ι → ℝ) → ι → ℝ}
     (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c) (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hp : ∀ i, DifferentiableAt ℝ (p i) c)
@@ -366,13 +394,14 @@ theorem eval₂_mfderiv_angleMap {A : (ι → ℝ) → ι → ℝ}
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- **The angle map of an isotropic section.** If, in addition to the hypotheses of
-`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`, the section `s` is isotropic at `c`,
-`s^* σ = 0`, then the angle map pulls `σ` back to `Ψ^* σ = ∑ᵢ dθᵢ ∧ dAᵢ` at `(θ, c)`. Since `Ψ`
-is a local diffeomorphism for independent periods
-(`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_angleMap`), `(θ, A)` are coordinates,
-and this gives the Liouville–Arnold normal form `σ = ∑ᵢ dθᵢ ∧ dIᵢ` in the angles `θᵢ` and the
-actions `Iᵢ = Aᵢ`. -/
+/-- *The angle map of an isotropic section.* If, in addition to the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`, the section {lean}`s` is
+isotropic at {lean}`c`, $`s^* \sigma = 0`, then the angle map pulls {lean}`σ` back to
+$`\Psi^* \sigma = \sum_i d\theta_i \wedge dA_i` at $`(\theta, c)`. Since $`\Psi` is a local
+diffeomorphism for independent periods
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Action.Chart")}`TauCeti.SmoothTwoForm.IsSymplectic.isLocalDiffeomorphAt_angleMap`),
+$`(\theta, A)` are coordinates, and this gives the Liouville–Arnold normal form
+$`\sigma = \sum_i d\theta_i \wedge dI_i` in the angles $`\theta_i` and the actions $`I_i = A_i`. -/
 theorem eval₂_mfderiv_angleMap_of_eval₂_eq_zero {A : (ι → ℝ) → ι → ℝ}
     (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c) (hFs : ∀ᶠ c' in 𝓝 c, F (s c') = c')
     (hL : ∀ b b', SmoothBundleForm.eval₂ σ (s c) (mfderiv 𝓘(ℝ, ι → ℝ) I s c b)
@@ -389,7 +418,8 @@ theorem eval₂_mfderiv_angleMap_of_eval₂_eq_zero {A : (ι → ℝ) → ι →
   rw [hσ.eval₂_mfderiv_angleMap hF hcomm hc hs hFs hp hps hA]
   exact add_eq_left.2 (hL b b')
 
-/-- The angle map is differentiable at `(θ, c)` if `s` and the `λ⁽ⁱ⁾` are differentiable at `c`. -/
+/-- The angle map is differentiable at $`(\theta, c)` if {lean}`s` and the $`\lambda^{(i)}` are
+differentiable at {lean}`c`. -/
 theorem mdifferentiableAt_angleMap (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s c)
     (hp : ∀ i, DifferentiableAt ℝ (p i) c) (θ : ι → ℝ) :
     MDifferentiableAt 𝓘(ℝ, (ι → ℝ) × (ι → ℝ)) I (hσ.angleMap hF hcomm hc s p) (θ, c) := by
@@ -402,12 +432,12 @@ theorem mdifferentiableAt_angleMap (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ)
   exact ((hσ.contMDiff_hamiltonianFlowAction_uncurry hF hcomm hc).mdifferentiableAt (by simp)).comp
     (θ, c) (hu.mdifferentiableAt.prodMk (hs.comp (θ, c) differentiableAt_snd.mdifferentiableAt))
 
-/-- **The pullback of `σ` in action-angle coordinates.** In the setting of
-`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`, let `g` be a local right inverse of
-the action map `A` near `y`, with derivative `G` at `y`. Then at `(θ, y)` the map
-`(θ, I) ↦ Ψ(θ, g I)` pulls `σ` back to
+/-- *The pullback of {lean}`σ` in action-angle coordinates.* In the setting of
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap`, let {lean}`g` be a local right
+inverse of the action map {lean}`A` near {lean}`y`, with derivative {lean}`G` at {lean}`y`. Then at
+$`(\theta, y)` the map $`(\theta, I) \mapsto \Psi(\theta, g I)` pulls {lean}`σ` back to
 
-`∑ᵢ dθᵢ ∧ dIᵢ + (s ∘ g)^* σ`. -/
+$`\sum_i d\theta_i \wedge dI_i + (s \circ g)^* \sigma`. -/
 theorem eval₂_mfderiv_angleMap_comp_prodMap {A g : (ι → ℝ) → ι → ℝ}
     {G : (ι → ℝ) →L[ℝ] ι → ℝ} {y : ι → ℝ} (hg : HasFDerivAt g G y)
     (hAg : ∀ᶠ y' in 𝓝 y, A (g y') = y') (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s (g y))
@@ -446,10 +476,13 @@ theorem eval₂_mfderiv_angleMap_comp_prodMap {A g : (ι → ℝ) → ι → ℝ
   rw [hR, hR, hσ.eval₂_mfderiv_angleMap hF hcomm hc hs hFs hp hps hA]
   simp only [hAG, dotProduct, Finset.sum_sub_distrib]
 
-/-- **The pullback of `σ` in action-angle coordinates for an isotropic section.** If, in addition
-to the hypotheses of `TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap`, the
-section `s` is isotropic at `g y`, then at `(θ, y)` the map `(θ, I) ↦ Ψ(θ, g I)` pulls `σ` back
-to the standard form `∑ᵢ dθᵢ ∧ dIᵢ`. -/
+/-- *The pullback of {lean}`σ` in action-angle coordinates for an isotropic section.* If, in
+addition to the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_angleMap_comp_prodMap`, the section
+{lean}`s` is isotropic at {lean}`g y`, then at $`(\theta, y)` the map
+$`(\theta, I) \mapsto \Psi(\theta, g I)` pulls {lean}`σ` back to the standard form
+$`\sum_i d\theta_i \wedge dI_i`.
+-/
 theorem eval₂_mfderiv_angleMap_comp_prodMap_of_eval₂_eq_zero {A g : (ι → ℝ) → ι → ℝ}
     {G : (ι → ℝ) →L[ℝ] ι → ℝ} {y : ι → ℝ} (hg : HasFDerivAt g G y)
     (hAg : ∀ᶠ y' in 𝓝 y, A (g y') = y') (hs : MDifferentiableAt 𝓘(ℝ, ι → ℝ) I s (g y))
