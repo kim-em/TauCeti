@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 public import Mathlib.Data.Pi.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence algebras of finite products
 
-For a finite family of locally finite partial orders `α i`, the incidence algebra of the product
-`∀ i, α i` (with the componentwise order) receives the product of incidence algebras: a family
-`f i` of elements of the incidence algebras of the factors gives the element
-`(x, y) ↦ ∏ i, f i (x i) (y i)` (`IncidenceAlgebra.pi`). This is multiplicative, because an
-interval `[x, y]` of the product is the product of the intervals `[x i, y i]`, and it sends the
-families of deltas and of zeta functions to the delta and the zeta function of the product.
-Hence the Möbius function of a finite product is the product of the Möbius functions of the
-factors (`IncidenceAlgebra.pi_mu`), the finite form of Mathlib's `IncidenceAlgebra.mu_prod_mu`
-for two factors.
+For a finite family of locally finite partial orders $`\alpha i`, the incidence algebra of the
+product $`\prod_i \alpha i` (with the componentwise order) receives the product of incidence
+algebras: a family $`f(i)` of elements of the incidence algebras of the factors gives the element
+$`(x, y) \mapsto \prod_i f(i)(x(i), y(i))` ({forward}`IncidenceAlgebra.pi`). This is multiplicative,
+because an interval $`[x, y]` of the product is the product of the intervals $`[x(i), y(i)]`, and it
+sends the families of deltas and of zeta functions to the delta and the zeta function of the
+product. Hence the Möbius function of a finite product is the product of the Möbius functions of the
+factors ({forward}`IncidenceAlgebra.pi_mu`), the finite form of Mathlib's
+{name}`IncidenceAlgebra.mu_prod_mu` for two factors.
 
 ## Main definitions
 
-* `IncidenceAlgebra.pi`: the element `(x, y) ↦ ∏ i, f i (x i) (y i)` of the incidence algebra
-  of `∀ i, α i` built from a family `f i` of elements of the incidence algebras of the `α i`.
+* {forward}`IncidenceAlgebra.pi`: the element $`(x, y) \mapsto \prod_i f(i)(x(i), y(i))` of the
+  incidence algebra of $`\prod_i \alpha i` built from a family $`f(i)` of elements of the incidence
+  algebras of the $`\alpha i`.
 
 ## Main results
 
-* `IncidenceAlgebra.pi_mul_pi`: `pi f * pi g = pi (f * g)`.
-* `IncidenceAlgebra.pi_mu`: the Möbius function of `∀ i, α i` is `pi` of the Möbius functions,
-  and pointwise `IncidenceAlgebra.mu_pi_apply`: `μ(x, y) = ∏ i, μ(x i, y i)`.
+* {forward}`IncidenceAlgebra.pi_mul_pi`:
+  $`\operatorname{pi}(f) \cdot \operatorname{pi}(g) = \operatorname{pi}(f \cdot g)`.
+* {forward}`IncidenceAlgebra.pi_mu`: the Möbius function of $`\prod_i \alpha i` is
+  {forward (full := IncidenceAlgebra.pi)}`pi` of the Möbius functions, and pointwise
+  {forward}`IncidenceAlgebra.mu_pi_apply`: $`\mu(x, y) = \prod_i \mu(x(i), y(i))`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Proposition 3.8.2.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Proposition 3.8.2.
 -/
 
 public section
@@ -50,7 +56,7 @@ section Preorder
 variable [∀ i, Preorder (α i)]
 
 /-- The product of a finite family of incidence algebras: the element of the incidence algebra of
-`∀ i, α i` whose value on `[x, y]` is `∏ i, f i (x i) (y i)`. -/
+{lean}`∀ i, α i` whose value on $`[x, y]` is $`\prod_i f(i)(x(i), y(i))`. -/
 protected def pi [CommMonoidWithZero 𝕜] (f : ∀ i, IncidenceAlgebra 𝕜 (α i)) :
     IncidenceAlgebra 𝕜 (∀ i, α i) where
   toFun x y := ∏ i, f i (x i) (y i)
@@ -83,7 +89,8 @@ section PartialOrder
 variable [DecidableEq ι] [∀ i, PartialOrder (α i)] [∀ i, LocallyFiniteOrder (α i)]
   [∀ i, DecidableEq (α i)]
 
-/-- `IncidenceAlgebra.pi` is multiplicative: `pi f * pi g = pi (f * g)`. -/
+/-- {name}`IncidenceAlgebra.pi` is multiplicative:
+$`\operatorname{pi}(f) \cdot \operatorname{pi}(g) = \operatorname{pi}(f \cdot g)`. -/
 @[simp]
 lemma pi_mul_pi [CommSemiring 𝕜] (f g : ∀ i, IncidenceAlgebra 𝕜 (α i)) :
     IncidenceAlgebra.pi f * IncidenceAlgebra.pi g = IncidenceAlgebra.pi (f * g) := by
@@ -102,7 +109,7 @@ lemma pi_mu [CommRing 𝕜] :
   simp_rw [Pi.mul_def, mu_mul_zeta, pi_one]
 
 /-- The Möbius function of a finite product of locally finite partial orders:
-`μ(x, y) = ∏ i, μ(x i, y i)`. -/
+$`\mu(x, y) = \prod_i \mu(x(i), y(i))`. -/
 lemma mu_pi_apply [CommRing 𝕜] (x y : ∀ i, α i) : mu 𝕜 x y = ∏ i, mu 𝕜 (x i) (y i) := by
   rw [← pi_mu, pi_apply]
 

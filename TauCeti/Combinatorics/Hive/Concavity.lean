@@ -14,35 +14,51 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Convex.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rhombus concavity criterion and tropical affine-envelope formula
 
-This file proves that for `f : Vertex n → ℝ`, the unit-triangle simplicial extensions
-`interpolate f` on `barycentricSimplex n` and `planarInterpolate f` on `planarSimplex n` are
-concave if and only if `TauCeti.Hive.IsRhombusConcave f` holds, and satisfy the tropical
-affine-envelope formula. Across every shared interior unit edge between `down s` and
-`adjacentUp s i`, the difference of their affine pieces is proportional to the unit-rhombus slack
-(`triangleAffine_adjacentUp_sub_down`), so concavity on each union rhombus cell
-(`concaveOn_adjacentCell_iff`) matches discrete rhombus concavity. On `barycentricSimplex n`,
-`interpolate f` agrees with the `(y, z)`-chart interpolation `TauCeti.Hive.interpolation f` under
-`x ↦ (x 1, x 2)` (`interpolate_eq_interpolation`), transferring
-`TauCeti.Hive.concaveOn_interpolation_iff` to `concaveOn_barycentricSimplex_interpolate_iff` and
-`concaveOn_planarSimplex_planarInterpolate_iff`, and discrete supporting planes
-(`TauCeti.Hive.IsRhombusConcave.le_barycentricLinear`) yield the tropical envelope formula
-`IsRhombusConcave.interpolate_eq_inf'_triangleAffine` for `n = m + 1`.
+This file proves that for {forward_lean (ns := TauCeti.Hive)}`(f : Vertex n → ℝ)`, the unit-triangle
+simplicial extensions {forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`interpolate f` on
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`barycentricSimplex n` and
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`planarInterpolate f` on
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`planarSimplex n` are concave if and only if
+{name}`TauCeti.Hive.IsRhombusConcave` for $`f` holds, and satisfy the tropical affine-envelope
+formula. Across every shared interior unit edge between $`\operatorname{down}(s)` and
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`adjacentUp s i`, the difference of their affine
+pieces is proportional to the unit-rhombus slack
+({forward (full := TauCeti.Hive.triangleAffine_adjacentUp_sub_down)}`triangleAffine_adjacentUp_sub_down`),
+so concavity on each union rhombus cell
+({forward (full := TauCeti.Hive.concaveOn_adjacentCell_iff)}`concaveOn_adjacentCell_iff`) matches
+discrete rhombus concavity. On
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`barycentricSimplex n`,
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`interpolate f` agrees with the $`(y, z)`-chart
+interpolation {name}`TauCeti.Hive.interpolation` of $`f` under $`x \mapsto (x 1, x 2)`
+({name (full := TauCeti.Hive.interpolate_eq_interpolation)}`interpolate_eq_interpolation`),
+transferring {name}`TauCeti.Hive.concaveOn_interpolation_iff` to
+{forward (full := TauCeti.Hive.concaveOn_barycentricSimplex_interpolate_iff)}`concaveOn_barycentricSimplex_interpolate_iff`
+and
+{forward (full := TauCeti.Hive.concaveOn_planarSimplex_planarInterpolate_iff)}`concaveOn_planarSimplex_planarInterpolate_iff`,
+and discrete supporting planes ({name}`TauCeti.Hive.IsRhombusConcave.le_barycentricLinear`) yield
+the tropical envelope formula
+{forward (full := TauCeti.Hive.IsRhombusConcave.interpolate_eq_inf'_triangleAffine)}`IsRhombusConcave.interpolate_eq_inf'_triangleAffine`
+for $`n = m + 1`.
 
 ## Main results
 
-* `TauCeti.Hive.triangleAffine_adjacentUp_sub_down`, `TauCeti.Hive.concaveOn_adjacentCell_iff`.
-* `TauCeti.Hive.concaveOn_barycentricSimplex_interpolate_iff`,
-  `TauCeti.Hive.concaveOn_planarSimplex_planarInterpolate_iff`.
-* `TauCeti.Hive.IsRhombusConcave.interpolate_eq_inf'_triangleAffine`.
+* {forward}`TauCeti.Hive.triangleAffine_adjacentUp_sub_down`,
+  {forward}`TauCeti.Hive.concaveOn_adjacentCell_iff`.
+* {forward}`TauCeti.Hive.concaveOn_barycentricSimplex_interpolate_iff`,
+  {forward}`TauCeti.Hive.concaveOn_planarSimplex_planarInterpolate_iff`.
+* {forward}`TauCeti.Hive.IsRhombusConcave.interpolate_eq_inf'_triangleAffine`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2, App. 2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2, App. 2.
 -/
 
 public section
@@ -67,9 +83,10 @@ private theorem rhombusSlack_nonneg_of_concaveOn {f : Vertex n → ℝ} {S : Set
   rw [hmid, interpolate_lineMap_of_isUnitEdge f ((isUnitEdge_def _ _).mpr hr.short)
     ⟨by norm_num, by norm_num⟩, interpolate_barycentric, interpolate_barycentric] at h
   simp only [smul_eq_mul, rhombusSlack_def] at h ⊢; linarith
-/-- Exact bending formula across the shared edge of `down s` and `adjacentUp s i` opposite
-`(down s).vertex i`: on the sum-`(m + 2)` hyperplane, the difference of their affine pieces equals
-`((sᵢ + 1) - xᵢ)` times the unit-rhombus slack. -/
+/-- Exact bending formula across the shared edge of $`\operatorname{down}(s)` and
+{lean}`adjacentUp s i` opposite {lean}`(UnitTriangle.down s).vertex i`: on the sum-$`(m + 2)`
+hyperplane, the difference of their affine pieces equals $`((s_i + 1) - x_i)` times the unit-rhombus
+slack. -/
 theorem triangleAffine_adjacentUp_sub_down (f : Vertex (m + 2) → ℝ) (s : Vertex m) (i : Fin 3)
     {x : Fin 3 → ℝ} (hx : ∑ k, x k = ((m + 2 : ℕ) : ℝ)) :
     triangleAffine (adjacentUp s i) f x - triangleAffine (UnitTriangle.down s) f x =
@@ -96,9 +113,9 @@ theorem triangleAffine_adjacentUp_sub_down (f : Vertex (m + 2) → ℝ) (s : Ver
   simp only [B, ContinuousAffineMap.add_apply, ContinuousAffineMap.smul_apply, smul_eq_mul,
     UnitTriangle.weight_down_apply] at hB
   linarith
-/-- When the unit-rhombus slack across the edge of `down s` opposite `(down s).vertex i` is
-nonnegative, `interpolate f` on `adjacentCell s i` equals the pointwise minimum of the two adjacent
-affine pieces. -/
+/-- When the unit-rhombus slack across the edge of $`\operatorname{down}(s)` opposite
+{lean}`(UnitTriangle.down s).vertex i` is nonnegative, {lean}`interpolate f` on
+{lean}`adjacentCell s i` equals the pointwise minimum of the two adjacent affine pieces. -/
 theorem eqOn_inf_triangleAffine_adjacentCell {f : Vertex (m + 2) → ℝ} {s : Vertex m} {i : Fin 3}
     (hslack : 0 ≤ rhombusSlack f ((UnitTriangle.down s).vertex (i + 2)) ((adjacentUp s i).vertex i)
       ((UnitTriangle.down s).vertex (i + 1)) ((UnitTriangle.down s).vertex i)) :
@@ -115,9 +132,9 @@ theorem eqOn_inf_triangleAffine_adjacentCell {f : Vertex (m + 2) → ℝ} {s : V
   · rw [interpolate_eq_triangleAffine f hx, Pi.inf_apply, eq_comm, inf_eq_right]
     linarith [mul_nonneg (by simpa using (UnitTriangle.down s).weight_nonneg hx i :
       0 ≤ (s.coord i : ℝ) + 1 - x i) hslack]
-/-- **Adjacent-triangle bending test**: `interpolate f` is concave on the union cell
-`adjacentCell s i` of `adjacentUp s i` and `down s` if and only if the corresponding unit-rhombus
-slack is nonnegative. -/
+/-- *Adjacent-triangle bending test*: {lean}`interpolate f` is concave on the union cell
+{lean}`adjacentCell s i` of {lean}`adjacentUp s i` and $`\operatorname{down}(s)` if and only if the
+corresponding unit-rhombus slack is nonnegative. -/
 theorem concaveOn_adjacentCell_iff (f : Vertex (m + 2) → ℝ) (s : Vertex m) (i : Fin 3) :
     ConcaveOn ℝ (adjacentCell s i) (interpolate f) ↔
       0 ≤ rhombusSlack f ((UnitTriangle.down s).vertex (i + 2)) ((adjacentUp s i).vertex i)
@@ -129,7 +146,7 @@ theorem concaveOn_adjacentCell_iff (f : Vertex (m + 2) → ℝ) (s : Vertex m) (
       (convex_adjacentCell s i)).inf ((triangleAffine (UnitTriangle.down s) f).toAffineMap.concaveOn
       (convex_adjacentCell s i))).congr (eqOn_inf_triangleAffine_adjacentCell hslack).symm⟩
 
-/-! ### Comparison with `(y, z)`-chart interpolation and global concavity criterion -/
+/-! ### Comparison with $`(y, z)`-chart interpolation and global concavity criterion -/
 
 private def yzProj : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ × ℝ :=
   (AffineMap.proj 1).prod (AffineMap.proj 2)
@@ -139,9 +156,9 @@ private noncomputable def yzLift (n : ℕ) : ℝ × ℝ →ᵃ[ℝ] (Fin 3 → �
     ![AffineMap.const ℝ (ℝ × ℝ) (n : ℝ) - AffineMap.fst - AffineMap.snd,
       AffineMap.fst, AffineMap.snd]
 
-/-- **Rhombus concavity criterion (barycentric chart)**: the simplicial piecewise-affine extension
-`interpolate f` is concave on `barycentricSimplex n` if and only if `f` satisfies all unit-rhombus
-concavity inequalities. -/
+/-- *Rhombus concavity criterion (barycentric chart)*: the simplicial piecewise-affine extension
+{lean}`interpolate f` is concave on {lean}`barycentricSimplex n` if and only if {lean}`f` satisfies
+all unit-rhombus concavity inequalities. -/
 theorem concaveOn_barycentricSimplex_interpolate_iff (f : Vertex n → ℝ) :
     ConcaveOn ℝ (barycentricSimplex n) (interpolate f) ↔ IsRhombusConcave f := by
   refine Iff.trans ⟨fun h => ?_, fun h => ?_⟩ (concaveOn_interpolation_iff f)
@@ -161,8 +178,8 @@ theorem concaveOn_barycentricSimplex_interpolate_iff (f : Vertex n → ℝ) :
       linarith [hx_pos 0]
     · exact (interpolate_eq_interpolation f hx).symm
 
-/-- **Rhombus concavity criterion (Euclidean planar chart)**: `planarInterpolate f` is concave on
-`planarSimplex n` if and only if `f` is rhombus-concave. -/
+/-- *Rhombus concavity criterion (Euclidean planar chart)*: {lean}`planarInterpolate f` is concave
+on {lean}`planarSimplex n` if and only if {lean}`f` is rhombus-concave. -/
 theorem concaveOn_planarSimplex_planarInterpolate_iff (f : Vertex n → ℝ) :
     ConcaveOn ℝ (planarSimplex n) (planarInterpolate f) ↔ IsRhombusConcave f := by
   rw [← concaveOn_barycentricSimplex_interpolate_iff]
@@ -174,11 +191,11 @@ theorem concaveOn_planarSimplex_planarInterpolate_iff (f : Vertex n → ℝ) :
     fun h => ((h.comp_affineMap (planeInvAffine n).toAffineMap).subset
       (fun _ hu => mem_planarSimplex_iff.mp hu) (convex_planarSimplex n)).congr
       fun u _ => (planarInterpolate_def f u).symm⟩
-/-- Every real hive has concave simplicial interpolation on `barycentricSimplex n`. -/
+/-- Every real hive has concave simplicial interpolation on {lean}`barycentricSimplex n`. -/
 theorem concaveOn_barycentricSimplex_interpolate (h : RealHive n) :
     ConcaveOn ℝ (barycentricSimplex n) (interpolate h) :=
   (concaveOn_barycentricSimplex_interpolate_iff h).mpr h.isRhombusConcave
-/-- Every real hive has concave planar simplicial interpolation on `planarSimplex n`. -/
+/-- Every real hive has concave planar simplicial interpolation on {lean}`planarSimplex n`. -/
 theorem concaveOn_planarSimplex_planarInterpolate (h : RealHive n) :
     ConcaveOn ℝ (planarSimplex n) (planarInterpolate h) :=
   (concaveOn_planarSimplex_planarInterpolate_iff h).mpr h.isRhombusConcave
@@ -220,8 +237,8 @@ private theorem IsRhombusConcave.le_triangleAffine_barycentric {f : Vertex n →
       (fun w => by simp [barycentricLinear_apply, triangleAffine_apply, Fin.sum_univ_three]; ring)
       (by ext <;> simp [yzStep_def]) (by ext <;> simp [yzStep_def]) v
 
-/-- Every affine piece `triangleAffine T f` globally upper-bounds `interpolate f` on
-`barycentricSimplex n` whenever `f` is rhombus-concave. -/
+/-- Every affine piece {lean}`triangleAffine T f` globally upper-bounds {lean}`interpolate f` on
+{lean}`barycentricSimplex n` whenever {lean}`f` is rhombus-concave. -/
 theorem IsRhombusConcave.interpolate_le_triangleAffine {f : Vertex n → ℝ}
     (hf : IsRhombusConcave f) (T : UnitTriangle n) {x : Fin 3 → ℝ}
     (hx : x ∈ barycentricSimplex n) : interpolate f x ≤ triangleAffine T f x := by
@@ -236,9 +253,9 @@ theorem IsRhombusConcave.interpolate_le_triangleAffine {f : Vertex n → ℝ}
         triangleAffine_vertex]
       exact hf.le_triangleAffine_barycentric T (T'.vertex i))
     (T'.cell_eq_convexHull ▸ hxT')
-/-- **Global affine-envelope formula**: for `n = m + 1 ≥ 1` and rhombus-concave `f`,
-`interpolate f x` on `barycentricSimplex (m + 1)` is the minimum over all `n²` unit triangles of
-`triangleAffine T f x`. -/
+/-- *Global affine-envelope formula*: for $`n = m + 1 \ge 1` and rhombus-concave {lean}`f`,
+{lean}`interpolate f x` on {lean}`barycentricSimplex (m + 1)` is the minimum over all $`n^2` unit
+triangles of {forward_lean}`triangleAffine T f x`. -/
 theorem IsRhombusConcave.interpolate_eq_inf'_triangleAffine {f : Vertex (m + 1) → ℝ}
     (hf : IsRhombusConcave f) {x : Fin 3 → ℝ} (hx : x ∈ barycentricSimplex (m + 1)) :
     interpolate f x = Finset.univ.inf' Finset.univ_nonempty

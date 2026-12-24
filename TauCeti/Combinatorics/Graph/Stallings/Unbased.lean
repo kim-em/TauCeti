@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 public import TauCeti.Combinatorics.Graph.Stallings.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the base vertex of a labelled graph
@@ -14,15 +17,18 @@ public import TauCeti.Combinatorics.Graph.Stallings.Isomorphism
 Conjugating a subgroup of a free group moves the base vertex of a labelled graph accepting it.
 This file provides the two operations needed to compare labelled graphs up to such moves:
 
-* `StallingsGraph.withBase`: the same labelled graph with another base vertex;
-* `StallingsGraph.UnbasedIso`: isomorphisms of labelled graphs that need not preserve the base
-  vertex. Such an isomorphism identifies the subgroup accepted at each vertex with the subgroup
-  accepted at its image (`StallingsGraph.UnbasedIso.subgroup_eq`), and preserves degrees
-  (`StallingsGraph.UnbasedIso.degree_vertexEquiv`).
+* {forward (full := TauCeti.StallingsGraph.withBase)}`StallingsGraph.withBase`: the same labelled
+  graph with another base vertex;
+* {forward (full := TauCeti.StallingsGraph.UnbasedIso)}`StallingsGraph.UnbasedIso`: isomorphisms of
+  labelled graphs that need not preserve the base vertex. Such an isomorphism identifies the
+  subgroup accepted at each vertex with the subgroup accepted at its image
+  ({forward (full := TauCeti.StallingsGraph.UnbasedIso.subgroup_eq)}`StallingsGraph.UnbasedIso.subgroup_eq`),
+  and preserves degrees
+  ({forward (full := TauCeti.StallingsGraph.UnbasedIso.degree_vertexEquiv)}`StallingsGraph.UnbasedIso.degree_vertexEquiv`).
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, Section 7.
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, Section 7.
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace TauCeti.StallingsGraph
 
 variable {α : Type*} {R S T : StallingsGraph α}
 
-/-- The same labelled graph based at the vertex `v`. The underlying graph computes to the
+/-- The same labelled graph based at the vertex {lean}`v`. The underlying graph computes to the
 original one, so that paths of the two graphs are the same. -/
 @[expose] def withBase (S : StallingsGraph α) (v : S.graph.V) : StallingsGraph α where
   graph := S.graph

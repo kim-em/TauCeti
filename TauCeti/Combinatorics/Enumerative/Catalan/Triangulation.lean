@@ -12,38 +12,43 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulations of a convex polygon are counted by the Catalan numbers
 
-The vertices of a convex polygon with `N` vertices are `0, 1, …, N - 1` in cyclic order. A
-*diagonal* is a pair `(i, j)` with `i + 2 ≤ j` that is not the side `(0, N - 1)`; two diagonals
-*cross* when their endpoints interlace; a *triangulation* is a set of pairwise noncrossing
+The vertices of a convex polygon with $`N` vertices are $`0, 1, \ldots, N - 1` in cyclic order. A
+_diagonal_ is a pair $`(i, j)` with $`i + 2 \le j` that is not the side $`(0, N - 1)`; two diagonals
+_cross_ when their endpoints interlace; a _triangulation_ is a set of pairwise noncrossing
 diagonals to which no further diagonal can be added without a crossing.
 
 ## Main definitions
 
-* `TauCeti.Polygon.IsDiagonal N d`, `TauCeti.Polygon.Crosses d e`,
-  `TauCeti.Polygon.IsTriangulation N T`: diagonals, crossing, and triangulations as maximal sets
-  of pairwise noncrossing diagonals.
-* `TauCeti.Polygon.triangulations N`: the finite set of triangulations.
+* {forward_lean}`TauCeti.Polygon.IsDiagonal N d`, {forward_lean}`TauCeti.Polygon.Crosses d e`,
+  {forward_lean}`TauCeti.Polygon.IsTriangulation N T`: diagonals, crossing, and triangulations as
+  maximal sets of pairwise noncrossing diagonals.
+* {forward_lean}`TauCeti.Polygon.triangulations N`: the finite set of triangulations.
 
 ## Main results
 
-* `TauCeti.card_triangulations`: a convex `(n + 2)`-gon has `Cₙ` triangulations, the `n`-th
-  Catalan number; in `Finset` form `TauCeti.Polygon.card_triangulations_eq_catalan`.
+* {forward}`TauCeti.card_triangulations`: a convex $`(n + 2)`-gon has $`C_n` triangulations, the
+  $`n`-th Catalan number; in {name}`Finset` form
+  {forward}`TauCeti.Polygon.card_triangulations_eq_catalan`.
 
-The proof splits a triangulation of the polygon `a, …, b` at the apex `k` of the triangle on the
-side `(a, b)` into triangulations of the polygons `a, …, k` and `k, …, b`, which gives the
-Catalan recursion `C_{m+1} = ∑_{i + j = m} Cᵢ Cⱼ`.
+The proof splits a triangulation of the polygon $`a, \ldots, b` at the apex $`k` of the triangle on
+the side $`(a, b)` into triangulations of the polygons $`a, \ldots, k` and $`k, \ldots, b`, which
+gives the Catalan recursion $`C_{m+1} = \sum_{i + j = m} C_i C_j`.
 
 ## References
 
-* R. P. Stanley, *Catalan Numbers*, Cambridge University Press, 2015, Theorem 1.5.1, p. 8, and
+* R. P. Stanley, _Catalan Numbers_, Cambridge University Press, 2015, Theorem 1.5.1, p. 8, and
   Chapter 2, item 1, p. 15.
 
-The definitions and the proof are adapted from B. Braams, `lean-COMB`,
-`COMB/Catalan/Families.lean` (<https://github.com/bjbraams/lean-COMB>).
+The definitions and the proof are adapted from B. Braams,
+[lean-COMB](https://github.com/bjbraams/lean-COMB), file COMB/Catalan/Families.lean
+({url}`https://github.com/bjbraams/lean-COMB`).
 -/
 
 public section
@@ -54,12 +59,12 @@ namespace TauCeti
 
 namespace Polygon
 
-/-- A diagonal of a convex polygon with vertices `0, 1, …, N - 1` in cyclic order: a pair
-`(i, j)` with `i + 2 ≤ j` that is not the side `(0, N - 1)`. -/
+/-- A diagonal of a convex polygon with vertices $`0, 1, \ldots, N - 1` in cyclic order: a pair
+$`(i, j)` with $`i + 2 \le j` that is not the side $`(0, N - 1)`. -/
 def IsDiagonal (N : ℕ) (d : Fin N × Fin N) : Prop :=
   d.1.val + 2 ≤ d.2.val ∧ ¬(d.1.val = 0 ∧ d.2.val + 1 = N)
 
-/-- Unfolding lemma for `IsDiagonal`. -/
+/-- Unfolding lemma for {name}`IsDiagonal`. -/
 theorem isDiagonal_iff {N : ℕ} (d : Fin N × Fin N) :
     IsDiagonal N d ↔ d.1.val + 2 ≤ d.2.val ∧ ¬(d.1.val = 0 ∧ d.2.val + 1 = N) :=
   Iff.rfl
@@ -68,12 +73,12 @@ theorem isDiagonal_iff {N : ℕ} (d : Fin N × Fin N) :
 instance {N : ℕ} : DecidablePred (IsDiagonal N) := fun d ↦
   decidable_of_iff _ (isDiagonal_iff d).symm
 
-/-- Two diagonals `(a, b)` and `(c, d)` cross when their endpoints interlace:
-`a < c < b < d` or `c < a < d < b`. -/
+/-- Two diagonals $`(a, b)` and $`(c, d)` cross when their endpoints interlace:
+$`a < c < b < d` or $`c < a < d < b`. -/
 def Crosses {N : ℕ} (d e : Fin N × Fin N) : Prop :=
   (d.1 < e.1 ∧ e.1 < d.2 ∧ d.2 < e.2) ∨ (e.1 < d.1 ∧ d.1 < e.2 ∧ e.2 < d.2)
 
-/-- Unfolding lemma for `Crosses`. -/
+/-- Unfolding lemma for {name}`Crosses`. -/
 theorem crosses_iff {N : ℕ} (d e : Fin N × Fin N) :
     Crosses d e ↔ (d.1 < e.1 ∧ e.1 < d.2 ∧ d.2 < e.2) ∨ (e.1 < d.1 ∧ d.1 < e.2 ∧ e.2 < d.2) :=
   Iff.rfl
@@ -90,13 +95,13 @@ theorem crosses_comm {N : ℕ} (d e : Fin N × Fin N) : Crosses d e ↔ Crosses 
 instance {N : ℕ} (d e : Fin N × Fin N) : Decidable (Crosses d e) :=
   decidable_of_iff _ (crosses_iff d e).symm
 
-/-- A triangulation of a convex polygon with `N` vertices: a set of diagonals, no two of which
+/-- A triangulation of a convex polygon with {lean}`N` vertices: a set of diagonals, no two of which
 cross, to which no further diagonal can be added without a crossing. -/
 def IsTriangulation (N : ℕ) (T : Finset (Fin N × Fin N)) : Prop :=
   (∀ d ∈ T, IsDiagonal N d) ∧ (∀ d ∈ T, ∀ e ∈ T, ¬Crosses d e) ∧
     ∀ d, IsDiagonal N d → d ∉ T → ∃ e ∈ T, Crosses d e
 
-/-- Unfolding lemma for `IsTriangulation`. -/
+/-- Unfolding lemma for {name}`IsTriangulation`. -/
 theorem isTriangulation_iff {N : ℕ} (T : Finset (Fin N × Fin N)) :
     IsTriangulation N T ↔ (∀ d ∈ T, IsDiagonal N d) ∧ (∀ d ∈ T, ∀ e ∈ T, ¬Crosses d e) ∧
       ∀ d, IsDiagonal N d → d ∉ T → ∃ e ∈ T, Crosses d e :=
@@ -106,24 +111,24 @@ theorem isTriangulation_iff {N : ℕ} (T : Finset (Fin N × Fin N)) :
 instance {N : ℕ} : DecidablePred (IsTriangulation N) := fun T ↦
   decidable_of_iff _ (isTriangulation_iff T).symm
 
-/-- The triangulations of a convex polygon with `N` vertices. -/
+/-- The triangulations of a convex polygon with {lean}`N` vertices. -/
 def triangulations (N : ℕ) : Finset (Finset (Fin N × Fin N)) :=
   univ.filter (IsTriangulation N)
 
-/-- Unfolding `triangulations`. -/
+/-- Unfolding {name}`triangulations`. -/
 theorem triangulations_def (N : ℕ) : triangulations N = univ.filter (IsTriangulation N) := by
   rw [triangulations]
 
-/-- Membership in `triangulations N`. -/
+/-- Membership in {lean}`triangulations N`. -/
 @[simp] theorem mem_triangulations {N : ℕ} {T : Finset (Fin N × Fin N)} :
     T ∈ triangulations N ↔ IsTriangulation N T := by
   simp [triangulations]
 
-/-- A diagonal `(i, j)` of the convex polygon with vertices `a, a + 1, …, b`. -/
+/-- A diagonal $`(i, j)` of the convex polygon with vertices $`a, a + 1, \ldots, b`. -/
 private def IsDiag (a b : ℕ) (d : ℕ × ℕ) : Prop :=
   a ≤ d.1 ∧ d.1 + 2 ≤ d.2 ∧ d.2 ≤ b ∧ d ≠ (a, b)
 
-/-- Crossing of two chords `(i, j)` and `(i', j')` with `i < j`, `i' < j'`. -/
+/-- Crossing of two chords $`(i, j)` and $`(i', j')` with $`i < j`, $`i' < j'`. -/
 private def Cr (d e : ℕ × ℕ) : Prop :=
   (d.1 < e.1 ∧ e.1 < d.2 ∧ d.2 < e.2) ∨ (e.1 < d.1 ∧ d.1 < e.2 ∧ e.2 < d.2)
 
@@ -138,18 +143,18 @@ private theorem cr_iff (d e : ℕ × ℕ) :
       (e.1 < d.1 ∧ d.1 < e.2 ∧ e.2 < d.2) :=
   Iff.rfl
 
-/-- A triangulation of the polygon with vertices `a, …, b`: a maximal set of pairwise
+/-- A triangulation of the polygon with vertices $`a, \ldots, b`: a maximal set of pairwise
 noncrossing diagonals. -/
 private def IsTri (a b : ℕ) (T : Finset (ℕ × ℕ)) : Prop :=
   (∀ d ∈ T, IsDiag a b d) ∧ (∀ d ∈ T, ∀ e ∈ T, ¬Cr d e) ∧
     ∀ d, IsDiag a b d → d ∉ T → ∃ e ∈ T, Cr d e
 
-/-- `k` is the apex of the triangle of `T` on the side `(a, b)`. -/
+/-- {lean}`k` is the apex of the triangle of {lean}`T` on the side $`(a, b)`. -/
 private def IsApex (a b : ℕ) (T : Finset (ℕ × ℕ)) (k : ℕ) : Prop :=
   a < k ∧ k < b ∧ (k = a + 1 ∨ (a, k) ∈ T) ∧ (b = k + 1 ∨ (k, b) ∈ T)
 
 /-- A triangulation of a polygon with at least three vertices has an apex on the side
-`(a, b)`. -/
+$`(a, b)`. -/
 private theorem exists_isApex {a b : ℕ} (hab : a + 2 ≤ b) {T : Finset (ℕ × ℕ)}
     (hT : IsTri a b T) :
     ∃ k, IsApex a b T k := by
@@ -206,8 +211,8 @@ private theorem isApex_unique {a b : ℕ} {T : Finset (ℕ × ℕ)} (hT : IsTri 
 private instance (a b : ℕ) : DecidablePred (IsDiag a b) := fun d ↦
   inferInstanceAs (Decidable (a ≤ d.1 ∧ d.1 + 2 ≤ d.2 ∧ d.2 ≤ b ∧ d ≠ (a, b)))
 
-/-- Glue triangulations of the polygons `a, …, k` and `k, …, b` along the triangle
-`(a, k, b)`. -/
+/-- Glue triangulations of the polygons $`a, \ldots, k` and $`k, \ldots, b` along the triangle
+$`(a, k, b)`. -/
 private def glue (a k b : ℕ) (T₁ T₂ : Finset (ℕ × ℕ)) : Finset (ℕ × ℕ) :=
   T₁ ∪ T₂ ∪ ((({(a, k)} : Finset (ℕ × ℕ)).filter fun _ ↦ a + 2 ≤ k) ∪
     ({(k, b)} : Finset (ℕ × ℕ)).filter fun _ ↦ k + 2 ≤ b)
@@ -240,7 +245,7 @@ private theorem glue_side {a k b : ℕ} {T₁ T₂ : Finset (ℕ × ℕ)} (h₁ 
   · exact ⟨h, Or.inl ⟨le_rfl, le_rfl, Or.inr rfl⟩⟩
   · exact ⟨h, Or.inr ⟨le_rfl, le_rfl, Or.inr rfl⟩⟩
 
-/-- Every diagonal of the polygon `a, …, b` outside a glued triangulation crosses one of its
+/-- Every diagonal of the polygon $`a, \ldots, b` outside a glued triangulation crosses one of its
 chords. -/
 private theorem glue_maximal {a k b : ℕ} (hak : a < k) (hkb : k < b) {T₁ T₂ : Finset (ℕ × ℕ)}
     (hM₁ : ∀ d, IsDiag a k d → d ∉ T₁ → ∃ e ∈ T₁, Cr d e)
@@ -273,7 +278,7 @@ private theorem glue_maximal {a k b : ℕ} (hak : a < k) (hkb : k < b) {T₁ T�
     obtain ⟨e, he, hce⟩ := hM₁ (i, j) ⟨hd'.1, hd'.2.1, hjk, hak'⟩ hn1
     exact ⟨e, mem_glue.mpr (Or.inl he), hce⟩
 
-/-- Gluing gives a triangulation with apex `k`. -/
+/-- Gluing gives a triangulation with apex {lean}`k`. -/
 private theorem glue_isTri {a k b : ℕ} (hak : a < k) (hkb : k < b) {T₁ T₂ : Finset (ℕ × ℕ)}
     (h₁ : IsTri a k T₁) (h₂ : IsTri k b T₂) :
     IsTri a b (glue a k b T₁ T₂) ∧ IsApex a b (glue a k b T₁ T₂) k := by
@@ -322,7 +327,7 @@ private theorem restrict_isTri_of_not_cr {a b c d : ℕ} {T : Finset (ℕ × ℕ
   simp only [isDiag_iff, cr_iff] at hx hxy hno ⊢
   omega
 
-/-- A triangulation with apex `k` restricts to triangulations of the two subpolygons. -/
+/-- A triangulation with apex {lean}`k` restricts to triangulations of the two subpolygons. -/
 private theorem restrict_isTri {a b k : ℕ} {T : Finset (ℕ × ℕ)} (hT : IsTri a b T)
     (hk : IsApex a b T k) :
     IsTri a k (T.filter (IsDiag a k)) ∧ IsTri k b (T.filter (IsDiag k b)) := by
@@ -394,12 +399,12 @@ private theorem restrict_glue {a b k : ℕ} {T₁ T₂ : Finset (ℕ × ℕ)}
   constructor <;> ext x <;> simp only [mem_filter, mem_glue]
   all_goals grind only [isDiag_iff, Prod.ext_iff]
 
-/-- The triangulations of the polygon with vertices `a, …, b`. -/
+/-- The triangulations of the polygon with vertices $`a, \ldots, b`. -/
 private noncomputable def tri (a b : ℕ) : Finset (Finset (ℕ × ℕ)) := by
   classical
   exact ((Icc a b ×ˢ Icc a b).filter (IsDiag a b)).powerset.filter (IsTri a b)
 
-/-- Membership in `tri a b`. -/
+/-- Membership in {lean}`tri a b`. -/
 private theorem mem_tri {a b : ℕ} {T : Finset (ℕ × ℕ)} : T ∈ tri a b ↔ IsTri a b T := by
   simp only [tri, mem_filter, mem_powerset, and_iff_right_iff_imp]
   intro h x hx
@@ -409,7 +414,7 @@ private theorem mem_tri {a b : ℕ} {T : Finset (ℕ × ℕ)} : T ∈ tri a b �
   exact ⟨⟨⟨this.1, by omega⟩, ⟨by omega, this.2.2.1⟩⟩, h.1 x hx⟩
 
 open scoped Classical in
-/-- Triangulations with apex `k` are pairs of triangulations of the subpolygons. -/
+/-- Triangulations with apex {lean}`k` are pairs of triangulations of the subpolygons. -/
 private theorem card_filter_isApex {a b k : ℕ} (hak : a < k) (hkb : k < b) :
     #((tri a b).filter fun T ↦ IsApex a b T k) = #(tri a k) * #(tri k b) := by
   rw [← card_product]
@@ -433,7 +438,7 @@ private theorem card_filter_isApex {a b k : ℕ} (hak : a < k) (hkb : k < b) :
     exact glue_restrict hT.1 hT.2
 
 open scoped Classical in
-/-- Partition triangulations by the apex on the side `(a, b)`. -/
+/-- Partition triangulations by the apex on the side $`(a, b)`. -/
 private theorem tri_eq_biUnion_isApex {a b : ℕ} (hab : a + 2 ≤ b) :
     tri a b = (Ioo a b).biUnion fun k ↦ (tri a b).filter fun T ↦ IsApex a b T k := by
   ext T
@@ -445,7 +450,7 @@ private theorem tri_eq_biUnion_isApex {a b : ℕ} (hab : a + 2 ≤ b) :
   · rintro ⟨k, -, hT, -⟩
     exact hT
 
-/-- The polygon with vertices `a, …, a + m + 1` has `Cₘ` triangulations. -/
+/-- The polygon with vertices $`a, \ldots, a + m + 1` has $`C_m` triangulations. -/
 private theorem card_tri : ∀ m a : ℕ, #(tri a (a + m + 1)) = catalan m := by
   intro m
   induction m using Nat.strong_induction_on with
@@ -497,22 +502,22 @@ private theorem card_tri : ∀ m a : ℕ, #(tri a (a + m + 1)) = catalan m := by
     rw [mem_filter] at hT hT'
     exact isApex_unique (mem_tri.mp hT.1) hT.2 hT'.2
 
-/-- The embedding `Fin N × Fin N ↪ ℕ × ℕ`. -/
+/-- The embedding {lean}`Fin N × Fin N ↪ ℕ × ℕ`. -/
 private def valEmb (N : ℕ) : Fin N × Fin N ↪ ℕ × ℕ := Fin.valEmbedding.prodMap Fin.valEmbedding
 
-/-- Unfolding lemma for `valEmb`. -/
+/-- Unfolding lemma for {name}`valEmb`. -/
 private theorem valEmb_apply {N : ℕ} (d : Fin N × Fin N) : valEmb N d = (d.1.val, d.2.val) :=
   rfl
 
-/-- Every diagonal of the interval polygon lifts to the corresponding `Fin` polygon. -/
+/-- Every diagonal of the interval polygon lifts to the corresponding {name}`Fin` polygon. -/
 private theorem isDiag_mem_range {n : ℕ} {x : ℕ × ℕ} (hx : IsDiag 0 (n + 1) x) :
     ∃ d, valEmb (n + 2) d = x := by
   obtain ⟨x1, x2⟩ := x
   simp only [isDiag_iff] at hx
   exact ⟨(⟨x1, by omega⟩, ⟨x2, by omega⟩), rfl⟩
 
-/-- Triangulations of the `(n + 2)`-gon on `Fin (n + 2)` correspond to triangulations of
-the polygon `0, …, n + 1`. -/
+/-- Triangulations of the $`(n + 2)`-gon on {lean}`Fin (n + 2)` correspond to triangulations of
+the polygon $`0, \ldots, n + 1`. -/
 private theorem isTri_map_iff (n : ℕ) (T : Finset (Fin (n + 2) × Fin (n + 2))) :
     IsTri 0 (n + 1) (T.map (valEmb (n + 2))) ↔ IsTriangulation (n + 2) T := by
   have hdiag : ∀ d : Fin (n + 2) × Fin (n + 2),
@@ -531,7 +536,7 @@ private theorem isTri_map_iff (n : ℕ) (T : Finset (Fin (n + 2) × Fin (n + 2))
     obtain ⟨d', hd', hc⟩ := h d ((hdiag d).mp hx) (by rwa [mem_map' (valEmb _)] at hxT)
     exact ⟨_, mem_map_of_mem _ hd', (hcr d d').mpr hc⟩
 
-/-- A convex `(n + 2)`-gon has `Cₙ` triangulations, counted as a `Finset`. -/
+/-- A convex $`(n + 2)`-gon has $`C_n` triangulations, counted as a {name}`Finset`. -/
 theorem card_triangulations_eq_catalan (n : ℕ) : #(triangulations (n + 2)) = catalan n := by
   rw [← card_tri n 0, zero_add]
   refine card_bij (fun T _ ↦ T.map (valEmb (n + 2))) (fun T hT ↦ ?_) (fun T _ T' _ h ↦
@@ -556,8 +561,8 @@ theorem card_triangulations_eq_catalan (n : ℕ) : #(triangulations (n + 2)) = c
 
 end Polygon
 
-/-- **Triangulations are counted by the Catalan numbers** (Stanley, *Catalan Numbers*,
-Theorem 1.5.1, p. 8, and item 1, p. 15). A convex `(n + 2)`-gon has `Cₙ` triangulations. -/
+/-- *Triangulations are counted by the Catalan numbers* (Stanley, _Catalan Numbers_,
+Theorem 1.5.1, p. 8, and item 1, p. 15). A convex $`(n + 2)`-gon has $`C_n` triangulations. -/
 theorem card_triangulations (n : ℕ) :
     Nat.card {T : Finset (Fin (n + 2) × Fin (n + 2)) // Polygon.IsTriangulation (n + 2) T} =
       catalan n := by

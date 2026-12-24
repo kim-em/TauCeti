@@ -9,12 +9,14 @@ public import TauCeti.Combinatorics.ElectricalNetwork.Energy
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Unit flows and Thomson's principle
 
-A unit flow from `a` to `z` is an antisymmetric function on ordered pairs of vertices, supported
-on positive conductances, with divergence one at `a` and zero away from the terminals. Its
-divergence at `z` is necessarily minus one. Its energy is half the sum of `θ x y ^ 2 / c x y`:
+A unit flow from $`a` to $`z` is an antisymmetric function on ordered pairs of vertices, supported
+on positive conductances, with divergence one at $`a` and zero away from the terminals. Its
+divergence at $`z` is necessarily minus one. Its energy is half the sum of $`\theta x y^2 / c x y`:
 each edge is counted twice, while loops carry no flow.
 
 For a unit flow between sets, only the total divergence on the source set is prescribed.
@@ -31,9 +33,9 @@ pairing with the flow. It is useful for estimating the energy carried across sep
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Theorem 9.10.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.4, Thomson's Principle.
 -/
 
@@ -45,8 +47,8 @@ namespace TauCeti.ElectricalNetwork
 
 variable {V : Type*} [Fintype V] (N : ElectricalNetwork V)
 
-/-- A unit flow from `a` to `z`: an antisymmetric function supported on the conductances, with
-zero divergence away from the terminals and divergence one at `a`. -/
+/-- A unit flow from {lean}`a` to {lean}`z`: an antisymmetric function supported on the
+conductances, with zero divergence away from the terminals and divergence one at {lean}`a`. -/
 structure IsUnitFlow (a z : V) (θ : V → V → ℝ) : Prop where
   /-- Reversing an ordered pair reverses the flow. -/
   antisymm : ∀ x y, θ x y = -θ y x
@@ -57,8 +59,8 @@ structure IsUnitFlow (a z : V) (θ : V → V → ℝ) : Prop where
   /-- One unit of current leaves the source. -/
   strength : ∑ y, θ a y = 1
 
-/-- A unit flow from `A` to `B` obeys Kirchhoff's node law off the terminals and sends a total
-of one unit out of `A`. Only the total divergence on `A` is prescribed. -/
+/-- A unit flow from {lean}`A` to {lean}`B` obeys Kirchhoff's node law off the terminals and sends a
+total of one unit out of {lean}`A`. Only the total divergence on {lean}`A` is prescribed. -/
 structure IsUnitFlowBetween (A B : Finset V) (θ : V → V → ℝ) : Prop where
   /-- Reversing an ordered pair reverses the flow. -/
   antisymm : ∀ x y, θ x y = -θ y x
@@ -213,7 +215,7 @@ theorem flowEnergy_eq_zero_iff (hs : ∀ x y, N.cond x y = 0 → θ x y = 0) :
 
 variable {N} in
 /-- The energy of the difference between a unit flow and the current driven by a potential
-with boundary values `u` and `v`, scaled by `t`. -/
+with boundary values {lean}`u` and {lean}`v`, scaled by {lean}`t`. -/
 theorem IsUnitFlowBetween.flowEnergy_sub (hθ : N.IsUnitFlowBetween A B θ) {f : V → ℝ}
     {u v : ℝ} (hA : ∀ x ∈ A, f x = u) (hB : ∀ x ∈ B, f x = v) (t : ℝ) :
     N.flowEnergy (θ - fun x y => t * (N.cond x y * (f x - f y))) =
@@ -234,8 +236,8 @@ section Current
 
 variable [DecidableEq V]
 
-/-- The current driven by the voltage of a unit source at `a` and sink at `z`. It vanishes when
-the terminals coincide or the network is disconnected. -/
+/-- The current driven by the voltage of a unit source at {lean}`a` and sink at {lean}`z`. It
+vanishes when the terminals coincide or the network is disconnected. -/
 noncomputable def current (a z x y : V) : ℝ :=
   N.cond x y * (N.voltage a z x - N.voltage a z y)
 
@@ -298,7 +300,7 @@ theorem effResistance_le_flowEnergy (hθ : N.IsUnitFlow a z θ) :
   rw [N.flowEnergy_eq_add_flowEnergy_sub_current hθ]
   exact le_add_of_nonneg_right (N.flowEnergy_nonneg _)
 
-/-- **Thomson's principle**: on a preconnected network with distinct terminals, the least energy
+/-- *Thomson's principle*: on a preconnected network with distinct terminals, the least energy
 of a unit flow is the effective resistance, attained by the unit current. -/
 theorem isLeast_flowEnergy (hN : N.graph.Preconnected) (ha : a ≠ z) :
     IsLeast (N.flowEnergy '' {θ | N.IsUnitFlow a z θ}) (N.effResistance a z) := by

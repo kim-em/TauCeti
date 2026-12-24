@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Forest
 
+set_option doc.verso true
+
 /-!
 # Paths in the bridge forest
 
-This file refines the projection and lifting operations of `Bridge.Forest` to ordered
-edge lists and support control. Projection keeps exactly the original bridges, in order,
-and respects concatenation and reversal. A forest path lifts between arbitrary prescribed
-vertices of its end components, and projecting the canonical lift recovers the forest path.
-No finiteness assumptions on vertices or edges are needed.
+This file refines the projection and lifting operations of
+{module}`TauCeti.Combinatorics.Graph.Connectivity.Bridge.Forest` to ordered edge lists and support
+control. Projection keeps exactly the original bridges, in order, and respects concatenation and
+reversal. A forest path lifts between arbitrary prescribed vertices of its end components, and
+projecting the canonical lift recovers the forest path. No finiteness assumptions on vertices or
+edges are needed.
 -/
 
 public section

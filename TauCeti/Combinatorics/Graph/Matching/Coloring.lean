@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Graph.LineGraph
 public import TauCeti.Combinatorics.Graph.Matching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge-colourings and partitions into matchings
@@ -17,8 +20,8 @@ Conversely, a family of matchings containing every actual edge exactly once dete
 edge-colouring, with the family indices as colours. Empty matchings are allowed, so unused
 colours are retained and the construction also works with an empty colour type.
 
-`Graph.edgeColoringEquivMatchings` gives both round trips. The existence form
-`Graph.nonempty_edgeColoring_iff_exists_matchings` uses pairwise disjointness and coverage;
+{forward}`Graph.edgeColoringEquivMatchings` gives both round trips. The existence form
+{forward}`Graph.nonempty_edgeColoring_iff_exists_matchings` uses pairwise disjointness and coverage;
 it converts matching decompositions into edge-colourings without renaming their colours.
 No finiteness of vertices, edges, or colours is required. Parallel edges retain their identities.
 The loopless hypothesis is essential in the direction from colourings to matchings: a loop can
@@ -126,9 +129,10 @@ theorem edgeColoringEquivMatchings_symm_apply_eq_iff [G.Loopless]
     (edgeColoringEquivMatchings G C).symm M e = i ↔ e ∈ M.val i :=
   EdgeColoring.ofMatchings_apply_eq_iff M.val M.property.1 M.property.2 e i
 
-/-- A loopless multigraph admits a proper edge-colouring by `C` exactly when its actual edges
-are the disjoint union of a `C`-indexed family of matchings. In particular, taking `C = Fin k`
-expresses edge-colourability as a partition into `k` matchings, allowing empty colour classes. -/
+/-- A loopless multigraph admits a proper edge-colouring by {lean}`C` exactly when its actual edges
+are the disjoint union of a {lean}`C`-indexed family of matchings. In particular, taking
+{forward_lean}`C = Fin k` expresses edge-colourability as a partition into $`k` matchings, allowing
+empty colour classes. -/
 theorem nonempty_edgeColoring_iff_exists_matchings [G.Loopless] :
     Nonempty (G.EdgeColoring C) ↔
       ∃ M : C → Set E(G), (∀ i, G.IsMatching (M i)) ∧

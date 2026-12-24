@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward separation of graphons by homomorphism densities
@@ -13,27 +16,28 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Counting
 The forward half of graphon separation is the qualitative consequence of the cut-distance form of
 the counting lemma
 
-`|t(F, U) - t(F, W)| ≤ e(F) * δ□(U, W)`
+$`|t(F, U) - t(F, W)| \le e(F) \cdot \delta_\square(U, W)`
 
-(`abs_homDensity_sub_le_cutDist`): graphons at cut distance zero have equal homomorphism densities
-for every finite graph.  Here `U` and `W` may live on different probability spaces, and no
-standard-Borel, atomlessness, or common-carrier assumption is needed.
+({name (full := TauCeti.DenseGraphLimits.abs_homDensity_sub_le_cutDist)}`abs_homDensity_sub_le_cutDist`):
+graphons at cut distance zero have equal homomorphism densities for every finite graph. Here $`U`
+and $`W` may live on different probability spaces, and no standard-Borel, atomlessness, or
+common-carrier assumption is needed.
 
-This is the easy direction of the inverse-counting/separation theorem.  The converse — equality of
+This is the easy direction of the inverse-counting/separation theorem. The converse — equality of
 all homomorphism densities implies cut distance zero — is the inverse counting lemma
-`TauCeti.DenseGraphLimits.cutDist_eq_zero_of_forall_homDensity_eq_cross` in
-`TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse`.
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse")}`TauCeti.DenseGraphLimits.cutDist_eq_zero_of_forall_homDensity_eq_cross`
+in {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.forall_homDensity_eq_of_cutDist_eq_zero` — graphons at cut distance
-  zero have the same homomorphism densities.
+* {forward}`TauCeti.DenseGraphLimits.forall_homDensity_eq_of_cutDist_eq_zero` — graphons at cut
+  distance zero have the same homomorphism densities.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Lemma 10.23 and Theorem 11.3 (forward direction).
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 7.2 and Theorem 8.10 (forward direction).
 -/
 
@@ -51,7 +55,7 @@ variable {V Ω₁ Ω₂ : Type*} [Fintype V] [MeasurableSpace Ω₁] [Measurable
 variable {μ₁ : Measure Ω₁} {μ₂ : Measure Ω₂} [IsProbabilityMeasure μ₁]
   [IsProbabilityMeasure μ₂]
 
-/-- **Forward separation, across arbitrary carriers.** If two graphons have cut distance zero,
+/-- *Forward separation, across arbitrary carriers.* If two graphons have cut distance zero,
 then every finite graph has the same homomorphism density in them.
 
 This is the counting direction of graphon separation.  It has no standard-Borel or atomlessness

@@ -8,25 +8,31 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basis
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Coordinates
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.SpanningTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental bases in finite binary cycle coordinates
 
 The fundamental cycles of a spanning forest form a basis of the binary incidence kernel
-`SerreGraph.cycleSpace`, expressed as functions on the chosen darts. The coefficient of each
-fundamental cycle is the value of the original cycle at its chord. Thus restriction to chords
-specifies a cycle uniquely, and every chord assignment has a unique cycle completion.
+{name (full := TauCeti.SerreGraph.cycleSpace)}`SerreGraph.cycleSpace`, expressed as functions on the
+chosen darts. The coefficient of each fundamental cycle is the value of the original cycle at its
+chord. Thus restriction to chords specifies a cycle uniquely, and every chord assignment has a
+unique cycle completion.
 
-The construction transports the Finsupp forest basis through `cycleSpaceFinsuppEquiv`; it does
-not choose another family of forest return paths. No connectedness or orientation is needed
-for the forest results. For a spanning tree and an orientation, the basis is indexed by the
-positive non-tree darts and the dimension is `#O + 1 - #V`. A finite tree has no chord, so it has
-one geometric edge fewer than vertices (`SerreGraph.IsTree.card_geomEdge_add_one`).
+The construction transports the Finsupp forest basis through
+{forward_lean (ns := TauCeti.SerreGraph.SpanningTree)}`cycleSpaceFinsuppEquiv`; it does not choose
+another family of forest return paths. No connectedness or orientation is needed for the forest
+results. For a spanning tree and an orientation, the basis is indexed by the positive non-tree darts
+and the dimension is $`\#O + 1 - \#V`. A finite tree has no chord, so it has one geometric edge
+fewer than vertices
+({forward (full := TauCeti.SerreGraph.IsTree.card_geomEdge_add_one)}`SerreGraph.IsTree.card_geomEdge_add_one`).
 
 ## References
 
-* R. Diestel, *Graph Theory*, §1.9, Theorem 1.9.6 (fundamental cycle bases).
-* A. Hatcher, *Algebraic Topology*, §1.A and §2.2 (tree loops and incidence boundaries).
+* R. Diestel, _Graph Theory_, §1.9, Theorem 1.9.6 (fundamental cycle bases).
+* A. Hatcher, _Algebraic Topology_, §1.A and §2.2 (tree loops and incidence boundaries).
 -/
 
 public section
@@ -124,16 +130,16 @@ theorem IsOrientation.finrank_cycleSpace_add_card (hO : Γ.IsOrientation O) (h :
   rw [SerreGraph.finrank_cycleSpace_add_card, SimpleGraph.card_connectedComponent_eq_one_iff.mpr
     (hO.connected_supportGraph_iff.mpr h)]
 
-/-- The binary cycle space of a connected finite graph has dimension `#O + 1 - #V`. -/
+/-- The binary cycle space of a connected finite graph has dimension $`\#O + 1 - \#V`. -/
 theorem IsOrientation.finrank_cycleSpace (hO : Γ.IsOrientation O) (h : Γ.Connected) :
     Module.finrank (ZMod 2) (Γ.cycleSpace O) = Nat.card O + 1 - Nat.card Γ.V := by
   have := hO.finrank_cycleSpace_add_card h
   omega
 
-/-- **A finite tree has one geometric edge fewer than vertices.** Its spanning tree uses every dart,
+/-- *A finite tree has one geometric edge fewer than vertices.* Its spanning tree uses every dart,
 so its binary cycle space vanishes, and the Euler formula
-`SerreGraph.IsOrientation.finrank_cycleSpace_add_card` leaves `#E + 1 = #V` for the geometric
-edges. -/
+{name}`SerreGraph.IsOrientation.finrank_cycleSpace_add_card` leaves $`\#E + 1 = \#V` for the
+geometric edges. -/
 theorem IsTree.card_geomEdge_add_one (h : Γ.IsTree) :
     Nat.card Γ.GeomEdge + 1 = Nat.card Γ.V := by
   have := h.isAcyclic.finite_E

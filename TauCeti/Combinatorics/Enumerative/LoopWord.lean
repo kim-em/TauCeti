@@ -11,64 +11,73 @@ public import Mathlib.Data.List.Perm.Basic
 public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Interval.Set.Infinite
 public import TauCeti.Combinatorics.Enumerative.TransitionCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops at a base point and their excursions
 
-A finite word that starts at a letter `a₀` and returns to it splits at its visits to `a₀` into
-**excursions**: the (possibly empty) stretches of letters strictly between consecutive visits.
-Conversely a list `bs : List (List α)` of excursions spells out a word
+A finite word that starts at a letter $`a_0` and returns to it splits at its visits to $`a_0` into
+*excursions*: the (possibly empty) stretches of letters strictly between consecutive visits.
+Conversely a list $`bs : \operatorname{List}(\operatorname{List}(\alpha))` of excursions spells out
+a word
 
-```text
+```
 a₀, bs[0], a₀, bs[1], a₀, …, bs[k-1], a₀
 ```
 
-which this file calls `TauCeti.loopPath a₀ bs`.
+which this file calls
+{forward_lean (ns := TauCeti)}`fun (bs : List (List α)) => TauCeti.loopPath a₀ bs`.
 
 The theorem of this file is that the transition counts of a loop are the sum of the transition
-counts of its individual excursion loops (`TauCeti.transitionCount_loopPathAt`), so they do not
-see the order in which the excursions are traversed
-(`TauCeti.transitionCount_loopPathAt_eq_of_perm`). Together with the first-letter equality
-`TauCeti.loopPathAt_zero` this is exactly the input of Diaconis and Freedman's Markov
+counts of its individual excursion loops ({forward}`TauCeti.transitionCount_loopPathAt`), so they do
+not see the order in which the excursions are traversed
+({forward}`TauCeti.transitionCount_loopPathAt_eq_of_perm`). Together with the first-letter equality
+{forward}`TauCeti.loopPathAt_zero` this is exactly the input of Diaconis and Freedman's Markov
 exchangeability, where the first letter and the transition counts of a finite path are its
-sufficient statistic: see `TauCeti/Probability/Exchangeability/Excursion.lean`.
+sufficient statistic: see {module -checked}`TauCeti.Probability.Exchangeability.Excursion`.
 
-The mechanism is a bookkeeping identity for the list `List.consecutivePairs l` of consecutive
-pairs of a word. Concatenating two words at a shared letter `y` splits that list as the pairs of
-the first word closed off with `y`, followed by the pairs of the second word
-(`TauCeti.consecutivePairs_append_cons`); every excursion of a loop is closed off with `a₀`, so
-iterating the split writes the pairs of `loopPath a₀ bs` as a `List.flatMap` over `bs`, which a
-permutation of `bs` rearranges.
+The mechanism is a bookkeeping identity for the list {forward_lean}`List.consecutivePairs l` of
+consecutive pairs of a word. Concatenating two words at a shared letter $`y` splits that list as the
+pairs of the first word closed off with $`y`, followed by the pairs of the second word
+({name}`TauCeti.consecutivePairs_append_cons`); every excursion of a loop is closed off with $`a_0`,
+so iterating the split writes the pairs of $`\operatorname{loopPath}(a_0, bs)` as a
+{name}`List.flatMap` over $`bs`, which a permutation of $`bs` rearranges.
 
-Words are lists here, while `TauCeti.transitionCount` counts transitions of a
-`Fin (n + 1)`-indexed word; the bridge is `TauCeti.transitionCount_getD`, which reads a list of
-length `n + 1` as such a word through `List.getD`. Both of those list lemmas live in
-`TauCeti/Combinatorics/Enumerative/TransitionCount.lean`.
+Words are lists here, while {name}`TauCeti.transitionCount` counts transitions of a
+{forward_lean}`Fin (n + 1)`-indexed word; the bridge is {name}`TauCeti.transitionCount_getD`, which
+reads a list of length $`n + 1` as such a word through {name}`List.getD`. Both of those list lemmas
+live in {module}`TauCeti.Combinatorics.Enumerative.TransitionCount`.
 
 ## Main definitions
 
-* `TauCeti.loopPath`: the word spelled out by a base letter and a list of excursions.
-* `TauCeti.loopSteps`: its number of transitions.
-* `TauCeti.loopPathAt`: `loopPath` read as a function on `ℕ`, padded with the base letter.
+* {forward}`TauCeti.loopPath`: the word spelled out by a base letter and a list of excursions.
+* {forward}`TauCeti.loopSteps`: its number of transitions.
+* {forward}`TauCeti.loopPathAt`: {forward (full := TauCeti.loopPath)}`loopPath` read as a function
+  on $`\mathbb{N}`, padded with the base letter.
 
 ## Main results
 
-* `TauCeti.transitionCount_loopPathAt`: the transition counts of a loop are the sum of those of
-  its excursion loops.
-* `TauCeti.transitionCount_loopPathAt_eq_of_perm`: reordering the excursions leaves them unchanged.
-* `TauCeti.exists_loopPath`: every word that starts and ends at `a₀` is a loop path, with
-  excursions that avoid `a₀`.
-* `TauCeti.loopPath_injOn`: those excursions are unique.
-* `TauCeti.loopPathAt_cons_add`: past its first excursion a loop is the loop of the remaining ones.
-* `TauCeti.loopPathAt_append_of_le`: over the span of its first excursions a loop is their loop.
-* `TauCeti.infinite_setOf_loopPathAt_eq`: read as a function on `ℕ`, a loop returns to its base
-  letter infinitely often.
-* `TauCeti.map_range_loopPathAt`: reading that function over the loop's span spells the loop word
-  out again.
+* {forward}`TauCeti.transitionCount_loopPathAt`: the transition counts of a loop are the sum of
+  those of its excursion loops.
+* {forward}`TauCeti.transitionCount_loopPathAt_eq_of_perm`: reordering the excursions leaves them
+  unchanged.
+* {forward}`TauCeti.exists_loopPath`: every word that starts and ends at $`a_0` is a loop path, with
+  excursions that avoid $`a_0`.
+* {forward}`TauCeti.loopPath_injOn`: those excursions are unique.
+* {forward}`TauCeti.loopPathAt_cons_add`: past its first excursion a loop is the loop of the
+  remaining ones.
+* {forward}`TauCeti.loopPathAt_append_of_le`: over the span of its first excursions a loop is their
+  loop.
+* {forward}`TauCeti.infinite_setOf_loopPathAt_eq`: read as a function on $`\mathbb{N}`, a loop
+  returns to its base letter infinitely often.
+* {forward}`TauCeti.map_range_loopPathAt`: reading that function over the loop's span spells the
+  loop word out again.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -80,8 +89,8 @@ variable {α : Type*}
 
 /-! ## Loops and their excursions -/
 
-/-- The word spelled out by a base letter `a₀` and a list of excursions: `a₀`, the first
-excursion, `a₀` again, the second excursion, and so on, ending with a final `a₀`. -/
+/-- The word spelled out by a base letter {lean}`a₀` and a list of excursions: {lean}`a₀`, the first
+excursion, {lean}`a₀` again, the second excursion, and so on, ending with a final {lean}`a₀`. -/
 def loopPath (a₀ : α) : List (List α) → List α
   | [] => [a₀]
   | e :: bs => a₀ :: (e ++ loopPath a₀ bs)
@@ -154,7 +163,8 @@ theorem length_le_loopSteps (bs : List (List α)) : bs.length ≤ loopSteps bs :
     simp only [List.length_cons, loopSteps_cons]
     omega
 
-/-- A loop, read as a function on `ℕ`: past its last letter it is padded with the base letter. -/
+/-- A loop, read as a function on $`\mathbb{N}`: past its last letter it is padded with the base
+letter. -/
 def loopPathAt (a₀ : α) (bs : List (List α)) (i : ℕ) : α :=
   (loopPath a₀ bs).getD i a₀
 
@@ -183,7 +193,7 @@ theorem loopPathAt_cons_of_lt (a₀ : α) (e : List α) (bs : List (List α)) {i
   rw [loopPathAt_def, loopPath_cons, List.getD_cons_succ,
     List.getD_append _ _ _ _ hi, List.getD_eq_getElem _ _ hi]
 
-/-- **Past its first excursion, a loop is the loop of the remaining excursions.** The shift is by
+/-- *Past its first excursion, a loop is the loop of the remaining excursions.* The shift is by
 the length of that excursion plus the one step returning to the base letter. -/
 @[simp]
 theorem loopPathAt_cons_add (a₀ : α) (e : List α) (bs : List (List α)) (i : ℕ) :
@@ -194,8 +204,8 @@ theorem loopPathAt_cons_add (a₀ : α) (e : List α) (bs : List (List α)) (i :
   congr 1
   omega
 
-/-- A loop sits at its base letter from its final letter onwards: `loopPathAt` pads with the base
-letter past the end of the word. -/
+/-- A loop sits at its base letter from its final letter onwards: {name}`loopPathAt` pads with the
+base letter past the end of the word. -/
 @[simp]
 theorem loopPathAt_eq_of_loopSteps_le (a₀ : α) (bs : List (List α)) {i : ℕ}
     (hi : loopSteps bs ≤ i) : loopPathAt a₀ bs i = a₀ := by
@@ -203,9 +213,10 @@ theorem loopPathAt_eq_of_loopSteps_le (a₀ : α) (bs : List (List α)) {i : ℕ
   · exact loopPathAt_loopSteps a₀ bs
   · exact List.getD_eq_default _ _ (by rw [length_loopPath]; omega)
 
-/-- **A loop extends its own initial stretches.** Over the span of `bs`, the loop of `bs ++ cs`
-spells out the loop of `bs`: the two words share the prefix `loopPath a₀ bs`, and at the very end
-of that span both sit at the base letter, where the loop of `cs` starts. -/
+/-- *A loop extends its own initial stretches.* Over the span of {lean}`bs`, the loop of
+{lean}`bs ++ cs` spells out the loop of {lean}`bs`: the two words share the prefix
+{lean}`loopPath a₀ bs`, and at the very end of that span both sit at the base letter, where the loop
+of {lean}`cs` starts. -/
 theorem loopPathAt_append_of_le (a₀ : α) (bs cs : List (List α)) {i : ℕ}
     (hi : i ≤ loopSteps bs) :
     loopPathAt a₀ (bs ++ cs) i = loopPathAt a₀ bs i := by
@@ -223,14 +234,14 @@ theorem loopPathAt_append_of_le (a₀ : α) (bs cs : List (List α)) {i : ℕ}
       List.getD_eq_getElem _ _ (by rw [length_loopPath]; omega)]
     simp
 
-/-- **A loop returns to its base letter infinitely often**, since `loopPathAt` pads with that
+/-- *A loop returns to its base letter infinitely often*, since {name}`loopPathAt` pads with that
 letter. This is what lets the excursion decomposition of a loop be read with no side condition. -/
 theorem infinite_setOf_loopPathAt_eq (a₀ : α) (bs : List (List α)) :
     {i | loopPathAt a₀ bs i = a₀}.Infinite :=
   (Set.Ici_infinite (loopSteps bs)).mono fun _ hi => loopPathAt_eq_of_loopSteps_le a₀ bs hi
 
-/-- **A loop read as a function on `ℕ` recovers the loop word.** Reading `loopPathAt` over the
-whole span of the loop spells out `loopPath` again. -/
+/-- *A loop read as a function on $`\mathbb{N}` recovers the loop word.* Reading {name}`loopPathAt`
+over the whole span of the loop spells out {name}`loopPath` again. -/
 theorem map_range_loopPathAt (a₀ : α) (bs : List (List α)) :
     (List.range (loopSteps bs + 1)).map (loopPathAt a₀ bs) = loopPath a₀ bs := by
   refine List.ext_getElem (by simp) fun i hi hi' => ?_
@@ -242,7 +253,7 @@ theorem loopPath_eq_cons_tail (a₀ : α) (bs : List (List α)) :
     loopPath a₀ bs = a₀ :: (loopPath a₀ bs).tail := by
   cases bs <;> simp
 
-/-- Implementation helper for `TauCeti.loopPath_injOn`: in a word split at the base letter,
+/-- Implementation helper for {forward}`TauCeti.loopPath_injOn`: in a word split at the base letter,
 the first block cannot be shorter than a competing one that avoids the base letter, since the
 letter after the shorter block is the base letter on one side and not on the other. -/
 private theorem not_length_lt_of_loopPath_eq (a₀ : α) {e e' : List α} {bs bs' : List (List α)}
@@ -255,10 +266,10 @@ private theorem not_length_lt_of_loopPath_eq (a₀ : α) {e e' : List α} {bs bs
   rw [heq, List.getD_append _ _ _ _ hlt, List.getD_eq_getElem _ _ hlt] at h1
   exact havoid' (h1 ▸ List.getElem_mem hlt)
 
-/-- **The excursions of a loop are determined by the loop.** Two lists of excursions that avoid
-the base letter and spell out the same word are equal, so together with
-`TauCeti.exists_loopPath` this makes `TauCeti.loopPath` a bijection between such lists and the
-words that start and end at the base letter. -/
+/-- *The excursions of a loop are determined by the loop.* Two lists of excursions that avoid the
+base letter and spell out the same word are equal, so together with
+{forward}`TauCeti.exists_loopPath` this makes {name}`TauCeti.loopPath` a bijection between such
+lists and the words that start and end at the base letter. -/
 theorem loopPath_injOn (a₀ : α) :
     Set.InjOn (loopPath a₀) {bs : List (List α) | ∀ e ∈ bs, a₀ ∉ e} := by
   intro bs
@@ -301,7 +312,7 @@ theorem consecutivePairs_loopPath (a₀ : α) (bs : List (List α)) :
       List.flatMap_cons]
     congr 1
 
-/-- **The transition counts of a loop are the sum of those of its excursions.** Each excursion is
+/-- *The transition counts of a loop are the sum of those of its excursions.* Each excursion is
 counted as the loop it forms on its own, from the base letter back to it. -/
 theorem transitionCount_loopPathAt (a₀ : α) (bs : List (List α)) {n : ℕ}
     (hn : loopSteps bs = n) (a b : α) :
@@ -317,7 +328,7 @@ theorem transitionCount_loopPathAt (a₀ : α) (bs : List (List α)) {n : ℕ}
   rw [transitionCount_getD a₀ a b _ (loopPath a₀ [e]) (by simp)]
   rfl
 
-/-- **Reordering the excursions of a loop leaves its transition counts unchanged.** -/
+/-- *Reordering the excursions of a loop leaves its transition counts unchanged.* -/
 theorem transitionCount_loopPathAt_eq_of_perm (a₀ : α) {bs bs' : List (List α)} (h : bs.Perm bs')
     {n : ℕ} (hn : loopSteps bs = n) (a b : α) :
     transitionCount (fun i : Fin (n + 1) => loopPathAt a₀ bs i.val) a b =
@@ -328,8 +339,9 @@ theorem transitionCount_loopPathAt_eq_of_perm (a₀ : α) {bs bs' : List (List �
 
 /-! ## Every loop decomposes into excursions -/
 
-/-- **A word that starts and ends at `a₀` is the loop of its excursions.** The excursions are the
-stretches strictly between consecutive visits to `a₀`, so none of them visits `a₀`. -/
+/-- *A word that starts and ends at {lean}`a₀` is the loop of its excursions.* The excursions are
+the stretches strictly between consecutive visits to {lean}`a₀`, so none of them visits {lean}`a₀`.
+-/
 theorem exists_loopPath (a₀ : α) :
     ∀ (n : ℕ) (x : ℕ → α), x 0 = a₀ → x n = a₀ →
       ∃ bs : List (List α), loopSteps bs = n ∧ (∀ e ∈ bs, a₀ ∉ e) ∧
@@ -378,8 +390,8 @@ theorem exists_loopPath (a₀ : α) :
           simp only [List.length_map, List.length_range]
           rw [hidx, hb, hshift]
 
-/-- **A word that ends where it starts is the loop of its excursions.** The `Fin`-indexed form of
-`TauCeti.exists_loopPath`. -/
+/-- *A word that ends where it starts is the loop of its excursions.* The {name}`Fin`-indexed form
+of {name}`TauCeti.exists_loopPath`. -/
 theorem exists_loopPathAt {n : ℕ} (w : Fin (n + 1) → α) (hw : w (Fin.last n) = w 0) :
     ∃ bs : List (List α), loopSteps bs = n ∧ (∀ e ∈ bs, w 0 ∉ e) ∧
       ∀ i : Fin (n + 1), loopPathAt (w 0) bs i.val = w i := by

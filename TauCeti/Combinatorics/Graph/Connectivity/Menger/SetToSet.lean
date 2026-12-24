@@ -8,38 +8,43 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Graph.Connectivity.Separator
 public import TauCeti.Combinatorics.Network.Menger.SetToSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem between vertex sets in multigraphs
 
-Let `G : Graph α β` be a multigraph with finitely many actual vertices, and let `A` and `B` be
-finite sets of actual vertices. An *`A`–`B` path* runs from a vertex of `A` to a vertex of `B`,
-with no other vertex in either terminal set. A vertex-capacitated packing is a finite indexed
-family of such paths, repetitions allowed, in which each vertex `v`, including the endpoints,
-occurs in at most `c v` members. A separator may meet `A` and `B`; its weight is the sum of the
-capacities of its vertices.
+Let $`G : \operatorname{Graph}(\alpha, \beta)` be a multigraph with finitely many actual vertices,
+and let $`A` and $`B` be finite sets of actual vertices. An _$`A`–$`B` path_ runs from a vertex of
+$`A` to a vertex of $`B`, with no other vertex in either terminal set. A vertex-capacitated packing
+is a finite indexed family of such paths, repetitions allowed, in which each vertex $`v`, including
+the endpoints, occurs in at most $`c(v)` members. A separator may meet $`A` and $`B`; its weight is
+the sum of the capacities of its vertices.
 
 This file proves that some vertex-capacitated packing and some separator have equal size and
 weight. At unit capacity it gives pairwise vertex-disjoint paths and a separator of the same
-cardinality. The terminal sets may be empty or overlap. In particular, a vertex of `A ∩ B` may
+cardinality. The terminal sets may be empty or overlap. In particular, a vertex of $`A \cap B` may
 give a zero-length path, and every separator contains it. No finiteness assumption is made on the
 edge set, so loops and arbitrary parallel edges are allowed.
 
 ## Main results
 
-* `Graph.card_le_sum_of_isVertexSetSeparator`: weak duality for vertex-capacitated
+* {forward}`Graph.card_le_sum_of_isVertexSetSeparator`: weak duality for vertex-capacitated
   packings between vertex sets.
-* `Graph.exists_paths_setSeparator_sum_eq`: vertex-capacitated set-to-set Menger in witness form.
-* `Graph.exists_paths_setSeparator_card_eq`: set-to-set Menger for vertex-disjoint paths.
-* `Graph.forall_exists_reachable_deleteVerts_iff_exists_paths`: the corresponding predicate form.
+* {forward}`Graph.exists_paths_setSeparator_sum_eq`: vertex-capacitated set-to-set Menger in witness
+  form.
+* {forward}`Graph.exists_paths_setSeparator_card_eq`: set-to-set Menger for vertex-disjoint paths.
+* {forward}`Graph.forall_exists_reachable_deleteVerts_iff_exists_paths`: the corresponding predicate
+  form.
 
-Attainment is transported from the directed theorem for the bidirected arrow family on `V(G)`.
+Attainment is transported from the directed theorem for the bidirected arrow family on $`V(G)`.
 The walk equivalence preserves vertex sequences, paths, and disjointness.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -55,10 +60,10 @@ variable {α : Type u} {β : Type v} {G : Graph α β}
 
 /-! ### Vertex-capacitated packings -/
 
-/-- **Weak duality for vertex-capacitated set-to-set packings.** A family of walks, each from a
-vertex of `A` to a vertex of `B`, in which every vertex `v` lies on at most `c v` members, has at
-most `∑ v ∈ X, c v` members whenever deleting `X` destroys reachability from every vertex of `A`
-to every vertex of `B`. -/
+/-- *Weak duality for vertex-capacitated set-to-set packings.* A family of walks, each from a vertex
+of {lean}`A` to a vertex of {lean}`B`, in which every vertex $`v` lies on at most $`c(v)` members,
+has at most {lean}`∑ v ∈ X, c v` members whenever deleting {lean}`X` destroys reachability from
+every vertex of {lean}`A` to every vertex of {lean}`B`. -/
 theorem card_le_sum_of_isVertexSetSeparator [DecidableEq α] {A B : Finset α}
     (hA : (A : Set α) ⊆ V(G)) {ι : Type*} [Fintype ι] {a b : ι → α}
     {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B) {c : α → ℕ}
@@ -75,11 +80,12 @@ theorem card_le_sum_of_isVertexSetSeparator [DecidableEq α] {A B : Finset α}
   simp only [mem_filter, mem_univ, true_and] at hi ⊢
   exact hi ▸ hf i
 
-/-- **Vertex-capacitated Menger's theorem between vertex sets in a multigraph.** Let `A` and `B`
-be finite sets of actual vertices of a multigraph with finitely many actual vertices. Some family
-of `k` paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with its other vertices in neither terminal
-set, and some set `X` of actual vertices satisfy the following: every vertex `v` lies on at most
-`c v` members, deleting `X` destroys all `A`–`B` reachability, and `∑ v ∈ X, c v = k`. -/
+/-- *Vertex-capacitated Menger's theorem between vertex sets in a multigraph.* Let {lean}`A` and
+{lean}`B` be finite sets of actual vertices of a multigraph with finitely many actual vertices. Some
+family of $`k` paths, the $`i`-th from $`a i \in A` to $`b i \in B` with its other vertices in
+neither terminal set, and some set $`X` of actual vertices satisfy the following: every vertex $`v`
+lies on at most $`c(v)` members, deleting $`X` destroys all {lean}`A`–{lean}`B` reachability, and
+$`\sum_{v \in X} c(v) = k`. -/
 theorem exists_paths_setSeparator_sum_eq [Finite V(G)] [DecidableEq α] (c : α → ℕ)
     (A B : Finset α) (hA : (A : Set α) ⊆ V(G)) (hB : (B : Set α) ⊆ V(G)) :
     ∃ (k : ℕ) (a b : Fin k → α) (P : ∀ i, G.Walk (a i) (b i)) (X : Finset α),
@@ -120,9 +126,10 @@ theorem exists_paths_setSeparator_sum_eq [Finite V(G)] [DecidableEq α] (c : α 
 
 /-! ### Vertex-disjoint paths -/
 
-/-- **Weak duality for vertex-disjoint set-to-set walks.** A family of pairwise vertex-disjoint
-walks, each from a vertex of `A` to a vertex of `B`, has at most `#X` members whenever deleting
-`X` destroys reachability from every vertex of `A` to every vertex of `B`. -/
+/-- *Weak duality for vertex-disjoint set-to-set walks.* A family of pairwise vertex-disjoint walks,
+each from a vertex of {lean}`A` to a vertex of {lean}`B`, has at most {lean}`#X` members whenever
+deleting {lean}`X` destroys reachability from every vertex of {lean}`A` to every vertex of
+{lean}`B`. -/
 theorem card_le_card_of_isVertexSetSeparator {A B : Finset α}
     (hA : (A : Set α) ⊆ V(G)) {ι : Type*} [Fintype ι] {a b : ι → α}
     {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
@@ -137,11 +144,11 @@ theorem card_le_card_of_isVertexSetSeparator {A B : Finset α}
   simp only [mem_filter, mem_univ, true_and] at hi hj
   exact hP hij hi hj
 
-/-- **Menger's theorem for vertex-disjoint paths between vertex sets in a multigraph.** Let `A`
-and `B` be finite sets of actual vertices of a multigraph with finitely many actual vertices.
-Some family of `k` pairwise vertex-disjoint paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with
-its other vertices in neither terminal set, and some set `X` of `k` actual vertices whose deletion
-destroys all `A`–`B` reachability exist. -/
+/-- *Menger's theorem for vertex-disjoint paths between vertex sets in a multigraph.* Let {lean}`A`
+and {lean}`B` be finite sets of actual vertices of a multigraph with finitely many actual vertices.
+Some family of $`k` pairwise vertex-disjoint paths, the $`i`-th from $`a i \in A` to $`b i \in B`
+with its other vertices in neither terminal set, and some set $`X` of $`k` actual vertices whose
+deletion destroys all {lean}`A`–{lean}`B` reachability exist. -/
 theorem exists_paths_setSeparator_card_eq [Finite V(G)] (A B : Finset α)
     (hA : (A : Set α) ⊆ V(G)) (hB : (B : Set α) ⊆ V(G)) :
     ∃ (k : ℕ) (a b : Fin k → α) (P : ∀ i, G.Walk (a i) (b i)) (X : Finset α),
@@ -158,11 +165,11 @@ theorem exists_paths_setSeparator_card_eq [Finite V(G)] (A B : Finset α)
     one_lt_card.2 ⟨i, by simpa using hxi, j, by simpa using hxj, hij⟩
   exact (hPv x).not_gt htwo
 
-/-- **Menger's theorem for vertex-disjoint paths between vertex sets in a multigraph, predicate
-form.** Let `A` and `B` be finite sets of actual vertices of a multigraph with finitely many actual
-vertices. Deleting any set of fewer than `k` vertices leaves some vertex of `B` reachable from
-some vertex of `A` exactly when there are `k` pairwise vertex-disjoint `A`–`B` paths whose
-interiors avoid both terminal sets. -/
+/-- *Menger's theorem for vertex-disjoint paths between vertex sets in a multigraph, predicate
+form.* Let {lean}`A` and {lean}`B` be finite sets of actual vertices of a multigraph with finitely
+many actual vertices. Deleting any set of fewer than {lean}`k` vertices leaves some vertex of
+{lean}`B` reachable from some vertex of {lean}`A` exactly when there are {lean}`k` pairwise
+vertex-disjoint {lean}`A`–{lean}`B` paths whose interiors avoid both terminal sets. -/
 theorem forall_exists_reachable_deleteVerts_iff_exists_paths [Finite V(G)] (A B : Finset α)
     (hA : (A : Set α) ⊆ V(G)) (hB : (B : Set α) ⊆ V(G)) (k : ℕ) :
     (∀ X : Finset α, #X < k → ∃ a ∈ A, ∃ b ∈ B, (G.deleteVerts X).Reachable a b) ↔

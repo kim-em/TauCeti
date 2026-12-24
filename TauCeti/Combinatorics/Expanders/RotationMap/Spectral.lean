@@ -13,31 +13,36 @@ import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Matrix.Hermitian
 import TauCeti.Analysis.Convex.DoublyStochasticMatrix
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral parameter of a rotation map
 
-Using the normalized adjacency matrix `TauCeti.normAdj`, we define the variational
-parameter `TauCeti.secondEigenvalue`. We show that its defining values are bounded above
-(`TauCeti.bddAbove_secondEigenvalue_values`), bound each admissible value by the parameter
-(`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue`), characterize upper bounds
-(`TauCeti.secondEigenvalue_le_iff`), and prove nonnegativity
-(`TauCeti.secondEigenvalue_nonneg`).
+Using the normalized adjacency matrix {name}`TauCeti.normAdj`, we define the variational
+parameter {forward}`TauCeti.secondEigenvalue`. We show that its defining values are bounded above
+({forward}`TauCeti.bddAbove_secondEigenvalue_values`), bound each admissible value by the parameter
+({forward}`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue`), characterize upper bounds
+({forward}`TauCeti.secondEigenvalue_le_iff`), and prove nonnegativity
+({forward}`TauCeti.secondEigenvalue_nonneg`).
 
-Without normalizing, `|x ⬝ᵥ (M *ᵥ x)| ≤ λ * (x ⬝ᵥ x)` for every zero-sum `x`, where `M` is the
-normalized adjacency matrix and `λ` the parameter
-(`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul`). For an involution, `M` is
-symmetric and preserves the zero-sum vectors, so it restricts to a symmetric operator on the
+Without normalizing, $`|x \cdot (M x)| \le \lambda (x \cdot x)` for every zero-sum $`x`, where $`M`
+is the normalized adjacency matrix and $`\lambda` the parameter
+({forward}`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul`). For an involution, $`M`
+is symmetric and preserves the zero-sum vectors, so it restricts to a symmetric operator on the
 zero-sum subspace. Since the operator norm of a symmetric operator is the supremum of its absolute
-Rayleigh quotient, this gives the operator bound `‖M x‖ ≤ λ ‖x‖` on zero-sum vectors
-(`TauCeti.norm_toLp_normAdj_mulVec_le`, and `TauCeti.normAdj_mulVec_dotProduct_normAdj_mulVec_le`
-with dot products). Since `M` is then doubly stochastic when there is a port, and zero
-otherwise, `λ ≤ 1` (`TauCeti.secondEigenvalue_le_one`). With at least two vertices, `λ` is the
-largest absolute value of an eigenvalue of `M` with an eigenvector of coordinate sum zero
-(`TauCeti.isGreatest_secondEigenvalue`): restricted to the zero-sum subspace, `M` is a symmetric
-operator, and the supremum and infimum of its Rayleigh quotient there are eigenvalues. Finally
-`λ` depends only on the adjacency counts (`TauCeti.secondEigenvalue_eq_of_adjCount_eq`). These
-bounds are the input to the estimates for powers and zig-zag products of rotation maps.
+Rayleigh quotient, this gives the operator bound $`\|M x\| \le \lambda \|x\|` on zero-sum vectors
+({forward}`TauCeti.norm_toLp_normAdj_mulVec_le`, and
+{forward}`TauCeti.normAdj_mulVec_dotProduct_normAdj_mulVec_le` with dot products). Since $`M` is
+then doubly stochastic when there is a port, and zero otherwise, $`\lambda \le 1`
+({forward}`TauCeti.secondEigenvalue_le_one`). With at least two vertices, $`\lambda` is the largest
+absolute value of an eigenvalue of $`M` with an eigenvector of coordinate sum zero
+({forward}`TauCeti.isGreatest_secondEigenvalue`): restricted to the zero-sum subspace, $`M` is a
+symmetric operator, and the supremum and infimum of its Rayleigh quotient there are eigenvalues.
+Finally $`\lambda` depends only on the adjacency counts
+({forward}`TauCeti.secondEigenvalue_eq_of_adjCount_eq`). These bounds are the input to the estimates
+for powers and zig-zag products of rotation maps.
 
 For an involutive rotation map with at least two vertices and at least one port, this is
 the spectral expansion parameter λ(G) of Reingold, Vadhan, and Wigderson (Definition 2.2):
@@ -50,7 +55,7 @@ eigenvalue interpretation.
 
 * O. Reingold, S. Vadhan, and A. Wigderson, *Entropy waves, the zig-zag graph product,
   and new constant-degree expanders*, Ann. of Math. 155 (2002), Definition 2.2.
-* S. Hoory, N. Linial, and A. Wigderson, *Expander graphs and their applications*,
+* S. Hoory, N. Linial, and A. Wigderson, _Expander graphs and their applications_,
   Bull. Amer. Math. Soc. 43 (2006), §2.4.
 -/
 
@@ -62,17 +67,17 @@ namespace TauCeti
 
 variable {V P : Type*} [Fintype V] [DecidableEq V] [Fintype P]
 
-/-- The supremum of the absolute quadratic form of `normAdj R` over real vectors
+/-- The supremum of the absolute quadratic form of {lean}`normAdj R` over real vectors
 with coordinate sum zero and squared Euclidean norm at most one. For an involutive
 rotation map with at least two vertices and a nonempty port type, this is the second-largest
-absolute eigenvalue of `normAdj R` (counting multiplicities), the spectral expansion
+absolute eigenvalue of {lean}`normAdj R` (counting multiplicities), the spectral expansion
 parameter λ(G) of Reingold, Vadhan, and Wigderson (Definition 2.2). No eigenvalue
-interpretation is assumed for arbitrary `R`. -/
+interpretation is assumed for arbitrary {lean}`R`. -/
 noncomputable def secondEigenvalue (R : V × P → V × P) : ℝ :=
   sSup {a : ℝ | ∃ x : V → ℝ, (∑ v, x v) = 0 ∧ (∑ v, (x v) ^ 2) ≤ 1 ∧
     a = |x ⬝ᵥ (normAdj R *ᵥ x)|}
 
-/-- The absolute quadratic-form values defining `secondEigenvalue R` are bounded above. -/
+/-- The absolute quadratic-form values defining {lean}`secondEigenvalue R` are bounded above. -/
 theorem bddAbove_secondEigenvalue_values (R : V × P → V × P) :
     BddAbove {a : ℝ | ∃ x : V → ℝ, (∑ v, x v) = 0 ∧ (∑ v, (x v) ^ 2) ≤ 1 ∧
       a = |x ⬝ᵥ (normAdj R *ᵥ x)|} := by
@@ -96,7 +101,7 @@ theorem bddAbove_secondEigenvalue_values (R : V × P → V × P) :
       exact (mul_le_of_le_one_left (abs_nonneg _) (hx_abs i)).trans (hrow i)
 
 /-- The absolute quadratic-form value of a zero-sum vector of squared norm at most one
-is at most `secondEigenvalue R`. -/
+is at most {lean}`secondEigenvalue R`. -/
 theorem abs_dotProduct_normAdj_mulVec_le_secondEigenvalue (R : V × P → V × P)
     {x : V → ℝ} (hx : (∑ v, x v) = 0) (hx1 : (∑ v, (x v) ^ 2) ≤ 1) :
     |x ⬝ᵥ (normAdj R *ᵥ x)| ≤ secondEigenvalue R := by
@@ -104,7 +109,7 @@ theorem abs_dotProduct_normAdj_mulVec_le_secondEigenvalue (R : V × P → V × P
   exact le_csSup (bddAbove_secondEigenvalue_values R) ⟨x, hx, hx1, rfl⟩
 
 -- Not @[simp]: rewriting would expand a scalar inequality into a universally quantified bound.
-/-- An upper bound for `secondEigenvalue R` is exactly a bound on the absolute quadratic
+/-- An upper bound for {lean}`secondEigenvalue R` is exactly a bound on the absolute quadratic
 form over all zero-sum vectors of squared norm at most one. -/
 theorem secondEigenvalue_le_iff (R : V × P → V × P) {c : ℝ} :
     secondEigenvalue R ≤ c ↔
@@ -117,21 +122,21 @@ theorem secondEigenvalue_le_iff (R : V × P → V × P) {c : ℝ} :
   rintro a ⟨x, hx, hx1, rfl⟩
   exact h x hx hx1
 
-/-- The spectral parameter `secondEigenvalue R` is nonnegative. -/
+/-- The spectral parameter {lean}`secondEigenvalue R` is nonnegative. -/
 @[simp] theorem secondEigenvalue_nonneg (R : V × P → V × P) : 0 ≤ secondEigenvalue R := by
   simpa using
     abs_dotProduct_normAdj_mulVec_le_secondEigenvalue R (x := 0) (by simp) (by simp)
 
 /-- With at most one vertex, the spectral parameter vanishes: the only vector of coordinate sum
-zero is `0`. -/
+zero is $`0`. -/
 @[simp] theorem secondEigenvalue_eq_zero_of_subsingleton [Subsingleton V] (R : V × P → V × P) :
     secondEigenvalue R = 0 := by
   refine le_antisymm ((secondEigenvalue_le_iff R).2 fun x hx _ ↦ ?_) (secondEigenvalue_nonneg R)
   have hx0 : x = 0 := funext fun v ↦ by rwa [Fintype.sum_subsingleton _ v] at hx
   simp [hx0]
 
-/-- The defining bound of `secondEigenvalue R`, without normalizing the vector: for `x` with
-coordinate sum zero, `|x ⬝ᵥ (normAdj R *ᵥ x)| ≤ secondEigenvalue R * (x ⬝ᵥ x)`. -/
+/-- The defining bound of {lean}`secondEigenvalue R`, without normalizing the vector: for {lean}`x`
+with coordinate sum zero, {lean}`|x ⬝ᵥ (normAdj R *ᵥ x)| ≤ secondEigenvalue R * (x ⬝ᵥ x)`. -/
 theorem abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul (R : V × P → V × P)
     {x : V → ℝ} (hx : ∑ v, x v = 0) :
     |x ⬝ᵥ (normAdj R *ᵥ x)| ≤ secondEigenvalue R * (x ⬝ᵥ x) := by
@@ -164,8 +169,8 @@ theorem secondEigenvalue_le_one {R : V × P → V × P} (hR : Function.Involutiv
   · exact (Matrix.abs_dotProduct_mulVec_le_of_mem_doublyStochastic
       (normAdj_mem_doublyStochastic hR) x).trans hxx
 
-/-- An eigenvalue of `normAdj R` with an eigenvector of coordinate sum zero is at most
-`secondEigenvalue R` in absolute value. -/
+/-- An eigenvalue of {lean}`normAdj R` with an eigenvector of coordinate sum zero is at most
+{lean}`secondEigenvalue R` in absolute value. -/
 theorem abs_le_secondEigenvalue_of_mulVec_eq_smul (R : V × P → V × P) {x : V → ℝ} {μ : ℝ}
     (hx0 : x ≠ 0) (hx : ∑ v, x v = 0) (hμ : normAdj R *ᵥ x = μ • x) :
     |μ| ≤ secondEigenvalue R := by
@@ -174,14 +179,16 @@ theorem abs_le_secondEigenvalue_of_mulVec_eq_smul (R : V × P → V × P) {x : V
   rw [hμ, dotProduct_smul, smul_eq_mul, abs_mul, abs_of_pos hpos] at key
   exact le_of_mul_le_mul_right key hpos
 
-/-- The zero-sum subspace of `EuclideanSpace ℝ V`, the orthogonal complement of the constants. -/
+/-- The zero-sum subspace of {lean}`EuclideanSpace ℝ V`, the orthogonal complement of the constants.
+-/
 private noncomputable def zeroSumSubspace (V : Type*) [Fintype V] :
     Submodule ℝ (EuclideanSpace ℝ V) :=
   (ℝ ∙ WithLp.toLp 2 (1 : V → ℝ))ᗮ
 
-/-- For an involution, `normAdj R` restricts to a symmetric operator on the zero-sum subspace,
-whose Rayleigh quotient at `y` is the quotient `x ⬝ᵥ (normAdj R *ᵥ x) / (x ⬝ᵥ x)` of the
-coordinates `x` of `y`, and so is bounded in absolute value by `secondEigenvalue R`. -/
+/-- For an involution, {lean}`normAdj R` restricts to a symmetric operator on the zero-sum subspace,
+whose Rayleigh quotient at $`y` is the quotient
+$`x \cdot (\operatorname{normAdj}(R)\, x) / (x \cdot x)` of the coordinates $`x` of $`y`, and so is
+bounded in absolute value by {lean}`secondEigenvalue R`. -/
 private theorem exists_isSymmetric_restrict_normAdj {R : V × P → V × P}
     (hR : Function.Involutive R) :
     ∃ T : zeroSumSubspace V →ₗ[ℝ] zeroSumSubspace V, T.IsSymmetric ∧
@@ -211,7 +218,7 @@ private theorem exists_isSymmetric_restrict_normAdj {R : V × P → V × P}
       (EuclideanSpace.mem_orthogonal_singleton_toLp_one_iff.1 y.prop))
 
 /-- On vectors with coordinate sum zero, the normalized adjacency matrix of an involution
-has Euclidean operator norm at most `secondEigenvalue R`. -/
+has Euclidean operator norm at most {lean}`secondEigenvalue R`. -/
 theorem norm_toLp_normAdj_mulVec_le {R : V × P → V × P} (hR : Function.Involutive R)
     {x : V → ℝ} (hx : ∑ v, x v = 0) :
     ‖WithLp.toLp 2 (normAdj R *ᵥ x)‖ ≤ secondEigenvalue R * ‖WithLp.toLp 2 x‖ := by
@@ -231,7 +238,7 @@ theorem norm_toLp_normAdj_mulVec_le {R : V × P → V × P} (hR : Function.Invol
         gcongr
 
 /-- On vectors with coordinate sum zero, the normalized adjacency matrix of an involution
-scales the sum of squares by at most `secondEigenvalue R ^ 2`. -/
+scales the sum of squares by at most {lean}`secondEigenvalue R ^ 2`. -/
 theorem normAdj_mulVec_dotProduct_normAdj_mulVec_le {R : V × P → V × P}
     (hR : Function.Involutive R) {x : V → ℝ} (hx : ∑ v, x v = 0) :
     (normAdj R *ᵥ x) ⬝ᵥ (normAdj R *ᵥ x) ≤ secondEigenvalue R ^ 2 * (x ⬝ᵥ x) := by
@@ -241,12 +248,12 @@ theorem normAdj_mulVec_dotProduct_normAdj_mulVec_le {R : V × P → V × P}
   rw [← hnorm, ← hnorm, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_toLp_normAdj_mulVec_le hR hx) 2
 
-/-- With at least two vertices, the Rayleigh quotient `x ⬝ᵥ (M *ᵥ x) / (x ⬝ᵥ x)` of the normalized
-adjacency matrix `M` of an involution lies, on nonzero vectors `x` of coordinate sum zero, between
-two eigenvalues `μ₁` and `μ₂` with eigenvectors of coordinate sum zero: the infimum and supremum
-of the Rayleigh quotient on the zero-sum subspace, by Mathlib's Rayleigh-quotient theory for
-symmetric operators. The bounds are stated multiplied by `x ⬝ᵥ x`, so they hold for every zero-sum
-`x`. -/
+/-- With at least two vertices, the Rayleigh quotient $`x \cdot (M x) / (x \cdot x)` of the
+normalized adjacency matrix $`M` of an involution lies, on nonzero vectors $`x` of coordinate sum
+zero, between two eigenvalues $`\mu_1` and $`\mu_2` with eigenvectors of coordinate sum zero: the
+infimum and supremum of the Rayleigh quotient on the zero-sum subspace, by Mathlib's
+Rayleigh-quotient theory for symmetric operators. The bounds are stated multiplied by $`x \cdot x`,
+so they hold for every zero-sum $`x`. -/
 private theorem exists_eigenvalues_le_dotProduct_normAdj_mulVec_le [Nontrivial V]
     {R : V × P → V × P} (hR : Function.Involutive R) :
     ∃ μ₁ μ₂ : ℝ, (∃ x : V → ℝ, x ≠ 0 ∧ ∑ v, x v = 0 ∧ normAdj R *ᵥ x = μ₁ • x) ∧
@@ -287,7 +294,7 @@ private theorem exists_eigenvalues_le_dotProduct_normAdj_mulVec_le [Nontrivial V
   exact ⟨(le_div_iff₀ hpos).1 h₁, (div_le_iff₀ hpos).1 h₂⟩
 
 /-- With at least two vertices, the spectral parameter of an involution is the largest absolute
-value of an eigenvalue of `normAdj R` with an eigenvector of coordinate sum zero. -/
+value of an eigenvalue of {lean}`normAdj R` with an eigenvector of coordinate sum zero. -/
 theorem isGreatest_secondEigenvalue [Nontrivial V] {R : V × P → V × P}
     (hR : Function.Involutive R) :
     IsGreatest {a : ℝ | ∃ (μ : ℝ) (x : V → ℝ), x ≠ 0 ∧ ∑ v, x v = 0 ∧

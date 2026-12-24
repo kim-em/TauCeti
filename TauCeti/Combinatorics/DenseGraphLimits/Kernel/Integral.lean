@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Probability.UniformOn
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating a symmetric kernel
@@ -18,41 +21,49 @@ The integrals of a bounded symmetric kernel that the cut norm and its consumers 
 over a measurable rectangle, against a pair of test functions, and against one test function with
 the other variable left free.
 
-```text
+```
 rectIntegral K S T = ∫ (S × T) K            testIntegral K u v = ∫∫ u(x) v(y) K(x,y)
 partialIntegral K v x = ∫ v(y) K(x,y)
 ```
 
 This file is deliberately independent of the cut norm.  Several consumers — the block averages of a
-step graphon, and the `L²` theory — need rectangle integrals and nothing else, and previously
+step graphon, and the $`L^2` theory — need rectangle integrals and nothing else, and previously
 reached the supremum and signed-cut-norm layer to obtain them.
 
-The definitions use strict representatives, consistently with `SymmKernel`, so all pointwise algebra
+The definitions use strict representatives, consistently with
+{forward_lean (ns := TauCeti.DenseGraphLimits.SymmKernel)}`SymmKernel`, so all pointwise algebra
 happens before integration.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.SymmKernel.rectIntegral` — the integral over a rectangle;
-* `TauCeti.DenseGraphLimits.SymmKernel.testIntegral` — the pairing with two test functions, of which
-  a rectangle integral is the indicator case;
-* `TauCeti.DenseGraphLimits.SymmKernel.partialIntegral` — the pairing with one.
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.rectIntegral` — the integral over a rectangle;
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.testIntegral` — the pairing with two test functions,
+  of which a rectangle integral is the indicator case;
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.partialIntegral` — the pairing with one.
 
 ## Main results
 
-* the additive and scaling laws for `rectIntegral`, and its `L¹` bound;
-* `rectIntegral_toMeasurable` — a rectangle integral is unchanged by passing to measurable hulls;
-* `rectIntegral_uniformOn_univ` — on a finite carrier with the uniform measure, a rectangle
-  integral is a normalized finite sum;
-* `testIntegral_indicator_one` — testing against indicators recovers a rectangle integral;
-* `testIntegral_eq_integral_partialIntegral` — the iterated form.
+* the additive and scaling laws for
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.rectIntegral)}`rectIntegral`, and its $`L^1`
+  bound;
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_toMeasurable)}`rectIntegral_toMeasurable`
+  — a rectangle integral is unchanged by passing to measurable hulls;
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_uniformOn_univ)}`rectIntegral_uniformOn_univ`
+  — on a finite carrier with the uniform measure, a rectangle integral is a normalized finite sum;
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.testIntegral_indicator_one)}`testIntegral_indicator_one`
+  — testing against indicators recovers a rectangle integral;
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.testIntegral_eq_integral_partialIntegral)}`testIntegral_eq_integral_partialIntegral`
+  — the iterated form.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, §8.2.1.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, §4.
-* The rectangle-integral interface follows `Graphon/CutNorm.lean` in `cameronfreer/graphon`
-  (Apache 2.0) at commit `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`; the strict-kernel
-  integrability is developed here.
+* L. Lovász, _Large Networks and Graph Limits_, §8.2.1.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, §4.
+* The rectangle-integral interface follows
+  [Graphon/CutNorm.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/CutNorm.lean)
+  in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/commit/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699);
+  the strict-kernel integrability is developed here.
 -/
 
 public section
@@ -67,7 +78,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
 
 namespace SymmKernel
 
-/-- The integral of a symmetric kernel over the rectangle `S × T`. -/
+/-- The integral of a symmetric kernel over the rectangle $`S \times T`. -/
 noncomputable def rectIntegral (K : SymmKernel Ω μ) (S T : Set Ω) : ℝ :=
   ∫ p in S ×ˢ T, K p.1 p.2 ∂(μ.prod μ)
 
@@ -140,7 +151,7 @@ theorem rectIntegral_smul (c : ℝ) (K : SymmKernel Ω μ) (S T : Set Ω) :
   simpa only [SymmKernel.coe_smul, Pi.smul_apply, smul_eq_mul] using
     (integral_smul (μ := (μ.prod μ).restrict (S ×ˢ T)) c (fun p : Ω × Ω => K p.1 p.2))
 
-/-- The absolute value of any rectangle integral is bounded by the integral of `|K|` over the
+/-- The absolute value of any rectangle integral is bounded by the integral of $`|K|` over the
 whole product space. -/
 theorem abs_rectIntegral_le_integral_abs [IsFiniteMeasure μ]
     (K : SymmKernel Ω μ) (S T : Set Ω) :
@@ -151,9 +162,9 @@ theorem abs_rectIntegral_le_integral_abs [IsFiniteMeasure μ]
     _ ≤ ∫ p, |K p.1 p.2| ∂(μ.prod μ) :=
       setIntegral_le_integral K.integrable_uncurry.abs (ae_of_all _ fun _ => abs_nonneg _)
 
-/-- **Change of variables for a rectangle integral.** If `f` pushes `ν` forward to `μ`, then the
-rectangle integral of `K` over `S × T` equals the rectangle integral of the pullback kernel over
-the preimage rectangle `f ⁻¹' S × f ⁻¹' T`.
+/-- *Change of variables for a rectangle integral.* If {lean}`f` pushes {lean}`ν` forward to
+{lean}`μ`, then the rectangle integral of {lean}`K` over $`S \times T` equals the rectangle integral
+of the pullback kernel over the preimage rectangle {lean}`f ⁻¹' S × f ⁻¹' T`.
 
 The two rectangles carry the two measures of the type ascriptions, so this is the statement that
 lets a cut-norm estimate move between a carrier and a pushforward of it. -/
@@ -171,9 +182,9 @@ theorem rectIntegral_comap_preimage {α : Type*} [MeasurableSpace α] {ν : Meas
   rfl
 
 open ProbabilityTheory in
-/-- **Rectangle integrals on a uniform finite carrier.** On a finite carrier with the uniform
-probability measure, the integral of a kernel over `S × T` is its sum over the rectangle divided by
-the square of the number of points. -/
+/-- *Rectangle integrals on a uniform finite carrier.* On a finite carrier with the uniform
+probability measure, the integral of a kernel over $`S \times T` is its sum over the rectangle
+divided by the square of the number of points. -/
 theorem rectIntegral_uniformOn_univ {α : Type*} [MeasurableSpace α] [Fintype α]
     [MeasurableSingletonClass α] (K : SymmKernel α (uniformOn Set.univ)) (S T : Finset α) :
     K.rectIntegral (uniformOn Set.univ) S T =
@@ -191,19 +202,20 @@ theorem rectIntegral_uniformOn_univ {α : Type*} [MeasurableSpace α] [Fintype �
   ring
 
 /-- The integral of a symmetric kernel against a pair of test functions:
-`∫∫ u(x) v(y) K(x,y)`.
+$`\iint u(x)\, v(y)\, K(x,y)`.
 
-This generalises `rectIntegral`, which is the case of two indicator functions
-(`testIntegral_indicator_one`), and is the quantity the signed cut norm takes a supremum of. -/
+This generalises {name}`rectIntegral`, which is the case of two indicator functions
+({forward}`testIntegral_indicator_one`), and is the quantity the signed cut norm takes a supremum
+of. -/
 noncomputable def testIntegral (K : SymmKernel Ω μ) (u v : Ω → ℝ) : ℝ :=
   ∫ p, u p.1 * v p.2 * K p.1 p.2 ∂(μ.prod μ)
 
-/-- A test integral is the product-measure integral of `u ⊗ v · K`. -/
+/-- A test integral is the product-measure integral of $`u \otimes v \cdot K`. -/
 theorem testIntegral_def (K : SymmKernel Ω μ) (u v : Ω → ℝ) :
     K.testIntegral μ u v = ∫ p, u p.1 * v p.2 * K p.1 p.2 ∂(μ.prod μ) := (rfl)
 
 /-- The integrand of a test integral is integrable when the test functions are measurable and
-`[-1,1]`-valued: it is then dominated pointwise by `|K|`, which is integrable. -/
+$`[-1,1]`-valued: it is then dominated pointwise by $`|K|`, which is integrable. -/
 theorem integrable_testIntegrand [IsFiniteMeasure μ] (K : SymmKernel Ω μ) {u v : Ω → ℝ}
     (hu : Measurable u) (hv : Measurable v)
     (hu1 : ∀ x, u x ∈ Icc (-1 : ℝ) 1) (hv1 : ∀ y, v y ∈ Icc (-1 : ℝ) 1) :
@@ -215,8 +227,8 @@ theorem integrable_testIntegrand [IsFiniteMeasure μ] (K : SymmKernel Ω μ) {u 
   exact mul_le_of_le_one_left (abs_nonneg _)
     ((mul_le_of_le_one_left (abs_nonneg _) (abs_le.2 (hu1 p.1))).trans (abs_le.2 (hv1 p.2)))
 
-/-- Every `[-1,1]`-test integral is bounded by the `L¹` norm of the kernel.  This is the bound that
-makes the signed cut norm's supremum a supremum of a bounded set. -/
+/-- Every $`[-1,1]`-test integral is bounded by the $`L^1` norm of the kernel. This is the bound
+that makes the signed cut norm's supremum a supremum of a bounded set. -/
 theorem abs_testIntegral_le_integral_abs [IsFiniteMeasure μ] (K : SymmKernel Ω μ) {u v : Ω → ℝ}
     (hu : Measurable u) (hv : Measurable v)
     (hu1 : ∀ x, u x ∈ Icc (-1 : ℝ) 1) (hv1 : ∀ y, v y ∈ Icc (-1 : ℝ) 1) :
@@ -249,15 +261,15 @@ theorem testIntegral_comm [SFinite μ] (K : SymmKernel Ω μ) (u v : Ω → ℝ)
   rw [K.symm p.2 p.1]
   ring
 
-/-- The inner integral of a kernel against a single test function, `x ↦ ∫ v(y) K(x,y)`.
+/-- The inner integral of a kernel against a single test function, $`x \mapsto \int v(y)\, K(x,y)`.
 
-This is the partial pairing that the extremal step of the factor sandwich optimises over.  When `μ`
-is finite and `v` is measurable and `[-1,1]`-valued, the partial pairing is measurable and
-integrable. The definition itself asks nothing of `v`. -/
+This is the partial pairing that the extremal step of the factor sandwich optimises over. When
+{lean}`μ` is finite and {lean}`v` is measurable and $`[-1,1]`-valued, the partial pairing is
+measurable and integrable. The definition itself asks nothing of {lean}`v`. -/
 noncomputable def partialIntegral (K : SymmKernel Ω μ) (v : Ω → ℝ) (x : Ω) : ℝ :=
   ∫ y, v y * K x y ∂μ
 
-/-- The defining integral of `partialIntegral`. -/
+/-- The defining integral of {name}`partialIntegral`. -/
 theorem partialIntegral_def (K : SymmKernel Ω μ) (v : Ω → ℝ) (x : Ω) :
     K.partialIntegral μ v x = ∫ y, v y * K x y ∂μ := (rfl)
 
@@ -269,7 +281,7 @@ theorem measurable_partialIntegral [SFinite μ] (K : SymmKernel Ω μ) {v : Ω �
     (hv.comp measurable_snd).mul K.measurable
   exact h.stronglyMeasurable.integral_prod_right'.measurable
 
-/-- The partial pairing against a `[-1,1]`-valued test function is integrable. -/
+/-- The partial pairing against a $`[-1,1]`-valued test function is integrable. -/
 theorem integrable_partialIntegral [IsFiniteMeasure μ] (K : SymmKernel Ω μ) {v : Ω → ℝ}
     (hv : Measurable v) (hv1 : ∀ y, v y ∈ Icc (-1 : ℝ) 1) :
     Integrable (K.partialIntegral μ v) μ := by
@@ -281,7 +293,7 @@ theorem integrable_partialIntegral [IsFiniteMeasure μ] (K : SymmKernel Ω μ) {
 /-- A test integral is the integral of the left test function against the partial pairing.
 
 Only integrability of the product integrand is needed — that is all Fubini asks.  A caller with
-bounded measurable test functions gets it from `integrable_testIntegrand`. -/
+bounded measurable test functions gets it from {name}`integrable_testIntegrand`. -/
 theorem testIntegral_eq_integral_partialIntegral [SFinite μ] (K : SymmKernel Ω μ) {u v : Ω → ℝ}
     (h : Integrable (fun p : Ω × Ω => u p.1 * v p.2 * K p.1 p.2) (μ.prod μ)) :
     K.testIntegral μ u v = ∫ x, u x * K.partialIntegral μ v x ∂μ := by

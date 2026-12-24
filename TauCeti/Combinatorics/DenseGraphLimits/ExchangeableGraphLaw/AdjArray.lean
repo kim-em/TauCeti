@@ -7,33 +7,42 @@ module
 
 public import TauCeti.Probability.Exchangeability.Arrays.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency array of a graph and the graph of an array
 
-The adjacency array `SimpleGraph.adjArray G` of a graph on `ℕ` is symmetric with `false` diagonal.
-An array is read back as a graph by `graphOfArray`, the `SimpleGraph.fromRel` of the array: `i` and
-`j` are adjacent when they are distinct and the array is `true` at `(i, j)` or at `(j, i)`. The two
-are mutually inverse on the symmetric arrays with `false` diagonal and intertwine relabelling of the
-graph with the diagonal relabelling of the array. The adjacency array itself, its measurability and
-its injectivity are in `SimpleGraph/Maps.lean` and `SimpleGraph/Measurable/Basic.lean`.
+The adjacency array {forward_lean}`SimpleGraph.adjArray G` of a graph on $`\mathbb{N}` is symmetric
+with {name}`false` diagonal. An array is read back as a graph by
+{forward (full := TauCeti.DenseGraphLimits.graphOfArray)}`graphOfArray`, the
+{name}`SimpleGraph.fromRel` of the array: $`i` and $`j` are adjacent when they are distinct and the
+array is {name}`true` at $`(i, j)` or at $`(j, i)`. The two are mutually inverse on the symmetric
+arrays with {name}`false` diagonal and intertwine relabelling of the graph with the diagonal
+relabelling of the array. The adjacency array itself, its measurability and its injectivity are in
+{module}`TauCeti.Combinatorics.SimpleGraph.Maps` and
+{module}`TauCeti.Combinatorics.SimpleGraph.Measurable.Basic`.
 
 ## Main results
 
-* `SimpleGraph.adjArray_mem_symmetricArraysWithDiag`, `SimpleGraph.adjArray_comap` — the
-  adjacency array of a graph on `ℕ` lies in the carrier and intertwines relabelling.
-* `TauCeti.DenseGraphLimits.graphOfArray`, `graphOfArray_adj`, `measurable_graphOfArray`,
-  `graphOfArray_pairReindex`.
-* `SimpleGraph.graphOfArray_adjArray`, `TauCeti.DenseGraphLimits.adjArray_graphOfArray` — the
-  two round trips.
+* {forward}`SimpleGraph.adjArray_mem_symmetricArraysWithDiag`, {forward}`SimpleGraph.adjArray_comap`
+  — the adjacency array of a graph on $`\mathbb{N}` lies in the carrier and intertwines relabelling.
+* {forward}`TauCeti.DenseGraphLimits.graphOfArray`,
+  {forward (full := TauCeti.DenseGraphLimits.graphOfArray_adj)}`graphOfArray_adj`,
+  {forward (full := TauCeti.DenseGraphLimits.measurable_graphOfArray)}`measurable_graphOfArray`,
+  {forward (full := TauCeti.DenseGraphLimits.graphOfArray_pairReindex)}`graphOfArray_pairReindex`.
+* {forward}`SimpleGraph.graphOfArray_adjArray`,
+  {forward}`TauCeti.DenseGraphLimits.adjArray_graphOfArray` — the two round trips.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Section 5: exchangeable random graphs as symmetric zero-diagonal arrays.
 
-No material is adapted from `cameronfreer/graphon`; the adjacency array is read directly from
-Mathlib's adjacency relation, and the relabelling square is `SimpleGraph.comap_adj`.
+No material is adapted from [cameronfreer/graphon](https://github.com/cameronfreer/graphon); the
+adjacency array is read directly from Mathlib's adjacency relation, and the relabelling square is
+{name}`SimpleGraph.comap_adj`.
 -/
 
 public section
@@ -44,7 +53,7 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- The adjacency array of a graph is symmetric with `false` diagonal. -/
+/-- The adjacency array of a graph is symmetric with {name}`false` diagonal. -/
 theorem _root_.SimpleGraph.adjArray_mem_symmetricArraysWithDiag (G : SimpleGraph ℕ) :
     G.adjArray ∈ symmetricArraysWithDiag Bool false :=
   mem_symmetricArraysWithDiag_iff.2
@@ -56,8 +65,8 @@ theorem _root_.SimpleGraph.adjArray_comap (σ : Equiv.Perm ℕ) (G : SimpleGraph
   funext ⟨i, j⟩
   simp [SimpleGraph.adjArray_apply, SimpleGraph.comap_adj, pairReindex_apply]
 
-/-- The graph of an array: `i` and `j` are adjacent when they are distinct and the array is
-`true` at `(i, j)` or at `(j, i)`, so on a symmetric array at either. -/
+/-- The graph of an array: $`i` and $`j` are adjacent when they are distinct and the array is
+{name}`true` at $`(i, j)` or at $`(j, i)`, so on a symmetric array at either. -/
 def graphOfArray (x : ℕ × ℕ → Bool) : SimpleGraph ℕ :=
   SimpleGraph.fromRel fun i j => x (i, j) = true
 
@@ -84,7 +93,7 @@ theorem _root_.SimpleGraph.graphOfArray_adjArray (G : SimpleGraph ℕ) :
   simp only [graphOfArray_adj, SimpleGraph.adjArray_apply, decide_eq_true_eq]
   exact ⟨fun ⟨_, h⟩ => h.elim id G.adj_symm, fun h => ⟨G.ne_of_adj h, Or.inl h⟩⟩
 
-/-- The adjacency array of the graph of a symmetric `false`-diagonal array is the array. -/
+/-- The adjacency array of the graph of a symmetric {name}`false`-diagonal array is the array. -/
 @[simp]
 theorem adjArray_graphOfArray {x : ℕ × ℕ → Bool} (hx : x ∈ symmetricArraysWithDiag Bool false) :
     (graphOfArray x).adjArray = x := by

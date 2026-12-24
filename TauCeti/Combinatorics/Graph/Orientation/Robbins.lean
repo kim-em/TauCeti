@@ -9,11 +9,13 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Characterization
 public import TauCeti.Combinatorics.Graph.Orientation.StronglyConnected
 public import TauCeti.Combinatorics.Graph.Orientation.Subgraph
 
+set_option doc.verso true
+
 /-!
 # Robbins' strong orientation theorem
 
 This file proves Robbins' theorem for finite multigraphs: a multigraph admits a strongly
-connected orientation exactly when it is `2`-edge-connected. The construction directs every ear
+connected orientation exactly when it is $`2`-edge-connected. The construction directs every ear
 of a vertex-starting ear decomposition along its underlying walk. Directing an open ear from one
 old endpoint to the other, or a closed ear cyclically from its base back to itself, preserves
 strong connectivity.
@@ -24,7 +26,7 @@ included as well: its orientation is strongly connected vacuously.
 
 ## References
 
-* H. E. Robbins, *A theorem on graphs, with an application to a problem of traffic control*,
+* H. E. Robbins, _A theorem on graphs, with an application to a problem of traffic control_,
   Amer. Math. Monthly 46 (1939), 281--283.
 -/
 
@@ -170,7 +172,7 @@ theorem exists_stronglyConnected_orientation (d : G.EarDecomposition H)
 
 end EarDecomposition
 
-/-- The sufficient direction of Robbins' theorem: a `2`-edge-connected multigraph with finitely
+/-- The sufficient direction of Robbins' theorem: a $`2`-edge-connected multigraph with finitely
 many edges admits a strongly connected orientation. -/
 theorem IsEdgeConnected.exists_stronglyConnected_orientation [Finite E(G)]
     (hG : G.IsEdgeConnected 2) :
@@ -184,7 +186,7 @@ theorem IsEdgeConnected.exists_stronglyConnected_orientation [Finite E(G)]
         (isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition (G := G)).1 hG
       exact d.exists_stronglyConnected_orientation hd
 
-/-- **Robbins' theorem.** A multigraph with finitely many edges is `2`-edge-connected exactly
+/-- *Robbins' theorem.* A multigraph with finitely many edges is $`2`-edge-connected exactly
 when it admits a strongly connected orientation. -/
 theorem isEdgeConnected_two_iff_exists_stronglyConnected_orientation
     [Finite E(G)] :
@@ -201,7 +203,7 @@ open TauCeti
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- **Robbins' theorem for simple graphs.** A finite simple graph is `2`-edge-connected exactly
+/-- *Robbins' theorem for simple graphs.* A finite simple graph is $`2`-edge-connected exactly
 when its doubled quiver admits a strongly connected dart orientation. -/
 theorem isEdgeConnected_two_iff_exists_stronglyConnected_orientation [Finite V] :
     G.IsEdgeConnected 2 ↔ ∃ o : DoubledQuiver.Orientation G,

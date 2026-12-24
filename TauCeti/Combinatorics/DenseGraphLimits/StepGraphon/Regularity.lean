@@ -8,42 +8,47 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Energy
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frieze--Kannan weak regularity for graphons
 
-This file proves the weak regularity lemma for strict graphons.  Starting from the indiscrete
-finite partition, a cut-norm witness for the current block-average defect cuts every part along
-two measurable sets.  The common refinement has at most four times as many parts, while the
-Pythagoras identity for `graphonPartitionEnergy` and Cauchy--Schwarz show that its energy rises by
-*strictly more than* `ε²`.  Since the energy stays in `[0, 1]`, the process stops after at most
-`⌈1 / ε²⌉` steps.
+This file proves the weak regularity lemma for strict graphons. Starting from the indiscrete finite
+partition, a cut-norm witness for the current block-average defect cuts every part along two
+measurable sets. The common refinement has at most four times as many parts, while the Pythagoras
+identity for {name}`TauCeti.DenseGraphLimits.graphonPartitionEnergy` and Cauchy--Schwarz show that
+its energy rises by _strictly more than_ $`\varepsilon^2`. Since the energy stays in $`[0, 1]`, the
+process stops after at most $`\lceil1 / \varepsilon^2\rceil` steps.
 
-Null parts need no special case: `Finpartition.splitPartition` omits empty sets but retains nonempty
-null sets, and `stepGraphonAvg` uses Mathlib's zero set-average convention on their rectangles.
+Null parts need no special case: {name}`Finpartition.splitPartition` omits empty sets but retains
+nonempty null sets, and {name}`TauCeti.DenseGraphLimits.stepGraphonAvg` uses Mathlib's zero
+set-average convention on their rectangles.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exists_refinement_energy_add_sq_lt` is the quantitative refinement
-  step: a bad cut-norm approximation yields an energy gain of more than `ε²` while multiplying the
-  number of parts by at most four;
-* `TauCeti.DenseGraphLimits.exists_partition_cutNorm_le_or_energy_add_mul_sq_lt` is the
+* {forward}`TauCeti.DenseGraphLimits.exists_refinement_energy_add_sq_lt` is the quantitative
+  refinement step: a bad cut-norm approximation yields an energy gain of more than $`\varepsilon^2`
+  while multiplying the number of parts by at most four;
+* {forward}`TauCeti.DenseGraphLimits.exists_partition_cutNorm_le_or_energy_add_mul_sq_lt` is the
   refinement invariant for iteration from an arbitrary measurable partition;
-* `TauCeti.DenseGraphLimits.weak_regularity_frieze_kannan` is the weak regularity theorem, with
-  complexity `4 ^ (Nat.ceil (1 / ε ^ 2))`.
+* {forward}`TauCeti.DenseGraphLimits.weak_regularity_frieze_kannan` is the weak regularity theorem,
+  with complexity {forward_lean}`4 ^ (Nat.ceil (1 / ε ^ 2))`.
 
 ## References
 
-* A. Frieze and R. Kannan, *Quick approximation to matrices and applications*, Combinatorica 19
+* A. Frieze and R. Kannan, _Quick approximation to matrices and applications_, Combinatorica 19
   (1999), 175--220.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
-* The refinement-and-energy iteration follows `Graphon/Regularity.lean` in
-  `cameronfreer/graphon` (Apache 2.0) at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, adapted here to Mathlib `Finpartition`, strict
-  block-average graphons, and the Pythagoras energy API.  The iteration count differs from that
-  route's `⌈1 / ε²⌉ + 1`: there the energy gain of a bad step is only `≥ ε²`, while here the
-  cut-norm witness is squared strictly, so the gain is `> ε²` and `⌈1 / ε²⌉` steps already
-  contradict the energy bound.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
+* The refinement-and-energy iteration follows
+  [Graphon/Regularity.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/Regularity.lean)
+  in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at the commit
+  pinned in that link, adapted here to Mathlib {name}`Finpartition`, strict
+  block-average graphons, and the Pythagoras energy API. The iteration count differs from that
+  route's $`\lceil1 / \varepsilon^2\rceil + 1`: there the energy gain of a bad step is only
+  $`\ge \varepsilon^2`, while here the cut-norm witness is squared strictly, so the gain is
+  $`> \varepsilon^2` and $`\lceil1 / \varepsilon^2\rceil` steps already contradict the energy bound.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 
-/-- A cut-norm defect larger than `ε` produces a measurable common refinement with at most four
-times as many parts and graphon partition energy **more than** `ε²` larger. -/
+/-- A cut-norm defect larger than {lean}`ε` produces a measurable common refinement with at most
+four times as many parts and graphon partition energy *more than* $`\varepsilon^2` larger. -/
 theorem exists_refinement_energy_add_sq_lt (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) {ε : ℝ} (hε : 0 ≤ ε)
     (hbad : ε < cutNorm μ (W.toSymmKernel - (stepGraphonAvg (μ := μ) P hP W).toSymmKernel)) :
@@ -105,10 +110,11 @@ theorem exists_refinement_energy_add_sq_lt (P : Finpartition (Set.univ : Set Ω)
   rw [graphonPartitionEnergy_increment μ P Q hP hQ hQP W]
   simpa only [L, add_comm] using add_lt_add_left hgain (graphonPartitionEnergy μ P hP W)
 
-/-- **Iteration invariant.** Given a measurable partition `P` and `n + 1` refinement steps, there
-is a measurable refinement with at most `4 ^ (n + 1)` times as many parts whose block averages
-either approximate `W` to within `ε` in cut norm, or — when every one of those steps was actually
-taken — carry energy *strictly more than* `(n + 1) * ε ^ 2` above `P`'s. -/
+/-- *Iteration invariant.* Given a measurable partition {lean}`P` and $`n + 1` refinement steps,
+there is a measurable refinement with at most $`4^{n + 1}` times as many parts whose block averages
+either approximate {lean}`W` to within {lean}`ε` in cut norm, or — when every one of those steps was
+actually taken — carry energy _strictly more than_ $`(n + 1) \cdot \varepsilon^2` above {lean}`P`'s.
+-/
 theorem exists_partition_cutNorm_le_or_energy_add_mul_sq_lt
     (W : Graphon Ω μ) {ε : ℝ} (hε : 0 ≤ ε) :
     ∀ (n : ℕ) (P : Finpartition (Set.univ : Set Ω)) (hP : ∀ p ∈ P.parts, MeasurableSet p),
@@ -156,8 +162,9 @@ theorem exists_partition_cutNorm_le_or_energy_add_mul_sq_lt
             _ = graphonPartitionEnergy μ Q hQ W + ((n + 1 : ℕ) : ℝ) * ε ^ 2 := by ring
             _ < graphonPartitionEnergy μ R hR W := hRenergy
 
-/-- **Frieze--Kannan weak regularity.** Every graphon has a measurable block-average step graphon
-within `ε` in cut norm, on a partition with at most `4 ^ ⌈1 / ε²⌉` parts. -/
+/-- *Frieze--Kannan weak regularity.* Every graphon has a measurable block-average step graphon
+within {lean}`ε` in cut norm, on a partition with at most $`4^{\lceil 1 / \varepsilon^2 \rceil}`
+parts. -/
 theorem weak_regularity_frieze_kannan (W : Graphon Ω μ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (P : Finpartition (Set.univ : Set Ω)) (hP : ∀ p ∈ P.parts, MeasurableSet p),
       P.parts.card ≤ 4 ^ (Nat.ceil (1 / ε ^ 2)) ∧

@@ -11,6 +11,8 @@ public import TauCeti.Combinatorics.Enumerative.Partition.ResidueCount
 
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
 
+set_option doc.verso true
+
 /-!
 # Formal character filters for partition statistics
 
@@ -19,10 +21,10 @@ The finite character filter extracts a count multiplied by the modulus. The mult
 can be mapped to coefficient semirings in which the image of the root is no longer primitive,
 including reduction in characteristic dividing the modulus.
 
-The signed-exponent reduction and residue grouping adapt
-[Axiom Math's higher Dyson rank formalization](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/ResidueClasses.lean#L75-L109)
-(Apache-2.0). Here the grouping is stated on native partition types with an arbitrary statistic,
-and the character filter uses the finite geometric-sum identity before scalar change.
+The signed-exponent reduction and residue grouping adapt [Axiom Math's higher Dyson rank
+formalization](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/ResidueClasses.lean#L75-L109)
+(Apache-2.0). Here the grouping is stated on native partition types with an arbitrary statistic, and
+the character filter uses the finite geometric-sum identity before scalar change.
 -/
 
 public section
@@ -31,7 +33,8 @@ open Finset PowerSeries LaurentPolynomial
 
 namespace Nat.Partition
 
-/-- At a unit of period `t`, signed Laurent weights can be grouped into their residue counts. -/
+/-- At a unit of period {lean}`t`, signed Laurent weights can be grouped into their residue counts.
+-/
 theorem sum_residueCount_mul_pow_eq_sum_zpow {S : Type*} [Semiring S] {n t : ℕ}
     [NeZero t] (ζ : Sˣ) (hζ : ζ ^ t = 1) (stat : n.Partition → ℤ) :
     (∑ r : ZMod t, (residueCount stat t r : S) * (ζ : S) ^ r.val) =
@@ -44,7 +47,7 @@ theorem sum_residueCount_mul_pow_eq_sum_zpow {S : Type*} [Semiring S] {n t : ℕ
     Units.val_pow_eq_pow_val, (mem_filter.1 hp).2]
 
 /-- If a Laurent coefficient sums the monomials of a partition statistic, evaluating at a unit of
-period `t` groups those monomials by the statistic's residues modulo `t`. -/
+period {lean}`t` groups those monomials by the statistic's residues modulo {lean}`t`. -/
 theorem coeff_map_eval₂_eq_sum_residueCount {S : Type*} [CommSemiring S]
     {n t : ℕ} [NeZero t] (ζ : Sˣ) (hζ : ζ ^ t = 1) (stat : n.Partition → ℤ)
     (F : PowerSeries S[T;T⁻¹]) (hF : coeff n F = ∑ p : n.Partition, T (stat p)) :

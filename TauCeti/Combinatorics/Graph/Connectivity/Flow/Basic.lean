@@ -10,57 +10,65 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Network.Acyclic
 public import TauCeti.Combinatorics.Network.MinimumCut.Residual
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of weighted multigraphs and undirected max-flow/min-cut
 
-A weighted multigraph is a multigraph `G : Graph α β` with capacities `c : E(G) → K` on its actual
-edges. Its flows are the flows of its *bidirected network*: the bidirected arrow family
-`Graph.BidirectedHom G`, in which a nonloop edge gives one arrow in each direction and a loop gives
-a single loop arrow, with every arrow carrying the capacity of its edge
-(`Graph.bidirectedCapacity`). There is no separate type of undirected flows: an `s`–`t` flow of
-`G` is a `TauCeti.Flow (G.bidirectedCapacity c) s t`, so the whole directed flow theory applies.
+A weighted multigraph is a multigraph {forward_lean}`(G : Graph α β)` with capacities
+$`c : E(G) \to K` on its actual edges. Its flows are the flows of its _bidirected network_: the
+bidirected arrow family {forward_lean}`Graph.BidirectedHom G`, in which a nonloop edge gives one
+arrow in each direction and a loop gives a single loop arrow, with every arrow carrying the capacity
+of its edge ({forward}`Graph.bidirectedCapacity`). There is no separate type of undirected flows: an
+$`s`–$`t` flow of $`G` is a {name}`TauCeti.Flow` for the capacities
+{forward}`Graph.bidirectedCapacity` of $`G` and $`c`, from $`s` to $`t`, so the whole directed flow
+theory applies.
 
-The bridge to undirected cuts is `Graph.arrowSum_bidirectedCapacity`: the arrows leaving a set `S`
-of actual vertices correspond one-to-one to the edges crossing `S`, each such edge giving exactly
-the arrow from its end in `S` to its end outside `S`. So the directed capacity of the cut is the
-multigraph cut capacity `Graph.edgeCutCapacity c S`, in which parallel edges contribute separately
-and loops not at all.
+The bridge to undirected cuts is {forward}`Graph.arrowSum_bidirectedCapacity`: the arrows leaving a
+set $`S` of actual vertices correspond one-to-one to the edges crossing $`S`, each such edge giving
+exactly the arrow from its end in $`S` to its end outside $`S`. So the directed capacity of the cut
+is the multigraph cut capacity {name}`Graph.edgeCutCapacity` of $`c` and $`S`, in which parallel
+edges contribute separately and loops not at all.
 
 Acyclic flows are the natural normal form for undirected flows. A nonnegative acyclic assignment
-vanishes on every loop arrow (`TauCeti.Assignment.IsAcyclic.apply_eq_zero_of_loop`) and on one of
-the two opposite arrows of every nonloop edge
-(`TauCeti.Assignment.IsAcyclic.apply_eq_zero_or_apply_eq_zero`), so it never sends flow along an
-edge in both directions. By `TauCeti.Flow.exists_isAcyclic`, every flow can be replaced by an
-acyclic flow of the same value that is arrowwise no larger.
+vanishes on every loop arrow ({name}`TauCeti.Assignment.IsAcyclic.apply_eq_zero_of_loop`) and on one
+of the two opposite arrows of every nonloop edge
+({name}`TauCeti.Assignment.IsAcyclic.apply_eq_zero_or_apply_eq_zero`), so it never sends flow along
+an edge in both directions. By {name}`TauCeti.Flow.exists_isAcyclic`, every flow can be replaced by
+an acyclic flow of the same value that is arrowwise no larger.
 
 ## Main definitions
 
-* `Graph.bidirectedCapacity`: the capacities of the bidirected network of a weighted multigraph.
-* `Graph.bidirectedNetwork`: the bundled `TauCeti.Network` of a weighted multigraph with
-  nonnegative edge capacities.
+* {forward}`Graph.bidirectedCapacity`: the capacities of the bidirected network of a weighted
+  multigraph.
+* {forward}`Graph.bidirectedNetwork`: the bundled {name}`TauCeti.Network` of a weighted multigraph
+  with nonnegative edge capacities.
 
 ## Main results
 
-* `Graph.arrowSum_bidirectedCapacity`: the directed capacity of the arrows leaving a set of actual
-  vertices is its multigraph cut capacity. With unit capacities, `Graph.arrowSum_one_bidirectedHom`
-  counts the crossing edges.
-* `TauCeti.Flow.val_le_edgeCutCapacity`: **weak duality**, the value of an `s`–`t` flow of a
-  weighted multigraph is at most the capacity of every cut separating `s` from `t`.
-* `Graph.exists_flow_val_eq_edgeCutCapacity_mem`: the **undirected max-flow/min-cut theorem with
-  integrality**. For nonnegative capacities in an additive subgroup `H` and distinct actual vertices
-  `s` and `t`, some acyclic `s`–`t` flow with values in `H` has value equal to the capacity of some
-  cut separating `s` from `t`. `Graph.exists_flow_val_eq_edgeCutCapacity` is the case without `H`.
-* `TauCeti.Flow.IsMaximum.isMinimum_edgeCutCapacity_iff_val_eq`: for a maximum flow, the minimum
-  cuts are the separating sets whose capacity is its value.
-* `TauCeti.Flow.IsMaximum.val_eq_pairMinimumValue_edgeCutCapacity`: the value of a maximum flow is
-  the minimum cut value `TauCeti.TerminalCut.pairMinimumValue (G.edgeCutCapacity c) s t` of the
-  undirected cut function.
+* {forward}`Graph.arrowSum_bidirectedCapacity`: the directed capacity of the arrows leaving a set of
+  actual vertices is its multigraph cut capacity. With unit capacities,
+  {forward}`Graph.arrowSum_one_bidirectedHom` counts the crossing edges.
+* {forward}`TauCeti.Flow.val_le_edgeCutCapacity`: *weak duality*, the value of an $`s`–$`t` flow of
+  a weighted multigraph is at most the capacity of every cut separating $`s` from $`t`.
+* {forward}`Graph.exists_flow_val_eq_edgeCutCapacity_mem`: the *undirected max-flow/min-cut theorem
+  with integrality*. For nonnegative capacities in an additive subgroup $`H` and distinct actual
+  vertices $`s` and $`t`, some acyclic $`s`–$`t` flow with values in $`H` has value equal to the
+  capacity of some cut separating $`s` from $`t`.
+  {forward}`Graph.exists_flow_val_eq_edgeCutCapacity` is the case without $`H`.
+* {forward}`TauCeti.Flow.IsMaximum.isMinimum_edgeCutCapacity_iff_val_eq`: for a maximum flow, the
+  minimum cuts are the separating sets whose capacity is its value.
+* {forward}`TauCeti.Flow.IsMaximum.val_eq_pairMinimumValue_edgeCutCapacity`: the value of a maximum
+  flow is the minimum cut value
+  $`\operatorname{pairMinimumValue}(\operatorname{edgeCutCapacity}(G, c), s, t)` of the undirected
+  cut function.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Maximal flow through a network*, Canad. J. Math. 8 (1956).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* L. R. Ford, D. R. Fulkerson, _Maximal flow through a network_, Canad. J. Math. 8 (1956).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Chapter 10.
 -/
 
@@ -93,11 +101,11 @@ theorem bidirectedCapacity_nonneg [Zero K] [LE K] {c : E(G) → K} (hc : 0 ≤ c
   fun _ _ a ↦ hc ⟨a.val, a.property.edge_mem⟩
 
 /-- The bundled bidirected network of a weighted multigraph with nonnegative edge capacities:
-zero lower bounds and `G.bidirectedCapacity c` as upper bounds on `G.BidirectedHom`.
+zero lower bounds and {lean}`G.bidirectedCapacity c` as upper bounds on {lean}`G.BidirectedHom`.
 
-This definition is exposed and reducible so that its arrow family reduces to `G.BidirectedHom`,
-inheriting `Network.ofCapacity`'s projection lemmas and the finiteness instances on
-`G.BidirectedHom`. -/
+This definition is exposed and reducible so that its arrow family reduces to
+{lean}`G.BidirectedHom`, inheriting {name}`Network.ofCapacity`'s projection lemmas and the
+finiteness instances on {lean}`G.BidirectedHom`. -/
 @[expose, reducible]
 def bidirectedNetwork [Zero K] [LE K] (G : Graph α β) (c : E(G) → K) (hc : 0 ≤ c) :
     Network K V(G) :=
@@ -116,9 +124,10 @@ theorem bidirectedNetwork_upper [Zero K] [LE K] (G : Graph α β) (c : E(G) → 
 
 variable [Fintype V(G)] [DecidableEq V(G)] [Fintype E(G)] [∀ x y, Fintype (G.BidirectedHom x y)]
 
-/-- The directed capacity of the arrows leaving a set `S` of actual vertices in the bidirected
-network is the multigraph cut capacity of `S`. Each edge crossing `S` gives exactly one arrow
-leaving `S`, from its end in `S` to its end outside `S`, and no other arrow leaves `S`. -/
+/-- The directed capacity of the arrows leaving a set {lean}`S` of actual vertices in the bidirected
+network is the multigraph cut capacity of {lean}`S`. Each edge crossing {lean}`S` gives exactly one
+arrow leaving {lean}`S`, from its end in {lean}`S` to its end outside {lean}`S`, and no other arrow
+leaves {lean}`S`. -/
 @[simp]
 theorem arrowSum_bidirectedCapacity [AddCommMonoid K] (c : E(G) → K) (S : Finset V(G)) :
     arrowSum (G.bidirectedCapacity c) S Sᶜ = G.edgeCutCapacity c S := by
@@ -155,7 +164,7 @@ theorem arrowSum_bidirectedCapacity [AddCommMonoid K] (c : E(G) → K) (S : Fins
 
 omit [Fintype E(G)] in
 /-- With capacity one on every arrow of the bidirected arrow family, the capacity of the arrows
-leaving a set `S` of actual vertices is the number of edges crossing `S`. -/
+leaving a set {lean}`S` of actual vertices is the number of edges crossing {lean}`S`. -/
 theorem arrowSum_one_bidirectedHom (S : Finset V(G)) :
     arrowSum (1 : Assignment G.BidirectedHom ℤ) S Sᶜ =
       (G.edgeCut (Subtype.val '' (S : Set V(G)))).ncard := by
@@ -180,8 +189,9 @@ variable {α : Type u} {β : Type v} {K : Type w} {G : Graph α β}
 variable [Fintype V(G)] [Fintype E(G)] [∀ x y, Fintype (G.BidirectedHom x y)]
 variable [AddCommGroup K] {c : E(G) → K} {s t : V(G)}
 
-/-- **Weak duality for weighted multigraphs.** The value of an `s`–`t` flow of a weighted
-multigraph is at most the capacity of every set of actual vertices containing `s` but not `t`. -/
+/-- *Weak duality for weighted multigraphs.* The value of an {lean}`s`–{lean}`t` flow of a weighted
+multigraph is at most the capacity of every set of actual vertices containing {lean}`s` but not
+{lean}`t`. -/
 theorem val_le_edgeCutCapacity [Preorder K] [AddLeftMono K] (f : Flow (G.bidirectedCapacity c) s t)
     {S : Finset V(G)} (hs : s ∈ S) (ht : t ∉ S) : f.val ≤ G.edgeCutCapacity c S := by
   classical
@@ -191,9 +201,9 @@ namespace IsMaximum
 
 variable [LinearOrder K] [IsOrderedAddMonoid K] {f : Flow (G.bidirectedCapacity c) s t}
 
-/-- For a maximum `s`–`t` flow `f` of a weighted multigraph, the minimum cuts of the multigraph cut
-function are the sets of actual vertices containing `s` but not `t` whose capacity is the value of
-`f`. -/
+/-- For a maximum {lean}`s`–{lean}`t` flow {lean}`f` of a weighted multigraph, the minimum cuts of
+the multigraph cut function are the sets of actual vertices containing {lean}`s` but not {lean}`t`
+whose capacity is the value of {lean}`f`. -/
 theorem isMinimum_edgeCutCapacity_iff_val_eq (hf : f.IsMaximum)
     {S : Finset V(G)} :
     TerminalCut.IsMinimum (G.edgeCutCapacity c) {s} {t} S ↔
@@ -202,8 +212,8 @@ theorem isMinimum_edgeCutCapacity_iff_val_eq (hf : f.IsMaximum)
   rw [← funext (Graph.arrowSum_bidirectedCapacity c), ← funext (cutBound_zero_left _)]
   exact ((isMaximum_toBoundedFlow f).2 hf).isMinimum_cutBound_iff_val_eq
 
-/-- The value of a maximum `s`–`t` flow of a weighted multigraph is the minimum cut value between
-`s` and `t` of the multigraph cut function. -/
+/-- The value of a maximum {lean}`s`–{lean}`t` flow of a weighted multigraph is the minimum cut
+value between {lean}`s` and {lean}`t` of the multigraph cut function. -/
 theorem val_eq_pairMinimumValue_edgeCutCapacity (hf : f.IsMaximum) :
     f.val = TerminalCut.pairMinimumValue (G.edgeCutCapacity c) s t := by
   classical
@@ -220,12 +230,13 @@ variable {α : Type u} {β : Type v} {K : Type w} {G : Graph α β}
 variable [Fintype V(G)] [Fintype E(G)] [∀ x y, Fintype (G.BidirectedHom x y)]
 variable [AddCommGroup K] [LinearOrder K] [IsOrderedAddMonoid K] {c : E(G) → K} {s t : V(G)}
 
-/-- **Undirected max-flow/min-cut theorem with integrality.** For nonnegative capacities on the
-edges of a multigraph, all lying in an additive subgroup `H`, and distinct actual vertices `s` and
-`t`, some acyclic `s`–`t` flow with all values in `H` has value equal to the capacity of some set of
-actual vertices containing `s` but not `t`. By `TauCeti.Flow.val_le_edgeCutCapacity` this flow is
-maximum and this cut is minimum. Being acyclic, the flow vanishes on every loop arrow and on one of
-the two arrows of every nonloop edge. -/
+/-- *Undirected max-flow/min-cut theorem with integrality.* For nonnegative capacities on the edges
+of a multigraph, all lying in an additive subgroup {lean}`H`, and distinct actual vertices {lean}`s`
+and {lean}`t`, some acyclic {lean}`s`–{lean}`t` flow with all values in {lean}`H` has value equal to
+the capacity of some set of actual vertices containing {lean}`s` but not {lean}`t`. By
+{name}`TauCeti.Flow.val_le_edgeCutCapacity` this flow is maximum and this cut is minimum. Being
+acyclic, the flow vanishes on every loop arrow and on one of the two arrows of every nonloop edge.
+-/
 theorem exists_flow_val_eq_edgeCutCapacity_mem (hst : s ≠ t) (hc : 0 ≤ c) (H : AddSubgroup K)
     (hcH : ∀ e, c e ∈ H) :
     ∃ f : Flow (G.bidirectedCapacity c) s t, f.toFun.IsAcyclic ∧
@@ -238,10 +249,10 @@ theorem exists_flow_val_eq_edgeCutCapacity_mem (hst : s ≠ t) (hc : 0 ≤ c) (H
   obtain ⟨g, hg, hgval, -, hgH⟩ := f.exists_isAcyclic_mem H hfH
   exact ⟨g, hg, hgH, S, hs, ht, by rw [hgval, hval, arrowSum_bidirectedCapacity]⟩
 
-/-- **Undirected max-flow/min-cut theorem.** For nonnegative capacities on the edges of a
-multigraph and distinct actual vertices `s` and `t`, some acyclic `s`–`t` flow has value equal to
-the capacity of some set of actual vertices containing `s` but not `t`. By
-`TauCeti.Flow.val_le_edgeCutCapacity` this flow is maximum and this cut is minimum. -/
+/-- *Undirected max-flow/min-cut theorem.* For nonnegative capacities on the edges of a multigraph
+and distinct actual vertices {lean}`s` and {lean}`t`, some acyclic {lean}`s`–{lean}`t` flow has
+value equal to the capacity of some set of actual vertices containing {lean}`s` but not {lean}`t`.
+By {name}`TauCeti.Flow.val_le_edgeCutCapacity` this flow is maximum and this cut is minimum. -/
 theorem exists_flow_val_eq_edgeCutCapacity (hst : s ≠ t) (hc : 0 ≤ c) :
     ∃ f : Flow (G.bidirectedCapacity c) s t, f.toFun.IsAcyclic ∧
       ∃ S : Finset V(G), s ∈ S ∧ t ∉ S ∧ f.val = G.edgeCutCapacity c S :=

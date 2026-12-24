@@ -8,16 +8,18 @@ module
 public import TauCeti.Combinatorics.Digraph.DeBruijn.Basic
 public import TauCeti.Combinatorics.Network.Degree
 
+set_option doc.verso true
+
 /-!
 # The arrow family of a de Bruijn graph
 
-The vertices are length-`n` words, and an arrow remembers the letter appended to its source.
+The vertices are length-$`n` words, and an arrow remembers the letter appended to its source.
 Thus even the empty register has one distinct loop per letter. The arrows, with both endpoints,
-are in bijection with length-`n + 1` words: the source is the initial segment and the target is
+are in bijection with length-$`n + 1` words: the source is the initial segment and the target is
 the final segment. This identifies the graph used by Eulerian-circuit enumeration with its
-adjacency matrix, including the parallel loops when `n = 0`.
+adjacency matrix, including the parallel loops when $`n = 0`.
 
-Reference: R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of 1 February 2013,
+Reference: R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of 1 February 2013,
 Example 10.8, pp. 195–197.
 -/
 
@@ -40,7 +42,7 @@ def arrowEquivWord : (Σ u v : Fin n → α, Hom u v) ≃ (Fin (n + 1) → α) :
 @[simp] theorem arrowEquivWord_apply (e : Σ u v : Fin n → α, Hom u v) :
     arrowEquivWord e = Fin.snoc e.1 e.2.2.val := (rfl)
 
-/-- Recovering the arrow of a word takes its initial and final length-`n` segments. -/
+/-- Recovering the arrow of a word takes its initial and final length-{lean}`n` segments. -/
 @[simp] theorem arrowEquivWord_symm_apply (w : Fin (n + 1) → α) :
     arrowEquivWord.symm w =
       ⟨Fin.init w, Fin.tail w, ⟨w (Fin.last n), by rw [step_def, Fin.snoc_init_self]⟩⟩ := by

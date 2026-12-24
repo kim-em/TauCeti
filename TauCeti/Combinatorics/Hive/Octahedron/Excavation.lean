@@ -11,41 +11,63 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-cell excavation schedules, linear branches, and piecewise-affineness
 
-Every section-to-section transition `sectionTransition hn τ₁ τ₂` of Henriques–Kamnitzer's bounded
-octahedron recurrence factors into single unit-cell updates ("excavations"):
+Every section-to-section transition $`\operatorname{sectionTransition}(hn, \tau_1, \tau_2)` of
+Henriques–Kamnitzer's bounded octahedron recurrence factors into single unit-cell updates
+("excavations"):
 
-1. **Legal excavation steps and schedule independence** (`IsExcavationSite`, `excavateSection`,
-   `excavateData`, `ExcavationSchedule`, `ExcavationSchedule.eval_eq_sectionTransition`): a grid
-   point `(x₀, y₀)` is a legal upward excavation site on `τ` when every grid neighbour has height
-   `τ x₀ y₀ + 1`; advancing `τ x₀ y₀` to `τ x₀ y₀ + 2` updates `F x₀ y₀` by a single octahedron
-   step, and **every** legal schedule from `τ₁` to `τ₂` evaluates to `sectionTransition hn τ₁ τ₂`
-   and has length `excavationVolume τ₁ τ₂`.
-2. **Termination of upward excavation** (`exists_excavationSite_of_lt`, `ExcavationSchedule.ofLe`):
-   whenever `τ₁ < τ₂`, there exists a legal excavation site whose update remains `≤ τ₂` and
-   strictly decreases `excavationVolume` by `1`, yielding a legal schedule from `τ₁` to `τ₂`.
-3. **Linear branches and tie agreement** (`stepBranchLinear`, `stepBranchLinear_eq_of_tie`,
-   `scheduleBranchLinear`, `exists_branchWord_scheduleBranchLinear`, `map_scheduleBranchLinear`):
-   for any `A`-module `R`, each choice of `max` branch in a single step is an `A`-linear map (in
-   particular `ℤ`-linear over any `AddCommGroup`, so composed branches have integer matrix entries),
-   compatible with any `AddMonoidHom`, and the two branches agree along the tie hyperplane
-   `branchSum hn true F x₀ y₀ = branchSum hn false F x₀ y₀`.
-4. **Global piecewise-affineness and continuity** (`isPiecewiseAffineOn_excavateData`,
-   `isPiecewiseAffineOn_sectionTransition`, `isPiecewiseAffineOn_associatorTransition`,
-   `continuous_sectionTransition`, `continuous_associatorTransition`): over `ℝ`, every section
-   transition (whether upward, downward, or mixed, via `τ₁ → τ₁ ⊔ τ₂ → τ₂`) and every
-   `associatorTransition n` satisfies `TauCeti.IsPiecewiseAffineOn` on `Set.univ`, hence is
-   globally continuous.
+1. *Legal excavation steps and schedule independence*
+   ({forward (full := TauCeti.Hive.Octahedron.IsExcavationSite)}`IsExcavationSite`,
+   {forward (full := TauCeti.Hive.Octahedron.excavateSection)}`excavateSection`,
+   {forward (full := TauCeti.Hive.Octahedron.excavateData)}`excavateData`,
+   {forward (full := TauCeti.Hive.Octahedron.ExcavationSchedule)}`ExcavationSchedule`,
+   {forward (full := TauCeti.Hive.Octahedron.ExcavationSchedule.eval_eq_sectionTransition)}`ExcavationSchedule.eval_eq_sectionTransition`):
+   a grid point $`(x_0, y_0)` is a legal upward excavation site on $`\tau` when every grid neighbour
+   has height $`\tau x_0 y_0 + 1`; advancing $`\tau x_0 y_0` to $`\tau x_0 y_0 + 2` updates
+   $`F x_0 y_0` by a single octahedron step, and *every* legal schedule from $`\tau_1` to $`\tau_2`
+   evaluates to $`\operatorname{sectionTransition}(hn, \tau_1, \tau_2)` and has length
+   {forward_lean (ns := TauCeti.Hive.Octahedron.ExcavationSchedule)}`excavationVolume τ₁ τ₂`.
+2. *Termination of upward excavation*
+   ({forward (full := TauCeti.Hive.Octahedron.exists_excavationSite_of_lt)}`exists_excavationSite_of_lt`,
+   {forward (full := TauCeti.Hive.Octahedron.ExcavationSchedule.ofLe)}`ExcavationSchedule.ofLe`):
+   whenever $`\tau_1 < \tau_2`, there exists a legal excavation site whose update remains
+   $`\le \tau_2` and strictly decreases
+   {forward (full := TauCeti.Hive.Octahedron.excavationVolume)}`excavationVolume` by $`1`, yielding
+   a legal schedule from $`\tau_1` to $`\tau_2`.
+3. *Linear branches and tie agreement*
+   ({forward (full := TauCeti.Hive.Octahedron.stepBranchLinear)}`stepBranchLinear`,
+   {forward (full := TauCeti.Hive.Octahedron.stepBranchLinear_eq_of_tie)}`stepBranchLinear_eq_of_tie`,
+   {forward (full := TauCeti.Hive.Octahedron.scheduleBranchLinear)}`scheduleBranchLinear`,
+   {forward (full := TauCeti.Hive.Octahedron.exists_branchWord_scheduleBranchLinear)}`exists_branchWord_scheduleBranchLinear`,
+   {forward (full := TauCeti.Hive.Octahedron.map_scheduleBranchLinear)}`map_scheduleBranchLinear`):
+   for any $`A`-module $`R`, each choice of {name}`max` branch in a single step is an $`A`-linear
+   map (in particular $`\mathbb{Z}`-linear over any {name}`AddCommGroup`, so composed branches have
+   integer matrix entries), compatible with any {name}`AddMonoidHom`, and the two branches agree
+   along the tie hyperplane
+   $`\operatorname{branchSum}(hn, \mathrm{true}, F, x_0, y_0) = \operatorname{branchSum}(hn, \mathrm{false}, F, x_0, y_0)`.
+4. *Global piecewise-affineness and continuity*
+   ({forward (full := TauCeti.Hive.Octahedron.isPiecewiseAffineOn_excavateData)}`isPiecewiseAffineOn_excavateData`,
+   {forward (full := TauCeti.Hive.Octahedron.isPiecewiseAffineOn_sectionTransition)}`isPiecewiseAffineOn_sectionTransition`,
+   {forward (full := TauCeti.Hive.Octahedron.isPiecewiseAffineOn_associatorTransition)}`isPiecewiseAffineOn_associatorTransition`,
+   {forward (full := TauCeti.Hive.Octahedron.continuous_sectionTransition)}`continuous_sectionTransition`,
+   {forward (full := TauCeti.Hive.Octahedron.continuous_associatorTransition)}`continuous_associatorTransition`):
+   over $`\mathbb{R}`, every section transition (whether upward, downward, or mixed, via
+   $`\tau_1 \to \tau_1 \sqcup \tau_2 \to \tau_2`) and every
+   $`\operatorname{associatorTransition}(n)` satisfies {name}`TauCeti.IsPiecewiseAffineOn` on
+   {name}`Set.univ`, hence is globally continuous.
 
 ## References
 
-* A. Henriques and J. Kamnitzer, *The octahedron recurrence and $\mathfrak{gl}_n$ crystals*,
-  Adv. Math. **206** (2006), 211–249, §3.
+* A. Henriques and J. Kamnitzer, _The octahedron recurrence and $`\mathfrak{gl}_n` crystals_,
+  Adv. Math. *206* (2006), 211–249, §3.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §5.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §5.
 -/
 
 public section
@@ -58,8 +80,8 @@ section Excavation
 
 variable {n : ℕ}
 
-/-- A grid point `(x₀, y₀)` is a legal upward unit-cell excavation site on `τ : Section n` when
-every grid-adjacent point `(x', y')` has height `τ x₀ y₀ + 1`. -/
+/-- A grid point $`(x_0, y_0)` is a legal upward unit-cell excavation site on {lean}`τ : Section n`
+when every grid-adjacent point $`(x', y')` has height {lean}`τ x₀ y₀ + 1`. -/
 def IsExcavationSite (τ : Section n) (x₀ y₀ : Fin (n + 1)) : Prop :=
   ∀ x' y' : Fin (n + 1), GridAdj x₀ y₀ x' y' → τ x' y' = τ x₀ y₀ + 1
 
@@ -71,7 +93,8 @@ theorem isExcavationSite_def (τ : Section n) (x₀ y₀ : Fin (n + 1)) :
 instance (τ : Section n) (x₀ y₀ : Fin (n + 1)) : Decidable (IsExcavationSite τ x₀ y₀) :=
   decidable_of_iff _ (isExcavationSite_def τ x₀ y₀).symm
 
-/-- Advance `τ` at a legal excavation site `(x₀, y₀)` by `+2`, excavating one unit cell. -/
+/-- Advance {lean}`τ` at a legal excavation site $`(x_0, y_0)` by $`+2`, excavating one unit cell.
+-/
 def excavateSection (τ : Section n) (x₀ y₀ : Fin (n + 1))
     (hsite : IsExcavationSite τ x₀ y₀) : Section n :=
   Section.ofDistLeOne (fun x y => if x = x₀ ∧ y = y₀ then τ x₀ y₀ + 2 else τ x y)
@@ -109,7 +132,7 @@ theorem le_excavateSection (τ : Section n) (x₀ y₀ : Fin (n + 1))
   · rcases h with ⟨hx, hy⟩; subst hx; subst hy; omega
   · exact le_rfl
 
-/-- Single-cell data update at `(x₀, y₀)` under the bounded octahedron recurrence. -/
+/-- Single-cell data update at $`(x_0, y_0)` under the bounded octahedron recurrence. -/
 def excavateData {R : Type*} [AddCommGroup R] [SemilatticeSup R] (hn : 1 ≤ n)
     (x₀ y₀ : Fin (n + 1)) (F : Fin (n + 1) → Fin (n + 1) → R) (x y : Fin (n + 1)) : R :=
   if x = x₀ ∧ y = y₀ then spatialSup hn F x₀ y₀ - F x₀ y₀ else F x y
@@ -120,7 +143,7 @@ def excavateData {R : Type*} [AddCommGroup R] [SemilatticeSup R] (hn : 1 ≤ n)
       if x = x₀ ∧ y = y₀ then spatialSup hn F x₀ y₀ - F x₀ y₀ else F x y := by
   unfold excavateData; rfl
 
-/-- One legal unit-cell excavation step agrees identically with `sectionTransition`. -/
+/-- One legal unit-cell excavation step agrees identically with {name}`sectionTransition`. -/
 theorem sectionTransition_excavateSection {R : Type*} [AddCommGroup R] [SemilatticeSup R]
     (hn : 1 ≤ n) (τ : Section n) (x₀ y₀ : Fin (n + 1)) (hsite : IsExcavationSite τ x₀ y₀)
     (F : Fin (n + 1) → Fin (n + 1) → R) :
@@ -157,8 +180,9 @@ theorem sectionTransition_excavateSection {R : Type*} [AddCommGroup R] [Semilatt
   · rw [sectionTransition_eq_self_of_eq hn F (by simp [hxy]), excavateData_apply,
       ite_eq_right hxy]
 
-/-- Directed upward unit-cell count above `τ₁` and below `τ₂` (matching the total number of unit
-cells between `τ₁` and `τ₂` when `τ₁ ≤ τ₂`, and evaluating to `0` wherever `τ₂ ≤ τ₁`). -/
+/-- Directed upward unit-cell count above {lean}`τ₁` and below {lean}`τ₂` (matching the total number
+of unit cells between {lean}`τ₁` and {lean}`τ₂` when $`\tau_1 \le \tau_2`, and evaluating to $`0`
+wherever $`\tau_2 \le \tau_1`). -/
 def excavationVolume (τ₁ τ₂ : Section n) : ℕ :=
   ∑ q : Fin (n + 1) × Fin (n + 1), ((τ₂ q.1 q.2 - τ₁ q.1 q.2) / 2).toNat
 
@@ -192,7 +216,7 @@ theorem excavationVolume_excavateSection {τ₁ τ₂ : Section n} {x₀ y₀ : 
   rw [hrest, excavateSection_apply, ite_eq_left ⟨rfl, rfl⟩]
   omega
 
-/-- A finite sequence of legal unit-cell excavations transforming `τ₁` into `τ₂`. -/
+/-- A finite sequence of legal unit-cell excavations transforming $`\tau_1` into $`\tau_2`. -/
 inductive ExcavationSchedule : Section n → Section n → Type
   | nil (τ : Section n) : ExcavationSchedule τ τ
   | cons {τ₁ τ₂ : Section n} (x₀ y₀ : Fin (n + 1)) (hsite : IsExcavationSite τ₁ x₀ y₀)
@@ -215,13 +239,13 @@ def length {τ₁ τ₂ : Section n} : ExcavationSchedule τ₁ τ₂ → ℕ
     (cons x₀ y₀ hsite rest).length = rest.length + 1 := by
   rw [length]
 
-/-- Every legal excavation schedule moves monotonically upward (`τ₁ ≤ τ₂`). -/
+/-- Every legal excavation schedule moves monotonically upward ($`\tau_1 \le \tau_2`). -/
 theorem le {τ₁ τ₂ : Section n} : ExcavationSchedule τ₁ τ₂ → τ₁ ≤ τ₂
   | nil _ => le_rfl
   | cons x₀ y₀ hsite rest => (le_excavateSection _ x₀ y₀ hsite).trans rest.le
 
-/-- Every legal excavation schedule from `τ₁` to `τ₂` has length equal to `excavationVolume τ₁ τ₂`,
-independent of the order of steps. -/
+/-- Every legal excavation schedule from {lean}`τ₁` to {lean}`τ₂` has length equal to
+{lean}`excavationVolume τ₁ τ₂`, independent of the order of steps. -/
 theorem length_eq_excavationVolume {τ₁ τ₂ : Section n} (S : ExcavationSchedule τ₁ τ₂) :
     S.length = excavationVolume τ₁ τ₂ := by
   induction S with
@@ -247,8 +271,8 @@ def eval {R : Type*} [AddCommGroup R] [SemilatticeSup R] (hn : 1 ≤ n) {τ₁ �
     (cons x₀ y₀ hsite rest).eval hn F = rest.eval hn (excavateData hn x₀ y₀ F) := by
   rw [eval]
 
-/-- Schedule independence: **every** legal unit-cell excavation schedule from `τ₁` to `τ₂`
-computes `sectionTransition hn τ₁ τ₂`. -/
+/-- Schedule independence: *every* legal unit-cell excavation schedule from {lean}`τ₁` to {lean}`τ₂`
+computes $`\operatorname{sectionTransition}(hn, \tau_1, \tau_2)`. -/
 theorem eval_eq_sectionTransition {R : Type*} [AddCommGroup R] [SemilatticeSup R] (hn : 1 ≤ n)
     {τ₁ τ₂ : Section n} (S : ExcavationSchedule τ₁ τ₂) (F : Fin (n + 1) → Fin (n + 1) → R) :
     S.eval hn F = sectionTransition hn τ₁ τ₂ F := by
@@ -261,8 +285,8 @@ theorem eval_eq_sectionTransition {R : Type*} [AddCommGroup R] [SemilatticeSup R
 
 end ExcavationSchedule
 
-/-- Whenever `τ₁ < τ₂`, there exists a legal upward excavation site `(x₀, y₀)` on `τ₁` whose step
-remains `≤ τ₂` and decreases `excavationVolume` by `1`. -/
+/-- Whenever $`\tau_1 < \tau_2`, there exists a legal upward excavation site $`(x_0, y_0)` on
+{lean}`τ₁` whose step remains $`\le \tau_2` and decreases {name}`excavationVolume` by $`1`. -/
 theorem exists_excavationSite_of_lt {τ₁ τ₂ : Section n} (hlt : τ₁ < τ₂) :
     ∃ x₀ y₀ : Fin (n + 1), ∃ hsite : IsExcavationSite τ₁ x₀ y₀,
       excavateSection τ₁ x₀ y₀ hsite ≤ τ₂ ∧
@@ -302,8 +326,10 @@ theorem exists_excavationSite_of_lt {τ₁ τ₂ : Section n} (hlt : τ₁ < τ�
     · exact hle x y
   exact ⟨x₀, y₀, hsite, hstep_le, excavationVolume_excavateSection hstep_le⟩
 
-/-- Construct a (`noncomputable`) legal upward unit-cell excavation schedule from `τ₁` to `τ₂`
-(`τ₁ ≤ τ₂`) via choice, terminating in `excavationVolume τ₁ τ₂` steps. -/
+/-- Construct a ({name (full := Lean.Parser.Command.noncomputable)}`noncomputable`) legal upward
+unit-cell excavation schedule from {lean}`τ₁` to {lean}`τ₂` ($`\tau_1 \le \tau_2`) via choice,
+terminating in {lean}`excavationVolume τ₁ τ₂` steps.
+-/
 noncomputable def ExcavationSchedule.ofLe {τ₁ τ₂ : Section n} (hle : τ₁ ≤ τ₂) :
     ExcavationSchedule τ₁ τ₂ :=
   if hne : τ₁ = τ₂ then
@@ -321,9 +347,9 @@ noncomputable def ExcavationSchedule.ofLe {τ₁ τ₂ : Section n} (hle : τ₁
     ExcavationSchedule.cons x₀ y₀ hsite (ExcavationSchedule.ofLe hspec.1)
 termination_by excavationVolume τ₁ τ₂
 
-/-- `A`-linear branch map of a single excavation step `(x₀, y₀)` along branch `b : Bool` for any
-`A`-module `R` (in particular `A = ℤ` on any `AddCommGroup R`, where its matrix entries are
-integers). -/
+/-- {lean}`A`-linear branch map of a single excavation step $`(x_0, y_0)` along branch
+{lean}`b : Bool` for any {lean}`A`-module {lean}`R` (in particular $`A = \mathbb{Z}` on any
+{lean}`AddCommGroup R`, where its matrix entries are integers). -/
 def stepBranchLinear (A : Type*) [Semiring A] {R : Type*} [AddCommGroup R] [Module A R]
     (hn : 1 ≤ n) (x₀ y₀ : Fin (n + 1)) (b : Bool) :
     (Fin (n + 1) → Fin (n + 1) → R) →ₗ[A] (Fin (n + 1) → Fin (n + 1) → R) where
@@ -344,16 +370,17 @@ def stepBranchLinear (A : Type*) [Semiring A] {R : Type*} [AddCommGroup R] [Modu
       if x = x₀ ∧ y = y₀ then branchSum hn b F x₀ y₀ - F x₀ y₀ else F x y := by
   unfold stepBranchLinear; rfl
 
-/-- Along the tie hyperplane `branchSum hn true F x₀ y₀ = branchSum hn false F x₀ y₀`, both linear
-branches of a single step agree identically. -/
+/-- Along the tie hyperplane {lean}`branchSum hn true F x₀ y₀ = branchSum hn false F x₀ y₀`, both
+linear branches of a single step agree identically. -/
 theorem stepBranchLinear_eq_of_tie (A : Type*) [Semiring A] {R : Type*} [AddCommGroup R]
     [Module A R] (hn : 1 ≤ n) (x₀ y₀ : Fin (n + 1)) {F : Fin (n + 1) → Fin (n + 1) → R}
     (htie : branchSum hn true F x₀ y₀ = branchSum hn false F x₀ y₀) :
     stepBranchLinear A hn x₀ y₀ true F = stepBranchLinear A hn x₀ y₀ false F := by
   ext x y; simp [htie]
 
-/-- Composed `A`-linear branch map along an excavation schedule `S` for a branch word
-`w : Fin S.length → Bool`. Over `A = R = ℤ`, this exhibits every linear branch as a `ℤ`-linear map.
+/-- Composed {lean}`A`-linear branch map along an excavation schedule {lean}`S` for a branch word
+$`w`, a map from {name}`Fin` of the length of $`S` to {name}`Bool`. Over $`A = R = \mathbb{Z}`, this
+exhibits every linear branch as a $`\mathbb{Z}`-linear map.
 -/
 def scheduleBranchLinear (A : Type*) [Semiring A] {R : Type*} [AddCommGroup R] [Module A R]
     (hn : 1 ≤ n) {τ₁ τ₂ : Section n} :
@@ -382,9 +409,9 @@ def scheduleBranchLinear (A : Type*) [Semiring A] {R : Type*} [AddCommGroup R] [
         (stepBranchLinear A hn x₀ y₀ (w ⟨0, by simp⟩)) := by
   rw [scheduleBranchLinear]
 
-/-- Compatibility of `scheduleBranchLinear` with any additive group homomorphism `φ : R →+ R'` (in
-particular `Int.castAddHom ℝ`, showing that the real linear branches are scalar extensions of
-integer matrices). -/
+/-- Compatibility of {name}`scheduleBranchLinear` with any additive group homomorphism
+{lean}`φ : R →+ R'` (in particular {lean}`Int.castAddHom ℝ`, showing that the real linear branches
+are scalar extensions of integer matrices). -/
 theorem map_scheduleBranchLinear (A A' : Type*) {R R' : Type*} [Semiring A] [Semiring A']
     [AddCommGroup R] [AddCommGroup R'] [Module A R] [Module A' R'] (φ : R →+ R')
     (hn : 1 ≤ n) {τ₁ τ₂ : Section n} (S : ExcavationSchedule τ₁ τ₂) (w : Fin S.length → Bool)
@@ -407,8 +434,9 @@ theorem map_scheduleBranchLinear (A A' : Type*) {R R' : Type*} [Semiring A] [Sem
     rw [ih (fun i => w (Fin.cast (ExcavationSchedule.length_cons x₀ y₀ hsite rest).symm i.succ))
       (stepBranchLinear A hn x₀ y₀ b₀ F), hstep]
 
-/-- For every input `F`, some branch word `w : Fin S.length → Bool` realizes `S.eval hn F` as the
-exact linear branch map `scheduleBranchLinear A hn S w F`. -/
+/-- For every input {lean}`F`, some branch word $`w`, a map from {name}`Fin` of the length of $`S`
+to {name}`Bool` realizes {lean}`S.eval hn F` as the exact linear branch map
+{name}`scheduleBranchLinear` applied to $`A`, $`hn`, $`S`, $`w` and $`F`. -/
 theorem exists_branchWord_scheduleBranchLinear (A : Type*) [Semiring A] {R : Type*}
     [AddCommGroup R] [Module A R] [LinearOrder R] (hn : 1 ≤ n)
     {τ₁ τ₂ : Section n} (S : ExcavationSchedule τ₁ τ₂) (F : Fin (n + 1) → Fin (n + 1) → R) :
@@ -452,8 +480,8 @@ private theorem branchSumContLinear_apply (hn : 1 ≤ n) (b : Bool) (x₀ y₀ :
     branchSumContLinear hn b x₀ y₀ F = branchSum hn b F x₀ y₀ := by
   simp [branchSumContLinear, gridEvalContLinear, branchSum_apply]
 
-/-- Every single unit-cell excavation step over `ℝ` satisfies `TauCeti.IsPiecewiseAffineOn` on
-`Set.univ`. -/
+/-- Every single unit-cell excavation step over $`\mathbb{R}` satisfies
+{name}`TauCeti.IsPiecewiseAffineOn` on {name}`Set.univ`. -/
 theorem isPiecewiseAffineOn_excavateData (hn : 1 ≤ n) (x₀ y₀ : Fin (n + 1)) :
     TauCeti.IsPiecewiseAffineOn
       (excavateData (R := ℝ) hn x₀ y₀)
@@ -482,7 +510,7 @@ theorem isPiecewiseAffineOn_excavateData (hn : 1 ≤ n) (x₀ y₀ : Fin (n + 1)
         simpa [C, L_t, L_f, branchSumContLinear_apply] using hFC
       simp [A, excavateData_apply, spatialSup_def, max_eq_left hle]
 
-/-- Every legal excavation schedule defines a globally piecewise-affine map on `Set.univ`. -/
+/-- Every legal excavation schedule defines a globally piecewise-affine map on {name}`Set.univ`. -/
 theorem ExcavationSchedule.isPiecewiseAffineOn_eval (hn : 1 ≤ n) {τ₁ τ₂ : Section n}
     (S : ExcavationSchedule τ₁ τ₂) :
     TauCeti.IsPiecewiseAffineOn
@@ -509,9 +537,10 @@ private theorem isPiecewiseAffineOn_sectionTransition_of_le (hn : 1 ≤ n)
   rw [heq]
   exact (ExcavationSchedule.ofLe hle).isPiecewiseAffineOn_eval hn
 
-/-- For **every** pair of sections `τ₁, τ₂ : Section n` (`1 ≤ n`), the state-transition bijection
-`sectionTransition hn τ₁ τ₂` over `ℝ` is globally piecewise affine (`TauCeti.IsPiecewiseAffineOn`)
-on `Set.univ`. -/
+/-- For *every* pair of sections {lean}`τ₁` and {lean}`τ₂` of type {lean}`Section n` ($`1 \le n`),
+the state-transition bijection $`\operatorname{sectionTransition}(hn, \tau_1, \tau_2)` over
+$`\mathbb{R}` is globally piecewise affine ({name}`TauCeti.IsPiecewiseAffineOn`) on
+{name}`Set.univ`. -/
 theorem isPiecewiseAffineOn_sectionTransition (hn : 1 ≤ n) (τ₁ τ₂ : Section n) :
     TauCeti.IsPiecewiseAffineOn
       (sectionTransition (R := ℝ) hn τ₁ τ₂)
@@ -525,7 +554,8 @@ theorem isPiecewiseAffineOn_sectionTransition (hn : 1 ≤ n) (τ₁ τ₂ : Sect
   have hcomp := hpa₂.comp hpa₁ (Set.mapsTo_univ _ _)
   rwa [← Equiv.coe_trans, sectionTransition_trans] at hcomp
 
-/-- `associatorTransition n` over `ℝ` is globally piecewise affine on `Set.univ` for all `n : ℕ`. -/
+/-- $`\operatorname{associatorTransition}(n)` over $`\mathbb{R}` is globally piecewise affine on
+{name}`Set.univ` for all $`n : \mathbb{N}`. -/
 theorem isPiecewiseAffineOn_associatorTransition (n : ℕ) :
     TauCeti.IsPiecewiseAffineOn
       (associatorTransition (R := ℝ) n)
@@ -538,12 +568,13 @@ theorem isPiecewiseAffineOn_associatorTransition (n : ℕ) :
     rw [associatorTransition_zero]
     exact TauCeti.isPiecewiseAffineOn_continuousAffineMap (ContinuousAffineMap.id ℝ _) Set.univ
 
-/-- Every section-to-section state transition over `ℝ` is globally continuous. -/
+/-- Every section-to-section state transition over $`\mathbb{R}` is globally continuous. -/
 theorem continuous_sectionTransition (hn : 1 ≤ n) (τ₁ τ₂ : Section n) :
     Continuous (sectionTransition (R := ℝ) hn τ₁ τ₂) :=
   continuousOn_univ.mp (isPiecewiseAffineOn_sectionTransition hn τ₁ τ₂).continuousOn
 
-/-- `associatorTransition n` over `ℝ` is globally continuous for all `n : ℕ`. -/
+/-- $`\operatorname{associatorTransition}(n)` over $`\mathbb{R}` is globally continuous for all
+$`n : \mathbb{N}`. -/
 theorem continuous_associatorTransition (n : ℕ) :
     Continuous (associatorTransition (R := ℝ) n) :=
   continuousOn_univ.mp (isPiecewiseAffineOn_associatorTransition n).continuousOn

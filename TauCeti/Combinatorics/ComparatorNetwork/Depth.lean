@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.ComparatorNetwork.Basic
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Nat.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth and input dependencies of comparator networks
@@ -17,10 +20,11 @@ The depth of a wire starts at zero. A comparator raises the depths of its two wi
 more than their maximum; the depth of a network is the maximum final wire depth. This counts
 the longest chain of comparators sharing wires, including comparators joining a wire to itself.
 
-The set `inputWires c k` records the input wires connected to output wire `k` through the
-comparators. Agreement on this set suffices for agreement of the output on `k`, and its
-cardinality is at most `2 ^ c.wireDepth k`. A Boolean sorting network must allow every input
-wire to influence output wire zero, so its depth is at least `Nat.clog 2 n`.
+The set {forward_lean (ns := TauCeti.ComparatorNetwork.Sorts)}`inputWires c k` records the input
+wires connected to output wire $`k` through the comparators. Agreement on this set suffices for
+agreement of the output on $`k`, and its cardinality is at most
+$`2^{\operatorname{wireDepth}(c, k)}`. A Boolean sorting network must allow every input wire to
+influence output wire zero, so its depth is at least {forward_lean}`Nat.clog 2 n`.
 -/
 
 public section
@@ -56,7 +60,7 @@ def depth (c : ComparatorNetwork n) : ℕ := Finset.univ.sup c.wireDepth
 theorem depth_nil : depth ([] : ComparatorNetwork n) = 0 :=
    Nat.eq_zero_of_le_zero (Finset.sup_le fun k _ => by simp)
 
-/-- A network has depth at most `d` exactly when every wire does. -/
+/-- A network has depth at most {lean}`d` exactly when every wire does. -/
 theorem depth_le_iff (c : ComparatorNetwork n) (d : ℕ) :
     c.depth ≤ d ↔ ∀ k, c.wireDepth k ≤ d := by
   simp [depth, Finset.sup_le_iff]
@@ -113,7 +117,7 @@ theorem inputWires_append_singleton (c : ComparatorNetwork n) (p : Fin n × Fin 
       if k = p.1 ∨ k = p.2 then inputWires c p.1 ∪ inputWires c p.2 else c.inputWires k := by
   simp [inputWires, List.foldl_append]
 
-/-- A wire at depth `d` has at most `2 ^ d` structural input dependencies. -/
+/-- A wire at depth $`d` has at most $`2^d` structural input dependencies. -/
 theorem card_inputWires_le_two_pow_wireDepth (c : ComparatorNetwork n) (k : Fin n) :
     (c.inputWires k).card ≤ 2 ^ c.wireDepth k := by
   induction c using List.reverseRecOn generalizing k with
@@ -207,7 +211,7 @@ theorem Sorts.inputWires_zero_eq_univ {c : ComparatorNetwork (n + 1)} (h : c.Sor
   have := apply_eq_of_eqOn_inputWires c 0 heq
   simp [hzero, hconst] at this
 
-/-- A Boolean sorting network on `n` wires has depth at least `⌈log₂ n⌉`.
+/-- A Boolean sorting network on {lean}`n` wires has depth at least $`\lceil\log_2 n\rceil`.
 The conclusion also covers zero and one wire, and does not require standard comparators. -/
 theorem clog_le_depth (c : ComparatorNetwork n) (h : c.Sorts Bool) :
     Nat.clog 2 n ≤ c.depth := by

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Hypergraph.PairColor.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting regular pair colors to an embedded host
 
-Deleting auxiliary vertices from a padded host restricts both the coloring and the vertex
-cells. Pair-color densities are preserved by the embedding, so regularity transports exactly
-between source sets and their images. If each retained cell occupies at least an `α`-fraction
-of its original cell, the slicing lemma gives regularity with parameter `max (2ε) (ε / α)`.
-The skeleton theorem permits any partition into such retained subcells, without assuming
-that the original or restricted partition is equitable.
+Deleting auxiliary vertices from a padded host restricts both the coloring and the vertex cells.
+Pair-color densities are preserved by the embedding, so regularity transports exactly between source
+sets and their images. If each retained cell occupies at least an $`\alpha`-fraction of its original
+cell, the slicing lemma gives regularity with parameter
+$`\max (2\varepsilon) (\varepsilon / \alpha)`. The skeleton theorem permits any partition into such
+retained subcells, without assuming that the original or restricted partition is equitable.
 
 All statements include diagonal cell pairs: densities are normalized by the number of
 ordered distinct pairs, not the product of the cell sizes. No nonempty palette or host is
@@ -23,15 +26,18 @@ required.
 
 ## Main results
 
-* `PairColorSystem.isRegularPair_comap_iff`: exact transport to image cells.
-* `PairColorSystem.IsRegularPair.comap_of_card_le`: quantitative restriction to subcells.
-* `PairSkeleton3.IsPairColorRegular.comap`: restriction of the entire lower skeleton.
+* {forward (full := TauCeti.PairColorSystem.isRegularPair_comap_iff)}`PairColorSystem.isRegularPair_comap_iff`:
+  exact transport to image cells.
+* {forward (full := TauCeti.PairColorSystem.IsRegularPair.comap_of_card_le)}`PairColorSystem.IsRegularPair.comap_of_card_le`:
+  quantitative restriction to subcells.
+* {forward (full := TauCeti.PairSkeleton3.IsPairColorRegular.comap)}`PairSkeleton3.IsPairColorRegular.comap`:
+  restriction of the entire lower skeleton.
 
 ## References
 
 * J. Komlós and M. Simonovits, *Szemerédi's regularity lemma and its applications in graph
   theory* (1996), Fact 1.5 (slicing).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007) (the padding-and-restriction setting).
 -/
 
@@ -66,7 +72,7 @@ theorem isRegularPair_comap_iff (S : PairColorSystem κ W) (f : V ↪ W) :
       h c (a.map f) (map_subset_map.mpr ha) (b.map f) (map_subset_map.mpr hb)
         (by simpa using haε) (by simpa using hbε)
 
-/-- A regular pair restricts to a pair whose image cells retain at least an `α`-fraction
+/-- A regular pair restricts to a pair whose image cells retain at least an {lean}`α`-fraction
 of the original cell sizes, with the usual slicing loss. -/
 theorem IsRegularPair.comap_of_card_le {A B : Finset W} (h : S.IsRegularPair ε A B)
     (f : V ↪ W) (hs : s.map f ⊆ A) (ht : t.map f ⊆ B) {α : ℝ} (hα : 0 < α)
@@ -83,7 +89,7 @@ variable {κ V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W
   {S : PairSkeleton3 κ W} {ε α : ℝ}
 
 /-- Restrict a regular lower skeleton along an embedding. Each new cell must lie in an
-original cell and retain at least an `α`-fraction of its size. The partition may split cells,
+original cell and retain at least an {lean}`α`-fraction of its size. The partition may split cells,
 and no equitability is needed. -/
 theorem IsPairColorRegular.comap (h : S.IsPairColorRegular ε) (f : V ↪ W)
     (P : Finpartition (univ : Finset V)) (hα : 0 < α)

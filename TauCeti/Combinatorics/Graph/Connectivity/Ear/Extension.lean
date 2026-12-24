@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 
+set_option doc.verso true
+
 /-!
 # Extending a subgraph by an ear
 
@@ -16,11 +18,11 @@ edge, choose a path back, and stop the path at its first old vertex.  If it retu
 vertex this gives a closed ear; otherwise it gives an open ear.  In either case the new ear
 strictly enlarges the subgraph and contains the original edge.
 
-This is the extension step in the ear characterization of finite `2`-edge-connected multigraphs.
+This is the extension step in the ear characterization of finite $`2`-edge-connected multigraphs.
 Iterating it from a single vertex constructs an ear decomposition; the finite iteration is kept
 separate from this finiteness-free graph-theoretic lemma.
 
-The argument follows R. Diestel, *Graph Theory*, Chapter 3, with edge identities retained for
+The argument follows R. Diestel, _Graph Theory_, Chapter 3, with edge identities retained for
 parallel edges and loops.
 -/
 
@@ -113,7 +115,7 @@ theorem IsLink.exists_ear_of_mem_notMem {e : β} {x y : α} (h : G.IsLink e x y)
     rw [Ear.toWalk_open]
     simp
 
-/-- Every proper subgraph with a nonempty vertex set of a `2`-edge-connected graph can be strictly
+/-- Every proper subgraph with a nonempty vertex set of a $`2`-edge-connected graph can be strictly
 enlarged by adjoining one open or closed ear.  This is the extension engine for constructing an
 ear decomposition; it does not require finiteness. -/
 theorem _root_.Set.Nonempty.exists_ear_of_lt (hH : V(H).Nonempty) (hHG : H < G)

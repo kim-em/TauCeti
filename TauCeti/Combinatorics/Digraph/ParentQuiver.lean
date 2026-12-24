@@ -8,21 +8,24 @@ module
 public import TauCeti.Combinatorics.Digraph.Arborescence
 public import Mathlib.Combinatorics.Quiver.Arborescence
 import TauCeti.Dynamics.ForwardOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parent functions and rooted quivers
 
-The quiver `TauCeti.parentQuiver r p` has one arrow from `p v` to `v` for each vertex other
-than `r`, and no other arrows. Its arrows point away from the root, reversing the arcs of a
-parent-function arborescence. Excluding the arrow at the root removes its otherwise unavoidable
-loop when `p r = r`.
+The quiver {forward_lean}`TauCeti.parentQuiver r p` has one arrow from $`p(v)` to $`v` for each
+vertex other than $`r`, and no other arrows. Its arrows point away from the root, reversing the arcs
+of a parent-function arborescence. Excluding the arrow at the root removes its otherwise unavoidable
+loop when $`p(r) = r`.
 
-For a parent function fixing `r`, `TauCeti.IsArborescence r p` is equivalent to the existence
-of a unique path from `r` to every vertex in this quiver. The construction
-`TauCeti.parentQuiver.arborescence` provides Mathlib's `Quiver.Arborescence` structure
-with precisely that root, assuming only that every vertex eventually reaches it. The proofs use
-Mathlib's `Quiver.arborescenceMk`, with a height obtained from the least number of iterations
-needed to reach the root.
+For a parent function fixing $`r`, {forward_lean}`TauCeti.IsArborescence r p` is equivalent to the
+existence of a unique path from $`r` to every vertex in this quiver. The construction
+{forward}`TauCeti.parentQuiver.arborescence` provides Mathlib's {name}`Quiver.Arborescence`
+structure with precisely that root, assuming only that every vertex eventually reaches it. The
+proofs use Mathlib's {name}`Quiver.arborescenceMk`, with a height obtained from the least number of
+iterations needed to reach the root.
 -/
 
 public section
@@ -33,8 +36,9 @@ namespace TauCeti
 
 variable {V : Type*}
 
-/-- The quiver with one arrow `p v ⟶ v` at every vertex `v ≠ r`, and no other arrows.
-Its arrows point away from the root, opposite to the arcs of a parent-function arborescence. -/
+/-- The quiver with one arrow $`p v \longrightarrow v` at every vertex $`v \ne r`, and no other
+arrows. Its arrows point away from the root, opposite to the arcs of a parent-function arborescence.
+-/
 @[instance_reducible]
 def parentQuiver (r : V) (p : V → V) : _root_.Quiver V where
   Hom a b := PLift (b ≠ r ∧ p b = a)
@@ -83,8 +87,8 @@ theorem _root_.Quiver.Path.iterate_length_eq_of_parentQuiver {a b : V}
   | cons q e ih =>
     rw [_root_.Quiver.Path.length_cons, iterate_succ_apply, e.parent_eq_of_parentQuiver, ih]
 
-/-- A vertex is reachable from `r` in the parent quiver exactly when its iterated parents
-eventually reach `r`. -/
+/-- A vertex is reachable from {lean}`r` in the parent quiver exactly when its iterated parents
+eventually reach {lean}`r`. -/
 @[simp]
 theorem parentQuiver_reachable_iff (v : V) :
     @_root_.Quiver.Reachable V (parentQuiver r p) r v ↔ ∃ n : ℕ, p^[n] v = r := by
@@ -105,8 +109,8 @@ theorem parentQuiver_reachable_iff (v : V) :
       · obtain ⟨q⟩ := ih (p v) (by simpa only [iterate_succ_apply] using hn)
         exact ⟨q.cons (parentQuiver.arrow hv rfl)⟩
 
-/-- If every vertex eventually reaches `r` under `p`, the parent quiver is a rooted
-arborescence with root `r`. The root need not be fixed by `p`. -/
+/-- If every vertex eventually reaches {lean}`r` under {lean}`p`, the parent quiver is a rooted
+arborescence with root {lean}`r`. The root need not be fixed by {lean}`p`. -/
 @[instance_reducible]
 noncomputable def parentQuiver.arborescence (h : ∀ v : V, ∃ n : ℕ, p^[n] v = r) :
     @_root_.Quiver.Arborescence V (parentQuiver r p) := by
@@ -135,8 +139,8 @@ theorem parentQuiver.arborescence_root (h : ∀ v : V, ∃ n : ℕ, p^[n] v = r)
   unfold parentQuiver.arborescence
   rfl
 
-/-- Every vertex eventually reaches `r` under `p` exactly when the parent quiver has a unique
-path from `r` to every vertex. This does not require `p` to fix `r`. -/
+/-- Every vertex eventually reaches {lean}`r` under {lean}`p` exactly when the parent quiver has a
+unique path from {lean}`r` to every vertex. This does not require {lean}`p` to fix {lean}`r`. -/
 theorem forall_exists_iterate_eq_iff_unique_parentQuiver_path :
     (∀ v : V, ∃ n : ℕ, p^[n] v = r) ↔
       ∀ v : V, Nonempty (Unique (@_root_.Quiver.Path V (parentQuiver r p) r v)) := by
@@ -150,7 +154,7 @@ theorem forall_exists_iterate_eq_iff_unique_parentQuiver_path :
     obtain ⟨hv⟩ := h v
     exact (parentQuiver_reachable_iff v).1 ⟨hv.default⟩
 
-/-- For a parent function fixing `r`, reaching the root by iteration is equivalent to having
+/-- For a parent function fixing {lean}`r`, reaching the root by iteration is equivalent to having
 exactly one path from the root in its outward-pointing quiver. -/
 theorem isArborescence_iff_unique_parentQuiver_path (hp : p r = r) :
     IsArborescence r p ↔

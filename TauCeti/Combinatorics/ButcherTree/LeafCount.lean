@@ -13,25 +13,27 @@ set_option doc.verso true
 # Leaf count and truncation of rooted trees
 
 A leaf of a rooted tree is a vertex with no children. This file counts the leaves of a Butcher
-tree and defines the truncation of a tree at a radius `r`: the tree of the vertices at depth at
-most `r`, in which each vertex at depth `r` becomes a leaf.
+tree and defines the truncation of a tree at a radius $`r`: the tree of the vertices at depth at
+most $`r`, in which each vertex at depth $`r` becomes a leaf.
 
 ## Main declarations
 
-* `TauCeti.OrderedTree.orderedLeaves`: the number of leaves of an ordered tree.
-* `TauCeti.ButcherTree.leafCount`: the number of leaves of a rooted tree.
-* `TauCeti.ButcherTree.trunc r t`: the truncation of `t` at depth `r`.
+* {forward}`TauCeti.OrderedTree.orderedLeaves`: the number of leaves of an ordered tree.
+* {forward}`TauCeti.ButcherTree.leafCount`: the number of leaves of a rooted tree.
+* {forward_lean (ns := TauCeti.ButcherTree)}`trunc r t`: the truncation of $`t` at depth $`r`.
 
 ## Main results
 
-* `TauCeti.ButcherTree.leafCount_mk`: the leaf count does not depend on the representative.
-* `TauCeti.ButcherTree.leafCount_node_zero`, `TauCeti.ButcherTree.leafCount_node_of_ne_zero`:
-  the single vertex has one leaf, and for `s ≠ 0` the leaves of `[t₁, ..., t_m]` are the leaves of
-  `t₁, ..., t_m`.
-* `TauCeti.ButcherTree.one_le_leafCount`, `TauCeti.ButcherTree.leafCount_le_order`:
-  `1 ≤ L(t) ≤ |t|` for the leaf count `L(t)` and the order `|t|`.
-* `TauCeti.ButcherTree.trunc_trunc`: the truncation at `r` of the truncation at `s` is the
-  truncation at `min r s`.
+* {forward}`TauCeti.ButcherTree.leafCount_mk`: the leaf count does not depend on the
+  representative.
+* {forward}`TauCeti.ButcherTree.leafCount_node_zero`,
+  {forward}`TauCeti.ButcherTree.leafCount_node_of_ne_zero`: the single vertex has one leaf, and
+  for $`s \neq 0` the leaves of $`[t_1, \ldots, t_m]` are the leaves of $`t_1, \ldots, t_m`.
+* {forward}`TauCeti.ButcherTree.one_le_leafCount`,
+  {forward}`TauCeti.ButcherTree.leafCount_le_order`: $`1 \le L(t) \le |t|` for the leaf count
+  $`L(t)` and the order $`|t|`.
+* {forward}`TauCeti.ButcherTree.trunc_trunc`: the truncation at $`r` of the truncation at $`s`
+  is the truncation at $`\min(r, s)`.
 
 ## References
 

@@ -11,19 +11,23 @@ public import Mathlib.Combinatorics.Quiver.Cast
 public import Mathlib.Combinatorics.Quiver.Path.Decomposition
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths without immediate reversal in a Serre graph
 
-A path in the quiver of a Serre graph is reduced when no consecutive darts cancel. This
-condition retains the distinction between a loop and its reversed dart, and between parallel
-edges. It is the local normal-form condition used for graph path groups and Stallings graphs.
-The ordered dart list is obtained from Mathlib's `Quiver.Path.weight` in the free monoid;
-its decomposition and mapping lemmas support subgraph and based-core constructions. A morphism that
-is injective on the darts issuing from each vertex maps reduced paths to reduced paths
-(`SerreGraph.Hom.isReduced_mapPath`). The paths of
-a restriction `Γ.restrict S hS` are the paths of `Γ` whose darts lie in `S`, a path whose darts lie
-in a subgraph `Γ.subgraph A D hsrc hrev` lifts to it, with the same reducedness, and a path leaving
+A path in the quiver of a Serre graph is reduced when no consecutive darts cancel. This condition
+retains the distinction between a loop and its reversed dart, and between parallel edges. It is the
+local normal-form condition used for graph path groups and Stallings graphs. The ordered dart list
+is obtained from Mathlib's {name}`Quiver.Path.weight` in the free monoid; its decomposition and
+mapping lemmas support subgraph and based-core constructions. A morphism that is injective on the
+darts issuing from each vertex maps reduced paths to reduced paths
+({forward (full := TauCeti.SerreGraph.Hom.isReduced_mapPath)}`SerreGraph.Hom.isReduced_mapPath`).
+The paths of a restriction {name}`TauCeti.SerreGraph.restrict` (written Γ.restrict S hS) are the
+paths of $`\Gamma` whose darts lie in $`S`, a path whose darts lie in a subgraph
+$`\operatorname{subgraph}(\Gamma, A, D)` lifts to it, with the same reducedness, and a path leaving
 a vertex set crosses its boundary along one of its darts.
 -/
 
@@ -339,8 +343,8 @@ theorem Path.eq_of_darts_eq_nil {a b : Γ.V} (p : Γ.Path a b) (hp : Path.darts 
     a = b :=
   p.eq_of_length_zero (by rw [← Path.length_darts, hp, List.length_nil])
 
-/-- Paths in a set of darts that preserves a vertex set `R` start in `R` exactly when they end
-in `R`. -/
+/-- Paths in a set of darts that preserves a vertex set {lean}`R` start in {lean}`R` exactly when
+they end in {lean}`R`. -/
 theorem Path.mem_iff_mem_of_forall_mem_darts {S : Set Γ.E} {R : Set Γ.V}
     (hS : ∀ e ∈ S, Γ.rev e ∈ S) (hR : ∀ e ∈ S, Γ.src e ∈ R → Γ.tgt e ∈ R)
     {a b : Γ.V} (p : Γ.Path a b) (hp : ∀ e ∈ Path.darts Γ p, e ∈ S) : a ∈ R ↔ b ∈ R := by
@@ -352,16 +356,17 @@ theorem Path.mem_iff_mem_of_forall_mem_darts {S : Set Γ.E} {R : Set Γ.V}
     rw [ih fun f hf => hp f (by simp [hf])]
     exact ⟨hR e he, fun h => by simpa using hR _ (hS e he) (by simpa using h)⟩
 
-/-- A path from a vertex set `R` to its complement has a dart from `R` to its complement. -/
+/-- A path from a vertex set {lean}`R` to its complement has a dart from {lean}`R` to its
+complement. -/
 theorem Path.exists_boundary_dart {a b : Γ.V} (p : Γ.Path a b) (R : Set Γ.V)
     (ha : a ∈ R) (hb : b ∉ R) : ∃ e ∈ Path.darts Γ p, Γ.src e ∈ R ∧ Γ.tgt e ∉ R := by
   obtain ⟨u, hu, v, hv, e, p₁, p₂, rfl⟩ :=
     Quiver.Path.exists_mem_notMem_hom_path_path_of_notMem_mem p R ha hb
   exact ⟨e.val, by simp, by rwa [e.property.1], by rwa [e.property.2]⟩
 
-/-- A list of consecutive darts starting at `a` and ending at `b` is the dart list of a path
-from `a` to `b`. The three conditions are expressed as one equation between lists of
-vertices, which is a finite computation for an explicit list of darts. -/
+/-- A list of consecutive darts starting at {lean}`a` and ending at {lean}`b` is the dart list of a
+path from {lean}`a` to {lean}`b`. The three conditions are expressed as one equation between lists
+of vertices, which is a finite computation for an explicit list of darts. -/
 theorem exists_path_darts_eq {a b : Γ.V} (l : List Γ.E)
     (h : a :: l.map Γ.tgt = l.map Γ.src ++ [b]) : ∃ p : Γ.Path a b, Path.darts Γ p = l := by
   induction l using List.reverseRecOn generalizing b with
@@ -411,7 +416,7 @@ section Restrict
 
 variable (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S)
 
-/-- A path all of whose darts lie in `S` lifts through the inclusion of the restriction. -/
+/-- A path all of whose darts lie in {lean}`S` lifts through the inclusion of the restriction. -/
 theorem exists_restrict_path {a b : Γ.V} (p : Γ.Path a b)
     (hp : ∀ e ∈ Path.darts Γ p, e ∈ S) :
     ∃ q : (Γ.restrict S hS).Path a b,
@@ -424,7 +429,7 @@ theorem exists_restrict_path {a b : Γ.V} (p : Γ.Path a b)
     subst hq
     rfl
 
-/-- The darts of a path in the restriction lie in `S`. -/
+/-- The darts of a path in the restriction lie in {lean}`S`. -/
 theorem mem_of_mem_darts_mapPath {a b : (Γ.restrict S hS).V}
     (q : (Γ.restrict S hS).Path a b) {e : Γ.E}
     (he : e ∈ Path.darts Γ ((Γ.restrictInclusion S hS).toPrefunctor.mapPath q)) : e ∈ S := by
@@ -440,8 +445,8 @@ theorem mem_of_mem_darts_mapPath {a b : (Γ.restrict S hS).V}
   Hom.isReduced_mapPath_iff _ (Γ.restrictInclusion S hS)
     (fun _ _ _ h => Subtype.val_injective h) q
 
-/-- The restriction is preconnected exactly when any two vertices are joined by a path of `Γ`
-whose darts lie in `S`. -/
+/-- The restriction is preconnected exactly when any two vertices are joined by a path of {lean}`Γ`
+whose darts lie in {lean}`S`. -/
 theorem preconnected_restrict_iff : (Γ.restrict S hS).Preconnected ↔
     ∀ a b : Γ.V, ∃ p : Γ.Path a b, ∀ e ∈ Path.darts Γ p, e ∈ S := by
   rw [preconnected_iff]
@@ -453,8 +458,8 @@ theorem preconnected_restrict_iff : (Γ.restrict S hS).Preconnected ↔
 
 end Restrict
 
-/-- A path between vertices of `A` all of whose darts lie in `D` lifts through the inclusion of
-the subgraph. -/
+/-- A path between vertices of {lean}`A` all of whose darts lie in {lean}`D` lifts through the
+inclusion of the subgraph. -/
 theorem exists_subgraph_path (A : Set Γ.V) (D : Set Γ.E) (hsrc : ∀ e ∈ D, Γ.src e ∈ A)
     (hrev : ∀ e ∈ D, Γ.rev e ∈ D) {a b : Γ.V} (p : Γ.Path a b)
     (hp : ∀ e ∈ Path.darts Γ p, e ∈ D) (ha : a ∈ A) (hb : b ∈ A) :

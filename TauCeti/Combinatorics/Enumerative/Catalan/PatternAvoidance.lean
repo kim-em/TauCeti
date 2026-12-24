@@ -13,31 +13,38 @@ import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Data.List.NodupEquivFin
 import TauCeti.Data.List.Range
 import TauCeti.GroupTheory.Perm.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `231`-avoiding permutations
+# $`231`-avoiding permutations
 
-The permutations of `Fin n` avoiding the pattern `231` (`Equiv.Perm.ContainsPattern`, with
-`231 = finRotate 3`) are counted by the Catalan number `Cₙ`. A
-`231`-avoider is `α m β` with its maximum `m` in the middle, every entry of `α` below every entry
-of `β`, and `α`, `β` themselves `231`-avoiding; recursively this is a binary tree with `n` nodes,
-and Mathlib counts those by `Cₙ` (`treesOfNumNodesEq_card_eq_catalan`). Reversal `σ ↦ σ ∘ rev`,
-complement `σ ↦ rev ∘ σ` and inversion `σ ↦ σ⁻¹` carry `231` to `132`, `213` and `312`, which
-are therefore avoided by `Cₙ` permutations too.
+The permutations of {forward_lean}`Fin n` avoiding the pattern $`231`
+({name}`Equiv.Perm.ContainsPattern`, with $`231 = \operatorname{finRotate}(3)`) are counted by the
+Catalan number $`C_n`. A $`231`-avoider is $`\alpha m \beta` with its maximum $`m` in the middle,
+every entry of $`\alpha` below every entry of $`\beta`, and $`\alpha`, $`\beta` themselves
+$`231`-avoiding; recursively this is a binary tree with $`n` nodes, and Mathlib counts those by
+$`C_n`
+({name (full := BinaryTree.treesOfNumNodesEq_card_eq_catalan)}`treesOfNumNodesEq_card_eq_catalan`).
+Reversal $`\sigma \mapsto \sigma \circ \operatorname{rev}`, complement
+$`\sigma \mapsto \operatorname{rev} \circ \sigma` and inversion $`\sigma \mapsto \sigma^{-1}` carry
+$`231` to $`132`, $`213` and $`312`, which are therefore avoided by $`C_n` permutations too.
 
 ## Main results
 
-* `TauCeti.card_avoids_231`: exactly `Cₙ` permutations of `Fin n` avoid `231`.
-* `TauCeti.card_avoids_132`, `TauCeti.card_avoids_213`, `TauCeti.card_avoids_312`: the same for
-  the patterns `132`, `213` and `312`.
+* {forward}`TauCeti.card_avoids_231`: exactly $`C_n` permutations of {forward_lean}`Fin n` avoid
+  $`231`.
+* {forward}`TauCeti.card_avoids_132`, {forward}`TauCeti.card_avoids_213`,
+  {forward}`TauCeti.card_avoids_312`: the same for the patterns $`132`, $`213` and $`312`.
 
-The count is adapted from B. Braams, `lean-COMB`, `COMB/Catalan/Families.lean`
-(<https://github.com/bjbraams/lean-COMB>), where avoidance of `231` is defined by positions.
+The count is adapted from B. Braams, lean-COMB, COMB/Catalan/Families.lean
+({url}`https://github.com/bjbraams/lean-COMB`), where avoidance of $`231` is defined by positions.
 
 ## References
 
-* R. P. Stanley, *Catalan Numbers*, Cambridge University Press, 2015, Chapter 2, item 116,
-  p. 37, which counts the `312`-avoiders, with the bijection to the `231`-avoiders in the solution
+* R. P. Stanley, _Catalan Numbers_, Cambridge University Press, 2015, Chapter 2, item 116,
+  p. 37, which counts the $`312`-avoiders, with the bijection to the $`231`-avoiders in the solution
   on p. 79.
 -/
 
@@ -51,8 +58,8 @@ section Avoids231
 
 open scoped List
 
-/-- A list `l` of natural numbers avoids `231` if it has no subsequence `[a, b, c]` with
-`c < a < b`. -/
+/-- A list {lean}`l` of natural numbers avoids $`231` if it has no subsequence $`[a, b, c]` with
+$`c < a < b`. -/
 private def ListAvoids231 (l : List ℕ) : Prop :=
   ∀ a b c, [a, b, c] <+ l → ¬(c < a ∧ a < b)
 
@@ -74,8 +81,8 @@ private theorem listAvoids231_map_add {l : List ℕ} (p : ℕ) :
     obtain ⟨rfl, rfl, rfl⟩ := heq
     exact h x y z hl' (by omega)
 
-/-- `L ++ m :: R` avoids `231` when `L` and `R` do, `m` exceeds all entries, and every entry
-of `L` is smaller than every entry of `R`. -/
+/-- $`L ++ m :: R` avoids $`231` when {lean}`L` and {lean}`R` do, {lean}`m` exceeds all entries, and
+every entry of {lean}`L` is smaller than every entry of {lean}`R`. -/
 private theorem listAvoids231_append {L R : List ℕ} {m : ℕ} (hL : ListAvoids231 L)
     (hR : ListAvoids231 R) (hLm : ∀ x ∈ L, x < m) (hRm : ∀ z ∈ R, z < m)
     (hLR : ∀ x ∈ L, ∀ z ∈ R, x < z) : ListAvoids231 (L ++ m :: R) := by
@@ -111,14 +118,14 @@ private theorem listAvoids231_append {L R : List ℕ} {m : ℕ} (hL : ListAvoids
     exact hL a b c h1 ⟨hca, hab⟩
   · simp at heq
 
-/-- The `231`-avoiding permutation of `0, …, n - 1` encoded by a binary tree with `n` nodes:
+/-- The $`231`-avoiding permutation of $`0, \ldots, n - 1` encoded by a binary tree with $`n` nodes:
 the left subtree's permutation, then the maximum, then the right subtree's permutation shifted
 above the left one. -/
 private def treeList : BinaryTree Unit → List ℕ
   | .nil => []
   | .node _ l r => treeList l ++ (l.numNodes + r.numNodes) :: (treeList r).map (· + l.numNodes)
 
-/-- `treeList b` is a permutation of `0, …, numNodes b - 1`. -/
+/-- {lean}`treeList b` is a permutation of $`0, \ldots, \operatorname{numNodes}(b) - 1`. -/
 private theorem treeList_perm : ∀ b : BinaryTree Unit, treeList b ~ List.range b.numNodes
   | .nil => by simp [treeList]
   | .node _ l r => by
@@ -128,11 +135,11 @@ private theorem treeList_perm : ∀ b : BinaryTree Unit, treeList b ~ List.range
     refine List.Perm.cons _ ?_
     simpa only [add_comm l.numNodes] using (treeList_perm r).map (· + l.numNodes)
 
-/-- The entries of `treeList b` are the numbers below `numNodes b`. -/
+/-- The entries of {lean}`treeList b` are the numbers below $`\operatorname{numNodes}(b)`. -/
 private theorem mem_treeList {b : BinaryTree Unit} {x : ℕ} : x ∈ treeList b ↔ x < b.numNodes := by
   rw [(treeList_perm b).mem_iff, List.mem_range]
 
-/-- `treeList b` avoids `231`. -/
+/-- {name}`treeList` applied to $`b` avoids $`231`. -/
 private theorem listAvoids231_treeList : ∀ b : BinaryTree Unit, ListAvoids231 (treeList b)
   | .nil => by simp [treeList, ListAvoids231]
   | .node _ l r => by
@@ -173,8 +180,8 @@ private theorem treeList_injective : Function.Injective treeList := by
       obtain rfl := ihl h1
       rw [ihr (List.map_injective_iff.mpr (add_left_injective _) h3)]
 
-/-- If `L ++ m :: R` is a `231`-avoiding permutation of `0, …, m`, then `L` is a permutation of
-`0, …, |L| - 1` and the entries of `R` lie in `[|L|, m)`. -/
+/-- If $`L ++ m :: R` is a $`231`-avoiding permutation of $`0, \ldots, m`, then {lean}`L` is a
+permutation of $`0, \ldots, |L| - 1` and the entries of {lean}`R` lie in $`[|L|, m)`. -/
 private theorem perm_range_of_append_avoids {L R : List ℕ} {m : ℕ}
     (hl : L ++ m :: R ~ List.range (m + 1)) (hav : ListAvoids231 (L ++ m :: R)) :
     L ~ List.range L.length ∧ ∀ z ∈ R, L.length ≤ z ∧ z < m := by
@@ -216,8 +223,8 @@ private theorem perm_range_of_append_avoids {L R : List ℕ} {m : ℕ}
   exact hdisj z (hLp.mem_iff.mpr (List.mem_range.mpr (by omega))) z
     (List.mem_cons_of_mem _ hz) rfl
 
-/-- Every `231`-avoiding permutation of `0, …, n - 1` is `treeList b` for a binary tree `b`
-with `n` nodes. -/
+/-- Every $`231`-avoiding permutation of $`0, \ldots, n - 1` is {name}`treeList` applied to $`b` for
+a binary tree $`b` with {lean}`n` nodes. -/
 private theorem exists_treeList (n : ℕ) : ∀ l : List ℕ, l ~ List.range n → ListAvoids231 l →
     ∃ b : BinaryTree Unit, b.numNodes = n ∧ treeList b = l := by
   induction n using Nat.strong_induction_on with
@@ -257,7 +264,7 @@ private theorem exists_treeList (n : ℕ) : ∀ l : List ℕ, l ~ List.range n �
   refine ⟨.node () bl br, by simp only [BinaryTree.numNodes, hbl, hbr]; omega, ?_⟩
   rw [treeList, hbl', hbr', hbl, hbr, hRR0, Nat.add_sub_of_le (by omega)]
 
-/-- A permutation avoids `231` exactly when its one-line notation does. -/
+/-- A permutation avoids $`231` exactly when its one-line notation does. -/
 private theorem not_containsPattern_iff_listAvoids231 {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     ¬σ.ContainsPattern (finRotate 3) ↔ ListAvoids231 (List.ofFn fun i ↦ (σ i : ℕ)) := by
   have hlen : (List.ofFn fun i ↦ (σ i : ℕ)).length = n := List.length_ofFn
@@ -284,8 +291,8 @@ private theorem not_containsPattern_iff_listAvoids231 {n : ℕ} (σ : Equiv.Perm
       (by simp [hij, hjk, hij.trans hjk])
     exact h (σ i) (σ j) (σ k) (by simpa using hsub) ⟨h1, h2⟩
 
-/-- **`231`-avoiding permutations are counted by the Catalan numbers.** Exactly `Cₙ`
-permutations of `Fin n` avoid the pattern `231` (Stanley, *Catalan Numbers*, item 116, p. 37,
+/-- *$`231`-avoiding permutations are counted by the Catalan numbers.* Exactly $`C_n`
+permutations of {lean}`Fin n` avoid the pattern $`231` (Stanley, _Catalan Numbers_, item 116, p. 37,
 with the solution on p. 79). -/
 theorem card_avoids_231 (n : ℕ) :
     Nat.card {σ : Equiv.Perm (Fin n) // ¬σ.ContainsPattern (finRotate 3)} = catalan n := by
@@ -324,24 +331,24 @@ theorem card_avoids_231 (n : ℕ) :
 
 end Avoids231
 
-/-- Exactly `Cₙ` permutations of `Fin n` avoid the pattern `132`, the reversal
-`finRotate 3 * Fin.revPerm` of `231`. -/
+/-- Exactly $`C_n` permutations of {lean}`Fin n` avoid the pattern $`132`, the reversal
+{lean}`finRotate 3 * Fin.revPerm` of $`231`. -/
 theorem card_avoids_132 (n : ℕ) :
     Nat.card {σ : Equiv.Perm (Fin n) // ¬σ.ContainsPattern (finRotate 3 * Fin.revPerm)} =
       catalan n := by
   rw [← card_avoids_231, Nat.card_congr ((Equiv.mulRight Fin.revPerm).subtypeEquiv fun σ =>
     not_congr Equiv.Perm.containsPattern_mul_revPerm_iff.symm).symm]
 
-/-- Exactly `Cₙ` permutations of `Fin n` avoid the pattern `213`, the complement
-`Fin.revPerm * finRotate 3` of `231`. -/
+/-- Exactly $`C_n` permutations of {lean}`Fin n` avoid the pattern $`213`, the complement
+{lean}`Fin.revPerm * finRotate 3` of $`231`. -/
 theorem card_avoids_213 (n : ℕ) :
     Nat.card {σ : Equiv.Perm (Fin n) // ¬σ.ContainsPattern (Fin.revPerm * finRotate 3)} =
       catalan n := by
   rw [← card_avoids_231, Nat.card_congr ((Equiv.mulLeft Fin.revPerm).subtypeEquiv fun σ =>
     not_congr Equiv.Perm.containsPattern_revPerm_mul_iff.symm).symm]
 
-/-- Exactly `Cₙ` permutations of `Fin n` avoid the pattern `312`, the inverse `(finRotate 3)⁻¹`
-of `231` (Stanley, *Catalan Numbers*, item 116, p. 37). -/
+/-- Exactly $`C_n` permutations of {lean}`Fin n` avoid the pattern $`312`, the inverse
+{lean}`(finRotate 3)⁻¹` of $`231` (Stanley, _Catalan Numbers_, item 116, p. 37). -/
 theorem card_avoids_312 (n : ℕ) :
     Nat.card {σ : Equiv.Perm (Fin n) // ¬σ.ContainsPattern (finRotate 3)⁻¹} = catalan n := by
   rw [← card_avoids_231, Nat.card_congr ((Equiv.inv (Equiv.Perm (Fin n))).subtypeEquiv fun σ =>

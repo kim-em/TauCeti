@@ -8,77 +8,85 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `k`-labeled graphs and their gluing
+# $`k`-labeled graphs and their gluing
 
-A `k`-labeled graph is a finite simple graph together with an ordered `k`-tuple of *distinct*
-vertices.  Gluing two of them identifies corresponding labeled vertices and takes the union of the
-edge sets; the identified vertices keep their labels, so the result is again a `k`-labeled graph and
-gluing iterates.  This is Lovász–Szegedy's product `F₁F₂` of `k`-labeled graphs, the algebra
+A $`k`-labeled graph is a finite simple graph together with an ordered $`k`-tuple of _distinct_
+vertices. Gluing two of them identifies corresponding labeled vertices and takes the union of the
+edge sets; the identified vertices keep their labels, so the result is again a $`k`-labeled graph
+and gluing iterates. This is Lovász–Szegedy's product $`F_1F_2` of $`k`-labeled graphs, the algebra
 underlying connection matrices and reflection positivity.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.LabeledGraph` is the `k`-labeled graph;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glue` glues two of them along their labels;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glueInl` and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glueInr` are the two vertex maps into the gluing;
-* `TauCeti.DenseGraphLimits.LabeledGraph.forgetLabels` is the underlying unlabeled graph;
-* `TauCeti.DenseGraphLimits.LabeledGraph.fullyLabeled` labels every vertex of a graph on `Fin n`
-  by its own index;
-* `TauCeti.DenseGraphLimits.LabeledGraph.labelSumUnlabeledEquiv` and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glueEquiv` are the coordinates splitting the vertices of a
-  labeled graph, and of a gluing, into labels and unlabeled vertices.
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph` is the $`k`-labeled graph;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue` glues two of them along their labels;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueInl` and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueInr` are the two vertex maps into the gluing;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.forgetLabels` is the underlying unlabeled graph;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.fullyLabeled` labels every vertex of a graph on
+  {forward_lean}`Fin n` by its own index;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.labelSumUnlabeledEquiv` and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueEquiv` are the coordinates splitting the
+  vertices of a labeled graph, and of a gluing, into labels and unlabeled vertices.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.LabeledGraph.glue_graph` identifies the glued graph as the supremum of
-  the two mapped sources, so no edge is created that neither source carries;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glueInl_eq_glueInr_iff` says the two sides meet exactly at
-  corresponding labels, and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glue_surjective` that they cover the gluing: together
-  they present the vertex set as the pushout;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glue_card` is the resulting vertex count
-  `n₁ + n₂ - k`;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inl`,
-  `TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inr` and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inl_inr` are the adjacency eliminators, and
-  `TauCeti.DenseGraphLimits.LabeledGraph.not_glue_adj_of_unlabeled` records that unlabeled vertices
-  of the two sides are never joined;
-* `TauCeti.DenseGraphLimits.LabeledGraph.forgetLabels_def` is the defining law for unlabeling, by
-  which a dependent value `f G.forgetLabels.1 G.forgetLabels.2` is evaluated;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glueCommIso` is the commutativity of the gluing algebra,
-  the isomorphism between the two orders of a gluing that makes connection matrices symmetric, and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glueCommIso_label` says it retains the labels, so it is an
-  isomorphism of `k`-labeled graphs and commutativity survives a further gluing;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_label` says two labels of a gluing are joined
-  exactly when they are joined on one side, and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glueInl_labelSumUnlabeledEquiv` and
-  `TauCeti.DenseGraphLimits.LabeledGraph.glueInr_labelSumUnlabeledEquiv` express the two vertex
-  maps into a gluing in coordinates;
-* `TauCeti.DenseGraphLimits.LabeledGraph.glueFullyLabeledIso` says gluing two fully labeled graphs
-  overlays them.
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_graph` identifies the glued graph as the
+  supremum of the two mapped sources, so no edge is created that neither source carries;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueInl_eq_glueInr_iff` says the two sides meet
+  exactly at corresponding labels, and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_surjective` that they cover the gluing:
+  together they present the vertex set as the pushout;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_card` is the resulting vertex count
+  $`n_1 + n_2 - k`;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inl`,
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inr` and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inl_inr` are the adjacency eliminators,
+  and {forward}`TauCeti.DenseGraphLimits.LabeledGraph.not_glue_adj_of_unlabeled` records that
+  unlabeled vertices of the two sides are never joined;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.forgetLabels_def` is the defining law for
+  unlabeling, by which a dependent value
+  {forward_lean (ns := TauCeti.DenseGraphLimits.LabeledGraph)}`fun (f : ∀ n : ℕ, SimpleGraph (Fin n) → Prop) (G : LabeledGraph k) => f G.forgetLabels.1 G.forgetLabels.2`
+  is evaluated;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueCommIso` is the commutativity of the gluing
+  algebra, the isomorphism between the two orders of a gluing that makes connection matrices
+  symmetric, and {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueCommIso_label` says it retains
+  the labels, so it is an isomorphism of $`k`-labeled graphs and commutativity survives a further
+  gluing;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_label` says two labels of a gluing are
+  joined exactly when they are joined on one side, and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueInl_labelSumUnlabeledEquiv` and
+  {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueInr_labelSumUnlabeledEquiv` express the two
+  vertex maps into a gluing in coordinates;
+* {forward}`TauCeti.DenseGraphLimits.LabeledGraph.glueFullyLabeledIso` says gluing two fully labeled
+  graphs overlays them.
 
 ## Implementation
 
 The vertex set of a gluing is built as the concrete pushout carrier
-`Fin k ⊕ (G₁.Unlabeled ⊕ G₂.Unlabeled)` — the shared labels, then the private vertices of each
-side — and transported to a `Fin`-representative along `Fintype.equivFin`, since the structure
-stores its vertex set as `Fin n`.  Writing the carrier in this *symmetric* shape is what makes
-commutativity a swap of the two summands rather than a bespoke bijection.
+{forward_lean (ns := TauCeti.DenseGraphLimits.LabeledGraph)}`Fin k ⊕ ((G₁ : LabeledGraph k).Unlabeled ⊕ (G₂ : LabeledGraph k).Unlabeled)`
+— the shared labels, then the private vertices of each side — and transported to a
+{name}`Fin`-representative along {name}`Fintype.equivFin`, since the structure stores its vertex set
+as {forward_lean}`Fin n`. Writing the carrier in this _symmetric_ shape is what makes commutativity
+a swap of the two summands rather than a bespoke bijection.
 
-Both adjacency eliminators are stated in their honest form.  Two labeled vertices of the left side
-can be joined by an edge contributed by the *right* side, so the naive `Adj (glueInl a)
-(glueInl b) ↔ G₁.graph.Adj a b` is false; the correct statement carries the extra disjunct, which
-collapses as soon as one of the two vertices is unlabeled
-(`glue_adj_inl_of_unlabeled`).
+Both adjacency eliminators are stated in their honest form. Two labeled vertices of the left side
+can be joined by an edge contributed by the _right_ side, so the naive
+$`\operatorname{Adj}(\operatorname{glueInl}(a), \operatorname{glueInl}(b)) \iff \operatorname{Adj}_{G_1}(a, b)`
+is false; the correct statement carries the extra disjunct, which collapses as soon as one of the
+two vertices is unlabeled
+({forward (full := TauCeti.DenseGraphLimits.LabeledGraph.glue_adj_inl_of_unlabeled)}`glue_adj_inl_of_unlabeled`).
 
 ## References
 
-* L. Lovász, B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), 933–957, Section 2 —
-  `k`-labeled graphs, their product, and connection matrices.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Chapter 6.
+* L. Lovász, B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), 933–957, Section 2 —
+  $`k`-labeled graphs, their product, and connection matrices.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Chapter 6.
 -/
 
 public section
@@ -87,9 +95,9 @@ namespace TauCeti.DenseGraphLimits
 
 variable {k : ℕ}
 
-/-- A **`k`-labeled graph**: a finite simple graph on `Fin n` together with an ordered `k`-tuple of
-distinct labeled vertices.  These are the objects of the gluing algebra behind connection
-matrices. -/
+/-- A *{lean}`k`-labeled graph*: a finite simple graph on {forward_lean}`Fin n` together with an
+ordered {lean}`k`-tuple of distinct labeled vertices. These are the objects of the gluing algebra
+behind connection matrices. -/
 structure LabeledGraph (k : ℕ) where
   /-- The number of vertices. -/
   n : ℕ
@@ -110,11 +118,11 @@ theorem le_n (G : LabeledGraph k) : k ≤ G.n := by
 side. -/
 abbrev Unlabeled (G : LabeledGraph k) : Type := {a : Fin G.n // ∀ i, G.label i ≠ a}
 
-/-- The unlabeled vertices of a labeled graph inherit a finite type from `Fin G.n`, of which they
-are a subtype. -/
+/-- The unlabeled vertices of a labeled graph inherit a finite type from {lean}`Fin G.n`, of which
+they are a subtype. -/
 instance (G : LabeledGraph k) : Fintype G.Unlabeled := Subtype.fintype _
 
-/-- The vertices of a `k`-labeled graph are its `k` labels together with its unlabeled
+/-- The vertices of a {lean}`k`-labeled graph are its {lean}`k` labels together with its unlabeled
 vertices. -/
 noncomputable def labelSumUnlabeledEquiv (G : LabeledGraph k) : Fin k ⊕ G.Unlabeled ≃ Fin G.n :=
   ((Equiv.ofInjective G.label G.label_injective).sumCongr
@@ -129,13 +137,13 @@ theorem labelSumUnlabeledEquiv_inl (G : LabeledGraph k) (i : Fin k) :
 theorem labelSumUnlabeledEquiv_inr (G : LabeledGraph k) (a : G.Unlabeled) :
     G.labelSumUnlabeledEquiv (Sum.inr a) = a := (rfl)
 
-/-- A label has coordinate `Sum.inl` of its index. -/
+/-- A label has coordinate {name}`Sum.inl` of its index. -/
 @[simp]
 theorem labelSumUnlabeledEquiv_symm_label (G : LabeledGraph k) (i : Fin k) :
     G.labelSumUnlabeledEquiv.symm (G.label i) = Sum.inl i :=
   G.labelSumUnlabeledEquiv.symm_apply_eq.2 (labelSumUnlabeledEquiv_inl G i).symm
 
-/-- An unlabeled vertex has coordinate `Sum.inr` of itself. -/
+/-- An unlabeled vertex has coordinate {name}`Sum.inr` of itself. -/
 @[simp]
 theorem labelSumUnlabeledEquiv_symm_coe (G : LabeledGraph k) (a : G.Unlabeled) :
     G.labelSumUnlabeledEquiv.symm a = Sum.inr a :=
@@ -147,12 +155,12 @@ theorem card_unlabeled (G : LabeledGraph k) : Fintype.card G.Unlabeled = G.n - k
   rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin] at h
   omega
 
-/-- The vertex carrier of a gluing: the `k` shared labels together with the unlabeled vertices of
-each side.  Writing it in this symmetric shape makes `glueCommIso` a swap of summands. -/
+/-- The vertex carrier of a gluing: the {lean}`k` shared labels together with the unlabeled vertices
+of each side. Writing it in this symmetric shape makes {forward}`glueCommIso` a swap of summands. -/
 private abbrev glueCarrier (G₁ G₂ : LabeledGraph k) : Type :=
   Fin k ⊕ (G₁.Unlabeled ⊕ G₂.Unlabeled)
 
-/-- The chosen `Fin`-representative of the gluing carrier. -/
+/-- The chosen {name}`Fin`-representative of the gluing carrier. -/
 private noncomputable def glueIndex (G₁ G₂ : LabeledGraph k) :
     G₁.glueCarrier G₂ ≃ Fin (Fintype.card (G₁.glueCarrier G₂)) :=
   Fintype.equivFin _
@@ -220,10 +228,10 @@ private theorem glueLeft_surjective_or (G₁ G₂ : LabeledGraph k) (v : G₁.gl
   | Sum.inr (Sum.inl a) => exact Or.inl ⟨a, (glueLeft_coe G₁ G₂ a).symm⟩
   | Sum.inr (Sum.inr b) => exact Or.inr ⟨b, (glueRight_coe G₁ G₂ b).symm⟩
 
-/-- **Gluing.** Glue two `k`-labeled graphs by identifying corresponding labeled vertices and
+/-- *Gluing.* Glue two {lean}`k`-labeled graphs by identifying corresponding labeled vertices and
 taking the union of the two edge sets.  The identified vertices keep their labels — and stay
-distinct — so the result is again a `k`-labeled graph and gluing iterates.  This is
-Lovász–Szegedy's product `F₁F₂`. -/
+distinct — so the result is again a {lean}`k`-labeled graph and gluing iterates.  This is
+Lovász–Szegedy's product $`F_1F_2`. -/
 noncomputable def glue (G₁ G₂ : LabeledGraph k) : LabeledGraph k where
   n := Fintype.card (G₁.glueCarrier G₂)
   graph := (G₁.graph.map fun a => G₁.glueIndex G₂ (G₁.glueLeft G₂ a)) ⊔
@@ -241,12 +249,12 @@ noncomputable def glueInr (G₁ G₂ : LabeledGraph k) : Fin G₂.n ↪ Fin (G�
   ⟨fun b => G₁.glueIndex G₂ (G₁.glueRight G₂ b),
     (G₁.glueIndex G₂).injective.comp (G₁.glueRight_injective G₂)⟩
 
-/-- **The glued graph is exactly the supremum of the two mapped sources**: gluing creates no edge
+/-- *The glued graph is exactly the supremum of the two mapped sources*: gluing creates no edge
 that neither side carries. -/
 theorem glue_graph (G₁ G₂ : LabeledGraph k) :
     (G₁.glue G₂).graph = G₁.graph.map (G₁.glueInl G₂) ⊔ G₂.graph.map (G₁.glueInr G₂) := (rfl)
 
-/-- **No other identifications**: the two sides meet exactly at corresponding labels. -/
+/-- *No other identifications*: the two sides meet exactly at corresponding labels. -/
 theorem glueInl_eq_glueInr_iff (G₁ G₂ : LabeledGraph k) (a : Fin G₁.n) (b : Fin G₂.n) :
     G₁.glueInl G₂ a = G₁.glueInr G₂ b ↔ ∃ i, a = G₁.label i ∧ b = G₂.label i := by
   rw [← glueLeft_eq_glueRight_iff]
@@ -271,7 +279,7 @@ theorem glue_surjective (G₁ G₂ : LabeledGraph k) (v : Fin (G₁.glue G₂).n
   · obtain ⟨b, hb⟩ := h
     exact Or.inr ⟨b, (G₁.glueIndex G₂).symm_apply_eq.mp hb⟩
 
-/-- **The vertex count of a gluing.**  The two sides share exactly their `k` labels. -/
+/-- *The vertex count of a gluing.*  The two sides share exactly their {lean}`k` labels. -/
 theorem glue_card (G₁ G₂ : LabeledGraph k) : (G₁.glue G₂).n = G₁.n + G₂.n - k := by
   have h₁ := G₁.le_n
   have h₂ := G₂.le_n
@@ -279,7 +287,7 @@ theorem glue_card (G₁ G₂ : LabeledGraph k) : (G₁.glue G₂).n = G₁.n + G
   rw [hcard, Fintype.card_sum, Fintype.card_sum, Fintype.card_fin, card_unlabeled, card_unlabeled]
   omega
 
-/-- **Adjacency on the left side.**  A left edge survives the gluing, and the only edges the
+/-- *Adjacency on the left side.*  A left edge survives the gluing, and the only edges the
 gluing adds between two left vertices are the ones the right side contributes between labels. -/
 theorem glue_adj_inl (G₁ G₂ : LabeledGraph k) (a b : Fin G₁.n) :
     (G₁.glue G₂).graph.Adj (G₁.glueInl G₂ a) (G₁.glueInl G₂ b) ↔
@@ -298,7 +306,7 @@ theorem glue_adj_inl (G₁ G₂ : LabeledGraph k) (a b : Fin G₁.n) :
         ((glueInl_eq_glueInr_iff G₁ G₂ _ _).2 ⟨i, rfl, rfl⟩).symm,
         ((glueInl_eq_glueInr_iff G₁ G₂ _ _).2 ⟨j, rfl, rfl⟩).symm⟩
 
-/-- **Adjacency on the right side**, the mirror of `glue_adj_inl`. -/
+/-- *Adjacency on the right side*, the mirror of {name}`glue_adj_inl`. -/
 theorem glue_adj_inr (G₁ G₂ : LabeledGraph k) (a b : Fin G₂.n) :
     (G₁.glue G₂).graph.Adj (G₁.glueInr G₂ a) (G₁.glueInr G₂ b) ↔
       G₂.graph.Adj a b ∨
@@ -316,7 +324,7 @@ theorem glue_adj_inr (G₁ G₂ : LabeledGraph k) (a b : Fin G₂.n) :
         (glueInl_eq_glueInr_iff G₁ G₂ _ _).2 ⟨i, rfl, rfl⟩,
         (glueInl_eq_glueInr_iff G₁ G₂ _ _).2 ⟨j, rfl, rfl⟩⟩
 
-/-- **Adjacency across the two sides.**  A left and a right vertex are joined only through a
+/-- *Adjacency across the two sides.*  A left and a right vertex are joined only through a
 label: either the right vertex is a label and the left side carries the edge, or the left vertex
 is a label and the right side does. -/
 theorem glue_adj_inl_inr (G₁ G₂ : LabeledGraph k) (a : Fin G₁.n) (b : Fin G₂.n) :
@@ -349,7 +357,7 @@ theorem glue_adj_inr_of_adj (G₁ G₂ : LabeledGraph k) {a b : Fin G₂.n} (h :
   (glue_adj_inr G₁ G₂ a b).2 (Or.inl h)
 
 /-- At an unlabeled left vertex the gluing reflects left adjacency faithfully: the extra disjunct
-of `glue_adj_inl` needs both endpoints to be labels. -/
+of {name}`glue_adj_inl` needs both endpoints to be labels. -/
 theorem glue_adj_inl_of_unlabeled (G₁ G₂ : LabeledGraph k) {a : Fin G₁.n}
     (ha : ∀ i, G₁.label i ≠ a) (b : Fin G₁.n) :
     (G₁.glue G₂).graph.Adj (G₁.glueInl G₂ a) (G₁.glueInl G₂ b) ↔ G₁.graph.Adj a b := by
@@ -363,7 +371,7 @@ theorem glue_adj_inr_of_unlabeled (G₁ G₂ : LabeledGraph k) {a : Fin G₂.n}
   rw [glue_adj_inr]
   exact or_iff_left (by rintro ⟨i, _, rfl, -, -⟩; exact ha i rfl)
 
-/-- **No cross-edges are smuggled in**: gluing never joins an unlabeled vertex of one side to an
+/-- *No cross-edges are smuggled in*: gluing never joins an unlabeled vertex of one side to an
 unlabeled vertex of the other. -/
 theorem not_glue_adj_of_unlabeled (G₁ G₂ : LabeledGraph k) {a : Fin G₁.n} {b : Fin G₂.n}
     (ha : ∀ i, G₁.label i ≠ a) (hb : ∀ i, G₂.label i ≠ b) :
@@ -373,14 +381,16 @@ theorem not_glue_adj_of_unlabeled (G₁ G₂ : LabeledGraph k) {a : Fin G₁.n} 
   · exact hb j rfl
   · exact ha i rfl
 
-/-- **Unlabeling.**  The underlying finite simple graph of a `k`-labeled graph, labels forgotten —
-the object a graph parameter evaluates in a connection-matrix entry. -/
+/-- *Unlabeling.* The underlying finite simple graph of a {lean}`k`-labeled graph, labels forgotten
+— the object a graph parameter evaluates in a connection-matrix entry. -/
 def forgetLabels (G : LabeledGraph k) : Σ m, SimpleGraph (Fin m) := ⟨G.n, G.graph⟩
 
-/-- **Elimination law for unlabeling**: forgetting the labels of `G` leaves the pair of its vertex
-count and its graph.  Both projections are read off from this law, and it is the form a dependent
-occurrence `f G.forgetLabels.1 G.forgetLabels.2` is rewritten by, since the two projections can
-only be replaced simultaneously: the type of the second mentions the first. -/
+/-- *Elimination law for unlabeling*: forgetting the labels of {lean}`G` leaves the pair of its
+vertex count and its graph. Both projections are read off from this law, and it is the form a
+dependent occurrence
+{forward_lean (ns := TauCeti.DenseGraphLimits.LabeledGraph)}`fun (f : ∀ n : ℕ, SimpleGraph (Fin n) → Prop) (G : LabeledGraph k) => f G.forgetLabels.1 G.forgetLabels.2`
+is rewritten by, since the two projections can only be replaced simultaneously: the type of the
+second mentions the first. -/
 theorem forgetLabels_def (G : LabeledGraph k) : G.forgetLabels = ⟨G.n, G.graph⟩ := (rfl)
 
 /-- Unlabeling keeps the vertex count. -/
@@ -454,7 +464,7 @@ private theorem glue_graph_map_glueCommEquiv (G₁ G₂ : LabeledGraph k) :
         (f := (G₁.glueCommEquiv G₂).toEmbedding)
   rw [glue_graph, hmap, SimpleGraph.map_map, SimpleGraph.map_map, h₁, h₂, glue_graph, sup_comm]
 
-/-- **Commutativity of the gluing algebra.**  The two orders of a gluing are isomorphic, so a graph
+/-- *Commutativity of the gluing algebra.*  The two orders of a gluing are isomorphic, so a graph
 parameter that is isomorphism invariant takes the same value on both — this is what makes
 connection matrices symmetric. -/
 noncomputable def glueCommIso (G₁ G₂ : LabeledGraph k) :
@@ -464,9 +474,10 @@ noncomputable def glueCommIso (G₁ G₂ : LabeledGraph k) :
     conv_lhs => rw [← glue_graph_map_glueCommEquiv G₁ G₂]
     exact SimpleGraph.map_adj_apply (f := (G₁.glueCommEquiv G₂).toEmbedding)
 
-/-- **Commutativity retains the labels.**  `glueCommIso` carries the `i`-th label of one order of a
-gluing to the `i`-th label of the other, so it is an isomorphism of `k`-labeled graphs and not
-merely of the underlying graphs: commutativity may therefore be used inside a further gluing. -/
+/-- *Commutativity retains the labels.* {name}`glueCommIso` carries the {lean}`i`-th label of one
+order of a gluing to the {lean}`i`-th label of the other, so it is an isomorphism of
+{lean}`k`-labeled graphs and not merely of the underlying graphs: commutativity may therefore be
+used inside a further gluing. -/
 theorem glueCommIso_label (G₁ G₂ : LabeledGraph k) (i : Fin k) :
     G₁.glueCommIso G₂ ((G₁.glue G₂).label i) = (G₂.glue G₁).label i := by
   rw [congrFun (glueInl_label G₁ G₂) i]
@@ -474,8 +485,8 @@ theorem glueCommIso_label (G₁ G₂ : LabeledGraph k) (i : Fin k) :
 
 /-! ### Coordinates
 
-Just as the vertices of a `k`-labeled graph split into its labels and its unlabeled vertices
-(`labelSumUnlabeledEquiv`), the vertices of a gluing split into the shared labels and the
+Just as the vertices of a $`k`-labeled graph split into its labels and its unlabeled vertices
+({forward}`labelSumUnlabeledEquiv`), the vertices of a gluing split into the shared labels and the
 unlabeled vertices of the two sides.  These splittings are the coordinates in which a vertex
 assignment of a gluing is a labeled part together with one private part for each side. -/
 
@@ -521,7 +532,7 @@ theorem glueInr_labelSumUnlabeledEquiv (G₁ G₂ : LabeledGraph k) (s : Fin k �
       Function.comp_apply, id]
   · rw [labelSumUnlabeledEquiv_inr, Sum.map_inr, glueEquiv_inr_inr]
 
-/-- **Adjacency between labels.**  Two labels of a gluing are joined exactly when they are joined
+/-- *Adjacency between labels.*  Two labels of a gluing are joined exactly when they are joined
 on one of the two sides. -/
 @[simp]
 theorem glue_adj_label (G₁ G₂ : LabeledGraph k) (i j : Fin k) :
@@ -533,16 +544,17 @@ theorem glue_adj_label (G₁ G₂ : LabeledGraph k) (i j : Fin k) :
 
 /-! ### Fully labeled graphs -/
 
-/-- The **fully labeled** graph: a graph `G` on `Fin n` with every vertex labeled, by its own
-index.  Gluing two fully labeled graphs overlays them (`glueFullyLabeledIso`), so the connection
-matrices of the fully labeled graphs on `Fin n` record a parameter on the suprema `G ⊔ G'`. -/
+/-- The *fully labeled* graph: a graph {lean}`G` on {lean}`Fin n` with every vertex labeled, by its
+own index. Gluing two fully labeled graphs overlays them ({forward}`glueFullyLabeledIso`), so the
+connection matrices of the fully labeled graphs on {lean}`Fin n` record a parameter on the suprema
+$`G \sqcup G'`. -/
 def fullyLabeled {n : ℕ} (G : SimpleGraph (Fin n)) : LabeledGraph n where
   n := n
   graph := G
   label := id
   label_injective := Function.injective_id
 
-/-- A fully labeled graph on `Fin n` has `n` vertices. -/
+/-- A fully labeled graph on {lean}`Fin n` has {name}`n` vertices. -/
 @[simp]
 theorem fullyLabeled_n {n : ℕ} (G : SimpleGraph (Fin n)) : (fullyLabeled G).n = n := (rfl)
 
@@ -556,9 +568,9 @@ theorem forgetLabels_fullyLabeled {n : ℕ} (G : SimpleGraph (Fin n)) :
 theorem val_fullyLabeled_label {n : ℕ} (G : SimpleGraph (Fin n)) (i : Fin n) :
     ((fullyLabeled G).label i : ℕ) = i := (rfl)
 
-/-- **Gluing two fully labeled graphs overlays them**: the left vertex map is an isomorphism from
-`G ⊔ G'` onto the gluing, since every vertex of the right side is labeled and so is identified with
-a vertex of the left side. -/
+/-- *Gluing two fully labeled graphs overlays them*: the left vertex map is an isomorphism from
+$`G \sqcup G'` onto the gluing, since every vertex of the right side is labeled and so is identified
+with a vertex of the left side. -/
 noncomputable def glueFullyLabeledIso {n : ℕ} (G G' : SimpleGraph (Fin n)) :
     G ⊔ G' ≃g ((fullyLabeled G).glue (fullyLabeled G')).graph where
   toEquiv := Equiv.ofBijective _ ⟨((fullyLabeled G).glueInl (fullyLabeled G')).injective,

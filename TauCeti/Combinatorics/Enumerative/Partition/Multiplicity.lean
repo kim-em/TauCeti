@@ -7,39 +7,45 @@ module
 
 public import Mathlib.Data.Finsupp.Multiset
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions of all numbers as multiplicity vectors
 
-A partition is determined by its parts, and its parts are positive, so a partition of some number
-is the same as a finitely supported function `ℕ →₀ ℕ` recording, at `r`, how many parts equal
-`r + 1`. This file packages that bijection as an equivalence between `Σ n, n.Partition` and
-`ℕ →₀ ℕ`. Under it a monomial `∏ X_r ^ (s r)` in countably many variables, the variable `X_r`
-standing for an object of degree `r + 1`, corresponds to the partition with `s r` parts equal to
-`r + 1` (`TauCeti.prod_sigmaPartitionEquivFinsupp`). This is how a free commutative algebra on
-generators of degrees `1, 2, 3, …` gets a basis indexed by partitions.
+A partition is determined by its parts, and its parts are positive, so a partition of some number is
+the same as a finitely supported function {lean}`ℕ →₀ ℕ` recording, at $`r`, how many parts equal
+$`r + 1`. This file packages that bijection as an equivalence between {lean}`(Σ n : ℕ, n.Partition)`
+and {lean}`ℕ →₀ ℕ`. Under it a monomial $`\prod_r X_r^{s(r)}` in countably many variables, the
+variable $`X_r` standing for an object of degree $`r + 1`, corresponds to the partition with $`s(r)`
+parts equal to $`r + 1` ({forward}`TauCeti.prod_sigmaPartitionEquivFinsupp`). This is how a free
+commutative algebra on generators of degrees $`1, 2, 3, \ldots` gets a basis indexed by partitions.
 
 ## Main definitions
 
-* `TauCeti.sigmaPartitionEquivFinsupp`: the equivalence `(Σ n, n.Partition) ≃ (ℕ →₀ ℕ)` sending a
-  partition to the multiplicities of its parts, shifted down by one.
+* {forward}`TauCeti.sigmaPartitionEquivFinsupp`: the equivalence
+  {lean}`(Σ n : ℕ, n.Partition) ≃ (ℕ →₀ ℕ)` sending a partition to the multiplicities of its parts,
+  shifted down by one.
 
 ## Main results
 
-* `TauCeti.sigmaPartitionEquivFinsupp_apply`, `TauCeti.parts_sigmaPartitionEquivFinsupp_symm`: the
-  two directions of the equivalence.
-* `TauCeti.prod_sigmaPartitionEquivFinsupp`: the monomial with exponents the multiplicity vector of
-  `μ`, in values `g (r + 1)`, is the product of the values of `g` at the parts of `μ`.
+* {forward}`TauCeti.sigmaPartitionEquivFinsupp_apply`,
+  {forward}`TauCeti.parts_sigmaPartitionEquivFinsupp_symm`: the two directions of the equivalence.
+* {forward}`TauCeti.prod_sigmaPartitionEquivFinsupp`: the monomial with exponents the multiplicity
+  vector of $`\mu`, in values $`g(r + 1)`, is the product of the values of $`g` at the parts of
+  $`\mu`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Partitions of all numbers as multiplicity vectors**: a partition `μ` corresponds to the
-finitely supported function whose value at `r` is the number of parts of `μ` equal to `r + 1`
-(`TauCeti.sigmaPartitionEquivFinsupp_apply`). Conversely `s : ℕ →₀ ℕ` gives the partition with
-`s r` parts equal to `r + 1` for every `r` (`TauCeti.parts_sigmaPartitionEquivFinsupp_symm`). -/
+/-- *Partitions of all numbers as multiplicity vectors*: a partition $`\mu` corresponds to the
+finitely supported function whose value at $`r` is the number of parts of $`\mu` equal to $`r + 1`
+({forward}`TauCeti.sigmaPartitionEquivFinsupp_apply`). Conversely $`s` of type {lean}`ℕ →₀ ℕ` gives
+the partition with $`s(r)` parts equal to $`r + 1` for every $`r`
+({forward}`TauCeti.parts_sigmaPartitionEquivFinsupp_symm`). -/
 def sigmaPartitionEquivFinsupp : (Σ n, Nat.Partition n) ≃ (ℕ →₀ ℕ) where
   toFun μ := Multiset.toFinsupp (μ.2.parts.map (· - 1))
   invFun s := ⟨_, Nat.Partition.ofMultiset ((Finsupp.toMultiset s).map (· + 1))⟩
@@ -50,15 +56,15 @@ def sigmaPartitionEquivFinsupp : (Σ n, Nat.Partition n) ≃ (ℕ →₀ ℕ) wh
   right_inv s := by
     simp [Multiset.filter_eq_self.mpr, Multiset.map_map]
 
-/-- The parts of the partition with multiplicity vector `s` are the numbers `r + 1`, each repeated
-`s r` times. -/
+/-- The parts of the partition with multiplicity vector {lean}`s` are the numbers $`r + 1`, each
+repeated $`s(r)` times. -/
 @[simp]
 theorem parts_sigmaPartitionEquivFinsupp_symm (s : ℕ →₀ ℕ) :
     (sigmaPartitionEquivFinsupp.symm s).2.parts = (Finsupp.toMultiset s).map (· + 1) := by
   simp [sigmaPartitionEquivFinsupp, Multiset.filter_eq_self.mpr]
 
-/-- The multiplicity vector of a partition `μ` takes at `r` the number of parts of `μ` equal to
-`r + 1`. -/
+/-- The multiplicity vector of a partition {lean}`μ` takes at {lean}`r` the number of parts of
+{lean}`μ` equal to $`r + 1`. -/
 @[simp]
 theorem sigmaPartitionEquivFinsupp_apply (μ : Σ n, Nat.Partition n) (r : ℕ) :
     sigmaPartitionEquivFinsupp μ r = μ.2.parts.count (r + 1) := by
@@ -66,9 +72,9 @@ theorem sigmaPartitionEquivFinsupp_apply (μ : Σ n, Nat.Partition n) (r : ℕ) 
     parts_sigmaPartitionEquivFinsupp_symm]
   rw [Multiset.count_map_eq_count' _ _ (add_left_injective 1), Finsupp.count_toMultiset]
 
-/-- **The monomial of a multiplicity vector**: in a commutative monoid, raising `g (r + 1)` to the
-number of parts of `μ` equal to `r + 1`, and multiplying over all `r`, gives the product of the
-values of `g` at the parts of `μ`. -/
+/-- *The monomial of a multiplicity vector*: in a commutative monoid, raising $`g(r + 1)` to the
+number of parts of {lean}`μ` equal to $`r + 1`, and multiplying over all $`r`, gives the product of
+the values of {lean}`g` at the parts of {lean}`μ`. -/
 theorem prod_sigmaPartitionEquivFinsupp {M : Type*} [CommMonoid M] (g : ℕ → M)
     (μ : Σ n, Nat.Partition n) :
     (sigmaPartitionEquivFinsupp μ).prod (fun r k => g (r + 1) ^ k) = (μ.2.parts.map g).prod := by

@@ -9,39 +9,43 @@ public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Network.Connectivity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity of the bidirected arrow family of a multigraph
 
-The bidirected arrow family `G.BidirectedHom` of a multigraph `G : Graph α β` has one arrow in each
-direction for every nonloop edge and one loop arrow for every loop. This file shows that its
-directed connectivity is the undirected connectivity of `G`: arc reachability and arc strength are
-edge reachability and edge connectivity, and vertex strength is vertex connectivity. These
-identifications let results about the directed connectivity of arrow families be read off for
-multigraphs.
+The bidirected arrow family {name}`Graph.BidirectedHom` of a multigraph
+$`G : \operatorname{Graph}(\alpha, \beta)` has one arrow in each direction for every nonloop edge
+and one loop arrow for every loop. This file shows that its directed connectivity is the undirected
+connectivity of $`G`: arc reachability and arc strength are edge reachability and edge connectivity,
+and vertex strength is vertex connectivity. These identifications let results about the directed
+connectivity of arrow families be read off for multigraphs.
 
 ## Main results
 
-* `Graph.isArcReachable_bidirectedHom_iff`: two actual vertices are `k`-arc-reachable in the
-  bidirected arrow family exactly when they are `k`-edge-reachable in `G`.
-* `Graph.isArcStrong_bidirectedHom_iff`, `Graph.arcConnectivity_bidirectedHom`: the bidirected
-  arrow family is `k`-arc-strong exactly when `G` is `k`-edge-connected, and its arc connectivity
-  is the edge connectivity of `G`.
-* `Graph.isVertexStrong_bidirectedHom_iff`, `Graph.vertexStrongConnectivity_bidirectedHom`: the
-  bidirected arrow family is `k`-vertex-strong exactly when `G` is `k`-vertex-connected, and its
-  vertex strong connectivity is the vertex connectivity of `G`.
+* {forward}`Graph.isArcReachable_bidirectedHom_iff`: two actual vertices are $`k`-arc-reachable in
+  the bidirected arrow family exactly when they are $`k`-edge-reachable in $`G`.
+* {forward}`Graph.isArcStrong_bidirectedHom_iff`, {forward}`Graph.arcConnectivity_bidirectedHom`:
+  the bidirected arrow family is $`k`-arc-strong exactly when $`G` is $`k`-edge-connected, and its
+  arc connectivity is the edge connectivity of $`G`.
+* {forward}`Graph.isVertexStrong_bidirectedHom_iff`,
+  {forward}`Graph.vertexStrongConnectivity_bidirectedHom`: the bidirected arrow family is
+  $`k`-vertex-strong exactly when $`G` is $`k`-vertex-connected, and its vertex strong connectivity
+  is the vertex connectivity of $`G`.
 
 ## Implementation notes
 
 For vertices the comparison translates walks avoiding a vertex set. For arrows it is not a
 translation, since deleting an arrow deletes only one direction of an edge. Deleting an edge
 deletes both of its arrows, so edge reachability gives arc reachability. Conversely, if deleting a
-set of edges separates `y` from `x`, the arrows leaving the set of vertices still reachable from
-`x` have distinct underlying edges in that set, and deleting these arrows separates `y` from `x`.
+set of edges separates $`y` from $`x`, the arrows leaving the set of vertices still reachable from
+$`x` have distinct underlying edges in that set, and deleting these arrows separates $`y` from $`x`.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Section 5.1.
 -/
 
@@ -55,8 +59,8 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {k : ℕ}
 
-/-- Two actual vertices of a multigraph are `k`-arc-reachable in its bidirected arrow family exactly
-when they are `k`-edge-reachable. -/
+/-- Two actual vertices of a multigraph are {lean}`k`-arc-reachable in its bidirected arrow family
+exactly when they are {lean}`k`-edge-reachable. -/
 @[simp]
 theorem isArcReachable_bidirectedHom_iff {x y : V(G)} :
     IsArcReachable G.BidirectedHom k x y ↔ G.IsEdgeReachable k x y := by
@@ -83,8 +87,8 @@ theorem isArcReachable_bidirectedHom_iff {x y : V(G)} :
     refine (reachableWithout_bidirectedHom_iff.2 (h hE)).mono fun a ha ↦ ?_
     exact mem_image_of_mem (fun a : Σ v w, G.BidirectedHom v w ↦ a.2.2.val) ha
 
-/-- The bidirected arrow family of a multigraph is `k`-arc-strong exactly when the multigraph is
-`k`-edge-connected. -/
+/-- The bidirected arrow family of a multigraph is {lean}`k`-arc-strong exactly when the multigraph
+is {lean}`k`-edge-connected. -/
 @[simp]
 theorem isArcStrong_bidirectedHom_iff : IsArcStrong G.BidirectedHom k ↔ G.IsEdgeConnected k :=
   ⟨fun h ↦ isEdgeConnected_def.2 fun x hx y hy ↦
@@ -100,8 +104,8 @@ theorem arcConnectivity_bidirectedHom : arcConnectivity G.BidirectedHom = G.edge
     rw [← isArcStrong_iff_le_arcConnectivity, ← isEdgeConnected_iff_le_edgeConnectivity,
       isArcStrong_bidirectedHom_iff]
 
-/-- The bidirected arrow family of a multigraph is `k`-vertex-strong exactly when the multigraph is
-`k`-vertex-connected. -/
+/-- The bidirected arrow family of a multigraph is {lean}`k`-vertex-strong exactly when the
+multigraph is {lean}`k`-vertex-connected. -/
 @[simp]
 theorem isVertexStrong_bidirectedHom_iff :
     IsVertexStrong G.BidirectedHom k ↔ G.IsVertexConnected k := by

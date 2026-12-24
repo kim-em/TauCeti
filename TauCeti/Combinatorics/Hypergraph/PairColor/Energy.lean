@@ -14,66 +14,76 @@ import Mathlib.Data.Rat.BigOperators
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a vertex partition for a pair-color system
 
-For a pair-color system `S` with a finite palette on a finite vertex type `V`, and a partition `P`
-of the vertices, every ordered distinct pair `(u, v)` lies in the block `P.part u ×ˢ P.part v`.
-The energy of `P` is the mean, over the `|V| (|V| - 1)` ordered distinct pairs, of the squared
-color densities of the blocks through them:
-`S.energy P = (∑ (u, v), ∑ c, d_c(P.part u, P.part v)²) / |V| (|V| - 1)`,
-where `d_c = pairColorDensity S c` is taken among ordered distinct pairs. This is the index of a
-vertex partition for a coloring of pairs, with one term for each color; it is the pair-level
-analogue of the polyad energy `TauCeti.Colored3Graph.polyadEnergy`. Diagonal blocks `A ×ˢ A` are
-included, with their densities taken among distinct pairs.
+For a pair-color system $`S` with a finite palette on a finite vertex type $`V`, and a partition
+$`P` of the vertices, every ordered distinct pair $`(u, v)` lies in the block
+$`\operatorname{part}(P, u) \times \operatorname{part}(P, v)`. The energy of $`P` is the mean, over
+the $`|V| (|V| - 1)` ordered distinct pairs, of the squared color densities of the blocks through
+them:
+$`\operatorname{energy}(S, P) = \left(\sum_{(u, v)} \sum_c d_c(\operatorname{part}(P, u), \operatorname{part}(P, v))^2\right) / |V| (|V| - 1)`,
+where $`d_c = \operatorname{pairColorDensity}(S, c)` is taken among ordered distinct pairs. This is
+the index of a vertex partition for a coloring of pairs, with one term for each color; it is the
+pair-level analogue of the polyad energy
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic")}`TauCeti.Colored3Graph.polyadEnergy`.
+Diagonal blocks {forward_lean}`A ×ˢ A` are included, with their densities taken among distinct
+pairs.
 
-The block density of `c` at `(u, v)` is the average over the block of the indicator that a pair has
-color `c`. Hence weighting any function constant on blocks by these densities is the same as
-summing it over the pairs of color `c` (`TauCeti.PairColorSystem.sum_pairColorDensity_part_mul`).
-Consequently, for a refinement `Q ≤ P`, the mean square deviation of the fine block densities
-from the coarse ones is exactly the energy gap
-(`TauCeti.PairColorSystem.sum_sq_pairColorDensity_sub_div_eq_energy_sub`), so the energy does not
-decrease under refinement and lies in `[0, 1]`. Since each block contributes a term in `[0, 1]`,
-moving a few points between parts changes the energy only a little, even when neither partition
-refines the other.
+The block density of $`c` at $`(u, v)` is the average over the block of the indicator that a pair
+has color $`c`. Hence weighting any function constant on blocks by these densities is the same as
+summing it over the pairs of color $`c`
+({forward}`TauCeti.PairColorSystem.sum_pairColorDensity_part_mul`). Consequently, for a refinement
+$`Q \le P`, the mean square deviation of the fine block densities from the coarse ones is exactly
+the energy gap ({forward}`TauCeti.PairColorSystem.sum_sq_pairColorDensity_sub_div_eq_energy_sub`),
+so the energy does not decrease under refinement and lies in $`[0, 1]`. Since each block contributes
+a term in $`[0, 1]`, moving a few points between parts changes the energy only a little, even when
+neither partition refines the other.
 
-If a family of coarse blocks has rectangles `X ×ˢ Y` inside them whose sides are unions of parts
-of `Q`, each carrying a positive proportion of its block and a color density far from the block
-density, then the energy of `Q` exceeds that of `P` by a definite amount
-(`TauCeti.PairColorSystem.energy_increment_of_witnesses`). Applied to the witnesses of irregular
-pairs of parts, this is the energy increment of the regularity lemma for pair-color systems.
+If a family of coarse blocks has rectangles {forward_lean}`X ×ˢ Y` inside them whose sides are
+unions of parts of $`Q`, each carrying a positive proportion of its block and a color density far
+from the block density, then the energy of $`Q` exceeds that of $`P` by a definite amount
+({forward}`TauCeti.PairColorSystem.energy_increment_of_witnesses`). Applied to the witnesses of
+irregular pairs of parts, this is the energy increment of the regularity lemma for pair-color
+systems.
 
 ## Main definitions
 
-* `TauCeti.PairColorSystem.energy`: the energy of a vertex partition for a pair-color system.
+* {forward}`TauCeti.PairColorSystem.energy`: the energy of a vertex partition for a pair-color
+  system.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.sum_pairColorDensity_part_mul`: block densities act as conditional
-  expectations of the color indicators.
-* `TauCeti.PairColorSystem.energy_nonneg` and `TauCeti.PairColorSystem.energy_le_one`.
-* `TauCeti.PairColorSystem.abs_energy_sub_energy_le`: two partitions with the same parts through
-  all points outside a set `B` have energies within `2 #B |V| / (|V| (|V| - 1))`.
-* `TauCeti.PairColorSystem.sum_sq_pairColorDensity_sub_div_eq_energy_sub`: the refinement defect
-  identity.
-* `TauCeti.PairColorSystem.energy_mono_of_refines`: refining the partition does not decrease the
-  energy.
-* `TauCeti.PairColorSystem.sum_abs_pairColorDensity_sub_le` and
-  `TauCeti.PairColorSystem.sum_card_mul_abs_pairColorDensity_sub_le`: an energy gap of at most `ε`
-  bounds the `L¹` deviation between fine and coarse block densities by `√ε` on average, both over
-  ordered distinct pairs and summed over distinct-parent fine blocks.
-* `TauCeti.PairColorSystem.card_mul_sq_pairColorDensity_sub_le_sum`: Cauchy–Schwarz on a rectangle
-  whose sides are unions of parts.
-* `TauCeti.PairColorSystem.mul_card_le_sum_sq_pairColorDensity_sub_of_witness`: the deviation gain
-  on a single block from one resolved witness rectangle.
-* `TauCeti.PairColorSystem.energy_increment_of_witnesses`: the quantitative energy gain from a
-  family of resolved witness rectangles.
+* {forward}`TauCeti.PairColorSystem.sum_pairColorDensity_part_mul`: block densities act as
+  conditional expectations of the color indicators.
+* {forward}`TauCeti.PairColorSystem.energy_nonneg` and
+  {forward}`TauCeti.PairColorSystem.energy_le_one`.
+* {forward}`TauCeti.PairColorSystem.abs_energy_sub_energy_le`: two partitions with the same parts
+  through all points outside a set $`B` have energies within $`2 \#B |V| / (|V| (|V| - 1))`.
+* {forward}`TauCeti.PairColorSystem.sum_sq_pairColorDensity_sub_div_eq_energy_sub`: the refinement
+  defect identity.
+* {forward}`TauCeti.PairColorSystem.energy_mono_of_refines`: refining the partition does not
+  decrease the energy.
+* {forward}`TauCeti.PairColorSystem.sum_abs_pairColorDensity_sub_le` and
+  {forward}`TauCeti.PairColorSystem.sum_card_mul_abs_pairColorDensity_sub_le`: an energy gap of at
+  most $`\varepsilon` bounds the $`L^1` deviation between fine and coarse block densities by
+  $`\sqrt{\varepsilon}` on average, both over ordered distinct pairs and summed over distinct-parent
+  fine blocks.
+* {forward}`TauCeti.PairColorSystem.card_mul_sq_pairColorDensity_sub_le_sum`: Cauchy–Schwarz on a
+  rectangle whose sides are unions of parts.
+* {forward}`TauCeti.PairColorSystem.mul_card_le_sum_sq_pairColorDensity_sub_of_witness`: the
+  deviation gain on a single block from one resolved witness rectangle.
+* {forward}`TauCeti.PairColorSystem.energy_increment_of_witnesses`: the quantitative energy gain
+  from a family of resolved witness rectangles.
 
 ## References
 
-* E. Szemerédi, *Regular partitions of graphs* (1978), the index of a partition.
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* E. Szemerédi, _Regular partitions of graphs_ (1978), the index of a partition.
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the index-increment argument.
 -/
 
@@ -86,8 +96,8 @@ namespace TauCeti.PairColorSystem
 variable {κ V : Type*} [Fintype V] [DecidableEq V] (S : PairColorSystem κ V)
   {P Q : Finpartition (univ : Finset V)}
 
-/-- The ordered distinct pairs in the block of `P` through `x` are the ordered distinct pairs whose
-coordinates lie in the same parts as those of `x`. -/
+/-- The ordered distinct pairs in the block of {lean}`P` through {lean}`x` are the ordered distinct
+pairs whose coordinates lie in the same parts as those of {lean}`x`. -/
 private theorem mem_filter_ne_part_product_iff (P : Finpartition (univ : Finset V))
     (x y : V × V) :
     y ∈ (P.part x.1 ×ˢ P.part x.2).filter (fun p => p.1 ≠ p.2) ↔
@@ -99,9 +109,10 @@ section CondExp
 
 variable [DecidableEq κ]
 
-/-- **Block densities are conditional expectations.** If `φ` is constant on each block
-`P.part u ×ˢ P.part v`, then weighting `φ` at each ordered distinct pair by the density of `c` on
-the block through it gives the sum of `φ` over the pairs of color `c`. -/
+/-- *Block densities are conditional expectations.* If {lean}`φ` is constant on each block
+$`\operatorname{part}(P, u) \times \operatorname{part}(P, v)`, then weighting {lean}`φ` at each
+ordered distinct pair by the density of {lean}`c` on the block through it gives the sum of {lean}`φ`
+over the pairs of color {lean}`c`. -/
 theorem sum_pairColorDensity_part_mul (P : Finpartition (univ : Finset V)) (c : κ)
     (φ : V × V → ℝ) (hφ : ∀ x y, P.part x.1 = P.part y.1 → P.part x.2 = P.part y.2 → φ x = φ y) :
     ∑ p ∈ (univ : Finset V).offDiag,
@@ -152,8 +163,9 @@ theorem sum_pairColorDensity_part_mul (P : Finpartition (univ : Finset V)) (c : 
           exact ⟨hx, h₁.symm, h₂.symm, hy'⟩
     _ = _ := sum_congr rfl fun y hy ↦ key y (mem_filter.1 hy).1
 
-/-- On a rectangle `X ×ˢ Y` whose sides are unions of parts of `Q`, the block densities of `c` sum,
-over the ordered distinct pairs of the rectangle, to the number of its pairs of color `c`. -/
+/-- On a rectangle {lean}`X ×ˢ Y` whose sides are unions of parts of {lean}`Q`, the block densities
+of {lean}`c` sum, over the ordered distinct pairs of the rectangle, to the number of its pairs of
+color {lean}`c`. -/
 theorem sum_pairColorDensity_part_eq_card {X Y : Finset V}
     (hX : ∀ C ∈ Q.parts, C ⊆ X ∨ Disjoint C X) (hY : ∀ C ∈ Q.parts, C ⊆ Y ∨ Disjoint C Y)
     (c : κ) :
@@ -184,10 +196,11 @@ theorem sum_pairColorDensity_part_eq_card {X Y : Finset V}
 
 end CondExp
 
-/-- **Cauchy–Schwarz on a resolved rectangle.** For a rectangle `X ×ˢ Y` whose sides are unions of
-parts of `Q`, the squared deviation of the density of `c` on the rectangle from any real number
-`a`, multiplied by the number of ordered distinct pairs of the rectangle, is at most the sum over
-those pairs of the squared deviations of the block densities of `Q` from `a`. -/
+/-- *Cauchy–Schwarz on a resolved rectangle.* For a rectangle {lean}`X ×ˢ Y` whose sides are unions
+of parts of {lean}`Q`, the squared deviation of the density of {lean}`c` on the rectangle from any
+real number {lean}`a`, multiplied by the number of ordered distinct pairs of the rectangle, is at
+most the sum over those pairs of the squared deviations of the block densities of {lean}`Q` from
+{lean}`a`. -/
 theorem card_mul_sq_pairColorDensity_sub_le_sum {X Y : Finset V}
     (hX : ∀ C ∈ Q.parts, C ⊆ X ∨ Disjoint C X) (hY : ∀ C ∈ Q.parts, C ⊆ Y ∨ Disjoint C Y)
     (c : κ) (a : ℝ) :
@@ -215,15 +228,16 @@ theorem card_mul_sq_pairColorDensity_sub_le_sum {X Y : Finset V}
 
 variable [Fintype κ]
 
-/-- The **energy** of a partition `P` of the vertices for the pair-color system `S`: the mean,
-over the ordered distinct pairs `(u, v)`, of `∑ c, d_c(P.part u, P.part v)²`, where
-`d_c = pairColorDensity S c` is the density of `c` among the ordered distinct pairs of a block. It
-is `0` when `V` has fewer than two vertices. -/
+/-- The *energy* of a partition {lean}`P` of the vertices for the pair-color system {lean}`S`: the
+mean, over the ordered distinct pairs $`(u, v)`, of
+$`\sum_c d_c(\operatorname{part}(P, u), \operatorname{part}(P, v))^2`, where
+$`d_c = \operatorname{pairColorDensity}(S, c)` is the density of $`c` among the ordered distinct
+pairs of a block. It is $`0` when {lean}`V` has fewer than two vertices. -/
 noncomputable def energy (P : Finpartition (univ : Finset V)) : ℝ :=
   (∑ p ∈ (univ : Finset V).offDiag, ∑ c,
       (pairColorDensity S c (P.part p.1) (P.part p.2) : ℝ) ^ 2) / #(univ : Finset V).offDiag
 
-/-- Unfolding lemma for `TauCeti.PairColorSystem.energy`. -/
+/-- Unfolding lemma for {name}`TauCeti.PairColorSystem.energy`. -/
 theorem energy_def (P : Finpartition (univ : Finset V)) :
     S.energy P = (∑ p ∈ (univ : Finset V).offDiag, ∑ c,
       (pairColorDensity S c (P.part p.1) (P.part p.2) : ℝ) ^ 2) / #(univ : Finset V).offDiag :=
@@ -235,7 +249,7 @@ theorem energy_nonneg (P : Finpartition (univ : Finset V)) : 0 ≤ S.energy P :=
 
 omit [Fintype V] [DecidableEq V] in
 /-- The squared color densities of a pair of sets sum to at most one, since the densities lie in
-`[0, 1]` and sum to at most one. -/
+$`[0, 1]` and sum to at most one. -/
 theorem sum_sq_pairColorDensity_le_one (s t : Finset V) :
     ∑ c, (pairColorDensity S c s t : ℝ) ^ 2 ≤ 1 :=
   calc ∑ c, (pairColorDensity S c s t : ℝ) ^ 2
@@ -247,7 +261,7 @@ theorem sum_sq_pairColorDensity_le_one (s t : Finset V) :
           mod_cast sum_pairColorDensity_le_one S s t
         rwa [Rat.cast_sum] at h
 
-/-- The energy is at most one, since on each block the color densities lie in `[0, 1]` and sum to
+/-- The energy is at most one, since on each block the color densities lie in $`[0, 1]` and sum to
 at most one. -/
 theorem energy_le_one (P : Finpartition (univ : Finset V)) : S.energy P ≤ 1 := by
   refine div_le_one_of_le₀ ?_ (Nat.cast_nonneg _)
@@ -255,10 +269,10 @@ theorem energy_le_one (P : Finpartition (univ : Finset V)) : S.energy P ≤ 1 :=
         sum_le_sum fun p _ ↦ S.sum_sq_pairColorDensity_le_one _ _
     _ = #(univ : Finset V).offDiag := by rw [sum_const, nsmul_one]
 
-/-- **Energy is stable under moving few points.** If two partitions have the same part through
-every point outside a set `B`, then their energies differ by at most `2 #B |V|` divided by the
-number `|V| (|V| - 1)` of ordered distinct pairs: only the blocks through pairs meeting `B`
-change, and each contributes a term in `[0, 1]`. -/
+/-- *Energy is stable under moving few points.* If two partitions have the same part through every
+point outside a set {lean}`B`, then their energies differ by at most $`2 \#B |V|` divided by the
+number $`|V| (|V| - 1)` of ordered distinct pairs: only the blocks through pairs meeting {lean}`B`
+change, and each contributes a term in $`[0, 1]`. -/
 theorem abs_energy_sub_energy_le (B : Finset V) (hB : ∀ u ∉ B, P.part u = Q.part u) :
     |S.energy P - S.energy Q| ≤
       2 * #B * Fintype.card V / #(univ : Finset V).offDiag := by
@@ -315,9 +329,9 @@ private theorem sum_pairColorDensity_part_mul_pairColorDensity_part (c : κ) :
       rw [Finpartition.part_eq_part_of_le h h₁, Finpartition.part_eq_part_of_le h h₂],
     S.sum_pairColorDensity_part_mul P c _ fun x y h₁ h₂ ↦ by rw [h₁, h₂]]
 
-/-- **Refinement defect identity.** For a refinement `Q ≤ P`, the mean over the ordered distinct
-pairs of the squared deviations of the block densities of `Q` from those of `P`, summed over
-colors, equals the energy gap. -/
+/-- *Refinement defect identity.* For a refinement $`Q \le P`, the mean over the ordered distinct
+pairs of the squared deviations of the block densities of {lean}`Q` from those of {lean}`P`, summed
+over colors, equals the energy gap. -/
 theorem sum_sq_pairColorDensity_sub_div_eq_energy_sub :
     (∑ p ∈ (univ : Finset V).offDiag, ∑ c,
         ((pairColorDensity S c (Q.part p.1) (Q.part p.2) : ℝ) -
@@ -336,15 +350,15 @@ theorem sum_sq_pairColorDensity_sub_div_eq_energy_sub :
   rw [hc]
   ring
 
-/-- **Monotonicity under refinement.** If `Q` refines `P`, the energy of `Q` is at least the
-energy of `P`. -/
+/-- *Monotonicity under refinement.* If {lean}`Q` refines {lean}`P`, the energy of {lean}`Q` is at
+least the energy of {lean}`P`. -/
 theorem energy_mono_of_refines : S.energy P ≤ S.energy Q := by
   rw [← sub_nonneg, ← S.sum_sq_pairColorDensity_sub_div_eq_energy_sub h]
   exact div_nonneg (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _) (Nat.cast_nonneg _)
 
-/-- **Pair-energy gap controls `L¹` density deviation.** If `Q` refines `P` and
-`S.energy Q - S.energy P ≤ ε`, then for every color `c` the fine and coarse block densities
-differ by at most `√ε` on average over all ordered distinct pairs. -/
+/-- *Pair-energy gap controls $`L^1` density deviation.* If {lean}`Q` refines {lean}`P` and
+{lean}`S.energy Q - S.energy P ≤ ε`, then for every color {lean}`c` the fine and coarse block
+densities differ by at most $`\sqrt{\varepsilon}` on average over all ordered distinct pairs. -/
 theorem sum_abs_pairColorDensity_sub_le {ε : ℝ}
     (hgap : S.energy Q - S.energy P ≤ ε) (c : κ) :
     ∑ p ∈ (univ : Finset V).offDiag,
@@ -372,10 +386,12 @@ theorem sum_abs_pairColorDensity_sub_le {ε : ℝ}
   linarith
 
 open Finpartition in
-/-- **Blockwise `L¹` density deviation across distinct coarse cells.** If `Q ≤ P` and
-`S.energy Q - S.energy P ≤ ε`, then summing `(#A' * #B') * |d_c(A', B') - d_c(A, B)|` over all pairs
-of fine cells `(A', B')` whose coarse parents `A = refinementParent h A'` and
-`B = refinementParent h B'` are distinct gives at most `√ε * #(univ : Finset V).offDiag`. -/
+/-- *Blockwise $`L^1` density deviation across distinct coarse cells.* If $`Q \le P` and
+{lean}`S.energy Q - S.energy P ≤ ε`, then summing
+$`(\#A' \cdot \#B') \cdot |d_c(A', B') - d_c(A, B)|` over all pairs of fine cells $`(A', B')` whose
+coarse parents $`A = \operatorname{refinementParent}(h, A')` and
+$`B = \operatorname{refinementParent}(h, B')` are distinct gives at most
+{lean}`√ε * #(univ : Finset V).offDiag`. -/
 theorem sum_card_mul_abs_pairColorDensity_sub_le {ε : ℝ}
     (hgap : S.energy Q - S.energy P ≤ ε) (c : κ) :
     ∑ AB ∈ (univ : Finset (Q.parts × Q.parts)) with
@@ -430,12 +446,13 @@ theorem sum_card_mul_abs_pairColorDensity_sub_le {ε : ℝ}
     _ ≤ Real.sqrt ε * #(univ : Finset V).offDiag := S.sum_abs_pairColorDensity_sub_le h hgap c
 
 omit h in
-/-- **A resolved witness forces a gain on its block.** Let `A ×ˢ B` be a block of parts of `P`,
-and let `X ×ˢ Y ⊆ A ×ˢ B` be a rectangle whose sides are unions of parts of `Q`. If the rectangle
-has at least an `α`-fraction of the ordered distinct pairs of the block, and its density of `c` is
-at least `δ` away from that of the block, then the squared deviations of the block densities of
-`Q` from those of `P`, summed over the colors and over the ordered distinct pairs of the block,
-total at least `α δ²` times the number of those pairs. -/
+/-- *A resolved witness forces a gain on its block.* Let {lean}`A ×ˢ B` be a block of parts of
+{lean}`P`, and let {lean}`X ×ˢ Y ⊆ A ×ˢ B` be a rectangle whose sides are unions of parts of
+{lean}`Q`. If the rectangle has at least an {lean}`α`-fraction of the ordered distinct pairs of the
+block, and its density of {lean}`c` is at least {lean}`δ` away from that of the block, then the
+squared deviations of the block densities of {lean}`Q` from those of {lean}`P`, summed over the
+colors and over the ordered distinct pairs of the block, total at least $`\alpha \delta^2` times the
+number of those pairs. -/
 theorem mul_card_le_sum_sq_pairColorDensity_sub_of_witness {A B X Y : Finset V} (hA : A ∈ P.parts)
     (hB : B ∈ P.parts) (hXA : X ⊆ A) (hYB : Y ⊆ B) (hX : ∀ C ∈ Q.parts, C ⊆ X ∨ Disjoint C X)
     (hY : ∀ C ∈ Q.parts, C ⊆ Y ∨ Disjoint C Y) (c : κ) {α δ : ℝ} (hδ : 0 ≤ δ)
@@ -473,12 +490,13 @@ theorem mul_card_le_sum_sq_pairColorDensity_sub_of_witness {A B X Y : Finset V} 
         (fun k _ ↦ sq_nonneg _) (mem_univ c)).trans ?_
       exact sum_le_sum_of_subset_of_nonneg hUT fun x _ _ ↦ sum_nonneg fun k _ ↦ sq_nonneg _
 
-/-- **Resolved witnesses force an energy gain.** Let `Q` refine `P`, and let `B` be a family of
-pairs of parts of `P`. For each block `A ×ˢ B` in the family choose a color and a rectangle
-`X ×ˢ Y ⊆ A ×ˢ B` whose sides are unions of parts of `Q`. If each rectangle has at least an
-`α`-fraction of the ordered distinct pairs of its block, and a color density at least `δ` away
-from the density on the block, then the energy gap is at least `α δ²` times the proportion of
-ordered distinct pairs lying in the blocks of the family. -/
+/-- *Resolved witnesses force an energy gain.* Let {lean}`Q` refine {lean}`P`, and let {lean}`B` be
+a family of pairs of parts of {lean}`P`. For each block {forward_lean}`A ×ˢ B` in the family choose
+a color and a rectangle {forward_lean}`X ×ˢ Y ⊆ A ×ˢ B` whose sides are unions of parts of
+{lean}`Q`. If each rectangle has at least an {lean}`α`-fraction of the ordered distinct pairs of its
+block, and a color density at least {lean}`δ` away from the density on the block, then the energy
+gap is at least $`\alpha \delta^2` times the proportion of ordered distinct pairs lying in the
+blocks of the family. -/
 theorem energy_increment_of_witnesses (B : Finset (Finset V × Finset V))
     (hB : ∀ AB ∈ B, AB.1 ∈ P.parts ∧ AB.2 ∈ P.parts) (c : Finset V × Finset V → κ)
     (X Y : Finset V × Finset V → Finset V) {α δ : ℝ} (hδ : 0 ≤ δ)

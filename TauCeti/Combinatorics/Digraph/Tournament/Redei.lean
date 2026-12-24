@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Digraph.Tournament.Basic
 import TauCeti.Combinatorics.Digraph.Hamiltonian.Enumeration
 import TauCeti.Combinatorics.Digraph.Tournament.CycleSum
 
+set_option doc.verso true
+
 /-!
 # Rédei's parity theorem
 
@@ -18,7 +20,7 @@ the dominance matrix. That sum is one by the complementary principal-minor ident
 
 ## References
 
-* J. W. Moon, *Topics on Tournaments*, 1968, Theorem 14 and its proof, pp. 28–31.
+* J. W. Moon, _Topics on Tournaments_, 1968, Theorem 14 and its proof, pp. 28–31.
 -/
 
 public section
@@ -27,8 +29,8 @@ namespace Digraph.IsTournament
 
 variable {V : Type*} {T : Digraph V}
 
-/-- **Rédei's parity theorem.** Every finite tournament has an odd number of spanning paths.
-The empty tournament has the unique spanning path `[]`. -/
+/-- *Rédei's parity theorem.* Every finite tournament has an odd number of spanning paths.
+The empty tournament has the unique spanning path {lean}`[]`. -/
 theorem odd_card_isSpanningPath [Finite V] (hT : T.IsTournament) :
     Odd (Nat.card {l : List V // T.IsSpanningPath l}) := by
   classical

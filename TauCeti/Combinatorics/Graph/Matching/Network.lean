@@ -7,53 +7,56 @@ module
 
 public import TauCeti.Combinatorics.Graph.Matching.Capacitated
 public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow network of a bipartite multigraph
 
-For a bipartition `L, R` of a finite multigraph, orient every actual edge from `L` to `R`, add a
-fresh source with one arrow to each vertex of `L`, and add one arrow from each vertex of `R` to a
-fresh sink.  The terminal arrows at `v` have capacity `b v`; every original edge has the large
-capacity `b(L) + 1`.
+For a bipartition $`L, R` of a finite multigraph, orient every actual edge from $`L` to $`R`, add a
+fresh source with one arrow to each vertex of $`L`, and add one arrow from each vertex of $`R` to a
+fresh sink.  The terminal arrows at $`v` have capacity $`b(v)`; every original edge has the large
+capacity $`b(L) + 1`.
 
 This file develops the flow and cut sides of the standard network proof of capacitated Kőnig's
 theorem. Multiset capacitated matchings are equivalent to integral flows in this network: an
 original arrow carries its edge multiplicity, and each terminal arrow carries the total usage of
 its vertex. A
-vertex cover `C` gives the source side
+vertex cover $`C` gives the source side
 
-`{source} ∪ (L \ C) ∪ (R ∩ C)`,
+$`\{\mathrm{source}\} \cup (L \setminus C) \cup (R \cap C)`,
 
-whose cut capacity is exactly the weight of `C`.  Conversely, every terminal-separating cut of
-capacity below `b(L) + 1` determines the vertex cover `(L \ S) ∪ (R ∩ S)`, because such a cut
-cannot cross an original edge.  Edge identities are retained, so the construction applies to
-parallel edges; a displayed bipartition already excludes loops.
+whose cut capacity is exactly the weight of $`C`. Conversely, every terminal-separating cut of
+capacity below $`b(L) + 1` determines the vertex cover $`(L \setminus S) \cup (R \cap S)`, because
+such a cut cannot cross an original edge. Edge identities are retained, so the construction applies
+to parallel edges; a displayed bipartition already excludes loops.
 
 The construction follows the classical network proof of Kőnig's theorem; see A. Schrijver,
-*Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003, Section 21.1.
+_Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003, Section 21.1.
 
 ## Main definitions
 
-* `Graph.BipartiteHom`: one arrow for every actual edge, directed from `L` to `R`.
-* `Graph.bipartiteCapacity`: the capacities after adjoining the fresh source and sink.
-* `Graph.bipartiteNetwork`: the corresponding zero-lower-bound integer network.
-* `Graph.IsBipartition.matchingFlowEquiv`: the equivalence between multiset capacitated matchings
-  and flows in the bipartite network.
-* `Graph.bipartiteCoverSourceSide`: the source side associated to a vertex cover.
-* `Graph.bipartiteCutCover`: the candidate cover extracted from a source side; a low-capacity cut
-  guarantees that it covers every edge.
+* {name}`Graph.BipartiteHom`: one arrow for every actual edge, directed from $`L` to $`R`.
+* {forward}`Graph.bipartiteCapacity`: the capacities after adjoining the fresh source and sink.
+* {forward}`Graph.bipartiteNetwork`: the corresponding zero-lower-bound integer network.
+* {forward}`Graph.IsBipartition.matchingFlowEquiv`: the equivalence between multiset capacitated
+  matchings and flows in the bipartite network.
+* {forward}`Graph.bipartiteCoverSourceSide`: the source side associated to a vertex cover.
+* {forward}`Graph.bipartiteCutCover`: the candidate cover extracted from a source side; a
+  low-capacity cut guarantees that it covers every edge.
 
 ## Main results
 
-* `Graph.IsCapacitatedMatching.val_toBipartiteFlow` and
-  `Graph.IsBipartition.sum_flowMatching_eq_val`: both directions of the matching-flow
+* {forward}`Graph.IsCapacitatedMatching.val_toBipartiteFlow` and
+  {forward}`Graph.IsBipartition.sum_flowMatching_eq_val`: both directions of the matching-flow
   correspondence preserve total size.
-* `Graph.IsVertexCover.arrowSum_bipartiteCapacity_bipartiteCoverSourceSide`: a cover gives a cut
-  of the same weight.
-* `Graph.IsBipartition.arrowSum_bipartiteCapacity_eq_sum_bipartiteCutCover`: a low-capacity cut
-  has the same weight as its associated cover.
-* `Graph.IsBipartition.isVertexCover_bipartiteCutCover`: every cut below the large capacity gives
-  a vertex cover.
+* {forward}`Graph.IsVertexCover.arrowSum_bipartiteCapacity_bipartiteCoverSourceSide`: a cover gives
+  a cut of the same weight.
+* {forward}`Graph.IsBipartition.arrowSum_bipartiteCapacity_eq_sum_bipartiteCutCover`: a low-capacity
+  cut has the same weight as its associated cover.
+* {forward}`Graph.IsBipartition.isVertexCover_bipartiteCutCover`: every cut below the large capacity
+  gives a vertex cover.
 -/
 
 public section
@@ -73,13 +76,13 @@ capacity of the cut obtained by deleting all source arrows. -/
 def bipartiteLargeCapacity (L : Finset V(G)) (b : V(G) → ℕ) : ℤ :=
   ((∑ x ∈ L, b x) + 1 : ℕ)
 
-/-- The large capacity is one more than the total capacity on `L`. -/
+/-- The large capacity is one more than the total capacity on {lean}`L`. -/
 theorem bipartiteLargeCapacity_def (L : Finset V(G)) (b : V(G) → ℕ) :
     bipartiteLargeCapacity L b = ((∑ x ∈ L, b x) + 1 : ℕ) :=
   (rfl)
 
-/-- The capacities of the bipartite network: `b v` on the terminal arrow at `v`, and
-`b(L) + 1` on every original edge directed from `L` to `R`. -/
+/-- The capacities of the bipartite network: $`b(v)` on the terminal arrow at $`v`, and
+$`b(L) + 1` on every original edge directed from {lean}`L` to {lean}`R`. -/
 def bipartiteCapacity (L R : Finset V(G)) (b : V(G) → ℕ) :
     Assignment (AuxTerminalHom (G.BipartiteHom L) L R) ℤ :=
   auxTerminalCapacity (A := L) (B := R)
@@ -178,9 +181,9 @@ end Excess
 
 /-! ### Matchings as integral flows -/
 
-/-- The auxiliary-network assignment associated to edge multiplicities `x`. An original arrow
-carries the multiplicity of its edge, and a terminal arrow at `v` carries the total usage of
-`v`. -/
+/-- The auxiliary-network assignment associated to edge multiplicities {lean}`x`. An original arrow
+carries the multiplicity of its edge, and a terminal arrow at $`v` carries the total usage of
+$`v`. -/
 noncomputable def bipartiteFlowAssignment [Fintype E(G)]
     (L R : Finset V(G)) (x : E(G) → ℕ) :
     Assignment (AuxTerminalHom (G.BipartiteHom L) L R) ℤ :=
@@ -469,8 +472,8 @@ theorem IsBipartition.matchingFlowEquiv_symm_apply [Fintype V(G)] [DecidableEq V
       ⟨hLR.flowMatching f, hLR.isCapacitatedMatching_flowMatching f⟩ :=
   (rfl)
 
-/-- The source side associated to a vertex set `C`: it contains the fresh source, the vertices of
-`L` outside `C`, and the vertices of `R` inside `C`. -/
+/-- The source side associated to a vertex set {lean}`C`: it contains the fresh source, the vertices
+of {lean}`L` outside {lean}`C`, and the vertices of {lean}`R` inside {lean}`C`. -/
 noncomputable def bipartiteCoverSourceSide
     (L R C : Finset V(G)) : Finset (V(G) ⊕ Bool) := by
   classical
@@ -494,9 +497,9 @@ theorem bipartiteCoverSourceSide_toLeft [DecidableEq V(G)] (L R C : Finset V(G))
     ext x
     simp
 
-/-- The vertex set associated to a source side `S`: vertices of `L` outside `S`, together with
-vertices of `R` inside `S`. It is a vertex cover when the cut capacity is below `b(L) + 1`; see
-`Graph.IsBipartition.isVertexCover_bipartiteCutCover`. -/
+/-- The vertex set associated to a source side {lean}`S`: vertices of {lean}`L` outside {lean}`S`,
+together with vertices of {lean}`R` inside {lean}`S`. It is a vertex cover when the cut capacity is
+below $`b(L) + 1`; see {forward}`Graph.IsBipartition.isVertexCover_bipartiteCutCover`. -/
 noncomputable def bipartiteCutCover
     (L R : Finset V(G)) (S : Finset (V(G) ⊕ Bool)) : Finset V(G) := by
   classical

@@ -10,17 +10,21 @@ public import TauCeti.Combinatorics.SimpleGraph.RelationalConfiguration
 public import TauCeti.Probability.Exchangeability.RelationalLaw.Basic
 -- Non-public: `measure_ext_of_map_restrict_val`, the window determination of laws on `ℕ`.
 import TauCeti.MeasureTheory.Measure.RelationalConfiguration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable graph laws as exchangeable relational laws
 
 Encoding a simple graph as a configuration of the language of graphs
-(`SimpleGraph.toRelationalConfiguration`) turns an exchangeable graph law into an exchangeable
-relational law, and an exchangeable law on infinite graphs into an invariant relational law on `ℕ`.
-The generic correspondence between the two presentations of exchangeable relational laws
-(`TauCeti.Probability.exchangeableRelationalLawEquivInfinite`) then agrees with the graph-specific
-one (`exchangeableGraphLawEquivInfinite`): extending the encoded finite marginals gives the encoding
-of the extended graph law.
+({name}`SimpleGraph.toRelationalConfiguration`) turns an exchangeable graph law into an exchangeable
+relational law, and an exchangeable law on infinite graphs into an invariant relational law on
+$`\mathbb{N}`. The generic correspondence between the two presentations of exchangeable relational
+laws ({name}`TauCeti.Probability.exchangeableRelationalLawEquivInfinite`) then agrees with the
+graph-specific one
+({forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`exchangeableGraphLawEquivInfinite`):
+extending the encoded finite marginals gives the encoding of the extended graph law.
 
 Conversely, the encoding identifies exchangeable graph laws with the exchangeable relational laws
 of the language of graphs whose marginals are concentrated on simple graphs, and likewise for laws
@@ -29,21 +33,22 @@ the encoding, a measurable embedding on countable vertex types.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.toRelationalLaw` — the exchangeable relational law
-  of an exchangeable graph law;
-* `TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.toRelationalLaw` — the invariant
-  relational law on `ℕ` of an exchangeable law on infinite graphs;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.relationalLawEquiv` and
-  `TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.relationalLawEquiv` — these encodings are
-  equivalences onto the relational laws concentrated on simple graphs.
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.toRelationalLaw` — the exchangeable
+  relational law of an exchangeable graph law;
+* {forward}`TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.toRelationalLaw` — the invariant
+  relational law on $`\mathbb{N}` of an exchangeable law on infinite graphs;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.relationalLawEquiv` and
+  {forward}`TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.relationalLawEquiv` — these
+  encodings are equivalences onto the relational laws concentrated on simple graphs.
 
 ## Main results
 
-* `ExchangeableGraphLaw.exchangeableRelationalLawEquivInfinite_toRelationalLaw` (in
-  `TauCeti.DenseGraphLimits`) — the generic correspondence agrees with
-  `exchangeableGraphLawEquivInfinite`;
-* `ae_isSimpleGraph_exchangeableRelationalLawEquivInfinite_law_iff` (in `TauCeti.DenseGraphLimits`)
-  — the generic correspondence matches relational laws concentrated on simple graphs on both sides.
+* {forward (full := TauCeti.DenseGraphLimits.ExchangeableGraphLaw.exchangeableRelationalLawEquivInfinite_toRelationalLaw)}`ExchangeableGraphLaw.exchangeableRelationalLawEquivInfinite_toRelationalLaw`
+  — the generic correspondence agrees with
+  {forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`exchangeableGraphLawEquivInfinite`;
+* {forward (full := TauCeti.DenseGraphLimits.ae_isSimpleGraph_exchangeableRelationalLawEquivInfinite_law_iff)}`ae_isSimpleGraph_exchangeableRelationalLawEquivInfinite_law_iff`
+  — the generic correspondence matches relational laws concentrated
+  on simple graphs on both sides.
 -/
 
 public section
@@ -60,7 +65,7 @@ namespace DenseGraphLimits
 
 namespace ExchangeableGraphLaw
 
-/-- The **exchangeable relational law of an exchangeable graph law**: its marginals, encoded as
+/-- The *exchangeable relational law of an exchangeable graph law*: its marginals, encoded as
 configurations of the language of graphs. -/
 def toRelationalLaw (L : ExchangeableGraphLaw) : ExchangeableRelationalLaw Language.graph where
   law n := (L.law n).map SimpleGraph.toRelationalConfiguration
@@ -81,8 +86,8 @@ theorem ae_isSimpleGraph_toRelationalLaw_law (L : ExchangeableGraphLaw) (n : ℕ
     ∀ᵐ c ∂L.toRelationalLaw.law n, IsSimpleGraph c :=
   SimpleGraph.ae_isSimpleGraph_map_toRelationalConfiguration _
 
-/-- **Exchangeable graph laws are the exchangeable relational laws of the language of graphs whose
-marginals are concentrated on simple graphs**, that is, on symmetric irreflexive configurations.
+/-- *Exchangeable graph laws are the exchangeable relational laws of the language of graphs whose
+marginals are concentrated on simple graphs*, that is, on symmetric irreflexive configurations.
 The inverse pulls each marginal back along the encoding. -/
 def relationalLawEquiv : ExchangeableGraphLaw ≃
     {μ : ExchangeableRelationalLaw Language.graph // ∀ n, ∀ᵐ c ∂μ.law n, IsSimpleGraph c} where
@@ -117,7 +122,7 @@ end ExchangeableGraphLaw
 
 namespace InfiniteExchangeableGraphLaw
 
-/-- The **invariant relational law of an exchangeable law on infinite graphs**: its law, encoded as
+/-- The *invariant relational law of an exchangeable law on infinite graphs*: its law, encoded as
 configurations of the language of graphs. -/
 def toRelationalLaw (L : InfiniteExchangeableGraphLaw) :
     InfiniteExchangeableRelationalLaw Language.graph where
@@ -139,9 +144,9 @@ theorem ae_isSimpleGraph_toRelationalLaw_law (L : InfiniteExchangeableGraphLaw) 
     ∀ᵐ c ∂L.toRelationalLaw.law, IsSimpleGraph c :=
   SimpleGraph.ae_isSimpleGraph_map_toRelationalConfiguration _
 
-/-- **Exchangeable laws on infinite graphs are the exchangeable relational laws of the language of
-graphs on `ℕ` concentrated on simple graphs**, that is, on symmetric irreflexive configurations.
-The inverse pulls the law back along the encoding. -/
+/-- *Exchangeable laws on infinite graphs are the exchangeable relational laws of the language of
+graphs on $`\mathbb{N}` concentrated on simple graphs*, that is, on symmetric irreflexive
+configurations. The inverse pulls the law back along the encoding. -/
 def relationalLawEquiv : InfiniteExchangeableGraphLaw ≃
     {μ : InfiniteExchangeableRelationalLaw Language.graph // ∀ᵐ c ∂μ.law, IsSimpleGraph c} where
   toFun L := ⟨L.toRelationalLaw, L.ae_isSimpleGraph_toRelationalLaw_law⟩
@@ -173,7 +178,7 @@ end InfiniteExchangeableGraphLaw
 
 namespace ExchangeableGraphLaw
 
-/-- **The generic correspondence agrees with the graph-specific one**: extending the relational
+/-- *The generic correspondence agrees with the graph-specific one*: extending the relational
 law of an exchangeable graph law gives the relational law of its extension to infinite graphs. -/
 theorem exchangeableRelationalLawEquivInfinite_toRelationalLaw (L : ExchangeableGraphLaw) :
     exchangeableRelationalLawEquivInfinite Language.graph L.toRelationalLaw =
@@ -195,8 +200,8 @@ theorem exchangeableRelationalLawEquivInfinite_toRelationalLaw (L : Exchangeable
 
 end ExchangeableGraphLaw
 
-/-- **Consistent marginals concentrated on simple graphs extend to a law concentrated on simple
-graphs**, and conversely: the extension of an exchangeable relational law of the language of graphs
+/-- *Consistent marginals concentrated on simple graphs extend to a law concentrated on simple
+graphs*, and conversely: the extension of an exchangeable relational law of the language of graphs
 is concentrated on simple graphs exactly when every marginal is. -/
 theorem ae_isSimpleGraph_exchangeableRelationalLawEquivInfinite_law_iff
     (μ : ExchangeableRelationalLaw Language.graph) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Fan
 
+set_option doc.verso true
+
 /-!
 # Fans in vertex-connected multigraphs
 
@@ -15,7 +17,7 @@ This file gives the fan lemma for a multigraph in terms of paths in its simplifi
 natural vertex-connectivity statement: loops and parallel edge identities do not affect the
 existence or vertex-disjointness of the paths.
 
-See R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+See R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
 Corollary 3.3.4.
 -/
 
@@ -29,10 +31,10 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {x : V(G)} {U : Finset V(G)}
 
-/-- **The fan lemma for multigraphs.** In a `k`-vertex-connected multigraph with finitely many
-actual vertices, an actual vertex `x` outside a set `U` of at least `k` actual vertices is joined to
-`U` in the simplification by `k` paths that pairwise meet only at `x`. Each path has no vertex of
-`U` other than its endpoint. -/
+/-- *The fan lemma for multigraphs.* In a {lean}`k`-vertex-connected multigraph with finitely many
+actual vertices, an actual vertex {lean}`x` outside a set {lean}`U` of at least {lean}`k` actual
+vertices is joined to {lean}`U` in the simplification by {lean}`k` paths that pairwise meet only at
+{lean}`x`. Each path has no vertex of {lean}`U` other than its endpoint. -/
 theorem IsVertexConnected.exists_fan_toSimpleGraph [Finite V(G)] {k : ℕ}
     (h : G.IsVertexConnected k)
     (hx : x ∉ U) (hU : k ≤ #U) :

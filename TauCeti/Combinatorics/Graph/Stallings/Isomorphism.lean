@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Degree
 public import TauCeti.Combinatorics.Graph.Stallings.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of based labelled graphs
 
-An isomorphism bijects vertices and darts, preserving incidence, reversal, the base vertex
-and labels. These are the comparisons in the uniqueness statement for subgroup graphs;
-in particular, distinct parallel darts and the two directions of a loop are retained, and
-isomorphisms preserve degrees (`StallingsGraph.Iso.degree_vertexEquiv`).
+An isomorphism bijects vertices and darts, preserving incidence, reversal, the base vertex and
+labels. These are the comparisons in the uniqueness statement for subgroup graphs; in particular,
+distinct parallel darts and the two directions of a loop are retained, and isomorphisms preserve
+degrees
+({forward (full := TauCeti.StallingsGraph.Iso.degree_vertexEquiv)}`StallingsGraph.Iso.degree_vertexEquiv`).
 -/
 
 public section

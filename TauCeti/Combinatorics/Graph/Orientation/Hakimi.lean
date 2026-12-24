@@ -7,43 +7,46 @@ module
 
 public import TauCeti.Combinatorics.Graph.Orientation.Indegree
 public import TauCeti.Combinatorics.Network.IntervalExcess
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prescribed and bounded indegree orientations
 
-For a finite multigraph `G`, loops and parallel edges allowed, and natural vertex bounds
-`a ≤ b`, an orientation with `a v ≤ indegree v ≤ b v` at every vertex exists exactly when every
-vertex set `S` satisfies
+For a finite multigraph $`G`, loops and parallel edges allowed, and natural vertex bounds
+$`a \le b`, an orientation with $`a(v) \le \operatorname{indegree}(v) \le b(v)` at every vertex
+exists exactly when every vertex set $`S` satisfies
 
-* `|E(S)| ≤ b(S)`, where `E(S)` is the set of edges internal to `S`, and
-* `a(S) ≤ |I(S)|`, where `I(S)` is the set of edges incident with `S`.
+* $`|E(S)| \le b(S)`, where $`E(S)` is the set of edges internal to $`S`, and
+* $`a(S) \le |I(S)|`, where $`I(S)` is the set of edges incident with $`S`.
 
-With `a = b = d` this is **Hakimi's theorem**: an orientation with indegree `d` exists exactly
-when `d` sums to the number of edges and `|E(S)| ≤ d(S)` for every `S`. The one-sided bounds and
-the outdegree forms are corollaries.
+With $`a = b = d` this is *Hakimi's theorem*: an orientation with indegree $`d` exists exactly when
+$`d` sums to the number of edges and $`|E(S)| \le d(S)` for every $`S`. The one-sided bounds and the
+outdegree forms are corollaries.
 
-The proof is a reduction to interval-excess feasibility over `ℤ`. The edge-to-endpoint network
-`Graph.EndpointHom` has a node for each actual edge and each actual vertex, and a capacity-one
-arrow from an edge node to each distinct end of the edge, so that a loop has a single arrow.
-Prescribing excess `-1` at edge nodes and excess in `[a v, b v]` at vertex nodes, the integral
-feasible assignments are exactly the orientations within the bounds: the unit leaving an edge
-node goes to the chosen head (`Graph.orientationEndpointEquiv`). The cut criterion of
-`TauCeti.ExcessIntervalFlow.nonempty_iff` for this network reduces to the two displayed families
-of inequalities (`Graph.forall_cutBound_endpointBound_iff`).
+The proof is a reduction to interval-excess feasibility over $`\mathbb{Z}`. The edge-to-endpoint
+network {forward}`Graph.EndpointHom` has a node for each actual edge and each actual vertex, and a
+capacity-one arrow from an edge node to each distinct end of the edge, so that a loop has a single
+arrow. Prescribing excess $`-1` at edge nodes and excess in $`[a(v), b(v)]` at vertex nodes, the
+integral feasible assignments are exactly the orientations within the bounds: the unit leaving an
+edge node goes to the chosen head ({forward}`Graph.orientationEndpointEquiv`). The cut criterion of
+{name}`TauCeti.ExcessIntervalFlow.nonempty_iff` for this network reduces to the two displayed
+families of inequalities ({forward}`Graph.forall_cutBound_endpointBound_iff`).
 
 ## Main declarations
 
-* `Graph.EndpointHom`: the arrows of the edge-to-endpoint network.
-* `Graph.orientationEndpointEquiv`: orientations within vertex bounds are the integral feasible
-  assignments of the edge-to-endpoint network.
-* `Graph.exists_orientation_indegree_mem_Icc_iff`: the bounded-indegree theorem.
-* `Graph.exists_orientation_indegree_eq_iff`: Hakimi's prescribed-indegree theorem.
+* {forward}`Graph.EndpointHom`: the arrows of the edge-to-endpoint network.
+* {forward}`Graph.orientationEndpointEquiv`: orientations within vertex bounds are the integral
+  feasible assignments of the edge-to-endpoint network.
+* {forward}`Graph.exists_orientation_indegree_mem_Icc_iff`: the bounded-indegree theorem.
+* {forward}`Graph.exists_orientation_indegree_eq_iff`: Hakimi's prescribed-indegree theorem.
 
 ## References
 
-* S. L. Hakimi, *On the degrees of the vertices of a directed graph*, J. Franklin Inst. 279
+* S. L. Hakimi, _On the degrees of the vertices of a directed graph_, J. Franklin Inst. 279
   (1965), 290–308.
-* A. Frank, *Connections in Combinatorial Optimization*, Oxford University Press, 2011.
+* A. Frank, _Connections in Combinatorial Optimization_, Oxford University Press, 2011.
 -/
 
 public section
@@ -56,10 +59,10 @@ universe u v
 
 variable {V : Type u} {E : Type v} {G : Graph V E}
 
-/-- The arrows of the edge-to-endpoint network of `G`. Its nodes are the actual edges and the
-actual vertices of `G`. There is one arrow from each edge node to each distinct end of that
+/-- The arrows of the edge-to-endpoint network of {lean}`G`. Its nodes are the actual edges and the
+actual vertices of {lean}`G`. There is one arrow from each edge node to each distinct end of that
 edge, so a loop has a single arrow, and there are no other arrows. The family is exposed so that
-its `Fintype` instance compiles consistently in importing modules. -/
+its {name}`Fintype` instance compiles consistently in importing modules. -/
 @[expose] def EndpointHom (G : Graph V E) : G.edgeSet ⊕ G.vertexSet → G.edgeSet ⊕ G.vertexSet → Type
   | .inl e, .inr x => PLift (G.Inc e.val x.val)
   | .inl _, .inl _ => PEmpty
@@ -95,8 +98,8 @@ noncomputable instance instFintype : ∀ y z, Fintype (G.EndpointHom y z)
   | .inl _, .inl _ => inferInstanceAs (Fintype PEmpty)
   | .inr _, _ => inferInstanceAs (Fintype PEmpty)
 
-/-- Arrow sums in the edge-to-endpoint network only see arrows from edge nodes in `T` to vertex
-nodes in `T'`. -/
+/-- Arrow sums in the edge-to-endpoint network only see arrows from edge nodes in {lean}`T` to
+vertex nodes in {lean}`T'`. -/
 theorem arrowSum_eq {K : Type*} [AddCommMonoid K] (f : Assignment G.EndpointHom K)
     (T T' : Finset (G.edgeSet ⊕ G.vertexSet)) :
     arrowSum f T T' =
@@ -121,8 +124,8 @@ end Excess
 
 end EndpointHom
 
-/-- Vertex bounds for the edge-to-endpoint network: excess `-1` at every edge node, so that each
-edge sends out one unit, and the bound `c` at every vertex node. -/
+/-- Vertex bounds for the edge-to-endpoint network: excess $`-1` at every edge node, so that each
+edge sends out one unit, and the bound {lean}`c` at every vertex node. -/
 def endpointBound (c : G.vertexSet → ℕ) : G.edgeSet ⊕ G.vertexSet → ℤ :=
   Sum.elim (fun _ ↦ -1) fun x ↦ c x
 
@@ -167,7 +170,7 @@ theorem headAssignment_apply [DecidableEq G.vertexSet] (o : Orientation G) {e : 
   rw [headAssignment]
   congr
 
-/-- The head assignment takes values between `0` and `1`. -/
+/-- The head assignment takes values between $`0` and $`1`. -/
 theorem headAssignment_mem_Icc (o : Orientation G) :
     o.headAssignment ∈ Set.Icc (0 : Assignment G.EndpointHom ℤ) 1 := by
   classical
@@ -182,8 +185,8 @@ section Excess
 
 variable [DecidableEq G.vertexSet]
 
-/-- An assignment taking value `1` on the arrow to the chosen head of each edge and `0`
-elsewhere has total value `1` or `0` on the arrows from an edge node to a vertex node, according
+/-- An assignment taking value $`1` on the arrow to the chosen head of each edge and $`0`
+elsewhere has total value $`1` or $`0` on the arrows from an edge node to a vertex node, according
 as the vertex is the head. -/
 private theorem sum_eq_ite {o : Orientation G} {g : Assignment G.EndpointHom ℤ} (e : G.edgeSet)
     (x : G.vertexSet)
@@ -194,7 +197,7 @@ private theorem sum_eq_ite {o : Orientation G} {g : Assignment G.EndpointHom ℤ
     simp [Fintype.sum_subsingleton _ (EndpointHom.arrow (o.head_inc e)), hg]
   · exact sum_eq_zero fun p _ ↦ by simp [hg, h]
 
-/-- The excess of an assignment sending each edge's unit to its chosen head is `-1` at edge nodes
+/-- The excess of an assignment sending each edge's unit to its chosen head is $`-1` at edge nodes
 and the indegree at vertex nodes. -/
 private theorem excessAt_eq_endpointBound [Fintype G.edgeSet] [Fintype G.vertexSet]
     {o : Orientation G} {g : Assignment G.EndpointHom ℤ}
@@ -207,7 +210,7 @@ private theorem excessAt_eq_endpointBound [Fintype G.edgeSet] [Fintype G.vertexS
 
 end Excess
 
-/-- The excess of the head assignment of an orientation is `-1` at edge nodes and the indegree at
+/-- The excess of the head assignment of an orientation is $`-1` at edge nodes and the indegree at
 vertex nodes. -/
 @[simp]
 theorem Orientation.excessAt_headAssignment [Fintype G.edgeSet] [Fintype G.vertexSet]
@@ -283,10 +286,10 @@ section Reduction
 
 variable [Fintype G.edgeSet] [Fintype G.vertexSet]
 
-/-- **Edge-to-endpoint reduction.** Orientations of `G` with indegrees between `a` and `b` are
-equivalent to the integral assignments of the edge-to-endpoint network with arrow bounds `0` and
-`1`, excess `-1` at edge nodes, and excess between `a` and `b` at vertex nodes. An orientation
-sends the unit of each edge node to the chosen head of the edge. -/
+/-- *Edge-to-endpoint reduction.* Orientations of {lean}`G` with indegrees between {lean}`a` and
+{lean}`b` are equivalent to the integral assignments of the edge-to-endpoint network with arrow
+bounds $`0` and $`1`, excess $`-1` at edge nodes, and excess between {lean}`a` and {lean}`b` at
+vertex nodes. An orientation sends the unit of each edge node to the chosen head of the edge. -/
 noncomputable def orientationEndpointEquiv (a b : G.vertexSet → ℕ) :
     {o : Orientation G // ∀ x, o.indegree x ∈ Set.Icc (a x) (b x)} ≃
       ExcessIntervalFlow (0 : Assignment G.EndpointHom ℤ) 1 (endpointBound a)
@@ -362,7 +365,7 @@ private theorem cutBound_eq [DecidableEq (G.edgeSet ⊕ G.vertexSet)]
   simp [cutBound_zero_left, EndpointHom.arrowSum_eq]
 
 omit [Fintype G.edgeSet] [Fintype G.vertexSet] in
-/-- An edge with an end in `S` has an arrow into `S`. -/
+/-- An edge with an end in {lean}`S` has an arrow into {lean}`S`. -/
 private theorem one_le_sum_card {e : G.edgeSet} {x : G.vertexSet} {S : Finset G.vertexSet}
     (hx : x ∈ S) (h : G.Inc e.val x.val) :
     (1 : ℤ) ≤ ∑ y ∈ S, (Fintype.card (G.EndpointHom (.inl e) (.inr y)) : ℤ) := by
@@ -374,9 +377,9 @@ private theorem one_le_sum_card {e : G.edgeSet} {x : G.vertexSet} {S : Finset G.
 
 variable {a b : G.vertexSet → ℕ}
 
-/-- The lower cut inequalities of the edge-to-endpoint network follow from
-`a(S) ≤ |I(S)|`: an edge incident with `S` either has its node on the same side as `S`, or has an
-arrow into `S` crossing the cut. -/
+/-- The lower cut inequalities of the edge-to-endpoint network follow from $`a(S) \le |I(S)|`: an
+edge incident with $`S` either has its node on the same side as $`S`, or has an arrow into $`S`
+crossing the cut. -/
 private theorem sum_endpointBound_le_cutBound_compl [DecidableEq (G.edgeSet ⊕ G.vertexSet)]
     (ha : ∀ S : Finset G.vertexSet, ∑ x ∈ S, a x ≤ #(G.incidentEdges S))
     (T : Finset (G.edgeSet ⊕ G.vertexSet)) :
@@ -403,9 +406,9 @@ private theorem sum_endpointBound_le_cutBound_compl [DecidableEq (G.edgeSet ⊕ 
   have hw : ∑ e ∈ Fᶜ, w e = Fᶜ.sum w := rfl
   omega
 
-/-- The upper cut inequalities of the edge-to-endpoint network follow from `|E(S)| ≤ b(S)`: an
-edge whose node lies on the same side as `S` is either internal to `S`, or has an arrow leaving
-the side of `S` across the cut. -/
+/-- The upper cut inequalities of the edge-to-endpoint network follow from $`|E(S)| \le b(S)`: an
+edge whose node lies on the same side as $`S` is either internal to $`S`, or has an arrow leaving
+the side of $`S` across the cut. -/
 private theorem neg_cutBound_le_sum_endpointBound [DecidableEq (G.edgeSet ⊕ G.vertexSet)]
     (hb : ∀ S : Finset G.vertexSet, #(G.internalEdges S) ≤ ∑ x ∈ S, b x)
     (T : Finset (G.edgeSet ⊕ G.vertexSet)) :
@@ -440,9 +443,9 @@ private theorem neg_cutBound_le_sum_endpointBound [DecidableEq (G.edgeSet ⊕ G.
   have hw : ∑ e ∈ F, w e = F.sum w := rfl
   omega
 
-/-- **Reduction of the cut inequalities.** For the edge-to-endpoint network, the cut inequalities
-over all sets of nodes are equivalent to `|E(S)| ≤ b(S)` and `a(S) ≤ |I(S)|` over all sets
-`S` of vertices. -/
+/-- *Reduction of the cut inequalities.* For the edge-to-endpoint network, the cut inequalities
+over all sets of nodes are equivalent to $`|E(S)| \le b(S)` and $`a(S) \le |I(S)|` over all sets
+$`S` of vertices. -/
 theorem forall_cutBound_endpointBound_iff [DecidableEq (G.edgeSet ⊕ G.vertexSet)] :
     ((∀ T, ∑ y ∈ T, endpointBound a y ≤ cutBound (0 : Assignment G.EndpointHom ℤ) 1 Tᶜ) ∧
         ∀ T, -cutBound (0 : Assignment G.EndpointHom ℤ) 1 T ≤ ∑ y ∈ T, endpointBound b y) ↔
@@ -496,9 +499,9 @@ end Reduction
 
 variable [Fintype G.edgeSet]
 
-/-- **Bounded-indegree orientations.** For vertex bounds `a ≤ b`, a finite multigraph has an
-orientation with every indegree between `a` and `b` exactly when every vertex set `S` has at most
-`b(S)` internal edges and at least `a(S)` incident edges. -/
+/-- *Bounded-indegree orientations.* For vertex bounds $`a \le b`, a finite multigraph has an
+orientation with every indegree between {lean}`a` and {lean}`b` exactly when every vertex set $`S`
+has at most $`b(S)` internal edges and at least $`a(S)` incident edges. -/
 theorem exists_orientation_indegree_mem_Icc_iff [Finite G.vertexSet] {a b : G.vertexSet → ℕ}
     (hab : a ≤ b) :
     (∃ o : Orientation G, ∀ x, o.indegree x ∈ Set.Icc (a x) (b x)) ↔
@@ -509,8 +512,8 @@ theorem exists_orientation_indegree_mem_Icc_iff [Finite G.vertexSet] {a b : G.ve
   rw [← forall_cutBound_endpointBound_iff, ← ExcessIntervalFlow.nonempty_iff zero_le_one
     (endpointBound_mono hab), ← (orientationEndpointEquiv a b).nonempty_congr, nonempty_subtype]
 
-/-- A finite multigraph has an orientation with indegrees between `a ≤ b`, or some vertex set
-has more than `b(S)` internal edges or fewer than `a(S)` incident edges. -/
+/-- A finite multigraph has an orientation with indegrees between $`a \le b`, or some vertex set
+has more than $`b(S)` internal edges or fewer than $`a(S)` incident edges. -/
 theorem exists_orientation_indegree_mem_Icc_or_certificate [Finite G.vertexSet]
     {a b : G.vertexSet → ℕ} (hab : a ≤ b) :
     (∃ o : Orientation G, ∀ x, o.indegree x ∈ Set.Icc (a x) (b x)) ∨
@@ -522,15 +525,15 @@ theorem exists_orientation_indegree_mem_Icc_or_certificate [Finite G.vertexSet]
   · rcases not_and_or.1 h with h | h <;> push Not at h <;> obtain ⟨S, hS⟩ := h
     exacts [.inr ⟨S, .inl hS⟩, .inr ⟨S, .inr hS⟩]
 
-/-- **Upper-bounded indegrees.** A finite multigraph has an orientation with every indegree at
-most `b` exactly when every vertex set `S` has at most `b(S)` internal edges. -/
+/-- *Upper-bounded indegrees.* A finite multigraph has an orientation with every indegree at
+most {lean}`b` exactly when every vertex set $`S` has at most $`b(S)` internal edges. -/
 theorem exists_orientation_indegree_le_iff [Finite G.vertexSet] (b : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, o.indegree x ≤ b x) ↔
       ∀ S : Finset G.vertexSet, #(G.internalEdges S) ≤ ∑ x ∈ S, b x := by
   simpa using exists_orientation_indegree_mem_Icc_iff (a := 0) (b := b) fun _ ↦ Nat.zero_le _
 
-/-- **Lower-bounded indegrees.** A finite multigraph has an orientation with every indegree at
-least `a` exactly when every vertex set `S` has at least `a(S)` incident edges. -/
+/-- *Lower-bounded indegrees.* A finite multigraph has an orientation with every indegree at
+least {lean}`a` exactly when every vertex set $`S` has at least $`a(S)` incident edges. -/
 theorem exists_orientation_le_indegree_iff [Finite G.vertexSet] (a : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, a x ≤ o.indegree x) ↔
       ∀ S : Finset G.vertexSet, ∑ x ∈ S, a x ≤ #(G.incidentEdges S) := by
@@ -547,8 +550,8 @@ theorem exists_orientation_le_indegree_iff [Finite G.vertexSet] (a : G.vertexSet
     fun _ ↦ Nat.le_add_right _ _).2 ⟨hb, ha⟩
   exact ⟨o, fun x ↦ (ho x).1⟩
 
-/-- **Hakimi's theorem.** A finite multigraph has an orientation with indegree `d` exactly when
-`d` sums to the number of actual edges and every vertex set `S` has at most `d(S)` internal
+/-- *Hakimi's theorem.* A finite multigraph has an orientation with indegree {lean}`d` exactly when
+{lean}`d` sums to the number of actual edges and every vertex set $`S` has at most $`d(S)` internal
 edges. -/
 theorem exists_orientation_indegree_eq_iff [Fintype G.vertexSet] (d : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, o.indegree x = d x) ↔
@@ -568,8 +571,8 @@ theorem exists_orientation_indegree_eq_iff [Fintype G.vertexSet] (d : G.vertexSe
   have h₃ := sum_add_sum_compl S d
   omega
 
-/-- A finite multigraph has an orientation with indegree `d`, or `d` does not sum to the number
-of actual edges, or some vertex set `S` has more than `d(S)` internal edges. -/
+/-- A finite multigraph has an orientation with indegree {lean}`d`, or {lean}`d` does not sum to the
+number of actual edges, or some vertex set $`S` has more than $`d(S)` internal edges. -/
 theorem exists_orientation_indegree_eq_or_certificate [Fintype G.vertexSet]
     (d : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, o.indegree x = d x) ∨ ∑ x, d x ≠ Fintype.card G.edgeSet ∨
@@ -584,7 +587,7 @@ theorem exists_orientation_indegree_eq_or_certificate [Fintype G.vertexSet]
 
 /-! ### Outdegree forms -/
 
-/-- The outdegree form of `Graph.exists_orientation_indegree_mem_Icc_iff`. -/
+/-- The outdegree form of {name}`Graph.exists_orientation_indegree_mem_Icc_iff`. -/
 theorem exists_orientation_outdegree_mem_Icc_iff [Finite G.vertexSet] {a b : G.vertexSet → ℕ}
     (hab : a ≤ b) :
     (∃ o : Orientation G, ∀ x, o.outdegree x ∈ Set.Icc (a x) (b x)) ↔
@@ -593,21 +596,21 @@ theorem exists_orientation_outdegree_mem_Icc_iff [Finite G.vertexSet] {a b : G.v
   (Orientation.exists_outdegree_iff_exists_indegree fun d ↦ ∀ x, d x ∈ Set.Icc (a x) (b x)).trans
     (exists_orientation_indegree_mem_Icc_iff hab)
 
-/-- The outdegree form of `Graph.exists_orientation_indegree_le_iff`. -/
+/-- The outdegree form of {name}`Graph.exists_orientation_indegree_le_iff`. -/
 theorem exists_orientation_outdegree_le_iff [Finite G.vertexSet] (b : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, o.outdegree x ≤ b x) ↔
       ∀ S : Finset G.vertexSet, #(G.internalEdges S) ≤ ∑ x ∈ S, b x :=
   (Orientation.exists_outdegree_iff_exists_indegree fun d ↦ ∀ x, d x ≤ b x).trans
     (exists_orientation_indegree_le_iff b)
 
-/-- The outdegree form of `Graph.exists_orientation_le_indegree_iff`. -/
+/-- The outdegree form of {name}`Graph.exists_orientation_le_indegree_iff`. -/
 theorem exists_orientation_le_outdegree_iff [Finite G.vertexSet] (a : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, a x ≤ o.outdegree x) ↔
       ∀ S : Finset G.vertexSet, ∑ x ∈ S, a x ≤ #(G.incidentEdges S) :=
   (Orientation.exists_outdegree_iff_exists_indegree fun d ↦ ∀ x, a x ≤ d x).trans
     (exists_orientation_le_indegree_iff a)
 
-/-- The outdegree form of Hakimi's theorem `Graph.exists_orientation_indegree_eq_iff`. -/
+/-- The outdegree form of Hakimi's theorem {name}`Graph.exists_orientation_indegree_eq_iff`. -/
 theorem exists_orientation_outdegree_eq_iff [Fintype G.vertexSet] (d : G.vertexSet → ℕ) :
     (∃ o : Orientation G, ∀ x, o.outdegree x = d x) ↔
       ∑ x, d x = Fintype.card G.edgeSet ∧

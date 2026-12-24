@@ -9,21 +9,23 @@ public import TauCeti.Combinatorics.Hypergraph.Polyad.Basic
 import TauCeti.Data.Fintype.Card.Embedding
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Polyads after moving vertex cells
 
 A matching of the cells of two lower skeletons, together with a map of their pair palettes,
 assigns a new polyad to each old polyad. No containment of matched cells is required. A triple
 keeps its assigned polyad unless one of its vertices leaves its matched cell or one of its
-three pair colors changes. Thus moving `b` vertices and recoloring `e` ordered pairs moves at
-most `3 b |V|² + 3 e |V|` injective triples, independently of the number of cells and colors.
+three pair colors changes. Thus moving $`b` vertices and recoloring $`e` ordered pairs moves at
+most $`3 b |V|^2 + 3 e |V|` injective triples, independently of the number of cells and colors.
 
 This is the support bookkeeping needed to preserve top regularity when a vertex partition is
 rebalanced. All triples are role-ordered and injective; repeated cells are allowed.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the padding-and-rebalancing setting.
 -/
 
@@ -106,8 +108,8 @@ theorem mapData_ofTriple_of_mem (f : S.vertexPart.parts → T.vertexPart.parts) 
   · exact (T.pairColors.color_coordPair_eq_iff _).1 (by simpa using h₀₂)
   · exact (T.pairColors.color_coordPair_eq_iff _).1 (by simpa using h₁₂)
 
-/-- Moving `b` vertices out of their matched cells and changing `e` ordered pair colors moves
-at most `3 b |V|² + 3 e |V|` injective triples between the matched polyads. -/
+/-- Moving $`b` vertices out of their matched cells and changing $`e` ordered pair colors moves
+at most $`3 b |V|^2 + 3 e |V|` injective triples between the matched polyads. -/
 theorem card_filter_ofTriple_ne_mapData_ofTriple_le [DecidableEq κ']
     (f : S.vertexPart.parts → T.vertexPart.parts) (g : κ → κ')
     (B : Finset V) (E : Finset {p : V × V // p.1 ≠ p.2})

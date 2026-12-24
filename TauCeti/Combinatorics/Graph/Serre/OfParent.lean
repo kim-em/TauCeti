@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Aut
 public import Mathlib.Algebra.Group.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre graph of a parent map
 
-A map `p : V → V` defines a Serre graph on `V` with one geometric edge joining each vertex `v` to
-its parent `p v`. A reduced path from `a` to `b` in this graph has length `k + l` for some `k` and
-`l` with `p^[k] a = p^[l] b`, and when `k` and `l` are both positive the vertices `p^[k - 1] a`
-and `p^[l - 1] b` just below this common iterated parent are distinct. Hence the graph is a forest
-as soon as no vertex is a proper iterated parent of itself, and a nonempty such graph is a tree
-when moreover any two vertices have a common iterated parent. Under the first hypothesis the
-iterated parents of a vertex are pairwise distinct, so these trees are infinite. Examples are the
-line, with parent map `n ↦ n + 1` on the integers, and the tree attached by Serre to an
-increasing union of subgroups.
+A map $`p : V \to V` defines a Serre graph on $`V` with one geometric edge joining each vertex $`v`
+to its parent $`p(v)`. A reduced path from $`a` to $`b` in this graph has length $`k + l` for some
+$`k` and $`l` with $`p^k a = p^l b`, and when $`k` and $`l` are both positive the vertices
+{forward_lean}`p^[k - 1] a` and {forward_lean}`p^[l - 1] b` just below this common iterated parent
+are distinct. Hence the graph is a forest as soon as no vertex is a proper iterated parent of
+itself, and a nonempty such graph is a tree when moreover any two vertices have a common iterated
+parent. Under the first hypothesis the iterated parents of a vertex are pairwise distinct, so these
+trees are infinite. Examples are the line, with parent map $`n \mapsto n + 1` on the integers, and
+the tree attached by Serre to an increasing union of subgroups.
 
-A group acting on `V` and commuting with the parent map acts on the graph by automorphisms that
+A group acting on $`V` and commuting with the parent map acts on the graph by automorphisms that
 preserve the orientation of every edge towards the parent.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.ofParent`: the Serre graph of a parent map.
-* `TauCeti.SerreGraph.exists_iterate_eq_of_isReduced`: the length of a reduced path and the common
-  iterated parent of its endpoints.
-* `TauCeti.SerreGraph.ofParent_nonempty_path_iff`: two vertices are joined by a path exactly when
-  they have a common iterated parent.
-* `TauCeti.SerreGraph.ofParent_isAcyclic`, `TauCeti.SerreGraph.ofParent_preconnected_iff`,
-  `TauCeti.SerreGraph.ofParent_isTree`: forests and trees among these graphs.
-* `TauCeti.SerreGraph.ofParentAction`: the action of a group commuting with the parent map.
+* {forward}`TauCeti.SerreGraph.ofParent`: the Serre graph of a parent map.
+* {forward}`TauCeti.SerreGraph.exists_iterate_eq_of_isReduced`: the length of a reduced path and the
+  common iterated parent of its endpoints.
+* {forward}`TauCeti.SerreGraph.ofParent_nonempty_path_iff`: two vertices are joined by a path
+  exactly when they have a common iterated parent.
+* {forward}`TauCeti.SerreGraph.ofParent_isAcyclic`,
+  {forward}`TauCeti.SerreGraph.ofParent_preconnected_iff`,
+  {forward}`TauCeti.SerreGraph.ofParent_isTree`: forests and trees among these graphs.
+* {forward}`TauCeti.SerreGraph.ofParentAction`: the action of a group commuting with the parent map.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.1.
 -/
 
 public section
@@ -49,11 +53,11 @@ namespace SerreGraph
 
 variable {V : Type u} (p : V → V)
 
-/-- The Serre graph of a parent map `p : V → V`: its vertices are the elements of `V`, and each
-vertex `v` carries a dart `(v, true)` from `v` to its parent `p v` and the reverse dart
-`(v, false)` from `p v` to `v`. The definition unfolds at instance transparency, so that an
-element of `V` or of `V × Bool` is accepted as a vertex or a dart by rewriting and
-simplification. -/
+/-- The Serre graph of a parent map $`p : V \to V`: its vertices are the elements of {name}`V`, and
+each vertex $`v` carries a dart {forward_lean}`(v, true)` from $`v` to its parent $`p(v)` and the
+reverse dart {forward_lean}`(v, false)` from $`p(v)` to $`v`. The definition unfolds at instance
+transparency, so that an element of {name}`V` or of {lean}`V × Bool` is accepted as a vertex or a
+dart by rewriting and simplification. -/
 @[expose, instance_reducible] def ofParent : SerreGraph.{u, u} where
   V := V
   E := V × Bool
@@ -84,17 +88,19 @@ theorem ofParent_nonempty_path_iterate (v : V) (n : ℕ) :
     exact ⟨ih.some.cons ⟨(p^[n] v, true), rfl, rfl⟩⟩
 
 /-- The parent map, as a map on the vertices of its graph. The arrows of the quiver of
-`ofParent p` join elements of `(ofParent p).V`, and `p v` has type `V`, so the darts below are
-stated between `v` and `parent p v`. Its iterates are converted back by `parent_iterate`. -/
+{lean}`ofParent p` join elements of {lean}`(ofParent p).V`, and {lean}`p v` has type {name}`V`, so
+the darts below are stated between {lean}`v` and {lean}`parent p v`. Its iterates are converted back
+by {forward}`TauCeti.SerreGraph.parent_iterate`. -/
 private def parent (v : (ofParent p).V) : (ofParent p).V := p v
 
 private theorem parent_iterate (k : ℕ) (v : (ofParent p).V) : (parent p)^[k] v = p^[k] v := rfl
 
-/-- The invariant of a reduced path `q` from `a` to `b`: its length is `k + l`, where the
-iterated parents `parent^[k] a` and `parent^[l] b` agree and the vertices `parent^[k - 1] a` and
-`parent^[l - 1] b` differ when `k` and `l` are positive; moreover a dart towards a parent extends
-`q` to a reduced path only if `l = 0`, and a dart away from a parent that does so ends at a
-vertex other than `parent^[k - 1] a` when `l = 0` and `0 < k`. -/
+/-- The invariant of a reduced path {lean}`q` from {lean}`a` to {lean}`b`: its length is $`k + l`,
+where the iterated parents {lean}`(parent p)^[k] a` and {lean}`(parent p)^[l] b` agree and the
+vertices {lean}`(parent p)^[k - 1] a` and {lean}`(parent p)^[l - 1] b` differ when {lean}`k` and
+{lean}`l` are positive; moreover a dart towards a parent extends {lean}`q` to a reduced path only if
+$`l = 0`, and a dart away from a parent that does so ends at a vertex other than
+{lean}`(parent p)^[k - 1] a` when $`l = 0` and $`0 < k`. -/
 private def IsClimbDescent {a b : (ofParent p).V} (q : (ofParent p).Path a b) (k l : ℕ) : Prop :=
   k + l = q.length ∧ (parent p)^[k] a = (parent p)^[l] b ∧
     (0 < k → 0 < l → (parent p)^[k - 1] a ≠ (parent p)^[l - 1] b) ∧
@@ -102,7 +108,7 @@ private def IsClimbDescent {a b : (ofParent p).V} (q : (ofParent p).Path a b) (k
       if e.val.2 then l = 0 else l = 0 → 0 < k → (parent p)^[k - 1] a ≠ c
 
 variable {p} in
-/-- Extending a reduced path by a dart away from a parent increases `l`. -/
+/-- Extending a reduced path by a dart away from a parent increases {lean}`l`. -/
 private theorem IsClimbDescent.cons_false {a c : (ofParent p).V}
     {q : (ofParent p).Path a (parent p c)} {k l : ℕ} (h : IsClimbDescent p q k l)
     (hq : Path.IsReduced (ofParent p)
@@ -125,7 +131,7 @@ private theorem IsClimbDescent.cons_false {a c : (ofParent p).V}
       exact absurd rfl ((Path.isReduced_cons_cons _ _ _ _).mp he).2
 
 variable {p} in
-/-- A reduced path can only be extended by a dart towards a parent if `l = 0`, and then `k`
+/-- A reduced path can only be extended by a dart towards a parent if $`l = 0`, and then {lean}`k`
 increases. -/
 private theorem IsClimbDescent.cons_true {a b : (ofParent p).V} {q : (ofParent p).Path a b}
     {k l : ℕ} (h : IsClimbDescent p q k l)
@@ -147,7 +153,7 @@ private theorem IsClimbDescent.cons_true {a b : (ofParent p).V} {q : (ofParent p
     exact hx (Prod.ext (by rw [← h, Nat.add_sub_cancel, heq, Function.iterate_zero_apply]) rfl)
   · simp
 
-/-- Every reduced path satisfies the invariant `IsClimbDescent`. -/
+/-- Every reduced path satisfies the invariant {name}`IsClimbDescent`. -/
 private theorem exists_isClimbDescent {a b : (ofParent p).V} (q : (ofParent p).Path a b)
     (hq : Path.IsReduced (ofParent p) q) : ∃ k l, IsClimbDescent p q k l := by
   induction q with
@@ -163,9 +169,10 @@ private theorem exists_isClimbDescent {a b : (ofParent p).V} (q : (ofParent p).P
       obtain rfl : c = parent p b := ht.symm
       exact ⟨k + 1, 0, IsClimbDescent.cons_true h hq⟩
 
-/-- A reduced path from `a` to `b` in the graph of a parent map has length `k + l`, where
-`p^[k] a = p^[l] b`, and when `k` and `l` are both positive the two vertices `p^[k - 1] a` and
-`p^[l - 1] b` just below this common iterated parent are distinct. -/
+/-- A reduced path from {lean}`a` to {lean}`b` in the graph of a parent map has length $`k + l`,
+where $`p^k a = p^l b`, and when $`k` and $`l` are both positive the two vertices
+{forward_lean}`p^[k - 1] a` and {forward_lean}`p^[l - 1] b` just below this common iterated parent
+are distinct. -/
 theorem exists_iterate_eq_of_isReduced {a b : V} (q : (ofParent p).Path a b)
     (hq : Path.IsReduced (ofParent p) q) :
     ∃ k l, k + l = q.length ∧ p^[k] a = p^[l] b ∧
@@ -218,7 +225,7 @@ theorem ofParent_isTree [Nonempty V] (hp : ∀ v m n, p^[m] v = p^[n] v → m = 
 variable {G : Type w} [Group G] [MulAction G V]
 
 /-- A group acting on the vertices and commuting with the parent map acts on the graph of the
-parent map: an element carries the dart from `v` to its parent to the dart from `g • v` to its
+parent map: an element carries the dart from $`v` to its parent to the dart from $`g \cdot v` to its
 parent. -/
 def ofParentAction (h : ∀ (g : G) (v : V), p (g • v) = g • p v) : G →* (ofParent p).Aut where
   toFun g :=
@@ -252,11 +259,11 @@ variable {p}
 @[simp] theorem ofParentAction_equivE (h : ∀ (g : G) (v : V), p (g • v) = g • p v) (g : G)
     (e : V × Bool) : (ofParentAction p h g).equivE e = (g • e.1, e.2) := (rfl)
 
-/-- The automorphism attached to `g` moves a vertex `v` to `g • v`. -/
+/-- The automorphism attached to {lean}`g` moves a vertex {lean}`v` to $`g \cdot v`. -/
 @[simp] theorem ofParentAction_smul_vertex (h : ∀ (g : G) (v : V), p (g • v) = g • p v) (g : G)
     (v : (ofParent p).V) : ofParentAction p h g • v = g • v := (rfl)
 
-/-- The automorphism attached to `g` moves the dart `(v, b)` to `(g • v, b)`. -/
+/-- The automorphism attached to {lean}`g` moves the dart $`(v, b)` to $`(g \cdot v, b)`. -/
 @[simp] theorem ofParentAction_smul_dart (h : ∀ (g : G) (v : V), p (g • v) = g • p v) (g : G)
     (e : (ofParent p).E) : ofParentAction p h g • e = (g • e.1, e.2) := (rfl)
 

@@ -8,32 +8,36 @@ module
 public import TauCeti.Combinatorics.Enumerative.Lah
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Combinatorics.Enumerative.Stirling.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of the Lah triangle
 
-The Lah numbers `L(n, k) = Nat.lah n k` express the rising factorials in the basis of the falling
-factorials, and the signed Lah numbers `(-1)^(n-k) L(n, k)` express the falling factorials in the
-basis of the rising ones. Composing the two changes of basis shows that the two triangles are
-mutually inverse:
-`∑ₖ (-1)^(n-k) L(n, k) L(k, m) = δₙₘ = ∑ₖ L(n, k) (-1)^(k-m) L(k, m)`.
+The Lah numbers $`L(n, k)`, given by {name}`Nat.lah` applied to $`n` and $`k` express the rising
+factorials in the basis of the falling factorials, and the signed Lah numbers $`(-1)^{n-k} L(n, k)`
+express the falling factorials in the basis of the rising ones. Composing the two changes of basis
+shows that the two triangles are mutually inverse:
+$`\sum_k (-1)^{n-k} L(n, k) L(k, m) = \delta_{nm} = \sum_k L(n, k) (-1)^{k-m} L(k, m)`.
 
-The first relation is read off from the coordinates of the falling factorial `X^(n↓)` in the
-falling-factorial basis, which `TauCeti.eq_sum_coeff_mul_stirlingSecond` computes; the second
-follows from the first, because for `m ≤ k ≤ n` the two signs differ by the factor `(-1)^(n-m)`.
+The first relation is read off from the coordinates of the falling factorial $`X^{(n\downarrow)}` in
+the falling-factorial basis, which {name}`TauCeti.eq_sum_coeff_mul_stirlingSecond` computes; the
+second follows from the first, because for $`m \le k \le n` the two signs differ by the factor
+$`(-1)^{n-m}`.
 
 ## Main results
 
-* `Nat.sum_neg_one_pow_mul_lah_mul_lah`: the matrices `((-1)^(n-k) L(n, k))` and `(L(n, k))`
-  are mutually inverse, that is `∑ₖ (-1)^(n-k) L(n, k) L(k, m) = δₙₘ` and
-  `∑ₖ L(n, k) (-1)^(k-m) L(k, m) = δₙₘ`.
+* {forward}`Nat.sum_neg_one_pow_mul_lah_mul_lah`: the matrices $`((-1)^{n-k} L(n, k))` and
+  $`(L(n, k))` are mutually inverse, that is $`\sum_k (-1)^{n-k} L(n, k) L(k, m) = \delta_{nm}` and
+  $`\sum_k L(n, k) (-1)^{k-m} L(k, m) = \delta_{nm}`.
 
 ## References
 
-* L. Comtet, *Advanced Combinatorics*, Reidel, 1974, Chapter III, Exercise 2(3).
-* Ch. A. Charalambides, *Enumerative Combinatorics*, Chapman & Hall/CRC, 2002, Theorem 8.18,
-  equation (8.53) at `s = -1`.
-* M. Aigner, *A Course in Enumeration*, Springer, 2007, Exercise 2.41.
+* L. Comtet, _Advanced Combinatorics_, Reidel, 1974, Chapter III, Exercise 2(3).
+* Ch. A. Charalambides, _Enumerative Combinatorics_, Chapman & Hall/CRC, 2002, Theorem 8.18,
+  equation (8.53) at $`s = -1`.
+* M. Aigner, _A Course in Enumeration_, Springer, 2007, Exercise 2.41.
 -/
 
 public section
@@ -42,8 +46,8 @@ open Polynomial Finset
 
 namespace Nat
 
-/-- The signed Lah triangle `((-1)^(n-k) L(n, k))` is a left inverse of the Lah triangle
-`(L(n, k))`: `∑ₖ (-1)^(n-k) L(n, k) L(k, m) = δₙₘ`. -/
+/-- The signed Lah triangle $`((-1)^{n-k} L(n, k))` is a left inverse of the Lah triangle
+$`(L(n, k))`: $`\sum_k (-1)^{n-k} L(n, k) L(k, m) = \delta_{nm}`. -/
 private theorem sum_neg_one_pow_mul_lah_mul_lah_aux (n m : ℕ) :
     ∑ k ∈ range (n + 1), ((-1) ^ (n - k) * lah n k : ℤ) * lah k m =
       if n = m then 1 else 0 := by
@@ -70,8 +74,9 @@ private theorem sum_neg_one_pow_mul_lah_mul_lah_aux (n m : ℕ) :
     simp_rw [TauCeti.coeff_descPochhammer, Int.cast_id]
     exact TauCeti.sum_signedStirlingFirst_mul_stirlingSecond n m
 
-/-- The signed Lah triangle `((-1)^(n-k) L(n, k))` and the Lah triangle `(L(n, k))` are mutually
-inverse: `∑ₖ (-1)^(n-k) L(n, k) L(k, m) = δₙₘ` and `∑ₖ L(n, k) (-1)^(k-m) L(k, m) = δₙₘ`. -/
+/-- The signed Lah triangle $`((-1)^{n-k} L(n, k))` and the Lah triangle $`(L(n, k))` are mutually
+inverse: $`\sum_k (-1)^{n-k} L(n, k) L(k, m) = \delta_{nm}` and
+$`\sum_k L(n, k) (-1)^{k-m} L(k, m) = \delta_{nm}`. -/
 theorem sum_neg_one_pow_mul_lah_mul_lah (n m : ℕ) :
     ∑ k ∈ range (n + 1), ((-1) ^ (n - k) * lah n k : ℤ) * lah k m =
         (if n = m then 1 else 0) ∧

@@ -7,36 +7,46 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Characterization
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.OfSimpleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Data-level ear-decomposition extension via `Graph.ofSimpleGraph`
+# Data-level ear-decomposition extension via {name}`Graph.ofSimpleGraph`
 
-This file transports data-level ear-decomposition completion (`Graph.EarDecomposition.extend`) from
-`TauCeti.Combinatorics.Graph.Connectivity.Ear.Characterization` across
-`SimpleGraph.earDecompositionTopEquivOfSimpleGraph` to `SimpleGraph.EarDecomposition`.
+This file transports data-level ear-decomposition completion ({name}`Graph.EarDecomposition.extend`)
+from {module}`TauCeti.Combinatorics.Graph.Connectivity.Ear.Characterization` across
+{name}`SimpleGraph.earDecompositionTopEquivOfSimpleGraph` to {name}`SimpleGraph.EarDecomposition`.
 
-In a `2`-edge-connected simple graph `H` with finitely many edges (`[Finite H.edgeSet]`, without
-requiring separate `[Finite α]` or `[Nonempty α]` typeclass hypotheses), any existing partial ear
-decomposition `d : H.EarDecomposition S` completes to a full ear decomposition
-`d.extend hH : H.EarDecomposition ⊤` preserving `d` as a prefix. Applying `extend` to a single
-vertex or a cycle constructs full ear decompositions starting from a prescribed vertex or cycle.
+In a $`2`-edge-connected simple graph $`H` with finitely many edges
+({forward_lean}`[Finite (H : SimpleGraph α).edgeSet]`, without requiring separate
+{forward_lean}`[Finite α]` or {forward_lean}`[Nonempty α]` typeclass hypotheses), any existing
+partial ear decomposition
+{forward_lean}`(d : (H : SimpleGraph α).EarDecomposition (S : H.Subgraph))` completes to a full ear
+decomposition of {forward_lean}`(⊤ : (H : SimpleGraph α).Subgraph)` (given $`2`-edge-connectivity,
+via {forward}`SimpleGraph.EarDecomposition.extend`) preserving $`d` as a prefix. Applying
+{forward (full := SimpleGraph.EarDecomposition.extend)}`extend` to a single vertex or a cycle
+constructs full ear decompositions starting from a prescribed vertex or cycle.
 
 ## Main declarations
 
-* `SimpleGraph.EarDecomposition.extend`: in a `2`-edge-connected simple graph with finitely many
-  edges (`[Finite H.edgeSet]`, without `[Finite α]` or `[Nonempty α]`), complete an existing
-  partial ear decomposition `d : H.EarDecomposition S` to `⊤ : H.Subgraph` while preserving `d` as
-  a prefix (`SimpleGraph.EarDecomposition.prefix_extend`).
-* `SimpleGraph.IsEdgeConnected.earDecompositionOfVertex`,
-  `SimpleGraph.IsEdgeConnected.earDecompositionOfCycle`: in a `2`-edge-connected simple graph with
-  finitely many edges (`[Finite H.edgeSet]`, without `[Finite α]` or `[Nonempty α]`), construct a
-  full ear decomposition of `⊤` starting from a prescribed vertex or cycle.
+* {forward}`SimpleGraph.EarDecomposition.extend`: in a $`2`-edge-connected simple graph with
+  finitely many edges ({forward_lean}`[Finite (H : SimpleGraph α).edgeSet]`, without
+  {forward_lean}`[Finite α]` or {forward_lean}`[Nonempty α]`), complete an existing partial ear
+  decomposition {forward_lean}`(d : (H : SimpleGraph α).EarDecomposition (S : H.Subgraph))` to
+  {forward_lean}`(⊤ : (H : SimpleGraph α).Subgraph)` while preserving $`d` as a prefix
+  ({forward}`SimpleGraph.EarDecomposition.prefix_extend`).
+* {forward}`SimpleGraph.IsEdgeConnected.earDecompositionOfVertex`,
+  {forward}`SimpleGraph.IsEdgeConnected.earDecompositionOfCycle`: in a $`2`-edge-connected simple
+  graph with finitely many edges ({forward_lean}`[Finite (H : SimpleGraph α).edgeSet]`, without
+  {forward_lean}`[Finite α]` or {forward_lean}`[Nonempty α]`), construct a full ear decomposition of
+  {forward_lean}`(⊤ : (H : SimpleGraph α).Subgraph)` starting from a prescribed vertex or cycle.
 
 ## References
 
-* H. E. Robbins, *A theorem on graphs, with an application to a problem of traffic control*,
+* H. E. Robbins, _A theorem on graphs, with an application to a problem of traffic control_,
   Amer. Math. Monthly 46 (1939), 281--283.
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 3.1.
 -/
 
@@ -52,16 +62,16 @@ namespace EarDecomposition
 
 variable {H : SimpleGraph α} {S : H.Subgraph} [Finite H.edgeSet]
 
-/-- Complete any partial ear decomposition `d : H.EarDecomposition S` in a `2`-edge-connected simple
-graph with finitely many edges to an ear decomposition of `⊤ : H.Subgraph`. No separate `[Finite α]`
-instance is required. -/
+/-- Complete any partial ear decomposition {lean}`d : H.EarDecomposition S` in a $`2`-edge-connected
+simple graph with finitely many edges to an ear decomposition of {lean}`⊤ : H.Subgraph`. No separate
+{lean}`[Finite α]` instance is required. -/
 noncomputable def extend (hH : H.IsEdgeConnected 2) (d : H.EarDecomposition S) :
     H.EarDecomposition ⊤ :=
   H.earDecompositionTopEquivOfSimpleGraph.symm
     (d.toGraph.extend ((Graph.isEdgeConnected_ofSimpleGraph_iff H 2).mpr hH))
 
-/-- Transporting `d.extend hH` to `Graph.ofSimpleGraph H` and reindexing along
-`Subgraph.toGraph_top` commutes with `Graph.EarDecomposition.extend`. -/
+/-- Transporting {lean}`d.extend hH` to {lean}`Graph.ofSimpleGraph H` and reindexing along
+{name}`Subgraph.toGraph_top` commutes with {name}`Graph.EarDecomposition.extend`. -/
 @[simp] theorem toGraph_extend (hH : H.IsEdgeConnected 2) (d : H.EarDecomposition S) :
     (d.extend hH).toGraph.copy Subgraph.toGraph_top =
       d.toGraph.extend ((Graph.isEdgeConnected_ofSimpleGraph_iff H 2).mpr hH) := by
@@ -126,7 +136,7 @@ theorem heq_start_extend (hH : H.IsEdgeConnected 2) (d : H.EarDecomposition S) :
       (d.earAt i).copy (d.subgraphAfter_extend_castLE hH i.castSucc).symm :=
   Ear.ext (by rw [Ear.toWalk_copy, ← walkAt_def, ← walkAt_def, walkAt_extend_castLE])
 
-/-- Taking the prefix of `d.extend hH` of length `d.length` recovers `d`. -/
+/-- Taking the prefix of {lean}`d.extend hH` of length {lean}`d.length` recovers {lean}`d`. -/
 theorem prefix_extend (hH : H.IsEdgeConnected 2) (d : H.EarDecomposition S) :
     ((d.extend hH).prefix
       (Fin.castLE (Nat.succ_le_succ (d.length_le_length_extend hH)) (Fin.last d.length))).copy
@@ -147,8 +157,9 @@ namespace IsEdgeConnected
 
 variable {H : SimpleGraph α} [Finite H.edgeSet]
 
-/-- Construct an ear decomposition of `⊤` in a `2`-edge-connected simple graph with finitely many
-edges starting at a prescribed vertex `v`. -/
+/-- Construct an ear decomposition of {forward_lean}`(⊤ : (H : SimpleGraph α).Subgraph)` in a
+$`2`-edge-connected simple graph with finitely many edges starting at a prescribed vertex {lean}`v`.
+-/
 noncomputable def earDecompositionOfVertex (hH : H.IsEdgeConnected 2) (v : α) :
     H.EarDecomposition ⊤ := (EarDecomposition.vertex H v).extend hH
 
@@ -163,8 +174,9 @@ noncomputable def earDecompositionOfVertex (hH : H.IsEdgeConnected 2) (v : α) :
     ¬ (hH.earDecompositionOfVertex v).start.IsCycle := by
   rw [← EarDecomposition.isVertexStart_iff_not_start_isCycle]; simp
 
-/-- Construct an ear decomposition of `⊤` in a `2`-edge-connected simple graph with finitely many
-edges starting at a prescribed cycle `c`. -/
+/-- Construct an ear decomposition of {forward_lean}`(⊤ : (H : SimpleGraph α).Subgraph)` in a
+$`2`-edge-connected simple graph with finitely many edges starting at a prescribed cycle {lean}`c`.
+-/
 noncomputable def earDecompositionOfCycle (hH : H.IsEdgeConnected 2) {u : α} (c : H.Walk u u)
     (hc : c.IsCycle) : H.EarDecomposition ⊤ := (EarDecomposition.cycle c hc).extend hH
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Count
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Ear counts under graph isomorphisms
 

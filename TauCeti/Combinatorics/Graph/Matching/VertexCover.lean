@@ -11,35 +11,38 @@ public import TauCeti.Combinatorics.Graph.VertexCover.SimpleGraph
 
 import TauCeti.Combinatorics.Graph.Matching.Capacitated
 import TauCeti.Combinatorics.Graph.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings and the vertex cover number
 
-For a multigraph `G`, every ordinary matching has cardinality at most that of every vertex cover,
-and at most the vertex cover number of the underlying simple graph `G.toSimpleGraph`. Because an
-ordinary matching contains no loops, these weak-duality bounds need neither finiteness nor
-looplessness.
+For a multigraph $`G`, every ordinary matching has cardinality at most that of every vertex cover,
+and at most the vertex cover number of the underlying simple graph {name}`Graph.toSimpleGraph` of
+$`G`. Because an ordinary matching contains no loops, these weak-duality bounds need neither
+finiteness nor looplessness.
 
-Given a finite covering bipartition on a multigraph with finitely many actual edges, both bounds
-are attained: the matching side retains actual edge identities (allowing parallel edges and
-isolated vertices), while the cover optimum uses Mathlib's `SimpleGraph.vertexCoverNum` interface.
-The attainment theorems specialize the multiset capacitated Kőnig theorem proved in
-`TauCeti.Combinatorics.Graph.Matching.Capacitated`.
+Given a finite covering bipartition on a multigraph with finitely many actual edges, both bounds are
+attained: the matching side retains actual edge identities (allowing parallel edges and isolated
+vertices), while the cover optimum uses Mathlib's {name}`SimpleGraph.vertexCoverNum` interface. The
+attainment theorems specialize the multiset capacitated Kőnig theorem proved in
+{module}`TauCeti.Combinatorics.Graph.Matching.Capacitated`.
 
 ## Main results
 
-* `Graph.IsMatching.encard_le_encard_of_isVertexCover`,
-  `Graph.IsMatching.encard_le_vertexCoverNum`: weak duality for ordinary matchings, without
+* {forward}`Graph.IsMatching.encard_le_encard_of_isVertexCover`,
+  {forward}`Graph.IsMatching.encard_le_vertexCoverNum`: weak duality for ordinary matchings, without
   finiteness or looplessness hypotheses.
-* `Graph.IsBipartition.exists_isMatching_isVertexCover_card_eq`,
-  `Graph.IsBipartition.exists_isMatching_card_eq_vertexCoverNum`: **Kőnig's theorem** for ordinary
-  matchings in finite bipartite multigraphs.
+* {forward}`Graph.IsBipartition.exists_isMatching_isVertexCover_card_eq`,
+  {forward}`Graph.IsBipartition.exists_isMatching_card_eq_vertexCoverNum`: *Kőnig's theorem* for
+  ordinary matchings in finite bipartite multigraphs.
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természett.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat. Természett.
   Ért. 34 (1916), 104--119.
-* A. Schrijver, *A Course in Combinatorial Optimization*, Corollary 8.3a.
+* A. Schrijver, _A Course in Combinatorial Optimization_, Corollary 8.3a.
 -/
 
 public section
@@ -52,9 +55,9 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β}
 
-/-- **Weak duality with covers of the simplification.** Every matching in a multigraph has
-cardinality at most that of any vertex cover of its underlying simple graph, even if `G` carries
-loops outside the matching. -/
+/-- *Weak duality with covers of the simplification.* Every matching in a multigraph has cardinality
+at most that of any vertex cover of its underlying simple graph, even if {lean}`G` carries loops
+outside the matching. -/
 theorem IsMatching.encard_le_encard_of_isVertexCover_toSimpleGraph {M : Set E(G)}
     (hM : G.IsMatching M) {C : Set V(G)} (hC : G.toSimpleGraph.IsVertexCover C) :
     M.encard ≤ C.encard := by
@@ -70,14 +73,14 @@ theorem IsMatching.encard_le_encard_of_isVertexCover_toSimpleGraph {M : Set E(G)
   exact Function.Embedding.encard_le
     ⟨f, fun e₁ e₂ h ↦ Subtype.ext <| hM.eq_of_inc e₁.property e₂.property (hf e₁) (h ▸ hf e₂)⟩
 
-/-- **Weak duality for ordinary matchings.** The cardinality of a matching is at most that of any
+/-- *Weak duality for ordinary matchings.* The cardinality of a matching is at most that of any
 vertex cover. -/
 theorem IsMatching.encard_le_encard_of_isVertexCover {M : Set E(G)} (hM : G.IsMatching M)
     {C : Set V(G)} (hC : G.IsVertexCover C) :
     M.encard ≤ C.encard :=
   hM.encard_le_encard_of_isVertexCover_toSimpleGraph hC.toSimpleGraph
 
-/-- **Weak duality for ordinary matchings** in `Set.ncard` form, for a finite vertex cover. -/
+/-- *Weak duality for ordinary matchings* in {name}`Set.ncard` form, for a finite vertex cover. -/
 theorem IsMatching.ncard_le_ncard_of_isVertexCover {M : Set E(G)} (hM : G.IsMatching M)
     {C : Set V(G)} (hC : G.IsVertexCover C) (hCf : C.Finite) :
     M.ncard ≤ C.ncard := by
@@ -85,20 +88,20 @@ theorem IsMatching.ncard_le_ncard_of_isVertexCover {M : Set E(G)} (hM : G.IsMatc
   have hMf : M.Finite := hCf.finite_of_encard_le hle
   rwa [← hMf.cast_ncard_eq, ← hCf.cast_ncard_eq, Nat.cast_le] at hle
 
-/-- **Weak duality for finite ordinary matchings and finite vertex covers.** -/
+/-- *Weak duality for finite ordinary matchings and finite vertex covers.* -/
 theorem IsMatching.card_le_card_of_isVertexCover {M : Finset E(G)}
     (hM : G.IsMatching (M : Set E(G))) {C : Finset V(G)} (hC : G.IsVertexCover (C : Set V(G))) :
     M.card ≤ C.card := by
   simpa using hM.ncard_le_ncard_of_isVertexCover hC C.finite_toSet
 
-/-- **Weak duality with the simple-graph cover number.** Every matching in a multigraph has
+/-- *Weak duality with the simple-graph cover number.* Every matching in a multigraph has
 cardinality at most the vertex cover number of its simplification. -/
 theorem IsMatching.encard_le_vertexCoverNum {M : Set E(G)} (hM : G.IsMatching M) :
     M.encard ≤ G.toSimpleGraph.vertexCoverNum := by
   obtain ⟨C, hCnum, hC⟩ := G.toSimpleGraph.vertexCoverNum_exists
   exact hCnum ▸ hM.encard_le_encard_of_isVertexCover_toSimpleGraph hC
 
-/-- **Kőnig's theorem for ordinary matchings in multigraphs.** A multigraph with finitely many
+/-- *Kőnig's theorem for ordinary matchings in multigraphs.* A multigraph with finitely many
 actual edges and a finite covering bipartition has an ordinary matching and a vertex cover of equal
 cardinality. -/
 theorem IsBipartition.exists_isMatching_isVertexCover_card_eq [Finite E(G)]
@@ -110,7 +113,7 @@ theorem IsBipartition.exists_isMatching_isVertexCover_card_eq [Finite E(G)]
   obtain ⟨M, hM, hMcard⟩ := hx.exists_isMatching_card_eq_sum hLR.loopless
   exact ⟨M, C, hM, hC, by simpa [hMcard] using hxC⟩
 
-/-- **Kőnig's theorem with the simple-graph cover number.** A multigraph with finitely many actual
+/-- *Kőnig's theorem with the simple-graph cover number.* A multigraph with finitely many actual
 edges and a finite covering bipartition has an ordinary matching whose cardinality equals the
 vertex cover number of its simplification. -/
 theorem IsBipartition.exists_isMatching_card_eq_vertexCoverNum [Finite E(G)]

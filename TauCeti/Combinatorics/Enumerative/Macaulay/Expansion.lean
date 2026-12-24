@@ -11,6 +11,9 @@ public import Mathlib.Data.List.Pairwise
 public import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Data.List.Lex
 import TauCeti.Data.Nat.Choose.Lex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Macaulay expansions
@@ -19,33 +22,36 @@ Every natural number has a unique expansion as a sum of binomial coefficients in
 fixed degree, with strictly decreasing top entries and consecutive decreasing positive bottom
 entries. These expansions give the numerical operators used in bounds on Hilbert functions.
 
-`IsMacaulayExpansion` describes the admissible lists recursively; `macaulayCoeffs` computes
-them greedily. The theorem `isMacaulayExpansion_iff` identifies the two descriptions.
-The operators `macaulayUpper` and `macaulayLower` are evaluated on any admissible expansion
-by `IsMacaulayExpansion.macaulayUpper_eq` and `IsMacaulayExpansion.macaulayLower_eq`.
+{forward (full := Nat.IsMacaulayExpansion)}`IsMacaulayExpansion` describes the admissible lists
+recursively; {forward (full := Nat.macaulayCoeffs)}`macaulayCoeffs` computes them greedily. The
+theorem {forward (full := Nat.isMacaulayExpansion_iff)}`isMacaulayExpansion_iff` identifies the two
+descriptions. The operators {forward (full := Nat.macaulayUpper)}`macaulayUpper` and
+{forward (full := Nat.macaulayLower)}`macaulayLower` are evaluated on any admissible expansion by
+{forward (full := Nat.IsMacaulayExpansion.macaulayUpper_eq)}`IsMacaulayExpansion.macaulayUpper_eq`
+and
+{forward (full := Nat.IsMacaulayExpansion.macaulayLower_eq)}`IsMacaulayExpansion.macaulayLower_eq`.
 
 The classical binomial representation is described in V. Gasharov, *Hilbert functions and
 homogeneous generic forms II*, Compositio Math. 116 (1999), 167–172, §2, displays (1)–(2),
-and G. Favacchio, *A numerical property of Hilbert functions and lex segment ideals*,
+and G. Favacchio, _A numerical property of Hilbert functions and lex segment ideals_,
 arXiv:1710.09358v3 (2018), §1. The greedy existence and tail-bound uniqueness argument follows
 the proof of Favacchio's Lemma 2.6, adapted to this normal form; Pascal's identity bounds a
 tail by the next binomial coefficient.
 
-In positive degree `d`, `Nat.macaulayCoeffs_lt_macaulayCoeffs_iff` states that `a < b` exactly
-when the expansion of `a` is lexicographically smaller than the expansion of `b`, and
-`Nat.rightpad_macaulayCoeffs_lt_rightpad_macaulayCoeffs_iff` states the same comparison for the
-expansions padded with zeros to length `d`. This comparison is part of Lemma 2.1 of
-C. Blancafort, *Hilbert functions of graded algebras over Artinian rings*,
-arXiv:math/9504203v1 (1995).
+In positive degree $`d`, {forward}`Nat.macaulayCoeffs_lt_macaulayCoeffs_iff` states that $`a < b`
+exactly when the expansion of $`a` is lexicographically smaller than the expansion of $`b`, and
+{forward}`Nat.rightpad_macaulayCoeffs_lt_rightpad_macaulayCoeffs_iff` states the same comparison for
+the expansions padded with zeros to length $`d`. This comparison is part of Lemma 2.1 of C.
+Blancafort, _Hilbert functions of graded algebras over Artinian rings_, arXiv:math/9504203v1 (1995).
 -/
 
 public section
 
 namespace Nat
 
-/-- A Macaulay expansion of `a` in degree `d` has strictly decreasing top entries, at most
-`d` terms, and top entry at least its positive bottom entry. The empty list represents zero.
-The constructor adds the term `m.choose (d + 1)` to an expansion in degree `d`. -/
+/-- A Macaulay expansion of $`a` in degree $`d` has strictly decreasing top entries, at most $`d`
+terms, and top entry at least its positive bottom entry. The empty list represents zero. The
+constructor adds the term {forward_lean}`Nat.choose m (d + 1)` to an expansion in degree $`d`. -/
 inductive IsMacaulayExpansion : ℕ → ℕ → List ℕ → Prop
   | nil (d : ℕ) : IsMacaulayExpansion d 0 []
   | cons {d a m : ℕ} {s : List ℕ} (hm : d + 1 ≤ m)
@@ -99,7 +105,7 @@ namespace IsMacaulayExpansion
   · rintro ⟨hm, ha, hs, hlt⟩
     simpa [Nat.add_sub_of_le ha] using cons hm hs hlt
 
-/-- There are at most `d` binomial terms in an expansion of degree `d`. -/
+/-- There are at most {lean}`d` binomial terms in an expansion of degree {lean}`d`. -/
 theorem length_le {d a : ℕ} {s : List ℕ} (h : IsMacaulayExpansion d a s) : s.length ≤ d := by
   induction h with
   | nil => simp
@@ -161,7 +167,7 @@ theorem iff_length_pairwise_sum {d a : ℕ} {s : List ℕ} :
         rw [ha]
         exact cons hm hs (List.pairwise_cons.mp hpair).1
 
-/-- A tail with top entries below `m` represents a number strictly below `m.choose d`.
+/-- A tail with top entries below {lean}`m` represents a number strictly below {lean}`m.choose d`.
 This is the binomial interval separating possible leading terms. -/
 theorem lt_choose {d a m : ℕ} {s : List ℕ} (h : IsMacaulayExpansion d a s)
     (hm : d ≤ m) (hlt : ∀ x ∈ s, x < m) : a < m.choose d := by
@@ -226,8 +232,8 @@ private theorem greedy_spec {d a : ℕ} (ha : 0 < a) :
       simpa only [heq] using hbound
   exact ⟨hm, hle, hlt⟩
 
-/-- In degree `d + 1`, a nonzero number is `m.choose (d + 1) + b` with `d + 1 ≤ m` and
-`b < m.choose d`. -/
+/-- In degree $`d + 1`, a nonzero number is {forward_lean}`Nat.choose m (d + 1) + b` with
+$`d + 1 \le m` and {forward_lean}`b < Nat.choose m d`. -/
 theorem exists_eq_choose_add {d a : ℕ} (ha : a ≠ 0) :
     ∃ m b, d + 1 ≤ m ∧ b < m.choose d ∧ a = m.choose (d + 1) + b := by
   obtain ⟨hm, hle, hlt⟩ := greedy_spec (d := d) (Nat.pos_of_ne_zero ha)
@@ -235,8 +241,8 @@ theorem exists_eq_choose_add {d a : ℕ} (ha : a ≠ 0) :
   refine ⟨m, a - m.choose (d + 1), hm, choose_add_lt_choose_succ_iff.mp ?_, by omega⟩
   omega
 
-/-- A remainder `a < m.choose d` has its greedy expansion in degree `d`, with top entries
-below `m`, as soon as it has its greedy expansion when `d` is positive. -/
+/-- A remainder {lean}`a < m.choose d` has its greedy expansion in degree {lean}`d`, with top
+entries below {lean}`m`, as soon as it has its greedy expansion when {lean}`d` is positive. -/
 private theorem isMacaulayExpansion_tail {d m a : ℕ} (ha : a < m.choose d)
     (htail : 0 < d → IsMacaulayExpansion d a (macaulayCoeffs d a)) :
     IsMacaulayExpansion d a (macaulayCoeffs d a) ∧ ∀ x ∈ macaulayCoeffs d a, x < m := by
@@ -267,14 +273,14 @@ theorem isMacaulayExpansion_macaulayCoeffs {d : ℕ} (hd : 0 < d) (a : ℕ) :
       obtain ⟨hs, hlt⟩ := isMacaulayExpansion_tail hrem fun hd => ih hd _
       exact IsMacaulayExpansion.cons_iff.mpr ⟨hm, hle, hs, hlt⟩
 
-/-- A number below a binomial coefficient of bottom entry `d` has its greedy expansion in
-degree `d`, also when `d = 0`. -/
+/-- A number below a binomial coefficient of bottom entry {lean}`d` has its greedy expansion in
+degree {lean}`d`, also when $`d = 0`. -/
 private theorem isMacaulayExpansion_macaulayCoeffs_of_lt {d m a : ℕ} (ha : a < m.choose d) :
     IsMacaulayExpansion d a (macaulayCoeffs d a) :=
   (isMacaulayExpansion_tail ha fun hd => isMacaulayExpansion_macaulayCoeffs hd a).1
 
-/-- If `d + 1 ≤ m` and `a < m.choose d`, the expansion of `m.choose (d + 1) + a` in degree
-`d + 1` is `m` followed by the expansion of `a` in degree `d`. -/
+/-- If $`d + 1 \le m` and {lean}`a < m.choose d`, the expansion of {lean}`m.choose (d + 1) + a` in
+degree $`d + 1` is {lean}`m` followed by the expansion of {lean}`a` in degree {lean}`d`. -/
 theorem isMacaulayExpansion_choose_add {d m a : ℕ} (hm : d + 1 ≤ m) (ha : a < m.choose d) :
     IsMacaulayExpansion (d + 1) (m.choose (d + 1) + a) (m :: macaulayCoeffs d a) :=
   have h := isMacaulayExpansion_tail ha fun hd => isMacaulayExpansion_macaulayCoeffs hd a
@@ -326,13 +332,14 @@ least its positive bottom entry. -/
     apply (isMacaulayExpansion_iff (by omega) [m]).mp
     simpa using IsMacaulayExpansion.cons hm (.nil d) (by simp)
 
-/-- If `d + 1 ≤ m` and `a < m.choose d`, then the greedy coefficients of
-`m.choose (d + 1) + a` in degree `d + 1` are `m` followed by those of `a` in degree `d`. -/
+/-- If $`d + 1 \le m` and {lean}`a < m.choose d`, then the greedy coefficients of
+{lean}`m.choose (d + 1) + a` in degree $`d + 1` are {lean}`m` followed by those of {lean}`a` in
+degree {lean}`d`. -/
 theorem macaulayCoeffs_choose_add {d m a : ℕ} (hm : d + 1 ≤ m) (ha : a < m.choose d) :
     macaulayCoeffs (d + 1) (m.choose (d + 1) + a) = m :: macaulayCoeffs d a :=
   (isMacaulayExpansion_choose_add hm ha).eq_macaulayCoeffs.symm
 
-/-! ### Comparison of expansions -/
+/-! ## Comparison of expansions -/
 
 /-- Two expansions in the same degree compare as the numbers that they represent. The order
 on lists is the lexicographic order. -/
@@ -350,8 +357,8 @@ theorem IsMacaulayExpansion.lt_iff_lt {d a b : ℕ} {s t : List ℕ}
       rw [List.cons_lt_cons_iff, ← ih ht, choose_add_lt_choose_add_iff
         (hs.lt_choose (by omega) hlt) (ht.lt_choose (by omega) hlt')]
 
-/-- In positive degree, `a < b` exactly when the expansion of `a` is lexicographically smaller
-than the expansion of `b`. -/
+/-- In positive degree, $`a < b` exactly when the expansion of {lean}`a` is lexicographically
+smaller than the expansion of {lean}`b`. -/
 @[simp] theorem macaulayCoeffs_lt_macaulayCoeffs_iff {d a b : ℕ} (hd : 0 < d) :
     macaulayCoeffs d a < macaulayCoeffs d b ↔ a < b :=
   ((isMacaulayExpansion_macaulayCoeffs hd a).lt_iff_lt
@@ -365,16 +372,16 @@ private theorem IsMacaulayExpansion.pos_of_mem {d a x : ℕ} {s : List ℕ}
   have := h.length_le
   omega
 
-/-- Two expansions in degree `d`, padded with zeros to length `d`, compare as the numbers that
-they represent. The order on lists is the lexicographic order. -/
+/-- Two expansions in degree {lean}`d`, padded with zeros to length {lean}`d`, compare as the
+numbers that they represent. The order on lists is the lexicographic order. -/
 theorem IsMacaulayExpansion.lt_iff_rightpad_lt {d a b : ℕ} {s t : List ℕ}
     (ha : IsMacaulayExpansion d a s) (hb : IsMacaulayExpansion d b t) :
     a < b ↔ s.rightpad d 0 < t.rightpad d 0 :=
   (ha.lt_iff_lt hb).trans
     (List.rightpad_lt_rightpad_iff (fun _ hx => ha.pos_of_mem hx) fun _ hx => hb.pos_of_mem hx).symm
 
-/-- In positive degree, `a < b` exactly when the expansion of `a`, padded with zeros to length
-`d`, is lexicographically smaller than the padded expansion of `b`. -/
+/-- In positive degree, $`a < b` exactly when the expansion of {lean}`a`, padded with zeros to
+length {lean}`d`, is lexicographically smaller than the padded expansion of {lean}`b`. -/
 theorem rightpad_macaulayCoeffs_lt_rightpad_macaulayCoeffs_iff {d a b : ℕ} (hd : 0 < d) :
     (macaulayCoeffs d a).rightpad d 0 < (macaulayCoeffs d b).rightpad d 0 ↔ a < b :=
   ((isMacaulayExpansion_macaulayCoeffs hd a).lt_iff_rightpad_lt
@@ -431,7 +438,7 @@ theorem IsMacaulayExpansion.macaulayLower_eq {d a : ℕ} {s : List ℕ}
   · simp [Nat.choose_eq_zero_of_lt hm,
       Nat.choose_eq_zero_of_lt (lt_of_le_of_lt (Nat.sub_le m 1) hm)]
 
-/-- The upper operator on a number with leading term `m.choose (d + 1)`. -/
+/-- The upper operator on a number with leading term {lean}`m.choose (d + 1)`. -/
 theorem macaulayUpper_choose_add {d m a : ℕ} (ha : a < m.choose d) :
     macaulayUpper (d + 1) (m.choose (d + 1) + a) =
       (m + 1).choose (d + 2) + macaulayUpper d a := by
@@ -443,7 +450,7 @@ theorem macaulayUpper_choose_add {d m a : ℕ} (ha : a < m.choose d) :
     obtain ⟨rfl, rfl⟩ := eq_and_eq_zero_of_lt_choose hm ha
     simp
 
-/-- The lower operator on a number with leading term `m.choose (d + 1)`. -/
+/-- The lower operator on a number with leading term {lean}`m.choose (d + 1)`. -/
 theorem macaulayLower_choose_add {d m a : ℕ} (ha : a < m.choose d) :
     macaulayLower (d + 1) (m.choose (d + 1) + a) =
       (m - 1).choose (d + 1) + macaulayLower d a := by

@@ -8,17 +8,20 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue counts of partition statistics
 
-An integer-valued statistic on partitions determines a map to each `ZMod t`. Its finite
-fibers give residue counts and their formal generating series. Modulus zero records the exact
+An integer-valued statistic on partitions determines a map to each {forward_lean}`ZMod t`. Its
+finite fibers give residue counts and their formal generating series. Modulus zero records the exact
 integer statistic. For positive moduli, the counts sum to the partition number and are compatible
 with reduction along a divisibility relation.
 
-The finite residue-fiber construction has a precedent for higher Dyson ranks in
-[Axiom Math, HigherDyson3](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/ResidueClasses.lean#L38-L62)
+The finite residue-fiber construction has a precedent for higher Dyson ranks in [Axiom Math,
+HigherDyson3](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/ResidueClasses.lean#L38-L62)
 (Apache-2.0 statement reference).
 -/
 
@@ -28,7 +31,7 @@ open Finset PowerSeries
 
 namespace Nat.Partition
 
-/-- Count the partitions of `n` on which `stat` equals `r` modulo `t`. -/
+/-- Count the partitions of {lean}`n` on which {lean}`stat` equals {lean}`r` modulo {lean}`t`. -/
 def residueCount {n : ℕ} (stat : n.Partition → ℤ) (t : ℕ) (r : ZMod t) : ℕ :=
   (univ.filter fun p ↦ (stat p : ZMod t) = r).card
 
@@ -36,7 +39,7 @@ theorem residueCount_def {n : ℕ} (stat : n.Partition → ℤ) (t : ℕ) (r : Z
     residueCount stat t r = (univ.filter fun p ↦ (stat p : ZMod t) = r).card := by
   rfl
 
-/-- At modulus zero the count is the number of partitions with the exact statistic `r`. -/
+/-- At modulus zero the count is the number of partitions with the exact statistic {lean}`r`. -/
 theorem residueCount_modulus_zero {n : ℕ} (stat : n.Partition → ℤ) (r : ℤ) :
     residueCount stat 0 (Int.cast (R := ZMod 0) r) =
       (univ.filter fun p ↦ stat p = r).card := by
@@ -59,8 +62,8 @@ theorem sum_residueCount {n t : ℕ} [NeZero t] (stat : n.Partition → ℤ) :
   exact (card_eq_sum_card_fiberwise (f := fun p : n.Partition ↦ (stat p : ZMod t))
     (fun _ _ ↦ mem_univ _)).symm
 
-/-- A residue count modulo `t` is the sum of all counts above it modulo a positive multiple
-`u` of `t`. -/
+/-- A residue count modulo {lean}`t` is the sum of all counts above it modulo a positive multiple
+{lean}`u` of {lean}`t`. -/
 theorem sum_residueCount_castHom {n t u : ℕ} [NeZero u] (h : t ∣ u)
     (stat : n.Partition → ℤ) (r : ZMod t) :
     (∑ s ∈ univ.filter (fun s : ZMod u ↦ ZMod.castHom h (ZMod t) s = r),

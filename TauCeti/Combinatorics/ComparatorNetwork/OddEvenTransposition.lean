@@ -12,43 +12,49 @@ import Mathlib.Data.List.FinRange
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd-even transposition network
 
-Round `r` of the odd-even transposition network on `n` wires consists of the comparators
-`(i, i + 1)` with `i + 1 < n` and `i` of the parity of `r`, and the network runs the rounds
-`0, 1, …, n - 1` in this order. It is primitive, it has `n.choose 2` comparators, and it sorts
-every linear order. By `IsPrimitive.choose_two_le_length` no primitive sorting network on `n`
-wires has fewer comparators.
+Round $`r` of the odd-even transposition network on $`n` wires consists of the comparators
+$`(i, i + 1)` with $`i + 1 < n` and $`i` of the parity of $`r`, and the network runs the rounds
+$`0, 1, \ldots, n - 1` in this order. It is primitive, it has $`\binom{n}{2}` comparators, and it
+sorts every linear order. By
+{name (full := TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length)}`IsPrimitive.choose_two_le_length`
+no primitive sorting network on $`n` wires has fewer comparators.
 
 By the zero-one principle it is enough to sort every input of zeros and ones. Take such an input
-with `k` ones and write `P w` for the number of ones below the wire `w`. A comparator `(w - 1, w)`
-changes only `P w`, to the larger of `P (w - 1)` and `P (w + 1) - 1`. After `t` rounds, every
-`w` has `P w + G w ≤ k` for
-`G w = min k (min (n - w) (max (k - w) ((k + t' - w) / 2)))`,
-where `t' = t + 1` on the wires that round `t` leaves alone and `t' = t` on the others. In other
-words, for `j ≤ t` the `j`-th one from the right lies at least `t - j` wires to the right of the
-wire `k - j`, or on a wire from `n - j` on. After `n` rounds this says `P w + min k (n - w) ≤ k`
-for every `w`, so all ones lie on the last `k` wires and the output is monotone.
+with $`k` ones and write $`P(w)` for the number of ones below the wire $`w`. A comparator
+$`(w - 1, w)` changes only $`P(w)`, to the larger of $`P(w - 1)` and $`P(w + 1) - 1`. After $`t`
+rounds, every $`w` has $`P w + G w \le k` for
+$`G(w) = \min(k, \min(n - w, \max(k - w, \lfloor (k + t' - w) / 2 \rfloor)))`, where $`t' = t + 1`
+on the wires that round $`t` leaves alone and $`t' = t` on the others. In other words, for
+$`j \le t` the $`j`-th one from the right lies at least $`t - j` wires to the right of the wire
+$`k - j`, or on a wire from $`n - j` on. After $`n` rounds this says $`P w + \min k (n - w) \le k`
+for every $`w`, so all ones lie on the last $`k` wires and the output is monotone.
 
 ## Main definitions
 
-* `TauCeti.ComparatorNetwork.transpositionRound`: round `r` of the odd-even transposition network.
-* `TauCeti.ComparatorNetwork.oddEvenTransposition`: the odd-even transposition network on `n`
-  wires, the rounds `0, 1, …, n - 1`.
+* {forward}`TauCeti.ComparatorNetwork.transpositionRound`: round $`r` of the odd-even transposition
+  network.
+* {forward}`TauCeti.ComparatorNetwork.oddEvenTransposition`: the odd-even transposition network on
+  $`n` wires, the rounds $`0, 1, \ldots, n - 1`.
 
 ## Main results
 
-* `TauCeti.ComparatorNetwork.isPrimitive_oddEvenTransposition`: the network is primitive.
-* `TauCeti.ComparatorNetwork.length_oddEvenTransposition`: it has `n.choose 2` comparators.
-* `TauCeti.ComparatorNetwork.sorts_oddEvenTransposition`: it sorts every linear order.
+* {forward}`TauCeti.ComparatorNetwork.isPrimitive_oddEvenTransposition`: the network is primitive.
+* {forward}`TauCeti.ComparatorNetwork.length_oddEvenTransposition`: it has $`\binom{n}{2}`
+  comparators.
+* {forward}`TauCeti.ComparatorNetwork.sorts_oddEvenTransposition`: it sorts every linear order.
 
 ## References
 
-* Hans Werner Lang, web page *Odd-even transposition sort*, at
-  `hwlang.de/algorithmen/sortieren/networks`.
-* Donald E. Knuth, *The Art of Computer Programming*, Volume 3, *Sorting and Searching*, second
+* Hans Werner Lang, web page _Odd-even transposition sort_, at
+  [hwlang.de/algorithmen/sortieren/networks](https://hwlang.de/algorithmen/sortieren/networks).
+* Donald E. Knuth, _The Art of Computer Programming_, Volume 3, _Sorting and Searching_, second
   edition, Addison-Wesley, 1998, Section 5.3.4.
 -/
 
@@ -60,29 +66,30 @@ namespace ComparatorNetwork
 
 variable {n : ℕ}
 
-/-- Round `r` of the odd-even transposition network on `n` wires: the comparators `(i, i + 1)`
-with `i + 1 < n` and `i` of the parity of `r`, in increasing order of `i`. -/
+/-- Round {lean}`r` of the odd-even transposition network on {lean}`n` wires: the comparators
+$`(i, i + 1)` with $`i + 1 < n` and $`i` of the parity of {lean}`r`, in increasing order of $`i`. -/
 def transpositionRound (n r : ℕ) : ComparatorNetwork n :=
   (List.finRange n).filterMap fun i : Fin n =>
     if h : (i : ℕ) + 1 < n ∧ (i : ℕ) % 2 = r % 2 then some (i, ⟨i + 1, h.1⟩) else none
 
-/-- The odd-even transposition network on `n` wires: the rounds `0, 1, …, n - 1` in this
+/-- The odd-even transposition network on {lean}`n` wires: the rounds $`0, 1, \ldots, n - 1` in this
 order. -/
 def oddEvenTransposition (n : ℕ) : ComparatorNetwork n :=
   (List.range n).flatMap (transpositionRound n)
 
-/-- The definition of `transpositionRound` as a statement. -/
+/-- The definition of {name}`transpositionRound` as a statement. -/
 theorem transpositionRound_def (n r : ℕ) :
     transpositionRound n r = (List.finRange n).filterMap fun i : Fin n =>
       if h : (i : ℕ) + 1 < n ∧ (i : ℕ) % 2 = r % 2 then some (i, ⟨i + 1, h.1⟩) else none :=
   (rfl)
 
-/-- The definition of `oddEvenTransposition` as a statement. -/
+/-- The definition of {name}`oddEvenTransposition` as a statement. -/
 theorem oddEvenTransposition_def (n : ℕ) :
     oddEvenTransposition n = (List.range n).flatMap (transpositionRound n) :=
   (rfl)
 
-/-- The comparators of round `r` are the pairs `(i, i + 1)` with `i` of the parity of `r`. -/
+/-- The comparators of round {lean}`r` are the pairs $`(i, i + 1)` with $`i` of the parity of
+{lean}`r`. -/
 @[simp]
 theorem mem_transpositionRound {r : ℕ} {p : Fin n × Fin n} :
     p ∈ transpositionRound n r ↔ (p.2 : ℕ) = p.1 + 1 ∧ (p.1 : ℕ) % 2 = r % 2 := by
@@ -99,7 +106,7 @@ theorem mem_transpositionRound {r : ℕ} {p : Fin n × Fin n} :
     · exact congrArg some (Prod.ext rfl (Fin.ext hj.symm))
     · exact absurd ⟨hj ▸ j.isLt, hi⟩ h
 
-/-- The comparators of the odd-even transposition network are those of its rounds `r < n`. -/
+/-- The comparators of the odd-even transposition network are those of its rounds $`r < n`. -/
 @[simp]
 theorem mem_oddEvenTransposition {p : Fin n × Fin n} :
     p ∈ oddEvenTransposition n ↔ ∃ r < n, p ∈ transpositionRound n r := by
@@ -115,8 +122,8 @@ theorem isPrimitive_oddEvenTransposition (n : ℕ) : (oddEvenTransposition n).Is
     let ⟨r, _, hr⟩ := mem_oddEvenTransposition.1 hp
     isPrimitive_iff.1 (isPrimitive_transpositionRound n r) _ hr
 
-/-- Round `r` of the odd-even transposition network on `n` wires has `(n - r % 2) / 2`
-comparators. -/
+/-- Round {lean}`r` of the odd-even transposition network on {lean}`n` wires has
+{lean}`(n - r % 2) / 2` comparators. -/
 @[simp]
 theorem length_transpositionRound (n r : ℕ) :
     (transpositionRound n r).length = (n - r % 2) / 2 := by
@@ -136,8 +143,8 @@ theorem length_transpositionRound (n r : ℕ) :
     rw [h, Nat.count_modEq_card _ two_pos]
     split_ifs <;> omega
 
-/-- **The size of the odd-even transposition network.** It has `n.choose 2` comparators, the
-least number of comparators of a primitive network on `n` wires that sorts. -/
+/-- *The size of the odd-even transposition network.* It has {lean}`n.choose 2` comparators, the
+least number of comparators of a primitive network on {lean}`n` wires that sorts. -/
 @[simp]
 theorem length_oddEvenTransposition (n : ℕ) : (oddEvenTransposition n).length = n.choose 2 := by
   -- Two consecutive rounds have `n - 1` comparators together.
@@ -160,8 +167,8 @@ theorem length_oddEvenTransposition (n : ℕ) : (oddEvenTransposition n).length 
 
 /-! ### Sorting -/
 
-/-- A lower bound for the number of ones on the wires from `w` on, after `t` rounds on an input
-with `k` ones. -/
+/-- A lower bound for the number of ones on the wires from {lean}`w` on, after {lean}`t` rounds on
+an input with {lean}`k` ones. -/
 private def bound (n k t w : ℕ) : ℕ :=
   min k (min (n - w) (max (k - w) ((k + t - w) / 2)))
 
@@ -182,19 +189,19 @@ private theorem min_le_bound_self {n k : ℕ} (hk : k ≤ n) (w : ℕ) :
     min k (n - w) ≤ bound n k n w := by
   unfold bound; omega
 
-/-- The bound after a comparator `(w - 1, w)` on wire `w`, from the bounds on the wires `w - 1`
-and `w + 1`. -/
+/-- The bound after a comparator $`(w - 1, w)` on wire {lean}`w`, from the bounds on the wires
+$`w - 1` and $`w + 1`. -/
 private theorem bound_add_two_le (n k t w : ℕ) (hw : w + 1 < n) :
     bound n k (t + 2) (w + 1) ≤ bound n k (t + 1) w ∧
       bound n k (t + 2) (w + 1) ≤ bound n k (t + 1) (w + 2) + 1 := by
   unfold bound; omega
 
-/-- The invariant after `t` rounds on an input of `k` ones. -/
+/-- The invariant after {lean}`t` rounds on an input of {lean}`k` ones. -/
 private def Bounded (k t : ℕ) (x : Fin n → Bool) : Prop :=
   ∀ w : ℕ, onesBelow x w + bound n k (if w % 2 = t % 2 then t + 1 else t) w ≤ k
 
-/-- A comparator `(i, i + 1)` of round `t` keeps the invariant and improves the bound on the wire
-`i + 1` to that after round `t`. -/
+/-- A comparator $`(i, i + 1)` of round {lean}`t` keeps the invariant and improves the bound on the
+wire $`i + 1` to that after round {lean}`t`. -/
 private theorem bounded_comparator {k t : ℕ} {i i' : Fin n} (hi : i ⋖ i')
     (ht : (i : ℕ) % 2 = t % 2) {x : Fin n → Bool} (hx : Bounded k t x) :
     onesBelow (comparator (i, i') x) i' + bound n k (t + 2) i' ≤ k ∧
@@ -221,8 +228,8 @@ private theorem bounded_comparator {k t : ℕ} {i i' : Fin n} (hi : i ⋖ i')
   · rw [onesBelow_comparator_of_ne hi x hw]
     exact hx w
 
-/-- Comparators of round `t` keep the invariant and improve the bound on each of their second
-wires to that after round `t`. -/
+/-- Comparators of round {lean}`t` keep the invariant and improve the bound on each of their second
+wires to that after round {lean}`t`. -/
 private theorem bounded_apply {k t : ℕ} (L : ComparatorNetwork n)
     (hL : ∀ p ∈ L, p.1 ⋖ p.2 ∧ (p.1 : ℕ) % 2 = t % 2) {x : Fin n → Bool} (hx : Bounded k t x) :
     Bounded k t (L.apply x) ∧ ∀ w : ℕ,
@@ -248,7 +255,8 @@ private theorem bounded_apply {k t : ℕ} (L : ComparatorNetwork n)
     · exact absurd hqw.symm hwi
     · exact Or.inr ⟨q, hq, hqw⟩
 
-/-- Round `t` turns the invariant after `t` rounds into the invariant after `t + 1` rounds. -/
+/-- Round {lean}`t` turns the invariant after {lean}`t` rounds into the invariant after $`t + 1`
+rounds. -/
 private theorem bounded_apply_transpositionRound {k t : ℕ} {x : Fin n → Bool}
     (hk : onesBelow x n = k) (hx : Bounded k t x) :
     Bounded k (t + 1) ((transpositionRound n t).apply x) := by
@@ -271,7 +279,7 @@ private theorem bounded_apply_transpositionRound {k t : ℕ} {x : Fin n → Bool
     simp only [show w % 2 = t % 2 by omega, ↓reduceIte] at this
     simpa only [hw, ↓reduceIte] using this
 
-/-- After the rounds `0, 1, …, N - 1`, the invariant after `N` rounds holds. -/
+/-- After the rounds $`0, 1, \ldots, N - 1`, the invariant after {lean}`N` rounds holds. -/
 private theorem bounded_apply_rounds (x : Fin n → Bool) (N : ℕ) :
     Bounded (onesBelow x n) N (apply ((List.range N).flatMap (transpositionRound n)) x) := by
   induction N with
@@ -291,7 +299,7 @@ private theorem bounded_apply_rounds (x : Fin n → Bool) (N : ℕ) :
     simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil]
     exact bounded_apply_transpositionRound (onesBelow_apply _ x) ih
 
-/-- After `n` rounds the invariant says that the input is monotone. -/
+/-- After {lean}`n` rounds the invariant says that the input is monotone. -/
 private theorem monotone_of_bounded {y : Fin n → Bool} (hy : Bounded (onesBelow y n) n y) :
     Monotone y := by
   intro a b hab
@@ -311,7 +319,7 @@ private theorem monotone_of_bounded {y : Fin n → Bool} (hy : Bounded (onesBelo
   have := b.isLt
   split_ifs at h₁ <;> simp at h₄ h₅ <;> omega
 
-/-- **Odd-even transposition sort.** The odd-even transposition network on `n` wires sorts every
+/-- *Odd-even transposition sort.* The odd-even transposition network on {lean}`n` wires sorts every
 linear order. -/
 theorem sorts_oddEvenTransposition (n : ℕ) (β : Type*) [LinearOrder β] :
     (oddEvenTransposition n).Sorts β :=

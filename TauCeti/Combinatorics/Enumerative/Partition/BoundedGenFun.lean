@@ -12,14 +12,17 @@ public import TauCeti.Data.Finset.Finsupp
 import TauCeti.RingTheory.PowerSeries.Expand
 import Mathlib.Data.Finsupp.Multiset
 
+set_option doc.verso true
+
 /-!
 # Weighted generating series of bounded partitions
 
 Weight each partition by a fixed element raised to its number of parts. Summing this weight over
-partitions with all parts at most `k` gives the inverse of `(a X; X)_k`.
+partitions with all parts at most $`k` gives the inverse of $`(a X; X)_k`.
 
-The finite-product statement follows the weighted partition series in the Apache-2.0
-[AxiomMath HigherDyson3 formalization](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/PartitionSeriesInverse.lean#L23-L60).
+The finite-product statement follows the weighted partition series in the Apache-2.0 [AxiomMath
+HigherDyson3
+formalization](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/PartitionSeriesInverse.lean#L23-L60).
 The proof here uses Mathlib's multiset multiplicities and Tau Ceti's expanded-series formula.
 -/
 
@@ -29,13 +32,14 @@ open Finset PowerSeries
 
 namespace Nat.Partition
 
-/-- Count partitions with parts at most `k`, contributing the weight `a ^ p.parts.card` for a
-partition `p`. The bound and weight are independent of the total size. -/
+/-- Count partitions with parts at most {lean}`k`, contributing the weight
+{lean}`fun {n : ℕ} (p : Nat.Partition n) ↦ a ^ p.parts.card` for a partition $`p`. The bound and
+weight are independent of the total size. -/
 noncomputable def boundedPartGenFun {R : Type*} [Semiring R] (a : R) (k : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p ∈ restricted n (· ≤ k), a ^ p.parts.card
 
-/-- The coefficient of degree `n` sums the weights of the partitions of `n` with parts at most
-`k`. -/
+/-- The coefficient of degree {lean}`n` sums the weights of the partitions of {lean}`n` with parts
+at most {lean}`k`. -/
 @[simp]
 theorem coeff_boundedPartGenFun {R : Type*} [Semiring R] (a : R) (k n : ℕ) :
     coeff n (boundedPartGenFun a k) = ∑ p ∈ restricted n (· ≤ k), a ^ p.parts.card :=
@@ -95,7 +99,7 @@ theorem sum_restricted_eq_sum_weightedFinsuppAntidiag {A : Type*} [AddCommMonoid
       Finsupp.sum_of_support_subset _ hsub (fun _ ↦ id) (by simp)
 
 /-- The weighted bounded partition series is a multiplicative inverse of the finite
-q-Pochhammer product `(a X; X)_k`. -/
+q-Pochhammer product $`(a X; X)_k`. -/
 theorem boundedPartGenFun_mul_qPochhammer {R : Type*} [CommRing R] (a : R) (k : ℕ) :
     boundedPartGenFun a k * TauCeti.qPochhammer (C a * X) X k = 1 := by
   have hseries : boundedPartGenFun a k =

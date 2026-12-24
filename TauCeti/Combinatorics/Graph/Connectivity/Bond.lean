@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Component
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeCut.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bonds of multigraphs
 
-Mathlib defines a bond of a multigraph `G : Graph α β` as an inclusion-minimal nonempty edge
-cut, `Graph.IsBond`.  This file characterizes bonds through the connectivity of the two sides of
-the cut and relates bonds to closed subgraphs.
+Mathlib defines a bond of a multigraph $`G` as an inclusion-minimal nonempty edge cut,
+{name}`Graph.IsBond`. This file characterizes bonds through the connectivity of the two sides of the
+cut and relates bonds to closed subgraphs.
 
-* `Graph.Connected.isBond_edgeCut_iff`: for a connected graph `G` and a set `S` of actual
-  vertices, the edge cut of `S` is a bond exactly when both `S` and its complement `V(G) \ S`
-  induce connected subgraphs.  Neither side need be assumed nonempty: the empty graph is not
-  connected, and the edge cut of `∅` or of `V(G)` is empty.
-* `Graph.IsBond.subset_edgeSet_of_isClosedSubgraph`: a bond meeting a closed subgraph, such as a
-  connected component, lies inside it, and `Graph.IsClosedSubgraph.isBond_iff` shows that it is
-  then a bond of that subgraph.
-* `Graph.isBond_banana`: the edges joining two distinct vertices form a bond, so a bond may
+* {forward}`Graph.Connected.isBond_edgeCut_iff`: for a connected graph $`G` and a set $`S` of actual
+  vertices, the edge cut of $`S` is a bond exactly when both $`S` and its complement
+  $`V(G) \setminus S` induce connected subgraphs. Neither side need be assumed nonempty: the empty
+  graph is not connected, and the edge cut of $`\emptyset` or of $`V(G)` is empty.
+* {forward}`Graph.IsBond.subset_edgeSet_of_isClosedSubgraph`: a bond meeting a closed subgraph, such
+  as a connected component, lies inside it, and {forward}`Graph.IsClosedSubgraph.isBond_iff` shows
+  that it is then a bond of that subgraph.
+* {forward}`Graph.isBond_banana`: the edges joining two distinct vertices form a bond, so a bond may
   contain several parallel edges; with a single edge this is the bridge
-  `Graph.isBridge_banana_singleton`, a singleton bond by `Graph.isBond_singleton_iff_isBridge`.
+  {name (scope := "TauCeti.Combinatorics.Graph.Connectivity.Bridge.Basic")}`Graph.isBridge_banana_singleton`,
+  a singleton bond by {name}`Graph.isBond_singleton_iff_isBridge`.
 
 Minimality is by inclusion, independently of cardinality or capacity, and no finiteness is
-assumed.  The characterization is the standard one; see R. Diestel, *Graph Theory*, 5th ed.,
+assumed.  The characterization is the standard one; see R. Diestel, _Graph Theory_, 5th ed.,
 Graduate Texts in Mathematics 173, Springer, 2017, Section 1.9.
 -/
 
@@ -41,8 +45,8 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G H : Graph α β} {S : Set α} {B : Set β} {e : β} {x y : α}
 
-/-- In a connected graph, if the edge cut of a set `S` of actual vertices is a bond, then `S`
-induces a connected subgraph. -/
+/-- In a connected graph, if the edge cut of a set {lean}`S` of actual vertices is a bond, then
+{lean}`S` induces a connected subgraph. -/
 private theorem Connected.connected_induce_of_isBond (hG : G.Connected) (hS : S ⊆ V(G))
     (hB : G.IsBond (G.edgeCut S)) : (G.induce S).Connected := by
   -- Otherwise `S` splits into a reachability class `T` of the induced subgraph and its remainder
@@ -71,8 +75,9 @@ private theorem Connected.connected_induce_of_isBond (hG : G.Connected) (hS : S 
   rw [hsymm, h₁, h₂, symmDiff_self] at hempty
   exact hB.nonempty.ne_empty hempty
 
-/-- **Bonds by connected sides.**  In a connected graph `G`, the edge cut of a set `S` of actual
-vertices is a bond exactly when both `S` and `V(G) \ S` induce connected subgraphs. -/
+/-- *Bonds by connected sides.* In a connected graph {lean}`G`, the edge cut of a set {lean}`S` of
+actual vertices is a bond exactly when both {lean}`S` and {lean}`V(G) \ S` induce connected
+subgraphs. -/
 theorem Connected.isBond_edgeCut_iff (hG : G.Connected) (hS : S ⊆ V(G)) :
     G.IsBond (G.edgeCut S) ↔ (G.induce S).Connected ∧ (G.induce (V(G) \ S)).Connected := by
   refine ⟨fun hB ↦ ⟨hG.connected_induce_of_isBond hS hB,
@@ -104,7 +109,7 @@ theorem Connected.isBond_edgeCut_iff (hG : G.Connected) (hS : S ⊆ V(G)) :
   · exact .inr ⟨(hconst hCc hTC ⟨hqV, hqS⟩ ⟨haV, haS⟩).mpr haT,
       fun hp ↦ hbT ((hconst hSc hFS hpS hbS).mp hp)⟩
 
-/-! ### Bonds and closed subgraphs -/
+/-! ## Bonds and closed subgraphs -/
 
 /-- A bond sharing an edge with a closed subgraph, such as a connected component, lies inside
 that subgraph. -/
@@ -114,14 +119,14 @@ theorem IsBond.subset_edgeSet_of_isClosedSubgraph (hB : G.IsBond B) (hHG : H ≤
     e, heH, heB⟩ inter_subset_right
   exact h ▸ inter_subset_left
 
-/-- A bond of `G` whose edges lie in a closed subgraph `H` is a bond of `H`. -/
+/-- A bond of {lean}`G` whose edges lie in a closed subgraph {lean}`H` is a bond of {lean}`H`. -/
 theorem IsBond.anti_of_isClosedSubgraph (hHG : H ≤c G) (hBH : B ⊆ E(H)) (hB : G.IsBond B) :
     H.IsBond B :=
   ⟨⟨hB.isEdgeCut.anti_of_subset hHG.le hBH, hB.nonempty⟩,
     fun _ ⟨hF, hFne⟩ hFB ↦ hB.2 ⟨hF.of_isClosedSubgraph hHG, hFne⟩ hFB⟩
 
-/-- For a set of edges of a closed subgraph `H` of `G`, such as a connected component, being a
-bond of `H` and being a bond of `G` agree. -/
+/-- For a set of edges of a closed subgraph {lean}`H` of {lean}`G`, such as a connected component,
+being a bond of {lean}`H` and being a bond of {lean}`G` agree. -/
 theorem IsClosedSubgraph.isBond_iff (hBH : B ⊆ E(H)) (hHG : H ≤c G) :
     G.IsBond B ↔ H.IsBond B :=
   ⟨IsBond.anti_of_isClosedSubgraph hHG hBH, IsBond.of_isClosedSubgraph hHG⟩

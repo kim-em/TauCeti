@@ -10,25 +10,33 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison complexity of simultaneous minimum and maximum
 
-For `n ≥ 1` items, finding an item of rank `0` and an item of rank `n - 1` together takes
-`⌈3n/2⌉ - 2` comparisons in the worst case, written `(3 * n + 1) / 2 - 2`.
+For $`n \ge 1` items, finding an item of rank $`0` and an item of rank $`n - 1` together takes
+$`\lceil3n/2\rceil - 2` comparisons in the worst case, written $`(3 \cdot n + 1) / 2 - 2`.
 
 ## Main definitions
 
-* `TauCeti.CompTree.minMaxStep a b c d`: compare `c` with `d`, then the smaller one with the
-  candidate `a` for the smallest item and the larger one with the candidate `b` for the largest
-  item.
-* `TauCeti.CompTree.scanMinMax a b ps`: apply `minMaxStep` to the pairs of the list `ps` in order.
+* {forward_lean}`TauCeti.CompTree.minMaxStep a b c d`: compare $`c` with $`d`, then the smaller one
+  with the candidate $`a` for the smallest item and the larger one with the candidate $`b` for the
+  largest item.
+* {forward}`TauCeti.CompTree.scanMinMax` applied to $`a`, $`b` and $`ps`: apply
+  {forward (full := TauCeti.CompTree.minMaxStep)}`minMaxStep` to the pairs of the list $`ps` in
+  order.
 
 ## Main statements
 
-* `TauCeti.CompTree.Solves.exists_min_max_le_cost`: the lower bound `⌈3n/2⌉ - 2` on the cost.
-* `TauCeti.CompTree.exists_solves_min_max_depth_le`: the upper bound `⌈3n/2⌉ - 2` on the depth.
-* `TauCeti.isComparisonComplexity_min_max`: the comparison complexity is `⌈3n/2⌉ - 2`.
+* {forward}`TauCeti.CompTree.Solves.exists_min_max_le_cost`: the lower bound $`\lceil3n/2\rceil - 2`
+  on the cost.
+* {forward}`TauCeti.CompTree.exists_solves_min_max_depth_le`: the upper bound
+  $`\lceil3n/2\rceil - 2` on the depth.
+* {forward}`TauCeti.isComparisonComplexity_min_max`: the comparison complexity is
+  $`\lceil3n/2\rceil - 2`.
 
 ## The lower bound
 
@@ -36,24 +44,25 @@ An adversary records whether each item has won or lost a comparison. It answers 
 that keeps the smallest and largest candidates viable for as long as possible. Items that cease
 to be candidates get a fixed position among the middle items, maintaining consistency with all
 earlier answers. The weights of an unseen item, a candidate for one extremum, and a middle item
-are respectively `0`, `1`, and `3`. Each comparison adds at most two to the total weight. At a
+are respectively $`0`, $`1`, and $`3`. Each comparison adds at most two to the total weight. At a
 correct leaf, every item other than the output indices is a middle item, so the total weight
-is at least `3n - 4`. The resulting branch has cost at least `⌈3n/2⌉ - 2`.
+is at least $`3n - 4`. The resulting branch has cost at least $`\lceil3n/2\rceil - 2`.
 
 ## The upper bound
 
 The tree keeps a candidate for the smallest item and a candidate for the largest item. For each pair
 of items it compares the two items, then the smaller one with the first candidate and the larger one
-with the second candidate (`minMaxStep`), so it makes three comparisons for each pair
-(`scanMinMax`). For odd `n = 2k + 1` the last item is the start value of both candidates, and `k`
-pairs follow, which is `3k` comparisons. For even `n = 2k + 2` one comparison of the last two items
-gives the first candidates, and `k` pairs follow, which is `3k + 1` comparisons. These are the
-comparisons of the usual method (compare `⌊n/2⌋` disjoint pairs, then scan the smaller items and the
+with the second candidate ({forward (full := TauCeti.CompTree.minMaxStep)}`minMaxStep`), so it makes
+three comparisons for each pair ({forward (full := TauCeti.CompTree.scanMinMax)}`scanMinMax`). For
+odd $`n = 2k + 1` the last item is the start value of both candidates, and $`k` pairs follow, which
+is $`3k` comparisons. For even $`n = 2k + 2` one comparison of the last two items gives the first
+candidates, and $`k` pairs follow, which is $`3k + 1` comparisons. These are the comparisons of the
+usual method (compare $`\lfloor n/2\rfloor` disjoint pairs, then scan the smaller items and the
 larger items) in another order.
 
 ## References
 
-See Jeff Erickson, *Algorithms*, lecture notes, Lecture 13, §13.7.
+See Jeff Erickson, _Algorithms_, lecture notes, Lecture 13, §13.7.
 -/
 
 public section
@@ -460,7 +469,7 @@ private theorem terminalWeight (s : Play n) (a b : Fin n)
   omega
 
 /-- Every comparison tree that finds both extremal indices has a ranking on which it makes at
-least `⌈3n/2⌉ - 2` comparisons. -/
+least $`\lceil3n/2\rceil - 2` comparisons. -/
 theorem Solves.exists_min_max_le_cost {t : CompTree n (Fin n × Fin n)}
     (ht : t.Solves Set.univ fun σ a => (σ a.1 : ℕ) = 0 ∧ (σ a.2 : ℕ) + 1 = n) :
     ∃ σ : Equiv.Perm (Fin n), (3 * n + 1) / 2 - 2 ≤ t.cost ⇑σ := by
@@ -494,36 +503,38 @@ theorem Solves.exists_min_max_le_cost {t : CompTree n (Fin n × Fin n)}
 
 /-! ### The paired scan -/
 
-/-- One step of the paired scan with candidate `a` for the smallest item and candidate `b` for
-the largest item: compare `c` with `d`, then the smaller of the two with `a` and the larger of
-the two with `b`. The output is the pair of new candidates. -/
+/-- One step of the paired scan with candidate {lean}`a` for the smallest item and candidate
+{lean}`b` for the largest item: compare {lean}`c` with {lean}`d`, then the smaller of the two with
+{lean}`a` and the larger of the two with {lean}`b`. The output is the pair of new candidates. -/
 def minMaxStep (a b c d : Fin n) : CompTree n (Fin n × Fin n) :=
   node c d
     (node c a (node d b (leaf (c, b)) (leaf (c, d))) (node d b (leaf (a, b)) (leaf (a, d))))
     (node d a (node c b (leaf (d, b)) (leaf (d, c))) (node c b (leaf (a, b)) (leaf (a, c))))
 
-/-- A step of the paired scan has depth `3`: at most three comparisons on any input. -/
+/-- A step of the paired scan has depth $`3`: at most three comparisons on any input. -/
 @[simp]
 theorem depth_minMaxStep (a b c d : Fin n) : (minMaxStep a b c d).depth = 3 := by
   simp [minMaxStep]
 
-/-- The new candidate for the smallest item has a value at most those of `a`, `c` and `d`. -/
+/-- The new candidate for the smallest item has a value at most those of {lean}`a`, {lean}`c` and
+{lean}`d`. -/
 theorem eval_minMaxStep_fst_le {β : Type*} [LinearOrder β] (a b c d : Fin n) (x : Fin n → β) :
     x ((minMaxStep a b c d).eval x).1 ≤ x a ∧ x ((minMaxStep a b c d).eval x).1 ≤ x c ∧
       x ((minMaxStep a b c d).eval x).1 ≤ x d := by
   simp only [minMaxStep, eval_node, eval_leaf]
   split_ifs <;> refine ⟨?_, ?_, ?_⟩ <;> order
 
-/-- The new candidate for the largest item has a value at least those of `b`, `c` and `d`. -/
+/-- The new candidate for the largest item has a value at least those of {lean}`b`, {lean}`c` and
+{lean}`d`. -/
 theorem le_eval_minMaxStep_snd {β : Type*} [LinearOrder β] (a b c d : Fin n) (x : Fin n → β) :
     x b ≤ x ((minMaxStep a b c d).eval x).2 ∧ x c ≤ x ((minMaxStep a b c d).eval x).2 ∧
       x d ≤ x ((minMaxStep a b c d).eval x).2 := by
   simp only [minMaxStep, eval_node, eval_leaf]
   split_ifs <;> refine ⟨?_, ?_, ?_⟩ <;> order
 
-/-- The paired scan: starting with candidate `a` for the smallest item and candidate `b` for the
-largest item, apply `minMaxStep` to the pairs of `ps` in order. The output is the pair of final
-candidates. -/
+/-- The paired scan: starting with candidate {lean}`a` for the smallest item and candidate {lean}`b`
+for the largest item, apply {name}`minMaxStep` to the pairs of $`ps` in order. The output is the
+pair of final candidates. -/
 def scanMinMax (a b : Fin n) : List (Fin n × Fin n) → CompTree n (Fin n × Fin n)
   | [] => leaf (a, b)
   | p :: ps => (minMaxStep a b p.1 p.2).bind fun q => scanMinMax q.1 q.2 ps
@@ -540,7 +551,7 @@ theorem scanMinMax_cons (a b : Fin n) (p : Fin n × Fin n) (ps : List (Fin n × 
       (minMaxStep a b p.1 p.2).bind fun q => scanMinMax q.1 q.2 ps := by
   rw [scanMinMax]
 
-/-- The paired scan has depth `3 * ps.length`: at most three comparisons for each pair on any
+/-- The paired scan has depth {lean}`3 * ps.length`: at most three comparisons for each pair on any
 input. -/
 @[simp]
 theorem depth_scanMinMax (a b : Fin n) (ps : List (Fin n × Fin n)) :
@@ -552,15 +563,16 @@ theorem depth_scanMinMax (a b : Fin n) (ps : List (Fin n × Fin n)) :
       List.length_cons]
     omega
 
-/-- One step of the paired scan followed by the scan of `ps` has depth `3 * ps.length + 3`. This
-is the form that `simp` reaches after it rewrites with `scanMinMax_cons`. -/
+/-- One step of the paired scan followed by the scan of {lean}`ps` has depth
+{lean}`3 * ps.length + 3`. This is the form that {tactic}`simp` reaches after it rewrites with
+{name}`scanMinMax_cons`. -/
 @[simp]
 theorem depth_bind_scanMinMax (a b c d : Fin n) (ps : List (Fin n × Fin n)) :
     ((minMaxStep a b c d).bind fun q => scanMinMax q.1 q.2 ps).depth = 3 * ps.length + 3 := by
   rw [depth_bind _ _ fun q : Fin n × Fin n => depth_scanMinMax q.1 q.2 ps, depth_minMaxStep,
     Nat.add_comm]
 
-/-- The first output of the paired scan has a value at most those of `a` and of both items of
+/-- The first output of the paired scan has a value at most those of {lean}`a` and of both items of
 every pair. -/
 theorem eval_scanMinMax_fst_le {β : Type*} [LinearOrder β] (a b : Fin n)
     (ps : List (Fin n × Fin n)) (x : Fin n → β) :
@@ -575,8 +587,8 @@ theorem eval_scanMinMax_fst_le {β : Type*} [LinearOrder β] (a b : Fin n)
     obtain ⟨hq, hps⟩ := ih _ ((minMaxStep a b p.1 p.2).eval x).2
     exact ⟨hq.trans ha, ⟨hq.trans hc, hq.trans hd⟩, hps⟩
 
-/-- The second output of the paired scan has a value at least those of `b` and of both items of
-every pair. -/
+/-- The second output of the paired scan has a value at least those of {lean}`b` and of both items
+of every pair. -/
 theorem le_eval_scanMinMax_snd {β : Type*} [LinearOrder β] (a b : Fin n)
     (ps : List (Fin n × Fin n)) (x : Fin n → β) :
     x b ≤ x ((scanMinMax a b ps).eval x).2 ∧
@@ -590,8 +602,9 @@ theorem le_eval_scanMinMax_snd {β : Type*} [LinearOrder β] (a b : Fin n)
     obtain ⟨hq, hps⟩ := ih ((minMaxStep a b p.1 p.2).eval x).1 _
     exact ⟨hb.trans hq, ⟨hc.trans hq, hd.trans hq⟩, hps⟩
 
-/-- If every item is `a`, `b` or an item of a pair, and the value of `a` is at most that of `b`,
-then the paired scan returns an item of smallest value and an item of largest value. -/
+/-- If every item is {lean}`a`, {lean}`b` or an item of a pair, and the value of {lean}`a` is at
+most that of {lean}`b`, then the paired scan returns an item of smallest value and an item of
+largest value. -/
 private theorem forall_le_eval_scanMinMax {β : Type*} [LinearOrder β] (x : Fin n → β)
     {a b : Fin n} {ps : List (Fin n × Fin n)} (hab : x a ≤ x b)
     (hcover : ∀ e, e = a ∨ e = b ∨ ∃ p ∈ ps, e = p.1 ∨ e = p.2) :
@@ -605,9 +618,9 @@ private theorem forall_le_eval_scanMinMax {β : Type*} [LinearOrder β] (x : Fin
   · obtain rfl | rfl | ⟨p, hp, rfl | rfl⟩ := hcover e
     exacts [hab.trans hb, hb, (hps' p hp).1, (hps' p hp).2]
 
-/-- A tree solves the problem of finding an item of rank `0` and an item of rank `n - 1` on the
-rankings of `A` if and only if, on every ranking of `A`, its first output has a rank at most that
-of every item and its second output has a rank at least that of every item. -/
+/-- A tree solves the problem of finding an item of rank $`0` and an item of rank $`n - 1` on the
+rankings of {lean}`A` if and only if, on every ranking of {lean}`A`, its first output has a rank at
+most that of every item and its second output has a rank at least that of every item. -/
 theorem solves_min_max_iff {t : CompTree n (Fin n × Fin n)} {A : Set (Equiv.Perm (Fin n))} :
     (t.Solves A fun σ p => (σ p.1 : ℕ) = 0 ∧ (σ p.2 : ℕ) + 1 = n) ↔
       ∀ σ ∈ A, (∀ e, σ (t.eval ⇑σ).1 ≤ σ e) ∧ ∀ e, σ e ≤ σ (t.eval ⇑σ).2 := by
@@ -624,10 +637,10 @@ theorem solves_min_max_iff {t : CompTree n (Fin n × Fin n)} {A : Set (Equiv.Per
     simp only [Equiv.apply_symm_apply] at h0 h1
     omega
 
-/-- For `2 k ≤ n` there is a list of `k` pairs of items such that the paired scan of that list
-has depth `3 k`, and, started with candidates `a` and `b` such that `a`
-has a rank at most that of `b`, returns an item of smallest rank and an item of largest rank
-whenever every item other than `a` and `b` is smaller than `2 k`. -/
+/-- For $`2 k \le n` there is a list of {lean}`k` pairs of items such that the paired scan of that
+list has depth $`3 k`, and, started with candidates $`a` and $`b` such that $`a` has a rank at most
+that of $`b`, returns an item of smallest rank and an item of largest rank whenever every item other
+than $`a` and $`b` is smaller than $`2 k`. -/
 private theorem exists_scanMinMax (k : ℕ) (h : 2 * k ≤ n) :
     ∃ ps : List (Fin n × Fin n), (∀ a b, (scanMinMax a b ps).depth = 3 * k) ∧
       ∀ (σ : Equiv.Perm (Fin n)) {a b : Fin n}, σ a ≤ σ b →
@@ -645,8 +658,8 @@ private theorem exists_scanMinMax (k : ℕ) (h : 2 * k ≤ n) :
     simp only [Fin.ext_iff]
     omega
 
-/-- For an odd number `2 k + 1` of items, some comparison tree of depth at most `3 k` finds an
-item of rank `0` and an item of rank `2 k` on every ranking. -/
+/-- For an odd number $`2 k + 1` of items, some comparison tree of depth at most $`3 k` finds an
+item of rank $`0` and an item of rank $`2 k` on every ranking. -/
 private theorem exists_solves_min_max_odd (k : ℕ) :
     ∃ t : CompTree (2 * k + 1) (Fin (2 * k + 1) × Fin (2 * k + 1)),
       (t.Solves Set.univ fun σ p => (σ p.1 : ℕ) = 0 ∧ (σ p.2 : ℕ) + 1 = 2 * k + 1) ∧
@@ -659,8 +672,8 @@ private theorem exists_solves_min_max_odd (k : ℕ) :
   · rw [Fin.lt_def, Fin.val_last] at he
     exact Or.inr (Or.inr he)
 
-/-- For an even number `2 k + 2` of items, some comparison tree of depth at most `3 k + 1` finds
-an item of rank `0` and an item of rank `2 k + 1` on every ranking. -/
+/-- For an even number $`2 k + 2` of items, some comparison tree of depth at most $`3 k + 1` finds
+an item of rank $`0` and an item of rank $`2 k + 1` on every ranking. -/
 private theorem exists_solves_min_max_even (k : ℕ) :
     ∃ t : CompTree (2 * k + 2) (Fin (2 * k + 2) × Fin (2 * k + 2)),
       (t.Solves Set.univ fun σ p => (σ p.1 : ℕ) = 0 ∧ (σ p.2 : ℕ) + 1 = 2 * k + 2) ∧
@@ -682,8 +695,9 @@ private theorem exists_solves_min_max_even (k : ℕ) :
     rcases hcover e with he | he | he
     exacts [Or.inr (Or.inl he), Or.inl he, Or.inr (Or.inr he)]
 
-/-- The upper bound for finding both extremal items: for `n ≥ 1` some comparison tree of depth at
-most `⌈3n/2⌉ - 2` finds an item of rank `0` and an item of rank `n - 1` on every ranking. -/
+/-- The upper bound for finding both extremal items: for $`n \ge 1` some comparison tree of depth at
+most $`\lceil3n/2\rceil - 2` finds an item of rank $`0` and an item of rank $`n - 1` on every
+ranking. -/
 theorem exists_solves_min_max_depth_le (hn : 1 ≤ n) :
     ∃ t : CompTree n (Fin n × Fin n),
       (t.Solves Set.univ fun σ p => (σ p.1 : ℕ) = 0 ∧ (σ p.2 : ℕ) + 1 = n) ∧
@@ -696,9 +710,9 @@ theorem exists_solves_min_max_depth_le (hn : 1 ≤ n) :
 
 end CompTree
 
-/-- Finding both an item of rank `0` and an item of rank `n - 1` among `n ≥ 1` items takes
-exactly `⌈3n/2⌉ - 2` comparisons in the worst case, written `(3 * n + 1) / 2 - 2`. See
-Erickson, Lecture 13, §13.7. -/
+/-- Finding both an item of rank $`0` and an item of rank $`n - 1` among $`n \ge 1` items takes
+exactly $`\lceil3n/2\rceil - 2` comparisons in the worst case, written $`(3 \cdot n + 1) / 2 - 2`.
+See Erickson, Lecture 13, §13.7. -/
 theorem isComparisonComplexity_min_max {n : ℕ} (hn : 1 ≤ n) :
     IsComparisonComplexity (Set.univ : Set (Equiv.Perm (Fin n)))
       (fun σ (p : Fin n × Fin n) => (σ p.1 : ℕ) = 0 ∧ (σ p.2 : ℕ) + 1 = n)

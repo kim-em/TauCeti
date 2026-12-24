@@ -15,36 +15,40 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Combinatorics.Enumerative.Catalan.Determinant
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hankel determinants of the Catalan numbers
 
-The Hankel determinant of the shifted Catalan numbers `C_(k + β)` of size `n` is the case
-`α i = i + β` of the Gessel–Viennot determinant `TauCeti.det_catalan_add`. Over a field of
-characteristic zero it is
+The Hankel determinant of the shifted Catalan numbers $`C_{k + \beta}` of size $`n` is the case
+$`\alpha i = i + \beta` of the Gessel–Viennot determinant {name}`TauCeti.det_catalan_add`. Over a
+field of characteristic zero it is
 
-  `det (C_(i + j + β))_{i, j < n} = ∏_{k < β} (2n + 2k)! k! / ((2k)! (2n + k)!)`.
+  $`\det (C_{i + j + \beta})_{i, j < n} = \prod_{k < \beta} (2n + 2k)! k! / ((2k)! (2n + k)!)`.
 
-For the shifts `β = 0, 1, 2` this gives the classical values `1`, `1` and `n + 1`, which hold
-over every commutative ring because the determinants are integers.
+For the shifts $`\beta = 0, 1, 2` this gives the classical values $`1`, $`1` and $`n + 1`, which
+hold over every commutative ring because the determinants are integers.
 
 ## Main statements
 
-* `TauCeti.hankelDet_catalan_add`: the Hankel determinant of `C_(k + β)` over a field of
-  characteristic zero, as a product of `β` factors.
-* `TauCeti.hankelDet_catalan`: `det (C_(i + j))_{i, j < n} = 1`.
-* `TauCeti.hankelDet_catalan_add_one`: `det (C_(i + j + 1))_{i, j < n} = 1`.
-* `TauCeti.hankelDet_catalan_add_two`: `det (C_(i + j + 2))_{i, j < n} = n + 1`.
+* {forward}`TauCeti.hankelDet_catalan_add`: the Hankel determinant of $`C_{k + \beta}` over a field
+  of characteristic zero, as a product of $`\beta` factors.
+* {forward}`TauCeti.hankelDet_catalan`: $`\det (C_{i + j})_{i, j < n} = 1`.
+* {forward}`TauCeti.hankelDet_catalan_add_one`: $`\det (C_{i + j + 1})_{i, j < n} = 1`.
+* {forward}`TauCeti.hankelDet_catalan_add_two`: $`\det (C_{i + j + 2})_{i, j < n} = n + 1`.
 
 ## Implementation notes
 
-With `α i = i + β`, the factor `∏_{i < j} (α j - α i)` of `TauCeti.det_catalan_add` is the
-superfactorial `0! 1! ... (n - 1)!`. With `Φ i = (2i)! / (i! (i + n)!)`, the factor of row `i` is
-then `Φ (β + i) / Φ i`, so the product over `i < n` telescopes to `∏_{k < β} Φ (n + k) / Φ k`.
+With $`\alpha i = i + \beta`, the factor $`\prod_{i < j} (\alpha j - \alpha i)` of
+{name}`TauCeti.det_catalan_add` is the superfactorial $`0! \, 1! \cdots (n - 1)!`. With
+$`\Phi i = (2i)! / (i! (i + n)!)`, the factor of row $`i` is then $`\Phi (\beta + i) / \Phi i`, so
+the product over $`i < n` telescopes to $`\prod_{k < \beta} \Phi (n + k) / \Phi k`.
 
 ## References
 
-* C. Krattenthaler, *Determinants of (generalised) Catalan numbers*, arXiv:0709.3044v1 (2007);
+* C. Krattenthaler, _Determinants of (generalised) Catalan numbers_, arXiv:0709.3044v1 (2007);
   J. Statist. Plann. Inference 140 (2010), 2260–2270: (1.1)–(1.3) (p. 2) and Remark (a) after
   Theorem 3 (p. 4).
 -/
@@ -59,8 +63,9 @@ section Field
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The Hankel determinant of `C_(k + β)` is the product of `TauCeti.det_catalan_add` for
-`α i = i + β`, with the factor `∏_{i < j} (α j - α i)` written as `∏_{i < n} i!`. -/
+/-- The Hankel determinant of $`C_{k + \beta}` is the product of {name}`TauCeti.det_catalan_add` for
+$`\alpha i = i + \beta`, with the factor $`\prod_{i < j} (\alpha j - \alpha i)` written as
+$`\prod_{i < n} i!`. -/
 private theorem hankelDet_catalan_add_eq_prod_range (β n : ℕ) :
     hankelDet (fun k => (catalan (k + β) : K)) n =
       ∏ i ∈ range n, ((i ! * (i + n)! * (2 * (i + β))! : ℕ) : K) /
@@ -85,8 +90,8 @@ private theorem hankelDet_catalan_add_eq_prod_range (β n : ℕ) :
   push_cast
   ring
 
-/-- **Hankel determinants of the shifted Catalan numbers.** Over a field of characteristic zero,
-`det (C_(i + j + β))_{i, j < n} = ∏_{k < β} (2n + 2k)! k! / ((2k)! (2n + k)!)`. -/
+/-- *Hankel determinants of the shifted Catalan numbers.* Over a field of characteristic zero,
+$`\det (C_{i + j + \beta})_{i, j < n} = \prod_{k < \beta} (2n + 2k)! k! / ((2k)! (2n + k)!)`. -/
 theorem hankelDet_catalan_add (β n : ℕ) :
     hankelDet (fun k => (catalan (k + β) : K)) n =
       ∏ k ∈ range β, (((2 * n + 2 * k)! * k ! : ℕ) : K) / (((2 * k)! * (2 * n + k)! : ℕ) : K) := by
@@ -121,8 +126,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The Hankel determinants of `C_(k + β)` are integers: their value over `ℚ` is their value over
-every commutative ring. -/
+/-- The Hankel determinants of $`C_{k + \beta}` are integers: their value over $`\mathbb{Q}` is
+their value over every commutative ring. -/
 private theorem hankelDet_catalan_add_eq_intCast {β n : ℕ} {c : ℤ}
     (h : hankelDet (fun k => (catalan (k + β) : ℚ)) n = c) :
     hankelDet (fun k => (catalan (k + β) : R)) n = c := by
@@ -130,23 +135,23 @@ private theorem hankelDet_catalan_add_eq_intCast {β n : ℕ} {c : ℤ}
     Int.cast_injective (α := ℚ) (by simpa using h)
   simpa using congrArg (Int.cast : ℤ → R) hZ
 
-/-- **The Hankel determinants of the Catalan numbers are `1`:** `det (C_(i + j))_{i, j < n} = 1`
+/-- *The Hankel determinants of the Catalan numbers are $`1`:* $`\det (C_{i + j})_{i, j < n} = 1`
 over every commutative ring. -/
 @[simp]
 theorem hankelDet_catalan (n : ℕ) : hankelDet (fun k => (catalan k : R)) n = 1 := by
   simpa using hankelDet_catalan_add_eq_intCast (R := R) (β := 0) (c := 1)
     (by simpa using hankelDet_catalan_add (K := ℚ) 0 n)
 
-/-- **The Hankel determinants of the shifted Catalan numbers `C_(k + 1)` are `1`:**
-`det (C_(i + j + 1))_{i, j < n} = 1` over every commutative ring. -/
+/-- *The Hankel determinants of the shifted Catalan numbers $`C_{k + 1}` are $`1`:*
+$`\det (C_{i + j + 1})_{i, j < n} = 1` over every commutative ring. -/
 @[simp]
 theorem hankelDet_catalan_add_one (n : ℕ) :
     hankelDet (fun k => (catalan (k + 1) : R)) n = 1 := by
   simpa using hankelDet_catalan_add_eq_intCast (R := R) (β := 1) (c := 1)
     (by simpa [div_self, Nat.factorial_ne_zero] using hankelDet_catalan_add (K := ℚ) 1 n)
 
-/-- **The Hankel determinants of the shifted Catalan numbers `C_(k + 2)`:**
-`det (C_(i + j + 2))_{i, j < n} = n + 1` over every commutative ring. -/
+/-- *The Hankel determinants of the shifted Catalan numbers $`C_{k + 2}`:*
+$`\det (C_{i + j + 2})_{i, j < n} = n + 1` over every commutative ring. -/
 @[simp]
 theorem hankelDet_catalan_add_two (n : ℕ) :
     hankelDet (fun k => (catalan (k + 2) : R)) n = n + 1 := by

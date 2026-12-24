@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Hypergraph.PairColor.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining coherent pair colors by Boolean tests
 
-`PairColorSystem.refine` retains an existing pair color and records a family of Boolean tests
-in both orientations. Recording the reversed tests as well preserves palette reversal even
-when the tests are directed. Equal refined colors therefore imply equal original colors and
-agreement on every test. For finitely many tests, the palette grows by a factor of four per test.
+{forward (full := TauCeti.PairColorSystem.refine)}`PairColorSystem.refine` retains an existing pair
+color and records a family of Boolean tests in both orientations. Recording the reversed tests as
+well preserves palette reversal even when the tests are directed. Equal refined colors therefore
+imply equal original colors and agreement on every test. For finitely many tests, the palette grows
+by a factor of four per test.
 
 This construction lets a lower skeleton distinguish selected pair subgraphs without changing
 its vertex cells, as needed when refining along subpolyad irregularity witnesses.

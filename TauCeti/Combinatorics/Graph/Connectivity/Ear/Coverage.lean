@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 import Mathlib.Order.Disjointed
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Vertex and edge coverage for ear decompositions
 
@@ -18,7 +20,7 @@ multigraph and that the new parts introduced by distinct ears are disjoint. It p
 coverage and disjointness as an equivalence that retains the unique ear index of every
 non-initial edge.
 
-This is the edge-partition form of the coverage property in R. Diestel, *Graph Theory*, 6th ed.,
+This is the edge-partition form of the coverage property in R. Diestel, _Graph Theory_, 6th ed.,
 Graduate Texts in Mathematics 173, Springer, 2025, Section 3.1.
 -/
 
@@ -32,7 +34,7 @@ namespace Graph.EarDecomposition
 
 variable {α : Type u} {β : Type v} {G H : Graph α β}
 
-/-! ### Vertex and edge coverage -/
+/-! ## Vertex and edge coverage -/
 
 private theorem set_graphAfter_eq_union_biUnion {γ : Type*} (d : G.EarDecomposition H)
     (f : Graph α β → Set γ)
@@ -60,7 +62,7 @@ private theorem set_graphAfter_eq_union_biUnion {γ : Type*} (d : G.EarDecomposi
           · exact Or.inl (Or.inr ⟨j, Fin.castSucc_lt_castSucc_iff.mpr hjk, hxj⟩)
           · exact Or.inr hxj
 
-/-- The actual vertices of the `i`-th stage graph are those of the initial graph together with
+/-- The actual vertices of the {lean}`i`-th stage graph are those of the initial graph together with
 those traced by the preceding ears. -/
 theorem vertexSet_graphAfter_eq_union_biUnion (d : G.EarDecomposition H)
     (i : Fin (d.length + 1)) :
@@ -76,8 +78,8 @@ theorem vertexSet_eq_union_iUnion (d : G.EarDecomposition H) :
   rw [← congrArg vertexSet d.graphAfter_last, d.vertexSet_graphAfter_eq_union_biUnion]
   simp [Fin.castSucc_lt_last]
 
-/-- The actual edges of the `i`-th stage graph are those of the initial graph together with those
-traced by the preceding ears. -/
+/-- The actual edges of the {lean}`i`-th stage graph are those of the initial graph together with
+those traced by the preceding ears. -/
 theorem edgeSet_graphAfter_eq_union_biUnion (d : G.EarDecomposition H)
     (i : Fin (d.length + 1)) :
     E(d.graphAfter i) =

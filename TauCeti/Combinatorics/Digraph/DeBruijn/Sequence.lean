@@ -8,35 +8,42 @@ module
 public import TauCeti.Combinatorics.Digraph.DeBruijn.Enumeration
 public import TauCeti.Combinatorics.Digraph.DeBruijn.Walk
 public import TauCeti.Combinatorics.Words.DeBruijn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Bruijn sequences as Eulerian circuits
 
-A walk in the de Bruijn graph on words of length `n` is determined by its source and the letters
-it appends (`TauCeti.Combinatorics.Digraph.DeBruijn.Walk`). The arrow traversed at step `i` is
-the word of length `n + 1` at positions `i, …, i + n` of the source followed by the letters of
-the walk.
+A walk in the de Bruijn graph on words of length $`n` is determined by its source and the letters it
+appends ({module}`TauCeti.Combinatorics.Digraph.DeBruijn.Walk`). The arrow traversed at step $`i` is
+the word of length $`n + 1` at positions $`i, \ldots, i + n` of the source followed by the letters
+of the walk.
 
-For a closed walk this reads cyclically: if the letters of a closed walk spell the word `w` of
-length `N`, its arrows are the cyclic factors of length `n + 1` of `w`, in order up to a rotation.
-So the closed walk is an Eulerian circuit exactly when `i ↦ cyclicFactor w (n + 1) i` is a
-bijection onto the words of length `n + 1`, that is, when every word of length `n + 1` occurs
-exactly once as a cyclic factor of `w`. These are the de Bruijn sequences of order `n + 1`.
-Over a nonempty alphabet, reading letters therefore matches the Eulerian circuits of the de Bruijn
-graph, with their base vertex, with these words (`eulerianCircuitEquiv`), and the circuit count of
-`TauCeti.Combinatorics.Digraph.DeBruijn.Enumeration` gives `(k!) ^ (k ^ n)` of them on `k` letters
-(`card_bijective_cyclicFactor`). The count also holds for the empty alphabet, where it is checked
-directly: the only such word is the empty word, and `0! ^ 0 ^ n = 1`. Positions are counted from
-the start of `w`, so a word and its rotations are counted separately. On the alphabet `Fin k`
-these words are the de Bruijn sequences `TauCeti.IsDeBruijn`, so for every order `n ≥ 1` there
-are `(k!) ^ (k ^ (n - 1))` de Bruijn sequences of order `n` on `k` letters
-(`TauCeti.card_isDeBruijn`), including the empty word when `k = 0`.
+For a closed walk this reads cyclically: if the letters of a closed walk spell the word $`w` of
+length $`N`, its arrows are the cyclic factors of length $`n + 1` of $`w`, in order up to a
+rotation. So the closed walk is an Eulerian circuit exactly when
+{forward_lean (ns := TauCeti.DeBruijn)}`fun i => cyclicFactor w (n + 1) i` is a bijection onto the
+words of length $`n + 1`, that is, when every word of length $`n + 1` occurs exactly once as a
+cyclic factor of $`w`. These are the de Bruijn sequences of order $`n + 1`. Over a nonempty
+alphabet, reading letters therefore matches the Eulerian circuits of the de Bruijn graph, with their
+base vertex, with these words
+({forward (full := TauCeti.DeBruijn.eulerianCircuitEquiv)}`eulerianCircuitEquiv`), and the circuit
+count of {module}`TauCeti.Combinatorics.Digraph.DeBruijn.Enumeration` gives $`(k!)^{k^n}` of them on
+$`k` letters
+({forward (full := TauCeti.DeBruijn.card_bijective_cyclicFactor)}`card_bijective_cyclicFactor`). The
+count also holds for the empty alphabet, where it is checked directly: the only such word is the
+empty word, and $`0!^{0^n} = 1`. Positions are counted from the start of $`w`, so a word and its
+rotations are counted separately. On the alphabet {forward_lean}`Fin k` these words are the de
+Bruijn sequences {name}`TauCeti.IsDeBruijn`, so for every order $`n \ge 1` there are
+$`(k!)^{k^{n - 1}}` de Bruijn sequences of order $`n` on $`k` letters
+({forward}`TauCeti.card_isDeBruijn`), including the empty word when $`k = 0`.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of 1 February 2013, Example 10.8,
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of 1 February 2013, Example 10.8,
   pp. 195–197, and Corollary 10.11, p. 198, for two letters.
-* T. van Aardenne-Ehrenfest and N. G. de Bruijn, *Circuits and trees in oriented linear graphs*,
+* T. van Aardenne-Ehrenfest and N. G. de Bruijn, _Circuits and trees in oriented linear graphs_,
   Simon Stevin 28 (1951), 203–217, for any number of letters.
 -/
 
@@ -48,11 +55,11 @@ namespace TauCeti.DeBruijn
 
 variable {α : Type*} {n : ℕ}
 
-/-! The shift `N * n - n` below is the position `-n` modulo `N`: a register reached on a closed
-walk whose letters spell `w`, of length `N`, holds the `n` letters of `w` cyclically preceding
-the current position. -/
+/-! The shift $`N \cdot n - n` below is the position $`-n` modulo $`N`: a register reached on a
+closed walk whose letters spell $`w`, of length $`N`, holds the $`n` letters of $`w` cyclically
+preceding the current position. -/
 
-/-- Adding `N * n - n` is subtracting `n`, modulo `N`. -/
+/-- Adding $`N \cdot n - n` is subtracting {lean}`n`, modulo {lean}`N`. -/
 private theorem add_mul_sub_mod {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : n ≤ m) :
     (m + (N * n - n)) % N = (m - n) % N := by
   have : m + (N * n - n) = (m - n) + n * N := by
@@ -61,9 +68,9 @@ private theorem add_mul_sub_mod {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : n ≤ m) 
     omega
   rw [this, Nat.add_mul_mod_self_right]
 
-/-- If reading `w` brings the register back to `s`, then the register `s` followed by `w` is the
-periodic continuation of `w` read from position `-n`. For the positions inside `s`, closedness
-moves the position `N` steps on. -/
+/-- If reading {lean}`w` brings the register back to {lean}`s`, then the register {lean}`s` followed
+by {lean}`w` is the periodic continuation of {lean}`w` read from position $`-n`. For the positions
+inside {lean}`s`, closedness moves the position {lean}`N` steps on. -/
 private theorem getElem_ofFn_append_ofFn {N : ℕ} (hN : 0 < N) {s : Fin n → α}
     {w : Fin N → α} (h : (List.ofFn w).foldl step s = s) (m : ℕ) (hm : m < n + N) :
     (List.ofFn s ++ List.ofFn w)[m]'(by simpa) =
@@ -82,7 +89,7 @@ private theorem getElem_ofFn_append_ofFn {N : ℕ} (hN : 0 < N) {s : Fin n → �
     rw [Nat.add_assoc, Nat.add_mod_left]
 termination_by n + N - m
 
-/-- Reading `w` from its last `n` letters, read cyclically, returns to them. -/
+/-- Reading {lean}`w` from its last {lean}`n` letters, read cyclically, returns to them. -/
 private theorem foldl_step_ofFn_eq_self {N : ℕ} (hN : 0 < N) (w : Fin N → α) :
     (List.ofFn w).foldl step (fun j : Fin n ↦ w ⟨(j + (N * n - n)) % N, Nat.mod_lt _ hN⟩) =
       fun j : Fin n ↦ w ⟨(j + (N * n - n)) % N, Nat.mod_lt _ hN⟩ := by
@@ -99,9 +106,9 @@ private theorem foldl_step_ofFn_eq_self {N : ℕ} (hN : 0 < N) (w : Fin N → α
     congr 2
     rw [Nat.add_assoc, Nat.add_mod_left]
 
-/-- A closed walk in the de Bruijn graph whose letters spell the word `w` is an Eulerian circuit
-exactly when the cyclic factors of length `n + 1` of `w` are all the words of length `n + 1`,
-each once. -/
+/-- A closed walk in the de Bruijn graph whose letters spell the word {lean}`w` is an Eulerian
+circuit exactly when the cyclic factors of length $`n + 1` of {lean}`w` are all the words of length
+$`n + 1`, each once. -/
 theorem isEulerianCircuit_iff_bijective_cyclicFactor {s : Fin n → α} (c : ArrowWalk Hom s s)
     {N : ℕ} {w : Fin N → α} (hc : letters c = List.ofFn w) :
     c.IsEulerianCircuit ↔ Bijective (cyclicFactor w (n + 1)) := by
@@ -126,8 +133,8 @@ theorem isEulerianCircuit_iff_bijective_cyclicFactor {s : Fin n → α} (c : Arr
         Nat.add_right_comm]
   rw [he, e.bijective_comp]
 
-/-- Reading `w` returns to the register `s` exactly when `s` holds the last `n` letters of `w`,
-read cyclically. -/
+/-- Reading {lean}`w` returns to the register {lean}`s` exactly when {lean}`s` holds the last
+{lean}`n` letters of {lean}`w`, read cyclically. -/
 private theorem foldl_step_ofFn_eq_self_iff {N : ℕ} (hN : 0 < N) {s : Fin n → α}
     {w : Fin N → α} :
     (List.ofFn w).foldl step s = s ↔
@@ -140,14 +147,14 @@ section Count
 
 variable [Fintype α]
 
-/-- An Eulerian circuit reads one letter for each of the `k ^ (n + 1)` arrows. -/
+/-- An Eulerian circuit reads one letter for each of the $`k^{n + 1}` arrows. -/
 private theorem length_letters_of_isEulerianCircuit {s : Fin n → α} {c : ArrowWalk Hom s s}
     (hc : c.IsEulerianCircuit) : (letters c).length = Fintype.card α ^ (n + 1) := by
   classical
   rw [length_letters, hc.length_eq_card, Fintype.card_congr arrowEquivWord]
   simp
 
-/-- The letters of an Eulerian circuit, as a word of length `N = k ^ (n + 1)`. -/
+/-- The letters of an Eulerian circuit, as a word of length $`N = k^{n + 1}`. -/
 private def circuitWord {N : ℕ} (hN : Fintype.card α ^ (n + 1) = N) {s : Fin n → α}
     {c : ArrowWalk Hom s s} (hc : c.IsEulerianCircuit) (i : Fin N) : α :=
   (letters c)[i.val]'(by rw [length_letters_of_isEulerianCircuit hc, hN]; exact i.isLt)
@@ -158,10 +165,10 @@ private theorem ofFn_circuitWord {N : ℕ} (hN : Fintype.card α ^ (n + 1) = N) 
   List.ext_getElem (by rw [length_letters_of_isEulerianCircuit hc, hN, List.length_ofFn])
     fun _ _ _ ↦ by simp [circuitWord]
 
-/-- Over a nonempty alphabet of `k` letters, reading the letters of an Eulerian circuit of the
-de Bruijn graph on words of length `n` is a bijection from these circuits, with their base
-vertex, onto the words `w` of length `N = k ^ (n + 1)` whose cyclic factors of length `n + 1`
-are the words of length `n + 1`, each once. The base vertex is the last `n` letters of `w`, read
+/-- Over a nonempty alphabet of $`k` letters, reading the letters of an Eulerian circuit of the de
+Bruijn graph on words of length {lean}`n` is a bijection from these circuits, with their base
+vertex, onto the words $`w` of length $`N = k^{n + 1}` whose cyclic factors of length $`n + 1` are
+the words of length $`n + 1`, each once. The base vertex is the last {lean}`n` letters of $`w`, read
 cyclically. -/
 noncomputable def eulerianCircuitEquiv [Nonempty α] {N : ℕ}
     (hN : Fintype.card α ^ (n + 1) = N) :
@@ -206,8 +213,9 @@ theorem letters_eulerianCircuitEquiv_symm_apply [Nonempty α] {N : ℕ}
     letters ((eulerianCircuitEquiv hN).symm w).2.val = List.ofFn w.val := by
   rw [← ofFn_eulerianCircuitEquiv_apply hN, Equiv.apply_symm_apply]
 
-/-- The base vertex of the Eulerian circuit assigned to a word `w` of length `N` is the cyclic
-factor of length `n` of `w` at position `-n`: the last `n` letters of `w`, read cyclically. -/
+/-- The base vertex of the Eulerian circuit assigned to a word {lean}`w` of length {lean}`N` is the
+cyclic factor of length {lean}`n` of {lean}`w` at position $`-n`: the last {lean}`n` letters of
+{lean}`w`, read cyclically. -/
 @[simp]
 theorem fst_eulerianCircuitEquiv_symm_apply [Nonempty α] {N : ℕ}
     (hN : Fintype.card α ^ (n + 1) = N)
@@ -221,8 +229,8 @@ theorem fst_eulerianCircuitEquiv_symm_apply [Nonempty α] {N : ℕ}
   funext j
   simp only [cyclicFactor_apply, Nat.add_comm ((N * n - n) % N), Nat.add_mod_mod]
 
-/-- The words of length `N = k ^ (n + 1)` on `k` letters whose cyclic factors of length `n + 1`
-are the words of length `n + 1`, each once, number `(k!) ^ (k ^ n)`. -/
+/-- The words of length $`N = k^{n + 1}` on $`k` letters whose cyclic factors of length $`n + 1`
+are the words of length $`n + 1`, each once, number $`(k!)^{k^n}`. -/
 theorem card_bijective_cyclicFactor {N : ℕ} (hN : Fintype.card α ^ (n + 1) = N) :
     Nat.card {w : Fin N → α // Bijective (cyclicFactor w (n + 1))} =
       (Fintype.card α).factorial ^ (Fintype.card α ^ n) := by
@@ -240,8 +248,8 @@ end TauCeti.DeBruijn
 
 namespace TauCeti
 
-/-- **The number of de Bruijn sequences** (van Aardenne-Ehrenfest and de Bruijn). For `n ≥ 1`
-there are `(k!) ^ (k ^ (n - 1))` de Bruijn sequences of order `n` on `k` letters, counted as
+/-- *The number of de Bruijn sequences* (van Aardenne-Ehrenfest and de Bruijn). For $`n \ge 1` there
+are $`(k!)^{k^{n - 1}}` de Bruijn sequences of order {lean}`n` on {lean}`k` letters, counted as
 words, so that the rotations of a sequence are counted separately. -/
 theorem card_isDeBruijn (k : ℕ) {n : ℕ} (hn : 1 ≤ n) :
     Nat.card {s : Fin (k ^ n) → Fin k // IsDeBruijn k n s} = k.factorial ^ (k ^ (n - 1)) := by

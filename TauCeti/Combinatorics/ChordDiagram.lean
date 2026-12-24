@@ -53,8 +53,8 @@ noncrossing consequence of planarity in that one-vertex case. For perfect matchi
 
 ## Main definitions
 
-* `Equiv.Perm.IsNoncrossingMatching σ`: no two chords $`\{a, \sigma(a)\}` and $`\{b, \sigma(b)\}` of
-  $`\sigma` interleave.
+* {forward_lean}`Equiv.Perm.IsNoncrossingMatching σ`: no two chords $`\{a, \sigma(a)\}` and
+  $`\{b, \sigma(b)\}` of $`\sigma` interleave.
 
 ## Main results
 

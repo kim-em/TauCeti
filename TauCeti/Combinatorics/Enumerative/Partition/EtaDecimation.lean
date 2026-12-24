@@ -7,43 +7,52 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.Partition.Progression
 import TauCeti.Algebra.Ring.Int.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating eta decimation of the partition series
 
-Let `ℓ` be prime to `6`, put `m = (ℓ ^ 2 - 1) / 24`, and let `P(X) = ∏_{n ≥ 1} (1 - Xⁿ)` be
-Euler's product, whose inverse is the partition series `∑ p(n) Xⁿ`. The series
-`TauCeti.etaRatioSeries R ℓ = X ^ m P(X ^ (ℓ ^ 2)) / P(X)` is the formal product of the
-eta quotient `η(ℓ² τ) / η(τ) = q ^ m ∏ (1 - q ^ (ℓ² n)) / ∏ (1 - q ^ n)`. Writing
-`U = PowerSeries.cartier R ℓ 0` for the operator keeping the coefficients at multiples of `ℓ`,
-Watson's sequence `TauCeti.etaDecimation R ℓ` is
+Let $`\mathcal{l}` be prime to $`6`, put $`m = (\mathcal{l}^2 - 1) / 24`, and let
+$`P(X) = \prod_{n \ge 1} (1 - X^n)` be Euler's product, whose inverse is the partition series
+$`\sum p(n) X^n`. The series {forward}`TauCeti.etaRatioSeries` of R and ℓ,
+$`X^m P(X^{\mathcal{l}^2}) / P(X)` is the formal product of the eta quotient
+$`\eta(\mathcal{l}^2 \tau) / \eta(\tau) = q^m \prod (1 - q^{\mathcal{l}^2 n}) / \prod (1 - q^n)`.
+Writing $`U =` {forward_lean (ns := TauCeti)}`PowerSeries.cartier R ℓ 0` for the operator keeping
+the coefficients at multiples of $`\mathcal{l}`, Watson's sequence {forward}`TauCeti.etaDecimation`
+of R and ℓ is
 
-`L₀ = 1`, `L_{2a+1} = U (φ L_{2a})`, `L_{2a+2} = U L_{2a+1}`,
+$`L_0 = 1`, $`L_{2a+1} = U(\varphi L_{2a})`, $`L_{2a+2} = U L_{2a+1}`,
 
 alternating a multiplication by the eta quotient with each extraction.
 
-For `1 < ℓ ≤ 23` (that is, `ℓ ∈ {5, 7, 11, 13, 17, 19, 23}`) every term `L_r` with `r ≥ 1` is
-`X` times an Euler
-factor times the series `F_{ℓ^r} = ∑ₙ p(ℓ ^ r n + δ_r) Xⁿ` of
-`Nat.Partition.progressionGenFun`, whose offset `δ_r` inverts `24` modulo `ℓ ^ r`:
+For $`1 < \mathcal{l} \le 23` (that is, $`\mathcal{l} \in \{5, 7, 11, 13, 17, 19, 23\}`) every term
+$`L_r` with $`r \ge 1` is $`X` times an Euler factor times the series
+$`F_{\mathcal{l}^r} = \sum_n p(\mathcal{l}^r n + \delta_r) X^n` of
+{name}`Nat.Partition.progressionGenFun`, whose offset $`\delta_r` inverts $`24` modulo
+$`\mathcal{l}^r`:
 
-* `etaDecimation_two_mul_add_one_eq`: `L_{2a+1} = X P(X ^ ℓ) F_{ℓ^(2a+1)}`;
-* `etaDecimation_two_mul_add_two_eq`: `L_{2a+2} = X P(X) F_{ℓ^(2a+2)}`.
+* {forward (full := TauCeti.etaDecimation_two_mul_add_one_eq)}`etaDecimation_two_mul_add_one_eq`:
+  $`L_{2a+1} = X P(X^{\mathcal{l}}) F_{\mathcal{l}^{2a+1}}`;
+* {forward (full := TauCeti.etaDecimation_two_mul_add_two_eq)}`etaDecimation_two_mul_add_two_eq`:
+  $`L_{2a+2} = X P(X) F_{\mathcal{l}^{2a+2}}`.
 
-The offsets are explicit: `24 δ = 1 + (24 - ℓ) ℓ ^ r` for odd `r` and `24 δ = 1 + 23 ℓ ^ r` for
-even `r ≥ 2`, so each extraction moves the offset to the inverse of `24` at the next power. For
-`ℓ = 5, 7, 11`, Watson and Atkin prove Ramanujan's congruences modulo powers of `ℓ` by bounding the
-`ℓ`-adic valuations of the coefficients of `L_r`; these identities turn such bounds into
-divisibility of the partition numbers `p(ℓ ^ r n + δ_r)`. For `ℓ ≥ 25` the exponent `m` exceeds
-`ℓ`, so the coefficient of `X` in `L₁` vanishes and the identities above fail.
+The offsets are explicit: $`24 \delta = 1 + (24 - \mathcal{l}) \mathcal{l}^r` for odd $`r` and
+$`24 \delta = 1 + 23 \mathcal{l}^r` for even $`r \ge 2`, so each extraction moves the offset to the
+inverse of $`24` at the next power. For $`\mathcal{l} = 5, 7, 11`, Watson and Atkin prove
+Ramanujan's congruences modulo powers of $`\mathcal{l}` by bounding the $`\mathcal{l}`-adic
+valuations of the coefficients of $`L_r`; these identities turn such bounds into divisibility of the
+partition numbers $`p(\mathcal{l}^r n + \delta_r)`. For $`\mathcal{l} \ge 25` the exponent $`m`
+exceeds $`\mathcal{l}`, so the coefficient of $`X` in $`L_1` vanishes and the identities above fail.
 
 The identities are formal and hold over every commutative ring.
 
 ## References
 
-* G. N. Watson, *Ramanujans Vermutung über Zerfällungsanzahlen*, J. Reine Angew. Math. 179
+* G. N. Watson, _Ramanujans Vermutung über Zerfällungsanzahlen_, J. Reine Angew. Math. 179
   (1938), 97–128, §§1–4.
-* A. O. L. Atkin, *Proof of a conjecture of Ramanujan*, Glasgow Math. J. 8 (1967), 14–32, §4.1,
+* A. O. L. Atkin, _Proof of a conjecture of Ramanujan_, Glasgow Math. J. 8 (1967), 14–32, §4.1,
   equations (29)–(33) and Lemma 10.
 -/
 
@@ -51,13 +60,14 @@ public section
 
 open PowerSeries Nat.Partition
 
-/-! ### The offsets along the powers of `ℓ` -/
+/-! ### The offsets along the powers of $`\mathcal{l}` -/
 
 namespace Nat.Partition
 
 variable {ℓ : ℕ}
 
-/-- The offset at an even power `ℓ ^ (2 a + 2)` satisfies `24 δ = 1 + 23 ℓ ^ (2 a + 2)`. -/
+/-- The offset at an even power $`\mathcal{l}^{2 a + 2}` satisfies
+$`24 \delta = 1 + 23 \mathcal{l}^{2 a + 2}`. -/
 theorem twentyFour_mul_progressionOffset_pow_two_mul_add_two (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ)
     (a : ℕ) : 24 * progressionOffset (ℓ ^ (2 * a + 2)) = 1 + 23 * ℓ ^ (2 * a + 2) := by
   refine twentyFour_mul_progressionOffset_eq (Nat.one_lt_pow (by omega) h1) (by norm_num) ?_
@@ -65,8 +75,8 @@ theorem twentyFour_mul_progressionOffset_pow_two_mul_add_two (hℓ : ℓ.Coprime
   rw [one_pow, ← pow_mul, show 2 * (a + 1) = 2 * a + 2 by ring] at h
   exact Nat.dvd_of_mod_eq_zero (by rw [Nat.ModEq] at h; omega)
 
-/-- For `ℓ` prime to `6` with `1 < ℓ ≤ 23`, the number `m = (ℓ ^ 2 - 1) / 24` satisfies
-`24 m + 1 = ℓ ^ 2` and `0 < m < ℓ`. -/
+/-- For {lean}`ℓ` prime to $`6` with $`1 < \mathcal{l} \le 23`, the number
+$`m = (\mathcal{l}^2 - 1) / 24` satisfies $`24 m + 1 = \mathcal{l}^2` and $`0 < m < \mathcal{l}`. -/
 private theorem decimationExponent_spec (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23) :
     24 * ((ℓ ^ 2 - 1) / 24) + 1 = ℓ ^ 2 ∧ 0 < (ℓ ^ 2 - 1) / 24 ∧ (ℓ ^ 2 - 1) / 24 < ℓ := by
   have h := Nat.sq_modEq_one_of_coprime_six hℓ
@@ -75,7 +85,9 @@ private theorem decimationExponent_spec (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h
   rw [Nat.ModEq] at h
   omega
 
-/-- For `1 < ℓ ≤ 23` prime to `6`, `1 + (24 - ℓ) ℓ = 24 (ℓ - m)` with `m = (ℓ ^ 2 - 1) / 24`. -/
+/-- For $`1 < \mathcal{l} \le 23` prime to $`6`,
+$`1 + (24 - \mathcal{l}) \mathcal{l} = 24 (\mathcal{l} - m)` with $`m = (\mathcal{l}^2 - 1) / 24`.
+-/
 private theorem one_add_twentyFour_sub_mul_self (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23) :
     1 + (24 - ℓ) * ℓ = 24 * (ℓ - (ℓ ^ 2 - 1) / 24) := by
   obtain ⟨hm, -, hmℓ⟩ := decimationExponent_spec hℓ h1 h23
@@ -83,8 +95,9 @@ private theorem one_add_twentyFour_sub_mul_self (hℓ : ℓ.Coprime 6) (h1 : 1 <
     rw [sq, ← Nat.add_mul, Nat.sub_add_cancel (by omega)]
   omega
 
-/-- The offset at an odd power `ℓ ^ (2 a + 1)` satisfies `24 δ = 1 + (24 - ℓ) ℓ ^ (2 a + 1)`,
-for `1 < ℓ ≤ 23` prime to `6`. -/
+/-- The offset at an odd power $`\mathcal{l}^{2 a + 1}` satisfies
+$`24 \delta = 1 + (24 - \mathcal{l}) \mathcal{l}^{2 a + 1}`, for $`1 < \mathcal{l} \le 23` prime to
+$`6`. -/
 theorem twentyFour_mul_progressionOffset_pow_two_mul_add_one (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ)
     (h23 : ℓ ≤ 23) (a : ℕ) :
     24 * progressionOffset (ℓ ^ (2 * a + 1)) = 1 + (24 - ℓ) * ℓ ^ (2 * a + 1) := by
@@ -95,16 +108,17 @@ theorem twentyFour_mul_progressionOffset_pow_two_mul_add_one (hℓ : ℓ.Coprime
   rw [one_add_twentyFour_sub_mul_self hℓ h1 h23] at h'
   exact (Nat.modEq_zero_iff_dvd.mp (h'.trans (Nat.modEq_zero_iff_dvd.mpr (dvd_mul_right _ _))))
 
-/-- At the first power the offset is `δ(ℓ) = ℓ - m` with `m = (ℓ ^ 2 - 1) / 24`, for
-`1 < ℓ ≤ 23` prime to `6`. -/
+/-- At the first power the offset is $`\delta(\mathcal{l}) = \mathcal{l} - m` with
+$`m = (\mathcal{l}^2 - 1) / 24`, for $`1 < \mathcal{l} \le 23` prime to $`6`. -/
 theorem progressionOffset_self_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23) :
     progressionOffset ℓ = ℓ - (ℓ ^ 2 - 1) / 24 := by
   have h := twentyFour_mul_progressionOffset_pow_two_mul_add_one hℓ h1 h23 0
   rw [mul_zero, zero_add, pow_one, one_add_twentyFour_sub_mul_self hℓ h1 h23] at h
   omega
 
-/-- **The offset after an even extraction.** Passing from `ℓ ^ (2 a + 1)` to `ℓ ^ (2 a + 2)`
-adds `ℓ ^ (2 a + 1) (ℓ - 1)` to the offset, for `1 < ℓ ≤ 23` prime to `6`. -/
+/-- *The offset after an even extraction.* Passing from $`\mathcal{l}^{2 a + 1}` to
+$`\mathcal{l}^{2 a + 2}` adds $`\mathcal{l}^{2 a + 1} (\mathcal{l} - 1)` to the offset, for
+$`1 < \mathcal{l} \le 23` prime to $`6`. -/
 theorem progressionOffset_pow_two_mul_add_two_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23)
     (a : ℕ) : progressionOffset (ℓ ^ (2 * a + 2)) =
       ℓ ^ (2 * a + 1) * (ℓ - 1) + progressionOffset (ℓ ^ (2 * a + 1)) := by
@@ -117,9 +131,9 @@ theorem progressionOffset_pow_two_mul_add_two_eq (hℓ : ℓ.Coprime 6) (h1 : 1 
     ring
   omega
 
-/-- **The offset after an odd extraction.** Passing from `ℓ ^ (2 a + 2)` to `ℓ ^ (2 a + 3)`
-adds `ℓ ^ (2 a + 2) (ℓ - m - 1)` to the offset, where `m = (ℓ ^ 2 - 1) / 24`, for
-`1 < ℓ ≤ 23` prime to `6`. -/
+/-- *The offset after an odd extraction.* Passing from $`\mathcal{l}^{2 a + 2}` to
+$`\mathcal{l}^{2 a + 3}` adds $`\mathcal{l}^{2 a + 2} (\mathcal{l} - m - 1)` to the offset, where
+$`m = (\mathcal{l}^2 - 1) / 24`, for $`1 < \mathcal{l} \le 23` prime to $`6`. -/
 theorem progressionOffset_pow_two_mul_add_three_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ)
     (h23 : ℓ ≤ 23) (a : ℕ) : progressionOffset (ℓ ^ (2 * a + 3)) =
       ℓ ^ (2 * a + 2) * (ℓ - ((ℓ ^ 2 - 1) / 24 + 1)) + progressionOffset (ℓ ^ (2 * a + 2)) := by
@@ -144,17 +158,18 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The series `X ^ m P(X ^ (ℓ ^ 2)) / P(X)` with `m = (ℓ ^ 2 - 1) / 24` and Euler's product
-`P(X) = ∏_{n ≥ 1} (1 - Xⁿ)`, whose inverse is the partition series. For `ℓ` prime to `6` it is
-the formal product of the eta quotient `η(ℓ² τ) / η(τ)`. -/
+/-- The series $`X^m P(X^{\mathcal{l}^2}) / P(X)` with $`m = (\mathcal{l}^2 - 1) / 24` and Euler's
+product $`P(X) = \prod_{n \ge 1} (1 - X^n)`, whose inverse is the partition series. For {lean}`ℓ`
+prime to $`6` it is the formal product of the eta quotient $`\eta(\mathcal{l}^2 \tau) / \eta(\tau)`.
+-/
 noncomputable def etaRatioSeries (ℓ : ℕ) [NeZero ℓ] : R⟦X⟧ :=
   X ^ ((ℓ ^ 2 - 1) / 24) *
     expand ℓ (NeZero.ne ℓ) (expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail (1 : R))) *
     partCountGenFun (1 : R)
 
-/-- Watson's alternating decimation sequence: `L₀ = 1`, `L_{2a+1} = U (φ L_{2a})` and
-`L_{2a+2} = U L_{2a+1}`, where `U` keeps the coefficients at multiples of `ℓ` and `φ` is
-`etaRatioSeries R ℓ`. -/
+/-- Watson's alternating decimation sequence: $`L_0 = 1`, $`L_{2a+1} = U(\varphi L_{2a})` and
+$`L_{2a+2} = U L_{2a+1}`, where $`U` keeps the coefficients at multiples of {lean}`ℓ` and $`\varphi`
+is {lean}`etaRatioSeries R ℓ`. -/
 noncomputable def etaDecimation (ℓ : ℕ) [NeZero ℓ] : ℕ → R⟦X⟧
   | 0 => 1
   | r + 1 => cartier R ℓ 0 (if Even r then etaRatioSeries R ℓ * etaDecimation ℓ r
@@ -162,26 +177,27 @@ noncomputable def etaDecimation (ℓ : ℕ) [NeZero ℓ] : ℕ → R⟦X⟧
 
 variable {R} {ℓ : ℕ} [NeZero ℓ]
 
-/-- The eta quotient as a product: `φ = X ^ m P(X ^ (ℓ ^ 2)) P(X)⁻¹`, written with the partition
-series `P(X)⁻¹ = ∑ p(n) Xⁿ`. -/
+/-- The eta quotient as a product: $`\varphi = X^m P(X^{\mathcal{l}^2}) P(X)^{-1}`, written with the
+partition series $`P(X)^{-1} = \sum p(n) X^n`. -/
 theorem etaRatioSeries_def : etaRatioSeries R ℓ = X ^ ((ℓ ^ 2 - 1) / 24) *
     expand ℓ (NeZero.ne ℓ) (expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail (1 : R))) *
       partCountGenFun (1 : R) := (rfl)
 
 /-- Multiplying the eta quotient by Euler's product clears its denominator:
-`φ P(X) = X ^ m P(X ^ (ℓ ^ 2))`. -/
+$`\varphi P(X) = X^m P(X^{\mathcal{l}^2})`. -/
 theorem etaRatioSeries_mul_formalQPochhammerTail :
     etaRatioSeries R ℓ * formalQPochhammerTail 1 = X ^ ((ℓ ^ 2 - 1) / 24) *
       expand ℓ (NeZero.ne ℓ) (expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail (1 : R))) := by
   rw [etaRatioSeries, mul_assoc _ (partCountGenFun 1), partCountGenFun_mul_formalQPochhammerTail,
     mul_one]
 
-/-- The eta quotient has no coefficients below its leading exponent `m = (ℓ ^ 2 - 1) / 24`. -/
+/-- The eta quotient has no coefficients below its leading exponent $`m = (\mathcal{l}^2 - 1) / 24`.
+-/
 theorem coeff_etaRatioSeries_of_lt {n : ℕ} (hn : n < (ℓ ^ 2 - 1) / 24) :
     coeff n (etaRatioSeries R ℓ) = 0 := by
   simp [etaRatioSeries, mul_assoc, coeff_X_pow_mul', hn.not_ge]
 
-/-- The eta quotient has leading term `X ^ m` with `m = (ℓ ^ 2 - 1) / 24`. -/
+/-- The eta quotient has leading term $`X^m` with $`m = (\mathcal{l}^2 - 1) / 24`. -/
 theorem coeff_etaRatioSeries_self : coeff ((ℓ ^ 2 - 1) / 24) (etaRatioSeries R ℓ) = 1 := by
   simp [etaRatioSeries, mul_assoc, coeff_X_pow_mul', constantCoeff_expand]
 
@@ -191,7 +207,7 @@ theorem map_etaRatioSeries {S : Type*} [CommRing S] (f : R →+* S) :
     map f (etaRatioSeries R ℓ) = etaRatioSeries S ℓ := by
   simp [etaRatioSeries]
 
-/-- The decimation sequence starts at `1`. -/
+/-- The decimation sequence starts at $`1`. -/
 @[simp]
 theorem etaDecimation_zero : etaDecimation R ℓ 0 = 1 := by
   rw [etaDecimation]
@@ -221,8 +237,9 @@ theorem map_etaDecimation {S : Type*} [CommRing S] (f : R →+* S) (r : ℕ) :
 
 /-! ### The decimation identities -/
 
-/-- One extraction step: if `0 < s ≤ ℓ` and `δ(ℓ M) = M (ℓ - s) + δ(M)`, then
-`U (A(X ^ ℓ) X ^ s F_M) = X A F_{ℓ M}`. -/
+/-- One extraction step: if $`0 < s \le \mathcal{l}` and
+$`\delta(\mathcal{l} M) = M (\mathcal{l} - s) + \delta(M)`, then
+$`U (A(X^{\mathcal{l}}) X^s F_M) = X A F_{\mathcal{l} M}`. -/
 private theorem cartier_expand_mul_X_pow_mul_progressionGenFun {s M : ℕ} (hs : 0 < s)
     (hsℓ : s ≤ ℓ) (h : progressionOffset (ℓ * M) = M * (ℓ - s) + progressionOffset M)
     (A : R⟦X⟧) : cartier R ℓ 0 (expand ℓ (NeZero.ne ℓ) A * (X ^ s * progressionGenFun R M)) =
@@ -231,7 +248,7 @@ private theorem cartier_expand_mul_X_pow_mul_progressionGenFun {s M : ℕ} (hs :
     cartier_progressionGenFun h]
   ring
 
-/-- The first term: `L₁ = X P(X ^ ℓ) F_ℓ`. -/
+/-- The first term: $`L_1 = X P(X^{\mathcal{l}}) F_{\mathcal{l}}`. -/
 private theorem etaDecimation_one_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23) :
     etaDecimation R ℓ 1 = X * expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail 1) *
       progressionGenFun R ℓ := by
@@ -248,7 +265,8 @@ private theorem etaDecimation_one_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 
   rw [h0, etaDecimation_zero, mul_one, hφ,
     cartier_expand_mul_X_pow_mul_progressionGenFun hm0 hmℓ.le hδ, mul_one]
 
-/-- An even step: if `L_{2a+1} = X P(X ^ ℓ) F_{ℓ^(2a+1)}` then `L_{2a+2} = X P(X) F_{ℓ^(2a+2)}`. -/
+/-- An even step: if $`L_{2a+1} = X P(X^{\mathcal{l}}) F_{\mathcal{l}^{2a+1}}` then
+$`L_{2a+2} = X P(X) F_{\mathcal{l}^{2a+2}}`. -/
 private theorem etaDecimation_two_mul_add_two_eq_of (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ)
     (h23 : ℓ ≤ 23) (a : ℕ)
     (h : etaDecimation R ℓ (2 * a + 1) = X * expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail 1) *
@@ -263,8 +281,8 @@ private theorem etaDecimation_two_mul_add_two_eq_of (hℓ : ℓ.Coprime 6) (h1 :
   rw [pow_one, ← pow_succ'] at hX
   rw [etaDecimation_two_mul_add_two, h, mul_comm X, mul_assoc, hX]
 
-/-- An odd step: if `L_{2a+2} = X P(X) F_{ℓ^(2a+2)}` then
-`L_{2a+3} = X P(X ^ ℓ) F_{ℓ^(2a+3)}`. -/
+/-- An odd step: if $`L_{2a+2} = X P(X) F_{\mathcal{l}^{2a+2}}` then
+$`L_{2a+3} = X P(X^{\mathcal{l}}) F_{\mathcal{l}^{2a+3}}`. -/
 private theorem etaDecimation_two_mul_add_three_eq_of (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ)
     (h23 : ℓ ≤ 23) (a : ℕ)
     (h : etaDecimation R ℓ (2 * a + 2) =
@@ -286,9 +304,9 @@ private theorem etaDecimation_two_mul_add_three_eq_of (hℓ : ℓ.Coprime 6) (h1
     show 2 * (a + 1) = 2 * a + 2 by ring, hφ,
     cartier_expand_mul_X_pow_mul_progressionGenFun (by omega) hmℓ hδ, ← pow_succ']
 
-/-- **Watson's decimation, odd steps.** For `1 < ℓ ≤ 23` prime to `6`,
-`L_{2a+1} = X P(X ^ ℓ) F_{ℓ^(2a+1)}`, where `P(X) = ∏_{n ≥ 1} (1 - Xⁿ)` and
-`F_M = ∑ₙ p(M n + δ_M) Xⁿ`. -/
+/-- *Watson's decimation, odd steps.* For $`1 < \mathcal{l} \le 23` prime to $`6`,
+$`L_{2a+1} = X P(X^{\mathcal{l}}) F_{\mathcal{l}^{2a+1}}`, where $`P(X) = \prod_{n \ge 1} (1 - X^n)`
+and $`F_M = \sum_n p(M n + \delta_M) X^n`. -/
 theorem etaDecimation_two_mul_add_one_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23)
     (a : ℕ) :
     etaDecimation R ℓ (2 * a + 1) = X * expand ℓ (NeZero.ne ℓ) (formalQPochhammerTail 1) *
@@ -299,9 +317,9 @@ theorem etaDecimation_two_mul_add_one_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (
     simpa [show 2 * (a + 1) + 1 = 2 * a + 3 by ring] using etaDecimation_two_mul_add_three_eq_of
       hℓ h1 h23 a (etaDecimation_two_mul_add_two_eq_of hℓ h1 h23 a ih)
 
-/-- **Watson's decimation, even steps.** For `1 < ℓ ≤ 23` prime to `6`,
-`L_{2a+2} = X P(X) F_{ℓ^(2a+2)}`, where `P(X) = ∏_{n ≥ 1} (1 - Xⁿ)` and
-`F_M = ∑ₙ p(M n + δ_M) Xⁿ`. -/
+/-- *Watson's decimation, even steps.* For $`1 < \mathcal{l} \le 23` prime to $`6`,
+$`L_{2a+2} = X P(X) F_{\mathcal{l}^{2a+2}}`, where $`P(X) = \prod_{n \ge 1} (1 - X^n)` and
+$`F_M = \sum_n p(M n + \delta_M) X^n`. -/
 theorem etaDecimation_two_mul_add_two_eq (hℓ : ℓ.Coprime 6) (h1 : 1 < ℓ) (h23 : ℓ ≤ 23)
     (a : ℕ) :
     etaDecimation R ℓ (2 * a + 2) =

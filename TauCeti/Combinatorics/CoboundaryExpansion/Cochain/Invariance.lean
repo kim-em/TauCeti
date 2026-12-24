@@ -17,10 +17,11 @@ set_option doc.verso true
 /-!
 # Orientation independence, relabelling, and change of coefficients for 1-cochains
 
-Reversing an oriented edge inverts its gauge-transformed value `(β u)⁻¹ * α u v * β v`, so every
-group norm assigns the same weight to both orientations of an edge. Consequently
-{name (full := TauCeti.Cochain.cost)}`Cochain.cost` equals an unoriented sum over `X.edges`, and
-hence {name (full := TauCeti.Cochain.cost)}`Cochain.cost` (with reindexed gauge) and its infimum
+Reversing an oriented edge inverts its gauge-transformed value
+$`\beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v)`, so every group norm assigns the same weight to
+both orientations of an edge. Consequently {name (full := TauCeti.Cochain.cost)}`Cochain.cost`
+equals an unoriented sum over {name}`TauCeti.TwoComplex.edges` of $`X`, and hence
+{name (full := TauCeti.Cochain.cost)}`Cochain.cost` (with reindexed gauge) and its infimum
 {name (full := TauCeti.Cochain.gaugeDist)}`Cochain.gaugeDist` do not depend on the
 {name}`LinearOrder` chosen on $`V` and are invariant under relabelling vertices along any bijection
 $`V \simeq W`. On complete complexes, relabelling is the special case of pulling a cochain back
@@ -34,18 +35,22 @@ vertices of a filled triangle also preserves the norm of
 mutually adjacent vertices bounds {name (full := TauCeti.Cochain.gaugeDist)}`Cochain.gaugeDist` from
 below
 ({forward (full := TauCeti.Cochain.norm_holonomy_le_gaugeDist)}`Cochain.norm_holonomy_le_gaugeDist`),
-witnessing positive gauge distance over any nontrivial group once `X.triangles` is nonempty.
-Moreover, {name (full := TauCeti.Cochain.defect)}`Cochain.defect` equals an unoriented sum over
-`X.triangles`, is independent of the vertex {name}`LinearOrder`, and is preserved by vertex
-relabellings.
+witnessing positive gauge distance over any nontrivial group once
+{name}`TauCeti.TwoComplex.triangles` of $`X` is nonempty. Moreover,
+{name (full := TauCeti.Cochain.defect)}`Cochain.defect` equals an unoriented sum over
+{name}`TauCeti.TwoComplex.triangles` of $`X`, is independent of the vertex {name}`LinearOrder`, and
+is preserved by vertex relabellings.
 
-Pushing a cochain forward along a norm-nonincreasing homomorphism `φ : G →* H` (`Cochain.map φ`)
-does not increase `defect` or `gaugeDist`, and along a norm-preserving isomorphism both are
-unchanged
+Pushing a cochain forward along a norm-nonincreasing homomorphism $`\varphi` from $`G` to $`H`
+({name (full := TauCeti.Cochain.map)}`Cochain.map` φ) does not increase
+{name (full := TauCeti.Cochain.defect)}`defect` or
+{name (full := TauCeti.Cochain.gaugeDist)}`gaugeDist`, and along a norm-preserving isomorphism both
+are unchanged
 ({forward (full := TauCeti.Cochain.gaugeDist_map_mulEquiv)}`Cochain.gaugeDist_map_mulEquiv`).
-Specializing $`\varphi` to `L.subtype` for a subgroup $`L \le G` shows that embedding $`L`-valued
-cochains into $`G` preserves `defect` and `cost` (on embedded gauges) and can only decrease
-`gaugeDist`.
+Specializing $`\varphi` to {name}`Subgroup.subtype` of $`L` for a subgroup $`L \le G` shows that
+embedding $`L`-valued cochains into $`G` preserves {name (full := TauCeti.Cochain.defect)}`defect`
+and {name (full := TauCeti.Cochain.cost)}`cost` (on embedded gauges) and can only decrease
+{name (full := TauCeti.Cochain.gaugeDist)}`gaugeDist`.
 
 ## References
 
@@ -447,8 +452,8 @@ def relabelEquiv (X : TwoComplex V) (e : V ≃ W) : Cochain X G ≃ Cochain (X.r
       hβ (e.symm u) (e.symm v) ((X.adj_relabel e u v).mp huv)⟩⟩
 
 /-- Pull a cochain on {lean}`complete V` back along an arbitrary map $`f : W \to V` to
-{lean}`complete W`: the value on $`(u, v)` is the value of {lean}`α` on `(f u, f v)`. Pairs with
-`f u = f v` carry $`1`. -/
+{lean}`complete W`: the value on $`(u, v)` is the value of {lean}`α` on $`(f(u), f(v))`. Pairs with
+$`f(u) = f(v)` carry $`1`. -/
 def comapComplete [Fintype V] [Fintype W] (α : Cochain (complete V) G) (f : W → V) :
     Cochain (complete W) G where
   toFun u v := α (f u) (f v)

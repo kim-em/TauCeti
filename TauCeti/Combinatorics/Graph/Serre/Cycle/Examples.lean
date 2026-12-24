@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.Graph.Serre.Cycle.SpanningTree
 public import TauCeti.Combinatorics.Graph.Serre.Parallel
 import TauCeti.Combinatorics.Graph.Serre.Cycle.Coefficients
 import TauCeti.Combinatorics.Graph.Serre.Cycle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle modules of roses, of the segment and of parallel edges
@@ -17,7 +20,7 @@ import TauCeti.Combinatorics.Graph.Serre.Cycle.Coordinates
 This file computes the incidence kernel, the cycle rank, the number of components and the
 spanning forests of three families of small graphs. The incidence kernels are computed over an
 arbitrary ring, the cycle ranks over any ring with the strong rank condition, such as the
-integers and `ZMod 2`.
+integers and {lean}`ZMod 2`.
 
 Every dart of a rose is a loop. Its incidence boundary is therefore zero, every chain is a
 cycle, the cycle rank is the number of petals, and the only spanning forest is empty. The
@@ -27,17 +30,17 @@ supported and in finite-function coordinates.
 The positive dart of the segment is a spanning forest of itself. The segment therefore has
 no nonzero cycle and a single component.
 
-For the graph `SerreGraph.parallelGraph α` of parallel edges indexed by `α`, any single dart is a
-spanning forest of every set of darts containing it, and the fundamental cycle of another dart in
-the same direction traverses that dart forward and the forest dart backward. Two distinct darts
-never form a spanning forest, since they join the same two vertices. When `α` has `n` elements,
-`0 < n`, the cycle modules relative to any orientation have rank `n - 1`, and every spanning tree
-leaves `n - 1` positive darts outside it.
+For the graph {forward_lean (ns := TauCeti.SerreGraph)}`SerreGraph.parallelGraph α` of parallel
+edges indexed by $`\alpha`, any single dart is a spanning forest of every set of darts containing
+it, and the fundamental cycle of another dart in the same direction traverses that dart forward and
+the forest dart backward. Two distinct darts never form a spanning forest, since they join the same
+two vertices. When $`\alpha` has $`n` elements, $`0 < n`, the cycle modules relative to any
+orientation have rank $`n - 1`, and every spanning tree leaves $`n - 1` positive darts outside it.
 
 ## References
 
-* R. Diestel, *Graph Theory*, §1.9 (cycle spaces and fundamental cycle bases).
-* A. Hatcher, *Algebraic Topology*, §2.2 (incidence boundaries and coefficients).
+* R. Diestel, _Graph Theory_, §1.9 (cycle spaces and fundamental cycle bases).
+* A. Hatcher, _Algebraic Topology_, §2.2 (incidence boundaries and coefficients).
 -/
 
 public section
@@ -132,8 +135,8 @@ theorem not_isSpanningForest_parallelGraph_pair {O : Set (parallelGraph α).E}
   fun h => hef <| h.endpoints_injOn (Set.mem_insert _ _) (Set.mem_insert_of_mem _ rfl) <| by
     simp only [← edgeEnds_edge, parallelGraph_edgeEnds]
 
-/-- Relative to the single dart `e`, the fundamental cycle of another dart of a graph of parallel
-edges in the same direction traverses it forward and `e` backward. -/
+/-- Relative to the single dart {lean}`e`, the fundamental cycle of another dart of a graph of
+parallel edges in the same direction traverses it forward and {lean}`e` backward. -/
 theorem cycleBasis_parallelGraph_singleton (R : Type*) [Ring R] {O : Set (parallelGraph α).E}
     {e : (parallelGraph α).E} (he : e ∈ O) (f : ↥(O \ {e})) (hf : f.val.2 = e.2) :
     ((isSpanningForest_parallelGraph_singleton he).cycleBasis R f).val =
@@ -141,8 +144,8 @@ theorem cycleBasis_parallelGraph_singleton (R : Type*) [Ring R] {O : Set (parall
   (isSpanningForest_parallelGraph_singleton he).cycleBasis_of_parallel f rfl hf
     (congrArg (!·) hf)
 
-/-- Relative to any orientation, the cycle modules of `n` parallel edges, `0 < n`, have rank
-`n - 1` over any coefficient ring with the strong rank condition. -/
+/-- Relative to any orientation, the cycle modules of $`n` parallel edges, $`0 < n`, have rank
+$`n - 1` over any coefficient ring with the strong rank condition. -/
 theorem finrank_ker_incidenceBoundary_parallelGraph_add_one (R : Type*) [Ring R]
     [StrongRankCondition R] [Finite α] [Nonempty α] {O : Set (parallelGraph α).E}
     (hO : (parallelGraph α).IsOrientation O) :
@@ -154,7 +157,7 @@ theorem finrank_ker_incidenceBoundary_parallelGraph_add_one (R : Type*) [Ring R]
     Nat.card_eq_of_bijective _ hO.bijective_toGeomEdge,
     Nat.card_congr (parallelGraphGeomEdgeEquiv α)]
 
-/-- Every spanning tree of `n` parallel edges leaves `n - 1` positive darts outside it, for any
+/-- Every spanning tree of $`n` parallel edges leaves $`n - 1` positive darts outside it, for any
 orientation: these darts index the fundamental cycle basis, and the free basis of the reduced path
 group. -/
 theorem card_diff_darts_parallelGraph_add_one [Finite α] (T : (parallelGraph α).SpanningTree)

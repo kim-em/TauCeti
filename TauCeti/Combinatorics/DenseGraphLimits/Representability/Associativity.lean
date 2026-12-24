@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Representability.LabeledGraph
 public import TauCeti.Combinatorics.SimpleGraph.Maps
 
+set_option doc.verso true
+
 /-!
 # Associativity of labeled-graph gluing
 
@@ -18,7 +20,7 @@ further gluings. This supplies associativity for the gluing algebra used by conn
 
 ## References
 
-* L. Lovász and B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), Section 2.
+* L. Lovász and B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), Section 2.
 -/
 
 public section

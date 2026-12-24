@@ -9,37 +9,40 @@ public import TauCeti.Combinatorics.Discrepancy.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Algebra.BigOperators.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hereditary discrepancy of a real matrix
 
-Let `A` be a real matrix with rows indexed by `ι` and columns by `V`, and let a colouring be a map
-`x : V → ℤˣ`. For finite `ι` and `V`, the hereditary discrepancy of `A` is the largest discrepancy
-of a column submatrix `A(·, J)`, over all finite sets `J` of columns. The definition uses real
-suprema, so this description needs bounded families: for
-infinite `ι`, an unbounded supremum over the rows has the value `0`, and then the hereditary
-discrepancy can be `0` also for a matrix with one column.
+Let $`A` be a real matrix with rows indexed by $`\iota` and columns by $`V`, and let a colouring be
+a map $`x : V \to \mathbb{Z}^x`. For finite $`\iota` and $`V`, the hereditary discrepancy of $`A` is
+the largest discrepancy of a column submatrix $`A(\cdot, J)`, over all finite sets $`J` of columns.
+The definition uses real suprema, so this description needs bounded families: for infinite $`\iota`,
+an unbounded supremum over the rows has the value $`0`, and then the hereditary discrepancy can be
+$`0` also for a matrix with one column.
 
 ## Main definitions
 
-* `Matrix.hereditaryDiscrepancy A`: the hereditary discrepancy of a real matrix `A`.
+* {forward_lean}`Matrix.hereditaryDiscrepancy A`: the hereditary discrepancy of a real matrix $`A`.
 
 ## Main statements
 
-* `Matrix.hereditaryDiscrepancy_le_iff`: for finitely many rows and columns, the hereditary
-  discrepancy is at most `c ≥ 0` exactly when, for every finite set `J` of columns, some
-  colouring keeps every row sum over `J` within `[-c, c]`.
-* `Matrix.discrepancy_le_hereditaryDiscrepancy`: for finitely many columns, the discrepancy is at
-  most the hereditary discrepancy.
-* `Matrix.hereditaryDiscrepancy_submatrix_columns_le`: for finitely many columns, a choice of
-  columns, possibly with repetitions, does not increase the hereditary discrepancy.
-* `Matrix.hereditaryDiscrepancy_submatrix_le`: for finitely many rows and columns, a
+* {forward}`Matrix.hereditaryDiscrepancy_le_iff`: for finitely many rows and columns, the hereditary
+  discrepancy is at most $`c \ge 0` exactly when, for every finite set $`J` of columns, some
+  colouring keeps every row sum over $`J` within $`[-c, c]`.
+* {forward}`Matrix.discrepancy_le_hereditaryDiscrepancy`: for finitely many columns, the discrepancy
+  is at most the hereditary discrepancy.
+* {forward}`Matrix.hereditaryDiscrepancy_submatrix_columns_le`: for finitely many columns, a choice
+  of columns, possibly with repetitions, does not increase the hereditary discrepancy.
+* {forward}`Matrix.hereditaryDiscrepancy_submatrix_le`: for finitely many rows and columns, a
   choice of rows and columns, possibly with repetitions, does not increase the hereditary
   discrepancy.
 
 ## References
 
-* L. Lovász, J. Spencer and K. Vesztergombi, *Discrepancy of set-systems and matrices*,
+* L. Lovász, J. Spencer and K. Vesztergombi, _Discrepancy of set-systems and matrices_,
   European J. Combin. 7 (1986), 151-160.
 -/
 
@@ -53,12 +56,12 @@ variable {ι κ V W : Type*}
 
 /-! ### Hereditary discrepancy -/
 
-/-- The hereditary discrepancy of a real matrix `A`: the supremum of the discrepancies of the
-column submatrices `A(·, J)`, over all finite sets `J` of columns. For finite `ι` and `V` it is
-the largest of these discrepancies. For infinite `V` with unbounded discrepancies of the column
-submatrices, the real supremum takes its junk value `0`. For infinite `ι`, a column submatrix with
-unbounded row sums has discrepancy `0`, so the hereditary discrepancy can be `0` also when `V`
-has one element. -/
+/-- The hereditary discrepancy of a real matrix {lean}`A`: the supremum of the discrepancies of the
+column submatrices $`A(\cdot, J)`, over all finite sets $`J` of columns. For finite {lean}`ι` and
+{lean}`V` it is the largest of these discrepancies. For infinite {lean}`V` with unbounded
+discrepancies of the column submatrices, the real supremum takes its junk value $`0`. For infinite
+{lean}`ι`, a column submatrix with unbounded row sums has discrepancy $`0`, so the hereditary
+discrepancy can be $`0` also when {lean}`V` has one element. -/
 noncomputable def hereditaryDiscrepancy (A : Matrix ι V ℝ) : ℝ :=
   ⨆ J : Finset V, (A.submatrix id ((↑) : J → V)).discrepancy
 
@@ -82,8 +85,8 @@ theorem discrepancy_submatrix_le_hereditaryDiscrepancy [Finite V] (A : Matrix ι
   exact le_ciSup (f := fun J : Finset V ↦ (A.submatrix id ((↑) : J → V)).discrepancy)
     (Set.finite_range _).bddAbove J
 
-/-- For a matrix with finitely many rows and columns and for every set `J` of columns, some
-colouring keeps every row sum of `A` over `J` within the hereditary discrepancy. -/
+/-- For a matrix with finitely many rows and columns and for every set {lean}`J` of columns, some
+colouring keeps every row sum of {lean}`A` over {lean}`J` within the hereditary discrepancy. -/
 theorem exists_forall_abs_sum_le_hereditaryDiscrepancy [Finite ι] [Finite V]
     (A : Matrix ι V ℝ) (J : Finset V) :
     ∃ x : V → ℤˣ, ∀ i, |∑ j ∈ J, A i j * ((x j : ℤ) : ℝ)| ≤ A.hereditaryDiscrepancy := by
@@ -94,8 +97,8 @@ theorem exists_forall_abs_sum_le_hereditaryDiscrepancy [Finite ι] [Finite V]
   rw [← Finset.sum_coe_sort J]
   simpa only [submatrix_apply, id_eq, Subtype.val_injective.extend_apply] using hy i
 
-/-- If, for every finite set `J` of columns, some colouring keeps every row sum of `A` over `J`
-within `[-c, c]`, where `c ≥ 0`, then the hereditary discrepancy is at most `c`. -/
+/-- If, for every finite set $`J` of columns, some colouring keeps every row sum of {lean}`A` over
+$`J` within $`[-c, c]`, where $`c \ge 0`, then the hereditary discrepancy is at most {lean}`c`. -/
 theorem hereditaryDiscrepancy_le_of_forall (A : Matrix ι V ℝ) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ J : Finset V, ∃ x : V → ℤˣ, ∀ i, |∑ j ∈ J, A i j * ((x j : ℤ) : ℝ)| ≤ c) :
     A.hereditaryDiscrepancy ≤ c := by
@@ -106,9 +109,9 @@ theorem hereditaryDiscrepancy_le_of_forall (A : Matrix ι V ℝ) {c : ℝ} (hc :
   simpa only [submatrix_apply, id_eq, Finset.sum_coe_sort J fun j ↦ A i j * ((x j : ℤ) : ℝ)]
     using hx i
 
-/-- For a matrix with finitely many rows and columns and for `c ≥ 0`, the hereditary discrepancy
-is at most `c` exactly when, for every set `J` of columns, some colouring keeps every row sum of
-`A` over `J` within `[-c, c]`. -/
+/-- For a matrix with finitely many rows and columns and for $`c \ge 0`, the hereditary discrepancy
+is at most {lean}`c` exactly when, for every set $`J` of columns, some colouring keeps every row sum
+of {lean}`A` over $`J` within $`[-c, c]`. -/
 theorem hereditaryDiscrepancy_le_iff [Finite ι] [Finite V] (A : Matrix ι V ℝ) {c : ℝ}
     (hc : 0 ≤ c) :
     A.hereditaryDiscrepancy ≤ c ↔
@@ -129,9 +132,9 @@ theorem discrepancy_le_hereditaryDiscrepancy [Fintype V] (A : Matrix ι V ℝ) :
         rw [h, discrepancy_submatrix_equiv]
     _ ≤ A.hereditaryDiscrepancy := A.discrepancy_submatrix_le_hereditaryDiscrepancy univ
 
-/-- Pairing the columns of each fibre of `f` with opposite signs: for a finite set `J'` of
-columns of `A.submatrix id f`, the discrepancy of these columns is at most the discrepancy of
-`A` on the set of the points whose fibre in `J'` has odd size. -/
+/-- Pairing the columns of each fibre of {lean}`f` with opposite signs: for a finite set {lean}`J'`
+of columns of {lean}`A.submatrix id f`, the discrepancy of these columns is at most the discrepancy
+of {lean}`A` on the set of the points whose fibre in {lean}`J'` has odd size. -/
 private theorem discrepancy_submatrix_comp_le [DecidableEq V] (A : Matrix ι V ℝ) (f : W → V)
     (J' : Finset W) :
     ((A.submatrix id f).submatrix id ((↑) : J' → W)).discrepancy ≤
@@ -206,13 +209,13 @@ theorem hereditaryDiscrepancy_submatrix_le [Finite ι] [Finite V] (A : Matrix ι
   ((A.submatrix g id).hereditaryDiscrepancy_submatrix_columns_le f).trans
     (A.hereditaryDiscrepancy_submatrix_rows_le g fun _ ↦ (Set.finite_range _).bddAbove)
 
-/-- A matrix with no rows has hereditary discrepancy `0`. -/
+/-- A matrix with no rows has hereditary discrepancy $`0`. -/
 @[simp]
 theorem hereditaryDiscrepancy_of_isEmpty_left [IsEmpty ι] (A : Matrix ι V ℝ) :
     A.hereditaryDiscrepancy = 0 := by
   simp [hereditaryDiscrepancy_def]
 
-/-- A matrix with no columns has hereditary discrepancy `0`. -/
+/-- A matrix with no columns has hereditary discrepancy $`0`. -/
 @[simp]
 theorem hereditaryDiscrepancy_of_isEmpty_right [IsEmpty V] (A : Matrix ι V ℝ) :
     A.hereditaryDiscrepancy = 0 := by

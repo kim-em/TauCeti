@@ -9,27 +9,30 @@ public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import TauCeti.Combinatorics.Enumerative.Partition.SelfConjugate.Basic
 public import TauCeti.Combinatorics.Young.Durfee
 import TauCeti.Combinatorics.Young.Partitions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Durfee squares of self-conjugate partitions
 
-Removing the `k × k` Durfee square of a symmetric Young diagram leaves a piece to its right and a
-piece `ν` below it. The first row of `ν` has length at most `k`, and the right piece is the
-transpose of `ν`, so the diagram has `k² + 2|ν|` cells. Conversely, for every diagram `ν` with
-first row of length at most `k`, the square with `ν` below it and the transpose of `ν` to its right
-is a symmetric diagram with Durfee square of side `k`. Hence the self-conjugate partitions of `n`
-with Durfee square of side `k` are counted by the partitions of `(n - k²) / 2` into parts at most
-`k` when `k² ≤ n` and `n - k²` is even, and there are none otherwise.
+Removing the $`k \times k` Durfee square of a symmetric Young diagram leaves a piece to its right
+and a piece $`\nu` below it. The first row of $`\nu` has length at most $`k`, and the right piece is
+the transpose of $`\nu`, so the diagram has $`k^2 + 2|\nu|` cells. Conversely, for every diagram
+$`\nu` with first row of length at most $`k`, the square with $`\nu` below it and the transpose of
+$`\nu` to its right is a symmetric diagram with Durfee square of side $`k`. Hence the self-conjugate
+partitions of $`n` with Durfee square of side $`k` are counted by the partitions of $`(n - k^2) / 2`
+into parts at most $`k` when $`k^2 \le n` and $`n - k^2` is even, and there are none otherwise.
 
 ## Main results
 
-* `Nat.Partition.card_selfConjugates_durfeeSize`: the self-conjugate partitions of `n` with
-  Durfee square of side `k` are equinumerous with the partitions of `(n - k²) / 2` into parts at
-  most `k` when `k² ≤ n` and `n - k²` is even, and there are none otherwise.
+* {forward}`Nat.Partition.card_selfConjugates_durfeeSize`: the self-conjugate partitions of $`n`
+  with Durfee square of side $`k` are equinumerous with the partitions of $`(n - k^2) / 2` into
+  parts at most $`k` when $`k^2 \le n` and $`n - k^2` is even, and there are none otherwise.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   Exercise 1.76 and its solution, pp. 116 and 163.
 -/
 
@@ -41,8 +44,8 @@ namespace Nat.Partition
 
 open YoungDiagram
 
-/-- A self-conjugate partition of `n` with Durfee square of side `k` has `k² ≤ n`, `n - k²` even,
-and the piece below its Durfee square has `(n - k²) / 2` cells. -/
+/-- A self-conjugate partition of {lean}`n` with Durfee square of side {lean}`k` has $`k^2 \le n`,
+$`n - k^2` even, and the piece below its Durfee square has $`(n - k^2) / 2` cells. -/
 private theorem card_below_of_selfConjugate {n k : ℕ} {μ : n.Partition}
     (hμ : μ ∈ selfConjugates n) (hk : (ofPartition μ).durfeeSize = k) :
     k ^ 2 ≤ n ∧ Even (n - k ^ 2) ∧
@@ -51,9 +54,9 @@ private theorem card_below_of_selfConjugate {n k : ℕ} {μ : n.Partition}
   rw [card_ofPartition, hk] at h
   refine ⟨by omega, ⟨(durfeeDissection (ofPartition μ)).2.2.val.card, by omega⟩, by omega⟩
 
-/-- **Durfee squares of self-conjugate partitions** (Stanley EC1, Exercise 1.76): the
-self-conjugate partitions of `n` with Durfee square of side `k` are equinumerous with the
-partitions of `(n - k²) / 2` into parts at most `k` when `k² ≤ n` and `n - k²` is even, and there
+/-- *Durfee squares of self-conjugate partitions* (Stanley EC1, Exercise 1.76): the self-conjugate
+partitions of {lean}`n` with Durfee square of side {lean}`k` are equinumerous with the partitions of
+$`(n - k^2) / 2` into parts at most {lean}`k` when $`k^2 \le n` and $`n - k^2` is even, and there
 are none otherwise. -/
 theorem card_selfConjugates_durfeeSize (n k : ℕ) :
     #{μ ∈ selfConjugates n | (ofPartition μ).durfeeSize = k} =

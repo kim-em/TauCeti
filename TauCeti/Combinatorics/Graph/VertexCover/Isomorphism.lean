@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.VertexCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphism invariance of vertex covers
 

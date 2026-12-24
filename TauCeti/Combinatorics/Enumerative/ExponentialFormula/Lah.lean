@@ -9,22 +9,27 @@ public import TauCeti.Combinatorics.Enumerative.ExponentialFormula
 public import TauCeti.Combinatorics.Enumerative.Lah
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 import TauCeti.RingTheory.PowerSeries.Geometric.Subst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential generating function of the Lah numbers
 
-For fixed `k`, the Lah numbers `L(n, k)` have the exponential generating function
-`∑ₙ L(n, k) Xⁿ / n! = (X / (1 - X))ᵏ / k!`. Here `X / (1 - X)` is written as the power series
-`X * PowerSeries.mk 1`, the product of `X` with the geometric series.
+For fixed $`k`, the Lah numbers $`L(n, k)` have the exponential generating function
+$`\sum_n L(n, k) \frac{X^n}{n!} = \frac{(X / (1 - X))^k}{k!}`. Here $`X / (1 - X)` is written as the
+power series {lean}`(PowerSeries.X * PowerSeries.mk 1 : PowerSeries ℚ)`, the product of $`X` with
+the geometric series.
 
 ## Main results
 
-* `TauCeti.egf_lah`: `k! • egf (L(·, k)) = (X * mk 1) ^ k`, over every semiring that is a
-  `ℚ`-algebra.
+* {forward}`TauCeti.egf_lah`:
+  $`k! \cdot \operatorname{egf}(L(\cdot, k)) = (X \cdot \operatorname{mk}(1))^k`, over every
+  semiring that is a $`\mathbb{Q}`-algebra.
 
 ## References
 
-* Ch. A. Charalambides, *Enumerative Combinatorics*, Theorem 8.14, (8.47), at `s = -1`.
+* Ch. A. Charalambides, _Enumerative Combinatorics_, Theorem 8.14, (8.47), at $`s = -1`.
 -/
 
 public section
@@ -36,7 +41,8 @@ open PowerSeries
 open scoped Nat
 
 /-- The exponential generating function of the Lah numbers:
-`k! ∑ₙ L(n, k) Xⁿ/n! = (X/(1 - X))ᵏ` (Charalambides, Theorem 8.14, (8.47), at `s = -1`). -/
+$`k! \sum_n L(n, k) \frac{X^n}{n!} = (X/(1 - X))^k` (Charalambides, Theorem 8.14, (8.47), at
+$`s = -1`). -/
 theorem egf_lah {A : Type*} [Semiring A] [Algebra ℚ A] (k : ℕ) :
     (k.factorial : ℚ) • egf (fun n => (Nat.lah n k : A)) =
       (PowerSeries.X * PowerSeries.mk 1) ^ k := by

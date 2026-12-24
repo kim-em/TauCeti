@@ -6,32 +6,35 @@ Authors: Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.BigOperators.Finset.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cycle lemma for walks with steps at least `-1`
+# The cycle lemma for walks with steps at least $`-1`
 
-Let `y₀, …, y_{t-1}` be integers at least `-1` with `k + y₀ + ⋯ + y_{t-1} = 0` for some `k ∈ ℕ`.
-The cycle lemma says that exactly `k` of the `t` cyclic rotations `y_r, y_{r+1}, …, y_{r+t-1}`
-(indices mod `t`) drive a walk `k + y_r + ⋯ + y_{r+s-1}` that stays positive at every time
-`s < t`. For `k = 1` it is the count behind the Catalan numbers and the Lagrange inversion
-formula; summed against an exchangeable law of the steps it gives the hitting-time theorem for
-skip-free random walks.
+Let $`y_0, \ldots, y_{t-1}` be integers at least $`-1` with $`k + y_0 + \cdots + y_{t-1} = 0` for
+some $`k \in \mathbb{N}`. The cycle lemma says that exactly $`k` of the $`t` cyclic rotations
+$`y_r, y_{r+1}, \ldots, y_{r+t-1}` (indices mod $`t`) drive a walk $`k + y_r + \cdots + y_{r+s-1}`
+that stays positive at every time $`s < t`. For $`k = 1` it is the count behind the Catalan numbers
+and the Lagrange inversion formula; summed against an exchangeable law of the steps it gives the
+hitting-time theorem for skip-free random walks.
 
 ## Main results
 
-* `TauCeti.card_filter_forall_pos_rotate_eq`: the cycle lemma.
+* {forward}`TauCeti.card_filter_forall_pos_rotate_eq`: the cycle lemma.
 
 ## Implementation notes
 
-The steps are extended periodically. The extended walk loses `k` over each period, a rotation is
+The steps are extended periodically. The extended walk loses $`k` over each period, a rotation is
 good exactly when the walk one period later sets a strict running minimum, and since the walk moves
-down one unit at a time its running minimum drops by one at each such time, hence `k` times in a
+down one unit at a time its running minimum drops by one at each such time, hence $`k` times in a
 period.
 
 ## References
 
-* A. Dvoretzky and Th. Motzkin, *A problem of arrangements*, Duke Math. J. 14 (1947).
-* J. Pitman, *Combinatorial Stochastic Processes*, Lemma 6.1.
+* A. Dvoretzky and Th. Motzkin, _A problem of arrangements_, Duke Math. J. 14 (1947).
+* J. Pitman, _Combinatorial Stochastic Processes_, Lemma 6.1.
 -/
 
 public section
@@ -40,7 +43,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The running minimum `min (P 0, …, P j)` of an integer sequence. -/
+/-- The running minimum $`\min(P(0), \ldots, P(j))` of an integer sequence. -/
 private abbrev runningMin (P : ℕ → ℤ) (j : ℕ) : ℤ :=
   (range (j + 1)).inf' nonempty_range_add_one P
 
@@ -48,9 +51,9 @@ private theorem runningMin_succ (P : ℕ → ℤ) (j : ℕ) :
     runningMin P (j + 1) = min (runningMin P j) (P (j + 1)) := by
   simp [runningMin, range_add_one, inf'_insert, min_comm]
 
-/-- For a walk whose steps are at least `-1`, the times `a + 1, …, a + n` at which the walk is
-strictly below all its earlier values are as many as the running minimum drops between the
-times `a` and `a + n`. -/
+/-- For a walk whose steps are at least $`-1`, the times $`a + 1, \ldots, a + n` at which the walk
+is strictly below all its earlier values are as many as the running minimum drops between the times
+{lean}`a` and $`a + n`. -/
 private theorem card_filter_forall_lt_lt_eq {P : ℕ → ℤ} (hP : ∀ j, P j - 1 ≤ P (j + 1))
     (a n : ℕ) :
     (#{r ∈ range n | ∀ i < r + (a + 1), P (r + (a + 1)) < P i} : ℤ) =
@@ -73,8 +76,8 @@ private theorem card_filter_forall_lt_lt_eq {P : ℕ → ℤ} (hP : ∀ j, P j -
       omega
     · rw [ih, min_eq_left (not_lt.1 (fun h' ↦ h (hiff.2 h')))]
 
-/-- A walk that loses `k` over every period of length `a + 1` loses exactly `k` from its running
-minimum over the first period. -/
+/-- A walk that loses {lean}`k` over every period of length $`a + 1` loses exactly {lean}`k` from
+its running minimum over the first period. -/
 private theorem runningMin_add_period {P : ℕ → ℤ} {a k : ℕ}
     (hper : ∀ j, P (j + (a + 1)) = P j - k) :
     runningMin P (a + (a + 1)) = runningMin P a - k := by
@@ -91,7 +94,7 @@ private theorem runningMin_add_period {P : ℕ → ℤ} {a k : ℕ}
       rw [hper]
       omega
 
-/-- For a walk that loses `k ≥ 0` over every period of length `a + 1`, a value below the values
+/-- For a walk that loses $`k \ge 0` over every period of length $`a + 1`, a value below the values
 of the preceding period is below all earlier values. -/
 private theorem forall_lt_lt_of_period {P : ℕ → ℤ} {a k : ℕ}
     (hper : ∀ j, P (j + (a + 1)) = P j - k) {r : ℕ}
@@ -115,10 +118,10 @@ private theorem forall_lt_lt_of_period {P : ℕ → ℤ} {a k : ℕ}
         omega
   exact fun i hi ↦ key r i (by have := Nat.le_mul_of_pos_right r (by omega : 0 < a + 1); omega) hi
 
-/-- **The cycle lemma** (Dvoretzky–Motzkin, for walks with steps at least `-1`). Let
-`y₀, …, y_{t-1}` be integers at least `-1` with `k + y₀ + ⋯ + y_{t-1} = 0`. Among the `t` cyclic
-rotations `y_r, y_{r+1}, …, y_{r+t-1}` (indices mod `t`), exactly `k` keep the walk
-`k + y_r + ⋯ + y_{r+s-1}` positive at every time `s < t`. -/
+/-- *The cycle lemma* (Dvoretzky–Motzkin, for walks with steps at least $`-1`). Let
+$`y_0, \ldots, y_{t-1}` be integers at least $`-1` with $`k + y_0 + \cdots + y_{t-1} = 0`. Among the
+{lean}`t` cyclic rotations $`y_r, y_{r+1}, \ldots, y_{r+t-1}` (indices mod {lean}`t`), exactly
+{lean}`k` keep the walk $`k + y_r + \cdots + y_{r+s-1}` positive at every time $`s < t`. -/
 theorem card_filter_forall_pos_rotate_eq {y : ℕ → ℤ} {k t : ℕ} (hy : ∀ i < t, -1 ≤ y i)
     (hsum : (k : ℤ) + ∑ i ∈ range t, y i = 0) :
     #{r ∈ range t | ∀ s < t, 0 < (k : ℤ) + ∑ i ∈ range s, y ((r + i) % t)} = k := by

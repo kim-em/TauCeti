@@ -10,41 +10,47 @@ import Mathlib.Data.Int.Interval
 import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting integer degree vectors with prescribed parities
 
-Fix a finite coordinate type `ι` with `N` elements, a lower bound `N₀ : ℕ` and a set `C` of
-parity vectors in `𝔽₂^ι`. This file computes the generating series, by total degree, of the
-integer vectors `m : ι → ℤ` whose coordinates are all at least `N₀` and whose reduction modulo `2`
-lies in `C`:
+Fix a finite coordinate type $`\iota` with $`N` elements, a lower bound $`N_0 : \mathbb{N}` and a
+set $`C` of parity vectors in $`\mathbb{F}_2^{\iota}`. This file computes the generating series, by
+total degree, of the integer vectors $`m : \iota \to \mathbb{Z}` whose coordinates are all at least
+$`N_0` and whose reduction modulo $`2` lies in $`C`:
 
-  `∑ₙ #{m | (∀ i, N₀ ≤ m i) ∧ (m mod 2) ∈ C ∧ ∑ i, m i = n} Xⁿ
-    = X^(N N₀) W(X) (1 - X²)^(-N)`,
+  $`\sum_n \#\{m \mid (\forall i, N_0 \le m(i)) \land (m \bmod 2) \in C \land \sum_i m(i) = n\} X^n = X^{N N_0} W(X) (1 - X^2)^{-N}`,
 
-where `W` is the one-variable weight enumerator `Set.weightPolynomial` of the translate
-`{ε + N₀ · 𝟙 | ε ∈ C}` of `C`. Such counts arise for the degree vectors of fixed fibers in the
-fixed-point formulas for power actions on marked central extensions (Wood), where the parities
-`ε` of the degrees that admit fixed points form an affine subspace of `𝔽₂^ι`.
+where $`W` is the one-variable weight enumerator {name}`Set.weightPolynomial` of the translate
+$`\{\varepsilon + N_0 \cdot \mathbb{1} \mid \varepsilon \in C\}` of $`C`. Such counts arise for the
+degree vectors of fixed fibers in the fixed-point formulas for power actions on marked central
+extensions (Wood), where the parities $`\varepsilon` of the degrees that admit fixed points form an
+affine subspace of $`\mathbb{F}_2^{\iota}`.
 
-The computation rests on the lower-bound translation `TauCeti.natEquivLowerBoundParity`: an
-integer `x` satisfies `N₀ ≤ x` and `x ≡ e (mod 2)` exactly when `x = N₀ + r + 2 k` for a unique
-`k : ℕ`, where `r = (e + N₀).val ∈ {0, 1}`. Summing over the coordinates, the total degree of
-a vector with parity `ε` is `N N₀ + wt (ε + N₀ · 𝟙) + 2 ∑ k i`, and the vectors `k : ι → ℕ` are
-counted by the `N`-th power of `(1 - X²)⁻¹`. The translation by `N₀ · 𝟙` matters: the series for
-the two parities with `N = 1`, `N₀ = 1` are `X² / (1 - X²)` for `C = {0}` and `X / (1 - X²)` for
-`C = {1}`.
+The computation rests on the lower-bound translation {forward}`TauCeti.natEquivLowerBoundParity`: an
+integer $`x` satisfies $`N_0 \le x` and $`x \equiv e(\operatorname{mod}(2))` exactly when
+$`x = N_0 + r + 2 k` for a unique $`k : \mathbb{N}`, where
+$`r = \operatorname{val}(e + N_0) \in \{0, 1\}`. Summing over the coordinates, the total degree of a
+vector with parity $`\varepsilon` is
+$`N N_0 + \operatorname{wt}(\varepsilon + N_0 \cdot \mathbb{1}) + 2 \sum_i k(i)`, and the vectors
+$`k : \iota \to \mathbb{N}` are counted by the $`N`-th power of $`(1 - X^2)^{-1}`. The translation
+by $`N_0 \cdot 𝟙` matters: the series for the two parities with $`N = 1`, $`N_0 = 1` are
+$`X^2 / (1 - X^2)` for $`C = \{0\}` and $`X / (1 - X^2)` for $`C = \{1\}`.
 
 ## Main definitions and statements
 
-* `TauCeti.natEquivLowerBoundParity N₀ e`: the parametrization `k ↦ N₀ + (e + N₀).val + 2 k` of
-  the integers that are at least `N₀` and congruent to `e` modulo `2`.
-* `TauCeti.mk_natCard_parityDegrees_eq`: the generating series of the integer degree vectors
-  with coordinates at least `N₀` and parity in `C`.
+* {forward_lean}`TauCeti.natEquivLowerBoundParity N₀ e`: the parametrization
+  $`k \mapsto N_0 + \operatorname{val}(e + N_0) + 2 k` of the integers that are at least $`N_0` and
+  congruent to $`e` modulo $`2`.
+* {forward}`TauCeti.mk_natCard_parityDegrees_eq`: the generating series of the integer degree
+  vectors with coordinates at least $`N_0` and parity in $`C`.
 
 ## References
 
-* M. M. Wood, *Nonabelian Cohen–Lenstra moments*, Duke Math. J. 168 (2019), no. 3, 377–427,
+* M. M. Wood, _Nonabelian Cohen–Lenstra moments_, Duke Math. J. 168 (2019), no. 3, 377–427,
   §4.1, Proposition 4.1 and equation (6).
 -/
 
@@ -56,9 +62,11 @@ namespace TauCeti
 
 /-! ### The lower-bound translation -/
 
-/-- **The lower-bound translation.** The integers `x` with `N₀ ≤ x` and `x ≡ e (mod 2)` are
-exactly the integers `N₀ + (e + N₀).val + 2 k` for `k : ℕ`, and `k` is determined by `x`. Here
-`(e + N₀).val ∈ {0, 1}` is the least excess over `N₀` with the parity `e`. -/
+/-- *The lower-bound translation.* The integers $`x` with $`N_0 \le x` and
+$`x \equiv e(\operatorname{mod}(2))` are exactly the integers
+$`N_0 + \operatorname{val}(e + N_0) + 2 k` for $`k : \mathbb{N}`, and $`k` is determined by $`x`.
+Here {lean}`(e + N₀).val ∈ ({0, 1} : Set ℕ)` is the least excess over {lean}`N₀` with the parity
+{lean}`e`. -/
 @[expose, simps apply_coe symm_apply]
 def natEquivLowerBoundParity (N₀ : ℕ) (e : ZMod 2) :
     ℕ ≃ {x : ℤ // (N₀ : ℤ) ≤ x ∧ (x : ZMod 2) = e} where
@@ -85,9 +93,11 @@ def natEquivLowerBoundParity (N₀ : ℕ) (e : ZMod 2) :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The integer degree vectors with coordinates at least `N₀`, parity `ε` and total degree `n`
-correspond to the vectors `k : ι → ℕ` with `a + 2 ∑ i, k i = n`, where
-`a = #ι · N₀ + wt (ε + N₀ · 𝟙)` is the least total degree with these constraints. -/
+/-- The integer degree vectors with coordinates at least {lean}`N₀`, parity {lean}`ε` and total
+degree {lean}`n` correspond to the vectors $`k : \iota \to \mathbb{N}` with
+$`a + 2 \sum_i k(i) = n`, where
+$`a = \#\iota \cdot N_0 + \operatorname{wt}(\varepsilon + N_0 \cdot \mathbb{1})` is the least total
+degree with these constraints. -/
 private def parityDegreesEquiv (N₀ : ℕ) (ε : ι → ZMod 2) (n : ℕ) :
     {k : ι → ℕ // Fintype.card ι * N₀ + hammingNorm (fun i ↦ ε i + N₀) + 2 * ∑ i, k i = n} ≃
       {m : ι → ℤ // (∀ i, (N₀ : ℤ) ≤ m i) ∧ (fun i ↦ (m i : ZMod 2)) = ε ∧
@@ -107,8 +117,8 @@ private def parityDegreesEquiv (N₀ : ℕ) (ε : ι → ZMod 2) (n : ℕ) :
     Equiv.subtypeEquivRight fun m ↦ by
     simp only [funext_iff, forall_and, and_assoc]
 
-/-- The generating series of the integer degree vectors with coordinates at least `N₀` and the
-single parity vector `ε`. -/
+/-- The generating series of the integer degree vectors with coordinates at least {lean}`N₀` and the
+single parity vector {lean}`ε`. -/
 private theorem mk_natCard_parity_eq (N₀ : ℕ) (ε : ι → ZMod 2) :
     mk (fun n : ℕ ↦ (Nat.card {m : ι → ℤ // (∀ i, (N₀ : ℤ) ≤ m i) ∧
       (fun i ↦ (m i : ZMod 2)) = ε ∧ ∑ i, m i = (n : ℤ)} : ℤ)) =
@@ -135,11 +145,12 @@ private theorem mk_natCard_parity_eq (N₀ : ℕ) (ε : ι → ZMod 2) :
     omega
   · rw [Nat.card_eq_zero.mpr (.inl ⟨fun ⟨_, _⟩ ↦ h (by omega)⟩), Nat.cast_zero]
 
-/-- **The parity degree series.** For a set `C` of parity vectors in `𝔽₂^ι` and a lower bound
-`N₀ : ℕ`, the generating series, by total degree `n`, of the integer vectors `m : ι → ℤ` with all
-coordinates at least `N₀` and reduction modulo `2` in `C` is
-`X^(#ι · N₀) · W(X) · (1 - X²)^(-#ι)`, where `W` is the weight polynomial of the translate
-`{ε + N₀ · 𝟙 | ε ∈ C}`. -/
+/-- *The parity degree series.* For a set {name}`C` of parity vectors in $`\mathbb{F}_2^{\iota}` and
+a lower bound $`N_0 : \mathbb{N}`, the generating series, by total degree $`n`, of the integer
+vectors $`m : \iota \to \mathbb{Z}` with all coordinates at least {lean}`N₀` and reduction modulo
+$`2` in {name}`C` is $`X^{\#\iota \cdot N_0} \cdot W(X) \cdot (1 - X^2)^{-\#\iota}`, where $`W` is
+the weight polynomial of the translate
+$`\{\varepsilon + N_0 \cdot \mathbb{1} \mid \varepsilon \in C\}`. -/
 theorem mk_natCard_parityDegrees_eq (N₀ : ℕ) (C : Set (ι → ZMod 2)) :
     mk (fun n : ℕ ↦ (Nat.card {m : ι → ℤ // (∀ i, (N₀ : ℤ) ≤ m i) ∧
       (fun i ↦ (m i : ZMod 2)) ∈ C ∧ ∑ i, m i = (n : ℤ)} : ℤ)) =

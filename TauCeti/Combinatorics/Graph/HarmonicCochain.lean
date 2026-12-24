@@ -11,63 +11,70 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.Combinatorics.Graph.Orientation.Cochains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic and exact cochains on a metric multigraph
 
-Fix a multigraph `G` and choose, for every actual edge, a tail and a head among the actual
-vertices. The edge differential `Graph.edgeDifferential` and the weighted divergence
-`Graph.edgeDivergence` for rational edge lengths `ℓ` are defined in
-`TauCeti.Combinatorics.Graph.Orientation.Cochains`. A cochain is *harmonic* when its divergence
-vanishes and *exact* when it is an edge differential.
+Fix a multigraph $`G` and choose, for every actual edge, a tail and a head among the actual
+vertices. The edge differential {name}`Graph.edgeDifferential` and the weighted divergence
+{name}`Graph.edgeDivergence` for rational edge lengths $`\mathcal{l}` are defined in
+{module}`TauCeti.Combinatorics.Graph.Orientation.Cochains`. A cochain is _harmonic_ when its
+divergence vanishes and _exact_ when it is an edge differential.
 
-The edge pairing `(c, d)_ℓ = ∑ₑ c e * d e / ℓ e` makes the differential and the divergence
-adjoint, so the harmonic cochains are exactly the cochains orthogonal to the exact ones. The main
-result is that, for positive lengths and coefficients in a field of characteristic zero, every
-cochain is uniquely the sum of a harmonic and an exact cochain: the exact and harmonic cochains
-are complementary subspaces. Over the rationals this follows from positivity of the pairing on a
-nonzero exact cochain; over an arbitrary field of characteristic zero it is reduced to the
-rational case by applying the `ℚ`-linear functionals of the field, which commute with both edge
-maps because the lengths are rational. Consequently every class of cochains modulo exact cochains
-has a unique harmonic representative, and the pairing restricted to harmonic cochains is
-nondegenerate. The projection onto the harmonic part is `Graph.harmonicProjectionOnto`, in
-`TauCeti.Combinatorics.Graph.Orientation.Harmonic`.
+The edge pairing $`(c, d)_\ell = \sum_e c(e) \cdot d(e) / \ell(e)` makes the differential and the
+divergence adjoint, so the harmonic cochains are exactly the cochains orthogonal to the exact ones.
+The main result is that, for positive lengths and coefficients in a field of characteristic zero,
+every cochain is uniquely the sum of a harmonic and an exact cochain: the exact and harmonic
+cochains are complementary subspaces. Over the rationals this follows from positivity of the pairing
+on a nonzero exact cochain; over an arbitrary field of characteristic zero it is reduced to the
+rational case by applying the $`\mathbb{Q}`-linear functionals of the field, which commute with both
+edge maps because the lengths are rational. Consequently every class of cochains modulo exact
+cochains has a unique harmonic representative, and the pairing restricted to harmonic cochains is
+nondegenerate. The projection onto the harmonic part is
+{name (scope := "TauCeti.Combinatorics.Graph.Orientation.Harmonic")}`Graph.harmonicProjectionOnto`,
+in {module -checked}`TauCeti.Combinatorics.Graph.Orientation.Harmonic`.
 
 Loops, parallel edges, disconnected graphs and infinite vertex sets are allowed: only the actual
-edge set is required to be finite. The two endpoint maps are arbitrary; for an orientation of `G`
-(`Graph.Orientation`) one takes its `tail` and `head`, but the incidence relation of `G` is never
-used, so no such hypothesis is imposed. Characteristic zero is essential: in characteristic `3`
-the constant cyclic cochain on a triangle is both exact and harmonic, and positivity of the
-lengths is essential, since lengths `1` and `-1` on two parallel edges make their nonzero exact
-cochain `(1, 1)` harmonic.
+edge set is required to be finite. The two endpoint maps are arbitrary; for an orientation of $`G`
+({name}`Graph.Orientation`) one takes its {name (full := Graph.Orientation.tail)}`tail` and
+{name (full := Graph.Orientation.head)}`head`, but the incidence relation of $`G` is never used, so
+no such hypothesis is imposed. Characteristic zero is essential: in characteristic $`3` the constant
+cyclic cochain on a triangle is both exact and harmonic, and positivity of the lengths is essential,
+since lengths $`1` and $`-1` on two parallel edges make their nonzero exact cochain $`(1, 1)`
+harmonic.
 
 ## Main definitions
 
-* `Graph.edgePairing`: the length-weighted pairing of two cochains.
-* `Graph.harmonicCochains`: the harmonic cochains.
+* {forward}`Graph.edgePairing`: the length-weighted pairing of two cochains.
+* {forward}`Graph.harmonicCochains`: the harmonic cochains.
 
 ## Main results
 
-* `Graph.sum_mul_edgeDivergence`: the differential and the divergence are adjoint.
-* `Graph.orthogonal_exactCochains`: harmonic cochains are the orthogonal of the exact ones.
-* `Graph.orthogonal_harmonicCochains`: for nonzero lengths, exact cochains are the orthogonal of
-  the harmonic ones.
-* `Graph.edgePairing_edgeDifferential_indicator`: the pairing with the differential of an
+* {forward}`Graph.sum_mul_edgeDivergence`: the differential and the divergence are adjoint.
+* {forward}`Graph.orthogonal_exactCochains`: harmonic cochains are the orthogonal of the exact ones.
+* {forward}`Graph.orthogonal_harmonicCochains`: for nonzero lengths, exact cochains are the
+  orthogonal of the harmonic ones.
+* {forward}`Graph.edgePairing_edgeDifferential_indicator`: the pairing with the differential of an
   indicator is the net current out of a set of vertices.
-* `Graph.sum_div_out_eq_sum_div_in_of_mem_harmonicCochains`: Kirchhoff's current law for cuts.
-* `Graph.apply_eq_zero_of_mem_harmonicCochains_of_crossing`: a harmonic cochain vanishes on an
-  edge of length nonzero in the coefficient field that is the only one crossing a cut.
-* `Graph.edgeDifferential_eq_zero_of_edgeDivergence_eq_zero`: a harmonic exact cochain is zero.
-* `Graph.isCompl_harmonic_exact`: harmonic and exact cochains are complementary.
-* `Graph.harmonic_exact_decomposition`: every cochain is uniquely harmonic plus exact.
-* `Graph.nondegenerate_restrict_harmonicCochains`: the pairing is nondegenerate on harmonic
+* {forward}`Graph.sum_div_out_eq_sum_div_in_of_mem_harmonicCochains`: Kirchhoff's current law for
+  cuts.
+* {forward}`Graph.apply_eq_zero_of_mem_harmonicCochains_of_crossing`: a harmonic cochain vanishes on
+  an edge of length nonzero in the coefficient field that is the only one crossing a cut.
+* {forward}`Graph.edgeDifferential_eq_zero_of_edgeDivergence_eq_zero`: a harmonic exact cochain is
+  zero.
+* {forward}`Graph.isCompl_harmonic_exact`: harmonic and exact cochains are complementary.
+* {forward}`Graph.harmonic_exact_decomposition`: every cochain is uniquely harmonic plus exact.
+* {forward}`Graph.nondegenerate_restrict_harmonicCochains`: the pairing is nondegenerate on harmonic
   cochains.
 
 ## References
 
-* A. Besser, *p-adic heights and Vologodsky integration*, arXiv:1711.06957,
+* A. Besser, _p-adic heights and Vologodsky integration_, arXiv:1711.06957,
   Definitions 4.1–4.3 and Theorem 4.4.
-* A. Besser and S. L. Zerbes, *Vologodsky integration on curves with semi-stable reduction*,
+* A. Besser and S. L. Zerbes, _Vologodsky integration on curves with semi-stable reduction_,
   arXiv:1711.06950, Corollary 1.2.
 -/
 
@@ -179,7 +186,7 @@ theorem edgeDivergence_head_tail (c : G.edgeSet → k) :
   simp [edgeDivergence_apply]
 
 /-- The weighted divergence commutes with additive maps between coefficient fields of
-characteristic zero, such as field embeddings and `ℚ`-linear functionals. -/
+characteristic zero, such as field embeddings and $`\mathbb{Q}`-linear functionals. -/
 theorem edgeDivergence_comp [CharZero k] {k' F : Type*} [Field k'] [CharZero k'] [FunLike F k k']
     [AddMonoidHomClass F k k'] (φ : F) (c : G.edgeSet → k) :
     edgeDivergence k' tail head length (φ ∘ c) = φ ∘ edgeDivergence k tail head length c := by
@@ -191,8 +198,8 @@ theorem edgeDivergence_comp [CharZero k] {k' F : Type*} [Field k'] [CharZero k']
   ext v
   simp [edgeDivergence_apply, map_sum, apply_ite φ, hdiv]
 
-/-- The edge pairing `(c, d)_ℓ = ∑ₑ c e * d e / ℓ e` of two cochains, a symmetric bilinear form
-given by the diagonal matrix of inverse lengths. -/
+/-- The edge pairing $`(c, d)_\ell = \sum_e c(e) \cdot d(e) / \ell(e)` of two cochains, a symmetric
+bilinear form given by the diagonal matrix of inverse lengths. -/
 noncomputable def edgePairing : LinearMap.BilinForm k (G.edgeSet → k) := by
   classical
   exact Matrix.toBilin' (Matrix.diagonal fun e ↦ (length e : k)⁻¹)
@@ -223,7 +230,8 @@ theorem edgePairing_nondegenerate (hlen : ∀ e, (length e : k) ≠ 0) :
   exact Finset.prod_ne_zero_iff.2 fun e _ ↦ inv_ne_zero (hlen e)
 
 /-- The adjunction between the edge differential and the weighted divergence, summing over any
-finite set of vertices containing all endpoints: `∑ᵥ f v * div c v = (d f, c)_ℓ`. -/
+finite set of vertices containing all endpoints:
+$`\sum_v f(v) \cdot \operatorname{div}(c)(v) = (d(f), c)_\ell`. -/
 theorem sum_mul_edgeDivergence_of_forall_mem (s : Finset G.vertexSet) (htail : ∀ e, tail e ∈ s)
     (hhead : ∀ e, head e ∈ s) (f : G.vertexSet → k) (c : G.edgeSet → k) :
     ∑ v ∈ s, f v * edgeDivergence k tail head length c v =
@@ -237,7 +245,7 @@ theorem sum_mul_edgeDivergence_of_forall_mem (s : Finset G.vertexSet) (htail : �
   ring
 
 /-- The edge differential and the weighted divergence are adjoint for the edge pairing:
-`∑ᵥ f v * div c v = (d f, c)_ℓ`. -/
+$`\sum_v f(v) \cdot \operatorname{div}(c)(v) = (d(f), c)_\ell`. -/
 theorem sum_mul_edgeDivergence [Fintype G.vertexSet] (f : G.vertexSet → k) (c : G.edgeSet → k) :
     ∑ v, f v * edgeDivergence k tail head length c v =
       edgePairing length (edgeDifferential tail head f) c :=
@@ -307,9 +315,10 @@ open Finset
 variable (tail head : G.edgeSet → G.vertexSet) {k : Type*} [Field k] [Fintype G.edgeSet]
   (length : G.edgeSet → ℚ)
 
-/-- The edge pairing of a cochain with the differential of the indicator of a set `S` of vertices
-is the net current of the cochain out of `S`: the current on the edges with tail in `S` and head
-outside, minus the current on the edges with head in `S` and tail outside. -/
+/-- The edge pairing of a cochain with the differential of the indicator of a set {lean}`S` of
+vertices is the net current of the cochain out of {lean}`S`: the current on the edges with tail in
+{lean}`S` and head outside, minus the current on the edges with head in {lean}`S` and tail outside.
+-/
 theorem edgePairing_edgeDifferential_indicator (S : Set G.vertexSet) [DecidablePred (· ∈ S)]
     (c : G.edgeSet → k) :
     edgePairing length (edgeDifferential tail head (S.indicator 1)) c =
@@ -321,7 +330,7 @@ theorem edgePairing_edgeDifferential_indicator (S : Set G.vertexSet) [DecidableP
 
 variable {tail head length}
 
-/-- *Kirchhoff's current law for cuts*: the current of a harmonic cochain out of any set of
+/-- _Kirchhoff's current law for cuts_: the current of a harmonic cochain out of any set of
 vertices equals its current into that set. -/
 theorem sum_div_out_eq_sum_div_in_of_mem_harmonicCochains {c : G.edgeSet → k}
     (hc : c ∈ harmonicCochains k tail head length) (S : Set G.vertexSet) [DecidablePred (· ∈ S)] :
@@ -333,7 +342,7 @@ theorem sum_div_out_eq_sum_div_in_of_mem_harmonicCochains {c : G.edgeSet → k}
 
 /-- A harmonic cochain vanishes on an edge that is the only edge crossing a cut, that is, the
 only edge with exactly one endpoint in a given set of vertices, provided the length of that edge
-is nonzero in `k`. -/
+is nonzero in {lean}`k`. -/
 theorem apply_eq_zero_of_mem_harmonicCochains_of_crossing {c : G.edgeSet → k}
     (hc : c ∈ harmonicCochains k tail head length) {e : G.edgeSet} (hlen : (length e : k) ≠ 0)
     (S : Set G.vertexSet) (hS : ∀ e', ¬(tail e' ∈ S ↔ head e' ∈ S) ↔ e' = e) : c e = 0 := by
@@ -373,8 +382,8 @@ private theorem edgeDifferential_eq_zero_of_edgeDivergence_eq_zero_rat
   rw [div_eq_zero_iff, mul_self_eq_zero] at he
   exact he.resolve_right (hpos e).ne'
 
-/-- A harmonic exact cochain vanishes: if the weighted divergence of `d f` is zero, then
-`d f = 0`. -/
+/-- A harmonic exact cochain vanishes: if the weighted divergence of $`d(f)` is zero, then
+$`d(f) = 0`. -/
 theorem edgeDifferential_eq_zero_of_edgeDivergence_eq_zero (hpos : ∀ e, 0 < length e)
     (f : G.vertexSet → k)
     (h : edgeDivergence k tail head length (edgeDifferential tail head f) = 0) :
@@ -414,7 +423,7 @@ theorem isCompl_harmonic_exact (K : Type*) [Field K] [CharZero K] [Fintype G.edg
 /-- Every cochain on a multigraph with finitely many actual edges and positive rational lengths,
 with coefficients in a field of characteristic zero, is uniquely the sum of a harmonic cochain
 and an exact cochain. Loops, parallel edges, disconnected graphs and infinite vertex sets are
-allowed, and the endpoint maps need not be compatible with the incidence of `G`. Uniqueness is
+allowed, and the endpoint maps need not be compatible with the incidence of {lean}`G`. Uniqueness is
 of the two cochains, not of a potential for the exact part. -/
 theorem harmonic_exact_decomposition (K : Type*) [Field K] [CharZero K] [Fintype G.edgeSet]
     (tail head : G.edgeSet → G.vertexSet) (length : G.edgeSet → ℚ) (hpos : ∀ e, 0 < length e)

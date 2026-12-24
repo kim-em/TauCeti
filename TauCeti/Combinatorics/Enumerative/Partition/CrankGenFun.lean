@@ -11,44 +11,50 @@ public import TauCeti.Combinatorics.Enumerative.Partition.VectorPartition
 import Mathlib.Combinatorics.Enumerative.Partition.GenFun
 import TauCeti.RingTheory.PowerSeries.PiTopology
 import TauCeti.RingTheory.QCalculus.FormalBinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crank generating function
 
-The crank generating series `C(z; X) = ∑ₙ (∑_{λ ⊢ n} z^{crank λ}) Xⁿ` of Andrews and Garvan and the
-signed vector crank series `V(z; X) = (X; X)_∞ / ((z X; X)_∞ (z⁻¹ X; X)_∞)` differ only in degree
-one:
+The crank generating series
+$`C(z; X) = \sum_n \left(\sum_{\lambda \vdash n} z^{\operatorname{crank}(\lambda)}\right) X^n` of
+Andrews and Garvan and the signed vector crank series
+$`V(z; X) = (X; X)_\infty / ((z X; X)_\infty (z^{-1} X; X)_\infty)` differ only in degree one:
 
-`C(z; X) = V(z; X) + (1 - z) X`.
+$`C(z; X) = V(z; X) + (1 - z) X`.
 
-Thus for every `n ≠ 1` the number of partitions of `n` with crank `m` equals the signed number of
-vector partitions of `n` with vector crank `m`, and the crank counts of `n` are symmetric under
-`m ↦ -m`. At `n = 1` the only partition `(1)` has crank `-1`, while the vector partitions of `1`
-contribute `z + z⁻¹ - 1`.
+Thus for every $`n \ne 1` the number of partitions of $`n` with crank $`m` equals the signed number
+of vector partitions of $`n` with vector crank $`m`, and the crank counts of $`n` are symmetric
+under $`m \mapsto -m`. At $`n = 1` the only partition $`(1)` has crank $`-1`, while the vector
+partitions of $`1` contribute $`z + z^{-1} - 1`.
 
 ## Main results
 
-* `Nat.Partition.crankGenFun_eq_vectorPartition_genFun_add`: `C(z; X) = V(z; X) + (1 - z) X`.
-* `Nat.Partition.coeff_crankGenFun_of_ne_one`: `C` and `V` agree in every degree `n ≠ 1`.
-* `Nat.Partition.invert_coeff_crankGenFun_of_ne_one`,
-  `Nat.Partition.card_filter_crank_eq_neg`: for `n ≠ 1`, the partitions of `n` with crank `m` are
-  as many as those with crank `-m`.
+* {forward}`Nat.Partition.crankGenFun_eq_vectorPartition_genFun_add`:
+  $`C(z; X) = V(z; X) + (1 - z) X`.
+* {forward}`Nat.Partition.coeff_crankGenFun_of_ne_one`: $`C` and $`V` agree in every degree
+  $`n \ne 1`.
+* {forward}`Nat.Partition.invert_coeff_crankGenFun_of_ne_one`,
+  {forward}`Nat.Partition.card_filter_crank_eq_neg`: for $`n \ne 1`, the partitions of $`n` with
+  crank $`m` are as many as those with crank $`-m`.
 
 ## Proof
 
-Sort the partitions by the number `o` of parts equal to `1`. Those with `o = 0` have the largest
-part as crank, and contribute `(1 - X) / (z X; X)_∞ + (1 - z) X`. For `o ≥ 1`, removing the ones
-leaves a partition with no part `1`, and the crank is `-o` plus the number of remaining parts
-larger than `o`. These partitions contribute `z^{-o} X^o G_o`, where
-`G_o = (1 - X) (z X; X)_o / ((X; X)_o (z X; X)_∞)` counts partitions without a part `1`, weighting
-each part larger than `o` by `z`. On the other side, the formal q-binomial theorem with numerator
-parameter `z X` and argument `z⁻¹ X` gives
-`V = (1 - X) / (z X; X)_∞ · ∑_{o ≥ 0} (z X; X)_o z^{-o} X^o / (X; X)_o`, which is the same sum with
-the correction `(1 - z) X` removed from the term `o = 0`.
+Sort the partitions by the number $`o` of parts equal to $`1`. Those with $`o = 0` have the largest
+part as crank, and contribute $`(1 - X) / (z X; X)_\infty + (1 - z) X`. For $`o \ge 1`, removing the
+ones leaves a partition with no part $`1`, and the crank is $`-o` plus the number of remaining parts
+larger than $`o`. These partitions contribute $`z^{-o} X^o G_o`, where
+$`G_o = (1 - X) (z X; X)_o / ((X; X)_o (z X; X)_\infty)` counts partitions without a part $`1`,
+weighting each part larger than $`o` by $`z`. On the other side, the formal q-binomial theorem with
+numerator parameter $`z X` and argument $`z^{-1} X` gives
+$`V = (1 - X) / (z X; X)_\infty \cdot \sum_{o \ge 0} (z X; X)_o z^{-o} X^o / (X; X)_o`, which is the
+same sum with the correction $`(1 - z) X` removed from the term $`o = 0`.
 
 ## References
 
-* G. E. Andrews and F. G. Garvan, *Dyson's crank of a partition*, Bull. Amer. Math. Soc. 18
+* G. E. Andrews and F. G. Garvan, _Dyson's crank of a partition_, Bull. Amer. Math. Soc. 18
   (1988), 167–171, Theorem 1 and its proof.
 -/
 
@@ -63,8 +69,8 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Partitions sorted by their parts equal to one -/
 
-/-- The weight giving a part `i ≠ 1` the factor `z` when `o < i`, and the part `1` with
-multiplicity `c` the factor `g c`. -/
+/-- The weight giving a part $`i \ne 1` the factor $`z` when $`o < i`, and the part $`1` with
+multiplicity $`c` the factor $`g(c)`. -/
 private noncomputable def crankWeight (o : ℕ) (g : ℕ → R[T;T⁻¹]) : ℕ → ℕ → R[T;T⁻¹] :=
   fun i c ↦ if i = 1 then g c else (if o < i then T 1 else 1) ^ c
 
@@ -91,18 +97,19 @@ private theorem toFinsupp_prod_crankWeight {n o : ℕ} (ho : 1 ≤ o) (g : ℕ �
     congr 2
     exact sum_congr rfl fun i _ ↦ by split_ifs <;> omega
 
-/-- The series `G_o` of partitions with no part `1`, weighting each part larger than `o` by
-`z`. -/
+/-- The series $`G_o` of partitions with no part $`1`, weighting each part larger than {lean}`o` by
+$`z`. -/
 private noncomputable def crankSeries (o : ℕ) : R[T;T⁻¹]⟦X⟧ :=
   genFun (crankWeight o fun _ ↦ 0)
 
-/-- The factors of `Nat.Partition.hasProd_genFun` away from the part `1` are geometric series. -/
+/-- The factors of {name}`Nat.Partition.hasProd_genFun` away from the part $`1` are geometric
+series. -/
 private theorem crankWeight_succ_succ (o : ℕ) (g : ℕ → R[T;T⁻¹]) {i : ℕ} (hi : i ≠ 0) (j : ℕ) :
     crankWeight o g (i + 1) (j + 1) • (X : R[T;T⁻¹]⟦X⟧) ^ ((i + 1) * (j + 1)) =
       (PowerSeries.C (if o < i + 1 then T 1 else 1) * X ^ (i + 1)) ^ (j + 1) := by
   rw [crankWeight, ite_eq_right (by omega), PowerSeries.smul_eq_C_mul, mul_pow, map_pow, pow_mul]
 
-/-- `G_o (X; X)_o (z X; X)_∞ = (1 - X) (z X; X)_o` for `o ≥ 1`. -/
+/-- $`G_o (X; X)_o (z X; X)_\infty = (1 - X) (z X; X)_o` for $`o \ge 1`. -/
 private theorem crankSeries_mul [TopologicalSpace R[T;T⁻¹]] [DiscreteTopology R[T;T⁻¹]] (o : ℕ)
     (ho : 1 ≤ o) :
     crankSeries (R := R) o * (qPochhammer X X o * formalQPochhammerTail (T 1)) =
@@ -130,8 +137,8 @@ private theorem crankSeries_mul [TopologicalSpace R[T;T⁻¹]] [DiscreteTopology
   funext i
   rw [hkl, ← mul_assoc, hfac]
 
-/-- `∑_λ g(o₁(λ)) z^{#{parts > o}}`, where `o₁(λ)` is the number of ones, is
-`(1 + ∑_{c ≥ 1} g(c) X^c) G_o`. -/
+/-- $`\sum_\lambda g(o_1(\lambda)) z^{\#\{\text{parts} > o\}}`, where $`o_1(\lambda)` is the number
+of ones, is $`(1 + \sum_{c \ge 1} g(c) X^c) G_o`. -/
 private theorem genFun_crankWeight [TopologicalSpace R[T;T⁻¹]] [DiscreteTopology R[T;T⁻¹]]
     (o : ℕ) (ho : 1 ≤ o) :
     genFun (crankWeight o fun c ↦ if c = o then (1 : R[T;T⁻¹]) else 0) =
@@ -154,8 +161,8 @@ private theorem genFun_crankWeight [TopologicalSpace R[T;T⁻¹]] [DiscreteTopol
     funext j
     simp [crankWeight, hi]
 
-/-- For `o ≥ 1`, the partitions of `N` with exactly `o` parts equal to `1`, weighted by `z` to the
-number of parts larger than `o`, are counted by `X ^ o G_o`. -/
+/-- For $`o \ge 1`, the partitions of {lean}`N` with exactly {lean}`o` parts equal to $`1`, weighted
+by $`z` to the number of parts larger than {lean}`o`, are counted by $`X^o G_o`. -/
 private theorem sum_filter_count_one_eq_coeff (N : ℕ) {o : ℕ} (ho : 1 ≤ o) :
     ∑ p : N.Partition with p.parts.count 1 = o,
         (T (Multiset.card (p.parts.filter (o < ·)) : ℤ) : R[T;T⁻¹]) =
@@ -172,7 +179,8 @@ private theorem sum_filter_count_one_eq_coeff (N : ℕ) {o : ℕ} (ho : 1 ≤ o)
   · split_ifs <;> simp_all
   · simp [h1, show (0 : ℕ) ≠ o by omega]
 
-/-- Weighting each partition by `z` to its largest part gives `1 / (z X; X)_∞`, by conjugation. -/
+/-- Weighting each partition by $`z` to its largest part gives $`1 / (z X; X)_\infty`, by
+conjugation. -/
 private theorem sum_T_sup_eq_coeff (N : ℕ) :
     ∑ p : N.Partition, (T (p.parts.sup : ℤ) : R[T;T⁻¹]) =
       coeff N (partCountGenFun (T 1 : R[T;T⁻¹])) := by
@@ -183,7 +191,8 @@ private theorem sum_T_sup_eq_coeff (N : ℕ) :
           fun p : N.Partition ↦ (T (p.parts.sup : ℤ) : R[T;T⁻¹])).symm
     _ = _ := sum_congr rfl fun p _ ↦ by rw [sup_conjugate_parts, T_pow, mul_one]
 
-/-- Adding a part `1` to the partitions of `M` gives those of `M + 1` that contain a `1`. -/
+/-- Adding a part $`1` to the partitions of {lean}`M` gives those of $`M + 1` that contain a $`1`.
+-/
 private theorem sum_filter_one_mem_T_sup (M : ℕ) :
     ∑ p : (M + 1).Partition with 1 ∈ p.parts, (T (p.parts.sup : ℤ) : R[T;T⁻¹]) =
       coeff M (partCountGenFun (T 1 : R[T;T⁻¹])) + if M = 0 then T 1 - 1 else 0 := by
@@ -198,8 +207,8 @@ private theorem sum_filter_one_mem_T_sup (M : ℕ) :
     obtain ⟨i, hi⟩ := Multiset.exists_mem_of_ne_zero (q.parts_ne_zero hM)
     rw [max_eq_right ((q.parts_pos hi).trans_le (Multiset.le_sup hi))]
 
-/-- The partitions with no part `1`, weighted by `z` to the largest part, are counted by
-`(1 - X) / (z X; X)_∞ + (1 - z) X`. -/
+/-- The partitions with no part $`1`, weighted by $`z` to the largest part, are counted by
+$`(1 - X) / (z X; X)_\infty + (1 - z) X`. -/
 private theorem sum_filter_count_one_eq_zero_eq_coeff (N : ℕ) :
     ∑ p : N.Partition with p.parts.count 1 = 0, (T (p.parts.sup : ℤ) : R[T;T⁻¹]) =
       coeff N ((1 - X) * partCountGenFun (T 1 : R[T;T⁻¹]) + PowerSeries.C (1 - T 1) * X) := by
@@ -214,13 +223,13 @@ private theorem sum_filter_count_one_eq_zero_eq_coeff (N : ℕ) :
 
 /-! ### The two sums over the number of ones -/
 
-/-- The term `o` of the vector crank series: `(1 - X) / (z X; X)_∞` for `o = 0`, and
-`z^{-o} X^o G_o` otherwise. -/
+/-- The term {lean}`o` of the vector crank series: $`(1 - X) / (z X; X)_\infty` for $`o = 0`, and
+$`z^{-o} X^o G_o` otherwise. -/
 private noncomputable def vectorCrankTerm (o : ℕ) : R[T;T⁻¹]⟦X⟧ :=
   if o = 0 then (1 - X) * partCountGenFun (T 1)
   else PowerSeries.C (T (-o)) * (X ^ o * crankSeries o)
 
-/-- The contribution of the partitions with `o` parts equal to `1` to the crank series. -/
+/-- The contribution of the partitions with {lean}`o` parts equal to $`1` to the crank series. -/
 private noncomputable def crankTerm (o : ℕ) : R[T;T⁻¹]⟦X⟧ :=
   vectorCrankTerm o + if o = 0 then PowerSeries.C (1 - T 1) * X else 0
 
@@ -241,7 +250,7 @@ private theorem coeff_crankGenFun_eq_sum_crankTerm (N : ℕ) :
     rw [crank_of_one_mem (Multiset.count_ne_zero.mp (hc ▸ ho)), hc, sub_eq_add_neg, T_add,
       mul_comm]
 
-/-- The crank series is the sum of the contributions of the partitions with `o` ones. -/
+/-- The crank series is the sum of the contributions of the partitions with $`o` ones. -/
 private theorem hasSum_crankTerm [TopologicalSpace R[T;T⁻¹]] :
     HasSum crankTerm (crankGenFun R) := by
   refine (hasSum_iff_hasSum_coeff _).mpr fun N ↦ ?_
@@ -251,8 +260,8 @@ private theorem hasSum_crankTerm [TopologicalSpace R[T;T⁻¹]] :
   rw [crankTerm, vectorCrankTerm, ite_eq_right (by omega), ite_eq_right (by omega), add_zero,
     coeff_C_mul, coeff_X_pow_mul', ite_eq_right (by omega), mul_zero]
 
-/-- The formal q-binomial theorem with numerator parameter `z X` and argument `z⁻¹ X`, multiplied
-by `(1 - X) / (z X; X)_∞`, expands the vector crank series. -/
+/-- The formal q-binomial theorem with numerator parameter $`z X` and argument $`z^{-1} X`,
+multiplied by $`(1 - X) / (z X; X)_\infty`, expands the vector crank series. -/
 private theorem hasSum_vectorCrankTerm [TopologicalSpace R[T;T⁻¹]] [DiscreteTopology R[T;T⁻¹]] :
     HasSum vectorCrankTerm (VectorPartition.genFun R) := by
   set F := partCountGenFun (T 1 : R[T;T⁻¹])
@@ -287,23 +296,23 @@ private theorem hasSum_vectorCrankTerm [TopologicalSpace R[T;T⁻¹]] [DiscreteT
 /-! ### The crank generating function -/
 
 variable (R) in
-/-- **The crank generating function** of Andrews and Garvan:
-`C(z; X) = V(z; X) + (1 - z) X`, where `V(z; X) = (X; X)_∞ / ((z X; X)_∞ (z⁻¹ X; X)_∞)` is the
-signed vector crank series. -/
+/-- *The crank generating function* of Andrews and Garvan: $`C(z; X) = V(z; X) + (1 - z) X`, where
+$`V(z; X) = (X; X)_\infty / ((z X; X)_\infty (z^{-1} X; X)_\infty)` is the signed vector crank
+series. -/
 theorem crankGenFun_eq_vectorPartition_genFun_add :
     crankGenFun R = VectorPartition.genFun R + PowerSeries.C (1 - T 1) * X := by
   let _ : TopologicalSpace R[T;T⁻¹] := ⊥
   have _ : DiscreteTopology R[T;T⁻¹] := ⟨rfl⟩
   exact hasSum_crankTerm.unique (hasSum_vectorCrankTerm.add (hasSum_ite_eq 0 _))
 
-/-- **Away from degree one, the crank series is the vector crank series.** -/
+/-- *Away from degree one, the crank series is the vector crank series.* -/
 theorem coeff_crankGenFun_of_ne_one {n : ℕ} (hn : n ≠ 1) :
     coeff n (crankGenFun R) = coeff n (VectorPartition.genFun R) := by
   rw [crankGenFun_eq_vectorPartition_genFun_add, map_add, coeff_C_mul, coeff_X, ite_eq_right hn,
     mul_zero, add_zero]
 
-/-- **For `n ≠ 1`, the number of partitions of `n` with crank `-m` equals the number with crank
-`m`.** The hypothesis is needed: the only partition of `1` has crank `-1`. -/
+/-- *For $`n \ne 1`, the number of partitions of {lean}`n` with crank $`-m` equals the number with
+crank {lean}`m`.* The hypothesis is needed: the only partition of $`1` has crank $`-1`. -/
 theorem card_filter_crank_eq_neg {n : ℕ} (hn : n ≠ 1) (m : ℤ) :
     #{p : n.Partition | p.crank = -m} = #{p : n.Partition | p.crank = m} := by
   have h : invert (coeff n (crankGenFun ℤ)) = coeff n (crankGenFun ℤ) := by
@@ -311,8 +320,8 @@ theorem card_filter_crank_eq_neg {n : ℕ} (hn : n ≠ 1) (m : ℤ) :
   simpa only [invert_apply, coeff_coeff_crankGenFun, Nat.cast_inj] using
     congrArg (fun f : ℤ[T;T⁻¹] ↦ f.coeff m) h
 
-/-- **The crank coefficients away from degree one are symmetric under `z ↦ z⁻¹`.** At `n = 1` the
-coefficient is `z⁻¹`. -/
+/-- *The crank coefficients away from degree one are symmetric under $`z \mapsto z^{-1}`.* At
+$`n = 1` the coefficient is $`z^{-1}`. -/
 theorem invert_coeff_crankGenFun_of_ne_one {S : Type*} [CommSemiring S] {n : ℕ} (hn : n ≠ 1) :
     invert (coeff n (crankGenFun S)) = coeff n (crankGenFun S) := by
   ext m

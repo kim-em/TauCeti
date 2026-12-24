@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy gain from resolved polyad witnesses
 
-Suppose a lower skeleton `T` refines `S`, and for each polyad in a finite family we have a
-large set of triples on which a color density differs substantially from its density on the
-whole polyad. If membership in every such witness set is constant on the polyads of `T`, then
-these witnesses force a quantitative polyad energy gain. Witnesses of relative size at least `δ` and
-density deviation at least `δ` force an energy gain of at least `δ³` times the support mass
-of the family, normalized by the number of injective triples.
+Suppose a lower skeleton $`T` refines $`S`, and for each polyad in a finite family we have a large
+set of triples on which a color density differs substantially from its density on the whole polyad.
+If membership in every such witness set is constant on the polyads of $`T`, then these witnesses
+force a quantitative polyad energy gain. Witnesses of relative size at least $`\delta` and density
+deviation at least $`\delta` force an energy gain of at least $`\delta^3` times the support mass of
+the family, normalized by the number of injective triples.
 
 Witnesses may be unions of subpolyad supports, so this estimate applies to the tests in top
 regularity at any rank. Only their supports matter here; the construction of a bounded pair
@@ -29,16 +32,16 @@ be summed without loss.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_on`: conditional expectation on a
+* {forward}`TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_on`: conditional expectation on a
   resolved set of triples.
-* `TauCeti.Colored3Graph.card_mul_sq_relDensityOn_sub_le_sum`: a resolved set's density
+* {forward}`TauCeti.Colored3Graph.card_mul_sq_relDensityOn_sub_le_sum`: a resolved set's density
   deviation controls the sum of squared fine-density deviations.
-* `TauCeti.Colored3Graph.polyadEnergy_increment_of_witnesses`: the quantitative energy gain
+* {forward}`TauCeti.Colored3Graph.polyadEnergy_increment_of_witnesses`: the quantitative energy gain
   for a finite family of resolved witnesses.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the index-increment argument.
 -/
 
@@ -70,9 +73,9 @@ theorem sum_relativeDensity_ofTriple_on (c : κ)
   · simp
   · exact (mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hne.card_pos.ne')).symm
 
-/-- **Cauchy–Schwarz on a resolved witness.** The squared deviation of its density from any
-real number `a`, multiplied by its size, is bounded by the sum of the squared deviations of
-the fine densities from `a`. The empty witness is allowed. -/
+/-- *Cauchy–Schwarz on a resolved witness.* The squared deviation of its density from any
+real number {lean}`a`, multiplied by its size, is bounded by the sum of the squared deviations of
+the fine densities from {lean}`a`. The empty witness is allowed. -/
 theorem card_mul_sq_relDensityOn_sub_le_sum (c : κ)
     (U : Finset {x : Fin 3 → V // Function.Injective x})
     (hU : ∀ x y, Polyad3.ofTriple T x = Polyad3.ofTriple T y → (x ∈ U ↔ y ∈ U)) (a : ℝ) :
@@ -95,12 +98,12 @@ theorem card_mul_sq_relDensityOn_sub_le_sum (c : κ)
 
 variable [Fintype κ]
 
-/-- **Resolved irregularity witnesses force an energy gain.** For each coarse polyad in `B`,
-choose a color and a witness contained in its support. If every witness is a union of fine
-polyad supports, has at least a `δ`-fraction of its parent's size, and has density deviation at
-least `δ`, then the energy gain is at least `δ³` times the normalized support mass of `B`.
-The refinement hypothesis concerns all polyads, while resolution is needed only for the
-chosen witnesses. In particular, they may be unions of rank-`r` subpolyad tests. -/
+/-- *Resolved irregularity witnesses force an energy gain.* For each coarse polyad in {lean}`B`,
+choose a color and a witness contained in its support. If every witness is a union of fine polyad
+supports, has at least a {lean}`δ`-fraction of its parent's size, and has density deviation at least
+{lean}`δ`, then the energy gain is at least $`\delta^3` times the normalized support mass of
+{lean}`B`. The refinement hypothesis concerns all polyads, while resolution is needed only for the
+chosen witnesses. In particular, they may be unions of rank-$`r` subpolyad tests. -/
 theorem polyadEnergy_increment_of_witnesses
     (h : ∀ x y, Polyad3.ofTriple T x = Polyad3.ofTriple T y →
       Polyad3.ofTriple S x = Polyad3.ofTriple S y)

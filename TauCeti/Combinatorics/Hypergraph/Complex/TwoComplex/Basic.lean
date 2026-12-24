@@ -14,20 +14,25 @@ import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge and triangle carriers for group-valued cochains
 
-A `TwoComplex` records the edges and filled triangles of a finite two-dimensional complex.
-It is the edge/triangle presentation of a rank-three `HypergraphComplex`: adjoining all
-vertices and the empty face, or forgetting those two levels, gives inverse conversions
-when the graded complex contains all vertices. Thus an isolated vertex is retained by the
-ambient vertex type rather than by extra data in the carrier.
+A {forward (full := TauCeti.TwoComplex)}`TwoComplex` records the edges and filled triangles of a
+finite two-dimensional complex. It is the edge/triangle presentation of a rank-three
+{forward_lean (ns := TauCeti.TwoComplex.Adj)}`HypergraphComplex`: adjoining all vertices and the
+empty face, or forgetting those two levels, gives inverse conversions when the graded complex
+contains all vertices. Thus an isolated vertex is retained by the ambient vertex type rather than by
+extra data in the carrier.
 
 The complete complex contains every pair and triple. Its face counts and edge-to-triangle ratio are
 provided both as binomial coefficients and as formulas in characteristic-zero division rings, for
-use in normalizing sums over edges and triangles. `TwoComplex.Adj` expresses edge adjacency of two
-vertices without requiring decidable equality on the vertex type, alongside distinct-vertex and
+use in normalizing sums over edges and triangles.
+{forward (full := TauCeti.TwoComplex.Adj)}`TwoComplex.Adj` expresses edge adjacency of two vertices
+without requiring decidable equality on the vertex type, alongside distinct-vertex and
 increasing-vertex decompositions for edges and triangles.
 -/
 
@@ -37,7 +42,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The edge and triangle levels of a finite two-dimensional complex on `V`.
+/-- The edge and triangle levels of a finite two-dimensional complex on {lean}`V`.
 Every pair contained in a triangle must be an edge. -/
 structure TwoComplex (V : Type*) where
   /-- The unoriented edges. -/
@@ -197,7 +202,7 @@ theorem card_triangles_complete : (complete V).triangles.card = (Fintype.card V)
   classical
   exact card_powersetCard 3 univ
 
-/-- The edge count in a division ring, with subtraction there rather than in `ℕ`. -/
+/-- The edge count in a division ring, with subtraction there rather than in $`\mathbb{N}`. -/
 theorem natCast_card_edges_complete {K : Type*} [DivisionRing K] [NeZero (2 : K)] :
     ((complete V).edges.card : K) = Fintype.card V * (Fintype.card V - 1) / 2 := by
   rw [card_edges_complete, Nat.cast_choose_two]
@@ -209,8 +214,9 @@ theorem natCast_card_triangles_complete {K : Type*} [DivisionRing K] [CharZero K
   rw [card_triangles_complete, Nat.cast_choose_eq_descPochhammer_div]
   norm_num [descPochhammer_succ_eval, Nat.factorial_succ]
 
-/-- On `complete V` with `3 ≤ Fintype.card V`, the edge-to-triangle ratio `#edges / #triangles` in a
-characteristic-zero division ring equals `3 / (Fintype.card V - 2)`. -/
+/-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V`, the edge-to-triangle ratio
+$`\#\text{edges} / \#\text{triangles}` in a characteristic-zero division ring equals
+{lean}`3 / (Fintype.card V - 2)`. -/
 theorem card_edges_div_card_triangles_complete {K : Type*} [DivisionRing K] [CharZero K]
     (hV : 3 ≤ Fintype.card V) :
     ((complete V).edges.card : K) / (complete V).triangles.card = 3 / (Fintype.card V - 2) := by
@@ -227,21 +233,21 @@ end FiniteVertices
 
 section Adjacency
 
-/-- Every edge of `X` contains two distinct vertices. -/
+/-- Every edge of {lean}`X` contains two distinct vertices. -/
 theorem exists_vertices_of_mem_edges (X : TwoComplex V) {e : Finset V} (he : e ∈ X.edges) :
     ∃ u v, u ≠ v ∧ u ∈ e ∧ v ∈ e := by
   classical
   obtain ⟨u, v, huv, rfl⟩ := card_eq_two.mp (X.edge_card e he)
   exact ⟨u, v, huv, by simp, by simp⟩
 
-/-- Every filled triangle of `X` contains three pairwise distinct vertices. -/
+/-- Every filled triangle of {lean}`X` contains three pairwise distinct vertices. -/
 theorem exists_vertices_of_mem_triangles (X : TwoComplex V) {t : Finset V} (ht : t ∈ X.triangles) :
     ∃ u v w, u ≠ v ∧ u ≠ w ∧ v ≠ w ∧ u ∈ t ∧ v ∈ t ∧ w ∈ t := by
   classical
   obtain ⟨u, v, w, huv, huw, hvw, rfl⟩ := card_eq_three.mp (X.triangle_card t ht)
   exact ⟨u, v, w, huv, huw, hvw, by simp, by simp, by simp⟩
 
-/-- In a linear order on `V`, every edge of `X` is `{u, v}` for some `u < v`. -/
+/-- In a linear order on {lean}`V`, every edge of {lean}`X` is $`\{u, v\}` for some $`u < v`. -/
 theorem exists_increasing_of_mem_edges [LinearOrder V] (X : TwoComplex V) {e : Finset V}
     (he : e ∈ X.edges) : ∃ u v, u < v ∧ ({u, v} : Finset V) = e := by
   obtain ⟨u, v, huv, rfl⟩ := card_eq_two.mp (X.edge_card e he)
@@ -249,15 +255,17 @@ theorem exists_increasing_of_mem_edges [LinearOrder V] (X : TwoComplex V) {e : F
   · exact ⟨u, v, hlt, rfl⟩
   · exact ⟨v, u, hgt, pair_comm v u⟩
 
-/-- In a linear order on `V`, every filled triangle of `X` is `{u, v, w}` for some `u < v < w`. -/
+/-- In a linear order on {lean}`V`, every filled triangle of {lean}`X` is $`\{u, v, w\}` for some
+$`u < v < w`. -/
 theorem exists_increasing_of_mem_triangles [LinearOrder V] (X : TwoComplex V) {t : Finset V}
     (ht : t ∈ X.triangles) : ∃ u v w, u < v ∧ v < w ∧ ({u, v, w} : Finset V) = t := by
   obtain ⟨u, v, w, huv, hvw, hset⟩ :=
     Set.powersetCard.exists_lt_lt_val_eq ⟨t, X.triangle_card t ht⟩
   exact ⟨u, v, w, huv, hvw, hset.symm⟩
 
-/-- Two vertices are adjacent in `X` when they are distinct and lie in a common edge of `X`.
-Unlike `{u, v} ∈ X.edges`, this requires no `DecidableEq V` instance. -/
+/-- Two vertices are adjacent in {lean}`X` when they are distinct and lie in a common edge of
+{lean}`X`. Unlike $`\{u, v\} \in` {lean}`X.edges`, this requires no {lean}`DecidableEq V` instance.
+-/
 def Adj (X : TwoComplex V) (u v : V) : Prop := u ≠ v ∧ ∃ e ∈ X.edges, u ∈ e ∧ v ∈ e
 
 theorem adj_iff (X : TwoComplex V) (u v : V) :
@@ -278,7 +286,8 @@ theorem Adj.symm {X : TwoComplex V} {u v : V} (h : X.Adj u v) : X.Adj v u :=
 
 theorem adj_comm (X : TwoComplex V) (u v : V) : X.Adj u v ↔ X.Adj v u := ⟨Adj.symm, Adj.symm⟩
 
-/-- With decidable vertex equality, adjacency is membership of the unordered pair in `X.edges`. -/
+/-- With decidable vertex equality, adjacency is membership of the unordered pair in
+{lean}`X.edges`. -/
 theorem adj_iff_pair_mem_edges [DecidableEq V] (X : TwoComplex V) (u v : V) :
     X.Adj u v ↔ ({u, v} : Finset V) ∈ X.edges := by
   constructor
@@ -288,7 +297,7 @@ theorem adj_iff_pair_mem_edges [DecidableEq V] (X : TwoComplex V) (u v : V) :
   · intro he
     exact ⟨card_pair_eq_two_iff.mp (X.edge_card _ he), {u, v}, he, by simp, by simp⟩
 
-/-- With decidable vertex equality, vertex adjacency in `X` is decidable. -/
+/-- With decidable vertex equality, vertex adjacency in {lean}`X` is decidable. -/
 instance [DecidableEq V] (X : TwoComplex V) : DecidableRel X.Adj :=
   fun u v => decidable_of_iff _ (X.adj_iff_pair_mem_edges u v).symm
 
@@ -316,7 +325,7 @@ end Adjacency
 
 section EdgeEval
 
-/-- Choose an arbitrary ordering `(u, v)` of the two endpoints of an edge `e : X.edges`. -/
+/-- Choose an arbitrary ordering $`(u, v)` of the two endpoints of an edge {lean}`e : X.edges`. -/
 noncomputable def edgePair (X : TwoComplex V) (e : X.edges) : V × V :=
   ((X.exists_vertices_of_mem_edges e.property).choose,
     (X.exists_vertices_of_mem_edges e.property).choose_spec.choose)
@@ -349,7 +358,7 @@ theorem edgePair_injective (X : TwoComplex V) : Function.Injective X.edgePair :=
   apply Subtype.ext
   rw [← X.edgePair_pair_eq e₁, ← X.edgePair_pair_eq e₂, h]
 
-/-- A finite set of chosen oriented edge representatives, one per unoriented edge of `X`. -/
+/-- A finite set of chosen oriented edge representatives, one per unoriented edge of {lean}`X`. -/
 noncomputable def edgePairs (X : TwoComplex V) : Finset (V × V) := by
   classical
   exact X.edges.attach.image X.edgePair
@@ -364,9 +373,9 @@ theorem mem_edgePairs (X : TwoComplex V) {p : V × V} :
   classical
   simp [edgePairs]
 
-/-- Evaluate a pair function `f : V → V → M` on an unoriented edge `e ∈ X.edges` by choosing an
-arbitrary ordering of the endpoints, returning `0` when `e ∉ X.edges`. Whenever `f` is symmetric on
-adjacent vertex pairs, this does not depend on that choice. -/
+/-- Evaluate a pair function $`f : V \to V \to M` on an unoriented edge {lean}`e ∈ X.edges` by
+choosing an arbitrary ordering of the endpoints, returning $`0` when {lean}`e ∉ X.edges`. Whenever
+{lean}`f` is symmetric on adjacent vertex pairs, this does not depend on that choice. -/
 noncomputable def edgeEval {M : Type*} [Zero M] (X : TwoComplex V) (f : V → V → M)
     (e : Finset V) : M := by
   classical
@@ -380,8 +389,8 @@ theorem edgeEval_edgePair {M : Type*} [Zero M] (X : TwoComplex V) (f : V → V �
   classical
   simp [edgeEval, e.property]
 
-/-- Evaluating `edgeEval` on an edge `e ∈ X.edges` via any two distinct endpoints, provided `f` is
-symmetric on adjacent pairs. -/
+/-- Evaluating {name}`edgeEval` on an edge {lean}`e ∈ X.edges` via any two distinct endpoints,
+provided {lean}`f` is symmetric on adjacent pairs. -/
 theorem edgeEval_of_mem_edges {M : Type*} [Zero M] (X : TwoComplex V) {f : V → V → M}
     (hf : ∀ u v, X.Adj u v → f v u = f u v) {e : Finset V} (he : e ∈ X.edges) {u v : V}
     (huv : u ≠ v) (hu : u ∈ e) (hv : v ∈ e) :
@@ -399,7 +408,7 @@ theorem edgeEval_of_mem_edges {M : Type*} [Zero M] (X : TwoComplex V) {f : V →
   · rw [h₂, h₁]
   · rw [h₂, h₁]; exact hf u v (X.adj_of_mem_edges he hu hv huv)
 
-/-- Evaluating `edgeEval` directly on a pair `{u, v} ∈ X.edges`. -/
+/-- Evaluating {name}`edgeEval` directly on a pair {lean}`{u, v} ∈ X.edges`. -/
 @[simp, grind =]
 theorem edgeEval_pair {M : Type*} [Zero M] [DecidableEq V] (X : TwoComplex V) {f : V → V → M}
     (hf : ∀ u v, X.Adj u v → f v u = f u v) {u v : V} (he : ({u, v} : Finset V) ∈ X.edges) :
@@ -416,15 +425,16 @@ theorem edgeEval_nonneg {M : Type*} [Zero M] [Preorder M] (X : TwoComplex V) {f 
   classical
   by_cases he : e ∈ X.edges <;> simp [edgeEval, he, hf]
 
-/-- Summing `X.edgeEval f e` over `X.edges` equals summing `f` over the chosen oriented
-representatives `X.edgePairs`. -/
+/-- Summing {lean}`X.edgeEval f` applied to $`e` over {lean}`X.edges` equals summing {lean}`f` over
+the chosen oriented representatives {lean}`X.edgePairs`. -/
 theorem sum_edges_edgeEval {M : Type*} [AddCommMonoid M] (X : TwoComplex V) (f : V → V → M) :
     ∑ e ∈ X.edges, X.edgeEval f e = ∑ p ∈ X.edgePairs, f p.1 p.2 := by
   classical
   rw [edgePairs, sum_image fun e₁ _ e₂ _ h => X.edgePair_injective h, ← sum_attach X.edges]
   exact sum_congr rfl fun e _ => X.edgeEval_edgePair f e
 
-/-- The finset of positively oriented vertex pairs `(u, v)` (`u < v`) forming edges of `X`. -/
+/-- The finset of positively oriented vertex pairs $`(u, v)` ($`u < v`) forming edges of {lean}`X`.
+-/
 def orientedEdges [LinearOrder V] (X : TwoComplex V) : Finset (V × V) :=
   X.edges.biUnion fun e => (e ×ˢ e).filter fun p => p.1 < p.2
 
@@ -448,8 +458,8 @@ theorem orientedEdges_def [Fintype V] [LinearOrder V] (X : TwoComplex V) :
   ext p
   simp
 
-/-- Summing a function of unoriented edges over `X.orientedEdges` equals summing over
-`X.edges`. -/
+/-- Summing a function of unoriented edges over {lean}`X.orientedEdges` equals summing over
+{lean}`X.edges`. -/
 theorem sum_orientedEdges [LinearOrder V] {M : Type*} [AddCommMonoid M]
     (X : TwoComplex V) (f : Finset V → M) :
     ∑ p ∈ X.orientedEdges, f ({p.1, p.2} : Finset V) = ∑ e ∈ X.edges, f e := by
@@ -466,7 +476,7 @@ theorem sum_orientedEdges [LinearOrder V] {M : Type*} [AddCommMonoid M]
     obtain ⟨u, v, hlt, hset⟩ := X.exists_increasing_of_mem_edges he
     exact ⟨(u, v), X.mem_orientedEdges.mpr ⟨hlt, hset ▸ he⟩, hset⟩
 
-/-- The number of positively oriented edges equals the number of unoriented edges of `X`. -/
+/-- The number of positively oriented edges equals the number of unoriented edges of {lean}`X`. -/
 @[simp]
 theorem card_orientedEdges [LinearOrder V] (X : TwoComplex V) :
     X.orientedEdges.card = X.edges.card := by

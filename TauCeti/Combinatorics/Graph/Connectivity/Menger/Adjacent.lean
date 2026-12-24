@@ -8,35 +8,39 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Menger.Vertex
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
 import TauCeti.Combinatorics.Network.Menger.Adjacent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for adjacent vertices in multigraphs
 
-Let `G : Graph α β` be a multigraph and let `s ≠ t` be points.  The local vertex form
-of Menger's theorem does not apply directly when an edge joins `s` and `t`, because deleting
-vertices other than the terminals cannot destroy that one-edge path.  This file counts those
-direct edge identities separately.
+Let {forward_lean (ns := Graph)}`(G : Graph α β)` be a multigraph and let $`s \ne t` be points. The
+local vertex form of Menger's theorem does not apply directly when an edge joins $`s` and $`t`,
+because deleting vertices other than the terminals cannot destroy that one-edge path. This file
+counts those direct edge identities separately.
 
-If `G` has finitely many actual vertices and `D = {e | G.IsLink e s t}` is finite, then after
-deleting `D` some set `X` of `k` actual vertices separates `s` from `t`, while the original graph
-has `k + |D|` distinct internally vertex-disjoint paths.  The family contains the one-edge path
-of every `e ∈ D`; parallel edges therefore contribute separately.  Weak duality bounds every
-internally disjoint path family by `|X| + |D|` for every such separator.
+If $`G` has finitely many actual vertices and $`D = \{e \mid \operatorname{IsLink}(G, e, s, t)\}` is
+finite, then after deleting $`D` some set $`X` of $`k` actual vertices separates $`s` from $`t`,
+while the original graph has $`k + |D|` distinct internally vertex-disjoint paths. The family
+contains the one-edge path of every $`e \in D`; parallel edges therefore contribute separately. Weak
+duality bounds every internally disjoint path family by $`|X| + |D|` for every such separator.
 
-The attainment theorem is transported from the directed adjacent-terminal theorem for the
-bidirected arrow family.  A directed arrow from `s` to `t` is exactly an edge identity in `D`, and
-the walk equivalence preserves paths and internal disjointness.
+The attainment theorem is transported from the directed adjacent-terminal theorem for the bidirected
+arrow family. A directed arrow from $`s` to $`t` is exactly an edge identity in $`D`, and the walk
+equivalence preserves paths and internal disjointness.
 
 ## Main results
 
-* `Graph.card_le_card_add_card_of_isVertexSeparator_deleteEdges`: weak duality.
-* `Graph.exists_paths_vertexSeparator_card_add_card_eq`: adjacent-terminal Menger in witness form.
-* `Graph.forall_reachable_deleteEdges_deleteVerts_iff_exists_paths`: the predicate form.
+* {forward}`Graph.card_le_card_add_card_of_isVertexSeparator_deleteEdges`: weak duality.
+* {forward}`Graph.exists_paths_vertexSeparator_card_add_card_eq`: adjacent-terminal Menger in
+  witness form.
+* {forward}`Graph.forall_reachable_deleteEdges_deleteVerts_iff_exists_paths`: the predicate form.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -78,10 +82,11 @@ private theorem not_reachable_deleteEdges_deleteVerts_of_isMixedSeparator
 
 /-! ### Weak duality -/
 
-/-- **Weak duality for internally vertex-disjoint paths between possibly adjacent vertices.**
-Let `X` be a finite set of points avoiding `s` and `t`.  If deleting `X` and every edge
-joining `s` to `t` separates the terminals, then a finite family of distinct internally disjoint
-`s`–`t` paths has at most `#X` plus the number of direct edge identities members. -/
+/-- *Weak duality for internally vertex-disjoint paths between possibly adjacent vertices.* Let
+{lean}`X` be a finite set of points avoiding {lean}`s` and {lean}`t`. If deleting {lean}`X` and
+every edge joining {lean}`s` to {lean}`t` separates the terminals, then a finite family of distinct
+internally disjoint {lean}`s`–{lean}`t` paths has at most {lean}`#X` plus the number of direct edge
+identities members. -/
 theorem card_le_card_add_card_of_isVertexSeparator_deleteEdges
     [Fintype {e : β // G.IsLink e s t}] {I : Type*} [Fintype I] {P : I → G.Walk s t}
     (hinj : Function.Injective P) (hP : ∀ i, (P i).IsPath)
@@ -123,12 +128,12 @@ theorem card_le_card_add_card_of_isVertexSeparator_deleteEdges
 
 /-! ### Attainment -/
 
-/-- **Menger's theorem for internally vertex-disjoint paths between possibly adjacent vertices.**
-Let `s ≠ t` be points of a multigraph with finitely many actual vertices and finitely many edges
-joining the terminals.  For some `k`, there are distinct internally disjoint paths
-indexed by `Fin k ⊕ {e // G.IsLink e s t}`.  The path indexed by a direct edge is that one-edge
-path.  There is also a set `X` of `k` actual vertices such that deleting `X` and all direct edges
-separates `s` from `t`. -/
+/-- *Menger's theorem for internally vertex-disjoint paths between possibly adjacent vertices.* Let
+$`s \ne t` be points of a multigraph with finitely many actual vertices and finitely many edges
+joining the terminals. For some $`k`, there are distinct internally disjoint paths indexed by
+$`\operatorname{Fin}(k) \oplus \{e \mid \operatorname{IsLink}(G, e, s, t)\}`. The path indexed by a
+direct edge is that one-edge path. There is also a set $`X` of $`k` actual vertices such that
+deleting $`X` and all direct edges separates {lean}`s` from {lean}`t`. -/
 theorem exists_paths_vertexSeparator_card_add_card_eq [Finite V(G)]
     [Finite {e : β // G.IsLink e s t}] (hst : s ≠ t) :
     ∃ (k : ℕ) (P : Fin k ⊕ {e : β // G.IsLink e s t} → G.Walk s t) (X : Finset α),
@@ -169,10 +174,10 @@ theorem exists_paths_vertexSeparator_card_add_card_eq [Finite V(G)]
   have he := congrArg ArrowWalk.toGraphWalk (hdirect e)
   simpa using he
 
-/-- **Menger's theorem for adjacent vertices, predicate form.** For distinct points,
-after deleting every direct edge, every set of fewer than `k` nonterminal points leaves
+/-- *Menger's theorem for adjacent vertices, predicate form.* For distinct points,
+after deleting every direct edge, every set of fewer than {lean}`k` nonterminal points leaves
 the terminals reachable exactly when there are distinct internally disjoint paths indexed by
-`Fin k ⊕ {e // G.IsLink e s t}`. -/
+{lean}`Fin k ⊕ {e // G.IsLink e s t}`. -/
 theorem forall_reachable_deleteEdges_deleteVerts_iff_exists_paths [Finite V(G)]
     [Finite {e : β // G.IsLink e s t}] (hst : s ≠ t) (k : ℕ) :
     (∀ X : Finset α, s ∉ X → t ∉ X → #X < k →

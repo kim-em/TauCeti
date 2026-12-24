@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.Combinatorics.Enumerative.Partition.WeightedGenFun
 
+set_option doc.verso true
+
 /-!
 # Weighted vector partitions
 
-A vector partition is a triple `(λ, μ, ν)` of native partitions of prescribed total size, with
-`λ` having distinct parts. It has sign `(-1) ^ |λ|` and vector crank `|μ| - |ν|`, where `| · |`
-counts parts. Swapping the last two components negates the crank and preserves the sign.
+A vector partition is a triple $`(\lambda, \mu, \nu)` of native partitions of prescribed total size,
+with $`\lambda` having distinct parts. It has sign $`(-1)^{|\lambda|}` and vector crank
+$`|\mu| - |\nu|`, where $`|\cdot|` counts parts. Swapping the last two components negates the crank
+and preserves the sign.
 
 The Laurent-coefficient series of these signed counts equals the Euler product for the first
-component divided by the two positive q-Pochhammer products with weights `z` and `z⁻¹`.
+component divided by the two positive q-Pochhammer products with weights $`z` and $`z^{-1}`.
 The coefficient identity is the convolution of the three native weighted partition series.
 
 ## References
 
-* G. E. Andrews and F. G. Garvan, *Dyson's crank of a partition*, Bull. Amer. Math. Soc. 18
+* G. E. Andrews and F. G. Garvan, _Dyson's crank of a partition_, Bull. Amer. Math. Soc. 18
   (1988), 167–171, (1.4)–(1.11).
 -/
 
@@ -32,8 +35,8 @@ open TauCeti (formalQPochhammerTail constantCoeff_formalQPochhammerTail)
 
 namespace Nat
 
-/-- A vector partition of `n` has three component partitions totaling `n`, the first of which
-has distinct parts. -/
+/-- A vector partition of {lean}`n` has three component partitions totaling {lean}`n`, the first of
+which has distinct parts. -/
 structure VectorPartition (n : ℕ) where
   /-- The size of the first component. -/
   firstSize : ℕ
@@ -146,7 +149,7 @@ theorem swap_swap (p : VectorPartition n) : swap (swap p) = p :=
 theorem swap_symm : (swap : Equiv.Perm (VectorPartition n)).symm = swap :=
   Function.Involutive.toPerm_symm _
 
-/-- The sign of a vector partition is `(-1)` to the number of parts of its first component. -/
+/-- The sign of a vector partition is $`(-1)` to the number of parts of its first component. -/
 def weight (p : VectorPartition n) : ℤ := (-1) ^ p.first.parts.card
 
 theorem weight_def (p : VectorPartition n) : p.weight = (-1) ^ p.first.parts.card := by rfl
@@ -195,15 +198,16 @@ noncomputable def genFun (R : Type*) [Ring R] : PowerSeries R[T;T⁻¹] :=
   PowerSeries.mk fun n ↦
     ∑ p : VectorPartition n, LaurentPolynomial.C (p.weight : R) * T p.crank
 
-/-- The coefficient of degree `n` is the weighted Laurent sum over all vector partitions of `n`. -/
+/-- The coefficient of degree {lean}`n` is the weighted Laurent sum over all vector partitions of
+{lean}`n`. -/
 @[simp low]
 theorem coeff_genFun {R : Type*} [Ring R] (n : ℕ) :
     coeff n (genFun R) =
       ∑ p : VectorPartition n, LaurentPolynomial.C (p.weight : R) * T p.crank :=
   coeff_mk _ _
 
-/-- The coefficient of `T^m X^n` sums the signs of the vector partitions of size `n` and
-crank `m`. -/
+/-- The coefficient of $`T^m X^n` sums the signs of the vector partitions of size {lean}`n` and
+crank {lean}`m`. -/
 theorem coeff_coeff_genFun {R : Type*} [Ring R] (n : ℕ) (m : ℤ) :
     (coeff n (genFun R)).coeff m = ∑ p : VectorPartition n with p.crank = m, (p.weight : R) := by
   simp only [coeff_genFun, AddMonoidAlgebra.coeff_sum, ← single_eq_C_mul_T, sum_apply,
@@ -240,7 +244,7 @@ theorem invert_coeff_genFun {R : Type*} [CommRing R] (n : ℕ) :
     Equiv.sum_comp swap fun p : VectorPartition n ↦
       LaurentPolynomial.C (p.weight : R) * T p.crank
 
-/-- The coefficient of `X` records the three ways to place a singleton. -/
+/-- The coefficient of {name}`X` records the three ways to place a singleton. -/
 @[simp high]
 theorem coeff_one_genFun {R : Type*} [Ring R] :
     coeff 1 (genFun R) = T 1 + T (-1) - 1 := by
@@ -250,7 +254,7 @@ theorem coeff_one_genFun {R : Type*} [Ring R] :
     add_left_comm]
 
 /-- The vector partition product is Euler's positive tail divided by the positive tails
-with Laurent weights `z` and `z⁻¹`; the denominator has constant coefficient one. -/
+with Laurent weights $`z` and $`z^{-1}`; the denominator has constant coefficient one. -/
 theorem genFun_eq_formalQPochhammerTail_mul_invOfUnit {R : Type*} [CommRing R] :
     genFun R = formalQPochhammerTail (1 : R[T;T⁻¹]) *
       (formalQPochhammerTail (T 1 : R[T;T⁻¹]) *

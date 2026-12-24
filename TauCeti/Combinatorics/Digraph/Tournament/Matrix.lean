@@ -12,18 +12,20 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
 import TauCeti.LinearAlgebra.Matrix.Determinant.AddSmulOne
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Dominance-matrix identities for tournaments
 
-For the dominance matrix `A` of a tournament, `A + Aᵀ + 1` is the all-ones matrix.
-In characteristic two, replacing each column of `A` in turn by ones and summing the
-determinants gives the sum of the proper principal minors of `A`. The same identity is
+For the dominance matrix $`A` of a tournament, $`A + A^T + 1` is the all-ones matrix.
+In characteristic two, replacing each column of $`A` in turn by ones and summing the
+determinants gives the sum of the proper principal minors of $`A`. The same identity is
 available on every induced tournament. This is the determinant reduction used in the parity
 proof of Rédei's theorem on the number of spanning paths.
 
 ## References
 
-* J. W. Moon, *Topics on Tournaments*, 1968, proof of Theorem 14, pp. 28–31.
+* J. W. Moon, _Topics on Tournaments_, 1968, proof of Theorem 14, pp. 28–31.
 -/
 
 public section
@@ -58,7 +60,7 @@ theorem adjMatrix_add_allOnes [Semiring R] [CharP R 2] [DecidableEq V]
   ext i j
   simp [Matrix.one_apply, eq_comm, ← add_assoc, CharTwo.add_self_eq_zero]
 
-/-- **Moon's principal-minor reduction.** Over a commutative ring of characteristic two,
+/-- *Moon's principal-minor reduction.* Over a commutative ring of characteristic two,
 the sum of the determinants obtained by replacing one column of a tournament's dominance
 matrix by ones equals the sum of its proper principal minors. For a nonempty vertex type,
 the empty minor contributes one.

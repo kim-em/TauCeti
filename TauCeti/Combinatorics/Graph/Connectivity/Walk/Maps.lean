@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Graph.Delete
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping multigraph walks to supergraphs
@@ -19,13 +22,16 @@ is witnessed exactly by walks avoiding those edges, and reachability after delet
 vertices is witnessed by walks whose support avoids those vertices.
 
 The single-edge deletion results describe the original component as the union of the endpoint
-components after deletion (`Graph.IsLink.reachable_iff_reachable_deleteEdges_or`) and show that
-reachability outside that component is unchanged
-(`Graph.IsLink.reachable_deleteEdges_iff_of_not_reachable`). They supply the walk-level input for
-the bridge/component-count characterization.
+components after deletion ({forward}`Graph.IsLink.reachable_iff_reachable_deleteEdges_or`) and show
+that reachability outside that component is unchanged
+({forward}`Graph.IsLink.reachable_deleteEdges_iff_of_not_reachable`). They supply the walk-level
+input for the bridge/component-count characterization.
 
-The interface follows Mathlib's `SimpleGraph.Walk.mapLe`, `SimpleGraph.Walk.transfer`, and
-`SimpleGraph.reachable_deleteEdges_iff_exists_walk`, adapted to retain multigraph edge identities.
+The interface follows Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Maps")}`SimpleGraph.Walk.mapLe`,
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Maps")}`SimpleGraph.Walk.transfer`, and
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected")}`SimpleGraph.reachable_deleteEdges_iff_exists_walk`,
+adapted to retain multigraph edge identities.
 -/
 
 public section
@@ -131,7 +137,7 @@ theorem isCycle_mapLe (h : G ≤ H) (p : G.Walk x x) :
 
 alias ⟨IsCycle.of_mapLe, IsCycle.mapLe⟩ := isCycle_mapLe
 
-/-! ### Restriction to a subgraph -/
+/-! ## Restriction to a subgraph -/
 
 /-- Restrict a walk to a subgraph containing every edge that it traverses. -/
 def transfer (hGH : G ≤ H) :
@@ -335,7 +341,7 @@ theorem reachable_deleteVerts_iff_exists_walk {α : Type u} {β : Type v} {G : G
     · rw [vertexSet_deleteVerts]
       exact ⟨hx, hp x p.start_mem_support⟩
 
-/-- Points reachable after deleting some vertices are actual vertices of `G`. -/
+/-- Points reachable after deleting some vertices are actual vertices of {lean}`G`. -/
 theorem mem_vertexSet_of_reachable_deleteVerts {α : Type u} {β : Type v} {G : Graph α β}
     {S : Set α} {x y : α} (h : (G.deleteVerts S).Reachable x y) : x ∈ V(G) ∧ y ∈ V(G) :=
   ⟨(h.mono deleteVerts_le).left_mem, (h.mono deleteVerts_le).right_mem⟩
@@ -352,8 +358,9 @@ section DeleteOneEdge
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {e : β} {x y u v : α}
 
-/-- After deleting an edge joining `x` and `y`, a vertex `v` reachable from `u` remains reachable
-from `u`, unless `x` or `y` is reachable from `u` in the deletion. -/
+/-- After deleting an edge joining {lean}`x` and {lean}`y`, a vertex {lean}`v` reachable from
+{lean}`u` remains reachable from {lean}`u`, unless {lean}`x` or {lean}`y` is reachable from
+{lean}`u` in the deletion. -/
 theorem IsLink.reachable_deleteEdges_or_reachable_deleteEdges_or (h : G.IsLink e x y)
     (huv : G.Reachable u v) : (G.deleteEdges {e}).Reachable u v ∨
       (G.deleteEdges {e}).Reachable u x ∨ (G.deleteEdges {e}).Reachable u y := by
@@ -371,8 +378,8 @@ theorem IsLink.reachable_deleteEdges_or_reachable_deleteEdges_or (h : G.IsLink e
         IsLink.reachable (e := f) (by simpa [deleteEdges_isLink] using ⟨hf, hfe⟩)
       exact (ih hf.right_mem).imp huw.trans (Or.imp huw.trans huw.trans)
 
-/-- After deleting an edge joining `x` and `y`, every vertex reachable from `x` remains
-reachable from `x` or from `y`. -/
+/-- After deleting an edge joining {lean}`x` and {lean}`y`, every vertex reachable from {lean}`x`
+remains reachable from {lean}`x` or from {lean}`y`. -/
 theorem IsLink.reachable_iff_reachable_deleteEdges_or (h : G.IsLink e x y) :
     G.Reachable x u ↔ (G.deleteEdges {e}).Reachable x u ∨ (G.deleteEdges {e}).Reachable y u := by
   refine ⟨fun hu ↦ ?_, fun hu ↦ ?_⟩
@@ -382,16 +389,17 @@ theorem IsLink.reachable_iff_reachable_deleteEdges_or (h : G.IsLink e x y) :
     · exact hu.mono deleteEdges_le
     · exact h.reachable.trans (hu.mono deleteEdges_le)
 
-/-- If `v` is reachable from `u`, then it remains reachable after deleting an edge joining `x`
-and `y`, unless `x` is reachable from `u`. -/
+/-- If {lean}`v` is reachable from {lean}`u`, then it remains reachable after deleting an edge
+joining {lean}`x` and {lean}`y`, unless {lean}`x` is reachable from {lean}`u`. -/
 theorem IsLink.reachable_deleteEdges_or_reachable (h : G.IsLink e x y)
     (huv : G.Reachable u v) : (G.deleteEdges {e}).Reachable u v ∨ G.Reachable u x :=
   (h.reachable_deleteEdges_or_reachable_deleteEdges_or huv).imp_right fun hu ↦
     hu.elim (Reachable.mono deleteEdges_le) fun huy ↦
       (huy.mono deleteEdges_le).trans h.reachable.symm
 
-/-- Deleting an edge joining `x` and `y` does not change reachability from a vertex `u` from
-which `x` is unreachable: the components not containing the ends of the edge are unaffected. -/
+/-- Deleting an edge joining {lean}`x` and {lean}`y` does not change reachability from a vertex
+{lean}`u` from which {lean}`x` is unreachable: the components not containing the ends of the edge
+are unaffected. -/
 theorem IsLink.reachable_deleteEdges_iff_of_not_reachable (h : G.IsLink e x y)
     (hux : ¬ G.Reachable u x) : (G.deleteEdges {e}).Reachable u v ↔ G.Reachable u v :=
   ⟨Reachable.mono deleteEdges_le, fun huv ↦

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite parking polynomials
@@ -18,7 +21,7 @@ variables.
 
 ## References
 
-* E. Carlsson and A. Mellit, *A proof of the shuffle conjecture*, arXiv:1508.06239v3, §2.2.
+* E. Carlsson and A. Mellit, _A proof of the shuffle conjecture_, arXiv:1508.06239v3, §2.2.
 * J. Haglund, M. Haiman, N. Loehr, J. B. Remmel and A. Ulyanov, *A combinatorial formula for
   the character of the diagonal coinvariants*, arXiv:math/0310424.
 -/
@@ -31,10 +34,11 @@ noncomputable section
 
 open scoped BigOperators
 
-/-- Integer polynomial coefficients in the two independent parameters `q` and `t`. -/
+/-- Integer polynomial coefficients in the two independent parameters {forward}`q` and {forward}`t`.
+-/
 abbrev Coefficients := MvPolynomial (Fin 2) ℤ
 
-/-- Finite-alphabet polynomials over the `q,t` coefficient ring. -/
+/-- Finite-alphabet polynomials over the $`q,t` coefficient ring. -/
 abbrev ParkingPoly (m : ℕ) := MvPolynomial (Fin m) Coefficients
 
 /-- The dinv parameter. -/
@@ -81,36 +85,36 @@ def parkingPolynomial (n m : ℕ) : ParkingPoly m := by
     ∑ w ∈ (Finset.univ.filter (fun w : Fin n → Fin m ↦ wordParking a w)),
       MvPolynomial.C (q ^ wordDinv a w * t ^ area a) * ∏ i, MvPolynomial.X (w i)
 
-/-- Unfolding `DyckArea` into its row and adjacent-row bounds. -/
+/-- Unfolding {name}`DyckArea` into its row and adjacent-row bounds. -/
 theorem dyckArea_iff {n : ℕ} (a : Fin n → Fin n) :
     DyckArea a ↔ (∀ i : Fin n, (a i).val ≤ i.val) ∧
       ∀ i j : Fin n, j.val = i.val + 1 → (a j).val ≤ (a i).val + 1 :=
   (Iff.rfl)
 
-/-- Unfolding `wordParking`: labels decrease along successive vertical steps. -/
+/-- Unfolding {name}`wordParking`: labels decrease along successive vertical steps. -/
 theorem wordParking_iff {n m : ℕ} (a : Fin n → Fin n) (w : Fin n → Fin m) :
     wordParking a w ↔ ∀ i j : Fin n, j.val = i.val + 1 →
       i.val + 1 - (a i).val = j.val + 1 - (a j).val → w j < w i :=
   (Iff.rfl)
 
-/-- Unfolding `attack` into primary and secondary attacks. -/
+/-- Unfolding {name}`attack` into primary and secondary attacks. -/
 theorem attack_iff {n : ℕ} (a : Fin n → Fin n) (i j : Fin n) :
     attack a i j ↔ (i < j ∧ a i = a j) ∨ (j < i ∧ (a j).val = (a i).val + 1) :=
   (Iff.rfl)
 
-/-- `area` is the sum of the area sequence. -/
+/-- {name}`area` is the sum of the area sequence. -/
 theorem area_def {n : ℕ} (a : Fin n → Fin n) : area a = ∑ i, (a i).val :=
   (rfl)
 
 open Classical in
-/-- `wordDinv` counts the attacks whose labels decrease. -/
+/-- {name}`wordDinv` counts the attacks whose labels decrease. -/
 theorem wordDinv_eq_card {n m : ℕ} (a : Fin n → Fin n) (w : Fin n → Fin m) :
     wordDinv a w = (Finset.univ.filter (fun ij : Fin n × Fin n ↦
       attack a ij.fst ij.snd ∧ w ij.snd < w ij.fst)).card :=
   (rfl)
 
 open Classical in
-/-- `parkingPolynomial` as a double sum over Dyck area sequences and parking words. -/
+/-- {name}`parkingPolynomial` as a double sum over Dyck area sequences and parking words. -/
 theorem parkingPolynomial_eq_sum (n m : ℕ) :
     parkingPolynomial n m =
       ∑ a ∈ (Finset.univ.filter (fun a : Fin n → Fin n ↦ DyckArea a)),

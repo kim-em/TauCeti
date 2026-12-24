@@ -8,45 +8,54 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Iso
 public import TauCeti.Combinatorics.Graph.Serre.Reduction
 import TauCeti.Combinatorics.Quiver.Prefunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trees of Serre graphs
 
-A Serre graph is acyclic when it has no nonempty reduced closed path, and a tree when it is
-moreover nonempty and connected. Equivalently, an acyclic graph has at most one reduced path
-between two vertices, and a tree has exactly one. These unique reduced paths are the tree paths
-used to build the free basis of the fundamental group of a graph from a spanning tree. A graph is
-also acyclic exactly when each of its edges separates it, that is, when every path from the target
-of a dart back to its source passes through the dart or its reverse
-(`SerreGraph.isAcyclic_iff_forall_mem_or_rev_mem_darts`).
+A Serre graph is acyclic when it has no nonempty reduced closed path, and a tree when it is moreover
+nonempty and connected. Equivalently, an acyclic graph has at most one reduced path between two
+vertices, and a tree has exactly one. These unique reduced paths are the tree paths used to build
+the free basis of the fundamental group of a graph from a spanning tree. A graph is also acyclic
+exactly when each of its edges separates it, that is, when every path from the target of a dart back
+to its source passes through the dart or its reverse
+({forward (full := TauCeti.SerreGraph.isAcyclic_iff_forall_mem_or_rev_mem_darts)}`SerreGraph.isAcyclic_iff_forall_mem_or_rev_mem_darts`).
 
-An acyclic graph has no loop, hence no dart at all when it has at most one vertex, and no two
-darts with the same endpoints, so the target map identifies the outgoing darts at any vertex with
-its adjacent vertices and a finite set of vertices induces finitely many darts; in particular an
-acyclic graph with finitely many vertices has finitely many darts
-(`SerreGraph.IsAcyclic.finite_E`). A restriction `Γ.restrict S hS` is acyclic exactly when no
-nonempty reduced closed path of `Γ` has all its darts in `S`.
+An acyclic graph has no loop, hence no dart at all when it has at most one vertex, and no two darts
+with the same endpoints, so the target map identifies the outgoing darts at any vertex with its
+adjacent vertices and a finite set of vertices induces finitely many darts; in particular an acyclic
+graph with finitely many vertices has finitely many darts
+({forward (full := TauCeti.SerreGraph.IsAcyclic.finite_E)}`SerreGraph.IsAcyclic.finite_E`). A
+restriction {name (full := TauCeti.SerreGraph.restrict)}`SerreGraph.restrict` of Γ to S (with hS) is
+acyclic exactly when no nonempty reduced closed path of $`\Gamma` has all its darts in $`S`.
 
-A morphism `f : Γ → Δ` that is locally injective, in the sense that two darts with a common source
-and the same image are equal, maps reduced paths to reduced paths. So its source is acyclic when its
-target is (`SerreGraph.IsAcyclic.comap`). When its target is acyclic, it is injective on the
-vertices of each connected component (`SerreGraph.Hom.eq_of_mapV_eq_of_isAcyclic`), so from a
-preconnected graph it is injective on vertices and on darts
-(`SerreGraph.Hom.mapV_injective_of_isAcyclic`, `SerreGraph.Hom.mapE_injective_of_isAcyclic`). Hence
-a morphism from a nonempty preconnected graph to a preconnected acyclic graph that maps the darts
-issuing from each vertex bijectively onto those issuing from its image is an isomorphism
-(`SerreGraph.Iso.ofLocallyBijective`). In the structure of groups acting on trees, this compares a
-tree with the Bass–Serre tree of its quotient graph of groups. Isomorphic graphs are acyclic
-together and trees together (`SerreGraph.Iso.isAcyclic_iff`, `SerreGraph.Iso.isTree_iff`).
+A morphism $`f : \Gamma \to \Delta` that is locally injective, in the sense that two darts with a
+common source and the same image are equal, maps reduced paths to reduced paths. So its source is
+acyclic when its target is
+({forward (full := TauCeti.SerreGraph.IsAcyclic.comap)}`SerreGraph.IsAcyclic.comap`). When its
+target is acyclic, it is injective on the vertices of each connected component
+({forward (full := TauCeti.SerreGraph.Hom.eq_of_mapV_eq_of_isAcyclic)}`SerreGraph.Hom.eq_of_mapV_eq_of_isAcyclic`),
+so from a preconnected graph it is injective on vertices and on darts
+({forward (full := TauCeti.SerreGraph.Hom.mapV_injective_of_isAcyclic)}`SerreGraph.Hom.mapV_injective_of_isAcyclic`,
+{forward (full := TauCeti.SerreGraph.Hom.mapE_injective_of_isAcyclic)}`SerreGraph.Hom.mapE_injective_of_isAcyclic`).
+Hence a morphism from a nonempty preconnected graph to a preconnected acyclic graph that maps the
+darts issuing from each vertex bijectively onto those issuing from its image is an isomorphism
+({forward (full := TauCeti.SerreGraph.Iso.ofLocallyBijective)}`SerreGraph.Iso.ofLocallyBijective`).
+In the structure of groups acting on trees, this compares a tree with the Bass–Serre tree of its
+quotient graph of groups. Isomorphic graphs are acyclic together and trees together
+({forward (full := TauCeti.SerreGraph.Iso.isAcyclic_iff)}`SerreGraph.Iso.isAcyclic_iff`,
+{forward (full := TauCeti.SerreGraph.Iso.isTree_iff)}`SerreGraph.Iso.isTree_iff`).
 
-A graph without darts, such as the graph `noEdge V` without edges, is acyclic, and it is a tree
-exactly when it has one vertex. A graph without vertices is not a tree. The segment is a tree,
-its dart being the unique reduced path from one vertex to the other.
-A rose with a petal is not a tree, since its petal is a reduced loop.
+A graph without darts, such as the graph $`\operatorname{noEdge}(V)` without edges, is acyclic, and
+it is a tree exactly when it has one vertex. A graph without vertices is not a tree. The segment is
+a tree, its dart being the unique reduced path from one vertex to the other. A rose with a petal is
+not a tree, since its petal is a reduced loop.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §5.4.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §5.4.
 -/
 
 public section
@@ -133,8 +142,8 @@ theorem IsAcyclic.eq_of_src_eq_of_tgt_eq (h : Γ.IsAcyclic) {e f : Γ.E}
   exact (Γ.dart_val e).symm.trans (key (Γ.dart e) ⟨f, hs.symm, ht.symm⟩)
 
 variable {Γ} in
-/-- In an acyclic Serre graph, the target map identifies the outgoing darts at any vertex `u` with
-the adjacent vertices `{w // Nonempty (u ⟶ w)}`. -/
+/-- In an acyclic Serre graph, the target map identifies the outgoing darts at any vertex {lean}`u`
+with the adjacent vertices {lean}`{w // Nonempty (u ⟶ w)}`. -/
 noncomputable def IsAcyclic.starEquivAdjacent (h : Γ.IsAcyclic) (u : Γ.V) :
     {e : Γ.E // Γ.src e = u} ≃ {w : Γ.V // Nonempty (u ⟶ w)} :=
   Equiv.ofBijective (fun e => ⟨Γ.tgt e.val, ⟨⟨e.val, e.property, rfl⟩⟩⟩)
@@ -264,8 +273,8 @@ section Restrict
 
 variable (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S)
 
-/-- The restriction is acyclic exactly when every reduced closed path of `Γ` whose darts lie in
-`S` is empty. -/
+/-- The restriction is acyclic exactly when every reduced closed path of {lean}`Γ` whose darts lie
+in {lean}`S` is empty. -/
 theorem isAcyclic_restrict_iff : (Γ.restrict S hS).IsAcyclic ↔
     ∀ (u : Γ.V) (p : Γ.Path u u), Path.IsReduced Γ p → (∀ e ∈ Path.darts Γ p, e ∈ S) →
       p = Quiver.Path.nil := by
@@ -447,8 +456,9 @@ theorem segment_isTree : segment.IsTree := by
         refine absurd ?_ ((Path.isReduced_cons_cons segment p e f).mp hp).2
         exact f.property.1.trans e.property.2.symm
 
-/-- A path in the segment from the vertex `false` to the vertex `true` is reduced exactly when it
-is the dart `false`: the segment has a unique reduced path between its two vertices. -/
+/-- A path in the segment from the vertex {name}`false` to the vertex {name}`true` is reduced
+exactly when it is the dart {name}`false`: the segment has a unique reduced path between its two
+vertices. -/
 theorem isReduced_segment_iff_eq_toPath {p : segment.Path false true} :
     Path.IsReduced segment p ↔ p = (segment.dart false).toPath :=
   ⟨fun hp => segment_isTree.isAcyclic.eq_of_isReduced hp (Path.isReduced_toPath _ _),

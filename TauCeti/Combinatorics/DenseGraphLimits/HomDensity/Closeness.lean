@@ -10,32 +10,39 @@ import TauCeti.Probability.UniformSampling
 import TauCeti.Data.Fintype.Card.Embedding
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closeness of the two finite homomorphism densities
 
-For a pattern graph `F` on `k` vertices and a host graph `G` on `n` vertices, the
-all-homomorphism density `t(F, G)` and the injective density `t₀(F, G)` satisfy
+For a pattern graph $`F` on $`k` vertices and a host graph $`G` on $`n` vertices, the
+all-homomorphism density $`t(F, G)` and the injective density $`t_0(F, G)` satisfy
 
-`|homDensityFin F G - injHomDensity F G| ≤ (k.choose 2 : ℝ) / n`.
+$`|\operatorname{homDensityFin}(F, G) - \operatorname{injHomDensity}(F, G)| \le \binom{k}{2} / n`.
 
 The two densities count the same homomorphism events and differ only in how a vertex map
-`V(F) → V(G)` is drawn: with replacement (`homDensityFin`, denominator `n ^ k`) or without
-(`injHomDensity`, denominator `(n)_k`). Their gap is therefore bounded by the share of
-non-injective maps among all maps. A non-injective map repeats some value, so at most
-`C(k,2) · n ^ (k - 1)` of the `n ^ k` maps are non-injective, and dividing by `n ^ k` gives the
-bound. The same estimate is what pins the falling-factorial denominator of `injHomDensity`: it
-is the normalization that makes the injective density the unbiased estimator of the graphon
-homomorphism density under random sampling.
+$`V(F) \to V(G)` is drawn: with replacement
+({name (full := TauCeti.DenseGraphLimits.homDensityFin)}`homDensityFin`, denominator $`n^k`) or
+without ({name (full := TauCeti.DenseGraphLimits.injHomDensity)}`injHomDensity`, denominator
+$`(n)_k`). Their gap is therefore bounded by the share of non-injective maps among all maps. A
+non-injective map repeats some value, so at most $`C(k,2) \cdot n^{k - 1}` of the $`n^k` maps are
+non-injective, and dividing by $`n^k` gives the bound. The same estimate is what pins the
+falling-factorial denominator of
+{name (full := TauCeti.DenseGraphLimits.injHomDensity)}`injHomDensity`: it is the normalization that
+makes the injective density the unbiased estimator of the graphon homomorphism density under random
+sampling.
 
 ## Main results
 
-* `homDensityFin_sub_injHomDensity_le` — the closeness bound above, for an arbitrary
-  finite host graph; the bound depends only on the cardinality of the host.
+* {forward (full := TauCeti.DenseGraphLimits.homDensityFin_sub_injHomDensity_le)}`homDensityFin_sub_injHomDensity_le`
+  — the closeness bound above, for an arbitrary finite host graph; the bound depends only on the
+  cardinality of the host.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, §5.2.
+* L. Lovász, _Large Networks and Graph Limits_, §5.2.
 -/
 
 public section
@@ -47,7 +54,7 @@ namespace DenseGraphLimits
 variable {V W : Type*} [Fintype V] [Fintype W]
 
 /-- Over an empty host graph, the homomorphism and injective homomorphism densities differ by at
-most `C(k,2) / n`: the two densities coincide, both being `1` for an empty pattern and `0`
+most $`C(k,2) / n`: the two densities coincide, both being $`1` for an empty pattern and $`0`
 otherwise. -/
 private theorem homDensityFin_sub_injHomDensity_le_of_card_eq_zero
     (F : SimpleGraph V) (G : SimpleGraph W) (hW0 : Fintype.card W = 0) :
@@ -69,7 +76,7 @@ private theorem homDensityFin_sub_injHomDensity_le_of_card_eq_zero
     simp
 
 /-- The homomorphism density and the injective homomorphism density differ by at most
-`C(k,2) / n`, where `k` is the number of vertices of the pattern and `n` the number of
+$`C(k,2) / n`, where $`k` is the number of vertices of the pattern and $`n` the number of
 vertices of the host, for every finite pattern and host graph.
 -/
 theorem homDensityFin_sub_injHomDensity_le (F : SimpleGraph V) (G : SimpleGraph W) :

@@ -11,6 +11,9 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 import TauCeti.Combinatorics.Enumerative.PerfectMatching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circuits through the components of 2-regular Serre graphs
@@ -18,14 +21,14 @@ import TauCeti.Combinatorics.Enumerative.PerfectMatching
 A path of a Serre graph traverses each geometric edge at most once when the list of the geometric
 edges of its darts has no duplicates. When at most two darts start at every vertex it leaves, a
 path of this kind also leaves each vertex at most once, so a closed one visits each vertex at most
-once: entering and leaving a vertex uses both darts starting there. A nonempty closed path at `a`
-traversing every geometric edge with an end reachable from `a` visits exactly the vertices
-reachable from `a`.
+once: entering and leaving a vertex uses both darts starting there. A nonempty closed path at $`a`
+traversing every geometric edge with an end reachable from $`a` visits exactly the vertices
+reachable from $`a`.
 
-If the component of a vertex `a` has finitely many darts, and exactly two darts start at every
-vertex of it with a dart, the component is traversed by a circuit: some closed path at `a`
-traverses every geometric edge of the component exactly once. After a dart `e`, the path continues
-along the dart at the target of `e` other than the reverse of `e`; this successor map is the
+If the component of a vertex $`a` has finitely many darts, and exactly two darts start at every
+vertex of it with a dart, the component is traversed by a circuit: some closed path at $`a`
+traverses every geometric edge of the component exactly once. After a dart $`e`, the path continues
+along the dart at the target of $`e` other than the reverse of $`e`; this successor map is the
 product of two fixed-point-free involutions of the darts, so none of its cycles contains a dart
 together with its reverse. This is the graph-theoretic fact behind the contours of a polygonal
 surface: its boundary graph is finite and 2-regular, so each of its components is a circle,
@@ -33,19 +36,19 @@ traversed by a circuit.
 
 ## Main results
 
-* `TauCeti.SerreGraph.Path.nodup_map_src_darts_of_nodup_map_toGeomEdge_darts`: when at most two
-  darts start at every vertex it leaves, a path traversing each geometric edge at most once leaves
-  each vertex at most once.
-* `TauCeti.SerreGraph.Path.mem_map_src_darts_iff_nonempty_path`: a nonempty closed path at `a`
-  traversing every geometric edge with an end reachable from `a` visits exactly the vertices
-  reachable from `a`.
-* `TauCeti.SerreGraph.exists_path_nodup_map_toGeomEdge_darts_and_mem`: if the component of `a` has
-  finitely many darts, and exactly two darts start at every vertex of it with a dart, some closed
-  path at `a` traverses every geometric edge of the component exactly once.
+* {forward}`TauCeti.SerreGraph.Path.nodup_map_src_darts_of_nodup_map_toGeomEdge_darts`: when at most
+  two darts start at every vertex it leaves, a path traversing each geometric edge at most once
+  leaves each vertex at most once.
+* {forward}`TauCeti.SerreGraph.Path.mem_map_src_darts_iff_nonempty_path`: a nonempty closed path at
+  $`a` traversing every geometric edge with an end reachable from $`a` visits exactly the vertices
+  reachable from $`a`.
+* {forward}`TauCeti.SerreGraph.exists_path_nodup_map_toGeomEdge_darts_and_mem`: if the component of
+  $`a` has finitely many darts, and exactly two darts start at every vertex of it with a dart, some
+  closed path at $`a` traverses every geometric edge of the component exactly once.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   §4.6, p. 51 and Chapter 6, p. 87 (contours, the components of the boundary). The existence of a
   circuit in a finite 2-regular graph is elementary and is not proved there.
 -/
@@ -91,8 +94,8 @@ theorem Path.nodup_map_src_darts_of_nodup_map_toGeomEdge_darts {a b : Γ.V} {p :
   have : L.length ≤ 2 := by exact_mod_cast hlen
   split_ifs at hpath <;> omega
 
-/-- A nonempty closed path at `a` traversing every geometric edge with an end reachable from `a`
-visits exactly the vertices reachable from `a`. -/
+/-- A nonempty closed path at {lean}`a` traversing every geometric edge with an end reachable from
+{lean}`a` visits exactly the vertices reachable from {lean}`a`. -/
 theorem Path.mem_map_src_darts_iff_nonempty_path {a : Γ.V} {p : Γ.Path a a}
     (hp₀ : Path.darts Γ p ≠ [])
     (hp : ∀ e, Nonempty (Γ.Path a (Γ.src e)) → Γ.toGeomEdge e ∈ (Path.darts Γ p).map Γ.toGeomEdge)
@@ -244,10 +247,10 @@ private theorem exists_path_nodup_map_toGeomEdge_darts_and_mem_of_forall [Finite
 
 end TwoRegular
 
-/-- If the component of `a` has finitely many darts, and exactly two darts start at every vertex of
-it at which some dart starts, the component is traversed by a circuit: some closed path at `a`
-traverses every geometric edge of the component exactly once, that is, the geometric edges of its
-darts are distinct and include every geometric edge with an end reachable from `a`. -/
+/-- If the component of {lean}`a` has finitely many darts, and exactly two darts start at every
+vertex of it at which some dart starts, the component is traversed by a circuit: some closed path at
+{lean}`a` traverses every geometric edge of the component exactly once, that is, the geometric edges
+of its darts are distinct and include every geometric edge with an end reachable from {lean}`a`. -/
 theorem exists_path_nodup_map_toGeomEdge_darts_and_mem (a : Γ.V)
     [Finite {e : Γ.E // Nonempty (Γ.Path a (Γ.src e))}]
     (hΓ : ∀ e : Γ.E, Nonempty (Γ.Path a (Γ.src e)) →

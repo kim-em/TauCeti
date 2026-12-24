@@ -15,51 +15,58 @@ import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Approximation
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 import TauCeti.Probability.Moments.Pi
 import TauCeti.Probability.Process.EmpiricalMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point sampling of a graphon
 
-Draw `n + 1` independent points `y 0, …, y n` of the carrier of a graphon `W`. The **`W`-random
-weighted graph** `H(y, W)` has vertex set `Fin (n + 1)`, all vertices of weight `1 / (n + 1)`,
-and edge weights `W (y i) (y j)`; as a graphon it is the pullback `W.comap y` of `W` to the
-uniform carrier on `Fin (n + 1)`. This file proves that it converges to `W` in cut distance in
-probability:
+Draw $`n + 1` independent points $`y 0, \ldots, y n` of the carrier of a graphon $`W`. The
+*$`W`-random weighted graph* $`H(y, W)` has vertex set {forward_lean}`Fin (n + 1)`, all vertices of
+weight $`1 / (n + 1)`, and edge weights $`W(y(i), y(j))`; as a graphon it is the pullback
+$`\operatorname{comap}(W, y)` of $`W` to the uniform carrier on {forward_lean}`Fin (n + 1)`. This
+file proves that it converges to $`W` in cut distance in probability:
 
-`P(ε ≤ δ□(H(y, W), W)) → 0` as `n → ∞`, for every `ε > 0`,
+$`P(\varepsilon \le \delta_\square(H(y, W), W)) \to 0` as $`n \to \infty`, for every
+$`\varepsilon > 0`,
 
 over an arbitrary probability carrier. Together with the Bernoulli edge rounding
-(`TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration`), which compares `H(y, W)`
-with the sampled simple graph `G(n, W)`, it gives the second sampling lemma
-`TauCeti.DenseGraphLimits.sampleGraph_cutDist_tendsto_inProbability`: `δ□(G(n, W), W) → 0` in
-probability.
+({name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Sampling.Rounding")}`TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration`),
+which compares $`H(y, W)` with the sampled simple graph $`G(n, W)`, it gives the second sampling
+lemma
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Sampling.CutDistance")}`TauCeti.DenseGraphLimits.sampleGraph_cutDist_tendsto_inProbability`:
+$`\delta_\square(G(n, W), W) \to 0` in probability.
 
-The proof compares `W` with a step graphon `U` close to it in `L¹`.
+The proof compares $`W` with a step graphon $`U` close to it in $`L^1`.
 
-* Sampling does not increase the `L¹` distance on average: the expected `L¹` distance between the
-  sampled graphs `H(y, W)` and `H(y, U)` is at most `‖W - U‖₁ + 1 / (n + 1)`, the `1 / (n + 1)`
-  accounting for the diagonal pairs `(y i, y i)`. By Markov's inequality `H(y, W)` and `H(y, U)`
-  are close with high probability.
-* The sample `H(y, U)` of a step graphon is again a weighted graph with the same block values,
-  whose vertex weights are the empirical frequencies of the blocks among the sample points.
-  Changing the vertex weights of a weighted graph costs at most twice their `ℓ¹` distance
-  (`TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_abs`), and the frequencies
+* Sampling does not increase the $`L^1` distance on average: the expected $`L^1` distance between
+  the sampled graphs $`H(y, W)` and $`H(y, U)` is at most $`\|W - U\|_1 + 1 / (n + 1)`, the
+  $`1 / (n + 1)` accounting for the diagonal pairs $`(y(i), y(i))`. By Markov's inequality
+  $`H(y, W)` and $`H(y, U)` are close with high probability.
+* The sample $`H(y, U)` of a step graphon is again a weighted graph with the same block values,
+  whose vertex weights are the empirical frequencies of the blocks among the sample points. Changing
+  the vertex weights of a weighted graph costs at most twice their $`\mathcal{l}^1` distance
+  ({name}`TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_abs`), and the frequencies
   concentrate at the block measures by the weak law of large numbers
-  (`TauCeti.meas_ge_le_variance_div_card_mul_sq_pi`).
+  ({name}`TauCeti.meas_ge_le_variance_div_card_mul_sq_pi`).
 
 On a countably generated carrier the block averages along a refining sequence of finite partitions
-converge to `W` in `L¹` (`TauCeti.DenseGraphLimits.tendsto_eLpNorm_countableStepGraphonAvg`), which
-supplies `U`; an arbitrary graphon is the pullback of one on the Cantor space
-(`TauCeti.DenseGraphLimits.Graphon.exists_comap_natBool`), and the sampled graphs pull back along.
+converge to $`W` in $`L^1`
+({name}`TauCeti.DenseGraphLimits.tendsto_eLpNorm_countableStepGraphonAvg`), which supplies $`U`; an
+arbitrary graphon is the pullback of one on the Cantor space
+({name}`TauCeti.DenseGraphLimits.Graphon.exists_comap_natBool`), and the sampled graphs pull back
+along.
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.cutDist_comap_tendsto_inProbability` — the weighted sampled graph
-  `H(y, W)` converges to `W` in cut distance in probability.
+* {forward}`TauCeti.DenseGraphLimits.cutDist_comap_tendsto_inProbability` — the weighted sampled
+  graph $`H(y, W)` converges to $`W` in cut distance in probability.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1 and
-  Lemma 10.16: the `W`-random weighted graphs `H(n, W)` and the second sampling lemma.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1 and
+  Lemma 10.16: the $`W`-random weighted graphs $`H(n, W)` and the second sampling lemma.
 * C. Borgs, J. Chayes, L. Lovász, V. Sós, K. Vesztergombi, *Convergent sequences of dense graphs
   I: Subgraph frequencies, metric properties and testing*, Adv. Math. 219 (2008), 1801–1851,
   §4: sampling from a graphon.
@@ -84,7 +91,7 @@ section Sampled
 variable {n : ℕ} [NeZero n]
 
 /-- The cut distance of two sampled weighted graphs on the same sample points is at most their
-`L¹` distance, the average of `|U - W|` over the `n²` pairs of sample points. -/
+$`L^1` distance, the average of $`|U - W|` over the $`n^2` pairs of sample points. -/
 private theorem cutDist_comap_comap_le (U W : Graphon Ω μ) (y : Fin n → Ω) :
     cutDist (U.comap y (measurable_of_finite y) (uniformOn Set.univ))
         (W.comap y (measurable_of_finite y) (uniformOn Set.univ)) ≤
@@ -102,10 +109,10 @@ private theorem cutDist_comap_comap_le (U W : Graphon Ω μ) (y : Fin n → Ω) 
   have hsum := SymmKernel.rectIntegral_uniformOn_univ A Finset.univ Finset.univ
   exact le_of_eq (by simpa [SymmKernel.rectIntegral_univ_univ, A, K] using hsum)
 
-/-- **Sampling does not increase the `L¹` distance on average.** The expected `L¹` distance between
-the sampled weighted graphs of `U` and `W` is at most `‖U - W‖₁ + 1 / n`: two distinct sample
-points are independent, so each off-diagonal pair contributes exactly `‖U - W‖₁`, and the `n`
-diagonal pairs contribute at most `1` each. -/
+/-- *Sampling does not increase the $`L^1` distance on average.* The expected $`L^1` distance
+between the sampled weighted graphs of {lean}`U` and {lean}`W` is at most $`\|U - W\|_1 + 1 / n`:
+two distinct sample points are independent, so each off-diagonal pair contributes exactly
+$`\|U - W\|_1`, and the {lean}`n` diagonal pairs contribute at most $`1` each. -/
 private theorem integral_sum_abs_sub_div_le (U W : Graphon Ω μ) :
     ∫ y, (∑ a : Fin n, ∑ b, |U (y a) (y b) - W (y a) (y b)|) / (n : ℝ) ^ 2
         ∂(Measure.pi fun _ => μ) ≤
@@ -159,10 +166,10 @@ private theorem integral_sum_abs_sub_div_le (U W : Graphon Ω μ) :
         exact hterm a b
     _ = L + 1 / n := by field_simp
 
-/-- The sampled weighted graph of a graphon that factors through a measurable map `g` into a finite
-discrete space is within twice the `ℓ¹` distance between the empirical law of `g` on the sample
-points and the law of `g`. Both graphons are weighted graphs with the same block values on the
-values of `g`, with these two laws as vertex weights. -/
+/-- The sampled weighted graph of a graphon that factors through a measurable map {lean}`g` into a
+finite discrete space is within twice the $`\mathcal{l}^1` distance between the empirical law of
+{lean}`g` on the sample points and the law of {lean}`g`. Both graphons are weighted graphs with the
+same block values on the values of {lean}`g`, with these two laws as vertex weights. -/
 private theorem cutDist_comap_le_of_factorsThrough {κ : Type*} [Fintype κ] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (U : Graphon Ω μ) {g : Ω → κ} (hg : Measurable g)
     (hfac : ∀ x x' z z', g x = g z → g x' = g z' → U x x' = U z z') (y : Fin n → Ω) :
@@ -188,10 +195,11 @@ private theorem cutDist_comap_le_of_factorsThrough {κ : Type*} [Fintype κ] [Me
           cutDist_comm]
     _ ≤ _ := cutDist_ofMatrix_le_two_mul_sum_abs b hb
 
-/-- **The block frequencies of a sample concentrate.** For a graphon that factors through a
-measurable map `g` into a finite discrete space with `c` points, the sampled weighted graph is at
-cut distance at least `η` from it with probability at most `c³ / (n η²)`: each of the `c` block
-frequencies is an average of `n` independent indicators, of variance at most `1 / 4`. -/
+/-- *The block frequencies of a sample concentrate.* For a graphon that factors through a measurable
+map {lean}`g` into a finite discrete space with $`c` points, the sampled weighted graph is at cut
+distance at least {lean}`η` from it with probability at most $`c^3 / (n \eta^2)`: each of the $`c`
+block frequencies is an average of {lean}`n` independent indicators, of variance at most $`1 / 4`.
+-/
 private theorem measureReal_le_cutDist_comap_le_of_factorsThrough {κ : Type*} [Fintype κ]
     [MeasurableSpace κ] [MeasurableSingletonClass κ] (U : Graphon Ω μ) {g : Ω → κ}
     (hg : Measurable g) (hfac : ∀ x x' z z', g x = g z → g x' = g z' → U x x' = U z z')
@@ -252,10 +260,10 @@ private theorem measureReal_le_cutDist_comap_le_of_factorsThrough {κ : Type*} [
     _ ≤ ∑ _k : κ, c ^ 2 / (n * η ^ 2) := Finset.sum_le_sum fun k _ => hdev k
     _ = c ^ 3 / (n * η ^ 2) := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 
-/-- **Point sampling against a step approximation.** If `U` factors through a measurable map into a
-finite discrete space with `c` points and is within `L < ε / 3` of `W` in `L¹`, the sampled
-weighted graph of `W` is at cut distance at least `ε` from `W` with probability at most
-`3 (L + 1 / n) / ε + 9 c³ / (n ε²)`. -/
+/-- *Point sampling against a step approximation.* If {lean}`U` factors through a measurable map
+into a finite discrete space with $`c` points and is within $`L < \varepsilon / 3` of {lean}`W` in
+$`L^1`, the sampled weighted graph of {lean}`W` is at cut distance at least {lean}`ε` from {lean}`W`
+with probability at most $`3 (L + 1 / n) / \varepsilon + 9 c^3 / (n \varepsilon^2)`. -/
 private theorem measureReal_le_cutDist_comap_le {κ : Type*} [Fintype κ] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (W U : Graphon Ω μ) {g : Ω → κ} (hg : Measurable g)
     (hfac : ∀ x x' z z', g x = g z → g x' = g z' → U x x' = U z z') {ε : ℝ} (hε : 0 < ε)
@@ -312,7 +320,7 @@ private theorem measureReal_le_cutDist_comap_le {κ : Type*} [Fintype κ] [Measu
 end Sampled
 
 /-- Point sampling on a countably generated carrier, where block averages along the canonical
-refining finite partitions approximate the graphon in `L¹`. -/
+refining finite partitions approximate the graphon in $`L^1`. -/
 private theorem cutDist_comap_tendsto_inProbability_of_countablyGenerated
     [MeasurableSpace.CountablyGenerated Ω] (W : Graphon Ω μ) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n : ℕ => (Measure.pi fun _ : Fin (n + 1) => μ).real
@@ -373,12 +381,12 @@ private theorem cutDist_comap_tendsto_inProbability_of_countablyGenerated
   rw [Real.dist_eq, sub_zero, abs_of_nonneg measureReal_nonneg]
   linarith
 
-/-- **Point sampling converges in cut distance, in probability.** Sample `n + 1` independent
-points `y` of the carrier of a graphon `W`. The weighted graph `H(y, W)` on `Fin (n + 1)` with
-uniform vertex weights and edge weights `W (y i) (y j)` — the pullback of `W` to the uniform
-carrier on `Fin (n + 1)` —
-is at cut distance at least `ε` from `W` with probability tending to zero as `n → ∞`, for every
-`ε > 0`. The carrier is an arbitrary probability space. -/
+/-- *Point sampling converges in cut distance, in probability.* Sample $`n + 1` independent points
+$`y` of the carrier of a graphon {lean}`W`. The weighted graph $`H(y, W)` on
+{forward_lean}`Fin (n + 1)` with uniform vertex weights and edge weights $`W(y(i), y(j))` — the
+pullback of {lean}`W` to the uniform carrier on {forward_lean}`Fin (n + 1)` — is at cut distance at
+least {lean}`ε` from {lean}`W` with probability tending to zero as $`n \to \infty`, for every
+$`\varepsilon > 0`. The carrier is an arbitrary probability space. -/
 theorem cutDist_comap_tendsto_inProbability (W : Graphon Ω μ) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n : ℕ => (Measure.pi fun _ : Fin (n + 1) => μ).real
       {y | ε ≤ cutDist (W.comap y (measurable_of_finite y) (uniformOn Set.univ)) W})

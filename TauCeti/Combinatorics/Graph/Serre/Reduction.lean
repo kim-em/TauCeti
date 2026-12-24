@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Serre.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of paths in a Serre graph
@@ -16,9 +19,11 @@ step in constructing the path group of a graph; it keeps the two directions of a
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.1–2.2.
-* `reduceSnoc` and `reduce` adapt Mathlib's `FreeGroup.reduce` in
-  `Mathlib/GroupTheory/FreeGroup/Reduce.lean` to paths with dependent endpoints.
+* J.-P. Serre, _Trees_, Chapter I, §§2.1–2.2.
+* {forward}`TauCeti.SerreGraph.Path.reduceSnoc` and
+  {forward (full := TauCeti.SerreGraph.Path.reduce)}`reduce` adapt Mathlib's
+  {name (scope := "Mathlib.GroupTheory.FreeGroup.Reduce")}`FreeGroup.reduce` in
+  {module -checked}`Mathlib.GroupTheory.FreeGroup.Reduce` to paths with dependent endpoints.
 -/
 
 public section

@@ -11,16 +11,18 @@ public import Mathlib.LinearAlgebra.Matrix.RowCol
 import TauCeti.Combinatorics.Digraph.Tournament.MinorConvolution
 import TauCeti.LinearAlgebra.Matrix.Minor.Cycle
 
+set_option doc.verso true
+
 /-!
 # The single-cycle sum of a tournament
 
-For the dominance matrix `A` of a nonempty finite tournament, replace each column in turn
+For the dominance matrix $`A` of a nonempty finite tournament, replace each column in turn
 by ones, expand over transitive permutations, and sum the resulting weights. The result is
 one in characteristic two. Complementary principal minors evaluate the sum, while toggling
 an orbit cancels every permutation with several cycles.
 
 The surviving terms are the cyclic orders with one arc omitted. This is the single-cycle
-part of J. W. Moon, *Topics on Tournaments* (1968), proof of Theorem 14, pp. 28–31.
+part of J. W. Moon, _Topics on Tournaments_ (1968), proof of Theorem 14, pp. 28–31.
 -/
 
 public section

@@ -8,34 +8,38 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.HomDensity
 import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Compact
 import TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities as coordinates on graphon space
 
 The homomorphism densities of all finite graphs, taken together, form one map from graphon space
-into a countable product of copies of `ℝ`. This file shows that this map is a topological
+into a countable product of copies of $`\mathbb{R}`. This file shows that this map is a topological
 embedding of every graphon space.
 
-On the compact space `GraphonSpaceI` the densities separate points, so they are a continuous
-injection into a Hausdorff space, hence a closed embedding. Every graphon space embeds
-isometrically into `GraphonSpaceI` without changing any homomorphism density, so the density
-coordinates are an embedding over any probability carrier.
+On the compact space {forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` the densities
+separate points, so they are a continuous injection into a Hausdorff space, hence a closed
+embedding. Every graphon space embeds isometrically into
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` without changing any homomorphism
+density, so the density coordinates are an embedding over any probability carrier.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.homDensityCoords` — the homomorphism densities of all graphs on
-  `Fin n`, as one point of a product of copies of `ℝ`.
+* {forward}`TauCeti.DenseGraphLimits.homDensityCoords` — the homomorphism densities of all graphs on
+  {forward_lean}`Fin n`, as one point of a product of copies of $`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.isClosedEmbedding_homDensityCoords` — on the unit-interval graphon
-  space, the density coordinates are a closed embedding;
-* `TauCeti.DenseGraphLimits.isInducing_homDensityCoords` — on the graphon space over any
+* {forward}`TauCeti.DenseGraphLimits.isClosedEmbedding_homDensityCoords` — on the unit-interval
+  graphon space, the density coordinates are a closed embedding;
+* {forward}`TauCeti.DenseGraphLimits.isInducing_homDensityCoords` — on the graphon space over any
   probability carrier, the density coordinates are inducing.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Sections 2--3 (graph limits as a compact space coordinatised by homomorphism
   densities).
 -/
@@ -52,8 +56,8 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- The homomorphism densities of all finite graphs on `Fin n`, each with its decidability
-instance, as one point of a product of copies of `ℝ`. -/
+/-- The homomorphism densities of all finite graphs on {forward_lean}`Fin n`, each with its
+decidability instance, as one point of a product of copies of $`\mathbb{R}`. -/
 def homDensityCoords (x : GraphonSpace Ω μ)
     (p : Σ n : ℕ, Σ F : SimpleGraph (Fin n), DecidableRel F.Adj) : ℝ :=
   letI := p.2.2
@@ -82,14 +86,14 @@ theorem homDensityCoords_toGraphonSpaceI (x : GraphonSpace Ω μ) :
   funext fun ⟨_, F, _⟩ => by
     simp only [homDensityCoords_apply, homDensityOnSpace_toGraphonSpaceI]
 
-/-- **The density coordinates are a closed embedding of `GraphonSpaceI`.** They are a continuous
+/-- *The density coordinates are a closed embedding of {name}`GraphonSpaceI`.* They are a continuous
 injection of a compact space into a Hausdorff space. -/
 theorem isClosedEmbedding_homDensityCoords :
     IsClosedEmbedding (homDensityCoords (μ := (volume : Measure unitInterval))) :=
   continuous_homDensityCoords.isClosedEmbedding injective_homDensityCoords
 
-/-- **The density coordinates embed every graphon space.** Every graphon space embeds
-isometrically into `GraphonSpaceI` without changing any density, and there the density
+/-- *The density coordinates embed every graphon space.* Every graphon space embeds
+isometrically into {name}`GraphonSpaceI` without changing any density, and there the density
 coordinates are a closed embedding. -/
 theorem isInducing_homDensityCoords : IsInducing (homDensityCoords (μ := μ)) := by
   have hcomp : homDensityCoords (μ := μ) =

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 
+set_option doc.verso true
+
 /-!
 # Internal and incident edges after restriction and deletion
 

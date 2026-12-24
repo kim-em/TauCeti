@@ -10,23 +10,28 @@ public import TauCeti.Combinatorics.ComparisonTree.Complexity
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Order.Prod.Lex.Basic
 import TauCeti.Data.Fintype.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selection in comparison trees
 
-Drawing on `CompTree.Solves` and `SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one`,
-`CompTree.Solves.exists_pred_le_cost` bounds the cost of selecting a fixed rank. The comparisons
-made on a ranking must connect the items: otherwise one can move a component across the others
-without changing the output item, but changing its rank.
-The running-minimum tree `CompTree.scanMin` gives the matching upper bound for rank zero in
-`isComparisonComplexity_min`.
+Drawing on {name (full := TauCeti.CompTree.Solves)}`CompTree.Solves` and
+{name}`SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one`,
+{forward (full := TauCeti.CompTree.Solves.exists_pred_le_cost)}`CompTree.Solves.exists_pred_le_cost`
+bounds the cost of selecting a fixed rank. The comparisons made on a ranking must connect the items:
+otherwise one can move a component across the others without changing the output item, but changing
+its rank. The running-minimum tree {forward (full := TauCeti.CompTree.scanMin)}`CompTree.scanMin`
+gives the matching upper bound for rank zero in
+{forward (full := TauCeti.isComparisonComplexity_min)}`isComparisonComplexity_min`.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, lecture notes, Lecture 12, "Lower Bounds", §12.6
+* Jeff Erickson, _Algorithms_, lecture notes, Lecture 12, "Lower Bounds", §12.6
   (revision of Fall 2013).
-* Carnegie Mellon University, *Algorithms* (15-451), Fall 2011, Lecture 6, Claims 6.3 and 6.4:
-  source of the lower-bound argument, stated for the maximum when `n` is a power of two.
+* Carnegie Mellon University, _Algorithms_ (15-451), Fall 2011, Lecture 6, Claims 6.3 and 6.4:
+  source of the lower-bound argument, stated for the maximum when $`n` is a power of two.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace CompTree
 
 variable {n : ℕ}
 
-/-- A graph that certifies the output on `σ` of a tree selecting rank `k` is connected: otherwise
-reranking a component would preserve the output item but change its rank. -/
+/-- A graph that certifies the output on {lean}`σ` of a tree selecting rank {lean}`k` is connected:
+otherwise reranking a component would preserve the output item but change its rank. -/
 theorem Solves.connected_of_comparison_certificate {t : CompTree n (Fin n)} {k : Fin n}
     (ht : t.Solves Set.univ (fun σ i => σ i = k)) (σ : Equiv.Perm (Fin n))
     {G : SimpleGraph (Fin n)}
@@ -93,8 +98,8 @@ theorem Solves.connected_of_comparison_certificate {t : CompTree n (Fin n)} {k :
       (by rw [p.range_eq_univ]; exact Set.subset_univ _)
   exact (Set.ncard_lt_ncard hlt).ne ((hn υ).trans (hn τ).symm)
 
-/-- A comparison tree that selects the item of rank `k` on every ranking makes at least
-`n - 1` comparisons on every ranking. -/
+/-- A comparison tree that selects the item of rank {lean}`k` on every ranking makes at least
+$`n - 1` comparisons on every ranking. -/
 theorem Solves.pred_le_cost {t : CompTree n (Fin n)} {k : Fin n}
     (ht : t.Solves Set.univ (fun σ i => σ i = k)) (σ : Equiv.Perm (Fin n)) :
     n - 1 ≤ t.cost σ := by
@@ -104,29 +109,30 @@ theorem Solves.pred_le_cost {t : CompTree n (Fin n)} {k : Fin n}
     simpa only [Nat.card_fin, Nat.card_coe_set_eq] using hc.card_vert_le_card_edgeSet_add_one
   omega
 
-/-- A comparison tree that selects the item of rank `k` on every ranking makes at least
-`n - 1` comparisons on some ranking. When `n = 0` there is no such rank. -/
+/-- A comparison tree that selects the item of rank {lean}`k` on every ranking makes at least
+$`n - 1` comparisons on some ranking. When $`n = 0` there is no such rank. -/
 theorem Solves.exists_pred_le_cost {t : CompTree n (Fin n)} {k : Fin n}
     (ht : t.Solves Set.univ (fun σ i => σ i = k)) :
     ∃ σ : Equiv.Perm (Fin n), n - 1 ≤ t.cost σ :=
   ⟨Equiv.refl _, ht.pred_le_cost _⟩
 
-/-- Starting with candidate `a`, compare the current smaller item with each item in the list. -/
+/-- Starting with candidate {lean}`a`, compare the current smaller item with each item in the list.
+-/
 def scanMin (a : Fin n) : List (Fin n) → CompTree n (Fin n)
   | [] => .leaf a
   | b :: bs => .node a b (scanMin a bs) (scanMin b bs)
 
-/-- With no remaining items, `scanMin` returns the current candidate. -/
+/-- With no remaining items, {name}`scanMin` returns the current candidate. -/
 @[simp]
 theorem scanMin_nil (a : Fin n) : scanMin a [] = .leaf a := by rw [scanMin]
 
-/-- With another item to inspect, `scanMin` compares it with the current candidate. -/
+/-- With another item to inspect, {name}`scanMin` compares it with the current candidate. -/
 @[simp]
 theorem scanMin_cons (a b : Fin n) (bs : List (Fin n)) :
     scanMin a (b :: bs) = .node a b (scanMin a bs) (scanMin b bs) := by
   rw [scanMin]
 
-/-- The depth of `scanMin` is bounded by the number of items still to inspect. -/
+/-- The depth of {name}`scanMin` is bounded by the number of items still to inspect. -/
 theorem depth_scanMin_le (a : Fin n) (bs : List (Fin n)) :
     (scanMin a bs).depth ≤ bs.length := by
   induction bs generalizing a with
@@ -135,7 +141,7 @@ theorem depth_scanMin_le (a : Fin n) (bs : List (Fin n)) :
     simp only [scanMin_cons, depth_node, List.length_cons]
     exact Nat.succ_le_succ (max_le (ih a) (ih b))
 
-/-- The index returned by `scanMin` is one of its candidates. -/
+/-- The index returned by {name}`scanMin` is one of its candidates. -/
 theorem eval_scanMin_mem {β : Type*} [LinearOrder β]
     (a : Fin n) (bs : List (Fin n)) (x : Fin n → β) :
     (scanMin a bs).eval x ∈ a :: bs := by
@@ -147,7 +153,7 @@ theorem eval_scanMin_mem {β : Type*} [LinearOrder β]
     · exact ((List.sublist_cons_self b bs).cons_cons a).subset (ih a)
     · exact List.mem_cons_of_mem a (ih b)
 
-/-- The value selected by `scanMin` is at most that of any candidate. -/
+/-- The value selected by {name}`scanMin` is at most that of any candidate. -/
 theorem eval_scanMin_le {β : Type*} [LinearOrder β]
     (a : Fin n) (bs : List (Fin n)) (x : Fin n → β) :
     ∀ b ∈ a :: bs, x ((scanMin a bs).eval x) ≤ x b := by
@@ -170,7 +176,7 @@ theorem eval_scanMin_le {β : Type*} [LinearOrder β]
 
 end CompTree
 
-/-- Finding the item of rank zero among `n` items takes exactly `n - 1` comparisons in the
+/-- Finding the item of rank zero among {lean}`n` items takes exactly $`n - 1` comparisons in the
 worst case, provided there is at least one item. See Erickson, Lecture 12, §12.6 for the
 dual formulation of finding the maximum. -/
 theorem isComparisonComplexity_min {n : ℕ} (hn : 0 < n) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Embedding
 public import TauCeti.Combinatorics.Graph.Stallings.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of folded based cores
 
@@ -20,7 +22,7 @@ For example, the subgroup graph of the whole free group is the rose.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 5, Theorems 5.1–5.2.
 -/
 

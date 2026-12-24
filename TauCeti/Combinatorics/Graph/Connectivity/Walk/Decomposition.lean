@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic
 
+set_option doc.verso true
+
 /-!
 # Decomposing multigraph walks
 
@@ -15,8 +17,10 @@ and extracts a path by bypassing repeated vertices.  The extracted path keeps it
 uses vertices and edge identities in their original order, so it can replace a walk in
 connectivity arguments without losing the distinction between parallel edges.
 
-The interface is adapted from Mathlib's `SimpleGraph.Walk.takeUntil`,
-`SimpleGraph.Walk.dropUntil`, and `SimpleGraph.Walk.bypass`.
+The interface is adapted from Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Decomp")}`SimpleGraph.Walk.takeUntil`,
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Decomp")}`SimpleGraph.Walk.dropUntil`, and
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Paths")}`SimpleGraph.Walk.bypass`.
 -/
 
 public section
@@ -214,11 +218,11 @@ protected theorem IsPath.dropUntil {p : G.Walk x y} (hp : p.IsPath)
 
 end Split
 
-/-- A path to a vertex in a vertex set has an initial segment that is a path ending at a vertex `z`
-of the set, all of whose vertices other than its start `x` and `z` are outside the set. If the
-path starts outside the set, `z` is the first visited vertex in the set; the start is exempted
-from the interior condition, so no first-hit claim is made when it lies in the set. The segment
-uses only vertices and edge identities of the original path. -/
+/-- A path to a vertex in a vertex set has an initial segment that is a path ending at a vertex $`z`
+of the set, all of whose vertices other than its start {lean}`x` and $`z` are outside the set. If
+the path starts outside the set, $`z` is the first visited vertex in the set; the start is exempted
+from the interior condition, so no first-hit claim is made when it lies in the set. The segment uses
+only vertices and edge identities of the original path. -/
 theorem IsPath.exists_initialSegment_to_set {p : G.Walk x y} (hp : p.IsPath)
     {S : Set α} (hy : y ∈ S) :
     ∃ (z : α) (q : G.Walk x z), q.IsPath ∧ z ∈ S ∧

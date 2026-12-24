@@ -8,12 +8,14 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Comparison
 public import TauCeti.GroupTheory.FreeGroup.FiniteIndex
 
+set_option doc.verso true
+
 /-!
 # Finite index subgroups of free groups and complete graphs
 
-A subgroup `H` of a free group has finite index if and only if its subgroup graph `Γ(H)` has
-finitely many vertices and is complete, and then the index of `H` is the number of vertices
-of `Γ(H)`. More generally the same holds for every folded graph all of whose vertices are
+A subgroup $`H` of a free group has finite index if and only if its subgroup graph $`\Gamma(H)` has
+finitely many vertices and is complete, and then the index of $`H` is the number of vertices
+of $`\Gamma(H)`. More generally the same holds for every folded graph all of whose vertices are
 reachable from its base vertex and the subgroup it accepts, and the index of the subgroup
 accepted by a connected folded complete graph is its number of vertices, finite or not. A
 complete graph with finitely many vertices accepts a subgroup of finite index.
@@ -32,7 +34,7 @@ of a subgroup of finite index also has finitely many darts.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 8, Definition 8.1 and Proposition 8.3.
 -/
 

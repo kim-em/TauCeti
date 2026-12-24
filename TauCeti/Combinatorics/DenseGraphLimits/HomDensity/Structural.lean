@@ -9,28 +9,31 @@ public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Sum
 public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structural laws of a homomorphism density
 
-Read as a function of its first argument, `t(·, W)` is a real-valued parameter of finite simple
+Read as a function of its first argument, $`t(\cdot, W)` is a real-valued parameter of finite simple
 graphs. This file proves the three laws that make it one, together with invariance under embedding
 the graph into a larger vertex type:
 
-* **isomorphism invariance** — `t(F, W)` depends on `F` only up to `≃g`;
-* **embedding invariance** — adding vertices outside an embedded copy of `F` does not change its
+* *isomorphism invariance* — $`t(F, W)` depends on $`F` only up to $`\simeq g`;
+* *embedding invariance* — adding vertices outside an embedded copy of $`F` does not change its
   density;
-* **normalization** — `t(F, W) = 1` when `F` has no edges, in particular on a one-vertex graph;
-* **multiplicativity** — `t(F₁ ⊕g F₂, W) = t(F₁, W) · t(F₂, W)` over a disjoint sum.
+* *normalization* — $`t(F, W) = 1` when $`F` has no edges, in particular on a one-vertex graph;
+* *multiplicativity* — $`t(F_1 \oplus g F_2, W) = t(F_1, W) \cdot t(F_2, W)` over a disjoint sum.
 
 Each result is a change of variables in the defining integral, made along a measure-preserving map.
-Relabelling the vertices is `MeasureTheory.measurePreserving_arrowCongr'`, restricting coordinates
-along an embedding is `TauCeti.measurePreserving_pi_comp_embedding`, and splitting the assignments
-on a disjoint sum of vertex sets into a pair is
-`MeasureTheory.measurePreserving_sumPiEquivProdPi_symm`, after which the two halves separate by
-Fubini (`MeasureTheory.integral_prod_mul`). What each change of variables has to be matched with is
-the corresponding reindexing of the edges, supplied by Mathlib's
-`SimpleGraph.Iso.mapEdgeSet` and `SimpleGraph.edgeSetSumEquiv`.
+Relabelling the vertices is {name}`MeasureTheory.measurePreserving_arrowCongr'`, restricting
+coordinates along an embedding is {name}`TauCeti.measurePreserving_pi_comp_embedding`, and splitting
+the assignments on a disjoint sum of vertex sets into a pair is
+{name}`MeasureTheory.measurePreserving_sumPiEquivProdPi_symm`, after which the two halves separate
+by Fubini ({name}`MeasureTheory.integral_prod_mul`). What each change of variables has to be matched
+with is the corresponding reindexing of the edges, supplied by Mathlib's
+{name}`SimpleGraph.Iso.mapEdgeSet` and {name}`SimpleGraph.edgeSetSumEquiv`.
 
 Multiplicativity is the sharpest of the three: it says the vertices of the two summands are
 integrated independently, which is exactly the statement that a graphon has no memory across
@@ -38,15 +41,17 @@ components.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.homDensity_eq_of_iso` — `t(·, W)` is a graph isomorphism invariant;
-* `TauCeti.DenseGraphLimits.homDensity_map_embedding` — mapping into a larger vertex type preserves
-  density;
-* `TauCeti.DenseGraphLimits.homDensity_bot` — `t(⊥, W) = 1`;
-* `TauCeti.DenseGraphLimits.homDensity_sum` — `t(F₁ ⊕g F₂, W) = t(F₁, W) · t(F₂, W)`.
+* {forward}`TauCeti.DenseGraphLimits.homDensity_eq_of_iso` — $`t(\cdot, W)` is a graph isomorphism
+  invariant;
+* {forward}`TauCeti.DenseGraphLimits.homDensity_map_embedding` — mapping into a larger vertex type
+  preserves density;
+* {forward}`TauCeti.DenseGraphLimits.homDensity_bot` — $`t(\bot, W) = 1`;
+* {forward}`TauCeti.DenseGraphLimits.homDensity_sum` —
+  $`t(F_1 \oplus g F_2, W) = t(F_1, W) \cdot t(F_2, W)`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §7.2 and
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §7.2 and
   §5.2.
 -/
 
@@ -66,8 +71,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
   {V₁ V₂ : Type*} [Fintype V₁] [Fintype V₂]
   {F₁ : SimpleGraph V₁} [DecidableRel F₁.Adj] {F₂ : SimpleGraph V₂} [DecidableRel F₂.Adj]
 
-/-- **Normalization.** `t(⊥, W) = 1`; in particular `t(K₁, W) = 1` for the one-vertex graph
-`⊥ : SimpleGraph (Fin 1)`. -/
+/-- *Normalization.* $`t(\bot, W) = 1`; in particular $`t(K_1, W) = 1` for the one-vertex graph
+{lean}`⊥ : SimpleGraph (Fin 1)`. -/
 @[simp]
 theorem homDensity_bot (W : Graphon Ω μ) : homDensity (⊥ : SimpleGraph V₁) W = 1 := by
   rw [homDensity_def]
@@ -77,9 +82,9 @@ theorem homDensity_bot (W : Graphon Ω μ) : homDensity (⊥ : SimpleGraph V₁)
       exact Finset.prod_eq_one fun _ he => by simp at he
     _ = 1 := by simp
 
-/-- **Isomorphism invariance.** A homomorphism density depends on its graph only up to isomorphism:
-relabelling the vertices along `φ` permutes the coordinates of the product measure, which preserves
-it, and carries the edges of `F₁` onto those of `F₂`. -/
+/-- *Isomorphism invariance.* A homomorphism density depends on its graph only up to isomorphism:
+relabelling the vertices along {lean}`φ` permutes the coordinates of the product measure, which
+preserves it, and carries the edges of {lean}`F₁` onto those of {lean}`F₂`. -/
 theorem homDensity_eq_of_iso (φ : F₁ ≃g F₂) (W : Graphon Ω μ) :
     homDensity F₂ W = homDensity F₁ W := by
   have hmp : MeasurePreserving (MeasurableEquiv.arrowCongr' φ.toEquiv (MeasurableEquiv.refl Ω))
@@ -135,10 +140,10 @@ theorem homDensity_map_embedding [DecidableEq V₂] (W : Graphon Ω μ)
             rw [hmp.map_eq]
             exact (measurable_prod_edgeFactor F.edgeFinset fun _ => W).aestronglyMeasurable
 
-/-- **Edge factors split over a disjoint union.** The edges of `F₁ ⊕g F₂` are those of the two
-summands tagged by `Sum.inl` and `Sum.inr`, so the product of the edge factors of an assignment
-`z` on the sum is the product over `F₁` of the factors of `z ∘ Sum.inl` times the product over
-`F₂` of the factors of `z ∘ Sum.inr`. -/
+/-- *Edge factors split over a disjoint union.* The edges of $`F_1 \oplus g F_2` are those of the
+two summands tagged by {name}`Sum.inl` and {name}`Sum.inr`, so the product of the edge factors of an
+assignment {lean}`z` on the sum is the product over {lean}`F₁` of the factors of {lean}`z ∘ Sum.inl`
+times the product over {lean}`F₂` of the factors of {lean}`z ∘ Sum.inr`. -/
 private theorem prod_edgeFactor_sum (W : Graphon Ω μ) (z : V₁ ⊕ V₂ → Ω) :
     (∏ d ∈ (F₁ ⊕g F₂).edgeFinset, edgeFactor W z d)
       = (∏ c ∈ F₁.edgeFinset, edgeFactor W (z ∘ Sum.inl) c)
@@ -165,9 +170,9 @@ private theorem prod_edgeFactor_sum (W : Graphon Ω μ) (z : V₁ ⊕ V₂ → �
     _ = _ := by
         congr 1 <;> exact (Finset.prod_subtype _ (fun _ ↦ SimpleGraph.mem_edgeFinset) _).symm
 
-/-- **Multiplicativity over disjoint unions.** `t(F₁ ⊕g F₂, W) = t(F₁, W) · t(F₂, W)`.
+/-- *Multiplicativity over disjoint unions.* $`t(F_1 \oplus g F_2, W) = t(F_1, W) \cdot t(F_2, W)`.
 
-An assignment of vertices of the disjoint sum is a *pair* of assignments, one for each summand, and
+An assignment of vertices of the disjoint sum is a _pair_ of assignments, one for each summand, and
 the product measure on the sum of the index types is the product of the two product measures; the
 edges of the sum likewise split, so the integrand is a product of a function of the first
 assignment and a function of the second, and Fubini separates the two integrals. -/

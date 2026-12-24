@@ -8,13 +8,15 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import TauCeti.Combinatorics.Digraph.DeBruijn.Basic
 
+set_option doc.verso true
+
 /-!
 # The characteristic polynomial of a de Bruijn adjacency matrix
 
-The adjacency matrix of the de Bruijn graph on length-`n` words over a nonempty
-alphabet of size `k` has characteristic polynomial `X^(k^n - 1) * (X - k)`.
+The adjacency matrix of the de Bruijn graph on length-$`n` words over a nonempty
+alphabet of size $`k` has characteristic polynomial $`X^{k^n - 1} \cdot (X - k)`.
 
-The calculation follows R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of
+The calculation follows R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of
 1 February 2013, Theorem 10.10, p. 197, for an arbitrary finite alphabet. We compute
 the characteristic polynomial by factoring successive adjacency matrices through the
 prefix and suffix maps and using Mathlib's rectangular-matrix identity.
@@ -58,7 +60,7 @@ private theorem charpoly_adjacency_succ (R : Type*) [CommRing R] [Nonempty α] (
   exact Nat.pow_le_pow_right Fintype.card_pos (Nat.le_succ n)
 
 /-- The characteristic polynomial of a de Bruijn adjacency matrix over any commutative
-ring. The nonempty alphabet ensures that the graph has `k^n ≥ 1` vertices. -/
+ring. The nonempty alphabet ensures that the graph has $`k^n \ge 1` vertices. -/
 theorem charpoly_adjacency (R : Type*) [CommRing R] [Nonempty α] (n : ℕ) :
     ((adjacency (α := α) n).map (Nat.castRingHom R)).charpoly =
       X ^ (Fintype.card α ^ n - 1) * (X - C (Fintype.card α : R)) := by

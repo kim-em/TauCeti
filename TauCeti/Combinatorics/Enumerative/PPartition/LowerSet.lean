@@ -10,46 +10,52 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Enumerative.PPartition
 public import TauCeti.Order.UpperLower.Grade
 import Mathlib.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of lower sets and linear extensions with prescribed descents
 
-Let `Q` be a finite poset with `n` elements and `ω : Q → L` a *natural labelling*: an injective
-map to a linear order with `ω x < ω y` whenever `x < y`. Grade the lattice of lower sets of `Q` by
-cardinality (`LowerSet.instGradeMinOrderNat`). For a set `T ⊆ {0, …, n}` of grades, this file
-proves that the chains `I₁ ⊂ ⋯ ⊂ I_r` of lower sets whose set of grades is exactly `T` are
-equinumerous with the linear extensions `w : Fin n ≃ Q` of `Q` whose word `ω (w 0) ⋯ ω (w (n - 1))`
-descends only at positions in `T`: a descent `i` of the word (`TauCeti.descentSet`, counted from
-`0`, so between the letters `i` and `i + 1`) must have `i + 1 ∈ T`
-(`TauCeti.natCard_lowerSet_chain_eq_natCard_linearExtension`).
+Let $`Q` be a finite poset with $`n` elements and $`\omega : Q \to L` a _natural labelling_: an
+injective map to a linear order with $`\omega x < \omega y` whenever $`x < y`. Grade the lattice of
+lower sets of $`Q` by cardinality ({name}`LowerSet.instGradeMinOrderNat`). For a set
+$`T \subseteq \{0, \ldots, n\}` of grades, this file proves that the chains
+$`I_1 \subset \cdots \subset I_r` of lower sets whose set of grades is exactly $`T` are equinumerous
+with the linear extensions $`w : \operatorname{Fin}(n) \simeq Q` of $`Q` whose word
+$`\omega (w 0) \cdots \omega (w (n - 1))` descends only at positions in $`T`: a descent $`i` of the
+word ({name}`TauCeti.descentSet`, counted from $`0`, so between the letters $`i` and $`i + 1`) must
+have $`i + 1 \in T` ({forward}`TauCeti.natCard_lowerSet_chain_eq_natCard_linearExtension`).
 
-The number of chains of a graded poset with a given set `T` of grades is the flag f-vector `α(T)`,
-so this is the statement that `α(T)` of the lattice of lower sets counts the linear extensions with
-descent set in `T`. Inclusion–exclusion over the subsets of `T` then expresses the flag h-vector
-`β(S)` of the lattice of lower sets as the number of linear extensions with descent set exactly
-`S` [Stanley, EC1, Thm. 3.13.1].
+The number of chains of a graded poset with a given set $`T` of grades is the flag f-vector
+$`\alpha(T)`, so this is the statement that $`\alpha(T)` of the lattice of lower sets counts the
+linear extensions with descent set in $`T`. Inclusion–exclusion over the subsets of $`T` then
+expresses the flag h-vector $`\beta(S)` of the lattice of lower sets as the number of linear
+extensions with descent set exactly $`S` \[Stanley, EC1, Thm. 3.13.1\].
 
-The bijection sends a linear extension `w` to its initial segments `{w 0, …, w (a - 1)}` for
-`a ∈ T`. Its inverse rests on the fundamental theorem of P-partitions
-(`TauCeti.existsUnique_isPPartition_comp`). A chain `C` gives the monotone map
-`x ↦ #{I ∈ C | x ∉ I}`, which is a `(Q, ω)`-partition since `ω` is natural; the unique linear
-extension `w` along which it is a partition of the labelled chain lists the elements of `Q` by
-increasing number of members of `C` avoiding them, and in increasing order of `ω` between
-consecutive members. Along `w` this map is `i ↦ #{a ∈ T | a ≤ i}`, which is a partition of the
-chain labelled by the word of `w` exactly when the descents of the word lie in `T`
-(`TauCeti.isPPartition_card_filter_le_iff`).
+The bijection sends a linear extension $`w` to its initial segments $`\{w(0), \ldots, w(a - 1)\}`
+for $`a \in T`. Its inverse rests on the fundamental theorem of P-partitions
+({name}`TauCeti.existsUnique_isPPartition_comp`). A chain $`C` gives the monotone map
+$`x \mapsto \#\{I \in C \mid x \notin I\}`, which is a $`(Q, \omega)`-partition since $`\omega` is
+natural; the unique linear extension $`w` along which it is a partition of the labelled chain lists
+the elements of $`Q` by increasing number of members of $`C` avoiding them, and in increasing order
+of $`\omega` between consecutive members. Along $`w` this map is
+$`i \mapsto \#\{a \in T \mid a \le i\}`, which is a partition of the chain labelled by the word of
+$`w` exactly when the descents of the word lie in $`T`
+({forward}`TauCeti.isPPartition_card_filter_le_iff`).
 
 ## Main results
 
-* `TauCeti.isPPartition_card_filter_le_iff`: on the chain `Fin n` labelled by a word `u`, the
-  sequence `i ↦ #{a ∈ T | a ≤ i}` is a P-partition exactly when every descent `i` of `u` has
-  `i + 1 ∈ T`.
-* `TauCeti.natCard_lowerSet_chain_eq_natCard_linearExtension`: the chains of lower sets with set
-  of grades `T` are as many as the linear extensions whose word descends only at positions in `T`.
+* {forward}`TauCeti.isPPartition_card_filter_le_iff`: on the chain {forward_lean}`Fin n` labelled by
+  a word $`u`, the sequence $`i \mapsto \#\{a \in T \mid a \le i\}` is a P-partition exactly when
+  every descent $`i` of $`u` has $`i + 1 \in T`.
+* {forward}`TauCeti.natCard_lowerSet_chain_eq_natCard_linearExtension`: the chains of lower sets
+  with set of grades $`T` are as many as the linear extensions whose word descends only at positions
+  in $`T`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 1, second edition, §3.13, Thm. 3.13.1.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 1, second edition, §3.13, Thm. 3.13.1.
 -/
 
 public section
@@ -60,10 +66,11 @@ open Finset Function
 
 variable {Q L : Type*} [PartialOrder Q] [LinearOrder L]
 
-/-- **P-partitions of a labelled chain that jump at prescribed positions**: on the chain `Fin n`
-labelled by a word `u`, the weakly increasing sequence `i ↦ #{a ∈ T | a ≤ i}`, which increases
-from `i` to `i + 1` exactly when `i + 1 ∈ T`, is a `(Fin n, u)`-partition exactly when
-`i + 1 ∈ T` for every descent `i` of `u`. -/
+/-- *P-partitions of a labelled chain that jump at prescribed positions*: on the chain {lean}`Fin n`
+labelled by a word {lean}`u`, the weakly increasing sequence
+$`i \mapsto \#\{a \in T \mid a \le i\}`, which increases from $`i` to $`i + 1` exactly when
+$`i + 1 \in T`, is a {lean}`(Fin n, u)`-partition exactly when $`i + 1 \in T` for every descent $`i`
+of {lean}`u`. -/
 theorem isPPartition_card_filter_le_iff {n : ℕ} {u : Fin n → L} {T : Finset ℕ} :
     IsPPartition u (fun i : Fin n => #{a ∈ T | a ≤ (i : ℕ)}) ↔
       (descentSet u).image (· + 1) ⊆ T := by
@@ -91,12 +98,14 @@ theorem isPPartition_card_filter_le_iff {n : ℕ} {u : Fin n → L} {T : Finset 
     exact (hlt i).2 (h ⟨i, hi, rfl⟩)
 
 open Classical in
-/-- The number of members of a family `C` of lower sets that do not contain `x`, a monotone
-function of `x`. -/
+/-- The number of members of a family {lean}`C` of lower sets that do not contain {lean}`x`, a
+monotone function of {lean}`x`. -/
 private noncomputable def numNotMem (C : Finset (LowerSet Q)) (x : Q) : ℕ :=
   #{I ∈ C | x ∉ I}
 
-/-- For a natural labelling `ω`, the map `x ↦ #{I ∈ C | x ∉ I}` is a `(Q, ω)`-partition. -/
+/-- For a natural labelling {lean}`ω`, the map $`x \mapsto \#\{I \in C \mid x \notin I\}` is a
+$`(Q, \omega)`-partition.
+-/
 private theorem isPPartition_numNotMem {ω : Q → L} (hω : StrictMono ω)
     (C : Finset (LowerSet Q)) : IsPPartition ω (numNotMem C) where
   monotone x y hxy := by
@@ -107,7 +116,8 @@ private theorem isPPartition_numNotMem {ω : Q → L} (hω : StrictMono ω)
 
 variable [Fintype Q]
 
-/-- The lower set of the first `a` elements `w 0, …, w (a - 1)` of a linear extension `w`. -/
+/-- The lower set of the first {lean}`a` elements $`w 0, \ldots, w (a - 1)` of a linear extension
+{lean}`w`. -/
 private def initialLowerSet {w : Fin (Fintype.card Q) ≃ Q} (hw : StrictMono w.symm) (a : ℕ) :
     LowerSet Q where
   carrier := {x | (w.symm x : ℕ) < a}
@@ -128,7 +138,7 @@ private theorem grade_initialLowerSet {w : Fin (Fintype.card Q) ≃ Q} (hw : Str
     Fin.card_filter_val_lt, min_eq_right ha]
 
 open Classical in
-/-- The chain of the initial segments of a linear extension `w` with `a ∈ T` elements. -/
+/-- The chain of the initial segments of a linear extension {lean}`w` with $`a \in T` elements. -/
 private noncomputable def initialChain {w : Fin (Fintype.card Q) ≃ Q} (hw : StrictMono w.symm)
     (T : Finset ℕ) : Finset (LowerSet Q) :=
   T.image (initialLowerSet hw)
@@ -149,8 +159,8 @@ private theorem image_grade_initialChain {w : Fin (Fintype.card Q) ≃ Q} (hw : 
   rw [initialChain, image_image]
   exact (image_congr fun a ha => grade_initialLowerSet hw (hT a ha)).trans image_id
 
-/-- Along a linear extension `w`, the number of initial segments of `w` with `a ∈ T` elements that
-avoid `w i` is `#{a ∈ T | a ≤ i}`. -/
+/-- Along a linear extension {lean}`w`, the number of initial segments of {lean}`w` with $`a \in T`
+elements that avoid {lean}`w i` is {lean}`#{a ∈ T | a ≤ (i : ℕ)}`. -/
 private theorem numNotMem_initialChain {w : Fin (Fintype.card Q) ≃ Q} (hw : StrictMono w.symm)
     {T : Finset ℕ} (hT : ∀ a ∈ T, a ≤ Fintype.card Q) (i : Fin (Fintype.card Q)) :
     numNotMem (initialChain hw T) (w i) = #{a ∈ T | a ≤ (i : ℕ)} := by
@@ -162,8 +172,8 @@ private theorem numNotMem_initialChain {w : Fin (Fintype.card Q) ≃ Q} (hw : St
     rw [← grade_initialLowerSet hw (hT a (mem_filter.1 ha).1), hab,
       grade_initialLowerSet hw (hT b (mem_filter.1 hb).1)]
 
-/-- If `x ↦ #{J ∈ C | x ∉ J}` increases weakly along `w`, then each member `I` of the chain `C`
-is the set of the first `grade ℕ I` elements of `w`. -/
+/-- If $`x \mapsto \#\{J \in C \mid x \notin J\}` increases weakly along {lean}`w`, then each member
+{lean}`I` of the chain {lean}`C` is the set of the first {lean}`grade ℕ I` elements of {lean}`w`. -/
 private theorem mem_iff_lt_grade {C : Finset (LowerSet Q)}
     (hC : IsChain (· ≤ ·) (C : Set (LowerSet Q))) {w : Fin (Fintype.card Q) ≃ Q}
     (hw : StrictMono w.symm) (hmono : Monotone (numNotMem C ∘ w)) {I : LowerSet Q} (hI : I ∈ C)
@@ -193,13 +203,15 @@ private theorem mem_iff_lt_grade {C : Finset (LowerSet Q)}
       (mem_initialLowerSet hw).2 (hpos hy hxI)
     exact ((grade_mono hle).trans_eq (hgrade x)).not_gt hx
 
-/-- **Chains of lower sets and linear extensions with prescribed descents.** Let `Q` be a finite
-poset with `n` elements and `ω` a natural labelling of `Q` (injective, with `ω x < ω y` whenever
-`x < y`), and let `T` be a set of grades `a ≤ n`. The chains of lower sets of `Q` whose set of
-grades is exactly `T` are as many as the linear extensions `w` of `Q` whose word
-`ω (w 0) ⋯ ω (w (n - 1))` descends only at positions in `T`: `i + 1 ∈ T` for each descent `i`.
+/-- *Chains of lower sets and linear extensions with prescribed descents.* Let {lean}`Q` be a finite
+poset with $`n` elements and {lean}`ω` a natural labelling of {lean}`Q` (injective, with
+$`\omega x < \omega y` whenever $`x < y`), and let {lean}`T` be a set of grades $`a \le n`. The
+chains of lower sets of {lean}`Q` whose set of grades is exactly {lean}`T` are as many as the linear
+extensions $`w` of {lean}`Q` whose word $`\omega (w 0) \cdots \omega (w (n - 1))` descends only at
+positions in {lean}`T`: $`i + 1 \in T` for each descent $`i`.
 
-The left side is the flag f-vector `α(T)` of the lattice of lower sets graded by cardinality. -/
+The left side is the flag f-vector $`\alpha(T)` of the lattice of lower sets graded by cardinality.
+-/
 theorem natCard_lowerSet_chain_eq_natCard_linearExtension {ω : Q → L} (hωi : Injective ω)
     (hω : StrictMono ω) {T : Finset ℕ} (hT : ∀ a ∈ T, a ≤ Fintype.card Q) :
     Nat.card {C : Finset (LowerSet Q) //

@@ -12,35 +12,43 @@ public import TauCeti.GroupTheory.Perm.Fin
 import Mathlib.Data.Fintype.Card
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pattern containment for permutations
 
-A permutation `σ` of `Fin n` *contains* a permutation `π` of `Fin k`, the pattern, when some `k`
-positions `f 0 < ⋯ < f (k - 1)` carry values of `σ` in the relative order of `π`. Permutations
-are read in one-line notation `σ(0) σ(1) ⋯`; the pattern `231` is `finRotate 3`, which maps
-`0 ↦ 1 ↦ 2 ↦ 0`, and `σ` contains it exactly when there are positions `i < j < k` with
-`σ k < σ i < σ j`. Reversal `σ ↦ σ ∘ rev`, complement `σ ↦ rev ∘ σ` and inversion `σ ↦ σ⁻¹`
-act compatibly on permutations and patterns.
+A permutation $`\sigma` of {forward_lean}`Fin n` _contains_ a permutation $`\pi` of
+{forward_lean}`Fin k`, the pattern, when some $`k` positions $`f 0 < \cdots < f (k - 1)` carry
+values of $`\sigma` in the relative order of $`\pi`. Permutations are read in one-line notation
+$`\sigma(0) \sigma(1) \cdots`; the pattern $`231` is {lean}`finRotate 3`, which maps
+$`0 \mapsto 1 \mapsto 2 \mapsto 0`, and $`\sigma` contains it exactly when there are positions
+$`i < j < k` with $`\sigma k < \sigma i < \sigma j`. Reversal
+$`\sigma \mapsto \sigma \circ \operatorname{rev}`, complement
+$`\sigma \mapsto \operatorname{rev} \circ \sigma` and inversion $`\sigma \mapsto \sigma^{-1}` act
+compatibly on permutations and patterns.
 
 ## Main definitions
 
-* `Equiv.Perm.ContainsPattern σ π`: the permutation `σ` contains the pattern `π`.
+* {forward_lean}`Equiv.Perm.ContainsPattern σ π`: the permutation $`\sigma` contains the pattern
+  $`\pi`.
 
 ## Main results
 
-* `Equiv.Perm.containsPattern_finRotate_three_iff`: `σ` contains `231` if and only if there are
-  positions `i < j < k` with `σ k < σ i < σ j`.
-* `Equiv.Perm.containsPattern_self`, `Equiv.Perm.ContainsPattern.trans`,
-  `Equiv.Perm.not_containsPattern_of_lt`: containment is reflexive and transitive, and no
-  permutation of `Fin n` contains a pattern of length `k > n`.
-* `Equiv.Perm.containsPattern_mul_revPerm_iff`, `Equiv.Perm.containsPattern_revPerm_mul_iff`,
-  `Equiv.Perm.containsPattern_inv_iff`: containment is invariant under reversal, complement and
-  inversion applied to both the permutation and the pattern.
+* {forward}`Equiv.Perm.containsPattern_finRotate_three_iff`: $`\sigma` contains $`231` if and only
+  if there are positions $`i < j < k` with $`\sigma k < \sigma i < \sigma j`.
+* {forward}`Equiv.Perm.containsPattern_self`, {forward}`Equiv.Perm.ContainsPattern.trans`,
+  {forward}`Equiv.Perm.not_containsPattern_of_lt`: containment is reflexive and transitive, and no
+  permutation of {forward_lean}`Fin n` contains a pattern of length $`k > n`.
+* {forward}`Equiv.Perm.containsPattern_mul_revPerm_iff`,
+  {forward}`Equiv.Perm.containsPattern_revPerm_mul_iff`,
+  {forward}`Equiv.Perm.containsPattern_inv_iff`: containment is invariant under reversal, complement
+  and inversion applied to both the permutation and the pattern.
 
 ## References
 
-* R. P. Stanley, *Catalan Numbers*, Cambridge University Press, 2015, Chapter 2, item 116,
+* R. P. Stanley, _Catalan Numbers_, Cambridge University Press, 2015, Chapter 2, item 116,
   p. 37.
 -/
 
@@ -48,18 +56,19 @@ public section
 
 namespace Equiv.Perm
 
-/-- A permutation `σ` of `Fin n` contains the pattern `π`, a permutation of `Fin k`, when some
-`k` positions `f 0 < ⋯ < f (k - 1)` carry values of `σ` in the relative order of `π`. -/
+/-- A permutation {lean}`σ` of {lean}`Fin n` contains the pattern {lean}`π`, a permutation of
+{lean}`Fin k`, when some {lean}`k` positions $`f 0 < \cdots < f (k - 1)` carry values of {lean}`σ`
+in the relative order of {lean}`π`. -/
 def ContainsPattern {n k : ℕ} (σ : Equiv.Perm (Fin n)) (π : Equiv.Perm (Fin k)) : Prop :=
   ∃ f : Fin k ↪o Fin n, ∀ i j, σ (f i) < σ (f j) ↔ π i < π j
 
-/-- Unfolding lemma for `ContainsPattern`. -/
+/-- Unfolding lemma for {name}`ContainsPattern`. -/
 theorem containsPattern_iff {n k : ℕ} (σ : Equiv.Perm (Fin n)) (π : Equiv.Perm (Fin k)) :
     σ.ContainsPattern π ↔ ∃ f : Fin k ↪o Fin n, ∀ i j, σ (f i) < σ (f j) ↔ π i < π j :=
   Iff.rfl
 
-/-- A permutation `σ` of `Fin n` contains `231`, the rotation `finRotate 3`, if and only if there
-are positions `i < j < k` with `σ k < σ i < σ j`. -/
+/-- A permutation {lean}`σ` of {lean}`Fin n` contains $`231`, the rotation {lean}`finRotate 3`, if
+and only if there are positions $`i < j < k` with $`\sigma k < \sigma i < \sigma j`. -/
 theorem containsPattern_finRotate_three_iff {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     σ.ContainsPattern (finRotate 3) ↔ ∃ i j k, i < j ∧ j < k ∧ σ k < σ i ∧ σ i < σ j := by
   constructor
@@ -80,8 +89,8 @@ theorem containsPattern_finRotate_three_iff {n : ℕ} (σ : Equiv.Perm (Fin n)) 
 theorem containsPattern_self {n : ℕ} (σ : Equiv.Perm (Fin n)) : σ.ContainsPattern σ :=
   ⟨(OrderIso.refl _).toOrderEmbedding, fun _ _ => Iff.rfl⟩
 
-/-- Pattern containment is transitive: if `σ` contains `τ` and `τ` contains `π`, then `σ`
-contains `π`. -/
+/-- Pattern containment is transitive: if {lean}`σ` contains {lean}`τ` and {lean}`τ` contains
+{lean}`π`, then {lean}`σ` contains {lean}`π`. -/
 theorem ContainsPattern.trans {n k m : ℕ} {σ : Equiv.Perm (Fin n)} {τ : Equiv.Perm (Fin k)}
     {π : Equiv.Perm (Fin m)} (h₁ : σ.ContainsPattern τ) (h₂ : τ.ContainsPattern π) :
     σ.ContainsPattern π := by
@@ -89,12 +98,13 @@ theorem ContainsPattern.trans {n k m : ℕ} {σ : Equiv.Perm (Fin n)} {τ : Equi
   obtain ⟨g, hg⟩ := h₂
   exact ⟨g.trans f, fun i j => (hf (g i) (g j)).trans (hg i j)⟩
 
-/-- A permutation of `Fin n` contains no pattern of length `k > n`. -/
+/-- A permutation of {lean}`Fin n` contains no pattern of length $`k > n`. -/
 theorem not_containsPattern_of_lt {n k : ℕ} (h : n < k) (σ : Equiv.Perm (Fin n))
     (π : Equiv.Perm (Fin k)) : ¬σ.ContainsPattern π := fun ⟨f, _⟩ =>
   h.not_ge (by simpa using Fintype.card_le_of_embedding f.toEmbedding)
 
-/-- Reversal: if `σ` contains `π`, then the reversed permutation `σ ∘ rev` contains `π ∘ rev`. -/
+/-- Reversal: if {lean}`σ` contains {lean}`π`, then the reversed permutation {lean}`⇑σ ∘ Fin.rev`
+contains {lean}`⇑π ∘ Fin.rev`. -/
 theorem ContainsPattern.mul_revPerm {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : Equiv.Perm (Fin k)}
     (h : σ.ContainsPattern π) : (σ * Fin.revPerm).ContainsPattern (π * Fin.revPerm) := by
   obtain ⟨f, hf⟩ := h
@@ -106,14 +116,14 @@ theorem ContainsPattern.mul_revPerm {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : 
         Fin.rev (f (Fin.rev a)) := rfl
   simpa [e] using hf (Fin.rev i) (Fin.rev j)
 
-/-- Complement: if `σ` contains `π`, then the complemented permutation `rev ∘ σ` contains
-`rev ∘ π`. -/
+/-- Complement: if {lean}`σ` contains {lean}`π`, then the complemented permutation
+{lean}`Fin.rev ∘ ⇑σ` contains {lean}`Fin.rev ∘ ⇑π`. -/
 theorem ContainsPattern.revPerm_mul {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : Equiv.Perm (Fin k)}
     (h : σ.ContainsPattern π) : (Fin.revPerm * σ).ContainsPattern (Fin.revPerm * π) := by
   obtain ⟨f, hf⟩ := h
   exact ⟨f, fun i j => by simpa [Fin.rev_lt_rev] using hf j i⟩
 
-/-- Inversion: if `σ` contains `π`, then `σ⁻¹` contains `π⁻¹`. -/
+/-- Inversion: if {lean}`σ` contains {lean}`π`, then $`\sigma^{-1}` contains $`\pi^{-1}`. -/
 theorem ContainsPattern.inv {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : Equiv.Perm (Fin k)}
     (h : σ.ContainsPattern π) : σ⁻¹.ContainsPattern π⁻¹ := by
   obtain ⟨f, hf⟩ := h
@@ -121,21 +131,23 @@ theorem ContainsPattern.inv {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : Equiv.Pe
   · exact (hf _ _).2 (by simpa using hab)
   · simp
 
-/-- `σ ∘ rev` contains `π ∘ rev` if and only if `σ` contains `π`. -/
+/-- {lean}`⇑σ ∘ Fin.rev` contains {lean}`⇑π ∘ Fin.rev` if and only if {lean}`σ` contains {lean}`π`.
+-/
 @[simp]
 theorem containsPattern_mul_revPerm_iff {n k : ℕ} {σ : Equiv.Perm (Fin n)}
     {π : Equiv.Perm (Fin k)} :
     (σ * Fin.revPerm).ContainsPattern (π * Fin.revPerm) ↔ σ.ContainsPattern π :=
   ⟨fun h => by simpa [mul_assoc] using h.mul_revPerm, ContainsPattern.mul_revPerm⟩
 
-/-- `rev ∘ σ` contains `rev ∘ π` if and only if `σ` contains `π`. -/
+/-- {lean}`Fin.rev ∘ ⇑σ` contains {lean}`Fin.rev ∘ ⇑π` if and only if {lean}`σ` contains {lean}`π`.
+-/
 @[simp]
 theorem containsPattern_revPerm_mul_iff {n k : ℕ} {σ : Equiv.Perm (Fin n)}
     {π : Equiv.Perm (Fin k)} :
     (Fin.revPerm * σ).ContainsPattern (Fin.revPerm * π) ↔ σ.ContainsPattern π :=
   ⟨fun h => by simpa [← mul_assoc] using h.revPerm_mul, ContainsPattern.revPerm_mul⟩
 
-/-- `σ⁻¹` contains `π⁻¹` if and only if `σ` contains `π`. -/
+/-- $`\sigma^{-1}` contains $`\pi^{-1}` if and only if {lean}`σ` contains {lean}`π`. -/
 @[simp]
 theorem containsPattern_inv_iff {n k : ℕ} {σ : Equiv.Perm (Fin n)} {π : Equiv.Perm (Fin k)} :
     σ⁻¹.ContainsPattern π⁻¹ ↔ σ.ContainsPattern π :=

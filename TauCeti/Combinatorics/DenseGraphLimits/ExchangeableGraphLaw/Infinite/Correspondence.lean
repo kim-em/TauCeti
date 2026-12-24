@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Correspondence
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Sampling
 
+set_option doc.verso true
+
 /-!
 # Graphon mixtures and exchangeable laws on infinite graphs
 

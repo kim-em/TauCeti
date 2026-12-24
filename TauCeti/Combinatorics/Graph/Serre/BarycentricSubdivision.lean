@@ -8,18 +8,22 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Aut
 public import TauCeti.Combinatorics.Graph.Serre.Card
 import Mathlib.Basic.Finite.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision of a Serre graph
 
-The barycentric subdivision of a Serre graph `Γ` inserts a new vertex in the middle of every
-geometric edge. Its vertices are the vertices of `Γ` together with the geometric edges of `Γ`,
-the midpoints, and each dart `e` of `Γ` gives two mutually reverse darts: the half
-`Γ.barycentricDart e true` of `e` running from the source of `e` to the midpoint of `e`, and its
-reverse `Γ.barycentricDart e false`.
+The barycentric subdivision of a Serre graph $`\Gamma` inserts a new vertex in the middle of every
+geometric edge. Its vertices are the vertices of $`\Gamma` together with the geometric edges of
+$`\Gamma`, the midpoints, and each dart $`e` of $`\Gamma` gives two mutually reverse darts: the half
+{forward_lean (ns := TauCeti.SerreGraph)}`barycentricDart Γ e true` of $`e` running from the source
+of $`e` to the midpoint of $`e`, and its reverse
+{forward_lean (ns := TauCeti.SerreGraph)}`barycentricDart Γ e false`.
 
-Every automorphism of `Γ` induces an automorphism of the subdivision, and the induced
-automorphism never maps a dart to its reverse: an automorphism inverting an edge of `Γ` fixes
+Every automorphism of $`\Gamma` induces an automorphism of the subdivision, and the induced
+automorphism never maps a dart to its reverse: an automorphism inverting an edge of $`\Gamma` fixes
 the midpoint of that edge instead. This is how an action with inversions is replaced by an
 action without inversions.
 
@@ -29,15 +33,16 @@ twice as many darts and twice as many geometric edges as the graph.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.barycentricSubdivision`: the barycentric subdivision.
-* `TauCeti.SerreGraph.Aut.barycentricSubdivision`: the induced automorphisms of the subdivision,
-  with `TauCeti.SerreGraph.Aut.barycentricSubdivision_smul_ne_rev`: they have no inversions.
-* `TauCeti.SerreGraph.IsTree.barycentricSubdivision`: the subdivision of a tree is a tree.
+* {forward}`TauCeti.SerreGraph.barycentricSubdivision`: the barycentric subdivision.
+* {forward}`TauCeti.SerreGraph.Aut.barycentricSubdivision`: the induced automorphisms of the
+  subdivision, with {forward}`TauCeti.SerreGraph.Aut.barycentricSubdivision_smul_ne_rev`: they have
+  no inversions.
+* {forward}`TauCeti.SerreGraph.IsTree.barycentricSubdivision`: the subdivision of a tree is a tree.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1 and §3.1.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.1 and §3.1.
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.2.
 -/
 
 public section
@@ -49,10 +54,12 @@ namespace SerreGraph
 
 variable (Γ : SerreGraph.{u, v})
 
-/-- The barycentric subdivision of a Serre graph: a new vertex, the midpoint, is inserted in
-every geometric edge. Its vertices are `Γ.barycentricVertex v` and `Γ.barycentricMidpoint m`,
-and its darts are the two halves `Γ.barycentricDart e b` of each dart `e`. The body is exposed
-because the compiler needs the vertex and dart types to compile these three embeddings. -/
+/-- The barycentric subdivision of a Serre graph: a new vertex, the midpoint, is inserted in every
+geometric edge. Its vertices are {forward}`TauCeti.SerreGraph.barycentricVertex` of {lean}`Γ`
+applied to $`v` and {forward}`TauCeti.SerreGraph.barycentricMidpoint` of {lean}`Γ` applied to $`m`,
+and its darts are the two halves {forward_lean}`Γ.barycentricDart e b` of each dart $`e`. The body
+is exposed because the compiler needs the vertex and dart types to compile these three embeddings.
+-/
 @[expose] def barycentricSubdivision : SerreGraph.{max u v, v} where
   V := Γ.V ⊕ Γ.GeomEdge
   E := Γ.E × Bool
@@ -67,9 +74,9 @@ def barycentricVertex (v : Γ.V) : Γ.barycentricSubdivision.V := Sum.inl v
 /-- The midpoint of a geometric edge, as a vertex of the barycentric subdivision. -/
 def barycentricMidpoint (m : Γ.GeomEdge) : Γ.barycentricSubdivision.V := Sum.inr m
 
-/-- A half of a dart `e`, as a dart of the barycentric subdivision: `Γ.barycentricDart e true`
-runs from the source of `e` to the midpoint of `e`, and `Γ.barycentricDart e false` is its
-reverse. -/
+/-- A half of a dart {lean}`e`, as a dart of the barycentric subdivision:
+{lean}`Γ.barycentricDart e true` runs from the source of {lean}`e` to the midpoint of {lean}`e`, and
+{lean}`Γ.barycentricDart e false` is its reverse. -/
 def barycentricDart (e : Γ.E) (b : Bool) : Γ.barycentricSubdivision.E := (e, b)
 
 theorem barycentricVertex_injective : Function.Injective Γ.barycentricVertex :=
@@ -327,8 +334,8 @@ private theorem isReduced_cons_dart {a : Γ.V} {e : Γ.E} (q : Γ.Path a (Γ.src
       simpa using h (Γ.barycentricDart (Γ.rev d.val) false) (by simp [barycentricHalves])
     exact hne (by simpa using he)
 
-/-- Two darts `e` and `f` with the same midpoint are mutually reverse as soon as the reverse of
-the outgoing half of `e` does not reverse the outgoing half of `f`. -/
+/-- Two darts {lean}`e` and {lean}`f` with the same midpoint are mutually reverse as soon as the
+reverse of the outgoing half of {lean}`e` does not reverse the outgoing half of {lean}`f`. -/
 private theorem eq_rev_of_toGeomEdge_eq {e f : Γ.E} (hf : Γ.toGeomEdge f = Γ.toGeomEdge e)
     (h : Γ.barycentricDart e false ≠
       Γ.barycentricSubdivision.rev (Γ.barycentricDart f true)) : e = Γ.rev f :=

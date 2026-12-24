@@ -12,48 +12,55 @@ import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central mass of the Eulerian difference law
 
-Write `A(n, q) = TauCeti.eulerianNumber n q` and `β = TauCeti.eulerianDifferenceLaw n` for the
-law of the difference of two independent descent numbers of uniformly random permutations of
-`Fin n`.
-This file proves that for every `n ≥ 2` the central mass of `β` is at most one half:
-  `β_0 = ∑_q (A(n, q) / n!)² ≤ 1 / 2`, equivalently `2 ∑_{q < n} A(n, q)² ≤ n!²`.
-Equality holds for `n = 2` and `n = 3`, and the bound fails for `n = 1`, where `β_0 = 1`.
+Write $`A(n, q) =` {forward_lean}`TauCeti.eulerianNumber n q` and
+{forward_lean}`β = TauCeti.eulerianDifferenceLaw n` for the law of the difference of two independent
+descent numbers of uniformly random permutations of {forward_lean}`Fin n`. This file proves that for
+every $`n \ge 2` the central mass of $`\beta` is at most one half:
+$`\beta_0 = \sum_q (A(n, q) / n!)^2 \le 1 / 2`, equivalently $`2 \sum_{q < n} A(n, q)^2 \le n!^2`.
+Equality holds for $`n = 2` and $`n = 3`, and the bound fails for $`n = 1`, where $`\beta_0 = 1`.
 
-In the comparison of adjoint Hodge numbers with the dimension of a period domain, `n!² β_0`
-counts the weight-zero part of `End(V)` for the Eulerian multiplicities `A(n, q)`, and the bound
-says that it is at most half of `dim End(V) = n!²`.
+In the comparison of adjoint Hodge numbers with the dimension of a period domain, $`n!^2 \beta_0`
+counts the weight-zero part of $`\operatorname{End}(V)` for the Eulerian multiplicities $`A(n, q)`,
+and the bound says that it is at most half of $`\dim \operatorname{End}(V) = n!^2`.
 
 ## Main results
 
-* `TauCeti.eulerianDifferenceLaw_zero_le_one_div_two` — `β_0 ≤ 1 / 2` for `n ≥ 2`.
-* `TauCeti.two_mul_sum_range_eulerianNumber_sq_le_factorial_sq` — the same bound with
-  denominators cleared, `2 ∑_{q < n} A(n, q)² ≤ n!²`.
+* {forward}`TauCeti.eulerianDifferenceLaw_zero_le_one_div_two` — $`\beta_0 \le 1 / 2` for
+  $`n \ge 2`.
+* {forward}`TauCeti.two_mul_sum_range_eulerianNumber_sq_le_factorial_sq` — the same bound with
+  denominators cleared, $`2 \sum_{q < n} A(n, q)^2 \le n!^2`.
 
 ## Implementation notes
 
-For `2 ≤ n ≤ 7` the bound is checked on the rows computed by `TauCeti.eulerianRow`. For `n ≥ 8`
-suppose `β_0 > 1 / 2`, and compare `β_j` for `j ≥ 0` with the reference masses `r_j = 3⁻ʲ / 2`,
-whose tails are `R_k = ∑_{j ≥ k} r_j = 3 · 3⁻ᵏ / 4`.
+For $`2 \le n \le 7` the bound is checked on the rows computed by {name}`TauCeti.eulerianRow`. For
+$`n \ge 8` suppose $`\beta_0 > 1 / 2`, and compare $`\beta_j` for $`j \ge 0` with the reference
+masses $`r_j = 3^{-j} / 2`, whose tails are $`R_k = \sum_{j \ge k} r_j = 3 \cdot 3^{-k} / 4`.
 
-* *The comparison changes sign once.* If `β_i ≤ r_i` for some `i ≥ 1`, take the least such `i`;
-  then `β_(i - 1) > r_(i - 1) = 3 r_i ≥ 3 β_i`, and log-concavity of `β` propagates
-  `3 β_(j + 1) ≤ β_j` to every `j ≥ i - 1`, so `β_j ≤ r_j` for every `j ≥ i`.
-* *Every tail is below the reference.* By symmetry and total mass one, `∑_{j ≥ 1} β_j =
-  (1 - β_0) / 2 < 1 / 4 = R_1`. If `β_j ≤ r_j` for all `j ≥ k` then `∑_{j ≥ k} β_j ≤ R_k`;
-  otherwise `β_i > r_i` for all `1 ≤ i < k`, and subtracting these from the first tail again
-  gives `∑_{j ≥ k} β_j < R_k`.
-* *Summation by tails.* Then `∑_j j² β_j = 2 ∑_{k ≥ 1} (2k - 1) ∑_{j ≥ k} β_j <
-  2 ∑_{k ≥ 1} (2k - 1) R_k = 3 / 2`, contradicting the second moment `(n + 1) / 6 ≥ 3 / 2`.
+* _The comparison changes sign once._ If $`\beta_i \le r_i` for some $`i \ge 1`, take the least such
+  $`i`; then $`\beta_{i - 1} > r_{i - 1} = 3 r_i \ge 3 \beta_i`, and log-concavity of $`\beta`
+  propagates $`3 \beta_{j + 1} \le \beta_j` to every $`j \ge i - 1`, so $`\beta_j \le r_j` for every
+  $`j \ge i`.
+* _Every tail is below the reference._ By symmetry and total mass one,
+  $`\sum_{j \ge 1} \beta_j = (1 - \beta_0) / 2 < 1 / 4 = R_1`. If $`\beta_j \le r_j` for all
+  $`j \ge k` then $`\sum_{j \ge k} \beta_j \le R_k`; otherwise $`\beta_i > r_i` for all
+  $`1 \le i < k`, and subtracting these from the first tail again gives
+  $`\sum_{j \ge k} \beta_j < R_k`.
+* _Summation by tails._ Then
+  $`\sum_j j^2 \beta_j = 2 \sum_{k \ge 1} (2k - 1) \sum_{j \ge k} \beta_j < 2 \sum_{k \ge 1} (2k - 1) R_k = 3 / 2`,
+  contradicting the second moment $`(n + 1) / 6 \ge 3 / 2`.
 
 ## References
 
 * Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian
   varieties*, Annals of Mathematics 202 (2025), Appendix A, Lemmas A.4–A.6. The argument above
-  follows their proof, with the bound propagated to an index `i` being `3⁻ⁱ / 2` and the tail
+  follows their proof, with the bound propagated to an index $`i` being $`3^{-i} / 2` and the tail
   comparison strict.
 -/
 
@@ -63,9 +70,9 @@ open Finset
 
 namespace TauCeti
 
-/-- Once the difference law drops by a factor `3` at a step `i ≥ 0`, log-concavity keeps it
-dropping by at least that factor at every later step: `3 β_(i + 1) ≤ β_i` implies
-`3 β_(j + 1) ≤ β_j` for `j ≥ i`. -/
+/-- Once the difference law drops by a factor $`3` at a step $`i \ge 0`, log-concavity keeps it
+dropping by at least that factor at every later step: $`3 \beta_{i + 1} \le \beta_i` implies
+$`3 \beta_{j + 1} \le \beta_j` for $`j \ge i`. -/
 private theorem three_mul_eulerianDifferenceLaw_add_one_le {n i j : ℕ} (hij : i ≤ j)
     (h : 3 * eulerianDifferenceLaw n (i + 1 : ℕ) ≤ eulerianDifferenceLaw n i) :
     3 * eulerianDifferenceLaw n (j + 1 : ℕ) ≤ eulerianDifferenceLaw n j := by
@@ -81,8 +88,8 @@ private theorem three_mul_eulerianDifferenceLaw_add_one_le {n i j : ℕ} (hij : 
     refine le_of_mul_le_mul_left ?_ hpos
     linarith
 
-/-- If `β` drops by a factor `3` at step `i` and `β_(i + 1)` lies below the reference mass
-`3⁻⁽ⁱ⁺¹⁾ / 2`, then `β_j ≤ 3⁻ʲ / 2` for every `j ≥ i + 1`. -/
+/-- If $`\beta` drops by a factor $`3` at step {lean}`i` and $`\beta_{i + 1}` lies below the
+reference mass $`3^{-(i+1)} / 2`, then $`\beta_j \le 3^{-j} / 2` for every $`j \ge i + 1`. -/
 private theorem eulerianDifferenceLaw_le_of_three_mul_le {n i : ℕ}
     (h : 3 * eulerianDifferenceLaw n (i + 1 : ℕ) ≤ eulerianDifferenceLaw n i)
     (hi : eulerianDifferenceLaw n (i + 1 : ℕ) ≤ (3 : ℝ)⁻¹ ^ (i + 1) / 2) {j : ℕ} (hj : i + 1 ≤ j) :
@@ -94,8 +101,9 @@ private theorem eulerianDifferenceLaw_le_of_three_mul_le {n i : ℕ}
     rw [pow_succ]
     linarith
 
-/-- If `β_0 > 1 / 2`, the comparison of `β` with the reference masses `3⁻ʲ / 2` changes sign at
-most once on `j ≥ 0`: once `β_(i + 1) ≤ 3⁻⁽ⁱ⁺¹⁾ / 2`, also `β_j ≤ 3⁻ʲ / 2` for all `j ≥ i + 1`. -/
+/-- If $`\beta_0 > 1 / 2`, the comparison of $`\beta` with the reference masses $`3^{-j} / 2`
+changes sign at most once on $`j \ge 0`: once $`\beta_{i + 1} \le 3^{-(i+1)} / 2`, also
+$`\beta_j \le 3^{-j} / 2` for all $`j \ge i + 1`. -/
 private theorem eulerianDifferenceLaw_le_of_le {n : ℕ} (h0 : 1 / 2 < eulerianDifferenceLaw n 0)
     (i : ℕ) (hi : eulerianDifferenceLaw n (i + 1 : ℕ) ≤ (3 : ℝ)⁻¹ ^ (i + 1) / 2) {j : ℕ}
     (hj : i + 1 ≤ j) : eulerianDifferenceLaw n j ≤ (3 : ℝ)⁻¹ ^ j / 2 := by
@@ -111,8 +119,8 @@ private theorem eulerianDifferenceLaw_le_of_le {n : ℕ} (h0 : 1 / 2 < eulerianD
       rw [pow_succ] at hi
       linarith
 
-/-- If `β_0 > 1 / 2`, every tail `∑_{k ≤ j < n} β_j` with `k ≥ 1` is at most the reference tail
-`∑_{j ≥ k} 3⁻ʲ / 2 = 3 · 3⁻ᵏ / 4`. -/
+/-- If $`\beta_0 > 1 / 2`, every tail $`\sum_{k \le j < n} \beta_j` with $`k \ge 1` is at most the
+reference tail $`\sum_{j \ge k} 3^{-j} / 2 = 3 \cdot 3^{-k} / 4`. -/
 private theorem sum_Ico_eulerianDifferenceLaw_le {n : ℕ} (h0 : 1 / 2 < eulerianDifferenceLaw n 0)
     {k : ℕ} (hk : 1 ≤ k) :
     ∑ j ∈ Ico k n, eulerianDifferenceLaw n j ≤ 3 / 4 * (3 : ℝ)⁻¹ ^ k := by
@@ -152,7 +160,7 @@ private theorem sum_Ico_eulerianDifferenceLaw_le {n : ℕ} (h0 : 1 / 2 < euleria
       (show k ≤ n by omega)
     linarith
 
-/-- For `n ≥ 8` the central mass of the difference law is at most `1 / 2`. -/
+/-- For $`n \ge 8` the central mass of the difference law is at most $`1 / 2`. -/
 private theorem eulerianDifferenceLaw_zero_le_one_div_two_of_le {n : ℕ} (hn : 8 ≤ n) :
     eulerianDifferenceLaw n 0 ≤ 1 / 2 := by
   by_contra! h0
@@ -195,14 +203,14 @@ private theorem eulerianDifferenceLaw_zero_le_one_div_two_of_le {n : ℕ} (hn : 
   rw [hrange, htail] at hmom
   linarith
 
-/-- The bound `2 ∑_{q < n} A(n, q)² ≤ n!²`, checked for `n ≤ 7` on the rows computed by
-`TauCeti.eulerianRow`. -/
+/-- The bound $`2 \sum_{q < n} A(n, q)^2 \le n!^2`, checked for $`n \le 7` on the rows computed by
+{name}`TauCeti.eulerianRow`. -/
 private theorem two_mul_sum_range_getD_eulerianRow_sq_le : ∀ n < 8, 2 ≤ n →
     2 * ∑ q ∈ range n, (eulerianRow n).getD q 0 ^ 2 ≤ n.factorial ^ 2 := by
   decide +kernel
 
 /-- With denominators cleared, the central mass is the sum of the squares of an Eulerian row:
-`n!² β_0 = ∑_{q < n} A(n, q)²`. -/
+$`n!^2 \beta_0 = \sum_{q < n} A(n, q)^2`. -/
 private theorem sq_factorial_mul_eulerianDifferenceLaw_zero (n : ℕ) :
     (n.factorial : ℝ) ^ 2 * eulerianDifferenceLaw n 0 =
       ((∑ q ∈ range n, eulerianNumber n q ^ 2 : ℕ) : ℝ) := by
@@ -211,9 +219,9 @@ private theorem sq_factorial_mul_eulerianDifferenceLaw_zero (n : ℕ) :
   push_cast
   exact sum_congr rfl fun q _ => by rw [div_pow, mul_div_cancel₀ _ (pow_ne_zero 2 hf)]
 
-/-- **The central Eulerian convolution mass is at most one half**, with denominators cleared: for
-`n ≥ 2`, `2 ∑_{q < n} A(n, q)² ≤ n!²`. Equality holds for `n = 2, 3`; for `n = 1` the left side
-is `2`. -/
+/-- *The central Eulerian convolution mass is at most one half*, with denominators cleared: for
+$`n \ge 2`, $`2 \sum_{q < n} A(n, q)^2 \le n!^2`. Equality holds for $`n = 2, 3`; for $`n = 1` the
+left side is $`2`. -/
 theorem two_mul_sum_range_eulerianNumber_sq_le_factorial_sq {n : ℕ} (hn : 2 ≤ n) :
     2 * ∑ q ∈ range n, eulerianNumber n q ^ 2 ≤ n.factorial ^ 2 := by
   rcases lt_or_ge n 8 with h8 | h8
@@ -226,9 +234,9 @@ theorem two_mul_sum_range_eulerianNumber_sq_le_factorial_sq {n : ℕ} (hn : 2 �
       linarith [mul_le_mul_of_nonneg_left h hf]
     exact_mod_cast hr
 
-/-- **The central Eulerian convolution mass is at most one half**: for `n ≥ 2`, the difference of
-two independent descent numbers of uniformly random permutations of `Fin n` vanishes with
-probability `β_0 ≤ 1 / 2`. Equality holds for `n = 2, 3`; for `n = 1`, `β_0 = 1`. -/
+/-- *The central Eulerian convolution mass is at most one half*: for $`n \ge 2`, the difference of
+two independent descent numbers of uniformly random permutations of {lean}`Fin n` vanishes with
+probability $`\beta_0 \le 1 / 2`. Equality holds for $`n = 2, 3`; for $`n = 1`, $`\beta_0 = 1`. -/
 theorem eulerianDifferenceLaw_zero_le_one_div_two {n : ℕ} (hn : 2 ≤ n) :
     eulerianDifferenceLaw n 0 ≤ 1 / 2 := by
   have h : (2 : ℝ) * ((∑ q ∈ range n, eulerianNumber n q ^ 2 : ℕ) : ℝ) ≤

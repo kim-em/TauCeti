@@ -8,37 +8,41 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex hulls of sets of vertices
 
-The convex hull of a set of vertices of a Serre graph is the smallest convex set containing it;
-it is a closure operator, whose closed sets are the convex sets, and each of its vertices is
-joined to the set by a path. In a tree, where the nonempty convex sets are the vertex sets of the
-subtrees, it is the subtree spanned by the set. The hull `Γ.convexHull {a, b}` of two vertices
-of an acyclic graph joined by a path is the geodesic segment `[a, b]`: the set of vertices of the
-reduced path from `a` to `b`. In an acyclic graph the hull of a set is the union of the hulls of
-its pairs of vertices, so the hull of a finite set is finite.
+The convex hull of a set of vertices of a Serre graph is the smallest convex set containing it; it
+is a closure operator, whose closed sets are the convex sets, and each of its vertices is joined to
+the set by a path. In a tree, where the nonempty convex sets are the vertex sets of the subtrees, it
+is the subtree spanned by the set. The hull $`\Gamma.\operatorname{convexHull}(\{a, b\})` of two
+vertices of an acyclic graph joined by a path is the geodesic segment $`[a, b]`: the set of vertices
+of the reduced path from $`a` to $`b`. In an acyclic graph the hull of a set is the union of the
+hulls of its pairs of vertices, so the hull of a finite set is finite.
 
-Hulls in a tree are computed from segments through a base vertex: the hull of `{x} ∪ S` is the
-union of `{x}` and the segments `[x, s]` for `s ∈ S`, because subtrees through a common vertex
-glue to a subtree. In particular `[a, c] ⊆ [a, b] ∪ [b, c]`.
+Hulls in a tree are computed from segments through a base vertex: the hull of $`\{x\} \cup S` is the
+union of $`\{x\}` and the segments $`[x, s]` for $`s \in S`, because subtrees through a common
+vertex glue to a subtree. In particular $`[a, c] \subseteq [a, b] \cup [b, c]`.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.convexHull`: the convex hull of a set of vertices, as a closure operator.
-* `TauCeti.SerreGraph.IsAcyclic.convexHull_pair`: in an acyclic graph, the hull of two vertices is
-  the set of vertices of a reduced path joining them.
-* `TauCeti.SerreGraph.IsAcyclic.convexHull_eq_biUnion_convexHull_pair`: in an acyclic graph, the
-  hull of a set is the union of the hulls of its pairs of vertices.
-* `TauCeti.SerreGraph.IsAcyclic.finite_convexHull`: in an acyclic graph, the hull of a finite set
-  is finite.
-* `TauCeti.SerreGraph.IsTree.convexHull_insert`: in a tree, the hull of `{x} ∪ S` is the union of
-  `{x}` and the segments from `x` to the vertices of `S`.
+* {forward}`TauCeti.SerreGraph.convexHull`: the convex hull of a set of vertices, as a closure
+  operator.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.convexHull_pair`: in an acyclic graph, the hull of two
+  vertices is the set of vertices of a reduced path joining them.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.convexHull_eq_biUnion_convexHull_pair`: in an acyclic
+  graph, the hull of a set is the union of the hulls of its pairs of vertices.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.finite_convexHull`: in an acyclic graph, the hull of a
+  finite set is finite.
+* {forward}`TauCeti.SerreGraph.IsTree.convexHull_insert`: in a tree, the hull of $`\{x\} \cup S` is
+  the union of $`\{x\}` and the segments from $`x` to the vertices of $`S`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.1.
 -/
 
 public section
@@ -188,8 +192,8 @@ theorem IsAcyclic.finite_convexHull (h : Γ.IsAcyclic) (hS : S.Finite) :
 
 /-! ### Convex hulls in a tree -/
 
-/-- In a tree, the convex hull of `{x} ∪ S` is the union of `{x}` and the segments from `x` to the
-vertices of `S`. -/
+/-- In a tree, the convex hull of {lean}`{x} ∪ S` is the union of $`\{x\}` and the segments from
+{lean}`x` to the vertices of {lean}`S`. -/
 theorem IsTree.convexHull_insert (h : Γ.IsTree) (x : Γ.V) (S : Set Γ.V) :
     Γ.convexHull (insert x S) = insert x (⋃ s ∈ S, Γ.convexHull {x, s}) := by
   -- The right-hand side is the union of the segments from `x` to the vertices of `{x} ∪ S`.
@@ -210,8 +214,8 @@ theorem IsTree.convexHull_insert (h : Γ.IsTree) (x : Γ.V) (S : Set Γ.V) :
       (Set.iUnion₂_subset fun s hs => convexHull_mono ?_)
     exact Set.insert_subset_insert (Set.singleton_subset_iff.mpr hs)
 
-/-- In a tree, the segment from `a` to `c` is contained in the union of the segments from `a` to
-`b` and from `b` to `c`. -/
+/-- In a tree, the segment from {lean}`a` to {lean}`c` is contained in the union of the segments
+from {lean}`a` to {lean}`b` and from {lean}`b` to {lean}`c`. -/
 theorem IsTree.convexHull_pair_subset_union (h : Γ.IsTree) (a b c : Γ.V) :
     Γ.convexHull {a, c} ⊆ Γ.convexHull {a, b} ∪ Γ.convexHull {b, c} :=
   (h.isConvex_union (isConvex_convexHull _) (isConvex_convexHull _)

@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subpolyads of a triadic polyad
 
-A `Subpolyad3 P` selects arbitrary subgraphs of the three pair supports of `P`. Its triple
+A `Subpolyad3 P` selects arbitrary subgraphs of the three pair supports of $`P`. Its triple
 support is computed by requiring all three coordinate pairs to be selected. These are the
 subtriad tests used in hypergraph regularity; restricting the three vertex cells is only a
-special case, supplied by `Subpolyad3.ofSubcells`.
+special case, supplied by {forward (full := TauCeti.Subpolyad3.ofSubcells)}`Subpolyad3.ofSubcells`.
 
-Subpolyads are extensional in their three selected pair graphs and form a finite type, even
-without a finite pair palette, with at most `2 ^ (3 * |V|²)` subpolyads per polyad
-(`TauCeti.card_subpolyad3_le`). Their supports lie in the parent support. Nonempty finite
+Subpolyads are extensional in their three selected pair graphs and form a finite type, even without
+a finite pair palette, with at most `2 ^ (3 * |V|²)` subpolyads per polyad
+({forward}`TauCeti.card_subpolyad3_le`). Their supports lie in the parent support. Nonempty finite
 intersections are formed coordinatewise and their supports are the intersections of the supports.
 The subcell constructor accepts arbitrary vertex sets and intersects with the parent pair supports,
-so no containment hypotheses are needed. `Subpolyad3.unionSupport` collects the supports
-of a finite family. A family of at most `r` members has the same union as one indexed by `Fin r`.
-When the pair graphs of a polyad `P'`, possibly over another skeleton, lie in those of `P`,
-`Subpolyad3.inclusion` regards each subpolyad of `P'` as a subpolyad of `P` with the same
-support. For arbitrary polyads `P` and `P'`, `Subpolyad3.restrict` intersects the selected pair
-graphs with those of `P`; the resulting support is the part of the original one lying in `P`.
+so no containment hypotheses are needed.
+{forward (full := TauCeti.Subpolyad3.unionSupport)}`Subpolyad3.unionSupport` collects the supports
+of a finite family. A family of at most $`r` members has the same union as one indexed by
+{forward_lean}`Fin r`. When the pair graphs of a polyad $`P'`, possibly over another skeleton, lie
+in those of $`P`, {forward (full := TauCeti.Subpolyad3.inclusion)}`Subpolyad3.inclusion` regards
+each subpolyad of $`P'` as a subpolyad of $`P` with the same support. For arbitrary polyads $`P` and
+$`P'`, {forward (full := TauCeti.Subpolyad3.restrict)}`Subpolyad3.restrict` intersects the selected
+pair graphs with those of $`P`; the resulting support is the part of the original one lying in $`P`.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*.
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*.
-* C. Terry, *Growth of regular partitions 4: strong regularity and the pairs partition*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_.
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_.
+* C. Terry, _Growth of regular partitions 4: strong regularity and the pairs partition_,
   arXiv:2404.02030.
 -/
 
@@ -109,7 +114,7 @@ private theorem pairData_injective : Function.Injective
 
 end Subpolyad3
 
-/-- The number of subpolyads of a polyad on a host `V` is at most `2 ^ (3 * |V|²)`. -/
+/-- The number of subpolyads of a polyad on a host {lean}`V` is at most `2 ^ (3 * |V|²)`. -/
 theorem card_subpolyad3_le (P : Polyad3 S) :
     Fintype.card (Subpolyad3 P) ≤ 2 ^ (3 * Fintype.card V ^ 2) := by
   have hcard : Fintype.card (Subpolyad3 P) ≤
@@ -290,9 +295,10 @@ variable {κ' : Type*} {S' : PairSkeleton3 κ' V} {P' : Polyad3 S'}
   (h₀₁ : P'.pairSupport₀₁ ⊆ P.pairSupport₀₁) (h₀₂ : P'.pairSupport₀₂ ⊆ P.pairSupport₀₂)
   (h₁₂ : P'.pairSupport₁₂ ⊆ P.pairSupport₁₂)
 
-/-- A subpolyad of `P'` regarded as a subpolyad of `P`, when each pair graph of `P'` lies in the
-corresponding pair graph of `P`. The polyad `P'` may live over a different skeleton, for instance
-one refining the skeleton of `P`. The selected pairs are unchanged. -/
+/-- A subpolyad of {lean}`P'` regarded as a subpolyad of {lean}`P`, when each pair graph of
+{lean}`P'` lies in the corresponding pair graph of {lean}`P`. The polyad {lean}`P'` may live over a
+different skeleton, for instance one refining the skeleton of {lean}`P`. The selected pairs are
+unchanged. -/
 def inclusion (Q : Subpolyad3 P') : Subpolyad3 P where
   pair₀₁ := Q.pair₀₁
   pair₀₂ := Q.pair₀₂
@@ -332,9 +338,9 @@ section restrict
 
 variable {κ' : Type*} {S' : PairSkeleton3 κ' V} {P' : Polyad3 S'}
 
-/-- The restriction of a subpolyad of `P'` to a polyad `P`, possibly over another skeleton: each
-selected pair graph is intersected with the corresponding pair graph of `P`. Its support
-consists of the triples supported by both the subpolyad and `P`. -/
+/-- The restriction of a subpolyad of {lean}`P'` to a polyad {lean}`P`, possibly over another
+skeleton: each selected pair graph is intersected with the corresponding pair graph of {lean}`P`.
+Its support consists of the triples supported by both the subpolyad and {lean}`P`. -/
 noncomputable def restrict (Q : Subpolyad3 P') (P : Polyad3 S) : Subpolyad3 P where
   pair₀₁ := Q.pair₀₁ ∩ P.pairSupport₀₁
   pair₀₂ := Q.pair₀₂ ∩ P.pairSupport₀₂
@@ -343,25 +349,25 @@ noncomputable def restrict (Q : Subpolyad3 P') (P : Polyad3 S) : Subpolyad3 P wh
   pair₀₂_sub := inter_subset_right
   pair₁₂_sub := inter_subset_right
 
-/-- The restriction keeps the selected zero-one pairs lying in the pair graph of `P`. -/
+/-- The restriction keeps the selected zero-one pairs lying in the pair graph of {lean}`P`. -/
 @[simp]
 theorem restrict_pair₀₁ (Q : Subpolyad3 P') (P : Polyad3 S) :
     (Q.restrict P).pair₀₁ = Q.pair₀₁ ∩ P.pairSupport₀₁ :=
   (rfl)
 
-/-- The restriction keeps the selected zero-two pairs lying in the pair graph of `P`. -/
+/-- The restriction keeps the selected zero-two pairs lying in the pair graph of {lean}`P`. -/
 @[simp]
 theorem restrict_pair₀₂ (Q : Subpolyad3 P') (P : Polyad3 S) :
     (Q.restrict P).pair₀₂ = Q.pair₀₂ ∩ P.pairSupport₀₂ :=
   (rfl)
 
-/-- The restriction keeps the selected one-two pairs lying in the pair graph of `P`. -/
+/-- The restriction keeps the selected one-two pairs lying in the pair graph of {lean}`P`. -/
 @[simp]
 theorem restrict_pair₁₂ (Q : Subpolyad3 P') (P : Polyad3 S) :
     (Q.restrict P).pair₁₂ = Q.pair₁₂ ∩ P.pairSupport₁₂ :=
   (rfl)
 
-/-- The support of a restriction is the part of the original support lying in `P`. -/
+/-- The support of a restriction is the part of the original support lying in {lean}`P`. -/
 @[simp]
 theorem support_restrict (Q : Subpolyad3 P') (P : Polyad3 S) :
     (Q.restrict P).support = Q.support ∩ P.support := by
@@ -372,7 +378,7 @@ theorem support_restrict (Q : Subpolyad3 P') (P : Polyad3 S) :
 
 end restrict
 
-/-- The union of the supports of a finite family of subpolyads of `P`. -/
+/-- The union of the supports of a finite family of subpolyads of {lean}`P`. -/
 noncomputable def unionSupport {ι : Type*} [Fintype ι] (Q : ι → Subpolyad3 P) :
     Finset {x : Fin 3 → V // Function.Injective x} :=
   univ.biUnion fun i ↦ (Q i).support
@@ -414,8 +420,8 @@ theorem unionSupport_unique [Unique ι] (Q : ι → Subpolyad3 P) :
   ext x
   simp [Unique.exists_iff]
 
-/-- A family of at most `r` subpolyads has the same union support as a family indexed by
-`Fin r`, padded by the restriction to empty vertex sets. -/
+/-- A family of at most {lean}`r` subpolyads has the same union support as a family indexed by
+{lean}`Fin r`, padded by the restriction to empty vertex sets. -/
 theorem exists_unionSupport_eq_of_card_le {r : ℕ} (Q : ι → Subpolyad3 P)
     (hr : Fintype.card ι ≤ r) : ∃ Q' : Fin r → Subpolyad3 P, unionSupport Q' = unionSupport Q := by
   let e := Fintype.equivFin ι
@@ -441,7 +447,7 @@ theorem unionSupport_inclusion {κ' : Type*} {S' : PairSkeleton3 κ' V} {P' : Po
   ext x
   simp
 
-/-- Restricting every member of a family to `P` restricts its union support to `P`. -/
+/-- Restricting every member of a family to {lean}`P` restricts its union support to {lean}`P`. -/
 @[simp]
 theorem unionSupport_restrict {κ' : Type*} {S' : PairSkeleton3 κ' V} {P' : Polyad3 S'}
     (Q : ι → Subpolyad3 P') (P : Polyad3 S) :

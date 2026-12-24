@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Serre.Cycle.Independence
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # Fundamental cycle bases of spanning forests
 
@@ -26,8 +28,8 @@ of components; the theorem states this additively to avoid truncated subtraction
 
 ## References
 
-* R. Diestel, *Graph Theory*, §1.9 (fundamental cycle bases).
-* A. Hatcher, *Algebraic Topology*, §2.2 (signed incidence boundaries).
+* R. Diestel, _Graph Theory_, §1.9 (fundamental cycle bases).
+* A. Hatcher, _Algebraic Topology_, §2.2 (signed incidence boundaries).
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace TauCeti.SerreGraph
 variable {Γ : SerreGraph} {O F : Set Γ.E} {R : Type*} [Ring R]
 
 /-- Chord coordinates of a cycle, as a finitely supported function on the actual non-forest
-darts. This map does not require that `F` be a forest. -/
+darts. This map does not require that {lean}`F` be a forest. -/
 noncomputable def cycleChordCoordinates (Γ : SerreGraph) (O F : Set Γ.E) (R : Type*) [Ring R] :
     (Γ.incidenceBoundary O R).ker →ₗ[R] (↥(O \ F) →₀ R) :=
   (Finsupp.lcomapDomain (Set.inclusion Set.sdiff_subset)
@@ -119,9 +121,9 @@ noncomputable def IsSpanningForest.cycleEquiv (hF : Γ.IsSpanningForest O F) (R 
     ((hF.cycleEquiv R).symm c).val ⟨e.val, e.property.1⟩ = c e := by
   rw [← hF.cycleEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- Fundamental cycles, indexed by actual chords, form a basis of the incidence kernel.
-Specializing the ring to `ℤ` gives the integral lattice basis, and to `ZMod 2` gives the
-binary cycle basis. -/
+/-- Fundamental cycles, indexed by actual chords, form a basis of the incidence kernel. Specializing
+the ring to $`\mathbb{Z}` gives the integral lattice basis, and to {lean}`ZMod 2` gives the binary
+cycle basis. -/
 noncomputable def IsSpanningForest.cycleBasis (hF : Γ.IsSpanningForest O F) (R : Type*)
     [Ring R] : Module.Basis ↥(O \ F) R (Γ.incidenceBoundary O R).ker :=
   Module.Basis.ofRepr (hF.cycleEquiv R)
@@ -206,9 +208,9 @@ theorem finrank_ker_incidenceBoundary_of_forall_src_eq_tgt [StrongRankCondition 
     Module.finrank R (Γ.incidenceBoundary O R).ker = Nat.card O := by
   rw [(isSpanningForest_empty_iff.mpr h).finrank_ker_incidenceBoundary, Set.sdiff_empty]
 
-/-- If every chosen dart that is not a loop joins the endpoints of the dart `e`, itself not a
-loop, the cycle rank plus one is the number of chosen darts. Thus a bundle of `n` parallel
-edges has cycle rank `n - 1`, and every further loop adds one. -/
+/-- If every chosen dart that is not a loop joins the endpoints of the dart {lean}`e`, itself not a
+loop, the cycle rank plus one is the number of chosen darts. Thus a bundle of $`n` parallel
+edges has cycle rank $`n - 1`, and every further loop adds one. -/
 theorem finrank_ker_incidenceBoundary_add_one [StrongRankCondition R] [Finite O] {e : Γ.E}
     (he : e ∈ O) (hne : Γ.src e ≠ Γ.tgt e)
     (hO : ∀ f ∈ O, Γ.src f ≠ Γ.tgt f → s(Γ.src f, Γ.tgt f) = s(Γ.src e, Γ.tgt e)) :

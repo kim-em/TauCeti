@@ -18,65 +18,75 @@ import TauCeti.Order.Partition.Surjection
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential formula
 
-The exponential generating function of a sequence `a : ℕ → R` with values in a `ℚ`-algebra is
-the formal power series `egf a = ∑ aₙ Xⁿ / n!`. For a weight `c : ℕ → R` on block sizes, the
-block-product sum `blockProductSum c n` is the sum, over all set partitions `P` of `Fin n`, of
-`∏ B ∈ P.parts, c #B`.
+The exponential generating function of a sequence $`a : \mathbb{N} \to R` with values in a
+$`\mathbb{Q}`-algebra is the formal power series $`\operatorname{egf}(a) = \sum a_n X^n / n!`. For a
+weight $`c : \mathbb{N} \to R` on block sizes, the block-product sum
+{forward}`TauCeti.blockProductSum` applied to $`c` and $`n` is the sum, over all set partitions $`P`
+of {forward_lean}`Fin n`, of $`\prod_{B \in P} c(\#B)`.
 
-The exponential formula expresses the block-product sum through the exponential generating
-function `C = egf c`, provided `c 0 = 0`: the partitions with exactly `k` blocks contribute
-`n! [Xⁿ] C^k / k!`, and `egf (blockProductSum c) = exp C`, where the exponential of a series
-with constant coefficient `0` is the substitution `(PowerSeries.exp R).subst C`. Choosing the
-weights counts labelled structures that split uniquely into connected pieces on the blocks of a
-set partition, such as set partitions themselves, permutations by their cycles, or graphs by
-their connected components.
+The exponential formula expresses the block-product sum through the exponential generating function
+$`C = \operatorname{egf}(c)`, provided $`c(0) = 0`: the partitions with exactly $`k` blocks
+contribute $`n! [X^n] C^k / k!`, and
+$`\operatorname{egf}(\operatorname{blockProductSum}(c)) = \exp C`, where the exponential of a series
+with constant coefficient $`0` is the substitution {name}`PowerSeries.subst` of $`C` into
+{name}`PowerSeries.exp` over $`R`. Choosing the weights counts labelled structures that split
+uniquely into connected pieces on the blocks of a set partition, such as set partitions themselves,
+permutations by their cycles, or graphs by their connected components.
 
-The proof goes through ordered partitions. The coefficient of `Xⁿ` in a product `∏ᵢ egf (cᵢ)`,
-multiplied by `n!`, is the sum over all maps `f : Fin n → ι` of `∏ᵢ cᵢ #(f⁻¹ {i})`, which is the
-labelled product of exponential generating functions; it follows by induction on `n` from the
-Leibniz rule, since differentiating `egf a` shifts `a`. When `c 0 = 0`, only surjective maps
-contribute, and a surjection onto `Fin k` is a partition into `k` blocks with one of its `k!`
-labellings (`Finpartition.factorial_mul_sum_prod_parts_eq_sum_prod_fiber`).
+The proof goes through ordered partitions. The coefficient of $`X^n` in a product
+$`\prod_i \operatorname{egf}(c_i)`, multiplied by $`n!`, is the sum over all maps
+$`f : \operatorname{Fin}(n) \to \iota` of $`\prod_i c_i(\#f^{-1}\{i\})`, which is the labelled
+product of exponential generating functions; it follows by induction on $`n` from the Leibniz rule,
+since differentiating $`\operatorname{egf}(a)` shifts $`a`. When $`c(0) = 0`, only surjective maps
+contribute, and a surjection onto {forward_lean}`Fin k` is a partition into $`k` blocks with one of
+its $`k!` labellings ({name}`Finpartition.factorial_mul_sum_prod_parts_eq_sum_prod_fiber`).
 
 ## Main declarations
 
-* `TauCeti.egf`: the exponential generating function of a sequence. It is linear
-  (`TauCeti.egf_add`, `TauCeti.egf_smul`), commutes with ring homomorphisms of `ℚ`-algebras
-  (`RingHom.map_egf`), sends the constant sequence `1` to
-  `PowerSeries.exp` (`TauCeti.egf_one`), and sends the binomial convolution `TauCeti.hurwitzMul`
-  of two sequences to the product of their exponential generating functions
-  (`TauCeti.egf_mul_egf`); in particular `egf b = egf a * exp` exactly when
-  `b n = ∑ₖ (n choose k) a k` for all `n` (`TauCeti.egf_eq_egf_mul_exp_iff`).
-  It also expresses `PowerSeries.cos` (`TauCeti.cos_eq_egf`) and `exp X + exp (-X)`
-  (`TauCeti.exp_add_rescale_neg_one_exp_eq_egf`) as exponential generating functions.
-* `TauCeti.blockProductSum`: the sum over the set partitions of `Fin n` of the products of the
-  weights of the block sizes.
-* `TauCeti.factorial_mul_coeff_prod_egf`: `n! [Xⁿ] ∏ᵢ egf (cᵢ)` is the sum over the maps
-  `f : Fin n → ι` of `∏ᵢ cᵢ #(f⁻¹ {i})`.
-* `TauCeti.factorial_mul_coeff_egf_pow`: if `c 0 = 0`, then `n! [Xⁿ] (egf c)^k` is `k!` times the
-  sum over the partitions of `Fin n` into `k` blocks of `∏ B, c #B`.
-* `TauCeti.egf_blockProductSum`: the exponential formula
-  `egf (blockProductSum c) = exp (egf c)` for `c 0 = 0`.
-* `TauCeti.factorial_smul_egf_eq_pow`: the recurrence `a(n+1, k+1) = a(n, k) + c n a(n, k+1)`
-  with unit initial entry and zero remaining boundary gives column series `Lᵏ / k!` when
-  `L(0) = 0` and `(1 - c X) L' = 1`.
-* `TauCeti.egf_sum_mul_pow_eq_exp`: from columns to rows. If `L` has no constant term and
-  `k! ∑ₙ a(n, k) Xⁿ / n! = Lᵏ` for every `k`, then
-  `∑ₙ (∑_{k ≤ n} a(n, k) yᵏ) Xⁿ / n! = exp (y L)`.
+* {forward}`TauCeti.egf`: the exponential generating function of a sequence. It is linear
+  ({forward}`TauCeti.egf_add`, {forward}`TauCeti.egf_smul`), commutes with ring homomorphisms of
+  $`\mathbb{Q}`-algebras ({forward}`RingHom.map_egf`), sends the constant sequence $`1` to
+  {name}`PowerSeries.exp` ({forward}`TauCeti.egf_one`), and sends the binomial convolution
+  {name}`TauCeti.hurwitzMul` of two sequences to the product of their exponential generating
+  functions ({forward}`TauCeti.egf_mul_egf`); in particular
+  $`\operatorname{egf}(b) = \operatorname{egf}(a) \cdot \exp` exactly when
+  $`b(n) = \sum_k \binom{n}{k} a(k)` for all $`n` ({forward}`TauCeti.egf_eq_egf_mul_exp_iff`). It
+  also expresses {name}`PowerSeries.cos` ({forward}`TauCeti.cos_eq_egf`) and $`\exp X + \exp (-X)`
+  ({forward}`TauCeti.exp_add_rescale_neg_one_exp_eq_egf`) as exponential generating functions.
+* {forward}`TauCeti.blockProductSum`: the sum over the set partitions of {forward_lean}`Fin n` of
+  the products of the weights of the block sizes.
+* {forward}`TauCeti.factorial_mul_coeff_prod_egf`: $`n! [X^n] \prod_i \operatorname{egf}(c_i)` is
+  the sum over the maps $`f : \operatorname{Fin}(n) \to \iota` of $`\prod_i c_i(\#f^{-1}\{i\})`.
+* {forward}`TauCeti.factorial_mul_coeff_egf_pow`: if $`c(0) = 0`, then
+  $`n! [X^n] \operatorname{egf}(c)^k` is $`k!` times the sum over the partitions of
+  {forward_lean}`Fin n` into $`k` blocks of $`\prod_B c(\#B)`.
+* {forward}`TauCeti.egf_blockProductSum`: the exponential formula
+  $`\operatorname{egf}(\operatorname{blockProductSum}(c)) = \exp(\operatorname{egf}(c))` for
+  $`c(0) = 0`.
+* {forward}`TauCeti.factorial_smul_egf_eq_pow`: the recurrence
+  $`a(n+1, k+1) = a(n, k) + c \cdot n \cdot a(n, k+1)` with unit initial entry and zero remaining
+  boundary gives column series $`L^k / k!` when $`L(0) = 0` and $`(1 - c X) L' = 1`.
+* {forward}`TauCeti.egf_sum_mul_pow_eq_exp`: from columns to rows. If $`L` has no constant term and
+  $`k! \sum_n a(n, k) X^n / n! = L^k` for every $`k`, then
+  $`\sum_n \left(\sum_{k \le n} a(n, k) y^k\right) X^n / n! = \exp(y L)`.
 
 ## References
 
-* Philippe Flajolet and Robert Sedgewick, *Analytic Combinatorics*, Cambridge University Press,
+* Philippe Flajolet and Robert Sedgewick, _Analytic Combinatorics_, Cambridge University Press,
   2009, Theorem II.1, pp. 100–104.
-* Herbert S. Wilf, *generatingfunctionology*, second edition, Academic Press, 1994,
+* Herbert S. Wilf, _generatingfunctionology_, second edition, Academic Press, 1994,
   Theorem 3.4.1, p. 81.
-* B. Braams, `lean-COMB`, file `COMB/Stirling/GeneratingFunction.lean`,
-  <https://github.com/bjbraams/lean-COMB>, from which `TauCeti.egf_sum_mul_pow_eq_exp` and
-  the unsigned case of `TauCeti.factorial_smul_egf_eq_pow` are adapted.
+* B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB), file
+  COMB/Stirling/GeneratingFunction.lean, {url}`https://github.com/bjbraams/lean-COMB`, from which
+  {forward}`TauCeti.egf_sum_mul_pow_eq_exp` and the unsigned case of
+  {forward}`TauCeti.factorial_smul_egf_eq_pow` are adapted.
 -/
 
 public section
@@ -92,8 +102,8 @@ section Semiring
 
 variable [Semiring R] [Algebra ℚ R]
 
-/-- The exponential generating function `∑ aₙ Xⁿ / n!` of a sequence `a` with values in a
-`ℚ`-algebra. -/
+/-- The exponential generating function $`\sum a_n X^n / n!` of a sequence {lean}`a` with values in
+a $`\mathbb{Q}`-algebra. -/
 noncomputable def egf (a : ℕ → R) : R⟦X⟧ :=
   PowerSeries.mk fun n => algebraMap ℚ R (1 / n !) * a n
 
@@ -105,7 +115,8 @@ theorem coeff_egf (a : ℕ → R) (n : ℕ) : coeff n (egf a) = algebraMap ℚ R
 theorem constantCoeff_egf (a : ℕ → R) : constantCoeff (egf a) = a 0 := by
   simp [← coeff_zero_eq_constantCoeff_apply]
 
-/-- The sequence is recovered from its exponential generating function: `n! [Xⁿ] egf a = aₙ`. -/
+/-- The sequence is recovered from its exponential generating function:
+$`n! [X^n] \operatorname{egf}(a) = a_n`. -/
 theorem factorial_mul_coeff_egf (a : ℕ → R) (n : ℕ) : (n ! : R) * coeff n (egf a) = a n := by
   rw [coeff_egf, ← mul_assoc, Nat.natCast_factorial_mul_algebraMap_one_div, one_mul]
 
@@ -133,7 +144,7 @@ theorem egf_smul {S : Type*} [Semiring S] [Module S R] [SMulCommClass S R R] (s 
   ext n
   simp [mul_smul_comm]
 
-/-- A ring homomorphism between `ℚ`-algebras maps the exponential generating function of a
+/-- A ring homomorphism between $`\mathbb{Q}`-algebras maps the exponential generating function of a
 sequence to that of the image sequence. -/
 @[simp]
 theorem _root_.RingHom.map_egf {S : Type*} [Semiring S] [Algebra ℚ S] (f : R →+* S) (a : ℕ → R) :
@@ -141,8 +152,9 @@ theorem _root_.RingHom.map_egf {S : Type*} [Semiring S] [Algebra ℚ S] (f : R �
   ext n
   rw [coeff_map, coeff_egf, coeff_egf, map_mul, RingHom.map_rat_algebraMap]
 
-/-- **Products of exponential generating functions.** The product `egf a * egf b` is the
-exponential generating function of the binomial convolution `hurwitzMul a b` of `a` and `b`. -/
+/-- *Products of exponential generating functions.* The product {lean}`egf a * egf b` is the
+exponential generating function of the binomial convolution {lean}`hurwitzMul a b` of {lean}`a` and
+{lean}`b`. -/
 theorem egf_mul_egf (a b : ℕ → R) : egf a * egf b = egf (hurwitzMul a b) := by
   ext n
   rw [coeff_mul, coeff_egf, hurwitzMul_eq_sum_antidiagonal, mul_sum]
@@ -170,28 +182,28 @@ section Ring
 
 variable [Ring R] [Algebra ℚ R]
 
-/-- The exponential generating function of the constant sequence `1` is `PowerSeries.exp`. -/
+/-- The exponential generating function of the constant sequence $`1` is {name}`PowerSeries.exp`. -/
 @[simp]
 theorem egf_one : egf (1 : ℕ → R) = exp R := by
   ext n
   simp
 
-/-- **Binomial inversion, exponential form.** `egf b = egf a * exp R`, that is `B(x) = A(x) eˣ`,
-if and only if `b n = ∑ₖ (n choose k) a k` for all `n`. -/
+/-- *Binomial inversion, exponential form.* {lean}`egf b = egf a * exp R`, that is
+$`B(x) = A(x) e^x`, if and only if $`b(n) = \sum_k \binom{n}{k} a(k)` for all $`n`. -/
 theorem egf_eq_egf_mul_exp_iff (a b : ℕ → R) :
     egf b = egf a * exp R ↔ ∀ n, b n = ∑ k ∈ range (n + 1), n.choose k • a k := by
   rw [← egf_one, egf_mul_egf, egf_inj, funext_iff]
   simp [hurwitzMul_def]
 
-/-- The cosine series is the exponential generating function of `1, 0, -1, 0, 1, 0, …`. -/
+/-- The cosine series is the exponential generating function of $`1, 0, -1, 0, 1, 0, \ldots`. -/
 theorem cos_eq_egf : cos R = egf fun n => if Even n then ((-1) ^ (n / 2) : R) else 0 := by
   ext n
   by_cases hn : Even n <;> simp [hn, div_eq_mul_inv, mul_comm]
 
 end Ring
 
-/-- The series `exp X + exp (-X)`, twice the hyperbolic cosine, is the exponential generating
-function of `2, 0, 2, 0, …`. -/
+/-- The series $`\exp X + \exp (-X)`, twice the hyperbolic cosine, is the exponential generating
+function of $`2, 0, 2, 0, \ldots`. -/
 theorem exp_add_rescale_neg_one_exp_eq_egf [CommRing R] [Algebra ℚ R] :
     exp R + rescale (-1) (exp R) = egf fun n => if Even n then (2 : R) else 0 := by
   ext n
@@ -210,10 +222,10 @@ theorem derivative_egf (a : ℕ → R) : d⁄dX (egf a) = egf fun n => a (n + 1)
   rw [coeff_derivative, coeff_egf, coeff_egf, mul_right_comm,
     ← Nat.algebraMap_one_div_factorial_eq_mul]
 
-/-- **Labelled products of exponential generating functions.** For a finite family `c` of
-sequences, `n!` times the coefficient of `Xⁿ` in `∏ᵢ egf (cᵢ)` is the sum over all maps
-`f : Fin n → ι` of `∏ᵢ cᵢ (#f⁻¹ {i})`: the maps `f` are the ordered partitions of `Fin n` into
-possibly empty blocks indexed by `ι`. -/
+/-- *Labelled products of exponential generating functions.* For a finite family {lean}`c` of
+sequences, $`n!` times the coefficient of $`X^n` in $`\prod_i \operatorname{egf}(c_i)` is the sum
+over all maps $`f : \operatorname{Fin}(n) \to \iota` of $`\prod_i c_i(\#f^{-1}\{i\})`: the maps $`f`
+are the ordered partitions of {lean}`Fin n` into possibly empty blocks indexed by {lean}`ι`. -/
 theorem factorial_mul_coeff_prod_egf {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℕ → R)
     (n : ℕ) :
     (n ! : R) * coeff n (∏ i, egf (c i)) = ∑ f : Fin n → ι, ∏ i, c i #{j | f j = i} := by
@@ -242,9 +254,9 @@ theorem factorial_mul_coeff_prod_egf {ι : Type*} [Fintype ι] [DecidableEq ι] 
       coeff_derivative, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
     ring
 
-/-- **The exponential formula with `k` blocks.** If `c 0 = 0`, then `n!` times the coefficient
-of `Xⁿ` in `(egf c)^k` is `k!` times the sum, over the partitions `P` of `Fin n` into exactly `k`
-blocks, of `∏ B ∈ P.parts, c #B`. -/
+/-- *The exponential formula with {lean}`k` blocks.* If {lean}`c 0 = 0`, then $`n!` times the
+coefficient of $`X^n` in {lean}`(egf c)^k` is $`k!` times the sum, over the partitions $`P` of
+{lean}`Fin n` into exactly {lean}`k` blocks, of $`\prod_{B \in P} c(\#B)`. -/
 theorem factorial_mul_coeff_egf_pow (c : ℕ → R) (hc : c 0 = 0) (n k : ℕ) :
     (n ! : R) * coeff n (egf c ^ k) =
       k ! * ∑ P : Finpartition (univ : Finset (Fin n)) with #P.parts = k, ∏ B ∈ P.parts, c #B := by
@@ -255,9 +267,10 @@ theorem factorial_mul_coeff_egf_pow (c : ℕ → R) (hc : c 0 = 0) (n k : ℕ) :
 
 end CommSemiring
 
-/-- The block-product sum of a weight sequence `c`: the sum, over all set partitions `P` of
-`Fin n`, of the product over the blocks `B` of `P` of `c #B`. Its value at `n = 0` is `1`, from
-the partition of the empty set with no blocks (`TauCeti.blockProductSum_zero`). -/
+/-- The block-product sum of a weight sequence {lean}`c`: the sum, over all set partitions $`P` of
+{lean}`Fin n`, of the product over the blocks $`B` of $`P` of $`c(\#B)`. Its value at $`n = 0` is
+$`1`, from the partition of the empty set with no blocks ({forward}`TauCeti.blockProductSum_zero`).
+-/
 def blockProductSum [CommSemiring R] (c : ℕ → R) (n : ℕ) : R :=
   ∑ P : Finpartition (univ : Finset (Fin n)), ∏ B ∈ P.parts, c #B
 
@@ -273,9 +286,9 @@ theorem blockProductSum_zero [CommSemiring R] (c : ℕ → R) : blockProductSum 
     Finpartition.default_eq_empty]
   simp
 
-/-- **The exponential formula** (Flajolet–Sedgewick, Theorem II.1; Wilf, Theorem 3.4.1). If
-`c 0 = 0`, the exponential generating function of the block-product sum of `c` is the
-exponential of the exponential generating function of `c`. -/
+/-- *The exponential formula* (Flajolet–Sedgewick, Theorem II.1; Wilf, Theorem 3.4.1). If
+{lean}`c 0 = 0`, the exponential generating function of the block-product sum of {lean}`c` is the
+exponential of the exponential generating function of {lean}`c`. -/
 theorem egf_blockProductSum [CommRing R] [Algebra ℚ R] (c : ℕ → R) (hc : c 0 = 0) :
     egf (blockProductSum c) = (exp R).subst (egf c) := by
   have hC : constantCoeff (egf c) = 0 := by simp [hc]
@@ -303,9 +316,9 @@ theorem egf_blockProductSum [CommRing R] [Algebra ℚ R] (c : ℕ → R) (hc : c
   rw [key, ← mul_assoc, Nat.algebraMap_one_div_mul_natCast_factorial, one_mul]
 
 /-- The column series of a triangle with the recurrence
-`a (n + 1) (k + 1) = a n k + c n a n (k + 1)` and the boundary values `a 0 0 = 1`, `a (n + 1) 0 = 0`
-and `a 0 (k + 1) = 0` are the powers `Lᵏ / k!` of the series `L` with `L(0) = 0` and
-`(1 - c X) L' = 1`. -/
+$`a(n + 1, k + 1) = a(n, k) + c \cdot n \cdot a(n, k + 1)` and the boundary values
+{lean}`a 0 0 = 1`, $`a(n + 1, 0) = 0` and {lean}`a 0 (k + 1) = 0` are the powers $`L^k / k!` of the
+series {lean}`L` with $`L(0) = 0` and $`(1 - c X) L' = 1`. -/
 theorem factorial_smul_egf_eq_pow [CommRing R] [Algebra ℚ R]
     (a : ℕ → ℕ → R) (c : R) (L : R⟦X⟧)
     (hL : constantCoeff L = 0) (hdL : d⁄dX L * (1 - C c * X) = 1) (h00 : a 0 0 = 1)
@@ -340,9 +353,9 @@ theorem factorial_smul_egf_eq_pow [CommRing R] [Algebra ℚ R]
     rw [hder, mul_assoc, smul_mul_assoc, hcol, ih, derivative_pow, add_tsub_cancel_right]
     linear_combination (-((k + 1 : ℕ) : R⟦X⟧) * L ^ k) * hdL
 
-/-- **From columns to rows.** Let `L` be a power series without constant term such that
-`k! ∑ₙ a(n, k) Xⁿ / n! = Lᵏ` for every `k`. Then `∑ₙ (∑_{k ≤ n} a(n, k) yᵏ) Xⁿ / n! = exp (y L)`
-for every `y`. -/
+/-- *From columns to rows.* Let {lean}`L` be a power series without constant term such that
+$`k! \sum_n a(n, k) X^n / n! = L^k` for every $`k`. Then
+$`\sum_n \left(\sum_{k \le n} a(n, k) y^k\right) X^n / n! = \exp(y L)` for every {lean}`y`. -/
 theorem egf_sum_mul_pow_eq_exp [CommRing R] [Algebra ℚ R] (a : ℕ → ℕ → R) (L : R⟦X⟧)
     (hL : constantCoeff L = 0) (h : ∀ k, (k ! : ℚ) • egf (fun n ↦ a n k) = L ^ k) (y : R) :
     egf (fun n ↦ ∑ k ∈ range (n + 1), a n k * y ^ k) = (exp R).subst (y • L) := by

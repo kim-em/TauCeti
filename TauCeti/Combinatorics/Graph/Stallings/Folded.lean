@@ -8,21 +8,25 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Path.Basic
 public import Mathlib.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folded labelled graphs
 
-A labelled graph is folded when the label and initial vertex determine a dart. This makes
-the word and endpoints determine a path and ensures that a reduced path has a freely reduced
-label. Consequently a freely reduced word is accepted at a vertex exactly when it labels a
-closed path there (`StallingsGraph.mem_subgroup_iff_folded`), and a preconnected folded graph
-accepts only the trivial subgroup exactly when it is acyclic
-(`StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic`). Over a finite alphabet, a folded graph
-with finitely many vertices has finitely many darts.
+A labelled graph is folded when the label and initial vertex determine a dart. This makes the word
+and endpoints determine a path and ensures that a reduced path has a freely reduced label.
+Consequently a freely reduced word is accepted at a vertex exactly when it labels a closed path
+there
+({forward (full := TauCeti.StallingsGraph.mem_subgroup_iff_folded)}`StallingsGraph.mem_subgroup_iff_folded`),
+and a preconnected folded graph accepts only the trivial subgroup exactly when it is acyclic
+({forward (full := TauCeti.StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic)}`StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic`).
+Over a finite alphabet, a folded graph with finitely many vertices has finitely many darts.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, Section 3.
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, Section 3.
 -/
 
 public section
@@ -174,7 +178,7 @@ theorem IsFolded.mem_subgroup_iff_exists_word_eq_toWord [DecidableEq α] (hS : S
     exact S.mem_subgroup_iff.mpr ⟨p, by rw [S.read_eq_mk_word, hp, FreeGroup.mk_toWord]⟩
 
 /-- In a folded graph, a freely reduced word represents an element accepted at a vertex exactly
-when it is the label of a closed path at that vertex. By `IsFolded.path_eq_of_word_eq` such a
+when it is the label of a closed path at that vertex. By {name}`IsFolded.path_eq_of_word_eq` such a
 path is unique. -/
 theorem mem_subgroup_iff_folded (hS : S.IsFolded) {a : S.graph.V} {w : List (α × Bool)}
     (hw : FreeGroup.IsReduced w) :

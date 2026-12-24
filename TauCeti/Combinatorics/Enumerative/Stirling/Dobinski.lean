@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 public import TauCeti.Combinatorics.Enumerative.Stirling.Bell
 import TauCeti.Analysis.SpecialFunctions.Exp.FallingFactorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dobiński's formula
 
 Expanding a power in falling factorials expresses the associated exponential series as an
 exponential times a Touchard polynomial. At one this gives Dobiński's formula for Bell numbers
-(`Nat.hasSum_natCast_pow_div_factorial`).
+({forward}`Nat.hasSum_natCast_pow_div_factorial`).
 
 ## References
 
-* L. Comtet, *Advanced Combinatorics*, Theorem 5.4A, [4d], p. 210.
-* T. Mansour, M. Schork, *Commutation Relations, Normal Ordering, and Stirling Numbers*,
+* L. Comtet, _Advanced Combinatorics_, Theorem 5.4A, \[4d\], p. 210.
+* T. Mansour, M. Schork, _Commutation Relations, Normal Ordering, and Stirling Numbers_,
   Theorems 3.20 and 3.29(4).
 -/
 
@@ -29,7 +32,7 @@ open Finset
 
 namespace Real
 
-/-- Dobiński's formula in its Touchard-polynomial form, valid also for negative `r`. -/
+/-- Dobiński's formula in its Touchard-polynomial form, valid also for negative {lean}`r`. -/
 theorem hasSum_pow_mul_pow_div_factorial (r : ℝ) (n : ℕ) :
     HasSum (fun j : ℕ ↦ (j : ℝ) ^ n * r ^ j / j.factorial)
       (exp r * ∑ k ∈ range (n + 1), (Nat.stirlingSecond n k : ℝ) * r ^ k) := by
@@ -43,7 +46,7 @@ end Real
 
 namespace Nat
 
-/-- Dobiński's formula for the `n`-th Bell number, including `n = 0` with `0 ^ 0 = 1`. -/
+/-- Dobiński's formula for the {lean}`n`-th Bell number, including $`n = 0` with $`0^0 = 1`. -/
 theorem hasSum_natCast_pow_div_factorial (n : ℕ) :
     HasSum (fun j : ℕ ↦ (j : ℝ) ^ n / j.factorial) (Real.exp 1 * n.bell) := by
   simpa [bell_eq_sum_stirlingSecond] using Real.hasSum_pow_mul_pow_div_factorial 1 n

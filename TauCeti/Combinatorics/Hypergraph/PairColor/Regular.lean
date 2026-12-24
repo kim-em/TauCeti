@@ -13,58 +13,73 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Sum.UnitWeights
 import TauCeti.Combinatorics.SimpleGraph.Density
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of pair colors and of the lower skeleton
 
-For a pair-color system `S` and two vertex sets `s` and `t`, `S.IsRegularPair ε s t` says that
-the density of every palette color on `(s, t)` is within `ε` of its density on every pair of
-subsets `s' ⊆ s`, `t' ⊆ t` with `ε * #s ≤ #s'` and `ε * #t ≤ #t'`. The condition is
-coordinatewise: each color is controlled separately. Densities are taken among ordered
-*distinct* pairs, so the condition is meaningful also when `s = t`.
+For a pair-color system $`S` and two vertex sets $`s` and $`t`,
+{forward_lean (ns := TauCeti)}`PairColorSystem.IsRegularPair S ε s t` says that the density of every
+palette color on $`(s, t)` is within $`\varepsilon` of its density on every pair of subsets
+$`s' \subseteq s`, $`t' \subseteq t` with $`\varepsilon |s| \le |s'|` and
+$`\varepsilon |t| \le |t'|`. The condition is coordinatewise: each color is controlled separately.
+Densities are taken among ordered _distinct_ pairs, so the condition is meaningful also when
+$`s = t`.
 
-For disjoint `s` and `t`, an `ε`-regular pair has small *rectangle discrepancy*: for every color
-`c`, the number of pairs of color `c` in `s' ×ˢ t'` is within `ε |s| |t|` of the count
-`d_c(s, t) |s'| |t'|` predicted by the density on `(s, t)`. The same bound holds when the
-indicator of `c` is tested against functions with values in `[0, 1]`; this is the input of
-counting lemmas. Both follow the corresponding bounds for uniform pairs of a graph,
-`SimpleGraph.IsUniform.abs_card_interedges_sub_le` and
-`SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`.
+For disjoint $`s` and $`t`, an $`\varepsilon`-regular pair has small _rectangle discrepancy_: for
+every color $`c`, the number of pairs of color $`c` in {forward_lean}`s' ×ˢ t'` is within
+$`\varepsilon |s| |t|` of the count $`d_c(s, t) |s'| |t'|` predicted by the density on $`(s, t)`.
+The same bound holds when the indicator of $`c` is tested against functions with values in
+$`[0, 1]`; this is the input of counting lemmas. Both follow the corresponding bounds for uniform
+pairs of a graph,
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Regularity.Uniform")}`SimpleGraph.IsUniform.abs_card_interedges_sub_le`
+and
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Regularity.Uniform")}`SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`.
 
-A `PairSkeleton3` bundles a partition of the host into vertex cells with a pair-color system.
-It is the lower skeleton over which triple densities and their regularity are measured.
-`PairSkeleton3.IsPairColorRegular S ε` asks for `ε`-regularity of every ordered pair of vertex
-cells, diagonal pairs included; `PairSkeleton3.LowerSkeletonRegular S F` evaluates an error
-schedule `F : ℕ → ℝ` at the lower complexity, the number of vertex cells plus the palette size.
+A {forward (full := TauCeti.PairSkeleton3)}`PairSkeleton3` bundles a partition of the host into
+vertex cells with a pair-color system. It is the lower skeleton over which triple densities and
+their regularity are measured.
+{forward_lean (ns := TauCeti)}`PairSkeleton3.IsPairColorRegular S ε` asks for
+$`\varepsilon`-regularity of every ordered pair of vertex cells, diagonal pairs included;
+{forward}`TauCeti.PairSkeleton3.LowerSkeletonRegular` of $`S` and $`F` evaluates an error schedule
+$`F : \mathbb{N} \to \mathbb{R}` at the lower complexity, the number of vertex cells plus the
+palette size.
 
 ## Main declarations
 
-* `TauCeti.PairColorSystem.IsRegularPair`: coordinatewise `ε`-regularity of a pair of sets.
-* `TauCeti.PairColorSystem.isRegularPair_comm`: regularity is symmetric in the two sets.
-* `TauCeti.PairColorSystem.IsRegularPair.of_subset`: the slicing lemma; subsets of at least an
-  `α`-fraction of the sizes form a `max (2ε) (ε / α)`-regular pair.
-* `TauCeti.PairColorSystem.IsRegularPair.abs_card_filter_colorOfPair_sub_le`: rectangle
+* {forward}`TauCeti.PairColorSystem.IsRegularPair`: coordinatewise $`\varepsilon`-regularity of a
+  pair of sets.
+* {forward}`TauCeti.PairColorSystem.isRegularPair_comm`: regularity is symmetric in the two sets.
+* {forward}`TauCeti.PairColorSystem.IsRegularPair.of_subset`: the slicing lemma; subsets of at least
+  an $`\alpha`-fraction of the sizes form a $`\max (2\varepsilon) (\varepsilon / \alpha)`-regular
+  pair.
+* {forward}`TauCeti.PairColorSystem.IsRegularPair.abs_card_filter_colorOfPair_sub_le`: rectangle
   discrepancy of a regular pair of disjoint sets.
-* `TauCeti.PairColorSystem.abs_card_filter_colorOfPair_sub_le_of_refines`: aggregating fine-block
-  rectangle discrepancy across a refinement `Q ≤ P` to coarse blocks.
-* `TauCeti.PairColorSystem.isRegularPair_of_abs_card_filter_colorOfPair_sub_le`: converse
-  criterion deducing `IsRegularPair` and density proximity from small rectangle count discrepancy.
-* `TauCeti.PairColorSystem.IsRegularPair.abs_sum_sum_mul_sub_le`: the same bound for tests with
-  values in `[0, 1]`.
-* `TauCeti.PairSkeleton3`: vertex cells together with a pair-color system.
-* `TauCeti.PairSkeleton3.IsPairColorRegular`: every pair of vertex cells is regular.
-* `TauCeti.PairSkeleton3.isPairColorRegular_bot`: the partition into singletons is regular.
-* `TauCeti.PairSkeleton3.LowerSkeletonRegular`: regularity at the lower complexity.
-* `TauCeti.PairSkeleton3.relabel`: renaming the pair palette along an equivalence, preserving
-  `IsRegularPair`, `IsPairColorRegular`, and `LowerSkeletonRegular`.
+* {forward}`TauCeti.PairColorSystem.abs_card_filter_colorOfPair_sub_le_of_refines`: aggregating
+  fine-block rectangle discrepancy across a refinement $`Q \le P` to coarse blocks.
+* {forward}`TauCeti.PairColorSystem.isRegularPair_of_abs_card_filter_colorOfPair_sub_le`: converse
+  criterion deducing {forward (full := TauCeti.PairColorSystem.IsRegularPair)}`IsRegularPair` and
+  density proximity from small rectangle count discrepancy.
+* {forward}`TauCeti.PairColorSystem.IsRegularPair.abs_sum_sum_mul_sub_le`: the same bound for tests
+  with values in $`[0, 1]`.
+* {forward}`TauCeti.PairSkeleton3`: vertex cells together with a pair-color system.
+* {forward}`TauCeti.PairSkeleton3.IsPairColorRegular`: every pair of vertex cells is regular.
+* {forward}`TauCeti.PairSkeleton3.isPairColorRegular_bot`: the partition into singletons is regular.
+* {forward}`TauCeti.PairSkeleton3.LowerSkeletonRegular`: regularity at the lower complexity.
+* {forward}`TauCeti.PairSkeleton3.relabel`: renaming the pair palette along an equivalence,
+  preserving {forward (full := TauCeti.PairColorSystem.IsRegularPair)}`IsRegularPair`,
+  {forward (full := TauCeti.PairSkeleton3.IsPairColorRegular)}`IsPairColorRegular`, and
+  {forward (full := TauCeti.PairSkeleton3.LowerSkeletonRegular)}`LowerSkeletonRegular`.
 
 ## References
 
 * J. Komlós and M. Simonovits, *Szemerédi's regularity lemma and its applications in graph
   theory*, in Combinatorics, Paul Erdős is Eighty, Vol. 2 (1996), Fact 1.5 (the slicing lemma).
-* V. Rödl, M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl, M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* C. Terry, *Growth of regular partitions 4: strong regularity and the pairs partition*,
+* C. Terry, _Growth of regular partitions 4: strong regularity and the pairs partition_,
   arXiv:2404.02030.
 -/
 
@@ -78,16 +93,17 @@ variable {κ V : Type*}
 
 namespace PairColorSystem
 
-/-- A pair `(s, t)` of vertex sets is `ε`-regular for the pair-color system `S` when, for every
-color, its density on any `s' ⊆ s` and `t' ⊆ t` with `ε * #s ≤ #s'` and `ε * #t ≤ #t'` is within
-`ε` of its density on `(s, t)`. Each color is controlled separately. -/
+/-- A pair $`(s, t)` of vertex sets is {lean}`ε`-regular for the pair-color system {lean}`S` when,
+for every color, its density on any $`s' \subseteq s` and $`t' \subseteq t` with
+{forward_lean}`ε * #s ≤ #s'` and {forward_lean}`ε * #t ≤ #t'` is within {lean}`ε` of its density on
+$`(s, t)`. Each color is controlled separately. -/
 def IsRegularPair (S : PairColorSystem κ V) (ε : ℝ) (s t : Finset V) : Prop :=
   ∀ c, ∀ s' ⊆ s, ∀ t' ⊆ t, ε * #s ≤ #s' → ε * #t ≤ #t' →
     |(pairColorDensity S c s' t' : ℝ) - pairColorDensity S c s t| ≤ ε
 
 variable {S : PairColorSystem κ V} {ε ε' : ℝ} {s t : Finset V}
 
-/-- Unfolded form of `PairColorSystem.IsRegularPair`. -/
+/-- Unfolded form of {name}`PairColorSystem.IsRegularPair`. -/
 theorem isRegularPair_iff : S.IsRegularPair ε s t ↔
     ∀ c, ∀ s' ⊆ s, ∀ t' ⊆ t, ε * #s ≤ #s' → ε * #t ≤ #t' →
       |(pairColorDensity S c s' t' : ℝ) - pairColorDensity S c s t| ≤ ε :=
@@ -101,7 +117,7 @@ theorem IsRegularPair.mono (h : S.IsRegularPair ε s t) (hε : ε ≤ ε') :
   · exact (mul_le_mul_of_nonneg_right hε (Nat.cast_nonneg _)).trans hs
   · exact (mul_le_mul_of_nonneg_right hε (Nat.cast_nonneg _)).trans ht
 
-/-- Every pair is `ε`-regular once `1 ≤ ε`, since densities lie in `[0, 1]`. -/
+/-- Every pair is {lean}`ε`-regular once $`1 \le \varepsilon`, since densities lie in $`[0, 1]`. -/
 theorem isRegularPair_of_one_le (hε : 1 ≤ ε) : S.IsRegularPair ε s t := by
   intro c s' _ t' _ _ _
   have h₀ : (0 : ℝ) ≤ pairColorDensity S c s' t' := mod_cast pairColorDensity_nonneg S c s' t'
@@ -131,9 +147,9 @@ theorem IsRegularPair.nonneg [Nonempty κ] (h : S.IsRegularPair ε s t) : 0 ≤ 
   exact (abs_nonneg _).not_gt
     ((h (Classical.arbitrary κ) ∅ (empty_subset _) ∅ (empty_subset _) (h₀ s) (h₀ t)).trans_lt hε)
 
-/-- **Slicing lemma.** If `(s, t)` is `ε`-regular, then every pair of subsets `s₁ ⊆ s` and
-`t₁ ⊆ t` of at least an `α`-fraction of the sizes of `s` and `t` is
-`max (2ε) (ε / α)`-regular. -/
+/-- *Slicing lemma.* If $`(s, t)` is {lean}`ε`-regular, then every pair of subsets
+$`s_1 \subseteq s` and $`t_1 \subseteq t` of at least an {lean}`α`-fraction of the sizes of
+{lean}`s` and {lean}`t` is $`\max (2\varepsilon) (\varepsilon / \alpha)`-regular. -/
 theorem IsRegularPair.of_subset (h : S.IsRegularPair ε s t) {s₁ t₁ : Finset V} (hs : s₁ ⊆ s)
     (ht : t₁ ⊆ t) {α : ℝ} (hα : 0 < α) (hs₁ : α * #s ≤ #s₁) (ht₁ : α * #t ≤ #t₁) :
     S.IsRegularPair (max (2 * ε) (ε / α)) s₁ t₁ := by
@@ -156,7 +172,7 @@ theorem IsRegularPair.of_subset (h : S.IsRegularPair ε s t) {s₁ t₁ : Finset
     _ ≤ 2 * ε := by linarith
     _ ≤ _ := le_max_left _ _
 
-/-- Two singletons form an `ε`-regular pair for every `ε > 0`. -/
+/-- Two singletons form an {lean}`ε`-regular pair for every $`\varepsilon > 0`. -/
 theorem isRegularPair_singleton (hε : 0 < ε) (u v : V) : S.IsRegularPair ε {u} {v} := by
   intro c s' hs' t' ht' hs ht
   rw [card_singleton, Nat.cast_one, mul_one] at hs ht
@@ -166,7 +182,7 @@ theorem isRegularPair_singleton (hε : 0 < ε) (u v : V) : S.IsRegularPair ε {u
   · exact absurd ht (by simpa using hε)
   simpa using hε.le
 
-/-- Renaming the palette along an equivalence preserves `IsRegularPair`. -/
+/-- Renaming the palette along an equivalence preserves {name}`IsRegularPair`. -/
 @[simp]
 theorem isRegularPair_relabel_iff {κ' : Type*} (e : κ ≃ κ') :
     (S.relabel e).IsRegularPair ε s t ↔ S.IsRegularPair ε s t := by
@@ -174,7 +190,7 @@ theorem isRegularPair_relabel_iff {κ' : Type*} (e : κ ≃ κ') :
   · simpa only [pairColorDensity_relabel, e.symm_apply_apply] using h (e c) s' hs' t' ht' hs ht
   · simpa only [pairColorDensity_relabel] using h (e.symm c) s' hs' t' ht' hs ht
 
-/-- Renaming the palette along an equivalence preserves `IsRegularPair`. -/
+/-- Renaming the palette along an equivalence preserves {name}`IsRegularPair`. -/
 theorem IsRegularPair.relabel {κ' : Type*} (h : S.IsRegularPair ε s t) (e : κ ≃ κ') :
     (S.relabel e).IsRegularPair ε s t :=
   (isRegularPair_relabel_iff e).2 h
@@ -183,9 +199,10 @@ section Discrepancy
 
 variable [DecidableEq κ] {s' t' : Finset V} {c : κ}
 
-/-- **Rectangle discrepancy of a regular pair.** If `(s, t)` is an `ε`-regular pair of disjoint
-sets, then for all `s' ⊆ s` and `t' ⊆ t` the number of pairs of color `c` in `s' ×ˢ t'` is within
-`ε |s| |t|` of the count `d_c(s, t) |s'| |t'|` predicted by the density of `c` on `(s, t)`. -/
+/-- *Rectangle discrepancy of a regular pair.* If $`(s, t)` is an {lean}`ε`-regular pair of disjoint
+sets, then for all $`s' \subseteq s` and $`t' \subseteq t` the number of pairs of color {lean}`c` in
+{lean}`s' ×ˢ t'` is within $`\varepsilon |s| |t|` of the count $`d_c(s, t) |s'| |t'|` predicted by
+the density of {lean}`c` on $`(s, t)`. -/
 theorem IsRegularPair.abs_card_filter_colorOfPair_sub_le (h : S.IsRegularPair ε s t)
     (hst : Disjoint s t) (hs' : s' ⊆ s) (ht' : t' ⊆ t) :
     |(#{p ∈ s' ×ˢ t' | S.colorOfPair p.1 p.2 = some c} : ℝ) -
@@ -219,10 +236,10 @@ theorem IsRegularPair.abs_card_filter_colorOfPair_sub_le (h : S.IsRegularPair ε
     · rw [mul_assoc]
       exact mul_le_of_le_one_left (by positivity) hd₁
 
-/-- **Test-function discrepancy of a regular pair.** If `(s, t)` is an `ε`-regular pair of
-disjoint sets, then testing the deviation of the indicator of a color `c` from its density on
-`(s, t)` against functions `f` on `s` and `g` on `t` with values in `[0, 1]` gives at most
-`ε |s| |t|`. -/
+/-- *Test-function discrepancy of a regular pair.* If $`(s, t)` is an {lean}`ε`-regular pair of
+disjoint sets, then testing the deviation of the indicator of a color {lean}`c` from its density on
+$`(s, t)` against functions {lean}`f` on {lean}`s` and {lean}`g` on {lean}`t` with values in
+$`[0, 1]` gives at most $`\varepsilon |s| |t|`. -/
 theorem IsRegularPair.abs_sum_sum_mul_sub_le (h : S.IsRegularPair ε s t) (hst : Disjoint s t)
     (c : κ) {f g : V → ℝ} (hf₀ : ∀ x ∈ s, 0 ≤ f x) (hf₁ : ∀ x ∈ s, f x ≤ 1)
     (hg₀ : ∀ y ∈ t, 0 ≤ g y) (hg₁ : ∀ y ∈ t, g y ≤ 1) :
@@ -236,11 +253,12 @@ theorem IsRegularPair.abs_sum_sum_mul_sub_le (h : S.IsRegularPair ε s t) (hst :
   ring
 
 variable (S) in
-/-- **Coarse rectangle discrepancy from fine blocks.** Let `Q ≤ P` be finite partitions of `u`, and
-let `A, B ∈ P.parts` be coarse parts. If for `X ⊆ A`, `Y ⊆ B`, and a color `c`, every pair
-`(A', B')` of fine parts in `A` and `B` has count discrepancy at most `η * (#A' * #B')` around `d`
-on `(X ∩ A') ×ˢ (Y ∩ B')`, then `X ×ˢ Y` has count discrepancy at most `η * (#A * #B)` around
-`d`. -/
+/-- *Coarse rectangle discrepancy from fine blocks.* Let $`Q \le P` be finite partitions of
+{lean}`u`, and let {lean}`A ∈ P.parts ∧ B ∈ P.parts` be coarse parts. If for $`X \subseteq A`,
+$`Y \subseteq B`, and a color {lean}`c`, every pair $`(A', B')` of fine parts in {lean}`A` and
+{lean}`B` has count discrepancy at most {forward_lean}`η * (#A' * #B')` around {lean}`d` on
+$`(X \cap A') \times (Y \cap B')`, then {lean}`X ×ˢ Y` has count discrepancy at most
+{lean}`η * (#A * #B)` around {lean}`d`. -/
 theorem abs_card_filter_colorOfPair_sub_le_of_refines [DecidableEq V]
     {u : Finset V} {P Q : Finpartition u} (hQP : Q ≤ P)
     {A B : Finset V} (hA : A ∈ P.parts) (hB : B ∈ P.parts) {d η : ℝ}
@@ -297,9 +315,9 @@ theorem abs_card_filter_colorOfPair_sub_le_of_refines [DecidableEq V]
     B'.val B'.property ((Finpartition.refinementParent_eq_iff hQP).1 (mem_filter.1 hB').2)
 
 variable (S) in
-/-- Small rectangle count discrepancy on disjoint nonempty `(s, t)` around `p` implies both
-`|(pairColorDensity S c s t : ℝ) - p c| ≤ η` and `S.IsRegularPair θ s t` whenever
-`2 * η ≤ min 1 θ ^ 3` and `0 < θ`. -/
+/-- Small rectangle count discrepancy on disjoint nonempty $`(s, t)` around {lean}`p` implies both
+$`|\operatorname{pairColorDensity}(S, c, s, t) - p(c)| \le \eta` and {lean}`S.IsRegularPair θ s t`
+whenever {lean}`2 * η ≤ min 1 θ ^ 3` and $`0 < \theta`. -/
 theorem isRegularPair_of_abs_card_filter_colorOfPair_sub_le (hst : Disjoint s t) (hs : s.Nonempty)
     (ht : t.Nonempty) {p : κ → ℝ} {η θ : ℝ} (hθ : 0 < θ) (hη : 2 * η ≤ min 1 θ ^ 3)
     (hrect : ∀ c, ∀ s' ⊆ s, ∀ t' ⊆ t,
@@ -358,16 +376,16 @@ namespace PairSkeleton3
 
 variable [Fintype V] [DecidableEq V] (S : PairSkeleton3 κ V) {ε ε' : ℝ}
 
-/-- The lower skeleton is `ε`-regular when every ordered pair of its vertex cells, including a
-cell paired with itself, is `ε`-regular for its pair colors. The test subsets range over the
+/-- The lower skeleton is {lean}`ε`-regular when every ordered pair of its vertex cells, including a
+cell paired with itself, is {lean}`ε`-regular for its pair colors. The test subsets range over the
 subsets of the actual cells, tying pair regularity to the skeleton. -/
 def IsPairColorRegular (ε : ℝ) : Prop :=
   ∀ A ∈ S.vertexPart.parts, ∀ B ∈ S.vertexPart.parts, S.pairColors.IsRegularPair ε A B
 
 variable {S}
 
-/-- Unfolded form of `PairSkeleton3.IsPairColorRegular`: for every color and every ordered pair
-of vertex cells, the color density is stable on all large enough subcells. -/
+/-- Unfolded form of {name}`PairSkeleton3.IsPairColorRegular`: for every color and every ordered
+pair of vertex cells, the color density is stable on all large enough subcells. -/
 theorem isPairColorRegular_iff : S.IsPairColorRegular ε ↔
     ∀ c, ∀ A ∈ S.vertexPart.parts, ∀ B ∈ S.vertexPart.parts, ∀ A' ⊆ A, ∀ B' ⊆ B,
       ε * #A ≤ #A' → ε * #B ≤ #B' →
@@ -386,7 +404,7 @@ theorem IsPairColorRegular.mono (h : S.IsPairColorRegular ε) (hε : ε ≤ ε')
     S.IsPairColorRegular ε' :=
   fun A hA B hB => (h A hA B hB).mono hε
 
-/-- Every lower skeleton is `ε`-regular once `1 ≤ ε`. -/
+/-- Every lower skeleton is {lean}`ε`-regular once $`1 \le \varepsilon`. -/
 theorem isPairColorRegular_of_one_le (hε : 1 ≤ ε) : S.IsPairColorRegular ε :=
   fun _ _ _ _ => PairColorSystem.isRegularPair_of_one_le hε
 
@@ -397,7 +415,8 @@ theorem IsPairColorRegular.nonneg [Nonempty κ] [Nonempty V] (h : S.IsPairColorR
   obtain ⟨A, hA⟩ := S.vertexPart.parts_nonempty univ_nonempty.ne_empty
   exact (h A hA A hA).nonneg
 
-/-- A lower skeleton whose vertex cells are the singletons is `ε`-regular for every `ε > 0`. -/
+/-- A lower skeleton whose vertex cells are the singletons is {lean}`ε`-regular for every
+$`\varepsilon > 0`. -/
 theorem isPairColorRegular_bot (hε : 0 < ε) (C : PairColorSystem κ V) :
     (⟨⊥, C⟩ : PairSkeleton3 κ V).IsPairColorRegular ε := by
   intro A hA B hB
@@ -406,12 +425,13 @@ theorem isPairColorRegular_bot (hε : 0 < ε) (C : PairColorSystem κ V) :
   exact PairColorSystem.isRegularPair_singleton hε u v
 
 variable (S) in
-/-- Lower-skeleton regularity for an error schedule `F : ℕ → ℝ`: pair-color regularity at the
-parameter `F` takes at the lower complexity, the number of vertex cells plus the palette size. -/
+/-- Lower-skeleton regularity for an error schedule $`F : \mathbb{N} \to \mathbb{R}`: pair-color
+regularity at the parameter {lean}`F` takes at the lower complexity, the number of vertex cells plus
+the palette size. -/
 def LowerSkeletonRegular [Fintype κ] (F : ℕ → ℝ) : Prop :=
   S.IsPairColorRegular (F (#S.vertexPart.parts + Fintype.card κ))
 
-/-- Unfolded form of `PairSkeleton3.LowerSkeletonRegular`. -/
+/-- Unfolded form of {name}`PairSkeleton3.LowerSkeletonRegular`. -/
 theorem lowerSkeletonRegular_iff [Fintype κ] {F : ℕ → ℝ} :
     S.LowerSkeletonRegular F ↔ S.IsPairColorRegular (F (#S.vertexPart.parts + Fintype.card κ)) :=
   Iff.rfl
@@ -448,7 +468,7 @@ theorem isPairColorRegular_relabel_iff {κ' : Type*} (e : κ ≃ κ') :
     (S.relabel e).IsPairColorRegular ε ↔ S.IsPairColorRegular ε := by
   simp [IsPairColorRegular]
 
-/-- Renaming the palette along an equivalence preserves `IsPairColorRegular`. -/
+/-- Renaming the palette along an equivalence preserves {name}`IsPairColorRegular`. -/
 theorem IsPairColorRegular.relabel {κ' : Type*} (h : S.IsPairColorRegular ε) (e : κ ≃ κ') :
     (S.relabel e).IsPairColorRegular ε :=
   (isPairColorRegular_relabel_iff e).2 h
@@ -460,7 +480,7 @@ theorem lowerSkeletonRegular_relabel_iff {κ' : Type*} [Fintype κ] [Fintype κ'
     (S.relabel e).LowerSkeletonRegular F ↔ S.LowerSkeletonRegular F := by
   simp [LowerSkeletonRegular, Fintype.card_congr e]
 
-/-- Renaming the palette along an equivalence preserves `LowerSkeletonRegular`. -/
+/-- Renaming the palette along an equivalence preserves {name}`LowerSkeletonRegular`. -/
 theorem LowerSkeletonRegular.relabel {κ' : Type*} [Fintype κ] [Fintype κ'] {F : ℕ → ℝ}
     (h : S.LowerSkeletonRegular F) (e : κ ≃ κ') :
     (S.relabel e).LowerSkeletonRegular F :=

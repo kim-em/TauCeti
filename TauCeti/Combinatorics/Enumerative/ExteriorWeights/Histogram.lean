@@ -11,12 +11,15 @@ public import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Algebra.Ring.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight histograms for exterior powers
 
-Partition the indices by their integer weights. If a subset selects `h j`
-indices of weight `j`, it has one independent choice of a subset of that
+Partition the indices by their integer weights. If a subset selects $`h(j)`
+indices of weight $`j`, it has one independent choice of a subset of that
 cardinality in each fiber. Summing the resulting products of binomial
 coefficients gives the multiplicity of an exterior weight. This is the binomial
 count in Lawrence and Sawin, *The Shafarevich conjecture for hypersurfaces in
@@ -172,7 +175,7 @@ private theorem weightPart_joinWeightParts (w : Fin m → ℤ)
     have hj := mem_weightFiber.mp (hp j hi)
     exact ⟨by rwa [indexWeight_eq_iff.mpr hj], hj⟩
 
-/-- The number of subsets with histogram `h` is the product, over the distinct weights,
+/-- The number of subsets with histogram {lean}`h` is the product, over the distinct weights,
 of the binomial coefficients counting the choices in each weight fiber. -/
 theorem card_filter_weightHistogram_eq (w : Fin m → ℤ) (h : WeightHistogram w) :
     (Finset.univ.filter fun s => weightHistogram w s = h).card =
@@ -200,9 +203,9 @@ theorem card_filter_weightHistogram_eq (w : Fin m → ℤ) (h : WeightHistogram 
         exact (Finset.mem_powersetCard.mp (hmem j)).2
     _ = _ := by simp [choices]
 
-/-- The binomial product counts the subsets with one specified histogram `h` at its
+/-- The binomial product counts the subsets with one specified histogram {lean}`h` at its
 reconstructed degree and weight. Summing these counts over all histograms with those totals
-gives the exterior weight multiplicity in `wedgeMultiplicity_eq_sum_histograms`. -/
+gives the exterior weight multiplicity in {forward}`wedgeMultiplicity_eq_sum_histograms`. -/
 theorem card_powersetCard_filter_weightHistogram_eq (w : Fin m → ℤ) (h : WeightHistogram w)
     {k : ℕ} {t : ℤ} (hk : (∑ j, (h j : ℕ)) = k) (ht : (∑ j, (h j : ℤ) * j.val) = t) :
     ((Finset.univ.powersetCard k).filter (fun s ↦ (∑ i ∈ s, w i) = t ∧
@@ -228,8 +231,9 @@ theorem exists_weightHistogram_eq (w : Fin m → ℤ) (u : WeightHistogram w) :
   obtain ⟨s, hs⟩ := Finset.card_pos.mp hpos
   exact ⟨s, (Finset.mem_filter.mp hs).2⟩
 
-/-- The multiplicity of weight `t` in the `k`th exterior power is the sum over histograms
-of total occupancy `k` and total weight `t`. Each fiber contributes a binomial coefficient. -/
+/-- The multiplicity of weight {lean}`t` in the {lean}`k`th exterior power is the sum over
+histograms of total occupancy {lean}`k` and total weight {lean}`t`. Each fiber contributes a
+binomial coefficient. -/
 theorem wedgeMultiplicity_eq_sum_histograms (w : Fin m → ℤ) (k : ℕ) (t : ℤ) :
     wedgeMultiplicity w k t =
       ∑ h : WeightHistogram w with (∑ j, (h j : ℕ)) = k ∧ (∑ j, (h j : ℤ) * j.val) = t,

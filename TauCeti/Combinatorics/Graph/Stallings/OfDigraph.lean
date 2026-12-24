@@ -8,14 +8,18 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 public import TauCeti.Combinatorics.Graph.Serre.Core
 public import TauCeti.Combinatorics.Graph.Serre.OfEnds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled graphs presented by their positive edges
 
 A based labelled graph is usually drawn as a directed graph whose edges carry letters of the
-alphabet: each drawn edge stands for a dart reading its letter and for the reverse dart reading
-the inverse letter. `StallingsGraph.ofDigraph` builds the based labelled Serre graph of such a
-picture from the family of drawn edges, with loops and parallel edges allowed.
+alphabet: each drawn edge stands for a dart reading its letter and for the reverse dart reading the
+inverse letter. {forward (full := TauCeti.StallingsGraph.ofDigraph)}`StallingsGraph.ofDigraph`
+builds the based labelled Serre graph of such a picture from the family of drawn edges, with loops
+and parallel edges allowed.
 
 Foldedness of the result is the condition on the picture that no vertex is the origin of two
 edges with the same letter, nor the terminus of two edges with the same letter. The graph is a
@@ -24,7 +28,7 @@ reduced loop at the base.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 2, Definitions 2.1 and 2.3.
 -/
 
@@ -34,10 +38,11 @@ namespace TauCeti.StallingsGraph
 
 variable {α V ι : Type*} (base : V) (src tgt : ι → V) (label : ι → α)
 
-/-- The based labelled graph with vertices `V` and one edge for each `i : ι`, running from
-`src i` to `tgt i` and reading the letter `label i`. Its darts are the pairs `(i, true)`, the
-edge `i` traversed forwards, and `(i, false)`, the same edge traversed backwards and reading
-the inverse letter. The underlying graph is `SerreGraph.ofEnds src tgt`. -/
+/-- The based labelled graph with vertices {lean}`V` and one edge for each $`i : \iota`, running
+from $`\operatorname{src}(i)` to $`\operatorname{tgt}(i)` and reading the letter
+{forward_lean}`label i`. Its darts are the pairs {forward_lean}`(i, true)`, the edge $`i` traversed
+forwards, and {forward_lean}`(i, false)`, the same edge traversed backwards and reading the inverse
+letter. The underlying graph is {lean}`SerreGraph.ofEnds src tgt`. -/
 abbrev ofDigraph : StallingsGraph α where
   graph := SerreGraph.ofEnds src tgt
   base := base

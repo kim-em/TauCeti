@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import TauCeti.Combinatorics.Graph.Connectivity.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potts and Fortuin–Kasteleyn partition functions
 
-For a finite multigraph with edge weights in a commutative semiring, `Graph.pottsPartition`
-sums over vertex colourings, and `Graph.fkPartition` sums over spanning edge restrictions
-using `Graph.componentCount`. The finite Fortuin–Kasteleyn expansion
-`Graph.pottsPartition_eq_fkPartition` relates the two sums at a natural number of colours.
+For a finite multigraph with edge weights in a commutative semiring, {forward}`Graph.pottsPartition`
+sums over vertex colourings, and {forward}`Graph.fkPartition` sums over spanning edge restrictions
+using {name}`Graph.componentCount`. The finite Fortuin–Kasteleyn expansion
+{forward}`Graph.pottsPartition_eq_fkPartition` relates the two sums at a natural number of colours.
 
 ## References
 
@@ -29,8 +32,8 @@ namespace Graph
 variable {V E R : Type*} [CommSemiring R] (G : Graph V E)
 
 open scoped Classical in
-/-- The Potts partition function with `q` colours and edge weights `v`. An edge contributes
-`1 + v e` when its endpoints have equal colours, and `1` otherwise. -/
+/-- The Potts partition function with {lean}`q` colours and edge weights {lean}`v`. An edge
+contributes $`1 + v(e)` when its endpoints have equal colours, and $`1` otherwise. -/
 noncomputable def pottsPartition [Fintype V(G)] [Fintype E(G)] (q : ℕ) (v : E(G) → R) : R :=
   ∑ σ : V(G) → Fin q, ∏ e : E(G),
     (1 + if ∀ x y : V(G), G.IsLink e x y → σ x = σ y then v e else 0)
@@ -42,8 +45,8 @@ theorem pottsPartition_def [Fintype V(G)] [Fintype E(G)] (q : ℕ) (v : E(G) →
       (1 + if ∀ x y : V(G), G.IsLink e x y → σ x = σ y then v e else 0) := by
   rw [pottsPartition]
 
-/-- The Fortuin–Kasteleyn partition function, with a weight `Q` per component of the
-spanning edge restriction and weight `v e` per retained edge. For graphs with finitely many
+/-- The Fortuin–Kasteleyn partition function, with a weight {lean}`Q` per component of the
+spanning edge restriction and weight $`v(e)` per retained edge. For graphs with finitely many
 vertices, the exponent counts all components, including isolated vertices. -/
 noncomputable def fkPartition [Fintype E(G)] (Q : R) (v : E(G) → R) : R :=
   ∑ A : Finset E(G), Q ^ (G.restrict (Subtype.val '' (A : Set E(G)))).componentCount *

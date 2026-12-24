@@ -10,72 +10,102 @@ public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance
 import TauCeti.MeasureTheory.Measure.UnitIntervalMap
 import TauCeti.Combinatorics.DenseGraphLimits.AEEqFun.Basic
 import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The map form of the cut distance, and its agreement with the coupling form
 
-The **map form** of the cut distance is the classical one: read both graphons on the canonical
-carrier `(I, volume)` through measure-preserving maps, and take the infimum of the cut norm of the
-difference of the two pullbacks,
+The *map form* of the cut distance is the classical one: read both graphons on the canonical carrier
+$`(I, \operatorname{volume})` through measure-preserving maps, and take the infimum of the cut norm
+of the difference of the two pullbacks,
 
-`δ□ᵐᵃᵖ(U, W) = inf { ‖U ∘ (f × f) − W ∘ (g × g)‖□ | f : I → Ω₁, g : I → Ω₂ measure preserving }`.
+$`\delta_\square^{\mathrm{map}}(U, W) = \inf \{ \|U \circ (f \times f) - W \circ (g \times g)\|_\square \mid f : I \to \Omega_1,\ g : I \to \Omega_2 \text{ measure preserving} \}`.
 
-The main result is that it agrees with the coupling-primary `cutDist` over standard Borel carriers,
-`cutDist_eq_cutDistPullback`. This is the design equivalence that justifies taking the coupling
-form as primary: nothing is lost by doing so, since on the carriers where the classical definition
-is usually stated the two numbers are equal.
+The main result is that it agrees with the coupling-primary
+{name (full := TauCeti.DenseGraphLimits.cutDist)}`cutDist` over standard Borel carriers,
+{forward (full := TauCeti.DenseGraphLimits.cutDist_eq_cutDistPullback)}`cutDist_eq_cutDistPullback`.
+This is the design equivalence that justifies taking the coupling form as primary: nothing is lost
+by doing so, since on the carriers where the classical definition is usually stated the two numbers
+are equal.
 
-**Atoms are allowed.** No atomless hypothesis appears on either carrier, and none is needed. The
-inequality `cutDistPullback ≤ cutDist` turns a coupling into a pair of maps by pushing `(I, volume)`
-forward onto the coupling itself — a probability measure on the standard Borel space `Ω₁ × Ω₂` —
-and `exists_measurePreserving_from_unitInterval` (Janson, Thm A.9) does that with no atomless
-hypothesis. That is the whole content of the harder direction: an *arbitrary* coupling, however
-atomic, is realized by a pair of measure-preserving maps out of `(I, volume)`, because the pair of
-projections of such a realization has the coupling as its joint law. The companion
-`CutMetric.Pullback.Validation` module evaluates the map form through the equivalence at a
-point-mass coupling, at finitely atomic ones, and at ones mixing an atomic with a continuous
-direction; these regressions are what the absence of an atomless hypothesis buys, and each fails to
-typecheck for any formulation that assumes one.
+*Atoms are allowed.* No atomless hypothesis appears on either carrier, and none is needed. The
+inequality {forward}`TauCeti.DenseGraphLimits.cutDistPullback` ≤
+{name}`TauCeti.DenseGraphLimits.cutDist` turns a coupling into a pair of maps by pushing
+$`(I, \operatorname{volume})` forward onto the coupling itself — a probability measure on the
+standard Borel space $`\Omega_1 \times \Omega_2` — and
+{name (full := MeasureTheory.Measure.exists_measurePreserving_from_unitInterval)}`exists_measurePreserving_from_unitInterval`
+(Janson, Thm A.9) does that with no atomless hypothesis. That is the whole content of the harder
+direction: an _arbitrary_ coupling, however atomic, is realized by a pair of measure-preserving maps
+out of $`(I, \operatorname{volume})`, because the pair of projections of such a realization has the
+coupling as its joint law. The companion Pullback validation module evaluates the map form through
+the equivalence at a point-mass coupling, at finitely atomic ones, and at ones mixing an atomic with
+a continuous direction; these regressions are what the absence of an atomless hypothesis buys, and
+each fails to typecheck for any formulation that assumes one.
 
-**Why the easy direction is easy.** A pair of measure-preserving maps `f, g` out of a common
-carrier pushes that carrier forward to a coupling along `x ↦ (f x, g x)`, and the overlaid
-difference along that coupling pulls back to the plain difference of pullbacks — this is
-`cutDist_le_cutNorm_sub_of_measurePreserving`, already available on an arbitrary common carrier.
-Specializing it to `(I, volume)` gives `cutDist ≤ cutDistPullback` outright.
+*Why the easy direction is easy.* A pair of measure-preserving maps $`f, g` out of a common carrier
+pushes that carrier forward to a coupling along $`x \mapsto (f x, g x)`, and the overlaid difference
+along that coupling pulls back to the plain difference of pullbacks — this is
+{name (full := TauCeti.DenseGraphLimits.cutDist_le_cutNorm_sub_of_measurePreserving)}`cutDist_le_cutNorm_sub_of_measurePreserving`,
+already available on an arbitrary common carrier. Specializing it to $`(I, \operatorname{volume})`
+gives {name}`TauCeti.DenseGraphLimits.cutDist` ≤ {forward}`TauCeti.DenseGraphLimits.cutDistPullback`
+outright.
 
-**The junk value.** `cutDistPullback` is an infimum over a set of reals that is empty when a
-carrier receives no measure-preserving map from `(I, volume)` at all, and then it is `0` by the
-`sInf` convention. The elimination rules — and `cutDist_le_cutDistPullback` through them — carry
-standard Borel hypotheses on the two carriers that rule this out (`pullbackCutNorms_nonempty`);
-`cutDistPullback_le_cutDist` runs the other way and only needs the product carrier standard Borel,
-which is where it applies Thm A.9. The range and common-carrier bounds hold with no such hypothesis
-at all: in the empty case they reduce to the corresponding fact about `0`, and in the nonempty case
-any witness supplies the required upper bound.
+*The junk value.* {forward (full := TauCeti.DenseGraphLimits.cutDistPullback)}`cutDistPullback` is
+an infimum over a set of reals that is empty when a carrier receives no measure-preserving map from
+$`(I, \operatorname{volume})` at all, and then it is $`0` by the {name}`sInf` convention. The
+elimination rules — and
+{forward (full := TauCeti.DenseGraphLimits.cutDist_le_cutDistPullback)}`cutDist_le_cutDistPullback`
+through them — carry standard Borel hypotheses on the two carriers that rule this out
+({forward}`TauCeti.DenseGraphLimits.pullbackCutNorms_nonempty`);
+{forward (full := TauCeti.DenseGraphLimits.cutDistPullback_le_cutDist)}`cutDistPullback_le_cutDist`
+runs the other way and only needs the product carrier standard Borel, which is where it applies Thm
+A.9. The range and common-carrier bounds hold with no such hypothesis at all: in the empty case they
+reduce to the corresponding fact about $`0`, and in the nonempty case any witness supplies the
+required upper bound.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.cutDistPullback` — the infimum, over pairs of measure-preserving maps
-  from `(I, volume)` to the two carriers, of the cut norm of the difference of the two pullbacks.
+* {forward}`TauCeti.DenseGraphLimits.cutDistPullback` — the infimum, over pairs of
+  measure-preserving maps from $`(I, \operatorname{volume})` to the two carriers, of the cut norm of
+  the difference of the two pullbacks.
 
 ## Main results
 
-* `cutDist_eq_cutDistPullback` — **the coupling and map forms of the cut distance agree** over
-  standard Borel carriers, atoms allowed; it is `cutDist_le_cutDistPullback` and
-  `cutDistPullback_le_cutDist` together;
-* `cutDistPullback_le` and `le_cutDistPullback` are the introduction and elimination rules for the
-  infimum, and `exists_measurePreserving_cutNorm_sub_lt` produces a pair of maps beating any strict
-  upper bound; `cutDistPullback_def` spells the defining infimum out in public terms;
-* `cutDistPullback_comm` is symmetry, and holds with no hypothesis on either carrier;
-* `cutDistPullback_congr_ae_left` and `cutDistPullback_congr_ae_right`: the map form only sees the
-  almost-everywhere class of each graphon, again with no hypothesis on either carrier;
-* `cutDistPullback_nonneg`, `cutDistPullback_le_one`, `cutDistPullback_self` and
-  `cutDistPullback_le_cutNorm_sub` are the range and the same-carrier bounds.
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_eq_cutDistPullback)}`cutDist_eq_cutDistPullback`
+  — *the coupling and map forms of the cut distance agree* over standard Borel carriers, atoms
+  allowed; it is
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_le_cutDistPullback)}`cutDist_le_cutDistPullback`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_le_cutDist)}`cutDistPullback_le_cutDist`
+  together;
+* {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_le)}`cutDistPullback_le` and
+  {forward (full := TauCeti.DenseGraphLimits.le_cutDistPullback)}`le_cutDistPullback` are the
+  introduction and elimination rules for the infimum, and
+  {forward (full := TauCeti.DenseGraphLimits.exists_measurePreserving_cutNorm_sub_lt)}`exists_measurePreserving_cutNorm_sub_lt`
+  produces a pair of maps beating any strict upper bound;
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_def)}`cutDistPullback_def` spells the
+  defining infimum out in public terms;
+* {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_comm)}`cutDistPullback_comm` is
+  symmetry, and holds with no hypothesis on either carrier;
+* {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_congr_ae_left)}`cutDistPullback_congr_ae_left`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_congr_ae_right)}`cutDistPullback_congr_ae_right`:
+  the map form only sees the almost-everywhere class of each graphon, again with no hypothesis on
+  either carrier;
+* {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_nonneg)}`cutDistPullback_nonneg`,
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_le_one)}`cutDistPullback_le_one`,
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_self)}`cutDistPullback_self` and
+  {forward (full := TauCeti.DenseGraphLimits.cutDistPullback_le_cutNorm_sub)}`cutDistPullback_le_cutNorm_sub`
+  are the range and the same-carrier bounds.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
-  (2013), Thm 6.9 (the two forms agree) with Thm A.9 (the transport from `(I, volume)`).
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §8.2.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
+  (2013), Thm 6.9 (the two forms agree) with Thm A.9 (the transport from
+  $`(I, \operatorname{volume})`).
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §8.2.
 -/
 
 public section
@@ -94,12 +124,14 @@ variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
 variable {μ₁ : Measure Ω₁} {μ₂ : Measure Ω₂} [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
 
 /-- The set of cut norms of the difference of the two pullbacks, one for each pair of
-measure-preserving maps from `(I, volume)` to the two carriers. The map form of the cut distance is
-its infimum.
+measure-preserving maps from $`(I, \operatorname{volume})` to the two carriers. The map form of the
+cut distance is its infimum.
 
-Bounded below by `0` through `nonneg_of_mem_pullbackCutNorms`, and nonempty over standard Borel
-carriers by `pullbackCutNorms_nonempty`; both facts are needed by the `csInf` rules, and are stated
-once here rather than unfolded at each use. -/
+Bounded below by $`0` through {forward}`TauCeti.DenseGraphLimits.nonneg_of_mem_pullbackCutNorms`,
+and nonempty over standard Borel carriers by
+{forward}`TauCeti.DenseGraphLimits.pullbackCutNorms_nonempty`; both facts are needed by the
+conditionally complete infimum ({name}`csInf_le`, {name}`le_csInf`) rules, and are stated once here
+rather than unfolded at each use. -/
 private def pullbackCutNorms (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : Set ℝ :=
   {r | ∃ (f : I → Ω₁) (g : I → Ω₂) (hf : MeasurePreserving f volume μ₁)
       (hg : MeasurePreserving g volume μ₂),
@@ -127,26 +159,27 @@ private theorem nonneg_of_mem_pullbackCutNorms {U : Graphon Ω₁ μ₁} {W : Gr
   obtain ⟨f, g, hf, hg, rfl⟩ := hr
   exact cutNorm_nonneg volume _
 
-/-- The set of pulled-back cut norms is bounded below by `0`. -/
+/-- The set of pulled-back cut norms is bounded below by $`0`. -/
 private theorem bddBelow_pullbackCutNorms (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     BddBelow (pullbackCutNorms U W) :=
   ⟨0, fun _ hr => nonneg_of_mem_pullbackCutNorms hr⟩
 
-/-- **The map form of the cut distance**: the infimum, over measure-preserving maps from the
-canonical carrier `(I, volume)` to each of `(Ω₁, μ₁)` and `(Ω₂, μ₂)`, of the cut norm of the
-difference of the two pullbacks.
+/-- *The map form of the cut distance*: the infimum, over measure-preserving maps from the canonical
+carrier $`(I, \operatorname{volume})` to each of $`(\Omega_1, \mu_1)` and $`(\Omega_2, \mu_2)`, of
+the cut norm of the difference of the two pullbacks.
 
-This is the classical definition. Over standard Borel carriers it agrees with the
-coupling-primary `cutDist` (`cutDist_eq_cutDistPullback`); off them it can be a junk `0`, since the
+This is the classical definition. Over standard Borel carriers it agrees with the coupling-primary
+{name}`cutDist` ({forward}`cutDist_eq_cutDistPullback`); off them it can be a junk $`0`, since the
 infimum is then taken over an empty set. -/
 def cutDistPullback (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : ℝ := sInf (pullbackCutNorms U W)
 
 /-- The defining infimum of the map form of the cut distance, with its index set spelled out in
 public terms: the cut norms of the differences of the two pullbacks, one for each pair of
-measure-preserving maps out of `(I, volume)`.
+measure-preserving maps out of $`(I, \operatorname{volume})`.
 
-Ordinary use should go through `cutDistPullback_le` and `le_cutDistPullback` instead; this is the
-escape hatch for a goal that has to be stated or rewritten at the infimum itself. -/
+Ordinary use should go through {forward}`cutDistPullback_le` and {forward}`le_cutDistPullback`
+instead; this is the escape hatch for a goal that has to be stated or rewritten at the infimum
+itself. -/
 theorem cutDistPullback_def (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     cutDistPullback U W =
       sInf {r | ∃ (f : I → Ω₁) (g : I → Ω₂) (hf : MeasurePreserving f volume μ₁)
@@ -178,8 +211,8 @@ theorem le_cutDistPullback [StandardBorelSpace Ω₁] [StandardBorelSpace Ω₂]
     exact h f g hf hg)
 
 /-- Any strict upper bound on the map form of the cut distance is beaten by some pair of
-measure-preserving maps. This is the form in which a `cutDistPullback` hypothesis is used: it turns
-an infimum into an explicit pair of maps. -/
+measure-preserving maps. This is the form in which a {name}`cutDistPullback` hypothesis is used: it
+turns an infimum into an explicit pair of maps. -/
 theorem exists_measurePreserving_cutNorm_sub_lt [StandardBorelSpace Ω₁] [StandardBorelSpace Ω₂]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) {c : ℝ} (h : cutDistPullback U W < c) :
     ∃ (f : I → Ω₁) (g : I → Ω₂) (hf : MeasurePreserving f volume μ₁)
@@ -192,7 +225,7 @@ theorem exists_measurePreserving_cutNorm_sub_lt [StandardBorelSpace Ω₁] [Stan
   exact ⟨f, g, hf, hg, hlt⟩
 
 /-- Exchanging the roles of the two maps negates the difference of the pullbacks, and the cut norm
-is even, so each pulled-back cut norm for `U, W` is one for `W, U`. -/
+is even, so each pulled-back cut norm for $`U, W` is one for $`W, U`. -/
 private theorem pullbackCutNorms_subset_comm (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     pullbackCutNorms U W ⊆ pullbackCutNorms W U := by
   rintro r ⟨f, g, hf, hg, rfl⟩
@@ -207,8 +240,8 @@ private theorem pullbackCutNorms_comm (U : Graphon Ω₁ μ₁) (W : Graphon Ω�
 
 /-- The map form of the cut distance is symmetric.
 
-No hypothesis is needed: the two infima are taken over *the same* set of reals, since a pair
-`(f, g)` for `(U, W)` is a pair `(g, f)` for `(W, U)` with the same value. -/
+No hypothesis is needed: the two infima are taken over _the same_ set of reals, since a pair
+$`(f, g)` for $`(U, W)` is a pair $`(g, f)` for $`(W, U)` with the same value. -/
 theorem cutDistPullback_comm (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     cutDistPullback U W = cutDistPullback W U := by
   rw [cutDistPullback, cutDistPullback, pullbackCutNorms_comm]
@@ -223,7 +256,7 @@ theorem cutDistPullback_nonneg (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ�
 
 /-! ### Almost-everywhere invariance -/
 
-/-- **The map form of the cut distance only sees the a.e. class of its left argument**, on
+/-- *The map form of the cut distance only sees the a.e. class of its left argument*, on
 arbitrary probability carriers. -/
 theorem cutDistPullback_congr_ae_left {U U' : Graphon Ω₁ μ₁} {W : Graphon Ω₂ μ₂}
     (h : ∀ᵐ p ∂(μ₁.prod μ₁), U p.1 p.2 = U' p.1 p.2) :
@@ -249,7 +282,7 @@ theorem cutDistPullback_congr_ae_left {U U' : Graphon Ω₁ μ₁} {W : Graphon 
   · exact ⟨f, g, hf, hg, (hcut f g hf hg).symm⟩
   · exact ⟨f, g, hf, hg, hcut f g hf hg⟩
 
-/-- **The map form of the cut distance only sees the a.e. class of its right argument**, on
+/-- *The map form of the cut distance only sees the a.e. class of its right argument*, on
 arbitrary probability carriers. -/
 theorem cutDistPullback_congr_ae_right {U : Graphon Ω₁ μ₁} {W W' : Graphon Ω₂ μ₂}
     (h : ∀ᵐ p ∂(μ₂.prod μ₂), W p.1 p.2 = W' p.1 p.2) :
@@ -259,24 +292,25 @@ theorem cutDistPullback_congr_ae_right {U : Graphon Ω₁ μ₁} {W W' : Graphon
 
 /-! ### The two forms agree -/
 
-/-- **A pair of measure-preserving maps bounds the cut distance from above.** This is the easy half
-of `cutDist_eq_cutDistPullback`: the graph of `(f, g)` pushes `volume` forward to a coupling, along
-which the overlaid difference is exactly the difference of the two pullbacks. -/
+/-- *A pair of measure-preserving maps bounds the cut distance from above.* This is the easy half of
+{forward}`cutDist_eq_cutDistPullback`: the graph of $`(f, g)` pushes {name}`volume` forward to a
+coupling, along which the overlaid difference is exactly the difference of the two pullbacks. -/
 theorem cutDist_le_cutDistPullback [StandardBorelSpace Ω₁] [StandardBorelSpace Ω₂]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : cutDist U W ≤ cutDistPullback U W :=
   le_cutDistPullback U W fun _ _ hf hg => cutDist_le_cutNorm_sub_of_measurePreserving U W hf hg
 
-/-- **Every coupling is realized by a pair of measure-preserving maps.** This is the substance of
-`cutDist_eq_cutDistPullback`.
+/-- *Every coupling is realized by a pair of measure-preserving maps.* This is the substance of
+{forward}`cutDist_eq_cutDistPullback`.
 
-A coupling `π` of `μ₁` and `μ₂` is a probability measure on `Ω₁ × Ω₂`, so Janson's Thm A.9 gives a
-measure-preserving `h : I → Ω₁ × Ω₂`. Its two coordinates are measure preserving onto the two
-carriers, and `h` is their pairing, so the overlaid difference along `π` pulls back along `h` to the
-difference of the two pullbacks. No atomless hypothesis enters: `π` may be a point mass.
+A coupling $`\pi` of {lean}`μ₁` and {lean}`μ₂` is a probability measure on
+$`\Omega_1 \times \Omega_2`, so Janson's Thm A.9 gives a measure-preserving
+$`h : I \to \Omega_1 \times \Omega_2`. Its two coordinates are measure preserving onto the two
+carriers, and $`h` is their pairing, so the overlaid difference along $`\pi` pulls back along $`h`
+to the difference of the two pullbacks. No atomless hypothesis enters: $`\pi` may be a point mass.
 
 Only the product carrier is assumed standard Borel, which is all Thm A.9 is applied to here; when
-both factors are standard Borel — the hypotheses of `cutDist_eq_cutDistPullback` — the instance is
-synthesized from them. -/
+both factors are standard Borel — the hypotheses of {forward}`cutDist_eq_cutDistPullback` — the
+instance is synthesized from them. -/
 theorem cutDistPullback_le_cutDist [StandardBorelSpace (Ω₁ × Ω₂)]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : cutDistPullback U W ≤ cutDist U W := by
   refine le_cutDist U W fun π hπ => ?_
@@ -287,18 +321,18 @@ theorem cutDistPullback_le_cutDist [StandardBorelSpace (Ω₁ × Ω₂)]
   refine (cutDistPullback_le U W hf hg).trans_eq ?_
   exact (cutNorm_overlayDiff_map_prodMk U W hf.measurable hg.measurable hh).symm
 
-/-- **The coupling and map forms of the cut distance agree**, over standard Borel carriers, with
+/-- *The coupling and map forms of the cut distance agree*, over standard Borel carriers, with
 atoms allowed.
 
 This is the design equivalence behind the coupling-primary definition: the classical
 measure-preserving-map infimum is not more general, so nothing is lost by taking the cross-carrier
 coupling form — which needs no hypothesis even to be stated — as the primary object. In particular
-the whole `cutDist` API transfers to `cutDistPullback` over standard Borel carriers. -/
+the whole {name}`cutDist` API transfers to {name}`cutDistPullback` over standard Borel carriers. -/
 theorem cutDist_eq_cutDistPullback [StandardBorelSpace Ω₁] [StandardBorelSpace Ω₂]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : cutDist U W = cutDistPullback U W :=
   le_antisymm (cutDist_le_cutDistPullback U W) (cutDistPullback_le_cutDist U W)
 
-/-- The map form of the cut distance is at most `1`. -/
+/-- The map form of the cut distance is at most $`1`. -/
 theorem cutDistPullback_le_one (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     cutDistPullback U W ≤ 1 := by
   by_cases h : (pullbackCutNorms U W).Nonempty
@@ -333,9 +367,9 @@ theorem cutDistPullback_self (U : Graphon Ω μ) : cutDistPullback U U = 0 := by
   · rw [cutDistPullback, Set.not_nonempty_iff_eq_empty.mp h, Real.sInf_empty]
 
 /-- On a common carrier the map form of the cut distance is at most the cut norm of the difference.
-As for `cutDist_le_cutNorm_sub`, the reverse inequality is false: a measure-preserving rearrangement
-of the carrier leaves the left-hand side at `0` while the right-hand side can be bounded away from
-it. -/
+As for {name}`cutDist_le_cutNorm_sub`, the reverse inequality is false: a measure-preserving
+rearrangement of the carrier leaves the left-hand side at $`0` while the right-hand side can be
+bounded away from it. -/
 theorem cutDistPullback_le_cutNorm_sub (U W : Graphon Ω μ) :
     cutDistPullback U W ≤ cutNorm μ (U.toSymmKernel - W.toSymmKernel) := by
   by_cases h : (pullbackCutNorms U W).Nonempty

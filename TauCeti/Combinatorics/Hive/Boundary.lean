@@ -13,46 +13,53 @@ import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clockwise hive boundaries and dominant-weight triples
 
-Clockwise edge differences along `A → B → C → A` define an ambient linear map
-`TauCeti.Hive.boundaryLinear` on `Hive.Vertex n → R` whose values telescope to zero
-(`TauCeti.Hive.sum_boundaryLinear`, `TauCeti.Hive.sum_boundary`) and decrease weakly along each
-side for any rhombus-concave labelling (`TauCeti.Hive.IsRhombusConcave.boundaryLinear_antitone`)
-and hence for any hive (`TauCeti.Hive.boundary_antitone`). Consequently, each side of an integer
-hive defines a `TauCeti.DominantWeight` (`TauCeti.Hive.boundaryWeight`), and a
-Littlewood–Richardson triple `(λ, μ, γ)` corresponds to the cyclic boundary `(λ, μ, γ*)`
-(`TauCeti.Hive.productBoundary`).
+Clockwise edge differences along $`A \to B \to C \to A` define an ambient linear map
+{forward}`TauCeti.Hive.boundaryLinear` on
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`Hive.Vertex n → R` whose values telescope to
+zero ({forward}`TauCeti.Hive.sum_boundaryLinear`, {forward}`TauCeti.Hive.sum_boundary`) and decrease
+weakly along each side for any rhombus-concave labelling
+({forward}`TauCeti.Hive.IsRhombusConcave.boundaryLinear_antitone`) and hence for any hive
+({forward}`TauCeti.Hive.boundary_antitone`). Consequently, each side of an integer hive defines a
+{name}`TauCeti.DominantWeight` ({forward}`TauCeti.Hive.boundaryWeight`), and a Littlewood–Richardson
+triple $`(\lambda, \mu, \gamma)` corresponds to the cyclic boundary $`(\lambda, \mu, \gamma^*)`
+({forward}`TauCeti.Hive.productBoundary`).
 
-Rotation shifts boundary sides cyclically (`TauCeti.Hive.boundary_rotate`), while reflection
-reverses them and applies `TauCeti.DominantWeight.dual` (`TauCeti.Hive.boundary_reflect`,
-`TauCeti.Hive.boundaryWeight_reflect`). At size `2`, `Δ₂` has no strictly interior vertices, so the
-boundary map is injective (`TauCeti.Hive.boundary_injective_two`).
+Rotation shifts boundary sides cyclically ({forward}`TauCeti.Hive.boundary_rotate`), while
+reflection reverses them and applies {name}`TauCeti.DominantWeight.dual`
+({forward}`TauCeti.Hive.boundary_reflect`, {forward}`TauCeti.Hive.boundaryWeight_reflect`). At size
+$`2`, $`\Delta_2` has no strictly interior vertices, so the boundary map is injective
+({forward}`TauCeti.Hive.boundary_injective_two`).
 
 ## Main definitions
 
-* `TauCeti.Hive.boundaryLinear`, `TauCeti.Hive.boundary`: ambient linear and hive clockwise
-  boundary maps.
-* `TauCeti.Hive.boundaryWeight`, `TauCeti.Hive.productBoundary`: dominant-weight boundary
-  packaging and cyclic product boundaries `(λ, μ, γ*)`.
+* {forward}`TauCeti.Hive.boundaryLinear`, {forward}`TauCeti.Hive.boundary`: ambient linear and hive
+  clockwise boundary maps.
+* {forward}`TauCeti.Hive.boundaryWeight`, {forward}`TauCeti.Hive.productBoundary`: dominant-weight
+  boundary packaging and cyclic product boundaries $`(\lambda, \mu, \gamma^*)`.
 
 ## Main results
 
-* `TauCeti.Hive.sum_boundary`, `TauCeti.Hive.IsRhombusConcave.boundaryLinear_antitone`,
-  `TauCeti.Hive.boundary_antitone`, `TauCeti.Hive.apply_ofChart_zero_left`,
-  `TauCeti.Hive.apply_ofChart_right`, `TauCeti.Hive.apply_ofChart_self`.
-* `TauCeti.Hive.rotate_rotate_apply_ofChart`, `TauCeti.Hive.boundary_rotate`,
-  `TauCeti.Hive.boundaryWeight_reflect`, `TauCeti.Hive.boundary_injective_two`.
+* {forward}`TauCeti.Hive.sum_boundary`,
+  {forward}`TauCeti.Hive.IsRhombusConcave.boundaryLinear_antitone`,
+  {forward}`TauCeti.Hive.boundary_antitone`, {forward}`TauCeti.Hive.apply_ofChart_zero_left`,
+  {forward}`TauCeti.Hive.apply_ofChart_right`, {forward}`TauCeti.Hive.apply_ofChart_self`.
+* {forward}`TauCeti.Hive.rotate_rotate_apply_ofChart`, {forward}`TauCeti.Hive.boundary_rotate`,
+  {forward}`TauCeti.Hive.boundaryWeight_reflect`, {forward}`TauCeti.Hive.boundary_injective_two`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2 and
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2 and
   Appendix 2, Proposition 4.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §2.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §2.
 -/
 
 public section
@@ -63,14 +70,14 @@ namespace TauCeti
 
 namespace Hive
 
-/-! ### Linear boundary restriction and `boundary_antitone` -/
+/-! ### Linear boundary restriction and {forward}`boundary_antitone` -/
 
 section Boundary
 
 variable {n : ℕ} {R : Type*}
 
-/-- The clockwise edge-difference operator on the ambient space `Vertex n → R`, an `S`-linear map
-before restricting to the hive cone. -/
+/-- The clockwise edge-difference operator on the ambient space {lean}`Vertex n → R`, an
+{lean}`S`-linear map before restricting to the hive cone. -/
 def boundaryLinear (S : Type*) (n : ℕ) (R : Type*) [Semiring S] [AddCommGroup R] [Module S R] :
     (Vertex n → R) →ₗ[S] (Fin 3 → Fin n → R) where
   toFun f s i := f (Vertex.edgePoint n s i.succ) - f (Vertex.edgePoint n s i.castSucc)
@@ -134,8 +141,8 @@ theorem coe_boundaryLinear :
 
 end Ambient
 
-/-- Along the first `k` steps of side `s`, the edge differences telescope to
-`f(edgePoint n s k) - f(edgePoint n s 0)`. -/
+/-- Along the first {lean}`k` steps of side {lean}`s`, the edge differences telescope to
+$`f(\operatorname{edgePoint}(n, s, k)) - f(\operatorname{edgePoint}(n, s, 0))`. -/
 theorem sum_boundaryLinear_lt {S : Type*} [Semiring S] [AddCommGroup R] [Module S R]
     (f : Vertex n → R) (s : Fin 3) (k : ℕ) (hk : k ≤ n) :
     (∑ i : Fin n with i.val < k, boundaryLinear S n R f s i) =
@@ -151,7 +158,8 @@ theorem sum_boundaryLinear_lt {S : Type*} [Semiring S] [AddCommGroup R] [Module 
     rw [hsplit, Finset.sum_insert hnm, ih (by omega), boundaryLinear_apply, Fin.succ_mk,
       Fin.castSucc_mk]; abel
 
-/-- Along side `s`, the `n` edge differences telescope to the difference of its two corners. -/
+/-- Along side {lean}`s`, the {lean}`n` edge differences telescope to the difference of its two
+corners. -/
 theorem sum_boundaryLinear_side {S : Type*} [Semiring S] [AddCommGroup R] [Module S R]
     (f : Vertex n → R) (s : Fin 3) :
     (∑ i : Fin n, boundaryLinear S n R f s i) =
@@ -159,7 +167,9 @@ theorem sum_boundaryLinear_side {S : Type*} [Semiring S] [AddCommGroup R] [Modul
   simpa only [boundaryLinear_apply] using
     Fin.sum_univ_succ_sub_castSucc (fun i => f (Vertex.edgePoint n s i))
 
-/-- The cyclic trace `∑ s, ∑ i, boundaryLinear f s i` vanishes for every lattice function `f`. -/
+/-- The cyclic trace {lean}`∑ s : Fin 3, ∑ i : Fin n, boundaryLinear S n R f s i` vanishes for every
+lattice function {lean}`f`.
+-/
 theorem sum_boundaryLinear {S : Type*} [Semiring S] [AddCommGroup R] [Module S R]
     (f : Vertex n → R) :
     (∑ s : Fin 3, ∑ i : Fin n, boundaryLinear S n R f s i) = 0 := by
@@ -172,7 +182,7 @@ section HiveBoundary
 
 variable [AddCommGroup R] [Preorder R]
 
-/-- The clockwise cyclic boundary of a hive along `A → B`, `B → C`, and `C → A`. -/
+/-- The clockwise cyclic boundary of a hive along $`A \to B`, $`B \to C`, and $`C \to A`. -/
 def boundary (h : Hive n R) : Fin 3 → Fin n → R := boundaryLinear ℤ n R h
 
 theorem boundary_def (h : Hive n R) : h.boundary = boundaryLinear ℤ n R h := (rfl)
@@ -225,18 +235,20 @@ theorem boundary_apply (h : Hive n R) (s : Fin 3) (i : Fin n) :
   simpa only [heq, boundaryLinear_coe, sub_zero, zero_sub] using
     boundaryLinear_barycentricLinear (n := n) ℤ (0 : R) 0 β γ
 
-/-- The cyclic trace `∑ s, ∑ i, h.boundary s i` of any hive vanishes. -/
+/-- The cyclic trace {lean}`∑ s, ∑ i, h.boundary s i` of any hive vanishes. -/
 @[simp] theorem sum_boundary (h : Hive n R) : (∑ s : Fin 3, ∑ i : Fin n, h.boundary s i) = 0 :=
   sum_boundaryLinear h
 
-/-- Value of a hive at the `k`-th vertex of side `A → B` (`s = 0`) in terms of its boundary. -/
+/-- Value of a hive at the {lean}`k`-th vertex of side $`A \to B` ($`s = 0`) in terms of its
+boundary. -/
 theorem apply_edgePoint_zero (h : Hive n R) (k : Fin (n + 1)) :
     h (Vertex.edgePoint n 0 k) = ∑ i : Fin n with i.val < k.val, h.boundary 0 i := by
   have ht := sum_boundaryLinear_lt (S := ℤ) (⇑h) 0 k.val (Nat.le_of_lt_succ k.isLt)
   rw [boundaryLinear_coe, Fin.eta, Vertex.edgePoint_zero_zero, h.apply_cornerA, sub_zero] at ht
   exact ht.symm
 
-/-- Value of a hive at the `k`-th vertex of side `B → C` (`s = 1`) in terms of its boundary. -/
+/-- Value of a hive at the {lean}`k`-th vertex of side $`B \to C` ($`s = 1`) in terms of its
+boundary. -/
 theorem apply_edgePoint_one (h : Hive n R) (k : Fin (n + 1)) :
     h (Vertex.edgePoint n 1 k) =
       (∑ i : Fin n, h.boundary 0 i) + ∑ i : Fin n with i.val < k.val, h.boundary 1 i := by
@@ -247,7 +259,8 @@ theorem apply_edgePoint_one (h : Hive n R) (k : Fin (n + 1)) :
     ← Vertex.edgePoint_add_one_zero n 0, zero_add] at ht0
   rw [ht0, ht1]; abel
 
-/-- Value of a hive at the `k`-th vertex of side `C → A` (`s = 2`) in terms of its boundary. -/
+/-- Value of a hive at the {lean}`k`-th vertex of side $`C \to A` ($`s = 2`) in terms of its
+boundary. -/
 theorem apply_edgePoint_two (h : Hive n R) (k : Fin (n + 1)) :
     h (Vertex.edgePoint n 2 k) = -∑ i : Fin n with k.val ≤ i.val, h.boundary 2 i := by
   have hcompl : (∑ i : Fin n with i.val < k.val, h.boundary 2 i) +
@@ -266,25 +279,26 @@ theorem apply_edgePoint_two (h : Hive n R) (k : Fin (n + 1)) :
       _ = -h (Vertex.edgePoint n 2 0) + h (Vertex.edgePoint n 2 0) := by rw [hcompl]
       _ = 0 := neg_add_cancel _)
 
-/-- Along `A → B` (`i = 0`), `h(0, j)` equals `TauCeti.prefixSum j (h.boundary 0)`. -/
+/-- Along $`A \to B` ($`i = 0`), $`h(0, j)` equals {lean}`TauCeti.prefixSum j (h.boundary 0)`. -/
 theorem apply_ofChart_zero_left (h : Hive n R) {j : ℕ} (hj : j ≤ n) :
     h (Vertex.ofChart n 0 j (Nat.zero_le j) hj) = TauCeti.prefixSum j (h.boundary 0) := by
   rw [Vertex.ofChart_zero_left, h.apply_edgePoint_zero, TauCeti.prefixSum_def]
 
-/-- Along `B → C` (`j = n`), `h(i, n)` equals
-`(∑ r, h.boundary 0 r) + TauCeti.prefixSum i (h.boundary 1)`. -/
+/-- Along $`B \to C` ($`j = n`), $`h(i, n)` equals
+{lean}`(∑ r, h.boundary 0 r) + TauCeti.prefixSum i (h.boundary 1)`. -/
 theorem apply_ofChart_right (h : Hive n R) {i : ℕ} (hi : i ≤ n) :
     h (Vertex.ofChart n i n hi le_rfl) =
       (∑ r : Fin n, h.boundary 0 r) + TauCeti.prefixSum i (h.boundary 1) := by
   rw [Vertex.ofChart_right, h.apply_edgePoint_one, TauCeti.prefixSum_def]
 
-/-- Along `C → A` (`i = j`), `h(j, j) = TauCeti.prefixSum j (fun r => -h.boundary 2 r.rev)`. -/
+/-- Along $`C \to A` ($`i = j`), $`h(j, j)` equals
+{lean}`TauCeti.prefixSum j (fun r => -h.boundary 2 r.rev)`. -/
 theorem apply_ofChart_self (h : Hive n R) {j : ℕ} (hj : j ≤ n) :
     h (Vertex.ofChart n j j le_rfl hj) = TauCeti.prefixSum j (fun r => -h.boundary 2 r.rev) := by
   rw [Vertex.ofChart_self, h.apply_edgePoint_two, Fin.val_mk,
     TauCeti.prefixSum_comp_rev hj (fun r => -h.boundary 2 r), Finset.sum_neg_distrib]
 
-/-- Side `0` edge differences of any rhombus-concave function are antitone. -/
+/-- Side $`0` edge differences of any rhombus-concave function are antitone. -/
 private theorem antitone_boundaryLinear_zero_of_isRhombusConcave
     (S : Type*) [Semiring S] [Module S R]
     [IsOrderedAddMonoid R] {f : Vertex n → R} (hf : IsRhombusConcave f) :
@@ -341,8 +355,9 @@ theorem IsRhombusConcave.boundaryLinear_antitone {S : Type*} [Semiring S] [Modul
     rw [heq]
     exact antitone_boundaryLinear_zero_of_isRhombusConcave S hf.rotate.rotate
 
-/-- **Each boundary side of a hive is antitone**: for every hive over an ordered abelian group and
-every side `s : Fin 3`, the successive clockwise edge differences `h.boundary s` decrease weakly. -/
+/-- *Each boundary side of a hive is antitone*: for every hive over an ordered abelian group and
+every side {lean}`s : Fin 3`, the successive clockwise edge differences {lean}`h.boundary s`
+decrease weakly. -/
 theorem boundary_antitone [IsOrderedAddMonoid R] (h : Hive n R) (s : Fin 3) :
     Antitone (h.boundary s) := h.isRhombusConcave.boundaryLinear_antitone s
 
@@ -352,7 +367,7 @@ end HiveBoundary
     (ofInt R h).boundary = fun s i => (h.boundary s i : R) := by
   ext s i; simp [boundary_apply]
 
-/-- Side `s` of an integer hive packaged as a `TauCeti.DominantWeight`. -/
+/-- Side {lean}`s` of an integer hive packaged as a {name}`TauCeti.DominantWeight`. -/
 def boundaryWeight (h : IntegerHive n) (s : Fin 3) : DominantWeight n :=
   ⟨h.boundary s, h.boundary_antitone s⟩
 
@@ -373,7 +388,8 @@ def boundaryWeight (h : IntegerHive n) (s : Fin 3) : DominantWeight n :=
     (k • h).boundaryWeight s = k • h.boundaryWeight s := by
   ext i; simp [coe_boundaryWeight]
 
-/-- The cyclic boundary `(λ, μ, γ*)` counting the multiplicity of `V_γ` in `V_λ ⊗ V_μ`. -/
+/-- The cyclic boundary $`(\lambda, \mu, \gamma^*)` counting the multiplicity of $`V_{\gamma}` in
+$`V_{\lambda} \otimes V_{\mu}`. -/
 def productBoundary (lam μ γ : DominantWeight n) : Fin 3 → Fin n → ℤ := ![lam.val, μ.val,
     γ.dual.val]
 
@@ -403,7 +419,9 @@ theorem productBoundary_def (lam μ γ : DominantWeight n) :
 @[simp] theorem productBoundary_two (lam μ γ : DominantWeight n) :
     productBoundary lam μ γ 2 = γ.dual.val := (rfl)
 
-/-- Cyclic trace zero for `productBoundary lam μ γ` is degree conservation `|λ| + |μ| = |γ|`. -/
+/-- Cyclic trace zero for {lean}`productBoundary lam μ γ` is degree conservation
+$`|\lambda| + |\mu| = |\gamma|`.
+-/
 theorem sum_productBoundary_eq_zero_iff (lam μ γ : DominantWeight n) :
     (∑ s : Fin 3, ∑ i : Fin n, productBoundary lam μ γ s i) = 0 ↔
       (∑ i, lam.val i) + (∑ i, μ.val i) = ∑ i, γ.val i := by
@@ -433,8 +451,9 @@ section Symmetries
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R] [Preorder R]
 
-/-- In the product chart, `h.rotate.rotate` evaluates `h` at `⟨j - i, i, n - j, _⟩` shifted by the
-constant gauge offset `∑ r : Fin n, h.boundary 2 r`. -/
+/-- In the product chart, {lean}`h.rotate.rotate` evaluates {lean}`h` at
+$`\langle j - i, i, n - j, \_ \rangle` shifted by the constant gauge offset
+{lean}`∑ r : Fin n, h.boundary 2 r`. -/
 theorem rotate_rotate_apply_ofChart [IsOrderedAddMonoid R] (h : Hive n R) {i j : ℕ}
     (hij : i ≤ j) (hj : j ≤ n) :
     h.rotate.rotate (Vertex.ofChart n i j hij hj) =
@@ -444,7 +463,8 @@ theorem rotate_rotate_apply_ofChart [IsOrderedAddMonoid R] (h : Hive n R) {i j :
   rw [h.rotate_rotate_apply, Vertex.rotate_rotate_ofChart, hC, h.apply_edgePoint_two 0,
     Fin.val_zero, hall, sub_neg_eq_add]
 
-/-- Rotating a hive cyclically shifts its boundary sides: `h.rotate.boundary s = h.boundary (s+1)`.
+/-- Rotating a hive cyclically shifts its boundary sides:
+{lean}`∀ s, h.rotate.boundary s = h.boundary (s+1)`.
 -/
 @[simp] theorem boundary_rotate [IsOrderedAddMonoid R] (h : Hive n R) :
     h.rotate.boundary = fun s => h.boundary (s + 1) := by
@@ -453,7 +473,8 @@ theorem rotate_rotate_apply_ofChart [IsOrderedAddMonoid R] (h : Hive n R) {i j :
 @[simp] theorem boundaryWeight_rotate (h : IntegerHive n) (s : Fin 3) :
     h.rotate.boundaryWeight s = h.boundaryWeight (s + 1) := by ext i; simp [coe_boundaryWeight]
 
-/-- Reflecting a hive reverses the side order (`0 ↔ 2`, fixing `1`) and dualizes each side weight.
+/-- Reflecting a hive reverses the side order ($`0 \leftrightarrow 2`, fixing $`1`) and dualizes
+each side weight.
 -/
 @[simp] theorem boundary_reflect (h : Hive n R) :
     h.reflect.boundary = fun s i => -h.boundary s.rev i.rev := by
@@ -463,7 +484,8 @@ theorem rotate_rotate_apply_ofChart [IsOrderedAddMonoid R] (h : Hive n R) {i j :
     h.reflect.boundaryWeight s = (h.boundaryWeight s.rev).dual := by
   ext i; simp [coe_boundaryWeight]
 
-/-- Reflecting and rotating once sends boundary `(λ, μ, γ*)` to `(μ*, λ*, γ**)`. -/
+/-- Reflecting and rotating once sends boundary $`(\lambda, \mu, \gamma^*)` to
+$`(\mu^*, \lambda^*, \gamma^{**})`. -/
 theorem boundary_reflect_rotate_of_productBoundary {lam μ γ : DominantWeight n}
     {h : IntegerHive n} (hb : h.boundary = productBoundary lam μ γ) :
     h.reflect.rotate.boundary = productBoundary μ.dual lam.dual γ.dual := by
@@ -481,7 +503,8 @@ variable {R : Type*} [AddCommGroup R] [Preorder R]
     (equivOne.symm (b, c)).boundary = ![fun _ => b, fun _ => c - b, fun _ => -c] := by
   ext s i; fin_cases i; fin_cases s <;> simp [boundary_apply]
 
-/-- At size `2`, `Δ₂` has no strictly interior vertices, so `boundary` is injective. -/
+/-- At size $`2`, $`\Delta_2` has no strictly interior vertices, so {name}`boundary` is injective.
+-/
 theorem boundary_injective_two : Function.Injective (boundary (n := 2) (R := R)) := by
   intro h₁ h₂ hb; ext p; have := p.sum_eq
   rcases (by omega : p.z = 0 ∨ p.x = 0 ∨ p.y = 0) with hz | hx | hy
@@ -492,7 +515,8 @@ theorem boundary_injective_two : Function.Injective (boundary (n := 2) (R := R))
   · rw [show p = Vertex.edgePoint 2 2 ⟨p.x, by omega⟩ by ext <;> simp [hy]; omega,
       apply_edgePoint_two, apply_edgePoint_two, hb]
 
-/-- Chirality check at size `2`: `isRhombus_at_cornerA` has slack `-(λ₂ + μ₁ + ν₂)`. -/
+/-- Chirality check at size $`2`: {name}`isRhombus_at_cornerA` has slack
+$`-(\lambda_2 + \mu_1 + \nu_2)`. -/
 theorem rhombusSlack_at_cornerA_two (h : Hive 2 R) :
     rhombusSlack h ⟨1, 1, 0, rfl⟩ (Vertex.cornerA 2) ⟨1, 0, 1, rfl⟩ ⟨0, 1, 1, rfl⟩ =
       -(h.boundary 0 1 + h.boundary 1 0 + h.boundary 2 1) := by

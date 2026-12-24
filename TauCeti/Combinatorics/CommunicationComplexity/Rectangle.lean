@@ -8,37 +8,42 @@ module
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Order.Partition.Finpartition
 public import TauCeti.Combinatorics.CommunicationComplexity.Transcript
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The leaves of a protocol partition the inputs into monochromatic rectangles
 
-A monochromatic rectangle of `f : X → Y → Bool` is a finite set of pairs of the form `A ×ˢ B` on
-which `f` takes a single value. For finite `X` and `Y`, the pairs of inputs with a given
-transcript of a protocol `p` form a monochromatic rectangle of the output of `p`, and a protocol
-of depth `d` has at most `2 ^ d` transcripts. So the nonempty sets of pairs with a given
-transcript form a partition of `X × Y` into at most `2 ^ d` monochromatic rectangles.
+A monochromatic rectangle of $`f \colon X \to Y \to \mathrm{Bool}` is a finite set of pairs of the
+form {forward_lean}`A ×ˢ B` on which $`f` takes a single value. For finite $`X` and $`Y`, the pairs
+of inputs with a given transcript of a protocol $`p` form a monochromatic rectangle of the output of
+$`p`, and a protocol of depth $`d` has at most $`2^d` transcripts. So the nonempty sets of pairs
+with a given transcript form a partition of $`X \times Y` into at most $`2^d` monochromatic
+rectangles.
 
 ## Main definitions
 
-* `TauCeti.CommunicationComplexity.IsMonoRectangle f R`: the finite set `R` of pairs is a
-  product `A ×ˢ B` on which `f` is constant.
+* {forward_lean}`TauCeti.CommunicationComplexity.IsMonoRectangle f R`: the finite set $`R` of pairs
+  is a product {forward_lean}`A ×ˢ B` on which $`f` is constant.
 
 ## Main statements
 
-* `TauCeti.CommunicationComplexity.isMonoRectangle_iff`: the unfolding of `IsMonoRectangle`.
-* `TauCeti.CommunicationComplexity.isMonoRectangle_singleton`: a single pair is a monochromatic
-  rectangle.
-* `TauCeti.CommunicationComplexity.isMonoRectangle_product_iff`: `A ×ˢ B` is a monochromatic
-  rectangle of `f` exactly when `f` is constant on it.
-* `TauCeti.CommunicationComplexity.Protocol.exists_finpartition_isMonoRectangle`: for finite `X`
-  and `Y`, the output of a protocol of depth `d` has a partition of `X × Y` into at most `2 ^ d`
-  nonempty monochromatic rectangles.
+* {forward}`TauCeti.CommunicationComplexity.isMonoRectangle_iff`: the unfolding of
+  {forward (full := TauCeti.CommunicationComplexity.IsMonoRectangle)}`IsMonoRectangle`.
+* {forward}`TauCeti.CommunicationComplexity.isMonoRectangle_singleton`: a single pair is a
+  monochromatic rectangle.
+* {forward}`TauCeti.CommunicationComplexity.isMonoRectangle_product_iff`: {forward_lean}`A ×ˢ B` is
+  a monochromatic rectangle of $`f` exactly when $`f` is constant on it.
+* {forward}`TauCeti.CommunicationComplexity.Protocol.exists_finpartition_isMonoRectangle`: for
+  finite $`X` and $`Y`, the output of a protocol of depth $`d` has a partition of $`X \times Y` into
+  at most $`2^d` nonempty monochromatic rectangles.
 
 ## References
 
-* Troy Lee and Adi Shraibman, *Lower Bounds in Communication Complexity*, Foundations and Trends
+* Troy Lee and Adi Shraibman, _Lower Bounds in Communication Complexity_, Foundations and Trends
   in Theoretical Computer Science 3(4), 2009, proof of Theorem 2.1, p. 15.
-* Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*, draft of January
+* Sanjeev Arora and Boaz Barak, _Computational Complexity: A Modern Approach_, draft of January
   2007, Chapter 12, discussion before Theorem 12.7, pp. 12.3 to 12.4.
 -/
 
@@ -50,21 +55,21 @@ open Finset
 
 variable {X Y : Type*}
 
-/-- A set of input pairs is a monochromatic rectangle of `f` when it is a product
-`A ×ˢ B` on which `f` takes a single value. The empty set is one; the parts of a
-`Finpartition` are nonempty. -/
+/-- A set of input pairs is a monochromatic rectangle of {lean}`f` when it is a product
+{forward_lean}`A ×ˢ B` on which {lean}`f` takes a single value. The empty set is one; the parts of a
+{name}`Finpartition` are nonempty. -/
 def IsMonoRectangle (f : X → Y → Bool) (R : Finset (X × Y)) : Prop :=
   (∃ (A : Finset X) (B : Finset Y), R = A ×ˢ B) ∧ ∃ b : Bool, ∀ q ∈ R, f q.1 q.2 = b
 
-/-- `R` is a monochromatic rectangle of `f` exactly when it is a product `A ×ˢ B` and `f` takes
-a single value on it. -/
+/-- {lean}`R` is a monochromatic rectangle of {lean}`f` exactly when it is a product
+{forward_lean}`A ×ˢ B` and {lean}`f` takes a single value on it. -/
 theorem isMonoRectangle_iff {f : X → Y → Bool} {R : Finset (X × Y)} :
     IsMonoRectangle f R ↔
       (∃ (A : Finset X) (B : Finset Y), R = A ×ˢ B) ∧ ∃ b : Bool, ∀ q ∈ R, f q.1 q.2 = b :=
   Iff.rfl
 
-/-- The product `A ×ˢ B` is a monochromatic rectangle of `f` exactly when `f` takes a single
-value on it. -/
+/-- The product {lean}`A ×ˢ B` is a monochromatic rectangle of {lean}`f` exactly when {lean}`f`
+takes a single value on it. -/
 theorem isMonoRectangle_product_iff {f : X → Y → Bool} {A : Finset X} {B : Finset Y} :
     IsMonoRectangle f (A ×ˢ B) ↔ ∃ b, ∀ x ∈ A, ∀ y ∈ B, f x y = b := by
   rw [isMonoRectangle_iff]
@@ -77,8 +82,8 @@ theorem isMonoRectangle_singleton (f : X → Y → Bool) (q : X × Y) : IsMonoRe
   ⟨⟨{q.1}, {q.2}, by rw [singleton_product_singleton]⟩, f q.1 q.2,
     fun _ hr => by rw [mem_singleton.1 hr]⟩
 
-/-- The leaves of a protocol of depth `d` with outputs in `Bool` partition `X × Y` into at
-most `2 ^ d` nonempty rectangles on each of which the output is constant. -/
+/-- The leaves of a protocol of depth $`d` with outputs in {name}`Bool` partition $`X \times Y` into
+at most $`2^d` nonempty rectangles on each of which the output is constant. -/
 theorem Protocol.exists_finpartition_isMonoRectangle [Fintype X] [Fintype Y] [DecidableEq X]
     [DecidableEq Y] (p : Protocol X Y Bool) :
     ∃ P : Finpartition (univ : Finset (X × Y)),

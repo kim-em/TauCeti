@@ -9,12 +9,14 @@ public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.Graph.EdgeEnds
 
+set_option doc.verso true
+
 /-!
 # Whitney's inequality for multigraphs
 
 Whitney's inequality says that vertex connectivity is at most edge connectivity. This file
 extends the simple-graph result to multigraphs while retaining edge identities: deleting fewer
-than `k` actual edges can destroy at most that many adjacencies of the underlying simple graph.
+than $`k` actual edges can destroy at most that many adjacencies of the underlying simple graph.
 An adjacency is destroyed only when every parallel edge above it is deleted; loops do not affect
 the underlying simple graph.
 
@@ -22,9 +24,9 @@ The result needs no finiteness assumptions. Together with the incidence bound fo
 connectivity, it bounds multigraph vertex connectivity by the number of nonloop edges incident to
 either of two distinct actual vertices.
 
-The inequality is due to H. Whitney, *Congruent graphs and the connectivity of graphs*, Amer. J.
+The inequality is due to H. Whitney, _Congruent graphs and the connectivity of graphs_, Amer. J.
 Math. 54 (1932), 150--168. The reduction to the underlying simple graph follows the endpoint
-selection argument in R. Diestel, *Graph Theory*, 5th ed., Proposition 1.4.2.
+selection argument in R. Diestel, _Graph Theory_, 5th ed., Proposition 1.4.2.
 -/
 
 public section
@@ -37,12 +39,12 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {k : ℕ}
 
-/-- The simple edges whose every representing multigraph edge belongs to `F`. -/
+/-- The simple edges whose every representing multigraph edge belongs to {lean}`F`. -/
 private def blockedSimpleEdges (G : Graph α β) (F : Set β) : Set (Sym2 V(G)) :=
   {p | p ∈ G.toSimpleGraph.edgeSet ∧
     ∀ e : E(G), G.edgeEnds e = p → (e : β) ∈ F}
 
-/-- Deleting `F` blocks at most `F.encard` edges of the underlying simple graph. -/
+/-- Deleting {lean}`F` blocks at most {lean}`F.encard` edges of the underlying simple graph. -/
 private theorem encard_blockedSimpleEdges_le (G : Graph α β) (F : Set β) :
     (blockedSimpleEdges G F).encard ≤ F.encard := by
   have hsubset : blockedSimpleEdges G F ⊆
@@ -62,7 +64,8 @@ private theorem encard_blockedSimpleEdges_le (G : Graph α β) (F : Set β) :
     _ ≤ {e : E(G) | (e : β) ∈ F}.encard := encard_image_le _ _
     _ ≤ F.encard := encard_preimage_val_le_encard_right E(G) F
 
-/-- A simple adjacency that is not blocked by `F` has a representing edge outside `F`. -/
+/-- A simple adjacency that is not blocked by {lean}`F` has a representing edge outside {lean}`F`.
+-/
 private theorem exists_isLink_notMem_of_notMem_blockedSimpleEdges
     (F : Set β) {x y : V(G)} (hxy : G.toSimpleGraph.Adj x y)
     (hnot : s(x, y) ∉ blockedSimpleEdges G F) :
@@ -90,8 +93,8 @@ private theorem exists_walk_avoiding_of_walk_deleteEdges
     simp only [Walk.edges_cons, List.mem_cons] at ha
     exact ha.elim (fun hae ↦ hae ▸ heF) (hq a)
 
-/-- **Whitney's inequality for multigraphs**, predicate form: a `k`-vertex-connected multigraph
-is `k`-edge-connected. Parallel edges count separately toward edge connectivity, while loops
+/-- *Whitney's inequality for multigraphs*, predicate form: a {lean}`k`-vertex-connected multigraph
+is {lean}`k`-edge-connected. Parallel edges count separately toward edge connectivity, while loops
 affect neither side. -/
 theorem IsVertexConnected.isEdgeConnected (h : G.IsVertexConnected k) :
     G.IsEdgeConnected k := by
@@ -109,7 +112,7 @@ theorem IsVertexConnected.isEdgeConnected (h : G.IsVertexConnected k) :
   obtain ⟨q, hq⟩ := exists_walk_avoiding_of_walk_deleteEdges F p
   exact reachable_deleteEdges_iff_exists_walk.mpr ⟨hx, q, hq⟩
 
-/-- **Whitney's inequality for multigraphs**: vertex connectivity is at most edge connectivity. -/
+/-- *Whitney's inequality for multigraphs*: vertex connectivity is at most edge connectivity. -/
 theorem vertexConnectivity_le_edgeConnectivity :
     G.vertexConnectivity ≤ G.edgeConnectivity := by
   cases isEmpty_or_nonempty V(G) with

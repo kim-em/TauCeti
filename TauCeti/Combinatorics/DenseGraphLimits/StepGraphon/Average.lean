@@ -8,50 +8,58 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Integral
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Basic
 public import Mathlib.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-averaged step graphons
 
-This file specializes `stepGraphon` to the matrix of averages of a graphon over the rectangles
-of a measurable finite partition.  This is the step graphon used by the Frieze--Kannan weak
-regularity argument: on a block `p ×ˢ q`, its value is the Mathlib set average of the original
-graphon over that block.
+This file specializes {name (full := TauCeti.DenseGraphLimits.stepGraphon)}`stepGraphon` to the
+matrix of averages of a graphon over the rectangles of a measurable finite partition. This is the
+step graphon used by the Frieze--Kannan weak regularity argument: on a block {forward_lean}`p ×ˢ q`,
+its value is the Mathlib set average of the original graphon over that block.
 
-The set-average convention matters for strict graphon representatives.  A nonempty partition
-part may have measure zero, and Mathlib assigns average zero to a null rectangle.  Thus
-`stepGraphonAvg` is everywhere `[0, 1]`-valued without choosing arbitrary values on null blocks.
-The block-integral theorem below shows that this convention does not change any weighted block
-contribution.
+The set-average convention matters for strict graphon representatives. A nonempty partition part may
+have measure zero, and Mathlib assigns average zero to a null rectangle. Thus
+{forward (full := TauCeti.DenseGraphLimits.stepGraphonAvg)}`stepGraphonAvg` is everywhere
+$`[0, 1]`-valued without choosing arbitrary values on null blocks. The block-integral theorem below
+shows that this convention does not change any weighted block contribution.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.blockAverage` is the matrix of rectangle averages;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg` is the block-average step graphon.
+* {forward}`TauCeti.DenseGraphLimits.blockAverage` is the matrix of rectangle averages;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg` is the block-average step graphon.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_def` identifies it as the step graphon of
-  `blockAverage`;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_apply` is its pointwise block formula;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_left` and
-  `TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_right` record the null-cell
-  convention;
-* `TauCeti.DenseGraphLimits.rectIntegral_stepGraphon` evaluates the integral of a step graphon on
-  each partition rectangle, and `TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral` says block
-  averaging preserves the integral on every partition rectangle;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_idem` says block averaging is strictly idempotent;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphon_apply` verifies that a non-null constant
-  block is recovered exactly, and `TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphon` that a
-  step graphon on a partition without null parts is its own block average;
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_ofFibers_comap` says that the pullback of a graphon on
-  a finite carrier along a map with non-null fibres is its own block average over those fibres.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_def` identifies it as the step graphon of
+  {forward (full := TauCeti.DenseGraphLimits.blockAverage)}`blockAverage`;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_apply` is its pointwise block formula;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_left` and
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_right` record the
+  null-cell convention;
+* {forward}`TauCeti.DenseGraphLimits.rectIntegral_stepGraphon` evaluates the integral of a step
+  graphon on each partition rectangle, and
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral` says block averaging preserves the
+  integral on every partition rectangle;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_idem` says block averaging is strictly
+  idempotent;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphon_apply` verifies that a non-null
+  constant block is recovered exactly, and
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphon` that a step graphon on a partition
+  without null parts is its own block average;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_ofFibers_comap` says that the pullback of a
+  graphon on a finite carrier along a map with non-null fibres is its own block average over those
+  fibres.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 * The null-cell convention and its compatibility with Mathlib set averages follow
-  `Graphon/RegularityFinpartition.lean` in `cameronfreer/graphon` (Apache 2.0) at commit
-  `dfd7ecc9b197d8211842935204bcec6051d57863`.
+  [Graphon/RegularityFinpartition.lean](https://github.com/cameronfreer/graphon/blob/dfd7ecc9b197d8211842935204bcec6051d57863/Graphon/RegularityFinpartition.lean)
+  in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+  dfd7ecc9b197d8211842935204bcec6051d57863.
 -/
 
 public section
@@ -71,7 +79,7 @@ section BlockAverage
 variable (P : Finpartition (Set.univ : Set Ω)) (W : Graphon Ω μ)
 
 /-- The average of a graphon over one rectangle of a finite partition, regarded as a point of
-`[0, 1]`.  This is the canonical block matrix of `stepGraphonAvg`. -/
+$`[0, 1]`.  This is the canonical block matrix of {forward}`stepGraphonAvg`. -/
 def blockAverage (p q : P.parts) : Set.Icc (0 : ℝ) 1 :=
   ⟨⨍ z in (p : Set Ω) ×ˢ (q : Set Ω), W z.1 z.2 ∂(μ.prod μ),
     average_nonneg fun z => W.nonneg z.1 z.2,
@@ -112,7 +120,7 @@ theorem coe_blockAverage (p q : P.parts) :
   rw [blockAverage]
 
 /-- The rectangle average is the rectangle integral divided by the product of the two part
-measures.  On a null rectangle both sides are zero, since the inverse of `0` is `0`. -/
+measures.  On a null rectangle both sides are zero, since the inverse of $`0` is $`0`. -/
 theorem coe_blockAverage_eq_inv_mul_rectIntegral (p q : P.parts) :
     (blockAverage P W p q : ℝ) =
       (μ.real (p : Set Ω) * μ.real (q : Set Ω))⁻¹ *
@@ -122,25 +130,26 @@ theorem coe_blockAverage_eq_inv_mul_rectIntegral (p q : P.parts) :
 
 end BlockAverage
 
-/-- The block-average step graphon of `W` with respect to a measurable finite partition `P`.
+/-- The block-average step graphon of {lean}`W` with respect to a measurable finite partition
+{lean}`P`.
 
-Its value on `p ×ˢ q` is Mathlib's set average of `W` over that rectangle.  In particular its
-value is zero when either side of the rectangle has measure zero. -/
+Its value on {forward_lean}`p ×ˢ q` is Mathlib's set average of {lean}`W` over that rectangle. In
+particular its value is zero when either side of the rectangle has measure zero. -/
 def stepGraphonAvg (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) : Graphon Ω μ :=
   stepGraphon (μ := μ) P hP (blockAverage P W) (blockAverage_comm P W)
 
 /-- The block-average step graphon is the step graphon of the rectangle averages.
 
-`stepGraphonAvg` is a definition whose body is not exposed outside this module, so this is the only
-way a downstream file can name its block matrix. -/
+{name}`stepGraphonAvg` is a definition whose body is not exposed outside this module, so this is the
+only way a downstream file can name its block matrix. -/
 theorem stepGraphonAvg_def (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     stepGraphonAvg (μ := μ) P hP W =
       stepGraphon (μ := μ) P hP (blockAverage P W) (blockAverage_comm P W) := by
   rw [stepGraphonAvg]
 
-/-- The block-average step graphon takes the average of `W` over its containing partition
+/-- The block-average step graphon takes the average of {lean}`W` over its containing partition
 rectangle. -/
 theorem stepGraphonAvg_apply (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) {p q : P.parts} {x y : Ω}
@@ -253,7 +262,7 @@ theorem stepGraphonAvg_stepGraphon_apply (P : Finpartition (Set.univ : Set Ω))
       · simpa [Measure.prod_prod] using mul_ne_zero hp hq
       · exact measure_ne_top _ _
 
-/-- **A step graphon is its own block average** over a partition without null parts.  The
+/-- *A step graphon is its own block average* over a partition without null parts.  The
 non-null hypothesis is necessary: the null-cell convention replaces the value on a null rectangle by
 zero. -/
 @[simp]
@@ -269,7 +278,7 @@ theorem stepGraphonAvg_stepGraphon (P : Finpartition (Set.univ : Set Ω))
   rw [stepGraphonAvg_stepGraphon_apply P hP val hsymm (hnull _ (Subtype.property _))
     (hnull _ (Subtype.property _)) hx hy, stepGraphon_apply P hP val hsymm hx hy]
 
-/-- **The pullback of a graphon on a finite carrier is its own block average** over the fibres of
+/-- *The pullback of a graphon on a finite carrier is its own block average* over the fibres of
 the pulling-back map, provided every fibre has positive measure. -/
 @[simp]
 theorem stepGraphonAvg_ofFibers_comap {κ : Type*} [Finite κ] [MeasurableSpace κ]

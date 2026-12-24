@@ -8,52 +8,57 @@ module
 public import TauCeti.Combinatorics.ElectricalNetwork.EffectiveResistance
 public import TauCeti.Combinatorics.ElectricalNetwork.RandomWalk
 public import TauCeti.Probability.MarkovChain.MeanHittingTime.LinearSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commute time identity
 
-For vertices `a` and `b` of a finite electrical network, the expected time for the random walk to
-go from `a` to `b` plus the expected time to go back from `b` to `a` is the total weight times the
-effective resistance:
+For vertices $`a` and $`b` of a finite electrical network, the expected time for the random walk to
+go from $`a` to $`b` plus the expected time to go back from $`b` to $`a` is the total weight times
+the effective resistance:
 
-`E_a τ_b + E_b τ_a = c_G R(a ↔ b)`,
+$`E_a \tau_b + E_b \tau_a = c_G R(a \leftrightarrow b)`,
 
-where `τ_b` is the first entrance time of `b`, counting time zero, and `c_G = ∑ x, c x` counts a
-loop once. Both sides are read in `ℝ≥0∞`, so that the identity also says that the walk on a
-preconnected network reaches every vertex in finite mean time.
+where $`\tau_b` is the first entrance time of $`b`, counting time zero, and $`c_G = \sum_x c(x)`
+counts a loop once. Both sides are read in $`\mathbb{R}\ge0\infty`, so that the identity also says
+that the walk on a preconnected network reaches every vertex in finite mean time.
 
-The mean hitting times `h_b x = E_x τ_b` solve the first-step equations
-`h_b x = 1 + ∑ y, (c x y / c x) h_b y` away from `b`. Multiplied by `c x` these say that the current
-`∑ y, c x y * (h_b x - h_b y)` leaving `x` is `c x` at every `x ≠ b`; since the currents leaving
-all vertices sum to `0`, the current leaving `b` is `c b - c_G`. Hence the Laplacian of `h_b` is
-`c - c_G δ_b` (`TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`). The difference
-`h_b - h_a` is then harmonic away from `a` and `b` and sends the current `c_G` out of `a`, while
-its drop from `a` to `b` is `h_b a + h_a b`; effective resistance is voltage drop over current
-(`TauCeti.ElectricalNetwork.effResistance_eq_div`). This is the argument of Chandra, Raghavan,
-Ruzzo, Smolensky and Tiwari, in which `x ↦ E_x τ_b` is the voltage when a current `c x` enters at
-every vertex `x` and the current `c_G` leaves at `b`; it uses neither the stationary law of the walk
-nor Kac's formula.
+The mean hitting times $`h_b x = E_x \tau_b` solve the first-step equations
+$`h_b(x) = 1 + \sum_y \frac{c(x, y)}{c(x)} h_b(y)` away from $`b`. Multiplied by $`c(x)` these say
+that the current $`\sum_y c(x, y) (h_b(x) - h_b(y))` leaving $`x` is $`c(x)` at every $`x \ne b`;
+since the currents leaving all vertices sum to $`0`, the current leaving $`b` is $`c b - c_G`. Hence
+the Laplacian of $`h_b` is $`c - c_G \delta_b`
+({forward}`TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`). The difference
+$`h_b - h_a` is then harmonic away from $`a` and $`b` and sends the current $`c_G` out of $`a`,
+while its drop from $`a` to $`b` is $`h_b a + h_a b`; effective resistance is voltage drop over
+current ({name}`TauCeti.ElectricalNetwork.effResistance_eq_div`). This is the argument of Chandra,
+Raghavan, Ruzzo, Smolensky and Tiwari, in which $`x \mapsto E_x \tau_b` is the voltage when a
+current $`c(x)` enters at every vertex $`x` and the current $`c_G` leaves at $`b`; it uses neither
+the stationary law of the walk nor Kac's formula.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.meanHittingTime_walk_ne_top`: on a preconnected network every mean
-  hitting time `E_x τ_b` is finite.
-* `TauCeti.ElectricalNetwork.sum_cond_mul_toReal_meanHittingTime_sub_eq_weight`: the current of
-  `x ↦ E_x τ_b` leaving a vertex `x ≠ b` is the weight `c x`.
-* `TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`: on a preconnected network
-  the Laplacian of `x ↦ E_x τ_b` is `c - c_G δ_b`.
-* `TauCeti.ElectricalNetwork.toReal_meanHittingTime_add_toReal_meanHittingTime` and
-  `TauCeti.ElectricalNetwork.meanHittingTime_add_meanHittingTime`: the commute time identity
-  `E_a τ_b + E_b τ_a = c_G R(a ↔ b)`, in `ℝ` and in `ℝ≥0∞`.
+* {forward}`TauCeti.ElectricalNetwork.meanHittingTime_walk_ne_top`: on a preconnected network every
+  mean hitting time $`E_x \tau_b` is finite.
+* {forward}`TauCeti.ElectricalNetwork.sum_cond_mul_toReal_meanHittingTime_sub_eq_weight`: the
+  current of $`x \mapsto E_x \tau_b` leaving a vertex $`x \ne b` is the weight $`c(x)`.
+* {forward}`TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`: on a preconnected
+  network the Laplacian of $`x \mapsto E_x \tau_b` is $`c - c_G \delta_b`.
+* {forward}`TauCeti.ElectricalNetwork.toReal_meanHittingTime_add_toReal_meanHittingTime` and
+  {forward}`TauCeti.ElectricalNetwork.meanHittingTime_add_meanHittingTime`: the commute time
+  identity $`E_a \tau_b + E_b \tau_a = c_G R(a \leftrightarrow b)`, in $`\mathbb{R}` and in
+  $`\mathbb{R}\ge0\infty`.
 
 ## References
 
 * A. K. Chandra, P. Raghavan, W. L. Ruzzo, R. Smolensky and P. Tiwari, The electrical resistance
-  of a graph captures its commute and cover times, *Computational Complexity* 6 (1996/97),
+  of a graph captures its commute and cover times, _Computational Complexity_ 6 (1996/97),
   312–340.
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Proposition 10.7.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   Corollary 2.21.
 -/
 
@@ -68,15 +73,16 @@ variable {V : Type*} [Fintype V] [MeasurableSpace V] [MeasurableSingletonClass V
   (N : ElectricalNetwork V) {x b : V}
 
 /-- On a preconnected network, in particular on a connected one, the walk started at any vertex
-reaches any vertex `b` in finite mean time. -/
+reaches any vertex {lean}`b` in finite mean time. -/
 theorem meanHittingTime_walk_ne_top (hN : N.graph.Preconnected) (x b : V) :
     N.walk.meanHittingTime (Measure.dirac x) {b} ≠ ⊤ :=
   Kernel.meanHittingTime_dirac_ne_top
     (fun y => (Kernel.reaches_def y b).1 (N.reaches_walk_of_reachable (hN y b))) x
 
-/-- **First-step analysis for mean hitting times, in electrical form.** If the mean hitting time
-`E_x τ_b` from a vertex `x ≠ b` is finite, the current `∑ y, c x y * (E_x τ_b - E_y τ_b)` that
-`y ↦ E_y τ_b` sends out of `x` is the weight `c x`. -/
+/-- *First-step analysis for mean hitting times, in electrical form.* If the mean hitting time
+$`E_x \tau_b` from a vertex $`x \ne b` is finite, the current
+$`\sum_y c(x, y) (E_x \tau_b - E_y \tau_b)` that $`y \mapsto E_y \tau_b` sends out of {lean}`x` is
+the weight $`c(x)`. -/
 theorem sum_cond_mul_toReal_meanHittingTime_sub_eq_weight (hx : x ≠ b)
     (hfin : N.walk.meanHittingTime (Measure.dirac x) {b} ≠ ⊤) :
     ∑ y, N.cond x y * ((N.walk.meanHittingTime (Measure.dirac x) {b}).toReal -
@@ -93,9 +99,9 @@ theorem sum_cond_mul_toReal_meanHittingTime_sub_eq_weight (hx : x ≠ b)
 
 variable [DecidableEq V]
 
-/-- **The Laplacian of mean hitting times.** On a preconnected network, the Laplacian of
-`x ↦ E_x τ_b`, read in `ℝ`, is `c - c_G δ_b`: the current leaving every vertex `x ≠ b` is its
-weight `c x`, and the current leaving `b` is `c b - c_G`. -/
+/-- *The Laplacian of mean hitting times.* On a preconnected network, the Laplacian of
+$`x \mapsto E_x \tau_b`, read in $`\mathbb{R}`, is $`c - c_G \delta_b`: the current leaving every
+vertex $`x \ne b` is its weight $`c(x)`, and the current leaving {lean}`b` is $`c b - c_G`. -/
 theorem laplacian_mulVec_toReal_meanHittingTime (hN : N.graph.Preconnected) (b : V) :
     N.laplacian *ᵥ (fun x => (N.walk.meanHittingTime (Measure.dirac x) {b}).toReal) =
       N.weight - N.totalWeight • Pi.single b 1 := by
@@ -106,8 +112,8 @@ theorem laplacian_mulVec_toReal_meanHittingTime (hN : N.graph.Preconnected) (b :
     (N.meanHittingTime_walk_ne_top hN x b)]
   simp [hx]
 
-/-- **The commute time identity, in `ℝ`.** On a preconnected network, the mean hitting times read
-in `ℝ` satisfy `E_a τ_b + E_b τ_a = c_G R(a ↔ b)`. -/
+/-- *The commute time identity, in $`\mathbb{R}`.* On a preconnected network, the mean hitting times
+read in $`\mathbb{R}` satisfy $`E_a \tau_b + E_b \tau_a = c_G R(a \leftrightarrow b)`. -/
 theorem toReal_meanHittingTime_add_toReal_meanHittingTime (hN : N.graph.Preconnected) (a b : V) :
     (N.walk.meanHittingTime (Measure.dirac a) {b}).toReal +
         (N.walk.meanHittingTime (Measure.dirac b) {a}).toReal =
@@ -147,10 +153,11 @@ theorem toReal_meanHittingTime_add_toReal_meanHittingTime (hN : N.graph.Preconne
     smul_eq_mul, mul_one] at hR
   rw [hR, mul_div_cancel₀ _ hG.ne']
 
-/-- **The commute time identity** (Chandra–Raghavan–Ruzzo–Smolensky–Tiwari): on a
-preconnected network, in particular on a connected one, the expected time for the walk to go from
-`a` to `b` plus the expected time to go back from `b` to `a` is the total weight times the
-effective resistance, `E_a τ_b + E_b τ_a = c_G R(a ↔ b)`. For `a = b` both sides are `0`. -/
+/-- *The commute time identity* (Chandra–Raghavan–Ruzzo–Smolensky–Tiwari): on a preconnected
+network, in particular on a connected one, the expected time for the walk to go from {lean}`a` to
+{lean}`b` plus the expected time to go back from {lean}`b` to {lean}`a` is the total weight times
+the effective resistance, $`E_a \tau_b + E_b \tau_a = c_G R(a \leftrightarrow b)`. For $`a = b` both
+sides are $`0`. -/
 theorem meanHittingTime_add_meanHittingTime (hN : N.graph.Preconnected) (a b : V) :
     N.walk.meanHittingTime (Measure.dirac a) {b} + N.walk.meanHittingTime (Measure.dirac b) {a} =
       ENNReal.ofReal (N.totalWeight * N.effResistance a b) := by

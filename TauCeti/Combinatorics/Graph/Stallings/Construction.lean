@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Stallings.Flower
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Termination
 public import TauCeti.Combinatorics.Graph.Stallings.Core
 
+set_option doc.verso true
+
 /-!
 # Stallings graphs of finitely generated subgroups
 
@@ -21,7 +23,7 @@ Every finitely generated subgroup of a free group arises in this way.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Proposition 3.8, and Section 7, Proposition 7.1.
 -/
 

@@ -9,49 +9,59 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Component
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.OfEndpoints
 public import TauCeti.Combinatorics.Graph.Serre.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multigraph underlying a Serre graph
 
 Reversal pairs of darts are the edges of the underlying undirected multigraph; they are the
-geometric edges of the Serre graph (`SerreGraph.geomEdgeEquivEdge`). This construction retains
-loops and parallel edges, while its walks forget which direction of a loop was chosen. Path
-reachability and connectedness agree with those of the multigraph.
+geometric edges of the Serre graph
+({forward (full := TauCeti.SerreGraph.geomEdgeEquivEdge)}`SerreGraph.geomEdgeEquivEdge`). This
+construction retains loops and parallel edges, while its walks forget which direction of a loop was
+chosen. Path reachability and connectedness agree with those of the multigraph.
 
-When all darts are loops, for instance in the graph `noEdge V` without edges, distinct vertices
-lie in distinct connected components and the component count `Graph.componentCount` is
-`Nat.card` of the vertex type; for `noEdge V` the multigraph is `Graph.noEdge Set.univ _`. The
-multigraph of the empty graph is not connected and has no component, and that of two isolated
-vertices has two.
+When all darts are loops, for instance in the graph $`\operatorname{noEdge}(V)` without edges,
+distinct vertices lie in distinct connected components and the component count
+{name}`Graph.componentCount` is {name}`Nat.card` of the vertex type; for $`\operatorname{noEdge}(V)`
+the multigraph is {lean}`Graph.noEdge Set.univ _`. The multigraph of the empty graph is not
+connected and has no component, and that of two isolated vertices has two.
 
 Forgetting directions turns the reverse of a path into the reverse walk
-(`SerreGraph.Path.toWalk_reverse`). The directed paths remain necessary for the fundamental group
-of a graph: the two darts of a loop represent inverse generators, even though they give the same
-one-edge undirected walk (`SerreGraph.Path.toWalk_reverse_toPath_of_loop`).
+({forward (full := TauCeti.SerreGraph.Path.toWalk_reverse)}`SerreGraph.Path.toWalk_reverse`). The
+directed paths remain necessary for the fundamental group of a graph: the two darts of a loop
+represent inverse generators, even though they give the same one-edge undirected walk
+({forward (full := TauCeti.SerreGraph.Path.toWalk_reverse_toPath_of_loop)}`SerreGraph.Path.toWalk_reverse_toPath_of_loop`).
 
-A set `O` of darts is itself a multigraph on all the vertices, `SerreGraph.endpointGraph`: its
-edges are the darts of `O`, each joining its source to its target, so loops and parallel darts
-remain distinct edges. When `O` contains at least one dart of every reversal pair, in particular
-when it is an orientation, this multigraph has the adjacency of the multigraph of reversal
-pairs: the identity of the vertices is an isomorphism of the underlying simple graphs
-(`SerreGraph.toSimpleGraphEndpointGraphIsoToGraph`). Hence two vertices are joined in it exactly
-when a path of the Serre graph joins them, the two multigraphs have the same number of
-components, and it is connected exactly when the Serre graph is. For an orientation the
-multigraph of its darts is even isomorphic to the multigraph of reversal pairs
-(`SerreGraph.IsOrientation.endpointGraphIsoToGraph`).
+A set $`O` of darts is itself a multigraph on all the vertices,
+{forward (full := TauCeti.SerreGraph.endpointGraph)}`SerreGraph.endpointGraph`: its edges are the
+darts of $`O`, each joining its source to its target, so loops and parallel darts remain distinct
+edges. When $`O` contains at least one dart of every reversal pair, in particular when it is an
+orientation, this multigraph has the adjacency of the multigraph of reversal pairs: the identity of
+the vertices is an isomorphism of the underlying simple graphs
+({forward (full := TauCeti.SerreGraph.toSimpleGraphEndpointGraphIsoToGraph)}`SerreGraph.toSimpleGraphEndpointGraphIsoToGraph`).
+Hence two vertices are joined in it exactly when a path of the Serre graph joins them, the two
+multigraphs have the same number of components, and it is connected exactly when the Serre graph is.
+For an orientation the multigraph of its darts is even isomorphic to the multigraph of reversal
+pairs
+({forward (full := TauCeti.SerreGraph.IsOrientation.endpointGraphIsoToGraph)}`SerreGraph.IsOrientation.endpointGraphIsoToGraph`).
 
-An isomorphism of Serre graphs induces a bijection of reversal orbits (`SerreGraph.Iso.edgeEquiv`)
-and an isomorphism of the underlying multigraphs (`SerreGraph.Iso.toGraphIso`). Conversely every
+An isomorphism of Serre graphs induces a bijection of reversal orbits
+({forward (full := TauCeti.SerreGraph.Iso.edgeEquiv)}`SerreGraph.Iso.edgeEquiv`) and an isomorphism
+of the underlying multigraphs
+({forward (full := TauCeti.SerreGraph.Iso.toGraphIso)}`SerreGraph.Iso.toGraphIso`). Conversely every
 isomorphism of the underlying multigraphs lifts to an isomorphism of Serre graphs
-(`SerreGraph.Iso.ofToGraphIso`). The lift is forced on every dart except a loop, where both darts
-of the orbit have the right ends; it is not unique, since reversing the darts of a loop is a
-nontrivial automorphism of a Serre graph which induces the identity of its multigraph. Hence two
-Serre graphs are isomorphic exactly when their underlying multigraphs are
-(`SerreGraph.nonempty_iso_iff_nonempty_toGraph_iso`).
+({forward (full := TauCeti.SerreGraph.Iso.ofToGraphIso)}`SerreGraph.Iso.ofToGraphIso`). The lift is
+forced on every dart except a loop, where both darts of the orbit have the right ends; it is not
+unique, since reversing the darts of a loop is a nontrivial automorphism of a Serre graph which
+induces the identity of its multigraph. Hence two Serre graphs are isomorphic exactly when their
+underlying multigraphs are
+({forward (full := TauCeti.SerreGraph.nonempty_iso_iff_nonempty_toGraph_iso)}`SerreGraph.nonempty_iso_iff_nonempty_toGraph_iso`).
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.1–2.2.
+* J.-P. Serre, _Trees_, Chapter I, §§2.1–2.2.
 * I. Kapovich, R. Weidmann, A. Miasnikov, *Foldings, graphs of groups and the membership
   problem*, Convention 2.1 and Convention 3.2.
 -/
@@ -80,7 +90,8 @@ def edgeSetoid : Setoid Γ.E where
         · exact Or.inr h
         · exact Or.inl (by rw [h, k, Γ.rev_rev])⟩
 
-/-- Two darts are related by `edgeSetoid` exactly when they are equal or reverse one another. -/
+/-- Two darts are related by {name}`edgeSetoid` exactly when they are equal or reverse one another.
+-/
 @[simp] theorem edgeSetoid_apply (e f : Γ.E) : Γ.edgeSetoid e f ↔ e = f ∨ e = Γ.rev f :=
   Iff.rfl
 
@@ -322,7 +333,7 @@ section EndpointGraph
 
 variable (O : Set Γ.E)
 
-/-- The multigraph on all vertices whose edges are the darts in `O`, each joining its source
+/-- The multigraph on all vertices whose edges are the darts in {lean}`O`, each joining its source
 and its target. Loops and parallel darts remain distinct edges. -/
 def endpointGraph : Graph Γ.V Γ.E :=
   Graph.ofEndpoints O (fun e => Γ.src e) (fun e => Γ.tgt e)
@@ -344,8 +355,8 @@ theorem endpointGraph_isLink_src_tgt {e : Γ.E} (he : e ∈ O) :
     (Γ.endpointGraph O).IsLink e (Γ.src e) (Γ.tgt e) :=
   (endpointGraph_isLink ..).2 ⟨he, rfl⟩
 
-/-- A dart is a loop at a vertex `x` of the multigraph exactly when it is chosen and both of its
-ends equal `x`. -/
+/-- A dart is a loop at a vertex {lean}`x` of the multigraph exactly when it is chosen and both of
+its ends equal {lean}`x`. -/
 @[simp, grind =] theorem endpointGraph_isLoopAt_iff (e : Γ.E) (x : Γ.V) :
     (Γ.endpointGraph O).IsLoopAt e x ↔ e ∈ O ∧ Γ.src e = x ∧ Γ.tgt e = x := by
   simp [← Graph.isLink_self_iff]
@@ -374,8 +385,8 @@ variable {Γ} in
     exact ⟨h hl.1, hl.2⟩⟩
 
 variable {Γ} in
-/-- The multigraph of the darts in `O` is a subgraph of that of the darts in `O'` exactly when
-`O ⊆ O'`. -/
+/-- The multigraph of the darts in {lean}`O` is a subgraph of that of the darts in {lean}`O'`
+exactly when $`O \subseteq O'`. -/
 @[simp, grind =] theorem endpointGraph_le_endpointGraph_iff {O O' : Set Γ.E} :
     Γ.endpointGraph O ≤ Γ.endpointGraph O' ↔ O ⊆ O' :=
   ⟨fun h => by simpa using h.edgeSet_mono, endpointGraph_mono⟩
@@ -395,14 +406,14 @@ variable {Γ} in
 theorem endpointGraph_empty : Γ.endpointGraph ∅ = Graph.noEdge Set.univ Γ.E :=
   Graph.ext (by simp) fun _ _ _ => by simp
 
-/-- Restricting the multigraph of the darts in `O` to a set `F` of edges gives the multigraph of
-the darts in `O ∩ F`. -/
+/-- Restricting the multigraph of the darts in {lean}`O` to a set {lean}`F` of edges gives the
+multigraph of the darts in $`O \cap F`. -/
 @[simp] theorem endpointGraph_restrict (F : Set Γ.E) :
     (Γ.endpointGraph O).restrict F = Γ.endpointGraph (O ∩ F) :=
   Graph.ext (by simp) fun _ _ _ => by simp [and_assoc, and_left_comm]
 
-/-- Deleting a set `F` of edges from the multigraph of the darts in `O` gives the multigraph of
-the darts in `O \ F`. -/
+/-- Deleting a set {lean}`F` of edges from the multigraph of the darts in {lean}`O` gives the
+multigraph of the darts in {lean}`O \ F`. -/
 @[simp] theorem endpointGraph_deleteEdges (F : Set Γ.E) :
     (Γ.endpointGraph O).deleteEdges F = Γ.endpointGraph (O \ F) :=
   Graph.ext (by simp) fun _ _ _ => by simp [and_right_comm]
@@ -454,9 +465,9 @@ private theorem IsOrientation.bijective_edge_endpointGraph (hO : Γ.IsOrientatio
   · obtain ⟨⟨e, he⟩, hq⟩ := hO.bijective_edge.2 q
     exact ⟨⟨e, by simpa using he⟩, Subtype.ext hq⟩
 
-/-- For an orientation `O` of a Serre graph, the multigraph of the darts of `O`, each joining its
-source to its target, is isomorphic to the multigraph of reversal pairs: the isomorphism is the
-identity on vertices and sends a dart of `O` to its reversal orbit. -/
+/-- For an orientation {lean}`O` of a Serre graph, the multigraph of the darts of {lean}`O`, each
+joining its source to its target, is isomorphic to the multigraph of reversal pairs: the isomorphism
+is the identity on vertices and sends a dart of {lean}`O` to its reversal orbit. -/
 noncomputable def IsOrientation.endpointGraphIsoToGraph (hO : Γ.IsOrientation O) :
     (Γ.endpointGraph O).Iso Γ.toGraph where
   vertexEquiv := Equiv.subtypeEquivRight fun _ ↦ by simp
@@ -552,7 +563,7 @@ variable {Γ} {Δ Θ : SerreGraph}
 namespace Iso
 
 /-- The bijection of reversal orbits induced by an isomorphism of Serre graphs: the bijection of
-geometric edges `Iso.geomEdgeEquiv`, read through `geomEdgeEquivEdge`. -/
+geometric edges {name}`Iso.geomEdgeEquiv`, read through {name}`geomEdgeEquivEdge`. -/
 def edgeEquiv (φ : Γ.Iso Δ) : Γ.Edge ≃ Δ.Edge :=
   (Γ.geomEdgeEquivEdge.symm.trans φ.geomEdgeEquiv).trans Δ.geomEdgeEquivEdge
 
@@ -666,8 +677,8 @@ private theorem edge_liftDart (e : Γ.E) : Δ.edge (liftDart φ e) = liftOrbit �
   (exists_liftDart φ e).choose_spec
 
 open Classical in
-/-- The dart map of the lift: `liftDart` on a chosen orientation, extended to the reverse darts
-by reversal. -/
+/-- The dart map of the lift: {name}`liftDart` on a chosen orientation, extended to the reverse
+darts by reversal. -/
 private noncomputable def liftE (e : Γ.E) : Δ.E :=
   if e ∈ Γ.exists_isOrientation.choose then liftDart φ e else Δ.rev (liftDart φ (Γ.rev e))
 
@@ -765,8 +776,8 @@ theorem toGraph_connectedComponentOf_surjective :
   obtain ⟨v, hv⟩ := C.property.nonempty
   exact ⟨v, (Graph.ConnectedComponent.eq_connectedComponentOf hv).symm⟩
 
-/-- If all darts of `Γ` are loops, the underlying multigraph has `Nat.card Γ.V` connected
-components; both sides are `0` when `Γ.V` is infinite. -/
+/-- If all darts of {lean}`Γ` are loops, the underlying multigraph has {lean}`Nat.card Γ.V`
+connected components; both sides are $`0` when {lean}`Γ.V` is infinite. -/
 theorem componentCount_toGraph_of_forall_src_eq_tgt (h : ∀ e, Γ.src e = Γ.tgt e) :
     Γ.toGraph.componentCount = Nat.card Γ.V := by
   rw [Graph.componentCount_def]
@@ -799,8 +810,8 @@ variable {V : Type u}
 theorem toGraph_noEdge : (noEdge.{u, v} V).toGraph = Graph.noEdge Set.univ _ :=
   toGraph_eq_noEdge_of_isEmpty_dart _
 
-/-- The multigraph underlying `noEdge V` has `Nat.card V` connected components; both sides are
-`0` when `V` is infinite. -/
+/-- The multigraph underlying {lean}`noEdge V` has {lean}`Nat.card V` connected components; both
+sides are $`0` when {name}`V` is infinite. -/
 @[simp] theorem componentCount_toGraph_noEdge :
     (noEdge.{u, v} V).toGraph.componentCount = Nat.card V :=
   componentCount_toGraph_of_forall_src_eq_tgt _ isEmptyElim

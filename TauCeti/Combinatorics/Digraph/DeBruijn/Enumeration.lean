@@ -9,19 +9,21 @@ public import TauCeti.Combinatorics.Digraph.DeBruijn.Arrows
 public import TauCeti.Combinatorics.Network.Eulerian.BEST
 import TauCeti.Combinatorics.WeightedDigraph.DeBruijn
 
+set_option doc.verso true
+
 /-!
 # Counting Eulerian circuits in de Bruijn graphs
 
-Over a nonempty alphabet of `k` letters, the de Bruijn graph on length-`n` words has
-`(k!) ^ (k ^ n)` Eulerian circuits, with the starting vertex and first arrow distinguished.
+Over a nonempty alphabet of $`k` letters, the de Bruijn graph on length-$`n` words has
+$`(k!)^{k^n}` Eulerian circuits, with the starting vertex and first arrow distinguished.
 We first count circuits with a specified first arrow, using the BEST theorem and the
 arborescence count. Summing over starting vertices gives the total count. The case of
-length-zero registers is included: the circuits are precisely the orders of the `k` loops.
+length-zero registers is included: the circuits are precisely the orders of the $`k` loops.
 
-These are the graph-side counts needed to enumerate cyclic words in which every length-`n + 1`
+These are the graph-side counts needed to enumerate cyclic words in which every length-$`n + 1`
 word occurs exactly once. No quotient by rotations is taken.
 
-Reference: R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of 1 February 2013,
+Reference: R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of 1 February 2013,
 Theorem 10.10 and Corollary 10.11, pp. 197–198.
 -/
 
@@ -56,7 +58,7 @@ theorem card_isEulerianCircuit_eq [Nonempty α] (s : Fin n → α) :
   simp [arborescenceSum_adjacency]
 
 /-- With the starting vertex and the first arrow distinguished, the number of Eulerian
-circuits of the de Bruijn graph is `(k!) ^ (k ^ n)` on a nonempty `k`-letter alphabet. -/
+circuits of the de Bruijn graph is $`(k!)^{k^n}` on a nonempty $`k`-letter alphabet. -/
 theorem card_sigma_isEulerianCircuit [Nonempty α] :
     Nat.card (Σ s : Fin n → α, {c : ArrowWalk Hom s s // c.IsEulerianCircuit}) =
       (Fintype.card α).factorial ^ (Fintype.card α ^ n) := by

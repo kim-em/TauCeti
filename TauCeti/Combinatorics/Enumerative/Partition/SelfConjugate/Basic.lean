@@ -9,39 +9,42 @@ public import TauCeti.RingTheory.PowerSeries.PiTopology
 public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 import Mathlib.Combinatorics.Enumerative.Partition.GenFun
 import TauCeti.Combinatorics.Young.OfArms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-conjugate partitions
 
 A partition is self-conjugate when it equals its conjugate, that is, when its Young diagram is
-symmetric about the diagonal. The number of self-conjugate partitions of `n` equals the number of
-partitions of `n` into distinct odd parts (fold each diagonal hook into one odd part), and their
-generating function is `∏_{i ≥ 0} (1 + q^{2i+1})`.
+symmetric about the diagonal. The number of self-conjugate partitions of $`n` equals the number of
+partitions of $`n` into distinct odd parts (fold each diagonal hook into one odd part), and their
+generating function is $`\prod_{i \ge 0} (1 + q^{2i+1})`.
 
-The bijection goes through Frobenius coordinates: a symmetric Young diagram is determined by the
-arm lengths `t` of its diagonal cells, a finite set `T` of naturals, and the hook with arm `t` has
-`2t + 1` cells (`YoungDiagram.ofArms`, `YoungDiagram.card_ofArms`).
+The bijection goes through Frobenius coordinates: a symmetric Young diagram is determined by the arm
+lengths $`t` of its diagonal cells, a finite set $`T` of naturals, and the hook with arm $`t` has
+$`2t + 1` cells ({name}`YoungDiagram.ofArms`, {name}`YoungDiagram.card_ofArms`).
 
 ## Main definitions
 
-* `Nat.Partition.selfConjugates n`: the self-conjugate partitions of `n`.
+* {forward_lean}`Nat.Partition.selfConjugates n`: the self-conjugate partitions of $`n`.
 
 ## Main results
 
-* `Nat.Partition.card_selfConjugates_eq_card_oddDistincts`: self-conjugate partitions are
+* {forward}`Nat.Partition.card_selfConjugates_eq_card_oddDistincts`: self-conjugate partitions are
   equinumerous with partitions into distinct odd parts.
-* `Nat.Partition.hasProd_oddDistincts`: the partitions into distinct odd parts have generating
-  function `∏_{i ≥ 0} (1 + q^{2i+1})`.
-* `Nat.Partition.hasProd_selfConjugates`: so do the self-conjugate partitions.
+* {forward}`Nat.Partition.hasProd_oddDistincts`: the partitions into distinct odd parts have
+  generating function $`\prod_{i \ge 0} (1 + q^{2i+1})`.
+* {forward}`Nat.Partition.hasProd_selfConjugates`: so do the self-conjugate partitions.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   Proposition 1.8.4 and (1.80).
-* Ch. A. Charalambides, *Enumerative Combinatorics*, Chapman & Hall/CRC, 2002, Theorem 10.8.
+* Ch. A. Charalambides, _Enumerative Combinatorics_, Chapman & Hall/CRC, 2002, Theorem 10.8.
 
-The proofs are adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>),
-file `COMB/Partitions/SelfConjugate.lean`.
+The proofs are adapted from B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file COMB/Partitions/SelfConjugate.lean.
 -/
 
 public section
@@ -53,17 +56,17 @@ namespace Nat.Partition
 
 /-! ### Self-conjugate partitions and partitions into distinct odd parts -/
 
-/-- The self-conjugate partitions of `n`: those equal to their conjugate. -/
+/-- The self-conjugate partitions of {lean}`n`: those equal to their conjugate. -/
 def selfConjugates (n : ℕ) : Finset n.Partition :=
   {μ | μ.conjugate = μ}
 
-/-- A partition belongs to `selfConjugates n` exactly when it equals its conjugate. -/
+/-- A partition belongs to {lean}`selfConjugates n` exactly when it equals its conjugate. -/
 @[simp]
 theorem mem_selfConjugates {n : ℕ} {μ : n.Partition} :
     μ ∈ selfConjugates n ↔ μ.conjugate = μ := by
   rw [selfConjugates, mem_filter, and_iff_right (mem_univ _)]
 
-/-- The finite sets `T` of naturals with `∑_{t ∈ T} (2t + 1) = n`. -/
+/-- The finite sets $`T` of naturals with $`\sum_{t \in T} (2t + 1) = n`. -/
 private def armSets (n : ℕ) : Finset (Finset ℕ) :=
   {T ∈ (range (n + 1)).powerset | ∑ t ∈ T, (2 * t + 1) = n}
 
@@ -75,8 +78,10 @@ private theorem mem_armSets {n : ℕ} {T : Finset ℕ} :
   rw [mem_range]
   omega
 
-/-- The self-conjugate partitions of `n` correspond to the finite sets `T` with
-`∑_{t ∈ T} (2t + 1) = n`, through the symmetric diagram with Frobenius coordinates `(T | T)`. -/
+/-- The self-conjugate partitions of {lean}`n` correspond to the finite sets $`T` with
+$`\sum_{t \in T} (2t + 1) = n`, through the symmetric diagram with Frobenius coordinates
+$`(T \mid T)`.
+-/
 private theorem card_armSets_eq_card_selfConjugates (n : ℕ) :
     #(armSets n) = #(selfConjugates n) := by
   have hcard {T : Finset ℕ} (hT : T ∈ armSets n) : (YoungDiagram.ofArms T).card = n := by
@@ -97,8 +102,8 @@ private theorem card_armSets_eq_card_selfConjugates (n : ℕ) :
     refine ⟨T, hTn, YoungDiagram.ofPartition_injective ?_⟩
     rw [YoungDiagram.ofPartition_toPartition, hT]
 
-/-- The partitions of `n` into distinct odd parts correspond to the finite sets `T` with
-`∑_{t ∈ T} (2t + 1) = n`, through `T ↦ {2t + 1 | t ∈ T}`. -/
+/-- The partitions of {lean}`n` into distinct odd parts correspond to the finite sets $`T` with
+$`\sum_{t \in T} (2t + 1) = n`, through $`T \mapsto \{2t + 1 \mid t \in T\}`. -/
 private theorem card_armSets_eq_card_oddDistincts (n : ℕ) :
     #(armSets n) = #(oddDistincts n) := by
   have hinj : Function.Injective fun t : ℕ ↦ 2 * t + 1 := fun a b h ↦ by
@@ -131,9 +136,8 @@ private theorem card_armSets_eq_card_oddDistincts (n : ℕ) :
       rw [mem_armSets, sum_eq_multiset_sum, hmap, μ.parts_sum]
     exact ⟨T, hTn, Nat.Partition.ext hmap⟩
 
-/-- **Self-conjugate partitions** (Stanley, *EC1*, Proposition 1.8.4): the number of
-self-conjugate partitions of `n` equals the number of partitions of `n` into distinct odd
-parts. -/
+/-- *Self-conjugate partitions* (Stanley, _EC1_, Proposition 1.8.4): the number of self-conjugate
+partitions of {lean}`n` equals the number of partitions of {lean}`n` into distinct odd parts. -/
 theorem card_selfConjugates_eq_card_oddDistincts (n : ℕ) :
     #(selfConjugates n) = #(oddDistincts n) := by
   rw [← card_armSets_eq_card_selfConjugates, card_armSets_eq_card_oddDistincts]
@@ -184,10 +188,11 @@ private theorem hasProd_oddDistincts_of_t2Space (R : Type*) [CommSemiring R] [To
     exact fun h' ↦ absurd (this h') hx
 
 /-- The generating function of the partitions into distinct odd parts: over a commutative
-topological semiring `R`,
-`∑ₙ #{partitions of n into distinct odd parts} Xⁿ = ∏_{i ≥ 0} (1 + X^{2i+1})` in `R⟦X⟧`, for the
-coefficientwise topology. The coefficients of the partial products are eventually constant, so
-the product converges for the discrete topology on `R`, hence for every topology. -/
+topological semiring {lean}`R`,
+$`\sum_n \#\{\text{partitions of } n \text{ into distinct odd parts}\} X^n = \prod_{i \ge 0} (1 + X^{2i+1})`
+in {lean}`R⟦X⟧`, for the coefficientwise topology. The coefficients of the partial products are
+eventually constant, so the product converges for the discrete topology on {lean}`R`, hence for
+every topology. -/
 theorem hasProd_oddDistincts (R : Type*) [CommSemiring R] [TopologicalSpace R] :
     HasProd (fun i : ℕ ↦ (1 + X ^ (2 * i + 1) : R⟦X⟧))
       (PowerSeries.mk fun n ↦ (#(oddDistincts n) : R)) := by
@@ -197,10 +202,10 @@ theorem hasProd_oddDistincts (R : Type*) [CommSemiring R] [TopologicalSpace R] :
   have : DiscreteTopology R := discreteTopology_bot R
   exact hasProd_oddDistincts_of_t2Space R
 
-/-- **Generating function of self-conjugate partitions** (Stanley, *EC1*, (1.80)): over a
-commutative topological semiring `R`,
-`∑ₙ #{self-conjugate partitions of n} Xⁿ = ∏_{i ≥ 0} (1 + X^{2i+1})` in `R⟦X⟧`, for the
-coefficientwise topology. -/
+/-- *Generating function of self-conjugate partitions* (Stanley, _EC1_, (1.80)): over a commutative
+topological semiring {lean}`R`,
+$`\sum_n \#\{\text{self-conjugate partitions of } n\} X^n = \prod_{i \ge 0} (1 + X^{2i+1})` in
+{lean}`R⟦X⟧`, for the coefficientwise topology. -/
 theorem hasProd_selfConjugates (R : Type*) [CommSemiring R] [TopologicalSpace R] :
     HasProd (fun i : ℕ ↦ (1 + X ^ (2 * i + 1) : R⟦X⟧))
       (PowerSeries.mk fun n ↦ (#(selfConjugates n) : R)) := by

@@ -9,35 +9,44 @@ public import TauCeti.Combinatorics.CoboundaryExpansion.CheegerConstant
 import TauCeti.Combinatorics.Hypergraph.Complex.TwoComplex.Link
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The star bound on the complete two-complex
 
-For a 1-cochain `α` on `X` and a vertex `x : V`, the star gauge `α.starGauge x` sends each vertex
-`u` to `α u x` (and in particular pins `x` to `α x x = 1`). On the complete two-complex
-`complete V`:
+For a 1-cochain $`\alpha` on $`X` and a vertex $`x : V`, the star gauge
+$`\operatorname{starGauge}(\alpha, x)` sends each vertex $`u` to $`\alpha u x` (and in particular
+pins $`x` to $`\alpha x x = 1`). On the complete two-complex $`\operatorname{complete}(V)`:
 
-* every edge containing `x` has zero cost under `α.starGauge x`;
-* every edge `{u, v}` avoiding `x` has cost equal to the holonomy norm of the triangle
-  `{x, u, v}` whenever `ℓ` is conjugation invariant.
+* every edge containing $`x` has zero cost under $`\operatorname{starGauge}(\alpha, x)`;
+* every edge $`\{u, v\}` avoiding $`x` has cost equal to the holonomy norm of the triangle
+  $`\{x, u, v\}` whenever $`\mathcal{l}` is conjugation invariant.
 
-Summing over `x : V` via `TwoComplex.sum_vertex_edges_complete` yields the star identity
-`∑ x : V, α.cost ℓ (α.starGauge x) = 3 * α.defect ℓ` (Jeromie Beasley, *The Permutation Coboundary
-Constant of the Complete Complex Is k/3 for Every k≥4*, Proposition 1; for permutation
-coefficients, M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II*,
-Proposition 3.2).
+Summing over $`x : V` via
+{name (full := TauCeti.TwoComplex.sum_vertex_edges_complete)}`TwoComplex.sum_vertex_edges_complete`
+yields the star identity
+$`\sum_{x : V} \operatorname{cost}(\alpha, \ell, \operatorname{starGauge}(\alpha, x)) = 3 \cdot \operatorname{defect}(\alpha, \ell)`
+(Jeromie Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
+k≥4*, Proposition 1; for permutation coefficients, M. Chapman and A. Lubotzky, _Stability of
+homomorphisms, coverings and cocycles II_, Proposition 3.2).
 
-Because each star gauge has cost at least `α.gaugeDist ℓ`, it follows that:
+Because each star gauge has cost at least $`\operatorname{gaugeDist}(\alpha, \ell)`, it follows
+that:
 
-* `(Fintype.card V : ℝ) * α.gaugeDist ℓ ≤ 3 * α.defect ℓ` (`TauCeti.card_mul_gaugeDist_le`),
-  with equality if and only if every star gauge is optimal (Beasley, Corollary 2);
-* `(Fintype.card V : ℝ) / 3 ≤ h1 (complete V) ℓ` (`TauCeti.card_div_three_le_h1`) and
-  `(Fintype.card V : ℝ) / (Fintype.card V - 2) ≤ h1Norm (complete V) ℓ` whenever a cochain at
-  positive gauge distance exists;
-* when `3 ≤ Fintype.card V` and `G` is any nontrivial group, a single-edge cochain around a filled
-  triangle witnesses positive gauge distance under conjugation invariance, discharging that
-  hypothesis unconditionally and giving `(Fintype.card V : ℝ) / 3 ≤ h1Sym (complete V)`
-  (`TauCeti.card_div_three_le_h1Sym`).
+* $`\operatorname{card}(V) \cdot \operatorname{gaugeDist}(\alpha, \ell) \le 3 \cdot \operatorname{defect}(\alpha, \ell)`
+  ({forward}`TauCeti.card_mul_gaugeDist_le`), with equality if and only if every star gauge is
+  optimal (Beasley, Corollary 2);
+* $`\operatorname{card}(V) / 3 \le \operatorname{h1}(\operatorname{complete}(V), \ell)`
+  ({forward}`TauCeti.card_div_three_le_h1`) and
+  $`\operatorname{card}(V) / (\operatorname{card}(V) - 2) \le \operatorname{h1Norm}(\operatorname{complete}(V), \ell)`
+  whenever a cochain at positive gauge distance exists;
+* when $`3 \le \operatorname{card}(V)` and $`G` is any nontrivial group, a single-edge cochain
+  around a filled triangle witnesses positive gauge distance under conjugation invariance,
+  discharging that hypothesis unconditionally and giving
+  $`\operatorname{card}(V) / 3 \le \operatorname{h1Sym}(\operatorname{complete}(V))`
+  ({forward}`TauCeti.card_div_three_le_h1Sym`).
 
 ## References
 
@@ -64,8 +73,8 @@ section StarGauge
 
 variable {V G : Type*} [Group G] {X : TwoComplex V}
 
-/-- The star gauge of `α` centered at vertex `x`, sending `u` to `α u x`. Because `α x x = 1`, this
-pins `x` to `1` without requiring `DecidableEq V`. -/
+/-- The star gauge of {lean}`α` centered at vertex {lean}`x`, sending $`u` to $`\alpha u x`. Because
+{lean}`α x x = 1`, this pins {lean}`x` to $`1` without requiring {lean}`DecidableEq V`. -/
 def starGauge (α : Cochain X G) (x : V) : V → G := fun u => α u x
 
 @[simp, grind =] theorem starGauge_apply (α : Cochain X G) (x u : V) :
@@ -75,13 +84,14 @@ theorem starGauge_self (α : Cochain X G) (x : V) : α.starGauge x x = 1 := α.a
 
 @[simp] theorem starGauge_one (x : V) : (1 : Cochain X G).starGauge x = 1 := by ext; simp
 
-/-- Transforming `α` by its star gauge at `x` replaces each edge value by the holonomy from `x`. -/
+/-- Transforming {lean}`α` by its star gauge at {lean}`x` replaces each edge value by the holonomy
+from {lean}`x`. -/
 theorem starGauge_smul_apply_of_adj (α : Cochain X G) (x : V) {u v : V} (h : X.Adj u v) :
     (α.starGauge x • α) u v = α.holonomy x u v := by
   rw [smul_apply_of_adj _ _ h, starGauge_apply, starGauge_apply, ← α.apply_swap u x, holonomy_def]
 
-/-- On the complete complex, `(α.starGauge x • α) u v = α.holonomy x u v` holds for all vertex
-pairs, including `u = v`. -/
+/-- On the complete complex, {lean}`(α.starGauge x • α) u v = α.holonomy x u v` holds for all vertex
+pairs, including $`u = v`. -/
 theorem starGauge_smul_apply_complete [Fintype V] (α : Cochain (complete V) G) (x u v : V) :
     (α.starGauge x • α) u v = α.holonomy x u v := by
   rcases eq_or_ne u v with rfl | huv
@@ -98,8 +108,9 @@ theorem starGauge_smul_apply_complete [Fintype V] (α : Cochain (complete V) G) 
 @[simp] theorem starGauge_map {H : Type*} [Group H] (φ : G →* H) (α : Cochain X G) (x : V) :
     (α.map φ).starGauge x = φ ∘ α.starGauge x := by ext; simp
 
-/-- On `complete V` under a conjugation-invariant norm, the edge cost of `α.starGauge x` on any
-finset `e` vanishes when `x ∈ e` and equals `α.triangleDefect ℓ (insert x e)` when `x ∉ e`. -/
+/-- On {lean}`complete V` under a conjugation-invariant norm, the edge cost of {lean}`α.starGauge x`
+on any finset {lean}`e` vanishes when $`x \in e` and equals {lean}`α.triangleDefect ℓ (insert x e)`
+when $`x \notin e`. -/
 theorem edgeCost_starGauge_complete [Fintype V] [DecidableEq V] {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain (complete V) G) (x : V)
     (e : Finset V) :
@@ -149,8 +160,9 @@ section StarBound
 variable {V G : Type*} [Fintype V] [LinearOrder V] [Group G]
 
 /-- The star bound in counting form (Beasley, Proposition 1; Chapman–Lubotzky II, Proposition 3.2):
-for every cochain on `complete V` and every conjugation-invariant group norm `ℓ`,
-`card V * gaugeDist α ≤ 3 * defect α`. -/
+for every cochain on {lean}`complete V` and every conjugation-invariant group norm {lean}`ℓ`,
+$`\operatorname{card} V \cdot \operatorname{gaugeDist}(\alpha) \le 3 \cdot \operatorname{defect}(\alpha)`.
+-/
 theorem card_mul_gaugeDist_le (ℓ : GroupNorm G) (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain (complete V) G) :
     (Fintype.card V : ℝ) * α.gaugeDist ℓ ≤ 3 * α.defect ℓ := by
@@ -168,14 +180,14 @@ theorem Cochain.card_div_three_le_defect_div_gaugeDist {ℓ : GroupNorm G}
   rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 3) hα, mul_comm _ (3 : ℝ)]
   exact card_mul_gaugeDist_le ℓ hℓ α
 
-/-- The star bound as a lower bound on the counting Cheeger constant `h1 (complete V) ℓ`, whenever
-some cochain on `complete V` has positive gauge distance. -/
+/-- The star bound as a lower bound on the counting Cheeger constant {lean}`h1 (complete V) ℓ`,
+whenever some cochain on {lean}`complete V` has positive gauge distance. -/
 theorem card_div_three_le_h1 (ℓ : GroupNorm G) (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (hne : ∃ α : Cochain (complete V) G, 0 < α.gaugeDist ℓ) :
     (Fintype.card V : ℝ) / 3 ≤ h1 (complete V) ℓ :=
   le_h1_of_forall hne fun _ hα => Cochain.card_div_three_le_defect_div_gaugeDist hℓ hα
 
-/-- Normalized form of the star bound on `complete V` for `3 ≤ Fintype.card V`. -/
+/-- Normalized form of the star bound on {lean}`complete V` for {lean}`3 ≤ Fintype.card V`. -/
 theorem card_div_card_sub_two_le_h1Norm (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G)
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (hne : ∃ α : Cochain (complete V) G, 0 < α.gaugeDist ℓ) :
@@ -189,8 +201,8 @@ theorem card_div_card_sub_two_le_h1Norm (hV : 3 ≤ Fintype.card V) (ℓ : Group
     _ ≤ (3 / ((Fintype.card V : ℝ) - 2)) * h1 (complete V) ℓ :=
         mul_le_mul_of_nonneg_left (card_div_three_le_h1 ℓ hℓ hne) hpos.le
 
-/-- Equality holds in `card_mul_gaugeDist_le` if and only if every star gauge is optimal for `α`
-(Beasley, Corollary 2). -/
+/-- Equality holds in {name}`card_mul_gaugeDist_le` if and only if every star gauge is optimal for
+{lean}`α` (Beasley, Corollary 2). -/
 theorem Cochain.three_mul_defect_eq_card_mul_gaugeDist_iff {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) (α : Cochain (complete V) G) :
     3 * α.defect ℓ = (Fintype.card V : ℝ) * α.gaugeDist ℓ ↔
@@ -200,8 +212,9 @@ theorem Cochain.three_mul_defect_eq_card_mul_gaugeDist_iff {ℓ : GroupNorm G}
     sum_eq_sum_iff_of_le fun x _ => α.gaugeDist_le_cost ℓ (α.starGauge x)]
   simp [eq_comm]
 
-/-- A cochain on `complete V` at positive gauge distance attains the star ratio `card V / 3` if and
-only if every star gauge is an optimal gauge for `α` (Beasley, Corollary 2). -/
+/-- A cochain on {lean}`complete V` at positive gauge distance attains the star ratio
+$`\operatorname{card} V / 3` if and only if every star gauge is an optimal gauge for {lean}`α`
+(Beasley, Corollary 2). -/
 theorem Cochain.defect_div_gaugeDist_eq_card_div_three_iff {ℓ : GroupNorm G}
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) {α : Cochain (complete V) G}
     (hα : 0 < α.gaugeDist ℓ) :
@@ -216,24 +229,26 @@ end StarBound
 
 section Unconditional
 
-/-- For `3 ≤ Fintype.card V` and any nontrivial group `G` equipped with a conjugation-invariant
-norm `ℓ`, `card V / 3 ≤ h1 (complete V) ℓ`. -/
+/-- For {lean}`3 ≤ Fintype.card V` and any nontrivial group {lean}`G` equipped with a
+conjugation-invariant norm {lean}`ℓ`,
+$`\operatorname{card} V / 3 \le h_1(\operatorname{complete}(V), \mathcal{l})`. -/
 theorem card_div_three_le_h1_of_nontrivial {V G : Type*} [Fintype V] [LinearOrder V]
     [Group G] [Nontrivial G] (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G)
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) :
     (Fintype.card V : ℝ) / 3 ≤ h1 (complete V) ℓ :=
   card_div_three_le_h1 ℓ hℓ (exists_gaugeDist_pos_complete_of_isConjInvariant hV hℓ)
 
-/-- Normalized star bound on `complete V` for `3 ≤ Fintype.card V` and any nontrivial group `G`
-equipped with a conjugation-invariant norm `ℓ`. -/
+/-- Normalized star bound on {lean}`complete V` for {lean}`3 ≤ Fintype.card V` and any nontrivial
+group {lean}`G` equipped with a conjugation-invariant norm {lean}`ℓ`. -/
 theorem card_div_card_sub_two_le_h1Norm_of_nontrivial {V G : Type*} [Fintype V] [LinearOrder V]
     [Group G] [Nontrivial G] (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G)
     (hℓ : ℓ.toGroupSeminorm.IsConjInvariant) :
     (Fintype.card V : ℝ) / (Fintype.card V - 2) ≤ h1Norm (complete V) ℓ :=
   card_div_card_sub_two_le_h1Norm hV ℓ hℓ (exists_gaugeDist_pos_complete_of_isConjInvariant hV hℓ)
 
-/-- For `3 ≤ Fintype.card V`, every permutation degree `n + 2 ≥ 2` has a nontrivial symmetric group,
-so the star bound yields `card V / 3 ≤ h1Sym (complete V)`. -/
+/-- For {lean}`3 ≤ Fintype.card V`, every permutation degree $`n + 2 \ge 2` has a nontrivial
+symmetric group, so the star bound yields
+$`\operatorname{card} V / 3 \le \operatorname{h1Sym}(\operatorname{complete}(V))`. -/
 theorem card_div_three_le_h1Sym {V : Type*} [Fintype V] [LinearOrder V]
     (hV : 3 ≤ Fintype.card V) :
     (Fintype.card V : ℝ) / 3 ≤ h1Sym (complete V) :=

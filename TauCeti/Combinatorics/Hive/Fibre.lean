@@ -25,71 +25,88 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-boundary hive polytopes, properness, and finite integer fibres
 
-Fixing the clockwise edge-difference boundary `B : Fin 3 → Fin n → R` of a normalized hive cuts out
-a bounded slice of the hive cone. Summing unit-rhombus inequalities across any `(y, z)`-aligned
-parallelogram inside `Δₙ` gives `f(y₀, z₀) + f(y₁, z₁) ≤ f(y₁, z₀) + f(y₀, z₁)`
-(`TauCeti.Hive.IsRhombusConcave.parallelogram_le`, in `TauCeti.Combinatorics.Hive.Concave`).
-Evaluating on two boundary-anchored parallelograms traps every entry `h p` between explicit linear
-combinations `entryLowerBound` and `entryUpperBound` of the boundary differences, yielding four
-consequences:
+Fixing the clockwise edge-difference boundary
+$`B \colon \operatorname{Fin}(3) \to \operatorname{Fin}(n) \to R` of a normalized hive cuts out a
+bounded slice of the hive cone. Summing unit-rhombus inequalities across any $`(y, z)`-aligned
+parallelogram inside $`\Delta_n` gives $`f(y_0, z_0) + f(y_1, z_1) \le f(y_1, z_0) + f(y_0, z_1)`
+({name}`TauCeti.Hive.IsRhombusConcave.parallelogram_le`, in
+{module}`TauCeti.Combinatorics.Hive.Concave`). Evaluating on two boundary-anchored parallelograms
+traps every entry $`h(p)` between explicit linear combinations
+{forward (full := TauCeti.Hive.entryLowerBound)}`entryLowerBound` and
+{forward (full := TauCeti.Hive.entryUpperBound)}`entryUpperBound` of the boundary differences,
+yielding four consequences:
 
-1. **Zero-boundary uniqueness** (`TauCeti.Hive.boundary_eq_zero_iff`): the only normalized hive
-   with zero boundary over any partially ordered abelian group is `0`.
-2. **Matrix presentations** (`TauCeti.Hive.eqMatrix`, `TauCeti.Hive.rhombusMatrix`,
-   `TauCeti.Hive.mem_fixedBoundary_iff_mulVec`, `TauCeti.Hive.exists_boundary_eq_iff_mulVec`):
-   `eqMatrix R n` and `rhombusMatrix R n` are defined over any ring `R` by base change from `ℤ`
-   (`TauCeti.Hive.map_intCast_eqMatrix`, `TauCeti.Hive.map_intCast_rhombusMatrix`) and are
-   preserved by ring homomorphisms (`TauCeti.Hive.map_eqMatrix`, `TauCeti.Hive.map_rhombusMatrix`,
-   `TauCeti.Hive.eqRHS_map`), and over any partially ordered ring `R` with order-compatible
-   addition (`[IsOrderedAddMonoid R]`, in particular `ℤ`, `ℚ`, `ℝ`), fixed-boundary hives are
-   characterized as the solutions of `eqMatrix R n *ᵥ f = eqRHS B` and
-   `rhombusMatrix R n *ᵥ f ≤ 0`; a hive with boundary `B` exists exactly when this system is
-   feasible.
-3. **Compact real polytopes and proper boundary projection** (`TauCeti.Hive.properCone`,
-   `TauCeti.Hive.isConvexPolyhedron_realFibre`, `TauCeti.Hive.isCompact_realFibre`,
-   `TauCeti.Hive.isProperMap_boundary_properCone`): `‖f‖ ≤ 3 * n * ‖boundaryLinear ℝ n ℝ f‖` makes
-   every real fibre a compact convex polyhedron and boundary projection proper onto its closed
+1. *Zero-boundary uniqueness* ({forward}`TauCeti.Hive.boundary_eq_zero_iff`): the only normalized
+   hive with zero boundary over any partially ordered abelian group is $`0`.
+2. *Matrix presentations* ({forward}`TauCeti.Hive.eqMatrix`, {forward}`TauCeti.Hive.rhombusMatrix`,
+   {forward}`TauCeti.Hive.mem_fixedBoundary_iff_mulVec`,
+   {forward}`TauCeti.Hive.exists_boundary_eq_iff_mulVec`): $`\operatorname{eqMatrix}(R, n)` and
+   $`\operatorname{rhombusMatrix}(R, n)` are defined over any ring $`R` by base change from
+   $`\mathbb{Z}` ({forward}`TauCeti.Hive.map_intCast_eqMatrix`,
+   {forward}`TauCeti.Hive.map_intCast_rhombusMatrix`) and are preserved by ring homomorphisms
+   ({forward}`TauCeti.Hive.map_eqMatrix`, {forward}`TauCeti.Hive.map_rhombusMatrix`,
+   {forward}`TauCeti.Hive.eqRHS_map`), and over any partially ordered ring $`R` with
+   order-compatible addition ({name}`IsOrderedAddMonoid` $`R`, in particular $`\mathbb{Z}`,
+   $`\mathbb{Q}`, $`\mathbb{R}`), fixed-boundary hives are characterized as the solutions of
+   $`\operatorname{eqMatrix}(R, n) \cdot f = \operatorname{eqRHS}(B)` and
+   $`\operatorname{rhombusMatrix}(R, n) \cdot f \le 0`; a hive with boundary $`B` exists exactly
+   when this system is feasible.
+3. *Compact real polytopes and proper boundary projection* ({forward}`TauCeti.Hive.properCone`,
+   {forward}`TauCeti.Hive.isConvexPolyhedron_realFibre`,
+   {forward}`TauCeti.Hive.isCompact_realFibre`,
+   {forward}`TauCeti.Hive.isProperMap_boundary_properCone`):
+   $`\|f\| \le 3 \cdot n \cdot \|\operatorname{boundaryLinear}(\mathbb{R}, n, \mathbb{R}, f)\|`
+   makes every real fibre a compact convex polyhedron and boundary projection proper onto its closed
    range.
-4. **Finite integer fibres, `hiveCount`, and finite output support**
-   (`TauCeti.Hive.FixedIntegerHive`, `TauCeti.Hive.finite_fixedIntegerHive`,
-   `TauCeti.Hive.hiveCount`, `TauCeti.Hive.dominates_add_of_productBoundary`,
-   `TauCeti.Hive.detShift_le_of_productBoundary`,
-   `TauCeti.Hive.finite_support_hiveCount_productBoundary`): bounding-box enumeration gives a
-   computable `Fintype`, while degree conservation, `(λ + μ).Dominates γ`, and `λₙ + μₙ ≤ γₙ`
-   confine nonempty fibres for fixed `λ, μ` to finitely many output weights `γ`.
+4. *Finite integer fibres, {forward (full := TauCeti.Hive.hiveCount)}`hiveCount`, and finite output
+   support* ({forward}`TauCeti.Hive.FixedIntegerHive`,
+   {forward}`TauCeti.Hive.finite_fixedIntegerHive`, {forward}`TauCeti.Hive.hiveCount`,
+   {forward}`TauCeti.Hive.dominates_add_of_productBoundary`,
+   {forward}`TauCeti.Hive.detShift_le_of_productBoundary`,
+   {forward}`TauCeti.Hive.finite_support_hiveCount_productBoundary`): bounding-box enumeration gives
+   a computable {name}`Fintype`, while degree conservation,
+   $`\operatorname{Dominates}(\lambda + \mu, \gamma)`, and $`\lambda_n + \mu_n \le \gamma_n` confine
+   nonempty fibres for fixed $`\lambda, \mu` to finitely many output weights $`\gamma`.
 
 ## Main definitions
 
-* `TauCeti.Hive.entryLowerBound`, `TauCeti.Hive.entryUpperBound`: linear boundary entry bounds.
-* `TauCeti.Hive.EqConstraintIndex`, `TauCeti.Hive.eqMatrix`, `TauCeti.Hive.eqRHS`,
-  `TauCeti.Hive.rhombusMatrix`: finite equality and inequality matrices over any ring.
-* `TauCeti.Hive.properCone`, `TauCeti.Hive.realFibre`: closed real hive cone and polytope fibres.
-* `TauCeti.Hive.FixedIntegerHive`, `TauCeti.Hive.hiveCount`,
-  `TauCeti.Hive.fixedIntegerHiveRotateEquiv`, `TauCeti.Hive.rotateRotateEquiv`:
+* {forward}`TauCeti.Hive.entryLowerBound`, {forward}`TauCeti.Hive.entryUpperBound`: linear boundary
+  entry bounds.
+* {forward}`TauCeti.Hive.EqConstraintIndex`, {forward}`TauCeti.Hive.eqMatrix`,
+  {forward}`TauCeti.Hive.eqRHS`, {forward}`TauCeti.Hive.rhombusMatrix`: finite equality and
+  inequality matrices over any ring.
+* {forward}`TauCeti.Hive.properCone`, {forward}`TauCeti.Hive.realFibre`: closed real hive cone and
+  polytope fibres.
+* {forward}`TauCeti.Hive.FixedIntegerHive`, {forward}`TauCeti.Hive.hiveCount`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveRotateEquiv`, {forward}`TauCeti.Hive.rotateRotateEquiv`:
   integer hive fibres, counts, and boundary-rotation equivalences.
 
 ## Main results
 
-* `TauCeti.Hive.entryLowerBound_le`, `TauCeti.Hive.le_entryUpperBound`,
-  `TauCeti.Hive.boundary_eq_zero_iff`.
-* `TauCeti.Hive.isConvexPolyhedron_realFibre`, `TauCeti.Hive.isCompact_realFibre`,
-  `TauCeti.Hive.isProperMap_boundary_properCone`.
-* `TauCeti.Hive.finite_fixedIntegerHive`, `TauCeti.Hive.dominates_add_of_productBoundary`,
-  `TauCeti.Hive.detShift_le_of_productBoundary`,
-  `TauCeti.Hive.finite_support_hiveCount_productBoundary`.
+* {forward}`TauCeti.Hive.entryLowerBound_le`, {forward}`TauCeti.Hive.le_entryUpperBound`,
+  {forward}`TauCeti.Hive.boundary_eq_zero_iff`.
+* {forward}`TauCeti.Hive.isConvexPolyhedron_realFibre`, {forward}`TauCeti.Hive.isCompact_realFibre`,
+  {forward}`TauCeti.Hive.isProperMap_boundary_properCone`.
+* {forward}`TauCeti.Hive.finite_fixedIntegerHive`,
+  {forward}`TauCeti.Hive.dominates_add_of_productBoundary`,
+  {forward}`TauCeti.Hive.detShift_le_of_productBoundary`,
+  {forward}`TauCeti.Hive.finite_support_hiveCount_productBoundary`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, Appendix 2.
-* A. Knutson, T. Tao, and C. Woodward, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor
-  products II*, J. Amer. Math. Soc. **17** (2004), 19–48, §5, Lemma 9.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, Appendix 2.
+* A. Knutson, T. Tao, and C. Woodward, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor
+  products II*, J. Amer. Math. Soc. *17* (2004), 19–48, §5, Lemma 9.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §4, Lemma 1.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §4, Lemma 1.
 -/
 
 public section
@@ -104,13 +121,14 @@ section EntryBounds
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R] [PartialOrder R] [IsOrderedAddMonoid R]
 
-/-- Explicit linear lower bound on `h p` from the parallelogram `[p.y, n - p.z] × [0, p.z]`. -/
+/-- Explicit linear lower bound on $`h(p)` from the parallelogram $`[p_y, n - p_z] \times [0, p_z]`.
+-/
 def entryLowerBound {n : ℕ} {R : Type*} [AddCommGroup R] (B : Fin 3 → Fin n → R)
     (p : Vertex n) : R :=
   (∑ i : Fin n with i.val < p.y, B 0 i) + (∑ i : Fin n with n - p.z ≤ i.val, B 0 i) +
     ∑ i : Fin n with i.val < p.z, B 1 i
 
-/-- Explicit linear upper bound on `h p` from the parallelogram `[0, p.y] × [0, p.z]`. -/
+/-- Explicit linear upper bound on $`h(p)` from the parallelogram $`[0, p_y] \times [0, p_z]`. -/
 def entryUpperBound {n : ℕ} {R : Type*} [AddCommGroup R] (B : Fin 3 → Fin n → R)
     (p : Vertex n) : R :=
   (∑ i : Fin n with i.val < p.y, B 0 i) - ∑ i : Fin n with n - p.z ≤ i.val, B 2 i
@@ -121,7 +139,8 @@ def entryUpperBound {n : ℕ} {R : Type*} [AddCommGroup R] (B : Fin 3 → Fin n 
 @[simp] theorem entryUpperBound_zero {n : ℕ} {R : Type*} [AddCommGroup R] (p : Vertex n) :
     entryUpperBound (0 : Fin 3 → Fin n → R) p = 0 := by simp [entryUpperBound]
 
-/-- Every entry `h p` of a normalized hive is bounded below by `entryLowerBound h.boundary p`. -/
+/-- Every entry {lean}`h p` of a normalized hive is bounded below by
+{lean}`entryLowerBound h.boundary p`. -/
 theorem entryLowerBound_le (h : Hive n R) (p : Vertex n) : entryLowerBound h.boundary p ≤ h p := by
   have hp := p.sum_eq
   have hpar := h.parallelogram_le (y₀ := p.y) (y₁ := n - p.z) (z₀ := 0) (z₁ := p.z)
@@ -142,7 +161,8 @@ theorem entryLowerBound_le (h : Hive n R) (p : Vertex n) : entryLowerBound h.bou
     _ ≤ s_lt + h p := hpar
     _ = h p + s_lt := add_comm _ _
 
-/-- Every entry `h p` of a normalized hive is bounded above by `entryUpperBound h.boundary p`. -/
+/-- Every entry {lean}`h p` of a normalized hive is bounded above by
+{lean}`entryUpperBound h.boundary p`. -/
 theorem le_entryUpperBound (h : Hive n R) (p : Vertex n) : h p ≤ entryUpperBound h.boundary p := by
   have hp := p.sum_eq
   have hpar := h.parallelogram_le (y₀ := 0) (y₁ := p.y) (z₀ := 0) (z₁ := p.z)
@@ -151,7 +171,7 @@ theorem le_entryUpperBound (h : Hive n R) (p : Vertex n) : h p ≤ entryUpperBou
     Vertex.ofYZ_zero_right n p.y (by omega), Vertex.ofYZ_zero_left n p.z (by omega),
     h.apply_edgePoint_zero, h.apply_edgePoint_two, ← sub_eq_add_neg] at hpar
 
-/-- **Zero-boundary uniqueness**: a normalized hive has zero boundary iff it is `0`. -/
+/-- *Zero-boundary uniqueness*: a normalized hive has zero boundary iff it is $`0`. -/
 @[simp] theorem boundary_eq_zero_iff (h : Hive n R) : h.boundary = 0 ↔ h = 0 := by
   refine ⟨fun hb => ext fun p => le_antisymm ?_ ?_, fun h0 => by rw [h0, boundary_zero]⟩
   · simpa [hb] using le_entryUpperBound h p
@@ -166,13 +186,14 @@ section MatrixPresentation
 /-- Row index type for linear equality constraints of a fixed-boundary hive. -/
 abbrev EqConstraintIndex (n : ℕ) : Type := Unit ⊕ (Fin 3 × Fin n)
 
-/-- Equality constraint matrix over a ring `R` for normalized hives with prescribed boundary. -/
+/-- Equality constraint matrix over a ring {lean}`R` for normalized hives with prescribed boundary.
+-/
 def eqMatrix (R : Type*) [Ring R] (n : ℕ) : Matrix (EqConstraintIndex n) (Vertex n) R
   | Sum.inl () => Pi.single (Vertex.cornerA n) 1
   | Sum.inr (s, i) =>
       Pi.single (Vertex.edgePoint n s i.succ) 1 - Pi.single (Vertex.edgePoint n s i.castSucc) 1
 
-/-- Right-hand side vector `(0, B)` paired with `eqMatrix R n`. -/
+/-- Right-hand side vector $`(0, B)` paired with $`\operatorname{eqMatrix}(R, n)`. -/
 def eqRHS {R : Type*} [Zero R] {n : ℕ} (B : Fin 3 → Fin n → R) : EqConstraintIndex n → R
   | Sum.inl () => 0
   | Sum.inr (s, i) => B s i
@@ -183,18 +204,20 @@ def eqRHS {R : Type*} [Zero R] {n : ℕ} (B : Fin 3 → Fin n → R) : EqConstra
 @[simp] theorem eqRHS_inr {R : Type*} [Zero R] {n : ℕ} (B : Fin 3 → Fin n → R) (s : Fin 3)
     (i : Fin n) : eqRHS B (Sum.inr (s, i)) = B s i := (rfl)
 
-/-- Maps preserving `0` commute with `eqRHS`. -/
+/-- Maps preserving $`0` commute with {name}`eqRHS`. -/
 @[simp] theorem eqRHS_map {R S F : Type*} [Zero R] [Zero S] [FunLike F R S] [ZeroHomClass F R S]
     {n : ℕ} (f : F) (B : Fin 3 → Fin n → R) : eqRHS (fun s i => f (B s i)) = f ∘ eqRHS B := by
   ext (⟨⟨⟩⟩ | ⟨s, i⟩) <;> simp
 
-/-- Pairing `z` with `eqRHS B` pairs the boundary components of `z` with those of `B`. -/
+/-- Pairing {lean}`z` with {lean}`eqRHS B` pairs the boundary components of {lean}`z` with those of
+{lean}`B`. -/
 theorem dotProduct_eqRHS {R : Type*} [NonUnitalNonAssocSemiring R] {n : ℕ}
     (z : EqConstraintIndex n → R) (B : Fin 3 → Fin n → R) :
     z ⬝ᵥ eqRHS B = ∑ s, (fun i => z (.inr (s, i))) ⬝ᵥ B s := by
   simp [dotProduct, Fintype.sum_sum_type, Fintype.sum_prod_type]
 
-/-- Inequality constraint matrix over `R` encoding `f b + f d - (f a + f c) ≤ 0` on `Rhombus n`. -/
+/-- Inequality constraint matrix over {lean}`R` encoding $`f b + f d - (f a + f c) \le 0` on
+{lean}`Rhombus n`. -/
 def rhombusMatrix (R : Type*) [Ring R] (n : ℕ) : Matrix (Rhombus n) (Vertex n) R :=
   fun r => Pi.single r.val.2.1 1 + Pi.single r.val.2.2.2 1 -
     (Pi.single r.val.1 1 + Pi.single r.val.2.2.1 1)
@@ -215,7 +238,8 @@ def rhombusMatrix (R : Type*) [Ring R] (n : ℕ) : Matrix (Rhombus n) (Vertex n)
     rhombusSlack_def]
   abel
 
-/-- The inequalities `rhombusMatrix R n *ᵥ f ≤ 0` say exactly that `f` is rhombus-concave. -/
+/-- The inequalities {lean}`rhombusMatrix R n *ᵥ f ≤ 0` say exactly that {lean}`f` is
+rhombus-concave. -/
 theorem rhombusMatrix_mulVec_nonpos_iff {n : ℕ} {R : Type*} [Ring R] [PartialOrder R]
     [IsOrderedAddMonoid R] {f : Vertex n → R} :
     rhombusMatrix R n *ᵥ f ≤ 0 ↔ IsRhombusConcave f := by
@@ -223,25 +247,26 @@ theorem rhombusMatrix_mulVec_nonpos_iff {n : ℕ} {R : Type*} [Ring R] [PartialO
   exact ⟨fun hf a b c d hr => by simpa using hf ⟨(a, b, c, d), hr⟩,
     fun hf r => by simpa using hf r.property⟩
 
-/-- Pairing `y` with `rhombusMatrix R n *ᵥ f` is minus the `y`-weighted sum of the rhombus slacks
-of `f`. -/
+/-- Pairing {lean}`y` with {lean}`rhombusMatrix R n *ᵥ f` is minus the {lean}`y`-weighted sum of the
+rhombus slacks of {lean}`f`. -/
 theorem dotProduct_rhombusMatrix_mulVec {n : ℕ} {R : Type*} [Ring R] (y : Rhombus n → R)
     (f : Vertex n → R) :
     y ⬝ᵥ (rhombusMatrix R n *ᵥ f) =
       -∑ r : Rhombus n, y r * rhombusSlack f r.val.1 r.val.2.1 r.val.2.2.1 r.val.2.2.2 := by
   simp [dotProduct, rhombusMatrix_mulVec_apply]
 
-/-- Over any ring `R`, `eqMatrix R n` is the base change of `eqMatrix ℤ n`. -/
+/-- Over any ring {lean}`R`, {lean}`eqMatrix R n` is the base change of {lean}`eqMatrix ℤ n`. -/
 @[simp] theorem map_intCast_eqMatrix (R : Type*) [Ring R] (n : ℕ) :
     (eqMatrix ℤ n).map (Int.cast : ℤ → R) = eqMatrix R n := by
   ext idx q; rcases idx with ⟨⟨⟩⟩ | ⟨s, i⟩ <;> simp [eqMatrix, Pi.single_apply]
 
-/-- Over any ring `R`, `rhombusMatrix R n` is the base change of `rhombusMatrix ℤ n`. -/
+/-- Over any ring {lean}`R`, {lean}`rhombusMatrix R n` is the base change of
+{lean}`rhombusMatrix ℤ n`. -/
 @[simp] theorem map_intCast_rhombusMatrix (R : Type*) [Ring R] (n : ℕ) :
     (rhombusMatrix ℤ n).map (Int.cast : ℤ → R) = rhombusMatrix R n := by
   ext r q; simp [rhombusMatrix, Pi.single_apply]
 
-/-- Ring homomorphisms carry `eqMatrix` over one ring to `eqMatrix` over the other. -/
+/-- Ring homomorphisms carry {name}`eqMatrix` over one ring to {name}`eqMatrix` over the other. -/
 @[simp] theorem map_eqMatrix {n : ℕ} {R S F : Type*} [Ring R] [Ring S] [FunLike F R S]
     [RingHomClass F R S] (f : F) : (eqMatrix R n).map f = eqMatrix S n := by
   rw [← map_intCast_eqMatrix R n, Matrix.map_map, ← map_intCast_eqMatrix S n]
@@ -249,7 +274,8 @@ theorem dotProduct_rhombusMatrix_mulVec {n : ℕ} {R : Type*} [Ring R] (y : Rhom
   ext k
   simp
 
-/-- Ring homomorphisms carry `rhombusMatrix` over one ring to `rhombusMatrix` over the other. -/
+/-- Ring homomorphisms carry {name}`rhombusMatrix` over one ring to {name}`rhombusMatrix` over the
+other. -/
 @[simp] theorem map_rhombusMatrix {n : ℕ} {R S F : Type*} [Ring R] [Ring S] [FunLike F R S]
     [RingHomClass F R S] (f : F) : (rhombusMatrix R n).map f = rhombusMatrix S n := by
   rw [← map_intCast_rhombusMatrix R n, Matrix.map_map, ← map_intCast_rhombusMatrix S n]
@@ -279,8 +305,8 @@ theorem rhombusMatrix_mulVec_coe_nonpos {n : ℕ} {R : Type*} [Ring R] [PartialO
     [IsOrderedAddMonoid R] (h : Hive n R) : rhombusMatrix R n *ᵥ (h : Vertex n → R) ≤ 0 :=
   rhombusMatrix_mulVec_nonpos_iff.mpr h.isRhombusConcave
 
-/-- A hive with boundary `B` exists exactly when the matrix system of
-`TauCeti.Hive.mem_fixedBoundary_iff_mulVec` is feasible. -/
+/-- A hive with boundary {lean}`B` exists exactly when the matrix system of
+{name}`TauCeti.Hive.mem_fixedBoundary_iff_mulVec` is feasible. -/
 theorem exists_boundary_eq_iff_mulVec {n : ℕ} {R : Type*} [Ring R] [PartialOrder R]
     [IsOrderedAddMonoid R] (B : Fin 3 → Fin n → R) :
     (∃ h : Hive n R, h.boundary = B) ↔
@@ -301,7 +327,7 @@ private def evalCLM {n : ℕ} (p : Vertex n) : (Vertex n → ℝ) →L[ℝ] ℝ 
 @[simp] private theorem evalCLM_apply {n : ℕ} (p : Vertex n) (f : Vertex n → ℝ) :
     evalCLM p f = f p := (rfl)
 
-/-- The pointed cone of normalized real hives is a `TauCeti.IsConvexPolyhedron`. -/
+/-- The pointed cone of normalized real hives is a {name}`TauCeti.IsConvexPolyhedron`. -/
 theorem isConvexPolyhedron_pointedCone (n : ℕ) :
     IsConvexPolyhedron (pointedCone ℝ n : Set (Vertex n → ℝ)) := by
   let g : Bool ⊕ Rhombus n → ((Vertex n → ℝ) →ᴬ[ℝ] ℝ)
@@ -319,7 +345,7 @@ theorem isConvexPolyhedron_pointedCone (n : ℕ) :
     · simpa [g, sub_nonpos] using hr ⟨(a, b, c, d), hrh⟩
   exact heq ▸ isConvexPolyhedron_setOf_forall g
 
-/-- The closed convex cone of normalized real hives packaged as a `ProperCone`. -/
+/-- The closed convex cone of normalized real hives packaged as a {name}`ProperCone`. -/
 def properCone (n : ℕ) : ProperCone ℝ (Vertex n → ℝ) where
   toSubmodule := pointedCone ℝ n
   isClosed' := (isConvexPolyhedron_pointedCone n).isClosed
@@ -330,7 +356,7 @@ def properCone (n : ℕ) : ProperCone ℝ (Vertex n → ℝ) where
 @[simp] theorem coe_properCone (n : ℕ) :
     (properCone n : Set (Vertex n → ℝ)) = (pointedCone ℝ n : Set (Vertex n → ℝ)) := (rfl)
 
-/-- The real fixed-boundary hive polytope inside `Vertex n → ℝ`. -/
+/-- The real fixed-boundary hive polytope inside {lean}`Vertex n → ℝ`. -/
 def realFibre {n : ℕ} (B : Fin 3 → Fin n → ℝ) : Set (Vertex n → ℝ) :=
   {f ∈ pointedCone ℝ n | boundaryLinear ℝ n ℝ f = B}
 
@@ -342,7 +368,7 @@ theorem mem_realFibre_iff {n : ℕ} {B : Fin 3 → Fin n → ℝ} {f : Vertex n 
     exact ⟨h, rfl, (boundaryLinear_coe ℝ h).symm.trans hB⟩
   · subst hf; exact ⟨⟨h.apply_cornerA, h.isRhombusConcave⟩, (boundaryLinear_coe ℝ h).trans hB⟩
 
-/-- Every real fixed-boundary hive fibre is a `TauCeti.IsConvexPolyhedron`. -/
+/-- Every real fixed-boundary hive fibre is a {name}`TauCeti.IsConvexPolyhedron`. -/
 theorem isConvexPolyhedron_realFibre {n : ℕ} (B : Fin 3 → Fin n → ℝ) :
     IsConvexPolyhedron (realFibre B) := by
   let edgeDiff (s : Fin 3) (i : Fin n) : (Vertex n → ℝ) →ᴬ[ℝ] ℝ :=
@@ -362,7 +388,8 @@ theorem isConvexPolyhedron_realFibre {n : ℕ} (B : Fin 3 → Fin n → ℝ) :
           (by simpa [g, edgeDiff, sub_nonpos] using h1 s i)⟩
   exact heq ▸ (isConvexPolyhedron_pointedCone n).inter (isConvexPolyhedron_setOf_forall g)
 
-/-- Uniform linear norm bound `‖f‖ ≤ 3 * n * ‖boundaryLinear ℝ n ℝ f‖` on the real hive cone. -/
+/-- Uniform linear norm bound {lean}`‖f‖ ≤ 3 * n * ‖boundaryLinear ℝ n ℝ f‖` on the real hive cone.
+-/
 theorem norm_le_three_mul_norm_boundary {n : ℕ} {f : Vertex n → ℝ} (hf : f ∈ pointedCone ℝ n) :
     ‖f‖ ≤ 3 * n * ‖boundaryLinear ℝ n ℝ f‖ := by
   set B := boundaryLinear ℝ n ℝ f
@@ -397,13 +424,13 @@ theorem norm_le_three_mul_norm_boundary {n : ℕ} {f : Vertex n → ℝ} (hf : f
   rw [Real.norm_eq_abs] at hlo_norm hhi_norm ⊢
   exact abs_le.mpr ⟨by linarith [neg_le_of_abs_le hlo_norm], by linarith [le_of_abs_le hhi_norm]⟩
 
-/-- Every real fixed-boundary hive fibre is bounded in `Vertex n → ℝ`. -/
+/-- Every real fixed-boundary hive fibre is bounded in {lean}`Vertex n → ℝ`. -/
 theorem isBounded_realFibre {n : ℕ} (B : Fin 3 → Fin n → ℝ) :
     Bornology.IsBounded (realFibre B) :=
   isBounded_iff_forall_norm_le.mpr ⟨3 * n * ‖B‖, fun _ hf => by
     simpa [hf.2] using norm_le_three_mul_norm_boundary hf.1⟩
 
-/-- **Every real fixed-boundary hive fibre is compact.** -/
+/-- *Every real fixed-boundary hive fibre is compact.* -/
 theorem isCompact_realFibre {n : ℕ} (B : Fin 3 → Fin n → ℝ) : IsCompact (realFibre B) :=
   Metric.isCompact_iff_isClosed_bounded.mpr
     ⟨(isConvexPolyhedron_realFibre B).isClosed, isBounded_realFibre B⟩
@@ -412,7 +439,7 @@ theorem continuous_boundaryLinear (n : ℕ) : Continuous (boundaryLinear ℝ n �
   continuous_pi fun s => continuous_pi fun i => by
     simp only [boundaryLinear_apply]; exact (continuous_apply _).sub (continuous_apply _)
 
-/-- **Boundary projection on the closed real hive cone is a proper map.** -/
+/-- *Boundary projection on the closed real hive cone is a proper map.* -/
 theorem isProperMap_boundary_properCone (n : ℕ) :
     IsProperMap (fun f : properCone n => boundaryLinear ℝ n ℝ f.val) := by
   rw [isProperMap_iff_isCompact_preimage]
@@ -428,22 +455,24 @@ theorem isProperMap_boundary_properCone (n : ℕ) :
     ext f; exact ⟨fun h => ⟨f.property, h⟩, fun h => h.2⟩
   exact hpre ▸ (properCone n).isClosed.isProperMap_subtypeVal.isCompact_preimage hS_compact
 
-/-- The image of the real hive cone under boundary projection is closed in `Fin 3 → Fin n → ℝ`. -/
+/-- The image of the real hive cone under boundary projection is closed in
+{lean}`Fin 3 → Fin n → ℝ`. -/
 theorem isClosed_range_boundary_properCone (n : ℕ) :
     IsClosed (Set.range fun f : properCone n => boundaryLinear ℝ n ℝ f.val) :=
   (isProperMap_boundary_properCone n).isClosed_range
 
 end RealPolyhedron
 
-/-! ### Finite integer fibres, `hiveCount`, output bounds, and finite output support -/
+/-! ### Finite integer fibres, {forward}`hiveCount`, output bounds, and finite output support -/
 
 section IntegerFibre
 
-/-- The integer hives of size `n` with prescribed clockwise cyclic boundary `B`. -/
+/-- The integer hives of size {lean}`n` with prescribed clockwise cyclic boundary {lean}`B`. -/
 abbrev FixedIntegerHive {n : ℕ} (B : Fin 3 → Fin n → ℤ) : Type :=
   {h : IntegerHive n // h.boundary = B}
 
-/-- Explicit coordinate bounding-box `Finset` containing every integer hive with boundary `B`. -/
+/-- Explicit coordinate bounding-box {name}`Finset` containing every integer hive with boundary
+{lean}`B`. -/
 def fixedIntegerHiveBox {n : ℕ} (B : Fin 3 → Fin n → ℤ) : Finset (Vertex n → ℤ) :=
   (Fintype.piFinset fun p => Finset.Icc (entryLowerBound B p) (entryUpperBound B p)).filter
     fun f => f (Vertex.cornerA n) = 0 ∧ IsRhombusConcave f ∧ boundaryLinear ℤ n ℤ f = B
@@ -459,7 +488,7 @@ def fixedIntegerHiveBox {n : ℕ} (B : Fin 3 → Fin n → ℤ) : Finset (Vertex
   exact ⟨by simpa [hb, h] using entryLowerBound_le h p,
     by simpa [hb, h] using le_entryUpperBound h p⟩
 
-/-- Computable equivalence between `FixedIntegerHive B` and `fixedIntegerHiveBox B`. -/
+/-- Computable equivalence between {lean}`FixedIntegerHive B` and {lean}`fixedIntegerHiveBox B`. -/
 def fixedIntegerHiveEquivBox {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     FixedIntegerHive B ≃ ↥(fixedIntegerHiveBox B) where
   toFun h := ⟨h.val, mem_fixedIntegerHiveBox_iff.mpr
@@ -471,16 +500,17 @@ def fixedIntegerHiveEquivBox {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
   left_inv _ := by ext p; rfl
   right_inv _ := by ext p; rfl
 
-/-- Computable `Fintype` instance on `FixedIntegerHive B` from bounding-box enumeration. -/
+/-- Computable {name}`Fintype` instance on {lean}`FixedIntegerHive B` from bounding-box enumeration.
+-/
 instance instFintypeFixedIntegerHive {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     Fintype (FixedIntegerHive B) :=
   Fintype.ofEquiv ↥(fixedIntegerHiveBox B) (fixedIntegerHiveEquivBox B).symm
 
-/-- **Every fixed-boundary fibre of integer hives is finite.** -/
+/-- *Every fixed-boundary fibre of integer hives is finite.* -/
 theorem finite_fixedIntegerHive {n : ℕ} (B : Fin 3 → Fin n → ℤ) : Finite (FixedIntegerHive B) :=
   inferInstance
 
-/-- The number of normalized integer hives with clockwise cyclic boundary `B`. -/
+/-- The number of normalized integer hives with clockwise cyclic boundary {lean}`B`. -/
 def hiveCount {n : ℕ} (B : Fin 3 → Fin n → ℤ) : ℕ := Fintype.card (FixedIntegerHive B)
 
 @[simp] theorem card_fixedIntegerHive {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
@@ -499,8 +529,8 @@ theorem hiveCount_pos_iff {n : ℕ} {B : Fin 3 → Fin n → ℤ} :
 theorem hiveCount_eq_zero_iff {n : ℕ} {B : Fin 3 → Fin n → ℤ} :
     hiveCount B = 0 ↔ IsEmpty (FixedIntegerHive B) := Fintype.card_eq_zero_iff
 
-/-- If a boundary has at most one integer hive, and one exists exactly when `p` holds, then its
-hive count is `1` when `p` holds and `0` otherwise. -/
+/-- If a boundary has at most one integer hive, and one exists exactly when {lean}`p` holds, then
+its hive count is $`1` when {lean}`p` holds and $`0` otherwise. -/
 theorem hiveCount_eq_ite_of_subsingleton {n : ℕ} {B : Fin 3 → Fin n → ℤ}
     [Subsingleton (FixedIntegerHive B)] {p : Prop} [Decidable p]
     (h : Nonempty (FixedIntegerHive B) ↔ p) : hiveCount B = if p then 1 else 0 := by
@@ -514,7 +544,7 @@ theorem hiveCount_eq_zero_of_sum_ne_zero {n : ℕ} {B : Fin 3 → Fin n → ℤ}
     (hsum : (∑ s : Fin 3, ∑ i : Fin n, B s i) ≠ 0) : hiveCount B = 0 :=
   hiveCount_eq_zero_iff.mpr ⟨fun ⟨h, hb⟩ => hsum (hb ▸ h.sum_boundary)⟩
 
-/-- The zero boundary admits the unique normalized integer hive `0`. -/
+/-- The zero boundary admits the unique normalized integer hive $`0`. -/
 instance uniqueFixedIntegerHiveZero (n : ℕ) :
     Unique (FixedIntegerHive (0 : Fin 3 → Fin n → ℤ)) where
   default := ⟨0, boundary_zero⟩
@@ -523,12 +553,12 @@ instance uniqueFixedIntegerHiveZero (n : ℕ) :
 @[simp] theorem hiveCount_zero (n : ℕ) : hiveCount (0 : Fin 3 → Fin n → ℤ) = 1 :=
   Fintype.card_unique
 
-/-- At rank `0`, the unique empty boundary has a single normalized integer hive. -/
+/-- At rank $`0`, the unique empty boundary has a single normalized integer hive. -/
 @[simp] theorem hiveCount_rank_zero (B : Fin 3 → Fin 0 → ℤ) : hiveCount B = 1 := by
   rw [Subsingleton.elim B 0, hiveCount_zero]
 
 /-- Clockwise boundary-shift equivalence on integer hive fibres: rotating a hive twice sends
-boundary `fun s => B (s + 1)` to `B`, with `Hive.rotate` as inverse. -/
+boundary {lean}`fun s => B (s + 1)` to {lean}`B`, with {name}`Hive.rotate` as inverse. -/
 def fixedIntegerHiveRotateEquiv {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     FixedIntegerHive (fun s => B (s + 1)) ≃ FixedIntegerHive B where
   toFun h := ⟨h.val.rotate.rotate, by
@@ -548,7 +578,7 @@ def fixedIntegerHiveRotateEquiv {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     (h : FixedIntegerHive B) :
     ((fixedIntegerHiveRotateEquiv B).symm h).val = h.val.rotate := (rfl)
 
-/-- Clockwise rotation of the boundary preserves `hiveCount`. -/
+/-- Clockwise rotation of the boundary preserves {name}`hiveCount`. -/
 @[simp] theorem hiveCount_rotate {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     hiveCount (fun s => B (s + 1)) = hiveCount B :=
   Fintype.card_congr (fixedIntegerHiveRotateEquiv B)
@@ -557,8 +587,8 @@ private theorem cyclicBoundary_eq_productBoundary_add_one {n : ℕ} (lam μ ν :
     ![lam.val, μ.val, ν.val] = fun s => productBoundary ν lam μ.dual (s + 1) := by
   ext s r; fin_cases s <;> simp
 
-/-- Rotating twice identifies integer hives of clockwise cyclic boundary `![lam.1, μ.1, ν.1]` with
-integer hives of product boundary `productBoundary ν lam μ.dual`. -/
+/-- Rotating twice identifies integer hives of clockwise cyclic boundary {lean}`![lam.1, μ.1, ν.1]`
+with integer hives of product boundary {lean}`productBoundary ν lam μ.dual`. -/
 def rotateRotateEquiv {n : ℕ} (lam μ ν : DominantWeight n) :
     FixedIntegerHive ![lam.val, μ.val, ν.val] ≃ FixedIntegerHive (productBoundary ν lam μ.dual) :=
   (Equiv.subtypeEquivRight fun _ => by
@@ -573,13 +603,13 @@ def rotateRotateEquiv {n : ℕ} (lam μ ν : DominantWeight n) :
     (k : FixedIntegerHive (productBoundary ν lam μ.dual)) :
     ((rotateRotateEquiv lam μ ν).symm k).val = k.val.rotate := (rfl)
 
-/-- Rotating twice identifies `hiveCount ![lam.1, μ.1, ν.1]` with
-`hiveCount (productBoundary ν lam μ.dual)`. -/
+/-- Rotating twice identifies {lean}`hiveCount ![lam.1, μ.1, ν.1]` with
+{lean}`hiveCount (productBoundary ν lam μ.dual)`. -/
 theorem hiveCount_cyclic_eq_hiveCount_productBoundary {n : ℕ} (lam μ ν : DominantWeight n) :
     hiveCount ![lam.val, μ.val, ν.val] = hiveCount (productBoundary ν lam μ.dual) := by
   rw [cyclicBoundary_eq_productBoundary_add_one, hiveCount_rotate]
 
-/-- Reflection of the boundary preserves `hiveCount`. -/
+/-- Reflection of the boundary preserves {name}`hiveCount`. -/
 @[simp] theorem hiveCount_reflect {n : ℕ} (B : Fin 3 → Fin n → ℤ) :
     hiveCount (fun s i => -B s.rev i.rev) = hiveCount B :=
   Fintype.card_congr
@@ -588,7 +618,9 @@ theorem hiveCount_cyclic_eq_hiveCount_productBoundary {n : ℕ} (lam μ ν : Dom
       left_inv := fun _ => by ext p; simp
       right_inv := fun _ => by ext p; simp }
 
-/-- Contragredient duality symmetry `hiveCount (μ*, λ*, γ**) = hiveCount (λ, μ, γ*)`. -/
+/-- Contragredient duality symmetry
+$`\operatorname{hiveCount}(\mu^*, \lambda^*, \gamma^{**}) = \operatorname{hiveCount}(\lambda, \mu, \gamma^*)`.
+-/
 theorem hiveCount_productBoundary_dual {n : ℕ} (lam μ γ : DominantWeight n) :
     hiveCount (productBoundary μ.dual lam.dual γ.dual) = hiveCount (productBoundary lam μ γ) := by
   have hdual_pb :
@@ -605,15 +637,16 @@ theorem hiveCount_productBoundary_dual {n : ℕ} (lam μ γ : DominantWeight n) 
 
 /-! ### Central-degree conservation, dominance bound, lower-coordinate bound, and finite support -/
 
-/-- **Central-degree conservation**: `h.boundary = productBoundary lam μ γ` implies `|λ|+|μ| = |γ|`.
+/-- *Central-degree conservation*: {lean}`h.boundary = productBoundary lam μ γ` implies
+$`|\lambda| + |\mu| = |\gamma|`.
 -/
 theorem sum_eq_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) :
     (∑ i, lam.val i) + (∑ i, μ.val i) = ∑ i, γ.val i :=
   (sum_productBoundary_eq_zero_iff lam μ γ).mp (hb ▸ h.sum_boundary)
 
-/-- Suffix-sum inequality for `productBoundary lam μ γ`: for every `k ≤ n`, the sum of the last
-`n - k` coordinates of `γ` is at least the sum of those of `λ` and `μ`. -/
+/-- Suffix-sum inequality for {lean}`productBoundary lam μ γ`: for every $`k \le n`, the sum of the
+last $`n - k` coordinates of {lean}`γ` is at least the sum of those of $`\lambda` and {lean}`μ`. -/
 theorem suffix_sum_le_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) {k : ℕ} (hk : k ≤ n) :
     (∑ i : Fin n with k ≤ i.val, lam.val i) + (∑ i : Fin n with k ≤ i.val, μ.val i) ≤
@@ -636,7 +669,7 @@ theorem suffix_sum_le_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n
     (fun i : Fin n => i.val < k) μ.val] at hup
   simp only [not_lt] at hup; linarith
 
-/-- **Dominance prefix-sum bound** for `productBoundary lam μ γ`. -/
+/-- *Dominance prefix-sum bound* for {lean}`productBoundary lam μ γ`. -/
 theorem prefix_sum_le_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) (k : ℕ) :
     (∑ i : Fin n with i.val < k, γ.val i) ≤
@@ -650,15 +683,15 @@ theorem prefix_sum_le_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n
   · rw [show ({i : Fin n | i.val < k} : Finset (Fin n)) = Finset.univ by
       ext i; simp [i.isLt.trans hk], ← sum_eq_of_productBoundary hb]
 
-/-- **Dominance bound `γ ≤ λ + μ`**: `lam + μ` dominates `γ` when `productBoundary lam μ γ` is
-feasible. -/
+/-- *Dominance bound $`\gamma \le \lambda + \mu`*: {lean}`lam + μ` dominates {lean}`γ` when
+{lean}`productBoundary lam μ γ` is feasible. -/
 theorem dominates_add_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) : (lam + μ).Dominates γ :=
   DominantWeight.dominates_iff.mpr
     ⟨by simp [Finset.sum_add_distrib, ← sum_eq_of_productBoundary hb],
       fun k => by simpa [Finset.sum_add_distrib] using prefix_sum_le_of_productBoundary hb k⟩
 
-/-- **Lower-coordinate bound `γₙ ≥ λₙ + μₙ`** on nonempty weights. -/
+/-- *Lower-coordinate bound $`\gamma_n \ge \lambda_n + \mu_n`* on nonempty weights. -/
 theorem last_le_of_productBoundary {m : ℕ} {lam μ γ : DominantWeight (m + 1)}
     {h : IntegerHive (m + 1)} (hb : h.boundary = productBoundary lam μ γ) :
     lam.val (Fin.last m) + μ.val (Fin.last m) ≤ γ.val (Fin.last m) := by
@@ -668,7 +701,10 @@ theorem last_le_of_productBoundary {m : ℕ} {lam μ γ : DominantWeight (m + 1)
       Fin.ext_iff, Fin.val_last]; omega
   simpa [hlast] using hsuf
 
-/-- Uniform determinant-twist lower bound `λ.detShift + μ.detShift ≤ γ.detShift` for all `n`. -/
+/-- Uniform determinant-twist lower bound
+$`\operatorname{detShift}(\lambda) + \operatorname{detShift}(\mu) \le \operatorname{detShift}(\gamma)`
+for all {lean}`n`.
+-/
 theorem detShift_le_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) : lam.detShift + μ.detShift ≤ γ.detShift :=
   match n, lam, μ, γ, h, hb with
@@ -683,7 +719,7 @@ theorem isPolynomial_of_productBoundary {n : ℕ} {lam μ γ : DominantWeight n}
   rw [DominantWeight.isPolynomial_iff_zero_le_detShift] at hlam hμ ⊢
   linarith [detShift_le_of_productBoundary hb]
 
-/-- Upper first-coordinate bound `γ₁ ≤ λ₁ + μ₁` on nonempty weights. -/
+/-- Upper first-coordinate bound $`\gamma_1 \le \lambda_1 + \mu_1` on nonempty weights. -/
 theorem first_le_of_productBoundary {m : ℕ} {lam μ γ : DominantWeight (m + 1)}
     {h : IntegerHive (m + 1)} (hb : h.boundary = productBoundary lam μ γ) :
     γ.val 0 ≤ lam.val 0 + μ.val 0 := by
@@ -693,7 +729,8 @@ theorem first_le_of_productBoundary {m : ℕ} {lam μ γ : DominantWeight (m + 1
       Fin.ext_iff, Fin.val_zero]; omega
   rw [hzero] at hpre; simpa using hpre
 
-/-- **Finite output support**: for fixed `λ, μ`, only finitely many `γ` have `0 < hiveCount`. -/
+/-- *Finite output support*: for fixed $`\lambda, \mu`, only finitely many $`\gamma` have
+{lean}`0 < hiveCount`. -/
 theorem finite_support_hiveCount_productBoundary {n : ℕ} (lam μ : DominantWeight n) :
     {γ : DominantWeight n | 0 < hiveCount (productBoundary lam μ γ)}.Finite := by
   cases n with
@@ -707,15 +744,15 @@ theorem finite_support_hiveCount_productBoundary {n : ℕ} (lam μ : DominantWei
     exact fun j => ⟨(last_le_of_productBoundary hb).trans (γ.property (Fin.le_last j)),
       (γ.property (Fin.zero_le j)).trans (first_le_of_productBoundary hb)⟩
 
-/-- Any rank-`3` vertex with all three coordinates nonzero is the unique interior vertex
-`(1, 1, 1)`. -/
+/-- Any rank-$`3` vertex with all three coordinates nonzero is the unique interior vertex
+$`(1, 1, 1)`. -/
 private theorem vertex_three_eq_center_of_ne_zero {p : Vertex 3}
     (hx : p.x ≠ 0) (hy : p.y ≠ 0) (hz : p.z ≠ 0) : p = ⟨1, 1, 1, rfl⟩ := by
   have := p.sum_eq
   ext <;> simp <;> omega
 
-/-- At size `3`, `(1, 1, 1)` is the unique strictly interior vertex of `Δ₃`, so a hive is
-determined by its boundary and its value at `(1, 1, 1)`. -/
+/-- At size $`3`, $`(1, 1, 1)` is the unique strictly interior vertex of $`\Delta_3`, so a hive is
+determined by its boundary and its value at $`(1, 1, 1)`. -/
 theorem ext_three_of_boundary_eq_of_center_eq {R : Type*} [AddCommGroup R] [Preorder R]
     {h₁ h₂ : Hive 3 R} (hb : h₁.boundary = h₂.boundary)
     (hm : h₁ ⟨1, 1, 1, rfl⟩ = h₂ ⟨1, 1, 1, rfl⟩) : h₁ = h₂ := by
@@ -731,8 +768,8 @@ theorem ext_three_of_boundary_eq_of_center_eq {R : Type*} [AddCommGroup R] [Preo
           hb]
       · rw [vertex_three_eq_center_of_ne_zero hx hy hz, hm]
 
-/-- A rank-`3` hive with fixed boundary `B` is uniquely determined by its value at the single
-interior vertex `(1, 1, 1)`. -/
+/-- A rank-$`3` hive with fixed boundary {lean}`B` is uniquely determined by its value at the single
+interior vertex $`(1, 1, 1)`. -/
 theorem fixedIntegerHive_three_ext {B : Fin 3 → Fin 3 → ℤ}
     (k₁ k₂ : FixedIntegerHive B)
     (hmid : k₁.val ⟨1, 1, 1, rfl⟩ = k₂.val ⟨1, 1, 1, rfl⟩) : k₁ = k₂ :=
@@ -740,7 +777,7 @@ theorem fixedIntegerHive_three_ext {B : Fin 3 → Fin 3 → ℤ}
 
 end IntegerFibre
 
-/-! ### Rank-`2` multiplicity-freeness and concrete checks -/
+/-! ### Rank-$`2` multiplicity-freeness and concrete checks -/
 
 section RankTwoChecks
 
@@ -748,11 +785,11 @@ instance subsingleton_fixedIntegerHive_two (B : Fin 3 → Fin 2 → ℤ) :
     Subsingleton (FixedIntegerHive B) :=
   ⟨fun h₁ h₂ => Subtype.ext (boundary_injective_two (h₁.property.trans h₂.property.symm))⟩
 
-/-- Every `GL₂` hive fibre has at most one element (`hiveCount B ≤ 1`). -/
+/-- Every $`\operatorname{GL}_2` hive fibre has at most one element ({lean}`hiveCount B ≤ 1`). -/
 theorem hiveCount_le_one_two (B : Fin 3 → Fin 2 → ℤ) : hiveCount B ≤ 1 :=
   Fintype.card_le_one_iff_subsingleton.mpr inferInstance
 
-/-- Rank-`2` check `c^{(2, 0)}_{(1, 0), (1, 0)} = 1`. -/
+/-- Rank-$`2` check $`c^{(2, 0)}_{(1, 0), (1, 0)} = 1`. -/
 theorem hiveCount_two_std_std_sym :
     hiveCount
       (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ ⟨![2, 0], by decide⟩) = 1 := by
@@ -763,7 +800,7 @@ theorem hiveCount_two_std_std_sym :
     (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ ⟨![2, 0], by decide⟩)
   omega
 
-/-- Rank-`2` check `c^{(1, 1)}_{(1, 0), (1, 0)} = 1`. -/
+/-- Rank-$`2` check $`c^{(1, 1)}_{(1, 0), (1, 0)} = 1`. -/
 theorem hiveCount_two_std_std_det :
     hiveCount
       (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ ⟨![1, 1], by decide⟩) = 1 := by
@@ -774,9 +811,11 @@ theorem hiveCount_two_std_std_det :
     (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ ⟨![1, 1], by decide⟩)
   omega
 
-/-- Rank-`2` exclusion check: `λ = μ = (1, 0)` and `γ = (3, -1)` have equal total degree
-`|λ| + |μ| = 2 = |γ|` but violate both `(λ + μ).Dominates γ` (`γ₁ = 3 > 2 = λ₁ + μ₁`) and the
-last-coordinate bound `λ₂ + μ₂ ≤ γ₂` (`0 ≤ -1`), so `last_le_of_productBoundary` excludes `γ`. -/
+/-- Rank-$`2` exclusion check: $`\lambda = \mu = (1, 0)` and $`\gamma = (3, -1)` have equal total
+degree $`|\lambda| + |\mu| = 2 = |\gamma|` but violate both
+$`\operatorname{Dominates}(\lambda + \mu, \gamma)` ($`\gamma_1 = 3 > 2 = \lambda_1 + \mu_1`) and the
+last-coordinate bound $`\lambda_2 + \mu_2 \le \gamma_2` ($`0 \le -1`), so
+{name}`last_le_of_productBoundary` excludes $`\gamma`. -/
 theorem hiveCount_two_std_std_three_neg_one :
     hiveCount
       (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ ⟨![3, -1], by decide⟩) = 0 := by
@@ -787,11 +826,11 @@ theorem hiveCount_two_std_std_three_neg_one :
 
 end RankTwoChecks
 
-/-! ### Concrete rank-`3` checks -/
+/-! ### Concrete rank-$`3` checks -/
 
 section RankThreeChecks
 
-/-- Product-chart hive data on `Δ₃` for boundary `(λ, μ, γ)`. -/
+/-- Product-chart hive data on $`\Delta_3` for boundary $`(\lambda, \mu, \gamma)`. -/
 private structure ChartThree (lam μ γ : DominantWeight 3) (c : ℕ → ℕ → ℤ) : Prop where
   hc0 : c 0 0 = 0
   hH : c 0 0 + c 1 2 ≤ c 0 1 + c 1 1 ∧ c 0 1 + c 1 3 ≤ c 0 2 + c 1 2 ∧
@@ -822,7 +861,9 @@ private theorem isRhombusConcave_of_chartThree {lam μ γ : DominantWeight 3} {c
     rcases (by omega : (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1)) with
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp only [hc.hH]
 
-/-- Rhombus bounds on the interior value `k.val (1, 1, 1)` of any rank-`3` product-boundary hive. -/
+/-- Rhombus bounds on the interior value {lean}`k.val` at $`(1, 1, 1)` of any rank-$`3`
+product-boundary hive.
+-/
 private theorem apply_center_bounds_three {lam μ γ : DominantWeight 3}
     (k : FixedIntegerHive (productBoundary lam μ γ)) :
     lam.val 0 + lam.val 2 + μ.val 0 ≤ k.val ⟨1, 1, 1, rfl⟩ ∧
@@ -837,7 +878,8 @@ private theorem apply_center_bounds_three {lam μ γ : DominantWeight 3}
   simp [TauCeti.prefixSum_def, Finset.sum_filter, Fin.sum_univ_three] at hrH hrC
   omega
 
-/-- Concrete-weight specialization of `apply_center_bounds_three` with `Matrix.cons` simplified. -/
+/-- Concrete-weight specialization of {name}`apply_center_bounds_three` with
+{name (scope := "TauCeti.Analysis.InnerProductSpace.PiL2")}`Matrix.cons` simplified. -/
 private theorem apply_center_bounds_three_of_vec {a₀ a₁ a₂ b₀ b₁ b₂ c₀ c₁ c₂ : ℤ}
     {ha : Antitone ![a₀, a₁, a₂]} {hb : Antitone ![b₀, b₁, b₂]} {hc : Antitone ![c₀, c₁, c₂]}
     (k : FixedIntegerHive (productBoundary
@@ -870,9 +912,9 @@ private theorem ofChartThree_val_apply {lam μ γ : DominantWeight 3} (c : ℕ �
     (hc : ChartThree lam μ γ c) (p : Vertex 3) :
     (ofChartThree c hc).val p = c p.z (3 - p.x) := (rfl)
 
-/-- Rank-`3` check `c^{(2, 0, 0)}_{(1, 0, 0), (1, 0, 0)} = 1` and the classic multiplicity-two
-example `c^{(3, 2, 1)}_{(2, 1, 0), (2, 1, 0)} = 2`, whose unique interior vertex `(1, 1, 1)` takes
-the two values `4` and `5`. -/
+/-- Rank-$`3` check $`c^{(2, 0, 0)}_{(1, 0, 0), (1, 0, 0)} = 1` and the classic multiplicity-two
+example $`c^{(3, 2, 1)}_{(2, 1, 0), (2, 1, 0)} = 2`, whose unique interior vertex $`(1, 1, 1)` takes
+the two values $`4` and $`5`. -/
 theorem hiveCount_three_checks :
     hiveCount
       (productBoundary ⟨![1, 0, 0], by decide⟩ ⟨![1, 0, 0], by decide⟩ ⟨![2, 0, 0], by decide⟩) = 1

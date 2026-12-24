@@ -9,40 +9,44 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riordan arrays
 
-The *Riordan array* `(d, h)` of two power series is the infinite matrix whose entry in row `n` and
-column `k` is the coefficient of `tⁿ` in `d hᵏ`. When `h(0) = 0` it is lower triangular, so its
-product with any other infinite matrix is given by finite sums. This file proves the fundamental
+The _Riordan array_ $`(d, h)` of two power series is the infinite matrix whose entry in row $`n` and
+column $`k` is the coefficient of $`t^n` in $`d h^k`. When $`h(0) = 0` it is lower triangular, so
+its product with any other infinite matrix is given by finite sums. This file proves the fundamental
 theorem of Riordan arrays, the product of two Riordan arrays, and that Pascal's triangle is the
-array `(1 / (1 - t), t / (1 - t))`.
+array $`(1 / (1 - t), t / (1 - t))`.
 
-The definition makes sense for all `d` and `h`. If `h(0) ≠ 0` the array need not be lower
-triangular, and the theorems that use triangularity assume `h(0) = 0`.
+The definition makes sense for all $`d` and $`h`. If $`h(0) \ne 0` the array need not be lower
+triangular, and the theorems that use triangularity assume $`h(0) = 0`.
 
 ## Main definitions
 
-* `TauCeti.riordanArray d h`: the matrix with entries `[tⁿ] d hᵏ`.
+* {forward}`TauCeti.riordanArray` applied to $`d` and $`h`: the matrix with entries $`[t^n] d h^k`.
 
 ## Main results
 
-* `TauCeti.riordanArray_eq_zero_of_lt`, `TauCeti.riordanArray_self`: if `h(0) = 0`, the array is
-  lower triangular with diagonal entries `d(0) h'(0)ⁿ`.
-* `TauCeti.sum_riordanArray_mul_coeff`: the fundamental theorem
-  `∑_{k ≤ n} d_{n,k} aₖ = [tⁿ] d A(h)`, for `A = ∑ aₖ tᵏ` and `h(0) = 0`.
-* `TauCeti.sum_riordanArray_mul_riordanArray`: the product of `(d, h)` and `(e, g)` is
-  `(d · e(h), g(h))`, for `h(0) = 0`.
-* `TauCeti.riordanArray_mk_one_X_mul_mk_one`: Pascal's triangle.
+* {forward}`TauCeti.riordanArray_eq_zero_of_lt`, {forward}`TauCeti.riordanArray_self`: if
+  $`h(0) = 0`, the array is lower triangular with diagonal entries $`d(0) h'(0)^n`.
+* {forward}`TauCeti.sum_riordanArray_mul_coeff`: the fundamental theorem
+  $`\sum_{k \le n} d_{n,k} a_k = [t^n] d A(h)`, for $`A = \sum a_k t^k` and $`h(0) = 0`.
+* {forward}`TauCeti.sum_riordanArray_mul_riordanArray`: the product of $`(d, h)` and $`(e, g)` is
+  $`(d \cdot e(h), g(h))`, for $`h(0) = 0`.
+* {forward}`TauCeti.riordanArray_mk_one_X_mul_mk_one`: Pascal's triangle.
 
 ## References
 
 * L. Shapiro, R. Sprugnoli, P. Barry, G.-S. Cheon, T.-X. He, D. Merlini, W. Wang,
-  *The Riordan Group and Applications*, Springer, 2022, Sections 3.1 and 3.2.
+  _The Riordan Group and Applications_, Springer, 2022, Sections 3.1 and 3.2.
 
-The definition and the proofs are adapted from B. Braams, `lean-COMB`
-(<https://github.com/bjbraams/lean-COMB>), file `COMB/RiordanArray/Basic.lean`.
+The definition and the proofs are adapted from B. Braams,
+[bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file COMB/RiordanArray/Basic.lean.
 -/
 
 public section
@@ -55,9 +59,9 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The **Riordan array** `(d, h)`: the infinite matrix with entries `[tⁿ] d hᵏ` (Shapiro et al.,
-Definition 3.1). It is lower triangular when `h(0) = 0`, see
-`TauCeti.riordanArray_eq_zero_of_lt`. -/
+/-- The *Riordan array* $`(d, h)`: the infinite matrix with entries $`[t^n] d h^k` (Shapiro et al.,
+Definition 3.1). It is lower triangular when $`h(0) = 0`, see
+{forward}`TauCeti.riordanArray_eq_zero_of_lt`. -/
 noncomputable def riordanArray (d h : R⟦X⟧) : Matrix ℕ ℕ R :=
   Matrix.of fun n k ↦ coeff n (d * h ^ k)
 
@@ -65,12 +69,12 @@ noncomputable def riordanArray (d h : R⟦X⟧) : Matrix ℕ ℕ R :=
 theorem riordanArray_apply (d h : R⟦X⟧) (n k : ℕ) : riordanArray d h n k = coeff n (d * h ^ k) :=
   (rfl)
 
-/-- Column `0` of `(d, h)` is the coefficient sequence of `d`. -/
+/-- Column $`0` of $`(d, h)` is the coefficient sequence of {lean}`d`. -/
 @[simp]
 theorem riordanArray_zero_right (d h : R⟦X⟧) (n : ℕ) : riordanArray d h n 0 = coeff n d := by
   rw [riordanArray_apply, pow_zero, mul_one]
 
-/-- A Riordan array `(d, h)` with `h(0) = 0` is lower triangular. -/
+/-- A Riordan array $`(d, h)` with $`h(0) = 0` is lower triangular. -/
 theorem riordanArray_eq_zero_of_lt (d : R⟦X⟧) {h : R⟦X⟧} (hh : constantCoeff h = 0)
     {n k : ℕ} (hnk : n < k) : riordanArray d h n k = 0 := by
   rw [riordanArray_apply, coeff_mul]
@@ -78,7 +82,7 @@ theorem riordanArray_eq_zero_of_lt (d : R⟦X⟧) {h : R⟦X⟧} (hh : constantC
   have := mem_antidiagonal.mp hp
   rw [coeff_pow_eq_zero_of_lt hh (by omega : p.2 < k), mul_zero]
 
-/-- The diagonal entries of `(d, h)` with `h(0) = 0` are `d(0) h'(0)ⁿ`. -/
+/-- The diagonal entries of $`(d, h)` with $`h(0) = 0` are $`d(0) h'(0)^n`. -/
 theorem riordanArray_self (d : R⟦X⟧) {h : R⟦X⟧} (hh : constantCoeff h = 0) (n : ℕ) :
     riordanArray d h n n = constantCoeff d * coeff 1 h ^ n := by
   have hpow : coeff n (h ^ n) = coeff 1 h ^ n := by
@@ -91,9 +95,10 @@ theorem riordanArray_self (d : R⟦X⟧) {h : R⟦X⟧} (hh : constantCoeff h = 
     rw [coeff_pow_eq_zero_of_lt hh (by omega : p.2 < n), mul_zero]
   · simp
 
-/-- **Pascal's triangle** (Shapiro et al., Example 3.2): the Riordan array
-`(1 / (1 - t), t / (1 - t))`, with `1 / (1 - t)` written as the series `PowerSeries.mk 1` with all
-coefficients `1`, has the binomial coefficients as entries. -/
+/-- *Pascal's triangle* (Shapiro et al., Example 3.2): the Riordan array
+$`(1 / (1 - t), t / (1 - t))`, with $`1 / (1 - t)` written as the series
+{lean}`(PowerSeries.mk 1 : R⟦X⟧)` with all coefficients $`1`, has the binomial coefficients as
+entries. -/
 theorem riordanArray_mk_one_X_mul_mk_one (n k : ℕ) :
     riordanArray (PowerSeries.mk 1 : R⟦X⟧) (X * PowerSeries.mk 1) n k = (n.choose k : R) := by
   induction n generalizing k with
@@ -127,16 +132,16 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The fundamental theorem of Riordan arrays** (Shapiro et al., Theorem 3.1): if `h(0) = 0`,
-then `∑_{k ≤ n} d_{n,k} aₖ = [tⁿ] d A(h)` for every power series `A = ∑ aₖ tᵏ`. -/
+/-- *The fundamental theorem of Riordan arrays* (Shapiro et al., Theorem 3.1): if $`h(0) = 0`,
+then $`\sum_{k \le n} d_{n,k} a_k = [t^n] d A(h)` for every power series $`A = \sum a_k t^k`. -/
 theorem sum_riordanArray_mul_coeff (d A : R⟦X⟧) {h : R⟦X⟧} (hh : constantCoeff h = 0) (n : ℕ) :
     ∑ k ∈ range (n + 1), riordanArray d h n k * coeff k A = coeff n (d * A.subst h) := by
   rw [coeff_mul_subst_eq_sum_range d A hh n]
   exact sum_congr rfl fun k _ ↦ by rw [riordanArray_apply, smul_eq_mul, mul_comm]
 
-/-- **The product of Riordan arrays** (Shapiro et al., (3.1.2)): if `h(0) = 0`, the matrix product
-of `(d, h)` and `(e, g)` is `(d · e(h), g(h))`. The sums are finite because `(d, h)` is lower
-triangular; `g(0)` is arbitrary. -/
+/-- *The product of Riordan arrays* (Shapiro et al., (3.1.2)): if $`h(0) = 0`, the matrix product of
+$`(d, h)` and $`(e, g)` is $`(d \cdot e(h), g(h))`. The sums are finite because $`(d, h)` is lower
+triangular; $`g(0)` is arbitrary. -/
 theorem sum_riordanArray_mul_riordanArray (d e g : R⟦X⟧) {h : R⟦X⟧} (hh : constantCoeff h = 0)
     (n k : ℕ) :
     ∑ j ∈ range (n + 1), riordanArray d h n j * riordanArray e g j k =

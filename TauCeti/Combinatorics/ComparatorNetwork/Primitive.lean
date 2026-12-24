@@ -10,56 +10,61 @@ public import TauCeti.Data.Finset.Inversions
 import Mathlib.Order.SuccPred.Nat
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.PrefixCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive comparator networks and their exchanges
 
-A comparator network is primitive when each of its comparators joins a wire `i` to the next wire
-`i + 1`. A comparator exchanges when it finds a strictly larger value on its first wire than on
+A comparator network is primitive when each of its comparators joins a wire $`i` to the next wire
+$`i + 1`. A comparator exchanges when it finds a strictly larger value on its first wire than on
 its second; the exchanges of a network on an input are counted along the run of the network.
 
-An exchanging comparator `(i, i + 1)` of a primitive network removes the inversion `(i, i + 1)`
-of the current values and keeps the order of every other pair of wires, while a comparator that
-does not exchange changes nothing. Hence the number of exchanges of a primitive network on an
-input, plus the number of inversions of its output, is the number of inversions of the input,
-ties allowed. The decreasing input `n - 1, …, 1, 0` has `n.choose 2` inversions and the output of
-a sorting network has none, so a primitive network on `n` wires that sorts `Bool` has at least
-`n.choose 2` comparators.
+An exchanging comparator $`(i, i + 1)` of a primitive network removes the inversion $`(i, i + 1)` of
+the current values and keeps the order of every other pair of wires, while a comparator that does
+not exchange changes nothing. Hence the number of exchanges of a primitive network on an input, plus
+the number of inversions of its output, is the number of inversions of the input, ties allowed. The
+decreasing input $`n - 1, \ldots, 1, 0` has {forward_lean}`Nat.choose n 2` inversions and the output
+of a sorting network has none, so a primitive network on $`n` wires that sorts {name}`Bool` has at
+least {forward_lean}`Nat.choose n 2` comparators.
 
-De Bruijn's criterion says that a primitive network sorts `Bool`, and so every linear order, as
-soon as its output on the decreasing input is monotone. Compare two inputs of zeros and ones by
-the numbers of ones they have below every wire. A comparator `(i, i + 1)` changes only the number
-of ones below the wire `i + 1`, and does so monotonically in the numbers below `i` and `i + 2`,
-so primitive networks preserve this comparison. Among the inputs with `k` ones, the one with all
+De Bruijn's criterion says that a primitive network sorts {name}`Bool`, and so every linear order,
+as soon as its output on the decreasing input is monotone. Compare two inputs of zeros and ones by
+the numbers of ones they have below every wire. A comparator $`(i, i + 1)` changes only the number
+of ones below the wire $`i + 1`, and does so monotonically in the numbers below $`i` and $`i + 2`,
+so primitive networks preserve this comparison. Among the inputs with $`k` ones, the one with all
 ones on the first wires is the largest; it is a threshold of the decreasing input, so the network
-sends it to the monotone input with `k` ones, which is the smallest, and the network sends every
-input with `k` ones there as well.
+sends it to the monotone input with $`k` ones, which is the smallest, and the network sends every
+input with $`k` ones there as well.
 
 ## Main definitions
 
-* `TauCeti.ComparatorNetwork.IsPrimitive`: every comparator joins a wire to the next one.
-* `TauCeti.ComparatorNetwork.exchanges`: the number of comparators that exchange the values on
-  their wires when the network runs on an input.
-* `TauCeti.ComparatorNetwork.onesBelow`: the number of ones of an input of zeros and ones on the
-  wires below a bound.
+* {forward}`TauCeti.ComparatorNetwork.IsPrimitive`: every comparator joins a wire to the next one.
+* {forward}`TauCeti.ComparatorNetwork.exchanges`: the number of comparators that exchange the values
+  on their wires when the network runs on an input.
+* {forward}`TauCeti.ComparatorNetwork.onesBelow`: the number of ones of an input of zeros and ones
+  on the wires below a bound.
 
 ## Main results
 
-* `TauCeti.ComparatorNetwork.IsPrimitive.exchanges_add_card_inversions`: for a primitive network,
-  the exchanges on an input plus the inversions of the output are the inversions of the input.
-* `TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length`: a primitive network on `n` wires
-  that sorts `Bool` has at least `n.choose 2` comparators.
-* `TauCeti.ComparatorNetwork.onesBelow_comparator_of_ne`,
-  `TauCeti.ComparatorNetwork.onesBelow_comparator`: a comparator `(i, i + 1)` changes only the
-  number of ones below the wire `i + 1`, and adds to the number below `i` the smaller value.
-* `TauCeti.ComparatorNetwork.IsPrimitive.sorts_iff_monotone_apply_rev`: de Bruijn's criterion, a
-  primitive network sorts `Bool` if and only if its output on the decreasing input is monotone.
+* {forward}`TauCeti.ComparatorNetwork.IsPrimitive.exchanges_add_card_inversions`: for a primitive
+  network, the exchanges on an input plus the inversions of the output are the inversions of the
+  input.
+* {forward}`TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length`: a primitive network on $`n`
+  wires that sorts {name}`Bool` has at least {forward_lean}`Nat.choose n 2` comparators.
+* {forward}`TauCeti.ComparatorNetwork.onesBelow_comparator_of_ne`,
+  {forward}`TauCeti.ComparatorNetwork.onesBelow_comparator`: a comparator $`(i, i + 1)` changes only
+  the number of ones below the wire $`i + 1`, and adds to the number below $`i` the smaller value.
+* {forward}`TauCeti.ComparatorNetwork.IsPrimitive.sorts_iff_monotone_apply_rev`: de Bruijn's
+  criterion, a primitive network sorts {name}`Bool` if and only if its output on the decreasing
+  input is monotone.
 
 ## References
 
-* Donald E. Knuth, *The Art of Computer Programming*, Volume 3, *Sorting and Searching*, second
+* Donald E. Knuth, _The Art of Computer Programming_, Volume 3, _Sorting and Searching_, second
   edition, Addison-Wesley, 1998, Section 5.3.4, which treats primitive networks.
-* Nicolaas G. de Bruijn, *Sorting by means of swappings*, Discrete Mathematics 9 (1974),
+* Nicolaas G. de Bruijn, _Sorting by means of swappings_, Discrete Mathematics 9 (1974),
   333–339, the source of the criterion for primitive networks.
 -/
 
@@ -73,16 +78,16 @@ namespace ComparatorNetwork
 
 variable {n : ℕ} {β : Type*} [LinearOrder β]
 
-/-- A comparator network is primitive when each of its comparators `(i, j)` joins the wire `i` to
-the next wire `j = i + 1`, that is `i ⋖ j`. -/
+/-- A comparator network is primitive when each of its comparators $`(i, j)` joins the wire $`i` to
+the next wire $`j = i + 1`, that is $`i \lessdot j`. -/
 def IsPrimitive (c : ComparatorNetwork n) : Prop :=
   ∀ p ∈ c, p.1 ⋖ p.2
 
-/-- The definition of `IsPrimitive` as a statement. -/
+/-- The definition of {name}`IsPrimitive` as a statement. -/
 theorem isPrimitive_iff {c : ComparatorNetwork n} : c.IsPrimitive ↔ ∀ p ∈ c, p.1 ⋖ p.2 :=
   Iff.rfl
 
-/-- A network is primitive exactly when every comparator `(i, j)` has `j = i + 1` as natural
+/-- A network is primitive exactly when every comparator $`(i, j)` has $`j = i + 1` as natural
 numbers. -/
 theorem isPrimitive_iff_val {c : ComparatorNetwork n} :
     c.IsPrimitive ↔ ∀ p ∈ c, (p.2 : ℕ) = p.1 + 1 := by
@@ -102,9 +107,9 @@ theorem isPrimitive_append {c c' : ComparatorNetwork n} :
     (c ++ c').IsPrimitive ↔ c.IsPrimitive ∧ c'.IsPrimitive := by
   simp [isPrimitive_iff, or_imp, forall_and]
 
-/-- The number of exchanges of the network `c` on the input `x`: the number of comparators
-`(i, j)` of `c` that, when the network runs on `x`, find a strictly larger value on the wire `i`
-than on the wire `j`. -/
+/-- The number of exchanges of the network $`c` on the input $`x`: the number of comparators
+$`(i, j)` of $`c` that, when the network runs on $`x`, find a strictly larger value on the wire $`i`
+than on the wire $`j`. -/
 def exchanges : ComparatorNetwork n → (Fin n → β) → ℕ
   | [], _ => 0
   | p :: c, x => (if x p.2 < x p.1 then 1 else 0) + exchanges c (comparator p x)
@@ -118,8 +123,8 @@ theorem exchanges_cons (p : Fin n × Fin n) (c : ComparatorNetwork n) (x : Fin n
     exchanges (p :: c) x = (if x p.2 < x p.1 then 1 else 0) + c.exchanges (comparator p x) :=
   (rfl)
 
-/-- The exchanges of a concatenation `c ++ c'` on `x` are those of `c` on `x` and those of `c'` on
-the output of `c`. -/
+/-- The exchanges of a concatenation $`c ++ c'` on {lean}`x` are those of {lean}`c` on {lean}`x` and
+those of {lean}`c'` on the output of {lean}`c`. -/
 @[simp]
 theorem exchanges_append (c c' : ComparatorNetwork n) (x : Fin n → β) :
     (c ++ c').exchanges x = c.exchanges x + c'.exchanges (c.apply x) := by
@@ -138,9 +143,9 @@ theorem exchanges_le_length (c : ComparatorNetwork n) (x : Fin n → β) :
 
 namespace IsPrimitive
 
-/-- **Exchanges and inversions.** For a primitive network `c` and every input `x`, the number of
-exchanges of `c` on `x` plus the number of inversions of the output is the number of inversions
-of `x`. -/
+/-- *Exchanges and inversions.* For a primitive network {lean}`c` and every input {lean}`x`, the
+number of exchanges of {lean}`c` on {lean}`x` plus the number of inversions of the output is the
+number of inversions of {lean}`x`. -/
 theorem exchanges_add_card_inversions {c : ComparatorNetwork n} (hc : c.IsPrimitive)
     (x : Fin n → β) :
     c.exchanges x + #(univ.inversions (c.apply x)) = #(univ.inversions x) := by
@@ -156,21 +161,21 @@ theorem exchanges_add_card_inversions {c : ComparatorNetwork n} (hc : c.IsPrimit
         ← card_inversions_comp_swap_add_one hp (mem_univ i) (mem_univ j) h, Nat.add_comm]
     · rw [comparator_eq_self_of_le (not_lt.1 h), Nat.zero_add, ih hc]
 
-/-- A primitive network that sorts the input `x` makes as many exchanges on `x` as `x` has
-inversions. -/
+/-- A primitive network that sorts the input {lean}`x` makes as many exchanges on {lean}`x` as
+{lean}`x` has inversions. -/
 theorem exchanges_eq_card_inversions {c : ComparatorNetwork n} (hc : c.IsPrimitive)
     {x : Fin n → β} (hx : Monotone (c.apply x)) : c.exchanges x = #(univ.inversions x) := by
   rw [← hc.exchanges_add_card_inversions x, inversions_eq_empty_of_monotone hx, card_empty,
     Nat.add_zero]
 
-/-- A primitive network that sorts the input `x` has at least as many comparators as `x` has
-inversions. -/
+/-- A primitive network that sorts the input {lean}`x` has at least as many comparators as {lean}`x`
+has inversions. -/
 theorem card_inversions_le_length {c : ComparatorNetwork n} (hc : c.IsPrimitive)
     {x : Fin n → β} (hx : Monotone (c.apply x)) : #(univ.inversions x) ≤ c.length :=
   hc.exchanges_eq_card_inversions hx ▸ c.exchanges_le_length x
 
-/-- **The size of a primitive sorting network.** A primitive network on `n` wires that sorts
-`Bool` has at least `n.choose 2` comparators. -/
+/-- *The size of a primitive sorting network.* A primitive network on {lean}`n` wires that sorts
+{name}`Bool` has at least {lean}`n.choose 2` comparators. -/
 theorem choose_two_le_length {c : ComparatorNetwork n} (hc : c.IsPrimitive) (h : c.Sorts Bool) :
     n.choose 2 ≤ c.length := by
   rw [← card_univ_inversions_rev]
@@ -180,27 +185,27 @@ end IsPrimitive
 
 /-! ### Counting the ones below a wire -/
 
-/-- The number of ones of `x` on the wires below `j`. -/
+/-- The number of ones of {lean}`x` on the wires below {lean}`j`. -/
 def onesBelow (x : Fin n → Bool) (j : ℕ) : ℕ :=
   #{s ∈ ({k | x k = true} : Finset (Fin n)) | s.val < j}
 
-/-- The definition of `onesBelow` as a statement. -/
+/-- The definition of {name}`onesBelow` as a statement. -/
 theorem onesBelow_def (x : Fin n → Bool) (j : ℕ) :
     onesBelow x j = #{s ∈ ({k | x k = true} : Finset (Fin n)) | s.val < j} :=
   (rfl)
 
-/-- Passing the wire `k` adds its value to the number of ones. -/
+/-- Passing the wire {lean}`k` adds its value to the number of ones. -/
 theorem onesBelow_succ (x : Fin n → Bool) (k : Fin n) :
     onesBelow x (k + 1) = onesBelow x k + (x k).toNat := by
   rw [onesBelow, onesBelow, card_filter_val_lt_add_one]
   cases hk : x k <;> simp [hk]
 
-/-- No wire lies below the wire `0`, so there are no ones below it. -/
+/-- No wire lies below the wire $`0`, so there are no ones below it. -/
 @[simp]
 theorem onesBelow_zero (x : Fin n → Bool) : onesBelow x 0 = 0 := by
   simp [onesBelow]
 
-/-- At most `j` ones lie below the wire `j`. -/
+/-- At most {lean}`j` ones lie below the wire {lean}`j`. -/
 theorem onesBelow_le (x : Fin n → Bool) (j : ℕ) : onesBelow x j ≤ j :=
   card_filter_val_lt_le _ j
 
@@ -208,17 +213,18 @@ theorem onesBelow_le (x : Fin n → Bool) (j : ℕ) : onesBelow x j ≤ j :=
 theorem onesBelow_mono (x : Fin n → Bool) : Monotone (onesBelow x) :=
   card_filter_val_lt_mono _
 
-/-- From the wire `j` to the wire `m` the number of ones below grows by at most `m - j`. -/
+/-- From the wire {lean}`j` to the wire {lean}`m` the number of ones below grows by at most
+$`m - j`. -/
 theorem onesBelow_le_add (x : Fin n → Bool) (j m : ℕ) :
     onesBelow x m ≤ onesBelow x j + (m - j) :=
   card_filter_val_lt_le_add _ j m
 
-/-- Below every bound `j ≥ n` lie as many ones as below `n`. -/
+/-- Below every bound $`j \ge n` lie as many ones as below {lean}`n`. -/
 theorem onesBelow_of_le (x : Fin n → Bool) {j : ℕ} (hj : n ≤ j) :
     onesBelow x j = onesBelow x n :=
   (card_filter_val_lt_of_le _ hj).trans (card_filter_val_lt_of_le _ le_rfl).symm
 
-/-- A comparator `(i, i')` with `i ⋖ i'` keeps the number of ones below every `j ≠ i'`. -/
+/-- A comparator $`(i, i')` with {lean}`i ⋖ i'` keeps the number of ones below every $`j \ne i'`. -/
 theorem onesBelow_comparator_of_ne {i i' : Fin n} (hi : i ⋖ i') (x : Fin n → Bool)
     {j : ℕ} (hj : j ≠ i') : onesBelow (comparator (i, i') x) j = onesBelow x j := by
   have hii' := Fin.val_add_one_eq_of_covBy hi
@@ -237,13 +243,14 @@ theorem onesBelow_comparator_of_ne {i i' : Fin n} (hi : i ⋖ i') (x : Fin n →
       omega
     · rw [Equiv.swap_apply_of_ne_of_ne h₁ h₂]
 
-/-- The number of ones below the wire `i'` after a comparator `(i, i')` with `i ⋖ i'`. -/
+/-- The number of ones below the wire {lean}`i'` after a comparator $`(i, i')` with {lean}`i ⋖ i'`.
+-/
 theorem onesBelow_comparator {i i' : Fin n} (hi : i ⋖ i') (x : Fin n → Bool) :
     onesBelow (comparator (i, i') x) i' = onesBelow x i + (min (x i) (x i')).toNat := by
   have hii' := Fin.val_add_one_eq_of_covBy hi
   rw [← hii', onesBelow_succ, comparator_mk_apply_fst, onesBelow_comparator_of_ne hi x (by omega)]
 
-/-- Below the wire `n`, the number of ones is the number of all ones. -/
+/-- Below the wire {lean}`n`, the number of ones is the number of all ones. -/
 theorem onesBelow_self (x : Fin n → Bool) :
     onesBelow x n = #({k | x k = true} : Finset (Fin n)) :=
   card_filter_val_lt_of_le _ le_rfl
@@ -258,8 +265,8 @@ theorem onesBelow_apply (c : ComparatorNetwork n) (x : Fin n → Bool) :
 
 /-! ### De Bruijn's criterion -/
 
-/-- A comparator `(i, i')` with `i ⋖ i'` preserves the comparison of the numbers of ones below
-every wire. -/
+/-- A comparator $`(i, i')` with {lean}`i ⋖ i'` preserves the comparison of the numbers of ones
+below every wire. -/
 private theorem onesBelow_comparator_le {i i' : Fin n} (hi : i ⋖ i') {x y : Fin n → Bool}
     (h : ∀ j, onesBelow x j ≤ onesBelow y j) (j : ℕ) :
     onesBelow (comparator (i, i') x) j ≤ onesBelow (comparator (i, i') y) j := by
@@ -287,9 +294,9 @@ private theorem IsPrimitive.onesBelow_apply_le {c : ComparatorNetwork n} (hc : c
 
 namespace IsPrimitive
 
-/-- **De Bruijn's criterion.** A primitive network sorts `Bool`, which by the zero-one principle
+/-- *De Bruijn's criterion.* A primitive network sorts {name}`Bool`, which by the zero-one principle
 means that it sorts every linear order, if and only if its output on the decreasing input
-`i ↦ n - 1 - i` is monotone. -/
+$`i \mapsto n - 1 - i` is monotone. -/
 theorem sorts_iff_monotone_apply_rev {c : ComparatorNetwork n} (hc : c.IsPrimitive) :
     c.Sorts Bool ↔ Monotone (c.apply Fin.rev) := by
   refine ⟨fun h => sorts_iff.1 (c.sorts_of_sorts_bool h (Fin n)) Fin.rev,

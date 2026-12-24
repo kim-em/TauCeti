@@ -11,25 +11,33 @@ import TauCeti.Algebra.Group.BackwardDiff
 import TauCeti.Algebra.Group.ForwardDiff
 import TauCeti.Combinatorics.Enumerative.ExponentialFormula.SetPartitions
 import TauCeti.Order.Partition.Surjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjections are counted by Stirling numbers of the second kind
 
-The surjections from an `n`-element type onto a `k`-element type number `k! S(n, k)`, where
-`S(n, k) = Nat.stirlingSecond n k` is Mathlib's recursively defined Stirling number of the second
-kind (`TauCeti.card_surjective_eq_factorial_mul_stirlingSecond`). By inclusion–exclusion they
-also number `∑_{j ≤ k} (-1)^j C(k, j) (k - j)^n` (`TauCeti.card_surjective_eq_sum_choose`).
+The surjections from an $`n`-element type onto a $`k`-element type number $`k! \, S(n, k)`, where
+$`S(n, k)`, given by {name}`Nat.stirlingSecond` applied to $`n` and $`k`, is Mathlib's recursively
+defined Stirling number of the second kind
+({forward}`TauCeti.card_surjective_eq_factorial_mul_stirlingSecond`). By inclusion–exclusion they
+also number $`\sum_{j \le k} (-1)^j C(k, j) (k - j)^n`
+({forward}`TauCeti.card_surjective_eq_sum_choose`).
 
-A surjection `α → β` is a partition of `α` into blocks together with a bijection from its blocks
-to `β` (`Finpartition.labelledEquivSurjective`). A partition into `#β` blocks has `#β!` such
-labellings and any other partition has none, and there are `S(#α, #β)` partitions of `α` into
-`#β` blocks (`Finset.card_finpartition_filter_card_parts`). The alternating sum is the `k`-th
-backward difference of `t ↦ t ^ n` at `k` (`bwdDiff_iter_eq_sum`), that is, its `k`-th forward
-difference at `0`, which is `k! S(n, k)` (`fwdDiff_iter_pow_apply_zero`).
+A surjection $`\alpha \to \beta` is a partition of $`\alpha` into blocks together with a bijection
+from its blocks to $`\beta` ({name}`Finpartition.labelledEquivSurjective`). A partition into
+$`\#\beta` blocks has $`\#\beta!` such labellings and any other partition has none, and there are
+$`S(\#\alpha, \#\beta)` partitions of $`\alpha` into $`\#\beta` blocks
+({name}`Finset.card_finpartition_filter_card_parts`). The alternating sum is the $`k`-th backward
+difference of $`t \mapsto t^n` at $`k`
+({name (full := TauCeti.bwdDiff_iter_eq_sum)}`bwdDiff_iter_eq_sum`), that is, its $`k`-th forward
+difference at $`0`, which is $`k! \, S(n, k)`
+({name (full := TauCeti.fwdDiff_iter_pow_apply_zero)}`fwdDiff_iter_pow_apply_zero`).
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   §1.9, the Twelvefold Way, entry 3, p. 75.
 -/
 
@@ -39,8 +47,8 @@ open Finset
 
 namespace TauCeti
 
-/-- **Counting surjections** (Stanley, §1.9, the Twelvefold Way, entry 3). The surjections from
-an `n`-element type onto a `k`-element type number `k! S(n, k)`. -/
+/-- *Counting surjections* (Stanley, §1.9, the Twelvefold Way, entry 3). The surjections from
+an $`n`-element type onto a $`k`-element type number $`k! \, S(n, k)`. -/
 theorem card_surjective_eq_factorial_mul_stirlingSecond (α β : Type*) [Fintype α] [Fintype β] :
     Nat.card {f : α → β // Function.Surjective f} =
       (Fintype.card β).factorial * Nat.stirlingSecond (Fintype.card α) (Fintype.card β) := by
@@ -58,9 +66,9 @@ theorem card_surjective_eq_factorial_mul_stirlingSecond (α β : Type*) [Fintype
     Fintype.sum_congr _ _ h, ← sum_filter, sum_const, smul_eq_mul, mul_comm,
     card_finpartition_filter_card_parts, card_univ]
 
-/-- **Counting surjections by inclusion–exclusion** (Stanley, §1.9, the Twelvefold Way,
-entry 3). The surjections from an `n`-element type onto a `k`-element type number
-`∑_{j ≤ k} (-1)^j C(k, j) (k - j)^n`. -/
+/-- *Counting surjections by inclusion–exclusion* (Stanley, §1.9, the Twelvefold Way,
+entry 3). The surjections from an $`n`-element type onto a $`k`-element type number
+$`\sum_{j \le k} (-1)^j C(k, j) (k - j)^n`. -/
 theorem card_surjective_eq_sum_choose (α β : Type*) [Fintype α] [Fintype β] :
     (Nat.card {f : α → β // Function.Surjective f} : ℤ) =
       ∑ j ∈ range (Fintype.card β + 1),

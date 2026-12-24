@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Combinatorics.Graph.Orientation.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks following a multigraph orientation
 
-`Graph.Walk.FollowsOrientation` says that every traversal uses the chosen direction of its
+{forward}`Graph.Walk.FollowsOrientation` says that every traversal uses the chosen direction of its
 edge. Such walks between actual vertices correspond exactly to directed walks of
-`Graph.Orientation.Hom`, via `Graph.Orientation.walkEquiv`. The correspondence retains the
-vertex and edge sequences, commutes with concatenation, and preserves paths and cycles.
+{name}`Graph.Orientation.Hom`, via {forward}`Graph.Orientation.walkEquiv`. The correspondence
+retains the vertex and edge sequences, commutes with concatenation, and preserves paths and cycles.
 
 Unlike the bidirected construction, an orientation has only one arrow per edge identity.
-Consequently directed cycles forget to undirected cycles without a separate trail assumption:
-the two opposite traversals of one nonloop edge cannot both follow the orientation. Loops and
-parallel edges need no exceptions. These identifications allow directed ear and strong
-connectivity arguments to return native multigraph walk witnesses. The conversion interface
-parallels `Graph.Walk.bidirectedEquiv`, but restricts to walks following the chosen directions.
+Consequently directed cycles forget to undirected cycles without a separate trail assumption: the
+two opposite traversals of one nonloop edge cannot both follow the orientation. Loops and parallel
+edges need no exceptions. These identifications allow directed ear and strong connectivity arguments
+to return native multigraph walk witnesses. The conversion interface parallels
+{name}`Graph.Walk.bidirectedEquiv`, but restricts to walks following the chosen directions.
 
-Conversely, a trail determines an orientation, `Graph.Walk.orientation`, that directs each of
-its edges in the order traversed, and the trail follows that orientation. Edges off the trail
+Conversely, a trail determines an orientation, {forward}`Graph.Walk.orientation`, that directs each
+of its edges in the order traversed, and the trail follows that orientation. Edges off the trail
 keep an arbitrary direction; following an orientation depends only on the traversed edges.
 -/
 

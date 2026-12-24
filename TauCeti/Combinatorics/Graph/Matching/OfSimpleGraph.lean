@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import TauCeti.Combinatorics.Graph.Matching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings under the simple-graph to multigraph conversion
 
-This file identifies matchings of a simple graph in Mathlib's subgraph representation with sets
-of matching edge identities in the corresponding multigraph `Graph.ofSimpleGraph H`.  The
-canonical subgraph attached to an edge set has exactly the selected edges and their endpoints, so
-it contains no artificial isolated vertices.  The identification preserves perfect matchings and
-the cardinality of the selected edge set.
+This file identifies matchings of a simple graph in Mathlib's subgraph representation with sets of
+matching edge identities in the corresponding multigraph {forward_lean}`Graph.ofSimpleGraph H`. The
+canonical subgraph attached to an edge set has exactly the selected edges and their endpoints, so it
+contains no artificial isolated vertices. The identification preserves perfect matchings and the
+cardinality of the selected edge set.
 
 ## Main declarations
 
-* `SimpleGraph.matchingSubgraph`: the Mathlib subgraph traced by a set of edge identities of
-  `Graph.ofSimpleGraph H`.
-* `SimpleGraph.matchingEquiv`: the equivalence between multigraph edge-set matchings and Mathlib
-  matching subgraphs.
-* `SimpleGraph.matchingSubgraph_isPerfectMatching_iff`: the identification preserves perfect
-  matchings.
+* {forward}`SimpleGraph.matchingSubgraph`: the Mathlib subgraph traced by a set of edge identities
+  of {forward_lean}`Graph.ofSimpleGraph H`.
+* {forward}`SimpleGraph.matchingEquiv`: the equivalence between multigraph edge-set matchings and
+  Mathlib matching subgraphs.
+* {forward}`SimpleGraph.matchingSubgraph_isPerfectMatching_iff`: the identification preserves
+  perfect matchings.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace SimpleGraph
 
 variable {V : Type u} {H : SimpleGraph V}
 
-/-- The subgraph of `H` traced by a set of actual edges of `Graph.ofSimpleGraph H`.  Its vertices
-are precisely the endpoints of the selected edges. -/
+/-- The subgraph of {lean}`H` traced by a set of actual edges of {lean}`Graph.ofSimpleGraph H`. Its
+vertices are precisely the endpoints of the selected edges. -/
 def matchingSubgraph (H : SimpleGraph V) (M : Set E(Graph.ofSimpleGraph H)) : H.Subgraph where
   verts := {x | ∃ e ∈ M, x ∈ (e : Sym2 V)}
   Adj x y := ∃ e ∈ M, (e : Sym2 V) = s(x, y)
@@ -160,8 +163,8 @@ theorem Subgraph.matchingSubgraph_toGraphEdgeSet (S : H.Subgraph) (hS : S.IsMatc
       exact ⟨⟨e, S.edgeSet_subset heS⟩, heS, hxe⟩
   · exact (Sym2.fromRel_eq_fromRel_iff_eq _ _).mp S.edgeSet_matchingSubgraph_toGraphEdgeSet
 
-/-- Matchings of `Graph.ofSimpleGraph H`, represented by selected edge identities, are equivalent
-to matching subgraphs of `H` in Mathlib's canonical representation. -/
+/-- Matchings of {lean}`Graph.ofSimpleGraph H`, represented by selected edge identities, are
+equivalent to matching subgraphs of {lean}`H` in Mathlib's canonical representation. -/
 def matchingEquiv (H : SimpleGraph V) :
     {M : Set E(Graph.ofSimpleGraph H) // (Graph.ofSimpleGraph H).IsMatching M} ≃
       {S : H.Subgraph // S.IsMatching} where

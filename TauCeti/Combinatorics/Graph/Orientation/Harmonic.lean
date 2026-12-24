@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Combinatorics.Graph.HarmonicCochain
 public import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted harmonic and exact cochains of multigraphs
 
 For positive rational edge lengths the harmonic and exact subspaces of a multigraph with finitely
 many actual edges are complementary over every characteristic-zero field
-(`Graph.isCompl_harmonic_exact`, in `TauCeti.Combinatorics.Graph.HarmonicCochain`). The harmonic
-projection selects the unique harmonic representative modulo exact cochains. It commutes with
-coefficient extension and with sign changes on reversed edges.
+({name}`Graph.isCompl_harmonic_exact`, in {module}`TauCeti.Combinatorics.Graph.HarmonicCochain`).
+The harmonic projection selects the unique harmonic representative modulo exact cochains. It
+commutes with coefficient extension and with sign changes on reversed edges.
 
 ## Main results
 
-- `Graph.harmonicProjectionOnto` is the linear projection onto the harmonic subspace.
+- {forward}`Graph.harmonicProjectionOnto` is the linear projection onto the harmonic subspace.
 
-This is the rational-length version of Besser, *p-adic heights and Vologodsky integration*,
+This is the rational-length version of Besser, _p-adic heights and Vologodsky integration_,
 arXiv:1711.06957, Definitions 4.1–4.3 and Theorem 4.4.
 -/
 

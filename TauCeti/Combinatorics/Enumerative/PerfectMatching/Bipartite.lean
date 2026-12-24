@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite perfect matchings
 
-A bijection `e : α ≃ β` defines the perfect matching `PerfectMatching.ofEquiv e` of `α ⊕ β`
-joining each `a` to `e a`. These are exactly the perfect matchings with no arc inside `α` and
-none inside `β`. Consequently, for edge weights that vanish on the distinct pairs inside `α`
-and inside `β`, the sum over all perfect matchings of `α ⊕ β` of the products of edge weights
-is the sum
-over the bijections `e : α ≃ β` of `∏ a, w s(a, e a)`, a permanent. This is the combinatorial
-step from the Wick formula for real Gaussian observables to the Wick formula for circular
-complex Gaussian vectors.
+A bijection $`e : \alpha \simeq \beta` defines the perfect matching
+{forward_lean (ns := TauCeti.PerfectMatching)}`PerfectMatching.ofEquiv e` of $`\alpha \oplus \beta`
+joining each $`a` to $`e(a)`. These are exactly the perfect matchings with no arc inside $`\alpha`
+and none inside $`\beta`. Consequently, for edge weights that vanish on the distinct pairs inside
+$`\alpha` and inside $`\beta`, the sum over all perfect matchings of $`\alpha \oplus \beta` of the
+products of edge weights is the sum over the bijections $`e : \alpha \simeq \beta` of
+$`\prod_a w(s(a, e(a)))`, a permanent. This is the combinatorial step from the Wick formula for real
+Gaussian observables to the Wick formula for circular complex Gaussian vectors.
 
 ## Main definitions
 
-* `TauCeti.PerfectMatching.ofEquiv e`: the perfect matching of `α ⊕ β` given by `e : α ≃ β`.
-* `TauCeti.PerfectMatching.toEquiv`: the bijection read off a matching with no arc inside
+* {forward_lean}`TauCeti.PerfectMatching.ofEquiv e`: the perfect matching of $`\alpha \oplus \beta`
+  given by $`e : \alpha \simeq \beta`.
+* {forward}`TauCeti.PerfectMatching.toEquiv`: the bijection read off a matching with no arc inside
   either summand.
 
 ## Main results
 
-* `TauCeti.PerfectMatching.exists_eq_ofEquiv_iff`: a perfect matching of `α ⊕ β` is `ofEquiv e`
-  for some `e` exactly when it has no arc inside `α` and none inside `β`.
-* `TauCeti.PerfectMatching.prod_edgeFinset_ofEquiv`: the product of the edge weights of
-  `ofEquiv e`.
-* `TauCeti.PerfectMatching.sum_prod_edgeFinset_eq_sum_equiv`: the sum of products of edge
-  weights vanishing on distinct pairs inside `α` and inside `β` is a sum over bijections `α ≃ β`.
+* {forward}`TauCeti.PerfectMatching.exists_eq_ofEquiv_iff`: a perfect matching of
+  $`\alpha \oplus \beta` is {forward_lean (ns := TauCeti.PerfectMatching)}`ofEquiv e` for some $`e`
+  exactly when it has no arc inside $`\alpha` and none inside $`\beta`.
+* {forward}`TauCeti.PerfectMatching.prod_edgeFinset_ofEquiv`: the product of the edge weights of
+  {forward_lean (ns := TauCeti.PerfectMatching)}`ofEquiv e`.
+* {forward}`TauCeti.PerfectMatching.sum_prod_edgeFinset_eq_sum_equiv`: the sum of products of edge
+  weights vanishing on distinct pairs inside $`\alpha` and inside $`\beta` is a sum over bijections
+  $`\alpha \simeq \beta`.
 -/
 
 public section
@@ -43,17 +49,17 @@ namespace TauCeti.PerfectMatching
 
 variable {α β R : Type*}
 
-/-- The perfect matching of `α ⊕ β` joining each `a : α` to `e a : β`. -/
+/-- The perfect matching of $`\alpha \oplus \beta` joining each $`a : \alpha` to $`e a : \beta`. -/
 def ofEquiv (e : α ≃ β) : PerfectMatching (α ⊕ β) :=
   .mk ((Equiv.sumComm α β).trans (Equiv.sumCongr e.symm e)) (fun x ↦ by cases x <;> simp)
     (fun x ↦ by cases x <;> simp)
 
-/-- `ofEquiv e` matches `a : α` with `e a`. -/
+/-- {lean}`ofEquiv e` matches $`a : \alpha` with {lean}`e a`. -/
 @[simp]
 theorem ofEquiv_apply_inl (e : α ≃ β) (a : α) : (ofEquiv e).val (.inl a) = .inr (e a) := by
   simp [ofEquiv]
 
-/-- `ofEquiv e` matches `b : β` with `e.symm b`. -/
+/-- {lean}`ofEquiv e` matches $`b : \beta` with {lean}`e.symm b`. -/
 @[simp]
 theorem ofEquiv_apply_inr (e : α ≃ β) (b : β) : (ofEquiv e).val (.inr b) = .inl (e.symm b) := by
   simp [ofEquiv]
@@ -69,7 +75,7 @@ theorem ofEquiv_inj {e e' : α ≃ β} : ofEquiv e = ofEquiv e' ↔ e = e' :=
   ofEquiv_injective.eq_iff
 
 /-- The bijection read off a perfect matching with no arc inside either summand, sending
-`a : α` to its partner in `β`. -/
+$`a : \alpha` to its partner in {lean}`β`. -/
 def toEquiv (D : PerfectMatching (α ⊕ β))
     (hα : ∀ a, (D.val (.inl a)).isRight) (hβ : ∀ b, (D.val (.inr b)).isLeft) : α ≃ β where
   toFun a := (D.val (.inl a)).getRight (hα a)
@@ -77,13 +83,13 @@ def toEquiv (D : PerfectMatching (α ⊕ β))
   left_inv a := by simp only [Sum.inr_getRight, D.apply_apply, Sum.getLeft_inl]
   right_inv b := by simp only [Sum.inl_getLeft, D.apply_apply, Sum.getRight_inr]
 
-/-- The bijection read off `D` sends `a` to its partner in the right summand. -/
+/-- The bijection read off {lean}`D` sends {lean}`a` to its partner in the right summand. -/
 @[simp]
 theorem toEquiv_apply (D : PerfectMatching (α ⊕ β))
     (hα : ∀ a, (D.val (.inl a)).isRight) (hβ : ∀ b, (D.val (.inr b)).isLeft) (a : α) :
     D.toEquiv hα hβ a = (D.val (.inl a)).getRight (hα a) := (rfl)
 
-/-- The inverse bijection read off `D` sends `b` to its partner in the left summand. -/
+/-- The inverse bijection read off {lean}`D` sends {lean}`b` to its partner in the left summand. -/
 @[simp]
 theorem toEquiv_symm_apply (D : PerfectMatching (α ⊕ β))
     (hα : ∀ a, (D.val (.inl a)).isRight) (hβ : ∀ b, (D.val (.inr b)).isLeft) (b : β) :
@@ -105,8 +111,8 @@ theorem toEquiv_ofEquiv (e : α ≃ β) :
     (ofEquiv e).toEquiv (fun a ↦ by simp) (fun b ↦ by simp) = e :=
   ofEquiv_injective (ofEquiv_toEquiv _ _ _)
 
-/-- A perfect matching of `α ⊕ β` is given by a bijection `α ≃ β` exactly when it has no arc
-inside `α` and none inside `β`. -/
+/-- A perfect matching of $`\alpha \oplus \beta` is given by a bijection $`\alpha \simeq \beta`
+exactly when it has no arc inside {lean}`α` and none inside {lean}`β`. -/
 theorem exists_eq_ofEquiv_iff (D : PerfectMatching (α ⊕ β)) :
     (∃ e, D = ofEquiv e) ↔ (∀ a, (D.val (.inl a)).isRight) ∧ ∀ b, (D.val (.inr b)).isLeft := by
   refine ⟨?_, fun ⟨hα, hβ⟩ ↦ ⟨D.toEquiv hα hβ, (ofEquiv_toEquiv D hα hβ).symm⟩⟩
@@ -115,7 +121,7 @@ theorem exists_eq_ofEquiv_iff (D : PerfectMatching (α ⊕ β)) :
 
 variable [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
 
-/-- The edges of `ofEquiv e` are the pairs `s(a, e a)`, each once. -/
+/-- The edges of {lean}`ofEquiv e` are the pairs $`s(a, e(a))`, each once. -/
 theorem edgeFinset_ofEquiv (e : α ≃ β) :
     (ofEquiv e).edgeFinset = univ.image fun a ↦ s(.inl a, .inr (e a)) := by
   ext z
@@ -125,7 +131,7 @@ theorem edgeFinset_ofEquiv (e : α ≃ β) :
     simp only [mem_image, mem_univ, true_and]
     cases x <;> cases y <;> simp [eq_comm, Equiv.eq_symm_apply]
 
-/-- The product of the edge weights of `ofEquiv e` is `∏ a, w s(a, e a)`. -/
+/-- The product of the edge weights of {lean}`ofEquiv e` is $`\prod_a w(s(a, e(a)))`. -/
 @[simp]
 theorem prod_edgeFinset_ofEquiv [CommMonoid R] (e : α ≃ β) (w : Sym2 (α ⊕ β) → R) :
     ∏ z ∈ (ofEquiv e).edgeFinset, w z = ∏ a, w s(.inl a, .inr (e a)) := by
@@ -133,10 +139,10 @@ theorem prod_edgeFinset_ofEquiv [CommMonoid R] (e : α ≃ β) (w : Sym2 (α ⊕
   intro a _ a' _ h
   simpa using h
 
-/-- **Sums over bipartite matchings.** If the edge weights vanish on distinct pairs inside `α` and
-inside `β`, the sum over the perfect matchings of `α ⊕ β` of the products of edge
-weights is the sum over the bijections `e : α ≃ β` of `∏ a, w s(a, e a)`. It is `0` when `α`
-and `β` have different cardinalities. -/
+/-- *Sums over bipartite matchings.* If the edge weights vanish on distinct pairs inside {lean}`α`
+and inside {lean}`β`, the sum over the perfect matchings of $`\alpha \oplus \beta` of the products
+of edge weights is the sum over the bijections $`e : \alpha \simeq \beta` of
+$`\prod_a w(s(a, e(a)))`. It is $`0` when {lean}`α` and {lean}`β` have different cardinalities. -/
 theorem sum_prod_edgeFinset_eq_sum_equiv [CommSemiring R] (w : Sym2 (α ⊕ β) → R)
     (hα : ∀ a a', a ≠ a' → w s(.inl a, .inl a') = 0)
     (hβ : ∀ b b', b ≠ b' → w s(.inr b, .inr b') = 0) :

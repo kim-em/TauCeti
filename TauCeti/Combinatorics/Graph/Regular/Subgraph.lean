@@ -16,42 +16,48 @@ import TauCeti.Data.Nat.Choose.Lucas
 import TauCeti.Data.Nat.Pow
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular subgraphs of multigraphs
 
-A finite multigraph is given by a map `ends : E → Sym2 V` that sends each edge to its unordered
-pair of ends; parallel edges and loops are allowed. The degree `subDegree ends S v` of a vertex
-`v` in a set `S` of edges is the number of edges of `S` with `v` among their ends, so that a loop
-counts once. This is the incidence degree, and it differs from the usual degree of a multigraph,
-in which a loop counts twice. For a loopless multigraph the two agree and the theorem below is
-exactly the theorem of Alon, Friedland and Kalai. With loops, the statement is about incidence
-counts: for `q = 3`, one vertex and three loops, the hypotheses hold and the conclusion selects
-all three loops, which have incidence degree `3` but usual degree `6`; no nonempty set of
-loops has usual degree `3`.
+A finite multigraph is given by a map $`\operatorname{ends}` of type {forward_lean}`E → Sym2 V` that
+sends each edge to its unordered pair of ends; parallel edges and loops are allowed. The degree
+{forward}`TauCeti.subDegree` $`(\operatorname{ends}, S, v)` of a vertex $`v` in a set $`S` of edges
+is the number of edges of $`S` with $`v` among their ends, so that a loop counts once. This is the
+incidence degree, and it differs from the usual degree of a multigraph, in which a loop counts
+twice. For a loopless multigraph the two agree and the theorem below is exactly the theorem of Alon,
+Friedland and Kalai. With loops, the statement is about incidence counts: for $`q = 3`, one vertex
+and three loops, the hypotheses hold and the conclusion selects all three loops, which have
+incidence degree $`3` but usual degree $`6`; no nonempty set of loops has usual degree $`3`.
 
-The theorem of Alon, Friedland and Kalai says that for a prime power `q`, a multigraph with more
-than `(q - 1) |V|` edges and all degrees at most `2q - 1` has a nonempty set of edges in which
-every vertex has degree `0` or `q`. The proof is the polynomial method: over `ZMod p`, with
-`q = p ^ k`, the polynomial `∏_{j < k} (1 - e_{p ^ j}(x_e : v ∈ ends e) ^ (p - 1))` is the
-indicator of `q ∣ subDegree` on `{0, 1}`-points by Lucas' theorem, and the Combinatorial
-Nullstellensatz gives a nonzero such point where every one of these polynomials is nonzero.
+The theorem of Alon, Friedland and Kalai says that for a prime power $`q`, a multigraph with more
+than $`(q - 1)|V|` edges and all degrees at most $`2q - 1` has a nonempty set of edges in which
+every vertex has degree $`0` or $`q`. The proof is the polynomial method: over
+{forward_lean}`ZMod p`, with $`q = p^k`, the polynomial
+$`\prod_{j < k} \left(1 - e_{p^j}(x_e : v \in \operatorname{ends}(e))^{p - 1}\right)` is the
+indicator of $`q` dividing {forward}`TauCeti.subDegree` on $`\{0, 1\}`-points by Lucas' theorem, and
+the Combinatorial Nullstellensatz gives a nonzero such point where every one of these polynomials is
+nonzero.
 
 ## Main definitions
 
-* `TauCeti.subDegree ends S v`: the number of edges of `S` incident to `v`, a loop counting once.
+* {forward}`TauCeti.subDegree` $`(\operatorname{ends}, S, v)`: the number of edges of $`S` incident
+  to $`v`, a loop counting once.
 
 ## Main statements
 
-* `TauCeti.exists_nonempty_forall_dvd_subDegree`: for a prime power `q`, a multigraph with more
-  than `(q - 1) |V|` edges has a nonempty set of edges in which `q` divides every incidence
+* {forward}`TauCeti.exists_nonempty_forall_dvd_subDegree`: for a prime power $`q`, a multigraph with
+  more than $`(q - 1)|V|` edges has a nonempty set of edges in which $`q` divides every incidence
   degree.
-* `TauCeti.exists_regular_subgraph`: the theorem of Alon, Friedland and Kalai, for incidence
-  degrees (the theorem itself for loopless multigraphs).
+* {forward}`TauCeti.exists_regular_subgraph`: the theorem of Alon, Friedland and Kalai, for
+  incidence degrees (the theorem itself for loopless multigraphs).
 
 ## References
 
-* Noga Alon, *Combinatorial Nullstellensatz*, Combinatorics, Probability and Computing 8 (1999),
+* Noga Alon, _Combinatorial Nullstellensatz_, Combinatorics, Probability and Computing 8 (1999),
   7-29, Theorem 6.1, and the remark after it.
 -/
 
@@ -63,18 +69,18 @@ namespace TauCeti
 
 variable {V E : Type*} [DecidableEq V] (ends : E → Sym2 V)
 
-/-- The degree of a vertex `v` in a set `S` of edges of the multigraph whose edges `e` have ends
-`ends e`: the number of edges of `S` incident to `v`. A loop at `v` counts once, unlike in the
-usual degree of a multigraph, where it counts twice; the two degrees agree for loopless
-multigraphs. -/
+/-- The degree of a vertex {lean}`v` in a set {lean}`S` of edges of the multigraph whose edges $`e`
+have ends $`\operatorname{ends}(e)`: the number of edges of {lean}`S` incident to {lean}`v`. A loop
+at {lean}`v` counts once, unlike in the usual degree of a multigraph, where it counts twice; the two
+degrees agree for loopless multigraphs. -/
 def subDegree (S : Finset E) (v : V) : ℕ :=
   #{e ∈ S | v ∈ ends e}
 
-/-- Unfolding lemma for `subDegree`. -/
+/-- Unfolding lemma for {name}`subDegree`. -/
 theorem subDegree_def (S : Finset E) (v : V) : subDegree ends S v = #{e ∈ S | v ∈ ends e} :=
   (rfl)
 
-/-- The empty set of edges gives degree `0` at every vertex. -/
+/-- The empty set of edges gives degree $`0` at every vertex. -/
 @[simp]
 theorem subDegree_empty (v : V) : subDegree ends ∅ v = 0 := by
   simp [subDegree_def]
@@ -86,11 +92,13 @@ theorem subDegree_mono {S T : Finset E} (h : S ⊆ T) (v : V) :
 
 variable [Fintype E]
 
-/-- The polynomial `∏_{j < k} (1 - e_{p ^ j}(x_e : v ∈ ends e) ^ (p - 1))` over `ZMod p`. -/
+/-- The polynomial
+$`\prod_{j < k} \left(1 - e_{p^j}(x_e : v \in \operatorname{ends}(e))^{p - 1}\right)` over
+{lean}`ZMod p`. -/
 private noncomputable def vertexPoly (p k : ℕ) (v : V) : MvPolynomial E (ZMod p) :=
   ∏ j ∈ range k, (1 - (({e | v ∈ ends e} : Finset E).val.map X).esymm (p ^ j) ^ (p - 1))
 
-/-- The polynomial `vertexPoly ends p k v` has total degree at most `p ^ k - 1`. -/
+/-- The polynomial {lean}`vertexPoly ends p k v` has total degree at most $`p^k - 1`. -/
 private theorem totalDegree_vertexPoly_le (p k : ℕ) (v : V) :
     (vertexPoly ends p k v).totalDegree ≤ p ^ k - 1 := by
   refine (totalDegree_finsetProd _ _).trans ?_
@@ -104,8 +112,8 @@ private theorem totalDegree_vertexPoly_le (p k : ℕ) (v : V) :
   · simp
   rw [← Finset.sum_mul, geom_sum_mul_of_one_le (Nat.one_le_of_lt hp)]
 
-/-- The number of edges at `v` where a point takes the value `1` is the degree of `v` in the set
-of these edges. -/
+/-- The number of edges at {lean}`v` where a point takes the value $`1` is the degree of {lean}`v`
+in the set of these edges. -/
 private theorem count_map_eq_subDegree {R : Type*} [DecidableEq R] [One R] (x : E → R) (v : V) :
     ((({e | v ∈ ends e} : Finset E).val.map x).count 1) = subDegree ends {e | x e = 1} v := by
   rw [Multiset.count_map, subDegree_def, ← Finset.filter_val, Finset.card_val, filter_filter,
@@ -114,8 +122,9 @@ private theorem count_map_eq_subDegree {R : Type*} [DecidableEq R] [One R] (x : 
   ext e
   simp [and_comm, eq_comm]
 
-/-- At a `{0, 1}`-point `x`, the factor `j` of `vertexPoly ends p k v` is
-`1 - (t / p ^ j) ^ (p - 1)`, with `t` the degree of `v` in the set of edges where `x` is `1`. -/
+/-- At a $`\{0, 1\}`-point {lean}`x`, the factor $`j` of {lean}`vertexPoly ends p k v` is
+$`1 - (t / p^j)^{p - 1}`, with $`t` the degree of {lean}`v` in the set of edges where {lean}`x` is
+$`1`. -/
 private theorem eval_vertexPoly {p : ℕ} [Fact p.Prime] (k : ℕ) {x : E → ZMod p}
     (hx : ∀ e, x e = 0 ∨ x e = 1) (v : V) :
     eval x (vertexPoly ends p k v) =
@@ -129,7 +138,7 @@ private theorem eval_vertexPoly {p : ℕ} [Fact p.Prime] (k : ℕ) {x : E → ZM
   simpa using (ZMod.natCast_eq_natCast_iff _ _ _).mpr
     (Choose.choose_pow_mul_modEq_choose_div_nat (subDegree ends {e | x e = 1} v) j 1)
 
-/-- The polynomial `vertexPoly ends p k v` takes the value `1` at the point `0`. -/
+/-- The polynomial {lean}`vertexPoly ends p k v` takes the value $`1` at the point $`0`. -/
 private theorem eval_vertexPoly_zero {p : ℕ} (hp : p ≠ 0) (k : ℕ) (v : V) :
     eval 0 (vertexPoly ends p k v) = 1 := by
   rcases eq_or_ne p 1 with rfl | hp1
@@ -144,9 +153,9 @@ private theorem eval_vertexPoly_zero {p : ℕ} (hp : p ≠ 0) (k : ℕ) (v : V) 
 variable [Fintype V]
 
 /-- The polynomial step: by
-`MvPolynomial.exists_ne_zero_zero_one_eval_ne_zero_of_totalDegree_lt_card`, applied to the product
-of the polynomials `D_v = vertexPoly ends p k v`, some `{0, 1}`-point other than `0` is not a zero
-of any `D_v`. -/
+{name}`MvPolynomial.exists_ne_zero_zero_one_eval_ne_zero_of_totalDegree_lt_card`, applied to the
+product of the polynomials $`D_v`, that is {lean}`vertexPoly ends p k` at $`v`, some
+$`\{0, 1\}`-point other than $`0` is not a zero of any $`D_v`. -/
 private theorem exists_eval_vertexPoly_ne_zero {p k : ℕ} (hp : p.Prime)
     (hedges : (p ^ k - 1) * Fintype.card V < Fintype.card E) :
     ∃ x : E → ZMod p, (∀ e, x e = 0 ∨ x e = 1) ∧ (∃ e, x e = 1) ∧
@@ -163,9 +172,9 @@ private theorem exists_eval_vertexPoly_ne_zero {p k : ℕ} (hp : p.Prime)
   rw [map_prod] at hDx
   exact ⟨x, hx, he, fun v ↦ prod_ne_zero_iff.mp hDx v (mem_univ v)⟩
 
-/-- The divisibility form of the theorem of Alon, Friedland and Kalai: for a prime power `q`, a
-finite multigraph with more than `(q - 1) |V|` edges has a nonempty set of edges in which `q`
-divides the incidence degree `subDegree` of every vertex, a loop counting once. -/
+/-- The divisibility form of the theorem of Alon, Friedland and Kalai: for a prime power {lean}`q`,
+a finite multigraph with more than $`(q - 1)|V|` edges has a nonempty set of edges in which
+{lean}`q` divides the incidence degree {name}`subDegree` of every vertex, a loop counting once. -/
 theorem exists_nonempty_forall_dvd_subDegree {q : ℕ} (hq : IsPrimePow q)
     (hedges : (q - 1) * Fintype.card V < Fintype.card E) :
     ∃ S : Finset E, S.Nonempty ∧ ∀ v, q ∣ subDegree ends S v := by
@@ -183,13 +192,13 @@ theorem exists_nonempty_forall_dvd_subDegree {q : ℕ} (hq : IsPrimePow q)
   rw [ZMod.pow_card_sub_one_eq_one ha, sub_self] at hfac
   exact hfac rfl
 
-/-- The theorem of Alon, Friedland and Kalai: let `q` be a prime power and let a finite
-multigraph have more than `(q - 1) |V|` edges and every degree at most `2q - 1`. Then some
-nonempty set of edges has incidence degree `subDegree` `0` or `q` at every vertex, a loop
+/-- The theorem of Alon, Friedland and Kalai: let {lean}`q` be a prime power and let a finite
+multigraph have more than $`(q - 1)|V|` edges and every degree at most $`2q - 1`. Then some nonempty
+set of edges has incidence degree {name}`subDegree` $`0` or {lean}`q` at every vertex, a loop
 counting once. For a loopless multigraph this is the theorem of Alon, Friedland and Kalai: the
-multigraph has a `q`-regular subgraph. With loops the conclusion is about incidence counts and
-not usual degrees: for `q = 3`, one vertex and three loops, the three loops have `subDegree` `3`
-but usual degree `6`. -/
+multigraph has a {lean}`q`-regular subgraph. With loops the conclusion is about incidence counts and
+not usual degrees: for $`q = 3`, one vertex and three loops, the three loops have {name}`subDegree`
+$`3` but usual degree $`6`. -/
 theorem exists_regular_subgraph {q : ℕ} (hq : IsPrimePow q)
     (hedges : (q - 1) * Fintype.card V < Fintype.card E)
     (hdeg : ∀ v, subDegree ends univ v ≤ 2 * q - 1) :

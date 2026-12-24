@@ -10,22 +10,28 @@ public import TauCeti.Combinatorics.Graph.Serre.Path.Basic
 public import Mathlib.Data.Set.Finite.Range
 
 import TauCeti.Combinatorics.Graph.Serre.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based cores of Serre graphs
 
-The core at a vertex is the subgraph (`SerreGraph.subgraph`) consisting of the darts occurring
-in reduced loops at that vertex, together with their endpoints and the base vertex itself. It
-retains the stem from a base vertex to a circuit. Every reduced based loop lifts to the core,
-and every core vertex is reachable from the base within the core. Finite graphs have finite
-cores, and a core with finitely many darts has finitely many vertices, whatever the number of
-vertices of the graph. In a core, every vertex other than the base vertex has degree at least
-two (`SerreGraph.IsCore.two_le_degree`). Moving the base vertex back along a path keeps every
-dart of the core that the path does not traverse (`SerreGraph.mem_coreDarts_or_mem_darts`).
+The core at a vertex is the subgraph
+({name (full := TauCeti.SerreGraph.subgraph)}`SerreGraph.subgraph`) consisting of the darts
+occurring in reduced loops at that vertex, together with their endpoints and the base vertex itself.
+It retains the stem from a base vertex to a circuit. Every reduced based loop lifts to the core, and
+every core vertex is reachable from the base within the core. Finite graphs have finite cores, and a
+core with finitely many darts has finitely many vertices, whatever the number of vertices of the
+graph. In a core, every vertex other than the base vertex has degree at least two
+({forward (full := TauCeti.SerreGraph.IsCore.two_le_degree)}`SerreGraph.IsCore.two_le_degree`).
+Moving the base vertex back along a path keeps every dart of the core that the path does not
+traverse
+({forward (full := TauCeti.SerreGraph.mem_coreDarts_or_mem_darts)}`SerreGraph.mem_coreDarts_or_mem_darts`).
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Definition 3.5 and Lemma 3.7, and the proof of Lemma 7.5.
 -/
 
@@ -53,8 +59,8 @@ theorem mem_coreDarts_iff (e : Γ.E) :
   exact ⟨p.reverse, (Path.isReduced_reverse Γ p).mpr hp,
     by simpa using List.mem_map_of_mem (f := Γ.rev) (List.mem_reverse.mpr he)⟩
 
-/-- The darts of a closed list of consecutive darts at `v`, none of which is followed by its
-reverse, belong to the core at `v`. -/
+/-- The darts of a closed list of consecutive darts at {lean}`v`, none of which is followed by its
+reverse, belong to the core at {lean}`v`. -/
 theorem mem_coreDarts_of_isChain {l : List Γ.E} (h : v :: l.map Γ.tgt = l.map Γ.src ++ [v])
     (hl : l.IsChain fun e f => f ≠ Γ.rev e) {e : Γ.E} (he : e ∈ l) : e ∈ Γ.coreDarts v := by
   obtain ⟨p, rfl⟩ := Γ.exists_path_darts_eq l h
@@ -120,8 +126,8 @@ theorem core_reachable (a : (Γ.core v).V) :
         (fun f hf => ⟨_, hp, by simp [hf]⟩) _ ha
     exact ⟨q'⟩
 
-/-- A graph is a core at `v` if every vertex is reachable from `v` and every dart lies on a
-reduced loop based at `v`. The base vertex may be isolated or have degree one. -/
+/-- A graph is a core at {lean}`v` if every vertex is reachable from {lean}`v` and every dart lies
+on a reduced loop based at {lean}`v`. The base vertex may be isolated or have degree one. -/
 def IsCore : Prop :=
   (∀ a : Γ.V, Nonempty (Γ.Path v a)) ∧
     ∀ e : Γ.E, ∃ p : Γ.Path v v, Path.IsReduced Γ p ∧ e ∈ Path.darts Γ p
@@ -191,8 +197,8 @@ theorem rose_isCore (α : Type*) : (rose α).IsCore PUnit.unit :=
 
 /-! ### Moving the base vertex -/
 
-/-- A dart in the based core at the terminus of a dart `d`, other than `d` and its reverse, is
-in the based core at the origin of `d`. -/
+/-- A dart in the based core at the terminus of a dart {lean}`d`, other than {lean}`d` and its
+reverse, is in the based core at the origin of {lean}`d`. -/
 theorem mem_coreDarts_src {d e : Γ.E} (he : e ∈ Γ.coreDarts (Γ.tgt d)) (hd : e ≠ d)
     (hd' : e ≠ Γ.rev d) : e ∈ Γ.coreDarts (Γ.src d) := by
   obtain ⟨c, hc, he⟩ := (Γ.mem_coreDarts_iff _ e).mp he

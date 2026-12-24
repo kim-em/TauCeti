@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Graph.Basic
 public import Mathlib.Data.Set.Card
 public import TauCeti.Combinatorics.Graph.EdgeEnds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of multigraphs
@@ -22,9 +25,9 @@ vertex for multigraph isomorphisms.
 
 ## Main definitions
 
-* `Graph.Iso`: an isomorphism of multigraphs on possibly different ambient types.
-* `Graph.Iso.mapVertexSet`, `Graph.Iso.mapEdgeSet`: transport of ambient sets, restricted to the
-  actual graph carriers.
+* {forward}`Graph.Iso`: an isomorphism of multigraphs on possibly different ambient types.
+* {forward}`Graph.Iso.mapVertexSet`, {forward}`Graph.Iso.mapEdgeSet`: transport of ambient sets,
+  restricted to the actual graph carriers.
 -/
 
 public section

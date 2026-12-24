@@ -10,58 +10,70 @@ public import TauCeti.Combinatorics.Graph.Stallings.Coset.Comparison
 public import TauCeti.Combinatorics.Graph.Stallings.Unbased
 
 import TauCeti.Combinatorics.Graph.Stallings.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type graphs and conjugacy of subgroups of free groups
 
-The type graph of a labelled graph is its part that does not depend on a base vertex: the darts
-on cyclically reduced closed paths and the vertices carrying such a path. For a based core this
-is the type of Kapovich and Myasnikov. When two distinct darts leave the base vertex nothing is
-removed (`StallingsGraph.nonempty_unbasedIso_typeGraph_self`); otherwise, unless the core is
-acyclic, exactly the path hanging from the base vertex is removed
-(`SerreGraph.IsCore.notMem_cyclicDarts_iff`, `SerreGraph.IsCore.notMem_cyclicVertices_iff`). When
-there is no cyclically reduced closed path, as for the graph of the trivial subgroup, the base
+The type graph of a labelled graph is its part that does not depend on a base vertex: the darts on
+cyclically reduced closed paths and the vertices carrying such a path. For a based core this is the
+type of Kapovich and Myasnikov. When two distinct darts leave the base vertex nothing is removed
+({forward (full := TauCeti.StallingsGraph.nonempty_unbasedIso_typeGraph_self)}`StallingsGraph.nonempty_unbasedIso_typeGraph_self`);
+otherwise, unless the core is acyclic, exactly the path hanging from the base vertex is removed
+({name (full := TauCeti.SerreGraph.IsCore.notMem_cyclicDarts_iff)}`SerreGraph.IsCore.notMem_cyclicDarts_iff`,
+{name (full := TauCeti.SerreGraph.IsCore.notMem_cyclicVertices_iff)}`SerreGraph.IsCore.notMem_cyclicVertices_iff`).
+When there is no cyclically reduced closed path, as for the graph of the trivial subgroup, the base
 vertex alone is kept.
 
 In terms of degrees, as Kapovich and Myasnikov define it: the base vertex of a core is deleted
-exactly when it has degree one (`StallingsGraph.base_mem_typeVertices_iff`), and nothing is
-deleted otherwise, that is when every vertex has degree at least two or the core is a single
-vertex (`StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one`); the latter happens
-for a folded core exactly when it accepts the trivial subgroup
-(`StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic`). When the base vertex has degree one,
-the vertices deleted are those of the path from it to the first vertex of degree at least three,
-other than that vertex (`StallingsGraph.notMem_typeVertices_iff_of_three_le_degree`). Every vertex
-of the type graph has degree at least two (`StallingsGraph.two_le_degree_typeGraph`), unless the
-graph is acyclic and the type graph is a single vertex (`StallingsGraph.degree_typeGraph_eq_zero`).
+exactly when it has degree one
+({forward (full := TauCeti.StallingsGraph.base_mem_typeVertices_iff)}`StallingsGraph.base_mem_typeVertices_iff`),
+and nothing is deleted otherwise, that is when every vertex has degree at least two or the core is a
+single vertex
+({forward (full := TauCeti.StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one)}`StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one`);
+the latter happens for a folded core exactly when it accepts the trivial subgroup
+({name (full := TauCeti.StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic)}`StallingsGraph.IsFolded.subgroup_eq_bot_iff_isAcyclic`).
+When the base vertex has degree one, the vertices deleted are those of the path from it to the first
+vertex of degree at least three, other than that vertex
+({forward (full := TauCeti.StallingsGraph.notMem_typeVertices_iff_of_three_le_degree)}`StallingsGraph.notMem_typeVertices_iff_of_three_le_degree`).
+Every vertex of the type graph has degree at least two
+({forward (full := TauCeti.StallingsGraph.two_le_degree_typeGraph)}`StallingsGraph.two_le_degree_typeGraph`),
+unless the graph is acyclic and the type graph is a single vertex
+({forward (full := TauCeti.StallingsGraph.degree_typeGraph_eq_zero)}`StallingsGraph.degree_typeGraph_eq_zero`).
 
 The type graph has no distinguished vertex. Since labelled graphs carry a base vertex,
-`StallingsGraph.typeGraph` takes the vertex to be used as a parameter, and type graphs are
-compared by isomorphisms that need not preserve it.
+{forward (full := TauCeti.StallingsGraph.typeGraph)}`StallingsGraph.typeGraph` takes the vertex to
+be used as a parameter, and type graphs are compared by isomorphisms that need not preserve it.
 
 ## Main results
 
-* `StallingsGraph.typeGraph_subgroup`: the type graph accepts the same subgroup as the ambient
-  graph at each of its vertices;
-* `StallingsGraph.typeGraph_isCore`: the type graph of a preconnected graph is a core at each of
-  its vertices;
-* `StallingsGraph.notMem_typeVertices_iff_of_three_le_degree`: the type graph of a core whose
-  base vertex has degree one omits exactly the path to the first vertex of degree at least three;
-* `StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one`: otherwise the core is its
-  own type graph;
-* `StallingsGraph.UnbasedIso.nonempty_unbasedIso_typeGraph`: isomorphic labelled graphs have
-  isomorphic type graphs, whatever their base vertices;
-* `StallingsGraph.nonempty_unbasedIso_typeGraph_iff`: two folded preconnected labelled graphs
-  have isomorphic type graphs if and only if they accept conjugate subgroups;
-* `Subgroup.nonempty_unbasedIso_typeGraph_subgroupGraph_iff`: two subgroups of a free group are
-  conjugate if and only if the type graphs of their subgroup graphs are isomorphic;
-* `StallingsGraph.nonempty_unbasedIso_typeGraph_subgroupGraph_zpowers_mul_comm` and
-  `StallingsGraph.not_nonempty_iso_subgroupGraph_zpowers_of_mul_of`: the subgroup graphs of the
-  cyclic subgroups generated by `a b` and by `b a` are not isomorphic as based graphs, but their
-  type graphs are.
+* {forward (full := TauCeti.StallingsGraph.typeGraph_subgroup)}`StallingsGraph.typeGraph_subgroup`:
+  the type graph accepts the same subgroup as the ambient graph at each of its vertices;
+* {forward (full := TauCeti.StallingsGraph.typeGraph_isCore)}`StallingsGraph.typeGraph_isCore`: the
+  type graph of a preconnected graph is a core at each of its vertices;
+* {forward (full := TauCeti.StallingsGraph.notMem_typeVertices_iff_of_three_le_degree)}`StallingsGraph.notMem_typeVertices_iff_of_three_le_degree`:
+  the type graph of a core whose base vertex has degree one omits exactly the path to the first
+  vertex of degree at least three;
+* {forward (full := TauCeti.StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one)}`StallingsGraph.nonempty_unbasedIso_typeGraph_self_of_degree_ne_one`:
+  otherwise the core is its own type graph;
+* {forward (full := TauCeti.StallingsGraph.UnbasedIso.nonempty_unbasedIso_typeGraph)}`StallingsGraph.UnbasedIso.nonempty_unbasedIso_typeGraph`:
+  isomorphic labelled graphs have isomorphic type graphs, whatever their base vertices;
+* {forward (full := TauCeti.StallingsGraph.nonempty_unbasedIso_typeGraph_iff)}`StallingsGraph.nonempty_unbasedIso_typeGraph_iff`:
+  two folded preconnected labelled graphs have isomorphic type graphs if and only if they accept
+  conjugate subgroups;
+* {forward}`Subgroup.nonempty_unbasedIso_typeGraph_subgroupGraph_iff`: two subgroups of a free group
+  are conjugate if and only if the type graphs of their subgroup graphs are isomorphic;
+* {forward (full := TauCeti.StallingsGraph.nonempty_unbasedIso_typeGraph_subgroupGraph_zpowers_mul_comm)}`StallingsGraph.nonempty_unbasedIso_typeGraph_subgroupGraph_zpowers_mul_comm`
+  and
+  {forward (full := TauCeti.StallingsGraph.not_nonempty_iso_subgroupGraph_zpowers_of_mul_of)}`StallingsGraph.not_nonempty_iso_subgroupGraph_zpowers_of_mul_of`:
+  the subgroup graphs of the cyclic subgroups generated by $`ab` and by $`ba` are not isomorphic as
+  based graphs, but their type graphs are.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, Section 7,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, Section 7,
   Definition 7.3, Remark 7.4, Lemmas 7.5 and 7.6 and Proposition 7.7.
 -/
 public section
@@ -119,13 +131,13 @@ theorem mem_cyclicDarts_of_mem_typeVertices {a : S.graph.V} (ha : a ∈ S.typeVe
     simp at he
 
 /-- The underlying graph of the type graph: the subgraph on the darts on cyclically reduced
-closed paths and the vertices `S.typeVertices`. -/
+closed paths and the vertices {lean}`S.typeVertices`. -/
 abbrev typeSubgraph : SerreGraph :=
   S.graph.subgraph S.typeVertices S.graph.cyclicDarts (fun _ => S.src_mem_typeVertices)
     fun e => (S.graph.rev_mem_cyclicDarts_iff e).mpr
 
-/-- The type graph, based at one of its vertices `u`: the graph `S.typeSubgraph` with the labels
-of the ambient graph. -/
+/-- The type graph, based at one of its vertices {lean}`u`: the graph {lean}`S.typeSubgraph` with
+the labels of the ambient graph. -/
 @[expose] def typeGraph (u : S.typeVertices) : StallingsGraph α where
   graph := S.typeSubgraph
   base := u
@@ -258,13 +270,13 @@ theorem nonempty_unbasedIso_typeGraph_self_of_degree_ne_one (hS : S.graph.IsCore
     Nonempty (UnbasedIso (S.typeGraph u) S) :=
   S.nonempty_unbasedIso_typeGraph_self hS ((S.base_mem_typeVertices_iff hS).mpr h) u
 
-/-- **The type graph deletes the hanging path.** Let the base vertex of a based core have degree
-at most one, and let `q` be a path from it to the first vertex of degree at least three: every
-vertex that `q` leaves, other than the base vertex, has degree at most two. The vertices outside
-the type graph are exactly the vertices of `q` other than its end. The darts outside the type
-graph are the darts of `q` and their reverses
-(`SerreGraph.IsCore.notMem_cyclicDarts_iff_of_three_le_degree`); this is
-`SerreGraph.IsCore.notMem_cyclicVertices_iff_of_three_le_degree` for the underlying graph. -/
+/-- *The type graph deletes the hanging path.* Let the base vertex of a based core have degree at
+most one, and let {lean}`q` be a path from it to the first vertex of degree at least three: every
+vertex that {lean}`q` leaves, other than the base vertex, has degree at most two. The vertices
+outside the type graph are exactly the vertices of {lean}`q` other than its end. The darts outside
+the type graph are the darts of {lean}`q` and their reverses
+({name}`SerreGraph.IsCore.notMem_cyclicDarts_iff_of_three_le_degree`); this is
+{name}`SerreGraph.IsCore.notMem_cyclicVertices_iff_of_three_le_degree` for the underlying graph. -/
 theorem notMem_typeVertices_iff_of_three_le_degree (hS : S.graph.IsCore S.base)
     (hv : S.graph.degree S.base ≤ 1) {w : S.graph.V} {q : S.graph.Path S.base w}
     (hq : ∀ e ∈ SerreGraph.Path.darts S.graph q, S.graph.src e ≠ S.base →
@@ -449,7 +461,7 @@ theorem nonempty_unbasedIso_typeGraph_of_subgroup_eq_map_conj (hS : S.IsFolded) 
     T.core_isCore (g := g) (by simpa using h) s t
   exact ⟨f₁.symm.trans (f.trans f₂)⟩
 
-/-- **Conjugacy criterion.** Two folded preconnected labelled graphs have isomorphic type graphs
+/-- *Conjugacy criterion.* Two folded preconnected labelled graphs have isomorphic type graphs
 if and only if the subgroups they accept at their base vertices are conjugate. -/
 theorem nonempty_unbasedIso_typeGraph_iff (hS : S.IsFolded) (hT : T.IsFolded)
     (hSc : S.graph.Preconnected) (hTc : T.graph.Preconnected) (u : S.typeVertices)
@@ -468,7 +480,7 @@ open TauCeti StallingsGraph
 
 variable {α : Type*}
 
-/-- **Conjugacy of subgroups of a free group.** Two subgroups are conjugate if and only if the
+/-- *Conjugacy of subgroups of a free group.* Two subgroups are conjugate if and only if the
 type graphs of their subgroup graphs are isomorphic as labelled graphs. -/
 theorem nonempty_unbasedIso_typeGraph_subgroupGraph_iff (H K : Subgroup (FreeGroup α))
     (u : H.subgroupGraph.typeVertices) (u' : K.subgroupGraph.typeVertices) :
@@ -486,7 +498,8 @@ open Subgroup
 
 variable {α : Type*}
 
-/-- The cyclic subgroups generated by `g * h` and by `h * g` have isomorphic type graphs. -/
+/-- The cyclic subgroups generated by $`g \cdot h` and by $`h \cdot g` have isomorphic type graphs.
+-/
 theorem nonempty_unbasedIso_typeGraph_subgroupGraph_zpowers_mul_comm (g h : FreeGroup α)
     (u : (zpowers (g * h)).subgroupGraph.typeVertices)
     (u' : (zpowers (h * g)).subgroupGraph.typeVertices) :
@@ -495,8 +508,8 @@ theorem nonempty_unbasedIso_typeGraph_subgroupGraph_zpowers_mul_comm (g h : Free
   (nonempty_unbasedIso_typeGraph_subgroupGraph_iff _ _ u u').mpr
     ⟨g⁻¹, by rw [MonoidHom.map_zpowers]; simp⟩
 
-/-- For distinct letters `a` and `b`, the subgroup graphs of the cyclic subgroups generated by
-`a b` and by `b a` are not isomorphic as based labelled graphs. -/
+/-- For distinct letters {lean}`a` and {lean}`b`, the subgroup graphs of the cyclic subgroups
+generated by $`ab` and by $`ba` are not isomorphic as based labelled graphs. -/
 theorem not_nonempty_iso_subgroupGraph_zpowers_of_mul_of {a b : α} (hab : a ≠ b) :
     ¬ Nonempty (Iso (zpowers (FreeGroup.of a * FreeGroup.of b)).subgroupGraph
       (zpowers (FreeGroup.of b * FreeGroup.of a)).subgroupGraph) := by

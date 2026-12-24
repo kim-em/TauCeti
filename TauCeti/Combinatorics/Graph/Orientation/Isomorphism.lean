@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.Orientation.Indegree
 
+set_option doc.verso true
+
 /-!
 # Transport of multigraph orientations under isomorphisms
 

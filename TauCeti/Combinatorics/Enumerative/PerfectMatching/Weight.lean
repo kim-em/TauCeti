@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Weighted perfect matchings
 

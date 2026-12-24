@@ -8,12 +8,14 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.OfSimpleGraph
 public import TauCeti.Combinatorics.Graph.Simple
 
+set_option doc.verso true
+
 /-!
 # Projecting multigraph paths to the underlying simple graph
 
 A path in a multigraph traverses no loop, so forgetting its edge identities gives a path in
 its underlying simple graph with exactly the same vertex sequence. On paths, projection is a left
-inverse to `SimpleGraph.Walk.liftToGraph`, which chooses actual edges. It is not a right
+inverse to {name}`SimpleGraph.Walk.liftToGraph`, which chooses actual edges. It is not a right
 inverse: parallel edges are forgotten.
 
 Projection preserves and reflects internal vertex-disjointness and disjointness of whole

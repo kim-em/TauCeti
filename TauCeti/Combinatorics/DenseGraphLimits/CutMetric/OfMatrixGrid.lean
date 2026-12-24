@@ -13,46 +13,50 @@ import TauCeti.Data.ENNReal.Weights
 import TauCeti.MeasureTheory.Measure.Coupling.Shift
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Basic
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding the weights of a finite weighted graph
 
-A finite weighted graph is a symmetric `[0, 1]`-valued matrix together with vertex weights, read as
-a graphon by `Graphon.ofMatrix`.  This file rounds both weightings onto a grid at a controlled cost
-in cut distance, so that only finitely many candidates remain on a fixed vertex set.
+A finite weighted graph is a symmetric $`[0, 1]`-valued matrix together with vertex weights, read as
+a graphon by {name (full := TauCeti.DenseGraphLimits.Graphon.ofMatrix)}`Graphon.ofMatrix`. This file
+rounds both weightings onto a grid at a controlled cost in cut distance, so that only finitely many
+candidates remain on a fixed vertex set.
 
-The two grids are handled quite differently.  **Edge weights** are rounded pointwise: the
-difference of the two kernels is bounded by the mesh, and so is the cut norm.  **Vertex weights**
-cannot be rounded pointwise -- they have to keep summing to one -- so all but one of them are
-rounded down and the remaining vertex absorbs the slack
-(`TauCeti.exists_nat_weights_of_sum_eq_one`).  Comparing the two weightings then needs a coupling
-of them, and the one used here (`TauCeti.MeasureTheory.shiftCoupling`) keeps the matched mass on the
-diagonal, where the overlaid difference vanishes, and sends the slack to the absorbing vertex; the
-cost is twice the transferred mass.  Two arbitrary weightings are compared through the common
-weighting that keeps the smaller of the two weights at every vertex but one, which costs twice
-their `ℓ¹` distance.
+The two grids are handled quite differently. *Edge weights* are rounded pointwise: the difference of
+the two kernels is bounded by the mesh, and so is the cut norm. *Vertex weights* cannot be rounded
+pointwise -- they have to keep summing to one -- so all but one of them are rounded down and the
+remaining vertex absorbs the slack ({name}`TauCeti.exists_nat_weights_of_sum_eq_one`). Comparing the
+two weightings then needs a coupling of them, and the one used here
+({name}`TauCeti.MeasureTheory.shiftCoupling`) keeps the matched mass on the diagonal, where the
+overlaid difference vanishes, and sends the slack to the absorbing vertex; the cost is twice the
+transferred mass. Two arbitrary weightings are compared through the common weighting that keeps the
+smaller of the two weights at every vertex but one, which costs twice their $`\mathcal{l}^1`
+distance.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.gridValue` / `TauCeti.DenseGraphLimits.gridIndex` -- the grid of
-  multiples of `1 / (N + 1)` in `[0, 1]`, and rounding down onto it;
-* `TauCeti.DenseGraphLimits.gridWeightMeasure` -- the probability measure on `Fin n` whose weights
-  are multiples of `1 / N`.
+* {forward}`TauCeti.DenseGraphLimits.gridValue` / {forward}`TauCeti.DenseGraphLimits.gridIndex` --
+  the grid of multiples of $`1 / (N + 1)` in $`[0, 1]`, and rounding down onto it;
+* {forward}`TauCeti.DenseGraphLimits.gridWeightMeasure` -- the probability measure on
+  {forward_lean}`Fin n` whose weights are multiples of $`1 / N`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exists_gridValue_cutDist_le` -- the edge weights can be taken on the
-  grid of multiples of `1 / (N + 1)`, at a cost of `1 / (N + 1)`;
-* `TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_tsub` -- transferring vertex weight
-  onto one designated vertex costs at most twice the transferred mass;
-* `TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_abs` -- changing the vertex weights
-  arbitrarily costs at most twice their `ℓ¹` distance;
-* `TauCeti.DenseGraphLimits.exists_gridWeightMeasure_cutDist_le` -- the vertex weights can be taken
-  on the grid of multiples of `1 / N`, at a cost of `2 n / N`.
+* {forward}`TauCeti.DenseGraphLimits.exists_gridValue_cutDist_le` -- the edge weights can be taken
+  on the grid of multiples of $`1 / (N + 1)`, at a cost of $`1 / (N + 1)`;
+* {forward}`TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_tsub` -- transferring vertex
+  weight onto one designated vertex costs at most twice the transferred mass;
+* {forward}`TauCeti.DenseGraphLimits.cutDist_ofMatrix_le_two_mul_sum_abs` -- changing the vertex
+  weights arbitrarily costs at most twice their $`\mathcal{l}^1` distance;
+* {forward}`TauCeti.DenseGraphLimits.exists_gridWeightMeasure_cutDist_le` -- the vertex weights can
+  be taken on the grid of multiples of $`1 / N`, at a cost of $`2 n / N`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2 --
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2 --
   weighted graphs are dense in the space of graphons.
 -/
 
@@ -72,8 +76,8 @@ section Grid
 
 variable {κ : Type*} [MeasurableSpace κ] [Countable κ] [MeasurableSingletonClass κ]
 
-/-- The point `k / (N + 1)` of `[0, 1]`.  As `k` runs over `Fin (N + 2)` these are the `N + 2`
-multiples of `1 / (N + 1)` in `[0, 1]`, a grid of mesh `1 / (N + 1)`. -/
+/-- The point $`k / (N + 1)` of $`[0, 1]`. As {lean}`k` runs over {lean}`Fin (N + 2)` these are the
+$`N + 2` multiples of $`1 / (N + 1)` in $`[0, 1]`, a grid of mesh $`1 / (N + 1)`. -/
 def gridValue (N : ℕ) (k : Fin (N + 2)) : Set.Icc (0 : ℝ) 1 :=
   ⟨(k : ℕ) / ((N : ℝ) + 1), by
     refine ⟨by positivity, ?_⟩
@@ -84,7 +88,8 @@ def gridValue (N : ℕ) (k : Fin (N + 2)) : Set.Icc (0 : ℝ) 1 :=
 theorem coe_gridValue (N : ℕ) (k : Fin (N + 2)) :
     (gridValue N k : ℝ) = (k : ℕ) / ((N : ℝ) + 1) := (rfl)
 
-/-- The grid point just below a `[0, 1]` value: the index of `⌊t (N + 1)⌋ / (N + 1)`. -/
+/-- The grid point just below a $`[0, 1]` value: the index of $`\lfloor t (N + 1)\rfloor / (N + 1)`.
+-/
 def gridIndex (N : ℕ) (t : Set.Icc (0 : ℝ) 1) : Fin (N + 2) :=
   ⟨⌊(t : ℝ) * ((N : ℝ) + 1)⌋₊, by
     have h : (t : ℝ) * ((N : ℝ) + 1) ≤ ((N + 1 : ℕ) : ℝ) := by
@@ -96,7 +101,7 @@ def gridIndex (N : ℕ) (t : Set.Icc (0 : ℝ) 1) : Fin (N + 2) :=
 theorem coe_gridIndex (N : ℕ) (t : Set.Icc (0 : ℝ) 1) :
     (gridIndex N t : ℕ) = ⌊(t : ℝ) * ((N : ℝ) + 1)⌋₊ := (rfl)
 
-/-- Rounding to the grid moves a value by at most the mesh `1 / (N + 1)`. -/
+/-- Rounding to the grid moves a value by at most the mesh $`1 / (N + 1)`. -/
 theorem abs_sub_gridValue_gridIndex_le (N : ℕ) (t : Set.Icc (0 : ℝ) 1) :
     |(t : ℝ) - gridValue N (gridIndex N t)| ≤ 1 / ((N : ℝ) + 1) := by
   have hN : (0 : ℝ) < (N : ℝ) + 1 := by positivity
@@ -113,9 +118,9 @@ theorem abs_sub_gridValue_gridIndex_le (N : ℕ) (t : Set.Icc (0 : ℝ) 1) :
     linarith
   exact ⟨by linarith [one_div_pos.2 hN], hhigh⟩
 
-/-- **Every finite weighted graph is within `1 / (N + 1)` in cut distance of one whose block values
-lie on the grid of multiples of `1 / (N + 1)`.**  Only the edge weights move; the vertex weights
-`ν` are untouched. -/
+/-- *Every finite weighted graph is within $`1 / (N + 1)` in cut distance of one whose block values
+lie on the grid of multiples of $`1 / (N + 1)`.*  Only the edge weights move; the vertex weights
+{lean}`ν` are untouched. -/
 theorem exists_gridValue_cutDist_le (ν : Measure κ) [IsProbabilityMeasure ν] (N : ℕ)
     (b : κ → κ → Set.Icc (0 : ℝ) 1) (hb : ∀ i j, b i j = b j i) :
     ∃ (c : κ → κ → Fin (N + 2)) (hc : ∀ i j, c i j = c j i),
@@ -162,14 +167,14 @@ variable {κ : Type*} [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClas
 
 variable {ν ν' : Measure κ} {k₀ : κ}
 
-/-- **Moving vertex weights costs at most twice the moved mass.**  If `ν'` is dominated by `ν` away
-from one designated vertex `k₀` -- so that `ν'` arises from `ν` by transferring weight onto `k₀` --
-then the two finite weighted graphs with the same edge weights `b` are at cut distance at most twice
-the transferred mass.
+/-- *Moving vertex weights costs at most twice the moved mass.* If {lean}`ν'` is dominated by
+{lean}`ν` away from one designated vertex {lean}`k₀` -- so that {lean}`ν'` arises from {lean}`ν` by
+transferring weight onto {lean}`k₀` -- then the two finite weighted graphs with the same edge
+weights {lean}`b` are at cut distance at most twice the transferred mass.
 
-The witnessing coupling is `TauCeti.MeasureTheory.shiftCoupling`, which keeps the matched mass on
-the diagonal, where the overlaid difference vanishes, and sends the rest to `k₀`; the overlaid
-difference is bounded by one and supported on the pairs with a mismatched coordinate. -/
+The witnessing coupling is {name}`TauCeti.MeasureTheory.shiftCoupling`, which keeps the matched mass
+on the diagonal, where the overlaid difference vanishes, and sends the rest to {lean}`k₀`; the
+overlaid difference is bounded by one and supported on the pairs with a mismatched coordinate. -/
 theorem cutDist_ofMatrix_le_two_mul_sum_tsub [IsProbabilityMeasure ν] [IsProbabilityMeasure ν']
     (hdom : ∀ k, k ≠ k₀ → ν' {k} ≤ ν {k}) (b : κ → κ → Set.Icc (0 : ℝ) 1)
     (hb : ∀ i j, b i j = b j i) :
@@ -213,8 +218,8 @@ theorem cutDist_ofMatrix_le_two_mul_sum_tsub [IsProbabilityMeasure ν] [IsProbab
         refine ENNReal.toReal_mono (ENNReal.mul_ne_top (by simp) hrne) ?_
         exact (Measure.prod_self_union_le_two_mul π _).trans (by gcongr)
 
-/-- Moving a weighting `ρ` to one that keeps `min (ρ {k}) (σ {k})` at every vertex but `k₀` costs at
-most twice the mass by which `ρ` exceeds `σ`. -/
+/-- Moving a weighting {lean}`ρ` to one that keeps $`\min(\rho(\{k\}), \sigma(\{k\}))` at every
+vertex but {lean}`k₀` costs at most twice the mass by which {lean}`ρ` exceeds {lean}`σ`. -/
 private theorem cutDist_ofMatrix_le_of_eq_min {ρ σ τ : Measure κ} [IsProbabilityMeasure ρ]
     [IsProbabilityMeasure τ] (hτ : ∀ k, k ≠ k₀ → τ {k} = min (ρ {k}) (σ {k}))
     (b : κ → κ → Set.Icc (0 : ℝ) 1) (hb : ∀ i j, b i j = b j i) :
@@ -238,9 +243,10 @@ private theorem cutDist_ofMatrix_le_of_eq_min {ρ σ τ : Measure κ} [IsProbabi
   calc ∑ k, (ρ {k} - σ {k}) ≤ ∑ k, ρ {k} := Finset.sum_le_sum fun k _ => tsub_le_self
     _ = 1 := ρ.sum_singleton_eq_one
 
-/-- **Changing the vertex weights of a finite weighted graph costs at most twice their `ℓ¹`
-distance** in cut distance: two finite weighted graphs with the same edge weights `b` and arbitrary
-vertex weights `ν`, `ν'` are at cut distance at most `2 ∑ₖ |ν {k} - ν' {k}|`. -/
+/-- *Changing the vertex weights of a finite weighted graph costs at most twice their
+$`\mathcal{l}^1` distance* in cut distance: two finite weighted graphs with the same edge weights
+{lean}`b` and arbitrary vertex weights {lean}`ν`, {lean}`ν'` are at cut distance at most
+$`2 \sum_k |\nu(\{k\}) - \nu'(\{k\})|`. -/
 theorem cutDist_ofMatrix_le_two_mul_sum_abs [IsProbabilityMeasure ν] [IsProbabilityMeasure ν']
     (b : κ → κ → Set.Icc (0 : ℝ) 1) (hb : ∀ i j, b i j = b j i) :
     cutDist (Graphon.ofMatrix ν b hb) (Graphon.ofMatrix ν' b hb)
@@ -288,7 +294,9 @@ end WeightShift
 
 section GridWeight
 
-/-- The probability measure on `Fin n` whose weights are the multiples `w i / N` of `1 / N`. -/
+/-- The probability measure on {lean}`Fin n` whose weights are the multiples $`w(i) / N` of
+$`1 / N`.
+-/
 def gridWeightMeasure {n N : ℕ} (hN : 0 < N) (w : Fin n → ℕ) (hw : ∑ i, w i = N) :
     Measure (Fin n) :=
   (PMF.ofFintype (fun i => (w i : ℝ≥0∞) / (N : ℝ≥0∞)) (by
@@ -296,8 +304,9 @@ def gridWeightMeasure {n N : ℕ} (hN : 0 < N) (w : Fin n → ℕ) (hw : ∑ i, 
     rw [← div_eq_mul_inv]
     exact ENNReal.div_self (by exact_mod_cast hN.ne') (by simp))).toMeasure
 
-/-- Weights on the grid of multiples of `1 / N` that sum to `N` make `gridWeightMeasure` a
-probability measure, so that a matrix over them is a graphon by typeclass synthesis alone. -/
+/-- Weights on the grid of multiples of $`1 / N` that sum to {lean}`N` make
+{name}`gridWeightMeasure` a probability measure, so that a matrix over them is a graphon by
+typeclass synthesis alone. -/
 instance {n N : ℕ} (hN : 0 < N) (w : Fin n → ℕ) (hw : ∑ i, w i = N) :
     IsProbabilityMeasure (gridWeightMeasure hN w hw) :=
   PMF.toMeasure.isProbabilityMeasure _
@@ -308,10 +317,10 @@ theorem gridWeightMeasure_apply_singleton {n N : ℕ} (hN : 0 < N) (w : Fin n �
     gridWeightMeasure hN w hw {i} = (w i : ℝ≥0∞) / (N : ℝ≥0∞) :=
   PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton i)
 
-/-- **Every finite weighted graph is close in cut distance to one whose vertex weights are
-multiples of `1 / N`.**  Rounding every weight but one down to the grid and letting the remaining
-vertex absorb the slack moves at most `n / N` of the mass, and each unit of moved mass costs at most
-two in cut distance. -/
+/-- *Every finite weighted graph is close in cut distance to one whose vertex weights are multiples
+of $`1 / N`.* Rounding every weight but one down to the grid and letting the remaining vertex absorb
+the slack moves at most $`n / N` of the mass, and each unit of moved mass costs at most two in cut
+distance. -/
 theorem exists_gridWeightMeasure_cutDist_le {n N : ℕ} (hN : 0 < N)
     (ν : Measure (Fin n)) [IsProbabilityMeasure ν] (b : Fin n → Fin n → Set.Icc (0 : ℝ) 1)
     (hb : ∀ i j, b i j = b j i) :

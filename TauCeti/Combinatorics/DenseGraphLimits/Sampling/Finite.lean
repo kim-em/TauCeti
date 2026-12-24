@@ -9,52 +9,64 @@ public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Basic
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sampling from a graphon
 
-The `W`-random graph on `Fin n` is obtained in two stages: first sample `n` independent points
-from the graphon's probability space, then include each unordered pair independently with
-probability given by the value of `W` at its two sampled points. This file integrates out both
-stages and packages the resulting masses as a probability measure on finite simple graphs.
+The $`W`-random graph on {forward_lean}`Fin n` is obtained in two stages: first sample $`n`
+independent points from the graphon's probability space, then include each unordered pair
+independently with probability given by the value of $`W` at its two sampled points. This file
+integrates out both stages and packages the resulting masses as a probability measure on finite
+simple graphs.
 
-The mass of a graph `G` is the integral of a finite product. Its edges contribute factors `W`,
-while its nonedges contribute factors `1 - W`. At fixed vertex positions, summing this product
-over the graphs that decide a fixed set of pairs in a prescribed way expands as
-`∏ₑ (Wₑ + (1 - Wₑ)) = 1` over the remaining undecided pairs, leaving the factors of the decided
-ones. Requiring a fixed set of edges and leaving the rest free is the special case that computes
-the mass of an upper event, and deciding nothing at all gives normalization without imposing any
-extra regularity on the graphon's carrier.
+The mass of a graph $`G` is the integral of a finite product. Its edges contribute factors $`W`,
+while its nonedges contribute factors $`1 - W`. At fixed vertex positions, summing this product over
+the graphs that decide a fixed set of pairs in a prescribed way expands as
+$`\prod_e (W_e + (1 - W_e)) = 1` over the remaining undecided pairs, leaving the factors of the
+decided ones. Requiring a fixed set of edges and leaving the rest free is the special case that
+computes the mass of an upper event, and deciding nothing at all gives normalization without
+imposing any extra regularity on the graphon's carrier.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.sampleIntegrand` — the conditional mass of a graph at fixed sampled
-  vertex positions;
-* `TauCeti.DenseGraphLimits.sampleMass` — that mass after integrating over the positions;
-* `TauCeti.DenseGraphLimits.sampleGraph` — the resulting probability measure.
+* {forward}`TauCeti.DenseGraphLimits.sampleIntegrand` — the conditional mass of a graph at fixed
+  sampled vertex positions;
+* {forward}`TauCeti.DenseGraphLimits.sampleMass` — that mass after integrating over the positions;
+* {forward}`TauCeti.DenseGraphLimits.sampleGraph` — the resulting probability measure.
 
 ## Main results
 
-* `sum_sampleIntegrand_inter_eq` computes the conditional mass of the graphs with a prescribed
-  trace on a fixed set of pairs;
-* `sum_sampleIntegrand_superset_eq_prod_edgeFactor` specializes it to the graphs containing a
-  fixed set of edges;
-* `sampleIntegrand_eq_prod_edgeFinset_top` writes the conditional mass as a single product over
-  the pairs of the complete graph;
-* `sampleMass_nonneg` and `sum_sampleMass_eq_one` show that the masses form a probability law;
-* `sampleGraph_singleton` computes the probability of an individual graph;
-* `sampleGraph_const` identifies sampling a constant graphon with Mathlib's binomial random graph.
+* {forward (full := TauCeti.DenseGraphLimits.sum_sampleIntegrand_inter_eq)}`sum_sampleIntegrand_inter_eq`
+  computes the conditional mass of the graphs with a prescribed trace on a fixed set of pairs;
+* {forward (full := TauCeti.DenseGraphLimits.sum_sampleIntegrand_superset_eq_prod_edgeFactor)}`sum_sampleIntegrand_superset_eq_prod_edgeFactor`
+  specializes it to the graphs containing a fixed set of edges;
+* {forward (full := TauCeti.DenseGraphLimits.sampleIntegrand_eq_prod_edgeFinset_top)}`sampleIntegrand_eq_prod_edgeFinset_top`
+  writes the conditional mass as a single product over the pairs of the complete graph;
+* {forward (full := TauCeti.DenseGraphLimits.sampleMass_nonneg)}`sampleMass_nonneg` and
+  {forward (full := TauCeti.DenseGraphLimits.sum_sampleMass_eq_one)}`sum_sampleMass_eq_one` show
+  that the masses form a probability law;
+* {forward (full := TauCeti.DenseGraphLimits.sampleGraph_singleton)}`sampleGraph_singleton` computes
+  the probability of an individual graph;
+* {forward (full := TauCeti.DenseGraphLimits.sampleGraph_const)}`sampleGraph_const` identifies
+  sampling a constant graphon with Mathlib's binomial random graph.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Sections 10.1--10.2.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0,
-  `Graphon/Sampling.lean`, `Graphon/SamplingLaw.lean`, and `Graphon/SamplingExamples.lean`.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/Sampling.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/Sampling.lean),
+  [Graphon/SamplingLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SamplingLaw.lean),
+  and
+  [Graphon/SamplingExamples.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SamplingExamples.lean).
   The definitions and the Boolean-cube normalization argument, here generalized to a prescribed
-  trace on a fixed set of pairs, are adapted to Tau Ceti's strict graphon carrier; the
-  constant-law proof reuses the same reduction to Mathlib's singleton-mass formula.
+  trace on a fixed set of pairs, are adapted to Tau Ceti's strict graphon carrier; the constant-law
+  proof reuses the same reduction to Mathlib's singleton-mass formula.
 -/
 
 public section
@@ -72,16 +84,16 @@ namespace DenseGraphLimits
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 open Classical in
-/-- The conditional mass of `G` at fixed sampled vertex positions. Edges contribute `W` and
-nonedges contribute `1 - W`. -/
+/-- The conditional mass of {lean}`G` at fixed sampled vertex positions. Edges contribute {lean}`W`
+and nonedges contribute $`1 - W`. -/
 def sampleIntegrand {n : ℕ} (W : Graphon Ω μ) (G : SimpleGraph (Fin n))
     (x : Fin n → Ω) : ℝ :=
   (∏ e ∈ G.edgeFinset, edgeFactor W x e) *
     ∏ e ∈ (⊤ : SimpleGraph (Fin n)).edgeFinset \ G.edgeFinset, (1 - edgeFactor W x e)
 
 open Classical in
-/-- The probability mass assigned to `G` by the `W`-random graph: integrate its conditional mass
-over the independently sampled vertex positions. -/
+/-- The probability mass assigned to {lean}`G` by the {lean}`W`-random graph: integrate its
+conditional mass over the independently sampled vertex positions. -/
 def sampleMass {n : ℕ} (W : Graphon Ω μ) (G : SimpleGraph (Fin n)) : ℝ :=
   ∫ x : Fin n → Ω, sampleIntegrand W G x ∂Measure.pi fun _ => μ
 
@@ -117,7 +129,7 @@ theorem sampleIntegrand_nonneg (x : Fin n → Ω) : 0 ≤ sampleIntegrand W G x 
     (Finset.prod_nonneg fun e _ => ?_)
   linarith [edgeFactor_le_one W x e]
 
-/-- The sampled-graph integrand is at most `1`. -/
+/-- The sampled-graph integrand is at most $`1`. -/
 theorem sampleIntegrand_le_one (x : Fin n → Ω) : sampleIntegrand W G x ≤ 1 := by
   classical
   rw [sampleIntegrand]
@@ -146,8 +158,9 @@ theorem integrable_sampleIntegrand :
   exact sampleIntegrand_le_one W G x
 
 open Classical in
-/-- The conditional mass of `G` as a single product over the pairs of the complete graph: each
-pair contributes the graphon value if `G` joins it and the complementary value if it does not. -/
+/-- The conditional mass of {lean}`G` as a single product over the pairs of the complete graph: each
+pair contributes the graphon value if {lean}`G` joins it and the complementary value if it does not.
+-/
 theorem sampleIntegrand_eq_prod_edgeFinset_top (x : Fin n → Ω) :
     sampleIntegrand W G x = ∏ e ∈ (⊤ : SimpleGraph (Fin n)).edgeFinset,
       (if e ∈ G.edgeFinset then edgeFactor W x e else 1 - edgeFactor W x e) := by
@@ -163,7 +176,7 @@ theorem sampleMass_nonneg : 0 ≤ sampleMass W G := by
   rw [sampleMass_def]
   exact integral_nonneg fun x => sampleIntegrand_nonneg W G x
 
-/-- A sampled-graph mass is at most `1`. -/
+/-- A sampled-graph mass is at most $`1`. -/
 theorem sampleMass_le_one : sampleMass W G ≤ 1 := by
   classical
   rw [sampleMass_def]
@@ -172,9 +185,10 @@ theorem sampleMass_le_one : sampleMass W G ≤ 1 := by
   simpa using h
 
 open Classical in
-/-- The summand of `sum_sampleIntegrand_inter_eq`: if the edges of `H` meet `A` in `B`, the
-conditional mass of `H` is the product of the factors decided by `A` and the factors of the
-undecided edges of `⊤ \ A`, split according to whether `H` uses them. -/
+/-- The summand of {forward}`sum_sampleIntegrand_inter_eq`: if the edges of {lean}`H` meet {lean}`A`
+in {lean}`B`, the conditional mass of {lean}`H` is the product of the factors decided by {lean}`A`
+and the factors of the undecided edges of {lean}`⊤ \ A`, split according to whether {lean}`H` uses
+them. -/
 private lemma sampleIntegrand_eq_of_edgeFinset_inter_eq {A B : Finset (Sym2 (Fin n))}
     (hA : A ⊆ (⊤ : SimpleGraph (Fin n)).edgeFinset) (H : SimpleGraph (Fin n))
     (hH : H.edgeFinset ∩ A = B) (x : Fin n → Ω) :
@@ -208,10 +222,10 @@ private lemma sampleIntegrand_eq_of_edgeFinset_inter_eq {A B : Finset (Sym2 (Fin
 
 open Classical in
 /-- At fixed vertex positions, summing the conditional masses over the graphs whose edges meet a
-fixed loop-free set `A` in a prescribed subset `B` collapses to the product of the edge factors of
-`B` against the complementary factors of `A \ B`: the edges left undecided by `A` contribute
-`∏ₑ (Wₑ + (1 - Wₑ)) = 1`. Loop-freeness of `A` is expressed as containment in the edges of the
-complete graph. -/
+fixed loop-free set {lean}`A` in a prescribed subset {lean}`B` collapses to the product of the edge
+factors of {lean}`B` against the complementary factors of {lean}`A \ B`: the edges left undecided by
+{lean}`A` contribute $`\prod_e (W_e + (1 - W_e)) = 1`. Loop-freeness of {lean}`A` is expressed as
+containment in the edges of the complete graph. -/
 theorem sum_sampleIntegrand_inter_eq (A B : Finset (Sym2 (Fin n)))
     (hA : A ⊆ (⊤ : SimpleGraph (Fin n)).edgeFinset) (hBA : B ⊆ A) (x : Fin n → Ω) :
     ∑ H ∈ Finset.univ.filter (fun H : SimpleGraph (Fin n) => H.edgeFinset ∩ A = B),
@@ -275,10 +289,10 @@ theorem sum_sampleIntegrand_inter_eq (A B : Finset (Sym2 (Fin n)))
   simp
 
 open Classical in
-/-- At fixed vertex positions, summing the conditional masses over every graph whose edges
-include a fixed loop-free set `T` collapses to the product of the edge factors of `T`: the
-optional edges outside `T` contribute `∏ₑ (Wₑ + (1 - Wₑ)) = 1`. Loop-freeness of `T` is expressed
-as containment in the edges of the complete graph. -/
+/-- At fixed vertex positions, summing the conditional masses over every graph whose edges include a
+fixed loop-free set {lean}`T` collapses to the product of the edge factors of {lean}`T`: the
+optional edges outside {lean}`T` contribute $`\prod_e (W_e + (1 - W_e)) = 1`. Loop-freeness of
+{lean}`T` is expressed as containment in the edges of the complete graph. -/
 theorem sum_sampleIntegrand_superset_eq_prod_edgeFactor (T : Finset (Sym2 (Fin n)))
     (hT : T ⊆ (⊤ : SimpleGraph (Fin n)).edgeFinset) (x : Fin n → Ω) :
     ∑ H ∈ Finset.univ.filter (fun H => (T : Set (Sym2 (Fin n))) ⊆ H.edgeSet),
@@ -293,14 +307,14 @@ theorem sum_sampleIntegrand_superset_eq_prod_edgeFactor (T : Finset (Sym2 (Fin n
   simp
 
 open Classical in
-/-- At fixed vertex positions, the conditional masses sum to `1` over all simple graphs. -/
+/-- At fixed vertex positions, the conditional masses sum to $`1` over all simple graphs. -/
 theorem sum_sampleIntegrand_eq_one (x : Fin n → Ω) :
     ∑ H : SimpleGraph (Fin n), sampleIntegrand W H x = 1 := by
   have h := sum_sampleIntegrand_superset_eq_prod_edgeFactor W ∅ (Finset.empty_subset _) x
   simpa using h
 
 open Classical in
-/-- The sampled-graph masses sum to `1`. -/
+/-- The sampled-graph masses sum to $`1`. -/
 theorem sum_sampleMass_eq_one : ∑ H : SimpleGraph (Fin n), sampleMass W H = 1 := by
   simp_rw [sampleMass_def]
   rw [← integral_finsetSum _ fun H _ => integrable_sampleIntegrand W H]
@@ -312,13 +326,13 @@ end Mass
 section Law
 
 open Classical in
-/-- The probability mass function used to construct the `W`-random graph law. -/
+/-- The probability mass function used to construct the {lean}`W`-random graph law. -/
 private def samplePMF (W : Graphon Ω μ) (n : ℕ) : PMF (SimpleGraph (Fin n)) :=
   PMF.ofFintype (fun G => ENNReal.ofReal (sampleMass W G)) (by
     rw [← ENNReal.ofReal_sum_of_nonneg (fun G _ => sampleMass_nonneg W G),
       sum_sampleMass_eq_one, ENNReal.ofReal_one])
 
-/-- The `W`-random graph law on `Fin n`. -/
+/-- The {lean}`W`-random graph law on {lean}`Fin n`. -/
 def sampleGraph (W : Graphon Ω μ) (n : ℕ) : Measure (SimpleGraph (Fin n)) :=
   (samplePMF W n).toMeasure
 
@@ -328,7 +342,7 @@ instance sampleGraph_isProbabilityMeasure (W : Graphon Ω μ) (n : ℕ) :
   rw [sampleGraph]
   infer_instance
 
-/-- The probability that the sampled graph equals `G`. -/
+/-- The probability that the sampled graph equals {lean}`G`. -/
 @[simp]
 theorem sampleGraph_singleton (W : Graphon Ω μ) (n : ℕ) (G : SimpleGraph (Fin n)) :
     sampleGraph W n {G} = ENNReal.ofReal (sampleMass W G) := by

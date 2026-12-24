@@ -18,22 +18,24 @@ set_option doc.verso true
 
 Chapman and Lubotzky compare a permutation cochain of degree $`n` with coboundaries of any degree
 $`m`, measuring each edge by the distance with errors {name}`Equiv.Perm.distErr`. For a cochain
-`α : Cochain X (Equiv.Perm (Fin n))` on a two-complex $`X` over a finite linearly ordered $`V`:
+{forward_lean (ns := TauCeti)}`(α : Cochain X (Equiv.Perm (Fin n)))` on a two-complex $`X` over a
+finite linearly ordered $`V`:
 
-* `Cochain.costErr α β` is the cross-degree cost of a gauge `β : V → Equiv.Perm (Fin m)`, the sum
-  of `distErr (α u v) (β u * (β v)⁻¹)` over the edges $`u < v` of $`X`;
-* `Cochain.gaugeDistErr α` is its infimum over all gauge degrees $`m \ge 2` and all gauges of that
-  degree;
-* `h1Err X` is the infimum, over cochain degrees $`n \ge 2` and cochains with positive
-  {forward (full := TauCeti.Cochain.gaugeDistErr)}`gaugeDistErr`, of
-  `(α.defect (movedNorm (Fin n)) / n) / α.gaugeDistErr`. As for $`h_1`, an empty ratio set gives
-  $`0`.
+* {forward_lean (ns := TauCeti)}`Cochain.costErr α β` is the cross-degree cost of a gauge
+  {forward_lean (ns := TauCeti)}`(β : V → Equiv.Perm (Fin m))`, the sum of
+  $`\operatorname{distErr}(\alpha(u, v), \beta(u) \beta(v)^{-1})` over the edges $`u < v` of $`X`;
+* {forward_lean (ns := TauCeti)}`Cochain.gaugeDistErr α` is its infimum over all gauge degrees
+  $`m \ge 2` and all gauges of that degree;
+* $`\operatorname{h1Err}(X)` is the infimum, over cochain degrees $`n \ge 2` and cochains with
+  positive {forward (full := TauCeti.Cochain.gaugeDistErr)}`gaugeDistErr`, of
+  $`(\operatorname{defect}(\alpha, \operatorname{movedNorm}(\operatorname{Fin}(n))) / n) / \operatorname{gaugeDistErr}(\alpha)`.
+  As for $`h_1`, an empty ratio set gives $`0`.
 
 In equal degree the cross-degree cost is the moved-point cost divided by the degree
 ({forward (full := TauCeti.Cochain.mul_costErr_eq_cost)}`Cochain.mul_costErr_eq_cost`), so
 $`n \cdot \operatorname{gaugeDistErr}(\alpha) \le \operatorname{gaugeDist}(\alpha)`. In unequal
-degree each edge costs at least $`1 / (n + 1)`. Hence, for $`n \ge 2`, `gaugeDistErr α` is positive
-exactly when $`\alpha` is not a coboundary
+degree each edge costs at least $`1 / (n + 1)`. Hence, for $`n \ge 2`,
+$`\operatorname{gaugeDistErr}(\alpha)` is positive exactly when $`\alpha` is not a coboundary
 ({forward (full := TauCeti.Cochain.gaugeDistErr_pos_iff_not_isCoboundary)}`Cochain.gaugeDistErr_pos_iff_not_isCoboundary`).
 
 The star gauges of a cochain have the cochain's own degree, so the star bound
@@ -71,7 +73,8 @@ variable {V : Type*} [Fintype V] [LinearOrder V] {X : TwoComplex V} {n : ℕ}
 /-! ### The cross-degree cost -/
 
 /-- The cross-degree cost of a gauge {lean}`β` of degree {lean}`m` against a cochain {lean}`α` of
-degree {lean}`n`: the sum of `distErr (α u v) (β u * (β v)⁻¹)` over the edges $`u < v` of {lean}`X`.
+degree {lean}`n`: the sum of $`\operatorname{distErr}(\alpha(u, v), \beta(u) \beta(v)^{-1})` over
+the edges $`u < v` of {lean}`X`.
 -/
 noncomputable def costErr {m : ℕ} (α : Cochain X (Perm (Fin n))) (β : V → Perm (Fin m)) : ℝ :=
   ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2 ∧ ({p.1, p.2} : Finset V) ∈ X.edges),
@@ -122,8 +125,9 @@ theorem card_div_add_one_le_costErr {m : ℕ} (α : Cochain X (Perm (Fin n)))
 
 /-! ### The cross-degree gauge distance -/
 
-/-- The cross-degree gauge distance of {lean}`α`: the infimum of `α.costErr β` over all gauge
-degrees $`m + 2 \ge 2` and all gauges $`\beta` of that degree. -/
+/-- The cross-degree gauge distance of {lean}`α`: the infimum of
+$`\operatorname{costErr}(\alpha, \beta)` over all gauge degrees $`m + 2 \ge 2` and all gauges
+$`\beta` of that degree. -/
 noncomputable def gaugeDistErr (α : Cochain X (Perm (Fin n))) : ℝ :=
   ⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))), α.costErr β
 
@@ -181,8 +185,8 @@ theorem IsCoboundary.gaugeDistErr_eq_zero {α : Cochain X (Perm (Fin n))} (hα :
   exact le_antisymm (by nlinarith [α.gaugeDistErr_nonneg]) α.gaugeDistErr_nonneg
 
 /-- A cochain that is not a coboundary has positive cross-degree gauge distance: gauges of the
-cochain's own degree cost at least `gaugeDist / n`, and gauges of any other degree cost at least
-$`1 / (n + 1)` on each edge. -/
+cochain's own degree cost at least $`\operatorname{gaugeDist} / n`, and gauges of any other degree
+cost at least $`1 / (n + 1)` on each edge. -/
 theorem gaugeDistErr_pos_of_not_isCoboundary {α : Cochain X (Perm (Fin n))}
     (hα : ¬ α.IsCoboundary) : 0 < α.gaugeDistErr := by
   have hgd : 0 < α.gaugeDist (movedNorm (Fin n)) :=
@@ -227,8 +231,9 @@ variable {V : Type*} [Fintype V] [LinearOrder V]
 
 /-- The cross-degree first coboundary Cheeger constant of {lean}`X` (Chapman–Lubotzky II,
 (2.8)–(2.9)), in the counting convention: the infimum of
-`(α.defect (movedNorm (Fin n)) / n) / α.gaugeDistErr` over cochain degrees $`n \ge 2` and cochains
-$`\alpha` of degree $`n` at positive cross-degree gauge distance. -/
+$`(\operatorname{defect}(\alpha, \operatorname{movedNorm}(\operatorname{Fin}(n))) / n) / \operatorname{gaugeDistErr}(\alpha)`
+over cochain degrees $`n \ge 2` and cochains $`\alpha` of degree $`n` at positive cross-degree gauge
+distance. -/
 noncomputable def h1Err (X : TwoComplex V) : ℝ :=
   sInf {r : ℝ | ∃ (n : ℕ) (α : Cochain X (Perm (Fin (n + 2)))), 0 < α.gaugeDistErr ∧
     r = α.defect (movedNorm (Fin (n + 2))) / ((n + 2 : ℕ) : ℝ) / α.gaugeDistErr}

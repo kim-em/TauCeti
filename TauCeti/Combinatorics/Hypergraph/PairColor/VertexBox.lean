@@ -11,54 +11,64 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex-box regularity of pair colors
 
-`PairColorSystem.IsVertexBoxRegularPair S ε s t` is the arity-two form of the vertex-box
-condition `Colored3Graph.IsVertexBoxRegularOverPolyad`: at arity two a polyad is just a pair of
-vertex sets `(s, t)`, its support is the set of ordered distinct pairs in `s ×ˢ t`, and the
-relative density of a color is `pairColorDensity`. The condition asks that every color has density
-within `ε` of its density on `(s, t)` over every vertex box `s' ×ˢ t'`, with `s' ⊆ s` and
-`t' ⊆ t`, carrying at least an `ε`-fraction of the support.
+{forward_lean (ns := TauCeti)}`PairColorSystem.IsVertexBoxRegularPair S ε s t` is the arity-two
+form of the vertex-box condition
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Polyad.TopRegular")}`TauCeti.Colored3Graph.IsVertexBoxRegularOverPolyad`:
+at arity two a polyad is just a pair of vertex sets $`(s, t)`, its support is the set of ordered
+distinct pairs in {forward_lean}`s ×ˢ t`, and the relative density of a color is
+{forward_lean (ns := TauCeti.PairSkeleton3.IsPairColorRegular)}`pairColorDensity`. The condition
+asks that every color has density within $`\varepsilon` of its density on $`(s, t)` over every
+vertex box {forward_lean}`s' ×ˢ t'`, with $`s' \subseteq s` and $`t' \subseteq t`, carrying at least
+an $`\varepsilon`-fraction of the support.
 
-Pair regularity `PairColorSystem.IsRegularPair` instead thresholds the two sides separately, by
-`ε * #s ≤ #s'` and `ε * #t ≤ #t'`. This file compares the two conditions for the pairs of cells of
-a partition, which are either equal or disjoint.
+Pair regularity
+{name (full := TauCeti.PairColorSystem.IsRegularPair)}`PairColorSystem.IsRegularPair` instead
+thresholds the two sides separately, by $`\varepsilon \cdot \#s \le \#s'` and
+$`\varepsilon \cdot \#t \le \#t'`. This file compares the two conditions for the pairs of cells of a
+partition, which are either equal or disjoint.
 
 * A regular pair is vertex-box regular with the same parameter.
-* For disjoint sets and `0 ≤ ε`, vertex-box regularity at `δ ≤ ε ^ 2` gives pair regularity at
-  `ε`, since a box of two sides of relative sizes at least `ε` has relative size at least `ε ^ 2`.
-* For a set paired with itself, the converse needs large sets: once `ε * #s ≤ 1`, the box
-  `{u} ×ˢ {u}` passes the thresholds of pair regularity at `ε`, where every color has density
-  zero, but it carries no distinct pair, so the vertex-box condition at a positive parameter
-  never tests it. If `2 ≤ ε * #s`, vertex-box regularity at `δ` with
-  `2 * δ ≤ ε ^ 2` gives pair regularity at `ε`.
+* For disjoint sets and $`0 \le \varepsilon`, vertex-box regularity at $`\delta \le \varepsilon^2`
+  gives pair regularity at $`\varepsilon`, since a box of two sides of relative sizes at least
+  $`\varepsilon` has relative size at least $`\varepsilon^2`.
+* For a set paired with itself, the converse needs large sets: once $`\varepsilon \cdot \#s \le 1`,
+  the box {forward_lean}`{u} ×ˢ {u}` passes the thresholds of pair regularity at $`\varepsilon`,
+  where every color has density zero, but it carries no distinct pair, so the vertex-box condition
+  at a positive parameter never tests it. If $`2 \le \varepsilon \cdot \#s`, vertex-box regularity
+  at $`\delta` with $`2 \cdot \delta \le \varepsilon^2` gives pair regularity at $`\varepsilon`.
 
 For lower skeletons this says that pair-color regularity implies vertex-box regularity of every
 pair of cells, and conversely when all cells are large.
 
 ## Main definitions
 
-* `TauCeti.PairColorSystem.IsVertexBoxRegularPair`: the vertex-box condition for a pair of sets.
+* {forward}`TauCeti.PairColorSystem.IsVertexBoxRegularPair`: the vertex-box condition for a pair of
+  sets.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.IsRegularPair.isVertexBoxRegularPair`: regular pairs of equal or
+* {forward}`TauCeti.PairColorSystem.IsRegularPair.isVertexBoxRegularPair`: regular pairs of equal or
   disjoint sets are vertex-box regular.
-* `TauCeti.PairColorSystem.IsVertexBoxRegularPair.isRegularPair_of_disjoint`: the converse for
-  disjoint sets, at the squared parameter.
-* `TauCeti.PairColorSystem.IsVertexBoxRegularPair.isRegularPair_self`: the converse for a large
-  set paired with itself.
-* `TauCeti.PairSkeleton3.IsPairColorRegular.isVertexBoxRegularPair` and
-  `TauCeti.PairSkeleton3.isPairColorRegular_of_forall_isVertexBoxRegularPair`: the comparison for
-  the cells of a lower skeleton.
+* {forward}`TauCeti.PairColorSystem.IsVertexBoxRegularPair.isRegularPair_of_disjoint`: the converse
+  for disjoint sets, at the squared parameter.
+* {forward}`TauCeti.PairColorSystem.IsVertexBoxRegularPair.isRegularPair_self`: the converse for a
+  large set paired with itself.
+* {forward}`TauCeti.PairSkeleton3.IsPairColorRegular.isVertexBoxRegularPair` and
+  {forward}`TauCeti.PairSkeleton3.isPairColorRegular_of_forall_isVertexBoxRegularPair`: the
+  comparison for the cells of a lower skeleton.
 
 ## References
 
-* V. Rödl, M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl, M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
 -/
 
@@ -75,16 +85,16 @@ namespace PairColorSystem
 variable [DecidableEq V] {S : PairColorSystem κ V} {ε ε' δ : ℝ} {s t : Finset V}
 
 variable (S) in
-/-- The pair `(s, t)` is `ε`-vertex-box-regular for the pair-color system `S` when, for every color
-and all `s' ⊆ s` and `t' ⊆ t` such that the ordered distinct pairs in `s' ×ˢ t'` are at least an
-`ε`-fraction of those in `s ×ˢ t`, the density of the color on `(s', t')` is within `ε` of its
-density on `(s, t)`. -/
+/-- The pair $`(s, t)` is {lean}`ε`-vertex-box-regular for the pair-color system {lean}`S` when, for
+every color and all $`s' \subseteq s` and $`t' \subseteq t` such that the ordered distinct pairs in
+{forward_lean}`s' ×ˢ t'` are at least an {lean}`ε`-fraction of those in {lean}`s ×ˢ t`, the density
+of the color on $`(s', t')` is within {lean}`ε` of its density on $`(s, t)`. -/
 def IsVertexBoxRegularPair (ε : ℝ) (s t : Finset V) : Prop :=
   ∀ c, ∀ s' ⊆ s, ∀ t' ⊆ t,
     ε * #{p ∈ s ×ˢ t | p.1 ≠ p.2} ≤ #{p ∈ s' ×ˢ t' | p.1 ≠ p.2} →
       |(pairColorDensity S c s' t' : ℝ) - pairColorDensity S c s t| ≤ ε
 
-/-- Unfolded form of `PairColorSystem.IsVertexBoxRegularPair`. -/
+/-- Unfolded form of {name}`PairColorSystem.IsVertexBoxRegularPair`. -/
 theorem isVertexBoxRegularPair_iff : S.IsVertexBoxRegularPair ε s t ↔
     ∀ c, ∀ s' ⊆ s, ∀ t' ⊆ t,
       ε * #{p ∈ s ×ˢ t | p.1 ≠ p.2} ≤ #{p ∈ s' ×ˢ t' | p.1 ≠ p.2} →
@@ -120,9 +130,10 @@ theorem IsVertexBoxRegularPair.nonneg [Nonempty κ] (h : S.IsVertexBoxRegularPai
     ?_).trans_lt hε)
   simpa using mul_nonpos_of_nonpos_of_nonneg hε.le (Nat.cast_nonneg _)
 
-/-- **Pair regularity implies vertex-box regularity.** A regular pair of sets that are equal or
+/-- *Pair regularity implies vertex-box regularity.* A regular pair of sets that are equal or
 disjoint, such as two cells of a partition, is vertex-box regular with the same parameter: a box
-carrying an `ε`-fraction of the distinct pairs has sides of relative sizes at least `ε`. -/
+carrying an {lean}`ε`-fraction of the distinct pairs has sides of relative sizes at least {lean}`ε`.
+-/
 theorem IsRegularPair.isVertexBoxRegularPair (h : S.IsRegularPair ε s t)
     (hst : s = t ∨ Disjoint s t) : S.IsVertexBoxRegularPair ε s t := by
   intro c s' hs' t' ht' hN
@@ -153,9 +164,10 @@ theorem IsRegularPair.isVertexBoxRegularPair (h : S.IsRegularPair ε s t)
   rw [← card_filter_ne_product_comm s'] at hN
   exact key (hst.imp Eq.symm fun h ↦ h.symm) ht' hs' h₀ hN
 
-/-- **Vertex-box regularity implies pair regularity for disjoint sets.** If `(s, t)` is a
-`δ`-vertex-box-regular pair of disjoint sets and `δ ≤ ε ^ 2`, then it is `ε`-regular: sides of
-relative sizes at least `ε` span a box of relative size at least `ε ^ 2`. -/
+/-- *Vertex-box regularity implies pair regularity for disjoint sets.* If $`(s, t)` is a
+{lean}`δ`-vertex-box-regular pair of disjoint sets and $`\delta \le \varepsilon^2`, then it is
+{lean}`ε`-regular: sides of relative sizes at least {lean}`ε` span a box of relative size at least
+$`\varepsilon^2`. -/
 theorem IsVertexBoxRegularPair.isRegularPair_of_disjoint (h : S.IsVertexBoxRegularPair δ s t)
     (hst : Disjoint s t) (hε : 0 ≤ ε) (hδ : δ ≤ ε ^ 2) : S.IsRegularPair ε s t := by
   obtain hε₁ | hε₁ := le_or_gt 1 ε
@@ -167,10 +179,10 @@ theorem IsVertexBoxRegularPair.isRegularPair_of_disjoint (h : S.IsVertexBoxRegul
   have hδ' : δ * (#s * #t) ≤ ε ^ 2 * (#s * #t) := by gcongr
   nlinarith [mul_le_mul hs ht (by positivity) (Nat.cast_nonneg _)]
 
-/-- **Vertex-box regularity implies pair regularity for a large set paired with itself.** If
-`(s, s)` is `δ`-vertex-box-regular, `2 * δ ≤ ε ^ 2` and `2 ≤ ε * #s`, then `(s, s)` is
-`ε`-regular. Some size condition is needed: once `ε * #s ≤ 1`, the box `{u} ×ˢ {u}` passes
-the thresholds of pair regularity but carries no distinct pair. -/
+/-- *Vertex-box regularity implies pair regularity for a large set paired with itself.* If $`(s, s)`
+is {lean}`δ`-vertex-box-regular, $`2 \cdot \delta \le \varepsilon^2` and {lean}`2 ≤ ε * #s`, then
+$`(s, s)` is {lean}`ε`-regular. Some size condition is needed: once {lean}`ε * #s ≤ 1`, the box
+{forward_lean}`{u} ×ˢ {u}` passes the thresholds of pair regularity but carries no distinct pair. -/
 theorem IsVertexBoxRegularPair.isRegularPair_self (h : S.IsVertexBoxRegularPair δ s s)
     (hδ : 2 * δ ≤ ε ^ 2) (hs : 2 ≤ ε * #s) : S.IsRegularPair ε s s := by
   obtain hε₁ | hε₁ := le_or_gt 1 ε
@@ -210,8 +222,9 @@ theorem IsPairColorRegular.isVertexBoxRegularPair (h : S.IsPairColorRegular ε) 
   (h.isRegularPair hA hB).isVertexBoxRegularPair <| (eq_or_ne A B).imp_right
     (S.vertexPart.disjoint hA hB)
 
-/-- A lower skeleton whose vertex cells are pairwise vertex-box regular at `δ` is pair-color
-regular at `ε`, provided `2 * δ ≤ ε ^ 2` and every cell `A` satisfies `2 ≤ ε * #A`. -/
+/-- A lower skeleton whose vertex cells are pairwise vertex-box regular at {lean}`δ` is pair-color
+regular at {lean}`ε`, provided $`2 \cdot \delta \le \varepsilon^2` and every cell {lean}`A`
+satisfies {lean}`2 ≤ ε * #A`. -/
 theorem isPairColorRegular_of_forall_isVertexBoxRegularPair
     (h : ∀ A ∈ S.vertexPart.parts, ∀ B ∈ S.vertexPart.parts,
       S.pairColors.IsVertexBoxRegularPair δ A B)

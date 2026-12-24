@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Map
 public import TauCeti.Order.Partition.Finpartition
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse parents of polyads
@@ -18,12 +21,13 @@ the corresponding coarse pair graph. The fine supports with a given parent parti
 support, including when cells repeat. These facts let local slicing estimates be summed over
 a refined skeleton without charging the same coarse exceptional support more than once.
 
-The construction also compares two colorings of the pairs on the same vertex cells. A triple
-keeps its polyad, up to the color map, whenever its three coordinate pairs keep their colors
-(`Polyad3.coarsen_ofTriple_of_color_coordPair`), and an injective color map then sends distinct
-polyads to distinct polyads (`Polyad3.coarsen_injective`). Recoloring `|E|` ordered pairs
-therefore changes the polyad of at most `3 |E| |V|` triples
-(`Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le`).
+The construction also compares two colorings of the pairs on the same vertex cells. A triple keeps
+its polyad, up to the color map, whenever its three coordinate pairs keep their colors
+({forward (full := TauCeti.Polyad3.coarsen_ofTriple_of_color_coordPair)}`Polyad3.coarsen_ofTriple_of_color_coordPair`),
+and an injective color map then sends distinct polyads to distinct polyads
+({forward (full := TauCeti.Polyad3.coarsen_injective)}`Polyad3.coarsen_injective`). Recoloring
+$`|E|` ordered pairs therefore changes the polyad of at most $`3 |E| |V|` triples
+({forward (full := TauCeti.Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le)}`Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le`).
 -/
 
 public section
@@ -41,7 +45,7 @@ noncomputable def coarsen (P : Polyad3 T) (hV : T.vertexPart ≤ S.vertexPart) (
     Polyad3 S :=
   P.map (Finpartition.refinementParent hV) f
 
-/-- Coarsening a polyad is mapping along `Finpartition.refinementParent` and `f`. -/
+/-- Coarsening a polyad is mapping along {name}`Finpartition.refinementParent` and {lean}`f`. -/
 theorem coarsen_def (P : Polyad3 T) (hV : T.vertexPart ≤ S.vertexPart) (f : κ' → κ) :
     P.coarsen hV f = P.map (Finpartition.refinementParent hV) f :=
   (rfl)
@@ -108,10 +112,10 @@ theorem coarsen_ofTriple_of_color_coordPair (hV : T.vertexPart ≤ S.vertexPart)
   · exact (S.pairColors.color_coordPair_eq_iff _).1 (by simpa using h₀₂)
   · exact (S.pairColors.color_coordPair_eq_iff _).1 (by simpa using h₁₂)
 
-/-- **Moved triples.** Let the vertex cells of `T` refine those of `S`, and let the pair colors of
-`S` be those of `T` mapped by `g`, except on a set `E` of ordered pairs. At most `3 |E| |V|`
-injective triples then have a polyad over `S` other than the coarse parent of their polyad over
-`T`. -/
+/-- *Moved triples.* Let the vertex cells of {lean}`T` refine those of {lean}`S`, and let the pair
+colors of {lean}`S` be those of {lean}`T` mapped by {lean}`g`, except on a set $`E` of ordered
+pairs. At most $`3 |E| |V|` injective triples then have a polyad over {lean}`S` other than the
+coarse parent of their polyad over {lean}`T`. -/
 theorem card_filter_ofTriple_ne_coarsen_ofTriple_le [DecidableEq κ]
     (hV : T.vertexPart ≤ S.vertexPart) (g : κ' → κ) :
     #{x | ofTriple S x ≠ (ofTriple T x).coarsen hV g} ≤

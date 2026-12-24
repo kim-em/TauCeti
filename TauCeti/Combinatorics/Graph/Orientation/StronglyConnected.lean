@@ -10,12 +10,15 @@ public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 public import TauCeti.Combinatorics.Graph.Orientation.OfSimpleGraph
 public import TauCeti.Combinatorics.Graph.Orientation.Walk
 public import TauCeti.Combinatorics.Network.DirectedCycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong orientations and edge connectivity
 
 This file proves Robbins' theorem: a multigraph with finitely many actual edges has a strongly
-connected orientation exactly when it is `2`-edge-connected. More generally, it has an
+connected orientation exactly when it is $`2`-edge-connected. More generally, it has an
 orientation that is strongly connected within each undirected connected component exactly when
 it has no bridge. Loops, parallel edges, disconnected graphs in the componentwise statement, and
 graphs with no vertices are all included.
@@ -24,30 +27,30 @@ The necessary direction retains edge identities and needs no finiteness. Every o
 strongly connected component lies on a directed cycle; forgetting its direction gives an
 undirected cycle through the same edge, so that edge cannot be a bridge.
 
-For the sufficient direction, call a set `F` of edges settled by an orientation when the two ends
-of every edge of `F` reach each other along directed walks using only edges of `F`. The empty
-set is settled by any orientation. If `F` is settled and `e` is not a bridge, choose a cycle
-through `e` and direct its edges outside `F` along the cycle. Each step of the cycle can then be
-followed in the orientation, either directly or inside the settled part, so `F` together with
+For the sufficient direction, call a set $`F` of edges settled by an orientation when the two ends
+of every edge of $`F` reach each other along directed walks using only edges of $`F`. The empty
+set is settled by any orientation. If $`F` is settled and $`e` is not a bridge, choose a cycle
+through $`e` and direct its edges outside $`F` along the cycle. Each step of the cycle can then be
+followed in the orientation, either directly or inside the settled part, so $`F` together with
 the edges of the cycle is settled. Finitely many such steps settle every actual edge, and then
 any two vertices joined by a walk are joined by a directed walk.
 
 ## Main results
 
-* `Graph.exists_componentwiseStrong_orientation_iff`: an orientation strongly connected within
-  every connected component exists exactly when there is no bridge.
-* `Graph.exists_stronglyConnected_orientation_iff`: Robbins' theorem for multigraphs.
-* `Graph.Connected.exists_stronglyConnected_orientation_iff`: the classical form for connected
-  multigraphs.
-* `SimpleGraph.exists_stronglyConnected_orientation_iff`: Robbins' theorem for simple graphs, with
-  dart orientations.
-* `SimpleGraph.exists_componentwiseStrong_orientation_iff`,
-  `SimpleGraph.Preconnected.exists_stronglyConnected_orientation_iff`: the componentwise and
-  classical forms for simple graphs, where only actual edges are tested for being bridges.
+* {forward}`Graph.exists_componentwiseStrong_orientation_iff`: an orientation strongly connected
+  within every connected component exists exactly when there is no bridge.
+* {forward}`Graph.exists_stronglyConnected_orientation_iff`: Robbins' theorem for multigraphs.
+* {forward}`Graph.Connected.exists_stronglyConnected_orientation_iff`: the classical form for
+  connected multigraphs.
+* {forward}`SimpleGraph.exists_stronglyConnected_orientation_iff`: Robbins' theorem for simple
+  graphs, with dart orientations.
+* {forward}`SimpleGraph.exists_componentwiseStrong_orientation_iff`,
+  {forward}`SimpleGraph.Preconnected.exists_stronglyConnected_orientation_iff`: the componentwise
+  and classical forms for simple graphs, where only actual edges are tested for being bridges.
 
 ## References
 
-* H. E. Robbins, *A theorem on graphs, with an application to a problem of traffic control*,
+* H. E. Robbins, _A theorem on graphs, with an application to a problem of traffic control_,
   Amer. Math. Monthly 46 (1939), 281--283.
 -/
 
@@ -99,7 +102,7 @@ theorem forall_not_isBridge (o : G.Orientation)
   o.forall_not_isBridge_of_componentwiseStrong fun x y _ ↦ hstrong x y
 
 /-- The necessary direction of Robbins' theorem: a strongly connected orientation forces
-`2`-edge-connectivity. No finiteness or nonemptiness assumption is needed. -/
+$`2`-edge-connectivity. No finiteness or nonemptiness assumption is needed. -/
 theorem isEdgeConnected_two (o : G.Orientation)
     (hstrong : @Quiver.IsStronglyConnected V(G) ⟨o.Hom⟩) : G.IsEdgeConnected 2 := by
   rw [Graph.isEdgeConnected_two_iff_forall_reachable_and_forall_not_isBridge]
@@ -109,7 +112,8 @@ theorem isEdgeConnected_two (o : G.Orientation)
 
 /-! ### Constructing a strong orientation -/
 
-/-- `x` reaches `y` along a walk following `o` that uses only edges of `F`. -/
+/-- {lean}`x` reaches {lean}`y` along a walk following {lean}`o` that uses only edges of {lean}`F`.
+-/
 private def ReachableWithin (o : G.Orientation) (F : Set E) (x y : V) : Prop :=
   ∃ p : G.Walk x y, p.FollowsOrientation o ∧ ∀ f ∈ p.edges, f ∈ F
 
@@ -131,20 +135,21 @@ private theorem reachableWithin_mono {o : G.Orientation} {F F' : Set E} {x y : V
   obtain ⟨p, hp, hpF⟩ := h
   exact ⟨p, hp, fun f hf ↦ hFF' (hpF f hf)⟩
 
-/-- Reachability within `F` only depends on the directions of the edges of `F`. -/
+/-- Reachability within {lean}`F` only depends on the directions of the edges of {lean}`F`. -/
 private theorem reachableWithin_congr {o o' : G.Orientation} {F : Set E} {x y : V}
     (hoo' : ∀ e : G.edgeSet, e.val ∈ F → o.head e = o'.head e) (h : ReachableWithin o F x y) :
     ReachableWithin o' F x y := by
   obtain ⟨p, hp, hpF⟩ := h
   exact ⟨p, (Walk.followsOrientation_congr fun e he ↦ hoo' e (hpF e he)).1 hp, hpF⟩
 
-/-- The ends of every edge of `F` reach each other along `o` using only edges of `F`, so the
-edges of `F` span a subgraph that `o` orients strongly within each of its components. -/
+/-- The ends of every edge of {lean}`F` reach each other along {lean}`o` using only edges of
+{lean}`F`, so the edges of {lean}`F` span a subgraph that {lean}`o` orients strongly within each of
+its components. -/
 private def Settled (o : G.Orientation) (F : Set E) : Prop :=
   ∀ ⦃f x y⦄, f ∈ F → G.IsLink f x y → ReachableWithin o F x y
 
-/-- If the edges of `F` are settled, every walk using only edges of `F` can be replaced by a
-walk following the orientation. -/
+/-- If the edges of {lean}`F` are settled, every walk using only edges of {lean}`F` can be replaced
+by a walk following the orientation. -/
 private theorem reachableWithin_of_settled {o : G.Orientation} {F : Set E} (hF : Settled o F)
     {x y : V} (p : G.Walk x y) (hp : ∀ f ∈ p.edges, f ∈ F) : ReachableWithin o F x y := by
   induction p with
@@ -153,7 +158,8 @@ private theorem reachableWithin_of_settled {o : G.Orientation} {F : Set E} (hF :
     exact reachableWithin_trans (hF (hp e (by simp)) h) (ih fun f hf ↦ hp f (by simp [hf]))
 
 open Classical in
-/-- Direct the edge `e` from `x` to `y`, keeping the direction of every other edge. -/
+/-- Direct the edge {lean}`e` from {lean}`x` to {lean}`y`, keeping the direction of every other
+edge. -/
 private noncomputable def orientEdge (o : G.Orientation) {e : E} {x y : V}
     (h : G.IsLink e x y) : G.Orientation :=
   ofHead (Function.update o.head ⟨e, h.edge_mem⟩ ⟨y, h.right_mem⟩) fun f ↦ by
@@ -176,8 +182,8 @@ private theorem followsOrientation_orientEdge (o : G.Orientation) {e : E} {x y :
   rw [hhead] at hlink
   exact hlink.left_unique h
 
-/-- Orient the edges of a trail outside `F` along the trail. Every vertex of the trail is then
-reachable from its start and reaches its end, using edges of `F` and of the trail. -/
+/-- Orient the edges of a trail outside {lean}`F` along the trail. Every vertex of the trail is then
+reachable from its start and reaches its end, using edges of {lean}`F` and of the trail. -/
 private theorem exists_forall_mem_support_reachableWithin (o : G.Orientation) {F : Set E}
     (hF : Settled o F) {a b : V} (q : G.Walk a b) (hq : q.IsTrail) :
     ∃ o' : G.Orientation, (∀ e : G.edgeSet, e.val ∈ F → o.head e = o'.head e) ∧
@@ -245,14 +251,14 @@ universe u v
 
 variable {V : Type u} {E : Type v} {G : Graph V E}
 
-/-- If a multigraph admits a strongly connected orientation, it is `2`-edge-connected. -/
+/-- If a multigraph admits a strongly connected orientation, it is $`2`-edge-connected. -/
 theorem isEdgeConnected_two_of_exists_stronglyConnected_orientation
     (h : ∃ o : G.Orientation, @Quiver.IsStronglyConnected V(G) ⟨o.Hom⟩) :
     G.IsEdgeConnected 2 := by
   obtain ⟨o, ho⟩ := h
   exact o.isEdgeConnected_two ho
 
-/-- **Robbins' theorem, componentwise form.** A multigraph with finitely many actual edges has an
+/-- *Robbins' theorem, componentwise form.* A multigraph with finitely many actual edges has an
 orientation that is strongly connected within every connected component exactly when it has no
 bridge. -/
 theorem exists_componentwiseStrong_orientation_iff [Finite E(G)] :
@@ -274,8 +280,8 @@ theorem exists_componentwiseStrong_orientation_iff [Finite E(G)] :
     Orientation.reachableWithin_of_settled hF p fun f hf ↦ hEF (p.edges_subset_edgeSet hf)
   exact (o.nonempty_arrowWalk_iff x y).2 ⟨q, hq⟩
 
-/-- **Robbins' theorem.** A multigraph with finitely many actual edges has a strongly connected
-orientation exactly when it is `2`-edge-connected. Loops and parallel edges are allowed, and no
+/-- *Robbins' theorem.* A multigraph with finitely many actual edges has a strongly connected
+orientation exactly when it is $`2`-edge-connected. Loops and parallel edges are allowed, and no
 connectedness or size assumption is needed: both sides hold when there is at most one actual
 vertex. -/
 theorem exists_stronglyConnected_orientation_iff [Finite E(G)] :
@@ -285,7 +291,7 @@ theorem exists_stronglyConnected_orientation_iff [Finite E(G)] :
   obtain ⟨o, ho⟩ := exists_componentwiseStrong_orientation_iff.2 hG.2
   exact ⟨o, fun x y ↦ ho x y (hG.1 x.property y.property)⟩
 
-/-- **Robbins' theorem, classical form.** A connected multigraph with finitely many actual edges
+/-- *Robbins' theorem, classical form.* A connected multigraph with finitely many actual edges
 has a strongly connected orientation exactly when it has no bridge. -/
 theorem Connected.exists_stronglyConnected_orientation_iff [Finite E(G)] (hG : G.Connected) :
     (∃ o : G.Orientation, @Quiver.IsStronglyConnected V(G) ⟨o.Hom⟩) ↔ ∀ e, ¬ G.IsBridge e := by
@@ -302,7 +308,7 @@ universe u
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- If a simple graph admits a strongly connected dart orientation, it is `2`-edge-connected. -/
+/-- If a simple graph admits a strongly connected dart orientation, it is $`2`-edge-connected. -/
 theorem isEdgeConnected_two_of_exists_stronglyConnected_orientation
     (h : ∃ o : TauCeti.DoubledQuiver.Orientation G,
       Quiver.IsStronglyConnected (TauCeti.DoubledQuiver.OrientedQuiver G o)) :
@@ -318,8 +324,8 @@ theorem isEdgeConnected_two_of_exists_stronglyConnected_orientation
     exact ho
   exact (Graph.isEdgeConnected_ofSimpleGraph_iff G 2).mp (o'.isEdgeConnected_two ho')
 
-/-- **Robbins' theorem for simple graphs.** A simple graph with finitely many edges has a strongly
-connected dart orientation exactly when it is `2`-edge-connected. -/
+/-- *Robbins' theorem for simple graphs.* A simple graph with finitely many edges has a strongly
+connected dart orientation exactly when it is $`2`-edge-connected. -/
 theorem exists_stronglyConnected_orientation_iff [Finite G.edgeSet] :
     (∃ o : TauCeti.DoubledQuiver.Orientation G,
       Quiver.IsStronglyConnected (TauCeti.DoubledQuiver.OrientedQuiver G o)) ↔
@@ -331,13 +337,13 @@ theorem exists_stronglyConnected_orientation_iff [Finite G.edgeSet] :
     ((Graph.isEdgeConnected_ofSimpleGraph_iff G 2).2 hG)
   exact ⟨o.toDartOrientation, o.isStronglyConnected_orientedQuiver_iff.2 ho⟩
 
-/-- **Robbins' theorem for simple graphs, componentwise form.** A simple graph with finitely many
+/-- *Robbins' theorem for simple graphs, componentwise form.* A simple graph with finitely many
 edges has a dart orientation in which any two vertices joined by a walk are joined by a directed
 path exactly when no edge is a bridge.
 
-Only actual edges are tested: `SimpleGraph.IsBridge` also holds for a non-edge joining two
-different connected components, so requiring no bridge among all of `Sym2 V` would also force `G`
-to be preconnected. -/
+Only actual edges are tested: {name}`SimpleGraph.IsBridge` also holds for a non-edge joining two
+different connected components, so requiring no bridge among all of {lean}`Sym2 V` would also force
+{lean}`G` to be preconnected. -/
 theorem exists_componentwiseStrong_orientation_iff [Finite G.edgeSet] :
     (∃ o : DoubledQuiver.Orientation G, ∀ x y, G.Reachable x y →
       Nonempty (Quiver.Path (DoubledQuiver.OrientedQuiver.vertex G o x)
@@ -365,9 +371,9 @@ theorem exists_componentwiseStrong_orientation_iff [Finite G.edgeSet] :
   · exact (hpath o ⟨x, by simp⟩ ⟨y, by simp⟩).2
       (ho _ _ ((reachable_ofSimpleGraph_iff G x y).2 hxy))
 
-/-- **Robbins' theorem for preconnected simple graphs.** A preconnected simple graph with finitely
+/-- *Robbins' theorem for preconnected simple graphs.* A preconnected simple graph with finitely
 many edges has a strongly connected dart orientation exactly when no edge is a bridge. Only actual
-edges are tested, as in `SimpleGraph.exists_componentwiseStrong_orientation_iff`. -/
+edges are tested, as in {name}`SimpleGraph.exists_componentwiseStrong_orientation_iff`. -/
 theorem Preconnected.exists_stronglyConnected_orientation_iff [Finite G.edgeSet]
     (hG : G.Preconnected) :
     (∃ o : DoubledQuiver.Orientation G,

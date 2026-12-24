@@ -12,19 +12,22 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Probability.Moments.SubGaussian
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Probability.McDiarmid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colorings with small discrepancy on every test set
 
-Let `p` be a probability distribution on a finite palette `κ`, and color the points of a set `ι`
-independently at random according to `p`. For a finite set `T ⊆ ι` and a color `c`, the number
-of points of `T` with color `c` has mean `p c * #T`, and by Hoeffding's inequality it deviates
-from its mean by at least `a` with probability at most `2 * exp (-2 a² / #T)`
-(`TauCeti.measureReal_le_abs_card_filter_sub_le`). A union bound over a finite family of test
-sets and over the palette therefore gives a single coloring whose color counts are within `a` of
-their means on every test set, as soon as the number of tests times the palette size times
-`2 * exp (-2 a² / N)` is less than one, where `N` bounds the sizes of the test sets
-(`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`).
+Let $`p` be a probability distribution on a finite palette $`\kappa`, and color the points of a set
+$`\iota` independently at random according to $`p`. For a finite set $`T \subseteq \iota` and a
+color $`c`, the number of points of $`T` with color $`c` has mean $`p(c) \cdot \#T`, and by
+Hoeffding's inequality it deviates from its mean by at least $`a` with probability at most
+$`2 \exp(-2 a^2 / \#T)` ({forward}`TauCeti.measureReal_le_abs_card_filter_sub_le`). A union bound
+over a finite family of test sets and over the palette therefore gives a single coloring whose color
+counts are within $`a` of their means on every test set, as soon as the number of tests times the
+palette size times $`2 \exp(-2 a^2 / N)` is less than one, where $`N` bounds the sizes of the test
+sets ({forward}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`).
 
 This is the probabilistic method for colorings of low discrepancy. It supplies quasi-random
 colorings with prescribed color densities, for example colorings of the pairs between two vertex
@@ -32,30 +35,30 @@ sets in which every color has nearly the same density on every large rectangle.
 
 ## Main results
 
-* `TauCeti.measureReal_le_abs_card_filter_sub_le`: Hoeffding's inequality for the number of
-  points of a test set with a given color, under the product of a `PMF`.
-* `TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`: a coloring of `ι` whose color counts
-  on every test set are within `a` of their means.
-* `TauCeti.two_mul_two_pow_mul_two_pow_add_mul_exp_lt` and
-  `TauCeti.two_mul_two_pow_mul_two_pow_mul_exp_lt`: numerical exponential bounds used for union
-  bounds over families of subrectangles of `s ×ˢ t` (with `r` optional auxiliary test sets) at
-  deviation threshold `|η| * (#s * #t)`.
+* {forward}`TauCeti.measureReal_le_abs_card_filter_sub_le`: Hoeffding's inequality for the number of
+  points of a test set with a given color, under the product of a {name}`PMF`.
+* {forward}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`: a coloring of $`\iota` whose
+  color counts on every test set are within $`a` of their means.
+* {forward}`TauCeti.two_mul_two_pow_mul_two_pow_add_mul_exp_lt` and
+  {forward}`TauCeti.two_mul_two_pow_mul_two_pow_mul_exp_lt`: numerical exponential bounds used for
+  union bounds over families of subrectangles of {forward_lean}`s ×ˢ t` (with $`r` optional
+  auxiliary test sets) at deviation threshold $`|\eta| \cdot (\#s \cdot \#t)`.
 
 ## Implementation notes
 
 The color count is a function of the coloring with bounded differences: recoloring one point of
-`T` changes it by at most one. McDiarmid's inequality
-`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` therefore makes it sub-Gaussian
-with variance proxy `#T / 4` under the product measure, and Mathlib's Chernoff bound
-`ProbabilityTheory.HasSubgaussianMGF.measure_ge_le` gives both tails. The existence statement
+$`T` changes it by at most one. McDiarmid's inequality
+{name}`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` therefore makes it sub-Gaussian
+with variance proxy $`\#T / 4` under the product measure, and Mathlib's Chernoff bound
+{name}`ProbabilityTheory.HasSubgaussianMGF.measure_ge_le` gives both tails. The existence statement
 first restricts to the finite union of the test sets, where the product measure exists, and
 extends the coloring found there by an arbitrary color.
 
 ## References
 
-* N. Alon and J. H. Spencer, *The Probabilistic Method*, 4th ed., Wiley (2016), Theorem 13.1.1
+* N. Alon and J. H. Spencer, _The Probabilistic Method_, 4th ed., Wiley (2016), Theorem 13.1.1
   and Appendix A.
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer.
   Statist. Assoc. 58 (1963), 13–30.
 -/
 
@@ -68,8 +71,8 @@ namespace TauCeti
 variable {ι κ : Type*} [DecidableEq κ]
 
 open scoped Classical in
-/-- Recoloring one point changes the count of points of `T` with color `c` by at most one, and
-only if the point lies in `T`. -/
+/-- Recoloring one point changes the count of points of {lean}`T` with color {lean}`c` by at most
+one, and only if the point lies in {lean}`T`. -/
 private theorem abs_sum_ite_sub_sum_ite_le (T : Finset ι) (c : κ) (i : ι) (x x' : ι → κ)
     (hxx' : ∀ l, l ≠ i → x l = x' l) :
     |(∑ e ∈ T, if x e = c then (1 : ℝ) else 0) - ∑ e ∈ T, if x' e = c then (1 : ℝ) else 0| ≤
@@ -80,10 +83,10 @@ private theorem abs_sum_ite_sub_sum_ite_le (T : Finset ι) (c : κ) (i : ι) (x 
     split_ifs <;> norm_num
   · rw [sum_eq_zero fun e he ↦ by simp [hxx' e (ne_of_mem_of_not_mem he hi)], abs_zero]
 
-/-- **Hoeffding's inequality for a color count.** Color the points of a finite type `ι`
-independently according to a `PMF` `q` on `κ`. The number of points of `T` with color `c`
-deviates from its mean `q c * #T` by at least `a ≥ 0` with probability at most
-`2 * exp (-2 a² / #T)`. -/
+/-- *Hoeffding's inequality for a color count.* Color the points of a finite type {lean}`ι`
+independently according to a {name}`PMF` {lean}`q` on {lean}`κ`. The number of points of {lean}`T`
+with color {lean}`c` deviates from its mean {lean}`q c * #T` by at least $`a \ge 0` with probability
+at most $`2 \exp(-2 a^2 / \#T)`. -/
 theorem measureReal_le_abs_card_filter_sub_le [Fintype ι] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (q : PMF κ) (T : Finset ι) (c : κ) {a : ℝ} (ha : 0 ≤ a) :
     (Measure.pi fun _ : ι ↦ q.toMeasure).real
@@ -139,8 +142,8 @@ theorem measureReal_le_abs_card_filter_sub_le [Fintype ι] [MeasurableSpace κ]
     _ ≤ _ := measureReal_union_le _ _
     _ ≤ 2 * exp (-2 * a ^ 2 / #T) := by linarith
 
-/-- The finite case of `TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`, by a union bound
-under the product measure. -/
+/-- The finite case of {forward}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`, by a union
+bound under the product measure. -/
 private theorem exists_forall_abs_card_filter_sub_mul_card_lt_of_finite [Fintype κ] [Finite ι]
     {p : κ → ℝ} (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1) {I : Type*} [Fintype I]
     (T : I → Finset ι) {N : ℕ} (hT : ∀ i, #(T i) ≤ N) {a : ℝ} (ha : 0 < a)
@@ -187,11 +190,12 @@ private theorem exists_forall_abs_card_filter_sub_mul_card_lt_of_finite [Fintype
         push_cast
         ring
 
-/-- **Colorings with small discrepancy.** Let `p` be a probability distribution on a finite
-palette `κ` and `T i ⊆ ι`, for `i` in a finite index type `I`, test sets of size at most `N`.
-If `2 * card I * card κ * exp (-2 a² / N) < 1` for some `a > 0`, then some coloring `x : ι → κ`
-has, on every test set `T i` and for every color `c`, a number of points of color `c` within
-`a` of `p c * #(T i)`. -/
+/-- *Colorings with small discrepancy.* Let {lean}`p` be a probability distribution on a finite
+palette {lean}`κ` and $`T i \subseteq \iota`, for $`i` in a finite index type {lean}`I`, test sets
+of size at most {lean}`N`. If
+$`2 \cdot \operatorname{card} I \cdot \operatorname{card} \kappa \cdot \exp(-2 a^2 / N) < 1` for
+some $`a > 0`, then some coloring $`x : \iota \to \kappa` has, on every test set $`T i` and for
+every color $`c`, a number of points of color $`c` within {lean}`a` of $`p(c) \cdot \#(T i)`. -/
 theorem exists_forall_abs_card_filter_sub_mul_card_lt [Fintype κ] {p : κ → ℝ}
     (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1) {I : Type*} [Fintype I] (T : I → Finset ι) {N : ℕ}
     (hT : ∀ i, #(T i) ≤ N) {a : ℝ} (ha : 0 < a)
@@ -221,10 +225,12 @@ theorem exists_forall_abs_card_filter_sub_mul_card_lt [Fintype κ] {p : κ → �
   simpa [hcount, hcard] using hy i c
 
 omit [DecidableEq κ] in
-/-- **Exponential union bound for rectangle tests.** If `card κ + r + 1 ≤ η ^ 2 * #s` and
-`card κ + r + 1 ≤ η ^ 2 * #t`, then twice `2 ^ #s * 2 ^ #t + r` times `card κ` times
-`exp (-2 (η (#s #t))² / (#s #t))` is strictly less than `1`. In probabilistic applications, this
-gives a union bound at deviation threshold `|η| * (#s * #t)`. -/
+/-- *Exponential union bound for rectangle tests.* If {forward_lean}`card κ + r + 1 ≤ η ^ 2 * #s`
+and {forward_lean}`card κ + r + 1 ≤ η ^ 2 * #t`, then twice {lean}`2 ^ #s * 2 ^ #t + r` times
+$`\operatorname{card} \kappa` times $`\exp(-2 (\eta (\#s \#t))^2 / (\#s \#t))` is strictly less than
+$`1`. In probabilistic applications, this gives a union bound at deviation threshold
+{lean}`|η| * (#s * #t)`.
+-/
 theorem two_mul_two_pow_mul_two_pow_add_mul_exp_lt {α β : Type*} [Fintype κ]
     {η : ℝ} {r : ℕ} {s : Finset α} {t : Finset β}
     (hs : (Fintype.card κ + r + 1 : ℝ) ≤ η ^ 2 * #s)
@@ -267,9 +273,10 @@ theorem two_mul_two_pow_mul_two_pow_add_mul_exp_lt {α β : Type*} [Fintype κ]
     two_mul_mul_exp_lt_of_le_two_pow hI hN
 
 omit [DecidableEq κ] in
-/-- Specialization of `TauCeti.two_mul_two_pow_mul_two_pow_add_mul_exp_lt` to `r = 0`: when
-`card κ + 1 ≤ η ^ 2 * #s` and `card κ + 1 ≤ η ^ 2 * #t`, the union bound over all `2 ^ (#s + #t)`
-subrectangles of `s ×ˢ t` succeeds at deviation threshold `|η| * (#s * #t)`. -/
+/-- Specialization of {name}`TauCeti.two_mul_two_pow_mul_two_pow_add_mul_exp_lt` to $`r = 0`: when
+{forward_lean}`card κ + 1 ≤ η ^ 2 * #s` and {forward_lean}`card κ + 1 ≤ η ^ 2 * #t`, the union bound
+over all {lean}`2 ^ (#s + #t)` subrectangles of {lean}`s ×ˢ t` succeeds at deviation threshold
+{lean}`|η| * (#s * #t)`. -/
 theorem two_mul_two_pow_mul_two_pow_mul_exp_lt {α β : Type*} [Fintype κ]
     {η : ℝ} {s : Finset α} {t : Finset β}
     (hs : (Fintype.card κ + 1 : ℝ) ≤ η ^ 2 * #s)

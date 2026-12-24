@@ -11,27 +11,30 @@ public import TauCeti.RingTheory.LaurentSeries.RamificationIndex
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.Inversion
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor poset and its Möbius function
 
-The positive integers ordered by divisibility are the type `TauCeti.RamificationIndex`. Its
-Möbius function is `μ(m, n) = μ(n / m)` if `m ∣ n`, where the right side is the number-theoretic
-Möbius function, and `μ(m, n) = 0` otherwise.
+The positive integers ordered by divisibility are the type {name}`TauCeti.RamificationIndex`. Its
+Möbius function is $`\mu(m, n) = \mu(n / m)` if $`m \mid n`, where the right side is the
+number-theoretic Möbius function, and $`\mu(m, n) = 0` otherwise.
 
-The proof applies Möbius inversion on the poset (`IncidenceAlgebra.sum_Iic_eq_iff`) to the identity
-`∑_{m ∣ d ∣ n} μ(d / m) = [m = n]`.
+The proof applies Möbius inversion on the poset ({name}`IncidenceAlgebra.sum_Iic_eq_iff`) to the
+identity $`\sum_{m \mid d \mid n} \mu(d / m) = [m = n]`.
 
 ## Main results
 
-* `TauCeti.RamificationIndex.mu_apply`: the Möbius function of the divisor poset.
+* {forward}`TauCeti.RamificationIndex.mu_apply`: the Möbius function of the divisor poset.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Example 3.8.4, pp. 267–268.
-* B. Braams, `lean-COMB`, file `COMB/GeneratingFunctions/Mobius.lean`,
-  <https://github.com/bjbraams/lean-COMB>, which treats its own type of positive integers ordered
-  by divisibility.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Example 3.8.4, pp. 267–268.
+* B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB), file
+  COMB/GeneratingFunctions/Mobius.lean, {url}`https://github.com/bjbraams/lean-COMB`, which treats
+  its own type of positive integers ordered by divisibility.
 -/
 
 public section
@@ -41,7 +44,7 @@ open Finset
 namespace TauCeti.RamificationIndex
 
 /-- The Möbius function of the divisor poset is the number-theoretic Möbius function of the
-quotient: `μ(m, n) = μ(n / m)` if `m ∣ n`, and `μ(m, n) = 0` otherwise. -/
+quotient: $`\mu(m, n) = \mu(n / m)` if $`m \mid n`, and $`\mu(m, n) = 0` otherwise. -/
 theorem mu_apply {𝕜 : Type*} [AddCommGroupWithOne 𝕜] (m n : ℕ+) :
     IncidenceAlgebra.mu 𝕜 (⟨m⟩ : RamificationIndex) ⟨n⟩ =
       if (m : ℕ) ∣ n then (ArithmeticFunction.moebius ((n : ℕ) / m) : 𝕜) else 0 := by

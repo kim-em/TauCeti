@@ -8,48 +8,55 @@ module
 public import TauCeti.RingTheory.Polynomial.Pochhammer
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.Algebra.BigOperators.TriangularInversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed Stirling numbers and factorial powers
 
-This file introduces the signed Stirling numbers of the first kind
-`s(n, k) = (-1)^(n-k) [n k]`, where `[n k]` is Mathlib's unsigned Stirling number of the first kind
-`Nat.stirlingFirst n k`, and relates them and Mathlib's Stirling numbers of the second kind
-`S(n, k) = Nat.stirlingSecond n k` to the rising and falling factorials `ascPochhammer` and
-`descPochhammer`. The two triangles `(S(n, k))` and `(s(n, k))` are mutually inverse, which gives
-the coordinates of a polynomial in the falling-factorial basis and Stirling inversion.
+This file introduces the signed Stirling numbers of the first kind $`s(n, k) = (-1)^{n-k} [n k]`,
+where $`{n \brack k}` is Mathlib's unsigned Stirling number of the first kind
+{forward_lean}`Nat.stirlingFirst n k`, and relates them and Mathlib's Stirling numbers of the second
+kind $`S(n, k) =` {forward_lean}`Nat.stirlingSecond n k` to the rising and falling factorials
+{name}`ascPochhammer` and {name}`descPochhammer`. The two triangles $`(S(n, k))` and $`(s(n, k))`
+are mutually inverse, which gives the coordinates of a polynomial in the falling-factorial basis and
+Stirling inversion.
 
 ## Main definitions
 
-* `TauCeti.signedStirlingFirst n k`: the signed Stirling number of the first kind `s(n, k)`.
+* {forward_lean}`TauCeti.signedStirlingFirst n k`: the signed Stirling number of the first kind
+  $`s(n, k)`.
 
 ## Main results
 
-* `TauCeti.signedStirlingFirst_succ_succ`: `s(n + 1, k + 1) = s(n, k) - n s(n, k + 1)`.
-* `TauCeti.natAbs_signedStirlingFirst`: `|s(n, k)| = [n k]`.
-* `TauCeti.coeff_ascPochhammer`: the coefficient of `Xᵏ` in `X^(n↑)` is `[n k]`, over every
-  semiring.
-* `TauCeti.coeff_descPochhammer`: the coefficient of `Xᵏ` in `X^(n↓)` is `s(n, k)`, over every
-  ring.
-* `TauCeti.X_pow_eq_sum_stirlingSecond_mul_descPochhammer`: `Xⁿ = ∑ₖ S(n, k) X^(k↓)`.
-* `TauCeti.X_pow_eq_sum_stirlingSecond_mul_ascPochhammer`: `Xⁿ = ∑ₖ (-1)^(n-k) S(n, k) X^(k↑)`.
-* `TauCeti.sum_stirlingSecond_mul_signedStirlingFirst`,
-  `TauCeti.sum_signedStirlingFirst_mul_stirlingSecond`: the orthogonality relations
-  `∑ₖ S(n, k) s(k, m) = δₙₘ = ∑ₖ s(n, k) S(k, m)`.
-* `TauCeti.eq_sum_coeff_mul_stirlingSecond`: the coordinates of a polynomial in the
+* {forward}`TauCeti.signedStirlingFirst_succ_succ`: $`s(n + 1, k + 1) = s(n, k) - n \, s(n, k + 1)`.
+* {forward}`TauCeti.natAbs_signedStirlingFirst`: $`|s(n, k)| = {n \brack k}`.
+* {forward}`TauCeti.coeff_ascPochhammer`: the coefficient of $`X^k` in $`X^{(n\uparrow)}` is
+  $`{n \brack k}`, over every semiring.
+* {forward}`TauCeti.coeff_descPochhammer`: the coefficient of $`X^k` in $`X^{(n\downarrow)}` is
+  $`s(n, k)`, over every ring.
+* {forward}`TauCeti.X_pow_eq_sum_stirlingSecond_mul_descPochhammer`:
+  $`X^n = \sum_k S(n, k) X^{(k\downarrow)}`.
+* {forward}`TauCeti.X_pow_eq_sum_stirlingSecond_mul_ascPochhammer`:
+  $`X^n = \sum_k (-1)^{n-k} S(n, k) X^{(k\uparrow)}`.
+* {forward}`TauCeti.sum_stirlingSecond_mul_signedStirlingFirst`,
+  {forward}`TauCeti.sum_signedStirlingFirst_mul_stirlingSecond`: the orthogonality relations
+  $`\sum_k S(n, k) s(k, m) = \delta_{nm} = \sum_k s(n, k) S(k, m)`.
+* {forward}`TauCeti.eq_sum_coeff_mul_stirlingSecond`: the coordinates of a polynomial in the
   falling-factorial basis.
-* `TauCeti.forall_eq_sum_stirlingSecond_iff`: Stirling inversion.
+* {forward}`TauCeti.forall_eq_sum_stirlingSecond_iff`: Stirling inversion.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994,
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley, 1994,
   equations (6.10)–(6.13), pp. 262–263, and (6.31), p. 266.
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   Proposition 1.3.7, (1.94d) and Proposition 1.9.1.
-* Ch. A. Charalambides, *Enumerative Combinatorics*, Chapman & Hall/CRC, 2002, Theorem 8.7.
+* Ch. A. Charalambides, _Enumerative Combinatorics_, Chapman & Hall/CRC, 2002, Theorem 8.7.
 
-The proofs are adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>),
-file `COMB/Stirling/Basic.lean`.
+The proofs are adapted from B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`),
+file COMB/Stirling/Basic.lean.
 -/
 
 public section
@@ -60,33 +67,33 @@ namespace TauCeti
 
 /-! ### Signed Stirling numbers of the first kind -/
 
-/-- The signed Stirling number of the first kind `s(n, k) = (-1)^(n-k) [n k]`, where `[n k]` is
-the unsigned Stirling number of the first kind `Nat.stirlingFirst n k`. The truncated exponent
-`n - k` matters only for `k > n`, where `[n k] = 0`. -/
+/-- The signed Stirling number of the first kind $`s(n, k) = (-1)^{n-k} [n k]`, where
+$`{n \brack k}` is the unsigned Stirling number of the first kind {lean}`Nat.stirlingFirst n k`. The
+truncated exponent $`n - k` matters only for $`k > n`, where $`{n \brack k} = 0`. -/
 def signedStirlingFirst (n k : ℕ) : ℤ :=
   (-1) ^ (n - k) * Nat.stirlingFirst n k
 
-/-- The defining formula `s(n, k) = (-1)^(n-k) [n k]`. -/
+/-- The defining formula $`s(n, k) = (-1)^{n-k} [n k]`. -/
 theorem signedStirlingFirst_def (n k : ℕ) :
     signedStirlingFirst n k = (-1) ^ (n - k) * Nat.stirlingFirst n k :=
   (rfl)
 
-/-- `s(0, 0) = 1`. This is the case `n = 0` of `TauCeti.signedStirlingFirst_self`, which is the
-`simp` lemma. -/
+/-- $`s(0, 0) = 1`. This is the case $`n = 0` of {forward}`TauCeti.signedStirlingFirst_self`, which
+is the {tactic}`simp` lemma. -/
 theorem signedStirlingFirst_zero : signedStirlingFirst 0 0 = 1 := by
   simp [signedStirlingFirst_def]
 
-/-- `s(0, k + 1) = 0`. -/
+/-- $`s(0, k + 1) = 0`. -/
 @[simp]
 theorem signedStirlingFirst_zero_succ (k : ℕ) : signedStirlingFirst 0 (k + 1) = 0 := by
   simp [signedStirlingFirst_def, Nat.stirlingFirst_zero_succ]
 
-/-- `s(n + 1, 0) = 0`. -/
+/-- $`s(n + 1, 0) = 0`. -/
 @[simp]
 theorem signedStirlingFirst_succ_zero (n : ℕ) : signedStirlingFirst (n + 1) 0 = 0 := by
   simp [signedStirlingFirst_def, Nat.stirlingFirst_succ_zero]
 
-/-- The recurrence `s(n + 1, k + 1) = s(n, k) - n s(n, k + 1)` (Charalambides, Theorem 8.7,
+/-- The recurrence $`s(n + 1, k + 1) = s(n, k) - n \, s(n, k + 1)` (Charalambides, Theorem 8.7,
 (8.26)). -/
 theorem signedStirlingFirst_succ_succ (n k : ℕ) :
     signedStirlingFirst (n + 1) (k + 1) =
@@ -99,17 +106,17 @@ theorem signedStirlingFirst_succ_succ (n k : ℕ) :
   · simp [signedStirlingFirst_def, Nat.stirlingFirst_succ_succ,
       Nat.stirlingFirst_eq_zero_of_lt (Nat.lt_succ_of_le h), Nat.sub_eq_zero_of_le h]
 
-/-- `s(n, k) = 0` for `n < k`. -/
+/-- $`s(n, k) = 0` for $`n < k`. -/
 theorem signedStirlingFirst_eq_zero_of_lt {n k : ℕ} (h : n < k) :
     signedStirlingFirst n k = 0 := by
   simp [signedStirlingFirst_def, Nat.stirlingFirst_eq_zero_of_lt h]
 
-/-- `s(n, n) = 1`. -/
+/-- $`s(n, n) = 1`. -/
 @[simp]
 theorem signedStirlingFirst_self (n : ℕ) : signedStirlingFirst n n = 1 := by
   simp [signedStirlingFirst_def, Nat.stirlingFirst_self]
 
-/-- `|s(n, k)| = [n k]`. -/
+/-- $`|s(n, k)| = {n \brack k}`. -/
 @[simp]
 theorem natAbs_signedStirlingFirst (n k : ℕ) :
     (signedStirlingFirst n k).natAbs = Nat.stirlingFirst n k := by
@@ -117,9 +124,10 @@ theorem natAbs_signedStirlingFirst (n k : ℕ) :
 
 /-! ### Coefficients of the factorial powers -/
 
-/-- The coefficient of `Xᵏ` in the rising factorial `X^(n↑) = X (X + 1) ⋯ (X + n - 1)` is the
-unsigned Stirling number of the first kind `[n k]`, over every semiring (Graham–Knuth–Patashnik,
-(6.11); Stanley, Proposition 1.3.7). -/
+/-- The coefficient of $`X^k` in the rising factorial
+$`X^{(n\uparrow)} = X (X + 1) \cdots (X + n - 1)` is the unsigned Stirling number of the first kind
+$`{n \brack k}`, over every semiring (Graham–Knuth–Patashnik, (6.11); Stanley, Proposition 1.3.7).
+-/
 theorem coeff_ascPochhammer {R : Type*} [Semiring R] (n k : ℕ) :
     (ascPochhammer R n).coeff k = Nat.stirlingFirst n k := by
   induction n generalizing k with
@@ -133,9 +141,9 @@ theorem coeff_ascPochhammer {R : Type*} [Semiring R] (n k : ℕ) :
       push_cast
       rw [add_comm, Nat.cast_comm]
 
-/-- The coefficient of `Xᵏ` in the falling factorial `X^(n↓) = X (X - 1) ⋯ (X - n + 1)` is the
-signed Stirling number of the first kind `s(n, k)`, over every ring (Graham–Knuth–Patashnik,
-(6.13); Stanley, p. 76). -/
+/-- The coefficient of $`X^k` in the falling factorial
+$`X^{(n\downarrow)} = X (X - 1) \cdots (X - n + 1)` is the signed Stirling number of the first kind
+$`s(n, k)`, over every ring (Graham–Knuth–Patashnik, (6.13); Stanley, p. 76). -/
 theorem coeff_descPochhammer {R : Type*} [Ring R] (n k : ℕ) :
     (descPochhammer R n).coeff k = signedStirlingFirst n k := by
   induction n generalizing k with
@@ -151,17 +159,17 @@ theorem coeff_descPochhammer {R : Type*} [Ring R] (n k : ℕ) :
 
 /-! ### Powers in factorial powers -/
 
-/-- **Powers in falling factorials**: `Xⁿ = ∑_{k ≤ n} S(n, k) X^(k↓)` as polynomials over every
-ring (Graham–Knuth–Patashnik, (6.10); Stanley, (1.94d)). Evaluated at an element this is
-`TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval`. -/
+/-- *Powers in falling factorials*: $`X^n = \sum_{k \le n} S(n, k) X^{(k\downarrow)}` as polynomials
+over every ring (Graham–Knuth–Patashnik, (6.10); Stanley, (1.94d)). Evaluated at an element this is
+{name}`TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval`. -/
 theorem X_pow_eq_sum_stirlingSecond_mul_descPochhammer {R : Type*} [Ring R] (n : ℕ) :
     (X ^ n : R[X]) =
       ∑ k ∈ range (n + 1), (Nat.stirlingSecond n k : R[X]) * descPochhammer R k := by
   have h := pow_eq_sum_stirlingSecond_mul_descPochhammer_eval (R := R[X]) n X
   simpa only [← descPochhammer_map C, eval_map, eval₂_C_X] using h
 
-/-- **Powers in rising factorials**: `Xⁿ = ∑_{k ≤ n} (-1)^(n-k) S(n, k) X^(k↑)` as polynomials
-over every ring (Graham–Knuth–Patashnik, (6.12)). -/
+/-- *Powers in rising factorials*: $`X^n = \sum_{k \le n} (-1)^{n-k} S(n, k) X^{(k\uparrow)}` as
+polynomials over every ring (Graham–Knuth–Patashnik, (6.12)). -/
 theorem X_pow_eq_sum_stirlingSecond_mul_ascPochhammer {R : Type*} [Ring R] (n : ℕ) :
     (X ^ n : R[X]) = ∑ k ∈ range (n + 1),
       ((-1) ^ (n - k) * (Nat.stirlingSecond n k : R[X])) * ascPochhammer R k := by
@@ -184,8 +192,8 @@ theorem X_pow_eq_sum_stirlingSecond_mul_ascPochhammer {R : Type*} [Ring R] (n : 
 
 /-! ### Orthogonality and inversion -/
 
-/-- **Stirling orthogonality**: `∑_{k ≤ n} S(n, k) s(k, m) = δₙₘ` (Stanley, Proposition 1.9.1(a);
-Graham–Knuth–Patashnik, (6.31)). -/
+/-- *Stirling orthogonality*: $`\sum_{k \le n} S(n, k) s(k, m) = \delta_{nm}` (Stanley, Proposition
+1.9.1(a); Graham–Knuth–Patashnik, (6.31)). -/
 theorem sum_stirlingSecond_mul_signedStirlingFirst (n m : ℕ) :
     ∑ k ∈ range (n + 1), (Nat.stirlingSecond n k : ℤ) * signedStirlingFirst k m =
       if n = m then 1 else 0 := by
@@ -196,7 +204,8 @@ theorem sum_stirlingSecond_mul_signedStirlingFirst (n m : ℕ) :
   rw [← h]
   simp only [eq_comm]
 
-/-- The truncated triangles `(S(i, j))` and `(s(i, j))` over `Fin N` are mutually inverse. -/
+/-- The truncated triangles $`(S(i, j))` and $`(s(i, j))` over {lean}`Fin N` are mutually inverse.
+-/
 private theorem signedStirlingFirst_matrix_mul_stirlingSecond_matrix (N : ℕ) :
     (Matrix.of fun i j : Fin N ↦ signedStirlingFirst i j) *
       (Matrix.of fun i j : Fin N ↦ (Nat.stirlingSecond i j : ℤ)) = 1 := by
@@ -210,8 +219,8 @@ private theorem signedStirlingFirst_matrix_mul_stirlingSecond_matrix (N : ℕ) :
     sum_stirlingSecond_mul_signedStirlingFirst]
   exact if_congr Fin.val_inj rfl rfl
 
-/-- **Stirling orthogonality**: `∑_{k ≤ n} s(n, k) S(k, m) = δₙₘ` (Stanley, Proposition 1.9.1(a);
-Graham–Knuth–Patashnik, (6.31)). -/
+/-- *Stirling orthogonality*: $`\sum_{k \le n} s(n, k) S(k, m) = \delta_{nm}` (Stanley, Proposition
+1.9.1(a); Graham–Knuth–Patashnik, (6.31)). -/
 theorem sum_signedStirlingFirst_mul_stirlingSecond (n m : ℕ) :
     ∑ k ∈ range (n + 1), signedStirlingFirst n k * Nat.stirlingSecond k m =
       if n = m then 1 else 0 := by
@@ -224,8 +233,8 @@ theorem sum_signedStirlingFirst_mul_stirlingSecond (n m : ℕ) :
   exact sum_subset (range_subset_range.mpr (by omega)) fun k _ hk ↦ by
     simp [signedStirlingFirst_eq_zero_of_lt (show n < k by simpa using hk)]
 
-/-- The orthogonality relation `∑ₖ s(n, k) S(k, m) = δₙₘ` cast to a ring, with the sum over any
-range containing `n`. -/
+/-- The orthogonality relation $`\sum_k s(n, k) S(k, m) = \delta_{nm}` cast to a ring, with the sum
+over any range containing {lean}`n`. -/
 private theorem sum_signedStirlingFirst_mul_stirlingSecond_cast {R : Type*} [Ring R] {n N : ℕ}
     (hn : n ≤ N) (m : ℕ) :
     ∑ j ∈ range (N + 1), (signedStirlingFirst n j : R) * Nat.stirlingSecond j m =
@@ -237,9 +246,10 @@ private theorem sum_signedStirlingFirst_mul_stirlingSecond_cast {R : Type*} [Rin
   simp only [mem_range, not_lt] at hj
   simp [signedStirlingFirst_eq_zero_of_lt (by omega : n < j)]
 
-/-- **Coordinates in the falling-factorial basis**: over every ring, if
-`f = ∑_{k ≤ N} c k · X^(k↓)`, then `c m = ∑_{j ≤ N} [Xʲ] f · S(j, m)` for every `m ≤ N`. In
-particular the coordinates of a polynomial in the falling-factorial basis are unique. -/
+/-- *Coordinates in the falling-factorial basis*: over every ring, if
+$`f = \sum_{k \le N} c(k) \cdot X^{(k\downarrow)}`, then
+$`c m = \sum_{j \le N} [X^j] f \cdot S(j, m)` for every $`m \le N`. In particular the coordinates of
+a polynomial in the falling-factorial basis are unique. -/
 theorem eq_sum_coeff_mul_stirlingSecond {R : Type*} [Ring R] {N : ℕ} {c : ℕ → R} {f : R[X]}
     (hf : f = ∑ k ∈ range (N + 1), C (c k) * descPochhammer R k) {m : ℕ} (hm : m ≤ N) :
     c m = ∑ j ∈ range (N + 1), f.coeff j * Nat.stirlingSecond j m := by
@@ -250,8 +260,8 @@ theorem eq_sum_coeff_mul_stirlingSecond {R : Type*} [Ring R] {N : ℕ} {c : ℕ 
     rw [sum_signedStirlingFirst_mul_stirlingSecond_cast (by simpa [Nat.lt_succ_iff] using hk)]]
   simp [hm]
 
-/-- **Stirling inversion**: for sequences `a, b` in a ring, `bₙ = ∑ₖ S(n, k) aₖ` for all `n` if
-and only if `aₙ = ∑ₖ s(n, k) bₖ` for all `n` (Stanley, Proposition 1.9.1(b), there over a
+/-- *Stirling inversion*: for sequences $`a, b` in a ring, $`b_n = \sum_k S(n, k) a_k` for all $`n`
+if and only if $`a_n = \sum_k s(n, k) b_k` for all $`n` (Stanley, Proposition 1.9.1(b), there over a
 field). -/
 theorem forall_eq_sum_stirlingSecond_iff {R : Type*} [Ring R] (a b : ℕ → R) :
     (∀ n, b n = ∑ k ∈ range (n + 1), (Nat.stirlingSecond n k : R) * a k) ↔

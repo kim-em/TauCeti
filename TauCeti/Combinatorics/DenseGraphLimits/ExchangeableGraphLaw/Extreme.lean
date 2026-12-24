@@ -10,42 +10,51 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infini
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 import TauCeti.Analysis.Convex.Extreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme exchangeable graph laws
 
-The exchangeable probability measures on the graphs on `ℕ` form a convex set,
-`exchangeableGraphProbabilityMeasures`. Its extreme points are the dissociated laws: an
-exchangeable law on infinite graphs is an extreme point if and only if its finite law is
-dissociated (`mem_extremePoints_iff_isDissociated`). This is the graph-side form of the
-characterisation of joint dissociation as extremality among jointly exchangeable array laws, for
-callers who work with graph laws; the two convex sets correspond under the graph-law/array-law
-adapter (`arrayLaw_mem_iff`, `mem_extremePoints_iff_arrayLaw_mem_extremePoints`).
+The exchangeable probability measures on the graphs on $`\mathbb{N}` form a convex set,
+{forward (full := TauCeti.DenseGraphLimits.exchangeableGraphProbabilityMeasures)}`exchangeableGraphProbabilityMeasures`.
+Its extreme points are the dissociated laws: an exchangeable law on infinite graphs is an extreme
+point if and only if its finite law is dissociated
+({forward (full := TauCeti.DenseGraphLimits.mem_extremePoints_iff_isDissociated)}`mem_extremePoints_iff_isDissociated`).
+This is the graph-side form of the characterisation of joint dissociation as extremality among
+jointly exchangeable array laws, for callers who work with graph laws; the two convex sets
+correspond under the graph-law/array-law adapter
+({forward (full := TauCeti.DenseGraphLimits.arrayLaw_mem_iff)}`arrayLaw_mem_iff`,
+{forward (full := TauCeti.DenseGraphLimits.mem_extremePoints_iff_arrayLaw_mem_extremePoints)}`mem_extremePoints_iff_arrayLaw_mem_extremePoints`).
 
 Two consequences. The infinite sampling law of a graphon is an extreme exchangeable graph measure
-(`infiniteSampleLaw_mem_extremePoints`). And a dissociated exchangeable graph law does not mix:
-a mixture of exchangeable graph laws equal to it has almost every component equal to it
-(`InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq`), the graph counterpart of
-`JointlyDissociated.ae_eq_of_comp_eq`; it is the uniqueness input for representing an
-exchangeable graph law as a mixture of dissociated ones. Both conclude equality of laws.
+({forward (full := TauCeti.DenseGraphLimits.infiniteSampleLaw_mem_extremePoints)}`infiniteSampleLaw_mem_extremePoints`).
+And a dissociated exchangeable graph law does not mix: a mixture of exchangeable graph laws equal to
+it has almost every component equal to it
+({forward (full := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq)}`InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq`),
+the graph counterpart of
+{name (full := TauCeti.Probability.JointlyDissociated.ae_eq_of_comp_eq)}`JointlyDissociated.ae_eq_of_comp_eq`;
+it is the uniqueness input for representing an exchangeable graph law as a mixture of dissociated
+ones. Both conclude equality of laws.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exchangeableGraphProbabilityMeasures` — the convex set, with its
-  membership and convexity lemmas and its identification with the carried array laws through the
-  adapter (`arrayLaw_mem_iff`).
-* `TauCeti.DenseGraphLimits.mem_extremePoints_iff_isDissociated` — **extremality is
-  dissociation** for exchangeable graph laws.
-* `TauCeti.DenseGraphLimits.infiniteSampleLaw_mem_extremePoints` — the infinite sampling law of
-  a graphon is extreme.
-* `TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq` — a dissociated
+* {forward}`TauCeti.DenseGraphLimits.exchangeableGraphProbabilityMeasures` — the convex set, with
+  its membership and convexity lemmas and its identification with the carried array laws through the
+  adapter ({forward (full := TauCeti.DenseGraphLimits.arrayLaw_mem_iff)}`arrayLaw_mem_iff`).
+* {forward}`TauCeti.DenseGraphLimits.mem_extremePoints_iff_isDissociated` — *extremality is
+  dissociation* for exchangeable graph laws.
+* {forward}`TauCeti.DenseGraphLimits.infiniteSampleLaw_mem_extremePoints` — the infinite sampling
+  law of a graphon is extreme.
+* {forward}`TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq` — a dissociated
   exchangeable graph law does not mix.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Section 5.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -57,7 +66,7 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- The convex set of exchangeable probability measures on the graphs on `ℕ`. -/
+/-- The convex set of exchangeable probability measures on the graphs on $`\mathbb{N}`. -/
 def exchangeableGraphProbabilityMeasures : Set (Measure (SimpleGraph ℕ)) :=
   {μ | (∀ σ : Equiv.Perm ℕ, μ.map (SimpleGraph.comap ⇑σ) = μ) ∧ IsProbabilityMeasure μ}
 
@@ -69,7 +78,7 @@ theorem mem_exchangeableGraphProbabilityMeasures_iff {μ : Measure (SimpleGraph 
   Iff.rfl
 
 /-- A law on graphs is an exchangeable probability measure exactly when its array law is a
-jointly exchangeable probability law carried by the symmetric `false`-diagonal arrays. -/
+jointly exchangeable probability law carried by the symmetric {name}`false`-diagonal arrays. -/
 theorem arrayLaw_mem_iff {μ : Measure (SimpleGraph ℕ)} :
     arrayLaw μ ∈ jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag Bool false
       ↔ μ ∈ exchangeableGraphProbabilityMeasures := by
@@ -104,7 +113,7 @@ theorem convex_exchangeableGraphProbabilityMeasures :
     Measure.map_smul a (SimpleGraph.measurable_comap _).aemeasurable,
     Measure.map_smul b (SimpleGraph.measurable_comap _).aemeasurable, hμ σ, hν σ]
 
-/-- **Extremality transports along the adapter**: a law on graphs is extreme among exchangeable
+/-- *Extremality transports along the adapter*: a law on graphs is extreme among exchangeable
 probability measures exactly when its array law is extreme among the jointly exchangeable laws
 carried by the symmetric arrays. The array law and the graph law are mutually inverse affine maps
 between the two convex sets. -/
@@ -128,7 +137,7 @@ theorem mem_extremePoints_iff_arrayLaw_mem_extremePoints {μ : Measure (SimpleGr
   rw [← himg, ← f.image_extremePoints hf]
   exact (hf.mem_set_image (a := μ)).symm
 
-/-- **Extremality is dissociation**: an exchangeable law on infinite graphs is an extreme point of
+/-- *Extremality is dissociation*: an exchangeable law on infinite graphs is an extreme point of
 the exchangeable probability measures on graphs if and only if its finite law is dissociated. -/
 @[simp]
 theorem mem_extremePoints_iff_isDissociated (L : InfiniteExchangeableGraphLaw) :
@@ -146,7 +155,7 @@ theorem infiniteSampleLaw_mem_extremePoints {Ω : Type*} [MeasurableSpace Ω] {�
     Equiv.symm_apply_apply]
   exact isDissociated_sampleExchangeableLaw W
 
-/-- **A dissociated graph law does not mix**: a mixture of exchangeable graph laws equal to a
+/-- *A dissociated graph law does not mix*: a mixture of exchangeable graph laws equal to a
 dissociated exchangeable graph law has almost every component equal to that law. -/
 theorem InfiniteExchangeableGraphLaw.ae_eq_of_comp_eq {Z : Type*} [MeasurableSpace Z]
     (L : InfiniteExchangeableGraphLaw)

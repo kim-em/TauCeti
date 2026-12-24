@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Graph.Simple
 public import Mathlib.Combinatorics.SimpleGraph.VertexCover
 public import TauCeti.Combinatorics.Graph.VertexCover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex covers and simplification
@@ -16,10 +19,10 @@ Simplification preserves vertex covers of a loopless multigraph, even with paral
 For a multigraph with loops, a cover of the simplification is a cover of the original graph
 exactly when it also contains every vertex carrying a loop.
 
-For `Graph.ofSimpleGraph H`, vertex covers correspond to Mathlib's `SimpleGraph.IsVertexCover`
-under the canonical identification of actual vertices with vertices of `H`. Both preimage and
-image forms are provided, so covers obtained from multigraph matching theorems can be used
-directly with the simple-graph vertex cover number.
+For {forward_lean}`Graph.ofSimpleGraph H`, vertex covers correspond to Mathlib's
+{name}`SimpleGraph.IsVertexCover` under the canonical identification of actual vertices with
+vertices of $`H`. Both preimage and image forms are provided, so covers obtained from multigraph
+matching theorems can be used directly with the simple-graph vertex cover number.
 -/
 
 public section
@@ -70,7 +73,8 @@ namespace SimpleGraph
 
 variable {α : Type u} {H : SimpleGraph α}
 
-/-- Pulling a vertex set back to the actual vertices of `Graph.ofSimpleGraph` preserves covers. -/
+/-- Pulling a vertex set back to the actual vertices of {name}`Graph.ofSimpleGraph` preserves
+covers. -/
 @[simp]
 theorem isVertexCover_ofSimpleGraph_preimage_iff {C : Set α} :
     (Graph.ofSimpleGraph H).IsVertexCover (Subtype.val ⁻¹' C) ↔ H.IsVertexCover C := by
@@ -82,7 +86,7 @@ theorem isVertexCover_ofSimpleGraph_preimage_iff {C : Set α} :
     refine Graph.isVertexCover_def.2 fun e x y he ↦ ?_
     exact hC (Graph.ofSimpleGraph_adj_iff _ _ |>.1 ⟨e, he⟩)
 
-/-- A cover of `Graph.ofSimpleGraph` gives a cover on the original simple-graph carrier. -/
+/-- A cover of {name}`Graph.ofSimpleGraph` gives a cover on the original simple-graph carrier. -/
 @[simp]
 theorem isVertexCover_ofSimpleGraph_image_iff {C : Set V(Graph.ofSimpleGraph H)} :
     H.IsVertexCover (Subtype.val '' C) ↔ (Graph.ofSimpleGraph H).IsVertexCover C := by

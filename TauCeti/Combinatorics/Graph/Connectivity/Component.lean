@@ -15,6 +15,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 
 import Mathlib.Basic.Finite.Sum
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of multigraphs
@@ -23,28 +26,30 @@ A connected component of a multigraph is a minimal nonempty closed subgraph.  Th
 retains every loop and parallel-edge identity in a component, while the component partition of
 the actual vertices agrees with the connected components of the underlying simple graph.
 
-The definitions of `Graph.IsConnectedComponentOf` and `Graph.Connected`, together with their
-elementary order API, follow Peter Nelson and Jun Kwon's Mathlib proposal
-[mathlib4#37861](https://github.com/leanprover-community/mathlib4/pull/37861).  The comparison with
-`SimpleGraph.ConnectedComponent` and the finite component count are developed here.
+The definitions of {forward}`Graph.IsConnectedComponentOf` and {forward}`Graph.Connected`, together
+with their elementary order API, follow Peter Nelson and Jun Kwon's Mathlib proposal
+[mathlib4#37861](https://github.com/leanprover-community/mathlib4/pull/37861). The comparison with
+{name}`SimpleGraph.ConnectedComponent` and the finite component count are developed here.
 
 ## Main definitions
 
-* `Graph.IsConnectedComponentOf H G` says that `H` is a minimal nonempty closed subgraph of `G`.
-* `Graph.Connected G` says that `G` is its own connected component.
-* `Graph.ConnectedComponent G` is the type of connected-component subgraphs of `G`.
-* `Graph.connectedComponentOf G x hx` is the connected component containing the vertex `x`.
-* `Graph.connectedComponentEquiv` identifies these subgraphs with the connected components of
-  `G.toSimpleGraph`.
-* `Graph.componentCount G` counts the components via `Nat.card`, so it is `0` if there are
-  infinitely many; it is exact whenever there are finitely many components.
-* `Graph.restrictComponentColoringEquiv` identifies colourings of the components of a spanning
-  edge restriction with vertex colourings that are constant on the retained edges.
-* `Graph.natCard_colorings_eq_pow_componentCount` counts these vertex colourings when the
+* {forward_lean}`Graph.IsConnectedComponentOf H G` says that $`H` is a minimal nonempty closed
+  subgraph of $`G`.
+* {forward_lean}`Graph.Connected G` says that $`G` is its own connected component.
+* {forward_lean}`Graph.ConnectedComponent G` is the type of connected-component subgraphs of $`G`.
+* {forward_lean}`fun (G : Graph α β) x hx => Graph.connectedComponentOf G x hx` is the connected
+  component containing the vertex $`x`.
+* {forward}`Graph.connectedComponentEquiv` identifies these subgraphs with the connected components
+  of {forward_lean}`Graph.toSimpleGraph G`.
+* {forward_lean}`Graph.componentCount G` counts the components via {name}`Nat.card`, so it is $`0`
+  if there are infinitely many; it is exact whenever there are finitely many components.
+* {forward}`Graph.restrictComponentColoringEquiv` identifies colourings of the components of a
+  spanning edge restriction with vertex colourings that are constant on the retained edges.
+* {forward}`Graph.natCard_colorings_eq_pow_componentCount` counts these vertex colourings when the
   spanning edge restriction has finitely many components.
-* `Graph.ConnectedComponent.mapOfLE` maps native components along a subgraph inclusion.
+* {forward}`Graph.ConnectedComponent.mapOfLE` maps native components along a subgraph inclusion.
 
-Component membership is described by the walk-based `Graph.Reachable`, which agrees with
+Component membership is described by the walk-based {name}`Graph.Reachable`, which agrees with
 reachability in the underlying simple graph.
 -/
 
@@ -58,12 +63,12 @@ namespace Graph
 
 /-! ### Component subgraphs and connectedness -/
 
-/-- A connected component of `G` is a minimal nonempty closed subgraph of `G`. -/
+/-- A connected component of {lean}`G` is a minimal nonempty closed subgraph of {lean}`G`. -/
 def IsConnectedComponentOf (H G : Graph α β) : Prop :=
   Minimal (fun H ↦ H ≤c G ∧ V(H).Nonempty) H
 
-/-- A connected component of `G` is a nonempty closed subgraph of `G` that contains no smaller
-nonempty closed subgraph of `G`. -/
+/-- A connected component of {lean}`G` is a nonempty closed subgraph of {lean}`G` that contains no
+smaller nonempty closed subgraph of {lean}`G`. -/
 theorem isConnectedComponentOf_iff : H.IsConnectedComponentOf G ↔
     H ≤c G ∧ V(H).Nonempty ∧ ∀ ⦃K⦄, K ≤c G → V(K).Nonempty → K ≤ H → K = H := by
   rw [IsConnectedComponentOf, minimal_iff, and_assoc]
@@ -85,7 +90,7 @@ theorem isInducedSubgraph (h : H.IsConnectedComponentOf G) : H ≤i G :=
 /-- A connected component has an actual vertex. -/
 @[grind →] theorem nonempty (h : H.IsConnectedComponentOf G) : V(H).Nonempty := h.prop.2
 
-/-- A component of `G` contained in an intermediate graph is a component of that graph. -/
+/-- A component of {lean}`G` contained in an intermediate graph is a component of that graph. -/
 theorem anti_right (hKH : K ≤ H) (hHG : H ≤ G) (h : K.IsConnectedComponentOf G) :
     K.IsConnectedComponentOf H :=
   ⟨⟨h.isClosedSubgraph.anti_right hKH hHG, h.nonempty⟩, fun _ ⟨hK'H, hK'ne⟩ hK'K ↦
@@ -136,7 +141,7 @@ theorem Connected.ext_of_isClosedSubgraph (hH : H ≤c G) (hne : V(H).Nonempty)
 theorem IsConnectedComponentOf.connected (h : H.IsConnectedComponentOf G) : H.Connected :=
   h.anti_right le_rfl h.le
 
-/-- The connected-component subgraphs of `G`. -/
+/-- The connected-component subgraphs of {lean}`G`. -/
 abbrev ConnectedComponent (G : Graph α β) := {H : Graph α β // H.IsConnectedComponentOf G}
 
 /-! ### Comparison with the underlying simple graph -/
@@ -340,13 +345,14 @@ theorem toSimpleGraph_connectedComponentMk_eq_iff {z w : V(G)} :
 def connectedComponentOf (G : Graph α β) (x : α) (hx : x ∈ V(G)) : G.ConnectedComponent :=
   ConnectedComponent.ofSimple (G.toSimpleGraph.connectedComponentMk ⟨x, hx⟩)
 
-/-- The underlying simple component of the component of `x` is the simple component of `x`. -/
+/-- The underlying simple component of the component of {lean}`x` is the simple component of
+{lean}`x`. -/
 @[simp]
 theorem ConnectedComponent.toSimple_connectedComponentOf {x : α} (hx : x ∈ V(G)) :
     (G.connectedComponentOf x hx).toSimple = G.toSimpleGraph.connectedComponentMk ⟨x, hx⟩ :=
   toSimple_ofSimple _
 
-/-- A vertex lies in the component of `x` exactly when it is reachable from `x`. -/
+/-- A vertex lies in the component of {lean}`x` exactly when it is reachable from {lean}`x`. -/
 @[simp]
 theorem mem_vertexSet_connectedComponentOf_iff {x y : α} (hx : x ∈ V(G)) :
     y ∈ V((G.connectedComponentOf x hx).val) ↔ G.Reachable x y := by
@@ -488,7 +494,7 @@ theorem connected_iff_toSimpleGraph_connected : G.Connected ↔ G.toSimpleGraph.
       ⟨hy, SimpleGraph.ConnectedComponent.sound (hG ⟨y, hy⟩ vx)⟩
 
 /-- A simple graph is connected exactly when it is connected as a multigraph. This includes the
-case where the vertex type `α` is empty, when neither representation is connected. -/
+case where the vertex type {lean}`α` is empty, when neither representation is connected. -/
 @[simp]
 theorem connected_ofSimpleGraph_iff (H : SimpleGraph α) :
     (Graph.ofSimpleGraph H).Connected ↔ H.Connected :=
@@ -556,7 +562,8 @@ instance [Finite V(G)] : Finite G.ConnectedComponent :=
 instance [IsEmpty V(G)] : IsEmpty G.ConnectedComponent :=
   G.connectedComponentEquiv.isEmpty
 
-/-- The number of connected-component subgraphs of `G`, or `0` if there are infinitely many. -/
+/-- The number of connected-component subgraphs of {lean}`G`, or $`0` if there are infinitely many.
+-/
 noncomputable def componentCount (G : Graph α β) : Nat :=
   Nat.card G.ConnectedComponent
 
@@ -619,7 +626,7 @@ theorem restrictComponentColoringEquiv_symm_apply_connectedComponentMk
 
 /-- If a spanning edge restriction has finitely many components, the number of vertex
 colourings that are monochromatic on its retained edges is the number of colours raised to
-the component count, with both cardinalities taken using `Nat.card`. -/
+the component count, with both cardinalities taken using {name}`Nat.card`. -/
 theorem natCard_colorings_eq_pow_componentCount (G : Graph α β) (A : Set E(G)) (C : Type*)
     [Finite (G.restrict (Subtype.val '' A)).ConnectedComponent] :
     Nat.card {σ : V(G) → C // ∀ e ∈ A, ∀ x y : V(G), G.IsLink e x y → σ x = σ y} =
@@ -659,16 +666,17 @@ theorem componentCount_le_ncard_vertexSet [Finite V(G)] : G.componentCount ≤ V
 
 /-! ### Subgraph inclusions -/
 
-/-- Along a subgraph inclusion `H ≤ G`, the simple component of `z` in `H` maps to the simple
-component of `w` in `G` exactly when `w` is reachable from `z` in `G`. -/
+/-- Along a subgraph inclusion $`H \le G`, the simple component of {lean}`z` in {lean}`H` maps to
+the simple component of {lean}`w` in {lean}`G` exactly when {lean}`w` is reachable from {lean}`z` in
+{lean}`G`. -/
 theorem map_toSimpleGraphHomOfLE_connectedComponentMk_eq_iff (hHG : H ≤ G) {z : V(H)}
     {w : V(G)} : (H.toSimpleGraph.connectedComponentMk z).map (toSimpleGraphHomOfLE hHG) =
       G.toSimpleGraph.connectedComponentMk w ↔ G.Reachable z w := by
   rw [SimpleGraph.ConnectedComponent.map_mk, toSimpleGraph_connectedComponentMk_eq_iff,
     coe_toSimpleGraphHomOfLE_apply]
 
-/-- Along a subgraph inclusion `H ≤ G`, the simple components in `H` of `z` and `w` have the same
-image exactly when `w` is reachable from `z` in `G`. -/
+/-- Along a subgraph inclusion $`H \le G`, the simple components in {lean}`H` of {lean}`z` and
+{lean}`w` have the same image exactly when {lean}`w` is reachable from {lean}`z` in {lean}`G`. -/
 theorem map_toSimpleGraphHomOfLE_connectedComponentMk_eq_map_iff (hHG : H ≤ G) {z w : V(H)} :
     (H.toSimpleGraph.connectedComponentMk z).map (toSimpleGraphHomOfLE hHG) =
       (H.toSimpleGraph.connectedComponentMk w).map (toSimpleGraphHomOfLE hHG) ↔
@@ -782,8 +790,8 @@ theorem componentCount_eq_one_of_vertexSet_eq_singleton {x : α} (h : V(G) = {x}
 theorem componentCount_noEdge_singleton (x : α) : (noEdge {x} β).componentCount = 1 :=
   componentCount_eq_one_of_vertexSet_eq_singleton (vertexSet_noEdge _ _)
 
-/-- Two vertices joined by a nonempty set of edges form one component.  When `x = y` the edges
-are loops at a single vertex; otherwise they are parallel edges joining `x` to `y`. -/
+/-- Two vertices joined by a nonempty set of edges form one component.  When $`x = y` the edges
+are loops at a single vertex; otherwise they are parallel edges joining {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem componentCount_banana {x y : α} {F : Set β} (hF : F.Nonempty) :
     (banana x y F).componentCount = 1 := by
@@ -805,8 +813,8 @@ end Graph
 
 namespace SimpleGraph.Subgraph
 
-/-- `S.toGraph` is connected as a multigraph if and only if `S` is connected as a simple-graph
-subgraph. -/
+/-- {lean}`S.toGraph` is connected as a multigraph if and only if {lean}`S` is connected as a
+simple-graph subgraph. -/
 @[simp]
 theorem connected_toGraph_iff {α : Type u} {H : SimpleGraph α} {S : H.Subgraph} :
     S.toGraph.Connected ↔ S.Connected := by

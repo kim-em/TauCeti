@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Trace
 
 import TauCeti.Data.List.Attach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting multigraph walks along isomorphisms
@@ -22,10 +25,11 @@ walk is the transported traced graph.
 
 ## Main definitions
 
-* `Graph.Iso.bidirectedHomEquiv`: the induced equivalence between corresponding bidirected arrows.
-* `Graph.Iso.toPrefunctor`: the induced prefunctor between bidirected arrow families.
-* `Graph.Iso.mapPath`: transport of directed walks of the bidirected family.
-* `Graph.Iso.mapWalk`: transport of edge-labelled multigraph walks.
+* {forward}`Graph.Iso.bidirectedHomEquiv`: the induced equivalence between corresponding bidirected
+  arrows.
+* {forward}`Graph.Iso.toPrefunctor`: the induced prefunctor between bidirected arrow families.
+* {forward}`Graph.Iso.mapPath`: transport of directed walks of the bidirected family.
+* {forward}`Graph.Iso.mapWalk`: transport of edge-labelled multigraph walks.
 -/
 
 public section
@@ -477,7 +481,7 @@ theorem reachable_iff (f : Iso G H) (x y : G.vertexSet) :
     exact ⟨f.mapWalk p⟩
 
 /-- An isomorphism transports reachability after deleting an edge set. Edges outside the
-actual edge set are discarded by `mapEdgeSet` and have no effect on reachability. -/
+actual edge set are discarded by {name}`mapEdgeSet` and have no effect on reachability. -/
 theorem reachable_deleteEdges_mapEdgeSet_iff (f : Iso G H) (F : Set β) (x y : V(G)) :
     (H.deleteEdges (f.mapEdgeSet F)).Reachable (f.vertexEquiv x) (f.vertexEquiv y) ↔
       (G.deleteEdges F).Reachable x y := by

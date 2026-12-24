@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summable tails for sampled homomorphism densities
@@ -21,14 +24,15 @@ event is empty.
 
 ## Main result
 
-* `SimpleGraph.tsum_sampleGraph_homDensityFin_tail_ne_top` — the deviation probabilities at
-  sample sizes `n + 1` have finite sum.
+* {forward}`SimpleGraph.tsum_sampleGraph_homDensityFin_tail_ne_top` — the deviation probabilities at
+  sample sizes $`n + 1` have finite sum.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/SampleExposure.lean`.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/SampleExposure.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SampleExposure.lean).
   The split between the empty-pattern case and the eventually exponential tail follows that file.
 -/
 
@@ -111,9 +115,9 @@ private lemma tsum_sampleGraph_homDensityFin_tail_ne_top_of_card_pos {V : Type*}
   convert hsum using 1
   simp only [ENNReal.coe_toNNReal (measure_ne_top _ _)]
 
-/-- For a fixed finite graph `F` and `ε > 0`, the probabilities
+/-- For a fixed finite graph {lean}`F` and $`\varepsilon > 0`, the probabilities
 
-`P(|t(F, G(n + 1, W)) - t(F, W)| ≥ ε)`
+$`P(|t(F, G(n + 1, W)) - t(F, W)| \ge \varepsilon)`
 
 have finite total mass. Thus the corresponding events on the joint infinite sampling space are
 eligible for the first Borel--Cantelli lemma. -/

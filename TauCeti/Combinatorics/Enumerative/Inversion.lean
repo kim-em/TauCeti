@@ -11,6 +11,9 @@ public import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Choose.Sum
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subset inversion and binomial inversion
@@ -19,33 +22,36 @@ Inversion on the Boolean lattice of finite subsets of a type, in its subset form
 type, its superset form, and binomial inversion for sequences, all with values in an additive
 commutative group and signs acting as integer scalars.
 
-The proofs substitute one side into the other and exchange the sums; the inner alternating sum
-over an interval `[V, T]` of finite sets is `1` if `V = T` and `0` otherwise
-(`Finset.sum_Icc_neg_one_pow_card_sub_card_left`, `Finset.sum_Icc_neg_one_pow_card_sub_card_right`
-in `TauCeti.Data.Finset.Basic`). The superset form is the subset form for the
-complementary sets, and binomial inversion is the subset form for functions of the cardinality.
+The proofs substitute one side into the other and exchange the sums; the inner alternating sum over
+an interval $`[V, T]` of finite sets is $`1` if $`V = T` and $`0` otherwise
+({name}`Finset.sum_Icc_neg_one_pow_card_sub_card_left`,
+{name}`Finset.sum_Icc_neg_one_pow_card_sub_card_right` in {module}`TauCeti.Data.Finset.Basic`). The
+superset form is the subset form for the complementary sets, and binomial inversion is the subset
+form for functions of the cardinality.
 
 ## Main results
 
-* `Finset.sum_subset_eq_iff`: `g T = ∑_{U ⊆ T} f U` for all `T` if and only if
-  `f T = ∑_{U ⊆ T} (-1) ^ |T \ U| g U` for all `T`.
-* `Finset.sum_superset_eq_iff`: on a finite type, `g T = ∑_{U ⊇ T} f U` for all `T` if and only if
-  `f T = ∑_{U ⊇ T} (-1) ^ |U \ T| g U` for all `T`.
-* `TauCeti.sum_choose_eq_iff`: `b n = ∑ₖ (n choose k) a k` for all `n` if and only if
-  `a n = ∑ₖ (-1) ^ (n - k) (n choose k) b k` for all `n`.
+* {forward}`Finset.sum_subset_eq_iff`: $`g T = \sum_{U \subseteq T} f U` for all $`T` if and only if
+  $`f T = \sum_{U \subseteq T} (-1)^{|T \setminus U|} g U` for all $`T`.
+* {forward}`Finset.sum_superset_eq_iff`: on a finite type, $`g T = \sum_{U \supseteq T} f U` for all
+  $`T` if and only if $`f T = \sum_{U \supseteq T} (-1)^{|U \setminus T|} g U` for all $`T`.
+* {forward}`TauCeti.sum_choose_eq_iff`: $`b n = \sum_k \binom{n}{k} a k` for all $`n` if and only if
+  $`a n = \sum_k (-1)^{n - k} \binom{n}{k} b k` for all $`n`.
 
-The exponential form of binomial inversion, `egf b = egf a * exp`, is
-`TauCeti.egf_eq_egf_mul_exp_iff` in `TauCeti.Combinatorics.Enumerative.ExponentialFormula`.
+The exponential form of binomial inversion,
+$`\operatorname{egf}(b) = \operatorname{egf}(a) \cdot \exp`, is
+{name (scope := "TauCeti.Combinatorics.Enumerative.ExponentialFormula")}`TauCeti.egf_eq_egf_mul_exp_iff`
+in {module -checked}`TauCeti.Combinatorics.Enumerative.ExponentialFormula`.
 
-The subset inversions and the binomial inversion are adapted from B. Braams, `lean-COMB`,
-`COMB/GeneratingFunctions/Inversion.lean` (<https://github.com/bjbraams/lean-COMB>), where they
+The subset inversions and the binomial inversion are adapted from B. Braams, lean-COMB, the file
+COMB/GeneratingFunctions/Inversion.lean ({url}`https://github.com/bjbraams/lean-COMB`), where they
 are stated over a ring; here they are proved directly over an additive commutative group.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   Theorem 2.1.1, p. 195, equation (2.8), p. 197, and equations (2.9)–(2.10), p. 198.
-* M. Aigner, *A Course in Enumeration*, Springer GTM 238, 2007, Theorem 5.1, p. 184,
+* M. Aigner, _A Course in Enumeration_, Springer GTM 238, 2007, Theorem 5.1, p. 184,
   Theorem 5.3, p. 185, and equation (12), p. 64.
 -/
 
@@ -57,9 +63,9 @@ namespace Finset
 
 variable {α M : Type*} [DecidableEq α] [AddCommGroup M]
 
-/-- **Subset inversion.** For functions `f, g` on the finite subsets of a type with values in an
-additive commutative group, `g T = ∑_{U ⊆ T} f U` for all `T` if and only if
-`f T = ∑_{U ⊆ T} (-1) ^ |T \ U| g U` for all `T`. -/
+/-- *Subset inversion.* For functions $`f, g` on the finite subsets of a type with values in an
+additive commutative group, $`g T = \sum_{U \subseteq T} f U` for all $`T` if and only if
+$`f T = \sum_{U \subseteq T} (-1)^{|T \setminus U|} g U` for all $`T`. -/
 theorem sum_subset_eq_iff (f g : Finset α → M) :
     (∀ T, g T = ∑ U ∈ T.powerset, f U) ↔
       ∀ T, f T = ∑ U ∈ T.powerset, ((-1 : ℤ) ^ #(T \ U)) • g U := by
@@ -77,9 +83,9 @@ theorem sum_subset_eq_iff (f g : Finset α → M) :
     simp_rw [← sum_smul, sum_Icc_neg_one_pow_card_sub_card_left]
     simp
 
-/-- **Subset inversion, superset form.** For functions `f, g` on the subsets of a finite type
-with values in an additive commutative group, `g T = ∑_{U ⊇ T} f U` for all `T` if and only if
-`f T = ∑_{U ⊇ T} (-1) ^ |U \ T| g U` for all `T`. -/
+/-- *Subset inversion, superset form.* For functions $`f, g` on the subsets of a finite type with
+values in an additive commutative group, $`g T = \sum_{U \supseteq T} f U` for all $`T` if and only
+if $`f T = \sum_{U \supseteq T} (-1)^{|U \setminus T|} g U` for all $`T`. -/
 theorem sum_superset_eq_iff [Fintype α] (f g : Finset α → M) :
     (∀ T, g T = ∑ U with T ⊆ U, f U) ↔
       ∀ T, f T = ∑ U with T ⊆ U, ((-1 : ℤ) ^ #(U \ T)) • g U := by
@@ -102,9 +108,9 @@ namespace TauCeti
 
 variable {M : Type*} [AddCommGroup M]
 
-/-- **Binomial inversion.** For sequences `a, b` in an additive commutative group,
-`b n = ∑ₖ (n choose k) a k` for all `n` if and only if
-`a n = ∑ₖ (-1) ^ (n - k) (n choose k) b k` for all `n`. -/
+/-- *Binomial inversion.* For sequences $`a, b` in an additive commutative group,
+$`b n = \sum_k \binom{n}{k} a k` for all $`n` if and only if
+$`a n = \sum_k (-1)^{n - k} \binom{n}{k} b k` for all $`n`. -/
 theorem sum_choose_eq_iff (a b : ℕ → M) :
     (∀ n, b n = ∑ k ∈ range (n + 1), n.choose k • a k) ↔
       ∀ n, a n = ∑ k ∈ range (n + 1), ((-1 : ℤ) ^ (n - k) * n.choose k) • b k := by

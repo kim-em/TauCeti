@@ -14,34 +14,38 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raney's cycle lemma
 
-If a list `a₀, …, a_{m-1}` of integers has sum `1`, exactly one of its `m` cyclic shifts
-`l.rotate j`, `j < m`, has all its nonempty prefix sums positive (Raney; Graham–Knuth–Patashnik,
-§7.5). The entries are arbitrary integers; for entries at most `1` and any positive sum `k` the
-count is `k`, which is the cycle lemma of Dvoretzky and Motzkin,
-`TauCeti.card_filter_forall_pos_rotate_eq` (applied to the negated steps of the reversed list).
+If a list $`a_0, \ldots, a_{m-1}` of integers has sum $`1`, exactly one of its $`m` cyclic shifts
+{name}`List.rotate` of $`l` by $`j`, $`j < m`, has all its nonempty prefix sums positive (Raney;
+Graham–Knuth–Patashnik, §7.5). The entries are arbitrary integers; for entries at most $`1` and any
+positive sum $`k` the count is $`k`, which is the cycle lemma of Dvoretzky and Motzkin,
+{name (scope := "TauCeti.Combinatorics.Enumerative.CycleLemma")}`TauCeti.card_filter_forall_pos_rotate_eq`
+(applied to the negated steps of the reversed list).
 
-The proof follows Graham–Knuth–Patashnik. Extend the prefix sums `S` periodically, so that
-`S (n + m) = S n + 1`, and let `R t = min {S (t + i) | i < m}` be the minimum over a window of
-one period. Then `R t = min (S t) (R (t + 1))`, the shift by `j` is good exactly when
-`R j < R (j + 1)`, and the increments `R (j + 1) - R j` over one period are nonnegative and add
-up to `R m - R 0 = 1`, so exactly one of them is positive.
+The proof follows Graham–Knuth–Patashnik. Extend the prefix sums $`S` periodically, so that
+$`S(n + m) = S(n) + 1`, and let $`R(t) = \min \{S(t + i) \mid i < m\}` be the minimum over a window
+of one period. Then $`R(t) = \min(S(t), R(t + 1))`, the shift by $`j` is good exactly when
+$`R(j) < R(j + 1)`, and the increments $`R(j + 1) - R(j)` over one period are nonnegative and add up
+to $`R(m) - R(0) = 1`, so exactly one of them is positive.
 
 ## Main results
 
-* `List.card_filter_sum_take_rotate_pos`: Raney's cycle lemma.
+* {forward}`List.card_filter_sum_take_rotate_pos`: Raney's cycle lemma.
 
 ## References
 
-* R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley,
+* R. L. Graham, D. E. Knuth and O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley,
   1994, §7.5, p. 360, with the proof on p. 361.
 
-Adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), file
-`COMB/LagrangeInversion/CycleLemma.lean` (`card_filter_partialSumsPos_rotate_eq_one` and the
-window-minimum lemmas before it).
+Adapted from B. Braams, [bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file CycleLemma.lean in the directory
+COMB/LagrangeInversion (the source's main counting theorem and the window-minimum lemmas before it).
 -/
 
 public section
@@ -50,7 +54,7 @@ open Finset
 
 section Periodic
 
-/-- The minimum of `S` over the window `t, t + 1, …, t + m - 1`. -/
+/-- The minimum of {lean}`S` over the window $`t, t + 1, \ldots, t + m - 1`. -/
 private noncomputable def windowMin (S : ℕ → ℤ) {m : ℕ} (hm : 0 < m) (t : ℕ) : ℤ :=
   ((range m).image fun i ↦ S (t + i)).min' ((nonempty_range_iff.mpr hm.ne').image _)
 
@@ -66,8 +70,8 @@ private theorem exists_windowMin_eq (t : ℕ) : ∃ i < m, windowMin S hm t = S 
     ((nonempty_range_iff.mpr hm.ne').image _))
   exact ⟨i, mem_range.mp hi, h.symm⟩
 
-/-- The values of `S` after `j` within one period all exceed `S j` exactly when `S j` is below
-the window minimum starting at `j + 1`. -/
+/-- The values of {lean}`S` after {lean}`j` within one period all exceed {lean}`S j` exactly when
+{lean}`S j` is below the window minimum starting at $`j + 1`. -/
 private theorem forall_lt_iff_lt_windowMin (j : ℕ) :
     (∀ i < m, S j < S (j + i + 1)) ↔ S j < windowMin S hm (j + 1) := by
   constructor
@@ -83,7 +87,7 @@ private theorem forall_lt_iff_lt_windowMin (j : ℕ) :
 variable (hS : ∀ n, S (n + m) = S n + 1)
 include hm hS
 
-/-- If `S (n + m) = S n + 1`, the window minimum satisfies `R t = min (S t) (R (t + 1))`. -/
+/-- If $`S(n + m) = S(n) + 1`, the window minimum satisfies $`R(t) = \min(S(t), R(t + 1))`. -/
 private theorem windowMin_eq_min (t : ℕ) :
     windowMin S hm t = min (S t) (windowMin S hm (t + 1)) := by
   have h0 : windowMin S hm t ≤ S t := by simpa using windowMin_le hm t hm
@@ -102,7 +106,7 @@ private theorem windowMin_eq_min (t : ℕ) :
     · refine (min_le_right _ _).trans ?_
       simpa [add_assoc, add_comm 1 i] using windowMin_le hm (t + 1) (i := i) (by omega)
 
-/-- If `S (n + m) = S n + 1`, the window minimum also increases by `1` over a period. -/
+/-- If $`S(n + m) = S(n) + 1`, the window minimum also increases by $`1` over a period. -/
 private theorem windowMin_add_period (t : ℕ) : windowMin S hm (t + m) = windowMin S hm t + 1 := by
   refine le_antisymm ?_ ?_
   · obtain ⟨i, hi, h⟩ := exists_windowMin_eq hm t
@@ -112,9 +116,9 @@ private theorem windowMin_add_period (t : ℕ) : windowMin S hm (t + m) = window
     rw [h, add_right_comm, hS]
     linarith [windowMin_le (S := S) hm t hi]
 
-/-- **The cycle lemma for a sequence that increases by `1` over each period.** If
-`S (n + m) = S n + 1` with `m ≥ 1`, exactly one `j < m` has `S j < S (j + i + 1)` for all
-`i < m`. -/
+/-- *The cycle lemma for a sequence that increases by $`1` over each period.* If
+$`S(n + m) = S(n) + 1` with $`m \ge 1`, exactly one $`j < m` has $`S(j) < S(j + i + 1)` for all
+$`i < m`. -/
 private theorem card_filter_forall_lt_eq_one :
     ((range m).filter fun j ↦ ∀ i < m, S j < S (j + i + 1)).card = 1 := by
   -- The increments `R (j + 1) - R j` are nonnegative, positive exactly at the good `j`, and
@@ -153,12 +157,13 @@ end Periodic
 
 namespace List
 
-/-- The partial sums of the periodic extension of a list: the sum of the first `n` terms of
-`l ++ l ++ l ++ ⋯`. -/
+/-- The partial sums of the periodic extension of a list: the sum of the first {lean}`n` terms of
+$`l ++ l ++ l ++ \cdots`. -/
 private def cyclicPartialSum (l : List ℤ) (n : ℕ) : ℤ :=
   ∑ t ∈ Finset.range n, l.getD (t % l.length) 0
 
-/-- The prefix sums of a cyclic shift of `l` are differences of cyclic partial sums of `l`. -/
+/-- The prefix sums of a cyclic shift of {lean}`l` are differences of cyclic partial sums of
+{lean}`l`. -/
 private theorem sum_take_rotate_eq_sub (l : List ℤ) (j : ℕ) {i : ℕ} (hi : i ≤ l.length) :
     ((l.rotate j).take i).sum = cyclicPartialSum l (j + i) - cyclicPartialSum l j := by
   rw [cyclicPartialSum, cyclicPartialSum, Finset.sum_range_add, add_sub_cancel_left]
@@ -168,11 +173,11 @@ private theorem sum_take_rotate_eq_sub (l : List ℤ) (j : ℕ) {i : ℕ} (hi : 
     rw [List.sum_take_succ _ _ (by simpa using hi), ih (by omega), Finset.sum_range_succ]
     simp [List.getElem_rotate, Nat.add_comm, Nat.mod_lt _ (show 0 < l.length by omega)]
 
-/-- Over one period the cyclic partial sum is the sum of `l`. -/
+/-- Over one period the cyclic partial sum is the sum of {lean}`l`. -/
 private theorem cyclicPartialSum_length (l : List ℤ) : cyclicPartialSum l l.length = l.sum := by
   simpa [cyclicPartialSum] using (sum_take_rotate_eq_sub l 0 le_rfl).symm
 
-/-- The cyclic partial sums increase by the sum of `l` over each period. -/
+/-- The cyclic partial sums increase by the sum of {lean}`l` over each period. -/
 private theorem cyclicPartialSum_add_length (l : List ℤ) (n : ℕ) :
     cyclicPartialSum l (n + l.length) = cyclicPartialSum l n + l.sum := by
   rw [← cyclicPartialSum_length]
@@ -181,9 +186,9 @@ private theorem cyclicPartialSum_add_length (l : List ℤ) (n : ℕ) :
   simp [Nat.add_mod_left]
 
 open Classical in
-/-- **Raney's cycle lemma** (Graham–Knuth–Patashnik, §7.5, p. 360). If a list of integers has
-sum `1`, exactly one index `j < l.length` makes every nonempty prefix of `l.rotate j` have
-positive sum. -/
+/-- *Raney's cycle lemma* (Graham–Knuth–Patashnik, §7.5, p. 360). If a list of integers has sum
+$`1`, exactly one index $`j` less than {lean}`l.length` makes every nonempty prefix of
+$`\operatorname{rotate}(l, j)` have positive sum. -/
 theorem card_filter_sum_take_rotate_pos {l : List ℤ} (hl : l.sum = 1) :
     ((Finset.range l.length).filter fun j ↦
         ∀ i ∈ Finset.Icc 1 l.length, 0 < ((l.rotate j).take i).sum).card = 1 := by

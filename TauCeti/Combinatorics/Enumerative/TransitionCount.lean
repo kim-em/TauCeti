@@ -9,55 +9,60 @@ public import TauCeti.Data.List.Zip
 public import TauCeti.Data.Fintype.Fiber
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.List.GetD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occurrence and transition counts of a finite word
 
-A word `w : Fin N → α` over an arbitrary alphabet `α` has two elementary statistics: the
-**occurrence count** `occCount w a`, the number of positions carrying the letter `a`, and — for a
-word of length `n + 1` — the **transition count** `transitionCount w a b`, the number of positions
-at which the letter `a` is immediately followed by the letter `b`.
+A word $`w : \operatorname{Fin}(N) \to \alpha` over an arbitrary alphabet $`\alpha` has two
+elementary statistics: the *occurrence count* $`\operatorname{occCount}(w, a)`, the number of
+positions carrying the letter $`a`, and — for a word of length $`n + 1` — the *transition count*
+{forward_lean (ns := TauCeti)}`transitionCount w a b`, the number of positions at which the letter
+$`a` is immediately followed by the letter $`b`.
 
 The main result is that a word of positive length is determined up to rearrangement by its first
 letter together with its transition counts:
 
-`exists_perm_comp_of_transitionCount_eq`.
+{forward (full := TauCeti.exists_perm_comp_of_transitionCount_eq)}`exists_perm_comp_of_transitionCount_eq`.
 
-The mechanism is a conservation law. Summing `transitionCount w a ·` recovers the number of
-positions other than the last carrying `a`, and summing `transitionCount w · a` recovers the number
-of positions other than the first carrying `a`; comparing the two expressions for `occCount w a`
-pins the last letter once the first letter is known, and then pins every occurrence count. Equal
-occurrence counts glue the fibrewise bijections into a permutation of the positions.
+The mechanism is a conservation law. Summing {forward_lean (ns := TauCeti)}`(transitionCount w a ·)`
+recovers the number of positions other than the last carrying $`a`, and summing
+{forward_lean (ns := TauCeti)}`(transitionCount w · a)` recovers the number of positions other than
+the first carrying $`a`; comparing the two expressions for $`\operatorname{occCount}(w, a)` pins the
+last letter once the first letter is known, and then pins every occurrence count. Equal occurrence
+counts glue the fibrewise bijections into a permutation of the positions.
 
 This is the combinatorial heart of Markov exchangeability (Diaconis–Freedman), where the
 transition counts of a path are the sufficient statistic: see
-`TauCeti/Probability/Exchangeability/MarkovExchangeable.lean`.
+{module -checked}`TauCeti.Probability.Exchangeability.MarkovExchangeable`.
 
 ## Main definitions
 
-* `TauCeti.transitionCount`: the number of positions of a word at which a given ordered pair of
-  letters occurs consecutively.
+* {forward}`TauCeti.transitionCount`: the number of positions of a word at which a given ordered
+  pair of letters occurs consecutively.
 
 ## Main results
 
-* `TauCeti.occCount_eq_of_transitionCount_eq`: equal first letters and equal transition counts
-  force equal occurrence counts.
-* `TauCeti.exists_perm_comp_of_transitionCount_eq`: two such words are rearrangements of each
-  other.
-* `TauCeti.consecutivePairs_append_cons`: splitting a word at a letter splits its consecutive
-  pairs.
-* `TauCeti.transitionCount_getD`: the transition counts of a list, read as a `Fin`-indexed word,
-  count its consecutive pairs.
-* `TauCeti.prod_consecutivePairs_getD`: a product of transition weights along a list, read as a
-  `Fin`-indexed word, is the product over its consecutive pairs.
-* `TauCeti.prod_transitionCount`: a product of transition weights along a word depends on the word
-  only through its transition counts.
-* `TauCeti.prod_eq_of_transitionCount_eq`: the resulting comparison of two words with equal
+* {forward}`TauCeti.occCount_eq_of_transitionCount_eq`: equal first letters and equal transition
+  counts force equal occurrence counts.
+* {forward}`TauCeti.exists_perm_comp_of_transitionCount_eq`: two such words are rearrangements of
+  each other.
+* {forward}`TauCeti.consecutivePairs_append_cons`: splitting a word at a letter splits its
+  consecutive pairs.
+* {forward}`TauCeti.transitionCount_getD`: the transition counts of a list, read as a
+  {name}`Fin`-indexed word, count its consecutive pairs.
+* {forward}`TauCeti.prod_consecutivePairs_getD`: a product of transition weights along a list, read
+  as a {name}`Fin`-indexed word, is the product over its consecutive pairs.
+* {forward}`TauCeti.prod_transitionCount`: a product of transition weights along a word depends on
+  the word only through its transition counts.
+* {forward}`TauCeti.prod_eq_of_transitionCount_eq`: the resulting comparison of two words with equal
   transition counts.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -73,8 +78,8 @@ namespace TauCeti
 
 variable {α : Type*}
 
-/-- The number of positions `i` of the word `w` at which the letter `a` is immediately followed by
-the letter `b`. -/
+/-- The number of positions $`i` of the word {lean}`w` at which the letter {lean}`a` is immediately
+followed by the letter {lean}`b`. -/
 def transitionCount {n : ℕ} (w : Fin (n + 1) → α) (a b : α) : ℕ :=
   occCount (fun i : Fin n => (w i.castSucc, w i.succ)) (a, b)
 
@@ -82,7 +87,7 @@ def transitionCount {n : ℕ} (w : Fin (n + 1) → α) (a b : α) : ℕ :=
 theorem transitionCount_def {n : ℕ} (w : Fin (n + 1) → α) (a b : α) :
     transitionCount w a b = occCount (fun i : Fin n => (w i.castSucc, w i.succ)) (a, b) := (rfl)
 
-/-- The transition count as the cardinality of a `Finset` of positions. -/
+/-- The transition count as the cardinality of a {name}`Finset` of positions. -/
 theorem transitionCount_eq_card_filter [DecidableEq α] {n : ℕ} (w : Fin (n + 1) → α) (a b : α) :
     transitionCount w a b = #{i : Fin n | w i.castSucc = a ∧ w i.succ = b} := by
   simp only [transitionCount_def, occCount_eq_card_filter, Prod.mk.injEq]
@@ -110,12 +115,13 @@ theorem transitionCount_comp_succ_add_zero [DecidableEq α] {n : ℕ}
 
 /-! ## Words presented as lists
 
-A word can equally be presented as a list, read through `List.getD`; its transitions are then the
-occurrences among the list `List.consecutivePairs` of consecutive pairs supplied by Mathlib.
+A word can equally be presented as a list, read through {name}`List.getD`; its transitions are then
+the occurrences among the list {name}`List.consecutivePairs` of consecutive pairs supplied by
+Mathlib.
 -/
 
-/-- Splitting a word at a letter `y` splits its consecutive pairs: those of the part up to and
-including `y`, followed by those of the part from `y` on. -/
+/-- Splitting a word at a letter {lean}`y` splits its consecutive pairs: those of the part up to and
+including {lean}`y`, followed by those of the part from {lean}`y` on. -/
 theorem consecutivePairs_append_cons (l : List α) (y : α) (m : List α) :
     (l ++ y :: m).consecutivePairs = (l ++ [y]).consecutivePairs ++ (y :: m).consecutivePairs := by
   induction l with
@@ -129,9 +135,9 @@ theorem consecutivePairs_append_cons (l : List α) (y : α) (m : List α) :
       simp only [List.cons_append, List.consecutivePairs_cons_cons] at key ⊢
       rw [key]
 
-/-- **Transition counts count consecutive pairs.** Reading a list of length `n + 1` as a word
-indexed by `Fin (n + 1)`, its transition count from `a` to `b` is the number of occurrences of
-`(a, b)` among its consecutive pairs. -/
+/-- *Transition counts count consecutive pairs.* Reading a list of length $`n + 1` as a word indexed
+by {lean}`Fin (n + 1)`, its transition count from {lean}`a` to {lean}`b` is the number of
+occurrences of $`(a, b)` among its consecutive pairs. -/
 theorem transitionCount_getD [DecidableEq α] (d a b : α) :
     ∀ (n : ℕ) (l : List α), l.length = n + 1 →
       transitionCount (fun i : Fin (n + 1) => l.getD i.val d) a b =
@@ -155,10 +161,10 @@ theorem transitionCount_getD [DecidableEq α] (d a b : α) :
     simp only [Fin.val_zero, Fin.val_one, List.getD_cons_zero, List.getD_cons_succ, beq_iff_eq,
       Prod.mk.injEq]
 
-/-- **A product of transition weights along a word is a product over its consecutive pairs.**
-Reading a list of length `n + 1` as a word indexed by `Fin (n + 1)`, the product of a weight over
-the `n` transitions of the word is the product of that weight over the list of its consecutive
-pairs. This is the multiplicative counterpart of `transitionCount_getD`. -/
+/-- *A product of transition weights along a word is a product over its consecutive pairs.* Reading
+a list of length $`n + 1` as a word indexed by {lean}`Fin (n + 1)`, the product of a weight over the
+{lean}`n` transitions of the word is the product of that weight over the list of its consecutive
+pairs. This is the multiplicative counterpart of {name}`transitionCount_getD`. -/
 theorem prod_consecutivePairs_getD {M : Type*} [CommMonoid M] (p : α → α → M) (d : α) :
     ∀ (n : ℕ) (l : List α), l.length = n + 1 →
       ∏ i : Fin n, p (l.getD i.val d) (l.getD (i.val + 1) d) =
@@ -177,8 +183,8 @@ theorem prod_consecutivePairs_getD {M : Type*} [CommMonoid M] (p : α → α →
       prod_consecutivePairs_getD p d t.length (y :: t) rfl]
     simp
 
-/-- Summing the transitions out of `a` counts the positions carrying `a` other than the last one.
-The index set `S` only has to contain the successors of transitions in `w`. -/
+/-- Summing the transitions out of {lean}`a` counts the positions carrying {lean}`a` other than the
+last one. The index set {lean}`S` only has to contain the successors of transitions in {lean}`w`. -/
 theorem sum_transitionCount_right {n : ℕ} (w : Fin (n + 1) → α) {S : Finset α}
     (hS : ∀ i : Fin n, w i.succ ∈ S) (a : α) :
     ∑ b ∈ S, transitionCount w a b = occCount (w ∘ Fin.castSucc) a := by
@@ -190,8 +196,8 @@ theorem sum_transitionCount_right {n : ℕ} (w : Fin (n + 1) → α) {S : Finset
   rw [transitionCount_eq_card_filter, filter_filter]
   rfl
 
-/-- Summing the transitions into `a` counts the positions carrying `a` other than the first one.
-The index set `S` only has to contain the predecessors of transitions in `w`. -/
+/-- Summing the transitions into $`a` counts the positions carrying $`a` other than the first one.
+The index set {lean}`S` only has to contain the predecessors of transitions in {lean}`w`. -/
 theorem sum_transitionCount_left {n : ℕ} (w : Fin (n + 1) → α) {S : Finset α}
     (hS : ∀ i : Fin n, w i.castSucc ∈ S) (b : α) :
     ∑ a ∈ S, transitionCount w a b = occCount (w ∘ Fin.succ) b := by
@@ -204,9 +210,9 @@ theorem sum_transitionCount_left {n : ℕ} (w : Fin (n + 1) → α) {S : Finset 
   exact congrArg _ (filter_congr fun i _ => by simp [and_comm])
 
 /-- Implementation helper: two words over a common alphabet take all their values in one common
-`Finset`, namely the union of their images. This supplies the index set that
-`sum_transitionCount_left`, `sum_transitionCount_right`, and `prod_transitionCount` ask for when
-two words are compared. -/
+{name}`Finset`, namely the union of their images. This supplies the index set that
+{name}`sum_transitionCount_left`, {name}`sum_transitionCount_right`, and
+{forward}`prod_transitionCount` ask for when two words are compared. -/
 private theorem exists_finset_forall_mem {N : ℕ} (u v : Fin N → α) :
     ∃ S : Finset α, (∀ i, u i ∈ S) ∧ ∀ i, v i ∈ S := by
   classical
@@ -214,7 +220,7 @@ private theorem exists_finset_forall_mem {N : ℕ} (u v : Fin N → α) :
     fun i => mem_union_left _ (mem_image_of_mem u (mem_univ i)),
     fun i => mem_union_right _ (mem_image_of_mem v (mem_univ i))⟩
 
-/-- **The transition counts and the first letter determine the occurrence counts.** -/
+/-- *The transition counts and the first letter determine the occurrence counts.* -/
 theorem occCount_eq_of_transitionCount_eq {n : ℕ} {u v : Fin (n + 1) → α} (h0 : u 0 = v 0)
     (h : ∀ a b, transitionCount u a b = transitionCount v a b) (a : α) :
     occCount u a = occCount v a := by
@@ -230,8 +236,8 @@ theorem occCount_eq_of_transitionCount_eq {n : ℕ} {u v : Fin (n + 1) → α} (
   rw [h0] at hu_zero
   omega
 
-/-- **Words with the same first letter and the same transition counts are rearrangements of each
-other.** This is the elementary fact underlying Markov exchangeability: the transition counts of a
+/-- *Words with the same first letter and the same transition counts are rearrangements of each
+other.* This is the elementary fact underlying Markov exchangeability: the transition counts of a
 path, together with its starting point, are a sufficient statistic finer than the occurrence
 counts, so any symmetry expressed through them is implied by exchangeability. -/
 theorem exists_perm_comp_of_transitionCount_eq {n : ℕ} {u v : Fin (n + 1) → α} (h0 : u 0 = v 0)
@@ -239,8 +245,8 @@ theorem exists_perm_comp_of_transitionCount_eq {n : ℕ} {u v : Fin (n + 1) → 
     ∃ σ : Equiv.Perm (Fin (n + 1)), v ∘ σ = u :=
   Function.exists_perm_of_occCount_eq (occCount_eq_of_transitionCount_eq h0 h)
 
-/-- **A product of transition weights along a word is a function of its transition counts.** The
-index set `S` only has to contain both endpoints of every transition in `w`. -/
+/-- *A product of transition weights along a word is a function of its transition counts.* The
+index set {lean}`S` only has to contain both endpoints of every transition in {lean}`w`. -/
 theorem prod_transitionCount {M : Type*} [CommMonoid M] {n : ℕ} (w : Fin (n + 1) → α)
     {S : Finset α} (hS : ∀ i : Fin n, w i.castSucc ∈ S ∧ w i.succ ∈ S)
     (p : α → α → M) :
@@ -251,9 +257,9 @@ theorem prod_transitionCount {M : Type*} [CommMonoid M] {n : ℕ} (w : Fin (n + 
     (Function.prod_occCount_pow (fun i : Fin n => (w i.castSucc, w i.succ))
       (T := S ×ˢ S) (fun i => mem_product.mpr (hS i)) (fun ab => p ab.1 ab.2)).symm
 
-/-- **Words with the same transition counts have the same product of transition weights.** This is
-`prod_transitionCount` with the index set eliminated: the two words are compared through the common
-`Finset` of letters they use. -/
+/-- *Words with the same transition counts have the same product of transition weights.* This is
+{name}`prod_transitionCount` with the index set eliminated: the two words are compared through the
+common {name}`Finset` of letters they use. -/
 theorem prod_eq_of_transitionCount_eq {M : Type*} [CommMonoid M] {n : ℕ} {u v : Fin (n + 1) → α}
     (h : ∀ a b, transitionCount u a b = transitionCount v a b) (p : α → α → M) :
     ∏ i : Fin n, p (u i.castSucc) (u i.succ) = ∏ i : Fin n, p (v i.castSucc) (v i.succ) := by

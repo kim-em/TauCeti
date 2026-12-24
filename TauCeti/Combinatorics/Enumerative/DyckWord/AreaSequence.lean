@@ -8,54 +8,60 @@ module
 public import Mathlib.Combinatorics.Enumerative.Composition
 public import Mathlib.Combinatorics.Enumerative.DyckWord
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Area sequences of Dyck paths
 
-A Dyck path of size `n` is a lattice path from `(0, 0)` to `(n, n)` with North and East unit
+A Dyck path of size $`n` is a lattice path from $`(0, 0)` to $`(n, n)` with North and East unit
 steps that never goes below the diagonal. Reading its North steps from the bottom row up, the
-*area* of row `j` is the number of full cells of that row lying between the path and the diagonal.
-The resulting **area sequence** `(a 0, …, a (n - 1))` satisfies `a 0 = 0` and
-`a (j + 1) ≤ a j + 1`, and every such sequence comes from exactly one Dyck path. Area sequences
+_area_ of row $`j` is the number of full cells of that row lying between the path and the diagonal.
+The resulting *area sequence* $`(a 0, \ldots, a (n - 1))` satisfies $`a(0) = 0` and
+$`a (j + 1) \le a j + 1`, and every such sequence comes from exactly one Dyck path. Area sequences
 are the native carrier for the statistics of parking functions on Dyck paths: the area, the
 columns of the North steps, the touch points with the diagonal and the attack relation used to
-define `dinv` are all read off them.
+define $`\operatorname{dinv}` are all read off them.
 
-This file defines area sequences, `TauCeti.DyckArea n`, and identifies them with Mathlib's Dyck
-words of semilength `n`, North steps being `U` and East steps `D`.
+This file defines area sequences, {forward_lean}`TauCeti.DyckArea n`, and identifies them with
+Mathlib's Dyck words of semilength $`n`, North steps being $`U` and East steps $`D`.
 
 ## Main definitions
 
-* `TauCeti.DyckArea n`: sequences `a : Fin n → ℕ` with `a 0 = 0` and `a (j + 1) ≤ a j + 1`.
-* `TauCeti.DyckArea.toDyckWord`, `TauCeti.DyckArea.ofDyckWord`: the two directions of the
-  correspondence with Dyck words, bundled as `TauCeti.DyckArea.equivDyckWord`.
-* `TauCeti.DyckArea.area`: the area `∑ j, a j` of the path.
-* `TauCeti.DyckArea.coarea`: the column `j - a j` of the `j`-th North step.
-* `TauCeti.DyckArea.touchComposition`: the composition of `n` cut at the rows of area `0`.
+* {forward_lean}`TauCeti.DyckArea n`: sequences $`a` of type {forward_lean}`Fin n → ℕ` with
+  $`a(0) = 0` and $`a (j + 1) \le a j + 1`.
+* {forward}`TauCeti.DyckArea.toDyckWord`, {forward}`TauCeti.DyckArea.ofDyckWord`: the two directions
+  of the correspondence with Dyck words, bundled as {forward}`TauCeti.DyckArea.equivDyckWord`.
+* {forward}`TauCeti.DyckArea.area`: the area $`\sum_j a(j)` of the path.
+* {forward}`TauCeti.DyckArea.coarea`: the column $`j - a(j)` of the $`j`-th North step.
+* {forward}`TauCeti.DyckArea.touchComposition`: the composition of $`n` cut at the rows of area
+  $`0`.
 
 ## Main results
 
-* `TauCeti.DyckArea.ofDyckWord_apply`: the area of row `j` is `j` minus the number of East steps
-  before the `j`-th North step, that is, the height of the path just before that step.
-* `TauCeti.DyckArea.coarea_ofDyckWord`: the coarea `j - a j` is the number of East steps before
-  the `j`-th North step.
-* `TauCeti.DyckArea.card_eq_catalan`: there are `catalan n` area sequences of size `n`.
-* `TauCeti.DyckArea.mem_touchComposition_boundaries_ofDyckWord`: the boundaries of the touch
-  composition are exactly the diagonal points `(k, k)` visited by the path.
+* {forward}`TauCeti.DyckArea.ofDyckWord_apply`: the area of row $`j` is $`j` minus the number of
+  East steps before the $`j`-th North step, that is, the height of the path just before that step.
+* {forward}`TauCeti.DyckArea.coarea_ofDyckWord`: the coarea $`j - a(j)` is the number of East steps
+  before the $`j`-th North step.
+* {forward}`TauCeti.DyckArea.card_eq_catalan`: there are {forward_lean}`catalan n` area sequences of
+  size $`n`.
+* {forward}`TauCeti.DyckArea.mem_touchComposition_boundaries_ofDyckWord`: the boundaries of the
+  touch composition are exactly the diagonal points $`(k, k)` visited by the path.
 
 ## Implementation notes
 
-The correspondence is computed on lists. Starting at height `h`, the path with row areas
-`a :: l` first descends `h - a` East steps to height `a` and then takes a North step; conversely
-the area sequence of a word records the height before each `U`. The heights in between are the
+The correspondence is computed on lists. Starting at height $`h`, the path with row areas
+$`a :: l` first descends $`h - a` East steps to height $`a` and then takes a North step; conversely
+the area sequence of a word records the height before each $`U`. The heights in between are the
 only bookkeeping, and both inverse identities are proved by induction on the list with the
 starting height generalised.
 
 ## References
 
-* E. Carlsson and A. Mellit, *A proof of the shuffle conjecture*, J. Amer. Math. Soc. 31 (2018),
+* E. Carlsson and A. Mellit, _A proof of the shuffle conjecture_, J. Amer. Math. Soc. 31 (2018),
   arXiv:1508.06239, §2.2 (area sequences, coarea and touch points).
-* J. Haglund, *The q,t-Catalan numbers and the space of diagonal harmonics*, AMS University
+* J. Haglund, _The q,t-Catalan numbers and the space of diagonal harmonics_, AMS University
   Lecture Series 41 (2008), Chapter 1 (area sequences of Dyck paths).
 -/
 
@@ -65,14 +71,14 @@ open List DyckStep
 
 namespace TauCeti
 
-/-- An **area sequence** of size `n`: the areas `a j` of the rows of a Dyck path of size `n`,
-read from the bottom row up. The bottom row has area `0`, and each row has at most one more full
-cell than the row below it. These sequences are in bijection with Dyck paths
-(`TauCeti.DyckArea.equivDyckWord`). -/
+/-- An *area sequence* of size {lean}`n`: the areas $`a(j)` of the rows of a Dyck path of size
+{lean}`n`, read from the bottom row up. The bottom row has area $`0`, and each row has at most one
+more full cell than the row below it. These sequences are in bijection with Dyck paths
+({forward}`TauCeti.DyckArea.equivDyckWord`). -/
 structure DyckArea (n : ℕ) where
   /-- The area of each row, from the bottom row up. -/
   toFun : Fin n → ℕ
-  /-- The bottom row has area `0`. -/
+  /-- The bottom row has area $`0`. -/
   toFun_eq_zero' : ∀ j : Fin n, j.val = 0 → toFun j = 0
   /-- Each row has at most one more full cell than the row below it. -/
   toFun_le_add_one' : ∀ i j : Fin n, j.val = i.val + 1 → toFun j ≤ toFun i + 1
@@ -81,25 +87,25 @@ namespace DyckArea
 
 /-! ### List-level correspondence -/
 
-/-- The steps of the path whose remaining North steps have row areas `l`, starting at height `h`
-just after a North step (or at the origin, with `h = 0`). -/
+/-- The steps of the path whose remaining North steps have row areas $`l`, starting at height $`h`
+just after a North step (or at the origin, with $`h = 0`). -/
 private def stepsFrom : ℕ → List ℕ → List DyckStep
   | h, [] => replicate h D
   | h, a :: l => replicate (h - a) D ++ U :: stepsFrom (a + 1) l
 
-/-- The heights just before the `U` steps of `s`, started at height `h`. -/
+/-- The heights just before the {name}`U` steps of $`s`, started at height $`h`. -/
 private def heightsFrom : ℕ → List DyckStep → List ℕ
   | _, [] => []
   | h, U :: s => h :: heightsFrom (h + 1) s
   | h, D :: s => heightsFrom (h - 1) s
 
-/-- The list `l` is a valid sequence of row areas after height `h`: its first entry is at most
-`h` and each entry is at most one more than its predecessor. -/
+/-- The list $`l` is a valid sequence of row areas after height $`h`: its first entry is at most
+$`h` and each entry is at most one more than its predecessor. -/
 private def ValidFrom : ℕ → List ℕ → Prop
   | _, [] => True
   | h, a :: l => a ≤ h ∧ ValidFrom (a + 1) l
 
-/-- The path `s`, started at height `h`, never goes below height `0`. -/
+/-- The path {lean}`s`, started at height {lean}`h`, never goes below height $`0`. -/
 private def StaysNonneg (h : ℕ) (s : List DyckStep) : Prop :=
   ∀ i, (s.take i).count D ≤ (s.take i).count U + h
 
@@ -245,11 +251,11 @@ theorem toFun_eq_coe (a : DyckArea n) : a.toFun = ⇑a :=
 instance : DecidableEq (DyckArea n) := fun a b =>
   decidable_of_iff (⇑a = ⇑b) DFunLike.coe_fn_eq
 
-/-- The bottom row of a Dyck path has area `0`. -/
+/-- The bottom row of a Dyck path has area $`0`. -/
 theorem apply_eq_zero_of_val_eq_zero (a : DyckArea n) {j : Fin n} (hj : j.val = 0) : a j = 0 :=
   a.toFun_eq_zero' j hj
 
-/-- The bottom row of a nonempty Dyck path has area `0`. -/
+/-- The bottom row of a nonempty Dyck path has area $`0`. -/
 @[simp]
 theorem apply_zero (a : DyckArea (n + 1)) : a 0 = 0 :=
   a.apply_eq_zero_of_val_eq_zero rfl
@@ -259,7 +265,7 @@ theorem apply_le_apply_add_one (a : DyckArea n) {i j : Fin n} (hij : j.val = i.v
     a j ≤ a i + 1 :=
   a.toFun_le_add_one' i j hij
 
-/-- Row `j` of a Dyck path has at most `j` full cells. -/
+/-- Row {lean}`j` of a Dyck path has at most {lean}`j` full cells. -/
 theorem apply_le (a : DyckArea n) (j : Fin n) : a j ≤ j := by
   obtain ⟨j, hj⟩ := j
   induction j with
@@ -281,9 +287,10 @@ private theorem validFrom_ofFn (a : DyckArea n) : ValidFrom 0 (List.ofFn a) := b
   · simp only [List.getElem_ofFn]
     exact a.apply_le_apply_add_one rfl
 
-/-- The Dyck word of an area sequence: North steps are `U` and East steps are `D`, and the path
-is at height `a j` just before its `j`-th `U` step (`TauCeti.DyckArea.ofDyckWord_toDyckWord`,
-`TauCeti.DyckArea.ofDyckWord_apply`). -/
+/-- The Dyck word of an area sequence: North steps are {name}`U` and East steps are {name}`D`, and
+the path is at height $`a(j)` just before its $`j`-th {name}`U` step
+({forward}`TauCeti.DyckArea.ofDyckWord_toDyckWord`, {forward}`TauCeti.DyckArea.ofDyckWord_apply`).
+-/
 def toDyckWord (a : DyckArea n) : DyckWord where
   toList := stepsFrom 0 (List.ofFn a)
   count_U_eq_count_D := by rw [count_U_stepsFrom, count_D_stepsFrom a.validFrom_ofFn]; rfl
@@ -314,8 +321,9 @@ private theorem length_heightsFrom_toList (p : DyckWord) :
     (heightsFrom 0 p.toList).length = p.semilength := by
   rw [length_heightsFrom, DyckWord.semilength]
 
-/-- The area sequence of a Dyck word `p` of semilength `n`: the area of row `j` is the height of
-the path just before its `j`-th `U` step (`TauCeti.DyckArea.ofDyckWord_apply`). -/
+/-- The area sequence of a Dyck word {lean}`p` of semilength {lean}`n`: the area of row $`j` is the
+height of the path just before its $`j`-th {name}`U` step
+({forward}`TauCeti.DyckArea.ofDyckWord_apply`). -/
 def ofDyckWord (p : DyckWord) (hp : p.semilength = n) : DyckArea n where
   toFun j := (heightsFrom 0 p.toList)[j.val]'(by rw [length_heightsFrom_toList, hp]; exact j.isLt)
   toFun_eq_zero' j hj := by
@@ -354,7 +362,7 @@ theorem toDyckWord_injective : Function.Injective (toDyckWord : DyckArea n → D
 theorem toDyckWord_inj {a b : DyckArea n} : a.toDyckWord = b.toDyckWord ↔ a = b :=
   toDyckWord_injective.eq_iff
 
-/-- Area sequences of size `n` correspond to Dyck words of semilength `n`. -/
+/-- Area sequences of size {lean}`n` correspond to Dyck words of semilength {lean}`n`. -/
 def equivDyckWord (n : ℕ) : DyckArea n ≃ {p : DyckWord // p.semilength = n} where
   toFun a := ⟨a.toDyckWord, a.semilength_toDyckWord⟩
   invFun p := ofDyckWord p.val p.property
@@ -374,12 +382,12 @@ theorem equivDyckWord_symm_apply (p : {p : DyckWord // p.semilength = n}) :
 instance : Fintype (DyckArea n) :=
   Fintype.ofEquiv _ (equivDyckWord n).symm
 
-/-- There are `catalan n` area sequences of size `n`. -/
+/-- There are {lean}`catalan n` area sequences of size {lean}`n`. -/
 theorem card_eq_catalan (n : ℕ) : Fintype.card (DyckArea n) = catalan n := by
   rw [Fintype.card_congr (equivDyckWord n), DyckWord.card_dyckWord_semilength_eq_catalan]
 
-/-- The position of the `j`-th `U` step of a Dyck word of semilength `n`, with the number of `U`
-steps before it. -/
+/-- The position of the {lean}`j`-th {name}`U` step of a Dyck word of semilength {lean}`n`, with the
+number of {name}`U` steps before it. -/
 private theorem idxOfNth_U (p : DyckWord) (hp : p.semilength = n) (j : Fin n) :
     p.toList.idxOfNth U j < p.toList.length ∧
       (p.toList.take (p.toList.idxOfNth U j)).count U = j := by
@@ -387,8 +395,8 @@ private theorem idxOfNth_U (p : DyckWord) (hp : p.semilength = n) (j : Fin n) :
   exact ⟨idxOfNth_lt_length_of_lt_count hj,
     countBefore_eq_count_take.symm.trans (countBefore_idxOfNth_of_lt_count hj)⟩
 
-/-- The area of row `j` of a Dyck word is the height of the path just before its `j`-th `U`
-step: `j` minus the number of `D` steps before it. -/
+/-- The area of row {lean}`j` of a Dyck word is the height of the path just before its {lean}`j`-th
+{name}`U` step: {lean}`j` minus the number of {name}`D` steps before it. -/
 theorem ofDyckWord_apply (p : DyckWord) (hp : p.semilength = n) (j : Fin n) :
     ofDyckWord p hp j = j - (p.toList.take (p.toList.idxOfNth U j)).count D := by
   obtain ⟨hi, hc⟩ := idxOfNth_U p hp j
@@ -405,8 +413,9 @@ def area (a : DyckArea n) : ℕ :=
 theorem area_def (a : DyckArea n) : a.area = ∑ j, a j :=
   (rfl)
 
-/-- The coarea of row `j`: the column `j - a j` of the `j`-th North step of the Dyck path, that is,
-the number of East steps before it (`TauCeti.DyckArea.coarea_ofDyckWord`). -/
+/-- The coarea of row {lean}`j`: the column {lean}`j - a j` of the {lean}`j`-th North step of the
+Dyck path, that is, the number of East steps before it
+({forward}`TauCeti.DyckArea.coarea_ofDyckWord`). -/
 def coarea (a : DyckArea n) (j : Fin n) : ℕ :=
   j - a j
 
@@ -419,7 +428,8 @@ theorem apply_add_coarea (a : DyckArea n) (j : Fin n) : a j + a.coarea j = j := 
   rw [coarea_def]
   omega
 
-/-- The coarea of row `j` of a Dyck word is the number of `D` steps before its `j`-th `U` step. -/
+/-- The coarea of row {lean}`j` of a Dyck word is the number of {name}`D` steps before its
+{lean}`j`-th {name}`U` step. -/
 theorem coarea_ofDyckWord (p : DyckWord) (hp : p.semilength = n) (j : Fin n) :
     (ofDyckWord p hp).coarea j = (p.toList.take (p.toList.idxOfNth U j)).count D := by
   have hD := p.count_D_le_count_U (p.toList.idxOfNth U j)
@@ -438,8 +448,8 @@ theorem coarea_monotone (a : DyckArea n) : Monotone a.coarea := by
     simp only [coarea_def, Fin.val_succ, Fin.val_castSucc] at h₁ h₂ ⊢
     omega
 
-/-- The area and the coareas of a Dyck path of size `n` add up to `n * (n - 1) / 2`, the number of
-cells of the `n × n` square lying strictly above the diagonal. -/
+/-- The area and the coareas of a Dyck path of size {lean}`n` add up to $`n \cdot (n - 1) / 2`, the
+number of cells of the $`n \times n` square lying strictly above the diagonal. -/
 theorem area_add_sum_coarea (a : DyckArea n) :
     a.area + ∑ j, a.coarea j = n * (n - 1) / 2 := by
   rw [area_def, ← Finset.sum_add_distrib, ← Finset.sum_range_id]
@@ -448,7 +458,7 @@ theorem area_add_sum_coarea (a : DyckArea n) :
 
 /-! ### Touch points -/
 
-/-- The boundaries of the touch composition: `n`, together with the rows of area `0`. -/
+/-- The boundaries of the touch composition: {lean}`n`, together with the rows of area $`0`. -/
 private def touchCompositionAsSet (a : DyckArea n) : CompositionAsSet n where
   boundaries := insert (Fin.last n) ((Finset.univ.filter fun j => a j = 0).map Fin.castSuccEmb)
   zero_mem := by
@@ -459,10 +469,11 @@ private def touchCompositionAsSet (a : DyckArea n) : CompositionAsSet n where
       simp
   getLast_mem := Finset.mem_insert_self _ _
 
-/-- The **touch composition** of a Dyck path of size `n`: the composition of `n` whose blocks are
-the gaps between the successive rows of area `0`, that is, between the successive points where
-the path touches the diagonal (`TauCeti.DyckArea.mem_touchComposition_boundaries_ofDyckWord`).
-For `n = 0` it is the empty composition. -/
+/-- The *touch composition* of a Dyck path of size {lean}`n`: the composition of {lean}`n` whose
+blocks are the gaps between the successive rows of area $`0`, that is, between the successive points
+where the path touches the diagonal
+({forward}`TauCeti.DyckArea.mem_touchComposition_boundaries_ofDyckWord`). For $`n = 0` it is the
+empty composition. -/
 def touchComposition (a : DyckArea n) : Composition n :=
   a.touchCompositionAsSet.toComposition
 
@@ -476,7 +487,7 @@ theorem castSucc_mem_touchComposition_boundaries (a : DyckArea n) (j : Fin n) :
     j.castSucc ∈ a.touchComposition.boundaries ↔ a j = 0 := by
   simp [touchComposition_boundaries, Fin.castSucc_ne_last]
 
-/-- The touch composition has one block for each row of area `0`. -/
+/-- The touch composition has one block for each row of area $`0`. -/
 theorem length_touchComposition (a : DyckArea n) :
     a.touchComposition.length = (Finset.univ.filter fun j => a j = 0).card := by
   have h := a.touchComposition.card_boundaries_eq_succ_length
@@ -484,8 +495,9 @@ theorem length_touchComposition (a : DyckArea n) :
     Finset.card_map] at h
   omega
 
-/-- Row `j` of a Dyck word has area `0` exactly when the path visits the diagonal point `(j, j)`,
-that is, some prefix of the word has `j` steps `U` and `j` steps `D`. -/
+/-- Row {lean}`j` of a Dyck word has area $`0` exactly when the path visits the diagonal point
+$`(j, j)`, that is, some prefix of the word has {lean}`j` steps {name}`U` and {lean}`j` steps
+{name}`D`. -/
 theorem ofDyckWord_eq_zero_iff (p : DyckWord) (hp : p.semilength = n) (j : Fin n) :
     ofDyckWord p hp j = 0 ↔
       ∃ i, (p.toList.take i).count U = j ∧ (p.toList.take i).count D = j := by
@@ -513,9 +525,9 @@ theorem ofDyckWord_eq_zero_iff (p : DyckWord) (hp : p.semilength = n) (j : Fin n
       exact idxOfNth_countBefore_of_lt_length_of_beq (h := hi) (by simp [hstep])
     rw [ofDyckWord_apply, hidx, hD, Nat.sub_self]
 
-/-- The boundaries of the touch composition of a Dyck word are exactly the diagonal points
-`(k, k)` visited by the path, that is, the `k` for which some prefix of the word has `k` steps `U`
-and `k` steps `D`. -/
+/-- The boundaries of the touch composition of a Dyck word are exactly the diagonal points $`(k, k)`
+visited by the path, that is, the {lean}`k` for which some prefix of the word has {lean}`k` steps
+{name}`U` and {lean}`k` steps {name}`D`. -/
 theorem mem_touchComposition_boundaries_ofDyckWord (p : DyckWord) (hp : p.semilength = n)
     (k : Fin (n + 1)) :
     k ∈ (ofDyckWord p hp).touchComposition.boundaries ↔

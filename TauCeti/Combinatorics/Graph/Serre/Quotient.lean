@@ -7,49 +7,59 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Aut
 public import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a Serre graph by a group action without inversions
 
-Let a group `G` act on a Serre graph `Γ` through a homomorphism `φ : G →* Γ.Aut`. The action is
-*without inversions* when no element maps a dart to its reverse. In that case the orbits of
-vertices and the orbits of darts form a Serre graph `Γ.quotient φ hφ`, the quotient graph
-`G \ Γ`: the source and the reversal of an orbit of darts are computed on representatives, and
-the reversal has no fixed orbit exactly because there are no inversions.
+Let a group $`G` act on a Serre graph $`\Gamma`
+through a homomorphism $`\varphi : G \to \operatorname{Aut}(\Gamma)`. The action
+is _without inversions_ when no element maps a dart to its reverse. In that case the orbits of
+vertices and the orbits of darts form a Serre graph {forward}`TauCeti.SerreGraph.quotient` Γ φ hφ,
+the quotient graph $`G \backslash \Gamma`: the source and the reversal of an orbit of darts are
+computed on representatives, and the reversal has no fixed orbit exactly because there are no
+inversions.
 
-The projection `Γ.quotientMap φ hφ` is a morphism of Serre graphs which is surjective on vertices
-and on darts, whose fibres are the orbits, and which is invariant under the action. It is
-universal with this property: an invariant morphism out of `Γ` factors uniquely through it
-(`SerreGraph.quotientLift`, `SerreGraph.quotient_hom_ext`), and invariant functions on vertices
-or on darts descend to the quotient (`SerreGraph.quotientLiftV`, `SerreGraph.quotientLiftE`).
-Darts lift along the projection with a prescribed source, so the projection is surjective on the
-stars of vertices, and the quotient of a connected graph is connected.
+The projection {forward}`TauCeti.SerreGraph.quotientMap` Γ φ hφ is a morphism of Serre graphs which
+is surjective on vertices and on darts, whose fibres are the orbits, and which is invariant under
+the action. It is universal with this property: an invariant morphism out of $`\Gamma` factors
+uniquely through it ({forward (full := TauCeti.SerreGraph.quotientLift)}`SerreGraph.quotientLift`,
+{forward (full := TauCeti.SerreGraph.quotient_hom_ext)}`SerreGraph.quotient_hom_ext`), and invariant
+functions on vertices or on darts descend to the quotient
+({forward (full := TauCeti.SerreGraph.quotientLiftV)}`SerreGraph.quotientLiftV`,
+{forward (full := TauCeti.SerreGraph.quotientLiftE)}`SerreGraph.quotientLiftE`). Darts lift along
+the projection with a prescribed source, so the projection is surjective on the stars of vertices,
+and the quotient of a connected graph is connected.
 
 The hypothesis on inversions cannot be dropped: a morphism of Serre graphs invariant under an
 automorphism forces that automorphism to invert no dart
-(`SerreGraph.Aut.smul_ne_rev_of_comp_toHom_eq`).
+({name (full := TauCeti.SerreGraph.Aut.smul_ne_rev_of_comp_toHom_eq)}`SerreGraph.Aut.smul_ne_rev_of_comp_toHom_eq`).
 
 In Bass–Serre theory, a group acting without inversions on a tree has the quotient graph as the
-underlying graph of its quotient graph of groups; for a `G`-tree `T` the construction applies to
-the action homomorphism `T.action`, which has no inversions.
+underlying graph of its quotient graph of groups; for a $`G`-tree $`T` the construction applies to
+the action homomorphism $`\operatorname{action}(T)`, which has no inversions.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.quotient`: the quotient graph of an action without inversions.
-* `TauCeti.SerreGraph.quotientMap`: the projection onto the quotient graph.
-* `TauCeti.SerreGraph.quotientMap_mapV_eq_iff`, `TauCeti.SerreGraph.quotientMap_mapE_eq_iff`,
-  `TauCeti.SerreGraph.quotientMap_mapV_preimage_singleton`,
-  `TauCeti.SerreGraph.quotientMap_mapE_preimage_singleton`: the fibres of the projection are the
-  orbits.
-* `TauCeti.SerreGraph.quotientLiftV`, `TauCeti.SerreGraph.quotientLiftE`: invariant functions on
-  vertices and on darts descend to the quotient graph.
-* `TauCeti.SerreGraph.quotientLift`: the morphism induced on the quotient by an invariant
+* {forward}`TauCeti.SerreGraph.quotient`: the quotient graph of an action without inversions.
+* {forward}`TauCeti.SerreGraph.quotientMap`: the projection onto the quotient graph.
+* {forward}`TauCeti.SerreGraph.quotientMap_mapV_eq_iff`,
+  {forward}`TauCeti.SerreGraph.quotientMap_mapE_eq_iff`,
+  {forward}`TauCeti.SerreGraph.quotientMap_mapV_preimage_singleton`,
+  {forward}`TauCeti.SerreGraph.quotientMap_mapE_preimage_singleton`: the fibres of the projection
+  are the orbits.
+* {forward}`TauCeti.SerreGraph.quotientLiftV`, {forward}`TauCeti.SerreGraph.quotientLiftE`:
+  invariant functions on vertices and on darts descend to the quotient graph.
+* {forward}`TauCeti.SerreGraph.quotientLift`: the morphism induced on the quotient by an invariant
   morphism.
-* `TauCeti.SerreGraph.exists_quotientMap_mapE_eq_of_src_eq`: lifting of darts with a given source.
+* {forward}`TauCeti.SerreGraph.exists_quotientMap_mapE_eq_of_src_eq`: lifting of darts with a given
+  source.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §3.1 (quotient graphs); the quotient graph of groups of an
+* J.-P. Serre, _Trees_, Chapter I, §3.1 (quotient graphs); the quotient graph of groups of an
   action on a tree, which this construction underlies, is Chapter I, §5.4.
 * I. Kapovich, R. Weidmann and A. Myasnikov, *Foldings, graphs of groups and the membership
   problem*, Internat. J. Algebra Comput. 15 (2005), §2, Proposition 2.6 (the same application).
@@ -66,9 +76,9 @@ variable {G : Type*} [Group G] (Γ : SerreGraph.{u, v}) (φ : G →* Γ.Aut)
   (hφ : ∀ (g : G) (e : Γ.E), φ g • e ≠ Γ.rev e)
 
 /-- The quotient graph of a Serre graph by a group acting without inversions. Its vertices are the
-orbits of vertices and its darts are the orbits of darts, for the actions of `G` through `φ`; the
-source and the reverse of an orbit of darts are the orbits of the source and of the reverse of any
-of its members. -/
+orbits of vertices and its darts are the orbits of darts, for the actions of {lean}`G` through
+{lean}`φ`; the source and the reverse of an orbit of darts are the orbits of the source and of the
+reverse of any of its members. -/
 def quotient : SerreGraph.{u, v} where
   V := @MulAction.orbitRel.Quotient G Γ.V _ (MulAction.compHom Γ.V φ)
   E := @MulAction.orbitRel.Quotient G Γ.E _ (MulAction.compHom Γ.E φ)
@@ -165,8 +175,8 @@ theorem quotientMap_mapE_injective_iff :
     obtain ⟨g, rfl⟩ := quotientMap_mapE_eq_iff.mp hef
     exact (h g e).symm⟩
 
-/-- A dart of the quotient graph issuing from the orbit of a vertex `a` is the orbit of a dart
-issuing from `a`: the projection is surjective on the stars of vertices. -/
+/-- A dart of the quotient graph issuing from the orbit of a vertex {lean}`a` is the orbit of a dart
+issuing from {lean}`a`: the projection is surjective on the stars of vertices. -/
 theorem exists_quotientMap_mapE_eq_of_src_eq {y : (Γ.quotient φ hφ).E} {a : Γ.V}
     (h : (Γ.quotient φ hφ).src y = (Γ.quotientMap φ hφ).mapV a) :
     ∃ e : Γ.E, Γ.src e = a ∧ (Γ.quotientMap φ hφ).mapE e = y := by
@@ -175,8 +185,8 @@ theorem exists_quotientMap_mapE_eq_of_src_eq {y : (Γ.quotient φ hφ).E} {a : �
   obtain ⟨g, rfl⟩ := quotientMap_mapV_eq_iff.mp h
   exact ⟨φ g • e, Aut.src_smul (φ g) e, quotientMap_mapE_smul g e⟩
 
-/-- A dart of the quotient graph ending at the orbit of a vertex `a` is the orbit of a dart
-ending at `a`. -/
+/-- A dart of the quotient graph ending at the orbit of a vertex {lean}`a` is the orbit of a dart
+ending at {lean}`a`. -/
 theorem exists_quotientMap_mapE_eq_of_tgt_eq {y : (Γ.quotient φ hφ).E} {a : Γ.V}
     (h : (Γ.quotient φ hφ).tgt y = (Γ.quotientMap φ hφ).mapV a) :
     ∃ e : Γ.E, Γ.tgt e = a ∧ (Γ.quotientMap φ hφ).mapE e = y := by
@@ -320,7 +330,7 @@ theorem quotientMap_one_mapE_bijective
 
 /-- When the group fixes every vertex and every dart, the identity induces a morphism from the
 quotient graph back to the graph which is a right inverse of the projection; it is a left inverse
-by `SerreGraph.quotientLift_comp_quotientMap`. -/
+by {name}`SerreGraph.quotientLift_comp_quotientMap`. -/
 theorem quotientMap_comp_quotientLift_id
     (hf : ∀ g : G, Hom.comp (Hom.id Γ) (φ g).toHom = Hom.id Γ) :
     Hom.comp (Γ.quotientMap φ hφ) (quotientLift hφ (Hom.id Γ) hf) = Hom.id (Γ.quotient φ hφ) := by

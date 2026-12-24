@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Matching.Hall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hall's theorem for finite bipartite multigraphs
@@ -15,21 +18,21 @@ correspondence between ordinary matchings and unit-capacitated matchings, it tra
 capacitated Kőnig–Ore formula and Hall theorem to ordinary matchings while retaining parallel edge
 identities.
 
-For a bipartition with sides `L` and `R`, the resulting Kőnig–Ore formula gives a matching `M`
-and `S ⊆ L` such that `|M| + |S| = |L| + |N(S)|`. Hall's theorem says that a matching saturating
-`L` exists exactly when `|S| ≤ |N(S)|` for every `S ⊆ L`.
+For a bipartition with sides $`L` and $`R`, the resulting Kőnig–Ore formula gives a matching $`M`
+and $`S \subseteq L` such that $`|M| + |S| = |L| + |N(S)|`. Hall's theorem says that a matching
+saturating $`L` exists exactly when $`|S| \le |N(S)|` for every $`S \subseteq L`.
 
 ## Main results
 
-* `Graph.IsBipartition.exists_isMatching_card_add_card_eq`: the ordinary Kőnig–Ore formula.
-* `Graph.IsBipartition.isGreatest_card_isMatching`: the numerical deficiency formula.
-* `Graph.IsBipartition.exists_isMatching_saturating_left_iff`: Hall's theorem for finite
+* {forward}`Graph.IsBipartition.exists_isMatching_card_add_card_eq`: the ordinary Kőnig–Ore formula.
+* {forward}`Graph.IsBipartition.isGreatest_card_isMatching`: the numerical deficiency formula.
+* {forward}`Graph.IsBipartition.exists_isMatching_saturating_left_iff`: Hall's theorem for finite
   bipartite multigraphs.
 
 ## References
 
-* P. Hall, *On representatives of subsets*, J. London Math. Soc. 10 (1935).
-* Ø. Ore, *Graphs and matching theorems*, Duke Math. J. 22 (1955).
+* P. Hall, _On representatives of subsets_, J. London Math. Soc. 10 (1935).
+* Ø. Ore, _Graphs and matching theorems_, Duke Math. J. 22 (1955).
 -/
 
 public section
@@ -48,8 +51,8 @@ variable [Finite E(G)]
 
 namespace IsMatching
 
-/-- The Kőnig–Ore inequality for ordinary matchings. If `M` is a matching and `S ⊆ L`, then
-`|M| + |S| ≤ |L| + |N(S)|`. -/
+/-- The Kőnig–Ore inequality for ordinary matchings. If {lean}`M` is a matching and
+$`S \subseteq L`, then $`|M| + |S| \le |L| + |N(S)|`. -/
 theorem card_add_card_le {M : Finset E(G)} (hM : G.IsMatching (M : Set E(G)))
     (hLR : G.IsBipartition L R) {S : Finset V(G)} (hS : S ⊆ L) :
     M.card + S.card ≤ L.card + (G.neighborsIn S R).card := by
@@ -62,8 +65,8 @@ end IsMatching
 
 namespace IsBipartition
 
-/-- The ordinary Kőnig–Ore formula for finite bipartite multigraphs. There are a matching `M`
-and a set `S ⊆ L` attaining `|M| + |S| = |L| + |N(S)|`. -/
+/-- The ordinary Kőnig–Ore formula for finite bipartite multigraphs. There are a matching $`M`
+and a set $`S \subseteq L` attaining $`|M| + |S| = |L| + |N(S)|`. -/
 theorem exists_isMatching_card_add_card_eq (hLR : G.IsBipartition L R) :
     ∃ (M : Finset E(G)) (S : Finset V(G)), G.IsMatching (M : Set E(G)) ∧ S ⊆ L ∧
       M.card + S.card = L.card + (G.neighborsIn S R).card := by
@@ -74,7 +77,7 @@ theorem exists_isMatching_card_add_card_eq (hLR : G.IsBipartition L R) :
   exact ⟨M, S, hM, hS, by simpa [hMcard] using hxS⟩
 
 /-- The numerical Kőnig–Ore deficiency formula. The greatest size of an ordinary matching is
-`|L| - max_{S ⊆ L} (|S| - |N(S)|)`. -/
+$`|L| - \max_{S \subseteq L} (|S| - |N(S)|)`. -/
 theorem isGreatest_card_isMatching (hLR : G.IsBipartition L R) :
     IsGreatest {n | ∃ M : Finset E(G), G.IsMatching (M : Set E(G)) ∧ M.card = n}
       (L.card - L.powerset.sup fun S ↦ S.card - (G.neighborsIn S R).card) := by
@@ -94,8 +97,9 @@ theorem isGreatest_card_isMatching (hLR : G.IsBipartition L R) :
   rw [← hvalues]
   simpa using hLR.isGreatest_sum_isCapacitatedMatching (fun _ ↦ 1)
 
-/-- **Hall's theorem for finite bipartite multigraphs.** There is an ordinary matching incident
-to every vertex of `L` if and only if every `S ⊆ L` has at least `|S|` neighbours in `R`. -/
+/-- *Hall's theorem for finite bipartite multigraphs.* There is an ordinary matching incident to
+every vertex of {lean}`L` if and only if every $`S \subseteq L` has at least $`|S|` neighbours in
+{lean}`R`. -/
 theorem exists_isMatching_saturating_left_iff (hLR : G.IsBipartition L R) :
     (∃ M : Finset E(G), G.IsMatching (M : Set E(G)) ∧
         ∀ y ∈ L, ∃ e ∈ M, G.Inc e y) ↔

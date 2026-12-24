@@ -11,63 +11,84 @@ public import Mathlib.Order.Lattice
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tetrahedral lattice, bounded space-time parity lattice, and sections
 
-Combinatorial associativity of hive counts excavates a regular tetrahedron `Δ³ₙ` of edge length `n`
-from its two input faces to its two output faces. This file constructs both lattice models of that
-geometry and the exact dictionary between them:
+Combinatorial associativity of hive counts excavates a regular tetrahedron $`\Delta^3_n` of edge
+length $`n` from its two input faces to its two output faces. This file constructs both lattice
+models of that geometry and the exact dictionary between them:
 
-1. **Tetrahedral lattice and unit subdivision** (`TetraVertex`, `IsUpTetrahedron`,
-   `IsDownTetrahedron`, `IsUnitOctahedron`): nonnegative integer 4-tuples `(a, b, c, d)` of sum `n`,
-   with unit upward tetrahedra (`m + 1 = n`), unit octahedra (`m + 2 = n`), and unit downward
-   tetrahedra (`m + 3 = n`).
-2. **Bounded space-time parity lattice** (`SpaceTimePoint`, `IsAssociator`, `AssociatorPoint`):
-   Henriques–Kamnitzer's lattice `Lₙ = {(x, y, t) ∈ ℤ³ : 0 ≤ x, y ≤ n, x + y + t even}` and its
-   associator region `Aₙ = {|x - y| ≤ t ≤ n - |n - x - y|}`, identified with `TetraVertex n` via
-   `(a, b, c, d) ↦ (b + d, c + d, b + c)` (`TetraVertex.equivAssociator`).
-3. **Sections** (`Section`, `lowerSection`, `upperSection`): graphs `τ : [0, n]² → ℤ` in the
-   2-skeleton of `Lₙ` meeting every vertical line once, closed under time reversal and pointwise
-   `max`/`min`. The lower and upper associator sections `S(x, y) = |x - y|` and
-   `S'(x, y) = n - |n - x - y|` satisfy `S ≤ S'` with equality precisely along the four walls of
-   `[0, n]²` (`lowerSection_eq_upperSection_iff`).
+1. *Tetrahedral lattice and unit subdivision*
+   ({forward (full := TauCeti.Hive.Octahedron.TetraVertex)}`TetraVertex`,
+   {forward (full := TauCeti.Hive.Octahedron.IsUpTetrahedron)}`IsUpTetrahedron`,
+   {forward (full := TauCeti.Hive.Octahedron.IsDownTetrahedron)}`IsDownTetrahedron`,
+   {forward (full := TauCeti.Hive.Octahedron.IsUnitOctahedron)}`IsUnitOctahedron`): nonnegative
+   integer 4-tuples $`(a, b, c, d)` of sum $`n`, with unit upward tetrahedra ($`m + 1 = n`), unit
+   octahedra ($`m + 2 = n`), and unit downward tetrahedra ($`m + 3 = n`).
+2. *Bounded space-time parity lattice*
+   ({forward (full := TauCeti.Hive.Octahedron.SpaceTimePoint)}`SpaceTimePoint`,
+   {forward (full := TauCeti.Hive.Octahedron.SpaceTimePoint.IsAssociator)}`IsAssociator`,
+   {forward (full := TauCeti.Hive.Octahedron.AssociatorPoint)}`AssociatorPoint`):
+   Henriques–Kamnitzer's lattice
+   $`L_n = \{(x, y, t) \in \mathbb{Z}^3 : 0 \le x, y \le n,\ x + y + t \text{ even}\}` and its
+   associator region $`A_n = \{|x - y| \le t \le n - |n - x - y|\}`, identified with
+   {forward_lean (ns := TauCeti.Hive.Octahedron.Section)}`TetraVertex n` via
+   $`(a, b, c, d) \mapsto (b + d, c + d, b + c)`
+   ({forward (full := TauCeti.Hive.Octahedron.TetraVertex.equivAssociator)}`TetraVertex.equivAssociator`).
+3. *Sections* ({forward (full := TauCeti.Hive.Octahedron.Section)}`Section`,
+   {forward (full := TauCeti.Hive.Octahedron.lowerSection)}`lowerSection`,
+   {forward (full := TauCeti.Hive.Octahedron.upperSection)}`upperSection`): graphs
+   $`\tau : [0, n]^2 \to \mathbb{Z}` in the 2-skeleton of $`L_n` meeting every vertical line once,
+   closed under time reversal and pointwise {name}`max`/{name}`min`. The lower and upper associator
+   sections $`S(x, y) = |x - y|` and $`S'(x, y) = n - |n - x - y|` satisfy $`S \le S'` with equality
+   precisely along the four walls of $`[0, n]^2`
+   ({forward (full := TauCeti.Hive.Octahedron.lowerSection_eq_upperSection_iff)}`lowerSection_eq_upperSection_iff`).
 
 ## Main definitions
 
-* `TauCeti.Hive.Octahedron.TetraVertex`, `TauCeti.Hive.Octahedron.IsUpTetrahedron`,
-  `TauCeti.Hive.Octahedron.IsDownTetrahedron`, `TauCeti.Hive.Octahedron.IsUnitOctahedron`:
-  size-`n` tetrahedral lattice and its unit cells.
-* `TauCeti.Hive.Octahedron.SpaceTimePoint`, `TauCeti.Hive.Octahedron.AssociatorPoint`,
-  `TauCeti.Hive.Octahedron.TetraVertex.equivAssociator`: bounded parity lattice `Lₙ`, associator
-  region `Aₙ`, and tetrahedral coordinate equivalence.
-* `TauCeti.Hive.Octahedron.Section`, `TauCeti.Hive.Octahedron.lowerSection`,
-  `TauCeti.Hive.Octahedron.upperSection`: sections in the 2-skeleton and the lower/upper associator
-  sections `S`, `S'`.
+* {forward}`TauCeti.Hive.Octahedron.TetraVertex`,
+  {forward}`TauCeti.Hive.Octahedron.IsUpTetrahedron`,
+  {forward}`TauCeti.Hive.Octahedron.IsDownTetrahedron`,
+  {forward}`TauCeti.Hive.Octahedron.IsUnitOctahedron`: size-$`n` tetrahedral lattice and its unit
+  cells.
+* {forward}`TauCeti.Hive.Octahedron.SpaceTimePoint`,
+  {forward}`TauCeti.Hive.Octahedron.AssociatorPoint`,
+  {forward}`TauCeti.Hive.Octahedron.TetraVertex.equivAssociator`: bounded parity lattice $`L_n`,
+  associator region $`A_n`, and tetrahedral coordinate equivalence.
+* {forward}`TauCeti.Hive.Octahedron.Section`, {forward}`TauCeti.Hive.Octahedron.lowerSection`,
+  {forward}`TauCeti.Hive.Octahedron.upperSection`: sections in the 2-skeleton and the lower/upper
+  associator sections $`S`, $`S'`.
 
 ## Main results
 
-* `TauCeti.Hive.Octahedron.TetraVertex.equivAssociator`: `TetraVertex n ≃ AssociatorPoint n`.
-* `TauCeti.Hive.Octahedron.IsUnitOctahedron.exists_toSpaceTime_eq`: unit octahedra in `Δ³ₙ` map to
-  the six parity-lattice neighbours around an interior odd centre `(x*, y*, t*)`.
-* `TauCeti.Hive.Octahedron.lowerSection_eq_upperSection_iff`: `S(x, y) = S'(x, y)` iff `(x, y)` lies
-  on one of the four walls of `[0, n]²`.
+* {forward}`TauCeti.Hive.Octahedron.TetraVertex.equivAssociator`:
+  {forward_lean (ns := TauCeti.Hive.Octahedron.Section)}`TetraVertex n ≃ AssociatorPoint n`.
+* {forward}`TauCeti.Hive.Octahedron.IsUnitOctahedron.exists_toSpaceTime_eq`: unit octahedra in
+  $`\Delta^3_n` map to the six parity-lattice neighbours around an interior odd centre
+  $`(x^*, y^*, t^*)`.
+* {forward}`TauCeti.Hive.Octahedron.lowerSection_eq_upperSection_iff`: $`S(x, y) = S'(x, y)` iff
+  $`(x, y)` lies on one of the four walls of $`[0, n]^2`.
 
 ## References
 
-* A. Henriques and J. Kamnitzer, *The octahedron recurrence and $\mathfrak{gl}_n$ crystals*,
-  Adv. Math. **206** (2006), 211–249, §3.
+* A. Henriques and J. Kamnitzer, _The octahedron recurrence and $`\mathfrak{gl}_n` crystals_,
+  Adv. Math. *206* (2006), 211–249, §3.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §5.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §5.
 -/
 
 public section
 
 namespace TauCeti.Hive.Octahedron
 
-/-! ### The size-`n` tetrahedral lattice and its unit subdivision -/
+/-! ### The size-$`n` tetrahedral lattice and its unit subdivision -/
 
-/-- A nonnegative barycentric lattice point in the regular tetrahedron `Δ³ₙ` of edge length `n`. -/
+/-- A nonnegative barycentric lattice point in the regular tetrahedron $`\Delta^3_n` of edge length
+{lean}`n`. -/
 @[ext]
 structure TetraVertex (n : ℕ) where
   /-- First barycentric coordinate. -/
@@ -78,7 +99,7 @@ structure TetraVertex (n : ℕ) where
   c : ℕ
   /-- Fourth barycentric coordinate. -/
   d : ℕ
-  /-- The four coordinates sum to `n`. -/
+  /-- The four coordinates sum to {lean}`n`. -/
   sum_eq : a + b + c + d = n
   deriving DecidableEq
 
@@ -86,7 +107,7 @@ namespace TetraVertex
 
 variable {n : ℕ}
 
-/-- The four barycentric coordinates packaged as `Fin 4 → ℕ`. -/
+/-- The four barycentric coordinates packaged as {lean}`Fin 4 → ℕ`. -/
 def coord (p : TetraVertex n) : Fin 4 → ℕ := ![p.a, p.b, p.c, p.d]
 
 @[simp] theorem coord_zero (p : TetraVertex n) : p.coord 0 = p.a := by unfold coord; rfl
@@ -94,7 +115,8 @@ def coord (p : TetraVertex n) : Fin 4 → ℕ := ![p.a, p.b, p.c, p.d]
 @[simp] theorem coord_two (p : TetraVertex n) : p.coord 2 = p.c := by unfold coord; rfl
 @[simp] theorem coord_three (p : TetraVertex n) : p.coord 3 = p.d := by unfold coord; rfl
 
-/-- Computable equivalence between `TetraVertex n` and `Finset.Nat.antidiagonalTuple 4 n`. -/
+/-- Computable equivalence between {lean}`TetraVertex n` and
+{lean}`Finset.Nat.antidiagonalTuple 4 n`. -/
 def equivAntidiagonalTuple : TetraVertex n ≃ ↥(Finset.Nat.antidiagonalTuple 4 n) where
   toFun p := ⟨p.coord, by
     rw [Finset.Nat.mem_antidiagonalTuple]
@@ -150,8 +172,8 @@ def add {m : ℕ} (p : TetraVertex n) (q : TetraVertex m) : TetraVertex (n + m) 
 
 end TetraVertex
 
-/-- An upward unit tetrahedron in `Δ³ₙ`, obtained from a base vertex `p ∈ Δ³_{n-1}` by adding one
-unit to each of the four barycentric coordinates. -/
+/-- An upward unit tetrahedron in $`\Delta^3_n`, obtained from a base vertex $`p \in \Delta^3_{n-1}`
+by adding one unit to each of the four barycentric coordinates. -/
 def IsUpTetrahedron {n : ℕ} (v : Fin 4 → TetraVertex n) : Prop :=
   ∃ m : ℕ, ∃ p : TetraVertex m, m + 1 = n ∧
     ∀ i j : Fin 4, (v i).coord j = p.coord j + if i = j then 1 else 0
@@ -162,8 +184,8 @@ theorem isUpTetrahedron_def {n : ℕ} (v : Fin 4 → TetraVertex n) :
         ∀ i j : Fin 4, (v i).coord j = p.coord j + if i = j then 1 else 0 := by
   unfold IsUpTetrahedron; rfl
 
-/-- A downward unit tetrahedron in `Δ³ₙ`, obtained from a base vertex `p ∈ Δ³_{n-3}` by adding
-`1` to three of the four barycentric coordinates. -/
+/-- A downward unit tetrahedron in $`\Delta^3_n`, obtained from a base vertex
+$`p \in \Delta^3_{n-3}` by adding $`1` to three of the four barycentric coordinates. -/
 def IsDownTetrahedron {n : ℕ} (v : Fin 4 → TetraVertex n) : Prop :=
   ∃ m : ℕ, ∃ p : TetraVertex m, m + 3 = n ∧
     ∀ i j : Fin 4, (v i).coord j = p.coord j + if i = j then 0 else 1
@@ -174,9 +196,9 @@ theorem isDownTetrahedron_def {n : ℕ} (v : Fin 4 → TetraVertex n) :
         ∀ i j : Fin 4, (v i).coord j = p.coord j + if i = j then 0 else 1 := by
   unfold IsDownTetrahedron; rfl
 
-/-- A unit octahedron in the tetrahedral subdivision of `Δ³ₙ`, parameterized by a base vertex
-`p ∈ Δ³_{n-2}` and the six two-element subsets of the four coordinates, ordered as `(bot, top)`
-along time and `(xp, xm)`, `(yp, ym)` along the two spatial axes. -/
+/-- A unit octahedron in the tetrahedral subdivision of $`\Delta^3_n`, parameterized by a base
+vertex $`p \in \Delta^3_{n-2}` and the six two-element subsets of the four coordinates, ordered as
+{lean}`(bot, top)` along time and {lean}`(xp, xm)`, {lean}`(yp, ym)` along the two spatial axes. -/
 def IsUnitOctahedron {n : ℕ} (bot top xp xm yp ym : TetraVertex n) : Prop :=
   ∃ m : ℕ, ∃ p : TetraVertex m, m + 2 = n ∧
     bot.coord = ![p.a + 1, p.b, p.c, p.d + 1] ∧
@@ -197,19 +219,19 @@ theorem isUnitOctahedron_def {n : ℕ} (bot top xp xm yp ym : TetraVertex n) :
         ym.coord = ![p.a + 1, p.b + 1, p.c, p.d] := by
   unfold IsUnitOctahedron; rfl
 
-/-! ### Bounded space-time parity lattice `Lₙ` and associator region `Aₙ` -/
+/-! ### Bounded space-time parity lattice $`L_n` and associator region $`A_n` -/
 
 /-- A point of Henriques–Kamnitzer's bounded space-time parity lattice
-`Lₙ = {(x, y, t) ∈ ℤ³ : 0 ≤ x, y ≤ n, x + y + t even}`. -/
+$`L_n = \{(x, y, t) \in \mathbb{Z}^3 : 0 \le x, y \le n,\ x + y + t \text{ even}\}`. -/
 @[ext]
 structure SpaceTimePoint (n : ℕ) where
-  /-- First spatial coordinate in `{0, …, n}`. -/
+  /-- First spatial coordinate in $`\{0, \ldots, n\}`. -/
   x : Fin (n + 1)
-  /-- Second spatial coordinate in `{0, …, n}`. -/
+  /-- Second spatial coordinate in $`\{0, \ldots, n\}`. -/
   y : Fin (n + 1)
   /-- Discrete time coordinate. -/
   t : ℤ
-  /-- Parity condition `x + y + t ≡ 0 (mod 2)`. -/
+  /-- Parity condition $`x + y + t \equiv 0 (\operatorname{mod}(2))`. -/
   even_sum : Even ((x.val : ℤ) + y.val + t)
   deriving DecidableEq
 
@@ -217,8 +239,8 @@ namespace SpaceTimePoint
 
 variable {n : ℕ}
 
-/-- Explicit comparison between `SpaceTimePoint n` and the integer subtype
-`{(x, y, t) ∈ ℤ³ : 0 ≤ x, y ≤ n, x + y + t even}`. -/
+/-- Explicit comparison between {lean}`SpaceTimePoint n` and the integer subtype
+$`\{(x, y, t) \in \mathbb{Z}^3 : 0 \le x, y \le n,\ x + y + t \text{ even}\}`. -/
 def equivIntSubtype :
     SpaceTimePoint n ≃
       {v : ℤ × ℤ × ℤ //
@@ -258,7 +280,7 @@ def equivIntSubtype :
     (equivIntSubtype.symm v).t = v.val.2.2 := by
   unfold equivIntSubtype; rfl
 
-/-- Time reversal `(x, y, t) ↦ (x, y, -t)` on `Lₙ`. -/
+/-- Time reversal $`(x, y, t) \mapsto (x, y, -t)` on $`L_n`. -/
 def timeRev (p : SpaceTimePoint n) : SpaceTimePoint n where
   x := p.x
   y := p.y
@@ -276,7 +298,7 @@ def timeRev (p : SpaceTimePoint n) : SpaceTimePoint n where
 
 theorem timeRev_involutive : Function.Involutive (timeRev (n := n)) := timeRev_timeRev
 
-/-- Membership in the associator region `Aₙ = {|x - y| ≤ t ≤ n - |n - x - y|}`. -/
+/-- Membership in the associator region $`A_n = \{|x - y| \le t \le n - |n - x - y|\}`. -/
 def IsAssociator (p : SpaceTimePoint n) : Prop :=
   |(p.x.val : ℤ) - p.y.val| ≤ p.t ∧ p.t ≤ (n : ℤ) - |(n : ℤ) - p.x.val - p.y.val|
 
@@ -298,10 +320,11 @@ theorem isAssociator_iff_four_ineq (p : SpaceTimePoint n) :
 
 end SpaceTimePoint
 
-/-- Points of the associator region `Aₙ = {|x - y| ≤ t ≤ n - |n - x - y|}` inside `Lₙ`. -/
+/-- Points of the associator region $`A_n = \{|x - y| \le t \le n - |n - x - y|\}` inside $`L_n`. -/
 abbrev AssociatorPoint (n : ℕ) := {p : SpaceTimePoint n // p.IsAssociator}
 
-/-- Map a tetrahedral lattice point `(a, b, c, d) ∈ Δ³ₙ` to `(b + d, c + d, b + c) ∈ Lₙ`. -/
+/-- Map a tetrahedral lattice point $`(a, b, c, d) \in \Delta^3_n` to
+$`(b + d, c + d, b + c) \in L_n`. -/
 def TetraVertex.toSpaceTime {n : ℕ} (p : TetraVertex n) : SpaceTimePoint n where
   x := ⟨p.b + p.d, by have := p.sum_eq; omega⟩
   y := ⟨p.c + p.d, by have := p.sum_eq; omega⟩
@@ -322,8 +345,8 @@ theorem TetraVertex.isAssociator_toSpaceTime {n : ℕ} (p : TetraVertex n) :
   simp only [toSpaceTime_x_val, toSpaceTime_y_val, toSpaceTime_t, Nat.cast_add]
   omega
 
-/-- Exact equivalence `TetraVertex n ≃ AssociatorPoint n` given by
-`(a, b, c, d) ↦ (b + d, c + d, b + c)`. -/
+/-- Exact equivalence {lean}`TetraVertex n ≃ AssociatorPoint n` given by
+$`(a, b, c, d) \mapsto (b + d, c + d, b + c)`. -/
 def TetraVertex.equivAssociator (n : ℕ) : TetraVertex n ≃ AssociatorPoint n where
   toFun p := ⟨p.toSpaceTime, p.isAssociator_toSpaceTime⟩
   invFun q :=
@@ -377,9 +400,9 @@ instance {n : ℕ} : Fintype (AssociatorPoint n) :=
 instance uniqueAssociatorPointZero : Unique (AssociatorPoint 0) :=
   (TetraVertex.equivAssociator 0).symm.unique
 
-/-- Under `TetraVertex.toSpaceTime`, a unit octahedron in `Δ³ₙ` maps to the six parity-lattice
-neighbours `(x*, y*, t* ± 1)`, `(x* ± 1, y*, t*)`, `(x*, y* ± 1, t*)` around an interior odd
-centre `(x*, y*, t*)`. -/
+/-- Under {name}`TetraVertex.toSpaceTime`, a unit octahedron in $`\Delta^3_n` maps to the six
+parity-lattice neighbours $`(x^*, y^*, t^* \pm 1)`, $`(x^* \pm 1, y^*, t^*)`,
+$`(x^*, y^* \pm 1, t^*)` around an interior odd centre $`(x^*, y^*, t^*)`. -/
 theorem IsUnitOctahedron.exists_toSpaceTime_eq {n : ℕ} {bot top xp xm yp ym : TetraVertex n}
     (ho : IsUnitOctahedron bot top xp xm yp ym) :
     ∃ x y t : ℤ, 0 < x ∧ x < n ∧ 0 < y ∧ y < n ∧ Odd (x + y + t) ∧
@@ -423,8 +446,9 @@ theorem IsUnitOctahedron.exists_toSpaceTime_eq {n : ℕ} {bot top xp xm yp ym : 
   · simp only [TetraVertex.toSpaceTime_x_val, TetraVertex.toSpaceTime_y_val,
       TetraVertex.toSpaceTime_t, hymb, hymc, hymd, Prod.mk.injEq]; omega
 
-/-- Under `TetraVertex.toSpaceTime`, an upward unit tetrahedron with base `p ∈ Δ³_{n-1}` maps to
-`(x, y, t)`, `(x + 1, y, t + 1)`, `(x, y + 1, t + 1)`, `(x + 1, y + 1, t)` in `Lₙ`. -/
+/-- Under {name}`TetraVertex.toSpaceTime`, an upward unit tetrahedron with base
+$`p \in \Delta^3_{n-1}` maps to $`(x, y, t)`, $`(x + 1, y, t + 1)`, $`(x, y + 1, t + 1)`,
+$`(x + 1, y + 1, t)` in $`L_n`. -/
 theorem IsUpTetrahedron.exists_toSpaceTime_eq {n : ℕ} {v : Fin 4 → TetraVertex n}
     (hu : IsUpTetrahedron v) :
     ∃ x y t : ℤ,
@@ -450,9 +474,9 @@ theorem IsUpTetrahedron.exists_toSpaceTime_eq {n : ℕ} {v : Fin 4 → TetraVert
   · simp [TetraVertex.toSpaceTime_x_val, TetraVertex.toSpaceTime_y_val,
       TetraVertex.toSpaceTime_t, hb, hc, hd]; omega
 
-/-- Under `TetraVertex.toSpaceTime`, a downward unit tetrahedron with base `p ∈ Δ³_{n-3}` maps to
-`(x + 2, y + 2, t + 2)`, `(x + 1, y + 2, t + 1)`, `(x + 2, y + 1, t + 1)`, `(x + 1, y + 1, t + 2)`
-in `Lₙ`. -/
+/-- Under {name}`TetraVertex.toSpaceTime`, a downward unit tetrahedron with base
+$`p \in \Delta^3_{n-3}` maps to $`(x + 2, y + 2, t + 2)`, $`(x + 1, y + 2, t + 1)`,
+$`(x + 2, y + 1, t + 1)`, $`(x + 1, y + 1, t + 2)` in $`L_n`. -/
 theorem IsDownTetrahedron.exists_toSpaceTime_eq {n : ℕ} {v : Fin 4 → TetraVertex n}
     (hdn : IsDownTetrahedron v) :
     ∃ x y t : ℤ,
@@ -472,19 +496,19 @@ theorem IsDownTetrahedron.exists_toSpaceTime_eq {n : ℕ} {v : Fin 4 → TetraVe
     (simp [TetraVertex.toSpaceTime_x_val, TetraVertex.toSpaceTime_y_val,
       TetraVertex.toSpaceTime_t, hb, hc, hd]; omega)
 
-/-- At `n = 1`, `Δ³₁` itself is an upward unit tetrahedron. -/
+/-- At $`n = 1`, $`\Delta^3_1` itself is an upward unit tetrahedron. -/
 theorem exists_isUpTetrahedron_one : ∃ v : Fin 4 → TetraVertex 1, IsUpTetrahedron v := by
   refine ⟨![⟨1, 0, 0, 0, rfl⟩, ⟨0, 1, 0, 0, rfl⟩, ⟨0, 0, 1, 0, rfl⟩, ⟨0, 0, 0, 1, rfl⟩],
     0, default, rfl, ?_⟩
   intro i j; fin_cases i <;> fin_cases j <;> rfl
 
-/-- At `n = 2`, `Δ³₂` contains a central unit octahedron. -/
+/-- At $`n = 2`, $`\Delta^3_2` contains a central unit octahedron. -/
 theorem exists_isUnitOctahedron_two :
     ∃ bot top xp xm yp ym : TetraVertex 2, IsUnitOctahedron bot top xp xm yp ym :=
   ⟨⟨1, 0, 0, 1, rfl⟩, ⟨0, 1, 1, 0, rfl⟩, ⟨0, 1, 0, 1, rfl⟩, ⟨1, 0, 1, 0, rfl⟩,
     ⟨0, 0, 1, 1, rfl⟩, ⟨1, 1, 0, 0, rfl⟩, 0, default, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- At `n = 3`, `Δ³₃` contains an interior downward unit tetrahedron. -/
+/-- At $`n = 3`, $`\Delta^3_3` contains an interior downward unit tetrahedron. -/
 theorem exists_isDownTetrahedron_three : ∃ v : Fin 4 → TetraVertex 3, IsDownTetrahedron v := by
   refine ⟨![⟨0, 1, 1, 1, rfl⟩, ⟨1, 0, 1, 1, rfl⟩, ⟨1, 1, 0, 1, rfl⟩, ⟨1, 1, 1, 0, rfl⟩],
     0, default, rfl, ?_⟩
@@ -492,7 +516,7 @@ theorem exists_isDownTetrahedron_three : ∃ v : Fin 4 → TetraVertex 3, IsDown
 
 /-! ### Grid adjacency, walls, and sections in the 2-skeleton -/
 
-/-- Horizontal or vertical unit adjacency in `[0, n]²`. -/
+/-- Horizontal or vertical unit adjacency in $`[0, n]^2`. -/
 def GridAdj {n : ℕ} (x₁ y₁ x₂ y₂ : Fin (n + 1)) : Prop :=
   ((x₁.val : ℤ) - x₂.val).natAbs + ((y₁.val : ℤ) - y₂.val).natAbs = 1
 
@@ -517,7 +541,7 @@ theorem gridAdj_sub_one_left {n : ℕ} {x y : Fin (n + 1)} (hx0 : 0 < x.val)
     GridAdj x y ⟨x.val - 1, hx⟩ y := by
   simp only [gridAdj_def]; omega
 
-/-- A grid point `(x, y) ∈ [0, n]²` lies on one of the four boundary walls. -/
+/-- A grid point $`(x, y) \in [0, n]^2` lies on one of the four boundary walls. -/
 def IsWall {n : ℕ} (x y : Fin (n + 1)) : Prop :=
   x.val = 0 ∨ x.val = n ∨ y.val = 0 ∨ y.val = n
 
@@ -532,14 +556,16 @@ theorem not_isWall_iff {n : ℕ} {x y : Fin (n + 1)} :
     ¬ IsWall x y ↔ 0 < x.val ∧ x.val < n ∧ 0 < y.val ∧ y.val < n := by
   have := x.isLt; have := y.isLt; rw [isWall_def]; omega
 
-/-- A **section** in the 2-skeleton of `Lₙ`: a height function `τ : [0, n]² → ℤ` meeting each
-vertical line at a point `(x, y, τ x y) ∈ Lₙ` and changing by `±1` across every unit grid edge. -/
+/-- A *section* in the 2-skeleton of $`L_n`: a height function $`\tau : [0, n]^2 \to \mathbb{Z}`
+meeting each vertical line at a point $`(x, y, \tau x y) \in L_n` and changing by $`\pm1` across
+every unit grid edge. -/
 structure Section (n : ℕ) where
-  /-- Height on `[0, n]²`. -/
+  /-- Height on $`[0, n]^2`. -/
   height : Fin (n + 1) → Fin (n + 1) → ℤ
-  /-- Every point `(x, y, height x y)` lies in the parity lattice `Lₙ`. -/
+  /-- Every point {forward_lean (ns := TauCeti.Hive.Octahedron.Section)}`(x, y, height x y)` lies in
+  the parity lattice $`L_n`. -/
   even_sum' : ∀ x y : Fin (n + 1), Even ((x.val : ℤ) + y.val + height x y)
-  /-- Unit grid steps change height by `±1` so edges lie in the 2-skeleton. -/
+  /-- Unit grid steps change height by $`\pm1` so edges lie in the 2-skeleton. -/
   slope_eq_one' : ∀ {x₁ y₁ x₂ y₂ : Fin (n + 1)},
     GridAdj x₁ y₁ x₂ y₂ → (height x₁ y₁ - height x₂ y₂).natAbs = 1
 
@@ -574,8 +600,8 @@ theorem abs_sub_eq_one (τ : Section n) {x₁ y₁ x₂ y₂ : Fin (n + 1)} (had
   rw [Int.abs_eq_natAbs]
   exact_mod_cast τ.slope_eq_one hadj
 
-/-- Construct a `Section n` from parity and the 1-Lipschitz bound `|f x₁ y₁ - f x₂ y₂| ≤ 1`:
-parity rules out `0`, forcing exact unit slope. -/
+/-- Construct a {lean}`Section n` from parity and the 1-Lipschitz bound
+$`|f x_1 y_1 - f x_2 y_2| \le 1`: parity rules out $`0`, forcing exact unit slope. -/
 def ofDistLeOne (f : Fin (n + 1) → Fin (n + 1) → ℤ)
     (heven : ∀ x y : Fin (n + 1), Even ((x.val : ℤ) + y.val + f x y))
     (hlip : ∀ {x₁ y₁ x₂ y₂ : Fin (n + 1)},
@@ -594,7 +620,7 @@ def ofDistLeOne (f : Fin (n + 1) → Fin (n + 1) → ℤ)
     (x y : Fin (n + 1)) : ofDistLeOne f heven hlip x y = f x y := by
   unfold ofDistLeOne; rfl
 
-/-- The point `(x, y, τ x y) ∈ Lₙ` on the graph of `τ` above `(x, y)`. -/
+/-- The point $`(x, y, \tau x y) \in L_n` on the graph of {lean}`τ` above $`(x, y)`. -/
 def point (τ : Section n) (x y : Fin (n + 1)) : SpaceTimePoint n :=
   ⟨x, y, τ x y, τ.even_sum x y⟩
 
@@ -605,14 +631,15 @@ def point (τ : Section n) (x y : Fin (n + 1)) : SpaceTimePoint n :=
 @[simp] theorem point_t (τ : Section n) (x y : Fin (n + 1)) : (τ.point x y).t = τ x y := by
   unfold point; rfl
 
-/-- Every vertical line `{(x, y)} × ℤ` meets the graph of `τ` in the unique point `τ.point x y`. -/
+/-- Every vertical line $`\{(x, y)\} \times \mathbb{Z}` meets the graph of {lean}`τ` in the unique
+point {lean}`τ.point x y`. -/
 theorem eq_point_iff (τ : Section n) {p : SpaceTimePoint n} {x y : Fin (n + 1)} :
     p = τ.point x y ↔ p.x = x ∧ p.y = y ∧ p.t = τ p.x p.y := by
   constructor
   · rintro rfl; simp
   · rintro ⟨rfl, rfl, ht⟩; ext <;> simp [ht]
 
-/-- Time-reversed section `(x, y) ↦ -τ x y`. -/
+/-- Time-reversed section $`(x, y) \mapsto -\tau x y`. -/
 def timeRev (τ : Section n) : Section n where
   height x y := -τ x y
   even_sum' x y := (τ.point x y).timeRev.even_sum
@@ -686,7 +713,7 @@ instance instLattice : Lattice (Section n) where
 
 end Section
 
-/-- The lower associator section `S(x, y) = |x - y|`. -/
+/-- The lower associator section $`S(x, y) = |x - y|`. -/
 def lowerSection (n : ℕ) : Section n :=
   Section.ofDistLeOne (fun x y => |(x.val : ℤ) - y.val|)
     (fun x y => by
@@ -700,7 +727,7 @@ def lowerSection (n : ℕ) : Section n :=
     lowerSection n x y = |(x.val : ℤ) - y.val| := by
   unfold lowerSection; exact Section.ofDistLeOne_apply _ _ _ x y
 
-/-- The upper associator section `S'(x, y) = n - |n - x - y|`. -/
+/-- The upper associator section $`S'(x, y) = n - |n - x - y|`. -/
 def upperSection (n : ℕ) : Section n :=
   Section.ofDistLeOne (fun x y => (n : ℤ) - |(n : ℤ) - x.val - y.val|)
     (fun x y => by
@@ -724,7 +751,7 @@ theorem isAssociator_iff_between {n : ℕ} (p : SpaceTimePoint n) :
   rw [SpaceTimePoint.isAssociator_def]
   simp only [lowerSection_apply, upperSection_apply]
 
-/-- `S(x, y) = S'(x, y)` precisely on the four boundary walls of `[0, n]²`. -/
+/-- $`S(x, y) = S'(x, y)` precisely on the four boundary walls of $`[0, n]^2`. -/
 theorem lowerSection_eq_upperSection_iff {n : ℕ} (x y : Fin (n + 1)) :
     lowerSection n x y = upperSection n x y ↔ IsWall x y := by
   have := x.isLt; have := y.isLt
@@ -734,7 +761,7 @@ theorem lowerSection_eq_upperSection_iff {n : ℕ} (x y : Fin (n + 1)) :
 @[simp] theorem lowerSection_zero_eq_upperSection_zero : lowerSection 0 = upperSection 0 := by
   ext x y; fin_cases x; fin_cases y; simp
 
-/-- Every associator point above a boundary wall already lies on both `S` and `S'`. -/
+/-- Every associator point above a boundary wall already lies on both $`S` and $`S'`. -/
 theorem eq_lowerSection_of_isAssociator_of_isWall {n : ℕ} {p : SpaceTimePoint n}
     (hp : p.IsAssociator) (hw : IsWall p.x p.y) :
     p.t = lowerSection n p.x p.y ∧ p.t = upperSection n p.x p.y := by
@@ -742,7 +769,7 @@ theorem eq_lowerSection_of_isAssociator_of_isWall {n : ℕ} {p : SpaceTimePoint 
   have heq := (lowerSection_eq_upperSection_iff p.x p.y).mpr hw
   exact ⟨le_antisymm (hp.2.trans heq.symm.le) hp.1, le_antisymm hp.2 (heq ▸ hp.1)⟩
 
-/-- Any associator point strictly above `S` lies strictly in the interior `(0, n)²`. -/
+/-- Any associator point strictly above $`S` lies strictly in the interior $`(0, n)^2`. -/
 theorem not_isWall_of_isAssociator_of_lt {n : ℕ} {p : SpaceTimePoint n}
     (hp : p.IsAssociator) (hlt : lowerSection n p.x p.y < p.t) : ¬ IsWall p.x p.y := fun hw =>
   hlt.ne (eq_lowerSection_of_isAssociator_of_isWall hp hw).1.symm

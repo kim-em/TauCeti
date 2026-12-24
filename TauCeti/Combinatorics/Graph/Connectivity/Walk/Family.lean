@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of multigraph walks
@@ -17,21 +20,24 @@ the first are edge-disjoint from distinct members of the second, and bypassing r
 preserves both notions by taking sublists of the original supports and edge lists.
 
 The injectivity results make explicit when an indexed disjoint family really consists of distinct
-walks. For internally disjoint families this needs distinct nonadjacent terminals: a direct walk
-has no internal vertex with which to distinguish a repeated member. The corresponding simple-graph
-argument follows `SimpleGraph.Walk.injective_of_pairwise_internallyDisjoint`.
+walks. For internally disjoint families this needs distinct nonadjacent terminals: a direct walk has
+no internal vertex with which to distinguish a repeated member. The corresponding simple-graph
+argument follows
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Paths")}`SimpleGraph.Walk.injective_of_pairwise_internallyDisjoint`.
 
 ## Main results
 
-* `Graph.Walk.pairwise_disjoint_edges_reverse_iff` and
-  `Graph.Walk.pairwise_internallyDisjoint_reverse_iff`: reversal preserves disjoint families.
-* `Graph.Walk.pairwise_disjoint_edges_append`: compatible edge-disjoint families may be
+* {forward}`Graph.Walk.pairwise_disjoint_edges_reverse_iff` and
+  {forward}`Graph.Walk.pairwise_internallyDisjoint_reverse_iff`: reversal preserves disjoint
+  families.
+* {forward}`Graph.Walk.pairwise_disjoint_edges_append`: compatible edge-disjoint families may be
   concatenated memberwise.
-* `Graph.Walk.pairwise_disjoint_edges_bypass` and
-  `Graph.Walk.pairwise_internallyDisjoint_bypass`: extracting simple paths preserves disjointness.
-* `Graph.Walk.injective_of_pairwise_disjoint_edges` and
-  `Graph.Walk.injective_of_pairwise_internallyDisjoint`: disjoint indexed families have distinct
-  members under the necessary endpoint hypotheses.
+* {forward}`Graph.Walk.pairwise_disjoint_edges_bypass` and
+  {forward}`Graph.Walk.pairwise_internallyDisjoint_bypass`: extracting simple paths preserves
+  disjointness.
+* {forward}`Graph.Walk.injective_of_pairwise_disjoint_edges` and
+  {forward}`Graph.Walk.injective_of_pairwise_internallyDisjoint`: disjoint indexed families have
+  distinct members under the necessary endpoint hypotheses.
 -/
 
 public section

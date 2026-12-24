@@ -11,6 +11,9 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Component
 public import TauCeti.Combinatorics.Graph.Serre.Basic
 public import TauCeti.Combinatorics.Graph.EdgeEnds
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darts of a multigraph
@@ -22,18 +25,19 @@ parallel edge identities and supplies the directed paths needed for graph path g
 
 ## Main declarations
 
-* `Graph.toSerreGraph`: the Serre graph of the actual vertices and edges of a multigraph.
-* `Graph.toSerreGraph_isLink`: its dart incidence agrees with multigraph incidence.
-* `Graph.Walk.toSerrePath`: a multigraph walk lifted to a Serre path.
-* `Graph.serrePathToWalk`: the projection back to multigraph walks, preserving edge identities.
-* `Graph.nonempty_serrePath_iff_reachable`: agreement of the two reachability relations.
+* {forward}`Graph.toSerreGraph`: the Serre graph of the actual vertices and edges of a multigraph.
+* {forward}`Graph.toSerreGraph_isLink`: its dart incidence agrees with multigraph incidence.
+* {forward}`Graph.Walk.toSerrePath`: a multigraph walk lifted to a Serre path.
+* {forward}`Graph.serrePathToWalk`: the projection back to multigraph walks, preserving edge
+  identities.
+* {forward}`Graph.nonempty_serrePath_iff_reachable`: agreement of the two reachability relations.
 
 Every native walk between actual vertices lifts. The two directions of a loop can project to
 the same walk, so the projection need not be injective.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 -/
 
 public section
@@ -89,7 +93,7 @@ theorem toSerreGraph_edgeEnds (d : G.toSerreGraph.E) :
     change s((G.edgeEnds e).out.1, (G.edgeEnds e).out.2) = G.edgeEnds e
     exact Sym2.mk_fst_out_snd_out (G.edgeEnds e)
 
-/-- A directed edge of `toSerreGraph` has precisely the incidence of its underlying edge. -/
+/-- A directed edge of {name}`toSerreGraph` has precisely the incidence of its underlying edge. -/
 theorem toSerreGraph_isLink (d : G.toSerreGraph.E) (x y : G.vertexSet) :
     G.IsLink d.1.val x.val y.val ↔
       (G.toSerreGraph.src d = x ∧ G.toSerreGraph.tgt d = y) ∨

@@ -13,51 +13,57 @@ public import TauCeti.Combinatorics.Enumerative.ExponentialFormula
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler zigzag numbers
 
-The Euler zigzag numbers `E₀, E₁, E₂, … = 1, 1, 1, 2, 5, 16, 61, 272, 1385, …` (OEIS A000111)
-are defined by `E₀ = E₁ = 1` and the odd-index recursion
-`E_{n+1} = ∑_{1 ≤ j ≤ n, j odd} (n choose j) E_j E_{n-j}` for `n ≥ 1`. The even-index terms
-`E_{2n}` are the secant numbers and the odd-index terms `E_{2n+1}` the tangent numbers. By André's
-theorem, which is not formalised in this file, `Eₙ` counts the alternating permutations of `n`
-letters.
+The Euler zigzag numbers $`E_0, E_1, E_2, \ldots = 1, 1, 1, 2, 5, 16, 61, 272, 1385, \ldots` (OEIS
+A000111) are defined by $`E_0 = E_1 = 1` and the odd-index recursion
+$`E_{n+1} = \sum_{1 \le j \le n,\ j \text{ odd}} \binom{n}{j} E_j E_{n-j}` for $`n \ge 1`. The
+even-index terms $`E_{2n}` are the secant numbers and the odd-index terms $`E_{2n+1}` the tangent
+numbers. By André's theorem, which is not formalised in this file, $`E_n` counts the alternating
+permutations of $`n` letters.
 
-The classical signed Euler numbers `𝐄ₙ` of DLMF §24.2(ii), with
-`2eᵗ/(e^{2t} + 1) = ∑ 𝐄ₙ tⁿ/n!`, are `𝐄_{2n} = (-1)ⁿ E_{2n}` and `𝐄_{2n+1} = 0`; they are
-`TauCeti.eulerNumber`. The two conventions differ: `𝐄₂ = -1` while `E₂ = 1`.
+The classical signed Euler numbers $`\mathbf{E}_n` of DLMF §24.2(ii), with
+$`2e^t/(e^{2t} + 1) = \sum \mathbf{E}_n t^n/n!`, are $`\mathbf{E}_{2n} = (-1)^n E_{2n}` and
+$`\mathbf{E}_{2n+1} = 0`; they are {forward}`TauCeti.eulerNumber`. The two conventions differ:
+$`\mathbf{E}_2 = -1` while $`E_2 = 1`.
 
-Over a commutative `ℚ`-algebra `A`, the exponential generating function `y = ∑ Eₙ Xⁿ/n!` is
-`sec X + tan X` as a formal power series: its even part `∑ E_{2n} X^{2n}/(2n)!` is the inverse of
-`cos X` and its odd part `∑ E_{2n+1} X^{2n+1}/(2n+1)!` is `sin X / cos X`. Equivalently `y` solves
-`2y′ = y² + 1`, which on coefficients is Stanley's symmetric recursion
-`2E_{n+1} = ∑_{k=0}^n (n choose k) E_k E_{n-k}` for `n ≥ 1`. No convergence is involved.
+Over a commutative $`\mathbb{Q}`-algebra $`A`, the exponential generating function
+$`y = \sum E_n X^n/n!` is $`\operatorname{sec}(X) + \tan X` as a formal power series: its even part
+$`\sum E_{2n} X^{2n}/(2n)!` is the inverse of $`\cos X` and its odd part
+$`\sum E_{2n+1} X^{2n+1}/(2n+1)!` is $`\sin X / \cos X`. Equivalently $`y` solves $`2y' = y^2 + 1`,
+which on coefficients is Stanley's symmetric recursion
+$`2E_{n+1} = \sum_{k=0}^n \binom{n}{k} E_k E_{n-k}` for $`n \ge 1`. No convergence is involved.
 
 ## Main definitions
 
-* `TauCeti.zigzag`: the Euler zigzag numbers, by the odd-index recursion.
-* `TauCeti.eulerNumber`: the signed Euler numbers of DLMF.
+* {forward}`TauCeti.zigzag`: the Euler zigzag numbers, by the odd-index recursion.
+* {forward}`TauCeti.eulerNumber`: the signed Euler numbers of DLMF.
 
 ## Main results
 
-* `TauCeti.zigzag_succ`: the odd-index recursion.
-* `TauCeti.derivative_egf_zigzag`: `y′ = O y + 1`, with `O` the odd part of `y`.
-* `TauCeti.derivative_egf_odd_zigzag`, `TauCeti.derivative_egf_even_zigzag`: the odd part `O`
-  and the even part `E` of `y` solve `O′ = 1 + O²` and `E′ = O E`.
-* `TauCeti.egf_even_zigzag_mul_cos`, `TauCeti.egf_odd_zigzag_mul_cos`: `E cos X = 1` and
-  `O cos X = sin X`, so `E = sec X` and `O = tan X`.
-* `TauCeti.egf_zigzag_mul_cos`: `y cos X = 1 + sin X`.
-* `TauCeti.two_mul_derivative_egf_zigzag`: `2y′ = y² + 1`.
-* `TauCeti.two_mul_zigzag_succ`: `2E_{n+1} = ∑_{k=0}^n (n choose k) E_k E_{n-k}` for `n ≥ 1`.
-* `TauCeti.egf_eulerNumber_mul_exp_add_rescale_neg_one_exp`,
-  `TauCeti.egf_eulerNumber_mul_rescale_two_exp_add_one`:
-  `∑ 𝐄ₙ Xⁿ/n! = 2/(eˣ + e⁻ˣ) = 2eˣ/(e^{2X} + 1)`.
-* `TauCeti.neg_one_pow_mul_eulerNumber_two_mul_pos`: `(-1)ⁿ 𝐄_{2n} > 0`.
+* {forward}`TauCeti.zigzag_succ`: the odd-index recursion.
+* {forward}`TauCeti.derivative_egf_zigzag`: $`y' = O y + 1`, with $`O` the odd part of $`y`.
+* {forward}`TauCeti.derivative_egf_odd_zigzag`, {forward}`TauCeti.derivative_egf_even_zigzag`: the
+  odd part $`O` and the even part $`E` of $`y` solve $`O' = 1 + O^2` and $`E' = O E`.
+* {forward}`TauCeti.egf_even_zigzag_mul_cos`, {forward}`TauCeti.egf_odd_zigzag_mul_cos`:
+  $`E \cos X = 1` and $`O \cos X = \sin X`, so $`E = \operatorname{sec}(X)` and $`O = \tan X`.
+* {forward}`TauCeti.egf_zigzag_mul_cos`: $`y \cos X = 1 + \sin X`.
+* {forward}`TauCeti.two_mul_derivative_egf_zigzag`: $`2y' = y^2 + 1`.
+* {forward}`TauCeti.two_mul_zigzag_succ`: $`2E_{n+1} = \sum_{k=0}^n \binom{n}{k} E_k E_{n-k}` for
+  $`n \ge 1`.
+* {forward}`TauCeti.egf_eulerNumber_mul_exp_add_rescale_neg_one_exp`,
+  {forward}`TauCeti.egf_eulerNumber_mul_rescale_two_exp_add_one`:
+  $`\sum \mathbf{E}_n X^n/n! = 2/(e^x + e^{-x}) = 2e^x/(e^{2X} + 1)`.
+* {forward}`TauCeti.neg_one_pow_mul_eulerNumber_two_mul_pos`: $`(-1)^n \mathbf{E}_{2n} > 0`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University Press,
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, second edition, Cambridge University Press,
   2012, Section 1.6.1, Proposition 1.6.1 and the note following its proof, pp. 54–55.
 * NIST Digital Library of Mathematical Functions, §24.2(ii), (24.2.6) and (24.2.7).
 -/
@@ -70,10 +76,10 @@ open Finset PowerSeries
 
 /-! ### The zigzag numbers -/
 
-/-- The Euler zigzag numbers `1, 1, 1, 2, 5, 16, 61, 272, …`: `E₀ = E₁ = 1` and
-`E_{n+1} = ∑_{1 ≤ j ≤ n, j odd} (n choose j) E_j E_{n-j}` for `n ≥ 1`
-(see `TauCeti.zigzag_succ`). The terms `E_{2n}` are the secant numbers and the terms `E_{2n+1}`
-the tangent numbers. -/
+/-- The Euler zigzag numbers $`1, 1, 1, 2, 5, 16, 61, 272, \ldots`: $`E_0 = E_1 = 1` and
+$`E_{n+1} = \sum_{1 \le j \le n,\ j \text{ odd}} \binom{n}{j} E_j E_{n-j}` for $`n \ge 1` (see
+{forward}`TauCeti.zigzag_succ`). The terms $`E_{2n}` are the secant numbers and the terms
+$`E_{2n+1}` the tangent numbers. -/
 def zigzag : ℕ → ℕ
   | 0 => 1
   | 1 => 1
@@ -88,8 +94,8 @@ theorem zigzag_zero : zigzag 0 = 1 := by
 theorem zigzag_one : zigzag 1 = 1 := by
   simp [zigzag]
 
-/-- **The odd-index recursion** of the zigzag numbers: for `n ≠ 0`,
-`E_{n+1} = ∑_{j ≤ n, j odd} (n choose j) E_j E_{n-j}`. -/
+/-- *The odd-index recursion* of the zigzag numbers: for $`n \ne 0`,
+$`E_{n+1} = \sum_{j \le n,\ j \text{ odd}} \binom{n}{j} E_j E_{n-j}`. -/
 theorem zigzag_succ {n : ℕ} (hn : n ≠ 0) :
     zigzag (n + 1) =
       ∑ j ∈ range (n + 1) with Odd j, n.choose j * zigzag j * zigzag (n - j) := by
@@ -110,8 +116,8 @@ theorem zigzag_pos (n : ℕ) : 0 < zigzag n := by
 
 /-! ### Odd and even parts of the exponential generating function -/
 
-/-- For `k ≤ n`, a product of an odd-supported term at `k` and an even-supported term at `n - k`
-vanishes unless `n` is odd. -/
+/-- For $`k \le n`, a product of an odd-supported term at {lean}`k` and an even-supported term at
+$`n - k` vanishes unless {lean}`n` is odd. -/
 private theorem ite_odd_mul_ite_even_sub {M : Type*} [MulZeroClass M] {n k : ℕ} (hk : k ≤ n)
     (a b : M) :
     (if Odd k then a else 0) * (if Even (n - k) then b else 0) =
@@ -119,8 +125,8 @@ private theorem ite_odd_mul_ite_even_sub {M : Type*} [MulZeroClass M] {n k : ℕ
   by_cases hkp : Odd k <;> by_cases hnp : Odd n <;>
     simp_all [Nat.even_sub hk, ← Nat.not_odd_iff_even]
 
-/-- For `k ≤ n`, a product of odd-supported terms at `k` and at `n - k` vanishes unless `n` is
-even. -/
+/-- For $`k \le n`, a product of odd-supported terms at {lean}`k` and at $`n - k` vanishes unless
+{lean}`n` is even. -/
 private theorem ite_odd_mul_ite_odd_sub {M : Type*} [MulZeroClass M] {n k : ℕ} (hk : k ≤ n)
     (a b : M) :
     (if Odd k then a else 0) * (if Odd (n - k) then b else 0) =
@@ -132,9 +138,9 @@ section Parity
 
 variable {A : Type*} [Semiring A]
 
-/-- A binomial convolution of the odd part of the zigzag numbers with a parity part `b`, whose
-terms factor as the odd-index terms guarded by a predicate `p n`, is supported on `p` and given
-there by the odd-index recursion. -/
+/-- A binomial convolution of the odd part of the zigzag numbers with a parity part {lean}`b`, whose
+terms factor as the odd-index terms guarded by a predicate {lean}`p n`, is supported on {lean}`p`
+and given there by the odd-index recursion. -/
 private theorem hurwitzMul_odd_of_ite (p : ℕ → Prop) [DecidablePred p] (b : ℕ → A) (n : ℕ)
     (hb : ∀ k ≤ n, (if Odd k then (zigzag k : A) else 0) * b (n - k) =
       if p n then (if Odd k then (zigzag k : A) * zigzag (n - k) else 0) else 0) :
@@ -173,7 +179,7 @@ private theorem hurwitzMul_odd_odd (n : ℕ) :
   hurwitzMul_odd_of_ite _ _ n fun _ hk => ite_odd_mul_ite_odd_sub hk _ _
 
 /-- The exponential generating function of the zigzag numbers is the sum of its even part
-`∑ E_{2n} X^{2n}/(2n)!` and its odd part `∑ E_{2n+1} X^{2n+1}/(2n+1)!`. -/
+$`\sum E_{2n} X^{2n}/(2n)!` and its odd part $`\sum E_{2n+1} X^{2n+1}/(2n+1)!`. -/
 theorem egf_even_zigzag_add_egf_odd_zigzag [Algebra ℚ A] :
     egf (fun n => if Even n then (zigzag n : A) else 0) +
         egf (fun n => if Odd n then (zigzag n : A) else 0) =
@@ -189,8 +195,8 @@ section Derivative
 
 variable {A : Type*} [CommSemiring A] [Algebra ℚ A]
 
-/-- **The odd-index recursion, formally.** The exponential generating function `y` of the zigzag
-numbers satisfies `y′ = O y + 1`, where `O` is the odd part of `y`. -/
+/-- *The odd-index recursion, formally.* The exponential generating function $`y` of the zigzag
+numbers satisfies $`y' = O y + 1`, where $`O` is the odd part of $`y`. -/
 theorem derivative_egf_zigzag :
     d⁄dX (egf fun n => (zigzag n : A)) =
       egf (fun n => if Odd n then (zigzag n : A) else 0) * egf (fun n => (zigzag n : A)) + 1 := by
@@ -205,8 +211,8 @@ theorem derivative_egf_zigzag :
     refine sum_congr rfl fun k _ => ?_
     split_ifs <;> simp [nsmul_eq_mul, mul_assoc]
 
-/-- **The tangent equation.** The odd part `O = ∑ E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential
-generating function of the zigzag numbers satisfies `O′ = 1 + O²`. -/
+/-- *The tangent equation.* The odd part $`O = \sum E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential
+generating function of the zigzag numbers satisfies $`O' = 1 + O^2`. -/
 theorem derivative_egf_odd_zigzag :
     d⁄dX (egf fun n => if Odd n then (zigzag n : A) else 0) =
       1 + egf (fun n => if Odd n then (zigzag n : A) else 0) ^ 2 := by
@@ -218,9 +224,9 @@ theorem derivative_egf_odd_zigzag :
   · rw [ite_eq_right hn, zero_add, ← zigzag_succ hn]
     simp [Nat.odd_add_one]
 
-/-- **The secant equation.** The even part `E = ∑ E_{2n} X^{2n}/(2n)!` and the odd part
-`O = ∑ E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential generating function of the zigzag numbers
-satisfy `E′ = O E`. -/
+/-- *The secant equation.* The even part $`E = \sum E_{2n} X^{2n}/(2n)!` and the odd part
+$`O = \sum E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential generating function of the zigzag numbers
+satisfy $`E' = O E`. -/
 theorem derivative_egf_even_zigzag :
     d⁄dX (egf fun n => if Even n then (zigzag n : A) else 0) =
       egf (fun n => if Odd n then (zigzag n : A) else 0) *
@@ -241,8 +247,8 @@ section Trigonometric
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- **The tangent series.** The odd part `O = ∑ E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential
-generating function of the zigzag numbers satisfies `O cos X = sin X`, so `O = tan X`. -/
+/-- *The tangent series.* The odd part $`O = \sum E_{2n+1} X^{2n+1}/(2n+1)!` of the exponential
+generating function of the zigzag numbers satisfies $`O \cos X = \sin X`, so $`O = \tan X`. -/
 theorem egf_odd_zigzag_mul_cos :
     egf (fun n => if Odd n then (zigzag n : A) else 0) * cos A = sin A := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -254,8 +260,8 @@ theorem egf_odd_zigzag_mul_cos :
     derivative_sin, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- **The secant series.** The even part `E = ∑ E_{2n} X^{2n}/(2n)!` of the exponential
-generating function of the zigzag numbers satisfies `E cos X = 1`, so `E = sec X`. -/
+/-- *The secant series.* The even part $`E = \sum E_{2n} X^{2n}/(2n)!` of the exponential generating
+function of the zigzag numbers satisfies $`E \cos X = 1`, so $`E = \operatorname{sec}(X)`. -/
 theorem egf_even_zigzag_mul_cos :
     egf (fun n => if Even n then (zigzag n : A) else 0) * cos A = 1 := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -266,14 +272,14 @@ theorem egf_even_zigzag_mul_cos :
   linear_combination
     (egf fun n => if Even n then (zigzag n : A) else 0) * egf_odd_zigzag_mul_cos (A := A)
 
-/-- **The exponential generating function of the zigzag numbers** is `sec X + tan X`:
-`(∑ Eₙ Xⁿ/n!) cos X = 1 + sin X`. -/
+/-- *The exponential generating function of the zigzag numbers* is
+$`\operatorname{sec}(X) + \tan X`: $`(\sum E_n X^n/n!) \cos X = 1 + \sin X`. -/
 theorem egf_zigzag_mul_cos : (egf fun n => (zigzag n : A)) * cos A = 1 + sin A := by
   rw [← egf_even_zigzag_add_egf_odd_zigzag, add_mul, egf_even_zigzag_mul_cos,
     egf_odd_zigzag_mul_cos]
 
-/-- `sec² X - tan² X = 1`: the even part `E` and the odd part `O` of the exponential generating
-function of the zigzag numbers satisfy `E² - O² = 1`. -/
+/-- $`\sec^2 X - \tan^2 X = 1`: the even part $`E` and the odd part $`O` of the exponential
+generating function of the zigzag numbers satisfy $`E^2 - O^2 = 1`. -/
 theorem egf_even_zigzag_sq_sub_egf_odd_zigzag_sq :
     egf (fun n => if Even n then (zigzag n : A) else 0) ^ 2 -
         egf (fun n => if Odd n then (zigzag n : A) else 0) ^ 2 = 1 := by
@@ -284,8 +290,8 @@ theorem egf_even_zigzag_sq_sub_egf_odd_zigzag_sq :
     one_pow, ← cos_sq_add_sin_sq]
   ring
 
-/-- **The Riccati equation of `sec X + tan X`.** The exponential generating function `y` of the
-zigzag numbers satisfies `2y′ = y² + 1`. -/
+/-- *The Riccati equation of $`\operatorname{sec}(X) + \tan X`.* The exponential generating function
+$`y` of the zigzag numbers satisfies $`2y' = y^2 + 1`. -/
 theorem two_mul_derivative_egf_zigzag :
     2 * d⁄dX (egf fun n => (zigzag n : A)) = (egf fun n => (zigzag n : A)) ^ 2 + 1 := by
   rw [derivative_egf_zigzag, ← egf_even_zigzag_add_egf_odd_zigzag]
@@ -293,8 +299,8 @@ theorem two_mul_derivative_egf_zigzag :
 
 end Trigonometric
 
-/-- **Stanley's symmetric recursion** for the zigzag numbers: for `n ≠ 0`,
-`2E_{n+1} = ∑_{k=0}^n (n choose k) E_k E_{n-k}`. -/
+/-- *Stanley's symmetric recursion* for the zigzag numbers: for $`n \ne 0`,
+$`2E_{n+1} = \sum_{k=0}^n \binom{n}{k} E_k E_{n-k}`. -/
 theorem two_mul_zigzag_succ {n : ℕ} (hn : n ≠ 0) :
     2 * zigzag (n + 1) = ∑ k ∈ range (n + 1), n.choose k * zigzag k * zigzag (n - k) := by
   have h := congrArg (fun f => (n.factorial : ℚ) * coeff n f)
@@ -306,27 +312,27 @@ theorem two_mul_zigzag_succ {n : ℕ} (hn : n ≠ 0) :
 
 /-! ### The signed Euler numbers -/
 
-/-- The signed Euler numbers `𝐄ₙ` of DLMF §24.2(ii), with
-`2eᵗ/(e^{2t} + 1) = ∑ 𝐄ₙ tⁿ/n!`: `𝐄_{2n} = (-1)ⁿ E_{2n}` and `𝐄_{2n+1} = 0`, in terms of the
-zigzag numbers `Eₙ`. -/
+/-- The signed Euler numbers $`\mathbf{E}_n` of DLMF §24.2(ii), with
+$`2e^t/(e^{2t} + 1) = \sum \mathbf{E}_n t^n/n!`: $`\mathbf{E}_{2n} = (-1)^n E_{2n}` and
+$`\mathbf{E}_{2n+1} = 0`, in terms of the zigzag numbers $`E_n`. -/
 def eulerNumber (n : ℕ) : ℤ :=
   if Even n then (-1) ^ (n / 2) * zigzag n else 0
 
-/-- The signed Euler number of an even index: `𝐄_{2n} = (-1)ⁿ E_{2n}`. -/
+/-- The signed Euler number of an even index: $`\mathbf{E}_{2n} = (-1)^n E_{2n}`. -/
 @[simp]
 theorem eulerNumber_two_mul (n : ℕ) : eulerNumber (2 * n) = (-1) ^ n * zigzag (2 * n) := by
   simp [eulerNumber]
 
-/-- The signed Euler number of index `0` is `1`. -/
+/-- The signed Euler number of index $`0` is $`1`. -/
 @[simp]
 theorem eulerNumber_zero : eulerNumber 0 = 1 := by
   simp [eulerNumber]
 
-/-- The signed Euler numbers of odd index vanish: `𝐄_{2n+1} = 0`. -/
+/-- The signed Euler numbers of odd index vanish: $`\mathbf{E}_{2n+1} = 0`. -/
 theorem eulerNumber_of_odd {n : ℕ} (hn : Odd n) : eulerNumber n = 0 := by
   simp [eulerNumber, ← Nat.not_odd_iff_even, hn]
 
-/-- The signed Euler numbers of odd index vanish: `𝐄_{2n+1} = 0`. -/
+/-- The signed Euler numbers of odd index vanish: $`\mathbf{E}_{2n+1} = 0`. -/
 @[simp]
 theorem eulerNumber_two_mul_add_one (n : ℕ) : eulerNumber (2 * n + 1) = 0 :=
   eulerNumber_of_odd (odd_two_mul_add_one n)
@@ -338,8 +344,8 @@ theorem cast_eulerNumber {A : Type*} [Ring A] (n : ℕ) :
   split_ifs <;> simp
 
 /-- The terms of the binomial convolution of the signed Euler numbers with the coefficients
-`2, 0, 2, 0, …` of `exp X + exp (-X)` are `2 (-1)^{n/2}` times those of the convolution of the
-secant numbers with the coefficients of `cos X`. -/
+$`2, 0, 2, 0, \ldots` of $`\exp X + \exp (-X)` are $`2 (-1)^{n/2}` times those of the convolution of
+the secant numbers with the coefficients of $`\cos X`. -/
 private theorem eulerNumber_mul_ite_even_sub {A : Type*} [CommRing A] {n k : ℕ} (hk : k ≤ n) :
     (eulerNumber k : A) * (if Even (n - k) then 2 else 0) =
       2 * (-1) ^ (n / 2) * ((if Even k then (zigzag k : A) else 0) *
@@ -356,8 +362,8 @@ private theorem eulerNumber_mul_ite_even_sub {A : Type*} [CommRing A] {n k : ℕ
     · simp [hnk]
   · simp [hke]
 
-/-- **The signed Euler numbers** are the coefficients of `sech X` (DLMF (24.2.6)):
-`(∑ 𝐄ₙ Xⁿ/n!) (exp X + exp (-X)) = 2`. -/
+/-- *The signed Euler numbers* are the coefficients of $`\operatorname{sech}(X)` (DLMF (24.2.6)):
+$`(\sum \mathbf{E}_n X^n/n!) (\exp(X) + \exp(-X)) = 2`. -/
 theorem egf_eulerNumber_mul_exp_add_rescale_neg_one_exp {A : Type*} [CommRing A]
     [Algebra ℚ A] :
     egf (fun n => (eulerNumber n : A)) * (exp A + rescale (-1) (exp A)) = 2 := by
@@ -377,8 +383,8 @@ theorem egf_eulerNumber_mul_exp_add_rescale_neg_one_exp {A : Type*} [CommRing A]
   · simp
   · simp [hn]
 
-/-- **The signed Euler numbers**, in the form of DLMF (24.2.6): `∑ 𝐄ₙ Xⁿ/n!` is
-`2eˣ/(e^{2X} + 1)`, that is `(∑ 𝐄ₙ Xⁿ/n!) (exp (2X) + 1) = 2 exp X`. -/
+/-- *The signed Euler numbers*, in the form of DLMF (24.2.6): $`\sum \mathbf{E}_n X^n/n!` is
+$`2e^x/(e^{2X} + 1)`, that is $`(\sum \mathbf{E}_n X^n/n!) (\exp(2X) + 1) = 2 \exp(X)`. -/
 theorem egf_eulerNumber_mul_rescale_two_exp_add_one {A : Type*} [CommRing A] [Algebra ℚ A] :
     egf (fun n => (eulerNumber n : A)) * (rescale 2 (exp A) + 1) = 2 * exp A := by
   have h : exp A * (exp A + rescale (-1) (exp A)) = rescale 2 (exp A) + 1 := by
@@ -387,7 +393,7 @@ theorem egf_eulerNumber_mul_rescale_two_exp_add_one {A : Type*} [CommRing A] [Al
     exact exp_mul_exp_neg_eq_one
   rw [← h, mul_left_comm, egf_eulerNumber_mul_exp_add_rescale_neg_one_exp, mul_comm]
 
-/-- **Sign of the signed Euler numbers** (DLMF (24.2.7)): `(-1)ⁿ 𝐄_{2n} > 0`. -/
+/-- *Sign of the signed Euler numbers* (DLMF (24.2.7)): $`(-1)^n \mathbf{E}_{2n} > 0`. -/
 theorem neg_one_pow_mul_eulerNumber_two_mul_pos (n : ℕ) :
     0 < (-1) ^ n * eulerNumber (2 * n) := by
   rw [eulerNumber_two_mul, ← mul_assoc, ← mul_pow]

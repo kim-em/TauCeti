@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.StandardBorelModel.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression for the carrier-free graphon representation
 
-`Graphon.exists_comap_natBool` factors a jointly measurable kernel through one map in each
-coordinate, then retains symmetry and the `[0, 1]` range in the factor graphon. This regression
-uses an uncountable carrier with the discrete measurable space and a point-mass probability
-measure, so the factorization cannot rely on a standard Borel structure or on the measure seeing
-more than one point. Its nonconstant strict representative checks that both coordinates of the
-factorization retain the original values; the factor's symmetry and range are checked everywhere,
-including outside the image of the carrier map.
+{name (full := TauCeti.DenseGraphLimits.Graphon.exists_comap_natBool)}`Graphon.exists_comap_natBool`
+factors a jointly measurable kernel through one map in each coordinate, then retains symmetry and
+the $`[0, 1]` range in the factor graphon. This regression uses an uncountable carrier with the
+discrete measurable space and a point-mass probability measure, so the factorization cannot rely on
+a standard Borel structure or on the measure seeing more than one point. Its nonconstant strict
+representative checks that both coordinates of the factorization retain the original values; the
+factor's symmetry and range are checked everywhere, including outside the image of the carrier map.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 7.3 and Theorem 7.1.
 -/
 

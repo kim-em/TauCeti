@@ -9,75 +9,97 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.L2
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Average
 public import TauCeti.MeasureTheory.Integral.Finpartition
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graphon partition energy
 
 The Frieze--Kannan weak regularity argument is a potential argument: refine a measurable finite
 partition as long as the block-average step graphon fails to approximate the graphon in cut norm,
-and bound the number of refinements by the growth of an `L²` potential that is trapped in `[0, 1]`.
-This file builds that potential.
+and bound the number of refinements by the growth of an $`L^2` potential that is trapped in
+$`[0, 1]`. This file builds that potential.
 
-`graphonPartitionEnergy μ P hP W` is the `L²(μ ⊗ μ)` norm squared of the block-average step graphon
-`stepGraphonAvg`, that is of `E[W | P ⊗ P]`.  Its two structural properties are proved here:
+{forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy` μ P hP W is the $`L^2(\mu \otimes \mu)`
+norm squared of the block-average step graphon
+{name (full := TauCeti.DenseGraphLimits.stepGraphonAvg)}`stepGraphonAvg`, that is of
+$`E[W | P \otimes P]`. Its two structural properties are proved here:
 
-* **projection moment.** Pairing `W` with its block-average step graphon gives the self-pairing of
-  that block average (`l2inner_graphon_stepGraphonAvg`); hence the exact defect identity
-  `l2sq_sub_stepGraphonAvg`.
-* **Pythagoras.** Refining the partition increases the energy by exactly the `L²` norm squared of
-  the change in the block-average step graphon (`graphonPartitionEnergy_increment`), so the energy
-  is monotone under refinement.
+* *projection moment.* Pairing $`W` with its block-average step graphon gives the self-pairing of
+  that block average
+  ({forward (full := TauCeti.DenseGraphLimits.l2inner_graphon_stepGraphonAvg)}`l2inner_graphon_stepGraphonAvg`);
+  hence the exact defect identity
+  {forward (full := TauCeti.DenseGraphLimits.l2sq_sub_stepGraphonAvg)}`l2sq_sub_stepGraphonAvg`.
+* *Pythagoras.* Refining the partition increases the energy by exactly the $`L^2` norm squared of
+  the change in the block-average step graphon
+  ({forward (full := TauCeti.DenseGraphLimits.graphonPartitionEnergy_increment)}`graphonPartitionEnergy_increment`),
+  so the energy is monotone under refinement.
 
 Both rest on the same block computation: the energy is a finite sum of block contributions
-(`graphonPartitionEnergy_eq_sum`), and a block average over a *refinement* still reproduces the
-coarse block integrals (`stepGraphonAvg_rectIntegral_of_le_of_le`).  That last identity needs no
-hypothesis excluding null parts: a null part of the finer partition cuts out a null rectangle,
-which contributes zero to both sides whatever value the step graphon takes there.  The null-cell
-convention of `stepGraphonAvg` is what makes it a well-defined strict `[0, 1]`-valued
-representative at all — it is load-bearing for `stepGraphonAvg_idem` — but it is not what makes
-this identity true.
+({forward (full := TauCeti.DenseGraphLimits.graphonPartitionEnergy_eq_sum)}`graphonPartitionEnergy_eq_sum`),
+and a block average over a _refinement_ still reproduces the coarse block integrals
+({forward (full := TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral_of_le_of_le)}`stepGraphonAvg_rectIntegral_of_le_of_le`).
+That last identity needs no hypothesis excluding null parts: a null part of the finer partition cuts
+out a null rectangle, which contributes zero to both sides whatever value the step graphon takes
+there. The null-cell convention of
+{name (full := TauCeti.DenseGraphLimits.stepGraphonAvg)}`stepGraphonAvg` is what makes it a
+well-defined strict $`[0, 1]`-valued representative at all — it is load-bearing for
+{name (full := TauCeti.DenseGraphLimits.stepGraphonAvg_idem)}`stepGraphonAvg_idem` — but it is not
+what makes this identity true.
 
-This is `‖E[W | P ⊗ P]‖₂²` written entirely in terms of finite block averages; the identification
-with `MeasureTheory.condExp` is `TauCeti.DenseGraphLimits.stepGraphonAvg_ae_eq_condExp`, and nothing
-here needs it.  It is also distinct from Mathlib's `Finpartition.energy`, which is the finite
-edge-density energy of a finite graph.
+This is $`\|E[W \mid P \otimes P]\|_2^2` written entirely in terms of finite block averages; the
+identification with
+{name (scope := "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic")}`MeasureTheory.condExp`
+is
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.ConditionalExpectation")}`TauCeti.DenseGraphLimits.stepGraphonAvg_ae_eq_condExp`,
+and nothing here needs it. It is also distinct from Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Energy")}`Finpartition.energy`, which
+is the finite edge-density energy of a finite graph.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy` is the graphon partition energy.
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy` is the graphon partition energy.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral_of_le_of_le`: block averaging over a
-  refinement preserves rectangle integrals whose sides come from possibly different coarser
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral_of_le_of_le`: block averaging over
+  a refinement preserves rectangle integrals whose sides come from possibly different coarser
   partitions;
-* `TauCeti.DenseGraphLimits.l2inner_stepGraphonAvg_eq_sum`: the block computation everything else
-  is read off from — pairing any kernel against a block-average step graphon;
-* `TauCeti.DenseGraphLimits.l2sq_stepGraphon`: the squared `L²` norm of any step graphon as a
-  measure-weighted block sum;
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy_eq_sum`: the energy as a finite block sum;
-* `TauCeti.DenseGraphLimits.l2inner_graphon_stepGraphonAvg`: the projection moment identity, and
-  `TauCeti.DenseGraphLimits.l2inner_stepGraphonAvg_of_le` is its refinement form;
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy_le_l2sq`: the corresponding Bessel-type bound;
-* `TauCeti.DenseGraphLimits.l2sq_sub_stepGraphonAvg`: the defect identity `‖W - E[W|P⊗P]‖₂² =
-  ‖W‖₂² - E(P)`;
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy_increment`: the `L²`-Pythagoras increment;
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy_stepGraphonAvg`: averaging twice at the same
-  partition changes nothing;
-* `TauCeti.DenseGraphLimits.graphonPartitionEnergy_mono`,
-  `TauCeti.DenseGraphLimits.graphonPartitionEnergy_nonneg` and
-  `TauCeti.DenseGraphLimits.graphonPartitionEnergy_le_one`: the bounded monotone potential.
+* {forward}`TauCeti.DenseGraphLimits.l2inner_stepGraphonAvg_eq_sum`: the block computation
+  everything else is read off from — pairing any kernel against a block-average step graphon;
+* {forward}`TauCeti.DenseGraphLimits.l2sq_stepGraphon`: the squared $`L^2` norm of any step graphon
+  as a measure-weighted block sum;
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_eq_sum`: the energy as a finite block
+  sum;
+* {forward}`TauCeti.DenseGraphLimits.l2inner_graphon_stepGraphonAvg`: the projection moment
+  identity, and {forward}`TauCeti.DenseGraphLimits.l2inner_stepGraphonAvg_of_le` is its refinement
+  form;
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_le_l2sq`: the corresponding Bessel-type
+  bound;
+* {forward}`TauCeti.DenseGraphLimits.l2sq_sub_stepGraphonAvg`: the defect identity
+  $`\|W - E[W \mid P \otimes P]\|_2^2 = \|W\|_2^2 - E(P)`;
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_increment`: the $`L^2`-Pythagoras
+  increment;
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_stepGraphonAvg`: averaging twice at the
+  same partition changes nothing;
+* {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_mono`,
+  {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_nonneg` and
+  {forward}`TauCeti.DenseGraphLimits.graphonPartitionEnergy_le_one`: the bounded monotone potential.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
-* A. Frieze and R. Kannan, *Quick approximation to matrices and applications*, Combinatorica 19
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
+* A. Frieze and R. Kannan, _Quick approximation to matrices and applications_, Combinatorica 19
   (1999), 175--220.
-* The null-cell `Finpartition` convention — including unchanged weighted energy, the scope of
-  `stepGraphonAvg_rectIntegral_of_le_of_le` and of the increment — has an independent development
-  in `Graphon/RegularityFinpartition.lean` in `cameronfreer/graphon` (Apache 2.0) at commit
-  `dfd7ecc9b197d8211842935204bcec6051d57863`.  No material is adapted from that source; the proofs
-  here are the `L²` route through `l2inner_stepGraphonAvg_eq_sum`.
+* The null-cell {name}`Finpartition` convention — including unchanged weighted energy, the scope of
+  {forward (full := TauCeti.DenseGraphLimits.stepGraphonAvg_rectIntegral_of_le_of_le)}`stepGraphonAvg_rectIntegral_of_le_of_le`
+  and of the increment — has an independent development in
+  [Graphon/RegularityFinpartition.lean](https://github.com/cameronfreer/graphon/blob/dfd7ecc9b197d8211842935204bcec6051d57863/Graphon/RegularityFinpartition.lean)
+  in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+  dfd7ecc9b197d8211842935204bcec6051d57863. No material is adapted from that source; the proofs here
+  are the $`L^2` route through
+  {forward (full := TauCeti.DenseGraphLimits.l2inner_stepGraphonAvg_eq_sum)}`l2inner_stepGraphonAvg_eq_sum`.
 -/
 
 public section
@@ -94,8 +116,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasu
 
 section Decomposition
 
-/-- Two kernels with the same integral over every rectangle of a partition `Q` have the same
-integral over a rectangle whose sides are parts of two partitions coarser than `Q`. -/
+/-- Two kernels with the same integral over every rectangle of a partition {lean}`Q` have the same
+integral over a rectangle whose sides are parts of two partitions coarser than {lean}`Q`. -/
 private theorem rectIntegral_eq_of_le_left_right {P R Q : Finpartition (Set.univ : Set Ω)}
     (p : P.parts) (r : R.parts) (hQ : ∀ q ∈ Q.parts, MeasurableSet q)
     (hQP : Q ≤ P) (hQR : Q ≤ R)
@@ -126,8 +148,8 @@ private theorem rectIntegral_eq_of_le_left_right {P R Q : Finpartition (Set.univ
 
 end Decomposition
 
-/-- Block averaging over `Q` reproduces the integral over any rectangle whose two sides are parts
-of (possibly different) measurable partitions coarser than `Q`. -/
+/-- Block averaging over {lean}`Q` reproduces the integral over any rectangle whose two sides are
+parts of (possibly different) measurable partitions coarser than {lean}`Q`. -/
 @[simp]
 theorem stepGraphonAvg_rectIntegral_of_le_of_le {P R Q : Finpartition (Set.univ : Set Ω)}
     (p : P.parts) (r : R.parts) (hQ : ∀ q ∈ Q.parts, MeasurableSet q)
@@ -141,7 +163,7 @@ theorem stepGraphonAvg_rectIntegral_of_le_of_le {P R Q : Finpartition (Set.univ 
 variable (P Q : Finpartition (Set.univ : Set Ω))
 
 /-- On a single block, pairing any kernel against the block-average step graphon multiplies the
-block integral of the kernel by the block average of `W`. -/
+block integral of the kernel by the block average of {lean}`W`. -/
 private theorem setIntegral_mul_stepGraphonAvg (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (W : Graphon Ω μ) (K : SymmKernel Ω μ) (p q : P.parts) :
     ∫ z in (p : Set Ω) ×ˢ (q : Set Ω), K z.1 z.2 * stepGraphonAvg (μ := μ) P hP W z.1 z.2
@@ -152,8 +174,8 @@ private theorem setIntegral_mul_stepGraphonAvg (hP : ∀ p ∈ P.parts, Measurab
   refine setIntegral_congr_fun ((hP _ p.property).prod (hP _ q.property)) fun z hz => ?_
   rw [stepGraphonAvg_apply P hP W hz.1 hz.2]
 
-/-- The `L²` pairing of any kernel with a block-average step graphon is the finite sum of its block
-integrals weighted by the block averages of `W`. -/
+/-- The $`L^2` pairing of any kernel with a block-average step graphon is the finite sum of its
+block integrals weighted by the block averages of {lean}`W`. -/
 theorem l2inner_stepGraphonAvg_eq_sum (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ)
     (K : SymmKernel Ω μ) :
     l2inner μ K (stepGraphonAvg (μ := μ) P hP W).toSymmKernel
@@ -164,7 +186,7 @@ theorem l2inner_stepGraphonAvg_eq_sum (hP : ∀ p ∈ P.parts, MeasurableSet p) 
   simp only [Graphon.coe_toSymmKernel]
   exact Finset.sum_congr rfl fun pq _ => setIntegral_mul_stepGraphonAvg μ P hP W K pq.1 pq.2
 
-/-- The squared `L²` norm of a step graphon is the measure-weighted sum of its squared block
+/-- The squared $`L^2` norm of a step graphon is the measure-weighted sum of its squared block
 values.  No non-nullness hypothesis is needed, as null blocks contribute zero to both sides. -/
 theorem l2sq_stepGraphon (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ p q, val p q = val q p) :
@@ -184,15 +206,16 @@ theorem l2sq_stepGraphon (hP : ∀ p ∈ P.parts, MeasurableSet p)
     _ = (μ.real (p : Set Ω) * μ.real (q : Set Ω)) * (val p q : ℝ) ^ 2 := by
       rw [setIntegral_const, measureReal_prod_prod, smul_eq_mul]
 
-/-- The **graphon partition energy** of `W` over a measurable finite partition `P`: the
-`L²(μ ⊗ μ)` norm squared of the block-average step graphon `E[W | P ⊗ P]`.
+/-- The *graphon partition energy* of {lean}`W` over a measurable finite partition {lean}`P`: the
+$`L^2(\mu \otimes \mu)` norm squared of the block-average step graphon $`E[W | P \otimes P]`.
 
-This is the analytic potential of the Frieze--Kannan weak regularity argument.  It is not Mathlib's
-`Finpartition.energy`, which is the finite edge-density energy of a finite graph. -/
+This is the analytic potential of the Frieze--Kannan weak regularity argument. It is not Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Energy")}`Finpartition.energy`, which
+is the finite edge-density energy of a finite graph. -/
 def graphonPartitionEnergy (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) : ℝ :=
   l2sq μ (stepGraphonAvg (μ := μ) P hP W).toSymmKernel
 
-/-- The partition energy is the `L²` norm squared of the block-average step graphon.  The
+/-- The partition energy is the $`L^2` norm squared of the block-average step graphon.  The
 definition's body is not exposed across module boundaries, so this is the unfolding lemma
 downstream modules should use. -/
 theorem graphonPartitionEnergy_eq (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
@@ -200,7 +223,7 @@ theorem graphonPartitionEnergy_eq (hP : ∀ p ∈ P.parts, MeasurableSet p) (W :
   (rfl)
 
 /-- The partition energy as a finite sum of block contributions: each block contributes the
-integral of `W` over it times the average of `W` on it. -/
+integral of {lean}`W` over it times the average of {lean}`W` on it. -/
 theorem graphonPartitionEnergy_eq_sum (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     graphonPartitionEnergy μ P hP W
       = ∑ pq : P.parts × P.parts, W.toSymmKernel.rectIntegral μ (pq.1 : Set Ω) (pq.2 : Set Ω)
@@ -209,22 +232,22 @@ theorem graphonPartitionEnergy_eq_sum (hP : ∀ p ∈ P.parts, MeasurableSet p) 
   exact Finset.sum_congr rfl fun pq _ => by
     rw [stepGraphonAvg_rectIntegral P hP W pq.1 pq.2]
 
-/-- The projection moment identity: pairing `W` against its block average equals the self-pairing
-of that block average, namely the partition energy. -/
+/-- The projection moment identity: pairing {lean}`W` against its block average equals the
+self-pairing of that block average, namely the partition energy. -/
 theorem l2inner_graphon_stepGraphonAvg (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     l2inner μ W.toSymmKernel (stepGraphonAvg (μ := μ) P hP W).toSymmKernel
       = graphonPartitionEnergy μ P hP W := by
   rw [l2inner_stepGraphonAvg_eq_sum, graphonPartitionEnergy_eq_sum]
 
-/-- The defect identity: the `L²` distance from `W` to its block average is the remaining gap
-between the graphon's `L²` norm squared and the current partition energy. -/
+/-- The defect identity: the $`L^2` distance from {lean}`W` to its block average is the remaining
+gap between the graphon's $`L^2` norm squared and the current partition energy. -/
 theorem l2sq_sub_stepGraphonAvg (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     l2sq μ (W.toSymmKernel - (stepGraphonAvg (μ := μ) P hP W).toSymmKernel)
       = l2sq μ W.toSymmKernel - graphonPartitionEnergy μ P hP W := by
   rw [l2sq_sub, l2inner_graphon_stepGraphonAvg, graphonPartitionEnergy_eq]
   ring
 
-/-- The partition energy never exceeds the `L²` norm squared of the graphon — the Bessel-type
+/-- The partition energy never exceeds the $`L^2` norm squared of the graphon — the Bessel-type
 bound following from the projection moment identity. -/
 theorem graphonPartitionEnergy_le_l2sq (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     graphonPartitionEnergy μ P hP W ≤ l2sq μ W.toSymmKernel := by
@@ -243,12 +266,12 @@ theorem l2inner_stepGraphonAvg_of_le (hP : ∀ p ∈ P.parts, MeasurableSet p)
   exact Finset.sum_congr rfl fun pq _ => by
     rw [stepGraphonAvg_rectIntegral_of_le_of_le μ pq.1 pq.2 hQ href href W]
 
-/-- **The `L²`-Pythagoras energy increment.**  Refining a partition raises the energy by exactly the
-`L²` norm squared of the change in the block-average step graphon.  This is the quantitative driver
+/-- *The $`L^2`-Pythagoras energy increment.* Refining a partition raises the energy by exactly the
+$`L^2` norm squared of the change in the block-average step graphon. This is the quantitative driver
 of the Frieze--Kannan iteration.
 
-Mathlib's refinement order has `P ≤ Q` mean that `P` refines `Q`, so `Q ≤ P` is the hypothesis that
-`Q` is the finer partition. -/
+Mathlib's refinement order has $`P \le Q` mean that {lean}`P` refines {lean}`Q`, so $`Q \le P` is
+the hypothesis that {lean}`Q` is the finer partition. -/
 theorem graphonPartitionEnergy_increment (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (hQ : ∀ r ∈ Q.parts, MeasurableSet r) (href : Q ≤ P) (W : Graphon Ω μ) :
     graphonPartitionEnergy μ Q hQ W
@@ -259,7 +282,7 @@ theorem graphonPartitionEnergy_increment (hP : ∀ p ∈ P.parts, MeasurableSet 
     graphonPartitionEnergy_eq]
   ring
 
-/-- The partition energy is monotone under refinement — the `≥ 0` corollary of the Pythagoras
+/-- The partition energy is monotone under refinement — the $`\ge 0` corollary of the Pythagoras
 increment. -/
 theorem graphonPartitionEnergy_mono (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (hQ : ∀ r ∈ Q.parts, MeasurableSet r) (href : Q ≤ P) (W : Graphon Ω μ) :
@@ -275,8 +298,8 @@ theorem graphonPartitionEnergy_nonneg (hP : ∀ p ∈ P.parts, MeasurableSet p) 
   exact l2sq_nonneg μ _
 
 /-- Block averaging does not change the partition energy at the same partition: the block-average
-step graphon is already constant on the rectangles of `P`, so averaging it again changes nothing.
-This is the idempotence identity `E(P, E[W|P⊗P]) = E(P, W)`. -/
+step graphon is already constant on the rectangles of {lean}`P`, so averaging it again changes
+nothing. This is the idempotence identity $`E(P, E[W|P\otimes P]) = E(P, W)`. -/
 @[simp]
 theorem graphonPartitionEnergy_stepGraphonAvg (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (W : Graphon Ω μ) :
@@ -284,9 +307,9 @@ theorem graphonPartitionEnergy_stepGraphonAvg (hP : ∀ p ∈ P.parts, Measurabl
       = graphonPartitionEnergy μ P hP W := by
   rw [graphonPartitionEnergy_eq, graphonPartitionEnergy_eq, stepGraphonAvg_idem]
 
-/-- The partition energy is at most `1`, because a graphon is `[0, 1]`-valued.  With
-`graphonPartitionEnergy_mono` and `graphonPartitionEnergy_nonneg` this is the bounded monotone
-potential the Frieze--Kannan iteration runs on. -/
+/-- The partition energy is at most $`1`, because a graphon is $`[0, 1]`-valued. With
+{name}`graphonPartitionEnergy_mono` and {name}`graphonPartitionEnergy_nonneg` this is the bounded
+monotone potential the Frieze--Kannan iteration runs on. -/
 theorem graphonPartitionEnergy_le_one (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     graphonPartitionEnergy μ P hP W ≤ 1 := by
   rw [graphonPartitionEnergy_eq]

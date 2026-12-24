@@ -8,34 +8,37 @@ module
 public import TauCeti.Combinatorics.Enumerative.Eulerian
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean and variance of the descent number
 
-Write `A(n, q) = TauCeti.eulerianNumber n q`. Row `n` of the Eulerian numbers is the distribution
-of the descent number of a uniformly random permutation of `Fin n`, up to the factor `n!`. This
-file computes its first two moments: for `n ≥ 1` the descent number has mean `(n - 1) / 2`, and
-for `n ≥ 2` it has variance `(n + 1) / 12`. Both are stated with denominators cleared, in an
-arbitrary commutative ring:
+Write $`A(n, q)` for {forward_lean}`TauCeti.eulerianNumber n q`. Row $`n` of the Eulerian numbers is
+the distribution of the descent number of a uniformly random permutation of {forward_lean}`Fin n`,
+up to the factor $`n!`. This file computes its first two moments: for $`n \ge 1` the descent number
+has mean $`(n - 1) / 2`, and for $`n \ge 2` it has variance $`(n + 1) / 12`. Both are stated with
+denominators cleared, in an arbitrary commutative ring:
 
-  `2 ∑_q q A(n, q) = n! (n - 1)` and `3 ∑_q (2q - (n - 1))² A(n, q) = n! (n + 1)`.
+  $`2 \sum_q q A(n, q) = n! (n - 1)` and $`3 \sum_q (2q - (n - 1))^2 A(n, q) = n! (n + 1)`.
 
 The variance controls the second moment of the difference of two independent descent numbers,
 which is the input to the estimates on the central mass of that difference.
 
 ## Main results
 
-* `TauCeti.sum_range_mul_eulerianNumber_succ` — a sum against row `n + 1` rewritten as a sum
-  against row `n`, by the recurrence for `A(n + 1, q + 1)`.
-* `TauCeti.two_mul_sum_range_mul_eulerianNumber` — the mean of the descent number.
-* `TauCeti.three_mul_sum_range_two_mul_sub_sub_one_sq_mul_eulerianNumber` — the variance of the
-  descent number.
+* {forward}`TauCeti.sum_range_mul_eulerianNumber_succ` — a sum against row $`n + 1` rewritten as a
+  sum against row $`n`, by the recurrence for $`A(n + 1, q + 1)`.
+* {forward}`TauCeti.two_mul_sum_range_mul_eulerianNumber` — the mean of the descent number.
+* {forward}`TauCeti.three_mul_sum_range_two_mul_sub_sub_one_sq_mul_eulerianNumber` — the variance of
+  the descent number.
 
 ## Implementation notes
 
-The recurrence turns the `k`-th moment of row `n + 1` into a combination of moments of row `n`
-of order at most `k`: the first moment satisfies `M₁(n + 1) = n (M₁(n) + n!)` and the second
-`M₂(n + 1) = (n - 1) M₂(n) + (2n - 1) M₁(n) + n · n!`, from which the closed forms follow by
+The recurrence turns the $`k`-th moment of row $`n + 1` into a combination of moments of row $`n`
+of order at most $`k`: the first moment satisfies $`M_1(n + 1) = n (M_1(n) + n!)` and the second
+$`M_2(n + 1) = (n - 1) M_2(n) + (2n - 1) M_1(n) + n \cdot n!`, from which the closed forms follow by
 induction. The variance can also be computed by writing the descent number as a sum of
 indicators of adjacent positions, of which only neighbouring pairs are correlated.
 
@@ -43,7 +46,7 @@ indicators of adjacent positions, of which only neighbouring pairs are correlate
 
 * Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian
   varieties*, Annals of Mathematics 202 (2025), Appendix A, Lemma A.2.
-* Brian Lawrence and Akshay Venkatesh, *Diophantine problems and p-adic period mappings*,
+* Brian Lawrence and Akshay Venkatesh, _Diophantine problems and p-adic period mappings_,
   Inventiones Mathematicae 221 (2020), §10.2, (10.9).
 -/
 
@@ -55,8 +58,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- A sum against row `n + 1` of the Eulerian numbers, rewritten as a sum against row `n` by the
-recurrence `A(n + 1, q + 1) = (q + 2) A(n, q + 1) + (n - q) A(n, q)`. -/
+/-- A sum against row $`n + 1` of the Eulerian numbers, rewritten as a sum against row {lean}`n` by
+the recurrence $`A(n + 1, q + 1) = (q + 2) A(n, q + 1) + (n - q) A(n, q)`. -/
 theorem sum_range_mul_eulerianNumber_succ (n : ℕ) (f : ℕ → R) :
     ∑ q ∈ range (n + 2), f q * eulerianNumber (n + 1) q =
       ∑ q ∈ range (n + 1), ((q + 1) * f q + (n - q) * f (q + 1)) * eulerianNumber n q := by
@@ -85,18 +88,18 @@ theorem sum_range_mul_eulerianNumber_succ (n : ℕ) (f : ℕ → R) :
   push_cast
   ring
 
-/-- For `n ≥ 1` the entry `A(n, n)` vanishes, so a sum against row `n` over `q ≤ n` is the same
-as the sum over `q < n`. -/
+/-- For $`n \ge 1` the entry $`A(n, n)` vanishes, so a sum against row {lean}`n` over $`q \le n` is
+the same as the sum over $`q < n`. -/
 private theorem sum_range_succ_mul_eulerianNumber_of_pos {n : ℕ} (hn : 0 < n) (g : ℕ → R) :
     ∑ q ∈ range (n + 1), g q * eulerianNumber n q = ∑ q ∈ range n, g q * eulerianNumber n q := by
   rw [sum_range_succ, eulerianNumber_eq_zero_of_le hn le_rfl, Nat.cast_zero, mul_zero, add_zero]
 
-/-- The row sum `∑_{q ≤ n} A(n, q) = n!`, cast to `R`. -/
+/-- The row sum $`\sum_{q \le n} A(n, q) = n!`, cast to {lean}`R`. -/
 private theorem sum_range_succ_cast_eulerianNumber (n : ℕ) :
     ∑ q ∈ range (n + 1), (eulerianNumber n q : R) = n.factorial := by
   rw [← Nat.cast_sum, sum_range_eulerianNumber]
 
-/-- The first moment of row `n`, summed over `q ≤ n`. -/
+/-- The first moment of row {lean}`n`, summed over $`q \le n`. -/
 private theorem two_mul_sum_range_succ_mul_eulerianNumber {n : ℕ} (hn : 1 ≤ n) :
     2 * ∑ q ∈ range (n + 1), (q : R) * eulerianNumber n q = n.factorial * (n - 1) := by
   induction n, hn using Nat.le_induction with
@@ -112,7 +115,7 @@ private theorem two_mul_sum_range_succ_mul_eulerianNumber {n : ℕ} (hn : 1 ≤ 
     push_cast
     linear_combination (n : R) * ih + 2 * (n : R) * sum_range_succ_cast_eulerianNumber (R := R) n
 
-/-- The second moment of row `n`, summed over `q ≤ n`. -/
+/-- The second moment of row {lean}`n`, summed over $`q \le n`. -/
 private theorem twelve_mul_sum_range_succ_sq_mul_eulerianNumber {n : ℕ} (hn : 2 ≤ n) :
     12 * ∑ q ∈ range (n + 1), (q : R) ^ 2 * eulerianNumber n q =
       n.factorial * (3 * n ^ 2 - 5 * n + 4) := by
@@ -134,16 +137,17 @@ private theorem twelve_mul_sum_range_succ_sq_mul_eulerianNumber {n : ℕ} (hn : 
         two_mul_sum_range_succ_mul_eulerianNumber (R := R) (by omega : 1 ≤ n) +
       12 * (n : R) * sum_range_succ_cast_eulerianNumber (R := R) n
 
-/-- The mean of the descent number: for `n ≥ 1`, `2 ∑_{q < n} q A(n, q) = n! (n - 1)`, that is,
-the descent number of a uniformly random permutation of `Fin n` has mean `(n - 1) / 2`. -/
+/-- The mean of the descent number: for $`n \ge 1`, $`2 \sum_{q < n} q A(n, q) = n! (n - 1)`, that
+is, the descent number of a uniformly random permutation of {lean}`Fin n` has mean $`(n - 1) / 2`.
+-/
 theorem two_mul_sum_range_mul_eulerianNumber {n : ℕ} (hn : 0 < n) :
     2 * ∑ q ∈ range n, (q : R) * eulerianNumber n q = n.factorial * (n - 1) := by
   rw [← sum_range_succ_mul_eulerianNumber_of_pos hn]
   exact two_mul_sum_range_succ_mul_eulerianNumber hn
 
-/-- The variance of the descent number: for `n ≥ 2`,
-`3 ∑_{q < n} (2q - (n - 1))² A(n, q) = n! (n + 1)`, that is, the descent number of a uniformly
-random permutation of `Fin n` has variance `(n + 1) / 12`. -/
+/-- The variance of the descent number: for $`n \ge 2`,
+$`3 \sum_{q < n} (2q - (n - 1))^2 A(n, q) = n! (n + 1)`, that is, the descent number of a uniformly
+random permutation of {lean}`Fin n` has variance $`(n + 1) / 12`. -/
 theorem three_mul_sum_range_two_mul_sub_sub_one_sq_mul_eulerianNumber {n : ℕ} (hn : 2 ≤ n) :
     3 * ∑ q ∈ range n, (2 * q - (n - 1) : R) ^ 2 * eulerianNumber n q =
       n.factorial * (n + 1) := by

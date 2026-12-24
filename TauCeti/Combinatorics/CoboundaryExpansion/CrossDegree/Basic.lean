@@ -27,9 +27,9 @@ set_option doc.verso true
 
 Given directed edges carrying permutations in {forward_lean}`Equiv.Perm (Fin n)` and a vertex gauge
 taking values in {forward_lean}`Equiv.Perm (Fin m)` of possibly different degree, the cross-degree
-pair cost sums `Equiv.Perm.distErr (α u v) (β u * (β v)⁻¹)` across edges $`(u, v)`. This file
-establishes the combinatorial bounds and exact evaluations for these sums and their infima across
-gauge degrees:
+pair cost sums $`\operatorname{distErr}(\alpha(u, v), \beta(u) \beta(v)^{-1})` across edges
+$`(u, v)`. This file establishes the combinatorial bounds and exact evaluations for these sums and
+their infima across gauge degrees:
 
 * *Degree-$`3` mismatch baselines* ({forward}`Equiv.Perm.one_div_three_le_distErr_three_two`,
   {forward}`Equiv.Perm.one_div_four_le_distErr_three_of_four_le`,
@@ -43,24 +43,24 @@ gauge degrees:
   gauges of degree $`2`, $`m \ge 4`, $`m \ge 5`, or any $`m \ne 3`.
 * *Cross-degree gauge invariance for $`n \le m`*
   ({forward}`Finset.ciInf_sum_distErr_inv_mul_mul_of_le`): transforming $`\alpha` by two-sided
-  vertex-gauge multiplication `(γ u)⁻¹ * α u v * γ v` in degree $`n` leaves the degree-$`m`
-  gauge-cost infimum unchanged whenever $`n \le m`.
+  vertex-gauge multiplication $`\gamma(u)^{-1} \alpha(u, v) \gamma(v)` in degree $`n` leaves the
+  degree-$`m` gauge-cost infimum unchanged whenever $`n \le m`.
 * *Fiber decomposition and 4-vertex reduction*
   ({forward}`Finset.sum_agreeCount_mul_inv_le_of_forall_option`,
   {forward}`Finset.sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four`, and
   {forward}`Finset.card_sub_four_mul_min_div_le_sum_distErr_mul_inv_of_card_eq_four_of_forall_le_four`):
-  indexing agreements on `β u * (β v)⁻¹` by `y : Fin m` decomposes the total agreement count across
-  $`m` partial vertex colourings {forward_lean}`V → Option (Fin n)` of total domain size
-  `Fintype.card V * min n m`. On four linearly ordered vertices, partial colourings of domain size
-  `#S ≤ 3` satisfy at most `(#S).choose 2 ≤ #S` edges automatically, reducing the
-  {forward_lean}`4 * min n m` agreement upper bound (and the `#E - 4 * min n m / max n m` pair-cost
-  lower bound) for every $`m` to checking $`\le 4` compatible edges on total functions
-  {forward_lean}`V → Fin n`.
+  indexing agreements on $`\beta(u) \beta(v)^{-1}` by {forward_lean}`(y : Fin m)` decomposes the
+  total agreement count across $`m` partial vertex colourings {forward_lean}`V → Option (Fin n)` of
+  total domain size $`\operatorname{card}(V) \cdot \min(n, m)`. On four linearly ordered vertices,
+  partial colourings of domain size $`\#S \le 3` satisfy at most $`\binom{\#S}{2} \le \#S` edges
+  automatically, reducing the {forward_lean}`4 * min n m` agreement upper bound (and the
+  $`\#E - 4 \min(n, m) / \max(n, m)` pair-cost lower bound) for every $`m` to checking $`\le 4`
+  compatible edges on total functions {forward_lean}`V → Fin n`.
 * *Exact three-transposition optimization on {lean}`Fin 4`*
   ({forward}`TauCeti.ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap` and
   {forward}`TauCeti.ciInf₂_sum_distErr_fin_four_of_eq_setOf_isSwap`): when $`\alpha 0 v = 1` for
-  $`0 < v` and `{α 1 2, α 1 3, α 2 3}` consists of the three transpositions of
-  {forward_lean (ns := Equiv.Perm)}`Perm (Fin 3)`, the constant gauge $`1` is globally optimal in
+  $`0 < v` and $`\{\alpha(1, 2), \alpha(1, 3), \alpha(2, 3)\}` consists of the three transpositions
+  of {forward_lean (ns := Equiv.Perm)}`Perm (Fin 3)`, the constant gauge $`1` is globally optimal in
   every degree $`m : \mathbb{N}`, giving exact infimum {forward_lean}`6 - 4 * min 3 m / max 3 m`
   ($`14 / 3` at $`m = 1`, $`10 / 3` at $`m = 2`, $`2` at $`m = 3`, $`3` at $`m = 4`, at least
   $`18 / 5` for $`m \ge 5`, and global cross-degree infimum $`2` over $`m + 2 \ge 2`).
@@ -70,11 +70,12 @@ gauge degrees:
   {forward}`TauCeti.ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le`, and
   {forward}`TauCeti.ciInf₂_sum_distErr_lex_fin_four_of_eq_setOf_isSwap`): replicating vertices along
   {forward_lean}`V ×ₗ ι` with identity labels inside clusters adds
-  `(Fintype.card V * (Fintype.card ι).choose 2) * (1 - min n m / max n m)` to `Fintype.card ι ^ 2`
-  times the base degree-$`m` infimum. In particular, replication multiplies the degree-$`m` infimum
-  by at least `Fintype.card ι ^ 2` for every $`m`, with equality in equal nonzero degree $`m = n`,
-  and multiplies the global infimum over all gauge degrees $`m + 2 \ge 2` by `Fintype.card ι ^ 2`
-  when the base labels have degree $`n \ge 2` and attain that infimum at degree $`n`.
+  $`\operatorname{card}(V) \binom{\operatorname{card}(\iota)}{2} \left(1 - \min(n, m) / \max(n, m)\right)`
+  to $`\operatorname{card}(\iota)^2` times the base degree-$`m` infimum. In particular, replication
+  multiplies the degree-$`m` infimum by at least $`\operatorname{card}(\iota)^2` for every $`m`,
+  with equality in equal nonzero degree $`m = n`, and multiplies the global infimum over all gauge
+  degrees $`m + 2 \ge 2` by $`\operatorname{card}(\iota)^2` when the base labels have degree
+  $`n \ge 2` and attain that infimum at degree $`n`.
 
 ## References
 
@@ -152,8 +153,8 @@ theorem card_div_four_le_sum_distErr_three_of_ne (s : Finset ι) (f : ι → Per
   exact h
 
 /-- When $`n \le m`, transforming {lean}`α` by a degree-{lean}`n` vertex gauge
-{lean}`γ : V → Perm (Fin n)` via two-sided multiplication `(γ u)⁻¹ * α u v * γ v` preserves the
-infimum of the degree-{lean}`m` cross-degree pair cost over {lean}`E`. -/
+{lean}`γ : V → Perm (Fin n)` via two-sided multiplication $`\gamma(u)^{-1} \alpha(u, v) \gamma(v)`
+preserves the infimum of the degree-{lean}`m` cross-degree pair cost over {lean}`E`. -/
 theorem ciInf_sum_distErr_inv_mul_mul_of_le (E : Finset (V × V)) (α : V → V → Perm (Fin n))
     (γ : V → Perm (Fin n)) (hnm : n ≤ m) :
     (⨅ β : V → Perm (Fin m),
@@ -163,10 +164,11 @@ theorem ciInf_sum_distErr_inv_mul_mul_of_le (E : Finset (V × V)) (α : V → V 
     sum_congr rfl fun e _ =>
       (distErr_inv_mul_mul_mul_inv (α e.1 e.2) (γ e.1) (γ e.2) (β e.1) (β e.2) hnm).symm
 
-/-- Indexing agreements by fibers `y : Fin m` bounds
+/-- Indexing agreements by fibers {forward_lean}`(y : Fin m)` bounds
 {lean}`∑ e ∈ E, agreeCount (α e.1 e.2) (β e.1 * (β e.2)⁻¹)` by
-{lean}`c * (Fintype.card V * min n m)` whenever every partial colouring `φ : V → Option (Fin n)`
-satisfies at most {lean}`c` times its domain size in edges of {lean}`E`. -/
+{lean}`c * (Fintype.card V * min n m)` whenever every partial colouring
+{forward_lean}`(φ : V → Option (Fin n))` satisfies at most {lean}`c` times its domain size in edges
+of {lean}`E`. -/
 theorem sum_agreeCount_mul_inv_le_of_forall_option [Fintype V] (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m)) {c : ℕ}
     (hφ : ∀ φ : V → Option (Fin n),
@@ -228,8 +230,8 @@ theorem card_sub_div_le_sum_distErr_mul_inv_of_forall_option [Fintype V] (E : Fi
   exact_mod_cast E.sum_agreeCount_mul_inv_le_of_forall_option α β hφ
 
 /-- If {lean}`Fintype.card V = 4`, edges in {lean}`E` are strictly increasing, and every
-`f : V → Fin n` satisfies at most $`4` edges of {lean}`E`, then the total agreement count across
-{lean}`E` is at most {lean}`4 * min n m`. -/
+{forward_lean}`(f : V → Fin n)` satisfies at most $`4` edges of {lean}`E`, then the total agreement
+count across {lean}`E` is at most {lean}`4 * min n m`. -/
 theorem sum_agreeCount_mul_inv_le_four_mul_min_of_card_eq_four_of_forall_le_four [Fintype V]
     [LinearOrder V] (E : Finset (V × V)) (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m))
     (hV : Fintype.card V = 4) (hE : ∀ e ∈ E, e.1 < e.2)
@@ -328,9 +330,9 @@ theorem two_mul_div_three_lt_sum_filter_lt_distErr_three_of_ne {V : Type*} [Fint
 /-! ### Exact cross-degree optimization for the three-transposition configuration on {lean}`Fin 4`
 -/
 
-/-- When the star of {lean}`0 : Fin 4` carries $`1` and the opposite triangle `{1, 2, 3}` carries
-the three transpositions of {lean}`Perm (Fin 3)`, no function {lean}`f : Fin 4 → Fin 3` is
-compatible with more than $`4` of the $`6` edges $`u < v`. -/
+/-- When the star of {lean}`0 : Fin 4` carries $`1` and the opposite triangle
+{lean}`({1, 2, 3} : Finset (Fin 4))` carries the three transpositions of {lean}`Perm (Fin 3)`, no
+function {lean}`f : Fin 4 → Fin 3` is compatible with more than $`4` of the $`6` edges $`u < v`. -/
 theorem card_filter_lt_eq_apply_le_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap})
@@ -431,8 +433,8 @@ theorem sum_distErr_one_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Pe
   norm_num
 
 /-- Exact degree-{lean}`m` cross-degree pair-cost infimum for the three-transposition configuration
-on {lean}`Fin 4`: for every $`m : \mathbb{N}`, the infimum over `β : Fin 4 → Perm (Fin m)` equals
-{lean}`6 - 4 * min 3 m / max 3 m`. -/
+on {lean}`Fin 4`: for every $`m : \mathbb{N}`, the infimum over
+{forward_lean}`(β : Fin 4 → Perm (Fin m))` equals {lean}`6 - 4 * min 3 m / max 3 m`. -/
 theorem ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap (α : Fin 4 → Fin 4 → Perm (Fin 3))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
     (hswaps : ({α 1 2, α 1 3, α 2 3} : Set (Perm (Fin 3))) = {σ | σ.IsSwap}) (m : ℕ) :

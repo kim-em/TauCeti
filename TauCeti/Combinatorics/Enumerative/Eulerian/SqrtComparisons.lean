@@ -13,47 +13,55 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.NatFactorial
 import Mathlib.Tactic.NormNum.NatSqrt
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-root comparisons between Eulerian numbers
 
-Write `Aⱼ = A(n, j)` for the descent-indexed Eulerian numbers `TauCeti.eulerianNumber n j`. In
-their exclusion of exterior-power realizations of an Eulerian row, Lawrence and Sawin bound sums
-of occupancy ratios by expressions in `A₁, A₃, A₄, A₅` and `n!` and compare them with `A₂` or
-`A₁²`, using these comparisons without proof. This file proves those that involve square roots:
+Write $`A_j = A(n, j)` for the descent-indexed Eulerian numbers
+{forward_lean}`TauCeti.eulerianNumber n j`. In their exclusion of exterior-power realizations of an
+Eulerian row, Lawrence and Sawin bound sums of occupancy ratios by expressions in
+$`A_1, A_3, A_4, A_5` and $`n!` and compare them with $`A_2` or $`A_1^2`, using these comparisons
+without proof. This file proves those that involve square roots:
 
-* `n ≥ 11`: `2 A₁ + √(48 A₃ A₁ / 11) + 1 + 48 A₃ / (11 A₁) + √(96 A₅ / (11 A₁)) + 1 < A₂`;
-* `n ≥ 4`: `√(36 A₃ A₁ / 11) + 1 + 36 A₃ / (11 A₁) + √(72 A₅ / (11 A₁)) + 1 < A₂` and
-  `√(48 A₃ A₁ / 11) + 1 + √(96 A₅ / (11 A₁)) + 1 < A₂`;
-* `n ≥ 5`: `2 A₁ + 3 + √(96 A₅ / (11 A₁)) + 1 < A₂` and `√(2 A₄) + 1 ≤ A₁² / (48 (n - 1))`;
-* `6 ≤ n ≤ 21`: `2 A₁ + √(2 n!) + 1 + 2 (√(2 n!) + 1)² / A₁² + √(96 A₅ / (11 A₁)) + 1 < A₂`.
+* $`n \ge 11`:
+  $`2 A_1 + \sqrt{48 A_3 A_1 / 11} + 1 + 48 A_3 / (11 A_1) + \sqrt{96 A_5 / (11 A_1)} + 1 < A_2`;
+* $`n \ge 4`: $`\sqrt{36 A_3 A_1 / 11} + 1 + 36 A_3 / (11 A_1) + \sqrt{72 A_5 / (11 A_1)} + 1 < A_2`
+  and $`\sqrt{48 A_3 A_1 / 11} + 1 + \sqrt{96 A_5 / (11 A_1)} + 1 < A_2`;
+* $`n \ge 5`: $`2 A_1 + 3 + \sqrt{96 A_5 / (11 A_1)} + 1 < A_2` and
+  $`\sqrt{2 A_4} + 1 \le A_1^2 / (48 (n - 1))`;
+* $`6 \le n \le 21`:
+  $`2 A_1 + \sqrt{2 n!} + 1 + 2 (\sqrt{2 n!} + 1)^2 / A_1^2 + \sqrt{96 A_5 / (11 A_1)} + 1 < A_2`.
 
-All quotients and square roots are taken in `ℝ`, and each range is sharp. The source uses the
-comparison for `n ≥ 11` for all `n ≥ 11`, to reduce its bound on five occupancy ratios
-(Lemmas B.15–B.18) to `5 ≤ n ≤ 10`; the two comparisons for `n ≥ 4` and the comparison
-`√(2 A₄) + 1 ≤ …` for `5 ≤ n ≤ 10`; the comparison `2 A₁ + 3 + … < A₂` for `n = 5`; and the
-comparison with `√(2 n!)` for `6 ≤ n ≤ 19`.
+All quotients and square roots are taken in $`\mathbb{R}`, and each range is sharp. The source uses
+the comparison for $`n \ge 11` for all $`n \ge 11`, to reduce its bound on five occupancy ratios
+(Lemmas B.15–B.18) to $`5 \le n \le 10`; the two comparisons for $`n \ge 4` and the comparison
+$`\sqrt{2 A_4} + 1 \le \ldots` for $`5 \le n \le 10`; the comparison $`2 A_1 + 3 + \ldots < A_2` for
+$`n = 5`; and the comparison with $`\sqrt{2 n!}` for $`6 \le n \le 19`.
 
 ## Main results
 
-* `TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNumber_two_right`
-  — the comparison for `n ≥ 11`.
-* `TauCeti.sqrt_mul_eulerianNumber_three_right_add_div_add_sqrt_lt_eulerianNumber_two_right`,
-  `TauCeti.sqrt_mul_eulerianNumber_three_right_add_sqrt_lt_eulerianNumber_two_right`
-  — the comparisons for `n ≥ 4`.
-* `TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_lt_eulerianNumber_two_right`,
-  `TauCeti.sqrt_two_mul_eulerianNumber_four_right_add_one_le_sq_eulerianNumber_one_right_div`
-  — the comparisons for `n ≥ 5`.
-* `TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_factorial_add_sqrt_lt_eulerianNumber_two_right`
-  — the comparison with `√(2 n!)` for `6 ≤ n ≤ 21`.
+* {forward}`TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNumber_two_right`
+  — the comparison for $`n \ge 11`.
+* {forward}`TauCeti.sqrt_mul_eulerianNumber_three_right_add_div_add_sqrt_lt_eulerianNumber_two_right`,
+  {forward}`TauCeti.sqrt_mul_eulerianNumber_three_right_add_sqrt_lt_eulerianNumber_two_right` — the
+  comparisons for $`n \ge 4`.
+* {forward}`TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_lt_eulerianNumber_two_right`,
+  {forward}`TauCeti.sqrt_two_mul_eulerianNumber_four_right_add_one_le_sq_eulerianNumber_one_right_div`
+  — the comparisons for $`n \ge 5`.
+* {forward}`TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_factorial_add_sqrt_lt_eulerianNumber_two_right`
+  — the comparison with $`\sqrt{2 n!}` for $`6 \le n \le 21`.
 
 ## Implementation notes
 
-For small `n` each comparison is an inequality between explicit numbers. The function
-`TauCeti.eulerianRow` computes a row of Eulerian numbers by the recurrence
-`TauCeti.eulerianNumber_succ_succ`, and each square root `√x` is bounded above by
-`Nat.sqrt ⌊x⌋₊ + 1` (`Real.real_sqrt_lt_nat_sqrt_floor_add_one`). For large `n` the comparisons
-follow from `A₁ = 2ⁿ - n - 1`, the bounds `Aⱼ ≤ (j + 1)ⁿ` and `3ⁿ ≤ (n + 1) 2ⁿ + A₂`, and
+For small $`n` each comparison is an inequality between explicit numbers. The function
+{name}`TauCeti.eulerianRow` computes a row of Eulerian numbers by the recurrence
+{name}`TauCeti.eulerianNumber_succ_succ`, and each square root $`\sqrt{x}` is bounded above by
+{forward_lean (ns := TauCeti)}`Nat.sqrt ⌊(x : ℝ)⌋₊ + 1`
+({name}`Real.real_sqrt_lt_nat_sqrt_floor_add_one`). For large $`n` the comparisons follow from
+$`A_1 = 2^n - n - 1`, the bounds $`A_j \le (j + 1)^n` and $`3^n \le (n + 1) 2^n + A_2`, and
 inequalities between powers.
 
 ## References
@@ -65,10 +73,10 @@ public section
 
 namespace TauCeti
 
-/-! ### The comparison for `n ≥ 11` -/
+/-! ### The comparison for $`n \ge 11` -/
 
-/-- The comparison for `n ≥ 11` with the Eulerian numbers replaced by real bounds on them: here
-`X = 2ⁿ` and `Y = 3ⁿ`. -/
+/-- The comparison for $`n \ge 11` with the Eulerian numbers replaced by real bounds on them: here
+$`X = 2^n` and $`Y = 3^n`. -/
 private theorem sqrt_add_div_add_sqrt_lt_of_bounds {n a1 a2 a3 a5 X Y : ℝ} (hn : 0 ≤ n) (hX : 4 ≤ X)
     (ha1 : a1 ≤ X) (ha1' : 7 * X ≤ 8 * a1) (ha2 : Y - (n + 1) * X ≤ a2)
     (ha3 : a3 ≤ X ^ 2) (ha5 : 0 ≤ a5) (ha5' : a5 ≤ X * Y) (h8 : 108 * X ^ 3 ≤ 11 * Y ^ 2)
@@ -94,20 +102,20 @@ private theorem sqrt_add_div_add_sqrt_lt_of_bounds {n a1 a2 a3 a5 X Y : ℝ} (hn
     nlinarith
   nlinarith
 
-/-- `108 · 8ⁿ ≤ 11 · 9ⁿ` for `n ≥ 20`. -/
+/-- $`108 \cdot 8^n \le 11 \cdot 9^n` for $`n \ge 20`. -/
 private theorem mul_eight_pow_le_mul_nine_pow {n : ℕ} (hn : 20 ≤ n) :
     108 * 8 ^ n ≤ 11 * 9 ^ n := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
   | succ m _ ih => rw [pow_succ, pow_succ]; omega
 
-/-- `10 · 3ⁿ ≤ 4ⁿ` for `n ≥ 9`. -/
+/-- $`10 \cdot 3^n \le 4^n` for $`n \ge 9`. -/
 private theorem ten_mul_three_pow_le_four_pow {n : ℕ} (hn : 9 ≤ n) : 10 * 3 ^ n ≤ 4 ^ n := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
   | succ m _ ih => rw [pow_succ, pow_succ]; omega
 
-/-- `3 (n + 10) 2ⁿ ≤ 3ⁿ` for `n ≥ 20`. -/
+/-- $`3 (n + 10) 2^n \le 3^n` for $`n \ge 20`. -/
 private theorem three_mul_add_ten_mul_two_pow_le_three_pow {n : ℕ} (hn : 20 ≤ n) :
     3 * (n + 10) * 2 ^ n ≤ 3 ^ n := by
   induction n, hn using Nat.le_induction with
@@ -118,8 +126,8 @@ private theorem three_mul_add_ten_mul_two_pow_le_three_pow {n : ℕ} (hn : 20 �
     nlinarith
 
 /-- The comparison of
-`TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNumber_two_right`
-for `n ≥ 20`. -/
+{forward}`TauCeti.two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNumber_two_right`
+for $`n \ge 20`. -/
 private theorem two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_of_twenty_le
     {n : ℕ} (hn : 20 ≤ n) :
     2 * (eulerianNumber n 1 : ℝ) + √(48 * eulerianNumber n 3 * eulerianNumber n 1 / 11) + 1 +
@@ -159,8 +167,9 @@ private theorem two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_of
   calc (4 : ℝ) = 2 ^ 2 := by norm_num
     _ ≤ 2 ^ n := pow_le_pow_right₀ (by norm_num) (by omega)
 
-/-- `2 A(n, 1) + √(48 A(n, 3) A(n, 1) / 11) + 1 + 48 A(n, 3) / (11 A(n, 1))
-+ √(96 A(n, 5) / (11 A(n, 1))) + 1 < A(n, 2)` for `n ≥ 11`. It fails at `n = 10`. -/
+/-- The sum $`2 A(n, 1) + \sqrt{48 A(n, 3) A(n, 1) / 11} + 1 + 48 A(n, 3) / (11 A(n, 1))` plus
+$`\sqrt{96 A(n, 5) / (11 A(n, 1))} + 1` is less than $`A(n, 2)` for $`n \ge 11`. It fails at
+$`n = 10`. -/
 theorem two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNumber_two_right
     {n : ℕ} (hn : 11 ≤ n) :
     2 * (eulerianNumber n 1 : ℝ) + √(48 * eulerianNumber n 3 * eulerianNumber n 1 / 11) + 1 +
@@ -181,10 +190,11 @@ theorem two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_eulerianNu
     linarith
   · exact two_mul_eulerianNumber_one_right_add_sqrt_add_div_add_sqrt_lt_of_twenty_le h
 
-/-! ### Consequences of the comparison for `n ≥ 11` -/
+/-! ### Consequences of the comparison for $`n \ge 11` -/
 
-/-- `√(36 A(n, 3) A(n, 1) / 11) + 1 + 36 A(n, 3) / (11 A(n, 1)) + √(72 A(n, 5) / (11 A(n, 1)))
-+ 1 < A(n, 2)` for `n ≥ 4`. It fails at `n = 3`. -/
+/-- The sum $`\sqrt{36 A(n, 3) A(n, 1) / 11} + 1 + 36 A(n, 3) / (11 A(n, 1))` plus
+$`\sqrt{72 A(n, 5) / (11 A(n, 1))} + 1` is less than $`A(n, 2)` for $`n \ge 4`. It fails at
+$`n = 3`. -/
 theorem sqrt_mul_eulerianNumber_three_right_add_div_add_sqrt_lt_eulerianNumber_two_right
     {n : ℕ} (hn : 4 ≤ n) :
     √(36 * eulerianNumber n 3 * eulerianNumber n 1 / 11) + 1 +
@@ -219,8 +229,8 @@ theorem sqrt_mul_eulerianNumber_three_right_add_div_add_sqrt_lt_eulerianNumber_t
       norm_num
     linarith
 
-/-- `√(48 A(n, 3) A(n, 1) / 11) + 1 + √(96 A(n, 5) / (11 A(n, 1))) + 1 < A(n, 2)` for `n ≥ 4`.
-It fails at `n = 3`. -/
+/-- $`\sqrt{48 A(n, 3) A(n, 1) / 11} + 1 + \sqrt{96 A(n, 5) / (11 A(n, 1))} + 1 < A(n, 2)` for
+$`n \ge 4`. It fails at $`n = 3`. -/
 theorem sqrt_mul_eulerianNumber_three_right_add_sqrt_lt_eulerianNumber_two_right
     {n : ℕ} (hn : 4 ≤ n) :
     √(48 * eulerianNumber n 3 * eulerianNumber n 1 / 11) + 1 +
@@ -242,8 +252,8 @@ theorem sqrt_mul_eulerianNumber_three_right_add_sqrt_lt_eulerianNumber_two_right
     have h2 : (0 : ℝ) ≤ 48 * eulerianNumber n 3 / (11 * eulerianNumber n 1) := by positivity
     linarith
 
-/-- `2 A(n, 1) + 3 + √(96 A(n, 5) / (11 A(n, 1))) + 1 < A(n, 2)` for `n ≥ 5`. It fails at
-`n = 4`. -/
+/-- $`2 A(n, 1) + 3 + \sqrt{96 A(n, 5) / (11 A(n, 1))} + 1 < A(n, 2)` for $`n \ge 5`. It fails at
+$`n = 4`. -/
 theorem two_mul_eulerianNumber_one_right_add_sqrt_lt_eulerianNumber_two_right
     {n : ℕ} (hn : 5 ≤ n) :
     2 * (eulerianNumber n 1 : ℝ) + 3 + √(96 * eulerianNumber n 5 / (11 * eulerianNumber n 1)) +
@@ -269,9 +279,9 @@ theorem two_mul_eulerianNumber_one_right_add_sqrt_lt_eulerianNumber_two_right
     have h5 : (0 : ℝ) ≤ 48 * eulerianNumber n 3 / (11 * eulerianNumber n 1) := by positivity
     linarith
 
-/-! ### Comparisons involving `A(n, 4)` and `n!` -/
+/-! ### Comparisons involving $`A(n, 4)` and $`n!` -/
 
-/-- `75497472 m² 5ᵐ⁺¹ ≤ 2401 · 16ᵐ⁺¹` for `m ≥ 13`. -/
+/-- $`75497472 m^2 5^{m+1} \le 2401 \cdot 16^{m+1}` for $`m \ge 13`. -/
 private theorem mul_sq_mul_five_pow_le_mul_sixteen_pow {m : ℕ} (hm : 13 ≤ m) :
     75497472 * m ^ 2 * 5 ^ (m + 1) ≤ 2401 * 16 ^ (m + 1) := by
   induction m, hm using Nat.le_induction with
@@ -285,8 +295,8 @@ private theorem mul_sq_mul_five_pow_le_mul_sixteen_pow {m : ℕ} (hm : 13 ≤ m)
       _ ≤ 16 * (2401 * 16 ^ (m + 1)) := Nat.mul_le_mul_left _ ih
       _ = 2401 * 16 ^ (m + 1 + 1) := by ring
 
-/-- The comparison `√(2 A₄) + 1 ≤ A₁² / (48 (n - 1))` with the Eulerian numbers replaced by
-real bounds on them: here `m = n - 1`, `X = 2ⁿ` and `F = 5ⁿ`. -/
+/-- The comparison $`\sqrt{2 A_4} + 1 \le A_1^2 / (48 (n - 1))` with the Eulerian numbers replaced
+by real bounds on them: here $`m = n - 1`, $`X = 2^n` and $`F = 5^n`. -/
 private theorem sqrt_le_div_of_bounds {m a1 a4 X F : ℝ} (hm : 0 < m) (hX : 0 ≤ X)
     (ha1 : 7 * X ≤ 8 * a1) (ha4 : 1 ≤ a4) (ha4' : a4 ≤ F)
     (h : 75497472 * m ^ 2 * F ≤ 2401 * X ^ 4) :
@@ -304,8 +314,9 @@ private theorem sqrt_le_div_of_bounds {m a1 a4 X F : ℝ} (hm : 0 < m) (hX : 0 �
     nlinarith
   nlinarith
 
-/-- `√(2 A(n, 4)) + 1 ≤ A(n, 1)² / (48 (n - 1))` for `n ≥ 5`. It fails at `n = 4`, and equality
-nearly holds at `n = 7`, where the right side is `50` and the left side is about `49.81`. -/
+/-- $`\sqrt{2 A(n, 4)} + 1 \le A(n, 1)^2 / (48 (n - 1))` for $`n \ge 5`. It fails at $`n = 4`, and
+equality nearly holds at $`n = 7`, where the right side is $`50` and the left side is about
+$`49.81`. -/
 theorem sqrt_two_mul_eulerianNumber_four_right_add_one_le_sq_eulerianNumber_one_right_div
     {n : ℕ} (hn : 5 ≤ n) :
     √(2 * eulerianNumber n 4) + 1 ≤ (eulerianNumber n 1 : ℝ) ^ 2 / (48 * ((n : ℝ) - 1)) := by
@@ -333,8 +344,9 @@ theorem sqrt_two_mul_eulerianNumber_four_right_add_one_le_sq_eulerianNumber_one_
     exact sqrt_le_div_of_bounds (by exact_mod_cast (by omega : 0 < m)) (by positivity) hA1ge hA4
       hA4' hp
 
-/-- `2 A(n, 1) + √(2 n!) + 1 + 2 (√(2 n!) + 1)² / A(n, 1)² + √(96 A(n, 5) / (11 A(n, 1))) + 1
-< A(n, 2)` for `6 ≤ n ≤ 21`. It fails at `n = 5` and at `n = 22`. -/
+/-- The sum $`2 A(n, 1) + \sqrt{2 n!} + 1 + 2 (\sqrt{2 n!} + 1)^2 / A(n, 1)^2` plus
+$`\sqrt{96 A(n, 5) / (11 A(n, 1))} + 1` is less than $`A(n, 2)` for $`6 \le n \le 21`. It fails
+at $`n = 5` and at $`n = 22`. -/
 theorem two_mul_eulerianNumber_one_right_add_sqrt_factorial_add_sqrt_lt_eulerianNumber_two_right
     {n : ℕ} (hn : 6 ≤ n) (hn' : n ≤ 21) :
     2 * (eulerianNumber n 1 : ℝ) + √(2 * n.factorial) + 1 +

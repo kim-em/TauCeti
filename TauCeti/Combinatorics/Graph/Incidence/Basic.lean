@@ -8,24 +8,28 @@ module
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Simple
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence counts for multigraphs
 
-This file counts actual multigraph edge identities incident to vertices and vertex sets.  The two
-vertex counts differ only in their treatment of loops: `Graph.incidenceCount` counts a loop once,
-while `Graph.nonloopIncidenceCount` discards it.  Parallel edges are always counted separately.
-Both definitions use `Set.ncard`, so they return zero when the set being counted is infinite.
+This file counts actual multigraph edge identities incident to vertices and vertex sets. The two
+vertex counts differ only in their treatment of loops: {forward}`Graph.incidenceCount` counts a loop
+once, while {forward}`Graph.nonloopIncidenceCount` discards it. Parallel edges are always counted
+separately. Both definitions use {name}`Set.ncard`, so they return zero when the set being counted
+is infinite.
 
-For finite sets of actual vertices, `Graph.neighborsIn G S T` is the set of vertices in `T`
-joined by an edge to a vertex in `S`, ignoring edge multiplicity.
+For finite sets of actual vertices, {forward_lean}`Graph.neighborsIn G S T` is the set of vertices
+in $`T` joined by an edge to a vertex in $`S`, ignoring edge multiplicity.
 
-For finite actual edge sets, `Graph.internalEdges` and `Graph.incidentEdges` provide the finite
-sets of edges internal to, or incident with, a finite set of actual vertices.  These are the
-counting objects used by degree arguments and by orientation constraints.  The comparison with
-`SimpleGraph.degree` shows that the multigraph count specializes to the usual simple-graph degree.
-The edge-deletion results record that surviving incident edges together with deleted incident
-edges account for the original incidence count.
+For finite actual edge sets, {forward}`Graph.internalEdges` and {forward}`Graph.incidentEdges`
+provide the finite sets of edges internal to, or incident with, a finite set of actual vertices.
+These are the counting objects used by degree arguments and by orientation constraints. The
+comparison with {name}`SimpleGraph.degree` shows that the multigraph count specializes to the usual
+simple-graph degree. The edge-deletion results record that surviving incident edges together with
+deleted incident edges account for the original incidence count.
 -/
 
 public section
@@ -44,8 +48,8 @@ variable {α : Type u} {β : Type v} {G : Graph α β}
 variable {S S' T : Finset V(G)} {y : V(G)}
 
 variable (G) in
-/-- The actual vertices of `T` joined by an edge to some vertex of `S`. A vertex joined to `S` by
-several parallel edges occurs once. -/
+/-- The actual vertices of {lean}`T` joined by an edge to some vertex of {lean}`S`. A vertex joined
+to {lean}`S` by several parallel edges occurs once. -/
 noncomputable def neighborsIn (S T : Finset V(G)) : Finset V(G) := by
   classical
   exact T.filter fun y ↦ ∃ x ∈ S, G.Adj x y
@@ -76,12 +80,12 @@ end neighborsIn
 
 variable {α : Type u} {β : Type v} (G : Graph α β)
 
-/-- The `Set.ncard` of the nonloop edge identities incident to a vertex of a multigraph.
+/-- The {name}`Set.ncard` of the nonloop edge identities incident to a vertex of a multigraph.
 Parallel edges are counted separately; the result is zero when this set is infinite. -/
 noncomputable def nonloopIncidenceCount (x : α) : ℕ :=
   (G.incidenceSet x \ G.loopSet x).ncard
 
-/-- The `Set.ncard` of the edge identities incident to a vertex of a multigraph, counting each
+/-- The {name}`Set.ncard` of the edge identities incident to a vertex of a multigraph, counting each
 loop once and counting parallel edges separately. The result is zero when this set is infinite. -/
 noncomputable def incidenceCount (x : α) : ℕ :=
   (G.incidenceSet x).ncard
@@ -202,14 +206,14 @@ theorem loopSet_banana_left (x y : α) (E : Set β) (hxy : x ≠ y) :
   simp [hxy]
 
 /-- Every edge identity of a banana graph is incident to its left endpoint, so the incidence
-count there is `E.ncard`, which is zero when `E` is infinite. -/
+count there is {lean}`E.ncard`, which is zero when {lean}`E` is infinite. -/
 @[simp]
 theorem incidenceCount_banana_left (x y : α) (E : Set β) :
     (Graph.banana x y E).incidenceCount x = E.ncard := by
   simp [incidenceCount]
 
 /-- Every edge identity of a bouquet is a loop at its unique vertex, so its incidence count is
-`E.ncard`, which is zero when `E` is infinite. -/
+{lean}`E.ncard`, which is zero when {lean}`E` is infinite. -/
 theorem incidenceCount_bouquet (x : α) (E : Set β) :
     (Graph.bouquet x E).incidenceCount x = E.ncard := by
   simp [incidenceCount]
@@ -221,7 +225,7 @@ theorem nonloopIncidenceCount_bouquet (x : α) (E : Set β) :
   simp [nonloopIncidenceCount]
 
 /-- When the endpoints of a banana graph are distinct, every edge is nonloop and the count at the
-left endpoint is `E.ncard`, which is zero when `E` is infinite. -/
+left endpoint is {lean}`E.ncard`, which is zero when {lean}`E` is infinite. -/
 @[simp]
 theorem nonloopIncidenceCount_banana_left (x y : α) (E : Set β) (hxy : x ≠ y) :
     (Graph.banana x y E).nonloopIncidenceCount x = E.ncard := by
@@ -233,14 +237,14 @@ variable [Fintype G.edgeSet]
 
 noncomputable section
 
-/-- The actual edge identities whose two endpoints both lie in `S`. -/
+/-- The actual edge identities whose two endpoints both lie in {lean}`S`. -/
 def internalEdges (S : Finset G.vertexSet) : Finset G.edgeSet :=
   by
     classical
     exact Finset.univ.filter fun e ↦
       ∃ x ∈ S, ∃ y ∈ S, G.IsLink e.val x.val y.val
 
-/-- The actual edge identities with at least one endpoint in `S`. -/
+/-- The actual edge identities with at least one endpoint in {lean}`S`. -/
 def incidentEdges (S : Finset G.vertexSet) : Finset G.edgeSet :=
   by
     classical
@@ -259,7 +263,7 @@ theorem mem_incidentEdges {S : Finset G.vertexSet} {e : G.edgeSet} :
   simp [incidentEdges]
 
 /-- Restricting an ambient vertex finset to actual vertices removes vertex subtypes from
-internal-edge membership. Vertices outside `V(G)` do not contribute. -/
+internal-edge membership. Vertices outside $`V(G)` do not contribute. -/
 @[simp high]
 theorem mem_internalEdges_subtype [DecidablePred (· ∈ V(G))]
     {S : Finset α} {e : G.edgeSet} :
@@ -273,7 +277,7 @@ theorem mem_internalEdges_subtype [DecidablePred (· ∈ V(G))]
     exact ⟨⟨x, hxy.left_mem⟩, hx, ⟨y, hxy.right_mem⟩, hy, hxy⟩
 
 /-- Restricting an ambient vertex finset to actual vertices removes vertex subtypes from
-incident-edge membership. Vertices outside `V(G)` do not contribute. -/
+incident-edge membership. Vertices outside $`V(G)` do not contribute. -/
 @[simp high]
 theorem mem_incidentEdges_subtype [DecidablePred (· ∈ V(G))]
     {S : Finset α} {e : G.edgeSet} :
@@ -285,9 +289,9 @@ theorem mem_incidentEdges_subtype [DecidablePred (· ∈ V(G))]
   · rintro ⟨x, hx, hex⟩
     exact ⟨⟨x, hex.vertex_mem⟩, hx, hex⟩
 
-/-- Mapping internal edges into `β` and restricting `S` to actual vertices via
-`S.subtype (· ∈ V(G))` give a membership criterion without edge or vertex subtypes.
-Vertices of `S` outside `V(G)` do not contribute. -/
+/-- Mapping internal edges into {lean}`β` and restricting {lean}`S` to actual vertices via
+{lean}`S.subtype (· ∈ V(G))` give a membership criterion without edge or vertex subtypes.
+Vertices of {lean}`S` outside $`V(G)` do not contribute. -/
 @[simp high]
 theorem mem_map_internalEdges_subtype [DecidablePred (· ∈ V(G))] {S : Finset α} {e : β} :
     e ∈ (G.internalEdges (S.subtype (· ∈ V(G)))).map
@@ -299,9 +303,9 @@ theorem mem_map_internalEdges_subtype [DecidablePred (· ∈ V(G))] {S : Finset 
   · rintro ⟨x, hx, y, hy, hxy⟩
     exact ⟨⟨e, hxy.edge_mem⟩, ⟨x, hx, y, hy, hxy⟩, rfl⟩
 
-/-- Mapping incident edges into `β` and restricting `S` to actual vertices via
-`S.subtype (· ∈ V(G))` give a membership criterion without edge or vertex subtypes.
-Vertices of `S` outside `V(G)` do not contribute. -/
+/-- Mapping incident edges into {lean}`β` and restricting {lean}`S` to actual vertices via
+{lean}`S.subtype (· ∈ V(G))` give a membership criterion without edge or vertex subtypes.
+Vertices of {lean}`S` outside $`V(G)` do not contribute. -/
 @[simp high]
 theorem mem_map_incidentEdges_subtype [DecidablePred (· ∈ V(G))] {S : Finset α} {e : β} :
     e ∈ (G.incidentEdges (S.subtype (· ∈ V(G)))).map
@@ -339,7 +343,7 @@ theorem internalEdges_univ [Fintype G.vertexSet] :
   obtain ⟨x, y, hxy⟩ := G.exists_isLink_of_mem_edgeSet e.property
   exact ⟨⟨x, hxy.left_mem⟩, trivial, ⟨y, hxy.right_mem⟩, trivial, hxy⟩
 
-/-- Every edge internal to `S` is incident with `S`. -/
+/-- Every edge internal to {lean}`S` is incident with {lean}`S`. -/
 theorem internalEdges_subset_incidentEdges (S : Finset G.vertexSet) :
     G.internalEdges S ⊆ G.incidentEdges S := by
   intro e
@@ -363,7 +367,8 @@ theorem incidentEdges_mono {S T : Finset G.vertexSet} (hST : S ⊆ T) :
   rintro ⟨x, hx, hex⟩
   exact ⟨x, hST hx, hex⟩
 
-/-- An edge has no end in `S` exactly when both of its ends lie in the complement of `S`. -/
+/-- An edge has no end in {lean}`S` exactly when both of its ends lie in the complement of
+{lean}`S`. -/
 theorem incidentEdges_compl [Fintype G.vertexSet] [DecidableEq G.vertexSet]
     [DecidableEq G.edgeSet] (S : Finset G.vertexSet) :
     (G.incidentEdges S)ᶜ = G.internalEdges Sᶜ := by
@@ -378,7 +383,7 @@ theorem incidentEdges_compl [Fintype G.vertexSet] [DecidableEq G.vertexSet]
     obtain h | h := hez.eq_or_eq_of_isLink huw
     exacts [hu (Subtype.ext h ▸ hz), hw (Subtype.ext h ▸ hz)]
 
-/-- Every actual edge is either incident with `S` or internal to its complement. -/
+/-- Every actual edge is either incident with {lean}`S` or internal to its complement. -/
 theorem card_incidentEdges_add_card_internalEdges_compl [Fintype G.vertexSet]
     [DecidableEq G.vertexSet] (S : Finset G.vertexSet) :
     (G.incidentEdges S).card + (G.internalEdges Sᶜ).card = Fintype.card G.edgeSet := by
@@ -417,8 +422,8 @@ theorem card_internalEdges_singleton (x : G.vertexSet) :
       rw [inter_eq_left.mpr <|
         (G.loopSet_subset_incidenceSet x.val).trans (G.incidenceSet_subset_edgeSet x.val)]
 
-/-- Summing over `S` the values of the edges incident with each vertex counts every actual edge
-once for each vertex of `S` incident with it. -/
+/-- Summing over {lean}`S` the values of the edges incident with each vertex counts every actual
+edge once for each vertex of {lean}`S` incident with it. -/
 theorem sum_sum_incidentEdges_eq_sum_sum_filter_inc {M : Type*} [AddCommMonoid M]
     [∀ e x, Decidable (G.Inc e x)] (S : Finset G.vertexSet) (f : G.edgeSet → M) :
     ∑ x ∈ S, ∑ e ∈ G.incidentEdges {x}, f e = ∑ e, ∑ x ∈ S with G.Inc e.val x.val, f e :=
@@ -440,16 +445,16 @@ instance : (Graph.ofSimpleGraph H).Loopless where
     rcases he with ⟨rfl, he⟩
     exact H.irrefl ((SimpleGraph.mem_edgeSet H).mp he)
 
-/-- An edge of `Graph.ofSimpleGraph H` is incident to a vertex exactly when it is an edge of `H`
-containing that vertex. -/
+/-- An edge of {lean}`Graph.ofSimpleGraph H` is incident to a vertex exactly when it is an edge of
+{lean}`H` containing that vertex. -/
 @[simp]
 theorem inc_ofSimpleGraph {e : Sym2 α} {x : α} :
     (Graph.ofSimpleGraph H).Inc e x ↔ e ∈ H.edgeSet ∧ x ∈ e := by
   simp only [Graph.Inc, Graph.ofSimpleGraph_isLink, Sym2.mem_iff_exists]
   tauto
 
-/-- The multigraph incidence set of `Graph.ofSimpleGraph H` is the usual simple-graph incidence
-set. -/
+/-- The multigraph incidence set of {lean}`Graph.ofSimpleGraph H` is the usual simple-graph
+incidence set. -/
 @[simp]
 theorem incidenceSet_ofSimpleGraph (x : α) :
     (Graph.ofSimpleGraph H).incidenceSet x = H.incidenceSet x := by
@@ -458,7 +463,7 @@ theorem incidenceSet_ofSimpleGraph (x : α) :
     SimpleGraph.incidenceSet, Set.mem_sep_iff, Sym2.mem_iff_exists]
   tauto
 
-/-- The incidence count on `Graph.ofSimpleGraph H` is the degree in `H`. -/
+/-- The incidence count on {lean}`Graph.ofSimpleGraph H` is the degree in {lean}`H`. -/
 @[simp]
 theorem incidenceCount_ofSimpleGraph (x : α) [Fintype (H.neighborSet x)] :
     (Graph.ofSimpleGraph H).incidenceCount x = H.degree x := by

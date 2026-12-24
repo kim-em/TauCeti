@@ -11,82 +11,111 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hive-to-Gelfand–Tsetlin difference map and its reconstruction
 
-In the product chart `Vertex.ofChart n i j hij hj = ⟨n - j, j - i, i, _⟩` (`0 ≤ i ≤ j ≤ n`, inverse
-`p ↦ (p.z, n - p.x)`), a normalized integer hive `h : IntegerHive n` of clockwise boundary
-`productBoundary lam μ γ = ![lam.1, μ.1, γ.dual.1]` satisfies `h(0, 0) = 0`,
-`h(0, j) = TauCeti.prefixSum j lam.1` on `A → B` (`s = 0`),
-`h(i, n) = |λ| + TauCeti.prefixSum i μ.1` on `B → C` (`s = 1`), and
-`h(j, j) = TauCeti.prefixSum j γ.1` on `C → A` (`s = 2`). By
-`TauCeti.Hive.isRhombusConcave_iff_ofChart`, unit-rhombus concavity splits into three families:
-1. `h(i + 1, j) + h(i, j + 1) ≤ h(i, j) + h(i + 1, j + 1)` (`0 ≤ i < j < n`),
-2. `h(i, j) + h(i + 2, j + 1) ≤ h(i + 1, j) + h(i + 1, j + 1)` (`0 ≤ i < j < n`),
-3. `h(i, j) + h(i + 1, j + 2) ≤ h(i, j + 1) + h(i + 1, j + 1)` (`0 ≤ i ≤ j`, `j + 2 ≤ n`).
+In the product chart {name}`TauCeti.Hive.Vertex.ofChart`, sending $`(i, j)` to
+$`(n - j, j - i, i)` ($`0 \le i \le j \le n`, inverse $`p \mapsto (p_z, n - p_x)`), a normalized
+integer hive
+{forward_lean (ns := TauCeti.Hive)}`(h : IntegerHive n)` of clockwise boundary
+$`\operatorname{productBoundary}(\mathrm{lam}, \mu, \gamma) = [\mathrm{lam}, \mu, \operatorname{dual}(\gamma)]`
+satisfies $`h(0, 0) = 0`, $`h(0, j) = \operatorname{prefixSum}(j, \mathrm{lam})` on $`A \to B`
+($`s = 0`), $`h(i, n) = |\lambda| + \operatorname{prefixSum}(i, \mu)` on $`B \to C` ($`s = 1`), and
+$`h(j, j) = \operatorname{prefixSum}(j, \gamma)` on $`C \to A` ($`s = 2`). By
+{name}`TauCeti.Hive.isRhombusConcave_iff_ofChart`, unit-rhombus concavity splits into three
+families:
+1. $`h(i + 1, j) + h(i, j + 1) \le h(i, j) + h(i + 1, j + 1)` ($`0 \le i < j < n`),
+2. $`h(i, j) + h(i + 2, j + 1) \le h(i + 1, j) + h(i + 1, j + 1)` ($`0 \le i < j < n`),
+3. $`h(i, j) + h(i + 1, j + 2) \le h(i, j + 1) + h(i + 1, j + 1)` ($`0 \le i \le j`,
+   $`j + 2 \le n`).
 
-Taking directional differences `P i j = h(i + 1, j) - h(i, j)` on `0 ≤ i < j ≤ n` (and `0` outside)
-turns (1)–(2) into Gelfand–Tsetlin interlacing `P i j ≤ P i (j + 1)` and
-`P (i + 1) (j + 1) ≤ P i j`, giving `h.toGTPattern : GTPattern n` with top row `μ` and weight
-`γ - λ`. Summing from side `0` recovers `h` via
-`gtCompletion lam P i j = TauCeti.prefixSum j lam.1 + ∑ k ∈ Finset.range i, P k j`
-(`apply_eq_gtCompletion`), and `P` with top row `μ` and weight `γ - λ` comes from a hive of boundary
-`productBoundary lam μ γ` iff `gtCompletion lam P` satisfies (3) (`IsGTCompletable lam P`,
-`fixedIntegerHiveEquivGTPattern`, `gt_reconstruction_iff`).
+Taking directional differences $`P(i, j) = h(i + 1, j) - h(i, j)` on $`0 \le i < j \le n` (and $`0`
+outside) turns (1)–(2) into Gelfand–Tsetlin interlacing $`P i j \le P i (j + 1)` and
+$`P (i + 1) (j + 1) \le P i j`, giving {forward}`TauCeti.Hive.toGTPattern` $`h` of type GTPattern
+$`n` with top row $`\mu` and weight $`\gamma - \lambda`. Summing from side $`0` recovers $`h` via
+$`\operatorname{gtCompletion}(\mathrm{lam}, P, i, j) = \operatorname{prefixSum}(j, \mathrm{lam}) + \sum_{k \in \operatorname{range}(i)} P(k, j)`
+({forward (full := TauCeti.Hive.apply_eq_gtCompletion)}`apply_eq_gtCompletion`), and $`P` with top
+row $`\mu` and weight $`\gamma - \lambda` comes from a hive of boundary
+$`\operatorname{productBoundary}(\mathrm{lam}, \mu, \gamma)` iff
+{forward}`TauCeti.Hive.gtCompletion` applied to $`\mathrm{lam}` and $`P` satisfies (3)
+({forward}`TauCeti.Hive.IsGTCompletable` for $`\mathrm{lam}` and $`P`,
+{forward (full := TauCeti.Hive.fixedIntegerHiveEquivGTPattern)}`fixedIntegerHiveEquivGTPattern`,
+{forward (full := TauCeti.Hive.gt_reconstruction_iff)}`gt_reconstruction_iff`).
 
-Rotating twice (`TauCeti.Hive.rotateRotateEquiv`, adding gauge offset `∑ r, h.boundary 2 r` in chart
-coordinates by `TauCeti.Hive.rotate_rotate_apply_ofChart`) identifies cyclic boundary
-`![lam.1, μ.1, ν.1]` with `productBoundary ν lam μ.dual`, yielding the quasi-hive equivalence with
-top row `lam` and weight `μ.dual - ν` (`cyclicFixedIntegerHiveEquivGTPattern`). Under the uniform
-input gap `P.topRow 0 - P.topRow (Fin.last n) ≤ λᵣ - λᵣ₊₁`, family (3) holds automatically
-(`isGTCompletable_of_uniform_input_gap`, `gt_completion_of_uniform_input_gap`), giving a bijection
-onto the full weight-`(γ - λ)` fibre over `μ` (`fixedIntegerHiveEquivGTPatternOfUniformInputGap`,
-`exists_stable_gt_equiv`). Rank-`2` and rank-`3` checks witness strict exclusion outside this range.
+Rotating twice ({name}`TauCeti.Hive.rotateRotateEquiv`, adding gauge offset
+$`\sum_r \operatorname{boundary}(h, 2, r)` in chart coordinates by
+{name}`TauCeti.Hive.rotate_rotate_apply_ofChart`) identifies cyclic boundary
+$`[\mathrm{lam}, \mu, \nu]` with
+$`\operatorname{productBoundary}(\nu, \mathrm{lam}, \operatorname{dual}(\mu))`, yielding the
+quasi-hive equivalence with top row $`\mathrm{lam}` and weight $`\operatorname{dual}(\mu) - \nu`
+({forward (full := TauCeti.Hive.cyclicFixedIntegerHiveEquivGTPattern)}`cyclicFixedIntegerHiveEquivGTPattern`).
+Under the uniform input gap
+$`\operatorname{topRow}(P, 0) - \operatorname{topRow}(P, n) \le \lambda_r - \lambda_{r+1}`, family
+(3) holds automatically
+({forward (full := TauCeti.Hive.isGTCompletable_of_uniform_input_gap)}`isGTCompletable_of_uniform_input_gap`,
+{forward (full := TauCeti.Hive.gt_completion_of_uniform_input_gap)}`gt_completion_of_uniform_input_gap`),
+giving a bijection onto the full weight-$`(\gamma - \lambda)` fibre over $`\mu`
+({forward (full := TauCeti.Hive.fixedIntegerHiveEquivGTPatternOfUniformInputGap)}`fixedIntegerHiveEquivGTPatternOfUniformInputGap`,
+{forward (full := TauCeti.Hive.exists_stable_gt_equiv)}`exists_stable_gt_equiv`). Rank-$`2` and
+rank-$`3` checks witness strict exclusion outside this range.
 
 ## Main definitions
 
-* `TauCeti.Hive.toGTPattern`, `TauCeti.Hive.toGTPatternAddMonoidHom`: directional difference map
-  `IntegerHive n →+ GTPattern n`.
-* `TauCeti.Hive.gtCompletion`, `TauCeti.Hive.IsGTCompletable`, `TauCeti.Hive.ofGTPattern`: chart
-  completion, the remaining rhombus predicate, and hive reconstruction from `(lam, P)`.
-* `TauCeti.Hive.integerHiveEquivGTPattern`, `TauCeti.Hive.fixedIntegerHiveEquivGTPattern`:
-  global and fixed-boundary hive–pattern equivalences.
-* `TauCeti.Hive.fixedIntegerHiveShiftEquiv`: determinant shifts of the boundary weights, which
-  shift the pattern by a constant and add an affine hive.
-* `TauCeti.Hive.toCyclicGTPattern`, `TauCeti.Hive.toCyclicGTPatternAddMonoidHom`,
-  `TauCeti.Hive.cyclicFixedIntegerHiveEquivGTPattern`: cyclic `(λ, μ, ν)` difference map and
-  quasi-hive equivalence.
-* `TauCeti.Hive.fixedIntegerHiveEquivGTPatternOfUniformInputGap`,
-  `TauCeti.Hive.fixedIntegerHiveEquivGTPatternOfLeOne`: full weight-fibre equivalences in the stable
-  range and for `n ≤ 1`.
+* {forward}`TauCeti.Hive.toGTPattern`, {forward}`TauCeti.Hive.toGTPatternAddMonoidHom`: directional
+  difference map {forward_lean (ns := TauCeti.Hive.IsGTCompletable)}`IntegerHive n →+ GTPattern n`.
+* {forward}`TauCeti.Hive.gtCompletion`, {forward}`TauCeti.Hive.IsGTCompletable`,
+  {forward}`TauCeti.Hive.ofGTPattern`: chart completion, the remaining rhombus predicate, and hive
+  reconstruction from $`(\mathrm{lam}, P)`.
+* {forward}`TauCeti.Hive.integerHiveEquivGTPattern`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveEquivGTPattern`: global and fixed-boundary hive–pattern
+  equivalences.
+* {forward}`TauCeti.Hive.fixedIntegerHiveShiftEquiv`: determinant shifts of the boundary weights,
+  which shift the pattern by a constant and add an affine hive.
+* {forward}`TauCeti.Hive.toCyclicGTPattern`, {forward}`TauCeti.Hive.toCyclicGTPatternAddMonoidHom`,
+  {forward}`TauCeti.Hive.cyclicFixedIntegerHiveEquivGTPattern`: cyclic $`(\lambda, \mu, \nu)`
+  difference map and quasi-hive equivalence.
+* {forward}`TauCeti.Hive.fixedIntegerHiveEquivGTPatternOfUniformInputGap`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveEquivGTPatternOfLeOne`: full weight-fibre equivalences in
+  the stable range and for $`n \le 1`.
 
 ## Main results
 
-* `TauCeti.Hive.topRow_toGTPattern`, `TauCeti.Hive.rowWeight_toGTPattern`,
-  `TauCeti.Hive.apply_eq_gtCompletion`, `TauCeti.Hive.eq_of_boundary_zero_eq_of_toGTPattern_eq`,
-  `TauCeti.Hive.apply_eq_gtCompletion_toCyclicGTPattern_sub_sum`: top row, weight, chart
-  inversion, and injectivity for `toGTPattern` and `toCyclicGTPattern`.
-* `TauCeti.Hive.isGTCompletable_iff_sum_sub_le`, `TauCeti.Hive.gt_reconstruction_iff`: explicit
-  difference-sum form of `IsGTCompletable` and fixed-boundary reconstruction criterion.
-* `TauCeti.Hive.hiveCount_productBoundary_shift`: shifting the inputs by `a, b` and the output by
-  `a + b` preserves hive counts.
-* `TauCeti.Hive.isGTCompletable_of_uniform_input_gap`,
-  `TauCeti.Hive.gt_completion_of_uniform_input_gap`, `TauCeti.Hive.exists_stable_gt_equiv`:
-  automatic completion and full fibre equivalence in the stable range.
-* `TauCeti.Hive.isGTCompletable_two_iff`, `TauCeti.Hive.hiveCount_two_productBoundary`,
-  `TauCeti.Hive.hiveCount_two_std_dual_adjoint`, `TauCeti.Hive.hiveCount_two_std_dual_two_neg_two`,
-  `TauCeti.Hive.hiveCount_three_zero_adjoint_zero`: low-rank classifications and concrete counts.
+* {forward}`TauCeti.Hive.topRow_toGTPattern`, {forward}`TauCeti.Hive.rowWeight_toGTPattern`,
+  {forward}`TauCeti.Hive.apply_eq_gtCompletion`,
+  {forward}`TauCeti.Hive.eq_of_boundary_zero_eq_of_toGTPattern_eq`,
+  {forward}`TauCeti.Hive.apply_eq_gtCompletion_toCyclicGTPattern_sub_sum`: top row, weight, chart
+  inversion, and injectivity for {forward (full := TauCeti.Hive.toGTPattern)}`toGTPattern` and
+  {forward (full := TauCeti.Hive.toCyclicGTPattern)}`toCyclicGTPattern`.
+* {forward}`TauCeti.Hive.isGTCompletable_iff_sum_sub_le`,
+  {forward}`TauCeti.Hive.gt_reconstruction_iff`: explicit difference-sum form of
+  {forward (full := TauCeti.Hive.IsGTCompletable)}`IsGTCompletable` and fixed-boundary
+  reconstruction criterion.
+* {forward}`TauCeti.Hive.hiveCount_productBoundary_shift`: shifting the inputs by $`a, b` and the
+  output by $`a + b` preserves hive counts.
+* {forward}`TauCeti.Hive.isGTCompletable_of_uniform_input_gap`,
+  {forward}`TauCeti.Hive.gt_completion_of_uniform_input_gap`,
+  {forward}`TauCeti.Hive.exists_stable_gt_equiv`: automatic completion and full fibre equivalence in
+  the stable range.
+* {forward}`TauCeti.Hive.isGTCompletable_two_iff`,
+  {forward}`TauCeti.Hive.hiveCount_two_productBoundary`,
+  {forward}`TauCeti.Hive.hiveCount_two_std_dual_adjoint`,
+  {forward}`TauCeti.Hive.hiveCount_two_std_dual_two_neg_two`,
+  {forward}`TauCeti.Hive.hiveCount_three_zero_adjoint_zero`: low-rank classifications and concrete
+  counts.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, Appendix 2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, Appendix 2.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §2.
-* A. Henriques and J. Kamnitzer, *The octahedron recurrence and $\mathfrak{gl}_n$ crystals*,
-  Adv. Math. **206** (2006), 211–249, Theorem 7.4.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §2.
+* A. Henriques and J. Kamnitzer, _The octahedron recurrence and $`\mathfrak{gl}_n` crystals_,
+  Adv. Math. *206* (2006), 211–249, Theorem 7.4.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
@@ -101,9 +130,9 @@ section DifferenceAndCompletion
 
 variable {n : ℕ}
 
-/-- Directional finite-difference Gelfand–Tsetlin pattern of an integer hive `h`: in the product
-chart, `h.toGTPattern i j = h(i + 1, j) - h(i, j)` on the informative cells `0 ≤ i < j ≤ n`, and
-`0` outside. -/
+/-- Directional finite-difference Gelfand–Tsetlin pattern of an integer hive {lean}`h`: in the
+product chart, $`\operatorname{toGTPattern}(h)(i, j) = h(i + 1, j) - h(i, j)` on the informative
+cells $`0 \le i < j \le n`, and $`0` outside. -/
 def toGTPattern (h : IntegerHive n) : GTPattern n where
   entry i j :=
     if hij : i < j then if hj : j ≤ n then
@@ -150,8 +179,8 @@ theorem toGTPattern_apply (h : IntegerHive n) (i j : ℕ) :
   · rw [GTPattern.entry_eq_zero _ (by omega), GTPattern.nsmul_apply,
       GTPattern.entry_eq_zero _ (by omega), smul_zero]
 
-/-- The difference pattern of the normalized affine hive `affine n β γ` is the constant pattern
-`GTPattern.const n (γ - β)`. -/
+/-- The difference pattern of the normalized affine hive {lean}`affine n β γ` is the constant
+pattern {lean}`GTPattern.const n (γ - β)`. -/
 @[simp] theorem toGTPattern_affine (β γ : ℤ) :
     (affine n β γ).toGTPattern = GTPattern.const n (γ - β) := by
   ext i j; by_cases h : i < j ∧ j ≤ n
@@ -161,14 +190,15 @@ theorem toGTPattern_apply (h : IntegerHive n) (i j : ℕ) :
       GTPattern.const_apply_of_lt_of_le _ h.1 h.2]; ring
   · rw [GTPattern.entry_eq_zero _ (by omega), GTPattern.entry_eq_zero _ (by omega)]
 
-/-- `Hive.toGTPattern` bundled as an additive monoid homomorphism `IntegerHive n →+ GTPattern n`. -/
+/-- {name}`Hive.toGTPattern` bundled as an additive monoid homomorphism
+{lean}`IntegerHive n →+ GTPattern n`. -/
 def toGTPatternAddMonoidHom : IntegerHive n →+ GTPattern n :=
   { toFun := toGTPattern, map_zero' := toGTPattern_zero, map_add' := toGTPattern_add }
 
 @[simp] theorem toGTPatternAddMonoidHom_apply (h : IntegerHive n) :
     toGTPatternAddMonoidHom h = h.toGTPattern := (rfl)
 
-/-- The top row of `h.toGTPattern` is the side-`1` (`B → C`) boundary of `h`. -/
+/-- The top row of {lean}`h.toGTPattern` is the side-$`1` ($`B \to C`) boundary of {lean}`h`. -/
 @[simp] theorem topRow_toGTPattern (h : IntegerHive n) : h.toGTPattern.topRow = h.boundary 1 := by
   ext i; rw [GTPattern.topRow_apply, h.toGTPattern_apply_of_lt_of_le i.isLt le_rfl,
     Vertex.ofChart_right, Vertex.ofChart_right, boundary_apply]; rfl
@@ -176,8 +206,8 @@ def toGTPatternAddMonoidHom : IntegerHive n →+ GTPattern n :=
 @[simp] theorem topWeight_toGTPattern (h : IntegerHive n) :
     h.toGTPattern.topWeight = h.boundaryWeight 1 := Subtype.ext (by simp)
 
-/-- Summing the first `i ≤ j` entries of row `j ≤ n` of `h.toGTPattern` telescopes to
-`h(i, j) - h(0, j)`. -/
+/-- Summing the first $`i \le j` entries of row $`j \le n` of {lean}`h.toGTPattern` telescopes to
+$`h(i, j) - h(0, j)`. -/
 theorem sum_range_toGTPattern (h : IntegerHive n) {i j : ℕ} (hij : i ≤ j) (hj : j ≤ n) :
     (∑ k ∈ Finset.range i, h.toGTPattern k j) =
       h (Vertex.ofChart n i j hij hj) - h (Vertex.ofChart n 0 j (Nat.zero_le j) hj) := by
@@ -186,8 +216,8 @@ theorem sum_range_toGTPattern (h : IntegerHive n) {i j : ℕ} (hij : i ≤ j) (h
   | succ m ih =>
     rw [Finset.sum_range_succ, ih (by omega), h.toGTPattern_apply_of_lt_of_le hij hj]; abel
 
-/-- Row `j ≤ n` of `h.toGTPattern` sums to
-`TauCeti.prefixSum j (h.boundaryWeight 2).dual.1 - TauCeti.prefixSum j (h.boundary 0)`. -/
+/-- Row $`j \le n` of {lean}`h.toGTPattern` sums to
+{lean}`TauCeti.prefixSum j (h.boundaryWeight 2).dual.1 - TauCeti.prefixSum j (h.boundary 0)`. -/
 theorem rowSum_toGTPattern (h : IntegerHive n) {j : ℕ} (hj : j ≤ n) :
     h.toGTPattern.rowSum j =
       TauCeti.prefixSum j (h.boundaryWeight 2).dual.val - TauCeti.prefixSum j (h.boundary 0) := by
@@ -196,7 +226,8 @@ theorem rowSum_toGTPattern (h : IntegerHive n) {j : ℕ} (hj : j ≤ n) :
   rw [GTPattern.rowSum_def, h.sum_range_toGTPattern le_rfl hj, h.apply_ofChart_self hj, hd,
     h.apply_ofChart_zero_left hj]
 
-/-- The torus weight of `h.toGTPattern` is `(h.boundaryWeight 2).dual.1 - h.boundary 0`. -/
+/-- The torus weight of {lean}`h.toGTPattern` is {lean}`(h.boundaryWeight 2).dual.1 - h.boundary 0`.
+-/
 @[simp] theorem rowWeight_toGTPattern (h : IntegerHive n) :
     h.toGTPattern.rowWeight = (h.boundaryWeight 2).dual.val - h.boundary 0 := by
   ext r; rw [GTPattern.rowWeight_eq_rowSum_sub, h.rowSum_toGTPattern r.isLt,
@@ -212,8 +243,9 @@ theorem rowWeight_toGTPattern_of_productBoundary {lam μ γ : DominantWeight n} 
   have hb2 : h.boundaryWeight 2 = γ.dual := Subtype.ext (by simp [coe_boundaryWeight, hb])
   rw [h.rowWeight_toGTPattern, hb2, DominantWeight.dual_dual, hb, productBoundary_zero]
 
-/-- If an integer hive has boundary `(λ, μ, γ*)`, then every entry of `γ - λ` lies between the last
-entry `μₙ` and the first entry `μ₁` of `μ`. -/
+/-- If an integer hive has boundary $`(\lambda, \mu, \gamma^*)`, then every entry of
+$`\gamma - \lambda` lies between the last entry $`\mu_n` and the first entry $`\mu_1` of {lean}`μ`.
+-/
 theorem sub_mem_Icc_of_productBoundary {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) (k : Fin n) :
     γ.val k - lam.val k ∈
@@ -221,7 +253,9 @@ theorem sub_mem_Icc_of_productBoundary {lam μ γ : DominantWeight n} {h : Integ
   have hk := h.toGTPattern.rowWeight_mem_Icc k
   rwa [topRow_toGTPattern_of_productBoundary hb, rowWeight_toGTPattern_of_productBoundary hb] at hk
 
-/-- If an integer hive has boundary `(λ, μ, γ*)` with `μ` polynomial, then `λ ≤ γ` entrywise. -/
+/-- If an integer hive has boundary $`(\lambda, \mu, \gamma^*)` with {lean}`μ` polynomial, then
+$`\lambda \le \gamma` entrywise.
+-/
 theorem le_of_productBoundary_of_isPolynomial {lam μ γ : DominantWeight n} {h : IntegerHive n}
     (hb : h.boundary = productBoundary lam μ γ) (hμ : μ.IsPolynomial) (k : Fin n) :
     lam.val k ≤ γ.val k := by
@@ -229,9 +263,9 @@ theorem le_of_productBoundary_of_isPolynomial {lam μ γ : DominantWeight n} {h 
   have := (μ.isPolynomial_def.mp hμ) ⟨n - 1, by have := k.isLt; omega⟩
   linarith
 
-/-- Inverse chart formula `TauCeti.prefixSum j lam.1 + ∑ k ∈ Finset.range i, P k j` reconstructing
-the hive value at `(i, j)` (`0 ≤ i ≤ j ≤ n`) from the side-`0` dominant weight `lam` and a
-Gelfand–Tsetlin pattern `P`. -/
+/-- Inverse chart formula {lean}`TauCeti.prefixSum j lam.1 + ∑ k ∈ Finset.range i, P k j`
+reconstructing the hive value at $`(i, j)` ($`0 \le i \le j \le n`) from the side-$`0` dominant
+weight {lean}`lam` and a Gelfand–Tsetlin pattern {lean}`P`. -/
 def gtCompletion (lam : DominantWeight n) (P : GTPattern n) (i j : ℕ) : ℤ :=
   TauCeti.prefixSum j lam.val + ∑ k ∈ Finset.range i, P k j
 
@@ -257,8 +291,8 @@ theorem gtCompletion_succ_left (lam : DominantWeight n) (P : GTPattern n) (i j :
     gtCompletion lam P (i + 1) j = gtCompletion lam P i j + P i j := by
   rw [gtCompletion_def, gtCompletion_def, Finset.sum_range_succ, add_assoc]
 
-/-- Advancing the column index from `j` to `j + 1` (`j < n`) adds `lam.1 ⟨j, hj⟩` and the
-row-to-row entry differences below `i`. -/
+/-- Advancing the column index from {lean}`j` to $`j + 1` ($`j < n`) adds {lean}`lam.1 ⟨j, hj⟩` and
+the row-to-row entry differences below {lean}`i`. -/
 theorem gtCompletion_succ_right (lam : DominantWeight n) (P : GTPattern n) (i : ℕ) {j : ℕ}
     (hj : j < n) :
     gtCompletion lam P i (j + 1) =
@@ -305,8 +339,8 @@ theorem gtCompletion_self (lam : DominantWeight n) (P : GTPattern n) (j : ℕ) :
     gtCompletion lam P j j = TauCeti.prefixSum j lam.val + P.rowSum j := by
   rw [gtCompletion_def, GTPattern.rowSum_def]
 
-/-- Past the diagonal (`j ≤ i`), the completion sums all of row `j`, giving
-`TauCeti.prefixSum j lam.1 + P.rowSum j`. -/
+/-- Past the diagonal ($`j \le i`), the completion sums all of row {lean}`j`, giving
+{lean}`TauCeti.prefixSum j lam.1 + P.rowSum j`. -/
 theorem gtCompletion_of_le (lam : DominantWeight n) (P : GTPattern n) {i j : ℕ} (hij : j ≤ i) :
     gtCompletion lam P i j = TauCeti.prefixSum j lam.val + P.rowSum j := by
   rw [gtCompletion_def, P.sum_range_entry_eq_rowSum hij]
@@ -322,21 +356,21 @@ theorem gtCompletion_right (lam : DominantWeight n) (P : GTPattern n) (i : ℕ) 
     gtCompletion lam P i n = (∑ r : Fin n, lam.val r) + TauCeti.prefixSum i P.topRow := by
   rw [gtCompletion_def, TauCeti.prefixSum_of_le le_rfl, P.prefixSum_topRow]
 
-/-- Every hive value in the product chart is recovered from `h.boundaryWeight 0` and
-`h.toGTPattern` via `gtCompletion`. -/
+/-- Every hive value in the product chart is recovered from {lean}`h.boundaryWeight 0` and
+{lean}`h.toGTPattern` via {name}`gtCompletion`. -/
 theorem apply_ofChart_eq_gtCompletion (h : IntegerHive n) {i j : ℕ} (hij : i ≤ j) (hj : j ≤ n) :
     h (Vertex.ofChart n i j hij hj) = gtCompletion (h.boundaryWeight 0) h.toGTPattern i j := by
   rw [gtCompletion_def, coe_boundaryWeight, ← h.apply_ofChart_zero_left hj,
     h.sum_range_toGTPattern hij hj, add_sub_cancel]
 
-/-- **Chart inversion formula**: every integer hive `h` is recovered at `p : Vertex n` as
-`gtCompletion (h.boundaryWeight 0) h.toGTPattern p.z (n - p.x)`. -/
+/-- *Chart inversion formula*: every integer hive {lean}`h` is recovered at {lean}`p : Vertex n` as
+{lean}`gtCompletion (h.boundaryWeight 0) h.toGTPattern p.z (n - p.x)`. -/
 theorem apply_eq_gtCompletion (h : IntegerHive n) (p : Vertex n) :
     h p = gtCompletion (h.boundaryWeight 0) h.toGTPattern p.z (n - p.x) := by
   simpa only [Vertex.ofChart_z_sub_x] using h.apply_ofChart_eq_gtCompletion
     (i := p.z) (j := n - p.x) (by have := p.sum_eq; omega) (Nat.sub_le n p.x)
 
-/-- An integer hive is uniquely determined by its side-`0` boundary and its Gelfand–Tsetlin
+/-- An integer hive is uniquely determined by its side-$`0` boundary and its Gelfand–Tsetlin
 difference pattern. -/
 theorem eq_of_boundary_zero_eq_of_toGTPattern_eq {h₁ h₂ : IntegerHive n}
     (hb : h₁.boundary 0 = h₂.boundary 0) (hP : h₁.toGTPattern = h₂.toGTPattern) : h₁ = h₂ := by
@@ -351,9 +385,9 @@ theorem apply_eq_gtCompletion_of_productBoundary {lam μ γ : DominantWeight n} 
   have hb0 : h.boundaryWeight 0 = lam := Subtype.ext (by simp [coe_boundaryWeight, hb])
   rw [h.apply_eq_gtCompletion p, hb0]
 
-/-- A Gelfand–Tsetlin pattern `P` is **hive-completable** over the side-`0` dominant weight `lam`
-when `gtCompletion lam P` satisfies the third (remaining) unit-rhombus family in the product
-chart. -/
+/-- A Gelfand–Tsetlin pattern {lean}`P` is *hive-completable* over the side-$`0` dominant weight
+{lean}`lam` when {lean}`gtCompletion lam P` satisfies the third (remaining) unit-rhombus family in
+the product chart. -/
 def IsGTCompletable (lam : DominantWeight n) (P : GTPattern n) : Prop :=
   ∀ i j : ℕ, i ≤ j → j + 2 ≤ n →
     gtCompletion lam P i j + gtCompletion lam P (i + 1) (j + 2) ≤
@@ -373,13 +407,14 @@ theorem isGTCompletable_iff_fin (lam : DominantWeight n) (P : GTPattern n) :
   ⟨fun h i j hij hj => h i.val j.val hij hj,
     fun h i j hij hj => h ⟨i, by omega⟩ ⟨j, by omega⟩ hij hj⟩
 
-/-- `IsGTCompletable lam P` is decidable by bounded quantification over `i, j : Fin n`. -/
+/-- {lean}`IsGTCompletable lam P` is decidable by bounded quantification over $`i, j` in
+{lean}`Fin n`. -/
 instance instDecidableIsGTCompletable (lam : DominantWeight n) (P : GTPattern n) :
     Decidable (IsGTCompletable lam P) :=
   decidable_of_iff _ (isGTCompletable_iff_fin lam P).symm
 
-/-- Single-cell reformulation of the remaining rhombus inequality for `j + 2 ≤ n` in terms of
-row-to-row differences of `P` and the gap `lam.1 ⟨j, _⟩ - lam.1 ⟨j + 1, _⟩`. -/
+/-- Single-cell reformulation of the remaining rhombus inequality for $`j + 2 \le n` in terms of
+row-to-row differences of {lean}`P` and the gap {lean}`lam.1 ⟨j, _⟩ - lam.1 ⟨j + 1, _⟩`. -/
 theorem gtCompletion_add_gtCompletion_le_iff_sum_sub_le (lam : DominantWeight n) (P : GTPattern n)
     {i j : ℕ} (hj : j + 2 ≤ n) :
     gtCompletion lam P i j + gtCompletion lam P (i + 1) (j + 2) ≤
@@ -391,7 +426,7 @@ theorem gtCompletion_add_gtCompletion_le_iff_sum_sub_le (lam : DominantWeight n)
     gtCompletion_succ_right lam P (i + 1) (by omega)]
   constructor <;> intro _ <;> linarith
 
-/-- **Difference-sum characterization of `IsGTCompletable`**. -/
+/-- *Difference-sum characterization of {name}`IsGTCompletable`*. -/
 theorem isGTCompletable_iff_sum_sub_le (lam : DominantWeight n) (P : GTPattern n) :
     IsGTCompletable lam P ↔
       ∀ i j : ℕ, i ≤ j → (hj : j + 2 ≤ n) →
@@ -448,8 +483,8 @@ section Reconstruction
 
 variable {n : ℕ}
 
-/-- Reconstruct a normalized integer hive from a side-`0` dominant weight `lam` and a
-hive-completable Gelfand–Tsetlin pattern `P`. -/
+/-- Reconstruct a normalized integer hive from a side-$`0` dominant weight {lean}`lam` and a
+hive-completable Gelfand–Tsetlin pattern {lean}`P`. -/
 def ofGTPattern (lam : DominantWeight n) (P : GTPattern n) (hP : IsGTCompletable lam P) :
     IntegerHive n where
   value p := gtCompletion lam P p.z (n - p.x)
@@ -492,8 +527,8 @@ theorem ofGTPattern_nsmul (k : ℕ) {lam : DominantWeight n} {P : GTPattern n}
     ofGTPattern (k • lam) (k • P) hk = k • ofGTPattern lam P hP := by
   ext p; simp
 
-/-- Determinant shifts on `lam` by `a` and on `P` by `b` add the normalized affine hive
-`affine n a (a + b)` under `ofGTPattern`. -/
+/-- Determinant shifts on {lean}`lam` by {lean}`a` and on {lean}`P` by {lean}`b` add the normalized
+affine hive {lean}`affine n a (a + b)` under {name}`ofGTPattern`. -/
 theorem ofGTPattern_shift {lam : DominantWeight n} {P : GTPattern n} (a b : ℤ)
     (hP : IsGTCompletable lam P) (hshift : IsGTCompletable (lam.shift a) (P.shift b)) :
     ofGTPattern (lam.shift a) (P.shift b) hshift = ofGTPattern lam P hP + affine n a (a + b) := by
@@ -542,8 +577,8 @@ theorem coe_dual_boundaryWeight_ofGTPattern_two (lam : DominantWeight n) (P : GT
   rw [toGTPattern_ofGTPattern, boundary_ofGTPattern_zero] at hw
   ext r; have hr := congrFun hw r; simp only [Pi.sub_apply, Pi.add_apply] at hr ⊢; linarith
 
-/-- Whenever `P` is hive-completable over `lam`, `lam.1 + P.rowWeight` is automatically antitone
-(dominant), as the dual of side `2` of `ofGTPattern lam P hP`. -/
+/-- Whenever {lean}`P` is hive-completable over {lean}`lam`, {lean}`lam.1 + P.rowWeight` is
+automatically antitone (dominant), as the dual of side $`2` of {lean}`ofGTPattern lam P hP`. -/
 theorem antitone_add_rowWeight_of_isGTCompletable {lam : DominantWeight n} {P : GTPattern n}
     (hP : IsGTCompletable lam P) : Antitone (lam.val + P.rowWeight) :=
   coe_dual_boundaryWeight_ofGTPattern_two lam P hP ▸
@@ -576,8 +611,8 @@ theorem boundary_ofGTPattern_eq_productBoundary {lam μ γ : DominantWeight n} {
     ofGTPattern (h.boundaryWeight 0) h.toGTPattern h.isGTCompletable_toGTPattern = h := by
   ext p; exact (h.apply_eq_gtCompletion p).symm
 
-/-- Global equivalence between normalized integer hives of size `n` and pairs `(lam, P)` of a
-dominant weight and a hive-completable Gelfand–Tsetlin pattern. -/
+/-- Global equivalence between normalized integer hives of size {lean}`n` and pairs
+$`(\mathrm{lam}, P)` of a dominant weight and a hive-completable Gelfand–Tsetlin pattern. -/
 def integerHiveEquivGTPattern (n : ℕ) :
     IntegerHive n ≃ {lp : DominantWeight n × GTPattern n // IsGTCompletable lp.1 lp.2} where
   toFun h := ⟨(h.boundaryWeight 0, h.toGTPattern), h.isGTCompletable_toGTPattern⟩
@@ -594,9 +629,9 @@ def integerHiveEquivGTPattern (n : ℕ) :
     (lp : {lp : DominantWeight n × GTPattern n // IsGTCompletable lp.1 lp.2}) :
     (integerHiveEquivGTPattern n).symm lp = ofGTPattern lp.val.1 lp.val.2 lp.property := (rfl)
 
-/-- **Fixed-boundary hive–pattern equivalence**: integer hives with boundary
-`productBoundary lam μ γ` correspond bijectively to Gelfand–Tsetlin patterns `P` with top row `μ`,
-weight `γ - λ`, and `IsGTCompletable lam P`. -/
+/-- *Fixed-boundary hive–pattern equivalence*: integer hives with boundary
+{lean}`productBoundary lam μ γ` correspond bijectively to Gelfand–Tsetlin patterns $`P` with top row
+{lean}`μ`, weight $`\gamma - \lambda`, and $`\operatorname{IsGTCompletable}(\mathrm{lam}, P)`. -/
 def fixedIntegerHiveEquivGTPattern (lam μ γ : DominantWeight n) :
     FixedIntegerHive (productBoundary lam μ γ) ≃
       {P : GTPattern n // P.topRow = μ.val ∧ P.rowWeight = γ.val - lam.val ∧ IsGTCompletable lam P}
@@ -629,10 +664,10 @@ theorem hiveCount_productBoundary_eq_card_gtPattern (lam μ γ : DominantWeight 
         P.topRow = μ.val ∧ P.rowWeight = γ.val - lam.val ∧ IsGTCompletable lam P} := by
   rw [← natCard_fixedIntegerHive]; exact Nat.card_congr (fixedIntegerHiveEquivGTPattern lam μ γ)
 
-/-- **Determinant-shift covariance of hive fibres**: shifting the inputs `lam, μ` by `a, b` and
-the output `γ` by `a + b` identifies the integer hives of boundary `productBoundary lam μ γ` with
-those of the shifted boundary, by adding the affine hive `affine n a (a + b)`
-(`fixedIntegerHiveShiftEquiv_apply_coe`). -/
+/-- *Determinant-shift covariance of hive fibres*: shifting the inputs {lean}`lam`, {lean}`μ` by
+$`a, b` and the output {lean}`γ` by $`a + b` identifies the integer hives of boundary
+{lean}`productBoundary lam μ γ` with those of the shifted boundary, by adding the affine hive
+{lean}`affine n a (a + b)` ({forward}`fixedIntegerHiveShiftEquiv_apply_coe`). -/
 def fixedIntegerHiveShiftEquiv (lam μ γ : DominantWeight n) (a b : ℤ) :
     FixedIntegerHive (productBoundary lam μ γ) ≃
       FixedIntegerHive (productBoundary (lam.shift a) (μ.shift b) (γ.shift (a + b))) :=
@@ -666,14 +701,15 @@ def fixedIntegerHiveShiftEquiv (lam μ γ : DominantWeight n) (a b : ℤ) :
     ⇑((fixedIntegerHiveShiftEquiv lam μ γ a b).symm h).val = ⇑h.val - ⇑(affine n a (a + b)) := by
   rw [eq_sub_iff_add_eq, ← coe_add, ← fixedIntegerHiveShiftEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- Determinant shifts act on the hive's Gelfand–Tsetlin pattern by `GTPattern.shift b`. -/
+/-- Determinant shifts act on the hive's Gelfand–Tsetlin pattern by
+{forward_lean}`GTPattern.shift b`. -/
 theorem toGTPattern_fixedIntegerHiveShiftEquiv (lam μ γ : DominantWeight n) (a b : ℤ)
     (h : FixedIntegerHive (productBoundary lam μ γ)) :
     (fixedIntegerHiveShiftEquiv lam μ γ a b h).val.toGTPattern =
       h.val.toGTPattern.shift b := by
   simp [GTPattern.shift_eq_add_const]
 
-/-- Determinant shifts of the inputs by `a, b` and of the output by `a + b` preserve hive
+/-- Determinant shifts of the inputs by $`a, b` and of the output by $`a + b` preserve hive
 counts. -/
 theorem hiveCount_productBoundary_shift (lam μ γ : DominantWeight n) (a b : ℤ) :
     hiveCount (productBoundary (lam.shift a) (μ.shift b) (γ.shift (a + b))) =
@@ -681,9 +717,9 @@ theorem hiveCount_productBoundary_shift (lam μ γ : DominantWeight n) (a b : �
   simp only [← natCard_fixedIntegerHive]
   exact (Nat.card_congr (fixedIntegerHiveShiftEquiv lam μ γ a b)).symm
 
-/-- Signed rank-`2` check: `λ = (1, 0), μ = (0, -1), γ = (0, 0)` has `hiveCount = 1`
-(the trivial invariant in `V ⊗ V*`), whereas truncating negative entries to `0` would give
-`((1, 0), (0, 0), (0, 0))` with `hiveCount = 0`. -/
+/-- Signed rank-$`2` check: $`\lambda = (1, 0), \mu = (0, -1), \gamma = (0, 0)` has
+{lean}`hiveCount = 1` (the trivial invariant in $`V \otimes V^*`), whereas truncating negative
+entries to $`0` would give $`((1, 0), (0, 0), (0, 0))` with {lean}`hiveCount = 0`. -/
 theorem hiveCount_two_std_dual_triv :
     hiveCount (productBoundary ⟨![1, 0], by decide⟩ ⟨![0, -1], by decide⟩ ⟨![0, 0], by decide⟩) = 1
       ∧ hiveCount
@@ -703,9 +739,10 @@ theorem hiveCount_two_std_dual_triv :
     have hsum := sum_eq_of_productBoundary hb
     simp [Fin.sum_univ_two] at hsum
 
-/-- **Gelfand–Tsetlin reconstruction criterion**: a pattern `P` with top row `μ` and weight
-`γ - λ` is the difference pattern of a hive with boundary `productBoundary lam μ γ` (realized via
-`gtCompletion lam P`) if and only if the remaining rhombus family holds on `gtCompletion lam P`. -/
+/-- *Gelfand–Tsetlin reconstruction criterion*: a pattern {lean}`P` with top row {lean}`μ` and
+weight $`\gamma - \lambda` is the difference pattern of a hive with boundary
+{lean}`productBoundary lam μ γ` (realized via {lean}`gtCompletion lam P`) if and only if the
+remaining rhombus family holds on {lean}`gtCompletion lam P`. -/
 theorem gt_reconstruction_iff (lam μ γ : DominantWeight n) (P : GTPattern n)
     (hTop : P.topRow = μ.val) (hWeight : P.rowWeight = γ.val - lam.val) :
     (∃ h : FixedIntegerHive (productBoundary lam μ γ),
@@ -721,21 +758,22 @@ theorem gt_reconstruction_iff (lam μ γ : DominantWeight n) (P : GTPattern n)
 
 end Reconstruction
 
-/-! ### Cyclic `(λ, μ, ν)` orientation and Henriques–Kamnitzer quasi-hive conversion -/
+/-! ### Cyclic $`(\lambda, \mu, \nu)` orientation and Henriques–Kamnitzer quasi-hive conversion -/
 
 section CyclicOrientation
 
 variable {n : ℕ}
 
-/-- Directional difference pattern attached to a hive in the cyclic `(λ, μ, ν)` orientation:
-`h.toCyclicGTPattern = h.rotate.rotate.toGTPattern`. -/
+/-- Directional difference pattern attached to a hive in the cyclic $`(\lambda, \mu, \nu)`
+orientation: {lean}`h.toCyclicGTPattern = h.rotate.rotate.toGTPattern`. -/
 def toCyclicGTPattern (h : IntegerHive n) : GTPattern n := h.rotate.rotate.toGTPattern
 
 theorem toCyclicGTPattern_def (h : IntegerHive n) :
     h.toCyclicGTPattern = h.rotate.rotate.toGTPattern := (rfl)
 
-/-- The constant gauge offset cancels in `toCyclicGTPattern`, giving the direct lattice difference
-`h ⟨j - (i + 1), i + 1, n - j, _⟩ - h ⟨j - i, i, n - j, _⟩` for `0 ≤ i < j ≤ n`. -/
+/-- The constant gauge offset cancels in {name}`toCyclicGTPattern`, giving the direct lattice
+difference {lean}`h ⟨j - (i + 1), i + 1, n - j, _⟩ - h ⟨j - i, i, n - j, _⟩` for
+$`0 \le i < j \le n`. -/
 @[simp] theorem toCyclicGTPattern_apply_of_lt_of_le (h : IntegerHive n) {i j : ℕ} (hij : i < j)
     (hj : j ≤ n) :
     h.toCyclicGTPattern i j =
@@ -768,15 +806,15 @@ theorem toCyclicGTPattern_apply (h : IntegerHive n) (i j : ℕ) :
     (k • h).toCyclicGTPattern = k • h.toCyclicGTPattern := by
   simp [toCyclicGTPattern_def]
 
-/-- In the cyclic orientation, the normalized affine hive `affine n β γ` has constant difference
-pattern `GTPattern.const n β`. -/
+/-- In the cyclic orientation, the normalized affine hive {lean}`affine n β γ` has constant
+difference pattern {lean}`GTPattern.const n β`. -/
 @[simp] theorem toCyclicGTPattern_affine (β γ : ℤ) :
     (affine n β γ).toCyclicGTPattern = GTPattern.const n β := by
   rw [toCyclicGTPattern_def, rotate_affine, rotate_affine, toGTPattern_affine]
   exact congrArg (GTPattern.const n) (by ring)
 
-/-- `Hive.toCyclicGTPattern` bundled as an additive monoid homomorphism
-`IntegerHive n →+ GTPattern n`. -/
+/-- {name}`Hive.toCyclicGTPattern` bundled as an additive monoid homomorphism
+{lean}`IntegerHive n →+ GTPattern n`. -/
 def toCyclicGTPatternAddMonoidHom : IntegerHive n →+ GTPattern n :=
   { toFun := toCyclicGTPattern, map_zero' := toCyclicGTPattern_zero,
     map_add' := toCyclicGTPattern_add }
@@ -820,9 +858,10 @@ theorem rotate_ofGTPattern_apply (lam : DominantWeight n) (P : GTPattern n)
   rw [ofGTPattern_apply, h.rotate.rotate.apply_eq_gtCompletion p]
   simp [toCyclicGTPattern_def, boundaryWeight_rotate]
 
-/-- **Cyclic chart inversion formula**: every integer hive `h` is recovered at `p : Vertex n` from
-`h.boundaryWeight 2` and `h.toCyclicGTPattern` as
-`gtCompletion (h.boundaryWeight 2) h.toCyclicGTPattern p.y (n - p.z) - ∑ r, h.boundary 2 r`. -/
+/-- *Cyclic chart inversion formula*: every integer hive {lean}`h` is recovered at
+{lean}`p : Vertex n` from {lean}`h.boundaryWeight 2` and {lean}`h.toCyclicGTPattern` as
+{lean}`gtCompletion (h.boundaryWeight 2) h.toCyclicGTPattern p.y (n - p.z) - ∑ r, h.boundary 2 r`.
+-/
 theorem apply_eq_gtCompletion_toCyclicGTPattern_sub_sum (h : IntegerHive n) (p : Vertex n) :
     h p =
       gtCompletion (h.boundaryWeight 2) h.toCyclicGTPattern p.y (n - p.z) -
@@ -830,9 +869,10 @@ theorem apply_eq_gtCompletion_toCyclicGTPattern_sub_sum (h : IntegerHive n) (p :
   conv_lhs => rw [← h.rotate_ofGTPattern_toCyclicGTPattern]
   rw [rotate_ofGTPattern_apply, coe_boundaryWeight]
 
-/-- **Cyclic quasi-hive equivalence (Henriques–Kamnitzer, Theorem 7.4)**: integer hives with
-clockwise cyclic boundary `![lam.1, μ.1, ν.1]` correspond bijectively to Gelfand–Tsetlin patterns
-with top row `lam.1`, torus weight `μ.dual.1 - ν.1`, and `IsGTCompletable ν P`. -/
+/-- *Cyclic quasi-hive equivalence (Henriques–Kamnitzer, Theorem 7.4)*: integer hives with clockwise
+cyclic boundary {lean}`![lam.1, μ.1, ν.1]` correspond bijectively to Gelfand–Tsetlin patterns with
+top row {lean}`lam.1`, torus weight {lean}`μ.dual.1 - ν.1`, and {forward_lean}`IsGTCompletable ν P`.
+-/
 def cyclicFixedIntegerHiveEquivGTPattern (lam μ ν : DominantWeight n) :
     FixedIntegerHive ![lam.val, μ.val, ν.val] ≃
       {P : GTPattern n // P.topRow = lam.val ∧ P.rowWeight = μ.dual.val - ν.val ∧ IsGTCompletable ν
@@ -870,9 +910,9 @@ end CyclicOrientation
 
 section UniformInputGap
 
-/-- **Uniform input gap**: when `P.topRow 0 - P.topRow (Fin.last n)` is at most
-`lam.1 r.castSucc - lam.1 r.succ` for every `r : Fin n`, `P` is automatically hive-completable
-over `lam`. -/
+/-- *Uniform input gap*: when {lean}`P.topRow 0 - P.topRow (Fin.last n)` is at most
+$`\mathrm{lam}_r - \mathrm{lam}_{r+1}` for every $`r` in {lean}`Fin n`, {lean}`P` is automatically
+hive-completable over {lean}`lam`. -/
 theorem isGTCompletable_of_uniform_input_gap {n : ℕ} {lam : DominantWeight (n + 1)}
     {P : GTPattern (n + 1)}
     (hGap : ∀ r : Fin n, P.topRow 0 - P.topRow (Fin.last n) ≤ lam.val r.castSucc - lam.val r.succ) :
@@ -894,9 +934,10 @@ theorem isGTCompletable_of_uniform_input_gap {n : ℕ} {lam : DominantWeight (n 
   simp only [Fin.castSucc_mk, Fin.succ_mk] at hg
   linarith
 
-/-- **Uniform input gap** (unfolded on patterns of top row `μ`): when
-`μ.1 0 - μ.1 (Fin.last n) ≤ lam.1 r.castSucc - lam.1 r.succ` for all `r : Fin n`, the remaining
-rhombus family holds on `gtCompletion lam P` for every `P : GTPattern (n + 1)` with top row `μ`. -/
+/-- *Uniform input gap* (unfolded on patterns of top row {lean}`μ`): when
+$`\mu_0 - \mu_n \le \mathrm{lam}_r - \mathrm{lam}_{r+1}` for all $`r` in {lean}`Fin n`, the
+remaining rhombus family holds on {lean}`gtCompletion lam P` for every {lean}`P : GTPattern (n + 1)`
+with top row {lean}`μ`. -/
 theorem gt_completion_of_uniform_input_gap {n : ℕ} (lam μ : DominantWeight (n + 1))
     (P : GTPattern (n + 1)) (hTop : P.topRow = μ.val)
     (hGap : ∀ r : Fin n, μ.val 0 - μ.val (Fin.last n) ≤ lam.val r.castSucc - lam.val r.succ) :
@@ -911,9 +952,9 @@ variable {n : ℕ} (lam μ γ : DominantWeight (n + 1))
   (hGap : ∀ r : Fin n, μ.val 0 - μ.val (Fin.last n) ≤ lam.val r.castSucc - lam.val r.succ)
 include hGap
 
-/-- Under the uniform input gap on `lam`, fixed-boundary integer hives with boundary
-`productBoundary lam μ γ` are equivalent to the entire weight-`(γ - λ)` Gelfand–Tsetlin fibre over
-`μ`. -/
+/-- Under the uniform input gap on {lean}`lam`, fixed-boundary integer hives with boundary
+{lean}`productBoundary lam μ γ` are equivalent to the entire weight-$`(\gamma - \lambda)`
+Gelfand–Tsetlin fibre over {lean}`μ`. -/
 def fixedIntegerHiveEquivGTPatternOfUniformInputGap :
     FixedIntegerHive (productBoundary lam μ γ) ≃
       {P : GTPattern (n + 1) // P.topRow = μ.val ∧ P.rowWeight = γ.val - lam.val} :=
@@ -944,8 +985,9 @@ theorem hiveCount_eq_card_gtPattern_of_uniform_input_gap :
   rw [← natCard_fixedIntegerHive]
   exact Nat.card_congr (fixedIntegerHiveEquivGTPatternOfUniformInputGap lam μ γ hGap)
 
-/-- In the stable range, the difference map gives an equivalence onto the full weight-`(γ - λ)`
-Gelfand–Tsetlin fibre over `μ` with `gtCompletion` as inverse chart formula. -/
+/-- In the stable range, the difference map gives an equivalence onto the full
+weight-$`(\gamma - \lambda)` Gelfand–Tsetlin fibre over {lean}`μ` with {name}`gtCompletion` as
+inverse chart formula. -/
 theorem exists_stable_gt_equiv :
     ∃ e : FixedIntegerHive (productBoundary lam μ γ) ≃
       {P : GTPattern (n + 1) // P.topRow = μ.val ∧ P.rowWeight = γ.val - lam.val},
@@ -957,16 +999,17 @@ end UniformInputGapEquiv
 
 end UniformInputGap
 
-/-! ### Low-rank equivalences and concrete fibre counts (`n ≤ 1`, `n = 2`, `n = 3`) -/
+/-! ### Low-rank equivalences and concrete fibre counts ($`n \le 1`, $`n = 2`, $`n = 3`) -/
 
 section LowRankAndChecks
 
-/-- For `n ≤ 1`, there are no `j` with `j + 2 ≤ n`, so `IsGTCompletable` holds vacuously. -/
+/-- For $`n \le 1`, there are no {lean}`j` with $`j + 2 \le n`, so {name}`IsGTCompletable` holds
+vacuously. -/
 theorem isGTCompletable_of_le_one {n : ℕ} (hn : n ≤ 1) (lam : DominantWeight n) (P : GTPattern n) :
     IsGTCompletable lam P := fun _ _ _ hj => absurd hj (by omega)
 
-/-- For `n ≤ 1`, fixed-boundary integer hives correspond unconditionally to patterns of top row `μ`
-and weight `γ - λ`. -/
+/-- For $`n \le 1`, fixed-boundary integer hives correspond unconditionally to patterns of top row
+{lean}`μ` and weight $`\gamma - \lambda`. -/
 def fixedIntegerHiveEquivGTPatternOfLeOne {n : ℕ} (hn : n ≤ 1) (lam μ γ : DominantWeight n) :
     FixedIntegerHive (productBoundary lam μ γ) ≃
       {P : GTPattern n // P.topRow = μ.val ∧ P.rowWeight = γ.val - lam.val} :=
@@ -984,8 +1027,8 @@ def fixedIntegerHiveEquivGTPatternOfLeOne {n : ℕ} (hn : n ≤ 1) (lam μ γ : 
     ((fixedIntegerHiveEquivGTPatternOfLeOne hn lam μ γ).symm P).val =
       ofGTPattern lam P.val (isGTCompletable_of_le_one hn lam P.val) := (rfl)
 
-/-- For `n ≤ 1`, `hiveCount (productBoundary lam μ γ)` is the cardinality of the full
-weight-`(γ - λ)` Gelfand–Tsetlin fibre over `μ`. -/
+/-- For $`n \le 1`, {lean}`hiveCount (productBoundary lam μ γ)` is the cardinality of the full
+weight-$`(\gamma - \lambda)` Gelfand–Tsetlin fibre over {lean}`μ`. -/
 theorem hiveCount_productBoundary_eq_card_gtPattern_of_le_one {n : ℕ} (hn : n ≤ 1)
     (lam μ γ : DominantWeight n) :
     hiveCount (productBoundary lam μ γ) =
@@ -993,8 +1036,8 @@ theorem hiveCount_productBoundary_eq_card_gtPattern_of_le_one {n : ℕ} (hn : n 
   rw [← natCard_fixedIntegerHive]
   exact Nat.card_congr (fixedIntegerHiveEquivGTPatternOfLeOne hn lam μ γ)
 
-/-- At `n = 1`, `hiveCount (productBoundary lam μ γ)` is `1` when `lam.1 0 + μ.1 0 = γ.1 0` and
-`0` otherwise. -/
+/-- At $`n = 1`, {lean}`hiveCount (productBoundary lam μ γ)` is $`1` when
+{lean}`lam.1 0 + μ.1 0 = γ.1 0` and $`0` otherwise. -/
 theorem hiveCount_one_productBoundary (lam μ γ : DominantWeight 1) :
     hiveCount (productBoundary lam μ γ) = if lam.val 0 + μ.val 0 = γ.val 0 then 1 else 0 := by
   rw [hiveCount_eq_card_gtPattern_of_uniform_input_gap lam μ γ (fun r => r.elim0)]
@@ -1007,9 +1050,9 @@ theorem hiveCount_one_productBoundary (lam μ γ : DominantWeight 1) :
     have h0 := congrFun (P.rowWeight_eq_topRow.symm.trans hw) 0
     rw [ht, Pi.sub_apply] at h0; omega
 
-/-- **Rank-`2` remaining rhombus criterion**: for any `lam : DominantWeight 2` and
-`P : GTPattern 2`, `IsGTCompletable lam P` reduces to the single inequality
-`lam.1 1 + P.topRow 0 ≤ lam.1 0 + P.rowWeight 0`. -/
+/-- *Rank-$`2` remaining rhombus criterion*: for any {lean}`lam : DominantWeight 2` and
+{lean}`P : GTPattern 2`, {lean}`IsGTCompletable lam P` reduces to the single inequality
+{lean}`lam.1 1 + P.topRow 0 ≤ lam.1 0 + P.rowWeight 0`. -/
 theorem isGTCompletable_two_iff (lam : DominantWeight 2) (P : GTPattern 2) :
     IsGTCompletable lam P ↔ lam.val 1 + P.topRow 0 ≤ lam.val 0 + P.rowWeight 0 := by
   rw [isGTCompletable_iff_sum_sub_le]
@@ -1022,9 +1065,10 @@ theorem isGTCompletable_two_iff (lam : DominantWeight 2) (P : GTPattern 2) :
     simp only [Nat.reduceAdd, Finset.sum_range_one, Finset.sum_range_zero, add_zero, Fin.mk_zero,
       Fin.mk_one]; omega
 
-/-- **Closed-form `GL₂` Clebsch–Gordan formula for `hiveCount`**: at rank `2`,
-`hiveCount (productBoundary lam μ γ)` equals `1` when `|λ| + |μ| = |γ|` and
-`max (lam.1 0 + μ.1 1) (lam.1 1 + μ.1 0) ≤ γ.1 0 ≤ lam.1 0 + μ.1 0`, and `0` otherwise. -/
+/-- *Closed-form $`\operatorname{GL}_2` Clebsch–Gordan formula for {name}`hiveCount`*: at rank $`2`,
+{lean}`hiveCount (productBoundary lam μ γ)` equals $`1` when $`|\lambda| + |\mu| = |\gamma|` and
+$`\max(\mathrm{lam}_0 + \mu_1, \mathrm{lam}_1 + \mu_0) \le \gamma_0 \le \mathrm{lam}_0 + \mu_0`, and
+$`0` otherwise. -/
 theorem hiveCount_two_productBoundary (lam μ γ : DominantWeight 2) :
     hiveCount (productBoundary lam μ γ) =
       if (lam.val 0 + lam.val 1) + (μ.val 0 + μ.val 1) = γ.val 0 + γ.val 1 ∧
@@ -1051,8 +1095,10 @@ theorem hiveCount_two_productBoundary (lam μ γ : DominantWeight 2) :
   rw [heq, GTPattern.card_topRow_rowWeight_two μ.val (γ.val - lam.val)]
   simp only [Pi.sub_apply, max_le_iff]; split_ifs <;> omega
 
-/-- Rank-`2` hive classification for `λ = μ = (1, 0)`: `hiveCount (productBoundary λ μ γ)` is `1`
-for `γ = (2, 0)` and `γ = (1, 1)`, and `0` for every other dominant weight `γ`. -/
+/-- Rank-$`2` hive classification for $`\lambda = \mu = (1, 0)`:
+$`\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma))` is $`1` for
+$`\gamma = (2, 0)` and $`\gamma = (1, 1)`, and $`0` for every other dominant weight {lean}`γ`.
+-/
 theorem hiveCount_two_std_std_eq (γ : DominantWeight 2) :
     hiveCount (productBoundary ⟨![1, 0], by decide⟩ ⟨![1, 0], by decide⟩ γ) =
       if γ = ⟨![2, 0], by decide⟩ ∨ γ = ⟨![1, 1], by decide⟩ then 1 else 0 := by
@@ -1068,41 +1114,44 @@ theorem hiveCount_two_std_std_eq (γ : DominantWeight 2) :
     · exact Or.inr (Subtype.ext (funext fun i => by fin_cases i <;> assumption))
   · rintro (rfl | rfl) <;> simp
 
-/-- Rank-`2` exclusion outside the stable range: although the weight-`(1, 1)` Gelfand–Tsetlin fibre
-over `μ = (2, 0)` has cardinality `1` (`GTPattern.card_topRow_rowWeight_two_two_zero_one_one`), the
-remaining rhombus inequality `λ₁ + μ₀ ≤ γ₀` (`2 ≤ 1`) fails at `λ = (0, 0)` and `γ = (1, 1)`. -/
+/-- Rank-$`2` exclusion outside the stable range: although the weight-$`(1, 1)` Gelfand–Tsetlin
+fibre over $`\mu = (2, 0)` has cardinality $`1`
+({name}`GTPattern.card_topRow_rowWeight_two_two_zero_one_one`), the remaining rhombus inequality
+$`\lambda_1 + \mu_0 \le \gamma_0` ($`2 \le 1`) fails at $`\lambda = (0, 0)` and $`\gamma = (1, 1)`.
+-/
 theorem hiveCount_two_zero_sym_det :
     hiveCount (productBoundary (0 : DominantWeight 2) ⟨![2, 0], by decide⟩ ⟨![1, 1], by decide⟩) =
       0 := by
   rw [hiveCount_two_productBoundary]; simp only [DominantWeight.zero_apply, max_le_iff]; decide
 
-/-- Rank-`2` identity tensor check `c^{(2, 0)}_{(0, 0), (2, 0)} = 1`. -/
+/-- Rank-$`2` identity tensor check $`c^{(2, 0)}_{(0, 0), (2, 0)} = 1`. -/
 theorem hiveCount_two_zero_sym_sym :
     hiveCount (productBoundary (0 : DominantWeight 2) ⟨![2, 0], by decide⟩ ⟨![2, 0], by decide⟩) =
       1 := by
   rw [hiveCount_two_productBoundary]; simp only [DominantWeight.zero_apply, max_le_iff]; decide
 
-/-- Stable-range `GL₂` Clebsch–Gordan check `c^{(4, 0)}_{(2, 0), (2, 0)} = 1`. -/
+/-- Stable-range $`\operatorname{GL}_2` Clebsch–Gordan check $`c^{(4, 0)}_{(2, 0), (2, 0)} = 1`. -/
 theorem hiveCount_two_sym_sym_four_zero :
     hiveCount
       (productBoundary ⟨![2, 0], by decide⟩ ⟨![2, 0], by decide⟩ ⟨![4, 0], by decide⟩) = 1 := by
   rw [hiveCount_two_productBoundary]; decide
 
-/-- Stable-range `GL₂` Clebsch–Gordan check `c^{(3, 1)}_{(2, 0), (2, 0)} = 1`. -/
+/-- Stable-range $`\operatorname{GL}_2` Clebsch–Gordan check $`c^{(3, 1)}_{(2, 0), (2, 0)} = 1`. -/
 theorem hiveCount_two_sym_sym_three_one :
     hiveCount
       (productBoundary ⟨![2, 0], by decide⟩ ⟨![2, 0], by decide⟩ ⟨![3, 1], by decide⟩) = 1 := by
   rw [hiveCount_two_productBoundary]; decide
 
-/-- Stable-range `GL₂` Clebsch–Gordan check `c^{(2, 2)}_{(2, 0), (2, 0)} = 1`. -/
+/-- Stable-range $`\operatorname{GL}_2` Clebsch–Gordan check $`c^{(2, 2)}_{(2, 0), (2, 0)} = 1`. -/
 theorem hiveCount_two_sym_sym_two_two :
     hiveCount
       (productBoundary ⟨![2, 0], by decide⟩ ⟨![2, 0], by decide⟩ ⟨![2, 2], by decide⟩) = 1 := by
   rw [hiveCount_two_productBoundary]; decide
 
-/-- Rank-`3` exclusion: although the weight-`0` Gelfand–Tsetlin fibre over `μ = (1, 0, -1)` has two
-patterns (`GTPattern.card_three_adjoint_rowWeight_zero`), neither satisfies
-`IsGTCompletable 0 P`, so `hiveCount (productBoundary 0 ⟨![1, 0, -1], _⟩ 0) = 0`. -/
+/-- Rank-$`3` exclusion: although the weight-$`0` Gelfand–Tsetlin fibre over $`\mu = (1, 0, -1)` has
+two patterns ({name}`GTPattern.card_three_adjoint_rowWeight_zero`), neither satisfies
+{forward_lean}`IsGTCompletable 0 P`, so
+{lean}`hiveCount (productBoundary 0 ⟨![1, 0, -1], _⟩ 0) = 0`. -/
 theorem hiveCount_three_zero_adjoint_zero :
     hiveCount (productBoundary (0 : DominantWeight 3) ⟨![1, 0, -1], by decide⟩ 0) = 0 := by
   rw [hiveCount_eq_zero_iff]; refine ⟨fun h => ?_⟩
@@ -1116,13 +1165,15 @@ theorem hiveCount_three_zero_adjoint_zero :
     Finset.sum_range_one, zero_add, h03, hP01] at h00 h01
   omega
 
-/-- Rank-`2` signed check: `productBoundary (1, 0) (0, -1) (1, -1)` has hive count `1`. -/
+/-- Rank-$`2` signed check: $`\operatorname{productBoundary}((1, 0), (0, -1), (1, -1))` has hive
+count $`1`. -/
 theorem hiveCount_two_std_dual_adjoint :
     hiveCount
       (productBoundary ⟨![1, 0], by decide⟩ ⟨![0, -1], by decide⟩ ⟨![1, -1], by decide⟩) = 1 := by
   rw [hiveCount_two_productBoundary]; decide
 
-/-- Rank-`2` signed exclusion check: `productBoundary (1, 0) (0, -1) (2, -2)` has hive count `0`. -/
+/-- Rank-$`2` signed exclusion check: $`\operatorname{productBoundary}((1, 0), (0, -1), (2, -2))`
+has hive count $`0`. -/
 theorem hiveCount_two_std_dual_two_neg_two :
     hiveCount
       (productBoundary ⟨![1, 0], by decide⟩ ⟨![0, -1], by decide⟩ ⟨![2, -2], by decide⟩) = 0 := by

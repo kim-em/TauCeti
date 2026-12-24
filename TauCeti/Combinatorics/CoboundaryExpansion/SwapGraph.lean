@@ -23,50 +23,58 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.GroupTheory.Perm.DistErr.Invariance
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.GroupTheory.Perm.ParityRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition-labelled graph cochains, cut-minimality, and cross-degree gauge bounds
 
-Given a simple graph `G` on a linearly ordered finite vertex type `V` and a transposition `τ` in a
-symmetric group `Equiv.Perm A`, assigning `τ` to edges of `G` and `1` to non-edges produces an
-inversion-symmetric permutation edge assignment whose holonomy and gauge costs reduce to graph
-combinatorics via the transposition-holonomy and parity-retracted edge bounds in
-`TauCeti.GroupTheory.Perm.MovedNorm` and `TauCeti.GroupTheory.Perm.ParityRetract`:
+Given a simple graph $`G` on a linearly ordered finite vertex type $`V` and a transposition $`\tau`
+in a symmetric group {forward_lean}`Equiv.Perm A`, assigning $`\tau` to edges of $`G` and $`1` to
+non-edges produces an inversion-symmetric permutation edge assignment whose holonomy and gauge costs
+reduce to graph combinatorics via the transposition-holonomy and parity-retracted edge bounds in
+{module}`TauCeti.GroupTheory.Perm.MovedNorm` and {module}`TauCeti.GroupTheory.Perm.ParityRetract`:
 
-* **Binary edge-set dictionary, degree-independent gauge distance, and cut-minimality**
-  (`TauCeti.perm_fin_two_eq_ite_fromRel`,
-  `SimpleGraph.sum_filter_lt_movedNorm_triple_ite_isSwap`,
-  `SimpleGraph.sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or`,
-  `SimpleGraph.ciInf_sum_filter_lt_movedNorm_ite_isSwap`, and
-  `SimpleGraph.ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff`): loop-free
-  inversion-symmetric `Perm (Fin 2)` assignments correspond bijectively to simple graphs, the
-  triangle holonomy defect equals twice the number of `3`-vertex subsets spanning an odd number of
-  edges, the `movedNorm` gauge-cost infimum over `V → Perm A` equals twice the minimum cut-toggled
-  edge count independently of `A` and `τ`, and this infimum equals `2 * #G.edgeFinset` if and only
-  if `G.IsCutMinimal`.
-* **Cross-degree gauge optimization for cut-minimal graphs and Kozlov's parameters**
-  (`SimpleGraph.ciInf_sum_filter_lt_distErr_ite_isSwap_eq_iff`,
-  `SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal`,
-  `SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos`,
-  `SimpleGraph.normalized_defect_div_ciInf₂_distErr_three_ite_isSwap_eq_card_div_three`,
-  `TauCeti.eight_mul_half_lt_three_mul_choose_two_kozlov`, and
-  `SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_kozlov`): when `G.IsCutMinimal` and
-  `8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, no unequal-degree gauge in `Perm (Fin m)`
-  (`m ≠ 3`) beats the degree-`3` transposition gauge-cost infimum `2 * #G.edgeFinset / 3`, giving a
-  strictly positive global cross-degree infimum whenever `G.edgeFinset.Nonempty` and normalized
-  ratio `Fintype.card V / 3` whenever the odd-triangle count is
-  `(Fintype.card V / 3) * #G.edgeFinset`. In particular, for Kozlov's parameters
-  `Fintype.card V = q * (2 * t + 1)` and `#G.edgeFinset = q ^ 2 * t * (t + 1) / 2` (`q, t ≥ 1`), the
-  global cross-degree infimum over all gauge degrees `m + 2 ≥ 2` equals
-  `q ^ 2 * t * (t + 1) / 3`.
+* *Binary edge-set dictionary, degree-independent gauge distance, and cut-minimality*
+  ({forward}`TauCeti.perm_fin_two_eq_ite_fromRel`,
+  {forward}`SimpleGraph.sum_filter_lt_movedNorm_triple_ite_isSwap`,
+  {forward}`SimpleGraph.sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or`,
+  {forward}`SimpleGraph.ciInf_sum_filter_lt_movedNorm_ite_isSwap`, and
+  {forward}`SimpleGraph.ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff`): loop-free
+  inversion-symmetric {lean}`Equiv.Perm (Fin 2)` assignments correspond bijectively to simple
+  graphs, the triangle holonomy defect equals twice the number of $`3`-vertex subsets spanning an
+  odd number of edges, the {name}`Equiv.Perm.movedNorm` gauge-cost infimum over
+  $`V \to \operatorname{Perm}(A)` equals twice the minimum cut-toggled edge count independently of
+  $`A` and $`\tau`, and this infimum equals $`2 \cdot \#\operatorname{edgeFinset}(G)` if and only if
+  {name (scope := "TauCeti.Combinatorics.SimpleGraph.CutMinimal")}`SimpleGraph.IsCutMinimal` of
+  $`G`.
+* *Cross-degree gauge optimization for cut-minimal graphs and Kozlov's parameters*
+  ({forward}`SimpleGraph.ciInf_sum_filter_lt_distErr_ite_isSwap_eq_iff`,
+  {forward}`SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal`,
+  {forward}`SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos`,
+  {forward}`SimpleGraph.normalized_defect_div_ciInf₂_distErr_three_ite_isSwap_eq_card_div_three`,
+  {forward}`TauCeti.eight_mul_half_lt_three_mul_choose_two_kozlov`, and
+  {forward}`SimpleGraph.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_kozlov`): when
+  {name (scope := "TauCeti.Combinatorics.SimpleGraph.CutMinimal")}`SimpleGraph.IsCutMinimal` of $`G`
+  and $`8 \cdot \#\operatorname{edgeFinset}(G) \le 3 \cdot \binom{\operatorname{card}(V)}{2}`, no
+  unequal-degree gauge in {forward_lean (ns := SimpleGraph)}`Equiv.Perm (Fin m)` ($`m \ne 3`) beats
+  the degree-$`3` transposition gauge-cost infimum $`2 \cdot \#\operatorname{edgeFinset}(G) / 3`,
+  giving a strictly positive global cross-degree infimum whenever {name}`Finset.Nonempty` of
+  {name}`SimpleGraph.edgeFinset` of $`G` and normalized ratio $`\operatorname{card}(V) / 3` whenever
+  the odd-triangle count is $`(\operatorname{card}(V) / 3) \cdot \#\operatorname{edgeFinset}(G)`. In
+  particular, for Kozlov's parameters $`\operatorname{card}(V) = q \cdot (2 \cdot t + 1)` and
+  $`\#\operatorname{edgeFinset}(G) = q^2 \cdot t \cdot (t + 1) / 2` ($`q, t \ge 1`), the global
+  cross-degree infimum over all gauge degrees $`m + 2 \ge 2` equals
+  $`q^2 \cdot t \cdot (t + 1) / 3`.
 
 ## References
 
-* D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136v2, Section 2 and
+* D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136v2, Section 2 and
   Theorem 4.2.
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Section 2.
-* J. Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*,
+* J. Beasley, _The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4_,
   version 7, doi:10.5281/zenodo.23245792, Corollary 7, Theorem 8, and Proposition 10.
 -/
 
@@ -79,8 +87,9 @@ open scoped symmDiff
 
 namespace TauCeti
 
-/-- Every loop-free inversion-symmetric assignment `α : V → V → Perm (Fin 2)` agrees everywhere with
-the `Equiv.swap 0 1` edge indicator of `SimpleGraph.fromRel (fun a b => α a b ≠ 1)`. -/
+/-- Every loop-free inversion-symmetric assignment {lean}`α : V → V → Perm (Fin 2)` agrees
+everywhere with the {lean}`Equiv.swap 0 1` edge indicator of
+{lean}`SimpleGraph.fromRel (fun a b => α a b ≠ 1)`. -/
 theorem perm_fin_two_eq_ite_fromRel {V : Type*} [DecidableEq V] (α : V → V → Perm (Fin 2))
     (hdiag : ∀ v, α v v = 1) (hinv : ∀ u v, α v u = (α u v)⁻¹) (u v : V) :
     α u v = if (SimpleGraph.fromRel fun a b => α a b ≠ 1).Adj u v then Equiv.swap 0 1 else 1 := by
@@ -101,8 +110,9 @@ section GraphBridge
 
 variable {V A : Type*} [Fintype V] [LinearOrder V] [Fintype A] [DecidableEq A]
 
-/-- For any transposition `τ : Perm A`, the moved-point triangle defect of the `τ`-labelled graph
-`G` equals twice the number of `3`-element subsets of `V` spanning an odd number of edges in `G`. -/
+/-- For any transposition {lean}`τ : Perm A`, the moved-point triangle defect of the
+{lean}`τ`-labelled graph {lean}`G` equals twice the number of $`3`-element subsets of {lean}`V`
+spanning an odd number of edges in {lean}`G`. -/
 theorem sum_filter_lt_movedNorm_triple_ite_isSwap (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) :
     (∑ t ∈ ({t : V × V × V | t.1 < t.2.1 ∧ t.2.1 < t.2.2} : Finset (V × V × V)),
@@ -117,8 +127,8 @@ theorem sum_filter_lt_movedNorm_triple_ite_isSwap (G : SimpleGraph V) [Decidable
   ext t
   simp [and_assoc]
 
-/-- Variant of `SimpleGraph.sum_filter_lt_movedNorm_triple_ite_isSwap` using `(α u w)⁻¹` on the
-third edge of each increasing triple `(u, v, w)`. -/
+/-- Variant of {name}`SimpleGraph.sum_filter_lt_movedNorm_triple_ite_isSwap` using
+$`(\alpha u w)^{-1}` on the third edge of each increasing triple $`(u, v, w)`. -/
 theorem sum_filter_lt_movedNorm_triple_ite_inv_isSwap (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) :
     (∑ t ∈ ({t : V × V × V | t.1 < t.2.1 ∧ t.2.1 < t.2.2} : Finset (V × V × V)),
@@ -130,8 +140,9 @@ theorem sum_filter_lt_movedNorm_triple_ite_inv_isSwap (G : SimpleGraph V) [Decid
   rw [TauCeti.ite_inv_of_mul_self hτ.mul_self_eq_one]
   simp only [G.adj_comm t.1 t.2.2]
 
-/-- For a `{1, τ}`-valued vertex gauge `β`, the moved-point gauge cost of the `τ`-labelled graph `G`
-equals twice the number of edges after toggling the cut `{v | β v ≠ 1}`. -/
+/-- For a {lean}`({1, τ} : Set (Perm A))`-valued vertex gauge {lean}`β`, the moved-point gauge cost
+of the {lean}`τ`-labelled graph {lean}`G` equals twice the number of edges after toggling the cut
+{lean}`{v | β v ≠ 1}`. -/
 theorem sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm A} (hτ : τ.IsSwap) {β : V → Perm A}
     (hβ : ∀ v, β v = 1 ∨ β v = τ) :
@@ -148,8 +159,9 @@ theorem sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or (G : SimpleGraph 
     ← G.card_filter_lt_xor_adj_eq_card_symmDiff_edgeFinset {v | β v ≠ 1}]
   rfl
 
-/-- Evaluating the `τ`-labelled graph `G` at the indicator gauge `fun v => if v ∈ S then τ else 1`
-gives moved-point cost `2 * #(G.edgeFinset ∆ ((⊤ : SimpleGraph V).between S Sᶜ).edgeFinset)`. -/
+/-- Evaluating the {lean}`τ`-labelled graph {lean}`G` at the indicator gauge
+{lean}`fun v => if v ∈ S then τ else 1` gives moved-point cost
+{lean}`2 * #(G.edgeFinset ∆ ((⊤ : SimpleGraph V).between S Sᶜ).edgeFinset)`. -/
 theorem sum_filter_lt_movedNorm_ite_isSwap_indicator (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) (S : Set V) [DecidablePred (· ∈ S)] :
     (∑ e ∈ ({p : V × V | p.1 < p.2} : Finset (V × V)),
@@ -170,8 +182,8 @@ theorem sum_filter_lt_movedNorm_ite_isSwap_indicator (G : SimpleGraph V) [Decida
     simp [hset]
   simpa only [β, heq] using G.sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or hτ hβ
 
-/-- At the trivial gauge `fun _ => 1`, the moved-point cost of the `τ`-labelled graph `G` equals
-`2 * #G.edgeFinset`. -/
+/-- At the trivial gauge {lean}`fun _ => 1`, the moved-point cost of the {lean}`τ`-labelled graph
+{lean}`G` equals {lean}`2 * #G.edgeFinset`. -/
 theorem sum_filter_lt_movedNorm_ite_isSwap_one (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) :
     (∑ e ∈ ({p : V × V | p.1 < p.2} : Finset (V × V)),
@@ -184,8 +196,8 @@ theorem sum_filter_lt_movedNorm_ite_isSwap_one (G : SimpleGraph V) [DecidableRel
   rw [sum_ite_zero_eq_nsmul, nsmul_eq_mul, mul_comm _ (2 : ℝ), filter_filter,
     G.card_filter_lt_adj_eq_card_edgeFinset]
 
-/-- In `Perm (Fin 2)`, every gauge `β : V → Perm (Fin 2)` has moved-point cost equal to twice the
-edge count of `G` after toggling the cut `{v | β v ≠ 1}`. -/
+/-- In {lean}`Perm (Fin 2)`, every gauge {lean}`β : V → Perm (Fin 2)` has moved-point cost equal to
+twice the edge count of {lean}`G` after toggling the cut {lean}`{v | β v ≠ 1}`. -/
 theorem sum_filter_lt_movedNorm_fin_two_ite_swap (G : SimpleGraph V) [DecidableRel G.Adj]
     (β : V → Perm (Fin 2)) :
     (∑ e ∈ ({p : V × V | p.1 < p.2} : Finset (V × V)),
@@ -196,8 +208,9 @@ theorem sum_filter_lt_movedNorm_fin_two_ite_swap (G : SimpleGraph V) [DecidableR
   G.sum_filter_lt_movedNorm_ite_isSwap_of_forall_eq_one_or
     (swap_isSwap_iff.mpr (by decide : (0 : Fin 2) ≠ 1)) fun v => eq_one_or_swap_fin_two (β v)
 
-/-- For an arbitrary gauge `β : V → Perm A`, the moved-point cost of the `τ`-labelled graph `G` is
-at least twice the edge count after toggling the cut `{v | sign (β v) = -1}` of odd-sign vertices.
+/-- For an arbitrary gauge {lean}`β : V → Perm A`, the moved-point cost of the {lean}`τ`-labelled
+graph {lean}`G` is at least twice the edge count after toggling the cut
+{lean}`{v | sign (β v) = -1}` of odd-sign vertices.
 -/
 theorem two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm A} (hτ : τ.IsSwap) (β : V → Perm A) :
@@ -212,8 +225,9 @@ theorem two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap (G : SimpleG
   have hcard := G.card_filter_lt_xor_adj_eq_card_symmDiff_edgeFinset {v | sign (β v) = -1}
   exact (congrArg (fun n : ℕ => 2 * (n : ℝ)) hcard.symm).trans_le hsum
 
-/-- The moved-point gauge-cost infimum of a `τ`-labelled graph `G` over `V → Perm A` equals twice
-the infimum of cut-toggled edge counts, independently of the ambient set `A` and transposition `τ`.
+/-- The moved-point gauge-cost infimum of a {lean}`τ`-labelled graph {lean}`G` over
+{lean}`V → Perm A` equals twice the infimum of cut-toggled edge counts, independently of the ambient
+set {lean}`A` and transposition {lean}`τ`.
 -/
 theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) :
@@ -251,8 +265,8 @@ theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap (G : SimpleGraph V) [DecidableR
     rw [hS]
     exact G.two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap hτ β
 
-/-- Any two transpositions `τ₁ : Perm A` and `τ₂ : Perm B` induce the same moved-point gauge-cost
-infimum on `G`. -/
+/-- Any two transpositions {lean}`τ₁ : Perm A` and {lean}`τ₂ : Perm B` induce the same moved-point
+gauge-cost infimum on {lean}`G`. -/
 theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq {B : Type*} [Fintype B] [DecidableEq B]
     (G : SimpleGraph V) [DecidableRel G.Adj] {τ₁ : Perm A} {τ₂ : Perm B}
     (hτ₁ : τ₁.IsSwap) (hτ₂ : τ₂.IsSwap) :
@@ -265,8 +279,8 @@ theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq {B : Type*} [Fintype B] [Dec
   rw [G.ciInf_sum_filter_lt_movedNorm_ite_isSwap hτ₁,
     G.ciInf_sum_filter_lt_movedNorm_ite_isSwap hτ₂]
 
-/-- The moved-point gauge-cost infimum of a `τ`-labelled graph `G` over `V → Perm A` equals
-`2 * #G.edgeFinset` if and only if `G` is cut-minimal. -/
+/-- The moved-point gauge-cost infimum of a {lean}`τ`-labelled graph {lean}`G` over
+{lean}`V → Perm A` equals {lean}`2 * #G.edgeFinset` if and only if {lean}`G` is cut-minimal. -/
 theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm A} (hτ : τ.IsSwap) :
     (⨅ β : V → Perm A,
@@ -282,8 +296,8 @@ theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff (G : Simple
     mul_right_inj' (by norm_num : (2 : ℝ) ≠ 0), ← hcast, Nat.cast_inj,
     G.ciInf_card_symmDiff_edgeFinset_eq_iff]
 
-/-- A cut-minimal graph `G` with at least one edge has strictly positive moved-point gauge-cost
-infimum for any transposition `τ : Perm A`. -/
+/-- A cut-minimal graph {lean}`G` with at least one edge has strictly positive moved-point
+gauge-cost infimum for any transposition {lean}`τ : Perm A`. -/
 theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_pos (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm A} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal) (hne : G.edgeFinset.Nonempty) :
     0 < ⨅ β : V → Perm A,
@@ -293,9 +307,9 @@ theorem ciInf_sum_filter_lt_movedNorm_ite_isSwap_pos (G : SimpleGraph V) [Decida
   rw [(G.ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff hτ).mpr hcut]
   positivity
 
-/-- When `G` is cut-minimal with at least one edge and its odd-edge `3`-subsets number
-`(Fintype.card V / 3) * #G.edgeFinset`, the `τ`-labelled graph `G` in `Perm A` has defect-to-gauge
-ratio `Fintype.card V / 3`. -/
+/-- When {lean}`G` is cut-minimal with at least one edge and its odd-edge $`3`-subsets number
+{lean}`(Fintype.card V / 3) * #G.edgeFinset`, the {lean}`τ`-labelled graph {lean}`G` in
+{lean}`Perm A` has defect-to-gauge ratio {lean}`Fintype.card V / 3`. -/
 theorem defect_div_ciInf_movedNorm_ite_isSwap_eq_card_div_three (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm A} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hne : G.edgeFinset.Nonempty)
@@ -317,14 +331,14 @@ theorem defect_div_ciInf_movedNorm_ite_isSwap_eq_card_div_three (G : SimpleGraph
 
 end GraphBridge
 
-/-! ### Equal-degree and cross-degree (`distErr`) optimization for cut-minimal graphs -/
+/-! ### Equal-degree and cross-degree ({name}`distErr`) optimization for cut-minimal graphs -/
 
 section CrossDegree
 
 variable {V : Type*} [Fintype V] [LinearOrder V]
 
-/-- In equal degree `n`, the `distErr` gauge-cost infimum of a `τ`-labelled graph `G` (`τ.IsSwap`)
-equals `2 / n` times the minimum cut-toggled edge count. -/
+/-- In equal degree {lean}`n`, the {name}`distErr` gauge-cost infimum of a {lean}`τ`-labelled graph
+{lean}`G` ({lean}`τ.IsSwap`) equals $`2 / n` times the minimum cut-toggled edge count. -/
 theorem ciInf_sum_filter_lt_distErr_ite_isSwap {n : ℕ} (G : SimpleGraph V) [DecidableRel G.Adj]
     {τ : Perm (Fin n)} (hτ : τ.IsSwap) :
     (⨅ β : V → Perm (Fin n),
@@ -350,8 +364,9 @@ theorem ciInf_sum_filter_lt_distErr_ite_isSwap {n : ℕ} (G : SimpleGraph V) [De
   simpa only [OrderIso.divRight₀_apply] using
     ((OrderIso.divRight₀ (n : ℝ) hn_pos).map_ciInf hbdd).symm
 
-/-- In equal degree `n`, the `distErr` gauge-cost infimum of a `τ`-labelled graph `G` (`τ.IsSwap`)
-equals `2 * #G.edgeFinset / n` if and only if `G` is cut-minimal. -/
+/-- In equal degree {lean}`n`, the {name}`distErr` gauge-cost infimum of a {lean}`τ`-labelled graph
+{lean}`G` ({lean}`τ.IsSwap`) equals {lean}`2 * #G.edgeFinset / n` if and only if {lean}`G` is
+cut-minimal. -/
 theorem ciInf_sum_filter_lt_distErr_ite_isSwap_eq_iff {n : ℕ} (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin n)} (hτ : τ.IsSwap) :
     (⨅ β : V → Perm (Fin n),
@@ -364,9 +379,10 @@ theorem ciInf_sum_filter_lt_distErr_ite_isSwap_eq_iff {n : ℕ} (G : SimpleGraph
     ← G.ciInf_sum_filter_lt_movedNorm_ite_isSwap hτ,
     G.ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff hτ]
 
-/-- If `G` is cut-minimal and `8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, then every gauge
-`β : V → Perm (Fin m)` of every degree `m : ℕ` has cross-degree cost at least
-`2 * #G.edgeFinset / 3` against a `Perm (Fin 3)` transposition labelling of `G`. -/
+/-- If {lean}`G` is cut-minimal and {lean}`8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, then
+every gauge {lean}`β : V → Perm (Fin m)` of every degree $`m : \mathbb{N}` has cross-degree cost at
+least {lean}`2 * #G.edgeFinset / 3` against a {lean}`Perm (Fin 3)` transposition labelling of
+{lean}`G`. -/
 theorem two_mul_card_div_three_le_sum_filter_lt_distErr_three_ite_isSwap (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hdens : 8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2) {m : ℕ}
@@ -389,9 +405,10 @@ theorem two_mul_card_div_three_le_sum_filter_lt_distErr_three_ite_isSwap (G : Si
       exact_mod_cast hdens
     linarith
 
-/-- If `G` is cut-minimal and `8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, then the global
-cross-degree gauge-cost infimum over all gauge degrees `m + 2 ≥ 2` for a `Perm (Fin 3)`
-transposition labelling of `G` equals `2 * #G.edgeFinset / 3`, attained in equal degree `3`. -/
+/-- If {lean}`G` is cut-minimal and {lean}`8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, then
+the global cross-degree gauge-cost infimum over all gauge degrees $`m + 2 \ge 2` for a
+{lean}`Perm (Fin 3)` transposition labelling of {lean}`G` equals {lean}`2 * #G.edgeFinset / 3`,
+attained in equal degree $`3`. -/
 theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hdens : 8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2) :
@@ -409,9 +426,9 @@ theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal (G : Sim
   refine le_antisymm ?_ (le_ciInf hf_ge)
   exact (ciInf_le hbdd 1).trans_eq ((G.ciInf_sum_filter_lt_distErr_ite_isSwap_eq_iff hτ).mpr hcut)
 
-/-- If `G` is cut-minimal with `8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2` and at least one
-edge, then its `Perm (Fin 3)` transposition labelling has strictly positive global cross-degree
-gauge-cost infimum over all gauge degrees `m + 2 ≥ 2`. -/
+/-- If {lean}`G` is cut-minimal with {lean}`8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2` and
+at least one edge, then its {lean}`Perm (Fin 3)` transposition labelling has strictly positive
+global cross-degree gauge-cost infimum over all gauge degrees $`m + 2 \ge 2`. -/
 theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hdens : 8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2) (hne : G.edgeFinset.Nonempty) :
@@ -422,9 +439,10 @@ theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos (G : SimpleGraph V)
   rw [G.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal hτ hcut hdens]
   positivity
 
-/-- If `G` is cut-minimal with `8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, at least one
-edge, and odd-edge `3`-subset count `(Fintype.card V / 3) * #G.edgeFinset`, then its `Perm (Fin 3)`
-transposition labelling has normalized cross-degree defect-to-gauge ratio `Fintype.card V / 3`. -/
+/-- If {lean}`G` is cut-minimal with {lean}`8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2`, at
+least one edge, and odd-edge $`3`-subset count {lean}`(Fintype.card V / 3) * #G.edgeFinset`, then
+its {lean}`Perm (Fin 3)` transposition labelling has normalized cross-degree defect-to-gauge ratio
+{lean}`Fintype.card V / 3`. -/
 theorem normalized_defect_div_ciInf₂_distErr_three_ite_isSwap_eq_card_div_three
     (G : SimpleGraph V) [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap)
     (hcut : G.IsCutMinimal) (hdens : 8 * #G.edgeFinset ≤ 3 * (Fintype.card V).choose 2)
@@ -463,8 +481,9 @@ private theorem two_mul_cast_half_kozlov (q t : ℕ) :
 
 namespace TauCeti
 
-/-- For `1 ≤ q` and `1 ≤ t`, eight times Kozlov's staircase edge count `q ^ 2 * t * (t + 1) / 2` is
-strictly smaller than three times `(q * (2 * t + 1)).choose 2`. -/
+/-- For $`1 \le q` and $`1 \le t`, eight times Kozlov's staircase edge count
+$`q^2 \cdot t \cdot (t + 1) / 2` is strictly smaller than three times
+{lean}`(q * (2 * t + 1)).choose 2`. -/
 theorem eight_mul_half_lt_three_mul_choose_two_kozlov {q t : ℕ} (hq : 1 ≤ q) (ht : 1 ≤ t) :
     8 * (q ^ 2 * t * (t + 1) / 2) < 3 * (q * (2 * t + 1)).choose 2 := by
   have heven_t : 2 ∣ q ^ 2 * t * (t + 1) := by
@@ -494,9 +513,9 @@ theorem eight_mul_half_lt_three_mul_choose_two_kozlov {q t : ℕ} (hq : 1 ≤ q)
     Nat.mul_pos (by omega) (Nat.sub_pos_of_lt hlt)
   omega
 
-/-- On a vertex set of size `q * (2 * t + 1)` (`1 ≤ q`, `1 ≤ t`), every unequal-degree gauge
-`β : V → Perm (Fin m)` (`m ≠ 3`) has cross-degree cost strictly exceeding
-`q ^ 2 * t * (t + 1) / 3` against any degree-`3` edge assignment `α`. -/
+/-- On a vertex set of size $`q \cdot (2 \cdot t + 1)` ($`1 \le q`, $`1 \le t`), every
+unequal-degree gauge {lean}`β : V → Perm (Fin m)` ($`m \ne 3`) has cross-degree cost strictly
+exceeding $`q^2 \cdot t \cdot (t + 1) / 3` against any degree-$`3` edge assignment {lean}`α`. -/
 theorem lt_sum_filter_lt_distErr_three_of_kozlov_of_ne {V : Type*} [Fintype V] [LinearOrder V]
     {q t m : ℕ} (α : V → V → Perm (Fin 3)) (hq : 1 ≤ q) (ht : 1 ≤ t)
     (hV : Fintype.card V = q * (2 * t + 1)) (β : V → Perm (Fin m)) (hm : m ≠ 3) :
@@ -517,9 +536,10 @@ section Kozlov
 
 variable {V : Type*} [Fintype V] [LinearOrder V]
 
-/-- For any cut-minimal graph `G` with Kozlov's parameters `Fintype.card V = q * (2 * t + 1)` and
-`#G.edgeFinset = q ^ 2 * t * (t + 1) / 2` (`1 ≤ q`, `1 ≤ t`), the global cross-degree gauge-cost
-infimum over all gauge degrees `m + 2 ≥ 2` equals `q ^ 2 * t * (t + 1) / 3`. -/
+/-- For any cut-minimal graph {lean}`G` with Kozlov's parameters
+{lean}`Fintype.card V = q * (2 * t + 1)` and {lean}`#G.edgeFinset = q ^ 2 * t * (t + 1) / 2`
+($`1 \le q`, $`1 \le t`), the global cross-degree gauge-cost infimum over all gauge degrees
+$`m + 2 \ge 2` equals $`q^2 \cdot t \cdot (t + 1) / 3`. -/
 theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_kozlov {q t : ℕ} (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hq : 1 ≤ q) (ht : 1 ≤ t) (hV : Fintype.card V = q * (2 * t + 1))
@@ -534,8 +554,9 @@ theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_kozlov {q t : ℕ} (G
   rw [G.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_of_isCutMinimal hτ hcut hdens, hE,
     two_mul_cast_half_kozlov]
 
-/-- Under Kozlov's staircase hypotheses (`1 ≤ q`, `1 ≤ t`), the `Perm (Fin 3)`
-transposition-labelled graph `G` has strictly positive global cross-degree gauge-cost infimum. -/
+/-- Under Kozlov's staircase hypotheses ($`1 \le q`, $`1 \le t`), the {lean}`Perm (Fin 3)`
+transposition-labelled graph {lean}`G` has strictly positive global cross-degree gauge-cost infimum.
+-/
 theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos_of_kozlov {q t : ℕ} (G : SimpleGraph V)
     [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap) (hcut : G.IsCutMinimal)
     (hq : 1 ≤ q) (ht : 1 ≤ t) (hV : Fintype.card V = q * (2 * t + 1))
@@ -552,8 +573,8 @@ theorem ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos_of_kozlov {q t : ℕ
   exact G.ciInf₂_sum_filter_lt_distErr_three_ite_isSwap_pos hτ hcut hdens hne
 
 /-- Under Kozlov's staircase hypotheses together with odd-triangle count
-`(Fintype.card V / 3) * #G.edgeFinset`, the `Perm (Fin 3)` transposition-labelled graph `G` has
-normalized cross-degree defect-to-gauge ratio `Fintype.card V / 3`. -/
+{lean}`(Fintype.card V / 3) * #G.edgeFinset`, the {lean}`Perm (Fin 3)` transposition-labelled graph
+{lean}`G` has normalized cross-degree defect-to-gauge ratio {lean}`Fintype.card V / 3`. -/
 theorem normalized_defect_div_ciInf₂_distErr_three_ite_isSwap_eq_of_kozlov {q t : ℕ}
     (G : SimpleGraph V) [DecidableRel G.Adj] {τ : Perm (Fin 3)} (hτ : τ.IsSwap)
     (hcut : G.IsCutMinimal) (hq : 1 ≤ q) (ht : 1 ≤ t) (hV : Fintype.card V = q * (2 * t + 1))

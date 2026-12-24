@@ -7,53 +7,67 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The overlaid difference of two graphons
 
-Given a coupling of two probability spaces, two graphons living on *different* carriers can be
-compared: read `U` through the first coordinate, read `W` through the second, and subtract. The
-result is the **overlaid difference kernel** `overlayDiff U W π`, a symmetric kernel on the coupled
-space `(Ω₁ × Ω₂, π)`. The carrier-independent coupling relation `TauCeti.IsCoupling π μ₁ μ₂` and
-its API live in `TauCeti.MeasureTheory.OptimalTransport.Coupling`. That relation is a `Prop`
-rather than a class: a coupling of two given marginals is not canonical, and the cut distance
-takes an infimum over all of them.
+Given a coupling of two probability spaces, two graphons living on _different_ carriers can be
+compared: read $`U` through the first coordinate, read $`W` through the second, and subtract. The
+result is the *overlaid difference kernel*
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`overlayDiff U W π`, a symmetric kernel on the
+coupled space $`(\Omega_1 \times \Omega_2, \pi)`. The carrier-independent coupling relation
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`TauCeti.IsCoupling π μ₁ μ₂` and its API live in
+{module}`TauCeti.MeasureTheory.OptimalTransport.Coupling`. That relation is a {lean}`Prop` rather
+than a class: a coupling of two given marginals is not canonical, and the cut distance takes an
+infimum over all of them.
 
 These two objects are what makes the cut distance of the dense graph limit theory cross-carrier.
-`cutDist U W` is the infimum, over all couplings `π`, of the cut norm of `overlayDiff U W π`; the
-cut norm acts on kernels, and `overlayDiff U W π` is exactly the kernel it is applied to. Neither
-object needs a standard Borel or atomless hypothesis, which is why the resulting distance is
-*defined* on arbitrary probability carriers. That its triangle inequality also holds there is a
-separate result, proved by step-graphon approximation (Janson, Lemma 6.5) rather than by gluing
-couplings, and is not built here.
+$`\operatorname{cutDist}(U, W)` is the infimum, over all couplings $`\pi`, of the cut norm of
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`overlayDiff U W π`; the cut norm acts on kernels,
+and {forward_lean (ns := TauCeti.DenseGraphLimits)}`overlayDiff U W π` is exactly the kernel it is
+applied to. Neither object needs a standard Borel or atomless hypothesis, which is why the
+resulting distance is _defined_ on arbitrary probability carriers. That its triangle inequality also
+holds there is a separate result, proved by step-graphon approximation (Janson, Lemma 6.5) rather
+than by gluing couplings, and is not built here.
 
-**`overlayDiff` does not need the coupling hypothesis.** The measure argument of `SymmKernel` is a
-phantom parameter, so the kernel `fun p q => U p.1 q.1 - W p.2 q.2` is well-formed over *any*
-measure `π` on `Ω₁ × Ω₂`. The marginal conditions enter one level up, where the cut norm integrates
-against `π`; keeping them off the constructor means the pointwise algebra below — and in particular
-`overlayDiff_swap`, the swap symmetry the cut distance's `cutDist_comm` runs on — carries no
-hypotheses at all.
+*{forward (full := TauCeti.DenseGraphLimits.overlayDiff)}`overlayDiff` does not need the coupling
+hypothesis.* The measure argument of {forward_lean (ns := TauCeti.DenseGraphLimits)}`SymmKernel` is
+a phantom parameter, so the kernel $`(p, q) \mapsto U(p_1, q_1) - W(p_2, q_2)` is well-formed over
+_any_ measure $`\pi` on $`\Omega_1 \times \Omega_2`. The marginal conditions enter one level up,
+where the cut norm integrates against $`\pi`; keeping them off the constructor means the pointwise
+algebra below — and in particular
+{forward (full := TauCeti.DenseGraphLimits.overlayDiff_swap)}`overlayDiff_swap`, the swap symmetry
+the cut distance's
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance")}`TauCeti.DenseGraphLimits.cutDist_comm`
+runs on — carries no hypotheses at all.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.overlayDiff` — the overlaid difference kernel of two graphons on a
-  coupling of their carriers.
+* {forward}`TauCeti.DenseGraphLimits.overlayDiff` — the overlaid difference kernel of two graphons
+  on a coupling of their carriers.
 
 ## Main results
 
-* `overlayDiff_apply`, `abs_overlayDiff_apply_le_one` — the eliminator and the `[-1, 1]` bound;
-* `overlayDiff_swap` — swapping the two graphons negates the overlaid difference, up to the pullback
-  along `Prod.swap`, for *any* two measures on the two products;
-* `comap_overlayDiff_prodMk` — pulling back along a pair of maps gives the difference of the two
-  kernel pullbacks;
-* `comap_overlayDiff_diagonalCoupling` — on a common carrier the overlaid difference along the
-  diagonal coupling pulls back along the diagonal to the plain difference `U - W`.
+* {forward (full := TauCeti.DenseGraphLimits.overlayDiff_apply)}`overlayDiff_apply`,
+  {forward (full := TauCeti.DenseGraphLimits.abs_overlayDiff_apply_le_one)}`abs_overlayDiff_apply_le_one`
+  — the eliminator and the $`[-1, 1]` bound;
+* {forward (full := TauCeti.DenseGraphLimits.overlayDiff_swap)}`overlayDiff_swap` — swapping the two
+  graphons negates the overlaid difference, up to the pullback along {name}`Prod.swap`, for _any_
+  two measures on the two products;
+* {forward (full := TauCeti.DenseGraphLimits.comap_overlayDiff_prodMk)}`comap_overlayDiff_prodMk` —
+  pulling back along a pair of maps gives the difference of the two kernel pullbacks;
+* {forward (full := TauCeti.DenseGraphLimits.comap_overlayDiff_diagonalCoupling)}`comap_overlayDiff_diagonalCoupling`
+  — on a common carrier the overlaid difference along the diagonal coupling pulls back along the
+  diagonal to the plain difference $`U - W`.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §6 — cut distance via couplings.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §8.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §8.2.
 -/
 
 public section
@@ -73,15 +87,16 @@ section OverlayDiff
 
 variable [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
 
-/-- The **overlaid difference kernel** of two graphons along a measure `π` on the product of their
-carriers: `U` read through the first coordinate minus `W` read through the second.
+/-- The *overlaid difference kernel* of two graphons along a measure {lean}`π` on the product of
+their carriers: {lean}`U` read through the first coordinate minus {lean}`W` read through the second.
 
 This is the kernel whose cut norm the cut distance minimizes over couplings — not a neutral overlay
 of the two graphons, but the difference that the counting lemma bounds a density gap by. It is a
-literal difference of two `SymmKernel.comap`s, so the kernel algebra applies to it directly.
+literal difference of two {name}`SymmKernel.comap`s, so the kernel algebra applies to it directly.
 
-The measure `π` is unconstrained here: `SymmKernel` carries its measure as a phantom parameter, and
-the marginal conditions are only needed once the cut norm integrates against `π`. -/
+The measure {lean}`π` is unconstrained here: {name}`SymmKernel` carries its measure as a phantom
+parameter, and the marginal conditions are only needed once the cut norm integrates against
+{lean}`π`. -/
 def overlayDiff (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) (π : Measure (Ω₁ × Ω₂)) :
     SymmKernel (Ω₁ × Ω₂) π :=
   U.toSymmKernel.comap Prod.fst measurable_fst π - W.toSymmKernel.comap Prod.snd measurable_snd π
@@ -93,8 +108,8 @@ theorem overlayDiff_apply (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) (�
     (p q : Ω₁ × Ω₂) : overlayDiff U W π p q = U p.1 q.1 - W p.2 q.2 := by
   simp [overlayDiff]
 
-/-- The overlaid difference of two graphons takes values in `[-1, 1]`: it is a difference of two
-`[0, 1]`-valued functions. -/
+/-- The overlaid difference of two graphons takes values in $`[-1, 1]`: it is a difference of two
+$`[0, 1]`-valued functions. -/
 theorem abs_overlayDiff_apply_le_one (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂)
     (π : Measure (Ω₁ × Ω₂)) (p q : Ω₁ × Ω₂) : |overlayDiff U W π p q| ≤ 1 := by
   have h₁ := U.nonneg p.1 q.1
@@ -108,18 +123,18 @@ theorem abs_overlayDiff_apply_le_one (U : Graphon Ω₁ μ₁) (W : Graphon Ω�
 coupling — negates the overlaid difference.
 
 This is the identity behind the symmetry of the cut distance: the cut norm is even and invariant
-under the pullback along the measure-preserving `Prod.swap`, so the two infima agree. Both measures
-are unconstrained — they are phantom parameters of the two kernel types — so a caller holding a
-coupling `ρ` of `μ₂, μ₁` may use it directly, without rewriting `ρ` into the form `π.map Prod.swap`
-inside its type. -/
+under the pullback along the measure-preserving {name}`Prod.swap`, so the two infima agree. Both
+measures are unconstrained — they are phantom parameters of the two kernel types — so a caller
+holding a coupling {lean}`ρ` of $`\mu_2, \mu_1` may use it directly, without rewriting {lean}`ρ`
+into the form {lean}`π.map Prod.swap` inside its type. -/
 theorem overlayDiff_swap (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) (π : Measure (Ω₁ × Ω₂))
     (ρ : Measure (Ω₂ × Ω₁)) :
     overlayDiff W U ρ = -(overlayDiff U W π).comap Prod.swap measurable_swap ρ := by
   ext p q
   simp
 
-/-- Pulling an overlaid difference back along `x ↦ (f x, g x)` gives the difference of the two
-pulled-back kernels. -/
+/-- Pulling an overlaid difference back along $`x \mapsto (f x, g x)` gives the difference of the
+two pulled-back kernels. -/
 theorem comap_overlayDiff_prodMk {Ω : Type*} [MeasurableSpace Ω] (U : Graphon Ω₁ μ₁)
     (W : Graphon Ω₂ μ₂) (π : Measure (Ω₁ × Ω₂)) {f : Ω → Ω₁} {g : Ω → Ω₂}
     (hf : Measurable f) (hg : Measurable g) (ν : Measure Ω) :
@@ -128,15 +143,16 @@ theorem comap_overlayDiff_prodMk {Ω : Type*} [MeasurableSpace Ω] (U : Graphon 
   ext x y
   simp
 
-/-- On a common carrier, the overlaid difference of `U` and `W` along the diagonal coupling pulls
-back along the diagonal `x ↦ (x, x)` to their plain difference as kernels.
+/-- On a common carrier, the overlaid difference of {lean}`U` and {lean}`W` along the diagonal
+coupling pulls back along the diagonal $`x \mapsto (x, x)` to their plain difference as kernels.
 
-`diagonalCoupling μ` is the pushforward of `μ` along that same diagonal, and
-by `MeasureTheory.Measure.isCoupling_diagonalCoupling` it is one of the couplings the cross-carrier
-cut distance takes an infimum over. This identity computes the kernel it contributes; recognizing
-the resulting value as the same-carrier cut norm `‖U - W‖□` additionally needs the invariance of
-the cut norm under measure-preserving pullback, and is `cutNorm_overlayDiff_diagonalCoupling` in
-`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance`. -/
+$`\operatorname{diagonalCoupling}(\mu)` is the pushforward of {lean}`μ` along that same diagonal,
+and by {name}`MeasureTheory.Measure.isCoupling_diagonalCoupling` it is one of the couplings the
+cross-carrier cut distance takes an infimum over. This identity computes the kernel it contributes;
+recognizing the resulting value as the same-carrier cut norm $`\|U - W\|_\square` additionally needs
+the invariance of the cut norm under measure-preserving pullback, and is
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance")}`TauCeti.DenseGraphLimits.cutNorm_overlayDiff_diagonalCoupling`
+in {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance`. -/
 theorem comap_overlayDiff_diagonalCoupling {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] (U W : Graphon Ω μ) :
     (overlayDiff U W μ.diagonalCoupling).comap (fun x => (x, x))

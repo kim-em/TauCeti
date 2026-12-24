@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Digraph.AdjMatrix
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 import TauCeti.GroupTheory.Perm.Cycle.Notation
 
+set_option doc.verso true
+
 /-!
 # Counting spanning paths by rooted cyclic permutations
 
@@ -18,12 +20,13 @@ vertex to its first. Marking the first vertex records which arc is omitted. This
 spanning-path count as a sum of products of entries of adjacency matrices with one column
 replaced by ones. The formula applies to arbitrary digraphs, with or without loops.
 
-The column convention follows J. W. Moon, *Topics on Tournaments* (1968), proof of Theorem 14,
+The column convention follows J. W. Moon, _Topics on Tournaments_ (1968), proof of Theorem 14,
 pp. 28–31: the root factor is one, and every other factor is the adjacency entry for the arc
-`σ x → x`, so the list follows `σ⁻¹`.
+$`\sigma x \to x`, so the list follows $`\sigma^{-1}`.
 
-The path–cycle correspondence builds on Mathlib's `List.formPerm` and `Equiv.Perm.toList`.
-Its round trips use `Equiv.Perm.formPerm_toList` and `Equiv.Perm.toList_formPerm_nontrivial`.
+The path–cycle correspondence builds on Mathlib's {name}`List.formPerm` and
+{name}`Equiv.Perm.toList`. Its round trips use {name}`Equiv.Perm.formPerm_toList` and
+{name}`Equiv.Perm.toList_formPerm_nontrivial`.
 -/
 
 public section

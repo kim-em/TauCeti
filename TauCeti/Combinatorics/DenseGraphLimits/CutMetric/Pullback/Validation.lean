@@ -9,46 +9,59 @@ public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.FiniteGraph
 import Mathlib.Probability.Distributions.Bernoulli
 import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Atomic regressions for the map form of the cut distance
 
-The harder direction of `cutDist_eq_cutDistPullback` applies Janson's Thm A.9 to the *coupling*, so
-the atomic cases to check are atomic couplings. The regression examples below run the
-equivalence at a point-mass coupling, at finitely atomic ones, and at ones mixing an atomic with a
-continuous direction. Each example evaluates the map form using the equivalence and an exact
-coupling-side distance formula.
+The harder direction of
+{name (full := TauCeti.DenseGraphLimits.cutDist_eq_cutDistPullback)}`cutDist_eq_cutDistPullback`
+applies Janson's Thm A.9 to the _coupling_, so the atomic cases to check are atomic couplings. The
+regression examples below run the equivalence at a point-mass coupling, at finitely atomic ones, and
+at ones mixing an atomic with a continuous direction. Each example evaluates the map form using the
+equivalence and an exact coupling-side distance formula.
 
 The values come from the coupling side, where they can be computed exactly: against a constant
 graphon, and against a graphon on a point mass, every coupling contributes the same cut norm
-(`cutDist_const_right`, `cutDist_dirac_dirac`). Each value is in general nonzero, so these checks
-also rule out the failure mode an atomic carrier invites: a map form whose index set is empty on
-atomic carriers — for instance one ranging over measure-preserving *bijections* with `(I, volume)`,
-of which an atomic carrier has none — is the junk value `0` there, and would contradict them.
+({name (full := TauCeti.DenseGraphLimits.cutDist_const_right)}`cutDist_const_right`,
+{name (full := TauCeti.DenseGraphLimits.cutDist_dirac_dirac)}`cutDist_dirac_dirac`). Each value is
+in general nonzero, so these checks also rule out the failure mode an atomic carrier invites: a map
+form whose index set is empty on atomic carriers — for instance one ranging over measure-preserving
+_bijections_ with $`(I, \operatorname{volume})`, of which an atomic carrier has none — is the junk
+value $`0` there, and would contradict them.
 
-The finitely atomic and mixed checks both compare the complete graph `K₂` on the uniform two-point
-carrier with the constant graphon `1/2`. Their cut distance is `1/8`: the difference kernel is `1/2`
-off the diagonal and `-1/2` on it, the cut norm is attained on an off-diagonal cell of mass `1/4`,
-and no rectangle does better (`cutDist_finiteGraphGraphonOnFin_top_two_const_half`).
+The finitely atomic and mixed checks both compare the complete graph $`K_2` on the uniform two-point
+carrier with the constant graphon $`1/2`. Their cut distance is $`1/8`: the difference kernel is
+$`1/2` off the diagonal and $`-1/2` on it, the cut norm is attained on an off-diagonal cell of mass
+$`1/4`, and no rectangle does better
+({name (full := TauCeti.DenseGraphLimits.cutDist_finiteGraphGraphonOnFin_top_two_const_half)}`cutDist_finiteGraphGraphonOnFin_top_two_const_half`).
 
-These examples compare the map form with independently computed distances on carriers with
-different atomic structures. In each case the nonzero value witnesses that the map form includes
-the relevant pullbacks. `CutMetric.Pullback.Constant` computes the same values from the definition
-of the map form, without the equivalence (`cutDistPullback_dirac_dirac`,
-`cutDistPullback_finiteGraphGraphonOnFin_top_two_const_half`).
+These examples compare the map form with independently computed distances on carriers with different
+atomic structures. In each case the nonzero value witnesses that the map form includes the relevant
+pullbacks. the module CutMetric.Pullback.Constant computes the same values from the definition of
+the map form, without the equivalence
+({name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Constant")}`TauCeti.DenseGraphLimits.cutDistPullback_dirac_dirac`,
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Constant")}`TauCeti.DenseGraphLimits.cutDistPullback_finiteGraphGraphonOnFin_top_two_const_half`).
 
-The checks are deliberately unnamed. Their statements are special cases of those two
-carrier-generic theorems, so downstream developments should cite `cutDistPullback_dirac_dirac` and
-`cutDistPullback_finiteGraphGraphonOnFin_top_two_const_half` rather than a regression here.
+The checks are deliberately unnamed. Their statements are special cases of those two carrier-generic
+theorems, so downstream developments should cite
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Constant")}`TauCeti.DenseGraphLimits.cutDistPullback_dirac_dirac`
+and
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Constant")}`TauCeti.DenseGraphLimits.cutDistPullback_finiteGraphGraphonOnFin_top_two_const_half`
+rather than a regression here.
 
 ## Main results
 
-* The point-mass example evaluates `cutDistPullback` using `cutDist_dirac_dirac`.
-* The finitely atomic and mixed examples evaluate `cutDistPullback` as `1/8` using
-  `cutDist_finiteGraphGraphonOnFin_top_two_const_half`.
+* The point-mass example evaluates
+  {name (full := TauCeti.DenseGraphLimits.cutDistPullback)}`cutDistPullback` using
+  {name (full := TauCeti.DenseGraphLimits.cutDist_dirac_dirac)}`cutDist_dirac_dirac`.
+* The finitely atomic and mixed examples evaluate
+  {name (full := TauCeti.DenseGraphLimits.cutDistPullback)}`cutDistPullback` as $`1/8` using
+  {name (full := TauCeti.DenseGraphLimits.cutDist_finiteGraphGraphonOnFin_top_two_const_half)}`cutDist_finiteGraphGraphonOnFin_top_two_const_half`.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Thm 6.9 and Thm A.9.
 -/
 

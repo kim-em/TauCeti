@@ -11,45 +11,51 @@ import TauCeti.Combinatorics.Digraph.Basic
 import TauCeti.Data.List.Sort
 import TauCeti.GroupTheory.Perm.Cycle.Induction
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning paths and spanning cycles of digraphs
 
-A spanning path of a digraph is a list of all its vertices, without repetition, in which each
-entry has an arc to the next. A spanning cycle is a permutation `σ` that is a single cycle on all
-of the vertices, on a vertex type with at least two elements, and has an arc from each vertex `v`
-to `σ v`. Equivalently, `σ` is a cycle in the sense of `Equiv.Perm.IsCycle` that moves every
-vertex (J. W. Moon, *Topics on Tournaments*, 1968, §4).
+A spanning path of a digraph is a list of all its vertices, without repetition, in which each entry
+has an arc to the next. A spanning cycle is a permutation $`\sigma` that is a single cycle on all of
+the vertices, on a vertex type with at least two elements, and has an arc from each vertex $`v` to
+$`\sigma v`. Equivalently, $`\sigma` is a cycle in the sense of {name}`Equiv.Perm.IsCycle` that
+moves every vertex (J. W. Moon, _Topics on Tournaments_, 1968, §4).
 
 A digraph on a finite vertex type in which any two distinct vertices are joined by an arc in at
 least one direction has a spanning path. The proof inserts the vertices one at a time into a
-path, with `List.insertionSort`.
+path, with {name}`List.insertionSort`.
 
 ## Main definitions
 
-* `Digraph.IsSpanningPath`: a list of vertices is a spanning path of the digraph.
-* `Digraph.IsSpanningCycle`: a permutation of the vertices is a spanning cycle of the digraph.
+* {forward}`Digraph.IsSpanningPath`: a list of vertices is a spanning path of the digraph.
+* {forward}`Digraph.IsSpanningCycle`: a permutation of the vertices is a spanning cycle of the
+  digraph.
 
 ## Main results
 
-* `Digraph.exists_isSpanningPath`: a digraph on a finite vertex type in which any two distinct
-  vertices are joined by an arc in at least one direction has a spanning path.
-* `Digraph.IsSpanningPath.finite`, `Digraph.not_isSpanningPath_of_infinite`: a digraph with a
-  spanning path has a finite vertex type.
-* `Digraph.IsSpanningPath.length_eq`: a spanning path has one entry for each vertex.
-* `Digraph.card_isSpanningPath_of_subsingleton`: a digraph on at most one vertex has exactly
-  one spanning path, the empty path when the vertex type is empty.
-* `Digraph.isSpanningCycle_iff_isCycle`: a spanning cycle is a cycle in the sense of
-  `Equiv.Perm.IsCycle` that moves every vertex and has an arc from each vertex to its image.
-* `Digraph.not_isSpanningCycle_of_subsingleton`, `Digraph.not_isSpanningCycle_one`: a digraph on
-  at most one vertex has no spanning cycle, and the identity is never a spanning cycle.
-* `Digraph.IsSpanningPath.mono`, `Digraph.IsSpanningCycle.mono`: a spanning path or a spanning
-  cycle of `D` is one of each digraph `E` on the same vertices with `D ≤ E`, that is, each digraph
-  that contains every arc of `D`.
-* `Digraph.IsSpanningCycle.forall_reflTransGen_adj`: a finite digraph with a spanning cycle is
-  strongly connected.
-* `Digraph.isSpanningCycle_finRotate`: for `2 ≤ n`, `finRotate n` is a spanning cycle of the
-  digraph on `Fin n` whose arcs go from each `i` to `finRotate n i`.
+* {forward}`Digraph.exists_isSpanningPath`: a digraph on a finite vertex type in which any two
+  distinct vertices are joined by an arc in at least one direction has a spanning path.
+* {forward}`Digraph.IsSpanningPath.finite`, {forward}`Digraph.not_isSpanningPath_of_infinite`: a
+  digraph with a spanning path has a finite vertex type.
+* {forward}`Digraph.IsSpanningPath.length_eq`: a spanning path has one entry for each vertex.
+* {forward}`Digraph.card_isSpanningPath_of_subsingleton`: a digraph on at most one vertex has
+  exactly one spanning path, the empty path when the vertex type is empty.
+* {forward}`Digraph.isSpanningCycle_iff_isCycle`: a spanning cycle is a cycle in the sense of
+  {name}`Equiv.Perm.IsCycle` that moves every vertex and has an arc from each vertex to its image.
+* {forward}`Digraph.not_isSpanningCycle_of_subsingleton`,
+  {forward}`Digraph.not_isSpanningCycle_one`: a digraph on at most one vertex has no spanning cycle,
+  and the identity is never a spanning cycle.
+* {forward}`Digraph.IsSpanningPath.mono`, {forward}`Digraph.IsSpanningCycle.mono`: a spanning path
+  or a spanning cycle of $`D` is one of each digraph $`E` on the same vertices with $`D \le E`, that
+  is, each digraph that contains every arc of $`D`.
+* {forward}`Digraph.IsSpanningCycle.forall_reflTransGen_adj`: a finite digraph with a spanning cycle
+  is strongly connected.
+* {forward}`Digraph.isSpanningCycle_finRotate`: for $`2 \le n`, {forward_lean}`finRotate n` is a
+  spanning cycle of the digraph on {forward_lean}`Fin n` whose arcs go from each $`i` to
+  {forward_lean}`finRotate n i`.
 -/
 
 public section
@@ -69,8 +75,9 @@ structure IsSpanningPath (D : Digraph W) (l : List W) : Prop where
   /-- Each entry of a spanning path has an arc to the next. -/
   isChain : l.IsChain D.Adj
 
-/-- A spanning cycle of a digraph: a permutation `σ` that is a single cycle on all of the vertices,
-on a vertex type with at least two elements, with an arc from each vertex `v` to `σ v`. -/
+/-- A spanning cycle of a digraph: a permutation {lean}`σ` that is a single cycle on all of the
+vertices, on a vertex type with at least two elements, with an arc from each vertex $`v` to
+$`\sigma v`. -/
 @[mk_iff]
 structure IsSpanningCycle (D : Digraph W) (σ : Equiv.Perm W) : Prop where
   /-- A spanning cycle is a single cycle on all of the vertices. -/
@@ -113,8 +120,8 @@ theorem length_eq (hl : D.IsSpanningPath l) : l.length = Nat.card W := by
     Finset.eq_univ_of_forall fun v => List.mem_toFinset.2 (hl.mem v)
   simpa [hfull, Nat.card_eq_fintype_card] using (List.toFinset_card_of_nodup hl.nodup).symm
 
-/-- A spanning path of a digraph `D` is a spanning path of each digraph `E` on the same vertices
-with `D ≤ E`, that is, each digraph that contains every arc of `D`. -/
+/-- A spanning path of a digraph {lean}`D` is a spanning path of each digraph {lean}`E` on the same
+vertices with $`D \le E`, that is, each digraph that contains every arc of {lean}`D`. -/
 theorem mono {E : Digraph W} (hDE : D ≤ E) (hl : D.IsSpanningPath l) : E.IsSpanningPath l :=
   ⟨hl.nodup, hl.mem, hl.isChain.imp fun _ _ => adj_of_le hDE⟩
 
@@ -136,14 +143,14 @@ theorem apply_ne (hσ : D.IsSpanningCycle σ) (v : W) : σ v ≠ v :=
   have := hσ.nontrivial
   hσ.isCycleOn.apply_ne Set.nontrivial_univ (Set.mem_univ v)
 
-/-- A spanning cycle is a cycle in the sense of `Equiv.Perm.IsCycle`. -/
+/-- A spanning cycle is a cycle in the sense of {name}`Equiv.Perm.IsCycle`. -/
 theorem isCycle (hσ : D.IsSpanningCycle σ) : σ.IsCycle :=
   have := hσ.nontrivial
   Equiv.Perm.isCycle_iff_exists_isCycleOn.2
     ⟨Set.univ, Set.nontrivial_univ, hσ.isCycleOn, fun _ _ => Set.mem_univ _⟩
 
-/-- A spanning cycle of a digraph `D` is a spanning cycle of each digraph `E` on the same vertices
-with `D ≤ E`, that is, each digraph that contains every arc of `D`. -/
+/-- A spanning cycle of a digraph {lean}`D` is a spanning cycle of each digraph {lean}`E` on the
+same vertices with $`D \le E`, that is, each digraph that contains every arc of {lean}`D`. -/
 theorem mono {E : Digraph W} (hDE : D ≤ E) (hσ : D.IsSpanningCycle σ) : E.IsSpanningCycle σ :=
   ⟨hσ.isCycleOn, hσ.nontrivial, fun v => adj_of_le hDE (hσ.adj v)⟩
 
@@ -156,7 +163,7 @@ theorem forall_reflTransGen_adj [Finite W]
 end IsSpanningCycle
 
 /-- A permutation is a spanning cycle of a digraph exactly when it is a cycle in the sense of
-`Equiv.Perm.IsCycle` that moves every vertex and has an arc from each vertex to its image. -/
+{name}`Equiv.Perm.IsCycle` that moves every vertex and has an arc from each vertex to its image. -/
 theorem isSpanningCycle_iff_isCycle {D : Digraph W} {σ : Equiv.Perm W} :
     D.IsSpanningCycle σ ↔ σ.IsCycle ∧ ∀ v, σ v ≠ v ∧ D.Adj v (σ v) := by
   refine ⟨fun hσ => ⟨hσ.isCycle, fun v => ⟨hσ.apply_ne v, hσ.adj v⟩⟩, fun ⟨hc, h⟩ => ?_⟩
@@ -176,8 +183,8 @@ theorem not_isSpanningCycle_of_subsingleton [Subsingleton W] {D : Digraph W}
 theorem not_isSpanningCycle_one {D : Digraph W} : ¬D.IsSpanningCycle 1 := fun hσ =>
   Equiv.Perm.not_isCycle_one hσ.isCycle
 
-/-- For `2 ≤ n`, the rotation `finRotate n` of `Fin n` is a spanning cycle of the digraph whose
-arcs go from each `i` to `finRotate n i`. -/
+/-- For $`2 \le n`, the rotation {lean}`finRotate n` of {lean}`Fin n` is a spanning cycle of the
+digraph whose arcs go from each $`i` to {forward_lean}`finRotate n i`. -/
 theorem isSpanningCycle_finRotate {n : ℕ} (hn : 2 ≤ n) :
     ({ Adj := fun i j => j = finRotate n i } : Digraph (Fin n)).IsSpanningCycle
       (finRotate n) where

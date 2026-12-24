@@ -8,18 +8,21 @@ module
 public import Mathlib.Order.Preorder.Chain
 public import TauCeti.Combinatorics.GridPath.Basic
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nodes of a grid path
 
-The nodes of a monotone grid path from `(a₀, b₀)` to `(a, b)` (`TauCeti.GridPath`) are its start
-node together with the node reached by each step (`TauCeti.GridPath.nodes`). Along a path the first
-index does not fall and the second does not grow, so any two nodes of a path are comparable for the
-*path order*, in which `n` precedes `n'` when `n.1 ≤ n'.1` and `n'.2 ≤ n.2`
-(`TauCeti.GridPath.isChain_nodes`). Conversely, every finite chain for the path order lying in the
-rectangle between `(a₀, b₀)` and `(a, b)` is visited by some path
-(`TauCeti.GridPath.exists_subset_nodes`): such a chain is a sequence of nodes ordered along the path
-order, and consecutive nodes can be joined by steps.
+The nodes of a monotone grid path from $`(a_0, b_0)` to $`(a, b)` ({name}`TauCeti.GridPath`) are its
+start node together with the node reached by each step ({forward}`TauCeti.GridPath.nodes`). Along a
+path the first index does not fall and the second does not grow, so any two nodes of a path are
+comparable for the _path order_, in which $`n` precedes $`n'` when $`n_1 \le n'_1` and
+$`n'_2 \le n_2` ({forward}`TauCeti.GridPath.isChain_nodes`). Conversely, every finite chain for the
+path order lying in the rectangle between $`(a_0, b_0)` and $`(a, b)` is visited by some path
+({forward}`TauCeti.GridPath.exists_subset_nodes`): such a chain is a sequence of nodes ordered along
+the path order, and consecutive nodes can be joined by steps.
 
 Maximizing a nonnegative weight over the nodes of a path therefore amounts to maximizing it over
 such chains. This is how the weighted inclusion chains of a multisegment at an adjacent cut are
@@ -27,12 +30,13 @@ computed by grid paths.
 
 ## Main declarations
 
-* `TauCeti.GridPath.nodes`: the nodes visited by a path.
-* `TauCeti.GridPath.nonempty_of_le`: there is a path between any two nodes in the path order.
-* `TauCeti.GridPath.card_nodes`: a path visits one more node than it has steps.
-* `TauCeti.GridPath.isChain_nodes`: the nodes of a path form a chain for the path order.
-* `TauCeti.GridPath.exists_subset_nodes`: every finite chain for the path order between the two
-  end nodes lies on some path.
+* {forward}`TauCeti.GridPath.nodes`: the nodes visited by a path.
+* {forward}`TauCeti.GridPath.nonempty_of_le`: there is a path between any two nodes in the path
+  order.
+* {forward}`TauCeti.GridPath.card_nodes`: a path visits one more node than it has steps.
+* {forward}`TauCeti.GridPath.isChain_nodes`: the nodes of a path form a chain for the path order.
+* {forward}`TauCeti.GridPath.exists_subset_nodes`: every finite chain for the path order between the
+  two end nodes lies on some path.
 -/
 
 public section
@@ -54,12 +58,12 @@ def nodes : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Finset (ℕ × ℕ)
 theorem nodes_nil : (nil : GridPath a₀ b₀ a₀ b₀).nodes = {(a₀, b₀)} := by
   simp [nodes]
 
-/-- A step down to `(a, b)` adds the node `(a, b)`. -/
+/-- A step down to $`(a, b)` adds the node $`(a, b)`. -/
 @[simp]
 theorem nodes_down (p : GridPath a₀ b₀ a (b + 1)) : p.down.nodes = insert (a, b) p.nodes := by
   simp [nodes]
 
-/-- A step right to `(a + 1, b)` adds the node `(a + 1, b)`. -/
+/-- A step right to $`(a + 1, b)` adds the node $`(a + 1, b)`. -/
 @[simp]
 theorem nodes_right (p : GridPath a₀ b₀ a b) : p.right.nodes = insert (a + 1, b) p.nodes := by
   simp [nodes]
@@ -74,7 +78,7 @@ theorem start_mem_nodes (p : GridPath a₀ b₀ a b) : (a₀, b₀) ∈ p.nodes 
 theorem end_mem_nodes (p : GridPath a₀ b₀ a b) : (a, b) ∈ p.nodes := by
   cases p <;> simp
 
-/-- The nodes of `p` followed by `q` are those of `p` and those of `q`. -/
+/-- The nodes of {lean}`p` followed by {lean}`q` are those of {lean}`p` and those of {lean}`q`. -/
 @[simp]
 theorem nodes_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
     (p.append q).nodes = p.nodes ∪ q.nodes := by
@@ -83,7 +87,7 @@ theorem nodes_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
   | down q ih => simp [ih]
   | right q ih => simp [ih]
 
-/-- Every node of a path from `(a₀, b₀)` to `(a, b)` lies in the rectangle between these two
+/-- Every node of a path from $`(a_0, b_0)` to $`(a, b)` lies in the rectangle between these two
 nodes. -/
 @[grind →]
 theorem bounds_of_mem_nodes {p : GridPath a₀ b₀ a b} {n : ℕ × ℕ} (hn : n ∈ p.nodes) :
@@ -107,7 +111,7 @@ theorem bounds_of_mem_nodes {p : GridPath a₀ b₀ a b} {n : ℕ × ℕ} (hn : 
     · have := ih hn
       omega
 
-/-- There is a path from `(a₀, b₀)` to `(a, b)` whenever `a₀ ≤ a` and `b ≤ b₀`. -/
+/-- There is a path from $`(a_0, b_0)` to $`(a, b)` whenever $`a_0 \le a` and $`b \le b_0`. -/
 theorem nonempty_of_le (ha : a₀ ≤ a) (hb : b ≤ b₀) : Nonempty (GridPath a₀ b₀ a b) := by
   induction a, ha using Nat.le_induction with
   | base =>
@@ -116,7 +120,7 @@ theorem nonempty_of_le (ha : a₀ ≤ a) (hb : b ≤ b₀) : Nonempty (GridPath 
     | of_succ b _ ih => exact ⟨ih.some.down⟩
   | succ a _ ih => exact ⟨ih.some.right⟩
 
-/-- There is a path from `(a₀, b₀)` to `(a, b)` exactly when `a₀ ≤ a` and `b ≤ b₀`. -/
+/-- There is a path from $`(a_0, b_0)` to $`(a, b)` exactly when $`a_0 \le a` and $`b \le b_0`. -/
 theorem nonempty_iff : Nonempty (GridPath a₀ b₀ a b) ↔ a₀ ≤ a ∧ b ≤ b₀ :=
   ⟨fun ⟨p⟩ ↦ p.le_and_le, fun h ↦ nonempty_of_le h.1 h.2⟩
 
@@ -133,8 +137,8 @@ theorem card_nodes (p : GridPath a₀ b₀ a b) : p.nodes.card + a₀ + b = a + 
       dsimp at this
       omega
 
-/-- The nodes of a path form a chain for the path order, in which `n` precedes `n'` when
-`n.1 ≤ n'.1` and `n'.2 ≤ n.2`. -/
+/-- The nodes of a path form a chain for the path order, in which $`n` precedes $`n'` when
+$`n_1 \le n'_1` and $`n'_2 \le n_2`. -/
 theorem isChain_nodes (p : GridPath a₀ b₀ a b) :
     IsChain (fun n n' : ℕ × ℕ ↦ n.1 ≤ n'.1 ∧ n'.2 ≤ n.2) (p.nodes : Set (ℕ × ℕ)) := by
   induction p with
@@ -152,9 +156,9 @@ theorem isChain_nodes (p : GridPath a₀ b₀ a b) :
     simp only
     omega
 
-/-- Every finite chain of nodes for the path order (`n` precedes `n'` when `n.1 ≤ n'.1` and
-`n'.2 ≤ n.2`) lying in the rectangle between `(a₀, b₀)` and `(a, b)` is visited by some path from
-`(a₀, b₀)` to `(a, b)`. -/
+/-- Every finite chain of nodes for the path order ($`n` precedes $`n'` when $`n_1 \le n'_1` and
+$`n'_2 \le n_2`) lying in the rectangle between $`(a_0, b_0)` and $`(a, b)` is visited by some path
+from $`(a_0, b_0)` to $`(a, b)`. -/
 theorem exists_subset_nodes {s : Finset (ℕ × ℕ)}
     (hs : IsChain (fun n n' : ℕ × ℕ ↦ n.1 ≤ n'.1 ∧ n'.2 ≤ n.2) (s : Set (ℕ × ℕ)))
     (hbounds : ∀ n ∈ s, a₀ ≤ n.1 ∧ n.1 ≤ a ∧ b ≤ n.2 ∧ n.2 ≤ b₀) (ha : a₀ ≤ a) (hb : b ≤ b₀) :

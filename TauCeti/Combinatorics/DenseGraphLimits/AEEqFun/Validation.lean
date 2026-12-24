@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Basic
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Examples
 import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adversarial checks of strict graphon representatives
@@ -18,35 +21,41 @@ The passage from a measurable function to an almost-everywhere class must discar
 values, but must not discard values on atoms. These examples exercise both requirements.
 
 On the unit interval, corrupt a graphon's zero row and zero column with the asymmetric values
-`4` and `-6`. The resulting measurable function represents the same class, although it is neither
+$`4` and $`-6`. The resulting measurable function represents the same class, although it is neither
 symmetric nor range-bounded everywhere. Averaging and clamping repairs it: the origin becomes
-`1`, and the rest of the zero row and column become `0`. The repair preserves the class, every
+$`1`, and the rest of the zero row and column become $`0`. The repair preserves the class, every
 homomorphism density, and the graphon-space point. In particular, a repaired constant graphon
 need not be the same strict graphon. The representative bridge recovers the corrupted class and
 its graphon-space point. On the uniform two-point atomic carrier, its returned representative
 recovers the finite adjacency graphon pointwise; all four adjacency entries are also checked.
 
 On a uniform two-point space, an asymmetric function cannot be represented by a graphon;
-neither can the constant function `2` on a point mass. These checks distinguish almost-everywhere
+neither can the constant function $`2` on a point mass. These checks distinguish almost-everywhere
 constraints from constraints that could accidentally ignore positive-mass exceptional sets.
 
-The examples use the strict-representative construction `Graphon.clampSymm` and the bridges
-`exists_graphon_repr` and `exists_graphon_repr_iff`. The corrupted and repaired representatives on
-the unit interval live in the namespace `NullLineExample`, so the round trip can be cited by name;
-the exported theorem `Graphon.toAEEqFun_not_injective_unitInterval` records why strict equality
-cannot be recovered.
+The examples use the strict-representative construction
+{name (full := TauCeti.DenseGraphLimits.Graphon.clampSymm)}`Graphon.clampSymm` and the bridges
+{name (full := TauCeti.DenseGraphLimits.exists_graphon_repr)}`exists_graphon_repr` and
+{name (full := TauCeti.DenseGraphLimits.exists_graphon_repr_iff)}`exists_graphon_repr_iff`. The
+corrupted and repaired representatives on the unit interval live in the namespace
+{forward}`TauCeti.DenseGraphLimits.NullLineExample`, so the round trip can be cited by name; the
+exported theorem
+{forward (full := TauCeti.DenseGraphLimits.Graphon.toAEEqFun_not_injective_unitInterval)}`Graphon.toAEEqFun_not_injective_unitInterval`
+records why strict equality cannot be recovered.
 
 ## Main results
 
-* `NullLineExample.exists_graphon_toAEEqFun_eq_mk_corrupted` — the corrupted class is represented
-  by a strict graphon with the same graphon-space point;
-* `NullLineExample.toAEEqFun_repaired`, `NullLineExample.graphonSpace_mk_repaired` — repairing
-  preserves the class and the graphon-space point;
-* `Graphon.toAEEqFun_not_injective_unitInterval` — the class map is not injective.
+* {forward (full := TauCeti.DenseGraphLimits.NullLineExample.exists_graphon_toAEEqFun_eq_mk_corrupted)}`NullLineExample.exists_graphon_toAEEqFun_eq_mk_corrupted`
+  — the corrupted class is represented by a strict graphon with the same graphon-space point;
+* {forward (full := TauCeti.DenseGraphLimits.NullLineExample.toAEEqFun_repaired)}`NullLineExample.toAEEqFun_repaired`,
+  {forward (full := TauCeti.DenseGraphLimits.NullLineExample.graphonSpace_mk_repaired)}`NullLineExample.graphonSpace_mk_repaired`
+  — repairing preserves the class and the graphon-space point;
+* {forward (full := TauCeti.DenseGraphLimits.Graphon.toAEEqFun_not_injective_unitInterval)}`Graphon.toAEEqFun_not_injective_unitInterval`
+  — the class map is not injective.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §6, for almost-everywhere identification of graphons.
 -/
 
@@ -61,13 +70,13 @@ namespace TauCeti.DenseGraphLimits
 
 namespace NullLineExample
 
-/-- A representative of `W` corrupted on the two null coordinate lines `x = 0` and `y = 0`, with
-the asymmetric, out-of-range values `4` and `-6`. -/
+/-- A representative of {lean}`W` corrupted on the two null coordinate lines $`x = 0` and $`y = 0`,
+with the asymmetric, out-of-range values $`4` and $`-6`. -/
 def corrupted (W : Graphon I (volume : Measure I)) (x y : I) : ℝ :=
   if x = 0 then 4 else if y = 0 then -6 else W x y
 
 /-- The corrupted representative has the exceptional row and column values, and agrees with
-`W` elsewhere. -/
+{lean}`W` elsewhere. -/
 @[simp] theorem corrupted_apply (W : Graphon I (volume : Measure I)) (x y : I) :
     corrupted W x y = if x = 0 then 4 else if y = 0 then -6 else W x y := (rfl)
 
@@ -78,7 +87,7 @@ theorem measurable_corrupted (W : Graphon I (volume : Measure I)) :
     (Measurable.ite (measurableSet_eq_fun measurable_snd measurable_const) measurable_const
       W.measurable)
 
-/-- The corrupted representative agrees with `W` almost everywhere. -/
+/-- The corrupted representative agrees with {lean}`W` almost everywhere. -/
 theorem corrupted_ae (W : Graphon I (volume : Measure I)) :
     (fun p : I × I ↦ corrupted W p.1 p.2) =ᵐ[volume.prod volume]
       fun p ↦ W p.1 p.2 := by
@@ -89,12 +98,12 @@ theorem corrupted_ae (W : Graphon I (volume : Measure I)) :
   filter_upwards [hfst, hsnd] with p hx hy
   simp [corrupted, hx, hy]
 
-/-- The strict graphon obtained from `corrupted W` by averaging and clamping
-(`Graphon.clampSymm`); it retains nontrivial values on the exceptional lines. -/
+/-- The strict graphon obtained from {lean}`corrupted W` by averaging and clamping
+({name}`Graphon.clampSymm`); it retains nontrivial values on the exceptional lines. -/
 def repaired (W : Graphon I (volume : Measure I)) : Graphon I (volume : Measure I) :=
   Graphon.clampSymm volume (corrupted W) (measurable_corrupted W)
 
-/-- The repaired graphon agrees with `W` almost everywhere. -/
+/-- The repaired graphon agrees with {lean}`W` almost everywhere. -/
 theorem repaired_ae (W : Graphon I (volume : Measure I)) :
     (fun p : I × I ↦ repaired W p.1 p.2) =ᵐ[volume.prod volume]
       fun p ↦ W p.1 p.2 := by
@@ -113,26 +122,26 @@ example (W : Graphon I (volume : Measure I)) :
     corrupted W 0 1 = 4 ∧ corrupted W 1 0 = -6 := by
   norm_num [corrupted]
 
-/-- Repairing clamps the value at the origin to `1`. -/
+/-- Repairing clamps the value at the origin to $`1`. -/
 @[simp] theorem repaired_apply_zero_zero (W : Graphon I (volume : Measure I)) :
     repaired W 0 0 = 1 := by
   norm_num [repaired, Graphon.clampSymm_apply]
 
-/-- Repairing clamps the value at `(0, 1)` to `0`. -/
+/-- Repairing clamps the value at $`(0, 1)` to $`0`. -/
 @[simp] theorem repaired_apply_zero_one (W : Graphon I (volume : Measure I)) :
     repaired W 0 1 = 0 := by
   norm_num [repaired, Graphon.clampSymm_apply]
 
-/-- Repairing clamps the value at `(1, 0)` to `0`. -/
+/-- Repairing clamps the value at $`(1, 0)` to $`0`. -/
 @[simp] theorem repaired_apply_one_zero (W : Graphon I (volume : Measure I)) :
     repaired W 1 0 = 0 := by
   norm_num [repaired, Graphon.clampSymm_apply]
 
-/-- **The corrupted-representative round trip.** The almost-everywhere class of the invalid
-representative `corrupted W` (neither symmetric nor range-bounded everywhere) is represented by a
-strict graphon `V` (`exists_graphon_repr`), and `V` gives the same graphon-space point as `W`.
-Checking the class of the invalid representative itself avoids silently replacing the contract with
-one that only accepts functions satisfying the constraints everywhere. -/
+/-- *The corrupted-representative round trip.* The almost-everywhere class of the invalid
+representative {lean}`corrupted W` (neither symmetric nor range-bounded everywhere) is represented
+by a strict graphon $`V` ({name}`exists_graphon_repr`), and $`V` gives the same graphon-space point
+as {lean}`W`. Checking the class of the invalid representative itself avoids silently replacing the
+contract with one that only accepts functions satisfying the constraints everywhere. -/
 theorem exists_graphon_toAEEqFun_eq_mk_corrupted (W : Graphon I (volume : Measure I)) :
     ∃ V : Graphon I (volume : Measure I),
       Graphon.toAEEqFun V = AEEqFun.mk (Function.uncurry (corrupted W))
@@ -163,7 +172,7 @@ end NullLineExample
 open NullLineExample
 
 /-- Passing to the almost-everywhere class loses strict equality, already on the unit interval.
-A null-set modification of the constant graphon `1/2` gives a different strict graphon with the
+A null-set modification of the constant graphon $`1/2` gives a different strict graphon with the
 same class. -/
 theorem Graphon.toAEEqFun_not_injective_unitInterval :
     ¬ Function.Injective (Graphon.toAEEqFun (Ω := I) (μ := (volume : Measure I))) := by

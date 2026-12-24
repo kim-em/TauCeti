@@ -9,51 +9,66 @@ public import TauCeti.Combinatorics.Hive.Boundary
 public import TauCeti.Combinatorics.Hive.Octahedron.Recurrence
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associator hive-face embeddings and section gluing
 
-The four boundary faces of the associator region `Aₙ` in `Lₙ` carry two glued input hives on the
-lower section `S` and two glued output hives on the upper section `S'`. This file defines the four
-explicit coordinate embeddings from `Vertex n` into `SpaceTimePoint n`, proves their shared-edge and
-exterior-edge matching identities, constructs the section gluing maps `glueInput` and `glueOutput`
-together with the normalized output face projections `readOutputLeft` (subtracting `|λ| = F(n, 0)`)
-and `readOutputRight`, and establishes exterior boundary invariance of `associatorTransition` as
-well as the `n = 2` min-rule chirality counterexample.
+The four boundary faces of the associator region $`A_n` in $`L_n` carry two glued input hives on the
+lower section $`S` and two glued output hives on the upper section $`S'`. This file defines the four
+explicit coordinate embeddings from {forward_lean (ns := TauCeti.Hive.Octahedron)}`Vertex n` into
+{forward_lean (ns := TauCeti.Hive.Octahedron)}`SpaceTimePoint n`, proves their shared-edge and
+exterior-edge matching identities, constructs the section gluing maps
+{forward (full := TauCeti.Hive.Octahedron.glueInput)}`glueInput` and
+{forward (full := TauCeti.Hive.Octahedron.glueOutput)}`glueOutput` together with the normalized
+output face projections {forward (full := TauCeti.Hive.Octahedron.readOutputLeft)}`readOutputLeft`
+(subtracting $`|\lambda| = F(n, 0)`) and
+{forward (full := TauCeti.Hive.Octahedron.readOutputRight)}`readOutputRight`, and establishes
+exterior boundary invariance of {forward_lean (ns := TauCeti.Hive.Octahedron)}`associatorTransition`
+as well as the $`n = 2` min-rule chirality counterexample.
 
 ## Main definitions
 
-* `TauCeti.Hive.Octahedron.embedInputLeft`, `TauCeti.Hive.Octahedron.embedInputRight`,
-  `TauCeti.Hive.Octahedron.embedOutputLeft`, `TauCeti.Hive.Octahedron.embedOutputRight`:
-  the four hive-face embeddings `Vertex n → SpaceTimePoint n`.
-* `TauCeti.Hive.Octahedron.glueInput`, `TauCeti.Hive.Octahedron.inputHivePairEquiv`:
-  gluing two functions or matching hives onto `S` with no extra cross-diagonal rhombus constraints.
-* `TauCeti.Hive.Octahedron.readOutputLeft`, `TauCeti.Hive.Octahedron.readOutputRight`,
-  `TauCeti.Hive.Octahedron.glueOutput`, `TauCeti.Hive.Octahedron.outputHivePairEquiv`:
-  reading normalized output faces from `S'` and inverse gluing adding `|λ|` back to the first
-  output face.
+* {forward}`TauCeti.Hive.Octahedron.embedInputLeft`,
+  {forward}`TauCeti.Hive.Octahedron.embedInputRight`,
+  {forward}`TauCeti.Hive.Octahedron.embedOutputLeft`,
+  {forward}`TauCeti.Hive.Octahedron.embedOutputRight`: the four hive-face embeddings
+  {forward_lean (ns := TauCeti.Hive.Octahedron)}`Vertex n → SpaceTimePoint n`.
+* {forward}`TauCeti.Hive.Octahedron.glueInput`,
+  {forward}`TauCeti.Hive.Octahedron.inputHivePairEquiv`: gluing two functions or matching hives onto
+  $`S` with no extra cross-diagonal rhombus constraints.
+* {forward}`TauCeti.Hive.Octahedron.readOutputLeft`,
+  {forward}`TauCeti.Hive.Octahedron.readOutputRight`, {forward}`TauCeti.Hive.Octahedron.glueOutput`,
+  {forward}`TauCeti.Hive.Octahedron.outputHivePairEquiv`: reading normalized output faces from $`S'`
+  and inverse gluing adding $`|\lambda|` back to the first output face.
 
 ## Main results
 
-* `TauCeti.Hive.Octahedron.shared_input_edge_eq`, `TauCeti.Hive.Octahedron.shared_output_edge_eq`:
-  hives with matching shared boundaries agree along the diagonal `x = y` of `S` and (up to the
-  `A`-corner shift `|λ|`) along the anti-diagonal `x + y = n` of `S'`.
-* `TauCeti.Hive.Octahedron.inputHivePairEquiv`, `TauCeti.Hive.Octahedron.outputHivePairEquiv`:
-  equivalences between pairs of normalized hives with matching shared boundary and functions on
-  `S` / `S'` vanishing at `(0, 0)` whose two face pullbacks are rhombus-concave.
-* `TauCeti.Hive.Octahedron.boundary_readOutput_of_eq_on_wall`,
-  `TauCeti.Hive.Octahedron.boundary_associatorTransition`: wall agreement transfers input exterior
-  boundaries `(λ, μ, ν, π*)` to the two output faces `(μ, ν, τ*)` and `(λ, τ, π*)`.
-* `TauCeti.Hive.Octahedron.associatorTransition_zero_hive`,
-  `TauCeti.Hive.Octahedron.not_isRhombusConcave_readOutputLeft_min`: `n = 0` hive identity and
-  `n = 2` chirality negative control showing `octahedronMinRule` breaks rhombus concavity.
+* {forward}`TauCeti.Hive.Octahedron.shared_input_edge_eq`,
+  {forward}`TauCeti.Hive.Octahedron.shared_output_edge_eq`: hives with matching shared boundaries
+  agree along the diagonal $`x = y` of $`S` and (up to the $`A`-corner shift $`|\lambda|`) along the
+  anti-diagonal $`x + y = n` of $`S'`.
+* {forward}`TauCeti.Hive.Octahedron.inputHivePairEquiv`,
+  {forward}`TauCeti.Hive.Octahedron.outputHivePairEquiv`: equivalences between pairs of normalized
+  hives with matching shared boundary and functions on $`S` / $`S'` vanishing at $`(0, 0)` whose two
+  face pullbacks are rhombus-concave.
+* {forward}`TauCeti.Hive.Octahedron.boundary_readOutput_of_eq_on_wall`,
+  {forward}`TauCeti.Hive.Octahedron.boundary_associatorTransition`: wall agreement transfers input
+  exterior boundaries $`(\lambda, \mu, \nu, \pi^*)` to the two output faces $`(\mu, \nu, \tau^*)`
+  and $`(\lambda, \tau, \pi^*)`.
+* {forward}`TauCeti.Hive.Octahedron.associatorTransition_zero_hive`,
+  {forward}`TauCeti.Hive.Octahedron.not_isRhombusConcave_readOutputLeft_min`: $`n = 0` hive identity
+  and $`n = 2` chirality negative control showing {name}`TauCeti.Hive.Octahedron.octahedronMinRule`
+  breaks rhombus concavity.
 
 ## References
 
-* A. Henriques and J. Kamnitzer, *The octahedron recurrence and $\mathfrak{gl}_n$ crystals*,
-  Adv. Math. **206** (2006), 211–249, §3.
+* A. Henriques and J. Kamnitzer, _The octahedron recurrence and $`\mathfrak{gl}_n` crystals_,
+  Adv. Math. *206* (2006), 211–249, §3.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §5.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §5.
 -/
 
 public section
@@ -64,8 +79,8 @@ namespace TauCeti.Hive
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R] [Preorder R]
 
-/-- Value of a hive at the reversed `k`-th vertex of side `C → A` (`s = 2`) in terms of its
-boundary. -/
+/-- Value of a hive at the reversed {lean}`k`-th vertex of side $`C \to A` ($`s = 2`) in terms of
+its boundary. -/
 theorem apply_edgePoint_two_rev (h : Hive n R) (k : Fin (n + 1)) :
     h (Vertex.edgePoint n 2 k.rev) =
       ∑ i : Fin n with i.val < k.val, -h.boundary 2 i.rev := by
@@ -84,7 +99,8 @@ section FaceEmbeddings
 
 variable {n : ℕ}
 
-/-- Embed the first input hive face `(λ, μ, σ*)` onto `{y ≤ x} ⊆ S` by `(x, y, z) ↦ (n - x, z, y)`.
+/-- Embed the first input hive face $`(\lambda, \mu, \sigma^*)` onto $`\{y \le x\} \subseteq S` by
+$`(x, y, z) \mapsto (n - x, z, y)`.
 -/
 def embedInputLeft (p : Vertex n) : SpaceTimePoint n where
   x := ⟨n - p.x, by omega⟩
@@ -92,7 +108,8 @@ def embedInputLeft (p : Vertex n) : SpaceTimePoint n where
   t := p.y
   even_sum := ⟨p.y + p.z, by dsimp only; have := p.sum_eq; omega⟩
 
-/-- Embed the second input hive face `(σ, ν, π*)` onto `{x ≤ y} ⊆ S` by `(x, y, z) ↦ (y, n - x, z)`.
+/-- Embed the second input hive face $`(\sigma, \nu, \pi^*)` onto $`\{x \le y\} \subseteq S` by
+$`(x, y, z) \mapsto (y, n - x, z)`.
 -/
 def embedInputRight (p : Vertex n) : SpaceTimePoint n where
   x := ⟨p.y, by have := p.sum_eq; omega⟩
@@ -100,16 +117,16 @@ def embedInputRight (p : Vertex n) : SpaceTimePoint n where
   t := p.z
   even_sum := ⟨p.y + p.z, by dsimp only; have := p.sum_eq; omega⟩
 
-/-- Embed the first output hive face `(μ, ν, τ*)` onto `{n ≤ x + y} ⊆ S'` by
-`(x, y, z) ↦ (n - z, n - x, n - y)`. -/
+/-- Embed the first output hive face $`(\mu, \nu, \tau^*)` onto $`\{n \le x + y\} \subseteq S'` by
+$`(x, y, z) \mapsto (n - z, n - x, n - y)`. -/
 def embedOutputLeft (p : Vertex n) : SpaceTimePoint n where
   x := ⟨n - p.z, by omega⟩
   y := ⟨n - p.x, by omega⟩
   t := (n : ℤ) - p.y
   even_sum := ⟨n, by dsimp only; have := p.sum_eq; omega⟩
 
-/-- Embed the second output hive face `(λ, τ, π*)` onto `{x + y ≤ n} ⊆ S'` by
-`(x, y, z) ↦ (y, z, n - x)`. -/
+/-- Embed the second output hive face $`(\lambda, \tau, \pi^*)` onto $`\{x + y \le n\} \subseteq S'`
+by $`(x, y, z) \mapsto (y, z, n - x)`. -/
 def embedOutputRight (p : Vertex n) : SpaceTimePoint n where
   x := ⟨p.y, by have := p.sum_eq; omega⟩
   y := ⟨p.z, by have := p.sum_eq; omega⟩
@@ -217,8 +234,8 @@ theorem embedOutputRight_injective : Function.Injective (embedOutputRight (n := 
     have := p.sum_eq; have := q.sum_eq
     simp at hx hy ht; ext <;> omega
 
-/-- `embedInputLeft` maps the reversed `C → A` edge (`s = 2`) to `(lowerSection n).point k k` along
-the diagonal `x = y`. -/
+/-- {name}`embedInputLeft` maps the reversed $`C \to A` edge ($`s = 2`) to
+{lean}`(lowerSection n).point k k` along the diagonal $`x = y`. -/
 theorem embedInputLeft_edgePoint_two_rev (k : Fin (n + 1)) :
     embedInputLeft (Vertex.edgePoint n 2 k.rev) = (lowerSection n).point k k := by
   have := k.isLt
@@ -227,8 +244,8 @@ theorem embedInputLeft_edgePoint_two_rev (k : Fin (n + 1)) :
   · simp [Fin.val_rev]; omega
   · simp
 
-/-- `embedInputRight` maps the `A → B` edge (`s = 0`) to `(lowerSection n).point k k` along the
-diagonal `x = y`. -/
+/-- {name}`embedInputRight` maps the $`A \to B` edge ($`s = 0`) to
+{lean}`(lowerSection n).point k k` along the diagonal $`x = y`. -/
 theorem embedInputRight_edgePoint_zero (k : Fin (n + 1)) :
     embedInputRight (Vertex.edgePoint n 0 k) = (lowerSection n).point k k := by
   have := k.isLt
@@ -237,8 +254,8 @@ theorem embedInputRight_edgePoint_zero (k : Fin (n + 1)) :
   · simp; omega
   · simp
 
-/-- `embedOutputLeft` maps the reversed `C → A` edge (`s = 2`) to `(upperSection n).point k.rev k`
-along the anti-diagonal `x + y = n`. -/
+/-- {name}`embedOutputLeft` maps the reversed $`C \to A` edge ($`s = 2`) to
+{lean}`(upperSection n).point k.rev k` along the anti-diagonal $`x + y = n`. -/
 theorem embedOutputLeft_edgePoint_two_rev (k : Fin (n + 1)) :
     embedOutputLeft (Vertex.edgePoint n 2 k.rev) = (upperSection n).point k.rev k := by
   have := k.isLt
@@ -247,8 +264,8 @@ theorem embedOutputLeft_edgePoint_two_rev (k : Fin (n + 1)) :
   · simp [Fin.val_rev]; omega
   · simp [Fin.val_rev, Int.abs_eq_natAbs, -Nat.cast_natAbs]; omega
 
-/-- `embedOutputRight` maps the `B → C` edge (`s = 1`) to `(upperSection n).point k.rev k` along
-the anti-diagonal `x + y = n`. -/
+/-- {name}`embedOutputRight` maps the $`B \to C` edge ($`s = 1`) to
+{lean}`(upperSection n).point k.rev k` along the anti-diagonal $`x + y = n`. -/
 theorem embedOutputRight_edgePoint_one (k : Fin (n + 1)) :
     embedOutputRight (Vertex.edgePoint n 1 k) = (upperSection n).point k.rev k := by
   have := k.isLt
@@ -257,29 +274,29 @@ theorem embedOutputRight_edgePoint_one (k : Fin (n + 1)) :
   · simp
   · simp [Fin.val_rev, Int.abs_eq_natAbs, -Nat.cast_natAbs]; omega
 
-/-- Along the exterior wall `x = n`, side `0` (`A → B`) of the first output face coincides in
-`Lₙ` with side `1` (`B → C`) of the first input face. -/
+/-- Along the exterior wall $`x = n`, side $`0` ($`A \to B`) of the first output face coincides in
+$`L_n` with side $`1` ($`B \to C`) of the first input face. -/
 theorem embedOutputLeft_edgePoint_zero (k : Fin (n + 1)) :
     embedOutputLeft (Vertex.edgePoint n 0 k) = embedInputLeft (Vertex.edgePoint n 1 k) := by
   have := k.isLt
   ext <;> simp <;> omega
 
-/-- Along the exterior wall `y = n`, side `1` (`B → C`) of the first output face coincides in
-`Lₙ` with side `1` (`B → C`) of the second input face. -/
+/-- Along the exterior wall $`y = n`, side $`1` ($`B \to C`) of the first output face coincides in
+$`L_n` with side $`1` ($`B \to C`) of the second input face. -/
 theorem embedOutputLeft_edgePoint_one (k : Fin (n + 1)) :
     embedOutputLeft (Vertex.edgePoint n 1 k) = embedInputRight (Vertex.edgePoint n 1 k) := by
   have := k.isLt
   ext <;> simp; omega
 
-/-- Along the exterior wall `y = 0`, side `0` (`A → B`) of the second output face coincides in
-`Lₙ` with side `0` (`A → B`) of the first input face. -/
+/-- Along the exterior wall $`y = 0`, side $`0` ($`A \to B`) of the second output face coincides in
+$`L_n` with side $`0` ($`A \to B`) of the first input face. -/
 theorem embedOutputRight_edgePoint_zero (k : Fin (n + 1)) :
     embedOutputRight (Vertex.edgePoint n 0 k) = embedInputLeft (Vertex.edgePoint n 0 k) := by
   have := k.isLt
   ext <;> simp <;> omega
 
-/-- Along the exterior wall `x = 0`, side `2` (`C → A`) of the second output face coincides in
-`Lₙ` with side `2` (`C → A`) of the second input face. -/
+/-- Along the exterior wall $`x = 0`, side $`2` ($`C \to A`) of the second output face coincides in
+$`L_n` with side $`2` ($`C \to A`) of the second input face. -/
 theorem embedOutputRight_edgePoint_two (k : Fin (n + 1)) :
     embedOutputRight (Vertex.edgePoint n 2 k) = embedInputRight (Vertex.edgePoint n 2 k) := by
   have := k.isLt
@@ -302,7 +319,7 @@ section GluingBasic
 
 variable {n : ℕ} {R : Type*}
 
-/-- Glue two functions on `Δₙ` onto the lower section `S` along the diagonal `x = y`. -/
+/-- Glue two functions on $`\Delta_n` onto the lower section $`S` along the diagonal $`x = y`. -/
 def glueInput (f₁ f₂ : Vertex n → R) (x y : Fin (n + 1)) : R :=
   if h : y.val ≤ x.val then f₁ ⟨n - x.val, x.val - y.val, y.val, by have := x.isLt; omega⟩
   else f₂ ⟨n - y.val, x.val, y.val - x.val, by have := y.isLt; omega⟩
@@ -355,7 +372,8 @@ theorem glueInput_embedInputRight {f₁ f₂ : Vertex n → R}
   have hy : (embedInputLeft (Vertex.edgePoint n 0 (Fin.last n))).y = 0 := by ext; simp
   simpa [hx, hy] using glueInput_embedInputLeft f₁ f₂ (Vertex.edgePoint n 0 (Fin.last n))
 
-/-- Read the second output face `(λ, τ, π*)` from a function on `S'` without a constant shift. -/
+/-- Read the second output face $`(\lambda, \tau, \pi^*)` from a function on $`S'` without a
+constant shift. -/
 def readOutputRight (F : Fin (n + 1) → Fin (n + 1) → R) (p : Vertex n) : R :=
   F (embedOutputRight p).x (embedOutputRight p).y
 
@@ -375,9 +393,9 @@ section GluingGroup
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R]
 
-/-- Two hives whose shared boundary satisfies `h₁.boundary 2 i = -h₂.boundary 0 i.rev` agree
-identically along the matched edge (`A, C` of `h₁` matched with `A, B` of `h₂`, both vanishing at
-`A`). -/
+/-- Two hives whose shared boundary satisfies
+{lean}`∀ i : Fin n, h₁.boundary 2 i = -h₂.boundary 0 i.rev` agree identically along the matched edge
+($`A, C` of {lean}`h₁` matched with $`A, B` of {lean}`h₂`, both vanishing at $`A`). -/
 theorem shared_input_edge_eq [PartialOrder R] {h₁ h₂ : Hive n R}
     (hb : ∀ i : Fin n, h₁.boundary 2 i = -h₂.boundary 0 i.rev) (k : Fin (n + 1)) :
     h₁ (Vertex.edgePoint n 2 k.rev) = h₂ (Vertex.edgePoint n 0 k) := by
@@ -391,7 +409,7 @@ theorem shared_input_edge_eq_of_productBoundary {lam μ σ ν π : DominantWeigh
   shared_input_edge_eq (fun i => by simp [hb₁, hb₂]) k
 
 /-- Equivalence between pairs of normalized hives with matching shared boundary and functions on the
-lower section `S` vanishing at `(0, 0)` whose two face pullbacks are rhombus-concave; no extra
+lower section $`S` vanishing at $`(0, 0)` whose two face pullbacks are rhombus-concave; no extra
 rhombus inequality is imposed across the shared diagonal. -/
 def inputHivePairEquiv [PartialOrder R] :
     {h : Hive n R × Hive n R // ∀ i : Fin n, h.1.boundary 2 i = -h.2.boundary 0 i.rev} ≃
@@ -458,8 +476,9 @@ def inputHivePairEquiv [PartialOrder R] :
     (inputHivePairEquiv.symm F).val.2 p = F.val (embedInputRight p).x (embedInputRight p).y := by
   unfold inputHivePairEquiv; rfl
 
-/-- Read the first output face `(μ, ν, τ*)` from a function on `S'`, subtracting `F(n, 0)` (which
-equals `|λ|`) to normalize its `A`-corner `(n, 0, 0) ↦ (n, 0, n)`. -/
+/-- Read the first output face $`(\mu, \nu, \tau^*)` from a function on $`S'`, subtracting
+$`F(n, 0)` (which equals $`|\lambda|`) to normalize its $`A`-corner $`(n, 0, 0) \mapsto (n, 0, n)`.
+-/
 def readOutputLeft (F : Fin (n + 1) → Fin (n + 1) → R) (p : Vertex n) : R :=
   F (embedOutputLeft p).x (embedOutputLeft p).y - F (Fin.last n) 0
 
@@ -473,8 +492,8 @@ theorem readOutputLeft_apply (F : Fin (n + 1) → Fin (n + 1) → R) (p : Vertex
   have hy : (embedOutputLeft (Vertex.cornerA n)).y = 0 := by ext; simp
   rw [readOutputLeft_apply, hx, hy, sub_self]
 
-/-- Inverse gluing onto the upper section `S'`: add `|λ| = g₂(B)` back to the first output face
-before gluing with `g₂` along `x + y = n`. -/
+/-- Inverse gluing onto the upper section $`S'`: add $`|\lambda| = g_2(B)` back to the first output
+face before gluing with {lean}`g₂` along $`x + y = n`. -/
 def glueOutput (g₁ g₂ : Vertex n → R) (x y : Fin (n + 1)) : R :=
   if h : x.val + y.val ≤ n then g₂ ⟨n - x.val - y.val, x.val, y.val, by omega⟩
   else g₂ (Vertex.edgePoint n 0 (Fin.last n)) +
@@ -559,8 +578,9 @@ theorem readOutputLeft_glueOutput {g₁ g₂ : Vertex n → R}
     have hy : (embedOutputLeft p).y = y := by ext; simp [p]; have := y.isLt; omega
     rw [hx, hy]; abel
 
-/-- Shared-edge relation between `readOutputLeft F` and `readOutputRight F` for every function `F`
-on `S'`: side `2` of `readOutputLeft F` is the dual of side `1` of `readOutputRight F`. -/
+/-- Shared-edge relation between {lean}`readOutputLeft F` and {lean}`readOutputRight F` for every
+function {lean}`F` on $`S'`: side $`2` of {lean}`readOutputLeft F` is the dual of side $`1` of
+{lean}`readOutputRight F`. -/
 theorem boundaryLinear_readOutput_shared (F : Fin (n + 1) → Fin (n + 1) → R) (i : Fin n) :
     Hive.boundaryLinear ℤ n R (readOutputLeft F) 2 i =
       -Hive.boundaryLinear ℤ n R (readOutputRight F) 1 i.rev := by
@@ -575,8 +595,10 @@ theorem boundaryLinear_readOutput_shared (F : Fin (n + 1) → Fin (n + 1) → R)
     congrArg SpaceTimePoint.x h24, congrArg SpaceTimePoint.y h24]
   abel
 
-/-- Two output hives whose shared boundary satisfies `g₁.boundary 2 i = -g₂.boundary 1 i.rev`
-satisfy `g₂(B) + g₁(edgePoint 2 k.rev) = g₂(edgePoint 1 k)` along the anti-diagonal `x + y = n`. -/
+/-- Two output hives whose shared boundary satisfies
+{lean}`∀ i : Fin n, g₁.boundary 2 i = -g₂.boundary 1 i.rev` satisfy
+$`g_2(B) + g_1(\operatorname{edgePoint}(2, \operatorname{rev}(k))) = g_2(\operatorname{edgePoint}(1, k))`
+along the anti-diagonal $`x + y = n`. -/
 theorem shared_output_edge_eq [PartialOrder R] {g₁ g₂ : Hive n R}
     (hb : ∀ i : Fin n, g₁.boundary 2 i = -g₂.boundary 1 i.rev) (k : Fin (n + 1)) :
     g₂ (Vertex.edgePoint n 0 (Fin.last n)) + g₁ (Vertex.edgePoint n 2 k.rev) =
@@ -591,9 +613,9 @@ theorem shared_output_edge_eq [PartialOrder R] {g₁ g₂ : Hive n R}
     exact Finset.sum_congr rfl fun i _ => by rw [hb i.rev, Fin.rev_rev, neg_neg]
   rw [hB, h1, g₂.apply_edgePoint_one]
 
-/-- Equivalence between pairs of normalized output hives matching along side `2` of `g₁` and side
-`1` of `g₂` and functions on `S'` vanishing at `(0, 0)` whose normalized face pullbacks
-`readOutputLeft` and `readOutputRight` are rhombus-concave. -/
+/-- Equivalence between pairs of normalized output hives matching along side $`2` of $`g_1` and side
+$`1` of $`g_2` and functions on $`S'` vanishing at $`(0, 0)` whose normalized face pullbacks
+{name}`readOutputLeft` and {name}`readOutputRight` are rhombus-concave. -/
 def outputHivePairEquiv [PartialOrder R] :
     {g : Hive n R × Hive n R // ∀ i : Fin n, g.1.boundary 2 i = -g.2.boundary 1 i.rev} ≃
       {F : Fin (n + 1) → Fin (n + 1) → R // F 0 0 = 0 ∧
@@ -661,9 +683,10 @@ private theorem apply_eq_of_embed_eq {F G : Fin (n + 1) → Fin (n + 1) → R}
   subst heq
   exact hwall _ _ ((lowerSection_eq_upperSection_iff _ _).mp (hlower.trans hupper.symm))
 
-/-- Whenever `F` on `S'` agrees on the four exterior walls with `glueInput h₁ h₂` (for hives
-`h₁, h₂` matching along their shared edge), the four exterior boundaries of `readOutputLeft F` and
-`readOutputRight F` equal `(μ, ν)` and `(λ, π*)`, and the shift `F(n, 0)` equals `|λ|`. -/
+/-- Whenever {lean}`F` on $`S'` agrees on the four exterior walls with {lean}`glueInput h₁ h₂` (for
+hives $`h_1, h_2` matching along their shared edge), the four exterior boundaries of
+{lean}`readOutputLeft F` and {lean}`readOutputRight F` equal $`(\mu, \nu)` and $`(\lambda, \pi^*)`,
+and the shift $`F(n, 0)` equals $`|\lambda|`. -/
 theorem boundary_readOutput_of_eq_on_wall [PartialOrder R] {h₁ h₂ : Hive n R}
     (hb : ∀ i : Fin n, h₁.boundary 2 i = -h₂.boundary 0 i.rev)
     {F : Fin (n + 1) → Fin (n + 1) → R}
@@ -721,14 +744,14 @@ theorem boundary_readOutput_of_eq_on_wall [PartialOrder R] {h₁ h₂ : Hive n R
 
 end GluingGroup
 
-/-! ### Associator transition on glued hives, `n = 2` chirality check, and boundary invariance -/
+/-! ### Associator transition on glued hives, $`n = 2` chirality check, and boundary invariance -/
 
 section AssociatorGluing
 
-/-- Negative-control chirality check at `n = 2`: gluing the normalized hives `Hive.exampleTwo` and
-`Hive.detTwo + Hive.detTwo` along their matching shared boundary and updating the unique interior
-vertex `(1, 1)` by `octahedronMinRule` (`min` in place of `max`) violates rhombus concavity on the
-first output face `readOutputLeft`. -/
+/-- Negative-control chirality check at $`n = 2`: gluing the normalized hives
+{name}`Hive.exampleTwo` and {lean}`Hive.detTwo + Hive.detTwo` along their matching shared boundary
+and updating the unique interior vertex $`(1, 1)` by {name}`octahedronMinRule` ({name}`min` in place
+of {name}`max`) violates rhombus concavity on the first output face {name}`readOutputLeft`. -/
 theorem not_isRhombusConcave_readOutputLeft_min :
     let h₁ : IntegerHive 2 := Hive.exampleTwo
     let h₂ : IntegerHive 2 := Hive.detTwo + Hive.detTwo
@@ -780,8 +803,9 @@ theorem not_isRhombusConcave_readOutputLeft_min :
     rw [hA, hd, ha, hc] at hr
     omega
 
-/-- At `n = 0`, `A₀` is a single point, `S = S'`, and reading both output faces of
-`associatorTransition 0 (glueInput h₁ h₂)` returns the unique normalized one-point hive `0`. -/
+/-- At $`n = 0`, $`A_0` is a single point, $`S = S'`, and reading both output faces of
+{lean}`associatorTransition 0 (glueInput h₁ h₂)` returns the unique normalized one-point hive $`0`.
+-/
 theorem associatorTransition_zero_hive {R : Type*} [AddCommGroup R] [SemilatticeSup R]
     (h₁ h₂ : Hive 0 R) :
     readOutputLeft (associatorTransition 0 (glueInput (⇑h₁) (⇑h₂))) = ⇑(0 : Hive 0 R) ∧
@@ -793,9 +817,11 @@ theorem associatorTransition_zero_hive {R : Type*} [AddCommGroup R] [Semilattice
   · simp [hp p]
   · simp [hp p]
 
-/-- Exterior boundary invariance of the associator transition: for any two hives `h₁, h₂` matching
-along their shared boundary, evolving `glueInput h₁ h₂` from `S` to `S'` preserves `(0, 0) ↦ 0`,
-`F'(n, 0) = |λ|`, and all four exterior boundaries `(μ, ν)` and `(λ, π*)`. -/
+/-- Exterior boundary invariance of the associator transition: for any two hives $`h_1, h_2`
+matching along their shared boundary, evolving {lean}`glueInput h₁ h₂` from $`S` to $`S'` preserves
+$`(0, 0) \mapsto 0`, $`F'(n, 0) = |\lambda|`, and all four exterior boundaries $`(\mu, \nu)` and
+$`(\lambda, \pi^*)`.
+-/
 theorem boundary_associatorTransition {n : ℕ} {R : Type*} [AddCommGroup R] [SemilatticeSup R]
     {h₁ h₂ : Hive n R} (hb : ∀ i : Fin n, h₁.boundary 2 i = -h₂.boundary 0 i.rev) :
     let F' := associatorTransition n (glueInput (⇑h₁) (⇑h₂))

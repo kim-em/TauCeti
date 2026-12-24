@@ -12,35 +12,41 @@ import TauCeti.Combinatorics.Enumerative.Stirling.Basic
 import TauCeti.Combinatorics.Enumerative.Stirling.GeneratingFunction
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stirling numbers as symmetric functions of consecutive integers
 
 The unsigned Stirling numbers of the first kind are the elementary symmetric polynomials of
-`0, 1, …, n - 1`, and the Stirling numbers of the second kind are the complete homogeneous
-symmetric polynomials of `1, 2, …, k`.
+$`0, 1, \ldots, n - 1`, and the Stirling numbers of the second kind are the complete homogeneous
+symmetric polynomials of $`1, 2, \ldots, k`.
 
 ## Main results
 
-* `TauCeti.stirlingFirst_eq_aeval_esymm`: `[n, n - j] = e_j(0, 1, …, n - 1)` for `j ≤ n`.
-* `Nat.stirlingSecond_add_eq_aeval_hsymm`: `S(n + k, k) = h_n(1, 2, …, k)`.
+* {forward}`TauCeti.stirlingFirst_eq_aeval_esymm`: $`[n, n - j] = e_j(0, 1, \ldots, n - 1)` for
+  $`j \le n`.
+* {forward}`Nat.stirlingSecond_add_eq_aeval_hsymm`: $`S(n + k, k) = h_n(1, 2, \ldots, k)`.
 
 Both hold in every commutative semiring.
 
 ## Implementation notes
 
 The first identity reads off the coefficients of the rising factorial
-`X (X + 1) ⋯ (X + n - 1)` with Vieta's formula. The second compares two ordinary generating
-functions: `∑ₙ S(n, k) Xⁿ · ∏_{j = 1}^k (1 - j X) = Xᵏ` (`Nat.mk_stirlingSecond_mul_prod`) and
-`∑ₙ h_n(1, …, k) Xⁿ = ∏_{j = 1}^k ∑ₙ (j X)ⁿ` (`TauCeti.mk_aeval_hsymm_eq_prod_mk_pow`). This
-needs subtraction, so it is done in a commutative ring first; the case of the integers gives
-the identity in `ℕ`, and the general case follows by casting.
+$`X (X + 1) \cdots (X + n - 1)` with Vieta's formula. The second compares two ordinary generating
+functions: $`\sum_n S(n, k) X^n \cdot \prod_{j = 1}^k (1 - j X) = X^k`
+({name}`Nat.mk_stirlingSecond_mul_prod`) and
+$`\sum_n h_n(1, \ldots, k) X^n = \prod_{j = 1}^k \sum_n (j X)^n`
+({name}`TauCeti.mk_aeval_hsymm_eq_prod_mk_pow`). This needs subtraction, so it is done in a
+commutative ring first; the case of the integers gives the identity in $`\mathbb{N}`, and the
+general case follows by casting.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 1, second edition, (1.29).
-* L. Comtet, *Advanced Combinatorics*, Theorem 5.2D.
-* Ch. A. Charalambides, *Enumerative Combinatorics*, Theorems 8.1 and 8.11.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 1, second edition, (1.29).
+* L. Comtet, _Advanced Combinatorics_, Theorem 5.2D.
+* Ch. A. Charalambides, _Enumerative Combinatorics_, Theorems 8.1 and 8.11.
 -/
 
 public section
@@ -49,7 +55,7 @@ namespace TauCeti
 
 open Finset
 
-/-- `[n, n - j] = e_j(0, 1, …, n - 1)` for `j ≤ n` (Stanley, (1.29); Charalambides,
+/-- $`[n, n - j] = e_j(0, 1, \ldots, n - 1)` for $`j \le n` (Stanley, (1.29); Charalambides,
 Theorem 8.1, (8.11)). -/
 theorem stirlingFirst_eq_aeval_esymm {R : Type*} [CommSemiring R] {n j : ℕ} (hj : j ≤ n) :
     (Nat.stirlingFirst n (n - j) : R) =
@@ -64,8 +70,8 @@ theorem stirlingFirst_eq_aeval_esymm {R : Type*} [CommSemiring R] {n j : ℕ} (h
   rw [MvPolynomial.aeval_esymm_eq_multiset_esymm, ← h, ← coeff_ascPochhammer (R := R),
     hasc, ← Fin.prod_univ_eq_prod_range, prod_eq_multiset_prod]
 
-/-- `S(n + k, k) = h_n(1, 2, …, k)` in a commutative ring; see
-`Nat.stirlingSecond_add_eq_aeval_hsymm` for commutative semirings. -/
+/-- $`S(n + k, k) = h_n(1, 2, \ldots, k)` in a commutative ring; see
+{forward}`Nat.stirlingSecond_add_eq_aeval_hsymm` for commutative semirings. -/
 private theorem stirlingSecond_add_eq_aeval_hsymm_of_commRing {S : Type*} [CommRing S] (n k : ℕ) :
     (Nat.stirlingSecond (n + k) k : S) =
       MvPolynomial.aeval (fun i : Fin k => ((i : ℕ) : S) + 1)
@@ -92,8 +98,8 @@ private theorem stirlingSecond_add_eq_aeval_hsymm_of_commRing {S : Type*} [CommR
     (aux _ _ _ _ (Nat.mk_stirlingSecond_mul_prod (R := S) k) h2)
   rwa [PowerSeries.coeff_mk, PowerSeries.coeff_X_pow_mul, PowerSeries.coeff_mk] at hc
 
-/-- Casting `h_n(1, 2, …, k)`, evaluated in `ℕ`, into a commutative semiring `T` gives
-`h_n(1, 2, …, k)` evaluated in `T`. -/
+/-- Casting $`h_n(1, 2, \ldots, k)`, evaluated in $`\mathbb{N}`, into a commutative semiring
+{lean}`T` gives $`h_n(1, 2, \ldots, k)` evaluated in {lean}`T`. -/
 private theorem natCast_aeval_hsymm (T : Type*) [CommSemiring T] (n k : ℕ) :
     ((MvPolynomial.aeval (fun i : Fin k => (i : ℕ) + 1)
       (MvPolynomial.hsymm (Fin k) ℕ n) : ℕ) : T) =
@@ -103,7 +109,7 @@ private theorem natCast_aeval_hsymm (T : Type*) [CommSemiring T] (n k : ℕ) :
     MvPolynomial.map_aeval_eq_aeval_map (Nat.castRingHom T) (Nat.castRingHom T)
       (ext_nat _ _) (MvPolynomial.hsymm (Fin k) ℕ n) (fun i : Fin k => (i : ℕ) + 1)
 
-/-- `S(n + k, k) = h_n(1, 2, …, k)` (Comtet, Theorem 5.2D, [2e]; Charalambides,
+/-- $`S(n + k, k) = h_n(1, 2, \ldots, k)` (Comtet, Theorem 5.2D, \[2e\]; Charalambides,
 Theorem 8.11). -/
 theorem _root_.Nat.stirlingSecond_add_eq_aeval_hsymm {R : Type*} [CommSemiring R] (n k : ℕ) :
     (Nat.stirlingSecond (n + k) k : R) =

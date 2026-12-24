@@ -8,21 +8,23 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Dist
 
+set_option doc.verso true
+
 /-!
 # Geodesic lines in Serre graphs
 
-A geodesic line in a Serre graph is a family of vertices `c : ℤ → Γ.V` that is isometric for the
-path distance: `d(c m, c n) = |m - n|`. Consecutive vertices of a geodesic line are joined by a
-dart, and the resulting paths along the line are shortest paths, hence reduced. In an acyclic
-graph they are the only reduced paths between vertices of the line, so the vertices of a geodesic
-line form a convex set: a geodesic line is a subtree. A geodesic line contained in another one
-has the same vertices, because an isometric self-map of the integers is surjective.
+A geodesic line in a Serre graph is a family of vertices $`c : \mathbb{Z} \to V(\Gamma)` that is
+isometric for the path distance: $`d(c(m), c(n)) = |m - n|`. Consecutive vertices of a geodesic line
+are joined by a dart, and the resulting paths along the line are shortest paths, hence reduced. In
+an acyclic graph they are the only reduced paths between vertices of the line, so the vertices of a
+geodesic line form a convex set: a geodesic line is a subtree. A geodesic line contained in another
+one has the same vertices, because an isometric self-map of the integers is surjective.
 
 These are the lines that occur as axes of hyperbolic automorphisms of trees.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.4.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.4.
 -/
 
 public section
@@ -55,8 +57,8 @@ theorem dist_le_natAbs {c : ℤ → Γ.V} (h : ∀ n, Nonempty (Γ.Path (c n) (c
     rw [dist_comm]
     exact (key n k).2.trans (by omega)
 
-/-- Along a geodesic line `c`, the vertices `c m` and `c (m + k)` are joined by a path of length
-`k` all of whose darts join vertices of the line. -/
+/-- Along a geodesic line {lean}`c`, the vertices {lean}`c m` and {lean}`c (m + k)` are joined by a
+path of length {lean}`k` all of whose darts join vertices of the line. -/
 private theorem exists_path_length_eq_add_of_dist_eq_natAbs {c : ℤ → Γ.V}
     (hc : ∀ m n, Γ.dist (c m) (c n) = (m - n).natAbs) (m : ℤ) (k : ℕ) :
     ∃ p : Γ.Path (c m) (c (m + k)), p.length = k ∧
@@ -74,8 +76,8 @@ private theorem exists_path_length_eq_add_of_dist_eq_natAbs {c : ℤ → Γ.V}
     · exact hpc f hf
     · exact ⟨hs ▸ Set.mem_range_self _, ht ▸ Set.mem_range_self _⟩
 
-/-- Two vertices `c m` and `c n` of a geodesic line `c` are joined by a path of length `|m - n|`
-all of whose darts join vertices of the line. -/
+/-- Two vertices {lean}`c m` and {lean}`c n` of a geodesic line {lean}`c` are joined by a path of
+length $`|m - n|` all of whose darts join vertices of the line. -/
 theorem exists_path_length_eq_of_dist_eq_natAbs {c : ℤ → Γ.V}
     (hc : ∀ m n, Γ.dist (c m) (c n) = (m - n).natAbs) (m n : ℤ) :
     ∃ p : Γ.Path (c m) (c n), p.length = (m - n).natAbs ∧

@@ -11,41 +11,47 @@ public import TauCeti.Combinatorics.Enumerative.ExponentialFormula
 import TauCeti.Order.Partition.Finpartition
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set partitions, Stirling numbers and Bell numbers
 
-Mathlib defines the Stirling numbers of the second kind `Nat.stirlingSecond n k` and the Bell
-numbers `Nat.bell n` by their recursions. This file identifies their exponential generating
-functions over a `ℚ`-algebra `R` (commutative for the Bell numbers, where the substitution
-`PowerSeries.subst` needs it), and proves that `Nat.stirlingSecond (#s) k` counts
-the partitions of a finite set `s` into `k` blocks.
+Mathlib defines the Stirling numbers of the second kind {forward_lean}`Nat.stirlingSecond n k` and
+the Bell numbers {forward_lean}`Nat.bell n` by their recursions. This file identifies their
+exponential generating functions over a $`\mathbb{Q}`-algebra $`R` (commutative for the Bell
+numbers, where the substitution {name}`PowerSeries.subst` needs it), and proves that
+{forward_lean}`Nat.stirlingSecond (Finset.card s) k` counts the partitions of a finite set $`s` into
+$`k` blocks.
 
-The two series are identified through their derivatives. Differentiating an exponential
-generating function shifts its sequence, so the recursion
-`S(n + 1, k + 1) = (k + 1) S(n, k + 1) + S(n, k)` says that `F = (k + 1)! egf S(·, k + 1)` solves
-`F' = (k + 1) (F + k! egf S(·, k))`, and so does `(eˣ - 1)^(k + 1)`. The Stirling series over
-`ℚ` maps to every `ℚ`-algebra. Likewise the recursion `B(n + 1) = ∑ᵢ (n choose i) B(n - i)` says
-that `egf B` solves `F' = eˣ F` (`TauCeti.egf_mul_egf`), and so does `exp (eˣ - 1)`. A solution of
-`F' = w F` is determined by its constant coefficient (`PowerSeries.eq_of_mul_derivative_eq_mul`).
+The two series are identified through their derivatives. Differentiating an exponential generating
+function shifts its sequence, so the recursion $`S(n + 1, k + 1) = (k + 1) S(n, k + 1) + S(n, k)`
+says that $`F = (k + 1)! \operatorname{egf} S(\cdot, k + 1)` solves
+$`F' = (k + 1) (F + k! \operatorname{egf} S(\cdot, k))`, and so does $`(e^x - 1)^{k + 1}`. The
+Stirling series over $`\mathbb{Q}` maps to every $`\mathbb{Q}`-algebra. Likewise the recursion
+$`B(n + 1) = \sum_i \binom{n}{i} B(n - i)` says that $`\operatorname{egf}(B)` solves $`F' = e^x F`
+({name}`TauCeti.egf_mul_egf`), and so does $`\exp (e^x - 1)`. A solution of $`F' = w F` is
+determined by its constant coefficient ({name}`PowerSeries.eq_of_mul_derivative_eq_mul`).
 
-For the count, the exponential formula with the weight `c = (0, 1, 1, ...)`, whose exponential
-generating function is `eˣ - 1`, shows that `k!` times the number of partitions of `Fin n` into
-`k` blocks is `n! [Xⁿ] (eˣ - 1)^k = k! S(n, k)`. An enumeration of `s` transports partitions of
-`Fin #s` to partitions of `s` (`Finpartition.comap_bijective_of_injOn`).
+For the count, the exponential formula with the weight $`c = (0, 1, 1, \ldots)`, whose exponential
+generating function is $`e^x - 1`, shows that $`k!` times the number of partitions of
+{forward_lean}`Fin n` into $`k` blocks is $`n! [X^n] (e^x - 1)^k = k! S(n, k)`. An enumeration of
+$`s` transports partitions of {forward_lean}`Fin (Finset.card s)` to partitions of $`s`
+({name}`Finpartition.comap_bijective_of_injOn`).
 
 ## Main statements
 
-* `TauCeti.factorial_smul_egf_stirlingSecond`: `k! ∑ₙ S(n, k) Xⁿ / n! = (eˣ - 1)^k`.
-* `TauCeti.egf_bell`: `∑ₙ Bₙ Xⁿ / n! = exp (eˣ - 1)`.
-* `Finset.card_finpartition_filter_card_parts`: a finite set `s` has `S(#s, k)` partitions into
-  exactly `k` blocks.
+* {forward}`TauCeti.factorial_smul_egf_stirlingSecond`: $`k! \sum_n S(n, k) X^n / n! = (e^x - 1)^k`.
+* {forward}`TauCeti.egf_bell`: $`\sum_n B_n X^n / n! = \exp (e^x - 1)`.
+* {forward}`Finset.card_finpartition_filter_card_parts`: a finite set $`s` has $`S(\#s, k)`
+  partitions into exactly $`k` blocks.
 
 ## References
 
-* Philippe Flajolet and Robert Sedgewick, *Analytic Combinatorics*, Cambridge University Press,
+* Philippe Flajolet and Robert Sedgewick, _Analytic Combinatorics_, Cambridge University Press,
   2009, §II.3.1, Figure II.3 and (13), pp. 107–109.
-* Herbert S. Wilf, *generatingfunctionology*, second edition, Academic Press, 1994, §3.6,
+* Herbert S. Wilf, _generatingfunctionology_, second edition, Academic Press, 1994, §3.6,
   (3.6.1) and (3.6.2), p. 83.
 -/
 
@@ -59,9 +65,9 @@ open Finset PowerSeries
 
 variable {R : Type*}
 
-/-- **Exponential generating function of the Stirling numbers of the second kind**
-(Flajolet–Sedgewick, (13) and §II.3.1; Wilf, (3.6.1) and (3.6.2)). For every `k`,
-`k! ∑ₙ S(n, k) Xⁿ / n! = (eˣ - 1)^k`. -/
+/-- *Exponential generating function of the Stirling numbers of the second kind*
+(Flajolet–Sedgewick, (13) and §II.3.1; Wilf, (3.6.1) and (3.6.2)). For every {lean}`k`,
+$`k! \sum_n S(n, k) X^n / n! = (e^x - 1)^k`. -/
 theorem factorial_smul_egf_stirlingSecond [Ring R] [Algebra ℚ R] (k : ℕ) :
     (k ! : R) • egf (fun n => (Nat.stirlingSecond n k : R)) = (exp R - 1) ^ k := by
   -- The identity over `ℚ` maps to `R` along `algebraMap ℚ R`.
@@ -103,9 +109,9 @@ theorem factorial_smul_egf_stirlingSecond [Ring R] [Algebra ℚ R] (k : ℕ) :
     · rw [one_mul, map_sub, hdF, hdG, ← smul_sub, hk]
       ring
 
-/-- **Exponential generating function of the Bell numbers** (Flajolet–Sedgewick, (13) and
-§II.3.1; Wilf, (3.6.1) and (3.6.2)): `∑ₙ Bₙ Xⁿ / n! = exp (eˣ - 1)`, where `Bₙ` is Mathlib's
-`Nat.bell n`. -/
+/-- *Exponential generating function of the Bell numbers* (Flajolet–Sedgewick, (13) and §II.3.1;
+Wilf, (3.6.1) and (3.6.2)): $`\sum_n B_n X^n / n! = \exp (e^x - 1)`, where $`B_n` is Mathlib's
+{forward_lean}`Nat.bell n`. -/
 theorem egf_bell [CommRing R] [Algebra ℚ R] :
     egf (fun n => (Nat.bell n : R)) = (exp R).subst (exp R - 1) := by
   let : HasUniqueDiv R := .of_module_rat R
@@ -129,9 +135,9 @@ namespace Finset
 
 open TauCeti PowerSeries
 
-/-- **Stirling numbers count set partitions** (Flajolet–Sedgewick, §II.3.1; Wilf, §3.6): for
-every finite set `s` and every `k`, the number of partitions of `s` into exactly `k` blocks is
-the Stirling number of the second kind `S(#s, k)`. -/
+/-- *Stirling numbers count set partitions* (Flajolet–Sedgewick, §II.3.1; Wilf, §3.6): for every
+finite set {lean}`s` and every {lean}`k`, the number of partitions of {lean}`s` into exactly
+{lean}`k` blocks is the Stirling number of the second kind $`S(\#s, k)`. -/
 theorem card_finpartition_filter_card_parts {α : Type*} [DecidableEq α] (s : Finset α) (k : ℕ) :
     #{P : Finpartition s | #P.parts = k} = Nat.stirlingSecond #s k := by
   -- Transport to `Fin n` along an enumeration of `s`.

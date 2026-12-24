@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.CutNormLimit
 public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.UnitIntervalModel
 import TauCeti.MeasureTheory.OptimalTransport.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of unit-interval graphons
@@ -18,16 +21,16 @@ cut distances available on a common carrier with the same cut-norm control.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exists_isProbabilityMeasure_cutNorm_comap_sub_lt` -- realigns a
+* {forward}`TauCeti.DenseGraphLimits.exists_isProbabilityMeasure_cutNorm_comap_sub_lt` -- realigns a
   sequence of graphons onto one path-space carrier;
-* `TauCeti.DenseGraphLimits.Graphon.instCompleteSpaceUnitInterval` -- completeness for the
+* {forward}`TauCeti.DenseGraphLimits.Graphon.instCompleteSpaceUnitInterval` -- completeness for the
   cut-distance pseudometric on unit-interval graphons.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Theorem 9.23.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Section 6 (cut distance through couplings).
 -/
 
@@ -48,14 +51,15 @@ section Realignment
 variable {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {μ : Measure Ω}
   [IsProbabilityMeasure μ]
 
-/-- **Realignment of a sequence of graphons on one carrier.** If consecutive terms of a sequence of
-graphons on a standard Borel carrier are within cut distance `ε n`, then there is a probability
-measure `P` on the path space `ℕ → Ω`, whose every coordinate projection is measure preserving onto
-`μ`, along which the pulled-back terms are consecutively within `ε n` in cut norm.
+/-- *Realignment of a sequence of graphons on one carrier.* If consecutive terms of a sequence of
+graphons on a standard Borel carrier are within cut distance $`\varepsilon n`, then there is a
+probability measure $`P` on the path space $`\mathbb{N} \to \Omega`, whose every coordinate
+projection is measure preserving onto {lean}`μ`, along which the pulled-back terms are consecutively
+within $`\varepsilon n` in cut norm.
 
-Each pulled-back term is at cut distance zero from the original one (`cutDist_comap_right`), so the
-sequence is unchanged up to cut distance, but now lives on one carrier, where the cut norm of a
-difference is available. -/
+Each pulled-back term is at cut distance zero from the original one ({name}`cutDist_comap_right`),
+so the sequence is unchanged up to cut distance, but now lives on one carrier, where the cut norm of
+a difference is available. -/
 theorem exists_isProbabilityMeasure_cutNorm_comap_sub_lt (W : ℕ → Graphon Ω μ) {ε : ℕ → ℝ}
     (hW : ∀ n, cutDist (W n) (W (n + 1)) < ε n) :
     ∃ (P : Measure (ℕ → Ω)) (_ : IsProbabilityMeasure P),
@@ -82,8 +86,8 @@ end Realignment
 
 section Complete
 
-/-- If consecutive differences of a sequence of kernels are bounded by `2⁻ⁿ` in cut norm, then
-the term `n` is within `2 * 2⁻ⁿ` in cut norm of every later term. -/
+/-- If consecutive differences of a sequence of kernels are bounded by $`2^{-n}` in cut norm, then
+the term {lean}`n` is within $`2 \cdot 2^{-n}` in cut norm of every later term. -/
 private theorem cutNorm_sub_le_of_cutNorm_sub_succ_lt {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ] (K : ℕ → SymmKernel Ω μ)
     (hK : ∀ n, cutNorm μ (K n - K (n + 1)) < (1 / 2) ^ n) (n k : ℕ) :
@@ -103,7 +107,7 @@ private theorem cutNorm_sub_le_of_cutNorm_sub_succ_lt {Ω : Type*} [MeasurableSp
     rw [hpow]
     linarith
 
-/-- **Completeness of unit-interval graphons.** Every Cauchy sequence of strict graphons on the
+/-- *Completeness of unit-interval graphons.* Every Cauchy sequence of strict graphons on the
 unit interval converges in cut distance to a strict unit-interval graphon. -/
 instance Graphon.instCompleteSpaceUnitInterval :
     CompleteSpace (Graphon I (volume : Measure I)) := by

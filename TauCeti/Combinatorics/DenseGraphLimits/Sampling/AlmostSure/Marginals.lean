@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Summability
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 
+set_option doc.verso true
+
 /-!
 # Almost-sure density convergence from graphon sampling marginals
 
@@ -15,13 +17,13 @@ For any coupling of finite graphon samples, each fixed pattern's homomorphism de
 almost surely to its graphon density. No independence or nesting across sample sizes is needed.
 Specializing to a constant graphon supplies density convergence for binomial random graphs.
 
-The summable tails in `SimpleGraph.tsum_sampleGraph_homDensityFin_tail_ne_top` transfer through
-`ProbabilityTheory.HasLaw.measure_eq`; the Borel--Cantelli convergence criterion
-`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top` then gives the limit.
+The summable tails in {name}`SimpleGraph.tsum_sampleGraph_homDensityFin_tail_ne_top` transfer
+through {name}`ProbabilityTheory.HasLaw.measure_eq`; the Borel--Cantelli convergence criterion
+{name}`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top` then gives the limit.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
 -/
 
 public section
@@ -31,9 +33,9 @@ open scoped Topology
 
 namespace SimpleGraph
 
-/-- For any coupling of samples from a graphon `W`, the homomorphism density of a fixed finite
-pattern `F` converges almost surely to its density in `W`. Independence across sizes is not
-assumed. -/
+/-- For any coupling of samples from a graphon {lean}`W`, the homomorphism density of a fixed finite
+pattern {lean}`F` converges almost surely to its density in {lean}`W`. Independence across sizes is
+not assumed. -/
 theorem ae_tendsto_homDensityFin_of_hasLaw_sampleGraph
     {V : Type*} [Fintype V] (F : SimpleGraph V) [DecidableRel F.Adj]
     {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ]

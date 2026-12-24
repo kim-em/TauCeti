@@ -9,16 +9,21 @@ public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Logic.Relation
 public import Mathlib.Order.Interval.Set.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth-first forests: parentheses and white paths
 
-Depth-first search of a relation `r : V → V → Prop` (an arc from `u` to `v` when `r u v`) gives
-each vertex a discovery time `pre v` and a finishing time `post v` on one clock, and a parent map
-`parent : V → Option V` whose tree edges are arcs. This file describes such a search by its
-output rather than by a procedure: `TauCeti.IsDFSForest r pre post parent` is a list of six
-axioms on the times and the parent map, and the theorems below hold for every forest satisfying
-them, on an arbitrary vertex type.
+Depth-first search of a relation $`r : V \to V \to \mathrm{Prop}` (an arc from $`u` to $`v` when
+$`r(u, v)`) gives each vertex a discovery time $`\operatorname{pre}(v)` and a finishing time
+$`\operatorname{post}(v)` on one clock, and a parent map
+$`\operatorname{parent} : V \to \operatorname{Option}(V)` whose tree edges are arcs. This file
+describes such a search by its output rather than by a procedure: {forward}`TauCeti.IsDFSForest`
+applied to $`r`, $`\operatorname{pre}`, $`\operatorname{post}` and $`\operatorname{parent}` is a
+list of six axioms on the times and the parent map, and the theorems below hold for every forest
+satisfying them, on an arbitrary vertex type.
 
 The axioms say that the times are distinct, that every vertex is discovered before it finishes,
 that an interval starting inside another ends inside it, that the parent of a vertex is the
@@ -27,26 +32,26 @@ out-neighbour of a vertex is discovered before that vertex finishes.
 
 ## Main definitions
 
-* `TauCeti.IsAncestor parent u v`: `u` is a (reflexive) ancestor of `v` in the forest of the
-  parent map.
-* `TauCeti.IsDFSForest r pre post parent`: the times and parent map form a depth-first forest of
-  `r`.
+* {forward}`TauCeti.IsAncestor` applied to $`\operatorname{parent}`, $`u` and $`v`: $`u` is a
+  (reflexive) ancestor of $`v` in the forest of the parent map.
+* {forward}`TauCeti.IsDFSForest` applied to $`r`, $`\operatorname{pre}`, $`\operatorname{post}` and
+  $`\operatorname{parent}`: the times and parent map form a depth-first forest of $`r`.
 
 ## Main results
 
-* `TauCeti.IsDFSForest.isAncestor_iff`: the parenthesis theorem; `u` is an ancestor of `v`
-  exactly when the time interval of `v` lies inside that of `u`.
-* `TauCeti.IsDFSForest.isAncestor_iff_pre_mem_Ico`: `u` is an ancestor of `v` exactly when `v` is
-  discovered while `u` is open.
-* `TauCeti.IsDFSForest.isAncestor_iff_reflTransGen`: the white-path theorem; `u` is an ancestor
-  of `v` exactly when a path of arcs leads from `u` to `v` through vertices discovered no earlier
-  than `u`.
-* `TauCeti.IsDFSForest.isAncestor_or_isAncestor_or_post_lt`: every arc is a tree or forward arc,
-  a back arc, or a cross arc to a vertex that finished before its tail was discovered.
+* {forward}`TauCeti.IsDFSForest.isAncestor_iff`: the parenthesis theorem; $`u` is an ancestor of
+  $`v` exactly when the time interval of $`v` lies inside that of $`u`.
+* {forward}`TauCeti.IsDFSForest.isAncestor_iff_pre_mem_Ico`: $`u` is an ancestor of $`v` exactly
+  when $`v` is discovered while $`u` is open.
+* {forward}`TauCeti.IsDFSForest.isAncestor_iff_reflTransGen`: the white-path theorem; $`u` is an
+  ancestor of $`v` exactly when a path of arcs leads from $`u` to $`v` through vertices discovered
+  no earlier than $`u`.
+* {forward}`TauCeti.IsDFSForest.isAncestor_or_isAncestor_or_post_lt`: every arc is a tree or forward
+  arc, a back arc, or a cross arc to a vertex that finished before its tail was discovered.
 
 ## References
 
-* Jeff Erickson, *Algorithms* (2019), Chapter 6, "Depth-First Search": the search of Figure 6.3,
+* Jeff Erickson, _Algorithms_ (2019), Chapter 6, "Depth-First Search": the search of Figure 6.3,
   the classification of edges in §6.1 and Figure 6.5, and Lemma 6.1.
 -/
 
@@ -56,8 +61,8 @@ namespace TauCeti
 
 variable {V : Type*}
 
-/-- `u` is an ancestor of `v` in the forest given by the parent map `parent`: the reflexive
-transitive closure of the relation "`b` has parent `a`". Every vertex is its own ancestor. -/
+/-- $`u` is an ancestor of $`v` in the forest given by the parent map {lean}`parent`: the reflexive
+transitive closure of the relation "$`b` has parent $`a`". Every vertex is its own ancestor. -/
 def IsAncestor (parent : V → Option V) : V → V → Prop :=
   Relation.ReflTransGen fun a b ↦ parent b = some a
 
@@ -65,7 +70,7 @@ section IsAncestor
 
 variable {parent : V → Option V} {u v w : V}
 
-/-- Unfold `TauCeti.IsAncestor` to the reflexive transitive closure of the parent relation. -/
+/-- Unfold {name}`TauCeti.IsAncestor` to the reflexive transitive closure of the parent relation. -/
 theorem isAncestor_def :
     IsAncestor parent u v ↔ Relation.ReflTransGen (fun a b ↦ parent b = some a) u v :=
   Iff.rfl
@@ -84,12 +89,12 @@ theorem IsAncestor.trans (huv : IsAncestor parent u v) (hvw : IsAncestor parent 
     IsAncestor parent u w :=
   Relation.ReflTransGen.trans huv hvw
 
-/-- An ancestor of the parent of `w` is an ancestor of `w`. -/
+/-- An ancestor of the parent of {lean}`w` is an ancestor of {lean}`w`. -/
 theorem IsAncestor.tail (huv : IsAncestor parent u v) (hw : parent w = some v) :
     IsAncestor parent u w :=
   Relation.ReflTransGen.tail huv hw
 
-/-- The parent of `v` is an ancestor of every descendant of `v`. -/
+/-- The parent of {lean}`v` is an ancestor of every descendant of {lean}`v`. -/
 theorem IsAncestor.head (hv : parent v = some u) (hvw : IsAncestor parent v w) :
     IsAncestor parent u w :=
   Relation.ReflTransGen.head hv hvw
@@ -98,14 +103,15 @@ theorem IsAncestor.head (hv : parent v = some u) (hvw : IsAncestor parent v w) :
 theorem isAncestor_of_parent_eq_some (h : parent v = some u) : IsAncestor parent u v :=
   Relation.ReflTransGen.single h
 
-/-- `u` is an ancestor of `v` exactly when `u = v` or `u` is an ancestor of the parent of `v`. -/
+/-- {lean}`u` is an ancestor of {lean}`v` exactly when $`u = v` or {lean}`u` is an ancestor of the
+parent of {lean}`v`. -/
 theorem isAncestor_iff_eq_or_exists :
     IsAncestor parent u v ↔ u = v ∨ ∃ p, parent v = some p ∧ IsAncestor parent u p := by
   rw [isAncestor_def, Relation.ReflTransGen.cases_tail_iff, eq_comm]
   simp only [isAncestor_def, and_comm]
 
-/-- Induction on the ancestors relation, adding one parent edge at the bottom at each step: to
-prove a property of every descendant of `u`, prove it for `u` and pass it from the parent of a
+/-- Induction on the ancestors relation, adding one parent edge at the bottom at each step: to prove
+a property of every descendant of {lean}`u`, prove it for {lean}`u` and pass it from the parent of a
 vertex to the vertex. -/
 @[elab_as_elim]
 theorem IsAncestor.tail_induction_on {motive : ∀ v, IsAncestor parent u v → Prop}
@@ -125,8 +131,9 @@ theorem IsAncestor.nonempty_path [Quiver V]
 
 end IsAncestor
 
-/-- A depth-first forest of the relation `r` (`r u v`: an arc from `u` to `v`), with discovery
-times `pre`, finishing times `post` and parent map `parent` (`parent v = none` for a root). -/
+/-- A depth-first forest of the relation {lean}`r` ($`r(u, v)`: an arc from $`u` to $`v`), with
+discovery times {lean}`pre`, finishing times {lean}`post` and parent map {lean}`parent`
+($`\operatorname{parent}(v) = \operatorname{none}` for a root). -/
 structure IsDFSForest (r : V → V → Prop) (pre post : V → ℕ) (parent : V → Option V) :
     Prop where
   /-- The discovery and finishing times are pairwise distinct: they are read on one clock. -/
@@ -141,7 +148,7 @@ structure IsDFSForest (r : V → V → Prop) (pre post : V → ℕ) (parent : V 
       ∀ w, pre w < pre v → post v < post w → pre w ≤ pre u)
   /-- Tree edges are arcs. -/
   rel_of_parent_eq_some : ∀ u v, parent v = some u → r u v
-  /-- Every out-neighbour of `u` is discovered before `u` finishes. -/
+  /-- Every out-neighbour of {lean}`u` is discovered before {lean}`u` finishes. -/
   pre_lt_post_of_rel : ∀ u v, r u v → pre v < post u
 
 namespace IsDFSForest
@@ -170,16 +177,16 @@ theorem post_lt_post_of_parent_eq_some (h : IsDFSForest r pre post parent)
     (hv : parent v = some u) : post v < post u :=
   ((h.parent_eq_some_iff u v).1 hv).2.1
 
-/-- Intervals are nested or disjoint: a vertex discovered while `u` is open finishes no later
-than `u`. -/
+/-- Intervals are nested or disjoint: a vertex discovered while {lean}`u` is open finishes no later
+than {lean}`u`. -/
 theorem post_le_post_of_pre_mem_Ico (h : IsDFSForest r pre post parent)
     (hv : pre v ∈ Set.Ico (pre u) (post u)) : post v ≤ post u := by
   rcases eq_or_ne u v with rfl | huv
   · exact le_rfl
   · exact (h.post_lt_post u v (lt_of_le_of_ne hv.1 (h.pre_injective.ne huv)) hv.2).le
 
-/-- A vertex whose interval lies strictly inside that of `u` has a parent, discovered no earlier
-than `u`: the vertex with the innermost interval strictly containing its own. -/
+/-- A vertex whose interval lies strictly inside that of {lean}`u` has a parent, discovered no
+earlier than {lean}`u`: the vertex with the innermost interval strictly containing its own. -/
 theorem exists_parent_eq_some_of_lt (h : IsDFSForest r pre post parent)
     (hpre : pre u < pre v) (hpost : post v < post u) :
     ∃ p, parent v = some p ∧ pre u ≤ pre p := by
@@ -206,8 +213,8 @@ theorem parent_eq_none_iff (h : IsDFSForest r pre post parent) :
   · exact (hv p (h.pre_lt_pre_of_parent_eq_some hp)).not_gt
       (h.post_lt_post_of_parent_eq_some hp)
 
-/-- **Parenthesis theorem.** In a depth-first forest, `u` is an ancestor of `v` exactly when the
-time interval of `v` lies inside that of `u`. -/
+/-- *Parenthesis theorem.* In a depth-first forest, {lean}`u` is an ancestor of {lean}`v` exactly
+when the time interval of {lean}`v` lies inside that of {lean}`u`. -/
 theorem isAncestor_iff (h : IsDFSForest r pre post parent) (u v : V) :
     IsAncestor parent u v ↔ pre u ≤ pre v ∧ post v ≤ post u := by
   refine ⟨fun huv ↦ ?_, ?_⟩
@@ -231,8 +238,8 @@ theorem isAncestor_iff (h : IsDFSForest r pre post parent) (u v : V) :
       h.post_le_post_of_pre_mem_Ico ⟨hup, hpv.trans ((h.pre_lt_post v).trans hlt')⟩
     exact (ih _ (hn ▸ hpv) p hup hpu rfl).tail hp
 
-/-- In a depth-first forest, `u` is an ancestor of `v` exactly when `v` is discovered while `u`
-is open: after `u` is discovered and before it finishes. -/
+/-- In a depth-first forest, {lean}`u` is an ancestor of {lean}`v` exactly when {lean}`v` is
+discovered while {lean}`u` is open: after {lean}`u` is discovered and before it finishes. -/
 theorem isAncestor_iff_pre_mem_Ico (h : IsDFSForest r pre post parent) (u v : V) :
     IsAncestor parent u v ↔ pre v ∈ Set.Ico (pre u) (post u) := by
   rw [h.isAncestor_iff]
@@ -244,9 +251,9 @@ theorem isAncestor_antisymm (h : IsDFSForest r pre post parent)
     (huv : IsAncestor parent u v) (hvu : IsAncestor parent v u) : u = v :=
   h.pre_injective (le_antisymm ((h.isAncestor_iff u v).1 huv).1 ((h.isAncestor_iff v u).1 hvu).1)
 
-/-- **White-path theorem.** In a depth-first forest, `u` is an ancestor of `v` exactly when a
-path of arcs leads from `u` to `v` through vertices discovered no earlier than `u`, that is,
-through vertices still undiscovered when `u` is discovered. -/
+/-- *White-path theorem.* In a depth-first forest, {lean}`u` is an ancestor of {lean}`v` exactly
+when a path of arcs leads from {lean}`u` to {lean}`v` through vertices discovered no earlier than
+{lean}`u`, that is, through vertices still undiscovered when {lean}`u` is discovered. -/
 theorem isAncestor_iff_reflTransGen (h : IsDFSForest r pre post parent) (u v : V) :
     IsAncestor parent u v ↔ Relation.ReflTransGen (fun a b ↦ r a b ∧ pre u ≤ pre b) u v := by
   refine ⟨fun huv ↦ ?_, fun huv ↦ (h.isAncestor_iff u v).2 ?_⟩
@@ -261,10 +268,10 @@ theorem isAncestor_iff_reflTransGen (h : IsDFSForest r pre post parent) (u v : V
     exact ⟨hab.2,
       h.post_le_post_of_pre_mem_Ico ⟨hab.2, (h.pre_lt_post_of_rel a b hab.1).trans_le ih.2⟩⟩
 
-/-- **Classes of arcs.** In a depth-first forest, every arc `u → v` is a tree or forward arc
-(`u` is an ancestor of `v`), a back arc (`v` is an ancestor of `u`; loops are back arcs) or a
-cross arc (`v` finished before `u` was discovered). Cross arcs to vertices discovered later do
-not occur. -/
+/-- *Classes of arcs.* In a depth-first forest, every arc $`u \to v` is a tree or forward arc
+({lean}`u` is an ancestor of {lean}`v`), a back arc ({lean}`v` is an ancestor of {lean}`u`; loops
+are back arcs) or a cross arc ({lean}`v` finished before {lean}`u` was discovered). Cross arcs to
+vertices discovered later do not occur. -/
 theorem isAncestor_or_isAncestor_or_post_lt (h : IsDFSForest r pre post parent)
     (huv : r u v) : IsAncestor parent u v ∨ IsAncestor parent v u ∨ post v < pre u := by
   have hvu := h.pre_lt_post_of_rel u v huv

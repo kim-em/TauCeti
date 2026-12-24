@@ -14,49 +14,61 @@ import Mathlib.RingTheory.PowerSeries.PiTopology
 import TauCeti.Data.Nat.Factorial.Field
 import TauCeti.Order.Partition.Surjection
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled combinatorial classes and their exponential generating functions
 
-A *labelled class* assigns to each `n` a type of objects whose atoms carry the labels
-`0, …, n - 1`. Its counting sequence `count n` is the number of objects on `n` labels, and its
-exponential generating function is `∑ count(n) xⁿ / n!`, a power series over any `ℚ`-algebra.
+A _labelled class_ assigns to each $`n` a type of objects whose atoms carry the labels
+$`0, \ldots, n - 1`. Its counting sequence
+{forward_lean (ns := TauCeti.LabelledClass.FiniteSizes)}`count n` is the number of objects on $`n`
+labels, and its exponential generating function is $`\sum \operatorname{count}(n) x^n / n!`, a power
+series over any $`\mathbb{Q}`-algebra.
 
-Constructions on labelled classes redistribute the labels: a component placed on a set `S` of
-labels is an object on `#S` labels, relabelled along the increasing bijection `S ≃ Fin #S`. The
-constructions therefore index components by blocks of labels and their sizes.
+Constructions on labelled classes redistribute the labels: a component placed on a set $`S` of
+labels is an object on $`\#S` labels, relabelled along the increasing bijection
+$`S \simeq \operatorname{Fin}(\#S)`. The constructions therefore index components by blocks of
+labels and their sizes.
 
 ## Main definitions
 
-* `TauCeti.LabelledClass`: a labelled class, given by its types of objects on `n` labels.
-* `TauCeti.LabelledClass.count A n`: the number of objects on `n` labels, `Nat.card` of their
-  type (so `0` when there are infinitely many).
-* `TauCeti.LabelledClass.FiniteSizes A`: there are finitely many objects on each label set.
-* `TauCeti.LabelledClass.egf A R`: the exponential generating function over a `ℚ`-algebra `R`.
-* `TauCeti.LabelledClass.sum A B`: the disjoint union.
-* `TauCeti.LabelledClass.prod A B`: the labelled product, a subset `S` of the labels with an
-  `A`-object on `S` and a `B`-object on its complement.
-* `TauCeti.LabelledClass.seq A`: the labelled sequence construction, an ordered partition of the
-  labels into nonempty blocks with an `A`-object on each block.
+* {forward}`TauCeti.LabelledClass`: a labelled class, given by its types of objects on $`n` labels.
+* {forward_lean}`TauCeti.LabelledClass.count A n`: the number of objects on $`n` labels,
+  {name}`Nat.card` of their type (so $`0` when there are infinitely many).
+* {forward_lean}`TauCeti.LabelledClass.FiniteSizes A`: there are finitely many objects on each label
+  set.
+* {forward}`TauCeti.LabelledClass.egf` of $`A` over $`R`: the exponential generating function over a
+  $`\mathbb{Q}`-algebra $`R`.
+* {forward_lean}`TauCeti.LabelledClass.sum A B`: the disjoint union.
+* {forward_lean}`TauCeti.LabelledClass.prod A B`: the labelled product, a subset $`S` of the labels
+  with an $`A`-object on $`S` and a $`B`-object on its complement.
+* {forward_lean}`TauCeti.LabelledClass.seq A`: the labelled sequence construction, an ordered
+  partition of the labels into nonempty blocks with an $`A`-object on each block.
 
 ## Main results
 
-* `TauCeti.LabelledClass.FiniteSizes.sum` and `TauCeti.LabelledClass.FiniteSizes.prod`: sums and
-  labelled products preserve finiteness at each size.
-* `TauCeti.LabelledClass.egf_sum` and `TauCeti.LabelledClass.egf_prod`: for classes with finite
-  sizes, the corresponding exponential generating functions are `A(x) + B(x)` and `A(x) B(x)`.
-* `TauCeti.LabelledClass.egf_seq`: if `A` has finite sizes and no object on the empty label set,
-  then `SEQ(A)` has finite sizes and `(1 - A(x)) · SEQ(A)(x) = 1`.
+* {forward}`TauCeti.LabelledClass.FiniteSizes.sum` and
+  {forward}`TauCeti.LabelledClass.FiniteSizes.prod`: sums and labelled products preserve finiteness
+  at each size.
+* {forward}`TauCeti.LabelledClass.egf_sum` and {forward}`TauCeti.LabelledClass.egf_prod`: for
+  classes with finite sizes, the corresponding exponential generating functions are $`A(x) + B(x)`
+  and $`A(x) B(x)`.
+* {forward}`TauCeti.LabelledClass.egf_seq`: if $`A` has finite sizes and no object on the empty
+  label set, then $`\operatorname{SEQ}(A)` has finite sizes and
+  $`(1 - A(x)) \cdot \operatorname{SEQ}(A)(x) = 1`.
 
 ## References
 
-* P. Flajolet, R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet, R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Theorem II.1, pp. 103–104.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press, 1999,
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Cambridge University Press, 1999,
   Proposition 5.1.1.
 
-The definitions and the sequence construction are adapted from B. Braams, `lean-COMB`,
-`COMB/GeneratingFunctions/Labelled.lean` (<https://github.com/bjbraams/lean-COMB>).
+The definitions and the sequence construction are adapted from B. Braams,
+[lean-COMB](https://github.com/bjbraams/lean-COMB), the file COMB/GeneratingFunctions/Labelled.lean
+({url}`https://github.com/bjbraams/lean-COMB`).
 -/
 
 public section
@@ -68,41 +80,42 @@ universe u
 
 namespace TauCeti
 
-/-- A **labelled combinatorial class**: for each `n`, the type of objects whose atoms carry the
-labels `0, …, n - 1`. -/
+/-- A *labelled combinatorial class*: for each $`n`, the type of objects whose atoms carry the
+labels $`0, \ldots, n - 1`. -/
 structure LabelledClass : Type (u + 1) where
-  /-- The objects with label set `Fin n`. -/
+  /-- The objects with label set {forward_lean}`Fin n`. -/
   obj : ℕ → Type u
 
 namespace LabelledClass
 
 variable (A B : LabelledClass.{u})
 
-/-- The number of objects on `n` labels: `Nat.card` of their type, so `0` when there are
-infinitely many. -/
+/-- The number of objects on {lean}`n` labels: {name}`Nat.card` of their type, so $`0` when there
+are infinitely many. -/
 noncomputable def count (n : ℕ) : ℕ :=
   Nat.card (A.obj n)
 
-/-- A labelled class has **finite sizes** when it has finitely many objects on each label set. -/
+/-- A labelled class has *finite sizes* when it has finitely many objects on each label set. -/
 def FiniteSizes : Prop :=
   ∀ n, Finite (A.obj n)
 
-/-- The **exponential generating function** `∑ count(n) xⁿ / n!` of a labelled class, over a
-`ℚ`-algebra `R`. -/
+/-- The *exponential generating function* $`\sum \operatorname{count}(n) x^n / n!` of a labelled
+class, over a $`\mathbb{Q}`-algebra {lean}`R`. -/
 noncomputable def egf (R : Type*) [Semiring R] [Algebra ℚ R] : R⟦X⟧ :=
   TauCeti.egf fun n ↦ (A.count n : R)
 
-/-- The **disjoint union** of two labelled classes. -/
+/-- The *disjoint union* of two labelled classes. -/
 def sum : LabelledClass.{u} :=
   ⟨fun n ↦ A.obj n ⊕ B.obj n⟩
 
-/-- The **labelled product**: a subset `S` of the labels carries an `A`-object on `#S` labels
-(relabelled in increasing order) and its complement a `B`-object. -/
+/-- The *labelled product*: a subset $`S` of the labels carries an {lean}`A`-object on
+{forward_lean}`#S` labels (relabelled in increasing order) and its complement a {lean}`B`-object. -/
 def prod : LabelledClass.{u} :=
   ⟨fun n ↦ Σ S : Finset (Fin n), A.obj #S × B.obj (n - #S)⟩
 
-/-- The **labelled sequence construction** `SEQ(A)`: an ordered partition of the labels into `k`
-nonempty blocks, given by a surjection onto `Fin k`, with an `A`-object on each block. -/
+/-- The *labelled sequence construction* $`\operatorname{SEQ}(A)`: an ordered partition of the
+labels into $`k` nonempty blocks, given by a surjection onto {forward_lean}`Fin k`, with an
+{lean}`A`-object on each block. -/
 def seq : LabelledClass.{u} :=
   ⟨fun n ↦ Σ k : ℕ, Σ f : {f : Fin n → Fin k // Function.Surjective f},
     (i : Fin k) → A.obj #{j | f.val j = i}⟩
@@ -125,20 +138,21 @@ theorem seq_obj (n : ℕ) :
       (i : Fin k) → A.obj #{j | f.val j = i}) :=
   (rfl)
 
-/-- Unfolding `count`. -/
+/-- Unfolding {name}`count`. -/
 theorem count_def (n : ℕ) : A.count n = Nat.card (A.obj n) :=
   (rfl)
 
-/-- Unfolding `FiniteSizes`. -/
+/-- Unfolding {name}`FiniteSizes`. -/
 theorem finiteSizes_iff : A.FiniteSizes ↔ ∀ n, Finite (A.obj n) :=
   Iff.rfl
 
-/-- Unfolding `egf`. -/
+/-- Unfolding {name}`egf`. -/
 theorem egf_def (R : Type*) [Semiring R] [Algebra ℚ R] :
     A.egf R = TauCeti.egf fun n ↦ (A.count n : R) :=
   (rfl)
 
-/-- The coefficient of `xⁿ` in the exponential generating function is `count(n) / n!`. -/
+/-- The coefficient of $`x^n` in the exponential generating function is
+$`\operatorname{count}(n) / n!`. -/
 @[simp]
 theorem coeff_egf (R : Type*) [Semiring R] [Algebra ℚ R] (n : ℕ) :
     coeff n (A.egf R) = algebraMap ℚ R (1 / n !) * A.count n := by
@@ -151,7 +165,8 @@ theorem constantCoeff_egf (R : Type*) [Semiring R] [Algebra ℚ R] :
     constantCoeff (A.egf R) = A.count 0 := by
   rw [egf, TauCeti.constantCoeff_egf]
 
-/-- The exponential generating function over a `ℚ`-algebra is the image of the one over `ℚ`. -/
+/-- The exponential generating function over a $`\mathbb{Q}`-algebra is the image of the one over
+$`\mathbb{Q}`. -/
 @[simp]
 theorem map_egf (R : Type*) [Semiring R] [Algebra ℚ R] :
     PowerSeries.map (algebraMap ℚ R) (A.egf ℚ) = A.egf R := by
@@ -184,8 +199,8 @@ theorem count_sum (hA : A.FiniteSizes) (hB : B.FiniteSizes) (n : ℕ) :
   have := hB n
   rw [count, sum_obj, Nat.card_sum, count, count]
 
-/-- The number of objects of a labelled product on `n` labels is
-`∑ₖ C(n, k) count_A(k) count_B(n - k)`. -/
+/-- The number of objects of a labelled product on {lean}`n` labels is
+$`\sum_k \binom{n}{k} \operatorname{count}_A(k) \operatorname{count}_B(n - k)`. -/
 @[simp]
 theorem count_prod (hA : A.FiniteSizes) (hB : B.FiniteSizes) (n : ℕ) :
     (A.prod B).count n = hurwitzMul A.count B.count n := by
@@ -224,14 +239,16 @@ private noncomputable def seqBoundedEquiv (A : LabelledClass.{u}) (n : ℕ) :
   (Equiv.sigmaCongr Fin.equivSubtype fun _ ↦ Equiv.refl _).trans
     (Equiv.sigmaSubtypeEquivOfSubset _ (· < n + 1) hle)
 
-/-- If `A` has finite sizes, so does `SEQ(A)`: on `n` labels there are at most `n` blocks. -/
+/-- If {lean}`A` has finite sizes, so does $`\operatorname{SEQ}(A)`: on {lean}`n` labels there are
+at most {lean}`n` blocks. -/
 theorem FiniteSizes.seq (hA : A.FiniteSizes) : A.seq.FiniteSizes := fun n ↦ by
   have : ∀ m, Finite (A.obj m) := hA
   rw [seq_obj]
   exact Finite.of_equiv _ (seqBoundedEquiv A n)
 
-/-- The number of objects of `SEQ(A)` on `n` labels with `k` blocks, as a sum over all maps
-`Fin n → Fin k`: a map that is not surjective has an empty fibre, which carries no object. -/
+/-- The number of objects of $`\operatorname{SEQ}(A)` on {lean}`n` labels with {lean}`k` blocks, as
+a sum over all maps {lean}`Fin n → Fin k`: a map that is not surjective has an empty fibre, which
+carries no object. -/
 private theorem card_seq_component (hA : A.FiniteSizes) (h0 : A.count 0 = 0) (n k : ℕ) :
     Nat.card (Σ f : {f : Fin n → Fin k // Function.Surjective f},
       (i : Fin k) → A.obj #{j | f.val j = i}) =
@@ -251,7 +268,7 @@ theorem count_seq (hA : A.FiniteSizes) (h0 : A.count 0 = 0) (n : ℕ) :
   simp_rw [card_seq_component hA h0]
   exact Fin.sum_univ_eq_sum_range (fun k ↦ ∑ f : Fin n → Fin k, ∏ i, A.count #{j | f j = i}) _
 
-/-- The coefficient of `xⁿ` in `SEQ(A)(x)` is that of `∑_{k ≤ n} A(x)ᵏ`. -/
+/-- The coefficient of $`x^n` in $`\operatorname{SEQ}(A)(x)` is that of $`\sum_{k \le n} A(x)^k`. -/
 theorem coeff_egf_seq (R : Type*) [Semiring R] [Algebra ℚ R] (hA : A.FiniteSizes)
     (h0 : A.count 0 = 0) (n : ℕ) :
     coeff n (A.seq.egf R) = ∑ k ∈ range (n + 1), coeff n (A.egf R ^ k) := by
@@ -265,7 +282,7 @@ theorem coeff_egf_seq (R : Type*) [Semiring R] [Algebra ℚ R] (hA : A.FiniteSiz
   simpa only [map_sum, ← coeff_map, map_pow, map_egf] using congrArg (algebraMap ℚ R) hq
 
 open PowerSeries.WithPiTopology in
-/-- The sequence identity over `ℚ`, from the geometric series of `A(x)`. -/
+/-- The sequence identity over $`\mathbb{Q}`, from the geometric series of $`A(x)`. -/
 private theorem one_sub_egf_mul_egf_seq_rat (hA : A.FiniteSizes) (h0 : A.count 0 = 0) :
     (1 - A.egf ℚ) * A.seq.egf ℚ = 1 := by
   -- Only the convergence of coefficients matters, so `ℚ` is given the discrete topology.
@@ -279,9 +296,9 @@ private theorem one_sub_egf_mul_egf_seq_rat (hA : A.FiniteSizes) (h0 : A.count 0
     exact Nat.lt_of_succ_le (not_lt.mp (mt mem_range.mpr hk))
   exact hs.tsum_eq ▸ one_sub_mul_tsum_pow_of_constantCoeff_eq_zero hE
 
-/-- **The labelled sequence construction** (Flajolet–Sedgewick, Theorem II.1): if `A` has finite
-sizes and no object on the empty label set, then `SEQ(A)` has finite sizes and
-`(1 - A(x)) · SEQ(A)(x) = 1`. -/
+/-- *The labelled sequence construction* (Flajolet–Sedgewick, Theorem II.1): if {lean}`A` has finite
+sizes and no object on the empty label set, then $`\operatorname{SEQ}(A)` has finite sizes and
+$`(1 - A(x)) \cdot \operatorname{SEQ}(A)(x) = 1`. -/
 theorem egf_seq (R : Type*) [Ring R] [Algebra ℚ R] (hA : A.FiniteSizes) (h0 : A.count 0 = 0) :
     A.seq.FiniteSizes ∧ (1 - A.egf R) * A.seq.egf R = 1 := by
   refine ⟨hA.seq, ?_⟩

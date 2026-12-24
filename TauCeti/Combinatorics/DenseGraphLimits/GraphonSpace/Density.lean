@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Basic
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Step graphons are dense in graphon space
 
-`exists_stepGraphon_cutDist_le` approximates a graphon by a step graphon in cut distance.  This
-file transports that approximation to the metric space `GraphonSpace Ω μ`, where cut distance is a
-genuine metric on the separation quotient: the classes of step graphons on measurable finite
-partitions form a dense subset.
+{name (full := TauCeti.DenseGraphLimits.exists_stepGraphon_cutDist_le)}`exists_stepGraphon_cutDist_le`
+approximates a graphon by a step graphon in cut distance. This file transports that approximation to
+the metric space $`\operatorname{GraphonSpace}(\Omega, \mu)`, where cut distance is a genuine metric
+on the separation quotient: the classes of step graphons on measurable finite partitions form a
+dense subset.
 
 Density is stated for an arbitrary carrier, since nothing here inspects it: the approximation is
 the one supplied by Frieze--Kannan weak regularity, and the passage to the quotient only uses that
@@ -22,11 +26,11 @@ the distance of two classes is the cut distance of any two representatives.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.dense_stepGraphon` -- step graphons are dense in graphon space.
+* {forward}`TauCeti.DenseGraphLimits.dense_stepGraphon` -- step graphons are dense in graphon space.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section
@@ -41,7 +45,7 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- **Step graphons are dense in graphon space.** -/
+/-- *Step graphons are dense in graphon space.* -/
 theorem dense_stepGraphon :
     Dense {x : GraphonSpace Ω μ | ∃ (P : Finpartition (Set.univ : Set Ω))
       (hP : ∀ p ∈ P.parts, MeasurableSet p) (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1)

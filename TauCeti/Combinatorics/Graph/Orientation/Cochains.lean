@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic
 public import TauCeti.Combinatorics.Graph.Orientation.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.Pi.SignChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact cochains and weighted divergence of multigraphs
@@ -27,12 +30,12 @@ Changing selected edge directions changes the signs of their cochain coordinates
 
 ## Main declarations
 
-- `Graph.edgeDifferentialLinear` sends vertex potentials to their edge differences.
-- `Graph.edgeDivergence` sends edge cochains to weighted vertex currents.
-- `Graph.edgeDivergence_edgeDifferential_apply` gives the vertex formula: the divergence
+- {forward}`Graph.edgeDifferentialLinear` sends vertex potentials to their edge differences.
+- {forward}`Graph.edgeDivergence` sends edge cochains to weighted vertex currents.
+- {forward}`Graph.edgeDivergence_edgeDifferential_apply` gives the vertex formula: the divergence
   sums the potential at the vertex minus that at the opposite incident endpoint, divided by
   the edge length.
-- `Graph.signedIncMatrix` gives the signed incidence matrix for these operators.
+- {forward}`Graph.signedIncMatrix` gives the signed incidence matrix for these operators.
 -/
 
 public section
@@ -198,7 +201,7 @@ theorem edgeDifferentialLinear_eq_mulVecLin (R : Type w) [CommRing R]
 /-- Weighted divergence on actual edge coordinates. The two contributions of an edge cancel
 when its tail equals its head, as for a loop in a graph orientation. Only the actual edge
 set needs to be finite.
-Lengths are cast to `K` before inversion, and a zero cast gives zero weight, even for a
+Lengths are cast to {lean}`K` before inversion, and a zero cast gives zero weight, even for a
 positive rational length. The reciprocal length multiplies on the right, preserving left
 linearity over a division ring. -/
 noncomputable def edgeDivergence (K : Type w) [DivisionRing K]
@@ -224,9 +227,9 @@ theorem edgeDivergence_apply (K : Type w) [DivisionRing K] [Fintype G.edgeSet]
   intro e _
   split_ifs <;> simp [div_eq_mul_inv]
 
-/-- The weighted divergence of `edgeDifferential` at `v` sums, for each incident endpoint of an
-edge `e`, the difference between the potential at `v` and at the opposite endpoint, divided by
-the length of `e`. A loop contributes zero at both endpoints. -/
+/-- The weighted divergence of {name}`edgeDifferential` at {lean}`v` sums, for each incident
+endpoint of an edge $`e`, the difference between the potential at {lean}`v` and at the opposite
+endpoint, divided by the length of $`e`. A loop contributes zero at both endpoints. -/
 @[simp]
 theorem edgeDivergence_edgeDifferential_apply (K : Type w) [DivisionRing K]
     [Fintype G.edgeSet] [DecidableEq G.vertexSet] (tail head : G.edgeSet → G.vertexSet)
@@ -249,8 +252,8 @@ theorem edgeDivergence_map {K L : Type*} [DivisionRing K] [DivisionRing L]
   simp only [Function.comp_apply, edgeDivergence_apply, map_sum, map_sub, apply_ite, map_div₀,
     map_ratCast, map_zero]
 
-/-- Weighted divergence is right multiplication by the coefficient extension of `(Aᵀ * D)ᵀ`,
-where `A` is the edge-by-vertex signed incidence matrix and `D` is the diagonal matrix of
+/-- Weighted divergence is right multiplication by the coefficient extension of $`(A^T \cdot D)^T`,
+where $`A` is the edge-by-vertex signed incidence matrix and $`D` is the diagonal matrix of
 reciprocal rational lengths. -/
 theorem edgeDivergence_eq_vecMulLinear (K : Type w) [DivisionRing K] [CharZero K]
     [Fintype G.edgeSet] [DecidableEq G.edgeSet] [DecidableEq G.vertexSet]

@@ -24,64 +24,76 @@ import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Data.Nat.Choose.Bounds
 import TauCeti.Data.Nat.Choose.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eulerian numbers and permutation descents
 
-For `n, q : ℕ`, the Eulerian number `TauCeti.eulerianNumber n q` counts permutations
-`σ : Equiv.Perm (Fin n)` with exactly `q` descents (`Equiv.Perm.descentCount σ = q`), where a
-descent of `σ` is a position `i : Fin n` with `i.val + 1 < n` and `σ (i + 1) < σ i`.
-Equivalently, `TauCeti.eulerianNumber n q` counts permutations of `Fin n` with `q` ascents
-(`Equiv.Perm.ascentCount σ = q`).
+For $`n, q : \mathbb{N}`, the Eulerian number {forward_lean}`TauCeti.eulerianNumber n q` counts
+permutations {forward_lean}`σ : Equiv.Perm (Fin n)` with exactly $`q` descents
+({forward_lean}`Equiv.Perm.descentCount σ = q`), where a descent of $`\sigma` is a position
+{forward_lean}`i : Fin n` with {forward_lean}`(i : Fin n).val + 1 < n` and
+$`\sigma (i + 1) < \sigma i`. Equivalently, {forward_lean}`TauCeti.eulerianNumber n q` counts
+permutations of {forward_lean}`Fin n` with $`q` ascents
+({forward_lean}`Equiv.Perm.ascentCount σ = q`).
 
-With the combinatorial convention on `Equiv.Perm (Fin 0)`, the empty permutation has zero descents,
-so `eulerianNumber 0 0 = 1` and `eulerianNumber 0 (q + 1) = 0`; for `1 ≤ n ≤ q`,
-`eulerianNumber n q = 0`. In Stanley's one-based indexing `A_Stanley(d, k) = A(d, k - 1)` for
-`d ≥ 1`.
+With the combinatorial convention on {lean}`Equiv.Perm (Fin 0)`, the empty permutation has zero
+descents, so {forward_lean (ns := TauCeti)}`eulerianNumber 0 0 = 1` and
+{forward_lean (ns := TauCeti)}`eulerianNumber 0 (q + 1) = 0`; for $`1 \le n \le q`,
+{forward_lean (ns := TauCeti)}`eulerianNumber n q = 0`. In Stanley's one-based indexing
+$`A_{\mathrm{Stanley}}(d, k) = A(d, k - 1)` for $`d \ge 1`.
 
 ## Main definitions
 
-* `Equiv.Perm.descentCount` — number of positions `i` with `i + 1 < n` and `σ (i + 1) < σ i`.
-* `Equiv.Perm.ascentCount` — number of positions `i` with `i + 1 < n` and `σ i < σ (i + 1)`.
-* `TauCeti.eulerianNumber` — `#{σ : Equiv.Perm (Fin n) | σ.descentCount = q}`.
-* `TauCeti.eulerianRow` — the row `[A(n, 0), …, A(n, n - 1)]` (`[1]` for `n = 0`), computed by the
-  recurrence, for evaluating Eulerian numbers of small `n`.
+* {forward}`Equiv.Perm.descentCount` — number of positions $`i` with $`i + 1 < n` and
+  $`\sigma (i + 1) < \sigma i`.
+* {forward}`Equiv.Perm.ascentCount` — number of positions $`i` with $`i + 1 < n` and
+  $`\sigma i < \sigma (i + 1)`.
+* {forward}`TauCeti.eulerianNumber` —
+  {forward_lean}`Finset.card {σ : Equiv.Perm (Fin n) | σ.descentCount = q}`.
+* {forward}`TauCeti.eulerianRow` — the row $`[A(n, 0), \ldots, A(n, n - 1)]` ($`[1]` for $`n = 0`),
+  computed by the recurrence, for evaluating Eulerian numbers of small $`n`.
 
 ## Main results
 
-* `Equiv.Perm.descentCount_add_ascentCount` — `σ.descentCount + σ.ascentCount = n - 1`.
-* `Equiv.Perm.descentCount_eq_zero_iff` — `σ.descentCount = 0 ↔ σ = 1`.
-* `TauCeti.sum_range_eulerianNumber` — row sum `∑ q ∈ Finset.range (n + 1), A(n, q) = n!`.
-* `TauCeti.eulerianNumber_symm` — row symmetry `A(n, n - 1 - q) = A(n, q)` for `q < n`.
-* `TauCeti.eulerianNumber_succ_succ` — recurrence
-  `A(n + 1, q + 1) = (q + 2) * A(n, q + 1) + (n - q) * A(n, q)`.
-* `TauCeti.getD_eulerianRow` — the list `TauCeti.eulerianRow n`, computed by the recurrence,
-  evaluates the row `A(n, 0), A(n, 1), …`.
-* `TauCeti.add_one_pow_eq_sum_eulerianNumber_mul_choose` — Worpitzky's identity
-  `(q + 1) ^ n = ∑ j ∈ Finset.range (q + 1), A(n, j) * Nat.choose (n + q - j) n`.
-* `TauCeti.eulerianNumber_one_right`, `TauCeti.eulerianNumber_one_right_add_add_one` —
-  `A(n, 1) = 2 ^ n - n - 1`.
-* `TauCeti.cast_eulerianNumber_eq_sum` — the alternating-sum formula
-  `A(n, q) = ∑ j ∈ Finset.range (q + 1), (-1) ^ j * Nat.choose (n + 1) j * (q + 1 - j) ^ n`
-  in `ℤ`.
-* `TauCeti.seven_mul_two_pow_le_eight_mul_eulerianNumber_one_right` —
-  `7 * 2 ^ n ≤ 8 * A(n, 1)` for `n ≥ 6`.
-* `TauCeti.eulerianNumber_le_succ_of_two_mul_le`, `TauCeti.eulerianNumber_le_of_le_of_two_mul_le`,
-  `TauCeti.eulerianNumber_le_of_le_of_le_two_mul_add_two` — unimodality of each Eulerian row
-  (rising and falling halves).
-* `TauCeti.two_le_eulerianNumber` — `2 ≤ A(n, q)` for `1 ≤ q ≤ n - 2`.
-* `TauCeti.eulerianNumber_le_add_one_pow`, `TauCeti.eulerianNumber_le_factorial`,
-  `TauCeti.sub_le_eulerianNumber` — power and factorial bounds on `A(n, q)`.
-* `TauCeti.coeff_eulerianPolynomial` — agreement with the coefficients of
-  `TauCeti.eulerianPolynomial`.
-* `TauCeti.natDegree_eulerianPolynomial`, `TauCeti.monic_eulerianPolynomial` — the Eulerian
-  polynomial is monic of degree `n - 1`.
+* {forward}`Equiv.Perm.descentCount_add_ascentCount` —
+  {forward_lean}`Equiv.Perm.descentCount (σ : Equiv.Perm (Fin n)) + Equiv.Perm.ascentCount σ = n - 1`.
+* {forward}`Equiv.Perm.descentCount_eq_zero_iff` —
+  {forward_lean}`Equiv.Perm.descentCount (σ : Equiv.Perm (Fin n)) = 0 ↔ σ = 1`.
+* {forward}`TauCeti.sum_range_eulerianNumber` — row sum $`\sum_{q = 0}^{n} A(n, q) = n!`.
+* {forward}`TauCeti.eulerianNumber_symm` — row symmetry $`A(n, n - 1 - q) = A(n, q)` for $`q < n`.
+* {forward}`TauCeti.eulerianNumber_succ_succ` — recurrence
+  $`A(n + 1, q + 1) = (q + 2) \cdot A(n, q + 1) + (n - q) \cdot A(n, q)`.
+* {forward}`TauCeti.getD_eulerianRow` — the list {forward_lean}`TauCeti.eulerianRow n`, computed by
+  the recurrence, evaluates the row $`A(n, 0), A(n, 1), \ldots`.
+* {forward}`TauCeti.add_one_pow_eq_sum_eulerianNumber_mul_choose` — Worpitzky's identity
+  $`(q + 1)^n = \sum_{j = 0}^{q} A(n, j) \binom{n + q - j}{n}`.
+* {forward}`TauCeti.eulerianNumber_one_right`,
+  {forward}`TauCeti.eulerianNumber_one_right_add_add_one` — $`A(n, 1) = 2^n - n - 1`.
+* {forward}`TauCeti.cast_eulerianNumber_eq_sum` — the alternating-sum formula
+  $`A(n, q) = \sum_{j = 0}^{q} (-1)^j \binom{n + 1}{j} (q + 1 - j)^n`
+  in $`\mathbb{Z}`.
+* {forward}`TauCeti.seven_mul_two_pow_le_eight_mul_eulerianNumber_one_right` —
+  $`7 \cdot 2^n \le 8 \cdot A(n, 1)` for $`n \ge 6`.
+* {forward}`TauCeti.eulerianNumber_le_succ_of_two_mul_le`,
+  {forward}`TauCeti.eulerianNumber_le_of_le_of_two_mul_le`,
+  {forward}`TauCeti.eulerianNumber_le_of_le_of_le_two_mul_add_two` — unimodality of each Eulerian
+  row (rising and falling halves).
+* {forward}`TauCeti.two_le_eulerianNumber` — $`2 \le A(n, q)` for $`1 \le q \le n - 2`.
+* {forward}`TauCeti.eulerianNumber_le_add_one_pow`, {forward}`TauCeti.eulerianNumber_le_factorial`,
+  {forward}`TauCeti.sub_le_eulerianNumber` — power and factorial bounds on $`A(n, q)`.
+* {forward}`TauCeti.coeff_eulerianPolynomial` — agreement with the coefficients of
+  {name}`TauCeti.eulerianPolynomial`.
+* {forward}`TauCeti.natDegree_eulerianPolynomial`, {forward}`TauCeti.monic_eulerianPolynomial` — the
+  Eulerian polynomial is monic of degree $`n - 1`.
 
 ## References
 
-* Richard P. Stanley, *Enumerative Combinatorics*, Volume 1, 2nd ed., §1.4, pp. 39–40,
+* Richard P. Stanley, _Enumerative Combinatorics_, Volume 1, 2nd ed., §1.4, pp. 39–40,
   and Exercise 1.50(e).
-* Ronald L. Graham, Donald E. Knuth and Oren Patashnik, *Concrete Mathematics*, 2nd ed., §6.2,
+* Ronald L. Graham, Donald E. Knuth and Oren Patashnik, _Concrete Mathematics_, 2nd ed., §6.2,
   equation (6.38), for the alternating-sum formula.
 * Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian
   varieties*, Annals of Mathematics 202 (2025), Appendix C, Lemmas C.1–C.2.
@@ -93,37 +105,37 @@ open Finset
 
 namespace Equiv.Perm
 
-/-- The number of descent positions of a permutation `σ : Equiv.Perm (Fin n)`, i.e. indices `i`
-with `i + 1 < n` and `σ (i + 1) < σ i`. -/
+/-- The number of descent positions of a permutation {forward_lean}`σ : Equiv.Perm (Fin n)`, i.e.
+indices $`i` with $`i + 1 < n` and $`\sigma (i + 1) < \sigma i`. -/
 def descentCount : ∀ {n : ℕ}, Equiv.Perm (Fin n) → ℕ
   | 0, _ => 0
   | n + 1, σ => #{i : Fin n | σ i.succ < σ i.castSucc}
 
-/-- The number of ascent positions of a permutation `σ : Equiv.Perm (Fin n)`, i.e. indices `i`
-with `i + 1 < n` and `σ i < σ (i + 1)`. -/
+/-- The number of ascent positions of a permutation {forward_lean}`σ : Equiv.Perm (Fin n)`, i.e.
+indices $`i` with $`i + 1 < n` and $`\sigma i < \sigma (i + 1)`. -/
 def ascentCount : ∀ {n : ℕ}, Equiv.Perm (Fin n) → ℕ
   | 0, _ => 0
   | n + 1, σ => #{i : Fin n | σ i.castSucc < σ i.succ}
 
-/-- A permutation of `Fin 0` has no descents. -/
+/-- A permutation of {lean}`Fin 0` has no descents. -/
 @[simp]
 theorem descentCount_zero (σ : Equiv.Perm (Fin 0)) : σ.descentCount = 0 := by rfl
 
-/-- The descents of `σ : Equiv.Perm (Fin (n + 1))` are the `i : Fin n` with
-`σ (i + 1) < σ i`. -/
+/-- The descents of {lean}`σ : Equiv.Perm (Fin (n + 1))` are the {forward_lean}`i : Fin n` with
+$`\sigma (i + 1) < \sigma i`. -/
 theorem descentCount_succ {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) :
     σ.descentCount = #{i : Fin n | σ i.succ < σ i.castSucc} := by rfl
 
-/-- A permutation of `Fin 0` has no ascents. -/
+/-- A permutation of {lean}`Fin 0` has no ascents. -/
 @[simp]
 theorem ascentCount_zero (σ : Equiv.Perm (Fin 0)) : σ.ascentCount = 0 := by rfl
 
-/-- The ascents of `σ : Equiv.Perm (Fin (n + 1))` are the `i : Fin n` with
-`σ i < σ (i + 1)`. -/
+/-- The ascents of {lean}`σ : Equiv.Perm (Fin (n + 1))` are the {forward_lean}`i : Fin n` with
+$`\sigma i < \sigma (i + 1)`. -/
 theorem ascentCount_succ {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) :
     σ.ascentCount = #{i : Fin n | σ i.castSucc < σ i.succ} := by rfl
 
-/-- Characterization of `descentCount` as a filter over `Fin n`. -/
+/-- Characterization of {name}`descentCount` as a filter over {lean}`Fin n`. -/
 theorem descentCount_eq_card_fin {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     σ.descentCount =
       #{i : Fin n | if h : i.val + 1 < n then σ ⟨i.val + 1, h⟩ < σ i else False} := by
@@ -145,7 +157,7 @@ theorem descentCount_one {n : ℕ} : (1 : Equiv.Perm (Fin n)).descentCount = 0 :
     intro i _
     simp [Fin.castSucc_lt_succ.not_gt]
 
-/-- The identity permutation of `Fin n` has `n - 1` ascents. -/
+/-- The identity permutation of {lean}`Fin n` has $`n - 1` ascents. -/
 @[simp]
 theorem ascentCount_one {n : ℕ} : (1 : Equiv.Perm (Fin n)).ascentCount = n - 1 := by
   cases n with
@@ -157,7 +169,7 @@ theorem ascentCount_one {n : ℕ} : (1 : Equiv.Perm (Fin n)).ascentCount = n - 1
     intro i _
     exact Fin.castSucc_lt_succ
 
-/-- A permutation of `Fin n` has at most `n - 1` descents. -/
+/-- A permutation of {lean}`Fin n` has at most $`n - 1` descents. -/
 theorem descentCount_le {n : ℕ} (σ : Equiv.Perm (Fin n)) : σ.descentCount ≤ n - 1 := by
   cases n with
   | zero => simp
@@ -165,7 +177,7 @@ theorem descentCount_le {n : ℕ} (σ : Equiv.Perm (Fin n)) : σ.descentCount �
     rw [descentCount_succ, Nat.add_sub_cancel]
     exact (Finset.card_filter_le _ _).trans_eq (Finset.card_fin n)
 
-/-- Every adjacent pair of a permutation of `Fin n` is either a descent or an ascent. -/
+/-- Every adjacent pair of a permutation of {lean}`Fin n` is either a descent or an ascent. -/
 theorem descentCount_add_ascentCount {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     σ.descentCount + σ.ascentCount = n - 1 := by
   cases n with
@@ -182,7 +194,7 @@ theorem descentCount_add_ascentCount {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     exact lt_iff_le_and_ne.trans
       (and_iff_left (σ.injective.ne (Fin.castSucc_lt_succ : i.castSucc < i.succ).ne))
 
-/-- A permutation of `Fin n` has zero descents if and only if it is the identity. -/
+/-- A permutation of {lean}`Fin n` has zero descents if and only if it is the identity. -/
 @[simp]
 theorem descentCount_eq_zero_iff {n : ℕ} {σ : Equiv.Perm (Fin n)} :
     σ.descentCount = 0 ↔ σ = 1 := by
@@ -199,7 +211,7 @@ theorem descentCount_eq_zero_iff {n : ℕ} {σ : Equiv.Perm (Fin n)} :
   · rintro rfl
     exact descentCount_one
 
-/-- Complementing values via `Fin.revPerm` swaps descents and ascents. -/
+/-- Complementing values via {name}`Fin.revPerm` swaps descents and ascents. -/
 @[simp]
 theorem descentCount_revPerm_mul {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (Fin.revPerm * σ).descentCount = σ.ascentCount := by
@@ -208,19 +220,19 @@ theorem descentCount_revPerm_mul {n : ℕ} (σ : Equiv.Perm (Fin n)) :
   | succ n =>
     simp only [descentCount_succ, ascentCount_succ, mul_apply, Fin.revPerm_apply, Fin.rev_lt_rev]
 
-/-- A permutation of `Fin n` has at most `n - 1` ascents. -/
+/-- A permutation of {lean}`Fin n` has at most $`n - 1` ascents. -/
 theorem ascentCount_le {n : ℕ} (σ : Equiv.Perm (Fin n)) : σ.ascentCount ≤ n - 1 := by
   rw [← descentCount_revPerm_mul]
   exact descentCount_le (Fin.revPerm * σ)
 
-/-- Characterization of `ascentCount` as a filter over `Fin n`. -/
+/-- Characterization of {name}`ascentCount` as a filter over {lean}`Fin n`. -/
 theorem ascentCount_eq_card_fin {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     σ.ascentCount =
       #{i : Fin n | if h : i.val + 1 < n then σ i < σ ⟨i.val + 1, h⟩ else False} := by
   rw [← descentCount_revPerm_mul, descentCount_eq_card_fin]
   simp only [mul_apply, Fin.revPerm_apply, Fin.rev_lt_rev]
 
-/-- Complementing values via `Fin.revPerm` swaps ascents and descents. -/
+/-- Complementing values via {name}`Fin.revPerm` swaps ascents and descents. -/
 @[simp]
 theorem ascentCount_revPerm_mul {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (Fin.revPerm * σ).ascentCount = σ.descentCount := by
@@ -229,7 +241,7 @@ theorem ascentCount_revPerm_mul {n : ℕ} (σ : Equiv.Perm (Fin n)) :
   | succ n =>
     simp only [ascentCount_succ, descentCount_succ, mul_apply, Fin.revPerm_apply, Fin.rev_lt_rev]
 
-/-- Reversing indices via `Fin.revPerm` swaps descents and ascents. -/
+/-- Reversing indices via {name}`Fin.revPerm` swaps descents and ascents. -/
 @[simp]
 theorem descentCount_mul_revPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (σ * Fin.revPerm).descentCount = σ.ascentCount := by
@@ -240,28 +252,28 @@ theorem descentCount_mul_revPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     exact Finset.card_equiv (Fin.revPerm : Equiv.Perm (Fin n)) fun i => by
       simp [Fin.revPerm_apply, Fin.rev_succ, Fin.rev_castSucc]
 
-/-- Reversing indices via `Fin.revPerm` swaps ascents and descents. -/
+/-- Reversing indices via {name}`Fin.revPerm` swaps ascents and descents. -/
 @[simp]
 theorem ascentCount_mul_revPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (σ * Fin.revPerm).ascentCount = σ.descentCount := by
   have h := (descentCount_mul_revPerm (σ * Fin.revPerm)).symm
   rwa [mul_assoc, Fin.revPerm_mul_self, mul_one] at h
 
-/-- Reversing indices sends a permutation with `d` descents to one with `n - 1 - d` descents. -/
+/-- Reversing indices sends a permutation with $`d` descents to one with $`n - 1 - d` descents. -/
 theorem descentCount_mul_revPerm_eq_sub {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (σ * Fin.revPerm).descentCount = n - 1 - σ.descentCount := by
   rw [descentCount_mul_revPerm]
   have h := descentCount_add_ascentCount σ
   omega
 
-/-- A permutation of `Fin n` has zero ascents if and only if it is `Fin.revPerm`. -/
+/-- A permutation of {lean}`Fin n` has zero ascents if and only if it is {name}`Fin.revPerm`. -/
 @[simp]
 theorem ascentCount_eq_zero_iff {n : ℕ} {σ : Equiv.Perm (Fin n)} :
     σ.ascentCount = 0 ↔ σ = Fin.revPerm := by
   rw [← descentCount_revPerm_mul, descentCount_eq_zero_iff, mul_eq_one_iff_eq_inv',
     inv_eq_of_mul_eq_one_right Fin.revPerm_mul_self]
 
-/-- Inserting `Fin.last (n + 1)` at position `0` into `σ : Equiv.Perm (Fin (n + 1))`
+/-- Inserting {lean}`Fin.last (n + 1)` at position $`0` into {lean}`σ : Equiv.Perm (Fin (n + 1))`
 increases its descent count by one. -/
 @[simp]
 theorem descentCount_insertLastEquiv_zero {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) :
@@ -282,8 +294,8 @@ theorem descentCount_insertLastEquiv_zero {n : ℕ} (σ : Equiv.Perm (Fin (n + 1
     ← Fin.succAbove_zero_apply i.castSucc]
   simp only [insertLastEquiv_apply_succAbove_lt_iff]
 
-/-- Inserting `Fin.last n` at the last position `Fin.last n` into `σ : Equiv.Perm (Fin n)`
-preserves its descent count. -/
+/-- Inserting {lean}`Fin.last n` at the last position {lean}`Fin.last n` into
+{lean}`σ : Equiv.Perm (Fin n)` preserves its descent count. -/
 @[simp]
 theorem descentCount_insertLastEquiv_last {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (insertLastEquiv n (Fin.last n, σ)).descentCount = σ.descentCount := by
@@ -342,8 +354,8 @@ private theorem insertLastEquiv_mid_sum_erase {n : ℕ} (k : Fin n)
   exact Finset.sum_congr rfl fun j hj =>
     insertLastEquiv_mid_sum_term k j (Finset.mem_erase.1 hj).1 σ
 
-/-- Inserting `Fin.last (n + 1)` at the interior position `k.succ.castSucc` creates no descent at
-position `k.castSucc`: the inserted maximum follows `σ k.castSucc`. -/
+/-- Inserting {lean}`Fin.last (n + 1)` at the interior position {lean}`k.succ.castSucc` creates no
+descent at position {lean}`k.castSucc`: the inserted maximum follows {lean}`σ k.castSucc`. -/
 private theorem not_insertLastEquiv_mid_succ_lt {n : ℕ} (k : Fin n)
     (σ : Equiv.Perm (Fin (n + 1))) :
     ¬ insertLastEquiv (n + 1) (k.succ.castSucc, σ) k.castSucc.succ <
@@ -353,8 +365,8 @@ private theorem not_insertLastEquiv_mid_succ_lt {n : ℕ} (k : Fin n)
     insertLastEquiv_apply_succAbove]
   exact (Fin.castSucc_lt_last _).not_gt
 
-/-- Inserting `Fin.last (n + 1)` at the interior position `k.succ.castSucc` creates a descent at
-position `k.succ`: the inserted maximum precedes `σ k.succ`. -/
+/-- Inserting {lean}`Fin.last (n + 1)` at the interior position {lean}`k.succ.castSucc` creates a
+descent at position {lean}`k.succ`: the inserted maximum precedes {lean}`σ k.succ`. -/
 private theorem insertLastEquiv_mid_succ_succ_lt {n : ℕ} (k : Fin n)
     (σ : Equiv.Perm (Fin (n + 1))) :
     insertLastEquiv (n + 1) (k.succ.castSucc, σ) k.succ.succ <
@@ -363,8 +375,8 @@ private theorem insertLastEquiv_mid_succ_succ_lt {n : ℕ} (k : Fin n)
     insertLastEquiv_apply_succAbove]
   exact Fin.castSucc_lt_last _
 
-/-- Inserting `Fin.last (n + 1)` at an interior position `k.succ.castSucc` into
-`σ : Equiv.Perm (Fin (n + 1))` preserves its descent count if `σ k.succ < σ k.castSucc`,
+/-- Inserting {lean}`Fin.last (n + 1)` at an interior position {lean}`k.succ.castSucc` into
+{lean}`σ : Equiv.Perm (Fin (n + 1))` preserves its descent count if {lean}`σ k.succ < σ k.castSucc`,
 and increases it by one otherwise. -/
 theorem descentCount_insertLastEquiv_mid {n : ℕ} (k : Fin n)
     (σ : Equiv.Perm (Fin (n + 1))) :
@@ -397,32 +409,33 @@ end Equiv.Perm
 
 namespace TauCeti
 
-/-- The Eulerian number `A(n, q)`, counting permutations of `Fin n` with exactly `q` descents. -/
+/-- The Eulerian number $`A(n, q)`, counting permutations of {lean}`Fin n` with exactly {lean}`q`
+descents. -/
 def eulerianNumber (n q : ℕ) : ℕ :=
   #{σ : Equiv.Perm (Fin n) | σ.descentCount = q}
 
-/-- Defining equation for `TauCeti.eulerianNumber`. -/
+/-- Defining equation for {name}`TauCeti.eulerianNumber`. -/
 theorem eulerianNumber_def (n q : ℕ) :
     eulerianNumber n q = #{σ : Equiv.Perm (Fin n) | σ.descentCount = q} := (rfl)
 
-/-- The Eulerian number `A(n, q)` vanishes whenever `n - 1 < q`. -/
+/-- The Eulerian number $`A(n, q)` vanishes whenever $`n - 1 < q`. -/
 theorem eulerianNumber_eq_zero_of_sub_one_lt {n q : ℕ} (hq : n - 1 < q) :
     eulerianNumber n q = 0 := by
   rw [eulerianNumber_def, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro σ _ hσ
   exact absurd (hσ ▸ σ.descentCount_le) hq.not_ge
 
-/-- For `n ≥ 1`, `A(n, q) = 0` whenever `q ≥ n`. -/
+/-- For $`n \ge 1`, $`A(n, q) = 0` whenever $`q \ge n`. -/
 theorem eulerianNumber_eq_zero_of_le {n q : ℕ} (hn : 0 < n) (hq : n ≤ q) :
     eulerianNumber n q = 0 :=
   eulerianNumber_eq_zero_of_sub_one_lt (by omega)
 
-/-- `A(n, 0) = 1`: the identity is the only permutation of `Fin n` without descents. -/
+/-- $`A(n, 0) = 1`: the identity is the only permutation of {lean}`Fin n` without descents. -/
 @[simp]
 theorem eulerianNumber_zero_right (n : ℕ) : eulerianNumber n 0 = 1 := by
   simp [eulerianNumber_def, Equiv.Perm.descentCount_eq_zero_iff, Finset.filter_eq']
 
-/-- The row sum of the Eulerian numbers equals `n!`. -/
+/-- The row sum of the Eulerian numbers equals $`n!`. -/
 theorem sum_range_eulerianNumber (n : ℕ) :
     ∑ q ∈ Finset.range (n + 1), eulerianNumber n q = Nat.factorial n := by
   simpa [eulerianNumber_def, Fintype.card_perm] using
@@ -430,21 +443,22 @@ theorem sum_range_eulerianNumber (n : ℕ) :
       (t := Finset.range (n + 1)) fun σ _ =>
         Finset.mem_range.2 (Nat.lt_succ_of_le (σ.descentCount_le.trans (Nat.sub_le n 1)))).symm
 
-/-- For `n ≥ 1`, summing `eulerianNumber n q` over `q < n` gives `n!`. -/
+/-- For $`n \ge 1`, summing {forward_lean}`eulerianNumber n q` over $`q < n` gives $`n!`. -/
 theorem sum_range_eulerianNumber_of_pos {n : ℕ} (hn : 0 < n) :
     ∑ q ∈ Finset.range n, eulerianNumber n q = Nat.factorial n := by
   have h := sum_range_eulerianNumber n
   rw [Finset.sum_range_succ, eulerianNumber_eq_zero_of_le hn le_rfl, add_zero] at h
   exact h
 
-/-- The number of permutations of `Fin n` with `q` ascents equals `eulerianNumber n q`. -/
+/-- The number of permutations of {lean}`Fin n` with {lean}`q` ascents equals
+{lean}`eulerianNumber n q`. -/
 @[simp]
 theorem card_ascentCount_eq_eulerianNumber (n q : ℕ) :
     #{σ : Equiv.Perm (Fin n) | σ.ascentCount = q} = eulerianNumber n q := by
   rw [eulerianNumber_def]
   exact Finset.card_equiv (Equiv.mulLeft (Fin.revPerm : Equiv.Perm (Fin n))) fun σ => by simp
 
-/-- Row symmetry of the Eulerian numbers: `A(n, n - 1 - q) = A(n, q)` for `q < n`. -/
+/-- Row symmetry of the Eulerian numbers: $`A(n, n - 1 - q) = A(n, q)` for $`q < n`. -/
 theorem eulerianNumber_symm {n q : ℕ} (hq : q < n) :
     eulerianNumber n (n - 1 - q) = eulerianNumber n q := by
   simp only [eulerianNumber_def]
@@ -560,7 +574,7 @@ private theorem card_insertLastEquiv_fiber {n q : ℕ} (σ : Equiv.Perm (Fin (n 
 end Recurrence
 
 /-- Recurrence for the Eulerian numbers:
-`A(n + 1, q + 1) = (q + 2) * A(n, q + 1) + (n - q) * A(n, q)`. -/
+$`A(n + 1, q + 1) = (q + 2) \cdot A(n, q + 1) + (n - q) \cdot A(n, q)`. -/
 theorem eulerianNumber_succ_succ (n q : ℕ) :
     eulerianNumber (n + 1) (q + 1) =
       (q + 2) * eulerianNumber n (q + 1) + (n - q) * eulerianNumber n q := by
@@ -583,10 +597,10 @@ theorem eulerianNumber_succ_succ (n q : ℕ) :
       rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_comm, eulerianNumber_def]
     rw [hsum_ite (q + 1) (q + 2), hsum_ite q (m + 1 - q)]
 
-/-- The row `[A(n, 0), A(n, 1), …, A(n, n - 1)]` of Eulerian numbers (`[1]` for `n = 0`), computed
-by the recurrence `A(n + 1, q + 1) = (q + 2) A(n, q + 1) + (n - q) A(n, q)`; see
-`TauCeti.getD_eulerianRow`. The body is exposed so that `norm_num` or `simp` can unfold it to
-evaluate `A(n, q)` for explicit small `n`. -/
+/-- The row $`[A(n, 0), A(n, 1), \ldots, A(n, n - 1)]` of Eulerian numbers ($`[1]` for $`n = 0`),
+computed by the recurrence $`A(n + 1, q + 1) = (q + 2) A(n, q + 1) + (n - q) A(n, q)`; see
+{forward}`TauCeti.getD_eulerianRow`. The body is exposed so that {name}`norm_num` or {tactic}`simp`
+can unfold it to evaluate $`A(n, q)` for explicit small $`n`. -/
 @[expose] def eulerianRow : ℕ → List ℕ
   | 0 => [1]
   | n + 1 => (List.range (n + 1)).map fun q =>
@@ -594,8 +608,8 @@ evaluate `A(n, q)` for explicit small `n`. -/
       | 0 => 1
       | q + 1 => (q + 2) * (eulerianRow n).getD (q + 1) 0 + (n - q) * (eulerianRow n).getD q 0
 
-/-- Reading `TauCeti.eulerianRow n` at position `q`, with default `0`, gives `A(n, q)`; past the end
-of the list this is the vanishing `A(n, q) = 0`. -/
+/-- Reading {lean}`TauCeti.eulerianRow n` at position {lean}`q`, with default $`0`, gives
+$`A(n, q)`; past the end of the list this is the vanishing $`A(n, q) = 0`. -/
 theorem getD_eulerianRow (n q : ℕ) : (eulerianRow n).getD q 0 = eulerianNumber n q := by
   induction n generalizing q with
   | zero =>
@@ -627,7 +641,8 @@ private theorem worpitzky_step_term (n q j : ℕ) :
     · simp [Nat.choose_eq_zero_of_lt (by omega : n + q - j < n)]
   · simp [eulerianNumber_eq_zero_of_sub_one_lt (by omega : n - 1 < j)]
 
-/-- The terms of the shifted sum in `worpitzky_succ_sum` combine by the Eulerian recurrence. -/
+/-- The terms of the shifted sum in {forward}`TauCeti.worpitzky_succ_sum` combine by the Eulerian
+recurrence. -/
 private theorem worpitzky_succ_sum_term (n q k : ℕ) :
     (k + 1 + 1) * Nat.choose (n + 1 + (q + 1) - (k + 1)) (n + 1) * eulerianNumber n (k + 1) +
         (n - k) * Nat.choose (n + (q + 1) - k) (n + 1) * eulerianNumber n k =
@@ -666,7 +681,7 @@ private theorem worpitzky_succ_sum (n q : ℕ) :
       eulerianNumber (n + 1) j * Nat.choose (n + 1 + (q + 1) - j) (n + 1))]
 
 /-- Worpitzky's identity:
-`(q + 1) ^ n = ∑ j ∈ Finset.range (q + 1), A(n, j) * Nat.choose (n + q - j) n`. -/
+$`(q + 1)^n = \sum_{j = 0}^{q} A(n, j) \binom{n + q - j}{n}`. -/
 theorem add_one_pow_eq_sum_eulerianNumber_mul_choose (n q : ℕ) :
     (q + 1) ^ n = ∑ j ∈ Finset.range (q + 1), eulerianNumber n j * Nat.choose (n + q - j) n := by
   induction n with
@@ -679,7 +694,7 @@ theorem add_one_pow_eq_sum_eulerianNumber_mul_choose (n q : ℕ) :
     | zero => simp
     | succ q => exact worpitzky_succ_sum n q
 
-/-- Closed form for `A(n, 1) = 2 ^ n - n - 1`. -/
+/-- Closed form for $`A(n, 1) = 2^n - n - 1`. -/
 theorem eulerianNumber_one_right (n : ℕ) : eulerianNumber n 1 = 2 ^ n - n - 1 := by
   have hw := add_one_pow_eq_sum_eulerianNumber_mul_choose n 1
   rw [Finset.sum_range_succ, Finset.sum_range_one] at hw
@@ -688,14 +703,14 @@ theorem eulerianNumber_one_right (n : ℕ) : eulerianNumber n 1 = 2 ^ n - n - 1 
   have h1 : eulerianNumber n 1 = 2 ^ n - (n + 1) := Nat.eq_sub_of_add_eq' hw.symm
   rw [h1, Nat.sub_sub]
 
-/-- The closed form of `A(n, 1)` without truncated subtraction: `A(n, 1) + n + 1 = 2 ^ n`. -/
+/-- The closed form of $`A(n, 1)` without truncated subtraction: $`A(n, 1) + n + 1 = 2^n`. -/
 theorem eulerianNumber_one_right_add_add_one (n : ℕ) : eulerianNumber n 1 + n + 1 = 2 ^ n := by
   have h : n + 1 ≤ 2 ^ n := Nat.lt_two_pow_self
   rw [eulerianNumber_one_right]
   omega
 
 /-- The alternating sums of the explicit formula satisfy the Eulerian recurrence; this is the
-inductive step of `TauCeti.cast_eulerianNumber_eq_sum`. -/
+inductive step of {forward}`TauCeti.cast_eulerianNumber_eq_sum`. -/
 private lemma sum_neg_one_pow_mul_choose_mul_pow_succ (n m : ℕ) :
     ∑ j ∈ range (m + 1), (-1) ^ j * ((n + 1 + 1).choose j : ℤ) * ((m : ℤ) + 1 - j) ^ (n + 1) =
       (m + 1) * ∑ j ∈ range (m + 1), (-1) ^ j * ((n + 1).choose j : ℤ) * ((m : ℤ) + 1 - j) ^ n +
@@ -724,8 +739,8 @@ private lemma sum_neg_one_pow_mul_choose_mul_pow_succ (n m : ℕ) :
   ring
 
 /-- The alternating-sum formula for the Eulerian numbers:
-`A(n, q) = ∑ j ∈ Finset.range (q + 1), (-1) ^ j * Nat.choose (n + 1) j * (q + 1 - j) ^ n`,
-computed in `ℤ`. -/
+$`A(n, q) = \sum_{j = 0}^{q} (-1)^j \binom{n + 1}{j} (q + 1 - j)^n`,
+computed in $`\mathbb{Z}`. -/
 theorem cast_eulerianNumber_eq_sum (n q : ℕ) :
     (eulerianNumber n q : ℤ) =
       ∑ j ∈ range (q + 1), (-1) ^ j * ((n + 1).choose j : ℤ) * ((q : ℤ) + 1 - j) ^ n := by
@@ -754,20 +769,20 @@ theorem cast_eulerianNumber_eq_sum (n q : ℕ) :
       push_cast
       linear_combination -hsum
 
-/-- `8 (n + 1) ≤ 2ⁿ` for `n ≥ 6`. -/
+/-- $`8 (n + 1) \le 2^n` for $`n \ge 6`. -/
 private theorem eight_mul_add_one_le_two_pow {n : ℕ} (hn : 6 ≤ n) : 8 * (n + 1) ≤ 2 ^ n := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
   | succ m _ ih => rw [pow_succ]; omega
 
-/-- `7 · 2ⁿ ≤ 8 A(n, 1)` for `n ≥ 6`: `A(n, 1)` is at least `7 / 8` of `2ⁿ`. -/
+/-- $`7 \cdot 2^n \le 8 A(n, 1)` for $`n \ge 6`: $`A(n, 1)` is at least $`7 / 8` of $`2^n`. -/
 theorem seven_mul_two_pow_le_eight_mul_eulerianNumber_one_right {n : ℕ} (hn : 6 ≤ n) :
     7 * 2 ^ n ≤ 8 * eulerianNumber n 1 := by
   have h8 := eight_mul_add_one_le_two_pow hn
   rw [eulerianNumber_one_right]
   omega
 
-/-- An Eulerian number `A(n, q)` is positive if and only if `q ≤ n - 1`. -/
+/-- An Eulerian number $`A(n, q)` is positive if and only if $`q \le n - 1`. -/
 @[simp]
 theorem eulerianNumber_pos_iff {n q : ℕ} : 0 < eulerianNumber n q ↔ q ≤ n - 1 := by
   refine ⟨fun hpos => ?_, fun hle => ?_⟩
@@ -788,17 +803,17 @@ theorem eulerianNumber_pos_iff {n q : ℕ} : 0 < eulerianNumber n q ↔ q ≤ n 
         have hnk : 0 < n - k := by omega
         positivity
 
-/-- An Eulerian number `A(n, q)` vanishes if and only if `n - 1 < q`. -/
+/-- An Eulerian number $`A(n, q)` vanishes if and only if $`n - 1 < q`. -/
 @[simp]
 theorem eulerianNumber_eq_zero_iff {n q : ℕ} : eulerianNumber n q = 0 ↔ n - 1 < q := by
   have h := @eulerianNumber_pos_iff n q
   omega
 
-/-- For `q < n`, the Eulerian number `A(n, q)` is positive. -/
+/-- For $`q < n`, the Eulerian number $`A(n, q)` is positive. -/
 theorem eulerianNumber_pos_of_lt {n q : ℕ} (hq : q < n) : 0 < eulerianNumber n q :=
   eulerianNumber_pos_iff.2 (by omega)
 
-/-- For `1 ≤ q ≤ n - 2`, the Eulerian number `A(n, q)` is at least `2`. -/
+/-- For $`1 \le q \le n - 2`, the Eulerian number $`A(n, q)` is at least $`2`. -/
 theorem two_le_eulerianNumber {n q : ℕ} (hq : 1 ≤ q) (hqn : q + 2 ≤ n) :
     2 ≤ eulerianNumber n q := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
@@ -811,7 +826,7 @@ theorem two_le_eulerianNumber {n q : ℕ} (hq : 1 ≤ q) (hqn : q + 2 ≤ n) :
     _ ≤ _ := Nat.le_add_right _ _
 
 /-- Unimodality on the rising half of each Eulerian row:
-`A(n, q) ≤ A(n, q + 1)` whenever `2 * (q + 1) ≤ n`. -/
+$`A(n, q) \le A(n, q + 1)` whenever $`2 \cdot (q + 1) \le n`. -/
 theorem eulerianNumber_le_succ_of_two_mul_le {n q : ℕ} (hq : 2 * (q + 1) ≤ n) :
     eulerianNumber n q ≤ eulerianNumber n (q + 1) := by
   induction n generalizing q with
@@ -835,7 +850,7 @@ theorem eulerianNumber_le_succ_of_two_mul_le {n q : ℕ} (hq : 2 * (q + 1) ≤ n
         nlinarith
 
 /-- Monotonicity on the rising half of an Eulerian row:
-`A(n, i) ≤ A(n, j)` whenever `i ≤ j` and `2 * j ≤ n`. -/
+$`A(n, i) \le A(n, j)` whenever $`i \le j` and $`2 \cdot j \le n`. -/
 theorem eulerianNumber_le_of_le_of_two_mul_le {n i j : ℕ} (hij : i ≤ j) (hj : 2 * j ≤ n) :
     eulerianNumber n i ≤ eulerianNumber n j := by
   induction j with
@@ -848,7 +863,7 @@ theorem eulerianNumber_le_of_le_of_two_mul_le {n i j : ℕ} (hij : i ≤ j) (hj 
     · exact (ih (by omega) (by omega)).trans (eulerianNumber_le_succ_of_two_mul_le hj)
 
 /-- Monotonicity on the falling half of an Eulerian row:
-`A(n, j) ≤ A(n, i)` whenever `i ≤ j` and `n ≤ 2 * i + 2`. -/
+$`A(n, j) \le A(n, i)` whenever $`i \le j` and $`n \le 2 \cdot i + 2`. -/
 theorem eulerianNumber_le_of_le_of_le_two_mul_add_two {n i j : ℕ} (hij : i ≤ j)
     (hi : n ≤ 2 * i + 2) : eulerianNumber n j ≤ eulerianNumber n i := by
   by_cases hjn : j < n
@@ -863,7 +878,7 @@ theorem eulerianNumber_le_of_le_of_le_two_mul_add_two {n i j : ℕ} (hij : i ≤
     · rw [eulerianNumber_eq_zero_of_sub_one_lt (by omega)]
       exact Nat.zero_le _
 
-/-- Exponential upper bound `A(n, q) ≤ (q + 1) ^ n`. -/
+/-- Exponential upper bound $`A(n, q) \le (q + 1)^n`. -/
 theorem eulerianNumber_le_add_one_pow (n q : ℕ) : eulerianNumber n q ≤ (q + 1) ^ n := by
   rw [add_one_pow_eq_sum_eulerianNumber_mul_choose n q]
   have hmem : q ∈ Finset.range (q + 1) := Finset.mem_range.2 (Nat.lt_succ_self q)
@@ -872,12 +887,12 @@ theorem eulerianNumber_le_add_one_pow (n q : ℕ) : eulerianNumber n q ≤ (q + 
     (fun _ _ => Nat.zero_le _) hmem
   simpa using hle
 
-/-- Factorial upper bound `A(n, q) ≤ n!`. -/
+/-- Factorial upper bound $`A(n, q) \le n!`. -/
 theorem eulerianNumber_le_factorial (n q : ℕ) : eulerianNumber n q ≤ Nat.factorial n := by
   rw [eulerianNumber_def]
   exact (Finset.card_filter_le Finset.univ _).trans_eq (by simp [Fintype.card_perm])
 
-/-- Natural-number lower bound `(q + 1) ^ n ≤ (n + 1) * q ^ n + A(n, q)`. -/
+/-- Natural-number lower bound $`(q + 1)^n \le (n + 1) \cdot q^n + A(n, q)`. -/
 theorem add_one_pow_le_add_eulerianNumber (n q : ℕ) :
     (q + 1) ^ n ≤ (n + 1) * q ^ n + eulerianNumber n q := by
   cases q with
@@ -903,7 +918,7 @@ theorem add_one_pow_le_add_eulerianNumber (n q : ℕ) :
         refine Finset.sum_congr rfl fun j _ => by ring
       _ = (n + 1) * (q + 1) ^ n := by rw [← add_one_pow_eq_sum_eulerianNumber_mul_choose n q]
 
-/-- Integer lower bound `(q + 1) ^ n - (n + 1) * q ^ n ≤ A(n, q)`. -/
+/-- Integer lower bound $`(q + 1)^n - (n + 1) \cdot q^n \le A(n, q)`. -/
 theorem sub_le_eulerianNumber (n q : ℕ) :
     ((q + 1 : ℤ) ^ n - (n + 1 : ℤ) * (q : ℤ) ^ n) ≤ (eulerianNumber n q : ℤ) := by
   have h : ((q + 1 : ℕ) ^ n : ℤ) ≤ (((n + 1) * q ^ n + eulerianNumber n q : ℕ) : ℤ) :=
@@ -912,7 +927,7 @@ theorem sub_le_eulerianNumber (n q : ℕ) :
   linarith
 
 /-- The coefficients of the Eulerian polynomials satisfy the Eulerian recurrence:
-`[X ^ (k + 1)] A_{n + 1} = (k + 2) [X ^ (k + 1)] A_n + (n - k) [X ^ k] A_n`. -/
+$`[X^{k + 1}] A_{n + 1} = (k + 2) [X^{k + 1}] A_n + (n - k) [X^k] A_n`. -/
 private theorem coeff_eulerianPolynomial_succ_succ (n k : ℕ) :
     (eulerianPolynomial (n + 1)).coeff (k + 1) =
       (k + 2 : ℤ) * (eulerianPolynomial n).coeff (k + 1) +
@@ -926,7 +941,8 @@ private theorem coeff_eulerianPolynomial_succ_succ (n k : ℕ) :
     Polynomial.coeff_X_mul_derivative]
   ring
 
-/-- The `q`-th coefficient of `TauCeti.eulerianPolynomial n` is `eulerianNumber n q`. -/
+/-- The {lean}`q`-th coefficient of {lean}`TauCeti.eulerianPolynomial n` is
+{lean}`eulerianNumber n q`. -/
 @[simp]
 theorem coeff_eulerianPolynomial (n q : ℕ) :
     (eulerianPolynomial n).coeff q = (eulerianNumber n q : ℤ) := by
@@ -949,7 +965,8 @@ theorem coeff_eulerianPolynomial (n q : ℕ) :
         have hnk : n - k = 0 := by omega
         simp [hzero, hnk]
 
-/-- Expansion of `TauCeti.eulerianPolynomial n` in terms of `eulerianNumber n q`. -/
+/-- Expansion of {lean}`TauCeti.eulerianPolynomial n` in terms of
+{forward_lean}`eulerianNumber n q`. -/
 theorem eulerianPolynomial_eq_sum (n : ℕ) :
     eulerianPolynomial n =
       ∑ q ∈ Finset.range (n + 1), Polynomial.C (eulerianNumber n q : ℤ) * Polynomial.X ^ q := by
@@ -959,7 +976,7 @@ theorem eulerianPolynomial_eq_sum (n : ℕ) :
   simpa [coeff_eulerianPolynomial] using
     (eulerianPolynomial n).as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le hdeg)
 
-/-- The Eulerian polynomial `TauCeti.eulerianPolynomial n` has degree `n - 1`. -/
+/-- The Eulerian polynomial {lean}`TauCeti.eulerianPolynomial n` has degree $`n - 1`. -/
 @[simp]
 theorem natDegree_eulerianPolynomial (n : ℕ) : (eulerianPolynomial n).natDegree = n - 1 := by
   refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero ?_ ?_
@@ -968,8 +985,8 @@ theorem natDegree_eulerianPolynomial (n : ℕ) : (eulerianPolynomial n).natDegre
   · rw [coeff_eulerianPolynomial]
     exact_mod_cast (eulerianNumber_pos_iff.2 le_rfl).ne'
 
-/-- The Eulerian polynomial `TauCeti.eulerianPolynomial n` is monic: its top coefficient is
-`A(n, n - 1) = 1`. -/
+/-- The Eulerian polynomial {lean}`TauCeti.eulerianPolynomial n` is monic: its top coefficient is
+$`A(n, n - 1) = 1`. -/
 theorem monic_eulerianPolynomial (n : ℕ) : (eulerianPolynomial n).Monic := by
   have h : eulerianNumber n (n - 1) = 1 := by
     rcases Nat.eq_zero_or_pos n with rfl | hn

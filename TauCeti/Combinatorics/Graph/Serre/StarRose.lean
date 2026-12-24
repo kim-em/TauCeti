@@ -9,57 +9,78 @@ public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The star of a rose
 
-For types `ι` and `X`, the Serre graph `SerreGraph.starRose ι X` has a central vertex, one further
-vertex for each `i : ι` joined to the center by one edge (a *spoke*), and one loop at the center
-for each `x : X` (a *petal*). With the group `Gᵢ` at the tip of the spoke `i` and trivial groups
-elsewhere, it is the graph of groups of a free product `G₁ ∗ ⋯ ∗ G_p ∗ F_q` drawn by Guirardel and
-Levitt (`ι` has `p` elements and `X` has `q`). The spokes form its only spanning tree and the
-petals are the remaining edges; the orientation `starRoseOrientation` chooses the dart of each
-spoke leaving the center and one dart of each petal.
+For types $`\iota` and $`X`, the Serre graph
+{forward_lean (ns := TauCeti.SerreGraph.starRose)}`SerreGraph.starRose ι X` has a central vertex,
+one further vertex for each $`i : \iota` joined to the center by one edge (a _spoke_), and one loop
+at the center for each $`x : X` (a _petal_). With the group $`G_i` at the tip of the spoke $`i` and
+trivial groups elsewhere, it is the graph of groups of a free product $`G_1 * \cdots * G_p * F_q`
+drawn by Guirardel and Levitt ($`\iota` has $`p` elements and $`X` has $`q`). The spokes form its
+only spanning tree and the petals are the remaining edges; the orientation
+{forward (full := TauCeti.SerreGraph.starRoseOrientation)}`starRoseOrientation` chooses the dart of
+each spoke leaving the center and one dart of each petal.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.starRose`: the graph, with its vertices `starRose.center`, `starRose.tip i`
-  and its darts `starRose.spoke i`, `starRose.petal x`.
-* `TauCeti.SerreGraph.starRoseGeomEdgeEquiv`: the geometric edges are indexed by `ι ⊕ X`.
-* `TauCeti.SerreGraph.starRoseSpokes`: the darts of the spokes.
-* `TauCeti.SerreGraph.starRoseTree`: the spanning tree formed by the spokes.
-* `TauCeti.SerreGraph.starRoseOrientation`: the orientation by the darts leaving the center along
-  a spoke and one dart of each petal.
-* `TauCeti.SerreGraph.starRose.petalEquiv`: the petals are the darts of `starRoseOrientation`
-  outside the spokes.
+* {forward}`TauCeti.SerreGraph.starRose`: the graph, with its vertices
+  {forward (full := TauCeti.SerreGraph.starRose.center)}`starRose.center`,
+  {forward_lean (ns := TauCeti.SerreGraph.starRose)}`starRose.tip i` and its darts
+  {forward_lean (ns := TauCeti.SerreGraph.starRose)}`starRose.spoke i`,
+  {forward_lean (ns := TauCeti.SerreGraph.starRose)}`starRose.petal x`.
+* {forward}`TauCeti.SerreGraph.starRoseGeomEdgeEquiv`: the geometric edges are indexed by
+  $`\iota \oplus X`.
+* {forward}`TauCeti.SerreGraph.starRoseSpokes`: the darts of the spokes.
+* {forward}`TauCeti.SerreGraph.starRoseTree`: the spanning tree formed by the spokes.
+* {forward}`TauCeti.SerreGraph.starRoseOrientation`: the orientation by the darts leaving the center
+  along a spoke and one dart of each petal.
+* {forward}`TauCeti.SerreGraph.starRose.petalEquiv`: the petals are the darts of
+  {forward (full := TauCeti.SerreGraph.starRoseOrientation)}`starRoseOrientation` outside the
+  spokes.
 
 ## Main results
 
-* `TauCeti.SerreGraph.starRose.dart_cases`: every dart is a spoke, a petal, or the reverse of one.
-* `TauCeti.SerreGraph.isTree_restrict_starRoseSpokes`: the spokes form a tree on all vertices.
-* the instance `Unique (starRose ι X).SpanningTree`: the spokes form the only spanning tree.
-* `TauCeti.SerreGraph.starRose_connected`: the star of a rose is connected.
-* `TauCeti.SerreGraph.isOrientation_starRoseOrientation`: the darts leaving the center along a
-  spoke, together with one dart of each petal, form an orientation.
-* `TauCeti.SerreGraph.starRoseOrientation_diff_starRoseSpokes`: the darts of this orientation
-  outside the spokes are the petals.
+* {forward}`TauCeti.SerreGraph.starRose.dart_cases`: every dart is a spoke, a petal, or the reverse
+  of one.
+* {forward}`TauCeti.SerreGraph.isTree_restrict_starRoseSpokes`: the spokes form a tree on all
+  vertices.
+* the instance
+  {forward_lean (ns := TauCeti.SerreGraph.starRose)}`Unique (starRose ι X).SpanningTree`: the spokes
+  form the only spanning tree.
+* {forward}`TauCeti.SerreGraph.starRose_connected`: the star of a rose is connected.
+* {forward}`TauCeti.SerreGraph.isOrientation_starRoseOrientation`: the darts leaving the center
+  along a spoke, together with one dart of each petal, form an orientation.
+* {forward}`TauCeti.SerreGraph.starRoseOrientation_diff_starRoseSpokes`: the darts of this
+  orientation outside the spokes are the petals.
 
 ## Implementation notes
 
-The vertices are `Option ι` and the darts `(ι ⊕ X) × Bool`, the dart `(a, true)` being the one
-chosen by the orientation, as for `rose`. The graph and its named vertices and darts are exposed,
-so that a family indexed by the vertices, such as the vertex groups of a graph of groups, can be
-defined by cases and reduces at `starRose.center` and `starRose.tip i`. Vertices should be written
-with these names rather than as `none` or `some i`: the type `(starRose ι X).V` is not unfolded
-to `Option ι` by instance search or by `simp`, which is why its instances are declared here.
-Darts are likewise handled through their names: `starRose.dart_cases` and the `simp` lemmas on
-`starRose.spoke`, `starRose.petal` and their reverses stand in for the coordinates of a dart.
+The vertices are {forward_lean}`Option ι` and the darts {forward_lean}`(ι ⊕ X) × Bool`, the dart
+{forward_lean}`(a, true)` being the one chosen by the orientation, as for
+{forward_lean (ns := TauCeti.SerreGraph.starRose)}`rose`. The graph and its named vertices and darts
+are exposed, so that a family indexed by the vertices, such as the vertex groups of a graph of
+groups, can be defined by cases and reduces at
+{forward (full := TauCeti.SerreGraph.starRose.center)}`starRose.center` and
+{forward_lean (ns := TauCeti.SerreGraph.starRose)}`starRose.tip i`. Vertices should be written with
+these names rather than as {name}`none` or {forward_lean}`some i`: the type
+{forward_lean (ns := TauCeti.SerreGraph.starRose)}`(starRose ι X).V` is not unfolded to
+{forward_lean}`Option ι` by instance search or by {tactic}`simp`, which is why its instances are
+declared here. Darts are likewise handled through their names:
+{forward (full := TauCeti.SerreGraph.starRose.dart_cases)}`starRose.dart_cases` and the
+{tactic}`simp` lemmas on {forward (full := TauCeti.SerreGraph.starRose.spoke)}`starRose.spoke`,
+{forward (full := TauCeti.SerreGraph.starRose.petal)}`starRose.petal` and their reverses stand in
+for the coordinates of a dart.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), Introduction,
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), Introduction,
   Figure 1, and §3.2.
-* J.-P. Serre, *Trees*, Chapter I, §2.3.
+* J.-P. Serre, _Trees_, Chapter I, §2.3.
 -/
 
 public section
@@ -68,9 +89,9 @@ universe u v
 
 namespace TauCeti.SerreGraph
 
-/-- The star of a rose: a central vertex `none`, a vertex `some i` joined to the center by one
-edge for each `i : ι`, and a loop at the center for each `x : X`. The dart `(Sum.inl i, true)`
-goes from the center to `some i`. -/
+/-- The star of a rose: a central vertex {name}`none`, a vertex {forward_lean}`some i` joined to the
+center by one edge for each $`i : \iota`, and a loop at the center for each $`x : X`. The dart
+{forward_lean}`(Sum.inl i, true)` goes from the center to {forward_lean}`some i`. -/
 @[expose] def starRose (ι : Type u) (X : Type v) : SerreGraph.{u, max u v} where
   V := Option ι
   E := (ι ⊕ X) × Bool
@@ -83,17 +104,17 @@ goes from the center to `some i`. -/
 
 variable (ι : Type u) (X : Type v)
 
-/-- The vertices of the star of a rose have decidable equality when `ι` does. -/
+/-- The vertices of the star of a rose have decidable equality when {lean}`ι` does. -/
 instance [DecidableEq ι] : DecidableEq (starRose ι X).V := inferInstanceAs (DecidableEq (Option ι))
 
-/-- The darts of the star of a rose have decidable equality when `ι` and `X` do. -/
+/-- The darts of the star of a rose have decidable equality when {lean}`ι` and {lean}`X` do. -/
 instance [DecidableEq ι] [DecidableEq X] : DecidableEq (starRose ι X).E :=
   inferInstanceAs (DecidableEq ((ι ⊕ X) × Bool))
 
-/-- The star of a rose has finitely many vertices when `ι` is finite. -/
+/-- The star of a rose has finitely many vertices when {lean}`ι` is finite. -/
 instance [Finite ι] : Finite (starRose ι X).V := inferInstanceAs (Finite (Option ι))
 
-/-- The star of a rose has finitely many darts when `ι` and `X` are finite. -/
+/-- The star of a rose has finitely many darts when {lean}`ι` and {lean}`X` are finite. -/
 instance [Finite ι] [Finite X] : Finite (starRose ι X).E :=
   inferInstanceAs (Finite ((ι ⊕ X) × Bool))
 
@@ -101,15 +122,16 @@ instance [Finite ι] [Finite X] : Finite (starRose ι X).E :=
 @[expose] def starRose.center : (starRose ι X).V := none
 
 variable {ι} in
-/-- The vertex of the star of a rose at the end of the spoke `i`. -/
+/-- The vertex of the star of a rose at the end of the spoke {lean}`i`. -/
 @[expose] def starRose.tip (i : ι) : (starRose ι X).V := some i
 
 variable {ι} in
-/-- The spoke of the star of a rose from the center to the vertex `tip i`. -/
+/-- The spoke of the star of a rose from the center to the vertex
+{forward_lean (ns := TauCeti.SerreGraph.starRose)}`tip i`. -/
 @[expose] def starRose.spoke (i : ι) : (starRose ι X).E := (.inl i, true)
 
 variable {X} in
-/-- The dart of the petal `x` of the star of a rose chosen by the orientation. -/
+/-- The dart of the petal {lean}`x` of the star of a rose chosen by the orientation. -/
 @[expose] def starRose.petal (x : X) : (starRose ι X).E := (.inr x, true)
 
 variable {ι X}
@@ -119,7 +141,7 @@ theorem starRose.eq_center_or_eq_tip (a : (starRose ι X).V) :
     a = starRose.center ι X ∨ ∃ i, a = starRose.tip X i :=
   Option.eq_none_or_eq_some a
 
-/-- Distinct elements of `ι` give distinct tips. -/
+/-- Distinct elements of {lean}`ι` give distinct tips. -/
 theorem starRose.tip_injective : Function.Injective (starRose.tip X : ι → (starRose ι X).V) :=
   Option.some_injective ι
 
@@ -142,7 +164,7 @@ theorem starRose.tip_injective : Function.Injective (starRose.tip X : ι → (st
   obtain ⟨i | x, _ | _⟩ := e
   exacts [rev_spoke i, spoke i, rev_petal x, petal x]
 
-/-- Distinct elements of `ι` give distinct spokes. -/
+/-- Distinct elements of {lean}`ι` give distinct spokes. -/
 theorem starRose.spoke_injective :
     Function.Injective (starRose.spoke X : ι → (starRose ι X).E) :=
   fun _ _ h => Sum.inl_injective (congrArg Prod.fst h)
@@ -150,7 +172,7 @@ theorem starRose.spoke_injective :
 @[simp] theorem starRose.spoke_inj {i j : ι} : starRose.spoke X i = starRose.spoke X j ↔ i = j :=
   starRose.spoke_injective.eq_iff
 
-/-- Distinct elements of `X` give distinct petals. -/
+/-- Distinct elements of {lean}`X` give distinct petals. -/
 theorem starRose.petal_injective :
     Function.Injective (starRose.petal ι : X → (starRose ι X).E) :=
   fun _ _ h => Sum.inr_injective (congrArg Prod.fst h)
@@ -200,12 +222,12 @@ theorem starRose.petal_injective :
 @[simp] theorem starRose_tgt_petal (x : X) :
     (starRose ι X).tgt (starRose.petal ι x) = starRose.center ι X := (rfl)
 
-/-- The only dart ending at the tip `i` is the spoke `i`. -/
+/-- The only dart ending at the tip {lean}`i` is the spoke {lean}`i`. -/
 @[simp] theorem starRose_tgt_eq_tip_iff {e : (starRose ι X).E} {i : ι} :
     (starRose ι X).tgt e = starRose.tip X i ↔ e = starRose.spoke X i := by
   cases e using starRose.dart_cases <;> simp
 
-/-- The only dart starting at the tip `i` is the reverse of the spoke `i`. -/
+/-- The only dart starting at the tip {lean}`i` is the reverse of the spoke {lean}`i`. -/
 @[simp] theorem starRose_src_eq_tip_iff {e : (starRose ι X).E} {i : ι} :
     (starRose ι X).src e = starRose.tip X i ↔ e = (starRose ι X).rev (starRose.spoke X i) := by
   cases e using starRose.dart_cases <;> simp [(starRose ι X).rev_injective.eq_iff]

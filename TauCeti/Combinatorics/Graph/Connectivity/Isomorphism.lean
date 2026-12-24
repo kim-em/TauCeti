@@ -13,6 +13,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Isomorphism
 public import TauCeti.Combinatorics.Graph.Simple
 
+set_option doc.verso true
+
 /-!
 # Isomorphism invariance of multigraph connectivity
 
@@ -33,9 +35,9 @@ component to the component with the transported vertices and edges. Hence it pre
 connectedness and the component count.
 
 The set transport is stated on the ambient vertex and edge types because Mathlib's
-`Graph.edgeCut`, `Graph.IsEdgeCut`, and `Graph.IsBond` use ambient sets. Elements outside the
-actual carrier are discarded. On subsets of the actual carrier, transport along the inverse
-isomorphism is an exact inverse.
+{name}`Graph.edgeCut`, {name}`Graph.IsEdgeCut`, and {name}`Graph.IsBond` use ambient sets. Elements
+outside the actual carrier are discarded. On subsets of the actual carrier, transport along the
+inverse isomorphism is an exact inverse.
 -/
 
 public section
@@ -61,7 +63,7 @@ theorem edgeEquiv_mem_edgeCut_mapVertexSet_iff (f : Iso G H) (S : Set α)
   rw [(f.map_isLink hxy).mem_edgeCut_iff, hxy.mem_edgeCut_iff]
   simp
 
-/-! ### Cut capacities -/
+/-! ## Cut capacities -/
 
 /-- A graph isomorphism preserves the capacity of every cut once the edge capacities are
 relabelled along it. -/

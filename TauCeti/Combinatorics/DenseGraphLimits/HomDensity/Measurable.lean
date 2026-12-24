@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Basic
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities of a measurable family of graphons
 
-If a family of graphons `W t` depends jointly measurably on a parameter `t`, meaning that
-`(t, x, y) ↦ W t x y` is measurable, then each homomorphism density `t ↦ t(F, W t)` is a
-measurable parametric integral.
+If a family of graphons $`W t` depends jointly measurably on a parameter $`t`, meaning that
+$`(t, x, y) \mapsto W t x y` is measurable, then each homomorphism density $`t \mapsto t(F, W t)` is
+a measurable parametric integral.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.measurable_homDensity` — the homomorphism density of a jointly
+* {forward}`TauCeti.DenseGraphLimits.measurable_homDensity` — the homomorphism density of a jointly
   measurable family of graphons is measurable in the parameter.
 -/
 
@@ -34,7 +37,7 @@ namespace DenseGraphLimits
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   {T : Type*} [MeasurableSpace T]
 
-/-- **Homomorphism densities of a measurable family of graphons.** If a family of graphons depends
+/-- *Homomorphism densities of a measurable family of graphons.* If a family of graphons depends
 jointly measurably on a parameter, then so does the homomorphism density of every finite graph in
 it. -/
 theorem measurable_homDensity {V : Type*} [Fintype V] (F : SimpleGraph V) [DecidableRel F.Adj]

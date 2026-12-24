@@ -9,22 +9,26 @@ public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.Combinatorics.Enumerative.Partition.WeightedGenFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition congruences from the Cartier operator
 
-Over `ZMod p` for a prime `p`, write `Π = ∑ₙ p(n) Xⁿ` for the partition series
-(`Nat.Partition.partCountGenFun 1`) and `E` for the Euler product `∏_{n ≥ 1} (1 - Xⁿ)`. Since
-`Π E = 1` (`Nat.Partition.partCountGenFun_one_mul_pentagonalSeries`), `Π = Π^p E^{p-1}`,
-and `Π^p` is a series in `X^p`, so
-the Cartier operator extracting the coefficients at `p n + r` sends `Π` to `Π` times the
-extraction from `E^{p-1}` (`PowerSeries.cartier_pow_card_mul`).
-Hence `p` divides every `p(p n + r)` as soon as the coefficients of `E^{p-1}` at `p n + r` vanish
-modulo `p`. Ramanujan's congruences modulo `5` and `7` are instances.
+Over {forward_lean}`ZMod p` for a prime $`p`, write $`\Pi = \sum_n p(n) X^n` for the partition
+series ({lean}`Nat.Partition.partCountGenFun 1`) and $`E` for the Euler product
+$`\prod_{n \ge 1} (1 - X^n)`. Since $`\Pi E = 1`
+({name}`Nat.Partition.partCountGenFun_one_mul_pentagonalSeries`), $`\Pi = \Pi^p E^{p-1}`, and
+$`\Pi^p` is a series in $`X^p`, so the Cartier operator extracting the coefficients at $`p n + r`
+sends $`\Pi` to $`\Pi` times the extraction from $`E^{p-1}`
+({name}`PowerSeries.cartier_pow_card_mul`). Hence $`p` divides every $`p(p n + r)` as soon as the
+coefficients of $`E^{p-1}` at $`p n + r` vanish modulo $`p`. Ramanujan's congruences modulo $`5` and
+$`7` are instances.
 
 ## Main results
 
-* `TauCeti.dvd_card_partition_mul_add_of_cartier_eq_zero`: the criterion above.
+* {forward}`TauCeti.dvd_card_partition_mul_add_of_cartier_eq_zero`: the criterion above.
 -/
 
 public section
@@ -33,8 +37,8 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- If the coefficients of `E^{p-1}` at the exponents `p n + r` vanish over `ZMod p`, where `E` is
-the Euler product, then `p` divides every `p(p n + r)`. -/
+/-- If the coefficients of $`E^{p-1}` at the exponents $`p n + r` vanish over {lean}`ZMod p`, where
+$`E` is the Euler product, then {lean}`p` divides every $`p(p n + r)`. -/
 theorem dvd_card_partition_mul_add_of_cartier_eq_zero {p r : ℕ} [Fact p.Prime] (hr : r < p)
     (hE : cartier (ZMod p) p r (pentagonalSeries (ZMod p) ^ (p - 1)) = 0) (n : ℕ) :
     p ∣ Fintype.card (p * n + r).Partition := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Forest
 
+set_option doc.verso true
+
 /-!
 # Independence of forest incidence columns
 
@@ -22,8 +24,8 @@ the boundary with the indicator of the component containing its source.
 
 ## References
 
-* R. Diestel, *Graph Theory*, §1.9 (fundamental cycle bases).
-* A. Hatcher, *Algebraic Topology*, §2.2 (signed incidence boundaries).
+* R. Diestel, _Graph Theory_, §1.9 (fundamental cycle bases).
+* A. Hatcher, _Algebraic Topology_, §2.2 (signed incidence boundaries).
 -/
 
 public section

@@ -6,42 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Configuration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collinearity, Desarguesian and Pappian incidence structures
 
-An incidence structure is a type `P` of points, a type `L` of lines and a membership relation
-`p ∈ l`, as in Mathlib's `Configuration` API. A set of points is collinear
-(`Configuration.PlaneCollinear P L s`) when one line contains all of them.
+An incidence structure is a type $`P` of points, a type $`L` of lines and a membership relation
+$`p \in l`, as in Mathlib's {module}`Mathlib.Combinatorics.Configuration` API. A set of points is
+collinear ({forward}`Configuration.PlaneCollinear` of $`P`, $`L` and $`s`) when one line contains
+all of them.
 
-With this collinearity, `Configuration.IsDesarguesianPlane P L` and
-`Configuration.IsPappianPlane P L` say that Desargues' and Pappus' theorems hold in `(P, L)`, in
-the form in which `Projectivization.desargues` and `Projectivization.IsPappian` state them for
-the projective space of a module. An intersection point is never constructed: a meet of the
-lines `AB` and `A'B'` is any point `X` with `{A, B, X}` and `{A', B', X}` collinear, and "`AB`
-and `A'B'` lie on distinct lines" says that `{A, B, A', B'}` is not collinear. These are the
-properties compared by Hessenberg's theorem in an abstract projective plane
-(`Configuration.ProjectivePlane`), where Pappus' theorem implies Desargues' theorem.
+With this collinearity, {forward}`Configuration.IsDesarguesianPlane` and
+{forward}`Configuration.IsPappianPlane` of $`P` and $`L` say that Desargues' and Pappus' theorems
+hold in $`(P, L)`, in the form in which
+{name (scope := "TauCeti.LinearAlgebra.Projectivization.Desargues")}`Projectivization.desargues` and
+{name (scope := "TauCeti.LinearAlgebra.Projectivization.Pappus")}`Projectivization.IsPappian` state
+them for the projective space of a module. An intersection point is never constructed: a meet of the
+lines $`AB` and $`A'B'` is any point $`X` with $`\{A, B, X\}` and $`\{A', B', X\}` collinear, and
+"$`AB` and $`A'B'` lie on distinct lines" says that $`\{A, B, A', B'\}` is not collinear. These are
+the properties compared by Hessenberg's theorem in an abstract projective plane
+({name}`Configuration.ProjectivePlane`), where Pappus' theorem implies Desargues' theorem.
 
 ## Main definitions
 
-* `Configuration.PlaneCollinear`: a set of points lies on one line.
-* `Configuration.IsDesarguesianPlane`: two triangles in perspective from a point, with
+* {forward}`Configuration.PlaneCollinear`: a set of points lies on one line.
+* {forward}`Configuration.IsDesarguesianPlane`: two triangles in perspective from a point, with
   corresponding sides on distinct lines, are in perspective from a line.
-* `Configuration.IsPappianPlane`: for collinear triples `A, B, C` and `A', B', C'` whose cross
-  joins lie on distinct lines, the three cross meets are collinear.
+* {forward}`Configuration.IsPappianPlane`: for collinear triples $`A, B, C` and $`A', B', C'` whose
+  cross joins lie on distinct lines, the three cross meets are collinear.
 
 Each comes with its unfolding lemma. Collinearity of the empty set, of a point, of two distinct
-points and of an inserted point is described by `Configuration.planeCollinear_empty`,
-`Configuration.planeCollinear_singleton`, `Configuration.planeCollinear_pair` and
-`Configuration.planeCollinear_insert`, and the two configuration properties with an eliminator
-(`Configuration.IsDesarguesianPlane.planeCollinear`, `Configuration.IsPappianPlane.planeCollinear`).
+points and of an inserted point is described by {forward}`Configuration.planeCollinear_empty`,
+{forward}`Configuration.planeCollinear_singleton`, {forward}`Configuration.planeCollinear_pair` and
+{forward}`Configuration.planeCollinear_insert`, and the two configuration properties with an
+eliminator ({forward}`Configuration.IsDesarguesianPlane.planeCollinear`,
+{forward}`Configuration.IsPappianPlane.planeCollinear`).
 
 ## References
 
-* R. Hartshorne, *Foundations of Projective Geometry*, axioms P5 and P6 and Proposition 5.8.
-* A. Bordg, *Projective Geometry*, Archive of Formal Proofs, 2018, theories `Pappus_Property` and
-  `Pappus_Desargues`.
+* R. Hartshorne, _Foundations of Projective Geometry_, axioms P5 and P6 and Proposition 5.8.
+* A. Bordg, _Projective Geometry_, Archive of Formal Proofs, 2018, theories Pappus_Property and
+  Pappus_Desargues.
 -/
 
 public section
@@ -56,7 +63,7 @@ def PlaneCollinear (s : Set P) : Prop :=
   ∃ l : L, ∀ p ∈ s, p ∈ l
 
 variable {P L} in
-/-- The unfolding lemma of `PlaneCollinear`. -/
+/-- The unfolding lemma of {name}`PlaneCollinear`. -/
 theorem planeCollinear_def {s : Set P} : PlaneCollinear P L s ↔ ∃ l : L, ∀ p ∈ s, p ∈ l :=
   Iff.rfl
 
@@ -93,10 +100,10 @@ theorem planeCollinear_pair [HasLines P L] {p q : P} (h : p ≠ q) :
   planeCollinear_insert.2 ⟨HasLines.mkLine h, (HasLines.mkLine_ax h).1,
     fun _ hr => (Set.mem_singleton_iff.1 hr).symm ▸ (HasLines.mkLine_ax h).2⟩
 
-/-- Desargues' theorem holds in the incidence structure `(P, L)`: two triangles `A, B, C` and
-`A', B', C'` in perspective from a point `O`, whose corresponding sides lie on distinct lines,
-are in perspective from a line. Here `X`, `Y`, `Z` are meets of `AB` and `A'B'`, of `AC` and
-`A'C'`, of `BC` and `B'C'`. -/
+/-- Desargues' theorem holds in the incidence structure $`(P, L)`: two triangles $`A, B, C` and
+$`A', B', C'` in perspective from a point $`O`, whose corresponding sides lie on distinct lines,
+are in perspective from a line. Here $`X`, $`Y`, $`Z` are meets of $`AB` and $`A'B'`, of $`AC` and
+$`A'C'`, of $`BC` and $`B'C'`. -/
 def IsDesarguesianPlane : Prop :=
   ∀ O A B C A' B' C' X Y Z : P,
     ¬ PlaneCollinear P L {A, B, C} → ¬ PlaneCollinear P L {A', B', C'} →
@@ -109,9 +116,9 @@ def IsDesarguesianPlane : Prop :=
     PlaneCollinear P L {B, C, Z} → PlaneCollinear P L {B', C', Z} →
     PlaneCollinear P L {X, Y, Z}
 
-/-- Pappus' theorem holds in the incidence structure `(P, L)`: for collinear triples `A, B, C`
-and `A', B', C'` whose cross joins `AB'` and `A'B`, `AC'` and `A'C`, `BC'` and `B'C` lie on
-distinct lines, the three cross meets `X`, `Y`, `Z` are collinear. -/
+/-- Pappus' theorem holds in the incidence structure $`(P, L)`: for collinear triples $`A, B, C`
+and $`A', B', C'` whose cross joins $`AB'` and $`A'B`, $`AC'` and $`A'C`, $`BC'` and $`B'C` lie on
+distinct lines, the three cross meets $`X`, $`Y`, $`Z` are collinear. -/
 def IsPappianPlane : Prop :=
   ∀ A B C A' B' C' X Y Z : P,
     PlaneCollinear P L {A, B, C} → PlaneCollinear P L {A', B', C'} →
@@ -124,7 +131,7 @@ def IsPappianPlane : Prop :=
 
 variable {P L}
 
-/-- The unfolding lemma of `IsDesarguesianPlane`. -/
+/-- The unfolding lemma of {name}`IsDesarguesianPlane`. -/
 theorem isDesarguesianPlane_def : IsDesarguesianPlane P L ↔
     ∀ O A B C A' B' C' X Y Z : P,
       ¬ PlaneCollinear P L {A, B, C} → ¬ PlaneCollinear P L {A', B', C'} →
@@ -138,9 +145,9 @@ theorem isDesarguesianPlane_def : IsDesarguesianPlane P L ↔
       PlaneCollinear P L {X, Y, Z} :=
   Iff.rfl
 
-/-- Desargues' theorem in a Desarguesian incidence structure: the meets `X`, `Y`, `Z` of the
-corresponding sides of two triangles satisfying the hypotheses of `IsDesarguesianPlane` are
-collinear. -/
+/-- Desargues' theorem in a Desarguesian incidence structure: the meets {lean}`X`, {lean}`Y`,
+{lean}`Z` of the corresponding sides of two triangles satisfying the hypotheses of
+{name}`IsDesarguesianPlane` are collinear. -/
 theorem IsDesarguesianPlane.planeCollinear (h : IsDesarguesianPlane P L)
     {O A B C A' B' C' X Y Z : P}
     (hABC : ¬ PlaneCollinear P L {A, B, C}) (hABC' : ¬ PlaneCollinear P L {A', B', C'})
@@ -155,7 +162,7 @@ theorem IsDesarguesianPlane.planeCollinear (h : IsDesarguesianPlane P L)
   isDesarguesianPlane_def.1 h O A B C A' B' C' X Y Z hABC hABC' hOA hOB hOC hAB hAC hBC hX hX'
     hY hY' hZ hZ'
 
-/-- The unfolding lemma of `IsPappianPlane`. -/
+/-- The unfolding lemma of {name}`IsPappianPlane`. -/
 theorem isPappianPlane_def : IsPappianPlane P L ↔
     ∀ A B C A' B' C' X Y Z : P,
       PlaneCollinear P L {A, B, C} → PlaneCollinear P L {A', B', C'} →
@@ -167,8 +174,8 @@ theorem isPappianPlane_def : IsPappianPlane P L ↔
       PlaneCollinear P L {X, Y, Z} :=
   Iff.rfl
 
-/-- Pappus' theorem in a Pappian incidence structure: the cross meets `X`, `Y`, `Z` of a
-configuration satisfying the hypotheses of `IsPappianPlane` are collinear. -/
+/-- Pappus' theorem in a Pappian incidence structure: the cross meets {lean}`X`, {lean}`Y`,
+{lean}`Z` of a configuration satisfying the hypotheses of {name}`IsPappianPlane` are collinear. -/
 theorem IsPappianPlane.planeCollinear (h : IsPappianPlane P L) {A B C A' B' C' X Y Z : P}
     (hABC : PlaneCollinear P L {A, B, C}) (hABC' : PlaneCollinear P L {A', B', C'})
     (hAB : ¬ PlaneCollinear P L {A, B', A', B}) (hAC : ¬ PlaneCollinear P L {A, C', A', C})

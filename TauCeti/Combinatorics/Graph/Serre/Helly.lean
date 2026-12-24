@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Dist
 public import Mathlib.Data.Finset.Insert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Helly's theorem for subtrees
@@ -18,18 +21,21 @@ automorphisms of a tree, whose pairwise products are elliptic, fixes a vertex.
 
 The proof goes through shortest paths between two sets of vertices. In a preconnected graph, two
 nonempty sets of vertices are joined by a reduced path that meets the first set only at its start
-and the second only at its end (`SerreGraph.Preconnected.exists_isReduced_path`, in the file on
-distances).
-When the second set is convex, continuing such a path by a reduced path inside that set never
-backtracks (`SerreGraph.IsConvex.isReduced_comp`), so the end of the path lies on the reduced
-path from its start to every vertex of the convex set. For three pairwise intersecting convex
-sets, this puts the end of a shortest path from the intersection of the first two to the third in
-all three (`SerreGraph.IsTree.inter_inter_nonempty`); induction on the number of sets gives
-Helly's theorem (`SerreGraph.IsTree.helly_theorem`).
+and the second only at its end
+({name (full := TauCeti.SerreGraph.Preconnected.exists_isReduced_path)}`SerreGraph.Preconnected.exists_isReduced_path`,
+in the file on distances). When the second set is convex, continuing such a path by a reduced path
+inside that set never backtracks
+({name (full := TauCeti.SerreGraph.IsConvex.isReduced_comp)}`SerreGraph.IsConvex.isReduced_comp`),
+so the end of the path lies on the reduced path from its start to every vertex of the convex set.
+For three pairwise intersecting convex sets, this puts the end of a shortest path from the
+intersection of the first two to the third in all three
+({forward (full := TauCeti.SerreGraph.IsTree.inter_inter_nonempty)}`SerreGraph.IsTree.inter_inter_nonempty`);
+induction on the number of sets gives Helly's theorem
+({forward (full := TauCeti.SerreGraph.IsTree.helly_theorem)}`SerreGraph.IsTree.helly_theorem`).
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §6.5.
+* J.-P. Serre, _Trees_, Chapter I, §6.5.
 -/
 
 public section
@@ -60,7 +66,7 @@ theorem IsTree.inter_inter_nonempty (h : Γ.IsTree) {A B C : Set Γ.V} (hA : Γ.
         exact List.mem_append_left _ (List.mem_of_mem_getLast? hl))
   exact ⟨y, ⟨hnear A hA hx.1 hAC, hnear B hB hx.2 hBC⟩, hy⟩
 
-/-- **Helly's theorem for subtrees.** In a tree, finitely many pairwise intersecting convex sets
+/-- *Helly's theorem for subtrees.* In a tree, finitely many pairwise intersecting convex sets
 of vertices have a common vertex. -/
 theorem IsTree.helly_theorem (h : Γ.IsTree) {ι : Type*} {F : ι → Set Γ.V} {s : Finset ι}
     (h_convex : ∀ i ∈ s, Γ.IsConvex (F i))

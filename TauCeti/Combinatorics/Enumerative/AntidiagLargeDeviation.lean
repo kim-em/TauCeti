@@ -11,32 +11,36 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.Order.Antidiag.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tails for monomials of fixed multidegree
 
-Count a degree-`N` monomial uniformly among the exponent vectors supported on a nonempty finite
-set `s`. Its exponent at a fixed variable, divided by `N`, has mean `1 / #s`. The exact first
-two binomial moments give an exponential-moment bound with an explicit error of order `1 / N`.
+Count a degree-$`N` monomial uniformly among the exponent vectors supported on a nonempty finite
+set $`s`. Its exponent at a fixed variable, divided by $`N`, has mean $`1 / \#s`. The exact first
+two binomial moments give an exponential-moment bound with an explicit error of order $`1 / N`.
 Products of these bounds count multidegree monomials for which the sum of these normalized
 exponents is smaller than its mean. No passage to a continuous distribution is necessary.
 
-`Finset.card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_le_mul_exp` is the finite-degree
-Chernoff bound. `Finset.card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le`
-evaluates it at `l = #s * (#s + 1) * η / 2`, the minimizer of the leading,
-degree-independent quadratic term. The block degrees may differ, and their error is measured
-by the sum of their reciprocals.
-`Finset.exists_bound_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le`
-absorbs that error into any positive slack in the per-block exponent (rate) of the upper bound,
-and `Finset.exists_bound_mul_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_lt` turns a
-logarithmic budget `4 * log c < #s * (#s + 1) * η ^ 2 * card κ` into `c * #tail < #total`.
-Such bounds count the linear vanishing conditions in the construction of multihomogeneous
-auxiliary polynomials.
+{forward}`Finset.card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_le_mul_exp` is the
+finite-degree Chernoff bound.
+{forward}`Finset.card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le` evaluates it
+at $`l = \#s \cdot (\#s + 1) \cdot \eta / 2`, the minimizer of the leading, degree-independent
+quadratic term. The block degrees may differ, and their error is measured by the sum of their
+reciprocals.
+{forward}`Finset.exists_bound_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le`
+absorbs that error into any positive slack in the per-block exponent (rate) of the upper bound, and
+{forward}`Finset.exists_bound_mul_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_lt` turns a
+logarithmic budget $`4 \log c < \#s \cdot (\#s + 1) \cdot \eta^2 \cdot \operatorname{card} \kappa`
+into $`c \cdot \#\mathrm{tail} < \#\mathrm{total}`. Such bounds count the linear vanishing
+conditions in the construction of multihomogeneous auxiliary polynomials.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §7.5.14 and Lemma 7.5.15.
-  The proof uses the exact binomial moments from `TauCeti.Algebra.Order.Antidiag.Moments` in
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §7.5.14 and Lemma 7.5.15.
+  The proof uses the exact binomial moments from {module}`TauCeti.Algebra.Order.Antidiag.Moments` in
   place of a limiting volume computation.
 -/
 
@@ -48,8 +52,8 @@ namespace Finset
 
 variable {ι κ : Type*} [DecidableEq ι]
 
-/-- The exponential moment of a normalized exponent of a uniformly counted degree-`N`
-monomial. The last term is a finite-degree correction; there is no upper bound on `l`. -/
+/-- The exponential moment of a normalized exponent of a uniformly counted degree-{lean}`N`
+monomial. The last term is a finite-degree correction; there is no upper bound on {lean}`l`. -/
 theorem sum_finsuppAntidiag_exp_neg_mul_div_le (s : Finset ι) {i : ι} (hi : i ∈ s)
     {N : ℕ} (hN : 0 < N) {l : ℝ} (hl : 0 ≤ l) :
     ∑ f ∈ finsuppAntidiag s N, Real.exp (-l * (f i : ℝ) / N) ≤
@@ -136,9 +140,9 @@ theorem sum_piFinset_finsuppAntidiag_exp_neg_mul_sum_div_le [Fintype κ] [Decida
   simp only [sum_add_distrib, sum_const, nsmul_eq_mul, card_univ, ← mul_sum]
   ring
 
-/-- A finite-degree lower-tail bound for multidegree monomials. At a fixed variable `i`,
-count the block exponent families with normalized sum at most `t`, by exponential Markov.
-The estimate is valid for every nonnegative exponential parameter `l`. -/
+/-- A finite-degree lower-tail bound for multidegree monomials. At a fixed variable {lean}`i`,
+count the block exponent families with normalized sum at most {lean}`t`, by exponential Markov.
+The estimate is valid for every nonnegative exponential parameter {lean}`l`. -/
 theorem card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_le_mul_exp
     [Fintype κ] [DecidableEq κ]
     (s : Finset ι) {i : ι} (hi : i ∈ s) (d : κ → ℕ) (hd : ∀ h, 0 < d h)
@@ -170,10 +174,11 @@ theorem card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_le_mul_exp
   congr 2
   ring
 
-/-- The lower-tail estimate with `l = #s * (#s + 1) * η / 2`, the optimum of the leading,
-degree-independent quadratic, not of the full finite-degree bound. Writing `q = #s` and
-`m = card κ`, the leading exponent is `-q * (q + 1) * η² * m / 4`; the displayed
-reciprocal-degree term is the finite-degree correction. -/
+/-- The lower-tail estimate with {forward_lean}`l = #s * (#s + 1) * η / 2`, the optimum of the
+leading, degree-independent quadratic, not of the full finite-degree bound. Writing
+{forward_lean}`q = #s` and $`m = \operatorname{card} \kappa`, the leading exponent is
+$`-q \cdot (q + 1) \cdot \eta^2 \cdot m / 4`; the displayed reciprocal-degree term is the
+finite-degree correction. -/
 theorem card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le
     [Fintype κ] [DecidableEq κ]
     (s : Finset ι) {i : ι} (hi : i ∈ s) (d : κ → ℕ) (hd : ∀ h, 0 < d h)
@@ -191,10 +196,11 @@ theorem card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le
   field_simp
   ring
 
-/-- A lower bound `D` on every block degree makes the per-block reciprocal-degree error at most
-`ε`, bounding the total correction by `ε * Fintype.card κ`, uniformly in `i ∈ s` and `κ`.
-The exponent per block approaches `-s.card * (s.card + 1) * η ^ 2 / 4`, the large-degree
-exponent of the quadratic upper bound, without requiring all blocks to have the same degree. -/
+/-- A lower bound $`D` on every block degree makes the per-block reciprocal-degree error at most
+{lean}`ε`, bounding the total correction by $`\varepsilon \cdot \operatorname{card} \kappa`,
+uniformly in $`i \in s` and $`\kappa`. The exponent per block approaches
+{lean}`-s.card * (s.card + 1) * η ^ 2 / 4`, the large-degree exponent of the quadratic upper bound,
+without requiring all blocks to have the same degree. -/
 theorem exists_bound_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_sub_mul_le
     (s : Finset ι) {η ε : ℝ} (hη : 0 ≤ η) (hε : 0 < ε) :
     ∃ D : ℕ, 0 < D ∧ ∀ {κ : Type*} [Fintype κ] [DecidableEq κ] (d : κ → ℕ),
@@ -230,10 +236,10 @@ theorem exists_bound_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_div_s
   dsimp [C] at herror
   nlinarith only [herror]
 
-/-- Budgeted lower-tail count for multidegree monomials: if `c ≥ 0`, `η ≥ 0`, and
-`4 * Real.log c < s.card * (s.card + 1) * η ^ 2 * Fintype.card κ`, then for all sufficiently
-large block degrees `d`, the lower-tail filter scaled by `c` is strictly smaller than the full
-product of antidiagonals. -/
+/-- Budgeted lower-tail count for multidegree monomials: if $`c \ge 0`, $`\eta \ge 0`, and
+{lean}`4 * Real.log c < s.card * (s.card + 1) * η ^ 2 * Fintype.card κ`, then for all sufficiently
+large block degrees $`d`, the lower-tail filter scaled by {lean}`c` is strictly smaller than the
+full product of antidiagonals. -/
 theorem exists_bound_mul_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_lt
     [Fintype κ] [DecidableEq κ]
     (s : Finset ι) {c η : ℝ} (hc : 0 ≤ c) (hη : 0 ≤ η)

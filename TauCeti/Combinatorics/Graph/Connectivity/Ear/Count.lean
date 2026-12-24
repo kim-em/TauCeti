@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Counting ears in a multigraph ear decomposition
 
@@ -17,7 +19,7 @@ This file counts the open and closed ears displayed by a multigraph ear decompos
 counts partition the length of the decomposition and behave predictably under copying and adjoining
 an ear. In particular, an open ear decomposition has no displayed closed ears.
 
-The definitions follow the ear-decomposition conventions of R. Diestel, *Graph Theory*,
+The definitions follow the ear-decomposition conventions of R. Diestel, _Graph Theory_,
 Chapter 3, adapted to multigraphs by retaining edge identities.
 -/
 

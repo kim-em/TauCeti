@@ -10,15 +10,19 @@ public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Stability of top regularity under recoloring
 
-If at most an `η`-fraction of a polyad's supported triples are recolored, the density on a
-test carrying an `ε`-fraction of its support changes by at most `η / ε`; the density on the
-whole polyad changes by at most `η`. Consequently `(δ, r)`-top regularity survives with
-positive parameter `ε` whenever `δ + η + η / ε ≤ ε`. For positive `δ` and `0 ≤ η`, the parameter
-`δ + 2 * √η` suffices, independently of the rank and the number of top colors.
-More sharply, editing at most a `δ²`-fraction preserves top regularity with tolerance `2δ`.
+If at most an $`\eta`-fraction of a polyad's supported triples are recolored, the density on a test
+carrying an $`\varepsilon`-fraction of its support changes by at most $`\eta / \varepsilon`; the
+density on the whole polyad changes by at most $`\eta`. Consequently $`(\delta, r)`-top regularity
+survives with positive parameter $`\varepsilon` whenever
+$`\delta + \eta + \eta / \varepsilon \le \varepsilon`. For positive $`\delta` and $`0 \le \eta`, the
+parameter $`\delta + 2 \cdot \sqrt{\eta}` suffices, independently of the rank and the number of top
+colors. More sharply, editing at most a $`\delta^2`-fraction preserves top regularity with tolerance
+$`2\delta`.
 
 These estimates control the regularity error incurred by editing a coloring, including the
 cleanup and rebalancing steps in regular approximation arguments. All edit counts here count
@@ -26,7 +30,7 @@ role-ordered injective triples, just as the relative densities do; no factor of 
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -40,9 +44,9 @@ variable {κ κ₂ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
   {S : PairSkeleton3 κ₂ V} {P : Polyad3 S} {H H' : Colored3Graph κ V}
   {δ ε η : ℝ} {r : ℕ}
 
-/-- Top regularity survives recoloring at most an `η`-fraction of the polyad's support.
-The new threshold `ε` must absorb the old error, the change on the whole support, and the
-change on a test of relative size at least `ε`. The rank is unchanged. -/
+/-- Top regularity survives recoloring at most an {lean}`η`-fraction of the polyad's support.
+The new threshold {lean}`ε` must absorb the old error, the change on the whole support, and the
+change on a test of relative size at least {lean}`ε`. The rank is unchanged. -/
 theorem IsTopRegularOverPolyad.of_card_editedOn_le
     (h : H.IsTopRegularOverPolyad P δ r) (hε : 0 < ε) (hbudget : δ + η + η / ε ≤ ε)
     (hedit : (#(H.editedOn H' P.support) : ℝ) ≤ η * #P.support) :
@@ -81,8 +85,9 @@ theorem IsTopRegularOverPolyad.of_card_editedOn_le
       linarith
     _ ≤ ε := by rw [abs_sub_comm] at htest; linarith
 
-/-- A nonnegative edit fraction `η` worsens the regularity parameter by at most `2 * √η`,
-at any rank. The old parameter is positive; empty polyad supports are allowed. -/
+/-- A nonnegative edit fraction {lean}`η` worsens the regularity parameter by at most
+$`2 \cdot \sqrt{\eta}`, at any rank. The old parameter is positive; empty polyad supports are
+allowed. -/
 theorem IsTopRegularOverPolyad.of_card_editedOn_le_sqrt (h : H.IsTopRegularOverPolyad P δ r)
     (hδ : 0 < δ) (hη : 0 ≤ η)
     (hedit : (#(H.editedOn H' P.support) : ℝ) ≤ η * #P.support) :
@@ -101,8 +106,8 @@ theorem IsTopRegularOverPolyad.of_card_editedOn_le_sqrt (h : H.IsTopRegularOverP
       simpa using Real.sqrt_le_sqrt (le_of_not_ge hη₁)
     exact isTopRegularOverPolyad_of_one_le (H := H') (P := P) (r := r) (by linarith)
 
-/-- Editing at most a `δ²`-fraction of a polyad's supported ordered triples preserves its top
-regularity at every rank, with the tolerance doubled. No upper bound on `δ` is needed. -/
+/-- Editing at most a $`\delta^2`-fraction of a polyad's supported ordered triples preserves its top
+regularity at every rank, with the tolerance doubled. No upper bound on {lean}`δ` is needed. -/
 theorem IsTopRegularOverPolyad.of_card_editedOn_le_sq (h : H.IsTopRegularOverPolyad P δ r)
     (hδ : 0 < δ)
     (hedit : (#(H.editedOn H' P.support) : ℝ) ≤ δ ^ 2 * #P.support) :

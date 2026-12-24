@@ -12,36 +12,41 @@ import Mathlib.Data.Nat.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.Order.GroupWithZero.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A product inequality for Eulerian numbers
 
-Write `A(n, q) = TauCeti.eulerianNumber n q` for the descent-indexed Eulerian numbers. This file
-proves that for `3 ≤ r < n`,
+Write $`A(n, q) =` {forward_lean}`TauCeti.eulerianNumber n q` for the descent-indexed Eulerian
+numbers. This file proves that for $`3 \le r < n`,
 
-  `2 A(n, 3r - 2) < A(n, r - 1) (A(n, r - 1) - 1)`.
+  $`2 A(n, 3r - 2) < A(n, r - 1) (A(n, r - 1) - 1)`.
 
-This is Lemma C.4 of Lawrence and Sawin, which they use to rule out a gap of length `r ≥ 3`
-below the minimal occupied weight of an exterior-power realization of an Eulerian row; there the
-row entry `A(n, 3r - 2)` must be at least `A(n, r - 1) (A(n, r - 1) - 1) / 2`. The source states
-the range `3 ≤ r ≤ n - 2`; the inequality also holds at `r = n - 1`, where `A(n, 3r - 2) = 0`,
-and fails at `r = n`, where `A(n, n - 1) = 1`. It also fails at `r = 2`, for instance at `n = 9`.
+This is Lemma C.4 of Lawrence and Sawin, which they use to rule out a gap of length $`r \ge 3` below
+the minimal occupied weight of an exterior-power realization of an Eulerian row; there the row entry
+$`A(n, 3r - 2)` must be at least $`A(n, r - 1) (A(n, r - 1) - 1) / 2`. The source states the range
+$`3 \le r \le n - 2`; the inequality also holds at $`r = n - 1`, where $`A(n, 3r - 2) = 0`, and
+fails at $`r = n`, where $`A(n, n - 1) = 1`. It also fails at $`r = 2`, for instance at $`n = 9`.
 
 ## Main results
 
-* `TauCeti.two_mul_eulerianNumber_lt_eulerianNumber_mul_eulerianNumber_sub_one` — the product
-  inequality.
+* {forward}`TauCeti.two_mul_eulerianNumber_lt_eulerianNumber_mul_eulerianNumber_sub_one` — the
+  product inequality.
 
 ## Implementation notes
 
-Put `q = r - 1`, so that the claim reads `2 A(n, 3q + 1) < A(n, q) (A(n, q) - 1)`. If
-`n ≤ 3q + 1` the left side vanishes. For `n ≤ 80` the inequality is checked by evaluating the
-Eulerian rows with `TauCeti.eulerianRow`. For `n ≥ 81` let `u = ⌊√n⌋ + 1`. The lower bound
-`(q + 1)ⁿ ≤ (n + 1) qⁿ + A(n, q)` gives `(q + 1)ⁿ ≤ 2 A(n, q)` for every `q ≤ u`, because
-`((u + 1) / u)ⁿ ≥ 2 (n + 1)`. For `q ≤ u` this is compared with `A(n, 3q + 1) ≤ (3q + 2)ⁿ`, using
-`9 (3q + 2) ≤ 8 (q + 1)²`. For `q > u` unimodality gives `A(n, q) ≥ A(n, u) ≥ (u + 1)ⁿ / 2`, which
-is compared with `A(n, 3q + 1) ≤ n! ≤ nⁿ`, using `(u + 1)² > n + 2u`. Lawrence and Sawin argue the
-large-`n` case similarly, with a logarithmic threshold in place of `⌊√n⌋ + 1`.
+Put $`q = r - 1`, so that the claim reads $`2 A(n, 3q + 1) < A(n, q) (A(n, q) - 1)`. If
+$`n \le 3q + 1` the left side vanishes. For $`n \le 80` the inequality is checked by evaluating the
+Eulerian rows with {name}`TauCeti.eulerianRow`. For $`n \ge 81` let
+$`u = \lfloor\sqrt{n}\rfloor + 1`. The lower bound $`(q + 1)^n \le (n + 1) q^n + A(n, q)` gives
+$`(q + 1)^n \le 2 A(n, q)` for every $`q \le u`, because $`((u + 1) / u)^n \ge 2 (n + 1)`. For
+$`q \le u` this is compared with $`A(n, 3q + 1) \le (3q + 2)^n`, using
+$`9 (3q + 2) \le 8 (q + 1)^2`. For $`q > u` unimodality gives
+$`A(n, q) \ge A(n, u) \ge (u + 1)^n / 2`, which is compared with $`A(n, 3q + 1) \le n! \le n^n`,
+using $`(u + 1)^2 > n + 2u`. Lawrence and Sawin argue the large-$`n` case similarly, with a
+logarithmic threshold in place of $`\lfloor\sqrt{n}\rfloor + 1`.
 
 ## References
 
@@ -55,15 +60,15 @@ namespace TauCeti
 
 /-! ### Elementary estimates -/
 
-/-- If `2 (n + 1) qⁿ ≤ (q + 1)ⁿ`, the lower bound `(q + 1)ⁿ ≤ (n + 1) qⁿ + A(n, q)` gives
-`(q + 1)ⁿ ≤ 2 A(n, q)`. -/
+/-- If $`2 (n + 1) q^n \le (q + 1)^n`, the lower bound $`(q + 1)^n \le (n + 1) q^n + A(n, q)` gives
+$`(q + 1)^n \le 2 A(n, q)`. -/
 private lemma add_one_pow_le_two_mul_eulerianNumber {n q : ℕ}
     (h : 2 * (n + 1) * q ^ n ≤ (q + 1) ^ n) : (q + 1) ^ n ≤ 2 * eulerianNumber n q := by
   have := add_one_pow_le_add_eulerianNumber n q
   linarith
 
-/-- The hypothesis of `add_one_pow_le_two_mul_eulerianNumber` passes from `u` to every `q ≤ u`,
-since `(q + 1) / q ≥ (u + 1) / u`. -/
+/-- The hypothesis of {name}`add_one_pow_le_two_mul_eulerianNumber` passes from {lean}`u` to every
+$`q \le u`, since $`(q + 1) / q \ge (u + 1) / u`. -/
 private lemma two_mul_add_one_mul_pow_le_add_one_pow_of_le {n q u : ℕ} (hqu : q ≤ u)
     (h : 2 * (n + 1) * u ^ n ≤ (u + 1) ^ n) : 2 * (n + 1) * q ^ n ≤ (q + 1) ^ n := by
   rcases Nat.eq_zero_or_pos u with rfl | hu
@@ -77,8 +82,8 @@ private lemma two_mul_add_one_mul_pow_le_add_one_pow_of_le {n q u : ℕ} (hqu : 
     _ ≤ (u + 1) ^ n * q ^ n := Nat.mul_le_mul_right _ h
     _ ≤ (q + 1) ^ n * u ^ n := hm
 
-/-- If `X ≤ 2 A` and `8 B + 2 X < X²`, then `2 B < A (A - 1)`: the function `y ↦ y² - 2 y` is
-increasing for `y ≥ 1`. -/
+/-- If $`X \le 2 A` and $`8 B + 2 X < X^2`, then {lean}`2 * B < A * (A - 1)`: the function
+$`y \mapsto y^2 - 2 y` is increasing for $`y \ge 1`. -/
 private lemma two_mul_lt_mul_sub_one_of_le_two_mul {A B X : ℕ} (hX : X ≤ 2 * A)
     (h : 8 * B + 2 * X < X ^ 2) : 2 * B < A * (A - 1) := by
   have hX1 : 1 ≤ X := by
@@ -90,11 +95,11 @@ private lemma two_mul_lt_mul_sub_one_of_le_two_mul {A B X : ℕ} (hX : X ≤ 2 *
   -- `4 A (A - 1) - (X² - 2 X) = (2 A - X) (2 A + X - 2) ≥ 0`.
   nlinarith [mul_nonneg (sub_nonneg.2 hX) (by linarith : (0 : ℤ) ≤ 2 * A + X - 2)]
 
-/-! ### The large-`n` estimates -/
+/-! ### The large-$`n` estimates -/
 
-/-- For `n ≥ 81` and `u = ⌊√n⌋ + 1`, `2 (n + 1) uⁿ ≤ (u + 1)ⁿ`. Indeed `(u + 1)ᵘ ≥ 2 uᵘ` by
-Bernoulli's inequality and `n ≥ u (u - 2)`, so `((u + 1) / u)ⁿ ≥ 2 ^ (u - 2) ≥ 2 u² > 2 (n + 1)`
-once `u ≥ 10`. -/
+/-- For $`n \ge 81` and $`u = \lfloor\sqrt{n}\rfloor + 1`, $`2 (n + 1) u^n \le (u + 1)^n`. Indeed
+$`(u + 1)^u \ge 2 u^u` by Bernoulli's inequality and $`n \ge u (u - 2)`, so
+$`((u + 1) / u)^n \ge 2^{u - 2} \ge 2 u^2 > 2 (n + 1)` once $`u \ge 10`. -/
 private lemma two_mul_add_one_mul_pow_le_sqrt_add_two_pow {n : ℕ} (hn : 81 ≤ n) :
     2 * (n + 1) * (Nat.sqrt n + 1) ^ n ≤ (Nat.sqrt n + 2) ^ n := by
   -- Write `⌊√n⌋ = s + 1`, so that `u = s + 2` with `s ≥ 8`, `u s ≤ n` and `n < u²`.
@@ -139,8 +144,8 @@ private lemma two_mul_add_one_mul_pow_le_sqrt_add_two_pow {n : ℕ} (hn : 81 ≤
         Nat.mul_le_mul hP (Nat.pow_le_pow_left (by omega) j)
     _ = (s + 1 + 2) ^ ((s + 2) * s + j) := by rw [← pow_add]
 
-/-- For `q ≥ 2` and `n ≥ 24`, `8 (3q + 2)ⁿ + 2 (q + 1)ⁿ < (q + 1)²ⁿ`, from
-`9 (3q + 2) ≤ 8 (q + 1)²` and `16 · 8ⁿ ≤ 9ⁿ`. -/
+/-- For $`q \ge 2` and $`n \ge 24`, $`8 (3q + 2)^n + 2 (q + 1)^n < (q + 1)^{2n}`, from
+$`9 (3q + 2) \le 8 (q + 1)^2` and $`16 \cdot 8^n \le 9^n`. -/
 private lemma eight_mul_pow_add_two_mul_add_one_pow_lt_sq {n q : ℕ} (hq : 2 ≤ q) (hn : 24 ≤ n) :
     8 * (3 * q + 2) ^ n + 2 * (q + 1) ^ n < ((q + 1) ^ n) ^ 2 := by
   have h2 : 16 * 8 ^ n ≤ 9 ^ n := by
@@ -159,8 +164,8 @@ private lemma eight_mul_pow_add_two_mul_add_one_pow_lt_sq {n q : ℕ} (hq : 2 �
       _ ≤ (q + 1) ^ n := Nat.pow_le_pow_left (by omega) n
   nlinarith
 
-/-- For `u ≥ 10` and `1 ≤ n < u²`, `8 nⁿ + 2 (u + 1)ⁿ < (u + 1)²ⁿ`: Bernoulli's inequality gives
-`(u + 1)²ⁿ ≥ (n + 2u)ⁿ ≥ (1 + 2u) nⁿ`. -/
+/-- For $`u \ge 10` and $`1 \le n < u^2`, $`8 n^n + 2 (u + 1)^n < (u + 1)^{2n}`: Bernoulli's
+inequality gives $`(u + 1)^{2n} \ge (n + 2u)^n \ge (1 + 2u) n^n`. -/
 private lemma eight_mul_pow_self_add_two_mul_add_one_pow_lt_sq {n u : ℕ} (hu : 10 ≤ u)
     (hn : 1 ≤ n) (hnu : n < u ^ 2) :
     8 * n ^ n + 2 * (u + 1) ^ n < ((u + 1) ^ n) ^ 2 := by
@@ -180,15 +185,16 @@ private lemma eight_mul_pow_self_add_two_mul_add_one_pow_lt_sq {n u : ℕ} (hu :
 
 /-! ### The product inequality -/
 
-/-- The product inequality for `n ≤ 80`, checked on the rows computed by `TauCeti.eulerianRow`. -/
+/-- The product inequality for $`n \le 80`, checked on the rows computed by
+{name}`TauCeti.eulerianRow`. -/
 private lemma two_mul_getD_eulerianRow_lt : ∀ n < 81, ∀ q < n, 2 ≤ q → 3 * q + 1 < n →
     2 * (eulerianRow n).getD (3 * q + 1) 0 <
       (eulerianRow n).getD q 0 * ((eulerianRow n).getD q 0 - 1) := by
   decide +kernel
 
-/-- **Lawrence–Sawin, Lemma C.4.** For `3 ≤ r < n`,
-`2 A(n, 3r - 2) < A(n, r - 1) (A(n, r - 1) - 1)`. Both bounds on `r` are needed: the inequality
-fails at `r = 2` (for `n = 9`) and at `r = n`. -/
+/-- *Lawrence–Sawin, Lemma C.4.* For $`3 \le r < n`,
+$`2 A(n, 3r - 2) < A(n, r - 1) (A(n, r - 1) - 1)`. Both bounds on {lean}`r` are needed: the
+inequality fails at $`r = 2` (for $`n = 9`) and at $`r = n`. -/
 theorem two_mul_eulerianNumber_lt_eulerianNumber_mul_eulerianNumber_sub_one {n r : ℕ}
     (hr : 3 ≤ r) (hrn : r < n) :
     2 * eulerianNumber n (3 * r - 2) <

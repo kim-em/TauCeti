@@ -8,17 +8,20 @@ module
 public import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite geometric inversion in a ranked incidence algebra
 
 On a locally finite partial order with a strictly increasing natural-valued rank, an incidence
-function with zero diagonal is locally nilpotent: its `n`th power vanishes on an interval whose
-rank difference is less than `n`. This does not assert global nilpotence, nor require the order
+function with zero diagonal is locally nilpotent: its $`n`th power vanishes on an interval whose
+rank difference is less than $`n`. This does not assert global nilpotence, nor require the order
 to be finite.
 
-`IncidenceAlgebra.geometricInverse` sums the geometric series separately on each interval.
-For a zero-diagonal function `f`, it is a two-sided inverse of `1 - f`. The cutoff may be
+{forward}`IncidenceAlgebra.geometricInverse` sums the geometric series separately on each interval.
+For a zero-diagonal function $`f`, it is a two-sided inverse of $`1 - f`. The cutoff may be
 increased without changing an entry; this permits the usual finite telescoping identity to
 prove both convolution laws with a common cutoff on all subintervals.
 -/
@@ -37,8 +40,8 @@ section Semiring
 
 variable [Semiring R] (f : IncidenceAlgebra R α) (ρ : α → ℕ)
 
-/-- A zero-diagonal incidence function cannot have a nonzero `n`th power on an interval
-with rank difference less than `n`. -/
+/-- A zero-diagonal incidence function cannot have a nonzero {lean}`n`th power on an interval
+with rank difference less than {lean}`n`. -/
 theorem pow_apply_eq_zero_of_rank_lt (hf : ∀ a, f a a = 0) (hρ : StrictMono ρ)
     {n : ℕ} {a b : α} (h : ρ b < ρ a + n) : (f ^ n) a b = 0 := by
   induction n generalizing a b with
@@ -55,8 +58,8 @@ theorem pow_apply_eq_zero_of_rank_lt (hf : ∀ a, f a a = 0) (hρ : StrictMono �
     · have hr := hρ (lt_of_le_of_ne hax (Ne.symm hxa))
       rw [ih (by omega), mul_zero]
 
-/-- The entrywise finite geometric series. For a zero-diagonal `f` and a strictly increasing
-rank `ρ`, this is the inverse of `1 - f`. -/
+/-- The entrywise finite geometric series. For a zero-diagonal {lean}`f` and a strictly increasing
+rank {lean}`ρ`, this is the inverse of $`1 - f`. -/
 def geometricInverse : IncidenceAlgebra R α where
   toFun a b := ∑ n ∈ range (ρ b - ρ a + 1), (f ^ n) a b
   eq_zero_of_not_le' _ _ hab := sum_eq_zero fun _ _ => apply_eq_zero_of_not_le hab _
@@ -85,7 +88,7 @@ end Semiring
 
 variable [Ring R] (f : IncidenceAlgebra R α) (ρ : α → ℕ)
 
-/-- The finite geometric inverse is a right inverse of `1 - f`. -/
+/-- The finite geometric inverse is a right inverse of $`1 - f`. -/
 theorem one_sub_mul_geometricInverse (hf : ∀ a, f a a = 0) (hρ : StrictMono ρ) :
     (1 - f) * f.geometricInverse ρ = 1 := by
   ext a b _hab
@@ -103,7 +106,7 @@ theorem one_sub_mul_geometricInverse (hf : ∀ a, f a a = 0) (hρ : StrictMono �
     _ = _ := by
       rw [sub_apply, f.pow_apply_eq_zero_of_rank_lt ρ hf hρ (by dsimp [N]; omega), sub_zero]
 
-/-- The finite geometric inverse is also a left inverse of `1 - f`. -/
+/-- The finite geometric inverse is also a left inverse of $`1 - f`. -/
 theorem geometricInverse_mul_one_sub (hf : ∀ a, f a a = 0) (hρ : StrictMono ρ) :
     f.geometricInverse ρ * (1 - f) = 1 := by
   ext a b _hab

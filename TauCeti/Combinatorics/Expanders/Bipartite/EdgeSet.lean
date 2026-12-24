@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Expanders.Bipartite.Mixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge-set lemma for bipartite expanders
 
-Let `R : V × P → U × P` be a bijective `D`-regular bipartite multigraph with `n` left vertices
-and second singular value `σ₂`. For sets `S` of left and `T` of right vertices, write `e(S, T)`
-for the number of edges with left end in `S` and right end in `T`.
+Let $`R : V \times P \to U \times P` be a bijective $`D`-regular bipartite multigraph with $`n` left
+vertices and second singular value $`\sigma_2`. For sets $`S` of left and $`T` of right vertices,
+write $`e(S, T)` for the number of edges with left end in $`S` and right end in $`T`.
 
-The edge-count bound `TauCeti.card_edges_le_add_secondSingularValue_mul` gives
-`e(S, T) ≤ D |S| |T| / n + σ₂ (|S| + |T|) / 2`. If `D ≥ 1`, `δ₀ > 0`, `σ₂ ≤ δ₀ D / 3`,
-`|S| ≤ δ₀ n / 9` and `|T| δ₀ D / 2 ≤ e(S, T)`, then `|T| ≤ (3/4) |S|`.
+The edge-count bound {name}`TauCeti.card_edges_le_add_secondSingularValue_mul` gives
+$`e(S, T) \le D |S| |T| / n + \sigma_2 (|S| + |T|) / 2`. If $`D \ge 1`, $`\delta_0 > 0`,
+$`\sigma_2 \le \delta_0 D / 3`, $`|S| \le \delta_0 n / 9` and $`|T| \delta_0 D / 2 \le e(S, T)`,
+then $`|T| \le (3/4) |S|`.
 
-From this bound follows the edge-set lemma: if `D ≥ 1`, `δ₀ > 0`, `σ₂ ≤ ε D` and `ε ≤ δ₀ / 3`,
-and `S` is the set of left ends of the edges of a set `F` of edges with `|S| ≤ δ₀ n / 9`, then at
-most `(3/4) |S|` right vertices have at least `δ₀ D / 2` of their ports on edges of `F`. The
-analysis of decoding procedures for Tanner codes on expanders rests on this statement.
+From this bound follows the edge-set lemma: if $`D \ge 1`, $`\delta_0 > 0`,
+$`\sigma_2 \le \varepsilon D` and $`\varepsilon \le \delta_0 / 3`, and $`S` is the set of left ends
+of the edges of a set $`F` of edges with $`|S| \le \delta_0 n / 9`, then at most $`(3/4) |S|` right
+vertices have at least $`\delta_0 D / 2` of their ports on edges of $`F`. The analysis of decoding
+procedures for Tanner codes on expanders rests on this statement.
 
 ## Main results
 
-* `TauCeti.card_le_mul_card_of_mul_le_card_edges`: the bound `|T| ≤ (3/4) |S|` for arbitrary
-  sets `S` and `T` with `|T| δ₀ D / 2 ≤ e(S, T)`.
-* `TauCeti.card_filter_le_mul_card_image_fst`: the edge-set lemma.
+* {forward}`TauCeti.card_le_mul_card_of_mul_le_card_edges`: the bound $`|T| \le (3/4) |S|` for
+  arbitrary sets $`S` and $`T` with $`|T| \delta_0 D / 2 \le e(S, T)`.
+* {forward}`TauCeti.card_filter_le_mul_card_image_fst`: the edge-set lemma.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, draft of April 2, 2025, Corollary 29.1.4
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, draft of April 2, 2025, Corollary 29.1.4
   and Lemma 29.5.1.
 -/
 
@@ -43,9 +48,10 @@ namespace TauCeti
 
 variable {U V P : Type*} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V] [Fintype P]
 
-/-- Let `R` be bijective with `D ≥ 1` ports and `n` left vertices, let `δ₀ > 0` and
-`σ₂ ≤ δ₀ D / 3`. Let `S` be a set of left vertices with `|S| ≤ δ₀ n / 9` and `T` a set of right
-vertices with `|T| δ₀ D / 2 ≤ e(S, T)`. Then `|T| ≤ (3/4) |S|`. -/
+/-- Let {lean}`R` be bijective with $`D \ge 1` ports and $`n` left vertices, let $`\delta_0 > 0` and
+$`\sigma_2 \le \delta_0 D / 3`. Let {lean}`S` be a set of left vertices with
+$`|S| \le \delta_0 n / 9` and {lean}`T` a set of right vertices with
+$`|T| \delta_0 D / 2 \le e(S, T)`. Then $`|T| \le (3/4) |S|`. -/
 theorem card_le_mul_card_of_mul_le_card_edges [Nonempty P] {R : V × P → U × P}
     (hR : Function.Bijective R) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
     (hσ : secondSingularValue R ≤ δ₀ / 3 * Fintype.card P) {S : Finset U} {T : Finset V}
@@ -65,10 +71,11 @@ theorem card_le_mul_card_of_mul_le_card_edges [Nonempty P] {R : V × P → U × 
   have := le_of_mul_le_mul_left hmain (by positivity)
   linarith
 
-/-- **The edge-set lemma.** Let `R` be bijective with `D ≥ 1` ports and `n` left vertices, let
-`δ₀ > 0`, `σ₂ ≤ ε D` and `ε ≤ δ₀ / 3`. For a set `F` of edges, let `S` be the set of left ends
-of edges of `F` and `T` the set of right vertices with at least `δ₀ D / 2` of their ports on
-edges of `F`. If `|S| ≤ δ₀ n / 9`, then `|T| ≤ (3/4) |S|`. -/
+/-- *The edge-set lemma.* Let {lean}`R` be bijective with $`D \ge 1` ports and $`n` left vertices,
+let $`\delta_0 > 0`, $`\sigma_2 \le \varepsilon D` and $`\varepsilon \le \delta_0 / 3`. For a set
+{lean}`F` of edges, let $`S` be the set of left ends of edges of {lean}`F` and $`T` the set of right
+vertices with at least $`\delta_0 D / 2` of their ports on edges of {lean}`F`. If
+$`|S| \le \delta_0 n / 9`, then $`|T| \le (3/4) |S|`. -/
 theorem card_filter_le_mul_card_image_fst [DecidableEq P] [Nonempty P] (R : V × P → U × P)
     (hR : Function.Bijective R) {δ₀ ε : ℝ} (hδ₀ : 0 < δ₀)
     (hσ : secondSingularValue R ≤ ε * Fintype.card P) (hε : ε ≤ δ₀ / 3) (F : Finset (U × P))

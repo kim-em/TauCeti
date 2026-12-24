@@ -7,48 +7,53 @@ module
 
 public import TauCeti.Combinatorics.Design.Basic
 public import TauCeti.Combinatorics.Discrepancy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrepancy of a family of sets
 
-A colouring of a type `V` is a map `x : V → ℤˣ`, read as a choice of sign `±1` at every point;
-zero is not a colour. For a family `S : ι → Finset V` of finite sets, indexed so that a set may
-occur several times, the imbalance of a colouring `x` on the set `S i` is `|∑ v ∈ S i, x v|`, and
-the discrepancy of the family is the least, over all colourings, of the largest imbalance of a set
-of the family. It measures how evenly a two-colouring of the points can split every set of the
-family at once. This description holds when `ι` is finite, or more generally when every colouring
-has bounded imbalances; otherwise the real supremum takes its junk value `0`, so the definition is
-meaningful only for such families.
+A colouring of a type $`V` is a map $`x : V \to \mathbb{Z}^x`, read as a choice of sign $`\pm1` at
+every point; zero is not a colour. For a family {forward_lean}`S : ι → Finset V` of finite sets,
+indexed so that a set may occur several times, the imbalance of a colouring $`x` on the set $`S(i)`
+is $`\left|\sum_{v \in S(i)} x(v)\right|`, and the discrepancy of the family is the least, over all
+colourings, of the largest imbalance of a set of the family. It measures how evenly a two-colouring
+of the points can split every set of the family at once. This description holds when $`\iota` is
+finite, or more generally when every colouring has bounded imbalances; otherwise the real supremum
+takes its junk value $`0`, so the definition is meaningful only for such families.
 
-When `V` is finite there are finitely many colourings, so the infimum is attained, and the
-discrepancy is at most `c ≥ 0` exactly when some colouring has imbalance at most `c` on every set.
-With no sets the largest imbalance is `0`, so the empty family has discrepancy `0`.
+When $`V` is finite there are finitely many colourings, so the infimum is attained, and the
+discrepancy is at most $`c \ge 0` exactly when some colouring has imbalance at most $`c` on every
+set. With no sets the largest imbalance is $`0`, so the empty family has discrepancy $`0`.
 
-For finite `V`, the discrepancy of the family is the discrepancy `Matrix.discrepancy` of its `0/1`
-incidence matrix, the matrix with rows indexed by `ι`, columns by `V`, and entry `1` at `(i, v)`
-exactly when `v ∈ S i`.
+For finite $`V`, the discrepancy of the family is the discrepancy {name}`Matrix.discrepancy` of its
+$`0/1` incidence matrix, the matrix with rows indexed by $`\iota`, columns by $`V`, and entry $`1`
+at $`(i, v)` exactly when $`v \in S i`.
 
 ## Main definitions
 
-* `TauCeti.setSystemDisc S`: the discrepancy of a family of finite sets `S : ι → Finset V`.
-* `TauCeti.incidenceMatrix S`: the `0/1` matrix with one row per set and one column per point.
+* {forward_lean}`TauCeti.setSystemDisc S`: the discrepancy of a family of finite sets
+  {forward_lean}`S : ι → Finset V`.
+* {forward}`TauCeti.incidenceMatrix` applied to $`S`: the $`0/1` matrix with one row per set and one
+  column per point.
 
 ## Main results
 
-* `TauCeti.setSystemDisc_nonneg`, `TauCeti.setSystemDisc_le`: the discrepancy is nonnegative and
-  at most the largest imbalance of any colouring.
-* `TauCeti.exists_eq_setSystemDisc`: some colouring attains the discrepancy.
-* `TauCeti.setSystemDisc_le_iff`, `TauCeti.le_setSystemDisc_iff`: upper and lower bounds in terms
-  of colourings and imbalances.
-* `TauCeti.setSystemDisc_of_isEmpty`: the empty family has discrepancy `0`.
-* `TauCeti.incidenceMatrix_def`: the incidence matrix is the design incidence matrix
-  `TauCeti.Design.incMatrix` of the membership relation.
-* `TauCeti.setSystemDisc_eq_discrepancy`: the discrepancy of a family is that of its incidence
-  matrix.
+* {forward}`TauCeti.setSystemDisc_nonneg`, {forward}`TauCeti.setSystemDisc_le`: the discrepancy is
+  nonnegative and at most the largest imbalance of any colouring.
+* {forward}`TauCeti.exists_eq_setSystemDisc`: some colouring attains the discrepancy.
+* {forward}`TauCeti.setSystemDisc_le_iff`, {forward}`TauCeti.le_setSystemDisc_iff`: upper and lower
+  bounds in terms of colourings and imbalances.
+* {forward}`TauCeti.setSystemDisc_of_isEmpty`: the empty family has discrepancy $`0`.
+* {forward}`TauCeti.incidenceMatrix_def`: the incidence matrix is the design incidence matrix
+  {name}`TauCeti.Design.incMatrix` of the membership relation.
+* {forward}`TauCeti.setSystemDisc_eq_discrepancy`: the discrepancy of a family is that of its
+  incidence matrix.
 
 ## References
 
-* N. Bansal and A. Nikolov, *Discrepancy Theory: An Algorithmic and Geometric Perspective*,
+* N. Bansal and A. Nikolov, _Discrepancy Theory: An Algorithmic and Geometric Perspective_,
   arXiv:2608.00140v1 (2026), §1.1.
 -/
 
@@ -60,11 +65,12 @@ open Finset
 
 variable {ι V : Type*}
 
-/-- The discrepancy of a family `S : ι → Finset V` of finite sets: the least, over colourings
-`x : V → ℤˣ`, of the largest imbalance `|∑ v ∈ S i, x v|` of a set of the family. With no sets the
-largest imbalance is `0`. This description holds for finite `ι`, or when every colouring has
-bounded imbalances; for a colouring with unbounded imbalances the real supremum `⨆ i` takes its
-junk value `0`, so the definition is meaningful only for such families. -/
+/-- The discrepancy of a family {lean}`S : ι → Finset V` of finite sets: the least, over colourings
+$`x : V \to \mathbb{Z}^x`, of the largest imbalance $`\left|\sum_{v \in S(i)} x(v)\right|` of a set
+of the family. With no sets the largest imbalance is $`0`. This description holds for finite
+{lean}`ι`, or when every colouring has bounded imbalances; for a colouring with unbounded imbalances
+the real supremum $`\sup_i` takes its junk value $`0`, so the definition is meaningful only for such
+families. -/
 noncomputable def setSystemDisc (S : ι → Finset V) : ℝ :=
   ⨅ x : V → ℤˣ, ⨆ i, |∑ v ∈ S i, ((x v : ℤ) : ℝ)|
 
@@ -87,14 +93,14 @@ theorem setSystemDisc_le (S : ι → Finset V) (x : V → ℤˣ) :
     setSystemDisc S ≤ ⨆ i, |∑ v ∈ S i, ((x v : ℤ) : ℝ)| :=
   ciInf_le ⟨0, Set.forall_mem_range.2 (iSup_abs_sum_nonneg S)⟩ x
 
-/-- The empty family of sets has discrepancy `0`. -/
+/-- The empty family of sets has discrepancy $`0`. -/
 @[simp]
 theorem setSystemDisc_of_isEmpty [IsEmpty ι] (S : ι → Finset V) : setSystemDisc S = 0 :=
   le_antisymm ((setSystemDisc_le S fun _ ↦ 1).trans_eq (Real.iSup_of_isEmpty _))
     (setSystemDisc_nonneg S)
 
-/-- For a finite family with at least one set, the discrepancy is at least `c` exactly when every
-colouring has imbalance at least `c` on some set of the family. -/
+/-- For a finite family with at least one set, the discrepancy is at least {lean}`c` exactly when
+every colouring has imbalance at least {lean}`c` on some set of the family. -/
 theorem le_setSystemDisc_iff [Finite ι] [Nonempty ι] (S : ι → Finset V) {c : ℝ} :
     c ≤ setSystemDisc S ↔ ∀ x : V → ℤˣ, ∃ i, c ≤ |∑ v ∈ S i, ((x v : ℤ) : ℝ)| := by
   constructor
@@ -116,7 +122,8 @@ def incidenceMatrix (S : ι → Finset V) : Matrix ι V ℝ :=
   Design.incMatrix ℝ fun i v ↦ v ∈ S i
 
 /-- The incidence matrix of a family of finite sets is the design incidence matrix
-`Design.incMatrix` of its membership relation, so results on `Design.incMatrix` apply to it. -/
+{name}`Design.incMatrix` of its membership relation, so results on {name}`Design.incMatrix` apply to
+it. -/
 theorem incidenceMatrix_def (S : ι → Finset V) :
     incidenceMatrix S = Design.incMatrix ℝ (fun i v ↦ v ∈ S i) := (rfl)
 
@@ -128,8 +135,8 @@ theorem incidenceMatrix_apply (S : ι → Finset V) (i : ι) (v : V) :
 
 variable [Fintype V]
 
-/-- The discrepancy of a family of sets is the discrepancy of its `0/1` incidence matrix, whose
-entry at `(i, v)` is `1` when `v ∈ S i` and `0` otherwise. -/
+/-- The discrepancy of a family of sets is the discrepancy of its $`0/1` incidence matrix, whose
+entry at $`(i, v)` is $`1` when $`v \in S i` and $`0` otherwise. -/
 theorem setSystemDisc_eq_discrepancy (S : ι → Finset V) :
     setSystemDisc S = (incidenceMatrix S).discrepancy := by
   simp only [setSystemDisc_def, Matrix.discrepancy_def, incidenceMatrix_apply, ite_mul,
@@ -145,8 +152,8 @@ theorem exists_eq_setSystemDisc (S : ι → Finset V) :
     ∃ x : V → ℤˣ, ⨆ i, |∑ v ∈ S i, ((x v : ℤ) : ℝ)| = setSystemDisc S :=
   Finite.ciInf_mem _
 
-/-- For `c ≥ 0`, the discrepancy of a finite family of sets is at most `c` exactly when some
-colouring has imbalance at most `c` on every set of the family. -/
+/-- For $`c \ge 0`, the discrepancy of a finite family of sets is at most {lean}`c` exactly when
+some colouring has imbalance at most {lean}`c` on every set of the family. -/
 theorem setSystemDisc_le_iff [Finite ι] (S : ι → Finset V) {c : ℝ} (hc : 0 ≤ c) :
     setSystemDisc S ≤ c ↔ ∃ x : V → ℤˣ, ∀ i, |∑ v ∈ S i, ((x v : ℤ) : ℝ)| ≤ c := by
   constructor

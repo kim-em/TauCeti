@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.Pullback
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities are invariant under measure-preserving pullback
 
-If `f : Ω' → Ω` pushes a probability measure `ν` forward to `μ`, then a graphon `W` on `(Ω, μ)` and
-its pullback `W.comap f` on `(Ω', ν)` have the *same* homomorphism densities:
-`t(F, W.comap f) = t(F, W)` for every finite graph `F`.
+If $`f : \Omega' \to \Omega` pushes a probability measure $`\nu` forward to $`\mu`, then a graphon
+$`W` on $`(\Omega, \mu)` and its pullback {name}`TauCeti.DenseGraphLimits.Graphon.comap` $`W` $`f`
+on $`(\Omega', \nu)` have the _same_ homomorphism densities:
+$`t(F, \operatorname{comap}_f(W)) = t(F, W)` for every finite graph $`F`.
 
 Unlike the corresponding statement for the cut norm
-(`TauCeti.DenseGraphLimits.cutNorm_comap`), no cut-norm estimate or inequality is needed.
-The proof is instead a measure-theoretic change-of-variables argument. A homomorphism density is
-an integral over vertex assignments `V → Ω`, and postcomposition with
-`f` sends assignments upstairs to assignments downstairs; `MeasureTheory.measurePreserving_pi`
-says that this coordinatewise map is itself measure preserving for the product measures, and the
-integrand transforms along it on the nose, because each edge factor only ever evaluates `W` at
-images of the assignment.
+({name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback")}`TauCeti.DenseGraphLimits.cutNorm_comap`),
+no cut-norm estimate or inequality is needed. The proof is instead a measure-theoretic
+change-of-variables argument. A homomorphism density is an integral over vertex assignments
+$`V \to \Omega`, and postcomposition with $`f` sends assignments upstairs to assignments downstairs;
+{name}`MeasureTheory.measurePreserving_pi` says that this coordinatewise map is itself measure
+preserving for the product measures, and the integrand transforms along it on the nose, because each
+edge factor only ever evaluates $`W` at images of the assignment.
 
-This is what makes homomorphism densities a *cross-carrier* observable. Two graphons on different
-carriers are compared through a coupling `π`, which reads both as graphons on `(Ω₁ × Ω₂, π)` by
-pulling back along the coordinate projections; those projections are measure preserving precisely
-because `π` is a coupling, so the pulled-back densities are the original ones. That identification
-is the step turning the same-carrier counting lemma into its coupling form,
-`TauCeti.DenseGraphLimits.counting_lemma_coupling`.
+This is what makes homomorphism densities a _cross-carrier_ observable. Two graphons on different
+carriers are compared through a coupling $`\pi`, which reads both as graphons on
+$`(\Omega_1 \times \Omega_2, \pi)` by pulling back along the coordinate projections; those
+projections are measure preserving precisely because $`\pi` is a coupling, so the pulled-back
+densities are the original ones. That identification is the step turning the same-carrier counting
+lemma into its coupling form,
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Counting")}`TauCeti.DenseGraphLimits.counting_lemma_coupling`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.edgeFactor_comap` — an edge factor of a pulled-back graphon is the edge
-  factor of the graphon at the postcomposed assignment;
-* `TauCeti.DenseGraphLimits.homDensity_comap` — `t(F, W.comap f) = t(F, W)` for a measure-preserving
-  `f`.
+* {forward}`TauCeti.DenseGraphLimits.edgeFactor_comap` — an edge factor of a pulled-back graphon is
+  the edge factor of the graphon at the postcomposed assignment;
+* {forward}`TauCeti.DenseGraphLimits.homDensity_comap` —
+  $`t(F, \operatorname{comap}_f(W)) = t(F, W)` for a measure-preserving $`f`.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §7 — homomorphism densities of a graphon read through a measure-preserving map.
 -/
 
@@ -65,12 +70,13 @@ theorem edgeFactor_comap (W : Graphon Ω μ) {f : Ω' → Ω} (hf : Measurable f
     (e : Sym2 V) : edgeFactor (W.comap f hf ν) x e = edgeFactor W (fun i => f (x i)) e := by
   induction e using Sym2.ind with | _ a b => simp
 
-/-- **Homomorphism densities are invariant under measure-preserving pullback.** If `f` pushes `ν`
-forward to `μ`, then `t(F, W.comap f) = t(F, W)`.
+/-- *Homomorphism densities are invariant under measure-preserving pullback.* If {lean}`f` pushes
+{lean}`ν` forward to {lean}`μ`, then $`t(F, \operatorname{comap}_f(W)) = t(F, W)`.
 
-Postcomposition with `f` is a measure-preserving map `(V → Ω', Πν) → (V → Ω, Πμ)` by
-`MeasureTheory.measurePreserving_pi`, and by `edgeFactor_comap` the integrand of the left-hand side
-is the integrand of the right-hand side composed with it. -/
+Postcomposition with {lean}`f` is a measure-preserving map
+$`(V \to \Omega', \Pi\nu) \to (V \to \Omega, \Pi\mu)` by {name}`MeasureTheory.measurePreserving_pi`,
+and by {name}`edgeFactor_comap` the integrand of the left-hand side is the integrand of the
+right-hand side composed with it. -/
 @[simp]
 theorem homDensity_comap (F : SimpleGraph V) [DecidableRel F.Adj] (W : Graphon Ω μ) {f : Ω' → Ω}
     (hf : MeasurePreserving f ν μ) :

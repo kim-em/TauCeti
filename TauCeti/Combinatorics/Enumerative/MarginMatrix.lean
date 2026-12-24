@@ -11,35 +11,41 @@ public import TauCeti.Data.Matrix.Marginals
 import Mathlib.Data.Matrix.Basic
 import TauCeti.Data.Finsupp.OrderedCoupling.Existence
 import TauCeti.Data.Finsupp.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sets of matrices with prescribed margins
 
-Let `M` be an additive commutative monoid in which every element has finitely many decompositions as
-a sum of two elements (`Finset.HasAntidiagonal`), such as `ℕ`. For finite types `ι` and `κ` and
-functions `r : ι → M` and `c : κ → M`, the matrices over `M` with row sums `r` and column sums `c`,
-the condition `Matrix.HasMarginals`, form the finite set `TauCeti.marginMatrices r c`. It is empty
-unless `r` and `c` have the same total (`Matrix.HasMarginals.sum_eq`). If `M` is also linearly
-ordered, cancellative and canonically ordered, as `ℕ` is, then it is nonempty as soon as the two
-totals agree: the staircase coupling of `r` and `c` (`Finsupp.exists_nonneg_isChain_mapDomain`) is
-such a matrix.
+Let $`M` be an additive commutative monoid in which every element has finitely many decompositions
+as a sum of two elements ({name}`Finset.HasAntidiagonal`), such as $`\mathbb{N}`. For finite types
+$`\iota` and $`\kappa` and functions $`r : \iota \to M` and $`c : \kappa \to M`, the matrices over
+$`M` with row sums $`r` and column sums $`c`, the condition {name}`Matrix.HasMarginals`, form the
+finite set {forward}`TauCeti.marginMatrices` $`r` $`c`. It is empty unless $`r` and $`c` have the
+same total ({name}`Matrix.HasMarginals.sum_eq`). If $`M` is also linearly ordered, cancellative and
+canonically ordered, as $`\mathbb{N}` is, then it is nonempty as soon as the two totals agree: the
+staircase coupling of $`r` and $`c` ({name}`Finsupp.exists_nonneg_isChain_mapDomain`) is such a
+matrix.
 
-These matrices are the `ι`-tuples of rows, the `i`-th one in the antidiagonal `Finset.piAntidiag`
-of `r i`, that satisfy the conditions on the columns.
+These matrices are the $`\iota`-tuples of rows, the $`i`-th one in the antidiagonal
+{name}`Finset.piAntidiag` of $`r(i)`, that satisfy the conditions on the columns.
 
 ## Main definitions
 
-* `TauCeti.marginMatrices r c`: the finite set of matrices with row sums `r` and column sums `c`.
+* {forward}`TauCeti.marginMatrices` $`r` $`c`: the finite set of matrices with row sums $`r` and
+  column sums $`c`.
 
 ## Main results
 
-* `TauCeti.mem_marginMatrices`: membership is the predicate `Matrix.HasMarginals`.
-* `TauCeti.marginMatrices_nonempty_iff`: such a matrix exists exactly when the totals of `r` and `c`
-  agree.
-* `TauCeti.card_marginMatrices`: its cardinality is that of the subtype of such matrices.
-* `TauCeti.card_marginMatrices_comp_equiv`: the cardinality does not depend on the labels of the
-  rows and columns.
-* `TauCeti.card_marginMatrices_comm`: the cardinality is symmetric in the row and column sums.
+* {forward}`TauCeti.mem_marginMatrices`: membership is the predicate {name}`Matrix.HasMarginals`.
+* {forward}`TauCeti.marginMatrices_nonempty_iff`: such a matrix exists exactly when the totals of
+  $`r` and $`c` agree.
+* {forward}`TauCeti.card_marginMatrices`: its cardinality is that of the subtype of such matrices.
+* {forward}`TauCeti.card_marginMatrices_comp_equiv`: the cardinality does not depend on the labels
+  of the rows and columns.
+* {forward}`TauCeti.card_marginMatrices_comm`: the cardinality is symmetric in the row and column
+  sums.
 -/
 
 public section
@@ -51,32 +57,32 @@ namespace TauCeti
 variable {ι κ M : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   [AddCommMonoid M] [HasAntidiagonal M] [DecidableEq M]
 
-/-- The finite set of **matrices with row sums `r` and column sums `c`**, over an additive
+/-- The finite set of *matrices with row sums {lean}`r` and column sums {lean}`c`*, over an additive
 commutative monoid in which every element has finitely many decompositions as a sum of two elements,
-such as `ℕ`. -/
+such as $`\mathbb{N}`. -/
 def marginMatrices (r : ι → M) (c : κ → M) : Finset (Matrix ι κ M) :=
   {A ∈ (Fintype.piFinset fun i => piAntidiag univ (r i)).map Matrix.of.toEmbedding |
     ∀ j, ∑ i, A i j = c j}
 
-/-- The matrices with row sums `r` and column sums `c`, as the tuples of rows in the antidiagonals
-of the `r i` that satisfy the conditions on the columns. -/
+/-- The matrices with row sums {lean}`r` and column sums {lean}`c`, as the tuples of rows in the
+antidiagonals of the $`r(i)` that satisfy the conditions on the columns. -/
 theorem marginMatrices_def (r : ι → M) (c : κ → M) :
     marginMatrices r c =
       {A ∈ (Fintype.piFinset fun i : ι => piAntidiag (univ : Finset κ) (r i)).map
           Matrix.of.toEmbedding | ∀ j, ∑ i, A i j = c j} :=
   (rfl)
 
-/-- A matrix belongs to `marginMatrices r c` exactly when its row sums are `r` and its column sums
-are `c`, in the sense of `Matrix.HasMarginals`. -/
+/-- A matrix belongs to {lean}`marginMatrices r c` exactly when its row sums are {lean}`r` and its
+column sums are {lean}`c`, in the sense of {name}`Matrix.HasMarginals`. -/
 @[simp]
 theorem mem_marginMatrices {r : ι → M} {c : κ → M} {A : Matrix ι κ M} :
     A ∈ marginMatrices r c ↔ A.HasMarginals r c := by
   obtain ⟨B, rfl⟩ := Matrix.of.surjective A
   simp [marginMatrices_def]
 
-/-- **Matrices with prescribed margins exist exactly when the two totals agree**: over a linearly
-ordered cancellative monoid with a canonical order, such as `ℕ`, there is a matrix with row sums `r`
-and column sums `c` if and only if `∑ i, r i = ∑ j, c j`. -/
+/-- *Matrices with prescribed margins exist exactly when the two totals agree*: over a linearly
+ordered cancellative monoid with a canonical order, such as $`\mathbb{N}`, there is a matrix with
+row sums {lean}`r` and column sums {lean}`c` if and only if {lean}`∑ i, r i = ∑ j, c j`. -/
 theorem marginMatrices_nonempty_iff [LinearOrder M] [IsOrderedCancelAddMonoid M]
     [CanonicallyOrderedAdd M] {r : ι → M} {c : κ → M} :
     (marginMatrices r c).Nonempty ↔ ∑ i, r i = ∑ j, c j := by
@@ -94,8 +100,8 @@ theorem marginMatrices_nonempty_iff [LinearOrder M] [IsOrderedCancelAddMonoid M]
   · simp only [Matrix.of_apply]
     rw [← Finsupp.mapDomain_snd_apply, hcol, Finsupp.coe_equivFunOnFinite_symm]
 
-/-- The number of matrices with row sums `r` and column sums `c`, as the cardinality of a
-subtype. -/
+/-- The number of matrices with row sums {lean}`r` and column sums {lean}`c`, as the cardinality of
+a subtype. -/
 theorem card_marginMatrices (r : ι → M) (c : κ → M) :
     #(marginMatrices r c) = Nat.card {A : Matrix ι κ M // A.HasMarginals r c} := by
   rw [← Nat.card_eq_finsetCard]

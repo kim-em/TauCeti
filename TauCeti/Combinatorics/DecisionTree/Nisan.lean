@@ -8,34 +8,39 @@ module
 public import TauCeti.Combinatorics.DecisionTree.Sensitivity
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nisan's bound: certificate complexity is at most sensitivity times block sensitivity
 
-Let `f : (Fin n → Bool) → Bool` be a Boolean function. Nisan's theorem bounds the certificate
-complexity by the sensitivity and the block sensitivity: `C(f) ≤ s(f) · bs(f)`.
+Let {forward_lean}`(f : (Fin n → Bool) → Bool)` be a Boolean function. Nisan's theorem bounds the
+certificate complexity by the sensitivity and the block sensitivity: $`C(f) \le s(f) \cdot bs(f)`.
 
-A block `B` whose flip changes the value of `f` at `x`, but such that no proper sub-block does, is
-small: every variable of `B` is sensitive at `flipBlock x B`, since flipping it there gives the
-flip of a proper sub-block of `B`. So such a block has at most `s(f)` variables. Shrinking each of
-`bs(f, x)` pairwise disjoint sensitive blocks at `x` to such a minimal sensitive block, the union of
-the shrunken blocks is a certificate at `x`: an input agreeing with `x` on the union but with the
-other value differs from `x` on one more sensitive block, disjoint from all of them.
+A block $`B` whose flip changes the value of $`f` at $`x`, but such that no proper sub-block does,
+is small: every variable of $`B` is sensitive at {forward_lean (ns := TauCeti)}`flipBlock x B`,
+since flipping it there gives the flip of a proper sub-block of $`B`. So such a block has at most
+$`s(f)` variables. Shrinking each of $`\operatorname{bs}(f, x)` pairwise disjoint sensitive blocks
+at $`x` to such a minimal sensitive block, the union of the shrunken blocks is a certificate at
+$`x`: an input agreeing with $`x` on the union but with the other value differs from $`x` on one
+more sensitive block, disjoint from all of them.
 
 ## Main results
 
-* `TauCeti.card_le_sensitivityAt_flipBlock_of_minimal`: a minimal block whose flip changes the
-  value of `f` at `x` has at most `sensitivityAt f (flipBlock x B)` variables.
-* `TauCeti.exists_subset_card_le_sensitivity`: every such block contains one with at most `s(f)`
-  variables.
-* `TauCeti.certComplexityAt_le_sensitivity_mul_blockSensitivityAt`: the certificate complexity at
-  `x` is at most `s(f)` times the block sensitivity at `x`.
-* `TauCeti.certComplexity_le_sensitivity_mul_blockSensitivity`: Nisan's bound
-  `C(f) ≤ s(f) · bs(f)`.
+* {forward}`TauCeti.card_le_sensitivityAt_flipBlock_of_minimal`: a minimal block whose flip changes
+  the value of $`f` at $`x` has at most
+  {forward_lean (ns := TauCeti)}`sensitivityAt f (flipBlock x B)` variables.
+* {forward}`TauCeti.exists_subset_card_le_sensitivity`: every such block contains one with at most
+  $`s(f)` variables.
+* {forward}`TauCeti.certComplexityAt_le_sensitivity_mul_blockSensitivityAt`: the certificate
+  complexity at $`x` is at most $`s(f)` times the block sensitivity at $`x`.
+* {forward}`TauCeti.certComplexity_le_sensitivity_mul_blockSensitivity`: Nisan's bound
+  $`C(f) \le s(f) \cdot bs(f)`.
 
 ## References
 
-* Noam Nisan, *CREW PRAMs and decision trees*, SIAM Journal on Computing 20 (1991), 999–1007.
+* Noam Nisan, _CREW PRAMs and decision trees_, SIAM Journal on Computing 20 (1991), 999–1007.
 * Harry Buhrman and Ronald de Wolf, *Complexity measures and decision tree complexity: a
   survey*, Theoretical Computer Science 288 (2002), 21–43, Lemma 3 and Theorem 2.
 -/
@@ -49,9 +54,9 @@ namespace TauCeti
 
 variable {n : ℕ} {f : (Fin n → Bool) → Bool} {x : Fin n → Bool} {B : Finset (Fin n)}
 
-/-- If the flip of the block `B` changes the value of `f` at `x` but the flip of no proper
-sub-block does, then every variable of `B` is sensitive at `flipBlock x B`, so `B` has at most
-`sensitivityAt f (flipBlock x B)` variables. -/
+/-- If the flip of the block {lean}`B` changes the value of {lean}`f` at {lean}`x` but the flip of
+no proper sub-block does, then every variable of {lean}`B` is sensitive at {lean}`flipBlock x B`, so
+{lean}`B` has at most {lean}`sensitivityAt f (flipBlock x B)` variables. -/
 theorem card_le_sensitivityAt_flipBlock_of_minimal
     (hB : Minimal (fun C => f (flipBlock x C) ≠ f x) B) :
     #B ≤ sensitivityAt f (flipBlock x B) := by
@@ -68,8 +73,8 @@ theorem card_le_sensitivityAt_flipBlock_of_minimal
   rw [flipBlock_flipBlock_symmDiff, hsymm, herase]
   exact hB.1.symm
 
-/-- Every block whose flip changes the value of `f` at `x` contains such a block with at most
-`s(f)` variables. -/
+/-- Every block whose flip changes the value of {lean}`f` at {lean}`x` contains such a block with at
+most $`s(f)` variables. -/
 theorem exists_subset_card_le_sensitivity (hB : f (flipBlock x B) ≠ f x) :
     ∃ C ⊆ B, f (flipBlock x C) ≠ f x ∧ #C ≤ sensitivity f := by
   obtain ⟨C, hCB, hC⟩ :=
@@ -78,7 +83,8 @@ theorem exists_subset_card_le_sensitivity (hB : f (flipBlock x B) ≠ f x) :
     (card_le_sensitivityAt_flipBlock_of_minimal hC).trans (sensitivityAt_le_sensitivity f _)⟩
 
 variable (f x) in
-/-- The certificate complexity at `x` is at most `s(f)` times the block sensitivity at `x`. -/
+/-- The certificate complexity at {lean}`x` is at most $`s(f)` times the block sensitivity at
+{lean}`x`. -/
 theorem certComplexityAt_le_sensitivity_mul_blockSensitivityAt :
     certComplexityAt f x ≤ sensitivity f * blockSensitivityAt f x := by
   classical
@@ -111,8 +117,8 @@ theorem certComplexityAt_le_sensitivity_mul_blockSensitivityAt :
     exact card_biUnion_le_card_mul _ _ _ hgs
 
 variable (f) in
-/-- **Nisan's bound.** Certificate complexity is at most sensitivity times block sensitivity:
-`C(f) ≤ s(f) · bs(f)`. -/
+/-- *Nisan's bound.* Certificate complexity is at most sensitivity times block sensitivity:
+$`C(f) \le s(f) \cdot bs(f)`. -/
 theorem certComplexity_le_sensitivity_mul_blockSensitivity :
     certComplexity f ≤ sensitivity f * blockSensitivity f :=
   certComplexity_le_iff.2 fun x =>

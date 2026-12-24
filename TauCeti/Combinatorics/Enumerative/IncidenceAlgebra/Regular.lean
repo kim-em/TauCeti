@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Regular.Defs
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Order.Interval.Finset.Basic
 
+set_option doc.verso true
+
 /-!
 # Cancellation in incidence algebras
 
@@ -25,7 +27,9 @@ namespace IncidenceAlgebra
 variable {R α : Type*} [AddCommMonoid R] [IsCancelAdd R] [Mul R]
   [PartialOrder α] [LocallyFiniteOrder α]
 
-/-- Left convolution by `f` is injective if left multiplication by each `f x x` is injective. -/
+/-- Left convolution by {lean}`f` is injective if left multiplication by each $`f(x, x)` is
+injective.
+-/
 theorem isLeftRegular_of_forall_isLeftRegular (f : IncidenceAlgebra R α)
     (hf : ∀ x, IsLeftRegular (f x x)) : IsLeftRegular f := by
   intro g h he

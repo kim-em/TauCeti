@@ -9,51 +9,59 @@ public import TauCeti.Combinatorics.Graph.Serre.Tree
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning trees of Serre graphs
 
-A spanning tree of `Γ` is a reversal-closed set of darts whose subgraph is a tree. Every connected
-Serre graph has one, and every acyclic reversal-closed set of darts extends to one, by Zorn's
-lemma: a maximal acyclic set of darts reaches every vertex, since a dart leaving the vertices it
-reaches could be added without creating a reduced closed path. Loops and parallel darts are
-allowed throughout, and no finiteness is assumed. A tree is a spanning tree of itself, with all
-of its darts, and a rose has exactly one spanning tree, with no darts.
+A spanning tree of $`\Gamma` is a reversal-closed set of darts whose subgraph is a tree. Every
+connected Serre graph has one, and every acyclic reversal-closed set of darts extends to one, by
+Zorn's lemma: a maximal acyclic set of darts reaches every vertex, since a dart leaving the vertices
+it reaches could be added without creating a reduced closed path. Loops and parallel darts are
+allowed throughout, and no finiteness is assumed. A tree is a spanning tree of itself, with all of
+its darts, and a rose has exactly one spanning tree, with no darts.
 
-Any two vertices are joined by a unique reduced path whose darts lie in a spanning tree `T`, the
-tree path `T.path a b`. Dart weights that agree on `T` agree along tree paths, so a weight that is
-trivial on `T` is trivial along them. For a group-valued weight compatible with reversal on `T`,
-the weights of the tree paths from `a` to `b` and from `b` to `c` multiply to the weight of the
-tree path from `a` to `c` (`weight_path_mul_weight_path`). The weights of the tree paths from `a`
-to the two ends of a dart of `T` differ by the weight of that dart, as soon as the weight is
-compatible with reversal at that dart (`weight_path_tgt`). The tree paths from a base vertex `v`
-give a free basis of the fundamental group of a graph: choose one dart `e` from each reversal pair
-outside `T`; the basis consists of the loops `T.path v (src e) · e · T.path (tgt e) v`.
+Any two vertices are joined by a unique reduced path whose darts lie in a spanning tree $`T`, the
+tree path {forward}`TauCeti.SerreGraph.SpanningTree.path` of $`T` from $`a` to $`b`. Dart weights
+that agree on $`T` agree along tree paths, so a weight that is trivial on $`T` is trivial along
+them. For a group-valued weight compatible with reversal on $`T`, the weights of the tree paths from
+$`a` to $`b` and from $`b` to $`c` multiply to the weight of the tree path from $`a` to $`c`
+({forward (full := TauCeti.SerreGraph.SpanningTree.weight_path_mul_weight_path)}`weight_path_mul_weight_path`).
+The weights of the tree paths from $`a` to the two ends of a dart of $`T` differ by the weight of
+that dart, as soon as the weight is compatible with reversal at that dart
+({forward (full := TauCeti.SerreGraph.SpanningTree.weight_path_tgt)}`weight_path_tgt`). The tree
+paths from a base vertex $`v` give a free basis of the fundamental group of a graph: choose one dart
+$`e` from each reversal pair outside $`T`; the basis consists of the loops
+$`\operatorname{path}_T(v, \operatorname{src}(e)) \cdot e \cdot \operatorname{path}_T(\operatorname{tgt}(e), v)`.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.SpanningTree`: a spanning tree of a Serre graph.
-* `TauCeti.SerreGraph.SpanningTree.path`: the reduced path between two vertices in a spanning tree.
-* `TauCeti.SerreGraph.IsTree.spanningTree`: a tree as a spanning tree of itself.
-* `TauCeti.SerreGraph.SpanningTree.restrict`: a spanning tree contained in a subgraph, as a
+* {forward}`TauCeti.SerreGraph.SpanningTree`: a spanning tree of a Serre graph.
+* {forward}`TauCeti.SerreGraph.SpanningTree.path`: the reduced path between two vertices in a
+  spanning tree.
+* {forward}`TauCeti.SerreGraph.IsTree.spanningTree`: a tree as a spanning tree of itself.
+* {forward}`TauCeti.SerreGraph.SpanningTree.restrict`: a spanning tree contained in a subgraph, as a
   spanning tree of the subgraph.
 
 ## Main results
 
-* `TauCeti.SerreGraph.exists_spanningTree_superset`: in a connected graph, every acyclic
+* {forward}`TauCeti.SerreGraph.exists_spanningTree_superset`: in a connected graph, every acyclic
   reversal-closed set of darts lies in a spanning tree.
-* `TauCeti.SerreGraph.nonempty_spanningTree_iff`: a graph has a spanning tree exactly when it is
-  connected.
-* `TauCeti.SerreGraph.SpanningTree.eq_path`: the tree path is the only reduced path in the tree.
-* `TauCeti.SerreGraph.SpanningTree.mapPath_path_of_injective`: a morphism injective on the darts
-  issuing from each vertex and carrying one spanning tree into another sends tree paths to tree
-  paths.
-* `TauCeti.SerreGraph.SpanningTree.path_eq_cons_or_path_eq_cons_reverse`: the tree paths from a
-  vertex to the two ends of a tree dart differ by that dart.
+* {forward}`TauCeti.SerreGraph.nonempty_spanningTree_iff`: a graph has a spanning tree exactly when
+  it is connected.
+* {forward}`TauCeti.SerreGraph.SpanningTree.eq_path`: the tree path is the only reduced path in the
+  tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.mapPath_path_of_injective`: a morphism injective on the
+  darts issuing from each vertex and carrying one spanning tree into another sends tree paths to
+  tree paths.
+* {forward}`TauCeti.SerreGraph.SpanningTree.path_eq_cons_or_path_eq_cons_reverse`: the tree paths
+  from a vertex to the two ends of a tree dart differ by that dart.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.3, Proposition 11.
+* J.-P. Serre, _Trees_, Chapter I, §2.3, Proposition 11.
 -/
 
 public section
@@ -71,10 +79,11 @@ private def IsAcyclicOn (S : Set Γ.E) : Prop :=
 
 variable {Γ}
 
-/-- Let `e` be a dart from a vertex set `R` preserved by `S` to its complement. A reduced path in
-`S ∪ {e, rev e}` uses at most one of `e` and `rev e`, and at most once: between two such darts
-the path would run through `S` from `tgt x` back to `tgt x`, and reducedness and acyclicity of
-`S` rule this out. -/
+/-- Let {lean}`e` be a dart from a vertex set {lean}`R` preserved by {lean}`S` to its complement. A
+reduced path in {lean}`S ∪ {e, Γ.rev e}` uses at most one of {lean}`e` and {forward_lean}`rev e`,
+and at most once: between two such darts the path would run through {lean}`S` from
+{forward_lean}`tgt x` back to {forward_lean}`tgt x`, and reducedness and acyclicity of {lean}`S`
+rule this out. -/
 private theorem darts_subset_or_eq_comp {S : Set Γ.E} {R : Set Γ.V}
     (hS : ∀ d ∈ S, Γ.rev d ∈ S) (hSa : IsAcyclicOn Γ S)
     (hR : ∀ d ∈ S, Γ.src d ∈ R → Γ.tgt d ∈ R) {e : Γ.E} (he : Γ.src e ∈ R)
@@ -127,8 +136,8 @@ private theorem darts_subset_or_eq_comp {S : Set Γ.E} {R : Set Γ.V}
         obtain rfl := hSa _ r ((hp.of_cons Γ).of_comp_right Γ) hr
         exact ((Path.isReduced_cons_cons Γ q (Γ.dart x) f).mp hp).2 (by rw [dart_val]; exact hfx)
 
-/-- Adding a dart pair from a vertex set `R` preserved by `S` to its complement keeps `S`
-acyclic. -/
+/-- Adding a dart pair from a vertex set {lean}`R` preserved by {lean}`S` to its complement keeps
+{lean}`S` acyclic. -/
 private theorem isAcyclicOn_insert {S : Set Γ.E} {R : Set Γ.V}
     (hS : ∀ d ∈ S, Γ.rev d ∈ S) (hSa : IsAcyclicOn Γ S)
     (hR : ∀ d ∈ S, Γ.src d ∈ R → Γ.tgt d ∈ R) {e : Γ.E} (he : Γ.src e ∈ R)
@@ -146,7 +155,8 @@ private theorem isAcyclicOn_insert {S : Set Γ.E} {R : Set Γ.V}
       exact absurd (h₁.mp (h₂.mp he)) he'
 
 /-- A reversal-closed acyclic set of darts of a preconnected graph to which no dart can be added
-joins any two vertices: otherwise a dart leaving the vertices it reaches from `a` could be added. -/
+joins any two vertices: otherwise a dart leaving the vertices it reaches from {lean}`a` could be
+added. -/
 private theorem exists_path_of_maximal (h : Γ.Preconnected) {T : Set Γ.E}
     (hT : ∀ d ∈ T, Γ.rev d ∈ T) (hTa : IsAcyclicOn Γ T)
     (hmax : ∀ e, IsAcyclicOn Γ (insert e (insert (Γ.rev e) T)) → e ∈ T) (a b : Γ.V) :
@@ -280,9 +290,10 @@ theorem homotopic_path_comp_path (a b c : Γ.V) :
     obtain ⟨f, hf, rfl⟩ := he
     exact T.rev_mem f (T.mem_of_mem_darts_path hf)
 
-/-- The tree paths from a vertex `c` to the two ends of a tree dart `f` differ by that dart: the
-tree path to the target of `f` is the tree path to its source followed by `f`, or the tree path
-to the source of `f` is the tree path to its target followed by the reverse of `f`. -/
+/-- The tree paths from a vertex {lean}`c` to the two ends of a tree dart {lean}`f` differ by that
+dart: the tree path to the target of {lean}`f` is the tree path to its source followed by {lean}`f`,
+or the tree path to the source of {lean}`f` is the tree path to its target followed by the reverse
+of {lean}`f`. -/
 theorem path_eq_cons_or_path_eq_cons_reverse (c : Γ.V) {a b : Γ.V} (f : Quiver.Hom a b)
     (hf : f.val ∈ T.darts) :
     T.path c b = (T.path c a).cons f ∨ T.path c a = (T.path c b).cons (Quiver.reverse f) := by
@@ -330,24 +341,24 @@ variable {Δ : SerreGraph} (f : Γ.Hom Δ) (T' : Δ.SpanningTree)
   (hT : ∀ e ∈ T.darts, f.mapE e ∈ T'.darts)
 include hT
 
-/-- A morphism of Serre graphs carrying a spanning tree `T` into a spanning tree `T'` sends the
-darts of the tree paths of `T` into `T'`. -/
+/-- A morphism of Serre graphs carrying a spanning tree {lean}`T` into a spanning tree {lean}`T'`
+sends the darts of the tree paths of {lean}`T` into {lean}`T'`. -/
 theorem mem_of_mem_darts_mapPath_path {a b : Γ.V} {e : Δ.E}
     (he : e ∈ Path.darts Δ (f.toPrefunctor.mapPath (T.path a b))) : e ∈ T'.darts := by
   rw [Hom.darts_mapPath] at he
   obtain ⟨d, hd, rfl⟩ := List.mem_map.mp he
   exact hT d (T.mem_of_mem_darts_path hd)
 
-/-- A morphism of Serre graphs carrying a spanning tree `T` into a spanning tree `T'` sends the
-tree paths of `T` to paths backtrack homotopic to the tree paths of `T'`. -/
+/-- A morphism of Serre graphs carrying a spanning tree {lean}`T` into a spanning tree {lean}`T'`
+sends the tree paths of {lean}`T` to paths backtrack homotopic to the tree paths of {lean}`T'`. -/
 theorem homotopic_mapPath_path (a b : Γ.V) :
     Path.Homotopic Δ (f.toPrefunctor.mapPath (T.path a b))
       (T'.path (f.toPrefunctor.obj a) (f.toPrefunctor.obj b)) :=
   T'.homotopic_path _ fun _ => T.mem_of_mem_darts_mapPath_path f T' hT
 
 /-- A morphism of Serre graphs injective on the darts issuing from each vertex and carrying a
-spanning tree `T` into a spanning tree `T'` sends the tree paths of `T` to the tree paths of
-`T'`. -/
+spanning tree {lean}`T` into a spanning tree {lean}`T'` sends the tree paths of {lean}`T` to the
+tree paths of {lean}`T'`. -/
 theorem mapPath_path_of_injective
     (hf : ∀ e e' : Γ.E, Γ.src e = Γ.src e' → f.mapE e = f.mapE e' → e = e') (a b : Γ.V) :
     f.toPrefunctor.mapPath (T.path a b) =
@@ -413,8 +424,8 @@ theorem weight_path_eq_one {M : Type*} [Monoid M] {wt : Γ.E → M} (hwt : ∀ e
   Path.weight_eq_one Γ _ fun _ he => hwt _ (T.mem_of_mem_darts_path he)
 
 /-- For a dart weight compatible with reversal on the darts of a spanning tree, the weights of the
-tree paths from `a` to `b` and from `b` to `c` multiply to the weight of the tree path from `a` to
-`c`. -/
+tree paths from {lean}`a` to {lean}`b` and from {lean}`b` to {lean}`c` multiply to the weight of the
+tree path from {lean}`a` to {lean}`c`. -/
 theorem weight_path_mul_weight_path {G : Type*} [Group G] {wt : Γ.E → G}
     (hwt : ∀ e ∈ T.darts, wt (Γ.rev e) = (wt e)⁻¹) (a b c : Γ.V) :
     (T.path a b).weight (fun {a b : Γ.V} (e : a ⟶ b) => wt e.val) *
@@ -434,9 +445,9 @@ theorem weight_path_mul_weight_path {G : Type*} [Group G] {wt : Γ.E → G}
   exact Path.Homotopic.weight_eq Γ (fun e => if e ∈ T.darts then wt e else 1) hrev
     (T.homotopic_path_comp_path a b c)
 
-/-- For a dart weight compatible with reversal at a tree dart `e`, the weight of the tree path
-from `a` to the target of `e` is the weight of the tree path from `a` to its source times the
-weight of `e`. -/
+/-- For a dart weight compatible with reversal at a tree dart {lean}`e`, the weight of the tree path
+from {lean}`a` to the target of {lean}`e` is the weight of the tree path from {lean}`a` to its
+source times the weight of {lean}`e`. -/
 theorem weight_path_tgt {G : Type*} [Group G] {wt : Γ.E → G} (a : Γ.V) {e : Γ.E}
     (he : e ∈ T.darts) (hwt : wt (Γ.rev e) = (wt e)⁻¹) :
     (T.path a (Γ.tgt e)).weight (fun {a b : Γ.V} (e : a ⟶ b) => wt e.val) =

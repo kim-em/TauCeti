@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Finite coordinates for binary graph cycles
 
@@ -19,8 +21,8 @@ equivalence to the kernels identifies the two presentations of the binary cycle 
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §2.2 (incidence boundaries).
-* R. Diestel, *Graph Theory*, §1.9 (binary cycle spaces).
+* A. Hatcher, _Algebraic Topology_, §2.2 (incidence boundaries).
+* R. Diestel, _Graph Theory_, §1.9 (binary cycle spaces).
 -/
 
 public section

@@ -15,50 +15,56 @@ import TauCeti.Analysis.Complex.Polynomial.PowSumAverage
 import TauCeti.Data.Fin.Extend
 import TauCeti.Data.Nat.ProgressionSum
 import TauCeti.Data.Nat.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic progressions in an interval
 
-For a natural number `n`, the family `TauCeti.arithProg n` of arithmetic progressions in
-`{0, ..., n - 1}` is indexed by triples `(a, d, ℓ)` with `a < n`, `d < n` and `ℓ ≤ n`: the set of
-the triple is the set of points `x < n` of the form `a + k * d` with `k < ℓ`. With `d = 0` the set
-of a triple is a single point or empty. For `n = 0` the index type is empty.
+For a natural number $`n`, the family {forward_lean}`TauCeti.arithProg n` of arithmetic progressions
+in $`\{0, \ldots, n - 1\}` is indexed by triples $`(a, d, \mathcal{l})` with $`a < n`, $`d < n` and
+$`\mathcal{l} \le n`: the set of the triple is the set of points $`x < n` of the form
+$`a + k \cdot d` with $`k < \mathcal{l}`. With $`d = 0` the set of a triple is a single point or
+empty. For $`n = 0` the index type is empty.
 
-Roth's theorem gives a lower bound of order `n ^ (1 / 4)` for the discrepancy of this family; this
-file proves it with the constant `1 / 8`. Fix a
-colouring `χ`, let `F = ∑ x < n, χ x X ^ x`, and for `L = ⌊√n⌋ / 2 + 1` and `1 ≤ d ≤ 4 L - 1` let
-`G_d = ∑ k < L, X ^ (k d)`. The coefficient of `X ^ m` in `F * G_d` is the signed colouring sum
-of `χ` over a set of the family, and its absolute value is the imbalance of `χ` on that set.
-Parseval's identity on the unit circle and Dirichlet's approximation theorem
-give `L ^ 2 n / 4 ≤ ∑_d ∑_m (coefficient of X ^ m in F * G_d) ^ 2`, and the number of nonzero
-terms is at most `2 n (4 L - 1)`, so for `0 < n` some set has imbalance at least
-`n ^ (1 / 4) / 8`. For `n = 0` the family is empty and has discrepancy `0`.
+Roth's theorem gives a lower bound of order $`n^{1 / 4}` for the discrepancy of this family; this
+file proves it with the constant $`1 / 8`. Fix a colouring $`\chi`, let
+$`F = \sum_{x < n} \chi(x) X^x`, and for $`L = \lfloor\sqrt{n}\rfloor / 2 + 1` and
+$`1 \le d \le 4 L - 1` let $`G_d = \sum_{k < L} X^{k d}`. The coefficient of $`X^m` in
+$`F \cdot G_d` is the signed colouring sum of $`\chi` over a set of the family, and its absolute
+value is the imbalance of $`\chi` on that set. Parseval's identity on the unit circle and
+Dirichlet's approximation theorem give
+$`L^2 n / 4 \le \sum_d \sum_m (\text{coefficient of } X^m \text{ in } F \cdot G_d)^2`, and the
+number of nonzero terms is at most $`2 n (4 L - 1)`, so for $`0 < n` some set has imbalance at least
+$`n^{1 / 4} / 8`. For $`n = 0` the family is empty and has discrepancy $`0`.
 
 ## Main definitions
 
-* `TauCeti.arithProg n`: the family of arithmetic progressions in `{0, ..., n - 1}`.
+* {forward_lean}`TauCeti.arithProg n`: the family of arithmetic progressions in
+  $`\{0, \ldots, n - 1\}`.
 
 ## Main statements
 
-* `TauCeti.mem_arithProg`: membership in a set of the family.
-* `TauCeti.arithProg_length_one`, `TauCeti.arithProg_length_zero`: a triple of length `1` gives a
-  single point, and a triple of length `0` gives the empty set.
-* `TauCeti.arithProg_step_zero`: a triple of difference `0` gives the empty set for length `0`
-  and a single point otherwise.
-* `TauCeti.sum_arithProg_eq_sum_range`: for a positive difference, the sum over the progression
-  of `(a, d, ℓ)` is a sum over `k < ℓ`.
-* `TauCeti.one_le_setSystemDisc_arithProg`: for `0 < n` the discrepancy of the family is at
-  least `1`.
-* `TauCeti.rpow_div_eight_le_setSystemDisc_arithProg`: Roth's lower bound
-  `n ^ (1 / 4) / 8 ≤ setSystemDisc (arithProg n)`.
+* {forward}`TauCeti.mem_arithProg`: membership in a set of the family.
+* {forward}`TauCeti.arithProg_length_one`, {forward}`TauCeti.arithProg_length_zero`: a triple of
+  length $`1` gives a single point, and a triple of length $`0` gives the empty set.
+* {forward}`TauCeti.arithProg_step_zero`: a triple of difference $`0` gives the empty set for length
+  $`0` and a single point otherwise.
+* {forward}`TauCeti.sum_arithProg_eq_sum_range`: for a positive difference, the sum over the
+  progression of $`(a, d, \mathcal{l})` is a sum over $`k < \mathcal{l}`.
+* {forward}`TauCeti.one_le_setSystemDisc_arithProg`: for $`0 < n` the discrepancy of the family is
+  at least $`1`.
+* {forward}`TauCeti.rpow_div_eight_le_setSystemDisc_arithProg`: Roth's lower bound
+  {forward_lean (ns := TauCeti)}`n ^ (1 / 4) / 8 ≤ setSystemDisc (arithProg n)`.
 
 ## References
 
-* J. Fox, M. W. Xu and Y. Zhou, *Discrepancy in modular arithmetic progressions*,
+* J. Fox, M. W. Xu and Y. Zhou, _Discrepancy in modular arithmetic progressions_,
   arXiv:2104.03929v1 (2021), §1, p. 1 (statement of Roth's bound).
-* L. Li and A. Nikolov, *Discrepancy of arithmetic progressions in boxes and convex bodies*,
+* L. Li and A. Nikolov, _Discrepancy of arithmetic progressions in boxes and convex bodies_,
   arXiv:2504.12598v2 (2026), §1, p. 2 (statement of Roth's bound).
-* K. F. Roth, *Remark concerning integer sequences*, Acta Arith. 9 (1964), 257-260; attributed,
+* K. F. Roth, _Remark concerning integer sequences_, Acta Arith. 9 (1964), 257-260; attributed,
   not consulted.
 -/
 
@@ -68,8 +74,9 @@ namespace TauCeti
 
 open Finset
 
-/-- The arithmetic progressions in `{0, ..., n - 1}`: for a start `a < n`, a difference `d < n`
-and a length `ℓ ≤ n`, the set of the points `x < n` of the form `a + k * d` with `k < ℓ`. -/
+/-- The arithmetic progressions in $`\{0, \ldots, n - 1\}`: for a start $`a < n`, a difference
+$`d < n` and a length $`\mathcal{l} \le n`, the set of the points $`x < n` of the form
+$`a + k \cdot d` with $`k < \mathcal{l}`. -/
 def arithProg (n : ℕ) (p : Fin n × Fin n × Fin (n + 1)) : Finset (Fin n) :=
   univ.filter fun x : Fin n => ∃ k ∈ range p.2.2, (x : ℕ) = p.1 + k * p.2.1
 
@@ -78,28 +85,28 @@ theorem arithProg_def (n : ℕ) (p : Fin n × Fin n × Fin (n + 1)) :
     arithProg n p = univ.filter fun x : Fin n => ∃ k ∈ range p.2.2, (x : ℕ) = p.1 + k * p.2.1 :=
   (rfl)
 
-/-- A point `x` lies in the arithmetic progression of the triple `p = (a, d, ℓ)` exactly when
-`x = a + k * d` for some `k < ℓ`. -/
+/-- A point {lean}`x` lies in the arithmetic progression of the triple $`p = (a, d, \mathcal{l})`
+exactly when $`x = a + k \cdot d` for some $`k < \mathcal{l}`. -/
 @[simp]
 theorem mem_arithProg {n : ℕ} {p : Fin n × Fin n × Fin (n + 1)} {x : Fin n} :
     x ∈ arithProg n p ↔ ∃ k < (p.2.2 : ℕ), (x : ℕ) = p.1 + k * p.2.1 := by
   simp [arithProg_def]
 
-/-- The arithmetic progression of length `1` with start `a` is the single point `a`. -/
+/-- The arithmetic progression of length $`1` with start {lean}`a` is the single point {lean}`a`. -/
 @[simp]
 theorem arithProg_length_one {n : ℕ} (a d : Fin n) : arithProg n (a, d, 1) = {a} := by
   have h1 : 1 < n + 1 := Nat.succ_lt_succ a.pos
   ext x
   simp [Fin.ext_iff, Nat.mod_eq_of_lt h1]
 
-/-- The arithmetic progression of length `0` is empty. -/
+/-- The arithmetic progression of length $`0` is empty. -/
 @[simp]
 theorem arithProg_length_zero {n : ℕ} (a d : Fin n) : arithProg n (a, d, 0) = ∅ := by
   ext x
   simp
 
-/-- The arithmetic progression of difference `0` with start `a` is empty for length `0` and the
-single point `a` for every positive length. -/
+/-- The arithmetic progression of difference $`0` with start {lean}`a` is empty for length $`0` and
+the single point {lean}`a` for every positive length. -/
 @[simp]
 theorem arithProg_step_zero {n : ℕ} [NeZero n] (a : Fin n) (ℓ : Fin (n + 1)) :
     arithProg n (a, 0, ℓ) = if ℓ = 0 then ∅ else {a} := by
@@ -110,8 +117,8 @@ theorem arithProg_step_zero {n : ℕ} [NeZero n] (a : Fin n) (ℓ : Fin (n + 1))
   simp only [mem_arithProg, Fin.val_zero, mul_zero, add_zero, mem_singleton, Fin.ext_iff]
   exact ⟨fun ⟨_, _, hx⟩ ↦ hx, fun hx ↦ ⟨0, Nat.pos_of_ne_zero hℓ, hx⟩⟩
 
-/-- For `0 < n`, the discrepancy of the arithmetic progressions in `{0, ..., n - 1}` is at least
-`1`: every colouring has imbalance `1` on a single point. -/
+/-- For $`0 < n`, the discrepancy of the arithmetic progressions in $`\{0, \ldots, n - 1\}` is at
+least $`1`: every colouring has imbalance $`1` on a single point. -/
 theorem one_le_setSystemDisc_arithProg {n : ℕ} (hn : 0 < n) :
     1 ≤ setSystemDisc (arithProg n) := by
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -122,8 +129,9 @@ open Polynomial
 
 variable {M : Type*} [AddCommMonoid M]
 
-/-- For a positive difference, the sum of `f` over the progression of `(a, d, ℓ)` is the sum of
-the extension of `f` by `0` to `ℕ` over the points `a + k * d` with `k < ℓ`. -/
+/-- For a positive difference, the sum of {lean}`f` over the progression of $`(a, d, \mathcal{l})`
+is the sum of the extension of {lean}`f` by $`0` to $`\mathbb{N}` over the points $`a + k \cdot d`
+with $`k < \mathcal{l}`. -/
 theorem sum_arithProg_eq_sum_range {n : ℕ} (f : Fin n → M)
     (p : Fin n × Fin n × Fin (n + 1)) (hd : 0 < (p.2.1 : ℕ)) :
     ∑ v ∈ arithProg n p, f v =
@@ -139,8 +147,9 @@ theorem sum_arithProg_eq_sum_range {n : ℕ} (f : Fin n → M)
   · obtain ⟨k, hk, hx⟩ := mem_arithProg.1 hx
     exact ⟨k, mem_filter.2 ⟨mem_range.2 hk, by rw [← hx]; exact x.isLt⟩, Fin.ext hx.symm⟩
 
-/-- For `0 < n` and a positive step `d`, the sum of the extension of `f` by `0` over the points
-`a + k * d` with `k < ℓ` is the sum of `f` over a set of `arithProg n`. -/
+/-- For $`0 < n` and a positive step {lean}`d`, the sum of the extension of {lean}`f` by $`0` over
+the points $`a + k \cdot d` with $`k < \mathcal{l}` is the sum of {lean}`f` over a set of
+{lean}`arithProg n`. -/
 private theorem exists_sum_arithProg_eq_sum_range {n : ℕ} (hn : 0 < n) (f : Fin n → M) {d : ℕ}
     (hd : 0 < d) (a ℓ : ℕ) :
     ∃ p, ∑ v ∈ arithProg n p, f v = ∑ k ∈ range ℓ, Function.extend Fin.val f 0 (a + k * d) := by
@@ -171,8 +180,9 @@ private theorem exists_sum_arithProg_eq_sum_range {n : ℕ} (hn : 0 < n) (f : Fi
   · exact (Fin.val_injective.extend_apply f 0 ⟨a, ha'⟩).symm
   · exact (hnd.trans (Nat.le_mul_of_pos_left d k.succ_pos)).trans (Nat.le_add_left _ _)
 
-/-- For `0 < n` and `0 < d`, the sum `∑ k < L, f (m - k * d)` of the extension of `f` by `0`,
-over the terms with `k * d ≤ m`, is the sum of `f` over a set of `arithProg n`. -/
+/-- For $`0 < n` and $`0 < d`, the sum $`\sum_{k < L} f(m - k \cdot d)` of the extension of
+{lean}`f` by $`0`, over the terms with $`k \cdot d \le m`, is the sum of {lean}`f` over a set of
+{lean}`arithProg n`. -/
 private theorem exists_sum_arithProg_eq {n : ℕ} (hn : 0 < n) (f : Fin n → M) (L : ℕ) {d : ℕ}
     (hd : 0 < d) (m : ℕ) :
     ∃ p, ∑ v ∈ arithProg n p, f v = ∑ k ∈ range L,
@@ -207,9 +217,9 @@ private theorem exists_sum_arithProg_eq {n : ℕ} (hn : 0 < n) (f : Fin n → M)
   rw [Nat.add_sub_cancel, Nat.sub_mul]
   omega
 
-/-- The Fourier step of Roth's theorem: if every set of `arithProg n` has imbalance at most `c`
-under the real weights `f`, then
-`L ^ 2 / 4 * ∑ v, f v ^ 2 ≤ c ^ 2 * ∑_{1 ≤ d ≤ 4 L - 1} (n + (L - 1) d)`. -/
+/-- The Fourier step of Roth's theorem: if every set of {lean}`arithProg n` has imbalance at most
+{lean}`c` under the real weights {lean}`f`, then
+$`L^2 / 4 \cdot \sum_v f(v)^2 \le c^2 \cdot \sum_{1 \le d \le 4 L - 1} (n + (L - 1) d)`. -/
 private theorem sq_div_four_mul_le {n L : ℕ} (f : Fin n → ℝ) {c : ℝ}
     (hc : ∀ p, |∑ v ∈ arithProg n p, f v| ≤ c) :
     (L : ℝ) ^ 2 / 4 * ∑ v, f v ^ 2 ≤
@@ -262,8 +272,8 @@ private theorem sq_div_four_mul_le {n L : ℕ} (f : Fin n → ℝ) {c : ℝ}
   refine hlower.trans ((sum_le_sum hupper).trans_eq ?_)
   rw [mul_sum]
 
-/-- The counting bound of Roth's proof: the sum of `n + (L - 1) (i + 1)` over `i < 4 L - 1` is at
-most `2 n (4 L - 1)` when `2 L (L - 1) ≤ n`. -/
+/-- The counting bound of Roth's proof: the sum of $`n + (L - 1) (i + 1)` over $`i < 4 L - 1` is at
+most $`2 n (4 L - 1)` when $`2 L (L - 1) \le n`. -/
 private theorem sum_range_add_mul_succ_le {n L : ℕ} (h : 2 * L * (L - 1) ≤ n) :
     ∑ i ∈ range (4 * L - 1), (n + (L - 1) * (i + 1)) ≤ 2 * n * (4 * L - 1) := by
   rcases Nat.eq_zero_or_pos L with rfl | hL
@@ -272,8 +282,8 @@ private theorem sum_range_add_mul_succ_le {n L : ℕ} (h : 2 * L * (L - 1) ≤ n
   rw [Nat.sub_add_cancel (by omega : 1 ≤ 4 * L)] at hsum
   nlinarith [Nat.mul_le_mul_left (4 * L - 1) h]
 
-/-- Roth's lower bound: for every `n`, the discrepancy of the arithmetic progressions in
-`{0, ..., n - 1}` is at least `n ^ (1 / 4) / 8`. -/
+/-- Roth's lower bound: for every {lean}`n`, the discrepancy of the arithmetic progressions in
+$`\{0, \ldots, n - 1\}` is at least $`n^{1 / 4} / 8`. -/
 theorem rpow_div_eight_le_setSystemDisc_arithProg (n : ℕ) :
     (n : ℝ) ^ ((1 : ℝ) / 4) / 8 ≤ setSystemDisc (arithProg n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn

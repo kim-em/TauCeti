@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Hypergraph.PairColor.Refinement
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Subpolyad
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Refinement along subpolyad witnesses
 
@@ -19,14 +21,14 @@ an exact union of refined polyad supports, rather than merely being approximated
 The same holds simultaneously for unions of the selected supports.
 
 This is the combinatorial refinement step in the hypergraph energy-increment argument: the
-subpolyads witnessing failure of top regularity must be unions of atoms of the new skeleton.
-For `m` selected subpolyads the new palette has `card κ * 2^(6*m)` colors, independently of the
-number of host vertices. The construction also works for overlapping or repeated vertex cells
-and for directed pair graphs.
+subpolyads witnessing failure of top regularity must be unions of atoms of the new skeleton. For
+$`m` selected subpolyads the new palette has $`\operatorname{card} \kappa \cdot 2^{6\cdot m}`
+colors, independently of the number of host vertices. The construction also works for overlapping or
+repeated vertex cells and for directed pair graphs.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the refinement along irregularity witnesses.
 -/
 
@@ -42,8 +44,8 @@ variable {κ : Type u} {V : Type v} {ι : Type w} [Fintype V] [DecidableEq V] (S
   (P : ι → Polyad3 S) (Q : ∀ i, Subpolyad3 (P i))
 
 /-- Refine a lower skeleton to distinguish the three pair graphs of every selected subpolyad,
-in both orientations. The test index `(i, 0)`, `(i, 1)`, `(i, 2)` denotes respectively the
-zero-one, zero-two, and one-two pair graph of `Q i`. -/
+in both orientations. The test index $`(i, 0)`, $`(i, 1)`, $`(i, 2)` denotes respectively the
+zero-one, zero-two, and one-two pair graph of $`Q(i)`. -/
 noncomputable def refineSubpolyads :
     PairSkeleton3 (κ × ((ι × Fin 3) → Bool) × ((ι × Fin 3) → Bool)) V :=
   S.refinePairSets fun a ↦ ![(Q a.1).pair₀₁, (Q a.1).pair₀₂, (Q a.1).pair₁₂] a.2

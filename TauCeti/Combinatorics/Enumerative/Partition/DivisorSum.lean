@@ -11,43 +11,50 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
 import TauCeti.Data.Nat.Interval
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor-sum recurrence for partition numbers
 
-Write `p_S(n)` for the number of partitions of `n` whose parts satisfy a predicate `S`, and
-`σ_S(k)` for the sum of the divisors of `k` satisfying `S`. This file proves
-`n p_S(n) = ∑_{k=1}^{n} σ_S(k) p_S(n - k)` (DLMF 26.10.11), together with its specializations to
-all partitions, `n p(n) = ∑_{k=1}^{n} σ(k) p(n - k)` (DLMF 27.14.7), and to partitions into
-distinct parts, where `σ_S` becomes the sum of the odd divisors (DLMF 26.10.6). Its coefficientwise
-restatement is the formal identity `X Π_S' = Π_S · ∑ σ_S(k) Xᵏ` for `Π_S = ∑ p_S(n) Xⁿ`, which is
-how the recurrence enters the logarithmic derivative of the Euler product `∏ (1 - Xᵏ)`.
+Write $`p_S(n)` for the number of partitions of $`n` whose parts satisfy a predicate $`S`, and
+$`\sigma_S(k)` for the sum of the divisors of $`k` satisfying $`S`. This file proves
+$`n p_S(n) = \sum_{k=1}^n \sigma_S(k) p_S(n - k)` (DLMF 26.10.11), together with its specializations
+to all partitions, $`n p(n) = \sum_{k=1}^n \sigma(k) p(n - k)` (DLMF 27.14.7), and to partitions
+into distinct parts, where $`\sigma_S` becomes the sum of the odd divisors (DLMF 26.10.6). Its
+coefficientwise restatement is the formal identity $`X \Pi_S' = \Pi_S \cdot \sum \sigma_S(k) X^k`
+for $`\Pi_S = \sum p_S(n) X^n`, which is how the recurrence enters the logarithmic derivative of the
+Euler product $`\prod (1 - X^k)`.
 
-The proof is the combinatorial one asked for in Aigner, *A Course in Enumeration*, Exercise
-3.77, rather than the classical one through the logarithmic derivative of the product formula.
-For a permitted part `d > 0` (that is, `S d`), removing `j` copies of `d` is a bijection from the
-partitions of `n` with parts in `S` and at least `j` parts equal to `d` onto the partitions of
-`n - j d` with parts in `S`; summing over `j`, the total number of parts equal to `d` over all
-partitions of `n` with parts in `S` is `∑_{1 ≤ j ≤ n / d} p_S(n - j d)`. These counting results,
-`Nat.Partition.card_restricted_le_count` and `Nat.Partition.sum_count_parts_restricted`, are in
-`TauCeti.Combinatorics.Enumerative.Partition.Basic`. Since `n` is the sum of the parts,
-`n p_S(n)` is `∑_{d ∈ S} d` times that total, and collecting the terms with `j d = k` gives the
-recurrence.
+The proof is the combinatorial one asked for in Aigner, _A Course in Enumeration_, Exercise 3.77,
+rather than the classical one through the logarithmic derivative of the product formula. For a
+permitted part $`d > 0` (that is, $`S(d)`), removing $`j` copies of $`d` is a bijection from the
+partitions of $`n` with parts in $`S` and at least $`j` parts equal to $`d` onto the partitions of
+$`n - j d` with parts in $`S`; summing over $`j`, the total number of parts equal to $`d` over all
+partitions of $`n` with parts in $`S` is $`\sum_{1 \le j \le n / d} p_S(n - j d)`. These counting
+results, {name}`Nat.Partition.card_restricted_le_count` and
+{name}`Nat.Partition.sum_count_parts_restricted`, are in
+{module}`TauCeti.Combinatorics.Enumerative.Partition.Basic`. Since $`n` is the sum of the parts,
+$`n p_S(n)` is $`\sum_{d \in S} d` times that total, and collecting the terms with $`j d = k` gives
+the recurrence.
 
 ## Main results
 
-* `Nat.Partition.mul_card_restricted_eq_sum`: the divisor-sum recurrence for `p_S`.
-* `Nat.Partition.mul_card_eq_sum_sigma`: the case of all partitions, with `σ = σ₁`.
-* `Nat.Partition.card_two`, `Nat.Partition.card_three`: `p(2) = 2` and `p(3) = 3`, from that case.
-* `Nat.Partition.mul_card_distincts_eq_sum`: the case of partitions into distinct parts.
-* `Nat.Partition.X_mul_derivative_powerSeriesMk_card_restricted`: the formal form
-  `X Π_S' = Π_S · ∑ σ_S(k) Xᵏ` over every commutative semiring.
+* {forward}`Nat.Partition.mul_card_restricted_eq_sum`: the divisor-sum recurrence for $`p_S`.
+* {forward}`Nat.Partition.mul_card_eq_sum_sigma`: the case of all partitions, with
+  $`\sigma = \sigma_1`.
+* {forward}`Nat.Partition.card_two`, {forward}`Nat.Partition.card_three`: $`p(2) = 2` and
+  $`p(3) = 3`, from that case.
+* {forward}`Nat.Partition.mul_card_distincts_eq_sum`: the case of partitions into distinct parts.
+* {forward}`Nat.Partition.X_mul_derivative_powerSeriesMk_card_restricted`: the formal form
+  $`X \Pi_S' = \Pi_S \cdot \sum \sigma_S(k) X^k` over every commutative semiring.
 
 ## References
 
-* F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions* (DLMF), 26.10.6,
+* F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_ (DLMF), 26.10.6,
   26.10.11 and 27.14.7.
-* M. Aigner, *A Course in Enumeration*, Springer GTM 238, 2007, Exercise 3.77, p. 134.
+* M. Aigner, _A Course in Enumeration_, Springer GTM 238, 2007, Exercise 3.77, p. 134.
 -/
 
 public section
@@ -56,9 +63,9 @@ open Finset PowerSeries
 
 namespace Nat.Partition
 
-/-- **The divisor-sum recurrence for restricted partitions** (DLMF 26.10.11). For every `n` and
-every predicate `S`, `n p_S(n) = ∑_{k=1}^{n} σ_S(k) p_S(n - k)`, where `σ_S(k)` is the sum of the
-divisors of `k` satisfying `S`. -/
+/-- *The divisor-sum recurrence for restricted partitions* (DLMF 26.10.11). For every {lean}`n` and
+every predicate {lean}`S`, $`n p_S(n) = \sum_{k=1}^n \sigma_S(k) p_S(n - k)`, where $`\sigma_S(k)`
+is the sum of the divisors of $`k` satisfying {lean}`S`. -/
 theorem mul_card_restricted_eq_sum (n : ℕ) (S : ℕ → Prop) [DecidablePred S] :
     n * #(restricted n S) =
       ∑ k ∈ Icc 1 n, (∑ d ∈ k.divisors with S d, d) * #(restricted (n - k) S) := by
@@ -82,8 +89,8 @@ theorem mul_card_restricted_eq_sum (n : ℕ) (S : ℕ → Prop) [DecidablePred S
   rw [Nat.sum_Icc_filter_dvd_eq]
   exact sum_congr rfl fun j _ => by rw [Nat.mul_comm d j]
 
-/-- **The divisor-sum recurrence for the partition numbers** (DLMF 27.14.7):
-`n p(n) = ∑_{k=1}^{n} σ(k) p(n - k)`. -/
+/-- *The divisor-sum recurrence for the partition numbers* (DLMF 27.14.7):
+$`n p(n) = \sum_{k=1}^n \sigma(k) p(n - k)`. -/
 theorem mul_card_eq_sum_sigma (n : ℕ) :
     n * Fintype.card n.Partition =
       ∑ k ∈ Icc 1 n, ArithmeticFunction.sigma 1 k * Fintype.card (n - k).Partition := by
@@ -92,7 +99,7 @@ theorem mul_card_eq_sum_sigma (n : ℕ) :
   simp_rw [h, mul_card_restricted_eq_sum n (fun _ => True), filter_true,
     ArithmeticFunction.sigma_one_apply]
 
-/-- There are two partitions of `2`. -/
+/-- There are two partitions of $`2`. -/
 theorem card_two : Fintype.card (Nat.Partition 2) = 2 := by
   have h := mul_card_eq_sum_sigma 2
   rw [sum_Icc_succ_top (by norm_num), Icc_self, sum_singleton] at h
@@ -100,7 +107,7 @@ theorem card_two : Fintype.card (Nat.Partition 2) = 2 := by
     Nat.Prime.sum_divisors Nat.prime_two] at h
   omega
 
-/-- There are three partitions of `3`. -/
+/-- There are three partitions of $`3`. -/
 theorem card_three : Fintype.card (Nat.Partition 3) = 3 := by
   have h := mul_card_eq_sum_sigma 3
   rw [sum_Icc_succ_top (by norm_num), sum_Icc_succ_top (by norm_num), Icc_self,
@@ -109,18 +116,19 @@ theorem card_three : Fintype.card (Nat.Partition 3) = 3 := by
     Nat.Prime.sum_divisors Nat.prime_two, Nat.Prime.sum_divisors Nat.prime_three, card_two] at h
   omega
 
-/-- **The divisor-sum recurrence for partitions into distinct parts** (DLMF 26.10.6):
-`n Q(n) = ∑_{k=1}^{n} σ_odd(k) Q(n - k)`, where `σ_odd(k)` is the sum of the odd divisors of
-`k`. -/
+/-- *The divisor-sum recurrence for partitions into distinct parts* (DLMF 26.10.6):
+$`n Q(n) = \sum_{k=1}^{n} \sigma_{\mathrm{odd}}(k) Q(n - k)`, where $`\sigma_{\mathrm{odd}}(k)` is
+the sum of the odd divisors of $`k`. -/
 theorem mul_card_distincts_eq_sum (n : ℕ) :
     n * #(distincts n) =
       ∑ k ∈ Icc 1 n, (∑ d ∈ k.divisors with Odd d, d) * #(distincts (n - k)) := by
   simp_rw [← card_odds_eq_card_distincts, odds, Nat.not_even_iff_odd]
   exact mul_card_restricted_eq_sum n Odd
 
-/-- **The formal divisor-sum recurrence.** Over every commutative semiring, the generating
-function `Π_S = ∑ p_S(n) Xⁿ` of the partitions with parts in `S` satisfies
-`X Π_S' = Π_S · ∑ σ_S(k) Xᵏ`, where `σ_S(k)` is the sum of the divisors of `k` satisfying `S`. -/
+/-- *The formal divisor-sum recurrence.* Over every commutative semiring, the generating function
+$`\Pi_S = \sum p_S(n) X^n` of the partitions with parts in {lean}`S` satisfies
+$`X \Pi_S' = \Pi_S \cdot \sum \sigma_S(k) X^k`, where $`\sigma_S(k)` is the sum of the divisors of
+$`k` satisfying {lean}`S`. -/
 theorem X_mul_derivative_powerSeriesMk_card_restricted (R : Type*) [CommSemiring R]
     (S : ℕ → Prop) [DecidablePred S] :
     X * d⁄dX (PowerSeries.mk fun n => (#(restricted n S) : R)) =

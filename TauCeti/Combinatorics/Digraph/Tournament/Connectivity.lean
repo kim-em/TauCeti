@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Digraph.Tournament.Basic
 
+set_option doc.verso true
+
 /-!
 # Strong connectivity of tournaments
 
@@ -16,7 +18,7 @@ nontrivial strongly connected tournament lies on a directed triangle. These are 
 and the initial cycle used to extend directed cycles in proofs of Camion's theorem.
 
 The results hold without a finiteness assumption. They follow J. W. Moon,
-*Topics on Tournaments* (1968), Theorem 2, p. 6, and the base case of Theorem 3, p. 7.
+_Topics on Tournaments_ (1968), Theorem 2, p. 6, and the base case of Theorem 3, p. 7.
 -/
 
 public section
@@ -30,7 +32,7 @@ variable {V : Type*} {T : Digraph V}
 namespace IsTournament
 
 /-- A tournament is strongly connected exactly when no nonempty proper vertex set is dominated
-by its complement. The two parts of the partition are `S` and `Sᶜ`. -/
+by its complement. The two parts of the partition are $`S` and $`S^c`. -/
 theorem forall_reflTransGen_adj_iff_not_exists_dominating_partition (hT : T.IsTournament) :
     (∀ v w, ReflTransGen T.Adj v w) ↔
       ¬∃ S : Set V, S.Nonempty ∧ Sᶜ.Nonempty ∧

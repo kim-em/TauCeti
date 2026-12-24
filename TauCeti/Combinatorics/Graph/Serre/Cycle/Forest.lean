@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Serre.Path.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
+set_option doc.verso true
+
 /-!
 # Spanning forests of chosen Serre darts
 
@@ -29,8 +31,8 @@ graph is connected.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.3.
-* R. Diestel, *Graph Theory*, §1.9 (spanning forests and fundamental cycle bases).
+* J.-P. Serre, _Trees_, Chapter I, §2.3.
+* R. Diestel, _Graph Theory_, §1.9 (spanning forests and fundamental cycle bases).
 -/
 
 public section
@@ -41,7 +43,7 @@ universe u v
 
 variable (Γ : SerreGraph.{u, v}) (O : Set Γ.E)
 
-/-- The simple graph recording connectivity of the actual darts in `O`. All vertices remain,
+/-- The simple graph recording connectivity of the actual darts in {lean}`O`. All vertices remain,
 including isolated vertices; loops disappear and parallel darts give the same adjacency. -/
 def supportGraph : SimpleGraph Γ.V :=
   SimpleGraph.fromRel fun x y => ∃ e ∈ O, Γ.src e = x ∧ Γ.tgt e = y
@@ -241,8 +243,8 @@ theorem reachable_supportGraph_iff {S : Set Γ.E} (hS : ∀ e ∈ S, Γ.rev e �
     rintro f (hf | rfl)
     exacts [hp f hf, he]
 
-/-- The darts of a reversal-closed set `S` lying in `O` have the same simple support as `S`
-when `O` contains at least one dart of every reversal pair in `S`. -/
+/-- The darts of a reversal-closed set {lean}`S` lying in {lean}`O` have the same simple support as
+{lean}`S` when {lean}`O` contains at least one dart of every reversal pair in {lean}`S`. -/
 theorem supportGraph_inter {S : Set Γ.E} (hS : ∀ e ∈ S, Γ.rev e ∈ S)
     (hO : ∀ e ∈ S, e ∈ O ∨ Γ.rev e ∈ O) : Γ.supportGraph (S ∩ O) = Γ.supportGraph S := by
   have key : ∀ x y, ∀ e ∈ S, x ≠ y → Γ.src e = x → Γ.tgt e = y →

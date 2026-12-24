@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Tree
 
+set_option doc.verso true
+
 /-!
 # The reduced path group of a Serre graph
 
@@ -19,8 +21,8 @@ an acyclic graph are trivial. A petal loop of a rose and its reverse are distinc
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.2–3.1.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
+* J.-P. Serre, _Trees_, Chapter I, §§2.2–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
 -/
 
 public section
@@ -31,7 +33,7 @@ universe u w
 
 variable (Γ : SerreGraph.{u, w}) (v : Γ.V)
 
-/-- Reduced closed paths at `v`, with concatenation followed by free reduction. -/
+/-- Reduced closed paths at {lean}`v`, with concatenation followed by free reduction. -/
 structure PathGroup where
   /-- The underlying closed path. -/
   toPath : Γ.Path v v
@@ -195,9 +197,10 @@ theorem lift_apply {G : Type*} [Group G] (wt : Γ.E → G)
   rw [lift_apply, toPath_ofPath]
   exact ((Path.homotopic_reduce Γ p).weight_eq Γ wt hwt).symm
 
-/-- **Changing the connecting path conjugates a based loop.** For a closed path `p` at `a` and two
-paths `γ` and `η` from `v` to `a`, the loop `η p η⁻¹` at `v` is the conjugate of the loop
-`γ p γ⁻¹` by the class of `η γ⁻¹`. -/
+/-- *Changing the connecting path conjugates a based loop.* For a closed path {lean}`p` at {lean}`a`
+and two paths {lean}`γ` and {lean}`η` from {lean}`v` to {lean}`a`, the loop $`\eta p \eta^{-1}` at
+{lean}`v` is the conjugate of the loop $`\gamma p \gamma^{-1}` by the class of $`\eta \gamma^{-1}`.
+-/
 theorem ofPath_comp_comp_reverse {a : Γ.V} (p : Γ.Path a a) (γ η : Γ.Path v a) :
     ofPath ((η.comp p).comp η.reverse) =
       ofPath (η.comp γ.reverse) * ofPath ((γ.comp p).comp γ.reverse) *
@@ -211,8 +214,8 @@ theorem ofPath_comp_comp_reverse {a : Γ.V} (p : Γ.Path a a) (γ η : Γ.Path v
   exact ((((((hc η.reverse).comp_left Γ p).comp_left Γ γ).comp_left Γ γ.reverse).comp_left Γ
     η).trans ((hc _).comp_left Γ η)).symm
 
-/-- The normal closure of a family of closed paths `p i`, each based at `v` along a path to its
-start, does not depend on the choice of these connecting paths. -/
+/-- The normal closure of a family of closed paths $`p_i`, each based at {lean}`v` along a path to
+its start, does not depend on the choice of these connecting paths. -/
 theorem normalClosure_range_ofPath_comp_comp_reverse {ι : Sort*} {a : ι → Γ.V}
     (p : ∀ i, Γ.Path (a i) (a i)) (γ η : ∀ i, Γ.Path v (a i)) :
     Subgroup.normalClosure (Set.range fun i => ofPath (((γ i).comp (p i)).comp (γ i).reverse)) =

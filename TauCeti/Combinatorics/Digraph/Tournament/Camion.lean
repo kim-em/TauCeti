@@ -10,6 +10,8 @@ import TauCeti.GroupTheory.Perm.Cycle.Induction
 import TauCeti.GroupTheory.Perm.Splice
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso true
+
 /-!
 # Camion's theorem
 
@@ -20,8 +22,8 @@ vertex therefore either dominates the whole cycle or is dominated by it. An arc 
 class to the former would allow two vertices to be inserted; strong connectivity rules out the
 resulting partition.
 
-For Camion's theorem (1959), see J. W. Moon, *Topics on Tournaments* (1968), §4, p. 7.
-Here we use a longest-cycle argument, with `Equiv.Perm.IsCycleOn.mul_swap_insert` for insertions.
+For Camion's theorem (1959), see J. W. Moon, _Topics on Tournaments_ (1968), §4, p. 7. Here we use a
+longest-cycle argument, with {name}`Equiv.Perm.IsCycleOn.mul_swap_insert` for insertions.
 -/
 
 public section
@@ -174,9 +176,9 @@ private theorem exists_cycleOn [Nontrivial V] (hT : T.IsTournament)
     rcases hz with rfl | rfl | rfl <;>
       simp_all [l, List.formPerm_cons_cons, swap_apply_def]
 
-/-- **Camion's theorem.** A finite tournament on at least two vertices has a spanning cycle
+/-- *Camion's theorem.* A finite tournament on at least two vertices has a spanning cycle
 if and only if every vertex is reachable from every other along arcs.
-The assumption of at least two vertices is expressed by `Nontrivial V`. -/
+The assumption of at least two vertices is expressed by {lean}`Nontrivial V`. -/
 theorem exists_isSpanningCycle_iff [Finite V] [Nontrivial V] (hT : T.IsTournament) :
     (∃ σ, T.IsSpanningCycle σ) ↔ ∀ u v, ReflTransGen T.Adj u v := by
   classical

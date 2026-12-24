@@ -14,16 +14,19 @@ import Mathlib.Combinatorics.Enumerative.Partition.GenFun
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.RingTheory.PowerSeries.Jet
 
+set_option doc.verso true
+
 /-!
 # Part-count weighted partition series
 
-Giving each part weight `a` gives the formal inverse of `∏_{j ≥ 1} (1 - a X^j)` for unrestricted
-partitions and the product `∏_{j ≥ 1} (1 + a X^j)` for distinct-part partitions.
+Giving each part weight $`a` gives the formal inverse of $`\prod_{j \ge 1} (1 - a X^j)` for
+unrestricted partitions and the product $`\prod_{j \ge 1} (1 + a X^j)` for distinct-part partitions.
 
 This file gives coefficient formulas for both series. The product and inverse identities
 give the factors in the Laurent-valued generating function for weighted vector partitions.
 
-The bounded inverse has a precedent in the Apache-2.0 [Axiom Math HigherDyson3 proof](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/PartitionSeriesInverse.lean#L23-L60).
+The bounded inverse has a precedent in the Apache-2.0 [Axiom Math HigherDyson3
+proof](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/PartitionSeriesInverse.lean#L23-L60).
 -/
 
 public section
@@ -33,11 +36,11 @@ open scoped PowerSeries.WithPiTopology
 
 namespace Nat.Partition
 
-/-- Weight every part by `a`, counting all partitions of each size. -/
+/-- Weight every part by {lean}`a`, counting all partitions of each size. -/
 def partCountGenFun {R : Type*} [Semiring R] (a : R) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p : n.Partition, a ^ p.parts.card
 
-/-- Weight every part by `a`, counting partitions with distinct parts. -/
+/-- Weight every part by {lean}`a`, counting partitions with distinct parts. -/
 def distinctPartGenFun {R : Type*} [Semiring R] (a : R) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p ∈ distincts n, a ^ p.parts.card
 
@@ -93,7 +96,7 @@ theorem partCountGenFun_mul_formalQPochhammerTail {R : Type*} [CommRing R] (a : 
     jet_eq_jet_iff.mpr fun _ hn ↦ coeff_formalQPochhammerTail_of_le a hn.le
   rw [map_mul, h₁, h₂, ← map_mul, boundedPartGenFun_mul_qPochhammer]
 
-/-- The partition series and the Euler product are inverse: `Π E = 1`. -/
+/-- The partition series and the Euler product are inverse: $`\Pi E = 1`. -/
 theorem partCountGenFun_one_mul_pentagonalSeries (R : Type*) [CommRing R] :
     partCountGenFun (1 : R) * pentagonalSeries R = 1 := by
   rw [← formalQPochhammerTail_one]
@@ -106,8 +109,8 @@ theorem partCountGenFun_eq_invOfUnit_formalQPochhammerTail {R : Type*} [CommRing
   left_inv_eq_right_inv (partCountGenFun_mul_formalQPochhammerTail a)
     (mul_invOfUnit _ _ (by simp [constantCoeff_formalQPochhammerTail]))
 
-/-- The distinct-part series with part weight `a` is the product of the factors `1 + a X^j`
-over positive sizes `j`, namely `formalQPochhammerTail (-a)`. -/
+/-- The distinct-part series with part weight {lean}`a` is the product of the factors $`1 + a X^j`
+over positive sizes $`j`, namely {lean}`formalQPochhammerTail (-a)`. -/
 theorem distinctPartGenFun_eq_formalQPochhammerTail {R : Type*} [CommRing R] (a : R) :
     distinctPartGenFun a = formalQPochhammerTail (-a) := by
   let : TopologicalSpace R := ⊥

@@ -10,25 +10,31 @@ public import TauCeti.Combinatorics.Graph.Serre.Quotient
 public import Mathlib.Algebra.Group.Action.TypeTags
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line
 
-The line is the Serre graph with the integers as vertices and one geometric edge between `n` and
-`n + 1`: the graph `SerreGraph.ofParent` of the parent map `n ↦ n + 1`. It is the Cayley graph of
-the infinite cyclic group, that is of the free group of rank one, and it is a tree: no integer is
-a proper iterate of itself under `n ↦ n + 1`, and any two integers have a common iterate. The
-distance between two vertices is the absolute value of the difference of their coordinates.
+The line is the Serre graph with the integers as vertices and one geometric edge between $`n` and
+$`n + 1`: the graph {name (full := TauCeti.SerreGraph.ofParent)}`SerreGraph.ofParent` of the parent
+map $`n \mapsto n + 1`. It is the Cayley graph of the infinite cyclic group, that is of the free
+group of rank one, and it is a tree: no integer is a proper iterate of itself under
+$`n \mapsto n + 1`, and any two integers have a common iterate. The distance between two vertices is
+the absolute value of the difference of their coordinates.
 
-The coordinate `SerreGraph.lineVertexEquiv` identifies the vertices with the integers, and the
-integers act on the line by translation, `SerreGraph.lineShift`, with `k • n = k + n`. This
-action has no inversions, and its quotient graph is a loop: it has a single vertex, and its two
-darts, identified with `Bool` through their orientation by `SerreGraph.lineQuotientDartEquiv`, are
+The coordinate {forward (full := TauCeti.SerreGraph.lineVertexEquiv)}`SerreGraph.lineVertexEquiv`
+identifies the vertices with the integers, and the integers act on the line by translation,
+{forward (full := TauCeti.SerreGraph.lineShift)}`SerreGraph.lineShift`, with $`k \cdot n = k + n`.
+This action has no inversions, and its quotient graph is a loop: it has a single vertex, and its two
+darts, identified with {name}`Bool` through their orientation by
+{forward (full := TauCeti.SerreGraph.lineQuotientDartEquiv)}`SerreGraph.lineQuotientDartEquiv`, are
 exchanged by reversal.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2, §3.1 and §6.4.
+* J.-P. Serre, _Trees_, Chapter I, §2.2, §3.1 and §6.4.
 -/
 
 public section
@@ -36,8 +42,9 @@ public section
 namespace TauCeti
 namespace SerreGraph
 
-/-- The line, the graph of the parent map `n ↦ n + 1` on the integers: the dart `(n, true)` runs
-from `n` to `n + 1`, and its reverse `(n, false)` runs back. -/
+/-- The line, the graph of the parent map $`n \mapsto n + 1` on the integers: the dart
+{forward_lean}`(n, true)` runs from $`n` to $`n + 1`, and its reverse {forward_lean}`(n, false)`
+runs back. -/
 @[expose] def line : SerreGraph.{0, 0} :=
   ofParent fun n : ℤ => n + 1
 
@@ -95,7 +102,7 @@ theorem line_dist (a b : line.V) :
   rw [line_isAcyclic.dist_eq_length hp, hlen, abs_eq_max_neg]
   omega
 
-/-- The translation action of the integers on the line, `k • n = k + n`. -/
+/-- The translation action of the integers on the line, $`k \cdot n = k + n`. -/
 def lineShift : Multiplicative ℤ →* line.Aut :=
   ofParentAction _ fun k n => by
     rw [← toAdd_vadd, ← toAdd_vadd, vadd_eq_add, vadd_eq_add, add_assoc]
@@ -133,8 +140,8 @@ instance : Unique (line.quotient lineShift lineShift_smul_ne_rev).V where
       ⟨Multiplicative.ofAdd (-lineVertexEquiv a), lineVertexEquiv.injective ?_⟩
     rw [lineVertexEquiv_lineShift_smul, toAdd_ofAdd, neg_add_cancel, Equiv.apply_symm_apply]
 
-/-- The darts of the quotient of the line by its translations are identified with `Bool` through
-their orientation. -/
+/-- The darts of the quotient of the line by its translations are identified with {name}`Bool`
+through their orientation. -/
 def lineQuotientDartEquiv : (line.quotient lineShift lineShift_smul_ne_rev).E ≃ Bool where
   toFun := quotientLiftE lineShift_smul_ne_rev (fun e : line.E => e.2) fun k e => by
     rw [lineShift_smul_dart]

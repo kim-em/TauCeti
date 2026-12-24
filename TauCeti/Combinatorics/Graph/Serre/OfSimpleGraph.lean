@@ -10,20 +10,24 @@ public import TauCeti.Combinatorics.Graph.Serre.Tree
 public import TauCeti.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Backtracking
 import TauCeti.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity and trees of the Serre graph of a simple graph
 
-The Serre graph `G.toSerreGraph` of a simple graph `G` has the darts of `G` as its directed
-edges. A walk of `G` and a path of `G.toSerreGraph` are both a composable sequence of darts, and
-this file identifies them: `SimpleGraph.Walk.toSerrePath` and `SimpleGraph.serrePathToWalk` are
-mutually inverse and preserve the dart sequence, concatenation and reversal.
+The Serre graph $`\operatorname{toSerreGraph}(G)` of a simple graph $`G` has the darts of $`G` as
+its directed edges. A walk of $`G` and a path of $`\operatorname{toSerreGraph}(G)` are both a
+composable sequence of darts, and this file identifies them: {forward}`SimpleGraph.Walk.toSerrePath`
+and {forward}`SimpleGraph.serrePathToWalk` are mutually inverse and preserve the dart sequence,
+concatenation and reversal.
 
-Under this identification a Serre path is reduced exactly when the walk never traverses a dart
-and then its reverse. Every trail of `G` (a walk without repeated edges), in particular every
-path, is such a walk, and in an acyclic graph the paths are the only ones. Hence connectedness,
-acyclicity and the tree property of `G.toSerreGraph` in the sense of Serre agree with the
-corresponding notions for `G`; for connectedness and trees both sides require a vertex.
+Under this identification a Serre path is reduced exactly when the walk never traverses a dart and
+then its reverse. Every trail of $`G` (a walk without repeated edges), in particular every path, is
+such a walk, and in an acyclic graph the paths are the only ones. Hence connectedness, acyclicity
+and the tree property of $`\operatorname{toSerreGraph}(G)` in the sense of Serre agree with the
+corresponding notions for $`G`; for connectedness and trees both sides require a vertex.
 
 Conversely, a Serre graph in which every vertex is the source of at most one dart whose target is
 not higher, for some height function with values in a linear order, is acyclic: it has no loop,
@@ -32,23 +36,25 @@ each dart, which is acyclic by the height criterion for simple graphs.
 
 ## Main declarations
 
-* `SimpleGraph.Walk.serrePathEquiv`: walks of `G` are the paths of `G.toSerreGraph`.
-* `SimpleGraph.Walk.isReduced_toSerrePath_iff`: the Serre path of a walk is reduced exactly when
-  the walk does not backtrack.
-* `SimpleGraph.Walk.isCyclicallyReduced_toSerrePath_iff`: the Serre path of a closed walk is
-  cyclically reduced exactly when the walk is a non-backtracking cycle.
-* `SimpleGraph.IsAcyclic.isReduced_toSerrePath_iff`: in an acyclic graph, the Serre path of a walk
-  is reduced exactly when the walk is a path.
-* `SimpleGraph.preconnected_toSerreGraph_iff`, `SimpleGraph.connected_toSerreGraph_iff`:
-  `G.toSerreGraph` is (pre)connected exactly when `G` is.
-* `SimpleGraph.isAcyclic_toSerreGraph_iff`, `SimpleGraph.isTree_toSerreGraph_iff`:
-  `G.toSerreGraph` is acyclic, respectively a tree, exactly when `G` is.
-* `TauCeti.SerreGraph.isAcyclic_of_forall_src_eq_le_eq`: the height criterion for acyclicity of a
-  Serre graph.
+* {forward}`SimpleGraph.Walk.serrePathEquiv`: walks of $`G` are the paths of
+  $`\operatorname{toSerreGraph}(G)`.
+* {forward}`SimpleGraph.Walk.isReduced_toSerrePath_iff`: the Serre path of a walk is reduced exactly
+  when the walk does not backtrack.
+* {forward}`SimpleGraph.Walk.isCyclicallyReduced_toSerrePath_iff`: the Serre path of a closed walk
+  is cyclically reduced exactly when the walk is a non-backtracking cycle.
+* {forward}`SimpleGraph.IsAcyclic.isReduced_toSerrePath_iff`: in an acyclic graph, the Serre path of
+  a walk is reduced exactly when the walk is a path.
+* {forward}`SimpleGraph.preconnected_toSerreGraph_iff`,
+  {forward}`SimpleGraph.connected_toSerreGraph_iff`: {name}`SimpleGraph.toSerreGraph` of $`G` is
+  (pre)connected exactly when $`G` is.
+* {forward}`SimpleGraph.isAcyclic_toSerreGraph_iff`, {forward}`SimpleGraph.isTree_toSerreGraph_iff`:
+  {name}`SimpleGraph.toSerreGraph` of $`G` is acyclic, respectively a tree, exactly when $`G` is.
+* {forward}`TauCeti.SerreGraph.isAcyclic_of_forall_src_eq_le_eq`: the height criterion for
+  acyclicity of a Serre graph.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1 (Definition 1) and §2.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.1 (Definition 1) and §2.2.
 * I. Kapovich, R. Weidmann and A. Myasnikov, *Foldings, graphs of groups and the membership
   problem*, §2, Convention 2.1 (reduced edge-paths).
 -/
@@ -63,8 +69,8 @@ open TauCeti TauCeti.SerreGraph
 
 variable {V : Type u} (G : SimpleGraph V)
 
-/-- The arrow of the Serre graph of `G` from `u` to `v` given by an adjacency of `u` and `v`:
-the dart `(u, v)`. -/
+/-- The arrow of the Serre graph of {lean}`G` from {lean}`u` to {lean}`v` given by an adjacency of
+{lean}`u` and {lean}`v`: the dart $`(u, v)`. -/
 def toSerreGraphArrow {u v : V} (h : G.Adj u v) :
     @Quiver.Hom G.toSerreGraph.V G.toSerreGraph.toQuiver u v :=
   ⟨⟨(u, v), h⟩, rfl, G.toSerreGraph_tgt _⟩
@@ -72,13 +78,13 @@ def toSerreGraphArrow {u v : V} (h : G.Adj u v) :
 @[simp] theorem toSerreGraphArrow_val {u v : V} (h : G.Adj u v) :
     (G.toSerreGraphArrow h).val = ⟨(u, v), h⟩ := (rfl)
 
-/-- The ends of an arrow of the Serre graph of `G` are adjacent. -/
+/-- The ends of an arrow of the Serre graph of {lean}`G` are adjacent. -/
 theorem adj_of_toSerreGraph_hom {u v : V}
     (e : @Quiver.Hom G.toSerreGraph.V G.toSerreGraph.toQuiver u v) : G.Adj u v := by
   obtain ⟨d, rfl, rfl⟩ := e
   exact d.adj
 
-/-- An arrow of the Serre graph of `G` is the arrow of the adjacency of its ends. -/
+/-- An arrow of the Serre graph of {lean}`G` is the arrow of the adjacency of its ends. -/
 theorem toSerreGraphArrow_adj_of_toSerreGraph_hom {u v : V}
     (e : @Quiver.Hom G.toSerreGraph.V G.toSerreGraph.toQuiver u v) :
     G.toSerreGraphArrow (G.adj_of_toSerreGraph_hom e) = e := by
@@ -260,7 +266,7 @@ end SimpleGraph
 
 namespace TauCeti.SerreGraph
 
-/-- **A height criterion for acyclicity.** A Serre graph is acyclic if, for a height function on
+/-- *A height criterion for acyclicity.* A Serre graph is acyclic if, for a height function on
 its vertices with values in a linear order, every vertex is the source of at most one dart whose
 target is not higher. -/
 theorem isAcyclic_of_forall_src_eq_le_eq (Γ : SerreGraph) {α : Type*} [LinearOrder α]

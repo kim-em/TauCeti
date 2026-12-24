@@ -8,23 +8,26 @@ module
 public import TauCeti.Combinatorics.Digraph.ArrowWalk
 public import TauCeti.Combinatorics.Network.Connectivity.Degree
 
+set_option doc.verso true
+
 /-!
 # Directed connectivity of digraphs
 
-This file specializes arc connectivity and vertex-strong connectivity from explicit arrow
-families to `Digraph`.  A digraph arrow retains its endpoints and its adjacency proof;
-`Digraph.deleteArrows` deletes precisely the selected arrows.  Local and global arc connectivity
-can then be read as reachability after deleting fewer than the threshold number of arrows.
+This file specializes arc connectivity and vertex-strong connectivity from explicit arrow families
+to {name}`Digraph`. A digraph arrow retains its endpoints and its adjacency proof;
+{name}`Digraph.deleteArrows` deletes precisely the selected arrows. Local and global arc
+connectivity can then be read as reachability after deleting fewer than the threshold number of
+arrows.
 
 Vertex deletion is expressed by the induced digraph on the complement.  This gives a native
 characterization of vertex-strong connectivity and its Menger path characterization.  The paths
 retain the adjacency-arrow representation, so their vertex lists are chains for the original
 digraph and distinct ordered pairs cannot be counted as parallel arrows.
 
-The degree bounds can be sharpened to count only nonloop arrows. In a digraph these are the
-distinct adjacent vertices other than the chosen vertex, so the general bounds are expressed by
-`Set.encard`, with `Set.ncard` corollaries when that neighbour set is finite. They require neither
-decidable adjacency nor a chosen `Fintype` instance.
+The degree bounds can be sharpened to count only nonloop arrows. In a digraph these are the distinct
+adjacent vertices other than the chosen vertex, so the general bounds are expressed by
+{name}`Set.encard`, with {name}`Set.ncard` corollaries when that neighbour set is finite. They
+require neither decidable adjacency nor a chosen {name}`Fintype` instance.
 
 The connectivity notions follow J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and
 Applications*, 2nd ed., Springer, 2009, Sections 5.1 and 5.4.
@@ -40,12 +43,12 @@ namespace Digraph
 
 variable {V : Type u} (D : Digraph V)
 
-/-! ### Arc connectivity -/
+/-! ## Arc connectivity -/
 
 variable {D} {k : ℕ} {s t : V}
 
-/-- A vertex is `k`-arc-reachable in a digraph exactly when it remains reachable after deleting
-any set of fewer than `k` adjacent ordered pairs. -/
+/-- A vertex is {lean}`k`-arc-reachable in a digraph exactly when it remains reachable after
+deleting any set of fewer than {lean}`k` adjacent ordered pairs. -/
 theorem isArcReachable_iff : IsArcReachable D.AdjHom k s t ↔
     ∀ F : Finset (Σ v w, D.AdjHom v w), #F < k →
       ReflTransGen (D.deleteArrows (F : Set _)).Adj s t := by
@@ -77,8 +80,8 @@ theorem isArcReachable_iff : IsArcReachable D.AdjHom k s t ↔
         (⟨a.1, a.2.1, e⟩ : Σ v w, D.AdjHom v w) ∈ (F : Set _)} s t
   rw [← hset]
 
-/-- A digraph is `k`-arc-strong exactly when every ordered pair remains reachable after deleting
-any set of fewer than `k` arrows. -/
+/-- A digraph is {lean}`k`-arc-strong exactly when every ordered pair remains reachable after
+deleting any set of fewer than {lean}`k` arrows. -/
 theorem isArcStrong_iff : IsArcStrong D.AdjHom k ↔
     ∀ F : Finset (Σ v w, D.AdjHom v w), #F < k →
       ∀ s t, ReflTransGen (D.deleteArrows (F : Set _)).Adj s t := by
@@ -89,7 +92,7 @@ theorem isArcStrong_iff : IsArcStrong D.AdjHom k ↔
   · intro h s t
     exact isArcReachable_iff.mpr fun F hF ↦ h F hF s t
 
-/-- A digraph is `1`-arc-strong exactly when every vertex is reachable from every other vertex
+/-- A digraph is $`1`-arc-strong exactly when every vertex is reachable from every other vertex
 along its adjacency relation. -/
 theorem isArcStrong_one_iff : IsArcStrong D.AdjHom 1 ↔
     ∀ v w, ReflTransGen D.Adj v w := by
@@ -97,8 +100,8 @@ theorem isArcStrong_one_iff : IsArcStrong D.AdjHom 1 ↔
 
 /-! ### Vertex-strong connectivity -/
 
-/-- A digraph is `k`-vertex-strong exactly when it has more than `k` vertices and deleting any
-fewer than `k` vertices leaves the induced digraph strongly connected. -/
+/-- A digraph is {lean}`k`-vertex-strong exactly when it has more than {lean}`k` vertices and
+deleting any fewer than {lean}`k` vertices leaves the induced digraph strongly connected. -/
 theorem isVertexStrong_iff : IsVertexStrong D.AdjHom k ↔
     (k : ℕ∞) < ENat.card V ∧ ∀ (X : Finset V), #X < k →
       ∀ s t : ↑((X : Set V)ᶜ), ReflTransGen (D.induce (X : Set V)ᶜ).Adj s t := by
@@ -109,7 +112,7 @@ theorem isVertexStrong_iff : IsVertexStrong D.AdjHom k ↔
     let t' : ↑((X : Set V)ᶜ) := ⟨t, by simpa⟩
     exact reflTransGen_induce_compl_iff.mp (h X hX s' t')
 
-/-- A digraph is `1`-vertex-strong exactly when it has two distinct vertices and every vertex is
+/-- A digraph is $`1`-vertex-strong exactly when it has two distinct vertices and every vertex is
 reachable from every other vertex along adjacency. -/
 theorem isVertexStrong_one_iff : IsVertexStrong D.AdjHom 1 ↔
     Nontrivial V ∧ ∀ v w, ReflTransGen D.Adj v w := by

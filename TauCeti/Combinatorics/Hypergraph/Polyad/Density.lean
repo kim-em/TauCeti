@@ -11,30 +11,35 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative color densities over polyads
 
-`H.relativeDensity c P` is the relative density `H.relDensityOn c P.support` of the color `c` over
-the computed support of the polyad `P`: the fraction of the supported role-ordered injective
-triples whose underlying unordered triple has color `c`. It inherits the bounds, the value `0` on
-an empty support, and the sum to one over colors on a nonempty support.
+{forward}`TauCeti.Colored3Graph.relativeDensity` $`H`, $`c`, $`P` is the relative density
+$`\operatorname{relDensityOn}_H(c, \operatorname{support}(P))` of the color $`c` over the computed
+support of the polyad $`P`: the fraction of the supported role-ordered injective triples whose
+underlying unordered triple has color $`c`. It inherits the bounds, the value $`0` on an empty
+support, and the sum to one over colors on a nonempty support.
 
 ## Main definitions
 
-* `TauCeti.Colored3Graph.relativeDensity`: the relative density of a color over a polyad.
+* {forward}`TauCeti.Colored3Graph.relativeDensity`: the relative density of a color over a polyad.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.sum_relativeDensity`: over a polyad with nonempty support, the densities
-  of all colors sum to one.
-* `TauCeti.Colored3Graph.relDensityOn_sub_mul_card_eq_sum_inter_support`: the count-scaled
+* {forward}`TauCeti.Colored3Graph.sum_relativeDensity`: over a polyad with nonempty support, the
+  densities of all colors sum to one.
+* {forward}`TauCeti.Colored3Graph.relDensityOn_sub_mul_card_eq_sum_inter_support`: the count-scaled
   deviation of a color density on a set of triples splits over the polyads of any skeleton.
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_sum_polyadMap` and
-  `TauCeti.Colored3Graph.abs_relativeDensity_sub_mul_card_support_le_of_polyadMap`: along any map
-  `π : Polyad3 T → Polyad3 S`, count-scaled deviations on `W ⊆ P.support` and of
-  `H.relativeDensity c P` from `a ∈ [0, 1]` are controlled by the fiber `π Q = P` and moved
-  triples.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_sum_polyadMap` and
+  {forward}`TauCeti.Colored3Graph.abs_relativeDensity_sub_mul_card_support_le_of_polyadMap`: along
+  any map $`\pi : \operatorname{Polyad3}(T) \to \operatorname{Polyad3}(S)`, count-scaled deviations
+  on $`W \subseteq \operatorname{support}(P)` and of
+  {forward}`TauCeti.Colored3Graph.relativeDensity` $`H`, $`c`, $`P` from $`a \in [0, 1]` are
+  controlled by the fiber $`\pi Q = P` and moved triples.
 -/
 
 public section
@@ -48,7 +53,7 @@ namespace Colored3Graph
 variable {κ V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V] {κ₂ : Type*}
   {S : PairSkeleton3 κ₂ V}
 
-/-- The relative density of the color `c` over the support of a polyad. -/
+/-- The relative density of the color {lean}`c` over the support of a polyad. -/
 noncomputable def relativeDensity (H : Colored3Graph κ V) (c : κ) (P : Polyad3 S) : ℚ :=
   H.relDensityOn c P.support
 
@@ -67,7 +72,7 @@ theorem relativeDensity_le_one (H : Colored3Graph κ V) (c : κ) (P : Polyad3 S)
     H.relativeDensity c P ≤ 1 :=
   H.relDensityOn_le_one c P.support
 
-/-- Every relative density over a polyad with empty support is `0`. -/
+/-- Every relative density over a polyad with empty support is $`0`. -/
 theorem relativeDensity_of_support_eq_empty (H : Colored3Graph κ V) (c : κ) {P : Polyad3 S}
     (hP : P.support = ∅) : H.relativeDensity c P = 0 := by
   rw [relativeDensity_def, hP, relDensityOn_empty]
@@ -93,8 +98,8 @@ theorem relDensityOn_sub_mul_card_eq_sum_inter_support [Fintype κ₂] (H : Colo
     Polyad3.sum_card_inter_support]
 
 open Classical in
-/-- For `W ⊆ P.support` and `a ∈ [0, 1]`, fine polyads `Q` with `π Q ≠ P` contribute at most the
-moved triples inside `P.support`. -/
+/-- For {lean}`W ⊆ P.support` and $`a \in [0, 1]`, fine polyads $`Q` with $`\pi Q \ne P` contribute
+at most the moved triples inside {lean}`P.support`. -/
 private theorem sum_abs_relDensityOn_inter_ne_polyadMap_le {κ₂' : Type*} [Fintype κ₂']
     {T : PairSkeleton3 κ₂' V} (H : Colored3Graph κ V) (π : Polyad3 T → Polyad3 S)
     {P : Polyad3 S} {W : Finset {x : Fin 3 → V // Function.Injective x}} (hWP : W ⊆ P.support)
@@ -125,9 +130,10 @@ private theorem sum_abs_relDensityOn_inter_ne_polyadMap_le {κ₂' : Type*} [Fin
         exact_mod_cast Polyad3.sum_card_inter_support (S := T) (M ∩ P.support)
 
 open Classical in
-/-- For any subset `W ⊆ P.support`, map `π : Polyad3 T → Polyad3 S`, and `a ∈ [0, 1]`, the
-count-scaled deviation of `H.relDensityOn c W` from `a` is bounded by the count-scaled deviations
-on `W ∩ Q.support` over fine children `π Q = P`, plus the moved triples inside `P.support`. -/
+/-- For any subset {lean}`W ⊆ P.support`, map {lean}`π : Polyad3 T → Polyad3 S`, and
+$`a \in [0, 1]`, the count-scaled deviation of {lean}`H.relDensityOn c W` from {lean}`a` is bounded
+by the count-scaled deviations on $`W \cap \operatorname{support}(Q)` over fine children
+$`\pi Q = P`, plus the moved triples inside {lean}`P.support`. -/
 theorem abs_relDensityOn_sub_mul_card_le_sum_polyadMap {κ₂' : Type*} [Fintype κ₂']
     {T : PairSkeleton3 κ₂' V} (H : Colored3Graph κ V) (π : Polyad3 T → Polyad3 S)
     {P : Polyad3 S} {W : Finset {x : Fin 3 → V // Function.Injective x}} (hWP : W ⊆ P.support)
@@ -150,8 +156,9 @@ theorem abs_relDensityOn_sub_mul_card_le_sum_polyadMap {κ₂' : Type*} [Fintype
         (sum_abs_relDensityOn_inter_ne_polyadMap_le H π hWP c ha₀ ha₁)
 
 open Classical in
-/-- On a fine child `Q` with `π Q = P`, replacing `P.support ∩ Q.support` by `Q.support` in the
-count-scaled deviation from `a` costs at most the moved triples inside `Q.support`. -/
+/-- On a fine child {lean}`Q` with {lean}`π Q = P`, replacing {lean}`P.support ∩ Q.support` by
+{lean}`Q.support` in the count-scaled deviation from {lean}`a` costs at most the moved triples
+inside {lean}`Q.support`. -/
 private theorem abs_relDensityOn_inter_support_sub_mul_card_le {κ₂' : Type*}
     {T : PairSkeleton3 κ₂' V} (H : Colored3Graph κ V) {π : Polyad3 T → Polyad3 S}
     {P : Polyad3 S} {Q : Polyad3 T} (hπ : π Q = P) (c : κ) (a : ℝ) :
@@ -185,10 +192,11 @@ private theorem abs_relDensityOn_inter_support_sub_mul_card_le {κ₂' : Type*}
     _ = #Q.support * |(H.relativeDensity c Q : ℝ) - a| + #(M ∩ Q.support) := add_comm _ _
 
 open Classical in
-/-- **Coarse polyad density vs a reference target.** For any map `π : Polyad3 T → Polyad3 S` and
-`a ∈ [0, 1]`, the count-scaled deviation of `H.relativeDensity c P` from `a` is bounded by the
-support-weighted deviations of `H.relativeDensity c Q` from `a` over fine children `π Q = P`, plus
-the moved triples in those children and in `P.support`. No regularity of `H` over `Q` is required.
+/-- *Coarse polyad density vs a reference target.* For any map {lean}`π : Polyad3 T → Polyad3 S` and
+$`a \in [0, 1]`, the count-scaled deviation of {lean}`H.relativeDensity c P` from {lean}`a` is
+bounded by the support-weighted deviations of {lean}`H.relativeDensity c` at $`Q` from {lean}`a`
+over fine children $`\pi Q = P`, plus the moved triples in those children and in {lean}`P.support`.
+No regularity of {lean}`H` over $`Q` is required.
 -/
 theorem abs_relativeDensity_sub_mul_card_support_le_of_polyadMap {κ₂' : Type*} [Fintype κ₂']
     {T : PairSkeleton3 κ₂' V} (H : Colored3Graph κ V) (π : Polyad3 T → Polyad3 S)

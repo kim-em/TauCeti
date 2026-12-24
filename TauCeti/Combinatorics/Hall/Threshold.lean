@@ -7,34 +7,39 @@ module
 
 public import Mathlib.Combinatorics.Hall.Basic
 public import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominating one finite family by another
 
-Let `e : ι → α` and `e' : κ → α` be finite families in a linear order. This file compares two
-ways of saying that `e'` dominates `e`:
+Let $`e : \iota \to \alpha` and $`e' : \kappa \to \alpha` be finite families in a linear order. This
+file compares two ways of saying that $`e'` dominates $`e`:
 
-* there is an injection `σ : ι → κ` with `e i ≤ e' (σ i)` for every `i`;
-* for every threshold `a`, at least as many members of `e'` as of `e` are `≥ a`.
+* there is an injection $`\sigma : \iota \to \kappa` with $`e(i) \le e'(\sigma(i))` for every $`i`;
+* for every threshold $`a`, at least as many members of $`e'` as of $`e` are $`\ge a`.
 
-The first implies the second because `σ` carries the members of `e` above `a` injectively to
-members of `e'` above `a`. Conversely, Hall's marriage theorem applies to the relation
-`e i ≤ e' j`: a finite set `A` of indices of `e` with least value `e i₀` is related to every `j`
-with `e i₀ ≤ e' j`, and there are at least `#A` of these by the counting condition at `e i₀`.
+The first implies the second because $`\sigma` carries the members of $`e` above $`a` injectively to
+members of $`e'` above $`a`. Conversely, Hall's marriage theorem applies to the relation
+$`e i \le e' j`: a finite set $`A` of indices of $`e` with least value $`e i_0` is related to every
+$`j` with $`e i_0 \le e' j`, and there are at least $`\#A` of these by the counting condition at
+$`e i_0`.
 
-When both families are sorted in decreasing order and indexed by `Fin s` and `Fin t`, the counting
-condition says that the `i`-th largest member of `e` is at most the `i`-th largest member of `e'`,
-and in particular that `s ≤ t` as soon as `s` is nonzero. Applied to the elementary divisors of
-finitely generated torsion modules over a discrete valuation ring, these are the comparisons of
-`s(N) ≤ s(M)` and of `d_i(N) ≤ d_i(M)` for a submodule `N` of `M`.
+When both families are sorted in decreasing order and indexed by {forward_lean}`Fin s` and
+{forward_lean}`Fin t`, the counting condition says that the $`i`-th largest member of $`e` is at
+most the $`i`-th largest member of $`e'`, and in particular that $`s \le t` as soon as $`s` is
+nonzero. Applied to the elementary divisors of finitely generated torsion modules over a discrete
+valuation ring, these are the comparisons of $`s(N) \le s(M)` and of $`d_i(N) \le d_i(M)` for a
+submodule $`N` of $`M`.
 
 ## Main results
 
-* `Fintype.exists_injective_forall_le_iff_forall_card_le`: a dominating injection exists exactly
-  when the counting condition holds.
-* `Fin.exists_lt_and_le_of_forall_card_le`: for decreasing families on `Fin s` and `Fin t`
-  satisfying the counting condition, every index `i < s` is also `< t`, and the `i`-th members
-  compare.
+* {forward}`Fintype.exists_injective_forall_le_iff_forall_card_le`: a dominating injection exists
+  exactly when the counting condition holds.
+* {forward}`Fin.exists_lt_and_le_of_forall_card_le`: for decreasing families on
+  {forward_lean}`Fin s` and {forward_lean}`Fin t` satisfying the counting condition, every index
+  $`i < s` is also $`< t`, and the $`i`-th members compare.
 -/
 
 public section
@@ -43,9 +48,10 @@ open Finset Function
 
 variable {α : Type*} [LinearOrder α]
 
-/-- **Domination of finite families.** For finite families `e : ι → α` and `e' : κ → α` in a
-linear order, there is an injection `σ : ι → κ` with `e i ≤ e' (σ i)` for every `i` exactly when,
-for every threshold `a`, at least as many members of `e'` as of `e` are at least `a`. -/
+/-- *Domination of finite families.* For finite families $`e : \iota \to \alpha` and
+$`e' : \kappa \to \alpha` in a linear order, there is an injection $`\sigma : \iota \to \kappa` with
+$`e(i) \le e'(\sigma(i))` for every $`i` exactly when, for every threshold $`a`, at least as many
+members of {lean}`e'` as of {lean}`e` are at least $`a`. -/
 theorem Fintype.exists_injective_forall_le_iff_forall_card_le {ι κ : Type*} [Fintype ι]
     [Fintype κ] (e : ι → α) (e' : κ → α) :
     (∃ σ : ι → κ, Injective σ ∧ ∀ i, e i ≤ e' (σ i)) ↔
@@ -70,10 +76,10 @@ theorem Fintype.exists_injective_forall_le_iff_forall_card_le {ι κ : Type*} [F
             simp only [mem_filter, mem_univ, true_and] at hj ⊢
             exact ⟨i₀, hi₀, hj⟩
 
-/-- **Domination of sorted families.** Let `e : Fin s → α` and `e' : Fin t → α` be decreasing,
-and suppose that for every threshold `a` at least as many members of `e'` as of `e` are at least
-`a`. Then every index `i < s` satisfies `i < t`, and the `i`-th member of `e` is at most the `i`-th
-member of `e'`. -/
+/-- *Domination of sorted families.* Let {lean}`e : Fin s → α` and {lean}`e' : Fin t → α` be
+decreasing, and suppose that for every threshold $`a` at least as many members of {lean}`e'` as of
+{lean}`e` are at least $`a`. Then every index $`i < s` satisfies $`i < t`, and the {lean}`i`-th
+member of {lean}`e` is at most the {lean}`i`-th member of {lean}`e'`. -/
 theorem Fin.exists_lt_and_le_of_forall_card_le {s t : ℕ} {e : Fin s → α} {e' : Fin t → α}
     (he : Antitone e) (he' : Antitone e') (h : ∀ a, #{i | a ≤ e i} ≤ #{j | a ≤ e' j})
     (i : Fin s) : ∃ hi : (i : ℕ) < t, e i ≤ e' ⟨i, hi⟩ := by

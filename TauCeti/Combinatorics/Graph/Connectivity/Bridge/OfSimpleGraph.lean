@@ -8,14 +8,17 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.OfSimpleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bridges of simple graphs viewed as multigraphs
 
-Regarding a simple graph `H` as the multigraph `Graph.ofSimpleGraph H` preserves its actual
-bridge edges.  The qualification by edge membership is essential: Mathlib's
-`SimpleGraph.IsBridge` also holds for a non-edge whose endpoints lie in different connected
-components, whereas a bridge of a `Graph` is always an actual edge.
+Regarding a simple graph $`H` as the multigraph {forward_lean}`Graph.ofSimpleGraph H` preserves its
+actual bridge edges. The qualification by edge membership is essential: Mathlib's
+{name}`SimpleGraph.IsBridge` also holds for a non-edge whose endpoints lie in different connected
+components, whereas a bridge of a {name}`Graph` is always an actual edge.
 
 The bridge correspondence also identifies multigraph forests with Mathlib's acyclic simple
 graphs.  These results let bridge and ear arguments move between the two graph representations
@@ -42,9 +45,10 @@ private theorem isBridge_ofSimpleGraph_iff_of_mem (he : e ∈ H.edgeSet) :
   · intro h x p hp
     simpa using h p.toSimpleGraph (Graph.Walk.isCycle_toSimpleGraph_iff p |>.mpr hp)
 
-/-- A bridge of `Graph.ofSimpleGraph H` is exactly an actual edge that is a bridge of `H`.
+/-- A bridge of {lean}`Graph.ofSimpleGraph H` is exactly an actual edge that is a bridge of
+{lean}`H`.
 
-The edge-membership conjunct cannot be dropped: `SimpleGraph.IsBridge` may hold for a non-edge
+The edge-membership conjunct cannot be dropped: {name}`SimpleGraph.IsBridge` may hold for a non-edge
 joining two different connected components. -/
 @[simp]
 theorem isBridge_ofSimpleGraph_iff :

@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
 public import TauCeti.Data.List.Lex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominance order on partitions
@@ -19,16 +22,16 @@ dominance implies the corresponding lexicographic comparison, strictly for stric
 The dominance order is the triangular order governing Kostka numbers and the occurrence of
 Specht modules in permutation modules.
 
-The lexicographic linear order and the dominance partial order on `n.Partition` are provided as
-scoped instances, activated by `open scoped TauCeti.PartitionLex` and
-`open scoped TauCeti.DominanceOrder` respectively.
+The lexicographic linear order and the dominance partial order on {name}`Nat.Partition` $`n` are
+provided as scoped instances, activated by {syntax command}`open scoped TauCeti.PartitionLex` and
+{syntax command}`open scoped TauCeti.DominanceOrder` respectively.
 
 ## References
 
-* [Mathlib PR #42725](https://github.com/leanprover-community/mathlib4/pull/42725)
-  (Kim Morrison) — the draft upstream adaptation of this file; the ℕ-indexed definition of
-  `Nat.Partition.Dominates` and the `Fin`-indexed decidability characterization follow the form
-  prepared for that PR.
+* [Mathlib PR #42725](https://github.com/leanprover-community/mathlib4/pull/42725) (Kim Morrison) —
+  the draft upstream adaptation of this file; the ℕ-indexed definition of
+  {forward}`Nat.Partition.Dominates` and the {name}`Fin`-indexed decidability characterization
+  follow the form prepared for that PR.
 -/
 
 public section
@@ -36,7 +39,7 @@ public section
 namespace TauCeti.PartitionLex
 
 /-- The lexicographic linear order on partitions, obtained from their decreasingly sorted parts.
-Activate it with `open scoped TauCeti.PartitionLex`. -/
+Activate it with {syntax command}`open scoped TauCeti.PartitionLex`. -/
 scoped instance partitionLinearOrder {n : ℕ} : LinearOrder n.Partition :=
   LinearOrder.lift' (fun μ => μ.parts.sort (· ≥ ·)) Nat.Partition.sort_parts_injective
 
@@ -60,13 +63,13 @@ end TauCeti.PartitionLex
 
 namespace Nat.Partition
 
-/-- A partition `μ` dominates a partition `ν` when every partial sum of the decreasingly
-sorted parts of `μ` is at least the corresponding partial sum of `ν`.
+/-- A partition {lean}`μ` dominates a partition {lean}`ν` when every partial sum of the decreasingly
+sorted parts of {lean}`μ` is at least the corresponding partial sum of {lean}`ν`.
 
-The definition quantifies over all of `ℕ`, following the form prepared for
-[Mathlib PR #42725](https://github.com/leanprover-community/mathlib4/pull/42725); use
-`dominates_iff` to unfold it outside this module and `dominates_iff_forall_fin` to reduce
-to the first `n + 1` partial sums. -/
+The definition quantifies over all of $`\mathbb{N}`, following the form prepared for [Mathlib PR
+#42725](https://github.com/leanprover-community/mathlib4/pull/42725); use {forward}`dominates_iff`
+to unfold it outside this module and {forward}`dominates_iff_forall_fin` to reduce to the first
+$`n + 1` partial sums. -/
 def Dominates {n : ℕ} (μ ν : n.Partition) : Prop :=
   ∀ k : ℕ,
     ((ν.parts.sort (· ≥ ·)).take k).sum ≤ ((μ.parts.sort (· ≥ ·)).take k).sum
@@ -79,8 +82,8 @@ theorem dominates_iff {n : ℕ} {μ ν : n.Partition} :
           ((μ.parts.sort (· ≥ ·)).take k).sum :=
   Iff.rfl
 
-/-- Partial sums of sorted parts of partitions of `n` agree from index `n` on, so dominance is
-determined by the first `n + 1` partial sums. In particular it is decidable. -/
+/-- Partial sums of sorted parts of partitions of {lean}`n` agree from index {lean}`n` on, so
+dominance is determined by the first $`n + 1` partial sums. In particular it is decidable. -/
 theorem dominates_iff_forall_fin {n : ℕ} {μ ν : n.Partition} :
     μ.Dominates ν ↔
       ∀ k : Fin (n + 1),
@@ -124,8 +127,8 @@ end Nat.Partition
 
 namespace TauCeti.DominanceOrder
 
-/-- The dominance partial order on partitions, oriented so that `ν ≤ μ` means that `μ`
-dominates `ν`. Activate it with `open scoped TauCeti.DominanceOrder`. -/
+/-- The dominance partial order on partitions, oriented so that $`\nu \le \mu` means that $`\mu`
+dominates $`\nu`. Activate it with {syntax command}`open scoped TauCeti.DominanceOrder`. -/
 scoped instance partitionPartialOrder {n : ℕ} : PartialOrder n.Partition where
   le μ ν := ν.Dominates μ
   le_refl μ := Nat.Partition.dominates_refl μ
@@ -199,8 +202,8 @@ theorem dominates_indiscrete_iff {n : ℕ} {μ : n.Partition} :
     μ.Dominates (indiscrete n) ↔ μ = indiscrete n :=
   ⟨fun h => h.antisymm (indiscrete_dominates μ), by rintro rfl; exact dominates_refl _⟩
 
-/-- The partition `(n - 1, 1)` dominates exactly the partitions other than `(n)`.
-Thus it is the unique coatom of the dominance order for `n ≥ 2`. -/
+/-- The partition $`(n - 1, 1)` dominates exactly the partitions other than $`(n)`.
+Thus it is the unique coatom of the dominance order for $`n \ge 2`. -/
 theorem dominates_iff_ne_indiscrete_of_parts_eq_pair {n : ℕ} {μ ν : n.Partition}
     (hμ : μ.parts = {n - 1, 1}) : μ.Dominates ν ↔ ν ≠ indiscrete n := by
   have hn : 2 ≤ n := by

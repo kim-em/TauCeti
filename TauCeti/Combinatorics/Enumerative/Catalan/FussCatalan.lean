@@ -10,48 +10,56 @@ public import TauCeti.RingTheory.PowerSeries.Lagrange.Solution
 public import TauCeti.RingTheory.PowerSeries.PowOf
 import TauCeti.Data.Nat.Choose.Dvd
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fuss–Catalan numbers and the Fuss–Catalan series
 
-For `s n : ℕ` the Fuss–Catalan number is `C(s n + 1, n) / (s n + 1)`, an exact quotient. For
-`s = 2` it is the Catalan number `catalan n`. The generating function `C_s` of these numbers, the
-generalized binomial series of Graham, Knuth and Patashnik, is the only power series with
-`C_s = 1 + X C_s ^ s`, over every semiring and for every `s`, including `s = 0`, where
-`C_0 = 1 + X`. The coefficients of all its powers are known: `n [Xⁿ] C_s ^ r` is
-`r C(s n + r - 1, n - 1)` for `n ≥ 1`, with the generalized binomial coefficient `Ring.choose`.
+For $`s n : \mathbb{N}` the Fuss–Catalan number is $`\binom{s n + 1}{n} / (s n + 1)`, an exact
+quotient. For $`s = 2` it is the Catalan number {forward_lean}`catalan n`. The generating function
+$`C_s` of these numbers, the generalized binomial series of Graham, Knuth and Patashnik, is the only
+power series with $`C_s = 1 + X C_s^s`, over every semiring and for every $`s`, including $`s = 0`,
+where $`C_0 = 1 + X`. The coefficients of all its powers are known: $`n [X^n] C_s^r` is
+$`r \binom{s n + r - 1}{n - 1}` for $`n \ge 1`, with the generalized binomial coefficient
+{name}`Ring.choose`.
 
-The functional equation and the powers come from Lagrange inversion: `C_s - 1` is the solution
-`f` of `f = X (1 + f) ^ s`.
+The functional equation and the powers come from Lagrange inversion: $`C_s - 1` is the solution
+$`f` of $`f = X (1 + f)^s`.
 
 ## Main definitions
 
-* `Nat.fussCatalan s n`: the Fuss–Catalan number `C(s n + 1, n) / (s n + 1)`.
-* `PowerSeries.fussCatalanSeries R s`: the series `∑ fussCatalan s n Xⁿ` over a semiring `R`.
+* {forward_lean}`Nat.fussCatalan s n`: the Fuss–Catalan number $`\binom{s n + 1}{n} / (s n + 1)`.
+* {forward}`PowerSeries.fussCatalanSeries` $`R` $`s`: the series
+  $`\sum_n \operatorname{fussCatalan}(s, n) X^n` over a semiring $`R`.
 
 ## Main results
 
-* `Nat.mul_fussCatalan`, `Nat.add_one_mul_fussCatalan_add_one`,
-  `Nat.mul_fussCatalan_eq_choose`: the forms `(s n + 1) fussCatalan s n = C(s n + 1, n)`,
-  `(n + 1) fussCatalan s (n + 1) = C(s (n + 1), n)` and, for `s ≥ 1`,
-  `((s - 1) n + 1) fussCatalan s n = C(s n, n)`.
-* `Nat.fussCatalan_two`: `fussCatalan 2 n = catalan n`.
-* `PowerSeries.fussCatalanSeries_eq`, `PowerSeries.eq_fussCatalanSeries`: the functional equation
-  and uniqueness of its solution.
-* `PowerSeries.fussCatalanSeries_eq_one_add_lagrangeSolution`: the relation to Lagrange inversion.
-* `PowerSeries.natCast_mul_coeff_binomialPow_fussCatalanSeries`,
-  `PowerSeries.natCast_mul_coeff_powOf_fussCatalanSeries`,
-  `PowerSeries.add_mul_coeff_powOf_fussCatalanSeries`: the coefficients of the powers.
+* {forward}`Nat.mul_fussCatalan`, {forward}`Nat.add_one_mul_fussCatalan_add_one`,
+  {forward}`Nat.mul_fussCatalan_eq_choose`: the forms
+  $`(s n + 1) \operatorname{fussCatalan}(s, n) = \binom{s n + 1}{n}`,
+  $`(n + 1) \operatorname{fussCatalan}(s, n + 1) = \binom{s (n + 1)}{n}` and, for $`s \ge 1`,
+  $`((s - 1) n + 1) \operatorname{fussCatalan}(s, n) = \binom{s n}{n}`.
+* {forward}`Nat.fussCatalan_two`: {forward_lean (ns := Nat)}`fussCatalan 2 n = catalan n`.
+* {forward}`PowerSeries.fussCatalanSeries_eq`, {forward}`PowerSeries.eq_fussCatalanSeries`: the
+  functional equation and uniqueness of its solution.
+* {forward}`PowerSeries.fussCatalanSeries_eq_one_add_lagrangeSolution`: the relation to Lagrange
+  inversion.
+* {forward}`PowerSeries.natCast_mul_coeff_binomialPow_fussCatalanSeries`,
+  {forward}`PowerSeries.natCast_mul_coeff_powOf_fussCatalanSeries`,
+  {forward}`PowerSeries.add_mul_coeff_powOf_fussCatalanSeries`: the coefficients of the powers.
 
 ## References
 
-* R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley,
+* R. L. Graham, D. E. Knuth and O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley,
   1994, (5.58)–(5.60), pp. 200–201, and (7.67)–(7.69), p. 362.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, 2nd ed., Cambridge University Press, 2024,
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, 2nd ed., Cambridge University Press, 2024,
   (5.55), p. 39.
 
-Adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), file
-`COMB/Catalan/FussCatalan.lean`.
+Adapted from B. Braams, [bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file
+[COMB/Catalan/FussCatalan.lean](https://github.com/bjbraams/lean-COMB/blob/main/COMB/Catalan/FussCatalan.lean).
 -/
 
 public section
@@ -60,29 +68,29 @@ namespace Nat
 
 /-! ### Fuss–Catalan numbers -/
 
-/-- The Fuss–Catalan number `C(s n + 1, n) / (s n + 1)`. The division is exact, by
-`Nat.mul_fussCatalan`. -/
+/-- The Fuss–Catalan number $`\binom{s n + 1}{n} / (s n + 1)`. The division is exact, by
+{forward}`Nat.mul_fussCatalan`. -/
 def fussCatalan (s n : ℕ) : ℕ :=
   (s * n + 1).choose n / (s * n + 1)
 
-/-- The definition of `fussCatalan` as a quotient of natural numbers. -/
+/-- The definition of {name}`fussCatalan` as a quotient of natural numbers. -/
 theorem fussCatalan_def (s n : ℕ) : fussCatalan s n = (s * n + 1).choose n / (s * n + 1) := (rfl)
 
-/-- The division defining `fussCatalan` is exact. -/
+/-- The division defining {name}`fussCatalan` is exact. -/
 theorem mul_fussCatalan (s n : ℕ) : (s * n + 1) * fussCatalan s n = (s * n + 1).choose n := by
   rw [fussCatalan_def]
   exact Nat.mul_div_cancel' (Nat.Coprime.dvd_choose_self (by simp))
 
-/-- The form `(n + 1) fussCatalan s (n + 1) = C(s (n + 1), n)`, which arises from Lagrange
-inversion. -/
+/-- The form $`(n + 1) \operatorname{fussCatalan}(s, n + 1) = \binom{s (n + 1)}{n}`, which arises
+from Lagrange inversion. -/
 theorem add_one_mul_fussCatalan_add_one (s n : ℕ) :
     (n + 1) * fussCatalan s (n + 1) = (s * (n + 1)).choose n := by
   refine Nat.eq_of_mul_eq_mul_left (Nat.add_one_pos (s * (n + 1))) ?_
   rw [Nat.add_one_mul_choose_eq, ← mul_fussCatalan]
   ring
 
-/-- For `s ≥ 1`, `((s - 1) n + 1) fussCatalan s n = C(s n, n)`. This fails for `s = 0` and
-`n = 1`. -/
+/-- For $`s \ge 1`, $`((s - 1) n + 1) \operatorname{fussCatalan}(s, n) = \binom{s n}{n}`. This fails
+for $`s = 0` and $`n = 1`. -/
 theorem mul_fussCatalan_eq_choose {s : ℕ} (hs : 1 ≤ s) (n : ℕ) :
     ((s - 1) * n + 1) * fussCatalan s n = (s * n).choose n := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le' hs
@@ -93,7 +101,7 @@ theorem mul_fussCatalan_eq_choose {s : ℕ} (hs : 1 ≤ s) (n : ℕ) :
   rw [Nat.choose_mul_succ_eq, hsub, ← mul_fussCatalan, Nat.add_sub_cancel]
   ring
 
-/-- The Fuss–Catalan numbers for `s = 2` are the Catalan numbers. -/
+/-- The Fuss–Catalan numbers for $`s = 2` are the Catalan numbers. -/
 @[simp]
 theorem fussCatalan_two (n : ℕ) : fussCatalan 2 n = catalan n := by
   refine Nat.eq_of_mul_eq_mul_left n.add_one_pos ?_
@@ -108,12 +116,12 @@ theorem fussCatalan_zero_right (s : ℕ) : fussCatalan s 0 = 1 := by
 theorem fussCatalan_one_right (s : ℕ) : fussCatalan s 1 = 1 := by
   simpa using add_one_mul_fussCatalan_add_one s 0
 
-/-- For `s = 0` the Fuss–Catalan numbers are `1, 1, 0, 0, …`. -/
+/-- For $`s = 0` the Fuss–Catalan numbers are $`1, 1, 0, 0, \ldots`. -/
 @[simp]
 theorem fussCatalan_zero_left (n : ℕ) : fussCatalan 0 n = Nat.choose 1 n := by
   simp [fussCatalan_def]
 
-/-- For `s = 1` the Fuss–Catalan numbers are all `1`. -/
+/-- For $`s = 1` the Fuss–Catalan numbers are all $`1`. -/
 @[simp]
 theorem fussCatalan_one_left (n : ℕ) : fussCatalan 1 n = 1 := by
   simpa using mul_fussCatalan_eq_choose le_rfl n
@@ -130,7 +138,7 @@ section Semiring
 
 variable (R : Type*) [Semiring R]
 
-/-- The Fuss–Catalan series `C_s = ∑ fussCatalan s n Xⁿ`. -/
+/-- The Fuss–Catalan series $`C_s = \sum_n \operatorname{fussCatalan}(s, n) X^n`. -/
 def fussCatalanSeries (s : ℕ) : R⟦X⟧ :=
   mk fun n ↦ (fussCatalan s n : R)
 
@@ -151,7 +159,7 @@ theorem map_fussCatalanSeries {S : Type*} [Semiring S] (g : R →+* S) (s : ℕ)
   ext n
   simp
 
-/-- For `s = 2` the Fuss–Catalan series is the Catalan series. -/
+/-- For $`s = 2` the Fuss–Catalan series is the Catalan series. -/
 @[simp]
 theorem fussCatalanSeries_two : fussCatalanSeries ℕ 2 = catalanSeries := by
   ext n
@@ -159,7 +167,7 @@ theorem fussCatalanSeries_two : fussCatalanSeries ℕ 2 = catalanSeries := by
 
 end Semiring
 
-/-- If `f = X (1 + f) ^ s`, then `n [Xⁿ] (1 + f) ^ r = r C(s n + r - 1, n - 1)` for `n ≥ 1`. -/
+/-- If $`f = X (1 + f)^s`, then $`n [X^n] (1 + f)^r = r C(s n + r - 1, n - 1)` for $`n \ge 1`. -/
 private theorem natCast_mul_coeff_binomialPow_one_add_lagrangeSolution {R A : Type*} [CommRing R]
     [BinomialRing R] [CommRing A] [Algebra R A] (s : ℕ) (r : R) {n : ℕ} (hn : 1 ≤ n) :
     (n : A) * coeff n ((1 + lagrangeSolution ((1 + X : A⟦X⟧) ^ s)).binomialPow r) =
@@ -174,7 +182,7 @@ private theorem natCast_mul_coeff_binomialPow_one_add_lagrangeSolution {R A : Ty
   rw [hprod, coeff_smul, binomialSeries_coeff, smul_smul]
   simp only [Algebra.smul_def, mul_one]
 
-/-- The Fuss–Catalan series is `1 + f`, where `f` is the solution of `f = X (1 + f) ^ s`. -/
+/-- The Fuss–Catalan series is $`1 + f`, where $`f` is the solution of $`f = X (1 + f)^s`. -/
 theorem fussCatalanSeries_eq_one_add_lagrangeSolution (R : Type*) [CommRing R] (s : ℕ) :
     fussCatalanSeries R s = 1 + lagrangeSolution ((1 + X) ^ s) := by
   -- It suffices to compare coefficients over `ℤ`, where one can divide by `n + 1`.
@@ -191,8 +199,8 @@ theorem fussCatalanSeries_eq_one_add_lagrangeSolution (R : Type*) [CommRing R] (
     refine mul_left_cancel₀ (Nat.cast_ne_zero.mpr n.succ_ne_zero) ((?_ : _ = _).trans h.symm)
     simp
 
-/-- **The functional equation of the Fuss–Catalan series** (Graham–Knuth–Patashnik, (5.59) and
-(7.69)): `C_s = 1 + X C_s ^ s`, over every semiring and for every `s`. -/
+/-- *The functional equation of the Fuss–Catalan series* (Graham–Knuth–Patashnik, (5.59) and
+(7.69)): $`C_s = 1 + X C_s^s`, over every semiring and for every {lean}`s`. -/
 theorem fussCatalanSeries_eq (R : Type*) [Semiring R] (s : ℕ) :
     fussCatalanSeries R s = 1 + X * fussCatalanSeries R s ^ s := by
   -- The identity over `ℤ` gives it over `ℕ`, and hence over every semiring.
@@ -204,8 +212,8 @@ theorem fussCatalanSeries_eq (R : Type*) [Semiring R] (s : ℕ) :
     map_injective (Nat.castRingHom ℤ) Nat.cast_injective (by simpa using hℤ)
   simpa using congrArg (map (Nat.castRingHom R)) hℕ
 
-/-- **Uniqueness**: over every semiring and for every `s`, every power series `C` with
-`C = 1 + X C ^ s` is the Fuss–Catalan series. -/
+/-- *Uniqueness*: over every semiring and for every {lean}`s`, every power series {name}`C` with
+$`C = 1 + X C^s` is the Fuss–Catalan series. -/
 theorem eq_fussCatalanSeries {R : Type*} [Semiring R] {s : ℕ} {C : R⟦X⟧}
     (h : C = 1 + X * C ^ s) : C = fussCatalanSeries R s := by
   ext n
@@ -222,8 +230,8 @@ theorem eq_fussCatalanSeries {R : Type*} [Semiring R] {s : ℕ} {C : R⟦X⟧}
 
 /-! ### Powers of the Fuss–Catalan series -/
 
-/-- **The powers of the Fuss–Catalan series** (Graham–Knuth–Patashnik, (5.60)), for an exponent
-`r` in a binomial ring: `n [Xⁿ] C_s ^ r = r C(s n + r - 1, n - 1)` for `n ≥ 1`. -/
+/-- *The powers of the Fuss–Catalan series* (Graham–Knuth–Patashnik, (5.60)), for an exponent
+{lean}`r` in a binomial ring: $`n [X^n] C_s^r = r C(s n + r - 1, n - 1)` for $`n \ge 1`. -/
 theorem natCast_mul_coeff_binomialPow_fussCatalanSeries {R A : Type*} [CommRing R]
     [BinomialRing R] [CommRing A] [Algebra R A] (s : ℕ) (r : R) {n : ℕ} (hn : 1 ≤ n) :
     (n : A) * coeff n ((fussCatalanSeries A s).binomialPow r) =
@@ -235,17 +243,18 @@ section RatAlgebra
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A] [BinomialRing A]
 
-/-- **The powers of the Fuss–Catalan series** (Graham–Knuth–Patashnik, (5.60)), for an arbitrary
-exponent `r` in a `ℚ`-algebra: `n [Xⁿ] C_s ^ r = r C(s n + r - 1, n - 1)` for `n ≥ 1`. -/
+/-- *The powers of the Fuss–Catalan series* (Graham–Knuth–Patashnik, (5.60)), for an arbitrary
+exponent {lean}`r` in a $`\mathbb{Q}`-algebra: $`n [X^n] C_s^r = r C(s n + r - 1, n - 1)` for
+$`n \ge 1`. -/
 theorem natCast_mul_coeff_powOf_fussCatalanSeries (s : ℕ) (r : A) {n : ℕ} (hn : 1 ≤ n) :
     (n : A) * coeff n (powOf (fussCatalanSeries A s) r) =
       r * Ring.choose ((s * n : ℕ) + r - 1) (n - 1) := by
   rw [powOf_eq_binomialPow (constantCoeff_fussCatalanSeries A s),
     natCast_mul_coeff_binomialPow_fussCatalanSeries s r hn, Algebra.algebraMap_self_apply]
 
-/-- **The powers of the Fuss–Catalan series**, second form (Graham–Knuth–Patashnik, (5.60)):
-`(s n + r) [Xⁿ] C_s ^ r = r C(s n + r, n)` for every `n`. If `s n + r` is a unit, this determines
-the coefficient; if `s n + r = 0`, both sides vanish. -/
+/-- *The powers of the Fuss–Catalan series*, second form (Graham–Knuth–Patashnik, (5.60)):
+$`(s n + r) [X^n] C_s^r = r C(s n + r, n)` for every {lean}`n`. If {lean}`((s * n : ℕ) + r : A)` is
+a unit, this determines the coefficient; if {lean}`((s * n : ℕ) + r : A) = 0`, both sides vanish. -/
 theorem add_mul_coeff_powOf_fussCatalanSeries (s : ℕ) (r : A) (n : ℕ) :
     ((s * n : ℕ) + r) * coeff n (powOf (fussCatalanSeries A s) r) =
       r * Ring.choose ((s * n : ℕ) + r) n := by

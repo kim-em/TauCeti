@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 
+set_option doc.verso true
+
 /-!
 # Products of labelled graphs
 
@@ -20,7 +22,7 @@ intersection method.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 9, Proposition 9.4.
 -/
 

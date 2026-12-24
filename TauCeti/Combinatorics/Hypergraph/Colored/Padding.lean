@@ -11,6 +11,8 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 
+set_option doc.verso true
+
 /-!
 # Padding and restricting colored triple graphs
 
@@ -21,13 +23,13 @@ discrepancy: its denominator is the cube of the smaller host size. We prove the 
 conservation law for extension and the corresponding upper bound for arbitrary restriction,
 including empty hosts.
 
-In particular, an approximation on a padded host of size at most `(1 + ρ) * |V|` restricts
-to an approximation on `V` with error multiplied by at most `(1 + ρ)^3`. This accounts for
+In particular, an approximation on a padded host of size at most $`(1 + \rho) \cdot |V|` restricts
+to an approximation on $`V` with error multiplied by at most $`(1 + \rho)^3`. This accounts for
 the normalization loss when auxiliary vertices used to achieve divisibility are removed.
 
 The padding-and-restriction setting is used in Rödl–Schacht, *Regular partitions of
 hypergraphs: regularity lemmas* (2007). The constructions here use Mathlib's
-`Function.extend` and `Set.powersetCard.map`; no regularity hypothesis is needed.
+{name}`Function.extend` and {name}`Set.powersetCard.map`; no regularity hypothesis is needed.
 -/
 
 public section
@@ -119,8 +121,8 @@ theorem Approximates3.comap [Finite W] {H H' : Colored3Graph κ W} {ε : ℝ}
       simpa only [Rat.cast_mul, Rat.cast_pow, Rat.cast_div, Rat.cast_natCast] using hb
     _ ≤ _ := mul_le_mul_of_nonneg_right h (by positivity)
 
-/-- Removing at most a `ρ`-fraction of auxiliary vertices, measured relative to the original
-host, multiplies the approximation error by at most `(1 + ρ)^3`. -/
+/-- Removing at most a {lean}`ρ`-fraction of auxiliary vertices, measured relative to the original
+host, multiplies the approximation error by at most $`(1 + \rho)^3`. -/
 theorem Approximates3.comap_of_card_le [Finite W]
     {H H' : Colored3Graph κ W} {ε ρ : ℝ} (h : H.Approximates3 H' ε) (f : V ↪ W)
     (hρ : 0 ≤ ρ) (hcard : (Nat.card W : ℝ) ≤ (1 + ρ) * Nat.card V) :

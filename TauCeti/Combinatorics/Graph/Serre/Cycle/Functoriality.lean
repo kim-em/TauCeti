@@ -8,35 +8,38 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.PathGroup
 public import TauCeti.Combinatorics.Graph.Serre.Path.Functoriality
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of cycle classes
 
-A morphism of Serre graphs `f : Γ.Hom Δ` pushes chains forward along its dart map. When the
-chosen darts of `Γ` are exactly the darts sent to chosen darts of `Δ` (for instance, for
-orientations `O` and `O'` with `f` carrying `O` into `O'`), the pushforward of the chain of a
-path is the chain of its image. Consequently the cycle class of closed paths commutes with the
-homomorphism of reduced path groups induced by `f`; this applies in particular to the inclusion
-of a based subgraph.
+A morphism of Serre graphs $`f \colon \Gamma \to \Delta` pushes chains forward along its dart map.
+When the chosen darts of $`\Gamma` are exactly the darts sent to chosen darts of $`\Delta` (for
+instance, for orientations $`O` and $`O'` with $`f` carrying $`O` into $`O'`), the pushforward of
+the chain of a path is the chain of its image. Consequently the cycle class of closed paths commutes
+with the homomorphism of reduced path groups induced by $`f`; this applies in particular to the
+inclusion of a based subgraph.
 
 For connected graphs, the identification of the abelianized path group with the integral cycle
 lattice is therefore natural for graph morphisms carrying chosen darts to chosen darts.
 
 ## Main results
 
-* `TauCeti.SerreGraph.Hom.mapDomain_chain`: pushing forward the chain of a path gives the chain of
-  its image.
-* `TauCeti.SerreGraph.PathGroup.coe_cycleClass_map`: cycle classes commute with induced
+* {forward}`TauCeti.SerreGraph.Hom.mapDomain_chain`: pushing forward the chain of a path gives the
+  chain of its image.
+* {forward}`TauCeti.SerreGraph.PathGroup.coe_cycleClass_map`: cycle classes commute with induced
   homomorphisms.
-* `TauCeti.SerreGraph.SpanningTree.coe_abelianizationEquivCycle_map`: the identification of the
-  abelianized path group with the cycle lattice is natural.
+* {forward}`TauCeti.SerreGraph.SpanningTree.coe_abelianizationEquivCycle_map`: the identification of
+  the abelianized path group with the cycle lattice is natural.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2 (tree loops), §2.2 (cellular
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2 (tree loops), §2.2 (cellular
   boundaries of one-dimensional complexes) and §2.A, Theorem 2A.1 (the first homology group is
   the abelianized fundamental group).
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
 -/
 
 public section
@@ -76,9 +79,9 @@ namespace PathGroup
 
 variable {v : Γ.V} {w : Δ.V}
 
-/-- Cycle classes commute with the homomorphisms of reduced path groups induced by graph
-morphisms: for orientations `O` and `O'` and a morphism carrying `O` into `O'`, the cycle class
-of the image of a reduced closed path is the pushforward of its cycle class. -/
+/-- Cycle classes commute with the homomorphisms of reduced path groups induced by graph morphisms:
+for orientations {lean}`O` and {lean}`O'` and a morphism carrying {lean}`O` into {lean}`O'`, the
+cycle class of the image of a reduced closed path is the pushforward of its cycle class. -/
 theorem coe_cycleClass_map (f : Γ.Hom Δ) (hO : Γ.IsOrientation O) (hO' : Δ.IsOrientation O')
     (hf : Set.MapsTo f.mapE O O') (h : f.mapV v = w) (g : PathGroup Γ v) :
     ((cycleClass hO' R (map f h g)).toAdd : O' →₀ R) =
@@ -94,9 +97,9 @@ end PathGroup
 
 namespace SpanningTree
 
-/-- The identification of the abelianized path group with the integral cycle lattice is natural:
-for orientations `O` and `O'` and a morphism carrying `O` into `O'`, the cycle of the image of an
-element is the pushforward of its cycle. -/
+/-- The identification of the abelianized path group with the integral cycle lattice is natural: for
+orientations {lean}`O` and {lean}`O'` and a morphism carrying {lean}`O` into {lean}`O'`, the cycle
+of the image of an element is the pushforward of its cycle. -/
 theorem coe_abelianizationEquivCycle_map (T : Γ.SpanningTree) (T' : Δ.SpanningTree)
     {v : Γ.V} {w : Δ.V} (f : Γ.Hom Δ) (hO : Γ.IsOrientation O) (hO' : Δ.IsOrientation O')
     (hf : Set.MapsTo f.mapE O O') (h : f.mapV v = w)

@@ -19,33 +19,39 @@ import TauCeti.Combinatorics.CoboundaryExpansion.StarBound
 import TauCeti.Combinatorics.CoboundaryExpansion.GraphCochain
 import TauCeti.Combinatorics.SimpleGraph.Staircase
 import TauCeti.GroupTheory.Perm.DistErr.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross-degree coboundary constant
 
 Chapman and Lubotzky compare a permutation cochain with gauges of every degree. The cross-degree
-cost `TauCeti.Cochain.costErr`, the cross-degree distance `TauCeti.Cochain.gaugeDistErr` and the
-cross-degree Cheeger constant `TauCeti.h1Err` are defined in
-`TauCeti.Combinatorics.CoboundaryExpansion.CrossDegree.CheegerConstant`, together with the star
-bound `TauCeti.card_div_three_le_h1Err_of_three_le_card`. This file computes the constant on the
-complete complex.
+cost {name}`TauCeti.Cochain.costErr`, the cross-degree distance {name}`TauCeti.Cochain.gaugeDistErr`
+and the cross-degree Cheeger constant {name}`TauCeti.h1Err` are defined in
+{module}`TauCeti.Combinatorics.CoboundaryExpansion.CrossDegree.CheegerConstant`, together with the
+star bound {name}`TauCeti.card_div_three_le_h1Err_of_three_le_card`. This file computes the constant
+on the complete complex.
 
 In equal degree the cost is the moved-point cost divided by the degree
-(`TauCeti.Cochain.costErr_eq_cost_div`), so `gaugeDistErr` is at most `gaugeDist / n`
-(`TauCeti.Cochain.gaugeDistErr_le_gaugeDist_div`). The cost is invariant under relabelling
-the complete complex, so `h1Err (complete V)` depends only on `Fintype.card V`
-(`TauCeti.h1Err_complete_eq_of_card_eq`).
+({name}`TauCeti.Cochain.costErr_eq_cost_div`), so {name}`TauCeti.Cochain.gaugeDistErr` is at most
+$`\operatorname{gaugeDist} / n` ({forward}`TauCeti.Cochain.gaugeDistErr_le_gaugeDist_div`). The cost
+is invariant under relabelling the complete complex, so
+$`\operatorname{h1Err}(\operatorname{complete}(V))` depends only on $`\operatorname{card} V`
+({name}`TauCeti.h1Err_complete_eq_of_card_eq`).
 
 On the complete complex:
 
-* `TauCeti.Cochain.gaugeDistErr_replicate_seed`: the `k = 4` seed `TauCeti.Sym3.seed`, replicated
-  along `Fin 4 ×ₗ ι`, has no cheaper gauge in any degree: its cross-degree distance is
-  `2 * (card ι) ^ 2`, while its defect is `8 * (card ι) ^ 3`;
-* `TauCeti.h1Err_complete`: hence `h1Err (complete V) = card V / 3` whenever `3 ≤ card V`. When
-  `card V` is not a multiple of `4`, Kozlov's staircase graph `SimpleGraph.staircase q t` on
-  `q (2 t + 1)` vertices is the witness: gauges of degree `3` cost at least `2 / 3` per edge of the
-  graph by cut-minimality, and gauges of any other degree cost at least `1 / 4` per edge of the
-  complete complex, which is more.
+* {forward}`TauCeti.Cochain.gaugeDistErr_replicate_seed`: the $`k = 4` seed
+  {name}`TauCeti.Sym3.seed`, replicated along {forward_lean}`Fin 4 ×ₗ ι`, has no cheaper gauge in
+  any degree: its cross-degree distance is $`2 \cdot (\operatorname{card} \iota)^2`, while its
+  defect is $`8 \cdot (\operatorname{card} \iota)^3`;
+* {forward}`TauCeti.h1Err_complete`: hence
+  $`\operatorname{h1Err}(\operatorname{complete}(V)) = \operatorname{card} V / 3` whenever
+  $`3 \le \operatorname{card} V`. When $`\operatorname{card} V` is not a multiple of $`4`, Kozlov's
+  staircase graph {forward_lean}`SimpleGraph.staircase q t` on $`q (2 t + 1)` vertices is the
+  witness: gauges of degree $`3` cost at least $`2 / 3` per edge of the graph by cut-minimality, and
+  gauges of any other degree cost at least $`1 / 4` per edge of the complete complex, which is more.
 
 ## References
 
@@ -54,7 +60,7 @@ On the complete complex:
   equations (2.8) and (2.9) and Proposition 3.2.
 * Jeromie Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
   k≥4*, version 7, Zenodo, doi:10.5281/zenodo.23245792, Proposition 10.
-* D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136, Definition 3.2,
+* D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136, Definition 3.2,
   Lemma 3.8 and Corollary 3.13 (the staircase graphs and their cut-minimality).
 -/
 
@@ -74,7 +80,7 @@ section CrossDegree
 
 variable {V : Type*} [Fintype V] [LinearOrder V] {X : TwoComplex V} {n m : ℕ}
 
-/-- For a cochain of degree `n + 2`, the gauges of its own degree show that the cross-degree
+/-- For a cochain of degree $`n + 2`, the gauges of its own degree show that the cross-degree
 distance is at most the moved-point gauge distance divided by the degree. -/
 theorem gaugeDistErr_le_gaugeDist_div (α : Cochain X (Perm (Fin (n + 2)))) :
     α.gaugeDistErr ≤ α.gaugeDist (movedNorm (Fin (n + 2))) / (n + 2 : ℕ) := by
@@ -91,8 +97,8 @@ section Constant
 
 variable {V : Type*} [Fintype V] [LinearOrder V]
 
-/-- When every cochain of degree at least `2` is a coboundary, the ratio set is empty and
-`h1Err X = 0`. -/
+/-- When every cochain of degree at least $`2` is a coboundary, the ratio set is empty and
+{lean}`h1Err X = 0`. -/
 theorem h1Err_eq_zero_of_forall_isCoboundary {X : TwoComplex V}
     (h : ∀ (n : ℕ) (α : Cochain X (Perm (Fin (n + 2)))), α.IsCoboundary) : h1Err X = 0 :=
   h1Err_eq_zero_of_forall_gaugeDistErr_eq_zero fun n α =>
@@ -104,16 +110,16 @@ end Constant
 
 namespace Cochain
 
-/-- The `k = 4` seed has cross-degree distance `2`, attained by the identity gauge in degree
-`3`. -/
+/-- The $`k = 4` seed has cross-degree distance $`2`, attained by the identity gauge in degree
+$`3`. -/
 theorem gaugeDistErr_ofLt_seed : (ofLt (complete (Fin 4)) Sym3.seed).gaugeDistErr = 2 := by
   simp only [gaugeDistErr_def, costErr_ofLt_complete]
   exact ciInf₂_sum_distErr_fin_four_of_eq_setOf_isSwap _ Sym3.seed_zero_of_pos
     Sym3.insert_seed_eq_setOf_isSwap
 
-/-- Replicating the `k = 4` seed along `Fin 4 ×ₗ ι`, with `1` inside clusters, multiplies its
-cross-degree distance by `(card ι) ^ 2`: no gauge of any degree is cheaper than the replicated
-identity gauge. -/
+/-- Replicating the $`k = 4` seed along {lean}`Fin 4 ×ₗ ι`, with $`1` inside clusters, multiplies
+its cross-degree distance by $`(\operatorname{card} \iota)^2`: no gauge of any degree is cheaper
+than the replicated identity gauge. -/
 theorem gaugeDistErr_replicate_seed (ι : Type*) [Fintype ι] [LinearOrder ι] :
     ((ofLt (complete (Fin 4)) Sym3.seed).replicate ι).gaugeDistErr =
       2 * (Fintype.card ι : ℝ) ^ 2 := by
@@ -125,9 +131,10 @@ end Cochain
 
 variable {V : Type*} [Fintype V] [LinearOrder V]
 
-/-- The upper bound `h1Err (complete V) ≤ card V / 3` when `card V = 4 q` with `q ≥ 1`, from the
-seed replicated along `Fin 4 ×ₗ Fin q`, with defect `8 q ^ 3` and cross-degree distance
-`2 q ^ 2`. -/
+/-- The upper bound
+$`\operatorname{h1Err}(\operatorname{complete}(V)) \le \operatorname{card} V / 3` when
+$`\operatorname{card} V = 4 q` with $`q \ge 1`, from the seed replicated along
+{lean}`Fin 4 ×ₗ Fin q`, with defect $`8 q^3` and cross-degree distance $`2 q^2`. -/
 private theorem h1Err_complete_le_of_card_eq_four_mul {q : ℕ} (hq : 0 < q)
     (hV : Fintype.card V = 4 * q) : h1Err (complete V) ≤ (Fintype.card V : ℝ) / 3 := by
   rw [h1Err_complete_eq_of_card_eq (W := Fin 4 ×ₗ Fin q) (by simp [hV])]
@@ -141,9 +148,9 @@ private theorem h1Err_complete_le_of_card_eq_four_mul {q : ℕ} (hq : 0 < q)
   field_simp
   ring
 
-/-- In Kozlov's staircase cochain on `n = q (2 t + 1)` vertices (`t ≥ 1`, `q ≥ 1`), the number of
-edges, `#E = q ^ 2 t (t + 1) / 2`, satisfies `2 #E / 3 ≤ (n choose 2) / 4`: gauges of a degree other
-than `3` cost at least the second quantity. -/
+/-- In Kozlov's staircase cochain on $`n = q (2 t + 1)` vertices ($`t \ge 1`, $`q \ge 1`), the
+number of edges, $`\#E = q^2 t (t + 1) / 2`, satisfies $`2 \#E / 3 \le \binom{n}{2} / 4`: gauges of
+a degree other than $`3` cost at least the second quantity. -/
 private theorem two_mul_div_three_le_choose_two_div_four {q t e : ℕ} (hq : 0 < q) (ht : 0 < t)
     (he : 2 * e = q ^ 2 * t * (t + 1)) :
     (2 * e : ℝ) / 3 ≤ ((q * (2 * t + 1)).choose 2 : ℕ) / 4 := by
@@ -158,10 +165,12 @@ private theorem two_mul_div_three_le_choose_two_div_four {q t e : ℕ} (hq : 0 <
       4 * t ^ 2 + 4 * t + 3)) (mul_nonneg (by positivity : (0 : ℝ) ≤ 2 * t)
         (by linarith : (0 : ℝ) ≤ 2 * t - 1)))]
 
-/-- The upper bound `h1Err (complete V) ≤ card V / 3` when `card V = q (2 t + 1)` with `q, t ≥ 1`,
-from Kozlov's staircase graph `SimpleGraph.staircase q t` with `swap 0 1` on its edges. Gauges of
-degree `3` cost at least `2 #E / 3` by cut-minimality, and gauges of any other degree cost at least
-`1 / 4` on each of the `n choose 2` edges of the complete complex, which is more. -/
+/-- The upper bound
+$`\operatorname{h1Err}(\operatorname{complete}(V)) \le \operatorname{card} V / 3` when
+$`\operatorname{card} V = q (2 t + 1)` with $`q, t \ge 1`, from Kozlov's staircase graph
+{lean}`SimpleGraph.staircase q t` with {lean}`swap 0 1` on its edges. Gauges of degree $`3` cost at
+least $`2 \#E / 3` by cut-minimality, and gauges of any other degree cost at least $`1 / 4` on each
+of the $`\binom{n}{2}` edges of the complete complex, which is more. -/
 private theorem h1Err_complete_le_of_card_eq_mul {q t : ℕ} (hq : 0 < q) (ht : 0 < t)
     (hV : Fintype.card V = q * (2 * t + 1)) : h1Err (complete V) ≤ (Fintype.card V : ℝ) / 3 := by
   let W := Fin (q * t) ⊕ Fin (q * t) ⊕ Fin q
@@ -201,10 +210,10 @@ private theorem h1Err_complete_le_of_card_eq_mul {q t : ℕ} (hq : 0 < q) (ht : 
   field_simp
   ring
 
-/-- The cross-degree coboundary constant of the complete complex is `card V / 3` whenever
-`3 ≤ card V` (Beasley, Proposition 10). The lower bound is the cross-degree star bound. For the
-upper bound, `card V` is `4 q` or `q (2 t + 1)` with `q, t ≥ 1`: the replicated `k = 4` seed and
-Kozlov's staircase graph attain the bound. -/
+/-- The cross-degree coboundary constant of the complete complex is $`\operatorname{card} V / 3`
+whenever $`3 \le \operatorname{card} V` (Beasley, Proposition 10). The lower bound is the
+cross-degree star bound. For the upper bound, $`\operatorname{card} V` is $`4 q` or $`q (2 t + 1)`
+with $`q, t \ge 1`: the replicated $`k = 4` seed and Kozlov's staircase graph attain the bound. -/
 theorem h1Err_complete (hV : 3 ≤ Fintype.card V) :
     h1Err (complete V) = (Fintype.card V : ℝ) / 3 := by
   refine le_antisymm ?_ (card_div_three_le_h1Err_of_three_le_card hV)

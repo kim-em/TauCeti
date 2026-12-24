@@ -9,31 +9,36 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Exposure
 import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Expectation
 import TauCeti.Probability.Concentration.SubgaussianTail
 import TauCeti.Probability.McDiarmid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of sampled homomorphism densities
 
-For a fixed finite graph `F`, its ordinary homomorphism density in a graphon sample `G(n, W)`
+For a fixed finite graph $`F`, its ordinary homomorphism density in a graphon sample $`G(n, W)`
 concentrates exponentially around the graphon homomorphism density. The proof applies McDiarmid's
 bounded-differences inequality to the padded vertex exposure: its coordinates are independent, its
 pushforward is the sampling law, and changing one coordinate moves the density by at most
-`|V(F)| / n`.
+$`|V(F)| / n`.
 
 McDiarmid centers the estimator at its finite-sample mean. The ordinary density is not exactly
 unbiased because vertex maps may collide, so the proof compares it to the injective density. The
-latter is unbiased, while their pointwise difference is at most `|V(F)|.choose 2 / n`. The stated
+latter is unbiased, while their pointwise difference is at most $`\binom{|V(F)|}{2} / n`. The stated
 side condition absorbs this collision bias.
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.sampleGraph_homDensityFin_concentration` — the probability of a
-  deviation of at least `ε` is at most `2 * exp (-ε²n / (2|V(F)|²))`.
+* {forward}`TauCeti.DenseGraphLimits.sampleGraph_homDensityFin_concentration` — the probability of a
+  deviation of at least $`\varepsilon` is at most $`2 \exp(-\varepsilon^2 n / (2|V(F)|^2))`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/SampleExposure.lean`.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/SampleExposure.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SampleExposure.lean).
   The centering, collision-bias transfer, and two-tail calculation are adapted from that file.
 -/
 
@@ -52,7 +57,7 @@ namespace DenseGraphLimits
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- Integration along the padded exposure agrees with integration under the graphon sampling law.
-This is the integral form of `map_exposedSample`. -/
+This is the integral form of {name}`map_exposedSample`. -/
 private theorem integral_homDensityFin_exposedSample {V : Type*} [Fintype V]
     (F : SimpleGraph V) (W : Graphon Ω μ) (n : ℕ) :
     (∫ x, homDensityFin F (exposedSample W x) ∂exposureMeasure μ n) =
@@ -63,7 +68,8 @@ private theorem integral_homDensityFin_exposedSample {V : Type*} [Fintype V]
     integral_map (measurable_exposedSample W).aemeasurable hG.aestronglyMeasurable]
 
 /-- The collision bias of the mean ordinary homomorphism density along the padded exposure is at
-most `ε / 2` once `2q² ≤ εn`, where `q` is the number of vertices of `F`. -/
+most $`\varepsilon / 2` once $`2q^2 \le \varepsilon n`, where $`q` is the number of vertices of
+{lean}`F`. -/
 private theorem abs_integral_homDensityFin_exposedSample_sub_le {V : Type*} [Fintype V]
     (F : SimpleGraph V) [DecidableRel F.Adj] (W : Graphon Ω μ) {n : ℕ} {ε : ℝ}
     (hn0 : 0 < n) (hVn : Fintype.card V ≤ n)
@@ -81,8 +87,9 @@ private theorem abs_integral_homDensityFin_exposedSample_sub_le {V : Type*} [Fin
     _ ≤ (Fintype.card V : ℝ) ^ 2 / n := by gcongr
     _ ≤ ε / 2 := (div_le_iff₀ hnR).2 (by nlinarith [hn])
 
-/-- The concentration bound when `F` has a vertex and `ε ≤ 1`: McDiarmid's inequality for the
-padded vertex exposure, centered at the finite-sample mean, together with the collision bias. -/
+/-- The concentration bound when {lean}`F` has a vertex and $`\varepsilon \le 1`: McDiarmid's
+inequality for the padded vertex exposure, centered at the finite-sample mean, together with the
+collision bias. -/
 private theorem sampleGraph_homDensityFin_concentration_of_card_pos {V : Type*} [Fintype V]
     (F : SimpleGraph V) [DecidableRel F.Adj] (W : Graphon Ω μ) {n : ℕ} {ε : ℝ}
     (hε1 : ε ≤ 1) (hq : 0 < Fintype.card V) (hn : 2 * (Fintype.card V : ℝ) ^ 2 ≤ ε * n) :
@@ -121,13 +128,13 @@ private theorem sampleGraph_homDensityFin_concentration_of_card_pos {V : Type*} 
   exact Probability.measureReal_abs_sub_ge_le_of_hasSubgaussianMGF (g := f) hsub
     (abs_integral_homDensityFin_exposedSample_sub_le F W hnpos hVn hn)
 
-/-- **Exponential concentration of a sampled homomorphism density.** Let `F` have `q` vertices.
-If `2q² ≤ εn`, then under the graphon sampling law `G(n, W)`,
+/-- *Exponential concentration of a sampled homomorphism density.* Let {lean}`F` have $`q` vertices.
+If $`2q^2 \le \varepsilon n`, then under the graphon sampling law $`G(n, W)`,
 
-`P(|t(F, G(n, W)) - t(F, W)| ≥ ε) ≤ 2 exp(-ε²n / (2q²))`.
+$`P(|t(F, G(n, W)) - t(F, W)| \ge \varepsilon) \le 2 \exp(-\varepsilon^2n / (2q^2))`.
 
-The side condition is eventual in `n` for fixed `F` and positive `ε`; it absorbs the collision
-bias between the mean ordinary homomorphism density and the graphon density. -/
+The side condition is eventual in {lean}`n` for fixed {lean}`F` and positive {lean}`ε`; it absorbs
+the collision bias between the mean ordinary homomorphism density and the graphon density. -/
 theorem sampleGraph_homDensityFin_concentration {V : Type*} [Fintype V]
     (F : SimpleGraph V) [DecidableRel F.Adj] (W : Graphon Ω μ) {n : ℕ} {ε : ℝ}
     (hn : 2 * (Fintype.card V : ℝ) ^ 2 ≤ ε * n) :

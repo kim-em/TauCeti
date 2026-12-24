@@ -9,13 +9,15 @@ public import TauCeti.Combinatorics.Graph.Stallings.Basis
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Comparison
 public import TauCeti.Combinatorics.Graph.Stallings.Product
 
+set_option doc.verso true
+
 /-!
 # The product core and intersections of subgroups of a free group
 
 For folded labelled graphs the based core of the product is a folded based core accepting the
 intersection of the two accepted subgroups. It is therefore the canonical graph of that
-intersection: for subgroups `H` and `K` of a free group, the core of the product of their
-subgroup graphs at the pair of base vertices is isomorphic to the subgroup graph of `H ⊓ K`.
+intersection: for subgroups $`H` and $`K` of a free group, the core of the product of their
+subgroup graphs at the pair of base vertices is isomorphic to the subgroup graph of $`H \sqcap K`.
 At any other pair of vertices the product accepts an intersection of conjugates of the two
 subgroups, the conjugating elements being read along paths from the base vertices.
 
@@ -25,7 +27,7 @@ rank of the intersection is the number of these darts.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 9, Lemma 9.3, Proposition 9.4, Corollary 9.5 and Proposition 9.8.
 -/
 
@@ -52,9 +54,9 @@ theorem nonempty_iso_core_prod_subgroupGraph (hS : S.IsFolded) (hT : T.IsFolded)
   rw [← core_prod_subgroup hS hT]
   exact nonempty_iso_subgroupGraph (hS.prod hT).core (S.prod T).core_isCore
 
-/-- At a pair of vertices reached from the base vertices by paths `p` and `q`, the product of
-folded graphs accepts the intersection of the conjugates of the two based subgroups by the
-inverses of the labels of `p` and `q`. -/
+/-- At a pair of vertices reached from the base vertices by paths {lean}`p` and {lean}`q`, the
+product of folded graphs accepts the intersection of the conjugates of the two based subgroups by
+the inverses of the labels of {lean}`p` and {lean}`q`. -/
 theorem prod_subgroup_eq_map_conj_inf (hS : S.IsFolded) (hT : T.IsFolded)
     {a : S.graph.V} {b : T.graph.V} (p : S.graph.Path S.base a) (q : T.graph.Path T.base b) :
     (S.prod T).subgroup (a, b) =
@@ -68,7 +70,7 @@ variable (R : (S.prod T).core.graph.SpanningTree) {O : Set (S.prod T).core.graph
 
 /-- The tree-loop words of the positive non-tree darts of the product core generate the
 intersection of the subgroups accepted by two folded graphs. By
-`lift_treeLoopWord_injective` they generate it freely. -/
+{name}`lift_treeLoopWord_injective` they generate it freely. -/
 theorem range_lift_treeLoopWord_core_prod (hS : S.IsFolded) (hT : T.IsFolded)
     (hO : (S.prod T).core.graph.IsOrientation O) :
     (FreeGroup.lift (fun e : ↥(O \ R.darts) =>

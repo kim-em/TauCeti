@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Complex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
 public import Mathlib.Data.Fintype.CardEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labeled copies of finite hypergraph complexes
@@ -17,15 +20,19 @@ These copies need not be induced: a nonface may map to a face. Vertices outside 
 are still labeled vertices and must also be mapped injectively. The source and target may
 have different rank bounds.
 
-`HypergraphComplex.IsCopy` uses containment of the image of the underlying pre-abstract
-simplicial complex. Its graded characterization also accounts for the empty face, which
-is absent from the precomplex. On finite vertex types, `copies` enumerates the eligible
-injections and `labelledCopyCount` counts them without dividing by automorphisms.
-Postcomposition with a copy gives an injection of copy sets, so these counts are monotone
-under containment of hosts and bounded by the falling factorial of the host size.
+{forward (full := TauCeti.HypergraphComplex.IsCopy)}`HypergraphComplex.IsCopy` uses containment of
+the image of the underlying pre-abstract simplicial complex. Its graded characterization also
+accounts for the empty face, which is absent from the precomplex. On finite vertex types,
+{forward (full := TauCeti.HypergraphComplex.copies)}`copies` enumerates the eligible injections and
+{forward (full := TauCeti.HypergraphComplex.labelledCopyCount)}`labelledCopyCount` counts them
+without dividing by automorphisms. Postcomposition with a copy gives an injection of copy sets, so
+these counts are monotone under containment of hosts and bounded by the falling factorial of the
+host size.
 
-This follows the labeled, edge-preserving convention of Mathlib's `SimpleGraph.Copy` and
-`SimpleGraph.labelledCopyCount`, using the existing simplicial-map image API.
+This follows the labeled, edge-preserving convention of Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Copy")}`SimpleGraph.Copy` and
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Copy")}`SimpleGraph.labelledCopyCount`, using the
+existing simplicial-map image API.
 -/
 
 public section
@@ -37,8 +44,8 @@ namespace TauCeti.HypergraphComplex
 variable {r s t : ℕ} {U V W : Type*} [DecidableEq V] [DecidableEq W]
   {C : HypergraphComplex r U} {D : HypergraphComplex s V} {E : HypergraphComplex t W}
 
-/-- `C.IsCopy D f` means that the injection `f` preserves every face from `C` to `D`.
-Nonfaces need not be preserved, and ambient vertices outside all faces are included. -/
+/-- {lean}`C.IsCopy D f` means that the injection {lean}`f` preserves every face from {lean}`C` to
+{lean}`D`. Nonfaces need not be preserved, and ambient vertices outside all faces are included. -/
 def IsCopy (C : HypergraphComplex r U) (D : HypergraphComplex s V) (f : U ↪ V) : Prop :=
   C.toPreAbstractSimplicialComplex.map f ≤ D.toPreAbstractSimplicialComplex
 
@@ -95,7 +102,7 @@ section Finite
 variable [Fintype U] [Fintype V]
 
 open Classical in
-/-- All labeled copies of `C` in `D`, represented by their vertex injections. -/
+/-- All labeled copies of {lean}`C` in {lean}`D`, represented by their vertex injections. -/
 noncomputable def copies (D : HypergraphComplex s V) (C : HypergraphComplex r U) :
     Finset (U ↪ V) :=
   univ.filter (C.IsCopy D)

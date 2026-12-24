@@ -8,63 +8,83 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.FiniteMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric kernels
 
-A **symmetric kernel** on a measure space `(Ω, μ)` is an honest, everywhere-defined function
-`Ω → Ω → ℝ` that is symmetric, jointly measurable, and uniformly bounded. It is the carrier the
-dense graph limit theory is built on: a graphon is a `[0, 1]`-valued symmetric kernel, and the cut
-norm is defined on kernels rather than on graphons precisely so that a *difference* `U - W` of two
-graphons is in its domain.
+A *symmetric kernel* on a measure space $`(\Omega, \mu)` is an honest, everywhere-defined function
+$`\Omega \to \Omega \to \mathbb{R}` that is symmetric, jointly measurable, and uniformly bounded. It
+is the carrier the dense graph limit theory is built on: a graphon is a $`[0, 1]`-valued symmetric
+kernel, and the cut norm is defined on kernels rather than on graphons precisely so that a
+_difference_ $`U - W` of two graphons is in its domain.
 
-**Strict, not `AEEqFun`.** The kernel carries a genuine function, not an a.e.-equivalence class.
-The a.e. identification is taken once and later, at `GraphonSpace`, rather than being built into the
-basic object. Two things follow. First, the strict kernel is a *pointwise* `ℝ`-module —
-`(U - W) x y = U x y - W x y` holds on the nose, so cut-norm estimates never carry a null-set side
-condition. Second, pointwise hypotheses such as `∀ x y, W x y ∈ Set.Icc 0 1` are stateable at all,
-which an a.e. class cannot support without choosing a representative.
+*Strict, not {name}`MeasureTheory.AEEqFun`.* The kernel carries a genuine function, not an
+a.e.-equivalence class. The a.e. identification is taken once and later, at
+{forward}`TauCeti.DenseGraphLimits.GraphonSpace`, rather than being built into the basic object. Two
+things follow. First, the strict kernel is a _pointwise_ $`\mathbb{R}`-module —
+$`(U - W)(x, y) = U(x, y) - W(x, y)` holds on the nose, so cut-norm estimates never carry a null-set
+side condition. Second, pointwise hypotheses such as $`\forall x\, y,\ W(x, y) \in [0, 1]` are
+stateable at all, which an a.e. class cannot support without choosing a representative.
 
-**The measure is a phantom parameter.** `SymmKernel Ω μ` does not mention `μ` in any field: none of
-symmetry, measurability, or boundedness refers to it. It is carried in the type so that kernels over
-different measures on the same space are not silently interchangeable, and so that later
-measure-dependent structure (the cut norm, the `GraphonSpace` quotient) has somewhere to attach.
-Consequently the algebra below needs no hypothesis on `μ` at all — in particular not
-`IsProbabilityMeasure`.
+*The measure is a phantom parameter.* $`\operatorname{SymmKernel}(\Omega, \mu)` does not mention
+$`\mu` in any field: none of symmetry, measurability, or boundedness refers to it. It is carried in
+the type so that kernels over different measures on the same space are not silently interchangeable,
+and so that later measure-dependent structure (the cut norm, the
+{forward}`TauCeti.DenseGraphLimits.GraphonSpace` quotient) has somewhere to attach. Consequently the
+algebra below needs no hypothesis on $`\mu` at all — in particular not
+{name}`MeasureTheory.IsProbabilityMeasure`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.SymmKernel` — the strict symmetric kernel structure, with a `FunLike`
-  coercion, extensionality by the underlying function, and `symm` / `measurable` / `exists_bound`
-  accessors.
-* `TauCeti.DenseGraphLimits.SymmKernel.comap` — the pullback of a kernel along a measurable map,
-  acting on both arguments.
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel` — the strict symmetric kernel structure, with a
+  {name}`FunLike` coercion, extensionality by the underlying function, and {name}`symm` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.measurable)}`measurable` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.exists_bound)}`exists_bound` accessors.
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.comap` — the pullback of a kernel along a measurable
+  map, acting on both arguments.
 
 ## Main results
 
-* `AddCommGroup` and `Module ℝ` instances, defined pointwise. The `coe_zero`, `coe_add`, `coe_neg`,
-  `coe_sub` and `coe_smul` simp lemmas identify every operation with the corresponding operation on
-  `Ω → Ω → ℝ`, so the module structure can be computed entirely by `simp`.
-* `SymmKernel.integrable_uncurry` says that a bounded kernel is integrable with respect to every
-  finite measure on `Ω × Ω`, such as the product of two finite copies of its measure.
-* `comap_apply` evaluates a pullback, and `comap_zero` / `comap_add` / `comap_neg` / `comap_sub` /
-  `comap_smul` say that pulling back is linear, so a pullback of a difference of kernels is the
-  difference of the pullbacks. `comap_id` and `comap_comap` are the functoriality laws.
+* {name}`AddCommGroup` and {lean}`Module ℝ` instances, defined pointwise. The
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.coe_zero)}`coe_zero`,
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.coe_add)}`coe_add`,
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.coe_neg)}`coe_neg`,
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.coe_sub)}`coe_sub` and
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.coe_smul)}`coe_smul` simp lemmas identify
+  every operation with the corresponding operation on $`\Omega \to \Omega \to \mathbb{R}`, so the
+  module structure can be computed entirely by {tactic}`simp`.
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.integrable_uncurry)}`SymmKernel.integrable_uncurry`
+  says that a bounded kernel is integrable with respect to every finite measure on
+  $`\Omega \times \Omega`, such as the product of two finite copies of its measure.
+* {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_apply)}`comap_apply` evaluates a
+  pullback, and {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_zero)}`comap_zero` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_add)}`comap_add` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_neg)}`comap_neg` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_sub)}`comap_sub` /
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_smul)}`comap_smul` say that pulling
+  back is linear, so a pullback of a difference of kernels is the difference of the pullbacks.
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_id)}`comap_id` and
+  {forward (full := TauCeti.DenseGraphLimits.SymmKernel.comap_comap)}`comap_comap` are the
+  functoriality laws.
 
 ## Implementation
 
 Each operation must re-establish all three fields. Symmetry and measurability are immediate.
-Boundedness is where the constants are chosen: `C + D` for a sum or difference, `C` for a negation,
-and `|c| * C` for a scalar multiple. Since the bound is existential (`∃ C, ∀ x y, |K x y| ≤ C`)
-rather than a fixed constant, no sharpness is claimed or needed.
+Boundedness is where the constants are chosen: $`C + D` for a sum or difference, $`C` for a
+negation, and $`|c| \cdot C` for a scalar multiple. Since the bound is existential
+($`\exists C,\ \forall x\, y,\ |K(x, y)| \le C`) rather than a fixed constant, no sharpness is
+claimed or needed.
 
 The algebraic instances are then transported along the injective coercion with
-`Function.Injective.addCommGroup` and `Function.Injective.module`, which is what makes the pointwise
-formulas definitional.
+{name}`Function.Injective.addCommGroup` and {name}`Function.Injective.module`, which is what makes
+the pointwise formulas definitional.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013).
 -/
 
@@ -78,20 +98,20 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- A **symmetric kernel**: an everywhere-defined symmetric, jointly measurable, uniformly bounded
-function `Ω → Ω → ℝ`.
+/-- A *symmetric kernel*: an everywhere-defined symmetric, jointly measurable, uniformly bounded
+function $`\Omega \to \Omega \to \mathbb{R}`.
 
 The measure is a phantom parameter — no field mentions it — but it is carried in the type so that
 kernels over different measures do not unify, and so that the measure-dependent theory built on top
 has somewhere to attach. -/
 structure SymmKernel (Ω : Type*) [MeasurableSpace Ω] (_μ : Measure Ω) where
-  /-- The underlying function. Use the `FunLike` coercion rather than this field. -/
+  /-- The underlying function. Use the {name}`FunLike` coercion rather than this field. -/
   toFun : Ω → Ω → ℝ
-  /-- The kernel is symmetric. Stated via `SymmKernel.symm`. -/
+  /-- The kernel is symmetric. Stated via {forward}`SymmKernel.symm`. -/
   symm' : ∀ x y, toFun x y = toFun y x
-  /-- The kernel is jointly measurable. Stated via `SymmKernel.measurable`. -/
+  /-- The kernel is jointly measurable. Stated via {forward}`SymmKernel.measurable`. -/
   meas' : Measurable (Function.uncurry toFun)
-  /-- The kernel is uniformly bounded. Stated via `SymmKernel.exists_bound`. -/
+  /-- The kernel is uniformly bounded. Stated via {forward}`SymmKernel.exists_bound`. -/
   bdd' : ∃ C, ∀ x y, |toFun x y| ≤ C
 
 namespace SymmKernel
@@ -116,8 +136,9 @@ theorem measurable (K : SymmKernel Ω μ) : Measurable (Function.uncurry (K : Ω
 /-- A symmetric kernel is uniformly bounded. The constant is not canonical. -/
 theorem exists_bound (K : SymmKernel Ω μ) : ∃ C, ∀ x y, |K x y| ≤ C := K.bdd'
 
-/-- A bounded symmetric kernel is integrable with respect to every finite measure on `Ω × Ω`, in
-particular on the product `μ.prod μ` of two finite copies of its measure. -/
+/-- A bounded symmetric kernel is integrable with respect to every finite measure on
+$`\Omega \times \Omega`, in particular on the product {lean}`μ.prod μ` of two finite copies of its
+measure. -/
 theorem integrable_uncurry (K : SymmKernel Ω μ) {ρ : Measure (Ω × Ω)} [IsFiniteMeasure ρ] :
     Integrable (fun p : Ω × Ω => K p.1 p.2) ρ := by
   obtain ⟨C, hC⟩ := K.exists_bound
@@ -191,17 +212,18 @@ section Comap
 
 variable {Ω' Ω'' : Type*} [MeasurableSpace Ω'] [MeasurableSpace Ω'']
 
-/-- The **pullback of a symmetric kernel along a measurable map** `f : Ω' → Ω`, acting on both
-arguments: `K.comap f hf μ' x y = K (f x) (f y)`.
+/-- The *pullback of a symmetric kernel along a measurable map* $`f : \Omega' \to \Omega`, acting on
+both arguments: {lean}`∀ x y, K.comap f hf μ' x y = K (f x) (f y)`.
 
-Symmetry, measurability and boundedness are all inherited from `K`, so no hypothesis beyond
-measurability of `f` is needed — and none on either measure, since `μ` and `μ'` are phantom
-parameters of the two kernel types. The map comes first, as it does for
-`ProbabilityTheory.Kernel.comap`; the target measure `μ'` trails it as an explicit argument,
-because it is not determined by the data.
+Symmetry, measurability and boundedness are all inherited from {lean}`K`, so no hypothesis beyond
+measurability of {lean}`f` is needed — and none on either measure, since {lean}`μ` and {lean}`μ'`
+are phantom parameters of the two kernel types. The map comes first, as it does for
+{name (scope := "Mathlib.Probability.Kernel.Composition.MapComap")}`ProbabilityTheory.Kernel.comap`;
+the target measure {lean}`μ'` trails it as an explicit argument, because it is not determined by the
+data.
 
 This is how a kernel on one carrier is read on another. Two uses in the dense graph limit theory:
-the **overlaid difference** on a coupling of two carriers is the difference of the two pullbacks
+the *overlaid difference* on a coupling of two carriers is the difference of the two pullbacks
 along the coordinate projections, and the measure-preserving-map form of the cut distance compares
 pullbacks along maps out of a common carrier. -/
 def comap (K : SymmKernel Ω μ) (f : Ω' → Ω) (hf : Measurable f) (μ' : Measure Ω') :

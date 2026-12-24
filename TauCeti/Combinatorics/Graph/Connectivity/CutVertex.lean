@@ -10,22 +10,24 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Component
 import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut vertices of multigraphs
 
 A vertex of a multigraph is a cut vertex when deleting it separates two other vertices that were
 previously reachable.  This definition is insensitive to loops and parallel edges, but is phrased
-in the native walk-based connectivity API for `Graph`.
+in the native walk-based connectivity API for {name}`Graph`.
 
-The map `Graph.deleteVertexComponentMap` sends each component after deleting a vertex to its
-original component.  A vertex is a cut vertex exactly when this map is not injective.  With the
+The map {forward}`Graph.deleteVertexComponentMap` sends each component after deleting a vertex to
+its original component. A vertex is a cut vertex exactly when this map is not injective. With the
 relevant component types finite, this gives the component-count characterization
-`Graph.isCutVertex_iff_componentCount_lt_componentCount_deleteVerts`: deleting a cut vertex
-increases the number of connected components, while deleting a non-cut vertex does not increase
-it.
+{forward}`Graph.isCutVertex_iff_componentCount_lt_componentCount_deleteVerts`: deleting a cut vertex
+increases the number of connected components, while deleting a non-cut vertex does not increase it.
 
-The definition follows R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173,
+The definition follows R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173,
 Springer, 2017, Section 1.4; the other characterizations are proved here.
 -/
 
@@ -39,7 +41,7 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {u v w : α}
 
-/-! ### Definition and component map -/
+/-! ## Definition and component map -/
 
 /-- A vertex is a cut vertex if deleting it separates two other vertices that were reachable in
 the original graph. -/
@@ -51,7 +53,7 @@ theorem isCutVertex_def : G.IsCutVertex v ↔
     ∃ u w, u ≠ v ∧ w ≠ v ∧ G.Reachable u w ∧ ¬(G.deleteVerts {v}).Reachable u w :=
   Iff.rfl
 
-/-- The map from components after deleting `v` to components of the original graph. -/
+/-- The map from components after deleting {lean}`v` to components of the original graph. -/
 noncomputable def deleteVertexComponentMap (G : Graph α β) (v : α) :
     (G.deleteVerts {v}).ConnectedComponent → G.ConnectedComponent :=
   ConnectedComponent.mapOfLE deleteVerts_le
@@ -64,8 +66,8 @@ theorem deleteVertexComponentMap_connectedComponentOf (G : Graph α β) (v x : �
       G.connectedComponentOf x (deleteVerts_le.vertexSet_mono hx) :=
   ConnectedComponent.mapOfLE_connectedComponentOf deleteVerts_le hx
 
-/-- A component containing a vertex other than `v` lies in the range of the component map after
-deleting `v`. -/
+/-- A component containing a vertex other than {lean}`v` lies in the range of the component map
+after deleting {lean}`v`. -/
 theorem exists_deleteVertexComponentMap_eq_of_mem {C : G.ConnectedComponent} {z : α}
     (hzC : z ∈ V(C.val)) (hzv : z ≠ v) :
     ∃ D, G.deleteVertexComponentMap v D = C := by
@@ -115,8 +117,8 @@ theorem isCutVertex_iff_not_injective_deleteVertexComponentMap :
       rw [hu, hw, connectedComponentOf_eq_connectedComponentOf_iff]
       exact huw
 
-/-- The component map after deleting `v` is surjective if another vertex is reachable from
-`v`. -/
+/-- The component map after deleting {lean}`v` is surjective if another vertex is reachable from
+{lean}`v`. -/
 theorem deleteVertexComponentMap_surjective
     (h : ∃ u, u ≠ v ∧ G.Reachable u v) :
     Function.Surjective (G.deleteVertexComponentMap v) := by
@@ -163,7 +165,7 @@ theorem not_isCutVertex_of_compl_subsingleton (G : Graph α β) (v : α)
 
 /-! ### Component counts -/
 
-/-- **Cut vertices by component counts.** If deletion leaves finitely many components, a vertex is
+/-- *Cut vertices by component counts.* If deletion leaves finitely many components, a vertex is
 a cut vertex exactly when deleting it strictly increases the number of connected components. -/
 theorem isCutVertex_iff_componentCount_lt_componentCount_deleteVerts
     [Finite (G.deleteVerts {v}).ConnectedComponent] :

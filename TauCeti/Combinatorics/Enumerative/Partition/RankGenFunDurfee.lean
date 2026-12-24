@@ -12,20 +12,23 @@ public import TauCeti.Combinatorics.Enumerative.Partition.BoundedGenFun
 import TauCeti.Combinatorics.Young.Durfee
 import TauCeti.Combinatorics.Young.Partitions
 
+set_option doc.verso true
+
 /-!
 # The Durfee-square formula for Dyson's rank generating series
 
 After removing the Durfee square, transpose the piece to its right. Both resulting partitions have
 parts bounded by the side length of the square. The difference between their numbers of parts is
 the original rank. This gives
-`∑_{d ≥ 0} X^(d²) / ((z X; X)_d (z⁻¹ X; X)_d)` for the rank generating series.
+$`\sum_{d \ge 0} \frac{X^{d^2}}{(z X; X)_d \, (z^{-1} X; X)_d}` for the rank generating series.
 
 See [Garvan (1988), §7, equations (7.2)–(7.3)][Garvan1988] for the formula and
 its Durfee-square proof, and [Zagier (2009), §7][Zagier2009] for the rank series.
 
-The statement is the `m = 1` case of the Apache-2.0 AxiomMath HigherDyson3
-[series definition](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Definitions.lean#L90-L94)
-and [weighted counting theorem](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/CombinatorialGenSeries.lean#L33-L66).
+The statement is the $`m = 1` case of the Apache-2.0 AxiomMath HigherDyson3 [series
+definition](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Definitions.lean#L90-L94)
+and [weighted counting
+theorem](https://github.com/AxiomMath/HigherDyson3/blob/1ac34d8d93279abed3204f7a63e87d8236599346/HigherDyson3/Dyson/CombinatorialGenSeries.lean#L33-L66).
 The proof uses the native Young diagram dissection and weighted bounded partition series.
 
 [Garvan1988]: https://doi.org/10.1090/S0002-9947-1988-0920146-8
@@ -148,7 +151,7 @@ private theorem coeff_rankGenFun_eq_durfeePartitionIndex {R : Type*} [Semiring R
     rw [← rowLen_zero_ofPartition p, ← colLen_zero_ofPartition p, hrank]
 
 /-- The coefficient of the rank series splits over the Durfee-square size. The two bounded
-partitions carry weights `z` and `z⁻¹` per part, respectively. -/
+partitions carry weights $`z` and $`z^{-1}` per part, respectively. -/
 theorem coeff_rankGenFun_eq_sum_boundedPartGenFun {R : Type*} [Semiring R] (n : ℕ) :
     coeff n (rankGenFun R) =
       ∑ d ∈ range (n + 1),
@@ -163,8 +166,8 @@ theorem coeff_rankGenFun_eq_sum_boundedPartGenFun {R : Type*} [Semiring R] (n : 
     simp_rw [sum_mul, mul_sum, T_pow, mul_neg, mul_one, ← T_add, sub_eq_add_neg]
   · simp only [ite_eq_right hd]
 
-/-- Dyson's rank generating series in degree `n` is the sum of the contributions from Durfee
-squares of side `d`. Only `d² ≤ n` can contribute. -/
+/-- Dyson's rank generating series in degree {lean}`n` is the sum of the contributions from Durfee
+squares of side $`d`. Only $`d^2 \le n` can contribute. -/
 theorem coeff_rankGenFun_eq_durfee {R : Type*} [CommRing R] (n : ℕ) :
     coeff n (rankGenFun R) =
       ∑ d ∈ range (n + 1),

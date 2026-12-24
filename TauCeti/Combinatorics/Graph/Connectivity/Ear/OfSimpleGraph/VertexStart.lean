@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.OfSimpleGraph
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Initial-stage replacement and vertex-start normalization via `Graph.ofSimpleGraph`
+# Initial-stage replacement and vertex-start normalization via {name}`Graph.ofSimpleGraph`
 
-This file transports initial-stage replacement (`Graph.EarDecomposition.replaceInitial`) and
-finiteness-free vertex-start normalization (`Graph.EarDecomposition.toVertexStart`) from
-`TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart` across
-`SimpleGraph.earDecompositionEquivOfSimpleGraph` to `SimpleGraph.EarDecomposition`.
+This file transports initial-stage replacement ({name}`Graph.EarDecomposition.replaceInitial`) and
+finiteness-free vertex-start normalization ({name}`Graph.EarDecomposition.toVertexStart`) from
+{module}`TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart` across
+{name}`SimpleGraph.earDecompositionEquivOfSimpleGraph` to {name}`SimpleGraph.EarDecomposition`.
 
-No finiteness assumption is required. Any ear decomposition `d : H.EarDecomposition S` can have its
-initial subgraph replaced by an ear decomposition `d₀ : H.EarDecomposition d.initial`
-(`SimpleGraph.EarDecomposition.replaceInitial`), and normalizing any decomposition to start at a
-single vertex (`SimpleGraph.EarDecomposition.toVertexStart`) turns an initial cycle into a
-single-vertex start followed by one closed ear tracing that cycle.
+No finiteness assumption is required. Any ear decomposition $`d`, an element of
+{name}`SimpleGraph.EarDecomposition` for $`H` and $`S`, can have its initial subgraph replaced by an
+ear decomposition $`d_0` of the initial subgraph of $`d` in $`H`
+({forward}`SimpleGraph.EarDecomposition.replaceInitial`), and normalizing any decomposition to start
+at a single vertex ({forward}`SimpleGraph.EarDecomposition.toVertexStart`) turns an initial cycle
+into a single-vertex start followed by one closed ear tracing that cycle.
 
 ## Main declarations
 
-* `SimpleGraph.EarDecomposition.replaceInitial`: replay the displayed ears of `d` on top of an ear
-  decomposition of `d.initial`.
-* `SimpleGraph.EarDecomposition.toVertexStart`: finiteness-free normalization of any ear
+* {forward}`SimpleGraph.EarDecomposition.replaceInitial`: replay the displayed ears of $`d` on top
+  of an ear decomposition of the initial subgraph of $`d`.
+* {forward}`SimpleGraph.EarDecomposition.toVertexStart`: finiteness-free normalization of any ear
   decomposition to a vertex-started one.
-* `SimpleGraph.EarDecomposition.initial_toVertexStart_of_heq_cycle`,
-  `SimpleGraph.EarDecomposition.walkAt_toVertexStart_zero_of_heq_cycle`,
-  `SimpleGraph.EarDecomposition.kindAt_toVertexStart_zero_of_heq_cycle`: identify the normalized
-  initial vertex and first closed ear of any decomposition starting from a recorded cycle.
-* `SimpleGraph.nonempty_earDecomposition_iff_exists_isVertexStart`: a subgraph admits an ear
-  decomposition if and only if it admits a vertex-started one, without finiteness assumptions.
+* {forward}`SimpleGraph.EarDecomposition.initial_toVertexStart_of_heq_cycle`,
+  {forward}`SimpleGraph.EarDecomposition.walkAt_toVertexStart_zero_of_heq_cycle`,
+  {forward}`SimpleGraph.EarDecomposition.kindAt_toVertexStart_zero_of_heq_cycle`: identify the
+  normalized initial vertex and first closed ear of any decomposition starting from a recorded
+  cycle.
+* {forward}`SimpleGraph.nonempty_earDecomposition_iff_exists_isVertexStart`: a subgraph admits an
+  ear decomposition if and only if it admits a vertex-started one, without finiteness assumptions.
 
 ## References
 
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 3.1.
 -/
 
@@ -55,16 +60,16 @@ variable {H : SimpleGraph α} {S : H.Subgraph}
 
 /-! ### Initial-stage replacement via transport -/
 
-/-- Replay the displayed ears of `d : H.EarDecomposition S` on top of an ear decomposition
-`d₀ : H.EarDecomposition d.initial` of its initial subgraph. -/
+/-- Replay the displayed ears of {lean}`d : H.EarDecomposition S` on top of an ear decomposition
+{lean}`d₀ : H.EarDecomposition d.initial` of its initial subgraph. -/
 def replaceInitial (d : H.EarDecomposition S) (d₀ : H.EarDecomposition d.initial) :
     H.EarDecomposition S :=
   (earDecompositionEquivOfSimpleGraph (rfl : S.toGraph = S.toGraph)).symm
     (d.toGraph.replaceInitial (d₀.toGraph.copy d.initial_toGraph.symm))
 
-/-- Transporting `d.replaceInitial d₀` to `Graph.ofSimpleGraph H` commutes with
-`Graph.EarDecomposition.replaceInitial`, reindexing `d₀.toGraph` along `d.initial_toGraph.symm`
-so its target matches `d.toGraph.initial`. -/
+/-- Transporting {lean}`d.replaceInitial d₀` to {lean}`Graph.ofSimpleGraph H` commutes with
+{name}`Graph.EarDecomposition.replaceInitial`, reindexing {lean}`d₀.toGraph` along
+{lean}`d.initial_toGraph.symm` so its target matches {lean}`d.toGraph.initial`. -/
 @[simp] theorem toGraph_replaceInitial (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) :
     (d.replaceInitial d₀).toGraph =
@@ -85,7 +90,7 @@ so its target matches `d.toGraph.initial`. -/
     rw [← initial_toGraph, toGraph_replaceInitial, Graph.EarDecomposition.initial_replaceInitial,
       Graph.EarDecomposition.initial_copy, initial_toGraph])
 
-/-- Replacing the initial stage sets the initial stage witness to that of `d₀`. -/
+/-- Replacing the initial stage sets the initial stage witness to that of {lean}`d₀`. -/
 theorem heq_start_replaceInitial (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) : HEq (d.replaceInitial d₀).start d₀.start :=
   (EarStart.heq_toGraph_iff ((d.replaceInitial d₀).subgraphAfter_zero.trans
@@ -102,7 +107,7 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) :
     (d.replaceInitial d₀).IsVertexStart ↔ d₀.IsVertexStart := by simp [isVertexStart_iff]
 
-/-- Replacing the initial stage retains every stage subgraph of `d₀`. -/
+/-- Replacing the initial stage retains every stage subgraph of {lean}`d₀`. -/
 @[simp] theorem subgraphAfter_replaceInitial_castLE (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin (d₀.length + 1)) :
     (d.replaceInitial d₀).subgraphAfter
@@ -116,7 +121,7 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
   rw [Graph.EarDecomposition.graphAfter_replaceInitial_castLE,
     Graph.EarDecomposition.graphAfter_copy, Fin.cast_cast, Fin.cast_eq_self, graphAfter_toGraph]
 
-/-- Replacing the initial stage shifts every stage subgraph of `d` by `d₀.length`. -/
+/-- Replacing the initial stage shifts every stage subgraph of {lean}`d` by {lean}`d₀.length`. -/
 @[simp] theorem subgraphAfter_replaceInitial_natAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin (d.length + 1)) :
     (d.replaceInitial d₀).subgraphAfter
@@ -131,7 +136,7 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
       (Fin.natAdd _ i)) (by simp)).trans ?_
   rw [Graph.EarDecomposition.graphAfter_replaceInitial_natAdd, graphAfter_toGraph]
 
-/-- Replacing the initial stage retains the walk of every ear of `d₀`. -/
+/-- Replacing the initial stage retains the walk of every ear of {lean}`d₀`. -/
 @[simp] theorem walkAt_replaceInitial_castAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d₀.length) :
     (d.replaceInitial d₀).walkAt
@@ -145,7 +150,7 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
     Graph.EarDecomposition.earAt_copy, Fin.cast_cast, Fin.cast_eq_self,
     ← Graph.EarDecomposition.walkAt_eq, walkAt_toGraph, sigmaWalkEquivOfSimpleGraph_apply]
 
-/-- Replacing the initial stage retains the walk of every shifted ear of `d`. -/
+/-- Replacing the initial stage retains the walk of every shifted ear of {lean}`d`. -/
 @[simp] theorem walkAt_replaceInitial_natAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d.length) :
     (d.replaceInitial d₀).walkAt
@@ -158,21 +163,21 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
   rw [Graph.EarDecomposition.walkAt_eq, Graph.EarDecomposition.earAt_replaceInitial_natAdd,
     ← Graph.EarDecomposition.walkAt_eq, walkAt_toGraph, sigmaWalkEquivOfSimpleGraph_apply]
 
-/-- Replacing the initial stage retains the kind of every ear of `d₀`. -/
+/-- Replacing the initial stage retains the kind of every ear of {lean}`d₀`. -/
 @[simp] theorem kindAt_replaceInitial_castAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d₀.length) :
     (d.replaceInitial d₀).kindAt
       (Fin.cast (d.length_replaceInitial d₀).symm (Fin.castAdd d.length i)) = d₀.kindAt i :=
   kindAt_eq_of_walkAt_eq (d.walkAt_replaceInitial_castAdd d₀ i)
 
-/-- Replacing the initial stage retains the kind of every shifted ear of `d`. -/
+/-- Replacing the initial stage retains the kind of every shifted ear of {lean}`d`. -/
 @[simp] theorem kindAt_replaceInitial_natAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d.length) :
     (d.replaceInitial d₀).kindAt
       (Fin.cast (d.length_replaceInitial d₀).symm (Fin.natAdd d₀.length i)) = d.kindAt i :=
   kindAt_eq_of_walkAt_eq (d.walkAt_replaceInitial_natAdd d₀ i)
 
-/-- Replacing the initial stage retains every ear of `d₀` in the prefix positions. -/
+/-- Replacing the initial stage retains every ear of {lean}`d₀` in the prefix positions. -/
 @[simp] theorem earAt_replaceInitial_castAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d₀.length) :
     (d.replaceInitial d₀).earAt
@@ -180,7 +185,7 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
       (d₀.earAt i).copy (d.subgraphAfter_replaceInitial_castLE d₀ i.castSucc).symm :=
   Ear.ext (by rw [Ear.toWalk_copy, ← walkAt_def, ← walkAt_def, walkAt_replaceInitial_castAdd])
 
-/-- Replacing the initial stage shifts every ear of `d` by `d₀.length`. -/
+/-- Replacing the initial stage shifts every ear of {lean}`d` by {lean}`d₀.length`. -/
 @[simp] theorem earAt_replaceInitial_natAdd (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) (i : Fin d.length) :
     (d.replaceInitial d₀).earAt
@@ -189,7 +194,8 @@ theorem heq_start_replaceInitial (d : H.EarDecomposition S)
   Ear.ext (by rw [Ear.toWalk_copy, ← walkAt_def, ← walkAt_def, walkAt_replaceInitial_natAdd])
 
 /-- Replacing the initial stage yields an open ear decomposition if and only if the replacement
-decomposition `d₀` is open (supplying the initial cycle) and every replayed ear of `d` is open. -/
+decomposition {lean}`d₀` is open (supplying the initial cycle) and every replayed ear of {lean}`d`
+is open. -/
 @[simp] theorem isOpen_replaceInitial (d : H.EarDecomposition S)
     (d₀ : H.EarDecomposition d.initial) :
     (d.replaceInitial d₀).IsOpen ↔ d₀.IsOpen ∧ ∀ i, d.kindAt i = .«open» := by
@@ -200,13 +206,13 @@ decomposition `d₀` is open (supplying the initial cycle) and every replayed ea
 
 /-! ### Vertex-start normalization via transport -/
 
-/-- Normalize any ear decomposition `d : H.EarDecomposition S` to start at a single vertex, turning
-an initial cycle into a single-vertex start followed by one closed ear. -/
+/-- Normalize any ear decomposition {lean}`d : H.EarDecomposition S` to start at a single vertex,
+turning an initial cycle into a single-vertex start followed by one closed ear. -/
 def toVertexStart (d : H.EarDecomposition S) : H.EarDecomposition S :=
   (earDecompositionEquivOfSimpleGraph (rfl : S.toGraph = S.toGraph)).symm d.toGraph.toVertexStart
 
-/-- Transporting `d.toVertexStart` to `Graph.ofSimpleGraph H` commutes with
-`Graph.EarDecomposition.toVertexStart`. -/
+/-- Transporting {lean}`d.toVertexStart` to {lean}`Graph.ofSimpleGraph H` commutes with
+{name}`Graph.EarDecomposition.toVertexStart`. -/
 @[simp] theorem toGraph_toVertexStart (d : H.EarDecomposition S) :
     d.toVertexStart.toGraph = d.toGraph.toVertexStart := by
   rw [toVertexStart]
@@ -221,8 +227,8 @@ def toVertexStart (d : H.EarDecomposition S) : H.EarDecomposition S :=
     ¬ d.toVertexStart.start.IsCycle :=
   (isVertexStart_iff_not_start_isCycle _).mp d.isVertexStart_toVertexStart
 
-/-- Normalizing to a vertex start adds one closed ear when `d` starts at a cycle and leaves the
-length unchanged otherwise. -/
+/-- Normalizing to a vertex start adds one closed ear when {lean}`d` starts at a cycle and leaves
+the length unchanged otherwise. -/
 theorem length_toVertexStart (d : H.EarDecomposition S) :
     d.toVertexStart.length = (if d.start.IsCycle then 1 else 0) + d.length := by
   rw [← length_toGraph, toGraph_toVertexStart]
@@ -237,8 +243,8 @@ theorem length_toVertexStart_of_isVertexStart {d : H.EarDecomposition S} (h : d.
 theorem length_toVertexStart_of_isCycle {d : H.EarDecomposition S} (h : d.start.IsCycle) :
     d.toVertexStart.length = 1 + d.length := by simp [d.length_toVertexStart, h]
 
-/-- Every original stage subgraph of `d` appears at the corresponding shifted index in
-`d.toVertexStart`. -/
+/-- Every original stage subgraph of {lean}`d` appears at the corresponding shifted index in
+{lean}`d.toVertexStart`. -/
 theorem subgraphAfter_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin (d.length + 1)) :
     d.toVertexStart.subgraphAfter
       (Fin.cast ((Nat.add_assoc _ d.length 1).symm.trans
@@ -252,8 +258,8 @@ theorem subgraphAfter_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin (
       (Fin.natAdd _ i)) (by simp)).trans ?_
   exact (d.toGraph.graphAfter_toVertexStart_natAdd i).trans (d.graphAfter_toGraph i)
 
-/-- Every original ear walk of `d` appears at the corresponding shifted index in
-`d.toVertexStart`. -/
+/-- Every original ear walk of {lean}`d` appears at the corresponding shifted index in
+{lean}`d.toVertexStart`. -/
 theorem walkAt_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin d.length) :
     d.toVertexStart.walkAt
       (Fin.cast d.length_toVertexStart.symm (Fin.natAdd (if d.start.IsCycle then 1 else 0) i)) =
@@ -265,15 +271,16 @@ theorem walkAt_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin d.length
   rw [Graph.EarDecomposition.walkAt_eq, d.toGraph.earAt_toVertexStart_natAdd i,
     ← Graph.EarDecomposition.walkAt_eq, walkAt_toGraph, sigmaWalkEquivOfSimpleGraph_apply]
 
-/-- Every original ear kind of `d` appears at the corresponding shifted index in
-`d.toVertexStart`. -/
+/-- Every original ear kind of {lean}`d` appears at the corresponding shifted index in
+{lean}`d.toVertexStart`. -/
 theorem kindAt_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin d.length) :
     d.toVertexStart.kindAt
       (Fin.cast d.length_toVertexStart.symm (Fin.natAdd (if d.start.IsCycle then 1 else 0) i)) =
       d.kindAt i :=
   kindAt_eq_of_walkAt_eq (d.walkAt_toVertexStart_natAdd i)
 
-/-- Every original ear of `d` appears at the corresponding shifted index in `d.toVertexStart`. -/
+/-- Every original ear of {lean}`d` appears at the corresponding shifted index in
+{lean}`d.toVertexStart`. -/
 theorem earAt_toVertexStart_natAdd (d : H.EarDecomposition S) (i : Fin d.length) :
     d.toVertexStart.earAt
       (Fin.cast d.length_toVertexStart.symm (Fin.natAdd (if d.start.IsCycle then 1 else 0) i)) =
@@ -286,8 +293,8 @@ theorem toVertexStart_eq_self {d : H.EarDecomposition S} (h : d.IsVertexStart) :
   (earDecompositionEquivOfSimpleGraph (rfl : S.toGraph = S.toGraph)).injective <| by
     simpa using Graph.EarDecomposition.toVertexStart_eq_self (d.isVertexStart_toGraph.mpr h)
 
-/-- If `d` starts from the cycle `c`, then `d.toVertexStart` starts at the base vertex `u` of
-`c`. -/
+/-- If {lean}`d` starts from the cycle {lean}`c`, then {lean}`d.toVertexStart` starts at the base
+vertex {lean}`u` of {lean}`c`. -/
 theorem initial_toVertexStart_of_heq_cycle (d : H.EarDecomposition S)
     {u : α} {c : H.Walk u u} {hc : c.IsCycle}
     (hinit : d.initial = c.toSubgraph) (hstart : HEq d.start (EarStart.cycle c hc)) :
@@ -300,7 +307,8 @@ theorem initial_toVertexStart_of_heq_cycle (d : H.EarDecomposition S)
           (EarStart.heq_toGraph_cycle c hc)),
       Subgraph.toGraph_singletonSubgraph]
 
-/-- If `d` starts from the cycle `c`, then the first ear walk of `d.toVertexStart` is `c`. -/
+/-- If {lean}`d` starts from the cycle {lean}`c`, then the first ear walk of {lean}`d.toVertexStart`
+is {lean}`c`. -/
 theorem walkAt_toVertexStart_zero_of_heq_cycle (d : H.EarDecomposition S)
     {u : α} {c : H.Walk u u} {hc : c.IsCycle}
     (hinit : d.initial = c.toSubgraph) (hstart : HEq d.start (EarStart.cycle c hc))
@@ -317,7 +325,8 @@ theorem walkAt_toVertexStart_zero_of_heq_cycle (d : H.EarDecomposition S)
         (EarStart.heq_toGraph_cycle c hc)) _ rfl,
     Graph.Ear.toWalk_ofIsCycle, sigmaWalkEquivOfSimpleGraph_apply]
 
-/-- If `d` starts from the cycle `c`, then the first ear of `d.toVertexStart` is closed. -/
+/-- If {lean}`d` starts from the cycle {lean}`c`, then the first ear of {lean}`d.toVertexStart` is
+closed. -/
 theorem kindAt_toVertexStart_zero_of_heq_cycle (d : H.EarDecomposition S)
     {u : α} {c : H.Walk u u} {hc : c.IsCycle}
     (hinit : d.initial = c.toSubgraph) (hstart : HEq d.start (EarStart.cycle c hc))
@@ -326,8 +335,9 @@ theorem kindAt_toVertexStart_zero_of_heq_cycle (d : H.EarDecomposition S)
   (kindAt_eq_closed_iff _ _).mpr <| by
     rw [d.walkAt_toVertexStart_zero_of_heq_cycle hinit hstart i hi]
 
-/-- When `d` starts from a cycle, there exists a cycle tracing `d.initial` whose base vertex is
-the new start of `d.toVertexStart` and whose walk is the first closed ear of `d.toVertexStart`. -/
+/-- When {lean}`d` starts from a cycle, there exists a cycle tracing {lean}`d.initial` whose base
+vertex is the new start of {lean}`d.toVertexStart` and whose walk is the first closed ear of
+{lean}`d.toVertexStart`. -/
 theorem exists_cycle_toVertexStart {d : H.EarDecomposition S} (h : d.start.IsCycle) :
     ∃ (u : α) (c : H.Walk u u) (_ : c.IsCycle),
       d.initial = c.toSubgraph ∧ d.toVertexStart.initial = H.singletonSubgraph u ∧
@@ -344,8 +354,8 @@ theorem exists_cycle_toVertexStart {d : H.EarDecomposition S} (h : d.start.IsCyc
     d.walkAt_toVertexStart_zero_of_heq_cycle hinit hstart _ rfl,
     d.kindAt_toVertexStart_zero_of_heq_cycle hinit hstart _ rfl⟩
 
-/-- Transporting a normalized single-cycle decomposition to `Graph.ofSimpleGraph H` recovers the
-normalized multigraph cycle decomposition, reindexed along `Walk.toGraph_toSubgraph`. -/
+/-- Transporting a normalized single-cycle decomposition to {lean}`Graph.ofSimpleGraph H` recovers
+the normalized multigraph cycle decomposition, reindexed along {name}`Walk.toGraph_toSubgraph`. -/
 theorem toGraph_toVertexStart_cycle {u : α} (c : H.Walk u u) (hc : c.IsCycle) :
     (cycle c hc).toVertexStart.toGraph =
       (Graph.EarDecomposition.cycle c.toGraph
@@ -363,7 +373,7 @@ vertex. -/
 @[simp] theorem length_toVertexStart_cycle {u : α} (c : H.Walk u u) (hc : c.IsCycle) :
     (cycle c hc).toVertexStart.length = 1 := by simp [length_toVertexStart]
 
-/-- Normalizing a single-cycle decomposition yields `c` as the walk of its unique ear. -/
+/-- Normalizing a single-cycle decomposition yields {lean}`c` as the walk of its unique ear. -/
 @[simp] theorem walkAt_toVertexStart_cycle {u : α} (c : H.Walk u u) (hc : c.IsCycle)
     (i : Fin (cycle c hc).toVertexStart.length) :
     (cycle c hc).toVertexStart.walkAt i = ⟨u, u, c⟩ :=
@@ -381,7 +391,7 @@ vertex. -/
 
 end EarDecomposition
 
-/-- A subgraph of `H` admits an ear decomposition if and only if it admits one starting from a
+/-- A subgraph of {lean}`H` admits an ear decomposition if and only if it admits one starting from a
 single vertex. No finiteness assumption is needed. -/
 theorem nonempty_earDecomposition_iff_exists_isVertexStart {H : SimpleGraph α} {S : H.Subgraph} :
     Nonempty (H.EarDecomposition S) ↔ ∃ d : H.EarDecomposition S, d.IsVertexStart :=

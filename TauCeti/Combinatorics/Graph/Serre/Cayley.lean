@@ -8,40 +8,48 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Aut
 public import TauCeti.GroupTheory.FreeGroup.Reduce
 public import Mathlib.Algebra.Group.Units.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley graph of a free group
 
-The Cayley graph of the free group on `α` with respect to its basis has the elements of the group
-as vertices, and a dart `(g, x)` from `g` to `g * x` for every element `g` and every signed letter
-`x`, that is every basis element or inverse of a basis element. The reverse of `(g, x)` is
-`(g * x, x⁻¹)`.
+The Cayley graph of the free group on $`\alpha` with respect to its basis has the elements of the
+group as vertices, and a dart $`(g, x)` from $`g` to $`g \cdot x` for every element $`g` and every
+signed letter $`x`, that is every basis element or inverse of a basis element. The reverse of
+$`(g, x)` is $`(g \cdot x, x^{-1})`.
 
-The coordinates `SerreGraph.cayleyVertexEquiv` and `SerreGraph.cayleyDartEquiv` identify the
+The coordinates
+{forward (full := TauCeti.SerreGraph.cayleyVertexEquiv)}`SerreGraph.cayleyVertexEquiv` and
+{forward (full := TauCeti.SerreGraph.cayleyDartEquiv)}`SerreGraph.cayleyDartEquiv` identify the
 vertices with the elements of the free group and the darts with these pairs.
 
-A path starting at `g` reads a word, the list of the letters of its darts
-(`SerreGraph.cayleyWord`), and ends at the product of `g` with that word. The path is reduced
-exactly when the word is, and every word is read along a path from every vertex. Since a reduced
-word representing the identity is empty, the Cayley graph is a tree, and the distance from `g` to
-`h` is the length of the reduced word of `g⁻¹ * h`.
+A path starting at $`g` reads a word, the list of the letters of its darts
+({forward (full := TauCeti.SerreGraph.cayleyWord)}`SerreGraph.cayleyWord`), and ends at the product
+of $`g` with that word. The path is reduced exactly when the word is, and every word is read along a
+path from every vertex. Since a reduced word representing the identity is empty, the Cayley graph is
+a tree, and the distance from $`g` to $`h` is the length of the reduced word of $`g^{-1} \cdot h`.
 
-The free group acts on its Cayley graph by left multiplication, `SerreGraph.cayleyMulLeft`.
+The free group acts on its Cayley graph by left multiplication,
+{forward (full := TauCeti.SerreGraph.cayleyMulLeft)}`SerreGraph.cayleyMulLeft`.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.cayley`: the Cayley graph of `FreeGroup α` with respect to its basis.
-* `TauCeti.SerreGraph.cayleyWord`: the word read along a path, with
-  `TauCeti.SerreGraph.cayleyVertexEquiv_mul_mk_cayleyWord`,
-  `TauCeti.SerreGraph.isReduced_cayleyWord_iff` and `TauCeti.SerreGraph.exists_cayleyWord_eq`.
-* `TauCeti.SerreGraph.cayley_isTree`: the Cayley graph is a tree.
-* `TauCeti.SerreGraph.cayley_dist`: the path distance is the word metric.
-* `TauCeti.SerreGraph.cayleyMulLeft`: the action by left multiplication.
+* {forward}`TauCeti.SerreGraph.cayley`: the Cayley graph of {forward_lean}`FreeGroup α` with respect
+  to its basis.
+* {forward}`TauCeti.SerreGraph.cayleyWord`: the word read along a path, with
+  {forward}`TauCeti.SerreGraph.cayleyVertexEquiv_mul_mk_cayleyWord`,
+  {forward}`TauCeti.SerreGraph.isReduced_cayleyWord_iff` and
+  {forward}`TauCeti.SerreGraph.exists_cayleyWord_eq`.
+* {forward}`TauCeti.SerreGraph.cayley_isTree`: the Cayley graph is a tree.
+* {forward}`TauCeti.SerreGraph.cayley_dist`: the path distance is the word metric.
+* {forward}`TauCeti.SerreGraph.cayleyMulLeft`: the action by left multiplication.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §3.2.
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, J. Algebra 248
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §3.2.
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, J. Algebra 248
   (2002), Introduction.
 -/
 
@@ -54,10 +62,11 @@ namespace SerreGraph
 
 variable {α : Type u}
 
-/-- The Cayley graph of the free group on `α` with respect to its basis: the vertices are the
-elements of the group, and the dart `(g, x)` runs from `g` to `g * x`, for a signed letter `x`.
-The body is exposed because the definitions below, which compute with vertices and darts, could
-not be compiled otherwise; use `cayleyVertexEquiv` and `cayleyDartEquiv` to access them. -/
+/-- The Cayley graph of the free group on {lean}`α` with respect to its basis: the vertices are the
+elements of the group, and the dart $`(g, x)` runs from $`g` to $`g \cdot x`, for a signed letter
+$`x`. The body is exposed because the definitions below, which compute with vertices and darts,
+could not be compiled otherwise; use {forward}`cayleyVertexEquiv` and {forward}`cayleyDartEquiv` to
+access them. -/
 @[expose] def cayley (α : Type u) : SerreGraph.{u, u} where
   V := FreeGroup α
   E := FreeGroup α × (α × Bool)
@@ -79,13 +88,13 @@ def cayleyDartEquiv : (cayley α).E ≃ FreeGroup α × (α × Bool) :=
 @[simp] theorem cayleyVertexEquiv_src (e : (cayley α).E) :
     cayleyVertexEquiv ((cayley α).src e) = (cayleyDartEquiv e).1 := (rfl)
 
-/-- The reverse of the dart `(g, x)` of the Cayley graph is `(g * x, x⁻¹)`. -/
+/-- The reverse of the dart $`(g, x)` of the Cayley graph is $`(g \cdot x, x^{-1})`. -/
 @[simp] theorem cayleyDartEquiv_rev (e : (cayley α).E) :
     cayleyDartEquiv ((cayley α).rev e) =
       ((cayleyDartEquiv e).1 * FreeGroup.mk [(cayleyDartEquiv e).2],
         ((cayleyDartEquiv e).2.1, !(cayleyDartEquiv e).2.2)) := (rfl)
 
-/-- The dart `(g, x)` of the Cayley graph ends at `g * x`. -/
+/-- The dart $`(g, x)` of the Cayley graph ends at $`g \cdot x`. -/
 @[simp] theorem cayleyVertexEquiv_tgt (e : (cayley α).E) :
     cayleyVertexEquiv ((cayley α).tgt e) =
       (cayleyDartEquiv e).1 * FreeGroup.mk [(cayleyDartEquiv e).2] := (rfl)
@@ -170,8 +179,8 @@ theorem exists_cayleyWord_eq (v : (cayley α).V) (L : List (α × Bool)) {w : (c
     · exact cayleyVertexEquiv.injective (by simp)
     · exact cayleyVertexEquiv.injective (by simp [← hL, mul_assoc, FreeGroup.mul_mk])
 
-/-- Any two vertices `g` and `h` of the Cayley graph are joined by a path reading the reduced word
-of `g⁻¹ * h`. -/
+/-- Any two vertices $`g` and $`h` of the Cayley graph are joined by a path reading the reduced word
+of $`g^{-1} \cdot h`. -/
 theorem exists_cayleyWord_eq_toWord [DecidableEq α] (v w : (cayley α).V) :
     ∃ p : (cayley α).Path v w,
       cayleyWord p = ((cayleyVertexEquiv v)⁻¹ * cayleyVertexEquiv w).toWord :=
@@ -197,8 +206,8 @@ theorem cayley_isAcyclic : (cayley α).IsAcyclic := by
 theorem cayley_isTree : (cayley α).IsTree :=
   (isTree_iff _).mpr ⟨cayley_connected, cayley_isAcyclic⟩
 
-/-- The distance between two vertices `g` and `h` of the Cayley graph of a free group is the
-length of the reduced word of `g⁻¹ * h`. -/
+/-- The distance between two vertices $`g` and $`h` of the Cayley graph of a free group is the
+length of the reduced word of $`g^{-1} \cdot h`. -/
 theorem cayley_dist [DecidableEq α] (v w : (cayley α).V) :
     (cayley α).dist v w = ((cayleyVertexEquiv v)⁻¹ * cayleyVertexEquiv w).norm := by
   obtain ⟨p, hp⟩ := exists_cayleyWord_eq_toWord v w

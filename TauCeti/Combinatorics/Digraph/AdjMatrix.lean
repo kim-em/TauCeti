@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Digraph.Basic
 public import Mathlib.Data.Matrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjacency matrices of digraphs
 

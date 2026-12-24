@@ -12,11 +12,14 @@ public import TauCeti.Combinatorics.Graph.EdgeEnds
 public import TauCeti.Data.Sym.Crosses
 
 import all Mathlib.Combinatorics.Graph.Connected.EdgeCut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks and edge cuts
 
-This file relates Mathlib's edge cuts `Graph.edgeCut` to edge-labelled multigraph walks.
+This file relates Mathlib's edge cuts {name}`Graph.edgeCut` to edge-labelled multigraph walks.
 A walk that starts inside a vertex set and ends outside it traverses an edge of the cut, so a
 vertex set is closed under reachability exactly when its edge cut is empty.  In particular, the
 set of vertices reachable from a point has empty edge cut, and every vertex set separating two
@@ -29,14 +32,14 @@ set of actual vertices.
 These facts are the interface between cut-based and walk-based descriptions of connectivity,
 used for instance to characterize bridges by deletion.
 
-For a simple graph, an edge of `Graph.ofSimpleGraph G` crosses a vertex set exactly when the
-corresponding unordered pair crosses it.
+For a simple graph, an edge of {forward_lean}`Graph.ofSimpleGraph G` crosses a vertex set exactly
+when the corresponding unordered pair crosses it.
 
 ## Implementation notes
 
-Mathlib does not expose the body of `Graph.IsEdgeCut` and provides only elimination lemmas for it,
-so no edge cut can be produced outside its defining module. `Graph.isEdgeCut_iff` supplies the
-missing characterization; its proof unfolds the definition through `import all`.
+Mathlib does not expose the body of {name}`Graph.IsEdgeCut` and provides only elimination lemmas for
+it, so no edge cut can be produced outside its defining module. {forward}`Graph.isEdgeCut_iff`
+supplies the missing characterization; its proof unfolds the definition through {lit}`import all`.
 -/
 
 public section
@@ -85,8 +88,8 @@ theorem edgeEnds_crosses_iff_mem_edgeCut (G : Graph α β) (e : G.edgeSet)
   rw [hend, Sym2.crosses_mk_iff, hxy.mem_edgeCut_iff, ← hx', ← hy',
     Subtype.val_injective.mem_set_image, Subtype.val_injective.mem_set_image]
 
-/-- A walk from a vertex inside `S` to a point outside `S` traverses an edge of the edge cut
-of `S`. -/
+/-- A walk from a vertex inside {lean}`S` to a point outside {lean}`S` traverses an edge of the edge
+cut of {lean}`S`. -/
 theorem Walk.exists_mem_edges_mem_edgeCut (p : G.Walk x y) (hx : x ∈ S) (hy : y ∉ S) :
     ∃ e ∈ p.edges, e ∈ G.edgeCut S := by
   induction p with
@@ -122,8 +125,8 @@ theorem edgeCut_setOf_reachable (G : Graph α β) (x : α) :
     G.edgeCut {y | G.Reachable x y} = ∅ :=
   edgeCut_eq_empty_iff_forall_reachable.mpr fun _ _ h hx ↦ Reachable.trans hx h
 
-/-- The boundary of the vertices reachable from `x` after deleting `F` is contained in `F`.
-Thus every edge separator contains an edge cut separating the same vertices. -/
+/-- The boundary of the vertices reachable from {lean}`x` after deleting {lean}`F` is contained in
+{lean}`F`. Thus every edge separator contains an edge cut separating the same vertices. -/
 theorem edgeCut_setOf_reachable_deleteEdges_subset (G : Graph α β) (F : Set β) (x : α) :
     G.edgeCut {y | (G.deleteEdges F).Reachable x y} ⊆ F := by
   have h := edgeCut_setOf_reachable (G.deleteEdges F) x
@@ -164,8 +167,8 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V} {e : Sym2 V} {S : Set V}
 
-/-- An edge of `Graph.ofSimpleGraph G` belongs to the edge cut of `S` exactly when its unordered
-pair of endpoints crosses `S`. -/
+/-- An edge of {lean}`Graph.ofSimpleGraph G` belongs to the edge cut of {lean}`S` exactly when its
+unordered pair of endpoints crosses {lean}`S`. -/
 theorem mem_edgeCut_ofSimpleGraph_iff_crosses (he : e ∈ G.edgeSet) :
     e ∈ (Graph.ofSimpleGraph G).edgeCut S ↔ e.Crosses S := by
   induction e using Sym2.inductionOn with

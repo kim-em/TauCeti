@@ -18,21 +18,25 @@ set_option doc.verso true
 A $`G`-valued 1-cochain on a finite two-dimensional complex $`X` assigns an element of $`G` to each
 oriented edge so that reversing an edge inverts the assigned group element, and assigns $`1` to
 pairs of vertices that do not span an edge. Constraining off-edge values to $`1` makes cochains
-extensional on oriented edges and makes `Cochain X G` finite whenever $`G` is finite.
+extensional on oriented edges and makes {forward}`TauCeti.Cochain` of $`X` and $`G` finite whenever
+$`G` is finite.
 
 With respect to a {name}`LinearOrder` on a finite vertex type $`V` and a {name}`GroupNorm`
 $`\mathcal{l}` on $`G`:
 
-* `Cochain.holonomy α u v w` is the product $`\alpha(u, v) \cdot \alpha(v, w) \cdot \alpha(w, u)`
-  around an oriented triple;
-* `Cochain.defect ℓ α` sums `ℓ (α.holonomy u v w)` over filled triangles $`u < v < w`;
-* a gauge $`\beta : V \to G` acts on the right via `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges,
-  so $`\beta \cdot (\gamma \cdot \alpha) = (\gamma \cdot \beta) \cdot \alpha`;
-* `Cochain.cost ℓ α β` sums `ℓ ((β u)⁻¹ * α u v * β v)` over edges $`u < v`, and
-  `Cochain.gaugeDist ℓ α` is the infimum of {forward (full := TauCeti.Cochain.cost)}`cost` over all
-  gauges;
-* `Cochain.IsCoboundary α` expresses that some gauge trivializes every edge
-  (`α u v = β u * (β v)⁻¹`).
+* {forward_lean (ns := TauCeti)}`Cochain.holonomy α u v w` is the product
+  $`\alpha(u, v) \cdot \alpha(v, w) \cdot \alpha(w, u)` around an oriented triple;
+* {forward_lean (ns := TauCeti)}`Cochain.defect ℓ α` sums
+  $`\ell(\operatorname{holonomy}(\alpha, u, v, w))` over filled triangles $`u < v < w`;
+* a gauge $`\beta : V \to G` acts on the right via
+  $`(\beta \cdot \alpha)(u, v) = \beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v)` on edges, so
+  $`\beta \cdot (\gamma \cdot \alpha) = (\gamma \cdot \beta) \cdot \alpha`;
+* {forward_lean (ns := TauCeti)}`Cochain.cost ℓ α β` sums
+  $`\ell(\beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v))` over edges $`u < v`, and
+  {forward_lean (ns := TauCeti)}`Cochain.gaugeDist ℓ α` is the infimum of
+  {forward (full := TauCeti.Cochain.cost)}`cost` over all gauges;
+* {forward_lean (ns := TauCeti)}`Cochain.IsCoboundary α` expresses that some gauge trivializes every
+  edge ($`\alpha(u, v) = \beta(u) \cdot \beta(v)^{-1}`).
 
 Gauge transformations leave {forward (full := TauCeti.Cochain.gaugeDist)}`gaugeDist` unchanged for
 every group norm, and leave {forward (full := TauCeti.Cochain.defect)}`defect` unchanged when
@@ -209,7 +213,8 @@ noncomputable def singleEdge (X : TwoComplex V) (u₀ v₀ : V) (g : G) : Cochai
 
 /-! ### Gauge action, holonomy, and coboundaries -/
 
-/-- A gauge $`\beta : V \to G` acts on cochains by `(β • α) u v = (β u)⁻¹ * α u v * β v` on edges of
+/-- A gauge $`\beta : V \to G` acts on cochains by
+$`(\beta \cdot \alpha)(u, v) = \beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v)` on edges of
 {lean}`X` and $`1` off edges. -/
 noncomputable instance : SMul (V → G) (Cochain X G) where
   smul β α := ofFn X (fun u v => (β u)⁻¹ * α u v * β v) fun u v _ => by rw [α.apply_swap u v]; group
@@ -301,8 +306,8 @@ including degenerate triples. -/
     (hw₂ : w ≠ v₀) (g : G) : (singleEdge X u₀ v₀ g).holonomy u₀ v₀ w = g := by
   simp [holonomy_def, h, h.ne.symm, hw₁, hw₂]
 
-/-- A cochain is a coboundary when some gauge $`\beta : V \to G` satisfies `α u v = β u * (β v)⁻¹`
-on every edge of {lean}`X`. -/
+/-- A cochain is a coboundary when some gauge $`\beta : V \to G` satisfies
+$`\alpha(u, v) = \beta(u) \cdot \beta(v)^{-1}` on every edge of {lean}`X`. -/
 def IsCoboundary (α : Cochain X G) : Prop :=
   ∃ β : V → G, ∀ u v, X.Adj u v → α u v = β u * (β v)⁻¹
 
@@ -315,7 +320,8 @@ theorem isCoboundary_iff_mem_edges [DecidableEq V] (α : Cochain X G) :
   simp_rw [isCoboundary_def, adj_iff_pair_mem_edges]
 
 /-- On the complete complex, {lean}`α` is a coboundary if and only if some gauge $`\beta : V \to G`
-satisfies `α u v = β u * (β v)⁻¹` for all vertex pairs, including the diagonal. -/
+satisfies $`\alpha(u, v) = \beta(u) \cdot \beta(v)^{-1}` for all vertex pairs, including the
+diagonal. -/
 theorem isCoboundary_complete [Fintype V] (α : Cochain (complete V) G) :
     α.IsCoboundary ↔ ∃ β : V → G, ∀ u v, α u v = β u * (β v)⁻¹ := by
   refine exists_congr fun β => ⟨fun h u v => ?_, fun h u v _ => h u v⟩
@@ -389,8 +395,9 @@ theorem defect_complete (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
   simp only [mem_filter, mem_univ, true_and, mem_triangles_complete, card_triple_eq_three_iff]
   exact ⟨fun ⟨h₁, h₂, _⟩ => ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ => ⟨h₁, h₂, h₁.ne, (h₁.trans h₂).ne, h₂.ne⟩⟩
 
-/-- The cost of a gauge {lean}`β` against {lean}`α`: the sum of `ℓ ((β u)⁻¹ * α u v * β v)` over all
-edges read in increasing vertex order $`u < v`. -/
+/-- The cost of a gauge {lean}`β` against {lean}`α`: the sum of
+$`\ell(\beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v))` over all edges read in increasing vertex
+order $`u < v`. -/
 noncomputable def cost (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) : ℝ :=
   ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2 ∧ ({p.1, p.2} : Finset V) ∈ X.edges),
     ℓ ((β p.1)⁻¹ * α p.1 p.2 * β p.2)
@@ -400,8 +407,9 @@ theorem cost_def (ℓ : GroupNorm G) (α : Cochain X G) (β : V → G) :
       ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2 ∧ ({p.1, p.2} : Finset V) ∈ X.edges),
         ℓ ((β p.1)⁻¹ * α p.1 p.2 * β p.2) := (rfl)
 
-/-- On the complete complex, {name}`cost` sums `ℓ ((β u)⁻¹ * α u v * β v)` over all strictly
-increasing vertex pairs $`u < v`. -/
+/-- On the complete complex, {name}`cost` sums
+$`\ell(\beta(u)^{-1} \cdot \alpha(u, v) \cdot \beta(v))` over all strictly increasing vertex pairs
+$`u < v`. -/
 theorem cost_complete (ℓ : GroupNorm G) (α : Cochain (complete V) G) (β : V → G) :
     α.cost ℓ β =
       ∑ p ∈ univ.filter (fun p : V × V => p.1 < p.2),
@@ -523,7 +531,8 @@ theorem IsCoboundary.gaugeDist_eq_zero {α : Cochain X G} (hα : α.IsCoboundary
   exact le_antisymm ((α.gaugeDist_le_cost ℓ β).trans_eq ((α.cost_eq_zero_iff ℓ β).mpr hβ))
     (α.gaugeDist_nonneg ℓ)
 
-/-- Gauge equivariance of cost: `cost (β • α) γ = cost α (β * γ)`, for every group norm {lean}`ℓ`.
+/-- Gauge equivariance of cost: {lean}`cost ℓ (β • α) γ = cost ℓ α (β * γ)`, for every group norm
+{lean}`ℓ`.
 -/
 @[simp] theorem cost_smul (ℓ : GroupNorm G) (α : Cochain X G) (β γ : V → G) :
     (β • α).cost ℓ γ = α.cost ℓ (β * γ) := by
@@ -575,7 +584,8 @@ theorem iInf_cost_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.I
     (α.cost_mul_const hℓ β (β v₀)⁻¹)
 
 /-- Under a conjugation-invariant norm, {lean}`c ≤ α.gaugeDist ℓ` holds if and only if
-`c ≤ α.cost ℓ β` for every gauge $`\beta` pinned to $`1` at {lean}`v₀`. -/
+$`c \le \operatorname{cost}(\ell, \alpha, \beta)` for every gauge $`\beta` pinned to $`1` at
+{lean}`v₀`. -/
 theorem le_gaugeDist_iff_apply_eq_one {ℓ : GroupNorm G} (hℓ : ℓ.toGroupSeminorm.IsConjInvariant)
     (α : Cochain X G) (v₀ : V) {c : ℝ} :
     c ≤ α.gaugeDist ℓ ↔ ∀ β : V → G, β v₀ = 1 → c ≤ α.cost ℓ β := by

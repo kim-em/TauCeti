@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.ElectricalNetwork.Capacity
 public import TauCeti.Combinatorics.ElectricalNetwork.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thomson's principle between sets of vertices
@@ -15,28 +18,28 @@ A unit flow between two disjoint sets has total divergence one on the source set
 one on the sink set. The distribution of current among the terminals is free. This lets us
 estimate the capacity from below by sending a trial flow between the sets.
 
-For a unit flow `θ` and a potential `f` equal to one on the source and zero on the sink,
-subtracting the current driven by `t • f` changes the flow energy by `t² D(f) - 2t`.
+For a unit flow $`\theta` and a potential $`f` equal to one on the source and zero on the sink,
+subtracting the current driven by $`t \cdot f` changes the flow energy by $`t^2 D(f) - 2t`.
 In particular a unit flow forces the equilibrium potential to have positive energy, even on
 a disconnected network. Conversely, for positive capacity the equilibrium potential divided
 by the capacity drives a unit flow. Subtracting this flow lowers the energy by exactly the
 reciprocal capacity, which gives the minimum and characterizes equality.
 
-* `TauCeti.ElectricalNetwork.isUnitFlowBetween_singleton` identifies the admissible flows
-  for singleton sets with `TauCeti.ElectricalNetwork.IsUnitFlow`.
-* `TauCeti.ElectricalNetwork.capacity_pos_iff_exists_isUnitFlowBetween` characterizes
+* {name}`TauCeti.ElectricalNetwork.isUnitFlowBetween_singleton` identifies the admissible flows
+  for singleton sets with {name}`TauCeti.ElectricalNetwork.IsUnitFlow`.
+* {forward}`TauCeti.ElectricalNetwork.capacity_pos_iff_exists_isUnitFlowBetween` characterizes
   existence of a unit flow.
-* `TauCeti.ElectricalNetwork.isLeast_flowEnergy_capacity` and
-  `TauCeti.ElectricalNetwork.flowEnergy_eq_one_div_capacity_iff` give Thomson's principle
+* {forward}`TauCeti.ElectricalNetwork.isLeast_flowEnergy_capacity` and
+  {forward}`TauCeti.ElectricalNetwork.flowEnergy_eq_one_div_capacity_iff` give Thomson's principle
   and uniqueness of the minimizing current.
 
 ## References
 
-* C. Landim, *Metastable Markov chains*, Probab. Surveys 16 (2019), 143–227, §14,
+* C. Landim, _Metastable Markov chains_, Probab. Surveys 16 (2019), 143–227, §14,
   Theorem 14.3, reversible case. We use the vertex weights without normalizing their sum.
-* The two-terminal case is `TauCeti.ElectricalNetwork.isLeast_flowEnergy`. For a formulation
-  over the rationals see also `PNP.BEGKPotentialCapacityAndHittingCore.thomson_variational_duality`
-  in joshlf/pnp.
+* The two-terminal case is {name}`TauCeti.ElectricalNetwork.isLeast_flowEnergy`. For a formulation
+  over the rationals see also the Thomson variational duality theorem of the PNP BEGK potential,
+  capacity and hitting core module in joshlf/pnp.
 -/
 
 public section
@@ -157,16 +160,16 @@ theorem one_div_capacity_le_flowEnergy (hAB : Disjoint A B) (hθ : N.IsUnitFlowB
   rw [flowEnergy_eq_add_flowEnergy_sub_currentBetween hAB hθ]
   exact le_add_of_nonneg_right (N.flowEnergy_nonneg _)
 
-/-- **Thomson's principle for sets.** The least energy of a unit flow between disjoint sets
+/-- *Thomson's principle for sets.* The least energy of a unit flow between disjoint sets
 of positive capacity is the reciprocal capacity. On a preconnected network,
-`TauCeti.ElectricalNetwork.capacity_pos` supplies positivity for nonempty sets. -/
+{name}`TauCeti.ElectricalNetwork.capacity_pos` supplies positivity for nonempty sets. -/
 theorem isLeast_flowEnergy_capacity (hAB : Disjoint A B) (hc : 0 < N.capacity A B) :
     IsLeast (N.flowEnergy '' {θ | N.IsUnitFlowBetween A B θ}) (1 / N.capacity A B) := by
   refine ⟨⟨_, isUnitFlowBetween_currentBetween hAB hc, flowEnergy_currentBetween hAB⟩, ?_⟩
   rintro _ ⟨θ, hθ, rfl⟩
   exact one_div_capacity_le_flowEnergy hAB hθ
 
-/-- **Uniqueness in Thomson's principle.** A unit flow attains the reciprocal capacity
+/-- *Uniqueness in Thomson's principle.* A unit flow attains the reciprocal capacity
 exactly when it is the normalized equilibrium current. -/
 theorem flowEnergy_eq_one_div_capacity_iff (hAB : Disjoint A B) (hθ : N.IsUnitFlowBetween A B θ) :
     N.flowEnergy θ = 1 / N.capacity A B ↔ θ = N.currentBetween A B := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Basic
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Counting vertices and darts of a Stallings fold
 
@@ -18,7 +20,7 @@ coincide.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 2, Lemma 2.5.
 -/
 

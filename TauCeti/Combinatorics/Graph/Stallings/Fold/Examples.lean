@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Cardinality
 public import TauCeti.Combinatorics.Graph.Stallings.Flower
 
+set_option doc.verso true
+
 /-!
 # Examples of Stallings folds
 
@@ -15,18 +17,18 @@ Three folds of small flowers are computed, covering the cases a fold has to hand
 edges with distinct termini, folding two loops, and folding a loop with an edge that is not a
 loop.
 
-* The flower of the words `a b` and `a c`, folded along the two initial `a`-darts, has two
+* The flower of the words $`a b` and $`a c`, folded along the two initial $`a`-darts, has two
   vertices and three pairs of mutually reverse darts. It is folded as soon as the labels at
   each of its two vertices are distinct.
-* The flower of the words `a` and `a`, two loops with the same label, folds to a single loop.
-* In the flower of the words `a` and `a b`, folding the loop with the first dart of the other
+* The flower of the words $`a` and $`a`, two loops with the same label, folds to a single loop.
+* In the flower of the words $`a` and $`a b`, folding the loop with the first dart of the other
   petal identifies the interior vertex of that petal with the base vertex. This identification
   of vertices is forced: every morphism of graphs identifying the two darts identifies these
   vertices.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 2, Definition 2.4 and Lemma 2.5.
 -/
 
@@ -38,7 +40,7 @@ variable {α : Type*} (a b c : α × Bool)
 
 /-! ### Two petals with a common first letter -/
 
-/-- Folding the initial darts of the petals `a b` and `a c` leaves two vertices: the base vertex
+/-- Folding the initial darts of the petals $`a b` and $`a c` leaves two vertices: the base vertex
 and the common image of the two interior vertices. -/
 theorem card_foldAt_V_flower_fork :
     Nat.card ((flower [[a, b], [a, c]]).foldAt (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
@@ -49,7 +51,7 @@ theorem card_foldAt_V_flower_fork :
       simpa using (flowerPos_eq_flowerPos_iff [[a, b], [a, c]] ⟨0, by simp⟩ ⟨1, by simp⟩ 1 1).mp h
   simpa using h
 
-/-- Folding the initial darts of the petals `a b` and `a c` leaves three pairs of mutually
+/-- Folding the initial darts of the petals $`a b` and $`a c` leaves three pairs of mutually
 reverse darts. -/
 theorem card_foldAt_E_flower_fork :
     Nat.card ((flower [[a, b], [a, c]]).foldAt (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
@@ -59,8 +61,8 @@ theorem card_foldAt_E_flower_fork :
     (by simp) rfl rfl
   simpa using h
 
-/-- In the fold of the petals `a b` and `a c` along their initial darts, the image of the
-interior vertices is not the base vertex: the folded `a`-dart is not a loop. -/
+/-- In the fold of the petals $`a b` and $`a c` along their initial darts, the image of the
+interior vertices is not the base vertex: the folded {lean}`a`-dart is not a loop. -/
 theorem foldHom_mapV_flower_fork_ne_base :
     ((flower [[a, b], [a, c]]).foldHom (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
       (flowerDart _ ⟨1, by simp⟩ ⟨0, by simp⟩ true) rfl rfl).graphHom.mapV
@@ -75,13 +77,13 @@ theorem foldHom_mapV_flower_fork_ne_base :
   · simpa using (flowerPos_eq_flowerPos_iff [[a, b], [a, c]] ⟨0, by simp⟩ ⟨1, by simp⟩ 0 1).mp h₂
   · simpa using (flowerPos_eq_flowerPos_iff [[a, b], [a, c]] ⟨0, by simp⟩ ⟨0, by simp⟩ 0 1).mp h₂
 
-/-- Both words `a b` and `a c` have two letters. -/
+/-- Both words $`a b` and $`a c` have two letters. -/
 private theorem fork_length (i : ℕ) (hi : i < [[a, b], [a, c]].length) :
     [[a, b], [a, c]][i].length = 2 := by
   obtain rfl | rfl : i = 0 ∨ i = 1 := by simp at hi; omega
   all_goals rfl
 
-/-- The letters of the words `a b` and `a c`. -/
+/-- The letters of the words $`a b` and $`a c`. -/
 private theorem fork_getElem (i j : ℕ) (hi : i < [[a, b], [a, c]].length)
     (hj : j < [[a, b], [a, c]][i].length) :
     [[a, b], [a, c]][i][j] = if j = 0 then a else if i = 0 then b else c := by
@@ -90,10 +92,11 @@ private theorem fork_getElem (i j : ℕ) (hi : i < [[a, b], [a, c]].length)
   all_goals obtain rfl | rfl : j = 0 ∨ j = 1 := by omega
   all_goals rfl
 
-/-- The fold of the petals `a b` and `a c` along their initial darts is folded as soon as `b`
-and `c` are distinct and neither is the inverse of `a`: the labels leaving the base vertex are
-`a`, `b⁻¹`, `c⁻¹` and those leaving the other vertex are `a⁻¹`, `b`, `c`. In particular this
-holds when the underlying generators of `a`, `b` and `c` are pairwise distinct. -/
+/-- The fold of the petals $`a b` and $`a c` along their initial darts is folded as soon as
+{lean}`b` and {lean}`c` are distinct and neither is the inverse of {lean}`a`: the labels leaving the
+base vertex are {lean}`a`, $`b^{-1}`, $`c^{-1}` and those leaving the other vertex are $`a^{-1}`,
+{lean}`b`, {lean}`c`. In particular this holds when the underlying generators of {lean}`a`,
+{lean}`b` and {lean}`c` are pairwise distinct. -/
 theorem isFolded_foldAt_flower_fork (hbc : b ≠ c) (hab : b ≠ (a.1, !a.2))
     (hac : c ≠ (a.1, !a.2)) :
     ((flower [[a, b], [a, c]]).foldAt (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
@@ -157,8 +160,8 @@ theorem isFolded_foldAt_flower_loop_loop :
 
 /-! ### A loop and an edge that is not a loop -/
 
-/-- Folding the loop `a` with the first dart of the petal `a b` identifies the interior vertex
-of that petal with the base vertex: a single vertex remains. -/
+/-- Folding the loop {lean}`a` with the first dart of the petal $`a b` identifies the interior
+vertex of that petal with the base vertex: a single vertex remains. -/
 theorem card_foldAt_V_flower_loop_petal :
     Nat.card ((flower [[a], [a, b]]).foldAt (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
       (flowerDart _ ⟨1, by simp⟩ ⟨0, by simp⟩ true) rfl rfl).graph.V = 1 := by
@@ -168,7 +171,7 @@ theorem card_foldAt_V_flower_loop_petal :
       simpa using (flowerPos_eq_flowerPos_iff [[a], [a, b]] ⟨0, by simp⟩ ⟨1, by simp⟩ 1 1).mp h
   simpa using h
 
-/-- Folding the loop `a` with the first dart of the petal `a b` leaves two pairs of mutually
+/-- Folding the loop {lean}`a` with the first dart of the petal $`a b` leaves two pairs of mutually
 reverse darts, all of them loops at the single remaining vertex. -/
 theorem card_foldAt_E_flower_loop_petal :
     Nat.card ((flower [[a], [a, b]]).foldAt (flowerDart _ ⟨0, by simp⟩ ⟨0, by simp⟩ true)
@@ -178,7 +181,7 @@ theorem card_foldAt_E_flower_loop_petal :
     (by simp) rfl rfl
   simpa using h
 
-/-- Identifying the loop `a` with the first dart of the petal `a b` forces the identification
+/-- Identifying the loop {lean}`a` with the first dart of the petal $`a b` forces the identification
 of their termini: every morphism of graphs that identifies the two darts sends the interior
 vertex of the petal to the image of the base vertex, although the two vertices are distinct.
 So no morphism from the flower identifies the two darts while keeping these two vertices
@@ -193,7 +196,7 @@ theorem mapV_eq_of_mapE_eq_flower_loop_petal {Δ : SerreGraph}
   rw [← ht, flower_base]
   exact congrArg g.mapV ((flowerPos_eq_none_iff _ _ _).mpr (by simp))
 
-/-- The interior vertex of the petal `a b` is not the base vertex of the flower. -/
+/-- The interior vertex of the petal $`a b` is not the base vertex of the flower. -/
 theorem flowerPos_flower_loop_petal_ne_base :
     flowerPos [[a], [a, b]] ⟨1, by simp⟩ 1 ≠ (flower [[a], [a, b]]).base :=
   fun h => by simpa using (flowerPos_eq_none_iff [[a], [a, b]] ⟨1, by simp⟩ 1).mp h

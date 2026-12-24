@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Graph.Serre.Core
 public import TauCeti.Combinatorics.Graph.Serre.Dist
 
 import TauCeti.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclically reduced closed paths in a Serre graph
@@ -21,23 +24,36 @@ vertices, whereas the based core at another vertex also contains a path leading 
 
 The main results are:
 
-* `SerreGraph.mem_cyclicDarts_of_isReduced`: a reduced path between two vertices lying on
-  cyclically reduced closed paths only uses darts on cyclically reduced closed paths;
-* `SerreGraph.Preconnected.coreDarts_eq_cyclicDarts` and
-  `SerreGraph.Preconnected.coreVertices_eq_cyclicVertices`: the based core at such a vertex;
-* `SerreGraph.cyclicVertices_eq_empty_iff`: there is no such vertex exactly in acyclic graphs;
-* `SerreGraph.IsCore.mem_cyclicVertices_of_ne`: the base vertex of a core lies on a cyclically
-  reduced closed path as soon as two distinct darts leave it.
-* `SerreGraph.IsCore.cyclicDarts_eq_univ` and `SerreGraph.IsCore.cyclicVertices_eq_univ`: a core
-  whose base vertex lies on a cyclically reduced closed path consists of such paths;
-* `SerreGraph.Path.IsCyclicallyReduced.mem_coreDarts`: a cyclically reduced closed path whose
-  base vertex is reachable from `v` lies in the based core at `v`;
-* `SerreGraph.mem_cyclicDarts_core_iff` and `SerreGraph.mem_cyclicVertices_core_iff`: passing to
-  a based core does not change the darts and vertices on cyclically reduced closed paths;
-* `SerreGraph.IsCore.notMem_cyclicDarts_iff` and `SerreGraph.IsCore.notMem_cyclicVertices_iff`:
+* {forward (full := TauCeti.SerreGraph.mem_cyclicDarts_of_isReduced)}`SerreGraph.mem_cyclicDarts_of_isReduced`:
+  a reduced path between two vertices lying on cyclically reduced closed paths only uses darts on
+  cyclically reduced closed paths;
+* {forward (full := TauCeti.SerreGraph.Preconnected.coreDarts_eq_cyclicDarts)}`SerreGraph.Preconnected.coreDarts_eq_cyclicDarts`
+  and
+  {forward (full := TauCeti.SerreGraph.Preconnected.coreVertices_eq_cyclicVertices)}`SerreGraph.Preconnected.coreVertices_eq_cyclicVertices`:
+  the based core at such a vertex;
+* {forward (full := TauCeti.SerreGraph.cyclicVertices_eq_empty_iff)}`SerreGraph.cyclicVertices_eq_empty_iff`:
+  there is no such vertex exactly in acyclic graphs;
+* {forward (full := TauCeti.SerreGraph.IsCore.mem_cyclicVertices_of_ne)}`SerreGraph.IsCore.mem_cyclicVertices_of_ne`:
+  the base vertex of a core lies on a cyclically reduced closed path as soon as two distinct darts
+  leave it.
+* {forward (full := TauCeti.SerreGraph.IsCore.cyclicDarts_eq_univ)}`SerreGraph.IsCore.cyclicDarts_eq_univ`
+  and
+  {forward (full := TauCeti.SerreGraph.IsCore.cyclicVertices_eq_univ)}`SerreGraph.IsCore.cyclicVertices_eq_univ`:
+  a core whose base vertex lies on a cyclically reduced closed path consists of such paths;
+* {forward (full := TauCeti.SerreGraph.Path.IsCyclicallyReduced.mem_coreDarts)}`SerreGraph.Path.IsCyclicallyReduced.mem_coreDarts`:
+  a cyclically reduced closed path whose base vertex is reachable from $`v` lies in the based core
+  at $`v`;
+* {forward (full := TauCeti.SerreGraph.mem_cyclicDarts_core_iff)}`SerreGraph.mem_cyclicDarts_core_iff`
+  and
+  {forward (full := TauCeti.SerreGraph.mem_cyclicVertices_core_iff)}`SerreGraph.mem_cyclicVertices_core_iff`:
+  passing to a based core does not change the darts and vertices on cyclically reduced closed paths;
+* {forward (full := TauCeti.SerreGraph.IsCore.notMem_cyclicDarts_iff)}`SerreGraph.IsCore.notMem_cyclicDarts_iff`
+  and
+  {forward (full := TauCeti.SerreGraph.IsCore.notMem_cyclicVertices_iff)}`SerreGraph.IsCore.notMem_cyclicVertices_iff`:
   in a core that is not acyclic, the darts and vertices on no cyclically reduced closed path are
-  those of a path hanging from the base vertex, which meets the cyclically reduced closed paths
-  only at its end. Such a reduced path exists by `SerreGraph.Preconnected.exists_isReduced_path`.
+  those of a path hanging from the base vertex, which meets the cyclically reduced closed paths only
+  at its end. Such a reduced path exists by
+  {name (full := TauCeti.SerreGraph.Preconnected.exists_isReduced_path)}`SerreGraph.Preconnected.exists_isReduced_path`.
 
 This is the graph-theoretic content of the type of a core graph, obtained from a based core by
 deleting the path that hangs from the base vertex: for a core graph with at least one dart, the
@@ -45,35 +61,41 @@ type consists of the darts and vertices on cyclically reduced closed paths. The 
 one-vertex graph is that vertex, which lies on no nonempty cyclically reduced closed path.
 
 Kapovich and Myasnikov describe the hanging path by the degrees of its vertices
-(`SerreGraph.degree`): when the base vertex has degree one, it is the unique shortest path to the
-first vertex of degree at least three, and its internal vertices have degree two. The two
-descriptions agree:
+({name (full := TauCeti.SerreGraph.degree)}`SerreGraph.degree`): when the base vertex has degree
+one, it is the unique shortest path to the first vertex of degree at least three, and its internal
+vertices have degree two. The two descriptions agree:
 
-* `SerreGraph.exists_cyclicDarts_ne` and `SerreGraph.two_le_degree_of_mem_cyclicVertices`: two
-  distinct darts on cyclically reduced closed paths leave each vertex on such a path, which thus
+* {forward (full := TauCeti.SerreGraph.exists_cyclicDarts_ne)}`SerreGraph.exists_cyclicDarts_ne` and
+  {forward (full := TauCeti.SerreGraph.two_le_degree_of_mem_cyclicVertices)}`SerreGraph.two_le_degree_of_mem_cyclicVertices`:
+  two distinct darts on cyclically reduced closed paths leave each vertex on such a path, which thus
   has degree at least two;
-* `SerreGraph.IsCore.degree_le_two`, `SerreGraph.IsCore.two_le_degree` and
-  `SerreGraph.IsCore.degree_eq_two`: in a core, a vertex on no cyclically reduced closed path has
-  degree at most two, and every vertex other than the base vertex has degree at least two;
-* `SerreGraph.three_le_degree_tgt_of_notMem_cyclicDarts`: a vertex on a cyclically reduced closed
-  path entered by a dart on no such path has degree at least three;
-* `SerreGraph.IsCore.two_le_degree_iff_mem_cyclicVertices` and
-  `SerreGraph.IsCore.degree_eq_zero_iff_isAcyclic`: the base vertex of a core has degree at least
-  two exactly when it lies on a cyclically reduced closed path, and degree zero exactly when the
-  core is acyclic;
-* `SerreGraph.IsCore.notMem_cyclicVertices_iff_of_three_le_degree` and
-  `SerreGraph.IsCore.notMem_cyclicDarts_iff_of_three_le_degree`: when the base vertex has degree
-  at most one, the vertices on no cyclically reduced closed path are the vertices of any path from
-  the base vertex to the first vertex of degree at least three, other than its end, and the darts
-  on no such path are the darts of this path and their reverses;
-* `SerreGraph.IsCore.existsUnique_length_eq_dist_and_degree_eq_two_and_three_le_degree`: when the
-  base vertex has degree one, the end of the hanging path is the unique vertex of degree at least
-  three joined to the base vertex by a unique shortest path whose internal vertices have degree
-  two.
+* {forward (full := TauCeti.SerreGraph.IsCore.degree_le_two)}`SerreGraph.IsCore.degree_le_two`,
+  {name (full := TauCeti.SerreGraph.IsCore.two_le_degree)}`SerreGraph.IsCore.two_le_degree` and
+  {forward (full := TauCeti.SerreGraph.IsCore.degree_eq_two)}`SerreGraph.IsCore.degree_eq_two`: in a
+  core, a vertex on no cyclically reduced closed path has degree at most two, and every vertex other
+  than the base vertex has degree at least two;
+* {forward (full := TauCeti.SerreGraph.three_le_degree_tgt_of_notMem_cyclicDarts)}`SerreGraph.three_le_degree_tgt_of_notMem_cyclicDarts`:
+  a vertex on a cyclically reduced closed path entered by a dart on no such path has degree at least
+  three;
+* {forward (full := TauCeti.SerreGraph.IsCore.two_le_degree_iff_mem_cyclicVertices)}`SerreGraph.IsCore.two_le_degree_iff_mem_cyclicVertices`
+  and
+  {forward (full := TauCeti.SerreGraph.IsCore.degree_eq_zero_iff_isAcyclic)}`SerreGraph.IsCore.degree_eq_zero_iff_isAcyclic`:
+  the base vertex of a core has degree at least two exactly when it lies on a cyclically reduced
+  closed path, and degree zero exactly when the core is acyclic;
+* {forward (full := TauCeti.SerreGraph.IsCore.notMem_cyclicVertices_iff_of_three_le_degree)}`SerreGraph.IsCore.notMem_cyclicVertices_iff_of_three_le_degree`
+  and
+  {forward (full := TauCeti.SerreGraph.IsCore.notMem_cyclicDarts_iff_of_three_le_degree)}`SerreGraph.IsCore.notMem_cyclicDarts_iff_of_three_le_degree`:
+  when the base vertex has degree at most one, the vertices on no cyclically reduced closed path are
+  the vertices of any path from the base vertex to the first vertex of degree at least three, other
+  than its end, and the darts on no such path are the darts of this path and their reverses;
+* {forward (full := TauCeti.SerreGraph.IsCore.existsUnique_length_eq_dist_and_degree_eq_two_and_three_le_degree)}`SerreGraph.IsCore.existsUnique_length_eq_dist_and_degree_eq_two_and_three_le_degree`:
+  when the base vertex has degree one, the end of the hanging path is the unique vertex of degree at
+  least three joined to the base vertex by a unique shortest path whose internal vertices have
+  degree two.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Lemma 3.7, and Section 7, Definition 7.3, Remark 7.4 and Lemma 7.5.
 -/
 
@@ -254,9 +276,9 @@ private theorem Path.IsCyclicallyReduced.isReduced_conj_cons {u : Γ.V} {d : Γ.
     rw [Path.darts_comp, List.getLast?_append_of_ne_nil _ hc0] at he
     exact h.1 (List.mem_of_mem_getLast? he)
 
-/-- A reduced path ending on a cyclically reduced closed path `c` splits into a prefix and a
+/-- A reduced path ending on a cyclically reduced closed path {lean}`c` splits into a prefix and a
 suffix running along cyclically reduced closed paths, such that conjugating a rotation of
-`c` or of its reverse by the prefix is a reduced closed path. -/
+{lean}`c` or of its reverse by the prefix is a reduced closed path. -/
 private theorem exists_isReduced_comp_comp_reverse {u a : Γ.V} (q : Γ.Path u a)
     (hq : Path.IsReduced Γ q) (c : Γ.Path a a) (hc : Path.IsCyclicallyReduced Γ c)
     (hc0 : Path.darts Γ c ≠ []) :
@@ -396,8 +418,8 @@ theorem cyclicVertices_eq_empty_iff : Γ.cyclicVertices = ∅ ↔ Γ.IsAcyclic :
 
 variable {Γ}
 
-/-- The darts of a cyclically reduced closed path whose base vertex can be reached from `v` lie
-in the based core at `v`. -/
+/-- The darts of a cyclically reduced closed path whose base vertex can be reached from {lean}`v`
+lie in the based core at {lean}`v`. -/
 theorem Path.IsCyclicallyReduced.mem_coreDarts {v a : Γ.V} {c : Γ.Path a a}
     (hc : Path.IsCyclicallyReduced Γ c) (q : Γ.Path v a) {e : Γ.E} (he : e ∈ Path.darts Γ c) :
     e ∈ Γ.coreDarts v := by
@@ -576,9 +598,10 @@ theorem IsCore.mem_cyclicVertices_of_ne {v : Γ.V} (hΓ : Γ.IsCore v) {e f : Γ
 
 /-! ### The hanging path of a core -/
 
-/-- Let `p` be a path from the base vertex of a core to a vertex on a cyclically reduced closed
-path, all of whose darts start at vertices on no such path: the path hanging from the base vertex.
-The darts on no cyclically reduced closed path are exactly the darts of `p` and their reverses. -/
+/-- Let {lean}`p` be a path from the base vertex of a core to a vertex on a cyclically reduced
+closed path, all of whose darts start at vertices on no such path: the path hanging from the base
+vertex. The darts on no cyclically reduced closed path are exactly the darts of {lean}`p` and their
+reverses. -/
 theorem IsCore.notMem_cyclicDarts_iff {v w : Γ.V} (hΓ : Γ.IsCore v) {p : Γ.Path v w}
     (hw : w ∈ Γ.cyclicVertices) (hp : ∀ e ∈ Path.darts Γ p, Γ.src e ∉ Γ.cyclicVertices) (e : Γ.E) :
     e ∉ Γ.cyclicDarts ↔ e ∈ Path.darts Γ p ∨ Γ.rev e ∈ Path.darts Γ p := by
@@ -595,10 +618,10 @@ theorem IsCore.notMem_cyclicDarts_iff {v w : Γ.V} (hΓ : Γ.IsCore v) {p : Γ.P
     · exact hp e h (Γ.src_mem_cyclicVertices hc)
     · exact hp _ h (Γ.src_mem_cyclicVertices ((Γ.rev_mem_cyclicDarts_iff e).mpr hc))
 
-/-- Let `p` be a path from the base vertex of a core to a vertex on a cyclically reduced closed
-path, all of whose darts start at vertices on no such path: the path hanging from the base vertex.
-The vertices on no cyclically reduced closed path are exactly the vertices of `p` other than its
-end, that is, the origins of its darts. -/
+/-- Let {lean}`p` be a path from the base vertex of a core to a vertex on a cyclically reduced
+closed path, all of whose darts start at vertices on no such path: the path hanging from the base
+vertex. The vertices on no cyclically reduced closed path are exactly the vertices of {lean}`p`
+other than its end, that is, the origins of its darts. -/
 theorem IsCore.notMem_cyclicVertices_iff {v w : Γ.V} (hΓ : Γ.IsCore v) {p : Γ.Path v w}
     (hw : w ∈ Γ.cyclicVertices) (hp : ∀ e ∈ Path.darts Γ p, Γ.src e ∉ Γ.cyclicVertices) (a : Γ.V) :
     a ∉ Γ.cyclicVertices ↔ ∃ e ∈ Path.darts Γ p, Γ.src e = a := by
@@ -769,10 +792,10 @@ theorem src_notMem_cyclicVertices_of_degree_le_two {v w : Γ.V} {q : Γ.Path v w
     rw [← f.property.1] at h3
     exact absurd (h3.trans (hq f.val (by simp) fun h => hv (h ▸ hf))) (by decide)
 
-/-- **The hanging path in terms of degrees.** Let the base vertex of a core have degree at most
-one, and let `q` be a path from it to the first vertex of degree at least three: every vertex
-that `q` leaves, other than the base vertex, has degree at most two. The darts on no cyclically
-reduced closed path are exactly the darts of `q` and their reverses. -/
+/-- *The hanging path in terms of degrees.* Let the base vertex of a core have degree at most one,
+and let {lean}`q` be a path from it to the first vertex of degree at least three: every vertex that
+{lean}`q` leaves, other than the base vertex, has degree at most two. The darts on no cyclically
+reduced closed path are exactly the darts of {lean}`q` and their reverses. -/
 theorem IsCore.notMem_cyclicDarts_iff_of_three_le_degree {v w : Γ.V} (hΓ : Γ.IsCore v)
     (hv : Γ.degree v ≤ 1) {q : Γ.Path v w}
     (hq : ∀ e ∈ Path.darts Γ q, Γ.src e ≠ v → Γ.degree (Γ.src e) ≤ 2) (hw : 3 ≤ Γ.degree w)
@@ -781,10 +804,11 @@ theorem IsCore.notMem_cyclicDarts_iff_of_three_le_degree {v w : Γ.V} (hΓ : Γ.
     src_notMem_cyclicVertices_of_degree_le_two (hΓ.degree_le_one_iff_notMem_cyclicVertices.mp hv)
       hq he) e
 
-/-- **The vertices of the hanging path in terms of degrees.** Let the base vertex of a core have
-degree at most one, and let `q` be a path from it to the first vertex of degree at least three:
-every vertex that `q` leaves, other than the base vertex, has degree at most two. The vertices on
-no cyclically reduced closed path are exactly the vertices of `q` other than its end. -/
+/-- *The vertices of the hanging path in terms of degrees.* Let the base vertex of a core have
+degree at most one, and let {lean}`q` be a path from it to the first vertex of degree at least
+three: every vertex that {lean}`q` leaves, other than the base vertex, has degree at most two. The
+vertices on no cyclically reduced closed path are exactly the vertices of {lean}`q` other than its
+end. -/
 theorem IsCore.notMem_cyclicVertices_iff_of_three_le_degree {v w : Γ.V} (hΓ : Γ.IsCore v)
     (hv : Γ.degree v ≤ 1) {q : Γ.Path v w}
     (hq : ∀ e ∈ Path.darts Γ q, Γ.src e ≠ v → Γ.degree (Γ.src e) ≤ 2) (hw : 3 ≤ Γ.degree w)
@@ -803,8 +827,8 @@ private theorem IsCore.exists_hanging_geodesic {v : Γ.V} (hΓ : Γ.IsCore v) (h
   obtain ⟨p, hp⟩ := exists_length_eq_dist (((Γ.isCore_iff v).mp hΓ).1 w)
   exact ⟨w, hw, p, hp, fun e he => Path.src_notMem_of_forall_dist_le hmin hp.le he⟩
 
-/-- In a core, two darts leaving a vertex `b` on no cyclically reduced closed path coincide if
-neither reverses the last dart of a path from the base vertex to `b`. -/
+/-- In a core, two darts leaving a vertex {lean}`b` on no cyclically reduced closed path coincide if
+neither reverses the last dart of a path from the base vertex to {lean}`b`. -/
 private theorem IsCore.eq_of_src_eq {v b : Γ.V} (hΓ : Γ.IsCore v) (hb : b ∉ Γ.cyclicVertices)
     (q : Γ.Path v b) {e f : Γ.E} (he : Γ.src e = b) (hf : Γ.src f = b)
     (hqe : ∀ g ∈ (Path.darts Γ q).getLast?, e ≠ Γ.rev g)
@@ -818,10 +842,10 @@ private theorem IsCore.eq_of_src_eq {v b : Γ.V} (hΓ : Γ.IsCore v) (hb : b ∉
       Γ.rev g.val, he, hf,
           by simpa using g.property.2, hne, hqe g.val (by simp), hqf g.val (by simp)⟩))
 
-/-- Let `p` be a reduced path from the base vertex of a core, leaving only from vertices on no
+/-- Let {lean}`p` be a reduced path from the base vertex of a core, leaving only from vertices on no
 cyclically reduced closed path. Every reduced path from the base vertex is an initial piece of
-`p` or extends `p`: at the vertices that `p` leaves, of degree at most two, a reduced path has no
-choice. -/
+{lean}`p` or extends {lean}`p`: at the vertices that {lean}`p` leaves, of degree at most two, a
+reduced path has no choice. -/
 private theorem IsCore.prefix_or_prefix {v w : Γ.V} (hΓ : Γ.IsCore v) {p : Γ.Path v w}
     (hp : Path.IsReduced Γ p) (hpC : ∀ e ∈ Path.darts Γ p, Γ.src e ∉ Γ.cyclicVertices) {a : Γ.V}
     {q : Γ.Path v a} (hq : Path.IsReduced Γ q) :
@@ -868,9 +892,9 @@ private theorem IsCore.eq_of_forall_src_notMem {v w w' : Γ.V} (hΓ : Γ.IsCore 
             (by rwa [hse, g.property.2]))
     · exact (hp _ h (by rwa [src_rev, g.property.2])).elim
 
-/-- **The end of the hanging path.** If the base vertex `v` of a core has degree one, there is a
-unique vertex `w` such that there is a unique shortest path from `v` to `w`, every vertex of this
-path other than `v` and `w` has degree two, and `w` has degree at least three. -/
+/-- *The end of the hanging path.* If the base vertex {lean}`v` of a core has degree one, there is a
+unique vertex $`w` such that there is a unique shortest path from {lean}`v` to $`w`, every vertex of
+this path other than {lean}`v` and $`w` has degree two, and $`w` has degree at least three. -/
 theorem IsCore.existsUnique_length_eq_dist_and_degree_eq_two_and_three_le_degree {v : Γ.V}
     (hΓ : Γ.IsCore v) (hv : Γ.degree v = 1) :
     ∃! w : Γ.V, (∃! p : Γ.Path v w, p.length = Γ.dist v w) ∧

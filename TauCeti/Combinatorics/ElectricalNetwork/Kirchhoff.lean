@@ -10,40 +10,45 @@ public import TauCeti.Combinatorics.ElectricalNetwork.EffectiveResistance
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 import TauCeti.Analysis.Matrix.CovariancePseudoInverse
 import TauCeti.Analysis.Matrix.FunctionalCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective resistances and the Laplacian pseudoinverse: the Kirchhoff index
 
-On a preconnected network with Laplacian `L`, the effective resistance between two vertices is
-the quadratic form of the Moore–Penrose inverse `L⁺` at the difference of their indicator
-vectors: `R(a ↔ z) = (δ_a - δ_z) ⬝ᵥ L⁺ (δ_a - δ_z)`. This is the definition of effective
-resistance used in spectral graph theory, here derived from the definition through the inverse of
-the grounded Laplacian: the voltage `v` of a unit current from `a` to `z` has Laplacian
-`δ_a - δ_z`, and `L L⁺ L = L`.
+On a preconnected network with Laplacian $`L`, the effective resistance between two vertices is the
+quadratic form of the Moore–Penrose inverse $`L^+` at the difference of their indicator vectors:
+$`R(a \leftrightarrow z) = (\delta_a - \delta_z) \cdot L^+ (\delta_a - \delta_z)`. This is the
+definition of effective resistance used in spectral graph theory, here derived from the definition
+through the inverse of the grounded Laplacian: the voltage $`v` of a unit current from $`a` to $`z`
+has Laplacian $`\delta_a - \delta_z`, and $`L L^+ L = L`.
 
-Summing over ordered pairs of vertices, the diagonal of `L⁺` contributes `2 n tr L⁺`, and the
-remaining terms are the entries of `L⁺ 𝟙`, which vanishes since `L 𝟙 = 0`. Hence
-`∑ a, ∑ z, R(a ↔ z) = 2 n tr L⁺`. For the network `SimpleGraph.unitNetwork G` of a simple graph
-with unit conductances, the Laplacian is `G.lapMatrix ℝ`, and `tr L⁺` is the sum of the reciprocals
-of its nonzero eigenvalues. On a connected graph this gives the **Kirchhoff index formula**
-`∑ a, ∑ z, R(a ↔ z) = 2 n ∑ 1 / νᵢ`, the sum over the nonzero Laplacian eigenvalues `νᵢ`; summed
-over unordered pairs, `Kf(G) = n ∑ 1 / νᵢ`.
+Summing over ordered pairs of vertices, the diagonal of $`L^+` contributes $`2 n tr L^+`, and the
+remaining terms are the entries of $`L^+ 𝟙`, which vanishes since $`L \mathbf{1} = 0`. Hence
+$`\sum_a \sum_z R(a \leftrightarrow z) = 2 n \operatorname{tr} L^+`. For the network
+{name}`SimpleGraph.unitNetwork` of a simple graph $`G` with unit conductances, the Laplacian is
+{name}`SimpleGraph.lapMatrix` of $`G` with entries in ℝ, and $`tr L^+` is the sum of the reciprocals
+of its nonzero eigenvalues. On a connected graph this gives the *Kirchhoff index formula*
+$`\sum_a \sum_z R(a \leftrightarrow z) = 2 n \sum_i 1 / \nu_i`, the sum over the nonzero Laplacian
+eigenvalues $`\nu_i`; summed over unordered pairs, $`\operatorname{Kf}(G) = n \sum_i 1 / \nu_i`.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.moorePenroseInverse_laplacian_mulVec_one`: `L⁺ 𝟙 = 0`.
-* `TauCeti.ElectricalNetwork.effResistance_eq_dotProduct_moorePenroseInverse`: on a preconnected
-  network, `R(a ↔ z) = (δ_a - δ_z) ⬝ᵥ L⁺ (δ_a - δ_z)`.
-* `TauCeti.ElectricalNetwork.sum_effResistance_eq_mul_trace`: on a preconnected network, the sum
-  of the effective resistances over ordered pairs of vertices is `2 n tr L⁺`.
-* `SimpleGraph.sum_effResistance_eq`: the Kirchhoff index formula.
+* {forward}`TauCeti.ElectricalNetwork.moorePenroseInverse_laplacian_mulVec_one`: $`L^+ 𝟙 = 0`.
+* {forward}`TauCeti.ElectricalNetwork.effResistance_eq_dotProduct_moorePenroseInverse`: on a
+  preconnected network,
+  $`R(a \leftrightarrow z) = (\delta_a - \delta_z) \cdot L^+ (\delta_a - \delta_z)`.
+* {forward}`TauCeti.ElectricalNetwork.sum_effResistance_eq_mul_trace`: on a preconnected network,
+  the sum of the effective resistances over ordered pairs of vertices is $`2 n tr L^+`.
+* {forward}`SimpleGraph.sum_effResistance_eq`: the Kirchhoff index formula.
 
 ## References
 
-* D. J. Klein and M. Randić, *Resistance distance*, J. Math. Chem. **12** (1993), 81–95.
-* I. Gutman and B. Mohar, *The quasi-Wiener and the Kirchhoff indices coincide*,
-  J. Chem. Inf. Comput. Sci. **36** (1996), 982–985.
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, 2019, Claim 11.8.2 and §12.1.
+* D. J. Klein and M. Randić, _Resistance distance_, J. Math. Chem. *12* (1993), 81–95.
+* I. Gutman and B. Mohar, _The quasi-Wiener and the Kirchhoff indices coincide_,
+  J. Chem. Inf. Comput. Sci. *36* (1996), 982–985.
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, 2019, Claim 11.8.2 and §12.1.
 -/
 
 public section
@@ -54,16 +59,17 @@ namespace TauCeti.ElectricalNetwork
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (N : ElectricalNetwork V)
 
-/-- The Moore–Penrose inverse of the Laplacian vanishes on constant potentials: `L⁺ 𝟙 = 0`. -/
+/-- The Moore–Penrose inverse of the Laplacian vanishes on constant potentials: $`L^+ 𝟙 = 0`. -/
 @[simp]
 theorem moorePenroseInverse_laplacian_mulVec_one :
     N.laplacian.moorePenroseInverse *ᵥ 1 = 0 :=
   moorePenroseInverse_mulVec_eq_zero_iff.mpr <| by
     rw [conjTranspose_eq_transpose_of_trivial, N.isSymm_laplacian.eq, laplacian_mulVec_one]
 
-/-- **Effective resistance through the Laplacian pseudoinverse**: on a preconnected network the
-effective resistance `R(a ↔ z)` is the quadratic form `(δ_a - δ_z) ⬝ᵥ L⁺ (δ_a - δ_z)` of the
-Moore–Penrose inverse `L⁺` of the Laplacian. -/
+/-- *Effective resistance through the Laplacian pseudoinverse*: on a preconnected network the
+effective resistance $`R(a \leftrightarrow z)` is the quadratic form
+$`(\delta_a - \delta_z) \cdot L^+ (\delta_a - \delta_z)` of the Moore–Penrose inverse $`L^+` of the
+Laplacian. -/
 theorem effResistance_eq_dotProduct_moorePenroseInverse (hN : N.graph.Preconnected) (a z : V) :
     N.effResistance a z = (Pi.single a 1 - Pi.single z 1) ⬝ᵥ
       (N.laplacian.moorePenroseInverse *ᵥ (Pi.single a 1 - Pi.single z 1)) := by
@@ -75,8 +81,8 @@ theorem effResistance_eq_dotProduct_moorePenroseInverse (hN : N.graph.Preconnect
   rw [Matrix.dotProduct_mulVec_moorePenroseInverse_mulVec, hv, dotProduct_comm]
   simp [effResistance_def, sub_dotProduct]
 
-/-- On a preconnected network on `n` vertices, the sum of the effective resistances over all
-ordered pairs of vertices is `2 n tr L⁺`, where `L⁺` is the Moore–Penrose inverse of the
+/-- On a preconnected network on $`n` vertices, the sum of the effective resistances over all
+ordered pairs of vertices is $`2 n tr L^+`, where $`L^+` is the Moore–Penrose inverse of the
 Laplacian. -/
 theorem sum_effResistance_eq_mul_trace (hN : N.graph.Preconnected) :
     ∑ a, ∑ z, N.effResistance a z =
@@ -102,10 +108,11 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **The Kirchhoff index formula**: on a connected graph on `n` vertices, the sum of the effective
-resistances `R(a ↔ z)` of the unit network over all ordered pairs of vertices is `2 n ∑ 1 / νᵢ`,
-the sum running over the indices `i` with `i + 1 < n`, which carry exactly the nonzero Laplacian
-eigenvalues `νᵢ`. Summed over unordered pairs, the Kirchhoff index is `n ∑ 1 / νᵢ`. -/
+/-- *The Kirchhoff index formula*: on a connected graph on $`n` vertices, the sum of the effective
+resistances $`R(a \leftrightarrow z)` of the unit network over all ordered pairs of vertices is
+$`2 n \sum_i 1 / \nu_i`, the sum running over the indices $`i` with $`i + 1 < n`, which carry
+exactly the nonzero Laplacian eigenvalues $`\nu_i`. Summed over unordered pairs, the Kirchhoff index
+is $`n \sum_i 1 / \nu_i`. -/
 theorem sum_effResistance_eq (hG : G.Connected) :
     ∑ a, ∑ z, G.unitNetwork.effResistance a z =
       2 * Fintype.card V *

@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Forest
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.OfSimpleGraph
 
+set_option doc.verso true
+
 /-!
 # Examples of bridge forests
 
@@ -30,7 +32,7 @@ def joinedTrianglesWithIsolate : SimpleGraph (Fin 7) :=
   SimpleGraph.fromEdgeSet
     {s(0, 1), s(1, 2), s(2, 0), s(2, 3), s(3, 4), s(4, 5), s(5, 3)}
 
-/-- Adjacency in `joinedTrianglesWithIsolate` is given by its seven listed edges. -/
+/-- Adjacency in {name}`joinedTrianglesWithIsolate` is given by its seven listed edges. -/
 @[simp]
 theorem joinedTrianglesWithIsolate_adj (u v : Fin 7) :
     joinedTrianglesWithIsolate.Adj u v ↔
@@ -44,15 +46,15 @@ private instance : DecidableRel joinedTrianglesWithIsolate.Adj := by
   simp only [joinedTrianglesWithIsolate, SimpleGraph.fromEdgeSet_adj]
   infer_instance
 
-/-- The multigraph associated to `joinedTrianglesWithIsolate`. -/
+/-- The multigraph associated to {name}`joinedTrianglesWithIsolate`. -/
 abbrev joinedTrianglesWithIsolateGraph : Graph (Fin 7) (Sym2 (Fin 7)) :=
   Graph.ofSimpleGraph joinedTrianglesWithIsolate
 
-/-- Two triangles sharing exactly their vertex `0`. -/
+/-- Two triangles sharing exactly their vertex $`0`. -/
 def trianglesSharingVertex : SimpleGraph (Fin 5) :=
   SimpleGraph.fromEdgeSet {s(0, 1), s(1, 2), s(2, 0), s(0, 3), s(3, 4), s(4, 0)}
 
-/-- Adjacency in `trianglesSharingVertex` is given by its six listed edges. -/
+/-- Adjacency in {name}`trianglesSharingVertex` is given by its six listed edges. -/
 @[simp]
 theorem trianglesSharingVertex_adj (u v : Fin 5) :
     trianglesSharingVertex.Adj u v ↔
@@ -64,7 +66,7 @@ theorem trianglesSharingVertex_adj (u v : Fin 5) :
 instance : DecidableRel trianglesSharingVertex.Adj := fun _ _ ↦
   decidable_of_iff' _ (trianglesSharingVertex_adj _ _)
 
-/-- The multigraph associated to `trianglesSharingVertex`. -/
+/-- The multigraph associated to {name}`trianglesSharingVertex`. -/
 abbrev trianglesSharingVertexGraph : Graph (Fin 5) (Sym2 (Fin 5)) :=
   Graph.ofSimpleGraph trianglesSharingVertex
 

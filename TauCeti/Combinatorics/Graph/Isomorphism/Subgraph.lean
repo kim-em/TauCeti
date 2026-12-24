@@ -11,6 +11,8 @@ public import Mathlib.Order.LatticeIntervals
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # Subgraphs under multigraph isomorphisms
 
@@ -405,7 +407,8 @@ theorem mapSubgraph_deleteEdges_self (f : Iso G H) (F : Set β) :
     f.mapSubgraph ⟨G.deleteEdges F, deleteEdges_le⟩ = H.deleteEdges (f.mapEdgeSet F) := by
   simpa using f.mapSubgraph_deleteEdges (⊤ : Set.Iic G) F
 
-/-- Vertex induction commutes with subgraph transport, even when `X` adds isolated vertices. -/
+/-- Vertex induction commutes with subgraph transport, even when {lean}`X` adds isolated vertices.
+-/
 @[simp, grind =]
 theorem mapSubgraph_induce (f : Iso G H) (S : Set.Iic G) (X : Set α)
     (h : S.val.induce X ≤ G) :

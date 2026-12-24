@@ -7,76 +7,83 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Representability.ConnectionMatrix
 public import TauCeti.Combinatorics.SimpleGraph.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius transform of a graph parameter
 
-For a graph parameter `f` and a graph `F` on `Fin n`, the **Möbius transform**
-`f†(F) = ∑_{G ≥ F} (-1)^{e(G) - e(F)} f(G)` is the coefficient of `F` when `f`, restricted to the
-graphs on `Fin n`, is expanded in the "contains exactly" basis: Möbius inversion over the Boolean
-lattice of graphs on `Fin n` says `f(F) = ∑_{G ≥ F} f†(G)`, and `f†` is the only function with that
-property.  For the homomorphism density `f = t(·, W)` of a graphon, `f†(F)` is classically the
-probability that the `W`-random graph on `n` vertices is exactly `F`; this file does not use that
+For a graph parameter $`f` and a graph $`F` on {forward_lean}`Fin n`, the *Möbius transform*
+$`f^\dagger(F) = \sum_{G \ge F} (-1)^{e(G) - e(F)} f(G)` is the coefficient of $`F` when $`f`,
+restricted to the graphs on {forward_lean}`Fin n`, is expanded in the "contains exactly" basis:
+Möbius inversion over the Boolean lattice of graphs on {forward_lean}`Fin n` says
+$`f(F) = \sum_{G \ge F} f^\dagger(G)`, and $`f^\dagger` is the only function with that property. For
+the homomorphism density $`f = t(\cdot, W)` of a graphon, $`f^\dagger(F)` is classically the
+probability that the $`W`-random graph on $`n` vertices is exactly $`F`; this file does not use that
 interpretation.
 
 For an arbitrary parameter, the structural conditions of the Lovász–Szegedy representability
-theorem make `f†` a probability mass function at each level:
+theorem make $`f^\dagger` a probability mass function at each level:
 
-* isomorphism invariance together with reflection positivity makes it nonnegative.  The connection
-  matrix of the fully labeled graphs on `Fin n` has entries `f(G ⊔ G')`, which by inversion is
-  `Z · diag(f†) · Zᵀ` for the zeta matrix `Z(G, H) = [G ≤ H]`.  The zeta matrix is invertible, so
-  this connection matrix is positive semidefinite exactly when every `f†(H)` is nonnegative;
-* multiplicativity and normalization make it sum to one, since the total mass is `f` of the
+* isomorphism invariance together with reflection positivity makes it nonnegative. The connection
+  matrix of the fully labeled graphs on {forward_lean}`Fin n` has entries $`f(G \sqcup G')`, which
+  by inversion is $`Z \cdot \operatorname{diag}(f^\dagger) \cdot Z^{T}` for the zeta matrix
+  $`Z(G, H) = [G \le H]`. The zeta matrix is invertible, so this connection matrix is positive
+  semidefinite exactly when every $`f^\dagger(H)` is nonnegative;
+* multiplicativity and normalization make it sum to one, since the total mass is $`f` of the
   edgeless graph;
-* isomorphism invariance, multiplicativity and normalization make the levels consistent: for a
-  label injection `e : Fin k ↪ Fin n`, the mass `f†(G)` is the total mass of the graphs `H` on
-  `Fin n` with `H.comap e = G`.  Both sides have the same sums over the supergraphs of any `F`,
-  namely `f(F)` and `f(F.map e)`, and relabeling `F` into `Fin n` adjoins isolated vertices, which
-  does not change `f`.
+* isomorphism invariance, multiplicativity and normalization make the levels consistent: for a label
+  injection {forward_lean}`(e : Fin k ↪ Fin n)`, the mass $`f^\dagger(G)` is the total mass of the
+  graphs $`H` on {forward_lean}`Fin n` with {name}`SimpleGraph.comap` of $`H` along $`e` equal to
+  $`G`. Both sides have the same sums over the supergraphs of any $`F`, namely $`f(F)` and
+  $`f(\operatorname{map}(e, F))`, and relabeling $`F` into {forward_lean}`Fin n` adjoins isolated
+  vertices, which does not change $`f`.
 
 These are the facts that turn a parameter satisfying the structural conditions into a random graph
-model whose upper masses `P(F ≤ ·)` are the values of `f`.
+model whose upper masses $`P(F \le \cdot)` are the values of $`f`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.graphParamMobius` is the Möbius transform `f†`.
+* {forward}`TauCeti.DenseGraphLimits.graphParamMobius` is the Möbius transform $`f^\dagger`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.sum_graphParamMobius_filter_le` — Möbius inversion
-  `∑_{G ≥ F} f†(G) = f(F)`;
-* `TauCeti.DenseGraphLimits.eq_graphParamMobius_iff` — `f†` is the unique function with that
-  property;
-* `TauCeti.DenseGraphLimits.connectionMatrix_fullyLabeled` — the factorization
-  `C = Z · diag(f†) · Zᵀ` of the connection matrix of the fully labeled graphs on `Fin n`, for an
-  isomorphism-invariant parameter;
-* `TauCeti.DenseGraphLimits.posSemidef_connectionMatrix_fullyLabeled_iff` — that connection matrix
-  is positive semidefinite iff the Möbius masses at level `n` are nonnegative;
-* `TauCeti.DenseGraphLimits.graphParamMobius_nonneg` — `f† ≥ 0` for an isomorphism-invariant,
-  reflection-positive parameter;
-* `TauCeti.DenseGraphLimits.graphParamMobius_sum_eq_one` — `∑ f† = 1` at every level for a
-  multiplicative, normalized parameter;
-* `TauCeti.DenseGraphLimits.graphParamMobius_sum_comap` — the Möbius consistency
-  `f†(G) = ∑_{H.comap e = G} f†(H)` along every label injection `e`, for an
-  isomorphism-invariant, multiplicative, normalized parameter.
+* {forward}`TauCeti.DenseGraphLimits.sum_graphParamMobius_filter_le` — Möbius inversion
+  $`\sum_{G \ge F} f^\dagger(G) = f(F)`;
+* {forward}`TauCeti.DenseGraphLimits.eq_graphParamMobius_iff` — $`f^\dagger` is the unique function
+  with that property;
+* {forward}`TauCeti.DenseGraphLimits.connectionMatrix_fullyLabeled` — the factorization
+  $`C = Z \cdot \operatorname{diag}(f^\dagger) \cdot Z^{T}` of the connection matrix of the fully
+  labeled graphs on {forward_lean}`Fin n`, for an isomorphism-invariant parameter;
+* {forward}`TauCeti.DenseGraphLimits.posSemidef_connectionMatrix_fullyLabeled_iff` — that connection
+  matrix is positive semidefinite iff the Möbius masses at level $`n` are nonnegative;
+* {forward}`TauCeti.DenseGraphLimits.graphParamMobius_nonneg` — $`f^\dagger \ge 0` for an
+  isomorphism-invariant, reflection-positive parameter;
+* {forward}`TauCeti.DenseGraphLimits.graphParamMobius_sum_eq_one` — $`\sum f^\dagger = 1` at every
+  level for a multiplicative, normalized parameter;
+* {forward}`TauCeti.DenseGraphLimits.graphParamMobius_sum_comap` — the Möbius consistency
+  $`f^\dagger(G) = \sum_{\operatorname{comap}(e, H) = G} f^\dagger(H)` along every label injection
+  $`e`, for an isomorphism-invariant, multiplicative, normalized parameter.
 
-The section `Examples` computes the transforms of the homomorphism densities of the constant
-graphons `1` and `0`: point masses at the complete and at the edgeless graph.
+The examples section computes the transforms of the homomorphism densities of the constant
+graphons $`1` and $`0`: point masses at the complete and at the edgeless graph.
 
 ## Implementation
 
-Edge counts are `Nat.card G.edgeSet`, so the transform needs no decidability of adjacency in the
-summed graphs.  The factorization, and with it nonnegativity, assumes isomorphism invariance: the
-gluing of two fully labeled graphs is `G ⊔ G'` only up to the relabeling in `LabeledGraph.glue`
-(`LabeledGraph.glueFullyLabeledIso`), and invariance is what identifies its value with
-`f(G ⊔ G')`.  The zeta and Möbius matrices are `SimpleGraph.zetaMatrix` and
-`SimpleGraph.mobiusMatrix`.
+Edge counts are {name}`Nat.card` of {name}`SimpleGraph.edgeSet` of $`G`, so the transform needs no
+decidability of adjacency in the summed graphs. The factorization, and with it nonnegativity,
+assumes isomorphism invariance: the gluing of two fully labeled graphs is $`G \sqcup G'` only up to
+the relabeling in {name (full := TauCeti.DenseGraphLimits.LabeledGraph.glue)}`LabeledGraph.glue`
+({name (full := TauCeti.DenseGraphLimits.LabeledGraph.glueFullyLabeledIso)}`LabeledGraph.glueFullyLabeledIso`),
+and invariance is what identifies its value with $`f(G \sqcup G')`. The zeta and Möbius matrices are
+{name}`SimpleGraph.zetaMatrix` and {name}`SimpleGraph.mobiusMatrix`.
 
 ## References
 
-* L. Lovász, B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), 933–957, Section 2 —
-  the Möbius transform `f†` and its role in the proof of Theorem 2.2.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), 933–957, Section 2 —
+  the Möbius transform $`f^\dagger` and its role in the proof of Theorem 2.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Sections 4.3 and 5.3.
 -/
 
@@ -88,17 +95,18 @@ open Finset
 open scoped Matrix
 
 open Classical in
-/-- The **Möbius transform** `f†` of a graph parameter over supergraphs on the same vertex set:
-`f†(F) = ∑_{G ≥ F} (-1)^{e(G) - e(F)} f(G)`, the coefficients of `f` in the "contains exactly"
-basis.  Edge counts are `Nat.card`, so no decidability is needed on the summed graphs. -/
+/-- The *Möbius transform* $`f^\dagger` of a graph parameter over supergraphs on the same vertex
+set: $`f^\dagger(F) = \sum_{G \ge F} (-1)^{e(G) - e(F)} f(G)`, the coefficients of {lean}`f` in the
+"contains exactly" basis. Edge counts are {name}`Nat.card`, so no decidability is needed on the
+summed graphs. -/
 noncomputable def graphParamMobius (f : GraphParam) : GraphParam := fun n F ↦
   ∑ G ∈ univ.filter (fun G : SimpleGraph (Fin n) ↦ F ≤ G),
     (-1 : ℝ) ^ (Nat.card G.edgeSet - Nat.card F.edgeSet) * f n G
 
 open Classical in
 /-- The defining formula of the Möbius transform. This is an explicit rewrite rule rather than a
-simp lemma, so simplification can recognize the outer sum in `sum_graphParamMobius_filter_le`
-before unfolding its summands. -/
+simp lemma, so simplification can recognize the outer sum in
+{forward}`sum_graphParamMobius_filter_le` before unfolding its summands. -/
 theorem graphParamMobius_apply (f : GraphParam) (n : ℕ) (F : SimpleGraph (Fin n)) :
     graphParamMobius f n F =
       ∑ G ∈ univ.filter (fun G : SimpleGraph (Fin n) ↦ F ≤ G),
@@ -106,8 +114,8 @@ theorem graphParamMobius_apply (f : GraphParam) (n : ℕ) (F : SimpleGraph (Fin 
   simp only [graphParamMobius]
 
 open Classical in
-/-- **Möbius inversion.** The Möbius masses of the supergraphs of `F` add up to `f(F)`: the
-signed sum over each interval `[F, H]` cancels unless `F = H`. -/
+/-- *Möbius inversion.* The Möbius masses of the supergraphs of {lean}`F` add up to $`f(F)`: the
+signed sum over each interval $`[F, H]` cancels unless $`F = H`. -/
 @[simp]
 theorem sum_graphParamMobius_filter_le (f : GraphParam) {n : ℕ} (F : SimpleGraph (Fin n)) :
     ∑ G ∈ univ.filter (fun G : SimpleGraph (Fin n) ↦ F ≤ G), graphParamMobius f n G = f n F := by
@@ -123,8 +131,9 @@ theorem sum_graphParamMobius_filter_le (f : GraphParam) {n : ℕ} (F : SimpleGra
     zero_mul, sum_ite_eq, mem_univ, ite_true]
 
 open Classical in
-/-- **`f†` is characterized by Möbius inversion.** A function `g` on the graphs on `Fin n` is the
-Möbius transform of `f` exactly when its masses on the supergraphs of every `F` add up to `f(F)`. -/
+/-- *$`f^\dagger` is characterized by Möbius inversion.* A function {lean}`g` on the graphs on
+{lean}`Fin n` is the Möbius transform of {lean}`f` exactly when its masses on the supergraphs of
+every $`F` add up to $`f(F)`. -/
 theorem eq_graphParamMobius_iff (f : GraphParam) {n : ℕ} (g : SimpleGraph (Fin n) → ℝ) :
     g = graphParamMobius f n ↔
       ∀ F : SimpleGraph (Fin n), ∑ G ∈ univ.filter (fun G ↦ F ≤ G), g G = f n F := by
@@ -140,8 +149,8 @@ theorem eq_graphParamMobius_iff (f : GraphParam) {n : ℕ} (g : SimpleGraph (Fin
   simp_rw [← sum_mul, hcancel, ite_mul, one_mul,
     zero_mul, sum_ite_eq, mem_univ, ite_true]
 
-/-- **The Möbius masses sum to one.** For a multiplicative, normalized parameter the total mass at
-every level is `f` of the edgeless graph, which is `1`. -/
+/-- *The Möbius masses sum to one.* For a multiplicative, normalized parameter the total mass at
+every level is {lean}`f` of the edgeless graph, which is $`1`. -/
 theorem graphParamMobius_sum_eq_one (f : GraphParam) (hmul : IsMultiplicative f)
     (hnorm : IsNormalized f) (n : ℕ) :
     ∑ G : SimpleGraph (Fin n), graphParamMobius f n G = 1 := by
@@ -152,9 +161,10 @@ theorem graphParamMobius_sum_eq_one (f : GraphParam) (hmul : IsMultiplicative f)
   exact (hmul.apply_bot hnorm n).symm
 
 open Classical in
-/-- **Möbius consistency.** For an isomorphism-invariant, multiplicative, normalized parameter, the
-Möbius mass of a graph `G` on `Fin k` is the total Möbius mass of the graphs on `Fin n` whose
-restriction along the label injection `e` is `G`.  Reflection positivity is not needed. -/
+/-- *Möbius consistency.* For an isomorphism-invariant, multiplicative, normalized parameter, the
+Möbius mass of a graph {lean}`G` on {lean}`Fin k` is the total Möbius mass of the graphs on
+{lean}`Fin n` whose restriction along the label injection {lean}`e` is {lean}`G`. Reflection
+positivity is not needed. -/
 theorem graphParamMobius_sum_comap (f : GraphParam) (hiso : IsIsoInvariant f)
     (hmul : IsMultiplicative f) (hnorm : IsNormalized f) {k n : ℕ} (e : Fin k ↪ Fin n)
     (G : SimpleGraph (Fin k)) :
@@ -172,10 +182,11 @@ theorem graphParamMobius_sum_comap (f : GraphParam) (hiso : IsIsoInvariant f)
     ← sum_filter, sum_graphParamMobius_filter_le, hmul.apply_map hiso hnorm]
 
 open Classical in
-/-- **The connection-matrix factorization `C = Z · diag(f†) · Zᵀ`.** For an isomorphism-invariant
-parameter, the connection matrix of the fully labeled graphs on `Fin n` has entries `f(G ⊔ G')`,
-and Möbius inversion expands them as `∑_H [G ≤ H] [G' ≤ H] f†(H)`: the connection matrix is the
-congruence of the diagonal matrix of Möbius masses by the zeta matrix of the lattice of graphs. -/
+/-- *The connection-matrix factorization $`C = Z \cdot \operatorname{diag}(f^\dagger) \cdot Z^{T}`.*
+For an isomorphism-invariant parameter, the connection matrix of the fully labeled graphs on
+{lean}`Fin n` has entries $`f(G \sqcup G')`, and Möbius inversion expands them as
+$`\sum_H [G \le H]\,[G' \le H]\, f^\dagger(H)`: the connection matrix is the congruence of the
+diagonal matrix of Möbius masses by the zeta matrix of the lattice of graphs. -/
 theorem connectionMatrix_fullyLabeled (f : GraphParam) (hf : IsIsoInvariant f) (n : ℕ) :
     connectionMatrix f (LabeledGraph.fullyLabeled (n := n)) =
       SimpleGraph.zetaMatrix (Fin n) ℝ * Matrix.diagonal (graphParamMobius f n) *
@@ -189,11 +200,11 @@ theorem connectionMatrix_fullyLabeled (f : GraphParam) (hf : IsIsoInvariant f) (
     SimpleGraph.zetaMatrix_apply, sup_le_iff]
   by_cases hG : G ≤ H <;> by_cases hG' : G' ≤ H <;> simp [hG, hG']
 
-/-- **Reflection positivity on the fully labeled graphs is nonnegativity of the Möbius masses.**
-For an isomorphism-invariant parameter, the connection matrix of the fully labeled graphs on
-`Fin n` is positive semidefinite exactly when every Möbius mass `f†(H)` of a graph on `Fin n` is
-nonnegative: by `connectionMatrix_fullyLabeled` it is congruent to the diagonal matrix of Möbius
-masses, and the zeta matrix is invertible. -/
+/-- *Reflection positivity on the fully labeled graphs is nonnegativity of the Möbius masses.* For
+an isomorphism-invariant parameter, the connection matrix of the fully labeled graphs on
+{lean}`Fin n` is positive semidefinite exactly when every Möbius mass $`f^\dagger(H)` of a graph on
+{lean}`Fin n` is nonnegative: by {name}`connectionMatrix_fullyLabeled` it is congruent to the
+diagonal matrix of Möbius masses, and the zeta matrix is invertible. -/
 theorem posSemidef_connectionMatrix_fullyLabeled_iff (f : GraphParam) (hf : IsIsoInvariant f)
     (n : ℕ) :
     (connectionMatrix f (LabeledGraph.fullyLabeled (n := n))).PosSemidef ↔
@@ -215,9 +226,9 @@ theorem posSemidef_connectionMatrix_fullyLabeled_iff (f : GraphParam) (hf : IsIs
     simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
       h.mul_mul_conjTranspose_same (SimpleGraph.zetaMatrix (Fin n) ℝ)
 
-/-- **Isomorphism invariance and reflection positivity make the Möbius masses nonnegative**: the
-connection matrix of the fully labeled graphs on `Fin n` is positive semidefinite, which by
-`posSemidef_connectionMatrix_fullyLabeled_iff` is the nonnegativity of the Möbius masses. -/
+/-- *Isomorphism invariance and reflection positivity make the Möbius masses nonnegative*: the
+connection matrix of the fully labeled graphs on {lean}`Fin n` is positive semidefinite, which by
+{name}`posSemidef_connectionMatrix_fullyLabeled_iff` is the nonnegativity of the Möbius masses. -/
 theorem graphParamMobius_nonneg (f : GraphParam) (hiso : IsIsoInvariant f)
     (hrp : IsReflectionPositive f) (n : ℕ) (F : SimpleGraph (Fin n)) :
     0 ≤ graphParamMobius f n F :=
@@ -227,13 +238,13 @@ section Examples
 
 /-! ### The constant graphons
 
-The homomorphism density of the constant graphon `1` is the parameter constantly `1`; that of the
-constant graphon `0` is `1` on the edgeless graphs and `0` otherwise.  Their Möbius transforms are
-the point masses at the complete and at the edgeless graph: the `1`-random graph is complete, and
-the `0`-random graph is edgeless. -/
+The homomorphism density of the constant graphon $`1` is the parameter constantly $`1`; that of the
+constant graphon $`0` is $`1` on the edgeless graphs and $`0` otherwise. Their Möbius transforms are
+the point masses at the complete and at the edgeless graph: the $`1`-random graph is complete, and
+the $`0`-random graph is edgeless. -/
 
 open Classical in
-/-- The Möbius transform of the parameter constantly `1` is the point mass at the complete
+/-- The Möbius transform of the parameter constantly $`1` is the point mass at the complete
 graph. -/
 private theorem graphParamMobius_one (n : ℕ) (F : SimpleGraph (Fin n)) :
     graphParamMobius (fun _ _ ↦ 1) n F = if F = ⊤ then 1 else 0 := by

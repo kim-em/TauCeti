@@ -12,23 +12,27 @@ public import Mathlib.Order.Partition.Equipartition
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Finset.Basic
 import TauCeti.Order.Partition.Equipartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cleaning up diagonal pair blocks
 
-`PairColorSystem.fillDiagonal` gives all distinct pairs inside each vertex cell a fresh,
-reversal-fixed color `none`, retaining the original colors as `some c` between different cells.
-Thus regularity between different cells is preserved. A diagonal block is regular provided
-its test subsets must contain at least two vertices; this size condition matters because pair
-densities exclude equal vertices and vanish on a coincident singleton.
+{forward (full := TauCeti.PairColorSystem.fillDiagonal)}`PairColorSystem.fillDiagonal` gives all
+distinct pairs inside each vertex cell a fresh, reversal-fixed color {name}`none`, retaining the
+original colors as {forward_lean}`some c` between different cells. Thus regularity between different
+cells is preserved. A diagonal block is regular provided its test subsets must contain at least two
+vertices; this size condition matters because pair densities exclude equal vertices and vanish on a
+coincident singleton.
 
 The number of edited ordered pairs is exactly the sum of the within-cell ordered distinct-pair
-counts, and is at most `m * |V|` if every cell has at most `m` vertices. This permits diagonal
+counts, and is at most $`m \cdot |V|` if every cell has at most $`m` vertices. This permits diagonal
 blocks to be cleaned up at small edit cost when constructing a regular lower skeleton.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the edited-approximation approach.
 -/
 
@@ -54,7 +58,7 @@ def fillDiagonal (S : PairColorSystem κ V) (P : Finpartition (univ : Finset V))
         Option.map_some]
       exact congrArg some (S.color_rev p)
 
-/-- Inside a cell the new color is `none`; between cells the original color is retained. -/
+/-- Inside a cell the new color is {name}`none`; between cells the original color is retained. -/
 @[simp]
 theorem fillDiagonal_color (S : PairColorSystem κ V) (P : Finpartition (univ : Finset V))
     (p : {p : V × V // p.1 ≠ p.2}) :
@@ -168,7 +172,7 @@ theorem pairColorDensity_fillDiagonal_self {A s t : Finset V} (hA : A ∈ P.part
   split_ifs <;> simp [h.card_pos.ne']
 
 /-- A filled diagonal block is regular when every tested subset must have at least two
-vertices. The condition `1 < ε * #A` rules out the zero-density singleton tests. -/
+vertices. The condition {lean}`1 < ε * #A` rules out the zero-density singleton tests. -/
 theorem isRegularPair_fillDiagonal_self {ε : ℝ} {A : Finset V} (hA : A ∈ P.parts)
     (hsize : 1 < ε * #A) : (S.fillDiagonal P).IsRegularPair ε A A := by
   have hε : 0 < ε := pos_of_mul_pos_left (one_pos.trans hsize) (Nat.cast_nonneg _)
@@ -238,7 +242,8 @@ theorem card_fillDiagonal_colorOfPair_ne_le :
     exact Nat.mul_le_mul_left _ (Nat.sub_le _ _)
 
 open Classical in
-/-- If all cells have size at most `m`, diagonal cleanup edits at most `m * |V|` ordered pairs. -/
+/-- If all cells have size at most {lean}`m`, diagonal cleanup edits at most $`m \cdot |V|` ordered
+pairs. -/
 theorem card_fillDiagonal_colorOfPair_ne_le_of_card_le {m : ℕ} (hm : ∀ A ∈ P.parts, #A ≤ m) :
     #{p : V × V | (S.fillDiagonal P).colorOfPair p.1 p.2 ≠
       (S.colorOfPair p.1 p.2).map some} ≤ m * Fintype.card V := by
@@ -246,8 +251,9 @@ theorem card_fillDiagonal_colorOfPair_ne_le_of_card_le {m : ℕ} (hm : ∀ A ∈
   exact (S.card_fillDiagonal_colorOfPair_ne_le P).trans (by simpa using P.sum_sq_card_parts_le hm)
 
 open Classical in
-/-- For an equipartition `P`, diagonal cleanup edits at most `|V| * (|V| / #P.parts)` ordered
-pairs, since every cell has at most `|V| / #P.parts + 1` vertices. -/
+/-- For an equipartition {lean}`P`, diagonal cleanup edits at most
+{lean}`Fintype.card V * (Fintype.card V / #P.parts)` ordered pairs, since every cell has at most
+{lean}`Fintype.card V / #P.parts + 1` vertices. -/
 theorem card_fillDiagonal_colorOfPair_ne_le_of_isEquipartition (hP : P.IsEquipartition) :
     #{p : V × V | (S.fillDiagonal P).colorOfPair p.1 p.2 ≠
       (S.colorOfPair p.1 p.2).map some} ≤ Fintype.card V * (Fintype.card V / #P.parts) := by

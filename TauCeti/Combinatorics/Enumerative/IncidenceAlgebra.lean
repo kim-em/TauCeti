@@ -8,64 +8,71 @@ module
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 public import Mathlib.Order.Atoms
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order invariance, converse Möbius inversion and Weisner's theorem
 
 The Möbius function is invariant under order embeddings with order-connected range
-(`OrderEmbedding.mu_map`), in particular under order isomorphisms (`OrderIso.mu_map`), and additive
-maps preserving `1` carry it from one coefficient group to another (`IncidenceAlgebra.map_mu`).
-Hence the Möbius function of an order-connected subset, such as an interval, is the restriction of
-that of the ambient order (`IncidenceAlgebra.mu_subtype`), and `μ(a, b)` only depends on the
-isomorphism type of the interval `[a, b]` (`OrderIso.mu_eq_mu_of_Icc`).
+({forward}`OrderEmbedding.mu_map`), in particular under order isomorphisms
+({forward}`OrderIso.mu_map`), and additive maps preserving $`1` carry it from one coefficient group
+to another ({forward}`IncidenceAlgebra.map_mu`). Hence the Möbius function of an order-connected
+subset, such as an interval, is the restriction of that of the ambient order
+({forward}`IncidenceAlgebra.mu_subtype`), and $`\mu(a, b)` only depends on the isomorphism type of
+the interval $`[a, b]` ({forward}`OrderIso.mu_eq_mu_of_Icc`).
 
-Mathlib's `IncidenceAlgebra.moebius_inversion_bot` recovers `f` from its lower sums
-`g x = ∑_{y ≤ x} f y` as `f x = ∑_{y ≤ x} μ(y, x) g y`. This file proves the converse direction:
-summing the Möbius transform `x ↦ ∑_{z ≤ x} μ(z, x) g z` over the lower set of `x` gives back
-`g x`.
+Mathlib's {name}`IncidenceAlgebra.moebius_inversion_bot` recovers $`f` from its lower sums
+$`g x = \sum_{y \le x} f y` as $`f x = \sum_{y \le x} \mu(y, x) g y`. This file proves the converse
+direction: summing the Möbius transform $`x \mapsto \sum_{z \le x} \mu(z, x) g z` over the lower set
+of $`x` gives back $`g(x)`.
 
-It also proves Weisner's theorem: in a locally finite join-semilattice, the values `μ(c, x)`
-summed over the elements `x ∈ [c, d]` whose join with a fixed `a` is `d` cancel, provided
-`¬a ≤ c`. The coefficients only need an additive commutative group with a distinguished `1`, the
-level at which `μ` is defined: the statement is proved over `ℤ` and transported along
-`n ↦ n • 1`. In a finite
-lattice, taking `c = ⊥`, `d = ⊤` and `a` an atom turns this into a recurrence for `μ(⊥, ⊤)` in
-terms of the Möbius function on smaller intervals; this is how the Möbius function of the lattice
-of noncrossing partitions is computed.
+It also proves Weisner's theorem: in a locally finite join-semilattice, the values $`\mu(c, x)`
+summed over the elements $`x \in [c, d]` whose join with a fixed $`a` is $`d` cancel, provided
+$`\neg a \le c`. The coefficients only need an additive commutative group with a distinguished $`1`,
+the level at which $`\mu` is defined: the statement is proved over $`\mathbb{Z}` and transported
+along $`n \mapsto n \cdot 1`. In a finite lattice, taking $`c = \bot`, $`d = \top` and $`a` an atom
+turns this into a recurrence for $`\mu(\bot, \top)` in terms of the Möbius function on smaller
+intervals; this is how the Möbius function of the lattice of noncrossing partitions is computed.
 
-From Weisner's theorem follows P. Hall's theorem: in a locally finite join-semilattice with a
-bottom element, if `μ(⊥, x) ≠ 0` then `x` is the join of the atoms below it. The proof is by
-strong induction on `x`, applying Weisner's theorem to the join `a` of the atoms below `x`: a term
-`y < x` with `μ(⊥, y) ≠ 0` is a join of atoms, so `y ≤ a`; hence if `a < x`, only the term
-`y = x` is left and `μ(⊥, x) = 0`.
+From Weisner's theorem follows P. Hall's theorem: in a locally finite join-semilattice with a bottom
+element, if $`\mu(\bot, x) \ne 0` then $`x` is the join of the atoms below it. The proof is by
+strong induction on $`x`, applying Weisner's theorem to the join $`a` of the atoms below $`x`: a
+term $`y < x` with $`\mu(\bot, y) \ne 0` is a join of atoms, so $`y \le a`; hence if $`a < x`, only
+the term $`y = x` is left and $`\mu(\bot, x) = 0`.
 
 ## Main results
 
-* `OrderEmbedding.mu_map` — an order embedding `f` with order-connected range satisfies
-  `μ(f a, f b) = μ(a, b)`.
-* `OrderIso.mu_map_subtype` — an order isomorphism onto an order-connected subset preserves `μ`.
-* `IncidenceAlgebra.mu_subtype` — on an order-connected subset `s`, `μ_s(a, b) = μ(a, b)`.
-* `OrderIso.mu_eq_mu_of_Icc` — if `[a, b] ≃o [c, d]`, then `μ(a, b) = μ(c, d)`.
-* `IncidenceAlgebra.map_mu` — an additive map `f : 𝕜 → 𝕝` with `f 1 = 1` satisfies
-  `f (μ_𝕜(a, b)) = μ_𝕝(a, b)`.
-* `IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul` — `∑_{y ≤ x} ∑_{z ≤ y} μ(z, y) g z = g x`.
-* `IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero` — *Weisner's theorem*: for `¬a ≤ c`,
-  `∑_{x ∈ [c, d], x ⊔ a = d} μ(c, x) = 0`.
-* `TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero` — *P. Hall's theorem*: if `μ(⊥, x) ≠ 0`,
-  then `x` is the supremum of a finite set of atoms.
-* `IncidenceAlgebra.le_of_mu_ne_zero_of_forall_covBy_le`: if `μ(s, t) ≠ 0`, `s ≤ u` and each `a`
-  with `s ⋖ a ≤ t` lies below `u`, then `t ≤ u`.
-* `IncidenceAlgebra.mu_eq_zero_of_forall_covBy_le`: if `s ≤ u < t` and each `a` with
-  `s ⋖ a ≤ t` lies below `u`, then `μ(s, t) = 0`.
-* `IncidenceAlgebra.mu_eq_zero_of_lt_of_lt`: in a linear order, `s < x < t` gives `μ(s, t) = 0`.
+* {forward}`OrderEmbedding.mu_map` — an order embedding $`f` with order-connected range satisfies
+  $`\mu(f a, f b) = \mu(a, b)`.
+* {forward}`OrderIso.mu_map_subtype` — an order isomorphism onto an order-connected subset preserves
+  $`\mu`.
+* {forward}`IncidenceAlgebra.mu_subtype` — on an order-connected subset $`s`,
+  $`\mu_s(a, b) = \mu(a, b)`.
+* {forward}`OrderIso.mu_eq_mu_of_Icc` — if $`[a, b] \simeq o [c, d]`, then $`\mu(a, b) = \mu(c, d)`.
+* {forward}`IncidenceAlgebra.map_mu` — an additive map $`f : \mathbb{k} \to \mathbb{l}` with
+  $`f(1) = 1` satisfies $`f (\mu_{\mathbb{k}}(a, b)) = \mu_{\mathbb{l}}(a, b)`.
+* {forward}`IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul` —
+  $`\sum_{y \le x} \sum_{z \le y} \mu(z, y) g z = g x`.
+* {forward}`IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero` — _Weisner's theorem_: for
+  $`\neg a \le c`, $`\sum_{x \in [c, d], x \sqcup a = d} \mu(c, x) = 0`.
+* {forward}`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero` — _P. Hall's theorem_: if
+  $`\mu(\bot, x) \ne 0`, then $`x` is the supremum of a finite set of atoms.
+* {forward}`IncidenceAlgebra.le_of_mu_ne_zero_of_forall_covBy_le`: if $`\mu(s, t) \ne 0`, $`s \le u`
+  and each $`a` with $`s \lessdot a \le t` lies below $`u`, then $`t \le u`.
+* {forward}`IncidenceAlgebra.mu_eq_zero_of_forall_covBy_le`: if $`s \le u < t` and each $`a` with
+  $`s \lessdot a \le t` lies below $`u`, then $`\mu(s, t) = 0`.
+* {forward}`IncidenceAlgebra.mu_eq_zero_of_lt_of_lt`: in a linear order, $`s < x < t` gives
+  $`\mu(s, t) = 0`.
 
 ## References
 
-* L. Weisner, *Abstract theory of inversion of finite series*, Trans. Amer. Math. Soc. 38 (1935),
+* L. Weisner, _Abstract theory of inversion of finite series_, Trans. Amer. Math. Soc. 38 (1935),
   474–484.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Corollary 3.9.3.
-* P. Hall, *The Eulerian functions of a group*, Quart. J. Math. 7 (1936), 134–151.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Corollary 3.9.5.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Corollary 3.9.3.
+* P. Hall, _The Eulerian functions of a group_, Quart. J. Math. 7 (1936), 134–151.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Corollary 3.9.5.
 -/
 
 public section
@@ -93,7 +100,7 @@ variable {𝕜 α β : Type*} [AddCommGroup 𝕜] [One 𝕜]
   [Preorder β] [LocallyFiniteOrder β] [DecidableEq β]
 
 /-- The Möbius function is invariant under order embeddings with order-connected range: such an
-embedding identifies each interval `[a, b]` with the interval `[f a, f b]`. -/
+embedding identifies each interval $`[a, b]` with the interval {lean}`[f a, f b]`. -/
 theorem mu_map (f : α ↪o β) (hf : (Set.range f).OrdConnected) (a b : α) :
     mu 𝕜 (f a) (f b) = mu 𝕜 a b := by
   induction hn : #(Icc a b) using Nat.strong_induction_on generalizing b with
@@ -128,8 +135,8 @@ namespace IncidenceAlgebra
 variable {𝕜 α : Type*} [AddCommGroup 𝕜] [One 𝕜] [Preorder α] [LocallyFiniteOrder α]
   [DecidableEq α]
 
-/-- The Möbius function of an order-connected subset `s` of `α`, for any locally finite order on
-`s`, is the restriction of the Möbius function of `α`. -/
+/-- The Möbius function of an order-connected subset {lean}`s` of {lean}`α`, for any locally finite
+order on {lean}`s`, is the restriction of the Möbius function of {lean}`α`. -/
 @[simp]
 theorem mu_subtype {s : Set α} [s.OrdConnected] [LocallyFiniteOrder s] [DecidableEq s]
     (a b : s) : mu 𝕜 a b = mu 𝕜 (a : α) b :=
@@ -144,7 +151,8 @@ variable {𝕜 α β : Type*} [AddCommGroup 𝕜] [One 𝕜]
   [PartialOrder β] [LocallyFiniteOrder β] [DecidableEq β]
 
 /-- The Möbius function only depends on the isomorphism type of the interval: if the intervals
-`[a, b]` of `α` and `[c, d]` of `β` are order-isomorphic, then `μ(a, b) = μ(c, d)`. -/
+$`[a, b]` of {lean}`α` and $`[c, d]` of {lean}`β` are order-isomorphic, then
+$`\mu(a, b) = \mu(c, d)`. -/
 theorem mu_eq_mu_of_Icc {a b : α} {c d : β} (e : Set.Icc a b ≃o Set.Icc c d) :
     mu 𝕜 a b = mu 𝕜 c d := by
   classical
@@ -172,8 +180,8 @@ section MapMu
 variable {𝕜 𝕝 α F : Type*} [AddCommGroup 𝕜] [One 𝕜] [AddCommGroup 𝕝] [One 𝕝]
   [Preorder α] [LocallyFiniteOrder α] [DecidableEq α] [FunLike F 𝕜 𝕝] [AddMonoidHomClass F 𝕜 𝕝]
 
-/-- An additive map preserving `1` carries the Möbius function with coefficients in `𝕜` to the
-Möbius function with coefficients in `𝕝`. -/
+/-- An additive map preserving $`1` carries the Möbius function with coefficients in {lean}`𝕜` to
+the Möbius function with coefficients in {lean}`𝕝`. -/
 @[simp]
 theorem map_mu (f : F) (hf : f 1 = 1) (a b : α) : f (mu 𝕜 a b) = mu 𝕝 a b := by
   induction hn : #(Icc a b) using Nat.strong_induction_on generalizing b with
@@ -188,7 +196,7 @@ theorem map_mu (f : F) (hf : f 1 = 1) (a b : α) : f (mu 𝕜 a b) = mu 𝕝 a b
 
 end MapMu
 
-/-- The Möbius function of a locally finite preorder takes value `-1` on a cover. -/
+/-- The Möbius function of a locally finite preorder takes value $`-1` on a cover. -/
 @[simp]
 theorem mu_eq_neg_one_of_covBy {α : Type*} (𝕜 : Type*) [AddCommGroup 𝕜] [One 𝕜]
     [Preorder α] [LocallyFiniteOrder α] [DecidableEq α] {a b : α} (h : a ⋖ b) :
@@ -209,8 +217,9 @@ section Converse
 variable {𝕜 α : Type*} [NonAssocRing 𝕜] [PartialOrder α] [LocallyFiniteOrder α]
   [LocallyFiniteOrderBot α] [DecidableEq α]
 
-/-- *Converse Möbius inversion*: the lower sums of the Möbius transform
-`y ↦ ∑_{z ≤ y} μ(z, y) g z` of `g` recover `g`, `∑_{y ≤ x} ∑_{z ≤ y} μ(z, y) g z = g x`. -/
+/-- _Converse Möbius inversion_: the lower sums of the Möbius transform
+$`y \mapsto \sum_{z \le y} \mu(z, y) g z` of {lean}`g` recover {lean}`g`,
+$`\sum_{y \le x} \sum_{z \le y} \mu(z, y) g z = g x`. -/
 theorem sum_Iic_sum_Iic_mu_mul (g : α → 𝕜) (x : α) :
     ∑ y ∈ Iic x, ∑ z ∈ Iic y, mu 𝕜 z y * g z = g x := by
   rw [sum_comm' (t' := Iic x) (s' := fun z => Icc z x) fun y z => by
@@ -225,9 +234,10 @@ section Weisner
 variable {𝕜 α : Type*} [AddCommGroup 𝕜] [One 𝕜] [SemilatticeSup α] [LocallyFiniteOrder α]
   [DecidableEq α]
 
-/-- *Weisner's theorem*: in a locally finite join-semilattice, for an interval `[c, d]` and every
-`a` with `¬a ≤ c`, the Möbius function `μ(c, x)` sums to zero over the `x ∈ [c, d]` with
-`x ⊔ a = d`. In a finite lattice with `c = ⊥` and `d = ⊤` the hypothesis reads `a ≠ ⊥`. -/
+/-- _Weisner's theorem_: in a locally finite join-semilattice, for an interval $`[c, d]` and every
+{lean}`a` with $`\neg a \le c`, the Möbius function $`\mu(c, x)` sums to zero over the
+$`x \in [c, d]` with $`x \sqcup a = d`. In a finite lattice with $`c = \bot` and $`d = \top` the
+hypothesis reads $`a \ne \bot`. -/
 theorem sum_filter_sup_eq_mu_eq_zero {a c d : α} (ha : ¬a ≤ c) :
     ∑ x ∈ Icc c d with x ⊔ a = d, mu 𝕜 c x = 0 := by
   -- It suffices to work over `ℤ`, since `n ↦ n • 1` carries `μ` over `ℤ` to `μ` over `𝕜`.
@@ -255,9 +265,10 @@ namespace TauCeti
 variable {𝕜 α : Type*} [AddCommGroup 𝕜] [One 𝕜] [SemilatticeSup α] [OrderBot α]
   [LocallyFiniteOrder α] [DecidableEq α]
 
-/-- *P. Hall's theorem*: in a locally finite join-semilattice with a bottom element, if the Möbius
-value `μ(⊥, x)` is nonzero, then `x` is the supremum of a finite set of atoms. In particular
-`μ(⊥, x) = 0` when the atoms below `x` have a join strictly below `x`. -/
+/-- _P. Hall's theorem_: in a locally finite join-semilattice with a bottom element, if the Möbius
+value $`\mu(\bot, x)` is nonzero, then {lean}`x` is the supremum of a finite set of atoms. In
+particular $`\mu(\bot, x) = 0` when the atoms below {lean}`x` have a join strictly below {lean}`x`.
+-/
 theorem exists_finset_isAtom_sup_eq_of_mu_ne_zero {x : α} (h : mu 𝕜 ⊥ x ≠ 0) :
     ∃ s : Finset α, (∀ a ∈ s, IsAtom a) ∧ s.sup id = x := by
   classical
@@ -294,8 +305,8 @@ section SemilatticeSup
 
 variable [SemilatticeSup L] [LocallyFiniteOrder L] [DecidableEq L]
 
-/-- If the Möbius value `μ(s, t)` is nonzero, then each `u ≥ s` that lies above every atom of the
-interval `[s, t]` (each `a` with `s ⋖ a ≤ t`) also lies above `t`. -/
+/-- If the Möbius value $`\mu(s, t)` is nonzero, then each $`u \ge s` that lies above every atom of
+the interval $`[s, t]` (each $`a` with $`s \lessdot a \le t`) also lies above {lean}`t`. -/
 theorem le_of_mu_ne_zero_of_forall_covBy_le {s u t : L} (h : mu 𝕜 s t ≠ 0) (hsu : s ≤ u)
     (hu : ∀ a, s ⋖ a → a ≤ t → a ≤ u) : t ≤ u := by
   classical
@@ -320,9 +331,9 @@ theorem le_of_mu_ne_zero_of_forall_covBy_le {s u t : L} (h : mu 𝕜 s t ≠ 0) 
       hle
   rwa [hAt, Set.Icc.coe_top] at hsup
 
-/-- *Vanishing of the Möbius function*: if some `u` with `s ≤ u < t` lies above every atom of the
-interval `[s, t]` (each `a` with `s ⋖ a ≤ t`), that is, if `t` is not the join of the atoms of
-`[s, t]`, then `μ(s, t) = 0`. -/
+/-- _Vanishing of the Möbius function_: if some {lean}`u` with $`s \le u < t` lies above every atom
+of the interval $`[s, t]` (each $`a` with $`s \lessdot a \le t`), that is, if {lean}`t` is not the
+join of the atoms of $`[s, t]`, then $`\mu(s, t) = 0`. -/
 theorem mu_eq_zero_of_forall_covBy_le {s u t : L} (hsu : s ≤ u) (hut : u < t)
     (hu : ∀ a, s ⋖ a → a ≤ t → a ≤ u) : mu 𝕜 s t = 0 := by
   by_contra h
@@ -330,8 +341,8 @@ theorem mu_eq_zero_of_forall_covBy_le {s u t : L} (hsu : s ≤ u) (hut : u < t)
 
 end SemilatticeSup
 
-/-- In a locally finite linear order, the Möbius value `μ(s, t)` vanishes when some `x` lies
-strictly between `s` and `t`. -/
+/-- In a locally finite linear order, the Möbius value $`\mu(s, t)` vanishes when some {lean}`x`
+lies strictly between {lean}`s` and {lean}`t`. -/
 theorem mu_eq_zero_of_lt_of_lt [LinearOrder L] [LocallyFiniteOrder L] {s x t : L} (hsx : s < x)
     (hxt : x < t) : mu 𝕜 s t = 0 :=
   -- The only atom `a` of `[s, t]` lies below `x`, since `x < a` contradicts `s ⋖ a`.

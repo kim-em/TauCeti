@@ -14,46 +14,56 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear interpolation of lattice functions and the concavity criterion
 
-The lines `y = const`, `z = const` and `y + z = const` through the integer points of the `(y, z)`
-chart cut the triangle `0 ≤ y, 0 ≤ z, y + z ≤ n` into the unit triangles of `Δₙ`.
-`Hive.interpolation f` is the function on that triangle which agrees with `f : Vertex n → 𝕜` at
-the lattice points and is affine on every closed unit triangle (`Hive.interpolation_vertex`,
-`Hive.interpolation_up`, `Hive.interpolation_down`). The chart differs from the equilateral
-embedding `Hive.Vertex.plane` by an affine change of coordinates, so concavity does not depend on
-which of the two is used.
+The lines $`y = \text{const}`, $`z = \text{const}` and $`y + z = \text{const}` through the integer
+points of the $`(y, z)` chart cut the triangle $`0 \le y, 0 \le z, y + z \le n` into the unit
+triangles of $`\Delta_n`. {forward (full := TauCeti.Hive.interpolation)}`Hive.interpolation` applied
+to $`f` is the function on that triangle which agrees with
+{forward_lean (ns := TauCeti.Hive)}`(f : Vertex n → 𝕜)` at the lattice points and is affine on every
+closed unit triangle
+({forward (full := TauCeti.Hive.interpolation_vertex)}`Hive.interpolation_vertex`,
+{forward (full := TauCeti.Hive.interpolation_up)}`Hive.interpolation_up`,
+{forward (full := TauCeti.Hive.interpolation_down)}`Hive.interpolation_down`). The chart differs
+from the equilateral embedding {name (full := TauCeti.Hive.Vertex.plane)}`Hive.Vertex.plane` by an
+affine change of coordinates, so concavity does not depend on which of the two is used.
 
-The main result is the concavity criterion `Hive.concaveOn_interpolation_iff`: the interpolation
-is concave on the triangle exactly when `f` satisfies all unit-rhombus inequalities. In particular
-the interpolation of every hive is concave (`Hive.concaveOn_interpolation`), which is how hives
-are compared with real geometry (honeycombs, Hermitian spectra).
+The main result is the concavity criterion
+{forward (full := TauCeti.Hive.concaveOn_interpolation_iff)}`Hive.concaveOn_interpolation_iff`: the
+interpolation is concave on the triangle exactly when $`f` satisfies all unit-rhombus inequalities.
+In particular the interpolation of every hive is concave
+({forward (full := TauCeti.Hive.concaveOn_interpolation)}`Hive.concaveOn_interpolation`), which is
+how hives are compared with real geometry (honeycombs, Hermitian spectra).
 
 ## Main definitions
 
-* `TauCeti.Hive.interpolation f`: the interpolation of `f : Vertex n → 𝕜` that is affine on unit
-  triangles.
+* {forward}`TauCeti.Hive.interpolation` applied to $`f`: the interpolation of
+  {forward_lean (ns := TauCeti.Hive)}`(f : Vertex n → 𝕜)` that is affine on unit triangles.
 
 ## Main results
 
-* `TauCeti.Hive.concaveOn_interpolation_iff`: the interpolation is concave iff `f` is
-  rhombus-concave; `TauCeti.Hive.concaveOn_interpolation` for hives.
+* {forward}`TauCeti.Hive.concaveOn_interpolation_iff`: the interpolation is concave iff $`f` is
+  rhombus-concave; {forward}`TauCeti.Hive.concaveOn_interpolation` for hives.
 
 ## Implementation notes
 
 The forward direction of the criterion evaluates concavity at the common midpoint of the two
 diagonals of a rhombus. The converse rests on the discrete supporting planes of
-`TauCeti.Combinatorics.Hive.Concave` (`Hive.IsRhombusConcave.le_barycentricLinear`): an affine
-function agreeing with a rhombus-concave function on one unit triangle majorizes it at every
-lattice point. The interpolation is then, at every point, the value of an affine function that
+{module}`TauCeti.Combinatorics.Hive.Concave`
+({name (full := TauCeti.Hive.IsRhombusConcave.le_barycentricLinear)}`Hive.IsRhombusConcave.le_barycentricLinear`):
+an affine function agreeing with a rhombus-concave function on one unit triangle majorizes it at
+every lattice point. The interpolation is then, at every point, the value of an affine function that
 majorizes it everywhere on the triangle, hence concave.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2.
 -/
 
 public section
@@ -81,7 +91,8 @@ section Interpolation
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- `YZConcave.le_affine` for field-valued functions, with the affine function in coordinates. -/
+/-- {name (scope := "TauCeti.Combinatorics.Hive.Concave")}`TauCeti.Hive.YZConcave.le_affine` for
+field-valued functions, with the affine function in coordinates. -/
 private theorem YZConcave.le_affine_of_corner {g : ℤ × ℤ → 𝕜} (hg : YZConcave n g)
     {k : Fin 6} {p : ℤ × ℤ} (hp : p ∈ yzTriangle ℤ n) (hk : p + yzStep k ∈ yzTriangle ℤ n)
     (hk₁ : p + yzStep (k + 1) ∈ yzTriangle ℤ n) {α β : 𝕜}
@@ -95,8 +106,8 @@ private theorem YZConcave.le_affine_of_corner {g : ℤ × ℤ → 𝕜} (hg : YZ
   simp only [yzLinear_apply, Prod.fst_sub, Prod.snd_sub, zsmul_eq_mul, Int.cast_sub] at h
   linarith
 
-/-- At a lattice point on the side `y + z = n`, a rhombus-concave function agrees with an affine
-function that majorizes it at all lattice points of `Δₙ`. -/
+/-- At a lattice point on the side $`y + z = n`, a rhombus-concave function agrees with an affine
+function that majorizes it at all lattice points of $`\Delta_n`. -/
 private theorem YZConcave.exists_affine_of_add_eq {g : ℤ × ℤ → 𝕜} (hg : YZConcave n g)
     {i j : ℤ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hij : i + j = n) :
     ∃ c₀ c₁ c₂ : 𝕜, g (i, j) = c₀ + c₁ * i + c₂ * j ∧
@@ -125,8 +136,9 @@ private theorem YZConcave.exists_affine_of_add_eq {g : ℤ × ℤ → 𝕜} (hg 
 
 variable [FloorRing 𝕜]
 
-/-- The interpolation of `g : ℤ × ℤ → 𝕜` that is affine on the unit triangles cut out by the
-lines `y = const`, `z = const` and `y + z = const`. -/
+/-- The interpolation of $`g : \mathbb{Z} \times \mathbb{Z} \to \mathbb{k}` that is affine on the
+unit triangles cut out by the lines $`y = \text{const}`, $`z = \text{const}` and
+$`y + z = \text{const}`. -/
 private def yzInterp (g : ℤ × ℤ → 𝕜) (q : 𝕜 × 𝕜) : 𝕜 :=
   if Int.fract q.1 + Int.fract q.2 ≤ 1 then
     (1 - Int.fract q.1 - Int.fract q.2) * g (⌊q.1⌋, ⌊q.2⌋) +
@@ -195,20 +207,21 @@ private theorem yzInterp_down (g : ℤ × ℤ → 𝕜) (i j : ℤ) {a b : 𝕜}
     rw [this]
     ring
 
-/-- The interpolation of `f : Vertex n → 𝕜` over the triangle `yzTriangle 𝕜 n` of the `(y, z)`
-chart: on each closed unit triangle it is the affine function through the values of `f` at the
-three corners (`interpolation_vertex`, `interpolation_up`, `interpolation_down`). -/
+/-- The interpolation of {lean}`f : Vertex n → 𝕜` over the triangle {lean}`yzTriangle 𝕜 n` of the
+$`(y, z)` chart: on each closed unit triangle it is the affine function through the values of
+{lean}`f` at the three corners ({forward}`interpolation_vertex`, {forward}`interpolation_up`,
+{forward}`interpolation_down`). -/
 def interpolation (f : Vertex n → 𝕜) : 𝕜 × 𝕜 → 𝕜 := yzInterp (yzExtend f)
 
-/-- The interpolation of `f` agrees with `f` at every lattice point. -/
+/-- The interpolation of {lean}`f` agrees with {lean}`f` at every lattice point. -/
 @[simp] theorem interpolation_vertex (f : Vertex n → 𝕜) (p : Vertex n) :
     interpolation f ((p.y : 𝕜), (p.z : 𝕜)) = f p := by
   have := yzInterp_intCast (yzExtend f) (p.y : ℤ) (p.z : ℤ)
   push_cast at this
   rw [interpolation, this, yzExtend_of_yz_eq f (p := p) (Prod.ext (by simp) (by simp))]
 
-/-- On the upward unit triangle with corners `p`, `p + (1, 0)` and `p + (0, 1)` in the `(y, z)`
-chart, the interpolation is the barycentric combination of the corner values. -/
+/-- On the upward unit triangle with corners {lean}`p`, $`p + (1, 0)` and $`p + (0, 1)` in the
+$`(y, z)` chart, the interpolation is the barycentric combination of the corner values. -/
 theorem interpolation_up (f : Vertex n → 𝕜) {p q r : Vertex n} (hq : q.yz = p.yz + (1, 0))
     (hr : r.yz = p.yz + (0, 1)) {a b : 𝕜} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 1) :
     interpolation f ((p.y : 𝕜) + a, (p.z : 𝕜) + b) = (1 - a - b) * f p + a * f q + b * f r := by
@@ -222,8 +235,8 @@ theorem interpolation_up (f : Vertex n → 𝕜) {p q r : Vertex n} (hq : q.yz =
     yzExtend_of_yz_eq f (Prod.ext (by simp [hr]) (by simp [hr]))
   rw [interpolation, this, e₀, e₁, e₂]
 
-/-- On the downward unit triangle with corners `p`, `p - (1, 0)` and `p - (0, 1)` in the
-`(y, z)` chart, the interpolation is the barycentric combination of the corner values. -/
+/-- On the downward unit triangle with corners {lean}`p`, $`p - (1, 0)` and $`p - (0, 1)` in the
+$`(y, z)` chart, the interpolation is the barycentric combination of the corner values. -/
 theorem interpolation_down (f : Vertex n → 𝕜) {p q r : Vertex n} (hq : q.yz = p.yz + (-1, 0))
     (hr : r.yz = p.yz + (0, -1)) {a b : 𝕜} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 1) :
     interpolation f ((p.y : 𝕜) - a, (p.z : 𝕜) - b) = (1 - a - b) * f p + a * f q + b * f r := by
@@ -243,9 +256,9 @@ theorem interpolation_down (f : Vertex n → 𝕜) {p q r : Vertex n} (hq : q.yz
 
 /-! ### The concavity criterion -/
 
-/-- The unit cell of a point `q` of the triangle: its corner `(⌊q.1⌋, ⌊q.2⌋)` has nonnegative
-coordinates, and moving it `k` steps along `y + z` stays in `Δₙ` whenever `k` is less than
-`fract q.1 + fract q.2 + 1`. -/
+/-- The unit cell of a point {lean}`q` of the triangle: its corner {lean}`(⌊q.1⌋, ⌊q.2⌋)` has
+nonnegative coordinates, and moving it $`k` steps along $`y + z` stays in $`\Delta_n` whenever $`k`
+is less than {lean}`Int.fract q.1 + Int.fract q.2 + 1`. -/
 private theorem floor_cell {q : 𝕜 × 𝕜} (hq : q ∈ yzTriangle 𝕜 n) :
     0 ≤ ⌊q.1⌋ ∧ 0 ≤ ⌊q.2⌋ ∧
       ∀ k : ℤ, (k : 𝕜) < Int.fract q.1 + Int.fract q.2 + 1 → ⌊q.1⌋ + ⌊q.2⌋ + k ≤ n := by
@@ -257,8 +270,8 @@ private theorem floor_cell {q : 𝕜 × 𝕜} (hq : q ∈ yzTriangle 𝕜 n) :
   have : ⌊q.1⌋ + ⌊q.2⌋ + k - 1 < (n : ℤ) := by exact_mod_cast this
   omega
 
-/-- An affine function majorizing `g` at the lattice points of `Δₙ` majorizes its interpolation on
-the triangle. -/
+/-- An affine function majorizing {lean}`g` at the lattice points of $`\Delta_n` majorizes its
+interpolation on the triangle. -/
 private theorem yzInterp_le_of_forall_le {g : ℤ × ℤ → 𝕜} {c₀ c₁ c₂ : 𝕜}
     (hmaj : ∀ v ∈ yzTriangle ℤ n, g v ≤ c₀ + c₁ * v.1 + c₂ * v.2) {x : 𝕜 × 𝕜}
     (hx : x ∈ yzTriangle 𝕜 n) : yzInterp g x ≤ c₀ + c₁ * x.1 + c₂ * x.2 := by
@@ -305,7 +318,7 @@ private theorem yzInterp_le_of_forall_le {g : ℤ × ℤ → 𝕜} {c₀ c₁ c�
           linear_combination c₁ * e₁ + c₂ * e₂
 
 /-- At every point of the triangle, the interpolation of a rhombus-concave function agrees with an
-affine function that majorizes the function at all lattice points of `Δₙ`. -/
+affine function that majorizes the function at all lattice points of $`\Delta_n`. -/
 private theorem YZConcave.exists_affine {g : ℤ × ℤ → 𝕜} (hg : YZConcave n g) {q : 𝕜 × 𝕜}
     (hq : q ∈ yzTriangle 𝕜 n) :
     ∃ c₀ c₁ c₂ : 𝕜, yzInterp g q = c₀ + c₁ * q.1 + c₂ * q.2 ∧
@@ -351,7 +364,7 @@ private theorem YZConcave.exists_affine {g : ℤ × ℤ → 𝕜} (hg : YZConcav
     linear_combination (g (⌊q.1⌋ + 1, ⌊q.2⌋ + 1) - g (⌊q.1⌋, ⌊q.2⌋ + 1)) * e₁ +
       (g (⌊q.1⌋ + 1, ⌊q.2⌋ + 1) - g (⌊q.1⌋ + 1, ⌊q.2⌋)) * e₂
 
-/-- `yzInterp_up` with the point (componentwise) and the value in any equal form. -/
+/-- {name}`yzInterp_up` with the point (componentwise) and the value in any equal form. -/
 private theorem yzInterp_eq_of_up (g : ℤ × ℤ → 𝕜) (i j : ℤ) {a b : 𝕜} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hab : a + b ≤ 1) {q : 𝕜 × 𝕜} (hq₁ : q.1 = i + a) (hq₂ : q.2 = j + b) {c : 𝕜}
     (hc : (1 - a - b) * g (i, j) + a * g (i + 1, j) + b * g (i, j + 1) = c) :
@@ -380,8 +393,8 @@ private theorem yzInterp_midpoint (g : ℤ × ℤ → 𝕜) {x x' : ℤ × ℤ}
       (by norm_num) ?_ ?_ ?_] <;>
     simp [yzStep_def, ← sub_eq_add_neg] <;> ring
 
-/-- **The concavity criterion.** The interpolation of `f : Vertex n → 𝕜` is concave on the
-triangle exactly when `f` satisfies every unit-rhombus inequality. -/
+/-- *The concavity criterion.* The interpolation of {lean}`f : Vertex n → 𝕜` is concave on the
+triangle exactly when {lean}`f` satisfies every unit-rhombus inequality. -/
 theorem concaveOn_interpolation_iff (f : Vertex n → 𝕜) :
     ConcaveOn 𝕜 (yzTriangle 𝕜 n) (interpolation f) ↔ IsRhombusConcave f := by
   constructor

@@ -12,6 +12,9 @@ import TauCeti.Analysis.Analytic.PowerSubstitution
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.Combinatorics.Enumerative.Pentagonal.PowerSeries
 import TauCeti.RingTheory.PowerSeries.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Taylor series of the Euler function
@@ -22,12 +25,13 @@ Positive power substitution expands every exponent of this series by the same fa
 
 ## Main results
 
-* `TauCeti.eulerFunction_ne_zero`: the Euler function has no zero on the open unit ball.
-* `TauCeti.differentiableOn_eulerFunction`: the Euler function is differentiable there.
-* `TauCeti.analyticAt_eulerFunction_comp_pow`: every natural power substitution is analytic
+* {forward}`TauCeti.eulerFunction_ne_zero`: the Euler function has no zero on the open unit ball.
+* {forward}`TauCeti.differentiableOn_eulerFunction`: the Euler function is differentiable there.
+* {forward}`TauCeti.analyticAt_eulerFunction_comp_pow`: every natural power substitution is analytic
   at zero, including the constant substitution with exponent zero.
-* `TauCeti.taylorSeries_eulerFunction`: the Euler function has the pentagonal Taylor series.
-* `TauCeti.taylorSeries_eulerFunction_comp_pow`: positive power substitution expands the
+* {forward}`TauCeti.taylorSeries_eulerFunction`: the Euler function has the pentagonal Taylor
+  series.
+* {forward}`TauCeti.taylorSeries_eulerFunction_comp_pow`: positive power substitution expands the
   pentagonal Taylor series.
 -/
 
@@ -46,7 +50,7 @@ theorem eulerFunction_zero {R : Type*} [NormedCommRing R] : eulerFunction (0 : R
     simp [zero_pow hn]
 
 /-- The Euler function has no zero on the open unit ball of a complete normed field: no factor of
-the convergent product `∏_{n ≥ 0} (1 - x^{n+1})` vanishes. -/
+the convergent product $`\prod_{n \ge 0} (1 - x^{n+1})` vanishes. -/
 theorem eulerFunction_ne_zero {K : Type*} [NormedField K] [CompleteSpace K] {x : K}
     (hx : ‖x‖ < 1) : eulerFunction x ≠ 0 := by
   rw [eulerFunction_eq_tprod hx]

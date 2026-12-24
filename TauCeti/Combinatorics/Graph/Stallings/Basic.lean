@@ -13,26 +13,30 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Algebra.Group.End
 public import Mathlib.CategoryTheory.Category.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups read by labelled graphs
 
-A labelled Serre graph assigns inverse letters to reversed darts, so the darts labelled by a
-basis letter form an orientation. Reading the labels of closed paths at a vertex gives a
-subgroup of the free group. Based label-preserving morphisms send the accepted subgroup into
-that of the target. Moving the base vertex along a path conjugates the accepted subgroup. Every
-accepted word also has a reduced-path witness, so a labelled graph without nonempty reduced
-closed paths accepts only the identity. A path whose label is a freely reduced word is reduced.
-A graph with finitely many darts accepts a finitely generated subgroup at every vertex.
-Based labelled graphs and their morphisms form a category (`TauCeti.StallingsGraph.instCategory`).
+A labelled Serre graph assigns inverse letters to reversed darts, so the darts labelled by a basis
+letter form an orientation. Reading the labels of closed paths at a vertex gives a subgroup of the
+free group. Based label-preserving morphisms send the accepted subgroup into that of the target.
+Moving the base vertex along a path conjugates the accepted subgroup. Every accepted word also has a
+reduced-path witness, so a labelled graph without nonempty reduced closed paths accepts only the
+identity. A path whose label is a freely reduced word is reduced. A graph with finitely many darts
+accepts a finitely generated subgroup at every vertex. Based labelled graphs and their morphisms
+form a category ({forward}`TauCeti.StallingsGraph.instCategory`).
 
-The accepted subgroup is bounded by a subgroup `H` as soon as some assignment `r` of group
-elements to the vertices puts `r` of the base vertex in `H`, together with
-`r (src e) * label e * (r (tgt e))⁻¹` for one dart `e` of each reversal pair.
+The accepted subgroup is bounded by a subgroup $`H` as soon as some assignment $`r` of group
+elements to the vertices puts $`r` of the base vertex in $`H`, together with
+$`r(\operatorname{src}(e)) \cdot \operatorname{label}(e) \cdot r(\operatorname{tgt}(e))^{-1}` for
+one dart $`e` of each reversal pair.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, Sections 2–3.
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, Sections 2–3.
 -/
 
 public section
@@ -264,10 +268,10 @@ theorem mk_map_label_mem_subgroup {a : S.graph.V} (l : List S.graph.E)
   rw [← S.word_eq_map_darts, ← S.read_eq_mk_word]
   exact S.read_mem_subgroup p
 
-/-- Let `r` assign a group element to every vertex, and suppose that
-`r (src e) * label e * (r (tgt e))⁻¹` lies in a subgroup `H` for one dart `e` of each reversal
-pair. Then the reading of every path, corrected by the values of `r` at its endpoints, lies
-in `H`. -/
+/-- Let {lean}`r` assign a group element to every vertex, and suppose that
+$`r(\operatorname{src}(e)) \cdot \operatorname{label}(e) \cdot r(\operatorname{tgt}(e))^{-1}` lies
+in a subgroup {lean}`H` for one dart $`e` of each reversal pair. Then the reading of every path,
+corrected by the values of {lean}`r` at its endpoints, lies in {lean}`H`. -/
 theorem mul_read_mul_inv_mem {H : Subgroup (FreeGroup α)} (r : S.graph.V → FreeGroup α)
     {O : Set S.graph.E} (hO : ∀ e, e ∈ O ∨ S.graph.rev e ∈ O)
     (h : ∀ e ∈ O, r (S.graph.src e) * FreeGroup.mk [S.label e] * (r (S.graph.tgt e))⁻¹ ∈ H)
@@ -285,9 +289,11 @@ theorem mul_read_mul_inv_mem {H : Subgroup (FreeGroup α)} (r : S.graph.V → Fr
     rw [e.property.1, e.property.2] at he
     simpa [mul_assoc] using H.mul_mem ih he
 
-/-- A bound on the subgroup accepted at a vertex `a`: if `r a` lies in a subgroup `H`, and so
-does `r (src e) * label e * (r (tgt e))⁻¹` for one dart `e` of each reversal pair, then every
-closed path at `a` reads an element of `H`. -/
+/-- A bound on the subgroup accepted at a vertex {lean}`a`: if {lean}`r a` lies in a subgroup
+{lean}`H`, and so does
+$`r(\operatorname{src}(e)) \cdot \operatorname{label}(e) \cdot r(\operatorname{tgt}(e))^{-1}` for
+one dart $`e` of each reversal pair, then every closed path at {lean}`a` reads an element of
+{lean}`H`. -/
 theorem subgroup_le_of_forall_dart {H : Subgroup (FreeGroup α)} (r : S.graph.V → FreeGroup α)
     {O : Set S.graph.E} (hO : ∀ e, e ∈ O ∨ S.graph.rev e ∈ O)
     (h : ∀ e ∈ O, r (S.graph.src e) * FreeGroup.mk [S.label e] * (r (S.graph.tgt e))⁻¹ ∈ H)
@@ -298,7 +304,7 @@ theorem subgroup_le_of_forall_dart {H : Subgroup (FreeGroup α)} (r : S.graph.V 
     H.mul_mem (H.mul_mem (H.inv_mem ha) (S.mul_read_mul_inv_mem r hO h p)) ha
 
 open Classical in
-/-- The reading of a chosen path from `a` to `b`, or `1` when there is no such path. -/
+/-- The reading of a chosen path from {lean}`a` to {lean}`b`, or $`1` when there is no such path. -/
 private noncomputable def readTo (a b : S.graph.V) : FreeGroup α :=
   if h : Nonempty (S.graph.Path a b) then S.read h.some else 1
 
@@ -308,8 +314,8 @@ private theorem exists_read_eq_readTo {a b : S.graph.V} (h : Nonempty (S.graph.P
   split_ifs
   exact ⟨_, rfl⟩
 
-/-- The loop following the chosen path from `a` to the source of a dart reachable from `a`,
-crossing the dart, and returning along the chosen path from its target. -/
+/-- The loop following the chosen path from {lean}`a` to the source of a dart reachable from
+{lean}`a`, crossing the dart, and returning along the chosen path from its target. -/
 private noncomputable def dartLoop (a : S.graph.V)
     (e : {e : S.graph.E // Nonempty (S.graph.Path a (S.graph.src e))}) : FreeGroup α :=
   S.readTo a (S.graph.src e.val) * FreeGroup.mk [S.label e.val] * (S.readTo a (S.graph.tgt e.val))⁻¹
@@ -322,7 +328,7 @@ private theorem dartLoop_mem_subgroup (a : S.graph.V)
   refine ⟨(p.cons (S.graph.dart e.val)).comp q.reverse, ?_⟩
   simp [dartLoop, hp, hq]
 
-/-- Reading a path from `a`, conjugated by the chosen paths at its ends, is a product of dart
+/-- Reading a path from {lean}`a`, conjugated by the chosen paths at its ends, is a product of dart
 loops: the chosen paths at the intermediate vertices cancel. -/
 private theorem readTo_mul_read_mul_inv_mem_closure {a b : S.graph.V} (p : S.graph.Path a b) :
     S.readTo a a * S.read p * (S.readTo a b)⁻¹ ∈ Subgroup.closure (Set.range (S.dartLoop a)) := by
@@ -358,7 +364,7 @@ theorem subgroup_fg [Finite S.graph.E] (a : S.graph.V) : (S.subgroup a).FG :=
     ⟨_, (S.subgroup_eq_closure_range_dartLoop a).symm, Set.finite_range _⟩
 
 /-- A labelled graph with finitely many darts accepts a finitely generated group at each vertex;
-the instance form of `subgroup_fg`. -/
+the instance form of {name}`subgroup_fg`. -/
 instance instFGSubgroup [Finite S.graph.E] (a : S.graph.V) : Group.FG (S.subgroup a) :=
   (Group.fg_iff_subgroup_fg _).mpr (S.subgroup_fg a)
 
@@ -444,7 +450,8 @@ theorem subgroup_le (f : S.Hom T) : S.subgroup S.base ≤ T.subgroup T.base := b
 end Hom
 
 open CategoryTheory in
-/-- Based labelled graphs over `α` form a category, with the based label-preserving morphisms. -/
+/-- Based labelled graphs over {lean}`α` form a category, with the based label-preserving morphisms.
+-/
 instance instCategory {α : Type u} : Category (StallingsGraph.{u, v, w} α) where
   Hom := Hom
   id := Hom.id
@@ -454,13 +461,13 @@ instance instCategory {α : Type u} : Category (StallingsGraph.{u, v, w} α) whe
   assoc := Hom.comp_assoc
 
 open CategoryTheory in
-/-- The categorical identity of a based labelled graph is `StallingsGraph.Hom.id`. -/
+/-- The categorical identity of a based labelled graph is {name}`StallingsGraph.Hom.id`. -/
 @[simp]
 theorem id_eq_id (S : StallingsGraph α) : 𝟙 S = Hom.id S :=
   (rfl)
 
 open CategoryTheory in
-/-- Categorical composition of based labelled-graph morphisms is `StallingsGraph.Hom.comp`, in
+/-- Categorical composition of based labelled-graph morphisms is {name}`StallingsGraph.Hom.comp`, in
 the opposite order. -/
 @[simp]
 theorem comp_eq_comp {R S T : StallingsGraph α} (f : R ⟶ S) (g : S ⟶ T) :
@@ -469,7 +476,7 @@ theorem comp_eq_comp {R S T : StallingsGraph α} (f : R ⟶ S) (g : S ⟶ T) :
 
 open CategoryTheory in
 /-- Morphisms of based labelled graphs in the category are equal when their underlying Serre-graph
-morphisms are; the form of `StallingsGraph.Hom.ext` for `⟶`. -/
+morphisms are; the form of {name}`StallingsGraph.Hom.ext` for {lean}`S ⟶ T`. -/
 @[ext]
 theorem hom_ext {S T : StallingsGraph α} {f g : S ⟶ T} (h : f.graphHom = g.graphHom) :
     f = g :=

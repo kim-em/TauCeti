@@ -9,39 +9,46 @@ public import TauCeti.Combinatorics.CoboundaryExpansion.CrossDegree.Basic
 import Mathlib.Basic.Real.Pointwise
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attainment, coboundary characterization, and invariance for cross-degree pair costs
 
-This file develops equal-degree rescaling, degree-`2` gauge invariance, attainment, and
-non-coboundary lower bounds for cross-degree pair sums on `Finset (V × V)`:
+This file develops equal-degree rescaling, degree-$`2` gauge invariance, attainment, and
+non-coboundary lower bounds for cross-degree pair sums on {forward_lean}`Finset (V × V)`:
 
-* **Equal-degree `movedNorm` rescaling and upper bounds**
-  (`Finset.mul_sum_distErr_mul_inv_eq_sum_movedNorm`,
-  `Finset.mul_ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm`, and
-  `Finset.ciInf₂_sum_distErr_mul_inv_le_ciInf_sum_movedNorm_div`): in equal degree `n`,
-  multiplying the cross-degree cost (or its gauge infimum) by `n` recovers the `movedNorm (Fin n)`
-  gauge cost, so for `2 ≤ n` the cross-degree gauge infimum over `m + 2 ≥ 2` is at most `1 / n`
-  times the equal-degree `movedNorm` gauge infimum.
-* **Global gauge invariance in degree `2`** (`Finset.ciInf₂_sum_distErr_inv_mul_mul_two`):
-  transforming a degree-`2` assignment by a degree-`2` vertex gauge preserves the global
-  cross-degree infimum over all `m + 2 ≥ 2`.
-* **Attainment across infinitely many gauge degrees** (`Finset.exists_eq_ciInf_sum_distErr_mul_inv`
-  and `Finset.exists_eq_ciInf₂_sum_distErr_mul_inv`): on any finite edge set `E : Finset (V × V)`
-  over an arbitrary (possibly infinite) vertex type `V`, both the fixed-degree infimum and the
-  two-parameter infimum over all degrees `m + 2 ≥ 2` are attained.
-* **Uniform `1 / (n + 1)` non-coboundary gap and coboundary characterization**
-  (`Finset.one_div_add_one_le_sum_distErr_mul_inv_of_not_exists` and
-  `Finset.ciInf₂_sum_distErr_mul_inv_eq_zero_iff`): if `α` is not a coboundary on `E`, every gauge
-  of every degree `m : ℕ` incurs cost at least `1 / (n + 1)`; hence for `2 ≤ n`, the cross-degree
-  infimum vanishes if and only if `α` is an equal-degree coboundary on `E`.
+* *Equal-degree {name}`Equiv.Perm.movedNorm` rescaling and upper bounds*
+  ({forward}`Finset.mul_sum_distErr_mul_inv_eq_sum_movedNorm`,
+  {forward}`Finset.mul_ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm`, and
+  {forward}`Finset.ciInf₂_sum_distErr_mul_inv_le_ciInf_sum_movedNorm_div`): in equal degree $`n`,
+  multiplying the cross-degree cost (or its gauge infimum) by $`n` recovers the
+  {name (full := Equiv.Perm.movedNorm)}`movedNorm` on $`\operatorname{Fin}(n)` gauge cost, so for
+  $`2 \le n` the cross-degree gauge infimum over $`m + 2 \ge 2` is at most $`1 / n` times the
+  equal-degree {name}`Equiv.Perm.movedNorm` gauge infimum.
+* *Global gauge invariance in degree $`2`* ({forward}`Finset.ciInf₂_sum_distErr_inv_mul_mul_two`):
+  transforming a degree-$`2` assignment by a degree-$`2` vertex gauge preserves the global
+  cross-degree infimum over all $`m + 2 \ge 2`.
+* *Attainment across infinitely many gauge degrees*
+  ({forward}`Finset.exists_eq_ciInf_sum_distErr_mul_inv` and
+  {forward}`Finset.exists_eq_ciInf₂_sum_distErr_mul_inv`): on any finite edge set
+  {forward_lean (ns := Finset)}`(E : Finset (V × V))` over an arbitrary (possibly infinite) vertex
+  type $`V`, both the fixed-degree infimum and the two-parameter infimum over all degrees
+  $`m + 2 \ge 2` are attained.
+* *Uniform $`1 / (n + 1)` non-coboundary gap and coboundary characterization*
+  ({forward}`Finset.one_div_add_one_le_sum_distErr_mul_inv_of_not_exists` and
+  {forward}`Finset.ciInf₂_sum_distErr_mul_inv_eq_zero_iff`): if $`\alpha` is not a coboundary on
+  $`E`, every gauge of every degree $`m : \mathbb{N}` incurs cost at least $`1 / (n + 1)`; hence for
+  $`2 \le n`, the cross-degree infimum vanishes if and only if $`\alpha` is an equal-degree
+  coboundary on $`E`.
 
 ## References
 
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Adv. Math. 463 (2025), 110117, §2.2,
   equations (2.8)–(2.9) and the display after (2.9), pp. 6–7.
-* J. Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*,
+* J. Beasley, _The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4_,
   version 7, Zenodo, doi:10.5281/zenodo.23245792, Section 2 and Proposition 10.
 -/
 
@@ -85,8 +92,9 @@ theorem ciInf₂_sum_distErr_mul_inv_nonneg (E : Finset (V × V)) (α : V → V 
 
 /-! ### Equal-degree moved-norm normalization and upper bounds -/
 
-/-- Multiplying the equal-degree cross-degree pair cost over `E` by the degree `n` recovers the
-`movedNorm (Fin n)` gauge cost, for every `n : ℕ` including `n = 0`. -/
+/-- Multiplying the equal-degree cross-degree pair cost over {lean}`E` by the degree {lean}`n`
+recovers the {lean}`movedNorm (Fin n)` gauge cost, for every $`n : \mathbb{N}` including $`n = 0`.
+-/
 theorem mul_sum_distErr_mul_inv_eq_sum_movedNorm (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin n)) :
     (n : ℝ) * (∑ e ∈ E, distErr (α e.1 e.2) (β e.1 * (β e.2)⁻¹)) =
@@ -94,8 +102,8 @@ theorem mul_sum_distErr_mul_inv_eq_sum_movedNorm (E : Finset (V × V))
   rw [mul_sum]
   exact sum_congr rfl fun e _ => mul_distErr_mul_inv_eq_movedNorm (α e.1 e.2) (β e.1) (β e.2)
 
-/-- In equal nonzero degree `n`, the cross-degree pair cost over `E` equals the `movedNorm (Fin n)`
-gauge cost divided by `n`. -/
+/-- In equal nonzero degree {lean}`n`, the cross-degree pair cost over {lean}`E` equals the
+{lean}`movedNorm (Fin n)` gauge cost divided by {lean}`n`. -/
 theorem sum_distErr_mul_inv_eq_sum_movedNorm_div [NeZero n] (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin n)) :
     (∑ e ∈ E, distErr (α e.1 e.2) (β e.1 * (β e.2)⁻¹)) =
@@ -103,8 +111,8 @@ theorem sum_distErr_mul_inv_eq_sum_movedNorm_div [NeZero n] (E : Finset (V × V)
   have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
   rw [eq_div_iff hn, mul_comm, E.mul_sum_distErr_mul_inv_eq_sum_movedNorm]
 
-/-- Multiplying the equal-degree cross-degree gauge-cost infimum over `E` by `n` recovers the
-`movedNorm (Fin n)` gauge-cost infimum, for every `n : ℕ`. -/
+/-- Multiplying the equal-degree cross-degree gauge-cost infimum over {lean}`E` by {lean}`n`
+recovers the {lean}`movedNorm (Fin n)` gauge-cost infimum, for every $`n : \mathbb{N}`. -/
 theorem mul_ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) :
     (n : ℝ) * (⨅ β : V → Perm (Fin n), ∑ e ∈ E, distErr (α e.1 e.2) (β e.1 * (β e.2)⁻¹)) =
@@ -112,8 +120,8 @@ theorem mul_ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm (E : Finset (V × V
   rw [Real.mul_iInf_of_nonneg (Nat.cast_nonneg n)]
   exact iInf_congr (E.mul_sum_distErr_mul_inv_eq_sum_movedNorm α)
 
-/-- In equal nonzero degree `n`, the cross-degree gauge-cost infimum equals the `movedNorm (Fin n)`
-gauge-cost infimum divided by `n`. -/
+/-- In equal nonzero degree {lean}`n`, the cross-degree gauge-cost infimum equals the
+{lean}`movedNorm (Fin n)` gauge-cost infimum divided by {lean}`n`. -/
 theorem ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm_div [NeZero n] (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) :
     (⨅ β : V → Perm (Fin n), ∑ e ∈ E, distErr (α e.1 e.2) (β e.1 * (β e.2)⁻¹)) =
@@ -121,8 +129,8 @@ theorem ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm_div [NeZero n] (E : Fin
   have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
   rw [eq_div_iff hn, mul_comm, E.mul_ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm]
 
-/-- When `2 ≤ n`, restricting gauges to equal degree `n` bounds the global cross-degree gauge-cost
-infimum over `m + 2 ≥ 2` above by the equal-degree `distErr` infimum. -/
+/-- When $`2 \le n`, restricting gauges to equal degree {lean}`n` bounds the global cross-degree
+gauge-cost infimum over $`m + 2 \ge 2` above by the equal-degree {name}`distErr` infimum. -/
 theorem ciInf₂_sum_distErr_mul_inv_le_ciInf_of_le (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (hn : 2 ≤ n) :
     (⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -131,8 +139,8 @@ theorem ciInf₂_sum_distErr_mul_inv_le_ciInf_of_le (E : Finset (V × V))
   rcases Nat.exists_eq_add_of_le' hn with ⟨k, rfl⟩
   exact ciInf_le (E.bddBelow_range_ciInf_sum_distErr_mul_inv α) k
 
-/-- When `2 ≤ n`, the global cross-degree gauge-cost infimum over `m + 2 ≥ 2` is at most `1 / n`
-times the equal-degree `movedNorm (Fin n)` gauge-cost infimum. -/
+/-- When $`2 \le n`, the global cross-degree gauge-cost infimum over $`m + 2 \ge 2` is at most
+$`1 / n` times the equal-degree {lean}`movedNorm (Fin n)` gauge-cost infimum. -/
 theorem ciInf₂_sum_distErr_mul_inv_le_ciInf_sum_movedNorm_div (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (hn : 2 ≤ n) :
     (⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -143,8 +151,8 @@ theorem ciInf₂_sum_distErr_mul_inv_le_ciInf_sum_movedNorm_div (E : Finset (V �
   exact (E.ciInf₂_sum_distErr_mul_inv_le_ciInf_of_le α hn).trans_eq
     (E.ciInf_sum_distErr_mul_inv_eq_ciInf_sum_movedNorm_div α)
 
-/-- Transforming a degree-`2` edge assignment by a degree-`2` vertex gauge `γ` preserves the global
-cross-degree gauge-cost infimum over all gauge degrees `m + 2 ≥ 2`. -/
+/-- Transforming a degree-$`2` edge assignment by a degree-$`2` vertex gauge {lean}`γ` preserves the
+global cross-degree gauge-cost infimum over all gauge degrees $`m + 2 \ge 2`. -/
 theorem ciInf₂_sum_distErr_inv_mul_mul_two (E : Finset (V × V))
     (α : V → V → Perm (Fin 2)) (γ : V → Perm (Fin 2)) :
     (⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -155,8 +163,8 @@ theorem ciInf₂_sum_distErr_inv_mul_mul_two (E : Finset (V × V))
 
 /-! ### Attainment and non-coboundary lower bounds -/
 
-/-- On any finite edge set `E` over an arbitrary vertex type `V`, the fixed-degree cross-degree
-pair-cost infimum over `β : V → Perm (Fin m)` is attained. -/
+/-- On any finite edge set {lean}`E` over an arbitrary vertex type {lean}`V`, the fixed-degree
+cross-degree pair-cost infimum over $`\beta` in {lean}`V → Perm (Fin m)` is attained. -/
 theorem exists_eq_ciInf_sum_distErr_mul_inv (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (m : ℕ) :
     ∃ β : V → Perm (Fin m),
@@ -174,9 +182,9 @@ theorem exists_eq_ciInf_sum_distErr_mul_inv (E : Finset (V × V))
   obtain ⟨β, hβ⟩ := (Set.range_nonempty f).csInf_mem (S.finite_toSet.subset hsub)
   exact ⟨β, hβ⟩
 
-/-- Degree-cutoff helper: because total agreements are at most `#E * n` while `max n (m + 2)` grows
-with `m`, there is a finite degree bound `M` below which every cross-degree pair cost can be matched
-or improved. -/
+/-- Degree-cutoff helper: because total agreements are at most {lean}`#E * n` while
+{forward_lean}`max n (m + 2)` grows with $`m`, there is a finite degree bound $`M` below which every
+cross-degree pair cost can be matched or improved. -/
 private theorem exists_cutoff_sum_distErr_mul_inv (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) :
     ∃ M : ℕ, ∀ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -223,8 +231,9 @@ private theorem exists_cutoff_sum_distErr_mul_inv (E : Finset (V × V))
       E.sum_distErr_eq_card_sub_div (fun e => α e.1 e.2) (fun e => β e.1 * (β e.2)⁻¹), h0, hm]
     simp
 
-/-- On any finite edge set `E` over an arbitrary vertex type `V`, the cross-degree gauge-cost
-infimum over all gauge degrees `m + 2 ≥ 2` and all gauges `β : V → Perm (Fin (m + 2))` is attained.
+/-- On any finite edge set {lean}`E` over an arbitrary vertex type {lean}`V`, the cross-degree
+gauge-cost infimum over all gauge degrees $`m + 2 \ge 2` and all gauges
+$`\beta : V \to \operatorname{Perm}(\operatorname{Fin}(m + 2))` is attained.
 -/
 theorem exists_eq_ciInf₂_sum_distErr_mul_inv (E : Finset (V × V)) (α : V → V → Perm (Fin n)) :
     ∃ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -245,8 +254,9 @@ theorem exists_eq_ciInf₂_sum_distErr_mul_inv (E : Finset (V × V)) (α : V →
       (ciInf_le (E.bddBelow_range_sum_distErr_mul_inv α (m₁ + 2)) β₁))).trans hle
   · exact (ciInf_le (E.bddBelow_range_ciInf_sum_distErr_mul_inv α) m₀).trans_eq hβ₀.symm
 
-/-- If `α : V → V → Perm (Fin n)` is not an equal-degree coboundary on `E`, then every vertex gauge
-`β : V → Perm (Fin m)` of every degree `m : ℕ` has cross-degree pair cost at least `1 / (n + 1)`. -/
+/-- If {lean}`α : V → V → Perm (Fin n)` is not an equal-degree coboundary on {lean}`E`, then every
+vertex gauge {lean}`β : V → Perm (Fin m)` of every degree $`m : \mathbb{N}` has cross-degree pair
+cost at least $`1 / (n + 1)`. -/
 theorem one_div_add_one_le_sum_distErr_mul_inv_of_not_exists (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (β : V → Perm (Fin m))
     (hncob : ¬ ∃ γ : V → Perm (Fin n), ∀ e ∈ E, α e.1 e.2 = γ e.1 * (γ e.2)⁻¹) :
@@ -286,8 +296,8 @@ theorem one_div_add_one_le_sum_distErr_mul_inv_of_not_exists (E : Finset (V × V
       (single_le_sum (f := fun e => distErr (α e.1 e.2) (β e.1 * (β e.2)⁻¹))
         (fun _ _ => distErr_nonneg _ _) he₀)
 
-/-- If `α : V → V → Perm (Fin n)` is not an equal-degree coboundary on `E`, then its cross-degree
-gauge-cost infimum over all degrees `m + 2 ≥ 2` is at least `1 / (n + 1)`. -/
+/-- If {lean}`α : V → V → Perm (Fin n)` is not an equal-degree coboundary on {lean}`E`, then its
+cross-degree gauge-cost infimum over all degrees $`m + 2 \ge 2` is at least $`1 / (n + 1)`. -/
 theorem one_div_add_one_le_ciInf₂_sum_distErr_mul_inv_of_not_exists (E : Finset (V × V))
     (α : V → V → Perm (Fin n))
     (hncob : ¬ ∃ γ : V → Perm (Fin n), ∀ e ∈ E, α e.1 e.2 = γ e.1 * (γ e.2)⁻¹) :
@@ -297,10 +307,10 @@ theorem one_div_add_one_le_ciInf₂_sum_distErr_mul_inv_of_not_exists (E : Finse
   le_ciInf fun _ => le_ciInf fun β =>
     E.one_div_add_one_le_sum_distErr_mul_inv_of_not_exists α β hncob
 
-/-- For `2 ≤ n`, the cross-degree gauge-cost infimum over all gauge degrees `m + 2 ≥ 2` vanishes if
-and only if `α` is an equal-degree coboundary on `E`. The hypothesis `2 ≤ n` is sharp: for `n ≤ 1`,
-every assignment is a coboundary, whereas on any nonempty `E` every gauge of degree `m + 2 ≥ 2` has
-strictly positive distance with errors. -/
+/-- For $`2 \le n`, the cross-degree gauge-cost infimum over all gauge degrees $`m + 2 \ge 2`
+vanishes if and only if {lean}`α` is an equal-degree coboundary on {lean}`E`. The hypothesis
+$`2 \le n` is sharp: for $`n \le 1`, every assignment is a coboundary, whereas on any nonempty
+{lean}`E` every gauge of degree $`m + 2 \ge 2` has strictly positive distance with errors. -/
 theorem ciInf₂_sum_distErr_mul_inv_eq_zero_iff (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (hn : 2 ≤ n) :
     (⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))),
@@ -321,8 +331,8 @@ theorem ciInf₂_sum_distErr_mul_inv_eq_zero_iff (E : Finset (V × V))
       (hle.trans ((ciInf_le (E.bddBelow_range_sum_distErr_mul_inv α n) β).trans_eq hβ0))
       (E.ciInf₂_sum_distErr_mul_inv_nonneg α)
 
-/-- For `2 ≤ n`, the cross-degree gauge-cost infimum over all gauge degrees `m + 2 ≥ 2` is strictly
-positive if and only if `α` is not an equal-degree coboundary on `E`. -/
+/-- For $`2 \le n`, the cross-degree gauge-cost infimum over all gauge degrees $`m + 2 \ge 2` is
+strictly positive if and only if {lean}`α` is not an equal-degree coboundary on {lean}`E`. -/
 theorem ciInf₂_sum_distErr_mul_inv_pos_iff (E : Finset (V × V))
     (α : V → V → Perm (Fin n)) (hn : 2 ≤ n) :
     0 < (⨅ (m : ℕ) (β : V → Perm (Fin (m + 2))),

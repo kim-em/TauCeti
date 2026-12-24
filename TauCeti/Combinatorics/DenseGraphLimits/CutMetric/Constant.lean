@@ -7,40 +7,52 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.AEEqFun.Basic
 import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut distance to a constant graphon
 
 The cut distance is an infimum over couplings, and in general no single coupling attains it. Against
-a **constant** graphon the infimum is trivial: the overlaid difference only reads the other graphon
+a *constant* graphon the infimum is trivial: the overlaid difference only reads the other graphon
 through its own coordinate, so every coupling contributes the same value, and
 
-`δ□(U, p) = ‖U - p‖□`,
+$`\delta_\square(U, p) = \|U - p\|_\square`,
 
-the cut norm of `U - p` on the carrier of `U`, whatever the carrier of the constant graphon is
-(`cutDist_const_right`). In particular two constant graphons are at cut distance `|p - q|`
-(`cutDist_const_const`).
+the cut norm of $`U - p` on the carrier of $`U`, whatever the carrier of the constant graphon is
+({forward (full := TauCeti.DenseGraphLimits.cutDist_const_right)}`cutDist_const_right`). In
+particular two constant graphons are at cut distance $`|p - q|`
+({forward (full := TauCeti.DenseGraphLimits.cutDist_const_const)}`cutDist_const_const`).
 
-A graphon on a **point mass** `(Ω, δ_b)` is almost everywhere the constant graphon at its value at
-`(b, b)` (`Graphon.ae_eq_const_of_dirac`), so the same formula computes the cut distance to it
-(`cutDist_dirac_right`), and two point-mass graphons are at cut distance `|U a a - W b b|`
-(`cutDist_dirac_dirac`).
+A graphon on a *point mass* $`(\Omega, \delta_b)` is almost everywhere the constant graphon at its
+value at $`(b, b)`
+({name (full := TauCeti.DenseGraphLimits.Graphon.ae_eq_const_of_dirac)}`Graphon.ae_eq_const_of_dirac`),
+so the same formula computes the cut distance to it
+({forward (full := TauCeti.DenseGraphLimits.cutDist_dirac_right)}`cutDist_dirac_right`), and two
+point-mass graphons are at cut distance $`|U(a, a) - W(b, b)|`
+({forward (full := TauCeti.DenseGraphLimits.cutDist_dirac_dirac)}`cutDist_dirac_dirac`).
 
 These are the cases where the cut distance can be evaluated exactly on atomic carriers, which makes
 them the reference values for checking any other description of the cut distance there.
 
 ## Main results
 
-* `cutDist_const_right`, `cutDist_const_left` — the cut distance to a constant graphon on an
-  arbitrary probability carrier is the cut norm of the difference with that constant;
-* `cutDist_const_const` — two constant graphons are at cut distance `|p - q|`;
-* `cutDist_dirac_right`, `cutDist_dirac_left`, `cutDist_dirac_dirac` — the corresponding values
-  for graphons on point masses.
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_const_right)}`cutDist_const_right`,
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_const_left)}`cutDist_const_left` — the cut
+  distance to a constant graphon on an arbitrary probability carrier is the cut norm of the
+  difference with that constant;
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_const_const)}`cutDist_const_const` — two
+  constant graphons are at cut distance $`|p - q|`;
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_dirac_right)}`cutDist_dirac_right`,
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_dirac_left)}`cutDist_dirac_left`,
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_dirac_dirac)}`cutDist_dirac_dirac` — the
+  corresponding values for graphons on point masses.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §8.2.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §8.2.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §6.
 -/
 
@@ -59,12 +71,13 @@ namespace DenseGraphLimits
 variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
 variable {μ₁ : Measure Ω₁} {μ₂ : Measure Ω₂} [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
 
-/-- **The cut distance to a constant graphon is a cut norm.** For a graphon `U` on `(Ω₁, μ₁)` and
-the constant graphon `p` on an arbitrary probability carrier `(Ω₂, μ₂)`,
-`δ□(U, p) = ‖U - p‖□`, the cut norm being taken on `(Ω₁, μ₁)`.
+/-- *The cut distance to a constant graphon is a cut norm.* For a graphon {lean}`U` on
+$`(\Omega_1, \mu_1)` and the constant graphon {lean}`p` on an arbitrary probability carrier
+$`(\Omega_2, \mu_2)`, $`\delta_\square(U, p) = \|U - p\|_\square`, the cut norm being taken on
+$`(\Omega_1, \mu_1)`.
 
 No coupling does better than another here: along any coupling the overlaid difference is the
-pullback of `U - p` along the first coordinate, so every coupling contributes this same value. -/
+pullback of $`U - p` along the first coordinate, so every coupling contributes this same value. -/
 theorem cutDist_const_right (U : Graphon Ω₁ μ₁) (p : I) :
     cutDist U (Graphon.const μ₂ p) =
       cutNorm μ₁ (U.toSymmKernel - (Graphon.const μ₁ p).toSymmKernel) := by
@@ -82,36 +95,38 @@ theorem cutDist_const_right (U : Graphon Ω₁ μ₁) (p : I) :
   exact le_antisymm ((cutDist_le U _ hprod).trans_eq (hval _ hprod))
     (le_cutDist U _ fun π hπ => (hval π hπ).ge)
 
-/-- **The cut distance from a constant graphon is a cut norm**: `δ□(p, W) = ‖p - W‖□`, the cut
-norm being taken on the carrier of `W`, for an arbitrary probability carrier of the constant
-graphon. This is `cutDist_const_right` by symmetry. -/
+/-- *The cut distance from a constant graphon is a cut norm*:
+$`\delta_\square(p, W) = \|p - W\|_\square`, the cut norm being taken on the carrier of {lean}`W`,
+for an arbitrary probability carrier of the constant graphon. This is {name}`cutDist_const_right` by
+symmetry. -/
 theorem cutDist_const_left (p : I) (W : Graphon Ω₂ μ₂) :
     cutDist (Graphon.const μ₁ p) W =
       cutNorm μ₂ ((Graphon.const μ₂ p).toSymmKernel - W.toSymmKernel) := by
   rw [cutDist_comm, cutDist_const_right, cutNorm_sub_rev]
 
-/-- **Two constant graphons are at cut distance `|p - q|`**, on arbitrary probability carriers. -/
+/-- *Two constant graphons are at cut distance $`|p - q|`*, on arbitrary probability carriers. -/
 @[simp]
 theorem cutDist_const_const (p q : I) :
     cutDist (Graphon.const μ₁ p) (Graphon.const μ₂ q) = |(p : ℝ) - q| := by
   rw [cutDist_const_right]
   exact cutNorm_eq_abs_of_forall_eq μ₁ fun x y => by simp
 
-/-- **The cut distance to a graphon on a point mass** `(Ω₂, δ_b)` is the cut norm of the difference
-with the constant `W b b`, taken on the carrier of the other graphon. -/
+/-- *The cut distance to a graphon on a point mass* $`(\Omega_2, \delta_b)` is the cut norm of the
+difference with the constant {lean}`W b b`, taken on the carrier of the other graphon. -/
 theorem cutDist_dirac_right {b : Ω₂} (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ (Measure.dirac b)) :
     cutDist U W =
       cutNorm μ₁ (U.toSymmKernel - (Graphon.const μ₁ ⟨W b b, W.mem_Icc b b⟩).toSymmKernel) := by
   rw [cutDist_congr_ae_right W.ae_eq_const_of_dirac, cutDist_const_right]
 
-/-- **The cut distance from a graphon on a point mass** `(Ω₁, δ_a)` is the cut norm of the
-difference of the constant `U a a` with the other graphon, taken on the carrier of that graphon. -/
+/-- *The cut distance from a graphon on a point mass* $`(\Omega_1, \delta_a)` is the cut norm of the
+difference of the constant {lean}`U a a` with the other graphon, taken on the carrier of that
+graphon. -/
 theorem cutDist_dirac_left {a : Ω₁} (U : Graphon Ω₁ (Measure.dirac a)) (W : Graphon Ω₂ μ₂) :
     cutDist U W =
       cutNorm μ₂ ((Graphon.const μ₂ ⟨U a a, U.mem_Icc a a⟩).toSymmKernel - W.toSymmKernel) := by
   rw [cutDist_congr_ae_left U.ae_eq_const_of_dirac, cutDist_const_left]
 
-/-- **Two graphons on point masses are at cut distance `|U a a - W b b|`.** -/
+/-- *Two graphons on point masses are at cut distance {lean}`|U a a - W b b|`.* -/
 @[simp]
 theorem cutDist_dirac_dirac {a : Ω₁} {b : Ω₂} (U : Graphon Ω₁ (Measure.dirac a))
     (W : Graphon Ω₂ (Measure.dirac b)) : cutDist U W = |U a a - W b b| := by

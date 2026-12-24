@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # The graph traced by a multigraph walk
 
@@ -19,8 +21,10 @@ types, so it can be compared directly with the ambient graph and combined with o
 The construction records an isolated vertex for a zero-length walk, including when that vertex is
 not an actual vertex of the ambient graph.
 
-The interface follows Mathlib's `SimpleGraph.Walk.toSubgraph`, adapted to Mathlib's multigraph
-representation in which a subgraph is itself a `Graph` and parallel edges retain their identities.
+The interface follows Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph")}`SimpleGraph.Walk.toSubgraph`,
+adapted to Mathlib's multigraph representation in which a subgraph is itself a {name}`Graph` and
+parallel edges retain their identities.
 -/
 
 public section

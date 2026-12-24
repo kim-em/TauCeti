@@ -14,55 +14,71 @@ import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.LittlewoodRichard
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 import TauCeti.RepresentationTheory.FDRep.DirectSum
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.LittlewoodRichardson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-product multiplicities, Schur expansions, and invariants via integer hives
 
 Combining the object-level hive-to-Littlewood–Richardson equivalence of
-`TauCeti.Combinatorics.Hive.LittlewoodRichardson` with Stembridge's Littlewood–Richardson rule for
-Schur polynomials (`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`) and the
-rational Weyl-module decomposition (`TauCeti.nonempty_equiv_tprod_rationalWeylRep`), this file
+{module}`TauCeti.Combinatorics.Hive.LittlewoodRichardson` with Stembridge's Littlewood–Richardson
+rule for Schur polynomials
+({name}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`) and the rational
+Weyl-module decomposition ({name}`TauCeti.nonempty_equiv_tprod_rationalWeylRep`), this file
 identifies integer hive counts with tensor-product multiplicities and invariant dimensions of
-`GL n ℂ`:
+$`\operatorname{GL} n \mathbb{C}`:
 
-* **Schur-polynomial expansion** (`TauCeti.Hive.schur_mul_eq_finsum_hiveCount`): for polynomial
-  dominant weights `λ, μ` of `GL n` and any commutative semiring `R`, the product
-  `s_λ · s_μ` in `n` variables expands as the finitely supported sum
-  `∑ᶠ γ : DominantWeight n, (hiveCount (productBoundary λ μ γ) : R) • s_γ`. In strictly more than
-  `n` variables this fails (`TauCeti.Hive.schur_mul_two_vars_ne_finsum_hiveCount_one`), since the
-  rank-`n` hive model suppresses shapes with more than `n` rows.
-* **Intertwiner multiplicity** (`TauCeti.Hive.finrank_hom_eq_hiveCount`): for arbitrary signed
-  dominant weights `λ, μ, γ` of `GL n ℂ`, the complex dimension of the intertwiner space
-  `rationalWeylFDRep ℂ n γ ⟶ rationalWeylFDRep ℂ n λ ⊗ rationalWeylFDRep ℂ n μ` in
-  `FDRep ℂ (GL (Fin n) ℂ)` equals `hiveCount (productBoundary λ μ γ)`.
-* **Input symmetry** (`TauCeti.Hive.hiveCount_comm`): `hiveCount (productBoundary λ μ γ) =
-  hiveCount (productBoundary μ λ γ)`, read directly from the braiding of `FDRep ℂ (GL (Fin n) ℂ)`.
-* **Trilinear invariants** (`TauCeti.Hive.finrank_invariants_eq_hiveCount`): for arbitrary signed
-  dominant weights `λ, μ, ν` of `GL n ℂ`, the invariant dimension
-  `dim_ℂ Hom(𝟙_, V_λ ⊗ V_μ ⊗ V_ν)` equals the cyclic hive count `hiveCount ![λ.val, μ.val, ν.val]`.
+* *Schur-polynomial expansion* ({forward}`TauCeti.Hive.schur_mul_eq_finsum_hiveCount`): for
+  polynomial dominant weights $`\lambda, \mu` of $`\operatorname{GL} n` and any commutative semiring
+  $`R`, the product $`s_{\lambda} \cdot s_{\mu}` in $`n` variables expands as the finitely supported
+  sum
+  $`\sum^{f}_{\gamma : \operatorname{DominantWeight}(n)} (\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma)) : R) \cdot s_{\gamma}`.
+  In strictly more than $`n` variables this fails
+  ({forward}`TauCeti.Hive.schur_mul_two_vars_ne_finsum_hiveCount_one`), since the rank-$`n` hive
+  model suppresses shapes with more than $`n` rows.
+* *Intertwiner multiplicity* ({forward}`TauCeti.Hive.finrank_hom_eq_hiveCount`): for arbitrary
+  signed dominant weights $`\lambda, \mu, \gamma` of $`\operatorname{GL} n \mathbb{C}`, the complex
+  dimension of the intertwiner space
+  $`\operatorname{rationalWeylFDRep}(\mathbb{C}, n, \gamma) \longrightarrow \operatorname{rationalWeylFDRep}(\mathbb{C}, n, \lambda) \otimes \operatorname{rationalWeylFDRep}(\mathbb{C}, n, \mu)`
+  in {forward_lean}`FDRep ℂ (GL (Fin n) ℂ)` equals
+  $`\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma))`.
+* *Input symmetry* ({forward}`TauCeti.Hive.hiveCount_comm`):
+  $`\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma)) = \operatorname{hiveCount}(\operatorname{productBoundary}(\mu, \lambda, \gamma))`,
+  read directly from the braiding of {forward_lean}`FDRep ℂ (GL (Fin n) ℂ)`.
+* *Trilinear invariants* ({forward}`TauCeti.Hive.finrank_invariants_eq_hiveCount`): for arbitrary
+  signed dominant weights $`\lambda, \mu, \nu` of $`\operatorname{GL} n \mathbb{C}`, the invariant
+  dimension $`\dim_{\mathbb{C}} \operatorname{Hom}(𝟙, V_{\lambda} \otimes V_{\mu} \otimes V_{\nu})`
+  equals the cyclic hive count $`\operatorname{hiveCount}([\lambda, \mu, \nu])`.
 
 ## Main results
 
-* `TauCeti.Hive.schur_mul_eq_finsum_hiveCount`: finite-alphabet Schur-polynomial expansion with
-  `hiveCount` coefficients.
-* `TauCeti.Hive.finrank_hom_eq_hiveCount`: Hom-space dimension between rational Weyl modules equals
-  `hiveCount (productBoundary lam μ γ)`.
-* `TauCeti.Hive.hiveCount_comm`: symmetry of `hiveCount (productBoundary l m p)` in `l` and `m`.
-* `TauCeti.Hive.finrank_invariants_eq_hiveCount`: dimension of `GL n ℂ`-invariants in
-  `V_lam ⊗ V_μ ⊗ V_ν` equals `hiveCount ![lam.val, μ.val, ν.val]`.
-* `TauCeti.Hive.finrank_hom_two_std_std`, `TauCeti.Hive.finrank_invariants_two_std_checks`,
-  `TauCeti.Hive.finrank_hom_three_two_one_two_one_three_two_one`,
-  `TauCeti.Hive.finrank_hom_rank_one`, `TauCeti.Hive.finrank_hom_rank_zero`,
-  `TauCeti.Hive.finrank_invariants_rank_zero`, and
-  `TauCeti.Hive.schur_mul_two_vars_ne_finsum_hiveCount_one`: concrete rank-`0`, rank-`1`,
-  rank-`2`, and rank-`3` representation-theoretic and sharpness checks.
+* {forward}`TauCeti.Hive.schur_mul_eq_finsum_hiveCount`: finite-alphabet Schur-polynomial expansion
+  with {forward_lean (ns := TauCeti.Hive)}`hiveCount` coefficients.
+* {forward}`TauCeti.Hive.finrank_hom_eq_hiveCount`: Hom-space dimension between rational Weyl
+  modules equals
+  $`\operatorname{hiveCount}(\operatorname{productBoundary}(\mathit{lam}, \mu, \gamma))`.
+* {forward}`TauCeti.Hive.hiveCount_comm`: symmetry of
+  {forward_lean (ns := TauCeti.Hive)}`hiveCount (productBoundary l m p)` in $`l` and $`m`.
+* {forward}`TauCeti.Hive.finrank_invariants_eq_hiveCount`: dimension of
+  $`\operatorname{GL} n \mathbb{C}`-invariants in
+  $`V_{\mathit{lam}} \otimes V_{\mu} \otimes V_{\nu}` equals
+  $`\operatorname{hiveCount}([\mathit{lam}, \mu, \nu])`.
+* {forward}`TauCeti.Hive.finrank_hom_two_std_std`,
+  {forward}`TauCeti.Hive.finrank_invariants_two_std_checks`,
+  {forward}`TauCeti.Hive.finrank_hom_three_two_one_two_one_three_two_one`,
+  {forward}`TauCeti.Hive.finrank_hom_rank_one`, {forward}`TauCeti.Hive.finrank_hom_rank_zero`,
+  {forward}`TauCeti.Hive.finrank_invariants_rank_zero`, and
+  {forward}`TauCeti.Hive.schur_mul_two_vars_ne_finsum_hiveCount_one`: concrete rank-$`0`, rank-$`1`,
+  rank-$`2`, and rank-$`3` representation-theoretic and sharpness checks.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of `GL_n(ℂ)` tensor products I: Proof of the
-  saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, Theorem 4 and Appendix 2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\operatorname{GL}_n(\mathbb{C})` tensor products
+  I: Proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, Theorem 4 and
+  Appendix 2.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using the
-  octahedron recurrence*, Electron. J. Combin. **11** (2004), Research Paper 61, Theorem 1.
+  octahedron recurrence*, Electron. J. Combin. *11* (2004), Research Paper 61, Theorem 1.
 -/
 
 public section
@@ -73,11 +89,12 @@ namespace TauCeti.Hive
 
 /-! ### Finite-alphabet Schur-polynomial expansion -/
 
-/-- **The hive model of the Littlewood–Richardson rule for Schur polynomials**: for polynomial
-dominant weights `λ` and `μ` of `GL n` and any commutative semiring `R`, the product `s_λ · s_μ` in
-`n` variables expands over all dominant weights `γ` of `GL n` with coefficients
-`hiveCount (productBoundary λ μ γ)`. Non-polynomial weights `γ` have hive count zero, and only
-finitely many `γ` contribute. -/
+/-- *The hive model of the Littlewood–Richardson rule for Schur polynomials*: for polynomial
+dominant weights $`\lambda` and {lean}`μ` of $`\operatorname{GL} n` and any commutative semiring
+{lean}`R`, the product $`s_{\lambda} \cdot s_{\mu}` in {lean}`n` variables expands over all dominant
+weights $`\gamma` of $`\operatorname{GL} n` with coefficients
+$`\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma))`. Non-polynomial
+weights $`\gamma` have hive count zero, and only finitely many $`\gamma` contribute. -/
 theorem schur_mul_eq_finsum_hiveCount {n : ℕ} {R : Type*} [CommSemiring R]
     (lam μ : DominantWeight n) (hl : lam.IsPolynomial) (hm : μ.IsPolynomial) :
     diagramSchurPoly n R lam.shape * diagramSchurPoly n R μ.shape =
@@ -129,7 +146,7 @@ private theorem finite_support_hiveCount_smul_diagramSchurPoly {n : ℕ} {R : Ty
   simp [h0]
 
 /-- Coefficient-ring transport for the hive-indexed Schur sum along any semiring homomorphism
-`f : R →+* S`. -/
+{lean}`f : R →+* S`. -/
 theorem map_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R S : Type*}
     [CommSemiring R] [CommSemiring S] (f : R →+* S) (lam μ : DominantWeight n) :
     MvPolynomial.map f
@@ -144,7 +161,7 @@ theorem map_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R S : Type*}
     ← smul_eq_C_mul]
 
 /-- Evaluation transport for the hive-indexed Schur sum along any semiring homomorphism
-`f : R →+* S` and point `x : Fin n → S`. -/
+{lean}`f : R →+* S` and point {lean}`x : Fin n → S`. -/
 theorem eval₂_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R S : Type*}
     [CommSemiring R] [CommSemiring S] (f : R →+* S) (x : Fin n → S) (lam μ : DominantWeight n) :
     eval₂ f x
@@ -157,10 +174,10 @@ theorem eval₂_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R S : Type*}
   refine finsum_congr fun γ => ?_
   rw [smul_eq_C_mul, map_mul, eval_C, smul_eq_mul]
 
-/-- Setting the last variable to `0` transports the `(n + 1)`-variable hive-indexed Schur
-expansion for polynomial weights of at most `n` rows to the `n`-variable expansion, where the
-surviving hive coefficients match across ranks by
-`TauCeti.Hive.hiveCount_productBoundary_eq_of_shape_eq`. -/
+/-- Setting the last variable to $`0` transports the $`(n + 1)`-variable hive-indexed Schur
+expansion for polynomial weights of at most {lean}`n` rows to the {lean}`n`-variable expansion,
+where the surviving hive coefficients match across ranks by
+{name}`TauCeti.Hive.hiveCount_productBoundary_eq_of_shape_eq`. -/
 theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R : Type*}
     [CommSemiring R] {lam μ : DominantWeight (n + 1)}
     (hl : lam.IsPolynomial) (hm : μ.IsPolynomial)
@@ -178,8 +195,8 @@ theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly {n : ℕ} {R : Ty
       (isPolynomial_weightOfShape _ _),
     shape_weightOfShape hln, shape_weightOfShape hmn]
 
-/-- Setting the last variable to `0` annihilates the `(n + 1)`-variable hive-indexed Schur
-expansion when either polynomial input weight has `n + 1` rows. -/
+/-- Setting the last variable to $`0` annihilates the $`(n + 1)`-variable hive-indexed Schur
+expansion when either polynomial input weight has $`n + 1` rows. -/
 theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly_eq_zero {n : ℕ} {R : Type*}
     [CommSemiring R] {lam μ : DominantWeight (n + 1)}
     (hl : lam.IsPolynomial) (hm : μ.IsPolynomial)
@@ -193,8 +210,9 @@ theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly_eq_zero {n : ℕ}
   · rw [diagramSchurPoly_eq_zero_of_lt_colLen h, zero_mul]
   · rw [diagramSchurPoly_eq_zero_of_lt_colLen h, mul_zero]
 
-/-- Lifting rank-`n` polynomial weights to rank `n + 1` via `TauCeti.weightOfShape (n + 1)` and
-setting the last variable to `0` recovers the rank-`n` hive-indexed Schur expansion. -/
+/-- Lifting rank-{lean}`n` polynomial weights to rank $`n + 1` via
+{lean}`TauCeti.weightOfShape (n + 1)` and setting the last variable to $`0` recovers the
+rank-{lean}`n` hive-indexed Schur expansion. -/
 theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly_weightOfShape {n : ℕ}
     {R : Type*} [CommSemiring R] (lam μ : DominantWeight n)
     (hl : lam.IsPolynomial) (hm : μ.IsPolynomial) :
@@ -220,7 +238,7 @@ theorem aeval_snoc_zero_finsum_hiveCount_smul_diagramSchurPoly_weightOfShape {n 
 /-! ### Hom-space multiplicities and invariants on rational Weyl modules -/
 
 open scoped Classical in
-/-- Partition-indexed multiplicity sum matching `hiveCount (productBoundary lam μ γ)`. -/
+/-- Partition-indexed multiplicity sum matching {lean}`hiveCount (productBoundary lam μ γ)`. -/
 private theorem sum_natCard_lrTableau_shift_eq_hiveCount {n : ℕ} (lam μ γ : DominantWeight n) :
     (∑ ν : {ν : (lam.detShiftShape.card + μ.detShiftShape.card).Partition //
         (ofPartition ν).colLen 0 ≤ n},
@@ -273,9 +291,11 @@ private theorem sum_natCard_lrTableau_shift_eq_hiveCount {n : ℕ} (lam μ γ : 
           simp [h]
     simp [hne]
 
-/-- **The hive model of tensor-product multiplicities for `GL n ℂ`**: for all dominant weights
-`λ, μ, γ` of `GL n ℂ`, the complex dimension of the space of intertwiners from `V_γ` to
-`V_λ ⊗ V_μ` in `FDRep ℂ (GL (Fin n) ℂ)` is `hiveCount (productBoundary λ μ γ)`. -/
+/-- *The hive model of tensor-product multiplicities for $`\operatorname{GL} n \mathbb{C}`*: for all
+dominant weights $`\lambda, \mu, \gamma` of $`\operatorname{GL} n \mathbb{C}`, the complex dimension
+of the space of intertwiners from $`V_{\gamma}` to $`V_{\lambda} \otimes V_{\mu}` in
+{lean}`FDRep ℂ (GL (Fin n) ℂ)` is
+$`\operatorname{hiveCount}(\operatorname{productBoundary}(\lambda, \mu, \gamma))`. -/
 theorem finrank_hom_eq_hiveCount {n : ℕ} (lam μ γ : DominantWeight n) :
     Module.finrank ℂ (rationalWeylFDRep ℂ n γ ⟶
         rationalWeylFDRep ℂ n lam ⊗ rationalWeylFDRep ℂ n μ) =
@@ -288,16 +308,18 @@ theorem finrank_hom_eq_hiveCount {n : ℕ} (lam μ γ : DominantWeight n) :
   simp only [finrank_hom_rationalWeylFDRep, Finset.sum_const, Finset.card_univ, smul_eq_mul,
     mul_boole, card_boundedYamanouchi_eq_natCard_lrTableau ν.property]
 
-/-- **Symmetry of hive counts in the two inputs**: `c^p_{l, m} = c^p_{m, l}` for all dominant
-weights `l, m, p` of `GL n`. -/
+/-- *Symmetry of hive counts in the two inputs*: $`c^p_{l, m} = c^p_{m, l}` for all dominant
+weights $`l, m, p` of $`\operatorname{GL} n`. -/
 theorem hiveCount_comm {n : ℕ} (l m p : DominantWeight n) :
     hiveCount (productBoundary l m p) = hiveCount (productBoundary m l p) := by
   rw [← finrank_hom_eq_hiveCount, ← finrank_hom_eq_hiveCount]
   exact (Linear.homCongr ℂ (Iso.refl _)
     (β_ (rationalWeylFDRep ℂ n l) (rationalWeylFDRep ℂ n m))).finrank_eq
 
-/-- Reduces `Hom(𝟙, V_λ ⊗ V_μ ⊗ V_ν)` to `Hom(V_{ν*}, V_λ ⊗ V_μ)` by decomposing `V_λ ⊗ V_μ`
-into irreducibles `⊕_p V_σ`, evaluating `dim Hom(𝟙, V_σ ⊗ V_ν) = δ_{ν*, σ} = dim Hom(V_{ν*}, V_σ)`
+/-- Reduces $`\operatorname{Hom}(𝟙, V_{\lambda} \otimes V_{\mu} \otimes V_{\nu})` to
+$`\operatorname{Hom}(V_{\nu^*}, V_{\lambda} \otimes V_{\mu})` by decomposing
+$`V_{\lambda} \otimes V_{\mu}` into irreducibles $`\bigoplus_p V_{\sigma}`, evaluating
+$`\dim \operatorname{Hom}(𝟙, V_{\sigma} \otimes V_{\nu}) = \delta_{\nu^*, \sigma} = \dim \operatorname{Hom}(V_{\nu^*}, V_{\sigma})`
 on each summand, and re-summing. -/
 private theorem finrank_hom_tensorUnit_tensor_eq {n : ℕ} (lam μ ν : DominantWeight n) :
     Module.finrank ℂ (𝟙_ (FDRep ℂ (GL (Fin n) ℂ)) ⟶
@@ -333,10 +355,11 @@ private theorem finrank_hom_tensorUnit_tensor_eq {n : ℕ} (lam μ ν : Dominant
   refine (Finset.sum_congr rfl fun p _ => hterm _).trans ?_
   exact (FDRep.finrank_hom_of_equiv_directSum _ _ _ he₁₂).symm
 
-/-- **The invariant form of the hive model for `GL n ℂ`**: for all dominant weights `λ, μ, ν` of
-`GL n ℂ`, the complex dimension of the space of `GL n ℂ`-invariants
-`𝟙_ (FDRep ℂ (GL (Fin n) ℂ)) ⟶ V_λ ⊗ V_μ ⊗ V_ν` equals the number of integer hives with cyclic
-boundary `![λ.val, μ.val, ν.val]`. -/
+/-- *The invariant form of the hive model for $`\operatorname{GL} n \mathbb{C}`*: for all dominant
+weights $`\lambda, \mu, \nu` of $`\operatorname{GL} n \mathbb{C}`, the complex dimension of the
+space of $`\operatorname{GL} n \mathbb{C}`-invariants
+$`𝟙_{\operatorname{FDRep}(\mathbb{C}, \operatorname{GL}(\operatorname{Fin}(n), \mathbb{C}))} \longrightarrow V_{\lambda} \otimes V_{\mu} \otimes V_{\nu}`
+equals the number of integer hives with cyclic boundary $`[\lambda, \mu, \nu]`. -/
 theorem finrank_invariants_eq_hiveCount {n : ℕ} (lam μ ν : DominantWeight n) :
     Module.finrank ℂ (𝟙_ (FDRep ℂ (GL (Fin n) ℂ)) ⟶
         rationalWeylFDRep ℂ n lam ⊗ rationalWeylFDRep ℂ n μ ⊗
@@ -348,15 +371,17 @@ theorem finrank_invariants_eq_hiveCount {n : ℕ} (lam μ ν : DominantWeight n)
 
 /-! ### Concrete representation-theoretic and finite-alphabet checks -/
 
-/-- Rank-`0` check: on `GL 0 ℂ`, every intertwiner space `V_γ ⟶ V_λ ⊗ V_μ` is one-dimensional,
-matching the unique empty hive. -/
+/-- Rank-$`0` check: on $`\operatorname{GL} 0 \mathbb{C}`, every intertwiner space
+$`V_{\gamma} \longrightarrow V_{\lambda} \otimes V_{\mu}` is one-dimensional, matching the unique
+empty hive. -/
 theorem finrank_hom_rank_zero (lam μ γ : DominantWeight 0) :
     Module.finrank ℂ (rationalWeylFDRep ℂ 0 γ ⟶
         rationalWeylFDRep ℂ 0 lam ⊗ rationalWeylFDRep ℂ 0 μ) = 1 := by
   rw [finrank_hom_eq_hiveCount, hiveCount_rank_zero]
 
-/-- Rank-`0` invariant check: on `GL 0 ℂ`, every trilinear invariant space
-`𝟙_ ⟶ V_λ ⊗ V_μ ⊗ V_ν` is one-dimensional, matching the unique empty hive. -/
+/-- Rank-$`0` invariant check: on $`\operatorname{GL} 0 \mathbb{C}`, every trilinear invariant space
+$`𝟙 \longrightarrow V_{\lambda} \otimes V_{\mu} \otimes V_{\nu}` is one-dimensional, matching the
+unique empty hive. -/
 theorem finrank_invariants_rank_zero (lam μ ν : DominantWeight 0) :
     Module.finrank ℂ (𝟙_ (FDRep ℂ (GL (Fin 0) ℂ)) ⟶
         rationalWeylFDRep ℂ 0 lam ⊗ rationalWeylFDRep ℂ 0 μ ⊗
@@ -364,8 +389,9 @@ theorem finrank_invariants_rank_zero (lam μ ν : DominantWeight 0) :
   rw [finrank_invariants_eq_hiveCount, hiveCount_rank_zero]
 
 open scoped Classical in
-/-- Rank-`1` check: on `GL 1 ℂ`, `Hom(V_g, V_a ⊗ V_b)` has dimension `1` when `g = a + b` and `0`
-otherwise. -/
+/-- Rank-$`1` check: on $`\operatorname{GL} 1 \mathbb{C}`,
+$`\operatorname{Hom}(V_g, V_a \otimes V_b)` has dimension $`1` when $`g = a + b` and $`0` otherwise.
+-/
 theorem finrank_hom_rank_one (a b g : DominantWeight 1) :
     Module.finrank ℂ (rationalWeylFDRep ℂ 1 g ⟶
         rationalWeylFDRep ℂ 1 a ⊗ rationalWeylFDRep ℂ 1 b) =
@@ -375,9 +401,9 @@ theorem finrank_hom_rank_one (a b g : DominantWeight 1) :
   · ext i; rw [Fin.fin_one_eq_zero i]; simp [← h]
   · subst h; rfl
 
-/-- Rank-`2` tensor-product check: in `FDRep ℂ (GL (Fin 2) ℂ)`, `V_{(1, 0)} ⊗ V_{(1, 0)}` contains
-`V_{(2, 0)}` and `V_{(1, 1)}` each with multiplicity `1` and every other `V_γ` with multiplicity
-`0`. -/
+/-- Rank-$`2` tensor-product check: in {lean}`FDRep ℂ (GL (Fin 2) ℂ)`,
+$`V_{(1, 0)} \otimes V_{(1, 0)}` contains $`V_{(2, 0)}` and $`V_{(1, 1)}` each with multiplicity
+$`1` and every other $`V_{\gamma}` with multiplicity $`0`. -/
 theorem finrank_hom_two_std_std (γ : DominantWeight 2) :
     Module.finrank ℂ (rationalWeylFDRep ℂ 2 γ ⟶
         rationalWeylFDRep ℂ 2 ⟨![1, 0], by decide⟩ ⊗
@@ -385,9 +411,11 @@ theorem finrank_hom_two_std_std (γ : DominantWeight 2) :
       if γ = ⟨![2, 0], by decide⟩ ∨ γ = ⟨![1, 1], by decide⟩ then 1 else 0 := by
   rw [finrank_hom_eq_hiveCount, hiveCount_two_std_std_eq]
 
-/-- Rank-`2` trilinear invariant check: `dim_ℂ (V_{(1, 0)} ⊗ V_{(1, 0)} ⊗ V_{(-1, -1)})^{GL 2 ℂ} =
-1` (via `det⁻¹`), whereas `dim_ℂ (V_{(1, 0)} ⊗ V_{(1, 0)} ⊗ V_{(0, 0)})^{GL 2 ℂ} = 0` (nonzero
-total degree). -/
+/-- Rank-$`2` trilinear invariant check:
+$`\dim_{\mathbb{C}} (V_{(1, 0)} \otimes V_{(1, 0)} \otimes V_{(-1, -1)})^{\operatorname{GL} 2 \mathbb{C}} = 1`
+(via $`\det^{-1}`), whereas
+$`\dim_{\mathbb{C}} (V_{(1, 0)} \otimes V_{(1, 0)} \otimes V_{(0, 0)})^{\operatorname{GL} 2 \mathbb{C}} = 0`
+(nonzero total degree). -/
 theorem finrank_invariants_two_std_checks :
     Module.finrank ℂ (𝟙_ (FDRep ℂ (GL (Fin 2) ℂ)) ⟶
         rationalWeylFDRep ℂ 2 ⟨![1, 0], by decide⟩ ⊗
@@ -409,8 +437,8 @@ theorem finrank_invariants_two_std_checks :
   · refine hiveCount_eq_zero_of_sum_ne_zero ?_
     simp [Fin.sum_univ_three, Fin.sum_univ_two]
 
-/-- Rank-`3` multiplicity-`2` check: in `FDRep ℂ (GL (Fin 3) ℂ)`, `V_{(2, 1, 0)} ⊗ V_{(2, 1, 0)}`
-contains two copies of `V_{(3, 2, 1)}`. -/
+/-- Rank-$`3` multiplicity-$`2` check: in {lean}`FDRep ℂ (GL (Fin 3) ℂ)`,
+$`V_{(2, 1, 0)} \otimes V_{(2, 1, 0)}` contains two copies of $`V_{(3, 2, 1)}`. -/
 theorem finrank_hom_three_two_one_two_one_three_two_one :
     Module.finrank ℂ
         (rationalWeylFDRep ℂ 3 ⟨![3, 2, 1], by decide⟩ ⟶
@@ -431,9 +459,9 @@ private theorem shape_eq_of_one_two (w₁ : DominantWeight 1) (w₂ : DominantWe
   | i + 2 =>
     rw [w₁.rowLen_shape_eq_zero_of_le (by omega), w₂.rowLen_shape_eq_zero_of_le (by omega)]
 
-/-- Sharpness of the `n`-variable alphabet in `schur_mul_eq_finsum_hiveCount`: for rank `1` weights
-`λ = μ = (1)` evaluated in `2` variables, `s_{(1)}² = s_{(2)} + s_{(1, 1)}`, whereas the rank-`1`
-hive sum produces only `s_{(2)}` and omits the nonzero term `s_{(1, 1)}`. -/
+/-- Sharpness of the $`n`-variable alphabet in {name}`schur_mul_eq_finsum_hiveCount`: for rank $`1`
+weights $`\lambda = \mu = (1)` evaluated in $`2` variables, $`s_{(1)}^2 = s_{(2)} + s_{(1, 1)}`,
+whereas the rank-$`1` hive sum produces only $`s_{(2)}` and omits the nonzero term $`s_{(1, 1)}`. -/
 theorem schur_mul_two_vars_ne_finsum_hiveCount_one :
     let ω : DominantWeight 1 := ⟨![1], by decide⟩
     diagramSchurPoly 2 ℤ ω.shape * diagramSchurPoly 2 ℤ ω.shape ≠

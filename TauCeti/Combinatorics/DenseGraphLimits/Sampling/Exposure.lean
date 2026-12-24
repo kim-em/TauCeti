@@ -9,56 +9,68 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Finite
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Oscillation
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The padded vertex exposure of a sampled graph
 
-The finite sampling law `sampleGraph W n` is defined by its masses, so it does not present the
-sampled graph as a function of independent coordinates. A bounded-differences inequality needs
-exactly such a presentation: a product of independent coordinates, together with a bound on how
-much the estimator moves when one coordinate changes. Changing one sampled vertex position alone
+The finite sampling law $`\operatorname{sampleGraph}(W, n)` is defined by its masses, so it does not
+present the sampled graph as a function of independent coordinates. A bounded-differences inequality
+needs exactly such a presentation: a product of independent coordinates, together with a bound on
+how much the estimator moves when one coordinate changes. Changing one sampled vertex position alone
 is not such a coordinate, because the edges at that vertex also carry their own independent
 randomness.
 
-The *padded exposure* supplies the product structure. Each of the `n` vertices carries its
-position in the graphon's carrier together with a full row of `n` independent uniform coins, and
-the exposure source is the `n`-fold product of these vertex coordinates. The edge `{i, j}` reads
-its coin from one designated row: row `max i j`, column `min i j`, and it is present when that coin
-falls below the graphon value at the two positions. Every coin on or above the diagonal is
-padding that no edge reads. Since every edge reads a coin carried by one of its endpoints,
-changing the coordinate of one vertex changes only the pairs at that vertex.
+The _padded exposure_ supplies the product structure. Each of the $`n` vertices carries its position
+in the graphon's carrier together with a full row of $`n` independent uniform coins, and the
+exposure source is the $`n`-fold product of these vertex coordinates. The edge $`\{i, j\}` reads its
+coin from one designated row: row $`\max(i, j)`, column $`\min(i, j)`, and it is present when that
+coin falls below the graphon value at the two positions. Every coin on or above the diagonal is
+padding that no edge reads. Since every edge reads a coin carried by one of its endpoints, changing
+the coordinate of one vertex changes only the pairs at that vertex.
 
-The two results of the file make this a genuine representation of `G(n, W)`:
+The two results of the file make this a genuine representation of $`G(n, W)`:
 
 * the law identification: the exposure source pushed through the exposed graph is the finite
-  sampling law. At fixed positions the event that the exposed graph is a prescribed pattern is a
-  box in the coins, whose uniform product is the conditional mass `sampleIntegrand W H`;
+  sampling law. At fixed positions the event that the exposed graph is a prescribed pattern is a box
+  in the coins, whose uniform product is the conditional mass
+  $`\operatorname{sampleIntegrand}(W, H)`;
 * the oscillation bound: changing one vertex coordinate moves the ordinary homomorphism density
-  of the exposed graph by at most `|V(F)| / n`.
+  of the exposed graph by at most $`|V(F)| / n`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.exposureMeasure` — the product source of positions and coin rows;
-* `TauCeti.DenseGraphLimits.exposedSample` — the graph read off an exposure.
+* {forward}`TauCeti.DenseGraphLimits.exposureMeasure` — the product source of positions and coin
+  rows;
+* {forward}`TauCeti.DenseGraphLimits.exposedSample` — the graph read off an exposure.
 
 ## Main results
 
-* `exposedSample_adj` — the designated-row rule for the edges;
-* `map_exposedSample` — the exposure source induces the finite sampling law;
-* `exposedSample_update_adj_iff` — updating one vertex coordinate only changes pairs at it;
-* `abs_homDensityFin_exposedSample_update_le` — the bounded-differences estimate.
+* {forward (full := TauCeti.DenseGraphLimits.exposedSample_adj)}`exposedSample_adj` — the
+  designated-row rule for the edges;
+* {forward (full := TauCeti.DenseGraphLimits.map_exposedSample)}`map_exposedSample` — the exposure
+  source induces the finite sampling law;
+* {forward (full := TauCeti.DenseGraphLimits.exposedSample_update_adj_iff)}`exposedSample_update_adj_iff`
+  — updating one vertex coordinate only changes pairs at it;
+* {forward (full := TauCeti.DenseGraphLimits.abs_homDensityFin_exposedSample_update_le)}`abs_homDensityFin_exposedSample_update_le`
+  — the bounded-differences estimate.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/SampleExposure.lean`. The
-  padded exposure source, the designated-row convention, the law identification and the `q / n`
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/SampleExposure.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SampleExposure.lean).
+  The padded exposure source, the designated-row convention, the law identification and the $`q / n`
   oscillation bound are formalized there. The construction here is adapted to Tau Ceti's strict
-  graphon carrier and uses the uniform coin `TauCeti.Probability.uniformMeasure 0 1` and the strict
-  comparison of the joint sampler `infiniteSampleLaw`; the law identification evaluates the mass of
-  a single pattern as a box of coin intervals, and the oscillation bound is derived from a
-  host-graph statement, `SimpleGraph.abs_homDensityFin_sub_le_of_adj_iff`.
+  graphon carrier and uses the uniform coin {lean}`TauCeti.Probability.uniformMeasure 0 1` and the
+  strict comparison of the joint sampler
+  {name (scope := "TauCeti.Combinatorics.DenseGraphLimits.Sampling.Infinite")}`TauCeti.DenseGraphLimits.infiniteSampleLaw`;
+  the law identification evaluates the mass of a single pattern as a box of coin intervals, and the
+  oscillation bound is derived from a host-graph statement,
+  {name}`SimpleGraph.abs_homDensityFin_sub_le_of_adj_iff`.
 -/
 
 public section
@@ -78,9 +90,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 section Source
 
 variable (μ) in
-/-- The **exposure source** of the `n`-vertex sampled graph: `n` independent vertex coordinates,
-each a position drawn from `μ` together with a row of `n` independent uniform coins on the unit
-interval. -/
+/-- The *exposure source* of the {lean}`n`-vertex sampled graph: {lean}`n` independent vertex
+coordinates, each a position drawn from {lean}`μ` together with a row of {lean}`n` independent
+uniform coins on the unit interval. -/
 def exposureMeasure (n : ℕ) : Measure (Fin n → Ω × (Fin n → ℝ)) :=
   Measure.pi fun _ : Fin n => μ.prod (Measure.pi fun _ : Fin n => Probability.uniformMeasure 0 1)
 
@@ -98,7 +110,7 @@ instance exposureMeasure_isProbabilityMeasure [IsProbabilityMeasure μ] (n : ℕ
 
 variable (μ) in
 /-- Forgetting the coin rows maps the exposure source to the product position measure. This
-identity holds for any σ-finite position measure `μ`. -/
+identity holds for any σ-finite position measure {lean}`μ`. -/
 @[simp]
 theorem map_fst_exposureMeasure [SigmaFinite μ] (n : ℕ) :
     (exposureMeasure μ n).map (fun x i => (x i).1) = Measure.pi fun _ : Fin n => μ := by
@@ -113,17 +125,18 @@ section Graph
 
 variable {n : ℕ}
 
-/-- The **exposed sampled graph**: the pair `{i, j}` is an edge exactly when the coin in row
-`max i j`, column `min i j` falls below the graphon value at the two positions. Every edge reads a
-coin carried by one of its endpoints, so changing one vertex coordinate changes only the pairs at
-that vertex. -/
+/-- The *exposed sampled graph*: the pair $`\{i, j\}` is an edge exactly when the coin in row
+$`\max(i, j)`, column $`\min(i, j)` falls below the graphon value at the two positions. Every edge
+reads a coin carried by one of its endpoints, so changing one vertex coordinate changes only the
+pairs at that vertex. -/
 def exposedSample (W : Graphon Ω μ) (x : Fin n → Ω × (Fin n → ℝ)) : SimpleGraph (Fin n) where
   Adj i j := i ≠ j ∧ (x (max i j)).2 (min i j) < W (x i).1 (x j).1
   symm := ⟨fun i j h => ⟨h.1.symm, by rw [max_comm, min_comm, W.symm]; exact h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-/-- **The designated-row rule.** The edge `{i, j}` of the exposed graph is present exactly when the
-coin in row `max i j`, column `min i j` falls below the graphon value at the two positions. -/
+/-- *The designated-row rule.* The edge $`\{i, j\}` of the exposed graph is present exactly when the
+coin in row {lean}`max i j`, column {lean}`min i j` falls below the graphon value at the two
+positions. -/
 @[simp]
 theorem exposedSample_adj (W : Graphon Ω μ) (x : Fin n → Ω × (Fin n → ℝ)) (i j : Fin n) :
     (exposedSample W x).Adj i j ↔ i ≠ j ∧ (x (max i j)).2 (min i j) < W (x i).1 (x j).1 :=
@@ -144,8 +157,8 @@ theorem measurable_exposedSample (W : Graphon Ω μ) :
         (measurable_fst.comp (measurable_pi_apply _)))
     simpa [hij] using measurableSet_lt hcoin hvalue
 
-/-- Updating the coordinate of the vertex `i` leaves every pair avoiding `i` unchanged: such a pair
-reads its positions and its coin from vertices other than `i`. -/
+/-- Updating the coordinate of the vertex {lean}`i` leaves every pair avoiding {lean}`i` unchanged:
+such a pair reads its positions and its coin from vertices other than {lean}`i`. -/
 theorem exposedSample_update_adj_iff (W : Graphon Ω μ) (x : Fin n → Ω × (Fin n → ℝ)) (i : Fin n)
     (y : Ω × (Fin n → ℝ)) {a b : Fin n} (ha : a ≠ i) (hb : b ≠ i) :
     (exposedSample W (Function.update x i y)).Adj a b ↔ (exposedSample W x).Adj a b := by
@@ -161,14 +174,15 @@ section Law
 variable {n : ℕ}
 
 open Classical in
-/-- The coins that make the exposed graph equal to the pattern `H` at the pair read from row `r`,
-column `s`. Only the coins below the diagonal are read; the others are padding and unconstrained. -/
+/-- The coins that make the exposed graph equal to the pattern {lean}`H` at the pair read from row
+{lean}`r`, column {lean}`s`. Only the coins below the diagonal are read; the others are padding and
+unconstrained. -/
 private def coinBox (W : Graphon Ω μ) (y : Fin n → Ω) (H : SimpleGraph (Fin n)) (r s : Fin n) :
     Set ℝ :=
   if s < r then {t | t < W (y r) (y s) ↔ H.Adj r s} else Set.univ
 
-/-- At fixed positions, the exposed graph is the pattern `H` exactly when every coin lies in its
-box. -/
+/-- At fixed positions, the exposed graph is the pattern {lean}`H` exactly when every coin lies in
+its box. -/
 private theorem setOfPred_exposedSample_eq (W : Graphon Ω μ) (y : Fin n → Ω)
     (H : SimpleGraph (Fin n)) :
     {c : Fin n → Fin n → ℝ | exposedSample W (fun i => (y i, c i)) = H} =
@@ -196,8 +210,8 @@ private theorem setOfPred_exposedSample_eq (W : Graphon Ω μ) (y : Fin n → Ω
 
 open Classical in
 /-- The uniform product of the coin boxes is the conditional mass of the pattern at the positions:
-the boxes below the diagonal correspond to the pairs of `Fin n`, each contributing the graphon
-value or its complement, and the padding boxes contribute `1`. -/
+the boxes below the diagonal correspond to the pairs of {lean}`Fin n`, each contributing the graphon
+value or its complement, and the padding boxes contribute $`1`. -/
 private theorem pi_pi_coinBox (W : Graphon Ω μ) (y : Fin n → Ω) (H : SimpleGraph (Fin n)) :
     (Measure.pi fun _ : Fin n => Measure.pi fun _ : Fin n => Probability.uniformMeasure 0 1)
         (Set.univ.pi fun r => Set.univ.pi fun s => coinBox W y H r s) =
@@ -251,8 +265,8 @@ private theorem pi_pi_coinBox (W : Graphon Ω μ) (y : Fin n → Ω) (H : Simple
   · intro p _
     rfl
 
-/-- **The law identification of the exposure.** Pushing the exposure source through the exposed
-graph gives the finite sampling law `G(n, W)`: the exposure is a representation of the sampled
+/-- *The law identification of the exposure.* Pushing the exposure source through the exposed
+graph gives the finite sampling law $`G(n, W)`: the exposure is a representation of the sampled
 graph by independent vertex coordinates. -/
 @[simp]
 theorem map_exposedSample (W : Graphon Ω μ) (n : ℕ) :
@@ -280,8 +294,8 @@ section Oscillation
 
 variable {V : Type*} [Fintype V]
 
-/-- **The bounded-differences estimate of the exposure.** Changing the coordinate of one exposed
-vertex moves the ordinary homomorphism density of the exposed graph by at most `|V(F)| / n`. -/
+/-- *The bounded-differences estimate of the exposure.* Changing the coordinate of one exposed
+vertex moves the ordinary homomorphism density of the exposed graph by at most $`|V(F)| / n`. -/
 theorem abs_homDensityFin_exposedSample_update_le (F : SimpleGraph V) (W : Graphon Ω μ) {n : ℕ}
     (x : Fin n → Ω × (Fin n → ℝ)) (i : Fin n) (y : Ω × (Fin n → ℝ)) :
     |homDensityFin F (exposedSample W (Function.update x i y)) -

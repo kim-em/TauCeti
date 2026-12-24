@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Construction
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Comparison
 
+set_option doc.verso true
+
 /-!
 # Finite subgroup graphs and finitely generated subgroups
 
@@ -20,11 +22,11 @@ At the other extreme, the Stallings graph of the empty list is, up to based labe
 isomorphism, the graph with one vertex and no darts.
 
 These statements are given for an arbitrary folded based core and then specialised to the
-canonical subgroup graph `Subgroup.subgroupGraph`.
+canonical subgroup graph {name}`Subgroup.subgroupGraph`.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Proposition 3.8; Section 5, Theorem 5.2, Definition 5.3 and Lemma 5.4;
   Section 7, Proposition 7.1.
 -/
@@ -107,7 +109,7 @@ theorem nonempty_iso_stallingsGraph_of_perm (h : ws.Perm ws') :
   nonempty_iso_stallingsGraph_iff_closure_eq.mpr (by simp only [h.mem_iff])
 
 /-- Replacing the first word of a list by its formal inverse does not change the Stallings
-graph. Together with `nonempty_iso_stallingsGraph_of_perm`, any word of the list may be
+graph. Together with {name}`nonempty_iso_stallingsGraph_of_perm`, any word of the list may be
 inverted. -/
 theorem nonempty_iso_stallingsGraph_cons_invRev (w : List (α × Bool))
     (ws : List (List (α × Bool))) :
@@ -122,7 +124,7 @@ theorem nonempty_iso_stallingsGraph_cons_invRev (w : List (α × Bool))
     (by simpa only [FreeGroup.invRev_invRev] using key (FreeGroup.invRev w))
 
 /-- Multiplying the first word of a list on the right by the second word does not change the
-Stallings graph. Together with `nonempty_iso_stallingsGraph_of_perm`, any word of the list may
+Stallings graph. Together with {name}`nonempty_iso_stallingsGraph_of_perm`, any word of the list may
 be multiplied on the right by any other word of the list. -/
 theorem nonempty_iso_stallingsGraph_cons_append (w v : List (α × Bool))
     (ws : List (List (α × Bool))) :

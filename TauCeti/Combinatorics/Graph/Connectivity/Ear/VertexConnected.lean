@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex connectivity from open ear decompositions
 
 This file proves the soundness half of Whitney's open ear characterization for multigraphs:
-adjoining an open ear to a `2`-vertex-connected multigraph keeps it `2`-vertex-connected. Hence a
+adjoining an open ear to a $`2`-vertex-connected multigraph keeps it $`2`-vertex-connected. Hence a
 stage graph of an ear decomposition adding only open ears, and in particular its final graph, is
-`2`-vertex-connected exactly when it has at least three vertices. No finiteness assumption is
+$`2`-vertex-connected exactly when it has at least three vertices. No finiteness assumption is
 needed.
 
 Vertex connectivity of a multigraph is that of its simplification, so loops and parallel edges
@@ -29,18 +32,18 @@ the ear along the ear itself, and these ends lie in the old graph, which remains
 
 ## Main declarations
 
-* `Graph.Ear.isVertexConnected_two_add`: adjoining an open ear preserves
-  `2`-vertex-connectivity.
-* `Graph.EarStart.isVertexConnected_two_iff`: an initial graph is `2`-vertex-connected exactly
-  when it has at least three vertices.
-* `Graph.EarDecomposition.isVertexConnected_two_graphAfter_iff` and
-  `Graph.EarDecomposition.isVertexConnected_two_iff`: a stage graph, or the final graph, of an ear
-  decomposition adding only open ears is `2`-vertex-connected exactly when it has at least three
-  vertices.
+* {forward}`Graph.Ear.isVertexConnected_two_add`: adjoining an open ear preserves
+  $`2`-vertex-connectivity.
+* {forward}`Graph.EarStart.isVertexConnected_two_iff`: an initial graph is $`2`-vertex-connected
+  exactly when it has at least three vertices.
+* {forward}`Graph.EarDecomposition.isVertexConnected_two_graphAfter_iff` and
+  {forward}`Graph.EarDecomposition.isVertexConnected_two_iff`: a stage graph, or the final graph, of
+  an ear decomposition adding only open ears is $`2`-vertex-connected exactly when it has at least
+  three vertices.
 
 ## References
 
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Proposition 3.1.1.
 -/
 
@@ -54,8 +57,8 @@ variable {α : Type u} {β : Type v} {G H : Graph α β}
 
 namespace Ear
 
-/-- Adjoining an open ear to a `2`-vertex-connected multigraph preserves
-`2`-vertex-connectivity. No finiteness assumption is needed. -/
+/-- Adjoining an open ear to a $`2`-vertex-connected multigraph preserves
+$`2`-vertex-connectivity. No finiteness assumption is needed. -/
 theorem isVertexConnected_two_add (ear : G.Ear H) (he : ear.kind = .open)
     (hH : H.IsVertexConnected 2) : ear.add.IsVertexConnected 2 := by
   rw [isVertexConnected_iff] at hH ⊢
@@ -91,7 +94,7 @@ theorem isVertexConnected_two_add (ear : G.Ear H) (he : ear.kind = .open)
     (deleteVerts_mono_left ear.base_le_add X)).trans hv'.symm)
 
 /-- Adjoining an open ear to a connected multigraph on at most two vertices gives a
-`2`-vertex-connected multigraph once there are at least three vertices: the ear and an edge
+$`2`-vertex-connected multigraph once there are at least three vertices: the ear and an edge
 joining its two ends form a cycle through every vertex. -/
 private theorem isVertexConnected_two_add_of_encard_le_two (ear : G.Ear H)
     (he : ear.kind = .open) (hH : H.Connected) (hV : V(H).encard ≤ 2)
@@ -132,7 +135,7 @@ end Ear
 
 namespace EarStart
 
-/-- The initial graph of an ear decomposition is `2`-vertex-connected exactly when it has at least
+/-- The initial graph of an ear decomposition is $`2`-vertex-connected exactly when it has at least
 three actual vertices: a single vertex, a loop and two parallel edges have fewer. -/
 theorem isVertexConnected_two_iff {K : Graph α β} (start : G.EarStart K) :
     K.IsVertexConnected 2 ↔ 3 ≤ V(K).encard := by
@@ -150,7 +153,7 @@ end EarStart
 
 namespace EarDecomposition
 
-/-- A stage graph of an ear decomposition adding only open ears is `2`-vertex-connected exactly
+/-- A stage graph of an ear decomposition adding only open ears is $`2`-vertex-connected exactly
 when it has at least three vertices. Starting from a loop or from two parallel edges, the stages
 stay on at most two vertices until an ear with an internal vertex is added. -/
 theorem isVertexConnected_two_graphAfter_iff (d : G.EarDecomposition H)
@@ -171,7 +174,7 @@ theorem isVertexConnected_two_graphAfter_iff (d : G.EarDecomposition H)
     exact Order.le_of_lt_add_one ((not_le.mp hK).trans_eq (by norm_num))
 
 /-- The final graph of an ear decomposition adding only open ears, in particular of an open ear
-decomposition, is `2`-vertex-connected exactly when it has at least three vertices. -/
+decomposition, is $`2`-vertex-connected exactly when it has at least three vertices. -/
 theorem isVertexConnected_two_iff (d : G.EarDecomposition H) (hd : ∀ i, d.kindAt i = .open) :
     H.IsVertexConnected 2 ↔ 3 ≤ V(H).encard :=
   d.graphAfter_last ▸ d.isVertexConnected_two_graphAfter_iff hd (Fin.last d.length)

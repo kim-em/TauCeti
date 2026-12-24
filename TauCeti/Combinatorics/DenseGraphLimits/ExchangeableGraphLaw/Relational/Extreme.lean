@@ -10,12 +10,15 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Extrem
 public import TauCeti.Probability.Exchangeability.RelationalLaw.Convex
 import TauCeti.MeasureTheory.Measure.Face
 import TauCeti.Analysis.Convex.Extreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremality of graph laws under relational encoding
 
 Encoding simple graphs as relational configurations preserves and reflects extremality among
-exchangeable probability measures. The target is the set of **all** exchangeable relational laws
+exchangeable probability measures. The target is the set of *all* exchangeable relational laws
 of the language of graphs, not just those concentrated on symmetric irreflexive configurations.
 Indeed, measures concentrated on simple graphs form a face of that larger set: both components of
 any nontrivial convex decomposition of such a measure must also be concentrated on simple graphs.
@@ -27,18 +30,19 @@ law, with no assumptions on its probability carrier.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.mem_extremePoints_iff_map_toRelationalConfiguration_mem_extremePoints`
+* {forward}`TauCeti.DenseGraphLimits.mem_extremePoints_iff_map_toRelationalConfiguration_mem_extremePoints`
   transports extremality between graph measures and relational measures.
-* `InfiniteExchangeableGraphLaw.map_toRelationalConfiguration_mem_extremePoints_iff`
+* {forward (full := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw.map_toRelationalConfiguration_mem_extremePoints_iff)}`InfiniteExchangeableGraphLaw.map_toRelationalConfiguration_mem_extremePoints_iff`
   characterizes extremality of the encoded law by dissociation of its finite marginals.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
 
-* `mem_extremePoints_iff_arrayLaw_mem_extremePoints`: the graph-to-array extremality adapter.
-* `TauCeti.MeasureTheory.isExtreme_setOf_measure_eq_zero`: the face of measures concentrated
+* {name (full := TauCeti.DenseGraphLimits.mem_extremePoints_iff_arrayLaw_mem_extremePoints)}`mem_extremePoints_iff_arrayLaw_mem_extremePoints`:
+  the graph-to-array extremality adapter.
+* {name}`TauCeti.MeasureTheory.isExtreme_setOf_measure_eq_zero`: the face of measures concentrated
   on a set.
 -/
 

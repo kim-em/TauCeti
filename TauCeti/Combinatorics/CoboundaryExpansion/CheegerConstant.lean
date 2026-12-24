@@ -20,22 +20,26 @@ $`\mathcal{l}` on $`G`, this file defines the three first coboundary expansion c
 Chapman and Lubotzky (_Stability of homomorphisms, coverings and cocycles I, II_) and Jeromie
 Beasley (*The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*):
 
-* `TauCeti.h1 X ℓ`: the counting coboundary Cheeger constant, defined as the infimum of
-  `α.defect ℓ / α.gaugeDist ℓ` over 1-cochains $`\alpha` at strictly positive gauge distance. When
-  no such cochain exists, the ratio set is empty and {name}`Real.sInf_empty` gives $`0`.
-* `TauCeti.h1Norm X ℓ`: the normalized Cheeger constant `(#X.edges / #X.triangles) * h1 X ℓ`. On the
-  complete complex $`\operatorname{complete}(V)` with `3 ≤ Fintype.card V`, the normalizing factor
-  simplifies to `3 / (Fintype.card V - 2)`.
-* `TauCeti.h1Sym X`: the same-degree permutation Cheeger constant, defined as the infimum of
-  `h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees $`n + 2 \ge 2` (Chapman–Lubotzky II,
-  §2.2, eq. (2.8)). Degree $`1` is excluded because {lean}`Equiv.Perm (Fin 1)` is trivial, where
-  {forward (full := TauCeti.h1)}`h1` vanishes identically.
+* $`\operatorname{h1}(X, \ell)`: the counting coboundary Cheeger constant, defined as the infimum of
+  $`\operatorname{defect}_{\ell}(\alpha) / \operatorname{gaugeDist}_{\ell}(\alpha)` over 1-cochains
+  $`\alpha` at strictly positive gauge distance. When no such cochain exists, the ratio set is empty
+  and {name}`Real.sInf_empty` gives $`0`.
+* $`\operatorname{h1Norm}(X, \ell)`: the normalized Cheeger constant the number of edges of $`X`
+  divided by its number of triangles, times $`\operatorname{h1}(X, \ell)`. On the complete complex
+  $`\operatorname{complete}(V)` with $`3 \le \operatorname{card}(V)`, the normalizing factor
+  simplifies to $`3 / (\operatorname{card}(V) - 2)`.
+* {forward}`TauCeti.h1Sym` $`X`: the same-degree permutation Cheeger constant, defined as the
+  infimum of $`\operatorname{h1}(X, \operatorname{movedNorm}(\operatorname{Fin}(n + 2)))` over all
+  degrees $`n + 2 \ge 2` (Chapman–Lubotzky II, §2.2, eq. (2.8)). Degree $`1` is excluded because
+  {lean}`Equiv.Perm (Fin 1)` is trivial, where {forward (full := TauCeti.h1)}`h1` vanishes
+  identically.
 
 We establish nonnegativity, finite-group attainment of the infimum when a positive-gauge-distance
 cochain exists, invariance under positive rescaling of the norm and under norm-preserving
 isomorphisms of the coefficient group ({forward}`TauCeti.h1_congr_mulEquiv`), independence of the
 vertex linear order and invariance under vertex relabelling when $`\mathcal{l}` is conjugation
-invariant, and the degree-2 comparison `h1Sym X ≤ h1 X (Equiv.Perm.movedNorm (Fin 2))`.
+invariant, and the degree-2 comparison
+$`\operatorname{h1Sym}(X) \le \operatorname{h1}(X, \operatorname{movedNorm}(\operatorname{Fin}(2)))`.
 
 ## References
 
@@ -63,8 +67,9 @@ section Counting
 variable {V W G : Type*} [Group G]
 
 /-- The first coboundary Cheeger constant of {lean}`X` with respect to {lean}`ℓ` in the counting
-convention: the infimum of `α.defect ℓ / α.gaugeDist ℓ` over cochains at strictly positive gauge
-distance. -/
+convention: the infimum of
+$`\operatorname{defect}_{\ell}(\alpha) / \operatorname{gaugeDist}_{\ell}(\alpha)` over cochains at
+strictly positive gauge distance. -/
 noncomputable def h1 [Fintype V] [LinearOrder V] (X : TwoComplex V) (ℓ : GroupNorm G) : ℝ :=
   sInf {r : ℝ | ∃ α : Cochain X G, 0 < α.gaugeDist ℓ ∧ r = α.defect ℓ / α.gaugeDist ℓ}
 
@@ -234,7 +239,7 @@ theorem h1Norm_congr_linearOrder [Fintype V] (l₁ l₂ : LinearOrder V) (X : Tw
     h1Norm (X.relabel e) ℓ = h1Norm X ℓ := by simp [h1Norm_def, h1_relabel X hℓ e]
 
 /-- On {lean}`complete V` with {lean}`3 ≤ Fintype.card V`, {name}`h1Norm` equals
-`(3 / (Fintype.card V - 2)) * h1`. -/
+{lean}`(3 / (Fintype.card V - 2 : ℝ)) * h1 (complete V) ℓ`. -/
 theorem h1Norm_complete [Fintype V] [LinearOrder V] (hV : 3 ≤ Fintype.card V) (ℓ : GroupNorm G) :
     h1Norm (complete V) ℓ = (3 / (Fintype.card V - 2 : ℝ)) * h1 (complete V) ℓ := by
   rw [h1Norm_def, card_edges_div_card_triangles_complete hV]
@@ -257,7 +262,8 @@ section Symmetric
 variable {V W : Type*}
 
 /-- The same-degree permutation Cheeger constant of {lean}`X`: the infimum of
-`h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))` over all degrees $`n + 2 \ge 2`. -/
+$`\operatorname{h1}(X, \operatorname{movedNorm}(\operatorname{Fin}(n + 2)))` over all degrees
+$`n + 2 \ge 2`. -/
 noncomputable def h1Sym [Fintype V] [LinearOrder V] (X : TwoComplex V) : ℝ :=
   ⨅ n : ℕ, h1 X (Equiv.Perm.movedNorm (Fin (n + 2)))
 
@@ -296,7 +302,8 @@ theorem h1Sym_lt_iff [Fintype V] [LinearOrder V] (X : TwoComplex V) {c : ℝ} :
     h1Sym X < c ↔ ∃ n : ℕ, h1 X (Equiv.Perm.movedNorm (Fin (n + 2))) < c :=
   ciInf_lt_iff (bddBelow_range_h1_movedNorm X)
 
-/-- Degree $`1` has trivial permutation group, so `h1 X (movedNorm (Fin 1)) = 0`. -/
+/-- Degree $`1` has trivial permutation group, so {lean}`h1 X (Equiv.Perm.movedNorm (Fin 1)) = 0`.
+-/
 theorem h1_movedNorm_fin_one [Fintype V] [LinearOrder V] (X : TwoComplex V) :
     h1 X (Equiv.Perm.movedNorm (Fin 1)) = 0 :=
   h1_subsingleton X _

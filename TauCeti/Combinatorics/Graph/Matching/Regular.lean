@@ -8,50 +8,54 @@ module
 public import TauCeti.Combinatorics.Graph.Delete
 public import TauCeti.Combinatorics.Graph.Matching.Hall
 public import TauCeti.Combinatorics.Graph.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect matchings of regular bipartite multigraphs
 
-Let `G : Graph α β` be a multigraph with finitely many actual edges and a bipartition `L, R`, in
-which every actual vertex is an end of exactly `k` edges; parallel edges count separately, and
-there are no loops. This file proves the classical consequences of Hall's theorem for such
-`k`-regular bipartite multigraphs:
+Let {forward_lean}`(G : Graph α β)` be a multigraph with finitely many actual edges and a
+bipartition $`L, R`, in which every actual vertex is an end of exactly $`k` edges; parallel edges
+count separately, and there are no loops. This file proves the classical consequences of Hall's
+theorem for such $`k`-regular bipartite multigraphs:
 
-* if `k ≠ 0`, the two sides have the same number of vertices and `G` has a perfect matching;
-* for every `k`, the edge set of `G` is the disjoint union of `k` perfect matchings.
+* if $`k \ne 0`, the two sides have the same number of vertices and $`G` has a perfect matching;
+* for every $`k`, the edge set of $`G` is the disjoint union of $`k` perfect matchings.
 
-When `k = 0` the multigraph has no edges, and the family of perfect matchings is empty; no perfect
+When $`k = 0` the multigraph has no edges, and the family of perfect matchings is empty; no perfect
 matching need exist, since an isolated vertex is an end of no edge. The empty graph is allowed.
 
 ## Main results
 
-* `Graph.IsPerfectMatching.isRegularOfDegree_deleteEdges`: deleting a perfect matching from a
-  `(k + 1)`-regular multigraph leaves a `k`-regular multigraph on the same actual vertices.
-* `Graph.IsBipartition.card_left_eq_card_right`: a `k`-regular bipartite multigraph with `k ≠ 0`
-  has sides of equal size.
-* `Graph.IsBipartition.card_le_card_neighborsIn`: Hall's condition holds in a `k`-regular
-  bipartite multigraph with `k ≠ 0`.
-* `Graph.IsBipartition.exists_isPerfectMatching`: a `k`-regular bipartite multigraph with `k ≠ 0`
-  has a perfect matching.
-* `Graph.IsBipartition.exists_perfectMatching_decomposition`: the edge set of a `k`-regular
-  bipartite multigraph is the disjoint union of `k` perfect matchings.
+* {forward}`Graph.IsPerfectMatching.isRegularOfDegree_deleteEdges`: deleting a perfect matching from
+  a $`(k + 1)`-regular multigraph leaves a $`k`-regular multigraph on the same actual vertices.
+* {forward}`Graph.IsBipartition.card_left_eq_card_right`: a $`k`-regular bipartite multigraph with
+  $`k \ne 0` has sides of equal size.
+* {forward}`Graph.IsBipartition.card_le_card_neighborsIn`: Hall's condition holds in a $`k`-regular
+  bipartite multigraph with $`k \ne 0`.
+* {forward}`Graph.IsBipartition.exists_isPerfectMatching`: a $`k`-regular bipartite multigraph with
+  $`k \ne 0` has a perfect matching.
+* {forward}`Graph.IsBipartition.exists_perfectMatching_decomposition`: the edge set of a
+  $`k`-regular bipartite multigraph is the disjoint union of $`k` perfect matchings.
 
 ## Implementation notes
 
-Every actual edge has exactly one end in `L`, so for `S ⊆ L` the `k * |S|` edges at `S` are among
-the `k * |N(S)|` edges at the neighbourhood `N(S)` of `S`. Thus `|S| ≤ |N(S)|`, and with `S = L`
-and `S = R` the two sides have equal size. Hall's theorem for multiset capacitated matchings
-(`Graph.IsBipartition.exists_isCapacitatedMatching_saturating_iff`) at unit capacities then gives
-a perfect matching. Deleting it leaves a `(k - 1)`-regular bipartite multigraph on the same actual
-vertices (`Graph.IsPerfectMatching.isRegularOfDegree_deleteEdges`), which gives the
-decomposition by induction on `k`. A perfect matching of the smaller multigraph is one of `G`
-(`Graph.IsPerfectMatching.image_inclusion`).
+Every actual edge has exactly one end in $`L`, so for $`S \subseteq L` the $`k \cdot |S|` edges at
+$`S` are among the $`k \cdot |N(S)|` edges at the neighbourhood $`N(S)` of $`S`. Thus
+$`|S| \le |N(S)|`, and with $`S = L` and $`S = R` the two sides have equal size. Hall's theorem for
+multiset capacitated matchings
+({name}`Graph.IsBipartition.exists_isCapacitatedMatching_saturating_iff`) at unit capacities then
+gives a perfect matching. Deleting it leaves a $`(k - 1)`-regular bipartite multigraph on the same
+actual vertices ({forward}`Graph.IsPerfectMatching.isRegularOfDegree_deleteEdges`), which gives the
+decomposition by induction on $`k`. A perfect matching of the smaller multigraph is one of $`G`
+({name}`Graph.IsPerfectMatching.image_inclusion`).
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természett.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat. Természett.
   Ért. 34 (1916).
-* R. Diestel, *Graph Theory*, 5th ed., Springer, 2017, Section 2.1.
+* R. Diestel, _Graph Theory_, 5th ed., Springer, 2017, Section 2.1.
 -/
 
 public section
@@ -65,7 +69,7 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {L R : Finset V(G)} {k : ℕ}
 
-/-- Deleting a perfect matching from a `(k + 1)`-regular multigraph leaves a `k`-regular
+/-- Deleting a perfect matching from a $`(k + 1)`-regular multigraph leaves a {lean}`k`-regular
 multigraph on the same actual vertices. -/
 theorem IsPerfectMatching.isRegularOfDegree_deleteEdges {M : Set E(G)}
     (hreg : G.IsRegularOfDegree (k + 1)) (hM : G.IsPerfectMatching M) :
@@ -82,8 +86,8 @@ theorem IsPerfectMatching.isRegularOfDegree_deleteEdges {M : Set E(G)}
 
 namespace IsBipartition
 
-/-- In a bipartite multigraph whose actual vertices are each an end of `k ≠ 0` edges, every set
-`S` of vertices of one side has at least `|S|` neighbours on the other side. -/
+/-- In a bipartite multigraph whose actual vertices are each an end of $`k \ne 0` edges, every set
+{lean}`S` of vertices of one side has at least $`|S|` neighbours on the other side. -/
 theorem card_le_card_neighborsIn [Finite E(G)] (hLR : G.IsBipartition L R) (hk : k ≠ 0)
     (hreg : G.IsRegularOfDegree k) {S : Finset V(G)} (hS : S ⊆ L) :
     #S ≤ #(G.neighborsIn S R) := by
@@ -110,7 +114,7 @@ theorem card_le_card_neighborsIn [Finite E(G)] (hLR : G.IsBipartition L R) (hk :
   have := (hcount S).symm.trans_le ((sum_le_sum fun e _ ↦ hle e).trans_eq (hcount _))
   exact Nat.le_of_mul_le_mul_right this (Nat.pos_of_ne_zero hk)
 
-/-- A bipartite multigraph whose actual vertices are each an end of `k ≠ 0` edges has sides of
+/-- A bipartite multigraph whose actual vertices are each an end of $`k \ne 0` edges has sides of
 equal size. -/
 theorem card_left_eq_card_right [Finite E(G)] (hLR : G.IsBipartition L R) (hk : k ≠ 0)
     (hreg : G.IsRegularOfDegree k) :
@@ -122,7 +126,7 @@ theorem card_left_eq_card_right [Finite E(G)] (hLR : G.IsBipartition L R) (hk : 
       (card_le_card neighborsIn_subset))
 
 /-- A bipartite multigraph with finitely many actual edges, whose actual vertices are each an end
-of `k ≠ 0` edges, has a perfect matching. -/
+of $`k \ne 0` edges, has a perfect matching. -/
 theorem exists_isPerfectMatching [Finite E(G)] (hLR : G.IsBipartition L R) (hk : k ≠ 0)
     (hreg : G.IsRegularOfDegree k) :
     ∃ M : Set E(G), G.IsPerfectMatching M := by
@@ -134,9 +138,9 @@ theorem exists_isPerfectMatching [Finite E(G)] (hLR : G.IsBipartition L R) (hk :
       fun S hS ↦ by simpa using hLR.card_le_card_neighborsIn hk hreg hS⟩
   exact ⟨_, isPerfectMatching_of_sum_incidentEdges_eq_one fun v ↦ by simpa using hx v⟩
 
-/-- **Perfect matching decomposition.** The edge set of a bipartite multigraph with finitely many
-actual edges, whose actual vertices are each an end of `k` edges, is the disjoint union of `k`
-perfect matchings. When `k = 0` the multigraph has no edges and the family is empty. -/
+/-- *Perfect matching decomposition.* The edge set of a bipartite multigraph with finitely many
+actual edges, whose actual vertices are each an end of {lean}`k` edges, is the disjoint union of
+{lean}`k` perfect matchings. When $`k = 0` the multigraph has no edges and the family is empty. -/
 theorem exists_perfectMatching_decomposition [Finite E(G)] (hLR : G.IsBipartition L R)
     (hreg : G.IsRegularOfDegree k) :
     ∃ M : Fin k → Set E(G), (∀ i, G.IsPerfectMatching (M i)) ∧ Pairwise (Disjoint on M) ∧

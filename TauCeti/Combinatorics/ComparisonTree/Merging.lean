@@ -12,55 +12,58 @@ import TauCeti.Combinatorics.ComparisonTree.Counting
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.List.OfFn
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merging two sorted sequences by comparisons
 
-Merging asks for the ranking of `m + k` items, given that the first `m` items are in increasing
-order and so are the last `k`. Its admissible rankings are `TauCeti.mergeInputs m k`, the
-rankings `σ` of `Fin (m + k)` that are strictly increasing on the items `Fin.castAdd k i` and on
-the items `Fin.natAdd m j`; a tree solves merging when its output on every admissible ranking is
-that ranking.
+Merging asks for the ranking of $`m + k` items, given that the first $`m` items are in increasing
+order and so are the last $`k`. Its admissible rankings are {forward_lean}`TauCeti.mergeInputs m k`,
+the rankings $`\sigma` of {forward_lean}`Fin (m + k)` that are strictly increasing on the items
+{forward_lean}`Fin.castAdd k i` and on the items {forward_lean}`Fin.natAdd m j`; a tree solves
+merging when its output on every admissible ranking is that ranking.
 
-An admissible ranking is determined by the set of ranks of the first `m` items, and every set of
-`m` ranks occurs, so there are `C(m + k, m)` admissible rankings and the counting bound for
-comparison trees gives `⌈log₂ C(m + k, m)⌉` comparisons on some admissible ranking. Repeatedly
-comparing the smallest items not yet placed of the two sequences (`TauCeti.CompTree.merge`)
-merges with at most `m + k - 1` comparisons.
+An admissible ranking is determined by the set of ranks of the first $`m` items, and every set of
+$`m` ranks occurs, so there are $`C(m + k, m)` admissible rankings and the counting bound for
+comparison trees gives $`\lceil\log_2 C(m + k, m)\rceil` comparisons on some admissible ranking.
+Repeatedly comparing the smallest items not yet placed of the two sequences
+({forward}`TauCeti.CompTree.merge`) merges with at most $`m + k - 1` comparisons.
 
-For two sequences of equal length `m ≥ 1` this is optimal, by an adversary argument: in the
-admissible ranking in which the items of the two sequences alternate, any two items of
-consecutive rank lie in different sequences, so exchanging their ranks gives another admissible
-ranking on which every other comparison has the same answer. A tree that solves merging must
-therefore compare each of these `2m - 1` pairs on the branch of the alternating ranking. For
-`m = 1`, inserting the single item by bisection matches the counting bound `⌈log₂ (k + 1)⌉`.
+For two sequences of equal length $`m \ge 1` this is optimal, by an adversary argument: in the
+admissible ranking in which the items of the two sequences alternate, any two items of consecutive
+rank lie in different sequences, so exchanging their ranks gives another admissible ranking on which
+every other comparison has the same answer. A tree that solves merging must therefore compare each
+of these $`2m - 1` pairs on the branch of the alternating ranking. For $`m = 1`, inserting the
+single item by bisection matches the counting bound $`\lceil\log_2 (k + 1)\rceil`.
 
 ## Main definitions
 
-* `TauCeti.mergeInputs m k`: the rankings of `m + k` items that are strictly increasing on the
-  first `m` items and on the last `k` items.
-* `TauCeti.CompTree.merge a b`: the list-valued tree merging two lists of items by comparing
-  their heads.
+* {forward_lean}`TauCeti.mergeInputs m k`: the rankings of $`m + k` items that are strictly
+  increasing on the first $`m` items and on the last $`k` items.
+* {forward_lean}`TauCeti.CompTree.merge a b`: the list-valued tree merging two lists of items by
+  comparing their heads.
 
 ## Main results
 
-* `TauCeti.card_mergeInputs`: there are `C(m + k, m)` admissible rankings.
-* `TauCeti.CompTree.exists_clog_choose_le_cost`: a tree that solves merging costs at least
-  `⌈log₂ C(m + k, m)⌉` comparisons on some admissible ranking.
-* `TauCeti.CompTree.exists_merging_tree_depth_le`: some tree of depth at most `m + k - 1` solves
-  merging.
-* `TauCeti.CompTree.exists_two_mul_sub_one_le_cost`: a tree that merges two sequences of length
-  `m` costs at least `2m - 1` comparisons on some admissible ranking.
-* `TauCeti.isComparisonComplexity_merge_self`: the comparison complexity of merging two sequences
-  of length `m` is `2m - 1`.
-* `TauCeti.isComparisonComplexity_merge_one`: the comparison complexity of merging one item into
-  a sequence of length `k` is `⌈log₂ (k + 1)⌉`.
+* {forward}`TauCeti.card_mergeInputs`: there are $`C(m + k, m)` admissible rankings.
+* {forward}`TauCeti.CompTree.exists_clog_choose_le_cost`: a tree that solves merging costs at least
+  $`\lceil\log_2 C(m + k, m)\rceil` comparisons on some admissible ranking.
+* {forward}`TauCeti.CompTree.exists_merging_tree_depth_le`: some tree of depth at most $`m + k - 1`
+  solves merging.
+* {forward}`TauCeti.CompTree.exists_two_mul_sub_one_le_cost`: a tree that merges two sequences of
+  length $`m` costs at least $`2m - 1` comparisons on some admissible ranking.
+* {forward}`TauCeti.isComparisonComplexity_merge_self`: the comparison complexity of merging two
+  sequences of length $`m` is $`2m - 1`.
+* {forward}`TauCeti.isComparisonComplexity_merge_one`: the comparison complexity of merging one item
+  into a sequence of length $`k` is $`\lceil\log_2 (k + 1)\rceil`.
 
 ## References
 
-* Donald E. Knuth, *The Art of Computer Programming*, Volume 3, *Sorting and Searching*, second
+* Donald E. Knuth, _The Art of Computer Programming_, Volume 3, _Sorting and Searching_, second
   edition, Addison-Wesley, 1998, Section 5.3.2: the counting bound, the merging procedure and the
-  lower bound `2m - 1` for sequences of equal length.
+  lower bound $`2m - 1` for sequences of equal length.
 -/
 
 public section
@@ -72,8 +75,9 @@ namespace TauCeti
 variable {m k : ℕ}
 
 open Classical in
-/-- The admissible rankings of merging: the rankings of `m + k` items that are strictly increasing
-on the first `m` items `Fin.castAdd k i` and on the last `k` items `Fin.natAdd m j`. -/
+/-- The admissible rankings of merging: the rankings of $`m + k` items that are strictly increasing
+on the first {lean}`m` items {forward_lean}`Fin.castAdd k i` and on the last {lean}`k` items
+{forward_lean}`Fin.natAdd m j`. -/
 noncomputable def mergeInputs (m k : ℕ) : Finset (Equiv.Perm (Fin (m + k))) :=
   {σ | StrictMono (fun i => σ (Fin.castAdd k i)) ∧ StrictMono (fun j => σ (Fin.natAdd m j))}
 
@@ -91,19 +95,20 @@ theorem one_mem_mergeInputs : (1 : Equiv.Perm (Fin (m + k))) ∈ mergeInputs m k
 theorem mergeInputs_nonempty : (mergeInputs m k).Nonempty :=
   ⟨1, one_mem_mergeInputs⟩
 
-/-- The set of ranks of the first `m` items has `m` elements. -/
+/-- The set of ranks of the first {lean}`m` items has {lean}`m` elements. -/
 private theorem card_image_castAdd (σ : Equiv.Perm (Fin (m + k))) :
     #(univ.image fun i => σ (Fin.castAdd k i)) = m := by
   rw [card_image_of_injective univ fun _ _ h => Fin.castAdd_injective m k (σ.injective h),
     card_fin]
 
-/-- The ranks of the last `k` items are not ranks of the first `m` items. -/
+/-- The ranks of the last {lean}`k` items are not ranks of the first {lean}`m` items. -/
 private theorem natAdd_mem_compl_image_castAdd (σ : Equiv.Perm (Fin (m + k))) (j : Fin k) :
     σ (Fin.natAdd m j) ∈ (univ.image fun i => σ (Fin.castAdd k i))ᶜ := by
   simp only [mem_compl, mem_image, mem_univ, true_and, EmbeddingLike.apply_eq_iff_eq, not_exists]
   exact fun i => Fin.castAdd_ne_natAdd i j
 
-/-- An admissible ranking of merging is determined by the set of ranks of the first `m` items. -/
+/-- An admissible ranking of merging is determined by the set of ranks of the first {lean}`m` items.
+-/
 theorem eq_of_mem_mergeInputs_of_image_eq {σ τ : Equiv.Perm (Fin (m + k))}
     (hσ : σ ∈ mergeInputs m k) (hτ : τ ∈ mergeInputs m k)
     (h : (univ.image fun i => σ (Fin.castAdd k i)) = univ.image fun i => τ (Fin.castAdd k i)) :
@@ -122,8 +127,8 @@ theorem eq_of_mem_mergeInputs_of_image_eq {σ τ : Equiv.Perm (Fin (m + k))}
   | left i => exact congrArg Fin.val (congrFun (h₁.trans h₂.symm) i)
   | right j => exact congrArg Fin.val (congrFun (h₃.trans h₄.symm) j)
 
-/-- There are `C(m + k, m)` admissible rankings of merging, one for each set of `m` ranks given
-to the first `m` items. -/
+/-- There are $`C(m + k, m)` admissible rankings of merging, one for each set of {lean}`m` ranks
+given to the first {lean}`m` items. -/
 theorem card_mergeInputs (m k : ℕ) : #(mergeInputs m k) = (m + k).choose m := by
   have hN : (m + k).choose m = #(powersetCard m (univ : Finset (Fin (m + k)))) := by
     rw [card_powersetCard, card_univ, Fintype.card_fin]
@@ -158,8 +163,8 @@ variable {n : ℕ} {α β : Type*} [LinearOrder β]
 
 /-! ### The counting bound -/
 
-/-- **The counting bound for merging.** A tree that solves merging costs at least
-`⌈log₂ C(m + k, m)⌉` comparisons on some admissible ranking. -/
+/-- *The counting bound for merging.* A tree that solves merging costs at least
+$`\lceil\log_2 C(m + k, m)\rceil` comparisons on some admissible ranking. -/
 theorem exists_clog_choose_le_cost (t : CompTree (m + k) (Equiv.Perm (Fin (m + k))))
     (ht : t.Solves ↑(mergeInputs m k) fun σ τ => τ = σ) :
     ∃ σ ∈ mergeInputs m k, Nat.clog 2 ((m + k).choose m) ≤ t.cost ⇑σ := by
@@ -168,9 +173,9 @@ theorem exists_clog_choose_le_cost (t : CompTree (m + k) (Equiv.Perm (Fin (m + k
 
 /-! ### The merging tree -/
 
-/-- The tree merging two lists of items: it compares the heads `i` and `j` of the two lists and
-puts `i` first when item `i` is smaller and `j` first otherwise, until one list is used up. Its
-output on an input along which both lists are sorted is sorted (`eval_merge_pairwise`). -/
+/-- The tree merging two lists of items: it compares the heads $`i` and $`j` of the two lists and
+puts $`i` first when item $`i` is smaller and $`j` first otherwise, until one list is used up. Its
+output on an input along which both lists are sorted is sorted ({forward}`eval_merge_pairwise`). -/
 def merge : List (Fin n) → List (Fin n) → CompTree n (List (Fin n))
   | [], b => leaf b
   | i :: a, [] => leaf (i :: a)
@@ -234,19 +239,19 @@ theorem eval_merge_pairwise (a b : List (Fin n)) (x : Fin n → β)
       rw [(eval_merge_perm (i :: a) b x).mem_iff] at hy
       grind
 
-/-! ### Merging with `m + k - 1` comparisons -/
+/-! ### Merging with $`m + k - 1` comparisons -/
 
-/-- The first `m` items are sorted along an admissible ranking of merging. -/
+/-- The first {lean}`m` items are sorted along an admissible ranking of merging. -/
 private theorem pairwise_ofFn_castAdd {σ : Equiv.Perm (Fin (m + k))}
     (hσ : σ ∈ mergeInputs m k) : (List.ofFn (Fin.castAdd k)).Pairwise fun i j => σ i ≤ σ j :=
   List.pairwise_ofFn.2 fun _ _ h => ((mem_mergeInputs.1 hσ).1 h).le
 
-/-- The last `k` items are sorted along an admissible ranking of merging. -/
+/-- The last {lean}`k` items are sorted along an admissible ranking of merging. -/
 private theorem pairwise_ofFn_natAdd {σ : Equiv.Perm (Fin (m + k))}
     (hσ : σ ∈ mergeInputs m k) : (List.ofFn (Fin.natAdd m)).Pairwise fun i j => σ i ≤ σ j :=
   List.pairwise_ofFn.2 fun _ _ h => ((mem_mergeInputs.1 hσ).2 h).le
 
-/-- **Merging with `m + k - 1` comparisons.** Some tree of depth at most `m + k - 1` outputs every
+/-- *Merging with $`m + k - 1` comparisons.* Some tree of depth at most $`m + k - 1` outputs every
 admissible ranking of merging. -/
 theorem exists_merging_tree_depth_le (m k : ℕ) :
     ∃ t : CompTree (m + k) (Equiv.Perm (Fin (m + k))),
@@ -260,10 +265,11 @@ theorem exists_merging_tree_depth_le (m k : ℕ) :
 
 /-! ### The adversary bound for sequences of equal length -/
 
-/-- A tree that solves merging compares, on the branch of an admissible ranking `σ`, any two items
-`a` and `b` of consecutive ranks that lie in different sequences: exchanging their ranks gives an
-admissible ranking on which all other comparisons have the same answers. Hence the number of
-items followed in rank by an item of the other sequence bounds the cost on `σ` from below. -/
+/-- A tree that solves merging compares, on the branch of an admissible ranking {lean}`σ`, any two
+items $`a` and $`b` of consecutive ranks that lie in different sequences: exchanging their ranks
+gives an admissible ranking on which all other comparisons have the same answers. Hence the number
+of items followed in rank by an item of the other sequence bounds the cost on {lean}`σ` from below.
+-/
 private theorem card_le_cost_of_mem_mergeInputs
     {t : CompTree (m + k) (Equiv.Perm (Fin (m + k)))}
     (ht : t.Solves ↑(mergeInputs m k) fun σ τ => τ = σ) {σ : Equiv.Perm (Fin (m + k))}
@@ -313,8 +319,8 @@ private theorem card_le_cost_of_mem_mergeInputs
         omega
     _ ≤ t.cost ⇑σ := hcard
 
-/-- The admissible ranking of merging two sequences of length `m` in which their items alternate,
-the first item of the first sequence being the smallest. -/
+/-- The admissible ranking of merging two sequences of length {lean}`m` in which their items
+alternate, the first item of the first sequence being the smallest. -/
 private def alternating (m : ℕ) : Equiv.Perm (Fin (m + m)) where
   toFun x := ⟨if (x : ℕ) < m then 2 * (x : ℕ) else 2 * ((x : ℕ) - m) + 1, by split_ifs <;> omega⟩
   invFun r := ⟨if (r : ℕ) % 2 = 0 then r / 2 else m + r / 2, by split_ifs <;> omega⟩
@@ -336,8 +342,8 @@ private theorem alternating_mem_mergeInputs : alternating m ∈ mergeInputs m m 
     simp only [Fin.lt_def, alternating_apply, Fin.val_castAdd, Fin.val_natAdd] at hij ⊢ <;>
     split_ifs <;> omega
 
-/-- **The adversary bound for merging.** A tree that merges two sequences of length `m` costs at
-least `2m - 1` comparisons on some admissible ranking. -/
+/-- *The adversary bound for merging.* A tree that merges two sequences of length {lean}`m` costs at
+least $`2m - 1` comparisons on some admissible ranking. -/
 theorem exists_two_mul_sub_one_le_cost (t : CompTree (m + m) (Equiv.Perm (Fin (m + m))))
     (ht : t.Solves ↑(mergeInputs m m) fun σ τ => τ = σ) :
     ∃ σ ∈ mergeInputs m m, 2 * m - 1 ≤ t.cost ⇑σ := by
@@ -372,8 +378,8 @@ end CompTree
 
 /-! ### Comparison complexity -/
 
-/-- **The complexity of merging sequences of equal length.** Merging two sequences of length `m`
-takes exactly `2m - 1` comparisons; for `m = 0` the truncated value `0` is the complexity. -/
+/-- *The complexity of merging sequences of equal length.* Merging two sequences of length {lean}`m`
+takes exactly $`2m - 1` comparisons; for $`m = 0` the truncated value $`0` is the complexity. -/
 theorem isComparisonComplexity_merge_self (m : ℕ) :
     IsComparisonComplexity (↑(mergeInputs m m) : Set (Equiv.Perm (Fin (m + m))))
       (fun σ τ => τ = σ) (2 * m - 1) := by
@@ -382,8 +388,9 @@ theorem isComparisonComplexity_merge_self (m : ℕ) :
   obtain ⟨σ, hσ, hcost⟩ := CompTree.exists_two_mul_sub_one_le_cost t ht
   exact ⟨σ, hσ, hcost⟩
 
-/-- **The complexity of inserting one item.** Merging a single item into a sequence of length `k`
-takes exactly `⌈log₂ (k + 1)⌉` comparisons, by bisection among the `k + 1` gaps. -/
+/-- *The complexity of inserting one item.* Merging a single item into a sequence of length
+{lean}`k` takes exactly $`\lceil\log_2 (k + 1)\rceil` comparisons, by bisection among the $`k + 1`
+gaps. -/
 theorem isComparisonComplexity_merge_one (k : ℕ) :
     IsComparisonComplexity (↑(mergeInputs 1 k) : Set (Equiv.Perm (Fin (1 + k))))
       (fun σ τ => τ = σ) (Nat.clog 2 (k + 1)) := by

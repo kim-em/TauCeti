@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Graph.Basic
 public import Mathlib.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoints of an actual multigraph edge
@@ -16,7 +19,7 @@ vertices. It provides an endpoint interface that retains edge identities for par
 
 ## Main definition
 
-* `Graph.edgeEnds`: the unordered pair of actual vertices at the ends of an actual edge.
+* {forward}`Graph.edgeEnds`: the unordered pair of actual vertices at the ends of an actual edge.
 -/
 
 public section
@@ -36,13 +39,13 @@ private theorem edgeEnds_spec_nonempty (e : G.edgeSet) :
 noncomputable def edgeEnds (e : G.edgeSet) : Sym2 G.vertexSet :=
   (Classical.choice (edgeEnds_spec_nonempty G e)).val
 
-/-- `edgeEnds` records exactly the `IsLink` relation of an actual edge. -/
+/-- {name}`edgeEnds` records exactly the {name}`IsLink` relation of an actual edge. -/
 @[simp]
 theorem edgeEnds_eq_iff_isLink (e : G.edgeSet) (x y : G.vertexSet) :
     G.edgeEnds e = s(x, y) ↔ G.IsLink e.val x.val y.val :=
   (Classical.choice (edgeEnds_spec_nonempty G e)).property x y
 
-/-- The vertices in `edgeEnds e` are exactly the vertices incident to `e`. -/
+/-- The vertices in {forward_lean}`edgeEnds e` are exactly the vertices incident to {lean}`e`. -/
 @[simp]
 theorem mem_edgeEnds_iff (e : G.edgeSet) (x : G.vertexSet) :
     x ∈ G.edgeEnds e ↔ G.Inc e.val x.val := by

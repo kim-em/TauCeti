@@ -10,50 +10,56 @@ public import TauCeti.Analysis.InnerProductSpace.SingularValues.Second
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.Analysis.Matrix.EuclideanLin.Transpose
 import TauCeti.Analysis.Matrix.SingularValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular bipartite multigraphs with ports and their second singular value
 
-A `D`-regular bipartite multigraph with left vertices `U`, right vertices `V` and `D` ports `P`
-at every vertex is given by a map `R : V × P → U × P`: the edge at port `j` of the right vertex
-`v` is the edge at port `i` of the left vertex `u`, where `R (v, j) = (u, i)`. The edges are the
-elements of `U × P`, so every left vertex has degree `D`, and every right vertex has degree `D`
-by construction; when `R` is bijective, the edges seen from the two sides agree. Multiple edges
-are allowed.
+A $`D`-regular bipartite multigraph with left vertices $`U`, right vertices $`V` and $`D` ports $`P`
+at every vertex is given by a map $`R : V \times P \to U \times P`: the edge at port $`j` of the
+right vertex $`v` is the edge at port $`i` of the left vertex $`u`, where $`R(v, j) = (u, i)`. The
+edges are the elements of $`U \times P`, so every left vertex has degree $`D`, and every right
+vertex has degree $`D` by construction; when $`R` is bijective, the edges seen from the two sides
+agree. Multiple edges are allowed.
 
-The biadjacency matrix `TauCeti.biadjMatrix R` counts, at `(u, v)`, the ports of `v` whose edge
-ends at `u`, and the expansion of the graph is measured by its second singular value
-`TauCeti.secondSingularValue R`. For bijective `R`, the constant vectors are singular vectors
-for the largest singular value `D`, and the transposed biadjacency matrix stretches every vector
-of coordinate sum zero by at most the second singular value; this is the spectral input of the
-bipartite expander mixing lemma.
+The biadjacency matrix {forward}`TauCeti.biadjMatrix` of $`R` counts, at $`(u, v)`, the ports of
+$`v` whose edge ends at $`u`, and the expansion of the graph is measured by its second singular
+value {forward}`TauCeti.secondSingularValue` of $`R`. For bijective $`R`, the constant vectors are
+singular vectors for the largest singular value $`D`, and the transposed biadjacency matrix
+stretches every vector of coordinate sum zero by at most the second singular value; this is the
+spectral input of the bipartite expander mixing lemma.
 
 ## Main definitions
 
-* `TauCeti.biadjMatrix R`: the real `U × V` matrix counting the edges between `u` and `v`.
-* `TauCeti.secondSingularValue R`: the singular value at index `1` of the biadjacency matrix.
+* {forward}`TauCeti.biadjMatrix` of $`R`: the real $`U \times V` matrix counting the edges between
+  $`u` and $`v`.
+* {forward}`TauCeti.secondSingularValue` of $`R`: the singular value at index $`1` of the
+  biadjacency matrix.
 
 ## Main results
 
-* `TauCeti.sum_col_biadjMatrix`, `TauCeti.sum_row_biadjMatrix`: every column sums to `D`, and
-  for bijective `R` every row does.
-* `TauCeti.biadjMatrix_mulVec_one`, `TauCeti.one_vecMul_biadjMatrix`: the all-ones vectors are
-  mapped to `D` times the all-ones vectors, so `B Bᵀ 𝟙 = D² 𝟙`
-  (`TauCeti.biadjMatrix_mulVec_one_vecMul_biadjMatrix`).
-* `TauCeti.norm_toEuclideanLin_transpose_biadjMatrix_apply_le`,
-  `TauCeti.norm_toEuclideanLin_biadjMatrix_apply_le`: for bijective `R`, the transposed and the
-  original biadjacency matrix stretch every vector by at most `D`.
-* `TauCeti.singularValues_toEuclideanLin_biadjMatrix_zero`: for bijective `R` and a nonempty
-  left side, the largest singular value is `D`.
-* `TauCeti.secondSingularValue_nonneg` and `TauCeti.secondSingularValue_eq_zero_of_card_le_one`.
-* `TauCeti.norm_toEuclideanLin_transpose_biadjMatrix_apply_le_secondSingularValue_mul`: for
-  bijective `R`, the transposed biadjacency matrix stretches every vector with coordinate sum
+* {forward}`TauCeti.sum_col_biadjMatrix`, {forward}`TauCeti.sum_row_biadjMatrix`: every column sums
+  to $`D`, and for bijective $`R` every row does.
+* {forward}`TauCeti.biadjMatrix_mulVec_one`, {forward}`TauCeti.one_vecMul_biadjMatrix`: the all-ones
+  vectors are mapped to $`D` times the all-ones vectors, so $`B B^T 𝟙 = D^2 𝟙`
+  ({forward}`TauCeti.biadjMatrix_mulVec_one_vecMul_biadjMatrix`).
+* {forward}`TauCeti.norm_toEuclideanLin_transpose_biadjMatrix_apply_le`,
+  {forward}`TauCeti.norm_toEuclideanLin_biadjMatrix_apply_le`: for bijective $`R`, the transposed
+  and the original biadjacency matrix stretch every vector by at most $`D`.
+* {forward}`TauCeti.singularValues_toEuclideanLin_biadjMatrix_zero`: for bijective $`R` and a
+  nonempty left side, the largest singular value is $`D`.
+* {forward}`TauCeti.secondSingularValue_nonneg` and
+  {forward}`TauCeti.secondSingularValue_eq_zero_of_card_le_one`.
+* {forward}`TauCeti.norm_toEuclideanLin_transpose_biadjMatrix_apply_le_secondSingularValue_mul`: for
+  bijective $`R`, the transposed biadjacency matrix stretches every vector with coordinate sum
   zero by at most the second singular value.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, draft of April 2, 2025, §29.1.
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press, 2023, §3.2.
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, draft of April 2, 2025, §29.1.
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press, 2023, §3.2.
 -/
 
 public section
@@ -65,9 +71,9 @@ namespace TauCeti
 
 variable {U V P : Type*} [DecidableEq U] [Fintype P]
 
-/-- The **biadjacency matrix** of the bipartite multigraph `R : V × P → U × P`: the entry at
-`(u, v)` is the number of ports `j` of the right vertex `v` whose edge `R (v, j)` has left end
-`u`. -/
+/-- The *biadjacency matrix* of the bipartite multigraph $`R : V \times P \to U \times P`: the entry
+at $`(u, v)` is the number of ports $`j` of the right vertex $`v` whose edge $`R(v, j)` has left end
+$`u`. -/
 noncomputable def biadjMatrix (R : V × P → U × P) : Matrix U V ℝ :=
   Matrix.of fun u v ↦ (#{j : P | (R (v, j)).1 = u} : ℝ)
 
@@ -80,7 +86,7 @@ variable [Fintype U] [Fintype V]
 
 omit [Fintype V] in
 /-- Multiplying by the biadjacency matrix from the left sums a function of the left vertices
-over the left ends of the `D` edges at each right vertex. -/
+over the left ends of the $`D` edges at each right vertex. -/
 @[simp]
 theorem vecMul_biadjMatrix_apply (R : V × P → U × P) (y : U → ℝ) (v : V) :
     (y ᵥ* biadjMatrix R) v = ∑ j, y (R (v, j)).1 := by
@@ -88,15 +94,15 @@ theorem vecMul_biadjMatrix_apply (R : V × P → U × P) (y : U → ℝ) (v : V)
     nsmul_eq_mul] using Finset.sum_fiberwise' univ (fun j : P ↦ (R (v, j)).1) y
 
 omit [Fintype V] in
-/-- Every column of the biadjacency matrix sums to the number `D` of ports: each port of a right
+/-- Every column of the biadjacency matrix sums to the number $`D` of ports: each port of a right
 vertex has exactly one left end. -/
 theorem sum_col_biadjMatrix (R : V × P → U × P) (v : V) :
     ∑ u, biadjMatrix R u v = Fintype.card P := by
   simpa [vecMul, dotProduct] using vecMul_biadjMatrix_apply R 1 v
 
 omit [Fintype U] in
-/-- For bijective `R`, multiplying by the biadjacency matrix from the right sums a function of
-the right vertices over the right ends of the `D` edges at each left vertex. -/
+/-- For bijective {lean}`R`, multiplying by the biadjacency matrix from the right sums a function of
+the right vertices over the right ends of the $`D` edges at each left vertex. -/
 theorem biadjMatrix_mulVec_apply {R : V × P → U × P} (hR : Function.Bijective R) (x : V → ℝ)
     (u : U) :
     (biadjMatrix R *ᵥ x) u = ∑ i, x ((Equiv.ofBijective R hR).symm (u, i)).1 := by
@@ -116,14 +122,14 @@ theorem biadjMatrix_mulVec_apply {R : V × P → U × P} (hR : Function.Bijectiv
           (fun p hp ↦ by rw [he p (by simpa using hp)])
 
 omit [Fintype U] in
-/-- For bijective `R`, every row of the biadjacency matrix sums to the number `D` of ports: the
-ports whose edge ends at a left vertex `u` correspond to the `D` edges at `u`. -/
+/-- For bijective {lean}`R`, every row of the biadjacency matrix sums to the number $`D` of ports:
+the ports whose edge ends at a left vertex {lean}`u` correspond to the $`D` edges at {lean}`u`. -/
 theorem sum_row_biadjMatrix {R : V × P → U × P} (hR : Function.Bijective R) (u : U) :
     ∑ v, biadjMatrix R u v = Fintype.card P := by
   simpa [mulVec, dotProduct] using biadjMatrix_mulVec_apply hR 1 u
 
 omit [Fintype V] in
-/-- The all-ones vector on the left is mapped to `D` times the all-ones vector on the right. -/
+/-- The all-ones vector on the left is mapped to $`D` times the all-ones vector on the right. -/
 @[simp]
 theorem one_vecMul_biadjMatrix (R : V × P → U × P) :
     1 ᵥ* biadjMatrix R = (Fintype.card P : ℝ) • (1 : V → ℝ) := by
@@ -131,15 +137,15 @@ theorem one_vecMul_biadjMatrix (R : V × P → U × P) :
   simp [vecMul_biadjMatrix_apply]
 
 omit [Fintype U] in
-/-- For bijective `R`, the all-ones vector on the right is mapped to `D` times the all-ones vector
-on the left. -/
+/-- For bijective {lean}`R`, the all-ones vector on the right is mapped to $`D` times the all-ones
+vector on the left. -/
 theorem biadjMatrix_mulVec_one {R : V × P → U × P} (hR : Function.Bijective R) :
     biadjMatrix R *ᵥ 1 = (Fintype.card P : ℝ) • (1 : U → ℝ) := by
   ext u
   simp [biadjMatrix_mulVec_apply hR]
 
-/-- For bijective `R`, the all-ones vector on the left is mapped by `B Bᵀ` to `D²` times itself:
-it is a top singular vector. -/
+/-- For bijective {lean}`R`, the all-ones vector on the left is mapped by $`B B^T` to $`D^2` times
+itself: it is a top singular vector. -/
 theorem biadjMatrix_mulVec_one_vecMul_biadjMatrix {R : V × P → U × P}
     (hR : Function.Bijective R) :
     biadjMatrix R *ᵥ (1 ᵥ* biadjMatrix R) = (Fintype.card P : ℝ) ^ 2 • (1 : U → ℝ) := by
@@ -147,8 +153,8 @@ theorem biadjMatrix_mulVec_one_vecMul_biadjMatrix {R : V × P → U × P}
 
 variable [DecidableEq V]
 
-/-- For bijective `R`, the biadjacency matrix stretches every vector by at most the number `D` of
-ports, by the Schur test: its rows and columns all sum to `D`. -/
+/-- For bijective {lean}`R`, the biadjacency matrix stretches every vector by at most the number
+$`D` of ports, by the Schur test: its rows and columns all sum to $`D`. -/
 theorem norm_toEuclideanLin_biadjMatrix_apply_le {R : V × P → U × P}
     (hR : Function.Bijective R) (x : EuclideanSpace ℝ V) :
     ‖toEuclideanLin (biadjMatrix R) x‖ ≤ Fintype.card P * ‖x‖ := by
@@ -161,8 +167,8 @@ theorem norm_toEuclideanLin_biadjMatrix_apply_le {R : V × P → U × P}
   rwa [Real.sqrt_mul_self (Nat.cast_nonneg _)] at h
 
 omit [DecidableEq V] in
-/-- For bijective `R`, the transposed biadjacency matrix stretches every vector by at most the
-number `D` of ports, by the Schur test: its rows and columns all sum to `D`. -/
+/-- For bijective {lean}`R`, the transposed biadjacency matrix stretches every vector by at most the
+number $`D` of ports, by the Schur test: its rows and columns all sum to $`D`. -/
 theorem norm_toEuclideanLin_transpose_biadjMatrix_apply_le {R : V × P → U × P}
     (hR : Function.Bijective R) (y : EuclideanSpace ℝ U) :
     ‖toEuclideanLin (biadjMatrix R)ᵀ y‖ ≤ Fintype.card P * ‖y‖ := by
@@ -174,8 +180,8 @@ theorem norm_toEuclideanLin_transpose_biadjMatrix_apply_le {R : V × P → U × 
     (fun u ↦ (by simp only [hn, sum_row_biadjMatrix hR, le_refl])) y
   rwa [Real.sqrt_mul_self (Nat.cast_nonneg _)] at h
 
-/-- The **second singular value** `σ₂` of the bipartite multigraph `R`: the singular value at
-index `1` of its biadjacency matrix, Mathlib's singular values being indexed from `0` in
+/-- The *second singular value* $`\sigma_2` of the bipartite multigraph {lean}`R`: the singular
+value at index $`1` of its biadjacency matrix, Mathlib's singular values being indexed from $`0` in
 nonincreasing order. It measures the expansion of the graph. -/
 noncomputable def secondSingularValue (R : V × P → U × P) : ℝ :=
   (toEuclideanLin (biadjMatrix R)).singularValues 1
@@ -193,8 +199,8 @@ theorem secondSingularValue_eq_zero_of_card_le_one (R : V × P → U × P)
     (hV : Fintype.card V ≤ 1) : secondSingularValue R = 0 :=
   LinearMap.singularValues_of_finrank_le _ (by simpa using hV)
 
-/-- For bijective `R` with a nonempty left side, the largest singular value of the biadjacency
-matrix is the number `D` of ports, attained by the constant vectors. -/
+/-- For bijective {lean}`R` with a nonempty left side, the largest singular value of the biadjacency
+matrix is the number $`D` of ports, attained by the constant vectors. -/
 theorem singularValues_toEuclideanLin_biadjMatrix_zero [Nonempty U] {R : V × P → U × P}
     (hR : Function.Bijective R) :
     (toEuclideanLin (biadjMatrix R)).singularValues 0 = Fintype.card P := by
@@ -214,9 +220,9 @@ theorem singularValues_toEuclideanLin_biadjMatrix_zero [Nonempty U] {R : V × P 
     simp only [PiLp.norm_toLp_one (p := 2) (by simp), hcard]
   simpa [toLpLin_apply, mulVec_transpose, norm_smul, hn] using h
 
-/-- For bijective `R`, the transposed biadjacency matrix stretches every vector of coordinate sum
-zero, that is every vector orthogonal to the constants, by at most the second singular value:
-`‖Bᵀ x‖ ≤ σ₂ ‖x‖`. -/
+/-- For bijective {lean}`R`, the transposed biadjacency matrix stretches every vector of coordinate
+sum zero, that is every vector orthogonal to the constants, by at most the second singular value:
+$`\|B^T x\| \le \sigma_2 \|x\|`. -/
 theorem norm_toEuclideanLin_transpose_biadjMatrix_apply_le_secondSingularValue_mul
     {R : V × P → U × P} (hR : Function.Bijective R) {x : EuclideanSpace ℝ U}
     (hx : ∑ u, x u = 0) :

@@ -11,36 +11,42 @@ public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Bas
 import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle
 import TauCeti.Combinatorics.DenseGraphLimits.Sampling.PointSampling
 import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Rounding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second sampling lemma
 
-The `W`-random graph `G(n, W)` converges to `W` in cut distance in probability:
+The $`W`-random graph $`G(n, W)` converges to $`W` in cut distance in probability:
 
-`P(ε ≤ δ□(G(n, W), W)) → 0` as `n → ∞`, for every `ε > 0`,
+$`P(\varepsilon \le \delta_\square(G(n, W), W)) \to 0` as $`n \to \infty`, for every
+$`\varepsilon > 0`,
 
-where `G(n, W)` is read as a graphon on the unit interval through `finiteGraphGraphon`. The
-carrier of `W` is an arbitrary probability space.
+where $`G(n, W)` is read as a graphon on the unit interval through
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`finiteGraphGraphon`. The carrier of $`W` is an
+arbitrary probability space.
 
-The statement is about the finite sampling laws `sampleGraph W n` alone. It is proved through the
-padded exposure of `G(n, W)` (`TauCeti.DenseGraphLimits.map_exposedSample`), whose first
-coordinates are the sample points `y`, by passing through the weighted graph `H(y, W)`, the
-pullback of `W` to the uniform carrier on `Fin n`:
+The statement is about the finite sampling laws $`\operatorname{sampleGraph}(W, n)` alone. It is
+proved through the padded exposure of $`G(n, W)`
+({name}`TauCeti.DenseGraphLimits.map_exposedSample`), whose first coordinates are the sample points
+$`y`, by passing through the weighted graph $`H(y, W)`, the pullback of $`W` to the uniform carrier
+on {forward_lean}`Fin n`:
 
-* the edge coins move `G(n, W)` only a little away from `H(y, W)`
-  (`TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration`, a union bound over cuts
-  whose tail `2 · 4ⁿ · exp (-(εn/2 - 1)² / 2)` vanishes);
-* `H(y, W)` converges to `W` in probability
-  (`TauCeti.DenseGraphLimits.cutDist_comap_tendsto_inProbability`).
+* the edge coins move $`G(n, W)` only a little away from $`H(y, W)`
+  ({name}`TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration`, a union bound over
+  cuts whose tail $`2 \cdot 4^n \cdot \exp(-(\varepsilon n/2 - 1)^2 / 2)` vanishes);
+* $`H(y, W)` converges to $`W` in probability
+  ({name}`TauCeti.DenseGraphLimits.cutDist_comap_tendsto_inProbability`).
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.sampleGraph_cutDist_tendsto_inProbability` — the second sampling lemma
-  in probability.
+* {forward}`TauCeti.DenseGraphLimits.sampleGraph_cutDist_tendsto_inProbability` — the second
+  sampling lemma in probability.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Lemma 10.16.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Lemma 10.16.
 * C. Borgs, J. Chayes, L. Lovász, V. Sós, K. Vesztergombi, *Convergent sequences of dense graphs
   I: Subgraph frequencies, metric properties and testing*, Adv. Math. 219 (2008), 1801–1851.
 -/
@@ -59,8 +65,8 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- The tail of the rounding estimate vanishes: `2 · 4ⁿ · exp (-(an - 1)² / 2) → 0` for `a > 0`,
-since the quadratic exponent beats the linear one. -/
+/-- The tail of the rounding estimate vanishes: $`2 \cdot 4^n \cdot \exp (-(an - 1)^2 / 2) \to 0`
+for $`a > 0`, since the quadratic exponent beats the linear one. -/
 private theorem tendsto_two_mul_four_pow_mul_exp {a : ℝ} (ha : 0 < a) :
     Tendsto (fun n : ℕ => 2 * 4 ^ n * Real.exp (-(a * n - 1) ^ 2 / 2)) atTop (𝓝 0) := by
   have hexp : ∀ n : ℕ, 2 * 4 ^ n * Real.exp (-(a * n - 1) ^ 2 / 2) =
@@ -80,9 +86,10 @@ private theorem tendsto_two_mul_four_pow_mul_exp {a : ℝ} (ha : 0 < a) :
     (tendsto_natCast_atTop_atTop.atTop_mul_atBot₀ hlin)
   simpa using (Real.tendsto_exp_atBot.comp hexpo).const_mul 2
 
-/-- **The two-stage estimate.** Once `1 ≤ εn / 2`, the sampled graph `G(n, W)` is at cut distance
-at least `ε` from `W` only if the edge coins move it by `ε / 2` from the weighted graph `H(y, W)`
-of its sample points, or `H(y, W)` is at cut distance at least `ε / 2` from `W`. -/
+/-- *The two-stage estimate.* Once $`1 \le \varepsilon n / 2`, the sampled graph $`G(n, W)` is at
+cut distance at least {lean}`ε` from {lean}`W` only if the edge coins move it by $`\varepsilon / 2`
+from the weighted graph $`H(y, W)` of its sample points, or $`H(y, W)` is at cut distance at least
+$`\varepsilon / 2` from {lean}`W`. -/
 private theorem measureReal_le_cutDist_sampleGraph_le {n : ℕ} [NeZero n] (W : Graphon Ω μ)
     {ε : ℝ} (hε : 1 ≤ ε / 2 * n) :
     (sampleGraph W n).real {G | ε ≤ cutDist (finiteGraphGraphon G) W} ≤
@@ -110,9 +117,10 @@ private theorem measureReal_le_cutDist_sampleGraph_le {n : ℕ} [NeZero n] (W : 
   rw [measureReal_def, measureReal_def, ← map_fst_exposureMeasure μ n]
   exact ENNReal.toReal_mono (measure_ne_top _ _) (Measure.le_map_apply hpos.aemeasurable _)
 
-/-- **The second sampling lemma, in probability.** The `W`-random graph `G(n, W)`, read as a graphon
-on the unit interval, is at cut distance at least `ε` from `W` with probability tending to zero as
-`n → ∞`, for every `ε > 0`. The carrier of `W` is an arbitrary probability space. -/
+/-- *The second sampling lemma, in probability.* The {lean}`W`-random graph $`G(n, W)`, read as a
+graphon on the unit interval, is at cut distance at least {lean}`ε` from {lean}`W` with probability
+tending to zero as $`n \to \infty`, for every $`\varepsilon > 0`. The carrier of {lean}`W` is an
+arbitrary probability space. -/
 theorem sampleGraph_cutDist_tendsto_inProbability (W : Graphon Ω μ) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n => (sampleGraph W n).real {G | ε ≤ cutDist (finiteGraphGraphon G) W})
       atTop (𝓝 0) := by

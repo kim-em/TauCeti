@@ -9,49 +9,69 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.OfMatrix
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Energy
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Step graphons induced by finite vertex partitions
 
-Given a partition `P` of `Fin m` with `0 < m` and a symmetric `[0, 1]`-valued matrix `val` indexed
-by `P.parts`, `stepGraphonOfFinpartition P val hsymm` is the step graphon on `(I, volume)` over the
-lifted cell partition `P.cellPartition`. On the product of the cells of `A` and `B`, it takes the
-prescribed value `val A B`.
+Given a partition $`P` of {forward_lean}`Fin m` with $`0 < m` and a symmetric $`[0, 1]`-valued
+matrix $`\operatorname{val}` indexed by {name}`Finpartition.parts` of $`P`,
+{forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` applied to $`P`, $`\operatorname{val}`
+and the symmetry proof hsymm is the step graphon on $`(I, \operatorname{volume})` over the lifted
+cell partition {name}`Finpartition.cellPartition` of $`P`. On the product of the cells of $`A` and
+$`B`, it takes the prescribed value $`\operatorname{val}(A, B)`.
 
-Because `P.cellPartition` has non-null parts in bijection with `P.parts`, finite-partition step
-graphons match general step graphons on `P.cellPartition` in both directions:
-* `stepGraphonOfFinpartition_def` and `stepGraphon_cellPartition_eq_stepGraphonOfFinpartition`
-  identify `stepGraphonOfFinpartition P` with `stepGraphon` on `P.cellPartition`;
-* `stepGraphonOfFinpartition_eq_comap_ofMatrix` identifies it with the pullback along
-  `cellFin m : I → Fin m` of the corresponding discrete weighted graph on `Fin m`;
-* `stepGraphonAvg_stepGraphonOfFinpartition` and
-  `blockAverage_cellPartition_stepGraphonOfFinpartition` show that it is its own block average over
-  `P.cellPartition` and that block averaging recovers `val`;
-* `rectIntegral_stepGraphonOfFinpartition`, `rectIntegral_stepGraphonOfFinpartition_preimage`, and
-  `l2sq_stepGraphonOfFinpartition` express its single-block and cell-preimage rectangle integrals
-  and squared `L²` norm in terms of `P.parts`.
+Because {name}`Finpartition.cellPartition` of $`P` has non-null parts in bijection with
+{name}`Finpartition.parts` of $`P`, finite-partition step graphons match general step graphons on
+{name}`Finpartition.cellPartition` of $`P` in both directions:
+* {forward (full := TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_def)}`stepGraphonOfFinpartition_def`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.stepGraphon_cellPartition_eq_stepGraphonOfFinpartition)}`stepGraphon_cellPartition_eq_stepGraphonOfFinpartition`
+  identify {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` applied to $`P` with
+  {name}`TauCeti.DenseGraphLimits.stepGraphon` on {name}`Finpartition.cellPartition` of $`P`;
+* {forward (full := TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_eq_comap_ofMatrix)}`stepGraphonOfFinpartition_eq_comap_ofMatrix`
+  identifies it with the pullback along $`\operatorname{cellFin}(m) : I \to \operatorname{Fin}(m)`
+  of the corresponding discrete weighted graph on {forward_lean}`Fin m`;
+* {forward (full := TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphonOfFinpartition)}`stepGraphonAvg_stepGraphonOfFinpartition`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.blockAverage_cellPartition_stepGraphonOfFinpartition)}`blockAverage_cellPartition_stepGraphonOfFinpartition`
+  show that it is its own block average over {name}`Finpartition.cellPartition` of $`P` and that
+  block averaging recovers $`\operatorname{val}`;
+* {forward (full := TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition)}`rectIntegral_stepGraphonOfFinpartition`,
+  {forward (full := TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition_preimage)}`rectIntegral_stepGraphonOfFinpartition_preimage`,
+  and
+  {forward (full := TauCeti.DenseGraphLimits.l2sq_stepGraphonOfFinpartition)}`l2sq_stepGraphonOfFinpartition`
+  express its single-block and cell-preimage rectangle integrals and squared $`L^2` norm in terms of
+  {name}`Finpartition.parts` of $`P`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.stepGraphonOfFinpartition`: the step graphon on `(I, volume)` associated
-  to a partition of `Fin m` and a symmetric `[0, 1]`-valued matrix on its parts.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition`: the step graphon on
+  $`(I, \operatorname{volume})` associated to a partition of {forward_lean}`Fin m` and a symmetric
+  $`[0, 1]`-valued matrix on its parts.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_apply` and
-  `TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_apply_part`: pointwise evaluation on cells.
-* `TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_inj`: injectivity in the block matrix.
-* `TauCeti.DenseGraphLimits.stepGraphon_cellPartition_eq_stepGraphonOfFinpartition`: every step
-  graphon on `P.cellPartition` is a `stepGraphonOfFinpartition P`.
-* `TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_eq_comap_ofMatrix`: pullback form from the
-  uniform probability space on `Fin m`.
-* `TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphonOfFinpartition` and
-  `TauCeti.DenseGraphLimits.stepGraphonAvg_cellPartition_eq_stepGraphonOfFinpartition`:
-  compatibility with `stepGraphonAvg` and `blockAverage`.
-* `TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition`,
-  `TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition_preimage`, and
-  `TauCeti.DenseGraphLimits.l2sq_stepGraphonOfFinpartition`: rectangle integrals and squared `L²`
-  norm.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_apply` and
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_apply_part`: pointwise evaluation on
+  cells.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_inj`: injectivity in the block
+  matrix.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphon_cellPartition_eq_stepGraphonOfFinpartition`: every
+  step graphon on {name}`Finpartition.cellPartition` of $`P` is a
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` applied to $`P`.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_eq_comap_ofMatrix`: pullback form
+  from the uniform probability space on {forward_lean}`Fin m`.
+* {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_stepGraphonOfFinpartition` and
+  {forward}`TauCeti.DenseGraphLimits.stepGraphonAvg_cellPartition_eq_stepGraphonOfFinpartition`:
+  compatibility with {name}`TauCeti.DenseGraphLimits.stepGraphonAvg` and
+  {name}`TauCeti.DenseGraphLimits.blockAverage`.
+* {forward}`TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition`,
+  {forward}`TauCeti.DenseGraphLimits.rectIntegral_stepGraphonOfFinpartition_preimage`, and
+  {forward}`TauCeti.DenseGraphLimits.l2sq_stepGraphonOfFinpartition`: rectangle integrals and
+  squared $`L^2` norm.
 -/
 
 public section
@@ -65,9 +85,9 @@ namespace TauCeti.DenseGraphLimits
 
 variable {m : ℕ} [NeZero m]
 
-/-- The step graphon on `(I, volume)` associated to a partition `P` of `Fin m` with `0 < m` and a
-symmetric `[0, 1]`-valued matrix `val` indexed by `P.parts`. On the cells of `A` and `B`, it takes
-the value `val A B`. -/
+/-- The step graphon on $`(I, \operatorname{volume})` associated to a partition {lean}`P` of
+{lean}`Fin m` with $`0 < m` and a symmetric $`[0, 1]`-valued matrix {name}`val` indexed by
+{lean}`P.parts`. On the cells of $`A` and $`B`, it takes the value $`\operatorname{val}(A, B)`. -/
 def stepGraphonOfFinpartition (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A) :
     Graphon I (volume : Measure I) :=
@@ -75,7 +95,8 @@ def stepGraphonOfFinpartition (P : Finpartition (univ : Finset (Fin m)))
     (fun p q => val (P.partsCellPartitionEquiv.symm p) (P.partsCellPartitionEquiv.symm q))
     (fun _ _ => hsymm _ _)
 
-/-- Unfolding lemma relating `stepGraphonOfFinpartition` to `stepGraphon` on `P.cellPartition`. -/
+/-- Unfolding lemma relating {name}`stepGraphonOfFinpartition` to {name}`stepGraphon` on
+{lean}`P.cellPartition`. -/
 theorem stepGraphonOfFinpartition_def (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A) :
     stepGraphonOfFinpartition P val hsymm =
@@ -84,8 +105,8 @@ theorem stepGraphonOfFinpartition_def (P : Finpartition (univ : Finset (Fin m)))
         (fun _ _ => hsymm _ _) := by
   rw [stepGraphonOfFinpartition]
 
-/-- On the cells of two parts `A` and `B` of `P`, `stepGraphonOfFinpartition` takes the value
-`val A B`. -/
+/-- On the cells of two parts {lean}`A` and {lean}`B` of {lean}`P`,
+{name}`stepGraphonOfFinpartition` takes the value {lean}`val A B`. -/
 theorem stepGraphonOfFinpartition_apply (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A)
     {A B : P.parts} {x y : I} (hx : cellFin m x ∈ A.val) (hy : cellFin m y ∈ B.val) :
@@ -95,8 +116,8 @@ theorem stepGraphonOfFinpartition_apply (P : Finpartition (univ : Finset (Fin m)
   rw [stepGraphonOfFinpartition_def, stepGraphon_apply _ _ _ _ hx' hy',
     Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
-/-- At an arbitrary pair `(x, y)`, `stepGraphonOfFinpartition` evaluates `val` on the parts of `P`
-containing the cells of `x` and `y`. -/
+/-- At an arbitrary pair $`(x, y)`, {name}`stepGraphonOfFinpartition` evaluates {name}`val` on the
+parts of {lean}`P` containing the cells of {lean}`x` and {lean}`y`. -/
 @[simp]
 theorem stepGraphonOfFinpartition_apply_part (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A) (x y : I) :
@@ -105,8 +126,8 @@ theorem stepGraphonOfFinpartition_apply_part (P : Finpartition (univ : Finset (F
         ⟨P.part (cellFin m y), P.part_mem.2 (mem_univ _)⟩ : ℝ) :=
   stepGraphonOfFinpartition_apply P val hsymm (P.mem_part (mem_univ _)) (P.mem_part (mem_univ _))
 
-/-- Two finite-partition step graphons on a fixed partition `P` are equal if and only if their block
-matrices agree. -/
+/-- Two finite-partition step graphons on a fixed partition {lean}`P` are equal if and only if their
+block matrices agree. -/
 @[simp]
 theorem stepGraphonOfFinpartition_inj (P : Finpartition (univ : Finset (Fin m)))
     (val val' : P.parts → P.parts → Set.Icc (0 : ℝ) 1)
@@ -129,8 +150,8 @@ theorem stepGraphonOfFinpartition_const (P : Finpartition (univ : Finset (Fin m)
     stepGraphonOfFinpartition P (fun _ _ => c) (fun _ _ => rfl) = Graphon.const volume c := by
   rw [stepGraphonOfFinpartition_def, stepGraphon_const]
 
-/-- Every step graphon on `P.cellPartition` is a `stepGraphonOfFinpartition` on `P`, obtained by
-reading its block matrix along `P.partsCellPartitionEquiv`. -/
+/-- Every step graphon on {lean}`P.cellPartition` is a {name}`stepGraphonOfFinpartition` on
+{lean}`P`, obtained by reading its block matrix along {lean}`P.partsCellPartitionEquiv`. -/
 theorem stepGraphon_cellPartition_eq_stepGraphonOfFinpartition
     (P : Finpartition (univ : Finset (Fin m)))
     (hP : ∀ p ∈ P.cellPartition.parts, MeasurableSet p)
@@ -146,8 +167,10 @@ theorem stepGraphon_cellPartition_eq_stepGraphonOfFinpartition
   rw [stepGraphon_apply P.cellPartition hP val hsymm hx hy, stepGraphonOfFinpartition_def,
     stepGraphon_apply _ _ _ _ hx hy, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Pullback compatibility.** `stepGraphonOfFinpartition` is the pullback along `cellFin m` of the
-weighted graph on `(Fin m, uniformOn Set.univ)` assigning `val (P.part i) (P.part j)` to `(i, j)`.
+/-- *Pullback compatibility.* {name}`stepGraphonOfFinpartition` is the pullback along
+{lean}`cellFin m` of the weighted graph on {lean}`Fin m` with the measure
+{lean}`uniformOn (Set.univ : Set (Fin m))` assigning
+$`\operatorname{val}(\operatorname{part}_P(i), \operatorname{part}_P(j))` to $`(i, j)`.
 -/
 theorem stepGraphonOfFinpartition_eq_comap_ofMatrix (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A) :
@@ -159,8 +182,8 @@ theorem stepGraphonOfFinpartition_eq_comap_ofMatrix (P : Finpartition (univ : Fi
   ext x y
   simp
 
-/-- **A finite-partition step graphon is its own block average** over `P.cellPartition`, since every
-part of `P.cellPartition` has positive volume. -/
+/-- *A finite-partition step graphon is its own block average* over {lean}`P.cellPartition`, since
+every part of {lean}`P.cellPartition` has positive volume. -/
 @[simp]
 theorem stepGraphonAvg_stepGraphonOfFinpartition (P : Finpartition (univ : Finset (Fin m)))
     (hP : ∀ p ∈ P.cellPartition.parts, MeasurableSet p)
@@ -171,8 +194,8 @@ theorem stepGraphonAvg_stepGraphonOfFinpartition (P : Finpartition (univ : Finse
   rw [stepGraphonOfFinpartition_def]
   exact stepGraphonAvg_stepGraphon _ _ _ _ fun _ hp => P.volume_ne_zero_of_mem_cellPartition hp
 
-/-- Block averaging `stepGraphonOfFinpartition P val hsymm` over the lifted parts corresponding to
-`A` and `B` recovers `val A B`. -/
+/-- Block averaging {lean}`stepGraphonOfFinpartition P val hsymm` over the lifted parts
+corresponding to {lean}`A` and {lean}`B` recovers {lean}`val A B`. -/
 @[simp]
 theorem blockAverage_cellPartition_stepGraphonOfFinpartition
     (P : Finpartition (univ : Finset (Fin m)))
@@ -187,8 +210,9 @@ theorem blockAverage_cellPartition_stepGraphonOfFinpartition
   simpa only [Equiv.symm_apply_apply] using
     congr_fun₂ h (P.partsCellPartitionEquiv A) (P.partsCellPartitionEquiv B)
 
-/-- For any graphon `W` on `(I, volume)`, its block-average step graphon over `P.cellPartition` is
-the `stepGraphonOfFinpartition` of its rectangle averages pulled back to `P.parts`. -/
+/-- For any graphon {lean}`W` on $`(I, \operatorname{volume})`, its block-average step graphon over
+{lean}`P.cellPartition` is the {name}`stepGraphonOfFinpartition` of its rectangle averages pulled
+back to {lean}`P.parts`. -/
 theorem stepGraphonAvg_cellPartition_eq_stepGraphonOfFinpartition
     (P : Finpartition (univ : Finset (Fin m)))
     (hP : ∀ p ∈ P.cellPartition.parts, MeasurableSet p) (W : Graphon I (volume : Measure I)) :
@@ -199,8 +223,9 @@ theorem stepGraphonAvg_cellPartition_eq_stepGraphonOfFinpartition
         (fun _ _ => blockAverage_comm _ _ _ _) := by
   rw [stepGraphonAvg_def, stepGraphon_cellPartition_eq_stepGraphonOfFinpartition]
 
-/-- **Single-block rectangle integral.** Over the cells of two parts `A` and `B` of `P`,
-`stepGraphonOfFinpartition` integrates to `(#A.1 / m) * (#B.1 / m) * val A B`. -/
+/-- *Single-block rectangle integral.* Over the cells of two parts {lean}`A` and {lean}`B` of
+{lean}`P`, {name}`stepGraphonOfFinpartition` integrates to
+{lean}`(#A.1 / m : ℝ) * (#B.1 / m) * (val A B : ℝ)`. -/
 @[simp]
 theorem rectIntegral_stepGraphonOfFinpartition (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A)
@@ -213,8 +238,9 @@ theorem rectIntegral_stepGraphonOfFinpartition (P : Finpartition (univ : Finset 
     P.volume_real_partsCellPartitionEquiv, P.volume_real_partsCellPartitionEquiv,
     Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
-/-- **Rectangle integral over cell preimages.** Over the cells of two vertex sets `S` and `T`,
-`stepGraphonOfFinpartition` integrates to the trace-weighted block sum divided by `m²`. -/
+/-- *Rectangle integral over cell preimages.* Over the cells of two vertex sets {lean}`S` and
+{lean}`T`, {name}`stepGraphonOfFinpartition` integrates to the trace-weighted block sum divided by
+$`m^2`. -/
 theorem rectIntegral_stepGraphonOfFinpartition_preimage (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A)
     (S T : Finset (Fin m)) :
@@ -239,8 +265,8 @@ theorem rectIntegral_stepGraphonOfFinpartition_preimage (P : Finpartition (univ 
   rw [nsmul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun B _ => by ring
 
-/-- **Squared `L²` norm of `stepGraphonOfFinpartition`.** Each pair of parts `(A, B)` contributes
-`(|A||B| / m²) * (val A B)²`. -/
+/-- *Squared $`L^2` norm of {name}`stepGraphonOfFinpartition`.* Each pair of parts $`(A, B)`
+contributes $`\frac{|A||B|}{m^2} \cdot \operatorname{val}(A, B)^2`. -/
 theorem l2sq_stepGraphonOfFinpartition (P : Finpartition (univ : Finset (Fin m)))
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ A B, val A B = val B A) :
     l2sq volume (stepGraphonOfFinpartition P val hsymm).toSymmKernel =

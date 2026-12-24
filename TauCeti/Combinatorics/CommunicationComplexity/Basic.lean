@@ -10,58 +10,63 @@ public import Mathlib.Data.Nat.Log
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Order.Lattice.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deterministic protocols and communication complexity
 
-Alice holds `x : X`, Bob holds `y : Y`, and they want to learn the bit `f x y`. A deterministic
+Alice holds $`x : X`, Bob holds $`y : Y`, and they want to learn the bit $`f(x, y)`. A deterministic
 protocol is a finite binary tree. Each inner node belongs to Alice or to Bob and carries a
-bit-valued function of the input of that player; the protocol continues in the first subtree
-after the bit `false` and in the second subtree after the bit `true`. Each leaf carries an output.
-The cost of a protocol is the depth of its tree, the number of bits sent on a longest path from
-the root to a leaf, also when no input follows that path. The output is the label of the leaf
+bit-valued function of the input of that player; the protocol continues in the first subtree after
+the bit {name}`false` and in the second subtree after the bit {name}`true`. Each leaf carries an
+output. The cost of a protocol is the depth of its tree, the number of bits sent on a longest path
+from the root to a leaf, also when no input follows that path. The output is the label of the leaf
 reached, so both players know it and the last bit sent counts.
 
-The communication complexity `D(f)` of `f : X → Y → Bool` is the infimum of the depths of the
-protocols that compute `f`. When `X` is finite, the protocol in which Alice sends her input and
-Bob sends the answer computes `f`, and then `D(f)` is the least depth of a protocol that computes
-`f`. When no protocol computes `f`, the convention `sInf ∅ = 0` gives the value `D(f) = 0`, so
-the statements that need the infimum to be attained assume that some protocol computes `f` or
-that `X` or `Y` is finite.
+The communication complexity $`D(f)` of $`f : X \to Y \to \operatorname{Bool}` is the infimum of the
+depths of the protocols that compute $`f`. When $`X` is finite, the protocol in which Alice sends
+her input and Bob sends the answer computes $`f`, and then $`D(f)` is the least depth of a protocol
+that computes $`f`. When no protocol computes $`f`, the convention {lean}`sInf ∅ = 0` gives the
+value $`D(f) = 0`, so the statements that need the infimum to be attained assume that some protocol
+computes $`f` or that $`X` or $`Y` is finite.
 
 ## Main definitions
 
-* `TauCeti.CommunicationComplexity.Protocol X Y Z`: deterministic protocols with inputs `X` and
-  `Y` and outputs in `Z`.
-* `TauCeti.CommunicationComplexity.Protocol.eval`: the output of a protocol on a pair of inputs.
-* `TauCeti.CommunicationComplexity.Protocol.depth`: the cost of a protocol.
-* `TauCeti.CommunicationComplexity.Protocol.swap`: the protocol in which Alice and Bob exchange
-  their roles.
-* `TauCeti.CommunicationComplexity.commComplexity f`: the communication complexity `D(f)`.
+* {forward_lean}`TauCeti.CommunicationComplexity.Protocol X Y Z`: deterministic protocols with
+  inputs $`X` and $`Y` and outputs in $`Z`.
+* {forward}`TauCeti.CommunicationComplexity.Protocol.eval`: the output of a protocol on a pair of
+  inputs.
+* {forward}`TauCeti.CommunicationComplexity.Protocol.depth`: the cost of a protocol.
+* {forward}`TauCeti.CommunicationComplexity.Protocol.swap`: the protocol in which Alice and Bob
+  exchange their roles.
+* {forward_lean}`TauCeti.CommunicationComplexity.commComplexity f`: the communication complexity
+  $`D(f)`.
 
 ## Main statements
 
-* `TauCeti.CommunicationComplexity.commComplexity_le_depth`: a protocol that computes `f` has
-  depth at least `D(f)`.
-* `TauCeti.CommunicationComplexity.Protocol.exists_eval_eq_and_depth_eq_commComplexity`: if some
-  protocol computes `f`, then some protocol of depth exactly `D(f)` computes `f`.
-* `TauCeti.CommunicationComplexity.commComplexity_le_iff`: if some protocol computes `f`, then
-  `D(f) ≤ d` exactly when some protocol of depth at most `d` computes `f`.
-* `TauCeti.CommunicationComplexity.commComplexity_le`: for finite `X`,
-  `D(f) ≤ ⌈log₂ |X|⌉ + 1`, by the protocol in which Alice sends her input and Bob sends the
-  answer; `TauCeti.CommunicationComplexity.commComplexity_le_right` is the same bound for
-  finite `Y`.
-* `TauCeti.CommunicationComplexity.commComplexity_le_add_one_of_card_le_two_pow`: if `X` has
-  at most `2 ^ k` elements, then `D(f) ≤ k + 1`.
-* `TauCeti.CommunicationComplexity.commComplexity_eq_zero_iff`: if some protocol computes `f`,
-  then `D(f) = 0` exactly when `f` is constant. In particular `D(f) = 0` when `X` or `Y` is
-  empty.
+* {forward}`TauCeti.CommunicationComplexity.commComplexity_le_depth`: a protocol that computes $`f`
+  has depth at least $`D(f)`.
+* {forward}`TauCeti.CommunicationComplexity.Protocol.exists_eval_eq_and_depth_eq_commComplexity`: if
+  some protocol computes $`f`, then some protocol of depth exactly $`D(f)` computes $`f`.
+* {forward}`TauCeti.CommunicationComplexity.commComplexity_le_iff`: if some protocol computes $`f`,
+  then $`D(f) \le d` exactly when some protocol of depth at most $`d` computes $`f`.
+* {forward}`TauCeti.CommunicationComplexity.commComplexity_le`: for finite $`X`,
+  $`D(f) \le \lceil\log_2 |X|\rceil + 1`, by the protocol in which Alice sends her input and Bob
+  sends the answer; {forward}`TauCeti.CommunicationComplexity.commComplexity_le_right` is the same
+  bound for finite $`Y`.
+* {forward}`TauCeti.CommunicationComplexity.commComplexity_le_add_one_of_card_le_two_pow`: if $`X`
+  has at most $`2^k` elements, then $`D(f) \le k + 1`.
+* {forward}`TauCeti.CommunicationComplexity.commComplexity_eq_zero_iff`: if some protocol computes
+  $`f`, then $`D(f) = 0` exactly when $`f` is constant. In particular $`D(f) = 0` when $`X` or $`Y`
+  is empty.
 
 ## References
 
-* Troy Lee and Adi Shraibman, *Lower Bounds in Communication Complexity*, Foundations and Trends
+* Troy Lee and Adi Shraibman, _Lower Bounds in Communication Complexity_, Foundations and Trends
   in Theoretical Computer Science 3(4), 2009, p. 2 and Definition 2.1, p. 14.
-* Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*, draft of January
+* Sanjeev Arora and Boaz Barak, _Computational Complexity: A Modern Approach_, draft of January
   2007, Chapter 12, p. 12.2.
 -/
 
@@ -69,25 +74,25 @@ public section
 
 namespace TauCeti.CommunicationComplexity
 
-/-- A deterministic two-party protocol with inputs `X` (Alice) and `Y` (Bob) and outputs in
-`Z`: a leaf with an output, or a node at which Alice (or Bob) sends the bit `a x` (or `b y`);
-the protocol continues with the first subtree after the bit `false` and with the second after
-`true`. -/
+/-- A deterministic two-party protocol with inputs {lean}`X` (Alice) and {lean}`Y` (Bob) and outputs
+in {lean}`Z`: a leaf with an output, or a node at which Alice (or Bob) sends the bit $`a(x)` (or
+$`b(y)`); the protocol continues with the first subtree after the bit {name}`false` and with the
+second after {name}`true`. -/
 inductive Protocol (X Y Z : Type*) : Type _ where
-  /-- The leaf with output `z`. -/
+  /-- The leaf with output {lean}`z`. -/
   | leaf (z : Z) : Protocol X Y Z
-  /-- The node at which Alice sends the bit `a x` and the protocol continues with `p₀` after
-  `false` and with `p₁` after `true`. -/
+  /-- The node at which Alice sends the bit $`a(x)` and the protocol continues with {lean}`p₀` after
+  {name}`false` and with {lean}`p₁` after {name}`true`. -/
   | alice (a : X → Bool) (p₀ p₁ : Protocol X Y Z) : Protocol X Y Z
-  /-- The node at which Bob sends the bit `b y` and the protocol continues with `p₀` after
-  `false` and with `p₁` after `true`. -/
+  /-- The node at which Bob sends the bit $`b(y)` and the protocol continues with {lean}`p₀` after
+  {name}`false` and with {lean}`p₁` after {name}`true`. -/
   | bob (b : Y → Bool) (p₀ p₁ : Protocol X Y Z) : Protocol X Y Z
 
 namespace Protocol
 
 variable {X Y Z : Type*}
 
-/-- The output of a protocol on the inputs `x` and `y`: the label of the leaf reached. -/
+/-- The output of a protocol on the inputs $`x` and $`y`: the label of the leaf reached. -/
 def eval : Protocol X Y Z → X → Y → Z
   | leaf z, _, _ => z
   | alice a p₀ p₁, x, y => if a x then p₁.eval x y else p₀.eval x y
@@ -105,21 +110,21 @@ def depth : Protocol X Y Z → ℕ
 theorem eval_leaf (z : Z) (x : X) (y : Y) : (leaf z : Protocol X Y Z).eval x y = z := by
   rw [eval]
 
-/-- At an Alice node the protocol follows the second subtree when Alice sends `true` and the
+/-- At an Alice node the protocol follows the second subtree when Alice sends {name}`true` and the
 first subtree otherwise. -/
 @[simp]
 theorem eval_alice (a : X → Bool) (p₀ p₁ : Protocol X Y Z) (x : X) (y : Y) :
     (alice a p₀ p₁).eval x y = if a x then p₁.eval x y else p₀.eval x y := by
   rw [eval]
 
-/-- At a Bob node the protocol follows the second subtree when Bob sends `true` and the first
+/-- At a Bob node the protocol follows the second subtree when Bob sends {name}`true` and the first
 subtree otherwise. -/
 @[simp]
 theorem eval_bob (b : Y → Bool) (p₀ p₁ : Protocol X Y Z) (x : X) (y : Y) :
     (bob b p₀ p₁).eval x y = if b y then p₁.eval x y else p₀.eval x y := by
   rw [eval]
 
-/-- A leaf has depth `0`. -/
+/-- A leaf has depth $`0`. -/
 @[simp]
 theorem depth_leaf (z : Z) : (leaf z : Protocol X Y Z).depth = 0 := by
   rw [depth]
@@ -136,7 +141,7 @@ theorem depth_bob (b : Y → Bool) (p₀ p₁ : Protocol X Y Z) :
     (bob b p₀ p₁).depth = max p₀.depth p₁.depth + 1 := by
   rw [depth]
 
-/-- A protocol has depth `0` exactly when it is a leaf. -/
+/-- A protocol has depth $`0` exactly when it is a leaf. -/
 theorem depth_eq_zero_iff {p : Protocol X Y Z} : p.depth = 0 ↔ ∃ z, p = leaf z := by
   cases p <;> simp
 
@@ -179,9 +184,10 @@ theorem eval_swap (p : Protocol X Y Z) (y : Y) (x : X) : p.swap.eval y x = p.eva
 theorem depth_swap (p : Protocol X Y Z) : p.swap.depth = p.depth := by
   induction p <;> simp_all
 
-/-- Let Alice encode her input `x` by the `k` bits `e x`, and let `g v` be a function of Bob's
-input for each code `v`. Some protocol of depth at most `k + 1` outputs `g (e x) y` on every
-pair `(x, y)`: Alice sends the `k` bits of `e x`, then Bob sends the bit `g (e x) y`. -/
+/-- Let Alice encode her input $`x` by the {lean}`k` bits $`e(x)`, and let $`g(v)` be a function of
+Bob's input for each code $`v`. Some protocol of depth at most $`k + 1` outputs $`g(e(x), y)` on
+every pair $`(x, y)`: Alice sends the {lean}`k` bits of $`e(x)`, then Bob sends the bit
+$`g(e(x), y)`. -/
 theorem exists_eval_eq_and_depth_le_add_one {k : ℕ} (e : X → Fin k → Bool)
     (g : (Fin k → Bool) → Y → Bool) :
     ∃ p : Protocol X Y Bool, (∀ x y, p.eval x y = g (e x) y) ∧ p.depth ≤ k + 1 := by
@@ -206,17 +212,19 @@ open Protocol
 
 variable {X Y : Type*}
 
-/-- The deterministic communication complexity `D(f)`: the least depth of a protocol whose
-output on every pair of inputs is `f x y`. When no protocol computes `f`, the value is `0`. -/
+/-- The deterministic communication complexity $`D(f)`: the least depth of a protocol whose output
+on every pair of inputs is $`f(x, y)`. When no protocol computes {lean}`f`, the value is $`0`. -/
 noncomputable def commComplexity (f : X → Y → Bool) : ℕ :=
   sInf {d | ∃ p : Protocol X Y Bool, (∀ x y, p.eval x y = f x y) ∧ p.depth ≤ d}
 
-/-- A protocol that computes `f` has depth at least the communication complexity of `f`. -/
+/-- A protocol that computes {lean}`f` has depth at least the communication complexity of {lean}`f`.
+-/
 theorem commComplexity_le_depth {f : X → Y → Bool} (p : Protocol X Y Bool)
     (hp : ∀ x y, p.eval x y = f x y) : commComplexity f ≤ p.depth :=
   Nat.sInf_le ⟨p, hp, le_rfl⟩
 
-/-- If some protocol computes `f`, then some protocol of depth exactly `D(f)` computes `f`. -/
+/-- If some protocol computes {lean}`f`, then some protocol of depth exactly $`D(f)` computes
+{lean}`f`. -/
 theorem Protocol.exists_eval_eq_and_depth_eq_commComplexity {f : X → Y → Bool}
     (h : ∃ p : Protocol X Y Bool, ∀ x y, p.eval x y = f x y) :
     ∃ p : Protocol X Y Bool, (∀ x y, p.eval x y = f x y) ∧ p.depth = commComplexity f := by
@@ -225,8 +233,8 @@ theorem Protocol.exists_eval_eq_and_depth_eq_commComplexity {f : X → Y → Boo
     (∀ x y, p.eval x y = f x y) ∧ p.depth ≤ d}) ⟨p₀.depth, p₀, hp₀, le_rfl⟩
   exact ⟨p, hp, le_antisymm hd (commComplexity_le_depth p hp)⟩
 
-/-- If some protocol computes `f`, then `D(f) ≤ d` exactly when some protocol of depth at most
-`d` computes `f`. -/
+/-- If some protocol computes {lean}`f`, then $`D(f) \le d` exactly when some protocol of depth at
+most {lean}`d` computes {lean}`f`. -/
 theorem commComplexity_le_iff {f : X → Y → Bool}
     (h : ∃ p : Protocol X Y Bool, ∀ x y, p.eval x y = f x y) {d : ℕ} :
     commComplexity f ≤ d ↔ ∃ p : Protocol X Y Bool, (∀ x y, p.eval x y = f x y) ∧ p.depth ≤ d := by
@@ -234,13 +242,13 @@ theorem commComplexity_le_iff {f : X → Y → Bool}
   obtain ⟨p, hp, hpd⟩ := exists_eval_eq_and_depth_eq_commComplexity h
   exact ⟨p, hp, hpd.trans_le hd⟩
 
-/-- The communication complexity of a constant function is `0`. -/
+/-- The communication complexity of a constant function is $`0`. -/
 @[simp]
 theorem commComplexity_const (b : Bool) : commComplexity (fun (_ : X) (_ : Y) => b) = 0 :=
   Nat.le_zero.1 <| commComplexity_le_depth (leaf b) fun _ _ => eval_leaf b _ _
 
-/-- If some protocol computes `f`, then `D(f) = 0` exactly when `f` is constant. In particular
-`D(f) = 0` when `X` or `Y` is empty. -/
+/-- If some protocol computes {lean}`f`, then $`D(f) = 0` exactly when {lean}`f` is constant. In
+particular $`D(f) = 0` when {lean}`X` or {lean}`Y` is empty. -/
 theorem commComplexity_eq_zero_iff {f : X → Y → Bool}
     (h : ∃ p : Protocol X Y Bool, ∀ x y, p.eval x y = f x y) :
     commComplexity f = 0 ↔ ∃ b, ∀ x y, f x y = b := by
@@ -263,8 +271,9 @@ theorem commComplexity_swap (f : X → Y → Bool) :
   · rintro ⟨p, hp, hd⟩
     exact ⟨p.swap, fun y x => (eval_swap p y x).trans (hp x y), (depth_swap p).trans_le hd⟩
 
-/-- The trivial protocol: for finite `X`, Alice sends her input in `⌈log₂ |X|⌉` bits and Bob
-sends the value, so some protocol of depth at most `⌈log₂ |X|⌉ + 1` computes `f`. -/
+/-- The trivial protocol: for finite {lean}`X`, Alice sends her input in $`\lceil\log_2 |X|\rceil`
+bits and Bob sends the value, so some protocol of depth at most $`\lceil\log_2 |X|\rceil + 1`
+computes {lean}`f`. -/
 theorem Protocol.exists_eval_eq_and_depth_le_clog [Fintype X] (f : X → Y → Bool) :
     ∃ p : Protocol X Y Bool, (∀ x y, p.eval x y = f x y) ∧
       p.depth ≤ Nat.clog 2 (Fintype.card X) + 1 := by
@@ -275,20 +284,22 @@ theorem Protocol.exists_eval_eq_and_depth_le_clog [Fintype X] (f : X → Y → B
     (Function.extend e f fun _ _ => false)
   exact ⟨p, fun x y => by rw [hp, e.injective.extend_apply], hd⟩
 
-/-- For finite `X`, `D(f) ≤ ⌈log₂ |X|⌉ + 1`. The protocol that gives this bound is
-`Protocol.exists_eval_eq_and_depth_le_clog`. -/
+/-- For finite {lean}`X`, $`D(f) \le \lceil\log_2 |X|\rceil + 1`. The protocol that gives this bound
+is {name}`Protocol.exists_eval_eq_and_depth_le_clog`. -/
 theorem commComplexity_le [Fintype X] (f : X → Y → Bool) :
     commComplexity f ≤ Nat.clog 2 (Fintype.card X) + 1 :=
   let ⟨p, hp, hd⟩ := exists_eval_eq_and_depth_le_clog f
   (commComplexity_le_depth p hp).trans hd
 
-/-- For finite `Y`, `D(f) ≤ ⌈log₂ |Y|⌉ + 1`: Bob sends his input and Alice sends the value. -/
+/-- For finite {lean}`Y`, $`D(f) \le \lceil\log_2 |Y|\rceil + 1`: Bob sends his input and Alice
+sends the value. -/
 theorem commComplexity_le_right [Fintype Y] (f : X → Y → Bool) :
     commComplexity f ≤ Nat.clog 2 (Fintype.card Y) + 1 :=
   commComplexity_swap f ▸ commComplexity_le (Function.swap f)
 
-/-- If `X` has at most `2 ^ k` elements, then `D(f) ≤ k + 1`: Alice sends her input in `k` bits
-and Bob sends the value. For `X` the `k`-bit strings this is the bound `D(f) ≤ k + 1`. -/
+/-- If {lean}`X` has at most $`2^k` elements, then $`D(f) \le k + 1`: Alice sends her input in
+{lean}`k` bits and Bob sends the value. For {lean}`X` the {lean}`k`-bit strings this is the bound
+$`D(f) \le k + 1`. -/
 theorem commComplexity_le_add_one_of_card_le_two_pow [Fintype X] (f : X → Y → Bool) {k : ℕ}
     (hX : Fintype.card X ≤ 2 ^ k) : commComplexity f ≤ k + 1 :=
   (commComplexity_le f).trans (Nat.add_le_add_right (Nat.clog_le_of_le_pow hX) 1)

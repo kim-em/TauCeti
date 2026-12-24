@@ -13,35 +13,39 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.Sum
 import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Integral.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities satisfy the representability axioms
 
-The homomorphism density `t(·, W)` of a graphon `W` is a graph parameter
-(`TauCeti.DenseGraphLimits.homDensityParam`) that is isomorphism invariant, multiplicative,
+The homomorphism density $`t(\cdot, W)` of a graphon $`W` is a graph parameter
+({forward}`TauCeti.DenseGraphLimits.homDensityParam`) that is isomorphism invariant, multiplicative,
 normalized and reflection positive.  These are the four structural conditions of the
 Lovász–Szegedy characterization of homomorphism densities, so this is its easy direction.
 
-The first three conditions are structural laws of `homDensity`. Reflection positivity follows from
+The first three conditions are structural laws of
+{name (full := TauCeti.DenseGraphLimits.homDensity)}`homDensity`. Reflection positivity follows from
 the gluing formula for labeled graphs and positivity of the resulting connection matrices.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.homDensityParam` — the graph parameter `t(·, W)`.
+* {forward}`TauCeti.DenseGraphLimits.homDensityParam` — the graph parameter $`t(\cdot, W)`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.isIsoInvariant_homDensityParam`,
-  `TauCeti.DenseGraphLimits.isMultiplicative_homDensityParam` and
-  `TauCeti.DenseGraphLimits.isNormalized_homDensityParam` — the three structural laws;
-* `TauCeti.DenseGraphLimits.isReflectionPositive_homDensityParam` — **`t(·, W)` is reflection
-  positive**.
+* {forward}`TauCeti.DenseGraphLimits.isIsoInvariant_homDensityParam`,
+  {forward}`TauCeti.DenseGraphLimits.isMultiplicative_homDensityParam` and
+  {forward}`TauCeti.DenseGraphLimits.isNormalized_homDensityParam` — the three structural laws;
+* {forward}`TauCeti.DenseGraphLimits.isReflectionPositive_homDensityParam` — *$`t(\cdot, W)` is
+  reflection positive*.
 
 ## References
 
-* L. Lovász, B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), 933–957, Section 2 —
+* L. Lovász, B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), 933–957, Section 2 —
   connection matrices and the reflection positivity of homomorphism densities.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Section 7.1.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Section 7.1.
 -/
 
 public section
@@ -56,19 +60,19 @@ namespace TauCeti.DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- The homomorphism density `t(·, W)` of a graphon, as a graph parameter. -/
+/-- The homomorphism density $`t(\cdot, W)` of a graphon, as a graph parameter. -/
 def homDensityParam (W : Graphon Ω μ) : GraphParam :=
   fun _ F => by classical exact homDensity F W
 
-/-- The value of `homDensityParam W` at `F` is `t(F, W)`, for any decidability instance on the
-adjacency of `F`. -/
+/-- The value of {lean}`homDensityParam W` at {lean}`F` is $`t(F, W)`, for any decidability instance
+on the adjacency of {lean}`F`. -/
 @[simp]
 theorem homDensityParam_apply (W : Graphon Ω μ) {n : ℕ} (F : SimpleGraph (Fin n))
     [DecidableRel F.Adj] : homDensityParam W n F = homDensity F W := by
   simp only [homDensityParam]
   congr
 
-/-- `t(·, W)` is isomorphism invariant. -/
+/-- $`t(\cdot, W)` is isomorphism invariant. -/
 theorem isIsoInvariant_homDensityParam (W : Graphon Ω μ) : IsIsoInvariant (homDensityParam W) := by
   classical
   rw [isIsoInvariant_iff]
@@ -76,7 +80,7 @@ theorem isIsoInvariant_homDensityParam (W : Graphon Ω μ) : IsIsoInvariant (hom
   rw [homDensityParam_apply, homDensityParam_apply]
   exact (homDensity_eq_of_iso φ W).symm
 
-/-- `t(·, W)` is multiplicative over disjoint unions. -/
+/-- $`t(\cdot, W)` is multiplicative over disjoint unions. -/
 theorem isMultiplicative_homDensityParam (W : Graphon Ω μ) :
     IsMultiplicative (homDensityParam W) := by
   classical
@@ -85,7 +89,7 @@ theorem isMultiplicative_homDensityParam (W : Graphon Ω μ) :
   rw [homDensityParam_apply, homDensityParam_apply, homDensityParam_apply,
     homDensity_map_embedding, homDensity_sum]
 
-/-- `t(·, W)` is normalized: `t(K₁, W) = 1`. -/
+/-- $`t(\cdot, W)` is normalized: $`t(K_1, W) = 1`. -/
 theorem isNormalized_homDensityParam (W : Graphon Ω μ) : IsNormalized (homDensityParam W) := by
   classical
   rw [isNormalized_iff, homDensityParam_apply, homDensity_bot]
@@ -96,26 +100,27 @@ section ReflectionPositive
 
 variable (W : Graphon Ω μ) {k : ℕ}
 
-/-- The labels of a `k`-labeled graph, as an embedding. -/
+/-- The labels of a {lean}`k`-labeled graph, as an embedding. -/
 private def labelEmb (A : LabeledGraph k) : Fin k ↪ Fin A.n := ⟨A.label, A.label_injective⟩
 
 open Classical in
-/-- The pairs of labels joined in `A`. -/
+/-- The pairs of labels joined in {lean}`A`. -/
 private def labelEdges (A : LabeledGraph k) : Finset (Sym2 (Fin k)) :=
   (A.graph.comap A.label).edgeFinset
 
 open Classical in
-/-- The product of `W` along the edges of `A` that meet an unlabeled vertex. -/
+/-- The product of {lean}`W` along the edges of {lean}`A` that meet an unlabeled vertex. -/
 private def outerEdgeProd (A : LabeledGraph k) (z : Fin A.n → Ω) : ℝ :=
   ∏ e ∈ A.graph.edgeFinset \ (Finset.univ.map (labelEmb A)).sym2, edgeFactor W z e
 
-/-- The density of the edges of `A` meeting an unlabeled vertex, with the labels held at `x`. -/
+/-- The density of the edges of {lean}`A` meeting an unlabeled vertex, with the labels held at
+{lean}`x`. -/
 private def outerDensity (A : LabeledGraph k) (x : Fin k → Ω) : ℝ :=
   ∫ y : A.Unlabeled → Ω, outerEdgeProd W A (Sum.elim x y ∘ A.labelSumUnlabeledEquiv.symm)
     ∂Measure.pi fun _ => μ
 
-/-- The edges of `G` inside the range of an embedding `f` are the image of the edges of the pulled
-back graph, so their product of edge factors is read in the pulled back assignment. -/
+/-- The edges of {lean}`G` inside the range of an embedding {lean}`f` are the image of the edges of
+the pulled back graph, so their product of edge factors is read in the pulled back assignment. -/
 private theorem prod_edgeFactor_inter_sym2 {U V : Type*} [Fintype U] [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : U ↪ V)
     [DecidableRel (G.comap f).Adj] (z : V → Ω) :
@@ -134,7 +139,7 @@ private theorem univ_map_labelEmb_glue (A B : LabeledGraph k) :
   · exact Function.Embedding.ext fun i => congrFun (LabeledGraph.glueInl_label A B) i
   · exact Function.Embedding.ext fun i => congrFun (LabeledGraph.glueInr_label A B) i
 
-/-- **The edge product of a gluing splits** into the edges between labels, which form the union of
+/-- *The edge product of a gluing splits* into the edges between labels, which form the union of
 the labeled edge sets of the two sides, and the edges of each side meeting an unlabeled
 vertex. -/
 private theorem prod_edgeFactor_glue (A B : LabeledGraph k) [DecidableRel (A.glue B).graph.Adj]
@@ -242,7 +247,7 @@ private theorem measurePreserving_glueCoord [SigmaFinite μ] (A B : LabeledGraph
   rw [coe_glueCoord]
   exact measurePreserving_sumElim_comp_symm (fun _ => μ) (A.glueEquiv B)
 
-/-- With the labels held at `x`, integrating out the unlabeled vertices of a gluing gives the
+/-- With the labels held at {lean}`x`, integrating out the unlabeled vertices of a gluing gives the
 labeled edge product times the two outer densities. -/
 private theorem integral_prod_edgeFactor_glueCoord (A B : LabeledGraph k)
     [DecidableRel (A.glue B).graph.Adj] (x : Fin k → Ω) :
@@ -255,7 +260,7 @@ private theorem integral_prod_edgeFactor_glueCoord (A B : LabeledGraph k)
     ← integral_pi_sum_mul (fun _ : A.Unlabeled ⊕ B.Unlabeled => μ)]
   simp only [Function.comp_def]
 
-/-- The integrand of `t(A B, W)` in the coordinates of the gluing. -/
+/-- The integrand of $`t(AB, W)` in the coordinates of the gluing. -/
 private theorem integrable_prod_edgeFactor_glueCoord (A B : LabeledGraph k)
     [DecidableRel (A.glue B).graph.Adj] :
     Integrable (fun p => ∏ e ∈ (A.glue B).graph.edgeFinset, edgeFactor W (glueCoord A B p) e)
@@ -273,7 +278,7 @@ private theorem integrable_glue (A B : LabeledGraph k) :
     (Filter.Eventually.of_forall fun x => ?_)
   exact integral_prod_edgeFactor_glueCoord W A B x
 
-/-- **The gluing formula.** The density of a gluing is the integral, over the positions of the
+/-- *The gluing formula.* The density of a gluing is the integral, over the positions of the
 labels, of the labeled edge product times the two outer densities. -/
 private theorem homDensity_glue (A B : LabeledGraph k) [DecidableRel (A.glue B).graph.Adj] :
     homDensity (A.glue B).graph W =
@@ -284,7 +289,7 @@ private theorem homDensity_glue (A B : LabeledGraph k) [DecidableRel (A.glue B).
   exact integral_congr_ae (Filter.Eventually.of_forall fun x =>
     integral_prod_edgeFactor_glueCoord W A B x)
 
-/-- **Homomorphism densities are reflection positive**: every connection matrix of `t(·, W)` is
+/-- *Homomorphism densities are reflection positive*: every connection matrix of $`t(\cdot, W)` is
 positive semidefinite. -/
 theorem isReflectionPositive_homDensityParam : IsReflectionPositive (homDensityParam W) := by
   classical

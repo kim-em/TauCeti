@@ -11,6 +11,8 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Pair-color density examples
 
@@ -43,7 +45,7 @@ example : pairColorDensity directedTwo (1, 0) {0} {1} = 0 := by
   norm_num [pairColorDensity_def, Finset.filter_singleton, directedTwo]
 
 /-- Recording the source vertex as a raw color gives density one half for the oriented
-color `(0, 1)` on the full two-vertex square. -/
+color $`(0, 1)` on the full two-vertex square. -/
 public theorem pairColorDensity_ofRaw_fst_fin_two :
     pairColorDensity (PairColorSystem.ofRaw
       (fun p : {p : Fin 2 × Fin 2 // p.1 ≠ p.2} => p.val.1)) (0, 1) univ univ = 1 / 2 := by

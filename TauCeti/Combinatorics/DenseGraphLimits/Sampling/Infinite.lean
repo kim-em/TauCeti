@@ -9,56 +9,62 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Finite
 public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.MeasureTheory.Measure.ProductKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The joint sampling law of a graphon
 
-The finite sampling laws `sampleGraph W n` are one probability measure for each `n`, on a
-different space each time, and nothing in that family couples them: the separate laws relate only
-through pushforwards, and do not themselves supply the common random object a samplewise or
-almost-sure statement about the samples as `n` grows needs. This file builds that object: an
-infinite `W`-random graph on the label set `ℕ`, sampled once, from which every finite sample is
-read off by restriction.
+The finite sampling laws $`\operatorname{sampleGraph}(W, n)` are one probability measure for each
+$`n`, on a different space each time, and nothing in that family couples them: the separate laws
+relate only through pushforwards, and do not themselves supply the common random object a samplewise
+or almost-sure statement about the samples as $`n` grows needs. This file builds that object: an
+infinite $`W`-random graph on the label set $`\mathbb{N}`, sampled once, from which every finite
+sample is read off by restriction.
 
-The randomness is explicit. A position `x i` is drawn from the graphon's carrier independently for
-each label `i`, and an independent coin `u e` is drawn for each unordered pair `e` from the uniform
-law on the unit interval, `TauCeti.Probability.uniformMeasure 0 1`; the pair `{i, j}` becomes an
-edge exactly when its coin falls below the graphon value at the two positions. Both families are
-infinite products of probability measures, so
-`MeasureTheory.Measure.infinitePi` carries them, and the resulting law on `SimpleGraph ℕ` uses the
-adjacency sigma-algebra Mathlib already provides.
+The randomness is explicit. A position $`x(i)` is drawn from the graphon's carrier independently for
+each label $`i`, and an independent coin $`u(e)` is drawn for each unordered pair $`e` from the
+uniform law on the unit interval, {lean}`TauCeti.Probability.uniformMeasure 0 1`; the pair
+$`\{i, j\}` becomes an edge exactly when its coin falls below the graphon value at the two
+positions. Both families are infinite products of probability measures, so
+{name}`MeasureTheory.Measure.infinitePi` carries them, and the resulting law on
+{lean}`SimpleGraph ℕ` uses the adjacency sigma-algebra Mathlib already provides.
 
-The finite-marginal identification is the theorem of the file. For a fixed pattern `H` on `Fin n`
-the event that the window of the infinite graph equals `H` is a box: it constrains the coin of
-each pair of distinct labels below `n` to an interval — below the graphon value for the pairs `H`
-joins, above it for the pairs it does not — and constrains nothing else. The coin product of that
-box is the conditional mass `sampleIntegrand W H` at the sampled positions, and averaging over the
-positions is `sampleMass W H`.
+The finite-marginal identification is the theorem of the file. For a fixed pattern $`H` on
+{forward_lean}`Fin n` the event that the window of the infinite graph equals $`H` is a box: it
+constrains the coin of each pair of distinct labels below $`n` to an interval — below the graphon
+value for the pairs $`H` joins, above it for the pairs it does not — and constrains nothing else.
+The coin product of that box is the conditional mass $`\operatorname{sampleIntegrand}(W, H)` at the
+sampled positions, and averaging over the positions is $`\operatorname{sampleMass}(W, H)`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.infiniteSampleLaw` — its law, the joint sampling object.
+* {forward}`TauCeti.DenseGraphLimits.infiniteSampleLaw` — its law, the joint sampling object.
 
 ## Main results
 
-* `infiniteSampleLaw_map_restrictFin` — every finite sampling law is a window of the joint law,
-  along the window map `SimpleGraph.restrictFin`.
+* {forward (full := TauCeti.DenseGraphLimits.infiniteSampleLaw_map_restrictFin)}`infiniteSampleLaw_map_restrictFin`
+  — every finite sampling law is a window of the joint law, along the window map
+  {name}`SimpleGraph.restrictFin`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §7.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/InfiniteSampler.lean`. The same
-  one-space sampler — i.i.d. positions and one independent uniform coin per unordered pair, both
-  carried by `Measure.infinitePi`, with a pair joined when its coin falls below the graphon value —
-  and its finite-marginal identification are formalized there. The construction is adapted to Tau
-  Ceti's strict graphon carrier, whose values are everywhere in the unit interval, so no clamped
-  representative is needed, and it lands on Mathlib's `SimpleGraph ℕ` with its adjacency
-  sigma-algebra rather than on a Boolean cube of edge coordinates; the marginal proof here
-  evaluates the mass of a single pattern as a box of coin intervals instead of going through upper
-  events.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/InfiniteSampler.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/InfiniteSampler.lean).
+  The same one-space sampler — i.i.d. positions and one independent uniform coin per unordered pair,
+  both carried by {name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi`, with a pair
+  joined when its coin falls below the graphon value — and its finite-marginal identification are
+  formalized there. The construction is adapted to Tau Ceti's strict graphon carrier, whose values
+  are everywhere in the unit interval, so no clamped representative is needed, and it lands on
+  Mathlib's {lean}`SimpleGraph ℕ` with its adjacency sigma-algebra rather than on a Boolean cube of
+  edge coordinates; the marginal proof here evaluates the mass of a single pattern as a box of coin
+  intervals instead of going through upper events.
 -/
 
 public section
@@ -77,7 +83,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 
 section Source
 
-/-- The randomness the infinite `W`-random graph is read off: an independent position in the
+/-- The randomness the infinite $`W`-random graph is read off: an independent position in the
 graphon's carrier for every label, and an independent uniform coin for every unordered pair of
 labels. -/
 private def infiniteSampleSource (μ : Measure Ω) : Measure ((ℕ → Ω) × (Sym2 ℕ → ℝ)) :=
@@ -89,8 +95,8 @@ private instance infiniteSampleSource_isProbabilityMeasure :
   rw [infiniteSampleSource]
   infer_instance
 
-/-- The infinite `W`-random graph attached to a family of positions and a family of coins: the
-pair `{i, j}` is an edge when its coin falls below the graphon value at the two positions. -/
+/-- The infinite {lean}`W`-random graph attached to a family of positions and a family of coins: the
+pair $`\{i, j\}` is an edge when its coin falls below the graphon value at the two positions. -/
 private def infiniteSampleGraph (W : Graphon Ω μ) (x : ℕ → Ω) (u : Sym2 ℕ → ℝ) : SimpleGraph ℕ where
   Adj i j := i ≠ j ∧ u s(i, j) < edgeFactor W x s(i, j)
   symm := ⟨by
@@ -121,8 +127,8 @@ end Source
 
 section Law
 
-/-- The **joint sampling law** of a graphon: the law of the infinite `W`-random graph on `ℕ`. All
-the finite sampling laws are windows of this single random object. -/
+/-- The *joint sampling law* of a graphon: the law of the infinite {lean}`W`-random graph on
+$`\mathbb{N}`. All the finite sampling laws are windows of this single random object. -/
 def infiniteSampleLaw (W : Graphon Ω μ) : Measure (SimpleGraph ℕ) :=
   (infiniteSampleSource μ).map fun p => infiniteSampleGraph W p.1 p.2
 
@@ -161,7 +167,7 @@ private theorem restrictFin_infiniteSampleGraph_eq_iff (W : Graphon Ω μ) (x : 
       simp [hab]
 
 open Classical in
-/-- The unordered pairs of distinct labels inside the window of the first `n` labels, read as
+/-- The unordered pairs of distinct labels inside the window of the first {lean}`n` labels, read as
 pairs of naturals. -/
 private def windowPairs (n : ℕ) : Finset (Sym2 ℕ) :=
   Finset.image (Sym2.map (Fin.val : Fin n → ℕ)) (⊤ : SimpleGraph (Fin n)).edgeFinset
@@ -179,8 +185,8 @@ private theorem mem_windowPairs {e : Sym2 ℕ} :
   · rintro ⟨a, b, hab, rfl⟩
     exact ⟨s(a, b), by simpa using hab, by simp⟩
 
-/-- The interval a pair's coin has to land in for the sampled graph to reproduce the pattern `K`
-at that pair. -/
+/-- The interval a pair's coin has to land in for the sampled graph to reproduce the pattern
+{lean}`K` at that pair. -/
 private def coinTarget (W : Graphon Ω μ) (x : ℕ → Ω) (K : SimpleGraph ℕ) (e : Sym2 ℕ) : Set ℝ :=
   open Classical in
   if e ∈ K.edgeSet then Set.Iio (edgeFactor W x e) else Set.Ici (edgeFactor W x e)
@@ -280,9 +286,9 @@ private theorem infinitePi_uniformMeasure_setOf_restrictFin_eq (W : Graphon Ω �
     Finset.prod_image fun e _ f _ h => Sym2.map.injective Fin.val_injective h,
     Finset.prod_congr rfl hfactor, ENNReal.ofReal_prod_of_nonneg hnonneg]
 
-/-- **The finite marginals of the joint sampling law.** The window of the infinite `W`-random
-graph spanned by the first `n` labels has the law of the `W`-random graph on `Fin n`: every finite
-sampling law is a restriction of this one random object. -/
+/-- *The finite marginals of the joint sampling law.* The window of the infinite {lean}`W`-random
+graph spanned by the first {lean}`n` labels has the law of the {lean}`W`-random graph on
+{lean}`Fin n`: every finite sampling law is a restriction of this one random object. -/
 @[simp]
 theorem infiniteSampleLaw_map_restrictFin (W : Graphon Ω μ) (n : ℕ) :
     (infiniteSampleLaw W).map (fun G => SimpleGraph.restrictFin G n) = sampleGraph W n := by

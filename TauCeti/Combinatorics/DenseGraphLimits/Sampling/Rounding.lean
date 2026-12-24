@@ -11,46 +11,50 @@ public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Bas
 import Mathlib.Probability.ProductMeasure
 import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle
 import TauCeti.Probability.McDiarmid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli edge rounding of a sampled graph
 
-The `W`-random graph `G(n, W)` is produced in two stages. First `n` independent positions `y i` are
-drawn from the carrier of the graphon; then every pair `{i, j}` becomes an edge independently, with
-probability `W (y i) (y j)`. Between the two stages the sample is the *weighted* graph `H(y, W)` on
-`n` equally weighted vertices with edge weights `W (y i) (y j)`, which is the pullback
-`W.comap y` of `W` to the uniform carrier on `Fin n`. The second stage rounds every weight to an
-edge or a non-edge by an independent coin, and this file shows that the rounding moves the sample
-only a little in cut distance: for the padded exposure of `G(n, W)`, whose first coordinates are
-the positions,
+The $`W`-random graph $`G(n, W)` is produced in two stages. First $`n` independent positions $`y(i)`
+are drawn from the carrier of the graphon; then every pair $`\{i, j\}` becomes an edge
+independently, with probability $`W(y(i), y(j))`. Between the two stages the sample is the
+_weighted_ graph $`H(y, W)` on $`n` equally weighted vertices with edge weights $`W(y(i), y(j))`,
+which is the pullback $`\operatorname{comap}_y(W)` of $`W` to the uniform carrier on
+{forward_lean}`Fin n`. The second stage rounds every weight to an edge or a non-edge by an
+independent coin, and this file shows that the rounding moves the sample only a little in cut
+distance: for the padded exposure of $`G(n, W)`, whose first coordinates are the positions,
 
-`P(ε ≤ δ□(G(n, W), H(y, W))) ≤ 2 · 4ⁿ · exp (-(εn - 1)² / 2)` whenever `1 ≤ εn`.
+$`P(\varepsilon \le \delta_\square(G(n, W), H(y, W))) \le 2 \cdot 4^n \cdot \exp(-(\varepsilon n - 1)^2 / 2)`
+whenever $`1 \le \varepsilon n`.
 
-The right-hand side tends to zero as `n → ∞` for every fixed `ε > 0`. It is the rounding half of
-the second sampling lemma `δ□(G(n, W), W) → 0`; the other half compares `H(y, W)` with `W` and
-involves the positions only.
+The right-hand side tends to zero as $`n \to \infty` for every fixed $`\varepsilon > 0`. It is the
+rounding half of the second sampling lemma $`\delta_\square(G(n, W), W) \to 0`; the other half
+compares $`H(y, W)` with $`W` and involves the positions only.
 
-The proof fixes the positions and a rectangle `S × T` of vertices. The number of edges of the
-sample inside `S × T` is then a function of the independent uniform coins of the exposure, and
-changing one coin changes it by at most `2`, since a coin decides one pair `{i, j}` and `S × T`
-contains at most two orderings of that pair. McDiarmid's inequality makes the count sub-Gaussian
-around its mean, the total weight of the off-diagonal pairs of `S × T`. On a finite carrier the
-cut norm is attained at a rectangle, so a large cut distance forces a large deviation at one of the
-`4ⁿ` rectangles, and a union bound concludes. The diagonal, where the sample has no loops while
-`H(y, W)` carries the weights `W (y i) (y i)`, contributes at most `1 / n`: that is the `-1` in the
-exponent.
+The proof fixes the positions and a rectangle $`S \times T` of vertices. The number of edges of the
+sample inside $`S \times T` is then a function of the independent uniform coins of the exposure, and
+changing one coin changes it by at most $`2`, since a coin decides one pair $`\{i, j\}` and
+$`S \times T` contains at most two orderings of that pair. McDiarmid's inequality makes the count
+sub-Gaussian around its mean, the total weight of the off-diagonal pairs of $`S \times T`. On a
+finite carrier the cut norm is attained at a rectangle, so a large cut distance forces a large
+deviation at one of the $`4^n` rectangles, and a union bound concludes. The diagonal, where the
+sample has no loops while $`H(y, W)` carries the weights $`W(y(i), y(i))`, contributes at most
+$`1 / n`: that is the $`-1` in the exponent.
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration` — the rounding estimate
-  above.
+* {forward}`TauCeti.DenseGraphLimits.exposedSample_cutDist_comap_concentration` — the rounding
+  estimate above.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Chapter 10:
-  the `W`-random graphs `H(n, W)` and `G(n, W)`, and the second sampling lemma (Lemma 10.16),
-  whose proof passes from `H(n, W)` to `G(n, W)` by this rounding.
-* C. McDiarmid, *On the method of bounded differences*, Surveys in Combinatorics 141 (1989),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Chapter 10:
+  the $`W`-random graphs $`H(n, W)` and $`G(n, W)`, and the second sampling lemma (Lemma 10.16),
+  whose proof passes from $`H(n, W)` to $`G(n, W)` by this rounding.
+* C. McDiarmid, _On the method of bounded differences_, Surveys in Combinatorics 141 (1989),
   148–188.
 -/
 
@@ -73,8 +77,9 @@ section Deterministic
 variable [NeZero n]
 
 open scoped Classical in
-/-- A graph at cut distance at least `ε` from a graphon on the uniform carrier on `Fin n` has a
-rectangle of vertices on which its edge count differs from the total weight by at least `εn²`. -/
+/-- A graph at cut distance at least {lean}`ε` from a graphon on the uniform carrier on
+{lean}`Fin n` has a rectangle of vertices on which its edge count differs from the total weight by
+at least $`\varepsilon n^2`. -/
 private theorem exists_le_abs_sum_of_le_cutDist (W : Graphon Ω μ) (G : SimpleGraph (Fin n))
     (y : Fin n → Ω) {ε : ℝ}
     (h : ε ≤ cutDist (finiteGraphGraphon G)
@@ -99,12 +104,12 @@ end Deterministic
 section Coins
 
 open Classical in
-/-- The number of ordered pairs of `S × T` joined in `G`. -/
+/-- The number of ordered pairs of $`S \times T` joined in {lean}`G`. -/
 private def rectEdgeCount (S T : Finset (Fin n)) (G : SimpleGraph (Fin n)) : ℝ :=
   ∑ i ∈ S, ∑ j ∈ T, if G.Adj i j then 1 else 0
 
-/-- The total weight of the off-diagonal pairs of `S × T` at the positions `y`: the mean of
-`rectEdgeCount` under the coins. -/
+/-- The total weight of the off-diagonal pairs of $`S \times T` at the positions {lean}`y`: the mean
+of {name}`rectEdgeCount` under the coins. -/
 private def rectWeight (W : Graphon Ω μ) (S T : Finset (Fin n)) (y : Fin n → Ω) : ℝ :=
   ∑ i ∈ S, ∑ j ∈ T, if i = j then 0 else W (y i) (y j)
 
@@ -120,7 +125,7 @@ private theorem measurable_rectWeight (W : Graphon Ω μ) (S T : Finset (Fin n))
 private abbrev coinLaw (n : ℕ) : Measure (Fin n × Fin n → ℝ) :=
   Measure.pi fun _ : Fin n × Fin n => Probability.uniformMeasure 0 1
 
-/-- The graph read off positions `y` and a family of coins indexed by ordered pairs. -/
+/-- The graph read off positions {lean}`y` and a family of coins indexed by ordered pairs. -/
 private abbrev coinSample (W : Graphon Ω μ) (y : Fin n → Ω) (u : Fin n × Fin n → ℝ) :
     SimpleGraph (Fin n) :=
   exposedSample W fun i => (y i, fun j => u (i, j))
@@ -129,7 +134,7 @@ private theorem measurable_coinSample (W : Graphon Ω μ) (y : Fin n → Ω) :
     Measurable (coinSample W y) :=
   (measurable_exposedSample W).comp (by fun_prop)
 
-/-- Changing one coin changes the edge count of a rectangle by at most `2`. -/
+/-- Changing one coin changes the edge count of a rectangle by at most $`2`. -/
 private theorem abs_rectEdgeCount_sub_le (W : Graphon Ω μ) (y : Fin n → Ω) (S T : Finset (Fin n))
     (p : Fin n × Fin n) (u u' : Fin n × Fin n → ℝ) (huu' : ∀ q, q ≠ p → u q = u' q) :
     |rectEdgeCount S T (coinSample W y u) - rectEdgeCount S T (coinSample W y u')| ≤ 2 := by
@@ -212,9 +217,9 @@ private theorem integral_rectEdgeCount (W : Graphon Ω μ) (y : Fin n → Ω) (S
   rw [integral_finsetSum _ fun j _ => hint i j]
   exact Finset.sum_congr rfl fun j _ => integral_adj_coinSample W y i j
 
-/-- **Rounding one rectangle at fixed positions.** The edge count of a rectangle deviates from its
-mean by `s` with probability at most `2 exp (-s² / (2n²))`: McDiarmid's inequality over the `n²`
-coins, each of which moves the count by at most `2`. -/
+/-- *Rounding one rectangle at fixed positions.* The edge count of a rectangle deviates from its
+mean by {lean}`s` with probability at most $`2 \exp (-s^2 / (2n^2))`: McDiarmid's inequality over
+the $`n^2` coins, each of which moves the count by at most $`2`. -/
 private theorem coinLaw_le_abs_rectEdgeCount_sub_le (W : Graphon Ω μ) (y : Fin n → Ω)
     (S T : Finset (Fin n)) {s : ℝ} (hs : 0 ≤ s) :
     coinLaw n {u | s ≤ |rectEdgeCount S T (coinSample W y u) - rectWeight W S T y|} ≤
@@ -251,7 +256,8 @@ private theorem coinLaw_le_abs_rectEdgeCount_sub_le (W : Graphon Ω μ) (y : Fin
 
 open Classical in
 /-- The loopless graph and the weights differ on the diagonal only, so replacing the rectangle sum
-of `1_G - W` by the deviation of the edge count from its off-diagonal weight costs at most `n`. -/
+of $`1_G - W` by the deviation of the edge count from its off-diagonal weight costs at most
+{lean}`n`. -/
 private theorem abs_sum_sub_sub_le (W : Graphon Ω μ) (G : SimpleGraph (Fin n)) (y : Fin n → Ω)
     (S T : Finset (Fin n)) :
     |(∑ i ∈ S, ∑ j ∈ T, ((if G.Adj i j then 1 else 0) - W (y i) (y j))) -
@@ -282,8 +288,8 @@ private theorem abs_sum_sub_sub_le (W : Graphon Ω μ) (G : SimpleGraph (Fin n))
 private abbrev rowLaw (n : ℕ) : Measure (Fin n → Fin n → ℝ) :=
   Measure.pi fun _ : Fin n => Measure.pi fun _ : Fin n => Probability.uniformMeasure 0 1
 
-/-- The event that the edge count of the rectangle `S × T` deviates from its off-diagonal weight
-by at least `s`, on the product of the positions and the rows of coins. -/
+/-- The event that the edge count of the rectangle $`S \times T` deviates from its off-diagonal
+weight by at least {lean}`s`, on the product of the positions and the rows of coins. -/
 private def rectEvent (W : Graphon Ω μ) (s : ℝ) (S T : Finset (Fin n)) :
     Set ((Fin n → Ω) × (Fin n → Fin n → ℝ)) :=
   {z | s ≤ |rectEdgeCount S T (exposedSample W fun i => (z.1 i, z.2 i)) - rectWeight W S T z.1|}
@@ -295,8 +301,8 @@ private theorem measurableSet_rectEvent (W : Graphon Ω μ) (s : ℝ) (S T : Fin
       ((measurable_exposedSample W).comp (by fun_prop)))
     ((measurable_rectWeight W S T).comp measurable_fst)))
 
-/-- **Rounding one rectangle.** The rectangle event has probability at most
-`2 exp (-s² / (2n²))`, uniformly in the positions. -/
+/-- *Rounding one rectangle.* The rectangle event has probability at most
+$`2 \exp (-s^2 / (2n^2))`, uniformly in the positions. -/
 private theorem prod_rectEvent_le (W : Graphon Ω μ) {s : ℝ} (hs : 0 ≤ s) (S T : Finset (Fin n)) :
     ((Measure.pi fun _ : Fin n => μ).prod (rowLaw n)) (rectEvent W s S T) ≤
       ENNReal.ofReal (2 * Real.exp (-s ^ 2 / (2 * n ^ 2))) := by
@@ -311,9 +317,9 @@ private theorem prod_rectEvent_le (W : Graphon Ω μ) {s : ℝ} (hs : 0 ≤ s) (
         exact coinLaw_le_abs_rectEdgeCount_sub_le W y S T hs
     _ = _ := by rw [lintegral_const, measure_univ, mul_one]
 
-/-- A sampled graph at cut distance at least `ε` from its weighted graph lies in the rectangle event
-of some rectangle, at deviation `n (εn - 1)`: the exposure is read as positions and rows of coins
-through `MeasurableEquiv.arrowProdEquivProdArrow`. -/
+/-- A sampled graph at cut distance at least {lean}`ε` from its weighted graph lies in the rectangle
+event of some rectangle, at deviation $`n(\varepsilon n - 1)`: the exposure is read as positions and
+rows of coins through {name}`MeasurableEquiv.arrowProdEquivProdArrow`. -/
 private theorem setOf_le_cutDist_subset_iUnion_rectEvent [NeZero n] (W : Graphon Ω μ) (ε : ℝ) :
     {x | ε ≤ cutDist (finiteGraphGraphon (exposedSample W x))
         (W.comap (fun i => (x i).1) (measurable_of_finite _) (uniformOn Set.univ))} ⊆
@@ -336,11 +342,11 @@ private theorem setOf_le_cutDist_subset_iUnion_rectEvent [NeZero n] (W : Graphon
     (rectEdgeCount S T (exposedSample W x) - rectWeight W S T fun i => (x i).1)
   linarith
 
-/-- **Bernoulli edge rounding.** Sample `G(n, W)` through its padded exposure `x`, whose first
-coordinates `(x i).1` are the positions of the vertices. The sampled graph is at cut distance at
-least `ε` from the weighted graph `H(y, W)` — the pullback of `W` along the positions to the
-uniform carrier on `Fin n` — with probability at most `2 · 4ⁿ · exp (-(εn - 1)² / 2)`, as soon as
-`1 ≤ εn`. -/
+/-- *Bernoulli edge rounding.* Sample $`G(n, W)` through its padded exposure $`x`, whose first
+coordinates $`(x(i))_1` are the positions of the vertices. The sampled graph is at cut distance at
+least {lean}`ε` from the weighted graph $`H(y, W)` — the pullback of {lean}`W` along the positions
+to the uniform carrier on {lean}`Fin n` — with probability at most
+$`2 \cdot 4^n \cdot \exp(-(\varepsilon n - 1)^2 / 2)`, as soon as $`1 \le \varepsilon n`. -/
 theorem exposedSample_cutDist_comap_concentration [NeZero n] (W : Graphon Ω μ) {ε : ℝ}
     (hε : 1 ≤ ε * n) :
     (exposureMeasure μ n).real {x | ε ≤ cutDist (finiteGraphGraphon (exposedSample W x))

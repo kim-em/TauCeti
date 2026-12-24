@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Combinatorics.ElectricalNetwork.EffectiveResistance
 public import TauCeti.Combinatorics.ResistorNetwork.EffectiveResistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Foster's theorem for electrical networks
 
-**Foster's theorem** says that on a connected network on `n` vertices the edges carry, in total,
-`n - 1` units of normalized resistance: `∑ₑ c(e) R(e) = n - 1`, the sum running over the edges
-`e` with conductance `c(e)` and effective resistance `R(e)` between their ends. Written as a double
-sum over ordered pairs of vertices, in which every edge appears twice and loops contribute nothing,
-it reads `∑ x, ∑ y, c x y * R(x ↔ y) = 2 (n - 1)`.
+*Foster's theorem* says that on a connected network on $`n` vertices the edges carry, in total,
+$`n - 1` units of normalized resistance: $`\sum_e c(e) R(e) = n - 1`, the sum running over the edges
+$`e` with conductance $`c(e)` and effective resistance $`R(e)` between their ends. Written as a
+double sum over ordered pairs of vertices, in which every edge appears twice and loops contribute
+nothing, it reads $`\sum_x \sum_y c(x, y) \, R(x \leftrightarrow y) = 2 (n - 1)`.
 
-The edge-indexed `TauCeti.ResistorNetwork` already carries Foster's theorem,
-`TauCeti.ResistorNetwork.sum_effectiveResistance_div_resistance`, proved by computing a trace of
-the Laplacian against a right inverse. This file deduces the version for networks given by
-conductances from it. A network `N` defines a resistor network `N.toResistorNetwork` with one
-resistor of resistance `2 / c x y` for every ordered pair `(x, y)` of positive conductance: each
-edge becomes two parallel resistors, one in each orientation, of total conductance `c x y`, and a
-loop becomes two loops, which carry no current. The two networks have the same Laplacian and the
-same graph, so on a connected network they have the same effective resistances.
+The edge-indexed {name}`TauCeti.ResistorNetwork` already carries Foster's theorem,
+{name}`TauCeti.ResistorNetwork.sum_effectiveResistance_div_resistance`, proved by computing a trace
+of the Laplacian against a right inverse. This file deduces the version for networks given by
+conductances from it. A network $`N` defines a resistor network
+{forward}`TauCeti.ElectricalNetwork.toResistorNetwork` of $`N` with one resistor of resistance
+$`2 / c(x, y)` for every ordered pair $`(x, y)` of positive conductance: each edge becomes two
+parallel resistors, one in each orientation, of total conductance $`c(x, y)`, and a loop becomes two
+loops, which carry no current. The two networks have the same Laplacian and the same graph, so on a
+connected network they have the same effective resistances.
 
 ## Main definitions
 
-* `TauCeti.ElectricalNetwork.toResistorNetwork`: the resistor network of an electrical network.
+* {forward}`TauCeti.ElectricalNetwork.toResistorNetwork`: the resistor network of an electrical
+  network.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.laplacian_toResistorNetwork_apply`: the two Laplacians agree.
-* `TauCeti.ElectricalNetwork.toSimpleGraph_toResistorNetwork`: the two graphs agree.
-* `TauCeti.ElectricalNetwork.effectiveResistance_toResistorNetwork`: on a preconnected network
-  the two effective resistances agree.
-* `TauCeti.ElectricalNetwork.sum_cond_mul_effResistance`: **Foster's theorem**.
+* {forward}`TauCeti.ElectricalNetwork.laplacian_toResistorNetwork_apply`: the two Laplacians agree.
+* {forward}`TauCeti.ElectricalNetwork.toSimpleGraph_toResistorNetwork`: the two graphs agree.
+* {forward}`TauCeti.ElectricalNetwork.effectiveResistance_toResistorNetwork`: on a preconnected
+  network the two effective resistances agree.
+* {forward}`TauCeti.ElectricalNetwork.sum_cond_mul_effResistance`: *Foster's theorem*.
 
 ## References
 
-* R. M. Foster, *The average impedance of an electrical network*, Contributions to Applied
+* R. M. Foster, _The average impedance of an electrical network_, Contributions to Applied
   Mechanics (Reissner Anniversary Volume), 1949, 333–340.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   Exercise 2.65 and its comment.
 -/
 
@@ -54,9 +59,9 @@ namespace TauCeti.ElectricalNetwork
 
 variable {V : Type*} (N : ElectricalNetwork V)
 
-/-- The resistor network of an electrical network: every ordered pair `(x, y)` of vertices with
-positive conductance carries a resistor from `x` to `y` of resistance `2 / c x y`. An edge thus
-becomes two parallel resistors, one in each orientation, of total conductance `c x y`, and a loop
+/-- The resistor network of an electrical network: every ordered pair $`(x, y)` of vertices with
+positive conductance carries a resistor from $`x` to $`y` of resistance $`2 / c(x, y)`. An edge thus
+becomes two parallel resistors, one in each orientation, of total conductance $`c(x, y)`, and a loop
 becomes two loops. -/
 noncomputable def toResistorNetwork : ResistorNetwork V {p : V × V // 0 < N.cond p.1 p.2} where
   src e := e.val.1
@@ -64,17 +69,17 @@ noncomputable def toResistorNetwork : ResistorNetwork V {p : V × V // 0 < N.con
   resistance e := 2 / N.cond e.val.1 e.val.2
   resistance_pos e := div_pos two_pos e.property
 
-/-- The resistor of an ordered pair `(x, y)` starts at `x`. -/
+/-- The resistor of an ordered pair $`(x, y)` starts at $`x`. -/
 @[simp]
 theorem toResistorNetwork_src (e : {p : V × V // 0 < N.cond p.1 p.2}) :
     N.toResistorNetwork.src e = e.val.1 := (rfl)
 
-/-- The resistor of an ordered pair `(x, y)` ends at `y`. -/
+/-- The resistor of an ordered pair $`(x, y)` ends at $`y`. -/
 @[simp]
 theorem toResistorNetwork_tgt (e : {p : V × V // 0 < N.cond p.1 p.2}) :
     N.toResistorNetwork.tgt e = e.val.2 := (rfl)
 
-/-- The resistor of an ordered pair `(x, y)` has resistance `2 / c x y`. -/
+/-- The resistor of an ordered pair $`(x, y)` has resistance $`2 / c(x, y)`. -/
 @[simp]
 theorem toResistorNetwork_resistance (e : {p : V × V // 0 < N.cond p.1 p.2}) :
     N.toResistorNetwork.resistance e = 2 / N.cond e.val.1 e.val.2 := (rfl)
@@ -87,9 +92,9 @@ theorem toSimpleGraph_toResistorNetwork : N.toResistorNetwork.toSimpleGraph = N.
 
 variable [Fintype V]
 
-/-- A sum over the resistors of `N.toResistorNetwork` of a function weighted by the conductance
-is the double sum over all ordered pairs of vertices: the pairs of conductance zero contribute
-nothing. -/
+/-- A sum over the resistors of {lean}`N.toResistorNetwork` of a function weighted by the
+conductance is the double sum over all ordered pairs of vertices: the pairs of conductance zero
+contribute nothing. -/
 private theorem sum_cond_mul_eq_sum_sum (g : V → V → ℝ) :
     ∑ e : {p : V × V // 0 < N.cond p.1 p.2}, N.cond e.val.1 e.val.2 * g e.val.1 e.val.2 =
       ∑ x, ∑ y, N.cond x y * g x y := by
@@ -129,16 +134,16 @@ theorem laplacian_toResistorNetwork_apply (f : V → ℝ) :
   ring
 
 /-- On a preconnected network, the effective resistance of the resistor network of an electrical
-network is the effective resistance `R(a ↔ b)` of the network. -/
+network is the effective resistance $`R(a \leftrightarrow b)` of the network. -/
 theorem effectiveResistance_toResistorNetwork (hN : N.graph.Preconnected) (a b : V) :
     N.toResistorNetwork.effectiveResistance a b = N.effResistance a b := by
   rw [N.toResistorNetwork.effectiveResistance_eq (f := N.voltage a b)
     (by rw [laplacian_toResistorNetwork_apply, N.laplacian_mulVec_voltage hN]),
     voltage_apply_right, sub_zero, effResistance_def]
 
-/-- **Foster's theorem**: on a connected network on `n` vertices, `∑ x, ∑ y, c x y * R(x ↔ y)`
-is `2 (n - 1)`. Every edge appears twice in the double sum and loops contribute `0`, so the sum
-of `c(e) R(e)` over the edges `e` is `n - 1`. -/
+/-- *Foster's theorem*: on a connected network on $`n` vertices,
+$`\sum_x \sum_y c(x, y) \, R(x \leftrightarrow y)` is $`2 (n - 1)`. Every edge appears twice in the
+double sum and loops contribute $`0`, so the sum of $`c(e) R(e)` over the edges $`e` is $`n - 1`. -/
 theorem sum_cond_mul_effResistance (hN : N.graph.Connected) :
     ∑ x, ∑ y, N.cond x y * N.effResistance x y = 2 * (Fintype.card V - 1) := by
   have h := N.toResistorNetwork.sum_effectiveResistance_div_resistance

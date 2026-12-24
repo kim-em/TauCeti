@@ -13,36 +13,40 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Combinatorics.Enumerative.Catalan.Basic
 import TauCeti.Data.Nat.Factorial.BigOperators
 import TauCeti.LinearAlgebra.Matrix.Determinant.LinearFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gessel–Viennot determinant of Catalan numbers
 
-For `α : Fin n → ℕ`, `TauCeti.det_catalan_add` evaluates the determinant of the matrix of
-Catalan numbers `C_(α i + j)`, `i, j < n`, over a field `K` of characteristic zero:
+For $`\alpha : \operatorname{Fin}(n) \to \mathbb{N}`, {forward}`TauCeti.det_catalan_add` evaluates
+the determinant of the matrix of Catalan numbers $`C_{\alpha i + j}`, $`i, j < n`, over a field $`K`
+of characteristic zero:
 
-  `det (C_(α i + j))`
-    `= ∏_{i < j} (α j - α i) · ∏_i (i + n)! (2 α i)! / ((2 i)! (α i)! (α i + n)!)`.
+  $`\det (C_{\alpha i + j})`
+  $`= \prod_{i < j} (\alpha j - \alpha i) \cdot \prod_i (i + n)! (2 \alpha i)! / ((2 i)! (\alpha i)! (\alpha i + n)!)`.
 
-The right side vanishes exactly when two of the `α i` agree. For `α i = i + β` the matrix is the
-Hankel matrix `(C_(i + j + β))` of the shifted Catalan numbers.
+The right side vanishes exactly when two of the $`\alpha i` agree. For $`\alpha i = i + \beta` the
+matrix is the Hankel matrix $`(C_{i + j + \beta})` of the shifted Catalan numbers.
 
 ## Implementation notes
 
-The proof is Krattenthaler's. Iterating the ratio recurrence `(m + 2) C_(m + 1) = 2 (2m + 1) C_m`
-(`Nat.catalan_add_mul_prod_range`) gives
+The proof is Krattenthaler's. Iterating the ratio recurrence $`(m + 2) C_{m + 1} = 2 (2m + 1) C_m`
+({name}`Nat.catalan_add_mul_prod_range`) gives
 
-  `C_(α + j) (α + 1) ⋯ (α + n) = (2α choose α) · 4 ^ j · p_j (α)`,
+  $`C_{\alpha + j} (\alpha + 1) \cdots (\alpha + n) = \binom{2\alpha}{\alpha} \cdot 4^j \cdot p_j(\alpha)`,
 
-with `p_j (X) = (X + j + 2) ⋯ (X + n) · (X + 1/2) ⋯ (X + j - 1/2)`. After taking these factors
-out of the rows and columns, the determinant of `p_j (α i)` is evaluated by
-`Matrix.det_prod_add_mul_prod_add`, and the remaining constants simplify to the factorials
-(`Nat.cast_centralBinom_eq_prod_range_add_mul_factorial_div`,
-`Nat.four_pow_mul_prod_range_add_three_halves_mul_factorial` and
-`Nat.prod_range_factorial_mul_prod_range_add_factorial`).
+with $`p_j (X) = (X + j + 2) \cdots (X + n) \cdot (X + 1/2) \cdots (X + j - 1/2)`. After taking
+these factors out of the rows and columns, the determinant of $`p_j(\alpha i)` is evaluated by
+{name}`Matrix.det_prod_add_mul_prod_add`, and the remaining constants simplify to the factorials
+({name}`Nat.cast_centralBinom_eq_prod_range_add_mul_factorial_div`,
+{name}`Nat.four_pow_mul_prod_range_add_three_halves_mul_factorial` and
+{name}`Nat.prod_range_factorial_mul_prod_range_add_factorial`).
 
 ## References
 
-* C. Krattenthaler, *Determinants of (generalised) Catalan numbers*, J. Statist. Plann.
+* C. Krattenthaler, _Determinants of (generalised) Catalan numbers_, J. Statist. Plann.
   Inference 140 (2010), Theorem 3 and its proof; Krattenthaler attributes the formula to
   I. M. Gessel and X. Viennot.
 -/
@@ -55,8 +59,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- Row `i` of the Catalan matrix, multiplied by `(α + 1) ⋯ (α + n)`, factors as
-`(2α choose α) · 4 ^ j · p_j (α)`. -/
+/-- Row $`i` of the Catalan matrix, multiplied by $`(\alpha + 1) \cdots (\alpha + n)`, factors as
+$`\binom{2\alpha}{\alpha} \cdot 4^j \cdot p_j(\alpha)`. -/
 private theorem prod_range_mul_catalan_add (α : ℕ) {n j : ℕ} (hj : j < n) :
     (∏ m ∈ range n, ((α : K) + ((m : K) + 1))) * catalan (α + j) =
       α.centralBinom * (4 ^ j * ((∏ m ∈ Ico (j + 1) n, ((α : K) + ((m : K) + 1))) *
@@ -65,8 +69,8 @@ private theorem prod_range_mul_catalan_add (α : ℕ) {n j : ℕ} (hj : j < n) :
   linear_combination (∏ m ∈ Ico (j + 1) n, ((α : K) + ((m : K) + 1))) *
     Nat.catalan_add_mul_prod_range (K := K) α j
 
-/-- The constant of the Catalan determinant: `4 ^ (0 + 1 + ⋯ + (n - 1))` times
-`∏_{k < m < n} (m - k + 1/2) · ∏_{i < n} (2i)!` is `∏_{i < n} (i + n)!`. -/
+/-- The constant of the Catalan determinant: $`4^{0 + 1 + \cdots + (n - 1)}` times
+$`\prod_{k < m < n} (m - k + 1/2) \cdot \prod_{i < n} (2i)!` is $`\prod_{i < n} (i + n)!`. -/
 private theorem prod_four_pow_mul_prod_mul_prod_factorial (n : ℕ) :
     (∏ j ∈ range n, (4 : K) ^ j) *
         (∏ m ∈ range n, ∏ k ∈ range m, ((m : K) + 1 - ((k : K) + 1 / 2))) *
@@ -95,9 +99,10 @@ private theorem prod_four_pow_mul_prod_mul_prod_factorial (n : ℕ) :
   simp only [prod_mul_distrib]
   ring
 
-/-- The factor of row `i` in the Catalan determinant, multiplied by `(α + 1) ⋯ (α + n)`:
-`(α + 1) ⋯ (α + n) · (i + n)! (2α)! / ((2i)! α! (α + n)!)` is
-`(2α choose α) · (i + n)! / (2i)!`. -/
+/-- The factor of row {lean}`i` in the Catalan determinant, multiplied by
+$`(\alpha + 1) \cdots (\alpha + n)`:
+$`(\alpha + 1) \cdots (\alpha + n) \cdot (i + n)! (2\alpha)! / ((2i)! \alpha! (\alpha + n)!)` is
+$`\binom{2\alpha}{\alpha} \cdot (i + n)! / (2i)!`. -/
 private theorem prod_range_mul_factorial_div_factorial (α i n : ℕ) :
     (∏ m ∈ range n, ((α : K) + ((m : K) + 1))) *
         ((((i + n).factorial * (2 * α).factorial : ℕ) : K) /
@@ -107,9 +112,9 @@ private theorem prod_range_mul_factorial_div_factorial (α i n : ℕ) :
   push_cast
   ring
 
-/-- The Catalan matrix with row `i` multiplied by `(α i + 1) ⋯ (α i + n)`: taking
-`(2 α i choose α i)` out of row `i` and `4 ^ j` out of column `j` leaves the determinant of the
-`p_j (α i)`, which `Matrix.det_prod_add_mul_prod_add` evaluates. -/
+/-- The Catalan matrix with row $`i` multiplied by $`(\alpha i + 1) \cdots (\alpha i + n)`: taking
+$`\binom{2 \alpha i}{\alpha i}` out of row $`i` and $`4^j` out of column $`j` leaves the determinant
+of the $`p_j(\alpha i)`, which {name}`Matrix.det_prod_add_mul_prod_add` evaluates. -/
 private theorem prod_mul_det_catalan_add {n : ℕ} (α : Fin n → ℕ) :
     (∏ i, ∏ m ∈ range n, ((α i : K) + ((m : K) + 1))) *
         (Matrix.of fun i j : Fin n => (catalan (α i + j) : K)).det =
@@ -133,9 +138,10 @@ private theorem prod_mul_det_catalan_add {n : ℕ} (α : Fin n → ℕ) :
   ext i j
   exact prod_range_mul_catalan_add (α i) j.isLt
 
-/-- **The Gessel–Viennot Catalan determinant.** For `α : Fin n → ℕ`, the determinant of the
-Catalan numbers `C_(α i + j)`, `i, j < n`, over a field of characteristic zero is
-`∏_{i < j} (α j - α i) · ∏_i (i + n)! (2 α i)! / ((2 i)! (α i)! (α i + n)!)`. -/
+/-- *The Gessel–Viennot Catalan determinant.* For {lean}`α : Fin n → ℕ`, the determinant of the
+Catalan numbers $`C_{\alpha i + j}`, $`i, j < n`, over a field of characteristic zero is
+$`\prod_{i < j} (\alpha j - \alpha i) \cdot \prod_i (i + n)! (2 \alpha i)! / ((2 i)! (\alpha i)! (\alpha i + n)!)`.
+-/
 theorem det_catalan_add {n : ℕ} (α : Fin n → ℕ) :
     (Matrix.of fun i j : Fin n => (catalan (α i + j) : K)).det =
       (∏ i : Fin n, ∏ j ∈ Ioi i, ((α j : K) - α i)) *

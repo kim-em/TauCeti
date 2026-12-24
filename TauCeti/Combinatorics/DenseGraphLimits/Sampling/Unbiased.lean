@@ -14,41 +14,46 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Measure.Restrict
 import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbiased injective homomorphism densities
 
 The injective homomorphism density of a finite pattern in a graph sampled from a graphon is an
 unbiased estimator of the graphon's homomorphism density. The proof first establishes the basic
-upper-event identity: the total sampling mass of all supergraphs of `F` is `t(F, W)`. It then
+upper-event identity: the total sampling mass of all supergraphs of $`F` is $`t(F, W)`. It then
 averages that identity over every embedding of the pattern's vertices into the sampled vertex set.
 
 The falling factorial counts ordered vertex embeddings and therefore matches the injective maps in
-the numerator of `injHomDensity`. The hypothesis that the sample contains at least as many vertices
-as the pattern makes this denominator nonzero.
+the numerator of {name}`TauCeti.DenseGraphLimits.injHomDensity`. The hypothesis that the sample
+contains at least as many vertices as the pattern makes this denominator nonzero.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.sum_sampleMass_supergraph_eq_homDensity` — the probability that the
-  sample contains every edge of `F` is `t(F, W)`;
-* `TauCeti.DenseGraphLimits.integral_injHomDensity_eq_sum_div` — the average of the injective
-  homomorphism density against any finite measure on host graphs, as an average over vertex
-  embeddings of the mass of the hosts containing the embedded pattern;
-* `TauCeti.DenseGraphLimits.integral_injHomDensity_eq_of_forall` — if every embedded copy of the
-  pattern has the same host mass `c`, the average injective homomorphism density is `c`;
-* `TauCeti.DenseGraphLimits.abs_integral_homDensityFin_sub_integral_injHomDensity_le` — under any
-  probability measure on host graphs, the mean ordinary and injective homomorphism densities differ
-  by at most `C(k, 2) / n`;
-* `TauCeti.DenseGraphLimits.integral_injHomDensity_sampleGraph` — injective homomorphism density is
-  unbiased under graphon sampling.
+* {forward}`TauCeti.DenseGraphLimits.sum_sampleMass_supergraph_eq_homDensity` — the probability that
+  the sample contains every edge of $`F` is $`t(F, W)`;
+* {forward}`TauCeti.DenseGraphLimits.integral_injHomDensity_eq_sum_div` — the average of the
+  injective homomorphism density against any finite measure on host graphs, as an average over
+  vertex embeddings of the mass of the hosts containing the embedded pattern;
+* {forward}`TauCeti.DenseGraphLimits.integral_injHomDensity_eq_of_forall` — if every embedded copy
+  of the pattern has the same host mass $`c`, the average injective homomorphism density is $`c`;
+* {forward}`TauCeti.DenseGraphLimits.abs_integral_homDensityFin_sub_integral_injHomDensity_le` —
+  under any probability measure on host graphs, the mean ordinary and injective homomorphism
+  densities differ by at most $`C(k, 2) / n`;
+* {forward}`TauCeti.DenseGraphLimits.integral_injHomDensity_sampleGraph` — injective homomorphism
+  density is unbiased under graphon sampling.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Sections
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Sections
   5.2 and 10.2.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/Sampling.lean`. The
-  supergraph-mass proof is adapted from its Boolean-cube argument to Tau Ceti's strict graphon
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/Sampling.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/Sampling.lean).
+  The supergraph-mass proof is adapted from its Boolean-cube argument to Tau Ceti's strict graphon
   carrier.
 -/
 
@@ -65,9 +70,9 @@ namespace DenseGraphLimits
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 open Classical in
-/-- The total mass of all sampled graphs containing a fixed graph `F` is its graphon
-homomorphism density. Equivalently, the probability that every edge of `F` appears in the sample
-is `t(F, W)`. -/
+/-- The total mass of all sampled graphs containing a fixed graph {lean}`F` is its graphon
+homomorphism density. Equivalently, the probability that every edge of {lean}`F` appears in the
+sample is $`t(F, W)`. -/
 theorem sum_sampleMass_supergraph_eq_homDensity {n : ℕ} (W : Graphon Ω μ)
     (F : SimpleGraph (Fin n)) [DecidableRel F.Adj] :
     ∑ G ∈ Finset.univ.filter (F ≤ ·), sampleMass W G = homDensity F W := by
@@ -116,9 +121,9 @@ theorem integral_injHomDensity_eq_sum_div {V W : Type*} [Fintype V] [Fintype W]
   ext G
   simp
 
-/-- If every embedded copy of a pattern is contained in hosts of the same mass `c`, the average
-injective homomorphism density of the pattern is `c`, provided the host has at least as many
-vertices as the pattern. -/
+/-- If every embedded copy of a pattern is contained in hosts of the same mass {lean}`c`, the
+average injective homomorphism density of the pattern is {lean}`c`, provided the host has at least
+as many vertices as the pattern. -/
 theorem integral_injHomDensity_eq_of_forall {V W : Type*} [Fintype V] [Fintype W]
     (F : SimpleGraph V) (ν : Measure (SimpleGraph W)) {c : ℝ}
     (hVW : Fintype.card V ≤ Fintype.card W) (h : ∀ f : V ↪ W, ν.real {G | F.map f ≤ G} = c) :
@@ -159,8 +164,8 @@ theorem integral_injHomDensity_eq_of_forall {V W : Type*} [Fintype V] [Fintype W
     exact mul_div_cancel_left₀ c hd
 
 /-- Under any probability measure on host graphs, the mean ordinary and injective homomorphism
-densities of a pattern differ by at most `C(k, 2) / n`, the union bound on the proportion of
-non-injective vertex maps, where `k` and `n` are the numbers of pattern and host vertices. -/
+densities of a pattern differ by at most $`C(k, 2) / n`, the union bound on the proportion of
+non-injective vertex maps, where $`k` and $`n` are the numbers of pattern and host vertices. -/
 theorem abs_integral_homDensityFin_sub_integral_injHomDensity_le {V W : Type*} [Fintype V]
     [Fintype W] (F : SimpleGraph V) (ν : Measure (SimpleGraph W)) [IsProbabilityMeasure ν] :
     |(∫ G, homDensityFin F G ∂ν) - ∫ G, injHomDensity F G ∂ν| ≤

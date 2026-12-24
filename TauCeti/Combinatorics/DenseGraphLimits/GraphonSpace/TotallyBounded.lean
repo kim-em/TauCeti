@@ -10,36 +10,46 @@ public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.UnitIntervalModel
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Density
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.UnitIntervalEmbedding
 import TauCeti.Algebra.Order.Archimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphon space is totally bounded
 
-On the canonical carrier `(I, volume)` the space of graphons is **totally bounded**: for every `ε`
-there are finitely many graphons within `ε` in cut distance of every graphon. The graphon space
-over an arbitrary probability carrier embeds isometrically in the unit-interval one
-(`isometry_toGraphonSpaceI`), so it is totally bounded as well.
+On the canonical carrier $`(I, \operatorname{volume})` the space of graphons is *totally bounded*:
+for every $`\varepsilon` there are finitely many graphons within $`\varepsilon` in cut distance of
+every graphon. The graphon space over an arbitrary probability carrier embeds isometrically in the
+unit-interval one
+({name (full := TauCeti.DenseGraphLimits.isometry_toGraphonSpaceI)}`isometry_toGraphonSpaceI`), so
+it is totally bounded as well.
 
 The net is finite because a Frieze--Kannan approximation is a finite weighted graph on a vertex set
-whose size depends only on `ε`, and both of its weightings can be pushed onto a grid at a controlled
-cost: the block values by rounding down (`exists_gridValue_cutDist_le`) and the vertex weights by
-rounding all but one of them down and letting the remaining vertex absorb the slack
-(`exists_gridWeightMeasure_cutDist_le`).  Finitely many grid weightings of a fixed finite vertex set
-remain, each read onto `(I, volume)` by `unitIntervalModel`, along a measure-preserving map out of
-the unit interval (Janson, Theorem A.9).
+whose size depends only on $`\varepsilon`, and both of its weightings can be pushed onto a grid at a
+controlled cost: the block values by rounding down
+({name (full := TauCeti.DenseGraphLimits.exists_gridValue_cutDist_le)}`exists_gridValue_cutDist_le`)
+and the vertex weights by rounding all but one of them down and letting the remaining vertex absorb
+the slack
+({name (full := TauCeti.DenseGraphLimits.exists_gridWeightMeasure_cutDist_le)}`exists_gridWeightMeasure_cutDist_le`).
+Finitely many grid weightings of a fixed finite vertex set remain, each read onto
+$`(I, \operatorname{volume})` by
+{name (full := TauCeti.DenseGraphLimits.unitIntervalModel)}`unitIntervalModel`, along a
+measure-preserving map out of the unit interval (Janson, Theorem A.9).
 
 Total boundedness is one of the two halves of the Lovász--Szegedy compactness theorem, the other
 being completeness.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.totallyBounded_graphonSpaceI` -- `GraphonSpaceI` is totally bounded.
-* `TauCeti.DenseGraphLimits.totallyBounded_graphonSpace` -- the graphon space over an arbitrary
-  probability carrier is totally bounded.
+* {forward}`TauCeti.DenseGraphLimits.totallyBounded_graphonSpaceI` --
+  {forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` is totally bounded.
+* {forward}`TauCeti.DenseGraphLimits.totallyBounded_graphonSpace` -- the graphon space over an
+  arbitrary probability carrier is totally bounded.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.3.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.3.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Theorem A.9.
 -/
 
@@ -59,9 +69,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 
 section Net
 
-/-- A point of the finite net: the finite weighted graph on `Fin n` whose vertex weights are the
-multiples `w i / N` of `1 / N` and whose block values are the multiples of `1 / (N + 1)` named by
-`c`, read onto the canonical carrier. -/
+/-- A point of the finite net: the finite weighted graph on {lean}`Fin n` whose vertex weights are
+the multiples $`w(i) / N` of $`1 / N` and whose block values are the multiples of $`1 / (N + 1)`
+named by $`c`, read onto the canonical carrier. -/
 private def netPoint {n N : ℕ} (hN : 0 < N)
     (p : {w : Fin n → Fin (N + 1) // ∑ i, (w i : ℕ) = N} ×
       {c : Fin n → Fin n → Fin (N + 2) // ∀ i j, c i j = c j i}) : GraphonSpaceI :=
@@ -71,7 +81,7 @@ private def netPoint {n N : ℕ} (hN : 0 < N)
         (fun i j => gridValue N (p.2.val i j))
         (fun i j => congrArg (gridValue N) (p.2.property i j))))
 
-/-- **Graphon space over the unit interval is totally bounded.** -/
+/-- *Graphon space over the unit interval is totally bounded.* -/
 theorem totallyBounded_graphonSpaceI : TotallyBounded (Set.univ : Set GraphonSpaceI) := by
   rw [Metric.totallyBounded_iff]
   intro ε hε
@@ -111,7 +121,7 @@ theorem totallyBounded_graphonSpaceI : TotallyBounded (Set.univ : Set GraphonSpa
 
 end Net
 
-/-- **Graphon space over an arbitrary probability carrier is totally bounded**: it embeds
+/-- *Graphon space over an arbitrary probability carrier is totally bounded*: it embeds
 isometrically in the totally bounded unit-interval graphon space. -/
 theorem totallyBounded_graphonSpace : TotallyBounded (Set.univ : Set (GraphonSpace Ω μ)) :=
   Set.preimage_univ (f := toGraphonSpaceI (μ := μ)) ▸

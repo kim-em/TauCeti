@@ -12,18 +12,23 @@ public import Mathlib.Order.Lattice.Nat
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hales–Jewett numbers
 
-Using Mathlib's `Combinatorics.Line.exists_mono_in_high_dimension`, we show that
-`IsHJBound` holds exactly in dimensions at least `hjNumber` for a nonempty alphabet
-and finitely many colours. The coordinate reindexing operations specialize
-`Combinatorics.Subspace.reindex` and `Combinatorics.Subspace.reindex_isMono` to lines;
-`exists_isHJBound` is the line analogue of
-`Combinatorics.Subspace.exists_mono_in_high_dimension_fin`. Along a line in `Fin n → Fin (k + 1)`,
-the sum of the letters of a point grows by the number of coordinates where the line varies per
-step (`Combinatorics.Line.sum_val_apply`); this turns lines into arithmetic progressions.
+Using Mathlib's {name}`Combinatorics.Line.exists_mono_in_high_dimension`, we show that
+{forward (full := Combinatorics.IsHJBound)}`IsHJBound` holds exactly in dimensions at least
+{forward (full := Combinatorics.hjNumber)}`hjNumber` for a nonempty alphabet and finitely many
+colours. The coordinate reindexing operations specialize {name}`Combinatorics.Subspace.reindex` and
+{name}`Combinatorics.Subspace.reindex_isMono` to lines;
+{forward (full := Combinatorics.exists_isHJBound)}`exists_isHJBound` is the line analogue of
+{name}`Combinatorics.Subspace.exists_mono_in_high_dimension_fin`. Along a line in
+{forward_lean}`Fin n → Fin (k + 1)`, the sum of the letters of a point grows by the number of
+coordinates where the line varies per step ({forward}`Combinatorics.Line.sum_val_apply`); this turns
+lines into arithmetic progressions.
 -/
 
 public section
@@ -48,9 +53,10 @@ for the colouring pulled back along the coordinate equivalence. -/
   simp only [Line.IsMono, Line.reindex_apply]
 
 open Finset in
-/-- Along a combinatorial line in `Fin n → Fin (k + 1)`, the sum of the letters of the point `x`
-is that of the point `0` plus `x` times the number of coordinates where the line varies, the `i`
-with `l.idxFun i = none`. -/
+/-- Along a combinatorial line in {lean}`Fin n → Fin (k + 1)`, the sum of the letters of the point
+{lean}`x` is that of the point $`0` plus {lean}`x` times the number of coordinates where the line
+varies, the $`i` with {name}`Combinatorics.Line.idxFun` of $`l` at $`i` being {name}`Option.none`.
+-/
 theorem Line.sum_val_apply {k n : ℕ} (l : Line (Fin (k + 1)) (Fin n)) (x : Fin (k + 1)) :
     ∑ i, (l x i : ℕ) = ∑ i, (l 0 i : ℕ) + x * #{i | l.idxFun i = none} := by
   rw [card_filter, mul_sum, ← sum_add_distrib]
@@ -59,24 +65,24 @@ theorem Line.sum_val_apply {k n : ℕ} (l : Line (Fin (k + 1)) (Fin n)) (x : Fin
   · simp [h]
   · simp [h]
 
-/-- A dimension `n` is a Hales–Jewett bound if every colouring of words in `Fin n → Fin k`
-with colours in `κ` has a monochromatic combinatorial line. -/
+/-- A dimension {lean}`n` is a Hales–Jewett bound if every colouring of words in
+{lean}`Fin n → Fin k` with colours in {lean}`κ` has a monochromatic combinatorial line. -/
 def IsHJBound (k : ℕ) (κ : Type*) (n : ℕ) : Prop :=
   ∀ C : (Fin n → Fin k) → κ, ∃ l : Line (Fin k) (Fin n), l.IsMono C
 
 /-- The defining condition for a Hales–Jewett bound.
-Use this for explicit rewrites: simplification should preserve `IsHJBound`. -/
+Use this for explicit rewrites: simplification should preserve {name}`IsHJBound`. -/
 theorem isHJBound_iff {k n : ℕ} {κ : Type*} :
     IsHJBound k κ n ↔ ∀ C : (Fin n → Fin k) → κ, ∃ l : Line (Fin k) (Fin n), l.IsMono C :=
   Iff.rfl
 
-/-- The infimum of dimensions satisfying `IsHJBound` for the given alphabet and colour type.
+/-- The infimum of dimensions satisfying {name}`IsHJBound` for the given alphabet and colour type.
 It is the least bound when a bound exists (in particular, for finitely many colours),
-and defaults to `0` otherwise. -/
+and defaults to $`0` otherwise. -/
 noncomputable def hjNumber (k : ℕ) (κ : Type*) : ℕ := sInf {n | IsHJBound k κ n}
 
 /-- The Hales–Jewett number is the infimum of the dimensions satisfying the bound predicate.
-Use this for explicit rewrites: simplification should preserve `hjNumber`. -/
+Use this for explicit rewrites: simplification should preserve {name}`hjNumber`. -/
 theorem hjNumber_eq_sInf (k : ℕ) (κ : Type*) : hjNumber k κ = sInf {n | IsHJBound k κ n} := by
   rfl
 
@@ -97,7 +103,7 @@ theorem IsHJBound.mono (h : IsHJBound k κ n) (hk : 1 ≤ k) (hnm : n ≤ m) : I
   simpa only [Line.horizontal_apply] using hc x
 
 /-- For finitely many colours, the Hales–Jewett theorem gives a bound in a dimension
-indexed by `Fin n`. -/
+indexed by {forward_lean}`Fin n`. -/
 theorem exists_isHJBound (k : ℕ) (κ : Type*) [Finite κ] : ∃ n, IsHJBound k κ n := by
   obtain ⟨ι, hFin, hι⟩ := Line.exists_mono_in_high_dimension (Fin k) κ
   refine ⟨Fintype.card ι, isHJBound_iff.mpr fun C => ?_⟩
@@ -106,7 +112,7 @@ theorem exists_isHJBound (k : ℕ) (κ : Type*) [Finite κ] : ∃ n, IsHJBound k
   exact ⟨l.reindex e, (Line.reindex_isMono l e).mpr hl⟩
 
 /-- With finitely many colours and a nonempty alphabet, the Hales–Jewett bounds are exactly
-the dimensions at least `hjNumber`. -/
+the dimensions at least {name}`hjNumber`. -/
 theorem isHJBound_iff_hjNumber_le [Finite κ] (hk : 1 ≤ k) : IsHJBound k κ n ↔ hjNumber k κ ≤ n := by
   rw [hjNumber_eq_sInf]
   have h : {m | IsHJBound k κ m} = Set.Ici (sInf {m | IsHJBound k κ m}) :=

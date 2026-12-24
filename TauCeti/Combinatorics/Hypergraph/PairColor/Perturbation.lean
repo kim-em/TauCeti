@@ -8,27 +8,29 @@ module
 public import TauCeti.Combinatorics.Hypergraph.PairColor.Diagonal
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Regular pairs after moving vertices
 
-Rebalancing vertex cells can add vertices as well as remove them, so the slicing lemma alone
-does not preserve regularity. An `ε`-regular pair remains `4ε`-regular on disjoint new cells if
-each new cell has at least half the size of the old cell and at most an `ε²`-fraction of its
-vertices come from outside the old cell. The old cells may overlap, and the palette and its
-reversal need not be symmetric or finite.
+Rebalancing vertex cells can add vertices as well as remove them, so the slicing lemma alone does
+not preserve regularity. An $`\varepsilon`-regular pair remains $`4\varepsilon`-regular on disjoint
+new cells if each new cell has at least half the size of the old cell and at most an
+$`\varepsilon^2`-fraction of its vertices come from outside the old cell. The old cells may overlap,
+and the palette and its reversal need not be symmetric or finite.
 
 The partition version matches new cells injectively to old cells and restores regularity of
 the full lower skeleton by filling the diagonal with a fresh color. The diagonal size condition
 is explicit: densities exclude equal vertices, so coincident singleton tests must be ruled out.
 The existing diagonal-cleanup edit estimates apply unchanged.
 
-The density comparison reuses `Rel.abs_edgeDensity_sub_edgeDensity_le_two_mul` from Mathlib.
+The density comparison reuses {name}`Rel.abs_edgeDensity_sub_edgeDensity_le_two_mul` from Mathlib.
 
 ## References
 
 * J. Komlós and M. Simonovits, *Szemerédi's regularity lemma and its applications in graph
   theory*, in Combinatorics, Paul Erdős is Eighty, Vol. 2 (1996), for slicing regular pairs.
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), for rebalancing in regular approximation.
 -/
 
@@ -41,7 +43,7 @@ namespace TauCeti.PairColorSystem
 variable {κ V : Type*} {S : PairColorSystem κ V} {ε : ℝ}
 
 /-- Large tests in the new cells have densities close to the original regular pair's density.
-The retained tests pass the old thresholds, and incoming vertices cost at most `ε`. -/
+The retained tests pass the old thresholds, and incoming vertices cost at most {lean}`ε`. -/
 private theorem abs_pairColorDensity_sub_old_le [DecidableEq V] {s t a b x y : Finset V}
     (h : S.IsRegularPair ε s t) (hab : Disjoint a b) (hε : 0 < ε) (hε' : ε < 1 / 4)
     (hsa : (#s : ℝ) ≤ 2 * #a) (htb : (#t : ℝ) ≤ 2 * #b)
@@ -84,10 +86,10 @@ private theorem abs_pairColorDensity_sub_old_le [DecidableEq V] {s t a b x y : F
       abs_sub_le _ _ _
     _ ≤ 2 * ε := by rw [abs_sub_comm]; linarith
 
-/-- **Vertex perturbation of a regular pair.** Suppose `(s, t)` is `ε`-regular and the new
-cells `a, b` are disjoint. If each new cell has at least half the old size and at most an
-`ε²`-fraction of its vertices outside the corresponding old cell, the new pair is
-`4ε`-regular. No restriction is imposed on colors of the incoming vertices. -/
+/-- *Vertex perturbation of a regular pair.* Suppose $`(s, t)` is {lean}`ε`-regular and the new
+cells $`a, b` are disjoint. If each new cell has at least half the old size and at most an
+$`\varepsilon^2`-fraction of its vertices outside the corresponding old cell, the new pair is
+$`4\varepsilon`-regular. No restriction is imposed on colors of the incoming vertices. -/
 theorem IsRegularPair.of_card_sdiff_le [DecidableEq V] {s t a b : Finset V}
     (h : S.IsRegularPair ε s t) (hab : Disjoint a b)
     (hε : 0 < ε) (hsa : (#s : ℝ) ≤ 2 * #a) (htb : (#t : ℝ) ≤ 2 * #b)

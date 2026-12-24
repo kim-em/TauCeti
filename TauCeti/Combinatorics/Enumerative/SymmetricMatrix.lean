@@ -8,37 +8,40 @@ module
 public import TauCeti.Combinatorics.Young.TwoLineArray
 public import TauCeti.RingTheory.MvPowerSeries.Inverse
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating function of symmetric matrices of natural numbers
 
-For a finite linear order `σ`, the symmetric `σ × σ` matrices of natural numbers, counted by their
-column sums, have the generating function
-`∏ᵢ (1 - xᵢ)⁻¹ ∏_(i<j) (1 - xᵢ xⱼ)⁻¹`: a symmetric matrix is determined by its diagonal entries
-`aᵢᵢ`, which add `aᵢᵢ` to the `i`-th column sum, and its entries `aᵢⱼ` above the diagonal, which
-add `aᵢⱼ` to both the `i`-th and the `j`-th column sums. Through the correspondence between
-matrices and two-line arrays (`TauCeti.twoLineArrayEquivMatrix`), the same series counts the
-two-line arrays that are unchanged, up to order, by swapping their lines, by the multiplicities of
-their bottom letters. This is the matrix side of Littlewood's identity
-`∑_λ s_λ(x) = ∏ᵢ (1 - xᵢ)⁻¹ ∏_(i<j) (1 - xᵢ xⱼ)⁻¹`, the sum over all partitions: the
-Robinson--Schensted--Knuth correspondence matches these arrays with the semistandard tableaux of
-the same content.
+For a finite linear order $`\sigma`, the symmetric $`\sigma \times \sigma` matrices of natural
+numbers, counted by their column sums, have the generating function
+$`\prod_i (1 - x_i)^{-1} \prod_{i<j} (1 - x_i x_j)^{-1}`: a symmetric matrix is determined by its
+diagonal entries $`a_{ii}`, which add $`a_{ii}` to the $`i`-th column sum, and its entries $`a_{ij}`
+above the diagonal, which add $`a_{ij}` to both the $`i`-th and the $`j`-th column sums. Through the
+correspondence between matrices and two-line arrays ({name}`TauCeti.twoLineArrayEquivMatrix`), the
+same series counts the two-line arrays that are unchanged, up to order, by swapping their lines, by
+the multiplicities of their bottom letters. This is the matrix side of Littlewood's identity
+$`\sum_\lambda s_\lambda(x) = \prod_i (1 - x_i)^{-1} \prod_{i<j} (1 - x_i x_j)^{-1}`, the sum over
+all partitions: the Robinson--Schensted--Knuth correspondence matches these arrays with the
+semistandard tableaux of the same content.
 
 ## Main statements
 
-* `TauCeti.mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_isSymm`: the inverse of
-  `∏ᵢ (1 - xᵢ) ∏_(i<j) (1 - xᵢ xⱼ)` counts symmetric matrices of natural numbers by their column
-  sums.
-* `TauCeti.mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_twoLineArray`: it counts
-  symmetric two-line arrays by the multiplicities of their bottom letters.
+* {forward}`TauCeti.mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_isSymm`: the
+  inverse of $`\prod_i (1 - x_i) \prod_{i<j} (1 - x_i x_j)` counts symmetric matrices of natural
+  numbers by their column sums.
+* {forward}`TauCeti.mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_twoLineArray`: it
+  counts symmetric two-line arrays by the multiplicities of their bottom letters.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford University Press
   (1995), Chapter I, Section 5.
-* D. E. Knuth, *Permutations, matrices, and generalized Young tableaux*, Pacific J. Math. 34
+* D. E. Knuth, _Permutations, matrices, and generalized Young tableaux_, Pacific J. Math. 34
   (1970), 709--727.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press (1999),
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Cambridge University Press (1999),
   Section 7.13.
 -/
 
@@ -52,15 +55,15 @@ open Matrix (isSymmDiagUpperIndex isSymmDiagUpperIndex_eq_inl_iff isSymmDiagUppe
 variable {σ R : Type*} [LinearOrder σ] [CommRing R]
 
 /-- The monomial contributed to the column sums of a symmetric matrix by one of its free entries:
-`xᵢ` for the diagonal entry at `(i, i)`, and `xᵢ xⱼ` for the entries at `(i, j)` and `(j, i)`,
-where `i < j`. -/
+$`x_i` for the diagonal entry at $`(i, i)`, and $`x_i x_j` for the entries at $`(i, j)` and
+$`(j, i)`, where $`i < j`. -/
 private noncomputable def symmWeight : σ ⊕ {p : σ × σ // p.1 < p.2} → σ →₀ ℕ
   | .inl i => Finsupp.single i 1
   | .inr p => Finsupp.single p.val.1 1 + Finsupp.single p.val.2 1
 
 variable [Fintype σ]
 
-/-- The weight of a parameter at `j` counts the entries of column `j` it fills. -/
+/-- The weight of a parameter at {lean}`j` counts the entries of column {lean}`j` it fills. -/
 private theorem symmWeight_apply (k : σ ⊕ {p : σ × σ // p.1 < p.2}) (j : σ) :
     symmWeight k j = #{i | isSymmDiagUpperIndex i j = k} := by
   rcases k with a | ⟨⟨a, b⟩, hab⟩
@@ -76,7 +79,7 @@ private theorem symmWeight_apply (k : σ ⊕ {p : σ × σ // p.1 < p.2}) (j : �
         simp [symmWeight, isSymmDiagUpperIndex_eq_inr_iff, hab.ne', filter_eq']
       · simp [symmWeight, isSymmDiagUpperIndex_eq_inr_iff, Ne.symm ha, Ne.symm hb]
 
-/-- Column sums of the symmetric matrix with free parameters `m`. -/
+/-- Column sums of the symmetric matrix with free parameters {lean}`m`. -/
 private theorem sum_smul_symmWeight_apply (m : σ ⊕ {p : σ × σ // p.1 < p.2} → ℕ) (j : σ) :
     (∑ k, m k • symmWeight k) j = ∑ i, m (isSymmDiagUpperIndex i j) := by
   simp only [_root_.sum_apply, _root_.smul_apply, smul_eq_mul,
@@ -84,10 +87,11 @@ private theorem sum_smul_symmWeight_apply (m : σ ⊕ {p : σ × σ // p.1 < p.2
   rw [sum_comm]
   simp
 
-/-- **The generating function of symmetric matrices of natural numbers**: a power series `g` in
-the variables `xᵢ`, `i ∈ σ`, is the inverse of `∏ᵢ (1 - xᵢ) ∏_(i<j) (1 - xᵢ xⱼ)` exactly when its
-coefficient at `t` is the number of symmetric `σ × σ` matrices of natural numbers whose `j`-th
-column sum is `tⱼ` for every `j`. -/
+/-- *The generating function of symmetric matrices of natural numbers*: a power series {lean}`g` in
+the variables $`x_i`, $`i \in \sigma`, is the inverse of
+$`\prod_i (1 - x_i) \prod_{i<j} (1 - x_i x_j)` exactly when its coefficient at $`t` is the number of
+symmetric $`\sigma \times \sigma` matrices of natural numbers whose $`j`-th column sum is $`t_j` for
+every $`j`. -/
 theorem mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_isSymm
     {g : MvPowerSeries σ R} :
     g * ((∏ i, (1 - X i)) * ∏ p ∈ ({p | p.1 < p.2} : Finset (σ × σ)), (1 - X p.1 * X p.2)) = 1 ↔
@@ -106,10 +110,11 @@ theorem mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_isSymm
   refine Finsupp.ext_iff.trans (forall_congr' fun j => ?_)
   simp only [sum_smul_symmWeight_apply, Matrix.coe_isSymmDiagUpperEquiv_symm_apply]
 
-/-- **The generating function of symmetric two-line arrays**: a power series `g` in the variables
-`xᵢ`, `i ∈ σ`, is the inverse of `∏ᵢ (1 - xᵢ) ∏_(i<j) (1 - xᵢ xⱼ)` exactly when its coefficient at
-`t` is the number of two-line arrays over `σ` that are unchanged, up to order, by swapping their
-lines, and in which each `j` occurs `tⱼ` times as a bottom letter. -/
+/-- *The generating function of symmetric two-line arrays*: a power series {lean}`g` in the
+variables $`x_i`, $`i \in \sigma`, is the inverse of $`\prod_i (1 - x_i) \prod_{i<j} (1 - x_i x_j)`
+exactly when its coefficient at $`t` is the number of two-line arrays over {lean}`σ` that are
+unchanged, up to order, by swapping their lines, and in which each $`j` occurs $`t_j` times as a
+bottom letter. -/
 theorem mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_twoLineArray
     {g : MvPowerSeries σ R} :
     g * ((∏ i, (1 - X i)) * ∏ p ∈ ({p | p.1 < p.2} : Finset (σ × σ)), (1 - X p.1 * X p.2)) = 1 ↔

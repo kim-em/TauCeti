@@ -9,21 +9,28 @@ public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Set.Finite.Basic
 import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bounded hypergraph complexes
 
 This file defines finite augmented complexes whose faces have cardinality at most a fixed rank.
-Unlike Mathlib's `PreAbstractSimplicialComplex`, a `HypergraphComplex` includes the empty face and
-records faces in finite cardinality levels. The conversions in this file identify bounded
-pre-abstract simplicial complexes with finitely many faces with these finite graded complexes after
-forgetting or adjoining the empty face. Neither conversion requires a finite ambient vertex type.
+Unlike Mathlib's {name}`PreAbstractSimplicialComplex`, a
+{forward (full := TauCeti.HypergraphComplex)}`HypergraphComplex` includes the empty face and records
+faces in finite cardinality levels. The conversions in this file identify bounded pre-abstract
+simplicial complexes with finitely many faces with these finite graded complexes after forgetting or
+adjoining the empty face. Neither conversion requires a finite ambient vertex type.
 
-Use `HypergraphComplex.ofPreAbstractSimplicialComplex` to construct a finite graded complex and
-`HypergraphComplex.toPreAbstractSimplicialComplex` to forget its empty face and grading.
+Use
+{forward (full := TauCeti.HypergraphComplex.ofPreAbstractSimplicialComplex)}`HypergraphComplex.ofPreAbstractSimplicialComplex`
+to construct a finite graded complex and
+{forward (full := TauCeti.HypergraphComplex.toPreAbstractSimplicialComplex)}`HypergraphComplex.toPreAbstractSimplicialComplex`
+to forget its empty face and grading.
 
-The grading uses face cardinality: a triple lies in level `3`, corresponding to simplicial
-dimension `2`.
+The grading uses face cardinality: a triple lies in level $`3`, corresponding to simplicial
+dimension $`2`.
 -/
 
 public section
@@ -32,14 +39,14 @@ open Finset
 
 namespace TauCeti
 
-/-- A finite augmented complex of rank `r` on `V`.
+/-- A finite augmented complex of rank {lean}`r` on {lean}`V`.
 
-Its level `k` is a finite collection of `k`-element faces, the collections are downward closed,
+Its level $`k` is a finite collection of $`k`-element faces, the collections are downward closed,
 and the empty face belongs to level zero. -/
 structure HypergraphComplex (r : ℕ) (V : Type*) where
-  /-- The faces of cardinality `k`, for `k ≤ r`. -/
+  /-- The faces of cardinality {lean}`k`, for $`k \le r`. -/
   faces : ∀ k : ℕ, k ≤ r → Finset (Finset V)
-  /-- Every face in level `k` has cardinality `k`. -/
+  /-- Every face in level {lean}`k` has cardinality {lean}`k`. -/
   face_card : ∀ k (hk : k ≤ r), ∀ s ∈ faces k hk, s.card = k
   /-- Every subset of a face occurs in the level given by its cardinality. -/
   down_closed : ∀ k (hk : k ≤ r), ∀ s ∈ faces k hk, ∀ t ⊆ s,
@@ -96,9 +103,10 @@ theorem finite_faces_toPreAbstractSimplicialComplex (C : HypergraphComplex r V) 
   rintro s ⟨-, hle, hface⟩
   exact mem_biUnion.mpr ⟨⟨s.card, Nat.lt_succ_of_le hle⟩, mem_univ _, hface⟩
 
-/-- Keep the faces of cardinality at most `r` of a finite precomplex and adjoin the empty face.
-On a finite ambient type, the finiteness proof can be supplied by `Set.toFinite _`.
-With an expected `HypergraphComplex r V` type, use `.ofPreAbstractSimplicialComplex K hfinite`. -/
+/-- Keep the faces of cardinality at most {lean}`r` of a finite precomplex and adjoin the empty
+face. On a finite ambient type, the finiteness proof can be supplied by {name}`Set.toFinite`. With
+an expected {lean}`HypergraphComplex r V` type, use
+{lean}`(.ofPreAbstractSimplicialComplex K hfinite : HypergraphComplex r V)`. -/
 noncomputable def ofPreAbstractSimplicialComplex (K : PreAbstractSimplicialComplex V)
     (hfinite : K.faces.Finite) : HypergraphComplex r V := by
   classical

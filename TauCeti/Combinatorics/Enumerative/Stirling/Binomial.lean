@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Binomial recurrences for Stirling numbers
 
@@ -19,7 +21,7 @@ also gives a closed form for the number of partitions into two blocks.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., (6.15), (6.16)
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., (6.15), (6.16)
   and Table 264.
 -/
 
@@ -29,8 +31,8 @@ open Finset
 
 namespace Nat
 
-/-- The binomial transform of column `m` of the second-kind Stirling triangle is column
-`m + 1` starting at row one. -/
+/-- The binomial transform of column {lean}`m` of the second-kind Stirling triangle is column
+$`m + 1` starting at row one. -/
 theorem stirlingSecond_succ_succ_eq_sum_choose (n m : ℕ) :
     stirlingSecond (n + 1) (m + 1) = ∑ k ∈ range (n + 1), n.choose k * stirlingSecond k m := by
   induction n generalizing m with
@@ -52,7 +54,7 @@ theorem stirlingSecond_succ_succ_eq_sum_choose (n m : ℕ) :
       simp only [ih, mul_sum, ← sum_add_distrib]
       exact sum_congr rfl fun k _ ↦ step (n.choose k) k
 
-/-- The number of partitions of `n + 1` elements into two nonempty blocks. -/
+/-- The number of partitions of $`n + 1` elements into two nonempty blocks. -/
 theorem stirlingSecond_succ_two (n : ℕ) : stirlingSecond (n + 1) 2 = 2 ^ n - 1 := by
   rw [stirlingSecond_succ_succ_eq_sum_choose n 1, sum_range_succ' _ n]
   simp only [stirlingSecond_one_right, mul_one, stirlingSecond_zero_succ, mul_zero, add_zero]
@@ -60,8 +62,9 @@ theorem stirlingSecond_succ_two (n : ℕ) : stirlingSecond (n + 1) 2 = 2 ^ n - 1
   rw [sum_range_succ' _ n, choose_zero_right] at h
   omega
 
-/-- Summing the unsigned first-kind Stirling numbers of row `n` against the binomial
-coefficients `k.choose m` gives entry `m + 1` of the next row. -/
+/-- Summing the unsigned first-kind Stirling numbers of row {lean}`n` against the binomial
+coefficients $`\binom{k}{m}` (that is, {name}`Nat.choose` applied to $`k` and $`m`) gives entry
+$`m + 1` of the next row. -/
 theorem stirlingFirst_succ_succ_eq_sum_choose (n m : ℕ) :
     stirlingFirst (n + 1) (m + 1) = ∑ k ∈ range (n + 1), stirlingFirst n k * k.choose m := by
   induction n generalizing m with

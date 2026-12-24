@@ -9,82 +9,89 @@ public import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Dist
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Betweenness in Serre graphs
 
-A vertex `x` of a Serre graph lies *between* the vertices `a` and `b` when it is joined to `a` and
-to `b` by paths and `dist a x + dist x b = dist a b`, that is, when `x` is a vertex of a shortest
-path from `a` to `b`. A dart `e` is *crossed* from `a` to `b` when its two ends lie between `a`
-and `b` and its target is one step farther from `a` than its source, that is, when `e` is a dart
-of a shortest path from `a` to `b`. Since betweenness asks for paths, `a`, `x` and `b` then lie in
-one component: the distance `0` between vertices of different components plays no role, and a
-dart can only be crossed between vertices at positive distance.
+A vertex $`x` of a Serre graph lies _between_ the vertices $`a` and $`b` when it is joined to $`a`
+and to $`b` by paths and
+$`\operatorname{dist}(a, x) + \operatorname{dist}(x, b) = \operatorname{dist}(a, b)`, that is, when
+$`x` is a vertex of a shortest path from $`a` to $`b`. A dart $`e` is _crossed_ from $`a` to $`b`
+when its two ends lie between $`a` and $`b` and its target is one step farther from $`a` than its
+source, that is, when $`e` is a dart of a shortest path from $`a` to $`b`. Since betweenness asks
+for paths, $`a`, $`x` and $`b` then lie in one component: the distance $`0` between vertices of
+different components plays no role, and a dart can only be crossed between vertices at positive
+distance.
 
-These notions describe maps to trees, as in Dunwoody's patterns. If a simplicial complex is
-mapped to a tree so that each edge goes injectively onto the geodesic between the images of its
-ends, or to a point when they coincide, the preimage of the midpoints of the edges of the tree
-meets an edge whose ends go to `a` and `b` once for each dart crossed from `a` to `b`, so
-`dist a b` times. Three vertices `a`, `b`, `c` of a
-tree have a unique *median* `m`, the vertex lying between any two of them, and the darts crossed
-from `a` to `b` are those crossed from `a` to `m` or from `m` to `b`: on a triangle whose corners
-go to `a`, `b` and `c`, each dart crossed from `a` to `m` is crossed along both sides at `a`.
+These notions describe maps to trees, as in Dunwoody's patterns. If a simplicial complex is mapped
+to a tree so that each edge goes injectively onto the geodesic between the images of its ends, or to
+a point when they coincide, the preimage of the midpoints of the edges of the tree meets an edge
+whose ends go to $`a` and $`b` once for each dart crossed from $`a` to $`b`, so
+{forward_lean (ns := TauCeti.SerreGraph.IsAcyclic)}`dist a b` times. Three vertices $`a`, $`b`, $`c`
+of a tree have a unique _median_ $`m`, the vertex lying between any two of them, and the darts
+crossed from $`a` to $`b` are those crossed from $`a` to $`m` or from $`m` to $`b`: on a triangle
+whose corners go to $`a`, $`b` and $`c`, each dart crossed from $`a` to $`m` is crossed along both
+sides at $`a`.
 
-A convex set contains every vertex between two of its vertices. Reduced paths from a vertex `v`
-outside a convex set `C` into `C` all start with the same dart. So a vertex `m` of `C` joined to `v`
-by a path, and nearest to `v` among the vertices of `C` joined to `v`, is a *gate*: it lies between
-`v` and every vertex of `C` in the component of `v`.
+A convex set contains every vertex between two of its vertices. Reduced paths from a vertex $`v`
+outside a convex set $`C` into $`C` all start with the same dart. So a vertex $`m` of $`C` joined to
+$`v` by a path, and nearest to $`v` among the vertices of $`C` joined to $`v`, is a _gate_: it lies
+between $`v` and every vertex of $`C` in the component of $`v`.
 
-In an acyclic graph the darts crossed from `a` to `b` and the vertices between them are those of
-a reduced path from `a` to `b`, when there is one, since it is a shortest path. A set of vertices
-is then convex exactly when it contains the vertices between any two of its vertices. So the
-vertices between `a` and `b` form a convex set, and a map from the vertices of any graph to those
-of an acyclic graph sends a convex set whose vertices are pairwise joined by paths onto a convex
-set, when it sends each dart joining two vertices of the set to a dart or to a vertex.
-For a third vertex `c` in the same component, a vertex between `a` and `b` nearest to `c` is a
-gate, so it lies between any two of `a`, `b` and `c`. This median is unique because a vertex
-between `a` and `b` is determined by its distance from `a`, and for a median `m` the three
-equations of betweenness force `2 dist a m = dist a b + dist a c - dist b c`.
+In an acyclic graph the darts crossed from $`a` to $`b` and the vertices between them are those of a
+reduced path from $`a` to $`b`, when there is one, since it is a shortest path. A set of vertices is
+then convex exactly when it contains the vertices between any two of its vertices. So the vertices
+between $`a` and $`b` form a convex set, and a map from the vertices of any graph to those of an
+acyclic graph sends a convex set whose vertices are pairwise joined by paths onto a convex set, when
+it sends each dart joining two vertices of the set to a dart or to a vertex. For a third vertex $`c`
+in the same component, a vertex between $`a` and $`b` nearest to $`c` is a gate, so it lies between
+any two of $`a`, $`b` and $`c`. This median is unique because a vertex between $`a` and $`b` is
+determined by its distance from $`a`, and for a median $`m` the three equations of betweenness force
+$`2 \operatorname{dist}(a, m) = \operatorname{dist}(a, b) + \operatorname{dist}(a, c) - \operatorname{dist}(b, c)`.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.IsBetween`: the vertex `x` lies between `a` and `b`.
-* `TauCeti.SerreGraph.Crosses`: the dart `e` is crossed from `a` to `b`.
+* {forward}`TauCeti.SerreGraph.IsBetween`: the vertex $`x` lies between $`a` and $`b`.
+* {forward}`TauCeti.SerreGraph.Crosses`: the dart $`e` is crossed from $`a` to $`b`.
 
 ## Main results
 
-* `TauCeti.SerreGraph.isBetween_iff_exists_length_eq_dist`,
-  `TauCeti.SerreGraph.crosses_iff_exists_length_eq_dist`: the vertices between `a` and `b` and
-  the darts crossed from `a` to `b` are those of the shortest paths from `a` to `b`.
-* `TauCeti.SerreGraph.IsConvex.isBetween_of_forall_dist_le`: a vertex `m` of a convex set, joined to
-  a vertex `v` and nearest to `v` among the vertices of the set joined to `v`, lies between `v` and
-  every vertex of the set joined to `m`.
-* `TauCeti.SerreGraph.IsAcyclic.crosses_iff_mem_darts`: in an acyclic graph, the darts crossed
-  from `a` to `b` are the darts of a reduced path `p` from `a` to `b`.
-* `TauCeti.SerreGraph.IsAcyclic.natCard_crosses`: in an acyclic graph, `dist a b` darts are
-  crossed from `a` to `b`.
-* `TauCeti.SerreGraph.IsAcyclic.crosses_or_crosses`: in an acyclic graph, a dart crossed from `a`
-  to `b` is crossed from `a` to `c` or from `c` to `b`, for every vertex `c` joined to `a`.
-* `TauCeti.SerreGraph.IsAcyclic.crosses_iff_crosses_or_crosses`: in an acyclic graph, the darts
-  crossed from `a` to `b` are those crossed from `a` to `m` or from `m` to `b`, for `m` between
-  `a` and `b`.
-* `TauCeti.SerreGraph.IsAcyclic.isConvex_iff_forall_isBetween`: in an acyclic graph, the convex
-  sets are the sets containing the vertices between any two of their vertices.
-* `TauCeti.SerreGraph.IsAcyclic.isConvex_image`: a map of vertices to an acyclic graph sends a
-  convex set whose vertices are pairwise joined by paths onto a convex set, when it sends each dart
-  joining two vertices of the set to a dart or to a vertex.
-* `TauCeti.SerreGraph.IsAcyclic.existsUnique_isBetween`: in an acyclic graph, three vertices joined
-  by paths have a unique median.
-* `TauCeti.SerreGraph.IsAcyclic.isBetween_of_isConvex_preimage`: a map of vertices to an acyclic
-  graph under which preimages of convex sets are convex preserves betweenness between two vertices
-  whose images are joined by a path.
+* {forward}`TauCeti.SerreGraph.isBetween_iff_exists_length_eq_dist`,
+  {forward}`TauCeti.SerreGraph.crosses_iff_exists_length_eq_dist`: the vertices between $`a` and
+  $`b` and the darts crossed from $`a` to $`b` are those of the shortest paths from $`a` to $`b`.
+* {forward}`TauCeti.SerreGraph.IsConvex.isBetween_of_forall_dist_le`: a vertex $`m` of a convex set,
+  joined to a vertex $`v` and nearest to $`v` among the vertices of the set joined to $`v`, lies
+  between $`v` and every vertex of the set joined to $`m`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.crosses_iff_mem_darts`: in an acyclic graph, the darts
+  crossed from $`a` to $`b` are the darts of a reduced path $`p` from $`a` to $`b`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.natCard_crosses`: in an acyclic graph,
+  {forward_lean (ns := TauCeti.SerreGraph.IsAcyclic)}`dist a b` darts are crossed from $`a` to $`b`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.crosses_or_crosses`: in an acyclic graph, a dart crossed
+  from $`a` to $`b` is crossed from $`a` to $`c` or from $`c` to $`b`, for every vertex $`c` joined
+  to $`a`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.crosses_iff_crosses_or_crosses`: in an acyclic graph, the
+  darts crossed from $`a` to $`b` are those crossed from $`a` to $`m` or from $`m` to $`b`, for $`m`
+  between $`a` and $`b`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.isConvex_iff_forall_isBetween`: in an acyclic graph, the
+  convex sets are the sets containing the vertices between any two of their vertices.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.isConvex_image`: a map of vertices to an acyclic graph
+  sends a convex set whose vertices are pairwise joined by paths onto a convex set, when it sends
+  each dart joining two vertices of the set to a dart or to a vertex.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.existsUnique_isBetween`: in an acyclic graph, three
+  vertices joined by paths have a unique median.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.isBetween_of_isConvex_preimage`: a map of vertices to an
+  acyclic graph under which preimages of convex sets are convex preserves betweenness between two
+  vertices whose images are joined by a path.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2.
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* J.-P. Serre, _Trees_, Chapter I, §2.2.
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   Proposition 2.3 (the number of lines of a pattern in a two-simplex).
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.4 (arcs
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.4 (arcs
   and alignment in trees) and the proof of Proposition 2.24 (maps sending each edge to a point
   or injectively onto a segment).
 -/
@@ -97,13 +104,14 @@ namespace SerreGraph
 
 variable (Γ : SerreGraph)
 
-/-- The vertex `x` lies between `a` and `b`: it is joined to `a` and to `b` by paths, and the
-distances from `a` to `x` and from `x` to `b` add up to the distance from `a` to `b`. -/
+/-- The vertex {lean}`x` lies between {lean}`a` and {lean}`b`: it is joined to {lean}`a` and to
+{lean}`b` by paths, and the distances from {lean}`a` to {lean}`x` and from {lean}`x` to {lean}`b`
+add up to the distance from {lean}`a` to {lean}`b`. -/
 def IsBetween (a x b : Γ.V) : Prop :=
   Nonempty (Γ.Path a x) ∧ Nonempty (Γ.Path x b) ∧ Γ.dist a x + Γ.dist x b = Γ.dist a b
 
-/-- The dart `e` is crossed from `a` to `b`: both ends of `e` lie between `a` and `b`, and its
-target is one step farther from `a` than its source. -/
+/-- The dart {lean}`e` is crossed from {lean}`a` to {lean}`b`: both ends of {lean}`e` lie between
+{lean}`a` and {lean}`b`, and its target is one step farther from {lean}`a` than its source. -/
 def Crosses (a b : Γ.V) (e : Γ.E) : Prop :=
   Γ.IsBetween a (Γ.src e) b ∧ Γ.IsBetween a (Γ.tgt e) b ∧
     Γ.dist a (Γ.tgt e) = Γ.dist a (Γ.src e) + 1
@@ -119,10 +127,10 @@ theorem isBetween_iff : Γ.IsBetween a x b ↔
 theorem crosses_iff : Γ.Crosses a b e ↔ Γ.IsBetween a (Γ.src e) b ∧ Γ.IsBetween a (Γ.tgt e) b ∧
     Γ.dist a (Γ.tgt e) = Γ.dist a (Γ.src e) + 1 := Iff.rfl
 
-/-- A vertex between `a` and `b` is joined to `a` by a path. -/
+/-- A vertex between {lean}`a` and {lean}`b` is joined to {lean}`a` by a path. -/
 theorem IsBetween.nonempty_path_left (h : Γ.IsBetween a x b) : Nonempty (Γ.Path a x) := h.1
 
-/-- A vertex between `a` and `b` is joined to `b` by a path. -/
+/-- A vertex between {lean}`a` and {lean}`b` is joined to {lean}`b` by a path. -/
 theorem IsBetween.nonempty_path_right (h : Γ.IsBetween a x b) : Nonempty (Γ.Path x b) := h.2.1
 
 /-- Two vertices with a vertex between them are joined by a path. -/
@@ -130,7 +138,8 @@ theorem IsBetween.nonempty_path (h : Γ.IsBetween a x b) : Nonempty (Γ.Path a b
   let ⟨⟨p⟩, ⟨q⟩, _⟩ := h
   ⟨p.comp q⟩
 
-/-- The distances from `a` and from `b` to a vertex between them add up to their distance. -/
+/-- The distances from {lean}`a` and from {lean}`b` to a vertex between them add up to their
+distance. -/
 theorem IsBetween.dist_add_dist (h : Γ.IsBetween a x b) :
     Γ.dist a x + Γ.dist x b = Γ.dist a b := h.2.2
 
@@ -152,7 +161,7 @@ theorem isBetween_right (h : Nonempty (Γ.Path a b)) : Γ.IsBetween a b b := ⟨
 /-- A vertex lies between itself and itself. -/
 theorem isBetween_self (a : Γ.V) : Γ.IsBetween a a a := isBetween_left ⟨.nil⟩
 
-/-- Only `a` lies between `a` and itself. -/
+/-- Only {lean}`a` lies between {lean}`a` and itself. -/
 @[simp] theorem isBetween_self_iff : Γ.IsBetween a x a ↔ x = a := by
   refine ⟨fun hx => ?_, fun hx => hx ▸ isBetween_self a⟩
   have := hx.dist_add_dist
@@ -167,8 +176,8 @@ theorem IsBetween.eq_or_eq_of_dist_le_one (hx : Γ.IsBetween a x b) (hab : Γ.di
   · exact .inl ((dist_eq_zero_iff hx.nonempty_path_left).mp h0).symm
   · exact .inr ((dist_eq_zero_iff hx.nonempty_path_right).mp (by lia))
 
-/-- If `m` lies between `a` and `b`, then every vertex between `m` and `b` lies between `a` and
-`b`. -/
+/-- If {lean}`m` lies between {lean}`a` and {lean}`b`, then every vertex between {lean}`m` and
+{lean}`b` lies between {lean}`a` and {lean}`b`. -/
 theorem IsBetween.trans_right (h₁ : Γ.IsBetween a m b) (h₂ : Γ.IsBetween m x b) :
     Γ.IsBetween a x b := by
   obtain ⟨⟨p⟩, -, h₁⟩ := h₁
@@ -177,8 +186,8 @@ theorem IsBetween.trans_right (h₁ : Γ.IsBetween a m b) (h₂ : Γ.IsBetween m
   have := dist_triangle ⟨p.comp q⟩ hxb
   exact ⟨⟨p.comp q⟩, hxb, by lia⟩
 
-/-- If `m` lies between `a` and `b`, then every vertex between `a` and `m` lies between `a` and
-`b`. -/
+/-- If {lean}`m` lies between {lean}`a` and {lean}`b`, then every vertex between {lean}`a` and
+{lean}`m` lies between {lean}`a` and {lean}`b`. -/
 theorem IsBetween.trans_left (h₁ : Γ.IsBetween a m b) (h₂ : Γ.IsBetween a x m) :
     Γ.IsBetween a x b :=
   (h₁.symm.trans_right h₂.symm).symm
@@ -196,8 +205,8 @@ theorem Path.isBetween_of_length_eq_dist {p : Γ.Path a b} (hp : p.length = Γ.d
   obtain ⟨q, r, rfl⟩ := p.exists_eq_comp_of_mem_vertices hx
   exact isBetween_of_length_comp_eq_dist hp
 
-/-- A vertex lies between `a` and `b` exactly when it is a vertex of a shortest path from `a` to
-`b`. -/
+/-- A vertex lies between {lean}`a` and {lean}`b` exactly when it is a vertex of a shortest path
+from {lean}`a` to {lean}`b`. -/
 theorem isBetween_iff_exists_length_eq_dist :
     Γ.IsBetween a x b ↔ ∃ p : Γ.Path a b, p.length = Γ.dist a b ∧ x ∈ p.vertices := by
   refine ⟨fun hx => ?_, fun ⟨p, hp, hx⟩ => Path.isBetween_of_length_eq_dist hp hx⟩
@@ -206,23 +215,27 @@ theorem isBetween_iff_exists_length_eq_dist :
   refine ⟨p.comp q, by rw [Quiver.Path.length_comp, hp, hq, hx.dist_add_dist], ?_⟩
   simp [Quiver.Path.start_mem_vertices]
 
-/-- The source of a dart crossed from `a` to `b` lies between `a` and `b`. -/
+/-- The source of a dart crossed from {lean}`a` to {lean}`b` lies between {lean}`a` and {lean}`b`.
+-/
 theorem Crosses.isBetween_src (h : Γ.Crosses a b e) : Γ.IsBetween a (Γ.src e) b := h.1
 
-/-- The target of a dart crossed from `a` to `b` lies between `a` and `b`. -/
+/-- The target of a dart crossed from {lean}`a` to {lean}`b` lies between {lean}`a` and {lean}`b`.
+-/
 theorem Crosses.isBetween_tgt (h : Γ.Crosses a b e) : Γ.IsBetween a (Γ.tgt e) b := h.2.1
 
-/-- The target of a crossed dart is one step farther from `a` than its source. -/
+/-- The target of a crossed dart is one step farther from {lean}`a` than its source. -/
 theorem Crosses.dist_tgt (h : Γ.Crosses a b e) : Γ.dist a (Γ.tgt e) = Γ.dist a (Γ.src e) + 1 :=
   h.2.2
 
-/-- If a dart is crossed from `a` to `b`, then `a` and `b` are at positive distance. -/
+/-- If a dart is crossed from {lean}`a` to {lean}`b`, then {lean}`a` and {lean}`b` are at positive
+distance. -/
 theorem Crosses.dist_pos (h : Γ.Crosses a b e) : 0 < Γ.dist a b := by
   have := h.isBetween_tgt.dist_add_dist
   have := h.dist_tgt
   lia
 
-/-- A dart is crossed from `a` to `b` exactly when its reverse is crossed from `b` to `a`. -/
+/-- A dart is crossed from {lean}`a` to {lean}`b` exactly when its reverse is crossed from {lean}`b`
+to {lean}`a`. -/
 @[simp] theorem crosses_rev : Γ.Crosses b a (Γ.rev e) ↔ Γ.Crosses a b e := by
   simp only [crosses_iff, src_rev, tgt_rev, isBetween_comm (a := b), isBetween_iff]
   grind [dist_comm]
@@ -231,26 +244,27 @@ theorem Crosses.dist_pos (h : Γ.Crosses a b e) : 0 < Γ.dist a b := by
 @[simp] theorem not_crosses_self (a : Γ.V) (e : Γ.E) : ¬Γ.Crosses a a e :=
   fun h => h.dist_pos.ne' (dist_self a)
 
-/-- If a dart is crossed from `a` to some vertex, then its reverse is not crossed from `a` to any
-vertex: the dart leads away from `a`. -/
+/-- If a dart is crossed from {lean}`a` to some vertex, then its reverse is not crossed from
+{lean}`a` to any vertex: the dart leads away from {lean}`a`. -/
 theorem Crosses.not_crosses_rev (h : Γ.Crosses a b e) : ¬Γ.Crosses a c (Γ.rev e) := fun h' => by
   have := h.dist_tgt
   have := h'.dist_tgt
   rw [src_rev, tgt_rev] at this
   lia
 
-/-- A dart crossed from `a` to `m` is not crossed from `m` to any vertex: it leads towards `m`. -/
+/-- A dart crossed from {lean}`a` to {lean}`m` is not crossed from {lean}`m` to any vertex: it leads
+towards {lean}`m`. -/
 theorem Crosses.not_crosses_right (h : Γ.Crosses a m e) : ¬Γ.Crosses m b e := by
   simpa using (crosses_rev.mpr h).not_crosses_rev
 
-/-- If `m` lies between `a` and `b`, then a dart crossed from `a` to `m` is crossed from `a` to
-`b`. -/
+/-- If {lean}`m` lies between {lean}`a` and {lean}`b`, then a dart crossed from {lean}`a` to
+{lean}`m` is crossed from {lean}`a` to {lean}`b`. -/
 theorem IsBetween.crosses_of_crosses_left (hm : Γ.IsBetween a m b) (h : Γ.Crosses a m e) :
     Γ.Crosses a b e :=
   ⟨hm.trans_left h.isBetween_src, hm.trans_left h.isBetween_tgt, h.dist_tgt⟩
 
-/-- If `m` lies between `a` and `b`, then a dart crossed from `m` to `b` is crossed from `a` to
-`b`. -/
+/-- If {lean}`m` lies between {lean}`a` and {lean}`b`, then a dart crossed from {lean}`m` to
+{lean}`b` is crossed from {lean}`a` to {lean}`b`. -/
 theorem IsBetween.crosses_of_crosses_right (hm : Γ.IsBetween a m b) (h : Γ.Crosses m b e) :
     Γ.Crosses a b e := by
   rw [← crosses_rev] at h ⊢
@@ -278,21 +292,22 @@ private theorem Crosses.exists_cons_comp_length_eq_dist (h : Γ.Crosses a b e) :
   simp only [Quiver.Path.length_comp, Quiver.Path.length_cons]
   lia
 
-/-- A dart is crossed from `a` to `b` exactly when it is a dart of a shortest path from `a` to
-`b`. -/
+/-- A dart is crossed from {lean}`a` to {lean}`b` exactly when it is a dart of a shortest path from
+{lean}`a` to {lean}`b`. -/
 theorem crosses_iff_exists_length_eq_dist :
     Γ.Crosses a b e ↔ ∃ p : Γ.Path a b, p.length = Γ.dist a b ∧ e ∈ Path.darts Γ p := by
   refine ⟨fun h => ?_, fun ⟨p, hp, he⟩ => Path.crosses_of_length_eq_dist hp he⟩
   obtain ⟨q, r, -, h⟩ := h.exists_cons_comp_length_eq_dist
   exact ⟨_, h, by simp⟩
 
-/-- A dart crossed from `a` to `b` is crossed from its source to `b`. -/
+/-- A dart crossed from {lean}`a` to {lean}`b` is crossed from its source to {lean}`b`. -/
 theorem Crosses.crosses_src (h : Γ.Crosses a b e) : Γ.Crosses (Γ.src e) b e := by
   obtain ⟨q, r, -, hqr⟩ := h.exists_cons_comp_length_eq_dist
   rw [← Quiver.Path.comp_toPath_eq_cons, Quiver.Path.comp_assoc] at hqr
   exact Path.crosses_of_length_eq_dist (length_eq_dist_of_comp_right hqr) (by simp)
 
-/-- A vertex `x ≠ b` between `a` and `b` is the source of a dart crossed from `a` to `b`. -/
+/-- A vertex $`x \ne b` between {lean}`a` and {lean}`b` is the source of a dart crossed from
+{lean}`a` to {lean}`b`. -/
 theorem exists_crosses_of_isBetween (hx : Γ.IsBetween a x b) (hxb : x ≠ b) :
     ∃ e : Γ.E, Γ.Crosses a b e ∧ Γ.src e = x := by
   have hpos : Γ.dist x b ≠ 0 := (dist_eq_zero_iff hx.nonempty_path_right).not.mpr hxb
@@ -312,8 +327,9 @@ theorem IsConvex.mem_of_isBetween {C : Set Γ.V} (hC : Γ.IsConvex C) (ha : a �
   obtain ⟨p, hp, hep⟩ := crosses_iff_exists_length_eq_dist.mp he
   exact hC.src_mem ha hb (Path.isReduced_of_length_le_dist hp.le) hep
 
-/-- Let `m` be a vertex of a convex set `C`, joined to a vertex `v` and nearest to `v` among the
-vertices of `C` joined to `v`. Then `m` lies between `v` and every vertex of `C` joined to `m`. -/
+/-- Let {lean}`m` be a vertex of a convex set {lean}`C`, joined to a vertex {lean}`v` and nearest to
+{lean}`v` among the vertices of {lean}`C` joined to {lean}`v`. Then {lean}`m` lies between {lean}`v`
+and every vertex of {lean}`C` joined to {lean}`m`. -/
 theorem IsConvex.isBetween_of_forall_dist_le {C : Set Γ.V} (hC : Γ.IsConvex C) (hm : m ∈ C)
     (hmin : ∀ b ∈ C, Nonempty (Γ.Path v b) → Γ.dist v m ≤ Γ.dist v b) (hx : x ∈ C)
     (hvm : Nonempty (Γ.Path v m)) (hmx : Nonempty (Γ.Path m x)) : Γ.IsBetween v m x := by
@@ -348,24 +364,24 @@ theorem IsConvex.isBetween_of_forall_dist_le {C : Set Γ.V} (hC : Γ.IsConvex C)
 
 /-! ### Acyclic graphs -/
 
-/-- In an acyclic graph, the vertices between `a` and `b` are the vertices of a reduced path `p`
-from `a` to `b`. -/
+/-- In an acyclic graph, the vertices between {lean}`a` and {lean}`b` are the vertices of a reduced
+path {lean}`p` from {lean}`a` to {lean}`b`. -/
 theorem IsAcyclic.isBetween_iff_mem_vertices (h : Γ.IsAcyclic) {p : Γ.Path a b}
     (hp : Path.IsReduced Γ p) : Γ.IsBetween a x b ↔ x ∈ p.vertices := by
   refine ⟨fun hx => ?_, Path.isBetween_of_length_eq_dist (h.dist_eq_length hp).symm⟩
   obtain ⟨q, hq, hxq⟩ := isBetween_iff_exists_length_eq_dist.mp hx
   rwa [h.eq_of_isReduced hp (Path.isReduced_of_length_le_dist hq.le)]
 
-/-- In an acyclic graph, the darts crossed from `a` to `b` are the darts of a reduced path `p`
-from `a` to `b`. -/
+/-- In an acyclic graph, the darts crossed from {lean}`a` to {lean}`b` are the darts of a reduced
+path {lean}`p` from {lean}`a` to {lean}`b`. -/
 theorem IsAcyclic.crosses_iff_mem_darts (h : Γ.IsAcyclic) {p : Γ.Path a b}
     (hp : Path.IsReduced Γ p) : Γ.Crosses a b e ↔ e ∈ Path.darts Γ p := by
   refine ⟨fun he => ?_, Path.crosses_of_length_eq_dist (h.dist_eq_length hp).symm⟩
   obtain ⟨q, hq, heq⟩ := crosses_iff_exists_length_eq_dist.mp he
   rwa [h.eq_of_isReduced hp (Path.isReduced_of_length_le_dist hq.le)]
 
-/-- In an acyclic graph, a dart crossed from `a` to `b` is crossed from `a` to `c` or from `c` to
-`b`, for every vertex `c` joined to `a`. -/
+/-- In an acyclic graph, a dart crossed from {lean}`a` to {lean}`b` is crossed from {lean}`a` to
+{lean}`c` or from {lean}`c` to {lean}`b`, for every vertex {lean}`c` joined to {lean}`a`. -/
 theorem IsAcyclic.crosses_or_crosses (h : Γ.IsAcyclic) (he : Γ.Crosses a b e)
     (hc : Nonempty (Γ.Path a c)) : Γ.Crosses a c e ∨ Γ.Crosses c b e := by
   obtain ⟨p⟩ := hc
@@ -379,14 +395,16 @@ theorem IsAcyclic.crosses_or_crosses (h : Γ.IsAcyclic) (he : Γ.Crosses a b e)
   rw [Path.darts_comp, List.mem_append] at hr
   exact hr.imp (h.crosses_iff_mem_darts hp).mpr (h.crosses_iff_mem_darts hq).mpr
 
-/-- In an acyclic graph, if `m` lies between `a` and `b`, then a dart is crossed from `a` to `b`
-exactly when it is crossed from `a` to `m` or from `m` to `b`. -/
+/-- In an acyclic graph, if {lean}`m` lies between {lean}`a` and {lean}`b`, then a dart is crossed
+from {lean}`a` to {lean}`b` exactly when it is crossed from {lean}`a` to {lean}`m` or from {lean}`m`
+to {lean}`b`. -/
 theorem IsAcyclic.crosses_iff_crosses_or_crosses (h : Γ.IsAcyclic) (hm : Γ.IsBetween a m b) :
     Γ.Crosses a b e ↔ Γ.Crosses a m e ∨ Γ.Crosses m b e :=
   ⟨fun he => h.crosses_or_crosses he hm.nonempty_path_left,
     fun he => he.elim hm.crosses_of_crosses_left hm.crosses_of_crosses_right⟩
 
-/-- In an acyclic graph, a dart crossed to `b`, from any vertex, is determined by its source. -/
+/-- In an acyclic graph, a dart crossed to {lean}`b`, from any vertex, is determined by its source.
+-/
 theorem IsAcyclic.eq_of_crosses_of_src_eq (h : Γ.IsAcyclic) {a' : Γ.V} {e e' : Γ.E}
     (he : Γ.Crosses a b e) (he' : Γ.Crosses a' b e') (hs : Γ.src e = Γ.src e') : e = e' := by
   -- Both darts are crossed from their common source to `b`; the shortest paths through them
@@ -402,7 +420,7 @@ theorem IsAcyclic.eq_of_crosses_of_src_eq (h : Γ.IsAcyclic) {a' : Γ.V} {e e' :
     rw [Path.length_darts, Path.length_darts, hq, hq', hs]
   exact (List.cons.inj (List.append_inj this hlen).2).1
 
-/-- In an acyclic graph, only finitely many darts are crossed from `a` to `b`. -/
+/-- In an acyclic graph, only finitely many darts are crossed from {lean}`a` to {lean}`b`. -/
 theorem IsAcyclic.finite_setOf_crosses (h : Γ.IsAcyclic) (a b : Γ.V) :
     {e | Γ.Crosses a b e}.Finite := by
   rcases eq_or_ne (Γ.dist a b) 0 with h0 | h0
@@ -411,7 +429,8 @@ theorem IsAcyclic.finite_setOf_crosses (h : Γ.IsAcyclic) (a b : Γ.V) :
   exact (List.finite_toSet _).subset fun e he =>
     (h.crosses_iff_mem_darts (Path.isReduced_reduce Γ p)).mp he
 
-/-- In an acyclic graph, exactly `dist a b` darts are crossed from `a` to `b`. -/
+/-- In an acyclic graph, exactly {forward_lean}`dist a b` darts are crossed from {lean}`a` to
+{lean}`b`. -/
 theorem IsAcyclic.natCard_crosses (h : Γ.IsAcyclic) (a b : Γ.V) :
     Nat.card {e : Γ.E // Γ.Crosses a b e} = Γ.dist a b := by
   classical
@@ -425,8 +444,8 @@ theorem IsAcyclic.natCard_crosses (h : Γ.IsAcyclic) (a b : Γ.V) :
   exact Nat.card_congr ((Equiv.subtypeEquivRight fun e => h.crosses_iff_mem_darts hp).trans
     ((Path.nodup_darts_of_length_eq_dist hlen.symm).getEquiv _).symm)
 
-/-- In an acyclic graph, a vertex between `a` and `b` lies between `a` and `c` or between `c` and
-`b`, for every vertex `c` joined to `a`. -/
+/-- In an acyclic graph, a vertex between {lean}`a` and {lean}`b` lies between {lean}`a` and
+{lean}`c` or between {lean}`c` and {lean}`b`, for every vertex {lean}`c` joined to {lean}`a`. -/
 theorem IsAcyclic.isBetween_or_isBetween (h : Γ.IsAcyclic) (hx : Γ.IsBetween a x b)
     (hc : Nonempty (Γ.Path a c)) : Γ.IsBetween a x c ∨ Γ.IsBetween c x b := by
   rcases eq_or_ne x b with rfl | hxb
@@ -483,9 +502,10 @@ private theorem mem_image_of_isBetween {Δ : SerreGraph} (hΔ : Δ.IsAcyclic) {C
       exacts [⟨_, hy, rfl⟩, ⟨_, hz, rfl⟩]
     · exact ih hz hu' hd'
 
-/-- Let `C` be a convex set of vertices any two of which are joined by a path. The image of `C`
-under a map of vertices to an acyclic graph `Δ` is convex, when the map sends the two ends of
-every dart joining vertices of `C` to one vertex or to the two ends of a dart of `Δ`. -/
+/-- Let {lean}`C` be a convex set of vertices any two of which are joined by a path. The image of
+{lean}`C` under a map of vertices to an acyclic graph {lean}`Δ` is convex, when the map sends the
+two ends of every dart joining vertices of {lean}`C` to one vertex or to the two ends of a dart of
+{lean}`Δ`. -/
 theorem IsAcyclic.isConvex_image {Δ : SerreGraph} (hΔ : Δ.IsAcyclic) {C : Set Γ.V}
     (hC : Γ.IsConvex C) (hpath : ∀ y ∈ C, ∀ y' ∈ C, Nonempty (Γ.Path y y')) {φ : Γ.V → Δ.V}
     (hφ : ∀ e : Γ.E, Γ.src e ∈ C → Γ.tgt e ∈ C → φ (Γ.src e) = φ (Γ.tgt e) ∨
@@ -504,7 +524,8 @@ theorem IsAcyclic.isBetween_of_isConvex_preimage {Δ : SerreGraph} (h : Γ.IsAcy
   (hf _ (h.isConvex_setOf_isBetween (f a) (f b))).mem_of_isBetween (a := a) (b := b)
     (isBetween_left hab) (isBetween_right hab) hx
 
-/-- In an acyclic graph, a vertex between `a` and `b` is determined by its distance from `a`. -/
+/-- In an acyclic graph, a vertex between {lean}`a` and {lean}`b` is determined by its distance from
+{lean}`a`. -/
 theorem IsAcyclic.eq_of_isBetween_of_dist_eq (h : Γ.IsAcyclic) {y : Γ.V}
     (hx : Γ.IsBetween a x b) (hy : Γ.IsBetween a y b) (hxy : Γ.dist a x = Γ.dist a y) : x = y := by
   -- `x` lies between `a` and `y`, or between `y` and `b`; either way it is at distance 0 from `y`.

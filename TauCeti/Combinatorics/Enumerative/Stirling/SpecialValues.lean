@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+
 /-!
 # Stirling numbers with two cycles
 
@@ -18,15 +20,15 @@ two cycles. Its entries are products of a factorial and a harmonic number.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Table 264.
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Table 264.
 -/
 
 public section
 
 namespace Nat
 
-/-- The number of permutations of `n + 1` elements with two cycles, expressed using the
-`n`-th harmonic number. -/
+/-- The number of permutations of $`n + 1` elements with two cycles, expressed using the
+{lean}`n`-th harmonic number. -/
 theorem stirlingFirst_succ_two (n : ℕ) :
     (stirlingFirst (n + 1) 2 : ℚ) = n.factorial * harmonic n := by
   induction n with

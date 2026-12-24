@@ -9,53 +9,69 @@ public import TauCeti.Combinatorics.Graph.Serre.Iso
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Logic.Equiv.Option
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining and deleting an edge of a Serre graph
 
-For two vertices `x` and `y` of a Serre graph `Γ`, the graph `Γ.addEdge x y` has the vertices of
-`Γ` and one more geometric edge, joining `x` to `y`. Its darts are `Γ.E ⊕ Bool`: the darts
-`Sum.inl e` are those of `Γ`, the new dart `Sum.inr true` runs from `x` to `y`, and its reverse
-`Sum.inr false` runs from `y` to `x`. The two vertices may coincide, in which case the new edge is
-a loop.
+For two vertices $`x` and $`y` of a Serre graph $`\Gamma`, the graph
+{forward_lean (ns := TauCeti)}`(Γ : SerreGraph).addEdge x y` has the vertices of $`\Gamma` and one
+more geometric edge, joining $`x` to $`y`. Its darts are
+{forward_lean (ns := TauCeti)}`(Γ : SerreGraph).E ⊕ Bool`: the darts {forward_lean}`Sum.inl e` are
+those of $`\Gamma`, the new dart {lean}`Sum.inr true` runs from $`x` to $`y`, and its reverse
+{lean}`Sum.inr false` runs from $`y` to $`x`. The two vertices may coincide, in which case the new
+edge is a loop.
 
-Conversely, for a dart `d` of `Γ` the graph `Γ.deleteEdge d` has the vertices of `Γ` and the darts
-of `Γ` other than `d` and its reverse. The two operations are inverse to each other: deleting the
-adjoined edge of `Γ.addEdge x y` gives back `Γ` (`SerreGraph.deleteEdgeAddEdgeEquiv`), and adjoining
-an edge from the source to the target of `d` to `Γ.deleteEdge d` gives back `Γ`
-(`SerreGraph.deleteEdgeSumEquiv`), compatibly with sources and reversals; these are isomorphisms
-of Serre graphs (`SerreGraph.deleteEdgeAddEdgeIso`, `SerreGraph.addEdgeDeleteEdgeIso`). Deleting an
-edge whose two ends stay joined keeps any two joined vertices joined
-(`SerreGraph.nonempty_deleteEdge_path`), so it keeps a connected graph connected
-(`SerreGraph.Connected.deleteEdge`).
+Conversely, for a dart $`d` of $`\Gamma` the graph
+{forward_lean (ns := TauCeti)}`(Γ : SerreGraph).deleteEdge d` has the vertices of $`\Gamma` and the
+darts of $`\Gamma` other than $`d` and its reverse. The two operations are inverse to each other:
+deleting the adjoined edge of {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).addEdge x y` gives
+back $`\Gamma`
+({forward (full := TauCeti.SerreGraph.deleteEdgeAddEdgeEquiv)}`SerreGraph.deleteEdgeAddEdgeEquiv`),
+and adjoining an edge from the source to the target of $`d` to
+{forward_lean (ns := TauCeti)}`(Γ : SerreGraph).deleteEdge d` gives back $`\Gamma`
+({forward (full := TauCeti.SerreGraph.deleteEdgeSumEquiv)}`SerreGraph.deleteEdgeSumEquiv`),
+compatibly with sources and reversals; these are isomorphisms of Serre graphs
+({forward (full := TauCeti.SerreGraph.deleteEdgeAddEdgeIso)}`SerreGraph.deleteEdgeAddEdgeIso`,
+{forward (full := TauCeti.SerreGraph.addEdgeDeleteEdgeIso)}`SerreGraph.addEdgeDeleteEdgeIso`).
+Deleting an edge whose two ends stay joined keeps any two joined vertices joined
+({forward (full := TauCeti.SerreGraph.nonempty_deleteEdge_path)}`SerreGraph.nonempty_deleteEdge_path`),
+so it keeps a connected graph connected
+({forward (full := TauCeti.SerreGraph.Connected.deleteEdge)}`SerreGraph.Connected.deleteEdge`).
 
 These are the changes of one-skeleton made by cutting a face of a polygonal complex along a new
 side, and by merging two faces along a common side.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.addEdge`: the graph obtained by adjoining an edge between two vertices.
-* `TauCeti.SerreGraph.addEdgeInclusion`: the inclusion of the original graph.
-* `TauCeti.SerreGraph.addEdgeGeomEdgeEquiv`: the geometric edges of the new graph are those of the
-  original graph and one more.
-* `TauCeti.SerreGraph.deleteEdge`: the graph obtained by deleting the edge of a dart.
-* `TauCeti.SerreGraph.deleteEdgeGeomEdgeEquiv`: its geometric edges are the other geometric edges.
-* `TauCeti.SerreGraph.deleteEdgeSumEquiv`, `TauCeti.SerreGraph.deleteEdgeAddEdgeEquiv`: deleting an
-  edge and adjoining it back, or adjoining an edge and deleting it, gives back the darts.
-* `TauCeti.SerreGraph.addEdgeDeleteEdgeIso`, `TauCeti.SerreGraph.deleteEdgeAddEdgeIso`: the
-  corresponding isomorphisms of Serre graphs.
+* {forward}`TauCeti.SerreGraph.addEdge`: the graph obtained by adjoining an edge between two
+  vertices.
+* {forward}`TauCeti.SerreGraph.addEdgeInclusion`: the inclusion of the original graph.
+* {forward}`TauCeti.SerreGraph.addEdgeGeomEdgeEquiv`: the geometric edges of the new graph are those
+  of the original graph and one more.
+* {forward}`TauCeti.SerreGraph.deleteEdge`: the graph obtained by deleting the edge of a dart.
+* {forward}`TauCeti.SerreGraph.deleteEdgeGeomEdgeEquiv`: its geometric edges are the other geometric
+  edges.
+* {forward}`TauCeti.SerreGraph.deleteEdgeSumEquiv`,
+  {forward}`TauCeti.SerreGraph.deleteEdgeAddEdgeEquiv`: deleting an edge and adjoining it back, or
+  adjoining an edge and deleting it, gives back the darts.
+* {forward}`TauCeti.SerreGraph.addEdgeDeleteEdgeIso`,
+  {forward}`TauCeti.SerreGraph.deleteEdgeAddEdgeIso`: the corresponding isomorphisms of Serre
+  graphs.
 
 ## Main results
 
-* `TauCeti.SerreGraph.Connected.addEdge`: adjoining an edge to a connected graph gives a connected
-  graph.
-* `TauCeti.SerreGraph.card_addEdge_geomEdge`: the new graph has one more geometric edge.
-* `TauCeti.SerreGraph.card_deleteEdge_geomEdge_add_one`: deleting an edge removes one geometric
-  edge.
-* `TauCeti.SerreGraph.nonempty_deleteEdge_path`: deleting an edge whose ends stay joined keeps two
-  joined vertices joined.
-* `TauCeti.SerreGraph.Connected.deleteEdge`: deleting an edge whose ends stay joined keeps a
-  connected graph connected.
+* {forward}`TauCeti.SerreGraph.Connected.addEdge`: adjoining an edge to a connected graph gives a
+  connected graph.
+* {forward}`TauCeti.SerreGraph.card_addEdge_geomEdge`: the new graph has one more geometric edge.
+* {forward}`TauCeti.SerreGraph.card_deleteEdge_geomEdge_add_one`: deleting an edge removes one
+  geometric edge.
+* {forward}`TauCeti.SerreGraph.nonempty_deleteEdge_path`: deleting an edge whose ends stay joined
+  keeps two joined vertices joined.
+* {forward}`TauCeti.SerreGraph.Connected.deleteEdge`: deleting an edge whose ends stay joined keeps
+  a connected graph connected.
 -/
 
 public section
@@ -68,10 +84,11 @@ namespace SerreGraph
 
 variable (Γ : SerreGraph.{u, v}) (x y : Γ.V)
 
-/-- The Serre graph obtained from `Γ` by adjoining one geometric edge between the vertices `x` and
-`y`. The dart `Sum.inl e` is the dart `e` of `Γ`, the dart `Sum.inr true` runs from `x` to `y` and
-`Sum.inr false` runs from `y` to `x`. It is reducible, so that its vertices and darts are seen to
-be `Γ.V` and `Γ.E ⊕ Bool`. -/
+/-- The Serre graph obtained from {lean}`Γ` by adjoining one geometric edge between the vertices
+{lean}`x` and {lean}`y`. The dart {forward_lean}`Sum.inl e` is the dart $`e` of {lean}`Γ`, the dart
+{lean}`Sum.inr true` runs from {lean}`x` to {lean}`y` and {lean}`Sum.inr false` runs from {lean}`y`
+to {lean}`x`. It is reducible, so that its vertices and darts are seen to be {lean}`Γ.V` and
+{lean}`Γ.E ⊕ Bool`. -/
 abbrev addEdge : SerreGraph.{u, v} where
   V := Γ.V
   E := Γ.E ⊕ Bool
@@ -146,7 +163,8 @@ theorem toGeomEdge_addEdge_inl_ne_inr (e : Γ.E) (b : Bool) :
     (Γ.addEdge x y).toGeomEdge (.inl e) ≠ (Γ.addEdge x y).toGeomEdge (.inr b) := by
   simp [toGeomEdge_eq_toGeomEdge_iff]
 
-/-- The geometric edges of `Γ.addEdge x y` are those of `Γ` together with the adjoined edge. -/
+/-- The geometric edges of {lean}`Γ.addEdge x y` are those of {lean}`Γ` together with the adjoined
+edge. -/
 def addEdgeGeomEdgeEquiv : (Γ.addEdge x y).GeomEdge ≃ Γ.GeomEdge ⊕ Unit where
   toFun := GeomEdge.lift _ (Sum.elim (fun e => .inl (Γ.toGeomEdge e)) fun _ => .inr ()) (by
     rintro (e | _) <;> simp)
@@ -180,13 +198,15 @@ def addEdgeGeomEdgeEquiv : (Γ.addEdge x y).GeomEdge ≃ Γ.GeomEdge ⊕ Unit wh
 
 /-! ### Deleting an edge -/
 
-/-- The Serre graph obtained from `Γ` by deleting the geometric edge of the dart `d`: it has the
-vertices of `Γ` and the darts of `Γ` other than `d` and its reverse. It is reducible, so that its
-vertices are seen to be those of `Γ` and its darts to be darts of `Γ`. -/
+/-- The Serre graph obtained from {lean}`Γ` by deleting the geometric edge of the dart {lean}`d`: it
+has the vertices of {lean}`Γ` and the darts of {lean}`Γ` other than {lean}`d` and its reverse. It is
+reducible, so that its vertices are seen to be those of {lean}`Γ` and its darts to be darts of
+{lean}`Γ`. -/
 abbrev deleteEdge (d : Γ.E) : SerreGraph.{u, v} :=
   Γ.restrict {e | Γ.toGeomEdge e ≠ Γ.toGeomEdge d} fun e he => by simpa using he
 
-/-- The geometric edges of `Γ.deleteEdge d` are those of `Γ` other than the edge of `d`. -/
+/-- The geometric edges of {lean}`Γ.deleteEdge d` are those of {lean}`Γ` other than the edge of
+{lean}`d`. -/
 noncomputable def deleteEdgeGeomEdgeEquiv (d : Γ.E) :
     (Γ.deleteEdge d).GeomEdge ≃ {q : Γ.GeomEdge // q ≠ Γ.toGeomEdge d} := by
   refine Equiv.ofBijective (GeomEdge.lift _ (fun e => ⟨Γ.toGeomEdge e.val,
@@ -221,8 +241,8 @@ theorem card_addEdge_deleteEdge_geomEdge (d : Γ.E) :
       (Equiv.optionEquivSumPUnit _).symm.trans (Equiv.optionSubtypeNe _)
 
 variable {Γ} in
-/-- Two vertices joined by a path stay joined after deleting the edge of `d`, when the target of
-`d` is joined to its source by a path avoiding that edge. -/
+/-- Two vertices joined by a path stay joined after deleting the edge of {lean}`d`, when the target
+of {lean}`d` is joined to its source by a path avoiding that edge. -/
 theorem nonempty_deleteEdge_path {d : Γ.E}
     (hd : Nonempty ((Γ.deleteEdge d).Path (Γ.tgt d) (Γ.src d))) {a b : Γ.V} (p : Γ.Path a b) :
     Nonempty ((Γ.deleteEdge d).Path a b) := by
@@ -234,8 +254,8 @@ theorem nonempty_deleteEdge_path {d : Γ.E}
   · exact ⟨((Γ.deleteEdge d).dart ⟨e, Ne.symm he⟩).toPath⟩
 
 variable {Γ} in
-/-- Deleting the edge of `d` from a preconnected graph leaves it preconnected when the target of
-`d` is joined to its source by a path avoiding that edge. -/
+/-- Deleting the edge of {lean}`d` from a preconnected graph leaves it preconnected when the target
+of {lean}`d` is joined to its source by a path avoiding that edge. -/
 theorem Preconnected.deleteEdge {d : Γ.E} (h : Γ.Preconnected)
     (hd : Nonempty ((Γ.deleteEdge d).Path (Γ.tgt d) (Γ.src d))) :
     (Γ.deleteEdge d).Preconnected :=
@@ -243,8 +263,8 @@ theorem Preconnected.deleteEdge {d : Γ.E} (h : Γ.Preconnected)
     (Γ.preconnected_iff.1 h a b).elim (nonempty_deleteEdge_path hd)
 
 variable {Γ} in
-/-- Deleting the edge of `d` from a connected graph leaves it connected when the target of `d` is
-joined to its source by a path avoiding that edge. -/
+/-- Deleting the edge of {lean}`d` from a connected graph leaves it connected when the target of
+{lean}`d` is joined to its source by a path avoiding that edge. -/
 theorem Connected.deleteEdge {d : Γ.E} (h : Γ.Connected)
     (hd : Nonempty ((Γ.deleteEdge d).Path (Γ.tgt d) (Γ.src d))) : (Γ.deleteEdge d).Connected :=
   (Γ.deleteEdge d).connected_iff.2 ⟨(Γ.connected_iff.1 h).1, (Γ.connected_iff.1 h).2.deleteEdge hd⟩
@@ -256,10 +276,11 @@ theorem card_deleteEdge_geomEdge_add_one [Finite Γ.GeomEdge] (d : Γ.E) :
   rw [Nat.card_congr (Γ.deleteEdgeGeomEdgeEquiv d), ← Finite.card_option,
     Nat.card_congr (Equiv.optionSubtypeNe _)]
 
-/-- The darts of `Γ` are those of `Γ.deleteEdge d` together with `d`, as `Sum.inr true`, and its
-reverse, as `Sum.inr false`. These are the darts of `(Γ.deleteEdge d).addEdge x y`, which is `Γ`
-again when `x` and `y` are the source and the target of `d`
-(`SerreGraph.src_deleteEdgeSumEquiv`, `SerreGraph.deleteEdgeSumEquiv_rev`). -/
+/-- The darts of {lean}`Γ` are those of {lean}`Γ.deleteEdge d` together with {lean}`d`, as
+{lean}`Sum.inr true`, and its reverse, as {lean}`Sum.inr false`. These are the darts of
+$`\operatorname{addEdge}(\operatorname{deleteEdge}(\Gamma, d), x, y)`, which is {lean}`Γ` again when
+$`x` and $`y` are the source and the target of {lean}`d`
+({forward}`SerreGraph.src_deleteEdgeSumEquiv`, {forward}`SerreGraph.deleteEdgeSumEquiv_rev`). -/
 noncomputable def deleteEdgeSumEquiv (d : Γ.E) : (Γ.deleteEdge d).E ⊕ Bool ≃ Γ.E := by
   refine Equiv.ofBijective (Sum.elim Subtype.val fun b => cond b d (Γ.rev d))
     ⟨Subtype.val_injective.sumElim (fun b b' h => ?_) fun e b h => ?_, fun e => ?_⟩
@@ -281,7 +302,7 @@ variable {Γ}
     Γ.deleteEdgeSumEquiv d (.inr b) = cond b d (Γ.rev d) :=
   (rfl)
 
-/-- Adjoining an edge back to `Γ.deleteEdge d` gives back the reversal of `Γ`. -/
+/-- Adjoining an edge back to {lean}`Γ.deleteEdge d` gives back the reversal of {lean}`Γ`. -/
 theorem deleteEdgeSumEquiv_rev (d : Γ.E) (x y : Γ.V) (e : ((Γ.deleteEdge d).addEdge x y).E) :
     Γ.deleteEdgeSumEquiv d (((Γ.deleteEdge d).addEdge x y).rev e) =
       Γ.rev (Γ.deleteEdgeSumEquiv d e) := by
@@ -290,8 +311,8 @@ theorem deleteEdgeSumEquiv_rev (d : Γ.E) (x y : Γ.V) (e : ((Γ.deleteEdge d).a
   · exact (Γ.rev_rev d).symm
   · rfl
 
-/-- Adjoining an edge from the source to the target of `d` back to `Γ.deleteEdge d` gives back the
-sources of `Γ`. -/
+/-- Adjoining an edge from the source to the target of {lean}`d` back to {lean}`Γ.deleteEdge d`
+gives back the sources of {lean}`Γ`. -/
 theorem src_deleteEdgeSumEquiv {d : Γ.E} {x y : Γ.V} (hx : x = Γ.src d) (hy : y = Γ.tgt d)
     (e : ((Γ.deleteEdge d).addEdge x y).E) :
     Γ.src (Γ.deleteEdgeSumEquiv d e) = ((Γ.deleteEdge d).addEdge x y).src e := by
@@ -301,8 +322,9 @@ theorem src_deleteEdgeSumEquiv {d : Γ.E} {x y : Γ.V} (hx : x = Γ.src d) (hy :
   · exact hx.symm
 
 variable (Γ) in
-/-- Adjoining an edge from the source to the target of `d` back to `Γ.deleteEdge d` gives back
-`Γ`, by the identity on vertices and `SerreGraph.deleteEdgeSumEquiv` on darts. -/
+/-- Adjoining an edge from the source to the target of {lean}`d` back to {lean}`Γ.deleteEdge d`
+gives back {lean}`Γ`, by the identity on vertices and {name}`SerreGraph.deleteEdgeSumEquiv` on
+darts. -/
 noncomputable def addEdgeDeleteEdgeIso {d : Γ.E} {x y : Γ.V} (hx : x = Γ.src d) (hy : y = Γ.tgt d) :
     ((Γ.deleteEdge d).addEdge x y).Iso Γ where
   equivV := .refl _
@@ -321,8 +343,8 @@ noncomputable def addEdgeDeleteEdgeIso {d : Γ.E} {x y : Γ.V} (hx : x = Γ.src 
 variable {x y}
 
 variable (Γ) in
-/-- Deleting the adjoined edge of `Γ.addEdge x y`, given by either of its darts, gives back the
-darts of `Γ`. -/
+/-- Deleting the adjoined edge of {lean}`Γ.addEdge x y`, given by either of its darts, gives back
+the darts of {lean}`Γ`. -/
 def deleteEdgeAddEdgeEquiv {d : (Γ.addEdge x y).E} {b : Bool} (hd : d = .inr b) :
     ((Γ.addEdge x y).deleteEdge d).E ≃ Γ.E where
   toFun e := e.val.getLeft <| by
@@ -343,13 +365,13 @@ def deleteEdgeAddEdgeEquiv {d : (Γ.addEdge x y).E} {b : Bool} (hd : d = .inr b)
     (hd : d = .inr b) (e : Γ.E) : ((Γ.deleteEdgeAddEdgeEquiv hd).symm e).val = .inl e :=
   (rfl)
 
-/-- Deleting the adjoined edge gives back the sources of `Γ`. -/
+/-- Deleting the adjoined edge gives back the sources of {lean}`Γ`. -/
 theorem src_deleteEdgeAddEdgeEquiv {d : (Γ.addEdge x y).E} {b : Bool} (hd : d = .inr b)
     (e : ((Γ.addEdge x y).deleteEdge d).E) :
     Γ.src (Γ.deleteEdgeAddEdgeEquiv hd e) = ((Γ.addEdge x y).deleteEdge d).src e := by
   rw [restrict_src, ← inl_deleteEdgeAddEdgeEquiv hd e, addEdge_src_inl]
 
-/-- Deleting the adjoined edge gives back the reversal of `Γ`. -/
+/-- Deleting the adjoined edge gives back the reversal of {lean}`Γ`. -/
 theorem deleteEdgeAddEdgeEquiv_rev {d : (Γ.addEdge x y).E} {b : Bool} (hd : d = .inr b)
     (e : ((Γ.addEdge x y).deleteEdge d).E) :
     Γ.deleteEdgeAddEdgeEquiv hd (((Γ.addEdge x y).deleteEdge d).rev e) =
@@ -359,8 +381,8 @@ theorem deleteEdgeAddEdgeEquiv_rev {d : (Γ.addEdge x y).E} {b : Bool} (hd : d =
     addEdge_rev_inl]
 
 variable (Γ) in
-/-- Deleting the adjoined edge of `Γ.addEdge x y`, given by either of its darts, gives back `Γ`, by
-the identity on vertices and `SerreGraph.deleteEdgeAddEdgeEquiv` on darts. -/
+/-- Deleting the adjoined edge of {lean}`Γ.addEdge x y`, given by either of its darts, gives back
+{lean}`Γ`, by the identity on vertices and {name}`SerreGraph.deleteEdgeAddEdgeEquiv` on darts. -/
 def deleteEdgeAddEdgeIso {d : (Γ.addEdge x y).E} {b : Bool} (hd : d = .inr b) :
     ((Γ.addEdge x y).deleteEdge d).Iso Γ where
   equivV := .refl _

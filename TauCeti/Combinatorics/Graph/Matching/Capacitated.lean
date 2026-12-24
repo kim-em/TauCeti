@@ -10,18 +10,22 @@ public import TauCeti.Combinatorics.Graph.Incidence.Isomorphism
 public import TauCeti.Combinatorics.Graph.Matching.Basic
 public import TauCeti.Combinatorics.Network.Menger.SetToSet
 import Mathlib.Algebra.GroupWithZero.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiset capacitated matchings and Kőnig's theorem
 
-Let `G : Graph α β` be a multigraph with finitely many actual edges and let `b v : ℕ` be a capacity
-on every actual vertex. A *multiset capacitated matching* assigns a multiplicity `x e : ℕ` to every
-actual edge so that, at every actual vertex `v`, the edges incident with `v` have total multiplicity
-at most `b v`; its *size* is `∑ e, x e`. An edge may be used repeatedly, whether or not the graph
-has parallel edges, and a loop at `v` counts once towards the usage of `v`. A *vertex cover* is a
-set of actual vertices meeting every edge, and the weight of a finite cover `C` is
-`∑ v ∈ C, b v`. At `b = 1` a multiset capacitated matching uses every edge at most once and no two
-edges with a common end, so it is an ordinary matching, and the weight of a cover is its size.
+Let $`G : \operatorname{Graph}(\alpha, \beta)` be a multigraph with finitely many actual edges and
+let $`b v : \mathbb{N}` be a capacity on every actual vertex. A _multiset capacitated matching_
+assigns a multiplicity $`x e : \mathbb{N}` to every actual edge so that, at every actual vertex
+$`v`, the edges incident with $`v` have total multiplicity at most $`b(v)`; its _size_ is
+$`\sum_{e} x(e)`. An edge may be used repeatedly, whether or not the graph has parallel edges, and a
+loop at $`v` counts once towards the usage of $`v`. A _vertex cover_ is a set of actual vertices
+meeting every edge, and the weight of a finite cover $`C` is $`\sum_{v \in C} b(v)`. At $`b = 1` a
+multiset capacitated matching uses every edge at most once and no two edges with a common end, so it
+is an ordinary matching, and the weight of a cover is its size.
 
 This file proves the multiset capacitated form of Kőnig's theorem for bipartite multigraphs: some
 multiset capacitated matching has size equal to the weight of some vertex cover. Every multiset
@@ -30,55 +34,58 @@ largest and this cover of least weight. Weak duality holds in every multigraph, 
 attainment needs the bipartition. Zero capacities, isolated vertices, empty sides and the empty
 graph are all allowed.
 
-For a bipartition `L, R`, direct every edge from its end in `L`. Packings of the vertex-capacitated
-set-to-set form of Menger's theorem between `L` and `R` with the capacities `b` then give multiset
-capacitated matchings of the same size and vice versa, and vertex covers are exactly its
-separators. These correspondences carry Menger's theorem over to Kőnig's theorem.
+For a bipartition $`L, R`, direct every edge from its end in $`L`. Packings of the
+vertex-capacitated set-to-set form of Menger's theorem between $`L` and $`R` with the capacities
+$`b` then give multiset capacitated matchings of the same size and vice versa, and vertex covers are
+exactly its separators. These correspondences carry Menger's theorem over to Kőnig's theorem.
 
 ## Main definitions
 
-* `Graph.IsCapacitatedMatching G b x`: the edge multiplicities `x` form a multiset capacitated
-  matching for the vertex capacities `b`.
-* `Graph.matchingEquivUnitCapacitated`: in a loopless multigraph, ordinary matchings correspond to
-  unit-capacity multiset matchings through their characteristic functions.
+* {forward}`Graph.IsCapacitatedMatching` applied to $`G`, $`b` and $`x`: the edge multiplicities
+  $`x` form a multiset capacitated matching for the vertex capacities $`b`.
+* {forward}`Graph.matchingEquivUnitCapacitated`: in a loopless multigraph, ordinary matchings
+  correspond to unit-capacity multiset matchings through their characteristic functions.
 
 ## Main results
 
-* `Graph.Iso.isCapacitatedMatching_comp_iff`, `Graph.Iso.isCapacitatedMatching_comp_symm_iff`:
-  pulling vertex capacities and edge multiplicities back, or pushing them forward, along a graph
-  isomorphism preserves and reflects multiset capacitated matchings.
-* `Graph.IsCapacitatedMatching.sum_le_sum_of_isVertexCover`: **weak duality**, the size of a
+* {forward}`Graph.Iso.isCapacitatedMatching_comp_iff`,
+  {forward}`Graph.Iso.isCapacitatedMatching_comp_symm_iff`: pulling vertex capacities and edge
+  multiplicities back, or pushing them forward, along a graph isomorphism preserves and reflects
+  multiset capacitated matchings.
+* {forward}`Graph.IsCapacitatedMatching.sum_le_sum_of_isVertexCover`: *weak duality*, the size of a
   multiset capacitated matching is at most the weight of any vertex cover.
-* `Graph.IsCapacitatedMatching.isMatching`: in a loopless multigraph, the edges used by a multiset
-  capacitated matching for unit capacities form a matching, and a perfect one when every actual
-  vertex is used exactly once (`Graph.isPerfectMatching_of_sum_incidentEdges_eq_one`).
-* `Graph.IsBipartition.isVertexCover_iff_forall_not_reachableAvoiding`: for a bipartition `L, R`,
-  vertex covers are exactly the separators between `L` and `R` in the bipartite arrow family.
-* `Graph.IsBipartition.exists_isCapacitatedMatching_sum_eq_card` and
-  `Graph.IsCapacitatedMatching.exists_paths_card_eq_sum`: packings of the vertex-capacitated
-  set-to-set Menger theorem between `L` and `R`, with the vertex capacities, give multiset
-  capacitated matchings of the same size, and multiset capacitated matchings give packings of the
-  same size.
-* `Graph.IsBipartition.exists_isCapacitatedMatching_isVertexCover_sum_eq`: **Kőnig's theorem** for
-  multiset capacitated matchings in bipartite multigraphs, in witness form.
+* {forward}`Graph.IsCapacitatedMatching.isMatching`: in a loopless multigraph, the edges used by a
+  multiset capacitated matching for unit capacities form a matching, and a perfect one when every
+  actual vertex is used exactly once
+  ({forward}`Graph.isPerfectMatching_of_sum_incidentEdges_eq_one`).
+* {forward}`Graph.IsBipartition.isVertexCover_iff_forall_not_reachableAvoiding`: for a bipartition
+  $`L, R`, vertex covers are exactly the separators between $`L` and $`R` in the bipartite arrow
+  family.
+* {forward}`Graph.IsBipartition.exists_isCapacitatedMatching_sum_eq_card` and
+  {forward}`Graph.IsCapacitatedMatching.exists_paths_card_eq_sum`: packings of the
+  vertex-capacitated set-to-set Menger theorem between $`L` and $`R`, with the vertex capacities,
+  give multiset capacitated matchings of the same size, and multiset capacitated matchings give
+  packings of the same size.
+* {forward}`Graph.IsBipartition.exists_isCapacitatedMatching_isVertexCover_sum_eq`: *Kőnig's
+  theorem* for multiset capacitated matchings in bipartite multigraphs, in witness form.
 
 ## Implementation notes
 
 Attainment is the vertex-capacitated set-to-set form of Menger's theorem
-(`TauCeti.exists_paths_setSeparator_sum_eq`) for the arrow family on the actual vertices with one
-arrow for every actual edge, from its end in `L` to its end in `R`, between the vertex sets `L` and
-`R` and with the capacities `b`. Every arrow ends in `R`, where no arrow starts, so a walk from a
-vertex of `L` to a vertex of `R` is a single arrow and visits exactly the two ends of its edge
-(`Graph.IsBipartition.exists_eq_cons_nil`, `Graph.IsBipartition.vertices_eq_pair`). Counting the
-members of a packing along each edge therefore gives a multiset capacitated matching of size the
-number of members, and repeating each edge as often as a matching uses it gives a packing back. A
-set of vertices meets every one-arrow walk exactly when it is a vertex cover, so the separators are
-the vertex covers.
+({name}`TauCeti.exists_paths_setSeparator_sum_eq`) for the arrow family on the actual vertices with
+one arrow for every actual edge, from its end in $`L` to its end in $`R`, between the vertex sets
+$`L` and $`R` and with the capacities $`b`. Every arrow ends in $`R`, where no arrow starts, so a
+walk from a vertex of $`L` to a vertex of $`R` is a single arrow and visits exactly the two ends of
+its edge ({forward}`Graph.IsBipartition.exists_eq_cons_nil`,
+{forward}`Graph.IsBipartition.vertices_eq_pair`). Counting the members of a packing along each edge
+therefore gives a multiset capacitated matching of size the number of members, and repeating each
+edge as often as a matching uses it gives a packing back. A set of vertices meets every one-arrow
+walk exactly when it is a vertex cover, so the separators are the vertex covers.
 
 ## References
 
-* D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* D. Kőnig, _Gráfok és mátrixok_, Mat. Fiz. Lapok 38 (1931).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 21.1.
 -/
 
@@ -95,9 +102,9 @@ variable {α : Type u} {β : Type v} {G : Graph α β}
 
 /-! ### Walks of the bipartite arrow family
 
-Under a bipartition `L, R`, every arrow of `Graph.BipartiteHom G L` ends in `R`, where no arrow
-starts, so a walk from `L` to `R` is a single arrow. A vertex cover is therefore exactly a set of
-vertices meeting every such walk. -/
+Under a bipartition $`L, R`, every arrow of {forward_lean}`Graph.BipartiteHom G L` ends in $`R`,
+where no arrow starts, so a walk from $`L` to $`R` is a single arrow. A vertex cover is therefore
+exactly a set of vertices meeting every such walk. -/
 
 namespace IsBipartition
 
@@ -124,10 +131,10 @@ theorem vertices_eq_pair (hLR : G.IsBipartition L R) {x y : V(G)} (hx : x ∈ L)
   obtain ⟨a, rfl⟩ := hLR.exists_eq_cons_nil hx hy p
   simp
 
-/-- **Separators are vertex covers.** For a bipartition `L, R`, a set of actual vertices is a
-vertex cover exactly when it meets every walk of the bipartite arrow family from a vertex of `L`
-to a vertex of `R`, that is, when it is a separator for the set-to-set form of Menger's theorem
-between `L` and `R`. -/
+/-- *Separators are vertex covers.* For a bipartition $`L, R`, a set of actual vertices is a vertex
+cover exactly when it meets every walk of the bipartite arrow family from a vertex of {lean}`L` to a
+vertex of {lean}`R`, that is, when it is a separator for the set-to-set form of Menger's theorem
+between {lean}`L` and {lean}`R`. -/
 theorem isVertexCover_iff_forall_not_reachableAvoiding (hLR : G.IsBipartition L R)
     {X : Set V(G)} :
     G.IsVertexCover X ↔ ∀ x ∈ L, ∀ y ∈ R, ¬ReachableAvoiding (G.BipartiteHom L) X x y := by
@@ -154,9 +161,9 @@ end IsBipartition
 variable [Fintype E(G)] {b b' : V(G) → ℕ} {x y : E(G) → ℕ}
 
 variable (G) in
-/-- The edge multiplicities `x` form a *multiset capacitated matching* for the vertex capacities
-`b`: at every actual vertex `v`, the actual edges incident with `v` have total multiplicity at most
-`b v`. A loop at `v` counts once towards this total. -/
+/-- The edge multiplicities {lean}`x` form a _multiset capacitated matching_ for the vertex
+capacities {lean}`b`: at every actual vertex $`v`, the actual edges incident with $`v` have total
+multiplicity at most $`b(v)`. A loop at $`v` counts once towards this total. -/
 def IsCapacitatedMatching (b : V(G) → ℕ) (x : E(G) → ℕ) : Prop :=
   ∀ v, ∑ e ∈ G.incidentEdges {v}, x e ≤ b v
 
@@ -280,15 +287,15 @@ theorem add (hx : G.IsCapacitatedMatching b x) (hy : G.IsCapacitatedMatching b' 
     G.IsCapacitatedMatching (b + b') (x + y) :=
   fun v ↦ by simpa [sum_add_distrib] using add_le_add (hx v) (hy v)
 
-/-- A multiset capacitated matching in a bipartite multigraph has size `b(L)` exactly when it
-saturates every vertex of `L`. -/
+/-- A multiset capacitated matching in a bipartite multigraph has size $`b(L)` exactly when it
+saturates every vertex of {lean}`L`. -/
 theorem sum_eq_sum_left_iff (hx : G.IsCapacitatedMatching b x) {L R : Finset V(G)}
     (hLR : G.IsBipartition L R) :
     ∑ e, x e = ∑ v ∈ L, b v ↔ ∀ v ∈ L, ∑ e ∈ G.incidentEdges {v}, x e = b v := by
   rw [← hLR.sum_sum_incidentEdges_left x]
   exact sum_eq_sum_iff_of_le fun v _ ↦ isCapacitatedMatching_def.1 hx v
 
-/-- **Weak duality for multiset capacitated matchings.** The size of a multiset capacitated
+/-- *Weak duality for multiset capacitated matchings.* The size of a multiset capacitated
 matching is at most the weight of any vertex cover. -/
 theorem sum_le_sum_of_isVertexCover (hx : G.IsCapacitatedMatching b x) {C : Finset V(G)}
     (hC : G.IsVertexCover (C : Set V(G))) :
@@ -319,8 +326,8 @@ theorem isMatching [G.Loopless] (hx : G.IsCapacitatedMatching 1 x) :
 
 end IsCapacitatedMatching
 
-/-- In a loopless multigraph, if edge multiplicities `x` use every actual vertex exactly once, then
-the edges they use form a perfect matching. -/
+/-- In a loopless multigraph, if edge multiplicities {lean}`x` use every actual vertex exactly once,
+then the edges they use form a perfect matching. -/
 theorem isPerfectMatching_of_sum_incidentEdges_eq_one [G.Loopless]
     (hx : ∀ v, ∑ e ∈ G.incidentEdges {v}, x e = 1) :
     G.IsPerfectMatching {e | x e ≠ 0} := by
@@ -413,11 +420,11 @@ end IsCapacitatedMatching
 
 /-! ### Packings of the bipartite arrow family
 
-For a bipartition `L, R`, packings of the vertex-capacitated set-to-set form of Menger's theorem
-(`TauCeti.exists_paths_setSeparator_sum_eq`) between `L` and `R` in the bipartite arrow family, with
-the capacities `b`, give multiset capacitated matchings for the capacities `b` of the same size, and
-vice versa. Every walk from `L` to `R` in this arrow family is a single arrow, so repeated members
-of a packing encode the multiplicities of a matching. -/
+For a bipartition $`L, R`, packings of the vertex-capacitated set-to-set form of Menger's theorem
+({name}`TauCeti.exists_paths_setSeparator_sum_eq`) between $`L` and $`R` in the bipartite arrow
+family, with the capacities $`b`, give multiset capacitated matchings for the capacities $`b` of the
+same size, and vice versa. Every walk from $`L` to $`R` in this arrow family is a single arrow, so
+repeated members of a packing encode the multiplicities of a matching. -/
 
 /-- A vertex lies on the one-arrow walk along a bipartite arrow exactly when the arrow's edge is
 incident with it. -/
@@ -437,10 +444,10 @@ namespace IsBipartition
 
 variable {L R : Finset V(G)}
 
-/-- **Packings give matchings.** For a bipartition `L, R`, a finite family of walks of the
-bipartite arrow family, each from a vertex of `L` to a vertex of `R`, in which every vertex `v`
-lies on at most `b v` members, gives a multiset capacitated matching for the capacities `b` whose
-size is the number of members. -/
+/-- *Packings give matchings.* For a bipartition $`L, R`, a finite family of walks of the bipartite
+arrow family, each from a vertex of {lean}`L` to a vertex of {lean}`R`, in which every vertex $`v`
+lies on at most $`b(v)` members, gives a multiset capacitated matching for the capacities {lean}`b`
+whose size is the number of members. -/
 theorem exists_isCapacitatedMatching_sum_eq_card [DecidableEq V(G)] (hLR : G.IsBipartition L R)
     {ι : Type*} [Fintype ι] {s t : ι → V(G)} {P : ∀ i, ArrowWalk (G.BipartiteHom L) (s i) (t i)}
     (hs : ∀ i, s i ∈ L) (ht : ∀ i, t i ∈ R) (hP : ∀ v, #{i | v ∈ (P i).vertices} ≤ b v) :
@@ -457,10 +464,11 @@ theorem exists_isCapacitatedMatching_sum_eq_card [DecidableEq V(G)] (hLR : G.IsB
 
 end IsBipartition
 
-/-- **Matchings give packings.** For a bipartition `L, R`, a multiset capacitated matching `x` for
-the capacities `b` gives a packing for the vertex-capacitated set-to-set form of Menger's theorem
-between `L` and `R` with `∑ e, x e` members: a family of paths from `L` to `R` whose interior
-vertices lie outside `L` and `R`, in which every vertex `v` lies on at most `b v` members. -/
+/-- *Matchings give packings.* For a bipartition $`L, R`, a multiset capacitated matching {lean}`x`
+for the capacities {lean}`b` gives a packing for the vertex-capacitated set-to-set form of Menger's
+theorem between {lean}`L` and {lean}`R` with {lean}`∑ e, x e` members: a family of paths from
+{lean}`L` to {lean}`R` whose interior vertices lie outside {lean}`L` and {lean}`R`, in which every
+vertex $`v` lies on at most $`b(v)` members. -/
 theorem IsCapacitatedMatching.exists_paths_card_eq_sum [DecidableEq V(G)]
     (hx : G.IsCapacitatedMatching b x) {L R : Finset V(G)} (hLR : G.IsBipartition L R) :
     ∃ (k : ℕ) (s t : Fin k → V(G)) (P : ∀ i, ArrowWalk (G.BipartiteHom L) (s i) (t i)),
@@ -501,11 +509,12 @@ theorem IsCapacitatedMatching.exists_paths_card_eq_sum [DecidableEq V(G)]
 
 /-! ### Kőnig's theorem -/
 
-/-- **Kőnig's theorem for multiset capacitated matchings.** Let `L` and `R` form a bipartition of a
-multigraph with finitely many actual edges, and let `b v : ℕ` be a capacity on every actual vertex.
-Some multiset capacitated matching `x` and some vertex cover `C` satisfy
-`∑ e, x e = ∑ v ∈ C, b v`. By `Graph.IsCapacitatedMatching.sum_le_sum_of_isVertexCover`, the
-matching is then largest and the cover of least weight. -/
+/-- *Kőnig's theorem for multiset capacitated matchings.* Let {lean}`L` and {lean}`R` form a
+bipartition of a multigraph with finitely many actual edges, and let $`b v : \mathbb{N}` be a
+capacity on every actual vertex. Some multiset capacitated matching $`x` and some vertex cover $`C`
+satisfy $`\sum_{e} x(e) = \sum_{v \in C} b(v)`. By
+{name}`Graph.IsCapacitatedMatching.sum_le_sum_of_isVertexCover`, the matching is then largest and
+the cover of least weight. -/
 theorem IsBipartition.exists_isCapacitatedMatching_isVertexCover_sum_eq {L R : Finset V(G)}
     (hLR : G.IsBipartition L R) (b : V(G) → ℕ) :
     ∃ (x : E(G) → ℕ) (C : Finset V(G)), G.IsCapacitatedMatching b x ∧

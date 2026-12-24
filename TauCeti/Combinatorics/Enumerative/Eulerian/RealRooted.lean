@@ -15,53 +15,61 @@ import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Polynomial.Eval.Monotone
 import TauCeti.Algebra.Polynomial.Roots
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real zeros and log-concavity of the rows of Eulerian numbers
 
-Write `A(n, q) = TauCeti.eulerianNumber n q` and `Gₙ = TauCeti.eulerianPolynomial n`, so that
-`Gₙ = ∑_q A(n, q) X^q`, a monic polynomial of degree `n - 1`
-(`TauCeti.monic_eulerianPolynomial`). This file proves that `Gₙ` has `n - 1` distinct real
-roots, all negative. Consequently `Gₙ` is a product of linear factors `X + ρ` with `ρ > 0`, so
-its coefficients form a log-concave sequence without internal zeros:
+Write $`A(n, q)` = {forward_lean}`TauCeti.eulerianNumber n q` and
+{forward_lean}`Gₙ = TauCeti.eulerianPolynomial n`, so that $`G_n = \sum_q A(n, q) X^q`, a monic
+polynomial of degree $`n - 1` ({name}`TauCeti.monic_eulerianPolynomial`). This file proves that
+$`G_n` has $`n - 1` distinct real roots, all negative. Consequently $`G_n` is a product of linear
+factors $`X + \rho` with $`\rho > 0`, so its coefficients form a log-concave sequence without
+internal zeros:
 
-  `A(n, q) A(n, q + 2) ≤ A(n, q + 1)²` for all `n, q`.
+  $`A(n, q) A(n, q + 2) \le A(n, q + 1)^2` for all $`n, q`.
 
 Together with the closure of such sequences under products of polynomials
-(`Polynomial.IsNormal.mul`), this is the input for the log-concavity of the self-convolutions of
-Eulerian rows, among them the law of the difference of two independent descent numbers.
+({name}`Polynomial.IsNormal.mul`), this is the input for the log-concavity of the self-convolutions
+of Eulerian rows, among them the law of the difference of two independent descent numbers.
 
 ## Main results
 
-* `TauCeti.splits_map_eulerianPolynomial` — `Gₙ` splits over `ℝ`.
-* `TauCeti.nodup_roots_map_eulerianPolynomial`, `TauCeti.card_roots_map_eulerianPolynomial` — its
-  real roots are simple, and there are `n - 1` of them.
-* `TauCeti.neg_of_mem_roots_map_eulerianPolynomial` — every real root of `Gₙ` is negative.
-* `TauCeti.isNormal_eulerianPolynomial` — `Gₙ` is a normal polynomial: its coefficients are
-  nonnegative and log-concave, with no internal zeros.
-* `TauCeti.eulerianNumber_mul_eulerianNumber_add_two_le_sq` — log-concavity of the Eulerian rows.
+* {forward}`TauCeti.splits_map_eulerianPolynomial` — $`G_n` splits over $`\mathbb{R}`.
+* {forward}`TauCeti.nodup_roots_map_eulerianPolynomial`,
+  {forward}`TauCeti.card_roots_map_eulerianPolynomial` — its real roots are simple, and there are
+  $`n - 1` of them.
+* {forward}`TauCeti.neg_of_mem_roots_map_eulerianPolynomial` — every real root of $`G_n` is
+  negative.
+* {forward}`TauCeti.isNormal_eulerianPolynomial` — $`G_n` is a normal polynomial: its coefficients
+  are nonnegative and log-concave, with no internal zeros.
+* {forward}`TauCeti.eulerianNumber_mul_eulerianNumber_add_two_le_sq` — log-concavity of the Eulerian
+  rows.
 
 ## Implementation notes
 
-The classical proof (Frobenius) applies Rolle's theorem to `x Gₙ(x) / (1 - x)^(n + 1)`, whose
-derivative is `Gₙ₊₁(x) / (1 - x)^(n + 2)`. We run it on polynomials: under `x = 1 - y⁻¹` the
-function `x Gₙ(x) / (1 - x)^(n + 1)` becomes `(y - 1) Pₙ(y)` for the polynomial
-`Pₙ = ∑_q A(n, q) (X - 1)^q X^(n - q)`. This is the degree-`n` homogenization of `Gₙ` evaluated
-at `(X - 1, X)`, so `Pₙ(y) = yⁿ Gₙ(1 - y⁻¹)` by `Polynomial.eval_homogenize`. By the Eulerian
-recurrence and `Polynomial.X_mul_derivative_X_sub_C_pow_succ_mul_X_pow`,
-`Pₙ₊₁ = X ((X - 1) Pₙ)'`. Since `Pₙ(1) = 1` and `((X - 1) Pₙ)'(0) = (-1)ⁿ`, the root count of
-Rolle's theorem for real polynomials (`Polynomial.card_roots_toFinset_le_derivative`) and
-`Polynomial.card_roots_toFinset_X_sub_C_mul` show by induction that `Pₙ` has `n` distinct
-real roots. The injective map `y ↦ 1 - y⁻¹` sends the nonzero ones, at least `n - 1` of them, to
-distinct roots of `Gₙ`, which has degree `n - 1`. Log-concavity then follows from the
-factorization of `Gₙ` and the normality of products of normal polynomials (Basu–Pollack–Roy,
+The classical proof (Frobenius) applies Rolle's theorem to $`x G_n(x) / (1 - x)^{n + 1}`, whose
+derivative is $`G_{n+1}(x) / (1 - x)^{n + 2}`. We run it on polynomials: under $`x = 1 - y^{-1}` the
+function $`x G_n(x) / (1 - x)^{n + 1}` becomes $`(y - 1) P_n(y)` for the polynomial
+$`P_n = \sum_q A(n, q) (X - 1)^q X^{n - q}`. This is the degree-$`n` homogenization of $`G_n`
+evaluated at $`(X - 1, X)`, so $`P_n(y) = y^n G_n(1 - y^{-1})` by
+{name}`Polynomial.eval_homogenize`. By the Eulerian recurrence and
+{name}`Polynomial.X_mul_derivative_X_sub_C_pow_succ_mul_X_pow`, $`P_{n+1} = X ((X - 1) P_n)'`. Since
+$`P_n(1) = 1` and $`((X - 1) P_n)'(0) = (-1)^n`, the root count of Rolle's theorem for real
+polynomials ({name}`Polynomial.card_roots_toFinset_le_derivative`) and
+{name}`Polynomial.card_roots_toFinset_X_sub_C_mul` show by induction that $`P_n` has $`n` distinct
+real roots. The injective map $`y \mapsto 1 - y^{-1}` sends the nonzero ones, at least $`n - 1` of
+them, to distinct roots of $`G_n`, which has degree $`n - 1`. Log-concavity then follows from the
+factorization of $`G_n` and the normality of products of normal polynomials (Basu–Pollack–Roy,
 Lemmas 2.41 and 2.43).
 
 ## References
 
-* Richard P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University Press,
+* Richard P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University Press,
   2012, Exercises 1.49 and 1.50, p. 124, with their solutions, p. 177.
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Lemmas 2.41 and 2.43, pp. 47–48.
 -/
 
@@ -71,14 +79,14 @@ open Polynomial Finset
 
 namespace TauCeti
 
-/-! ### The auxiliary polynomials `Pₙ` -/
+/-! ### The auxiliary polynomials $`P_n` -/
 
-/-- The polynomial `Pₙ = ∑_q A(n, q) (X - 1)^q X^(n - q)`: the degree-`n` homogenization of `Gₙ`
-evaluated at `(X - 1, X)`, whose value at `y ≠ 0` is `yⁿ Gₙ(1 - y⁻¹)`. -/
+/-- The polynomial $`P_n = \sum_q A(n, q) (X - 1)^q X^{n - q}`: the degree-{lean}`n` homogenization
+of $`G_n` evaluated at $`(X - 1, X)`, whose value at $`y \ne 0` is $`y^n G_n(1 - y^{-1})`. -/
 private noncomputable def eulerianAux (n : ℕ) : ℝ[X] :=
   MvPolynomial.aeval ![X - 1, X] (((eulerianPolynomial n).map (Int.castRingHom ℝ)).homogenize n)
 
-/-- The expansion `Pₙ = ∑_q A(n, q) (X - 1)^q X^(n - q)`. -/
+/-- The expansion $`P_n = \sum_q A(n, q) (X - 1)^q X^{n - q}`. -/
 private theorem eulerianAux_eq_sum (n : ℕ) :
     eulerianAux n =
       ∑ q ∈ range (n + 1), C (eulerianNumber n q : ℝ) * (X - 1) ^ q * X ^ (n - q) := by
@@ -87,8 +95,8 @@ private theorem eulerianAux_eq_sum (n : ℕ) :
     Int.cast_natCast] using Finset.Nat.sum_antidiagonal_eq_sum_range_succ
       (fun k l => C (eulerianNumber n k : ℝ) * ((X - 1) ^ k * X ^ l)) n
 
-/-- The image of the `q`-th summand of `Pₙ` under `p ↦ X ((X - 1) p)'`, computed from the
-derivative of the basis polynomial `(X - 1)^(q + 1) X^(n - q)`. -/
+/-- The image of the {lean}`q`-th summand of $`P_n` under $`p \mapsto X ((X - 1) p)'`, computed from
+the derivative of the basis polynomial $`(X - 1)^{q + 1} X^{n - q}`. -/
 private theorem X_mul_derivative_X_sub_one_mul_eulerianAux_term {n q : ℕ} (hqn : q ≤ n) :
     X * derivative ((X - 1) * (C (eulerianNumber n q : ℝ) * (X - 1) ^ q * X ^ (n - q))) =
       C ((eulerianNumber n q : ℝ) * (q + 1)) * (X - 1) ^ q * X ^ (n + 1 - q) +
@@ -101,7 +109,7 @@ private theorem X_mul_derivative_X_sub_one_mul_eulerianAux_term {n q : ℕ} (hqn
   rw [hregroup, derivative_C_mul, mul_left_comm, hbasis, C_mul, C_mul]
   ring
 
-/-- Under `x = 1 - y⁻¹` the Eulerian recurrence reads `Pₙ₊₁ = X ((X - 1) Pₙ)'`. -/
+/-- Under $`x = 1 - y^{-1}` the Eulerian recurrence reads $`P_{n+1} = X ((X - 1) P_n)'`. -/
 private theorem eulerianAux_succ (n : ℕ) :
     eulerianAux (n + 1) = X * derivative ((X - 1) * eulerianAux n) := by
   -- The first family of terms, shifted by one: the term added at `q = n + 1` vanishes since
@@ -145,7 +153,7 @@ private theorem eulerianAux_succ (n : ℕ) :
     _ = X * derivative ((X - 1) * eulerianAux n) := by
         simp only [eulerianAux_eq_sum, mul_sum, derivative_sum]
 
-/-- `Pₙ(y) = yⁿ Gₙ(1 - y⁻¹)` for `y ≠ 0`. -/
+/-- $`P_n(y) = y^n G_n(1 - y^{-1})` for $`y \ne 0`. -/
 private theorem eval_eulerianAux {y : ℝ} (hy : y ≠ 0) (n : ℕ) :
     (eulerianAux n).eval y =
       y ^ n * ((eulerianPolynomial n).map (Int.castRingHom ℝ)).eval (1 - y⁻¹) := by
@@ -165,7 +173,7 @@ private theorem eval_one_eulerianAux (n : ℕ) : (eulerianAux n).eval 1 = 1 := b
   | zero => simp [eulerianAux_eq_sum]
   | succ n ih => simp [eulerianAux_succ, derivative_mul, ih]
 
-/-- `((X - 1) Pₙ)'(0) = (-1)ⁿ`. -/
+/-- $`((X - 1) P_n)'(0) = (-1)^n`. -/
 private theorem eval_zero_derivative_X_sub_one_mul_eulerianAux (n : ℕ) :
     (derivative ((X - 1) * eulerianAux n)).eval 0 = (-1) ^ n := by
   induction n with
@@ -174,7 +182,7 @@ private theorem eval_zero_derivative_X_sub_one_mul_eulerianAux (n : ℕ) :
     rw [pow_succ, ← ih]
     simp [eulerianAux_succ, derivative_mul]
 
-/-- `Pₙ` has at least `n` distinct real roots. -/
+/-- $`P_n` has at least {lean}`n` distinct real roots. -/
 private theorem le_card_roots_toFinset_eulerianAux (n : ℕ) :
     n ≤ (eulerianAux n).roots.toFinset.card := by
   induction n with
@@ -195,7 +203,7 @@ private theorem le_card_roots_toFinset_eulerianAux (n : ℕ) :
 
 /-! ### Real-rootedness -/
 
-/-- The Eulerian polynomial over `ℝ` has at least `n - 1` distinct real roots. -/
+/-- The Eulerian polynomial over $`\mathbb{R}` has at least $`n - 1` distinct real roots. -/
 private theorem sub_one_le_card_roots_toFinset_map_eulerianPolynomial (n : ℕ) :
     n - 1 ≤ ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots.toFinset.card := by
   have hG : (eulerianPolynomial n).map (Int.castRingHom ℝ) ≠ 0 :=
@@ -214,7 +222,8 @@ private theorem sub_one_le_card_roots_toFinset_map_eulerianPolynomial (n : ℕ) 
       exact Multiset.mem_toFinset.2 <| (mem_roots hG).2 <|
         hroot.resolve_left (pow_ne_zero _ hy0)
 
-/-- The real roots of the Eulerian polynomial `Gₙ` are exactly `n - 1` in number, and distinct. -/
+/-- The real roots of the Eulerian polynomial $`G_n` are exactly $`n - 1` in number, and distinct.
+-/
 private theorem card_roots_toFinset_map_eulerianPolynomial (n : ℕ) :
     ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots.toFinset.card = n - 1 ∧
       Multiset.card ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots = n - 1 := by
@@ -225,25 +234,26 @@ private theorem card_roots_toFinset_map_eulerianPolynomial (n : ℕ) :
   have h3 := card_roots' ((eulerianPolynomial n).map (Int.castRingHom ℝ))
   omega
 
-/-- The Eulerian polynomial `Gₙ = ∑_q A(n, q) X^q` has only real roots: it splits over `ℝ`. -/
+/-- The Eulerian polynomial $`G_n = \sum_q A(n, q) X^q` has only real roots: it splits over
+$`\mathbb{R}`. -/
 theorem splits_map_eulerianPolynomial (n : ℕ) :
     ((eulerianPolynomial n).map (Int.castRingHom ℝ)).Splits := by
   rw [splits_iff_card_roots, (card_roots_toFinset_map_eulerianPolynomial n).2,
     (monic_eulerianPolynomial n).natDegree_map, natDegree_eulerianPolynomial]
 
-/-- The Eulerian polynomial `Gₙ` has `n - 1` real roots, counted with multiplicity. -/
+/-- The Eulerian polynomial $`G_n` has $`n - 1` real roots, counted with multiplicity. -/
 theorem card_roots_map_eulerianPolynomial (n : ℕ) :
     Multiset.card ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots = n - 1 :=
   (card_roots_toFinset_map_eulerianPolynomial n).2
 
-/-- The real roots of the Eulerian polynomial `Gₙ` are simple. -/
+/-- The real roots of the Eulerian polynomial $`G_n` are simple. -/
 theorem nodup_roots_map_eulerianPolynomial (n : ℕ) :
     ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots.Nodup := by
   rw [← Multiset.toFinset_card_eq_card_iff_nodup, (card_roots_toFinset_map_eulerianPolynomial n).1,
     (card_roots_toFinset_map_eulerianPolynomial n).2]
 
-/-- Every real root of the Eulerian polynomial `Gₙ` is negative: `Gₙ(x) ≥ A(n, 0) = 1` for
-`x ≥ 0`. -/
+/-- Every real root of the Eulerian polynomial $`G_n` is negative: $`G_n(x) \ge A(n, 0) = 1` for
+$`x \ge 0`. -/
 theorem neg_of_mem_roots_map_eulerianPolynomial {n : ℕ} {x : ℝ}
     (hx : x ∈ ((eulerianPolynomial n).map (Int.castRingHom ℝ)).roots) : x < 0 := by
   by_contra! hx0
@@ -260,7 +270,8 @@ theorem neg_of_mem_roots_map_eulerianPolynomial {n : ℕ} {x : ℝ}
 
 /-! ### Log-concavity -/
 
-/-- Over `ℝ` the Eulerian polynomial is a product of factors `X - r` with `r < 0`, hence normal. -/
+/-- Over $`\mathbb{R}` the Eulerian polynomial is a product of factors $`X - r` with $`r < 0`, hence
+normal. -/
 private theorem isNormal_map_eulerianPolynomial (n : ℕ) :
     ((eulerianPolynomial n).map (Int.castRingHom ℝ)).IsNormal := by
   rw [(splits_map_eulerianPolynomial n).eq_prod_roots_of_monic
@@ -269,14 +280,14 @@ private theorem isNormal_map_eulerianPolynomial (n : ℕ) :
   obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.1 hp
   exact isNormal_X_sub_C (neg_of_mem_roots_map_eulerianPolynomial hr).le
 
-/-- The rows of Eulerian numbers are log-concave: `A(n, q) A(n, q + 2) ≤ A(n, q + 1)²`. -/
+/-- The rows of Eulerian numbers are log-concave: $`A(n, q) A(n, q + 2) \le A(n, q + 1)^2`. -/
 theorem eulerianNumber_mul_eulerianNumber_add_two_le_sq (n q : ℕ) :
     eulerianNumber n q * eulerianNumber n (q + 2) ≤ eulerianNumber n (q + 1) ^ 2 := by
   have h := (isNormal_map_eulerianPolynomial n).coeff_mul_coeff_add_two_le q
   simp only [coeff_map, coeff_eulerianPolynomial, eq_intCast, Int.cast_natCast] at h
   exact_mod_cast h
 
-/-- The Eulerian polynomial `Gₙ` is a normal polynomial: its coefficients are nonnegative and
+/-- The Eulerian polynomial $`G_n` is a normal polynomial: its coefficients are nonnegative and
 log-concave, with no internal zeros. -/
 theorem isNormal_eulerianPolynomial (n : ℕ) : (eulerianPolynomial n).IsNormal := by
   refine isNormal_def.2 ⟨by rw [(monic_eulerianPolynomial n).leadingCoeff]; exact one_pos,

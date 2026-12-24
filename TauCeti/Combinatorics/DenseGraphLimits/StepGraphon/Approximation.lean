@@ -9,30 +9,34 @@ public import Mathlib.Probability.Martingale.Convergence
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.ConditionalExpectation
 public import TauCeti.Probability.Process.PartitionFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation by block-average step graphons
 
 On a countably generated probability space, the block averages of a graphon along the canonical
-refining finite partitions converge to the graphon in `L¹`. The finite partitions generate the
+refining finite partitions converge to the graphon in $`L^1`. The finite partitions generate the
 ambient σ-algebra, so this is Lévy's upward theorem after identifying each block average with the
 corresponding conditional expectation.
 
-This gives a strict, finite-step approximation with convergence stated as vanishing `eLpNorm` at
-exponent one.
+This gives a strict, finite-step approximation with convergence stated as vanishing
+{name}`MeasureTheory.eLpNorm` at exponent one.
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.countableStepGraphonAvg` is the canonical sequence of block-average
-  step graphons, characterized by `TauCeti.DenseGraphLimits.countableStepGraphonAvg_def`.
-* `TauCeti.DenseGraphLimits.tendsto_eLpNorm_countableStepGraphonAvg` gives `L¹`
+* {forward}`TauCeti.DenseGraphLimits.countableStepGraphonAvg` is the canonical sequence of
+  block-average step graphons, characterized by
+  {forward}`TauCeti.DenseGraphLimits.countableStepGraphonAvg_def`.
+* {forward}`TauCeti.DenseGraphLimits.tendsto_eLpNorm_countableStepGraphonAvg` gives $`L^1`
   convergence of canonical block averages.
-* `TauCeti.DenseGraphLimits.tendsto_cutNorm_sub_countableStepGraphonAvg` gives convergence of
-  canonical block averages in cut norm.
+* {forward}`TauCeti.DenseGraphLimits.tendsto_cutNorm_sub_countableStepGraphonAvg` gives convergence
+  of canonical block averages in cut norm.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section
@@ -48,7 +52,7 @@ namespace TauCeti.DenseGraphLimits
 variable {Ω : Type*} [m : MeasurableSpace Ω] [MeasurableSpace.CountablyGenerated Ω]
   {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- The block-average step graphon on the level-`n` canonical finite partition of a countably
+/-- The block-average step graphon on the level-{lean}`n` canonical finite partition of a countably
 generated measurable space. -/
 noncomputable def countableStepGraphonAvg (W : Graphon Ω μ) (n : ℕ) : Graphon Ω μ :=
   stepGraphonAvg (Finpartition.countablePartition Ω n)
@@ -57,8 +61,9 @@ noncomputable def countableStepGraphonAvg (W : Graphon Ω μ) (n : ℕ) : Grapho
 /-- The canonical block-average step graphon is the block average on the canonical finite
 partition.
 
-`countableStepGraphonAvg` is a definition whose body is not exposed outside this module, so this is
-the only way a downstream file can rewrite it into the bundled `stepGraphonAvg` API. -/
+{name}`countableStepGraphonAvg` is a definition whose body is not exposed outside this module, so
+this is the only way a downstream file can rewrite it into the bundled {name}`stepGraphonAvg` API.
+-/
 theorem countableStepGraphonAvg_def (W : Graphon Ω μ) (n : ℕ) :
     countableStepGraphonAvg W n =
       stepGraphonAvg (Finpartition.countablePartition Ω n)
@@ -75,7 +80,7 @@ theorem countableStepGraphonAvg_apply (W : Graphon Ω μ) (n : ℕ) (x y : Ω) :
   rw [countableStepGraphonAvg_def]
 
 /-- The block-average step graphons along the canonical refining finite partitions converge to the
-original graphon in `L¹` on the product space. -/
+original graphon in $`L^1` on the product space. -/
 theorem tendsto_eLpNorm_countableStepGraphonAvg (W : Graphon Ω μ) :
     Tendsto
       (fun n => eLpNorm

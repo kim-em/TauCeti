@@ -8,34 +8,42 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Existence
 import TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable graph laws correspond to mixing measures on graphon space
 
 The mixture map from probability measures on the graphon space over the unit interval to
-exchangeable graph laws is injective (`mixtureExchangeableLaw_injective`): a mixture law determines
-its mixing measure. Together with existence (`exists_mixtureExchangeableLaw_eq`) this makes the
-mixture map a bijection, packaged as `mixtureExchangeableLawEquiv`. This is the Diaconis–Janson
-correspondence at the level of the finite marginals. Uniqueness holds on the graphon quotient
-`GraphonSpaceI`, not among graphon representatives.
+exchangeable graph laws is injective
+({forward (full := TauCeti.DenseGraphLimits.mixtureExchangeableLaw_injective)}`mixtureExchangeableLaw_injective`):
+a mixture law determines its mixing measure. Together with existence
+({name (full := TauCeti.DenseGraphLimits.exists_mixtureExchangeableLaw_eq)}`exists_mixtureExchangeableLaw_eq`)
+this makes the mixture map a bijection, packaged as
+{forward (full := TauCeti.DenseGraphLimits.mixtureExchangeableLawEquiv)}`mixtureExchangeableLawEquiv`.
+This is the Diaconis–Janson correspondence at the level of the finite marginals. Uniqueness holds on
+the graphon quotient {forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI`, not among
+graphon representatives.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.mixtureExchangeableLawEquiv` — the mixture map, as an equivalence
-  between probability measures on `GraphonSpaceI` and exchangeable graph laws.
+* {forward}`TauCeti.DenseGraphLimits.mixtureExchangeableLawEquiv` — the mixture map, as an
+  equivalence between probability measures on
+  {forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` and exchangeable graph laws.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.mixtureExchangeableLaw_injective` — **a mixture law determines its
-  mixing measure.**
-* `TauCeti.DenseGraphLimits.mixtureExchangeableLawEquiv_apply` — the equivalence is the mixture
-  map.
+* {forward}`TauCeti.DenseGraphLimits.mixtureExchangeableLaw_injective` — *a mixture law determines
+  its mixing measure.*
+* {forward}`TauCeti.DenseGraphLimits.mixtureExchangeableLawEquiv_apply` — the equivalence is the
+  mixture map.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Section 5.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Section 11.3.
 -/
 
@@ -49,8 +57,8 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- **Uniqueness of the mixing measure.** Two probability measures on `GraphonSpaceI` with the same
-mixture law are equal. -/
+/-- *Uniqueness of the mixing measure.* Two probability measures on {name}`GraphonSpaceI` with the
+same mixture law are equal. -/
 theorem mixtureExchangeableLaw_injective :
     Function.Injective
       (mixtureExchangeableLaw : ProbabilityMeasure GraphonSpaceI → ExchangeableGraphLaw) := by
@@ -63,13 +71,13 @@ theorem mixtureExchangeableLaw_injective :
   exact hxy ((graphonSpace_ext_homDensity x y).2 fun n F _ => by
     simpa using hsep _ (homDensityBCF_mem_homDensitySubmonoid F))
 
-/-- **The Diaconis–Janson correspondence.** The mixture map is an equivalence between probability
-measures on `GraphonSpaceI` and exchangeable graph laws. -/
+/-- *The Diaconis–Janson correspondence.* The mixture map is an equivalence between probability
+measures on {name}`GraphonSpaceI` and exchangeable graph laws. -/
 def mixtureExchangeableLawEquiv : ProbabilityMeasure GraphonSpaceI ≃ ExchangeableGraphLaw :=
   Equiv.ofBijective mixtureExchangeableLaw
     ⟨mixtureExchangeableLaw_injective, exists_mixtureExchangeableLaw_eq⟩
 
-/-- The forward map of `mixtureExchangeableLawEquiv` is the mixture map. -/
+/-- The forward map of {name}`mixtureExchangeableLawEquiv` is the mixture map. -/
 @[simp]
 theorem mixtureExchangeableLawEquiv_apply (P : ProbabilityMeasure GraphonSpaceI) :
     mixtureExchangeableLawEquiv P = mixtureExchangeableLaw P := (rfl)

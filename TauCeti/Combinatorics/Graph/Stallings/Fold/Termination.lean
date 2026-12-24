@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Cardinality
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Finite Stallings folding
 
@@ -19,7 +21,7 @@ The fold sequence yields a surjective quotient morphism to the folded graph.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 2, Lemma 2.5 and Section 3, Proposition 3.8.
 -/
 

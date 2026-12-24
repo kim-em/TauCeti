@@ -9,22 +9,24 @@ public import TauCeti.Combinatorics.Digraph.Tournament.Matrix
 import TauCeti.LinearAlgebra.Matrix.Minor.Update
 import TauCeti.Algebra.BigOperators.Finset.Complement
 
+set_option doc.verso true
+
 /-!
 # Moon's complementary principal-minor convolution
 
-Let `A` be the dominance matrix of a finite tournament, and let `Aₖ` replace column `k`
-by ones. Over a commutative ring of characteristic two, summing
-`Aₖ.principalMinor s * Aₖ.principalMinor sᶜ` over all `k` and all sets `s` containing a
-fixed vertex gives one. This evaluates the determinant expression in Moon's proof that a
-tournament has an odd number of spanning paths.
+Let $`A` be the dominance matrix of a finite tournament, and let $`A_k` replace column $`k` by ones.
+Over a commutative ring of characteristic two, summing
+$`\operatorname{principalMinor}(A_k, s) \cdot \operatorname{principalMinor}(A_k, s^c)` over all $`k`
+and all sets $`s` containing a fixed vertex gives one. This evaluates the determinant expression in
+Moon's proof that a tournament has an odd number of spanning paths.
 
-The identity `Digraph.IsTournament.sum_det_updateCol_eq_sum_proper_principalMinor`
-applies to every principal submatrix. The resulting
-sum over strict inclusions cancels under `(s, t) ↦ (tᶜ, sᶜ)`, except for `(∅, univ)`.
+The identity {name}`Digraph.IsTournament.sum_det_updateCol_eq_sum_proper_principalMinor` applies to
+every principal submatrix. The resulting sum over strict inclusions cancels under
+$`(s, t) \mapsto (t^c, s^c)`, except for $`(\emptyset, \operatorname{univ})`.
 
 ## References
 
-* J. W. Moon, *Topics on Tournaments*, 1968, proof of Theorem 14, pp. 28–31.
+* J. W. Moon, _Topics on Tournaments_, 1968, proof of Theorem 14, pp. 28–31.
 -/
 
 public section
@@ -72,7 +74,7 @@ theorem sum_principalMinor_updateCol_eq_sum_ssubset (hT : T.IsTournament) (s : F
   · intro u _
     exact principalMinor_submatrix _ e u
 
-/-- **Moon's complementary principal-minor identity.** Replacing each column of a
+/-- *Moon's complementary principal-minor identity.* Replacing each column of a
 tournament's dominance matrix by ones, the convolution of complementary minors over sets
 containing a fixed vertex is one in characteristic two. -/
 theorem sum_sum_principalMinor_updateCol_mul_compl_eq_one (hT : T.IsTournament) (v : V) :

@@ -15,22 +15,26 @@ import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of induced colored counts under edits
 
 Changing one unordered triple can affect an induced labeled copy only if one of its pattern
 triples maps onto that triple. A union bound over the pattern triples therefore controls the
-change in induced counts by the edit discrepancy, with coefficient `k.choose 3` and scale
-`|V|^k`. The estimate includes nonedges because they are palette values, and requires no
+change in induced counts by the edit discrepancy, with coefficient $`\binom{k}{3}` and scale
+$`|V|^k`. The estimate includes nonedges because they are palette values, and requires no
 regularity or finite palette.
 
 This is the elementary edit-transfer step in induced counting; see Rödl–Schacht,
-*Regular Partitions of Hypergraphs: Counting Lemmas* (2007). The normalization of edit
+_Regular Partitions of Hypergraphs: Counting Lemmas_ (2007). The normalization of edit
 discrepancy counts six orderings of every edited unordered triple.
 
-The same injection count bounds `editedOn` on any support by `editDiscrepancy3 * |V|³`,
-including empty hosts, via `card_editedOn_le_editDiscrepancy3`.
+The same injection count bounds {forward}`TauCeti.Colored3Graph.editedOn` on any support by
+$`\operatorname{editDiscrepancy3} \cdot |V|^3`, including empty hosts, via
+{forward (full := TauCeti.Colored3Graph.card_editedOn_le_editDiscrepancy3)}`card_editedOn_le_editDiscrepancy3`.
 -/
 
 public section
@@ -99,7 +103,7 @@ theorem card_comap_ne_le (H H' : Colored3Graph κ V) {W : Type*} [Fintype W] :
       simp [he, hc, mul_assoc, mul_left_comm, mul_comm]
 
 /-- The edited triples in any support are bounded by the global edit discrepancy times
-`|V|³`. This converts unordered edits to ordered injective triples, including empty hosts. -/
+$`|V|^3`. This converts unordered edits to ordered injective triples, including empty hosts. -/
 theorem card_editedOn_le_editDiscrepancy3 [DecidableEq κ] (H H' : Colored3Graph κ V)
     (supp : Finset {x : Fin 3 → V // Function.Injective x}) :
     (#(H.editedOn H' supp) : ℝ) ≤
@@ -165,8 +169,9 @@ private theorem abs_inducedCopyCount_sub_le_edits (H H' : Colored3Graph κ V)
         (Fintype.card V : ℝ) ^ (F.k - 3)) := by exact_mod_cast hb
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-/-- Editing a fraction `δ` of ordered host triples changes the induced count by at most
-`k.choose 3 * δ * |V|^k`. This includes empty hosts and patterns with fewer than three vertices. -/
+/-- Editing a fraction $`\delta` of ordered host triples changes the induced count by at most
+$`\binom{k}{3} \cdot \delta \cdot |V|^k`. This includes empty hosts and patterns with fewer than
+three vertices. -/
 theorem inducedCopyCount_edit_transfer (H H' : Colored3Graph κ V)
     (F : FiniteColored3Pattern κ) :
     |(H.inducedCopyCount F : ℝ) - H'.inducedCopyCount F| ≤

@@ -10,56 +10,64 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Infinite
 public import TauCeti.Probability.Process.Array.AldousHoover.Frozen
 import TauCeti.MeasureTheory.Measure.ProductKernel
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aldous–Hoover codings of graphs are graphon samples
 
-A jointly exchangeable Aldous–Hoover coding with values in `Bool` reads off a graph on `ℕ`: the
-pair `{i, j}` is an edge when the coding puts `true` at `(i, j)` or at `(j, i)`, the diagonal being
-ignored. This file identifies the law of that graph with the graphon sampling laws: the graph law
-of a coding is a mixture of joint sampling laws, and every joint sampling law on the unit interval
-is the graph law of a coding.
+A jointly exchangeable Aldous–Hoover coding with values in {name}`Bool` reads off a graph on
+$`\mathbb{N}`: the pair $`\{i, j\}` is an edge when the coding puts {name}`true` at $`(i, j)` or at
+$`(j, i)`, the diagonal being ignored. This file identifies the law of that graph with the graphon
+sampling laws: the graph law of a coding is a mixture of joint sampling laws, and every joint
+sampling law on the unit interval is the graph law of a coding.
 
-For a coding `g : I × I × I → Bool` that ignores its global variable, the two entries at `(i, j)`
-and `(j, i)` read the vertex variables `U i`, `U j` and the one shared cell variable `U {i, j}`.
-Conditionally on the vertex variables, the cells are independent and the pair `{i, j}` is an edge
-with probability
-```text
+For a coding $`g : I \times I \times I \to \mathrm{Bool}` that ignores its global variable, the two
+entries at $`(i, j)` and $`(j, i)` read the vertex variables $`U(i)`, $`U(j)` and the one shared
+cell variable $`U(\{i, j\})`. Conditionally on the vertex variables, the cells are independent and
+the pair $`\{i, j\}` is an edge with probability
+```
 codingGraphon g (x, y) = P(g (x, y, ξ) ∨ g (y, x, ξ)),   ξ uniform on I,
 ```
-at `x = U i`, `y = U j`. This is a graphon on `(I, volume)`, symmetric by construction and with no
-condition on `g` beyond measurability, and the graph read off the coding has the joint sampling law
-`infiniteSampleLaw (codingGraphon g)`.
+at $`x = U(i)`, $`y = U(j)`. This is a graphon on $`(I, \operatorname{volume})`, symmetric by
+construction and with no condition on $`g` beyond measurability, and the graph read off the coding
+has the joint sampling law $`\operatorname{infiniteSampleLaw}(\operatorname{codingGraphon}(g))`.
 
 A coding that does use its global variable is a uniform mixture of the codings obtained by freezing
-that variable (`TauCeti.Probability.AldousHoover.map_jointArray_eq_bind_frozen`), so its graph law
-is the corresponding mixture of joint sampling laws. Conversely every graphon `W` on `(I, volume)`
-has a coding, `graphonCoding W`, which joins two vertices when the cell variable falls below the
-graphon value, and whose coding graphon is `W` itself.
+that variable ({name}`TauCeti.Probability.AldousHoover.map_jointArray_eq_bind_frozen`), so its graph
+law is the corresponding mixture of joint sampling laws. Conversely every graphon $`W` on
+$`(I, \operatorname{volume})` has a coding,
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`graphonCoding W`, which joins two vertices when the
+cell variable falls below the graphon value, and whose coding graphon is $`W` itself.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.codingGraphon` — the graphon of a global-free `Bool`-valued coding.
-* `TauCeti.DenseGraphLimits.graphonCoding` — the threshold coding of a graphon on `(I, volume)`.
+* {forward}`TauCeti.DenseGraphLimits.codingGraphon` — the graphon of a global-free
+  {name}`Bool`-valued coding.
+* {forward}`TauCeti.DenseGraphLimits.graphonCoding` — the threshold coding of a graphon on
+  $`(I, \operatorname{volume})`.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray_snd` — the graph law of a global-free
-  coding is the joint sampling law of its coding graphon.
-* `TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray` — the graph law of any joint coding is
-  the uniform mixture, over the global variable, of the joint sampling laws of the frozen codings.
-* `TauCeti.DenseGraphLimits.measurable_codingGraphon` — the coding graphons of the frozen codings
-  depend jointly measurably on the frozen variable, so they form a measurable family of graphons.
-* `TauCeti.DenseGraphLimits.codingGraphon_graphonCoding` and
-  `TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray_graphonCoding` — every graphon on the
-  unit interval is the coding graphon of its threshold coding, so its joint sampling law is the
-  graph law of a coding.
+* {forward}`TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray_snd` — the graph law of a
+  global-free coding is the joint sampling law of its coding graphon.
+* {forward}`TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray` — the graph law of any joint
+  coding is the uniform mixture, over the global variable, of the joint sampling laws of the frozen
+  codings.
+* {forward}`TauCeti.DenseGraphLimits.measurable_codingGraphon` — the coding graphons of the frozen
+  codings depend jointly measurably on the frozen variable, so they form a measurable family of
+  graphons.
+* {forward}`TauCeti.DenseGraphLimits.codingGraphon_graphonCoding` and
+  {forward}`TauCeti.DenseGraphLimits.graphLawOfArray_map_jointArray_graphonCoding` — every graphon
+  on the unit interval is the coding graphon of its threshold coding, so its joint sampling law is
+  the graph law of a coding.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Sections 5 and 7.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -76,7 +84,7 @@ variable (g : I × I × I → Bool)
 
 /-! ### The coding graphon -/
 
-/-- The cell values at which a coding joins vertices with values `x` and `y`, in either
+/-- The cell values at which a coding joins vertices with values {lean}`x` and {lean}`y`, in either
 orientation. -/
 private def pairCells (x y : I) : Set I :=
   {t | g (x, y, t) = true ∨ g (y, x, t) = true}
@@ -93,10 +101,10 @@ private theorem measurableSet_pairCells (hg : Measurable g) (x y : I) :
     MeasurableSet (pairCells g x y) :=
   measurable_prodMk_left (x := (x, y)) (measurableSet_pairCells_uncurry g hg)
 
-/-- **The graphon of a global-free coding.** For a coding `g` of the cell variable from two vertex
-variables, the value at `(x, y)` is the probability, over a uniform cell variable `t`, that `g`
-joins `x` and `y` in either orientation: `g (x, y, t)` or `g (y, x, t)`. This is the edge
-probability of the graph read off the coding, conditionally on the two vertex variables. -/
+/-- *The graphon of a global-free coding.* For a coding {lean}`g` of the cell variable from two
+vertex variables, the value at $`(x, y)` is the probability, over a uniform cell variable $`t`, that
+{lean}`g` joins $`x` and $`y` in either orientation: $`g(x, y, t)` or $`g(y, x, t)`. This is the
+edge probability of the graph read off the coding, conditionally on the two vertex variables. -/
 def codingGraphon (hg : Measurable g) : Graphon I (volume : Measure I) where
   toFun x y := volume.real (pairCells g x y)
   symm' x y := by rw [pairCells_comm]
@@ -113,9 +121,9 @@ theorem codingGraphon_apply (hg : Measurable g) (x y : I) :
     codingGraphon g hg x y = volume.real {t : I | g (x, y, t) = true ∨ g (y, x, t) = true} :=
   (rfl)
 
-/-- **Coding graphons depend measurably on a parameter.** For a measurable coding `f` with an
-extra parameter `t`, the coding graphon of the frozen coding `(x, y, s) ↦ f (t, x, y, s)` is
-jointly measurable in `t` and its two arguments. -/
+/-- *Coding graphons depend measurably on a parameter.* For a measurable coding {lean}`f` with an
+extra parameter {lean}`t`, the coding graphon of the frozen coding
+$`(x, y, s) \mapsto f (t, x, y, s)` is jointly measurable in {lean}`t` and its two arguments. -/
 theorem measurable_codingGraphon {T : Type*} [MeasurableSpace T] {f : T × I × I × I → Bool}
     (hf : Measurable f) :
     Measurable fun p : T × I × I =>
@@ -129,8 +137,8 @@ theorem measurable_codingGraphon {T : Type*} [MeasurableSpace T] {f : T × I × 
 
 /-! ### The graph read off a coding -/
 
-/-- The graph read off a global-free coding from vertex values `x` and cell values `ξ`: the graph
-of the array `(i, j) ↦ g (x i, x j, ξ {i, j})`. -/
+/-- The graph read off a global-free coding from vertex values {lean}`x` and cell values {lean}`ξ`:
+the graph of the array {lean}`fun (i j : ℕ) => g (x i, x j, ξ s(i, j))`. -/
 private def codingGraph (x : ℕ → I) (ξ : Sym2 ℕ → I) : SimpleGraph ℕ :=
   graphOfArray fun p => g (x p.1, x p.2, ξ s(p.1, p.2))
 
@@ -142,8 +150,9 @@ private theorem measurable_codingGraph (hg : Measurable g) :
     Measurable fun p : (ℕ → I) × (Sym2 ℕ → I) => codingGraph g p.1 p.2 :=
   measurable_graphOfArray.comp <| Measurable.of_eval fun q => by fun_prop
 
-/-- The cells of the window pair `e` that reproduce the pattern `H` there: those at which the
-coding joins the endpoints of `e` if `H` does, and the others if it does not. -/
+/-- The cells of the window pair {lean}`e` that reproduce the pattern {lean}`H` there: those at
+which the coding joins the endpoints of {lean}`e` if {lean}`H` does, and the others if it does not.
+-/
 private def cellTarget {n : ℕ} (y : Fin n → I) (H : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) :
     Set I :=
   open Classical in
@@ -267,9 +276,11 @@ private theorem map_vertex_cell_noiseMeasure :
   rw [noiseMeasure_def, TauCeti.Probability.infinitePi_map_pair_comp _ hcell hdisj,
     Measure.map_infinitePi_infinitePi_of_inj hvertex]
 
-/-- **The graph law of a global-free coding is a joint sampling law.** The graph read off the joint
-Aldous–Hoover coding `(i, j) ↦ g (U i, U j, U {i, j})`, which ignores the global variable, has the
-law of the infinite `W`-random graph for the coding graphon `W = codingGraphon g`. -/
+/-- *The graph law of a global-free coding is a joint sampling law.* The graph read off the joint
+Aldous–Hoover coding $`(i, j) \mapsto g(U(i), U(j), U(\{i, j\}))`, which ignores the global
+variable, has the law of the infinite $`W`-random graph for the coding graphon
+$`W = \operatorname{codingGraphon}(g)`.
+-/
 theorem graphLawOfArray_map_jointArray_snd (hg : Measurable g) :
     graphLawOfArray ((noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray (fun q => g q.2) p u) =
       infiniteSampleLaw (codingGraphon g hg) := by
@@ -310,10 +321,10 @@ theorem graphLawOfArray_map_jointArray_snd (hg : Measurable g) :
     ← ofReal_integral_eq_lintegral_ofReal (integrable_sampleIntegrand _ H)
       (Filter.Eventually.of_forall (sampleIntegrand_nonneg _ H)), sampleMass_def]
 
-/-- **The graph law of a joint coding is a mixture of joint sampling laws.** The graph read off the
-joint Aldous–Hoover coding `(i, j) ↦ f (U, U i, U j, U {i, j})` has the law obtained by averaging,
-over a uniform value `t` of the global variable, the joint sampling law of the coding graphon of
-the frozen coding `(x, y, s) ↦ f (t, x, y, s)`. -/
+/-- *The graph law of a joint coding is a mixture of joint sampling laws.* The graph read off the
+joint Aldous–Hoover coding $`(i, j) \mapsto f(U, U(i), U(j), U(\{i, j\}))` has the law obtained by
+averaging, over a uniform value $`t` of the global variable, the joint sampling law of the coding
+graphon of the frozen coding $`(x, y, s) \mapsto f (t, x, y, s)`. -/
 theorem graphLawOfArray_map_jointArray {f : I × I × I × I → Bool} (hf : Measurable f) :
     graphLawOfArray ((noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray f p u) =
       (volume : Measure I).bind fun t =>
@@ -328,12 +339,12 @@ theorem graphLawOfArray_map_jointArray {f : I × I × I × I → Bool} (hf : Mea
 
 /-! ### The threshold coding of a graphon -/
 
-/-- **The threshold coding of a graphon on the unit interval.** The coding joins two vertices with
-values `x` and `y` when the cell variable falls below the graphon value `W x y`. -/
+/-- *The threshold coding of a graphon on the unit interval.* The coding joins two vertices with
+values $`x` and $`y` when the cell variable falls below the graphon value $`W(x, y)`. -/
 def graphonCoding (W : Graphon I (volume : Measure I)) : I × I × I → Bool :=
   fun q => decide (q.2.2 < ⟨W q.1 q.2.1, W.mem_Icc q.1 q.2.1⟩)
 
-/-- The threshold coding is `true` exactly below the graphon value. -/
+/-- The threshold coding is {name}`true` exactly below the graphon value. -/
 @[simp]
 theorem graphonCoding_apply (W : Graphon I (volume : Measure I)) (x y t : I) :
     graphonCoding W (x, y, t) = decide ((t : ℝ) < W x y) :=
@@ -350,8 +361,8 @@ theorem measurable_graphonCoding (W : Graphon I (volume : Measure I)) :
   exact measurableSet_lt (by fun_prop)
     (W.measurable.comp (measurable_fst.prodMk measurable_snd.fst))
 
-/-- **Every graphon on the unit interval is a coding graphon:** the coding graphon of the
-threshold coding of `W` is `W`. -/
+/-- *Every graphon on the unit interval is a coding graphon:* the coding graphon of the
+threshold coding of {lean}`W` is {lean}`W`. -/
 @[simp]
 theorem codingGraphon_graphonCoding (W : Graphon I (volume : Measure I)) :
     codingGraphon (graphonCoding W) (measurable_graphonCoding W) = W := by
@@ -363,8 +374,8 @@ theorem codingGraphon_graphonCoding (W : Graphon I (volume : Measure I)) :
   rw [codingGraphon_apply, hcells, measureReal_def, volume_Iio,
     ENNReal.toReal_ofReal (W.nonneg x y)]
 
-/-- **Every joint sampling law on the unit interval is the graph law of a coding:** the graph read
-off the threshold coding of `W` has the law of the infinite `W`-random graph. -/
+/-- *Every joint sampling law on the unit interval is the graph law of a coding:* the graph read
+off the threshold coding of {lean}`W` has the law of the infinite {lean}`W`-random graph. -/
 theorem graphLawOfArray_map_jointArray_graphonCoding (W : Graphon I (volume : Measure I)) :
     graphLawOfArray ((noiseMeasure Unit (Sym2 ℕ)).map
         fun u p => jointArray (fun q => graphonCoding W q.2) p u) =

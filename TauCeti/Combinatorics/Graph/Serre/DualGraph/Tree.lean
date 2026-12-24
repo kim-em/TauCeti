@@ -9,38 +9,43 @@ public import TauCeti.Combinatorics.Graph.Serre.DualGraph.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Flag
 import Mathlib.Algebra.Group.Indicator
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph dual to the pattern of a map to a tree is a tree
 
-Let `Γ` be a simple graph, `Δ` a tree and `f` a map from the vertices of `Γ` to the vertices of
-`Δ`, and consider the graph `SerreGraph.dualGraph Γ Δ f` dual to the pattern of `f`, whose
-vertices are the components of the complement of the pattern and whose darts are its tracks.
+Let $`\Gamma` be a simple graph, $`\Delta` a tree and $`f` a map from the vertices of $`\Gamma` to
+the vertices of $`\Delta`, and consider the graph
+{forward_lean (ns := TauCeti.SerreGraph.DualDart)}`SerreGraph.dualGraph Γ Δ f` dual to the pattern
+of $`f`, whose vertices are the components of the complement of the pattern and whose darts are its
+tracks.
 
-When the flag complex of `Γ` is connected and has trivial first cohomology with coefficients in
-`ℤ/2`, every track separates the two-skeleton of the complex, so every edge separates the dual
-graph, and Dunwoody concludes that the dual graph is a tree. Here the cochain counting the
-crossings of the edges of `Γ` with a track is a cocycle, and a primitive of it colours the places
-so that the colour changes across the track and nowhere else: the track separates the component
-of the two-skeleton containing it. Since the tracks of a map to a tree are two-sided, the signed
-count of crossings is a cocycle with coefficients in any abelian group, and trivial first
-cohomology with coefficients in any nontrivial abelian group, such as `ℤ`, suffices. The argument
-only uses the paths of `Δ` between the images of adjacent vertices of `Γ`: it applies when `Δ` is
-acyclic and these images are joined.
+When the flag complex of $`\Gamma` is connected and has trivial first cohomology with coefficients
+in $`\mathbb{Z}/2`, every track separates the two-skeleton of the complex, so every edge separates
+the dual graph, and Dunwoody concludes that the dual graph is a tree. Here the cochain counting the
+crossings of the edges of $`\Gamma` with a track is a cocycle, and a primitive of it colours the
+places so that the colour changes across the track and nowhere else: the track separates the
+component of the two-skeleton containing it. Since the tracks of a map to a tree are two-sided, the
+signed count of crossings is a cocycle with coefficients in any abelian group, and trivial first
+cohomology with coefficients in any nontrivial abelian group, such as $`\mathbb{Z}`, suffices. The
+argument only uses the paths of $`\Delta` between the images of adjacent vertices of $`\Gamma`: it
+applies when $`\Delta` is acyclic and these images are joined.
 
 ## Main results
 
-* `TauCeti.SerreGraph.isAcyclic_dualGraph`, `TauCeti.SerreGraph.isTree_dualGraph`: the dual graph
-  is acyclic when `Δ` is acyclic, the images of adjacent vertices of `Γ` are joined in `Δ` and the
-  flag complex of `Γ` has trivial first cohomology with coefficients in a nontrivial abelian
-  group, and a tree when moreover `Γ` is connected.
+* {forward}`TauCeti.SerreGraph.isAcyclic_dualGraph`, {forward}`TauCeti.SerreGraph.isTree_dualGraph`:
+  the dual graph is acyclic when $`\Delta` is acyclic, the images of adjacent vertices of $`\Gamma`
+  are joined in $`\Delta` and the flag complex of $`\Gamma` has trivial first cohomology with
+  coefficients in a nontrivial abelian group, and a tree when moreover $`\Gamma` is connected.
 
 ## References
 
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457: §2 (the cocycle of a track) and the construction of the dual tree in the proof of
   Theorem 5.1.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), proof of
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), proof of
   Proposition 2.24.
 -/
 
@@ -54,22 +59,24 @@ namespace SerreGraph
 
 variable {V : Type w} {Γ : SimpleGraph V} {Δ : SerreGraph.{u, v}} {f : V → Δ.V}
 
-/-- The edge `(a, b)` of `Γ` has a crossing on the dart `s` of the dual graph whose dart of `Δ` is
-crossed from `f a` to `x`, in the sense of `Δ.Crosses`. When `Δ` is acyclic and `x` lies between
-`f a` and `f b`, so that the darts crossed from `f a` to `x` are those of the segment of the
-geodesic from `f a` to `f b` before `x`, this says that the track of `s` meets the edge between `a`
-and the region over `x`. -/
+/-- The edge $`(a, b)` of {lean}`Γ` has a crossing on the dart {lean}`s` of the dual graph whose
+dart of {lean}`Δ` is crossed from {lean}`f a` to {lean}`x`, in the sense of {lean}`Δ.Crosses`. When
+{lean}`Δ` is acyclic and {lean}`x` lies between {lean}`f a` and {lean}`f b`, so that the darts
+crossed from {lean}`f a` to {lean}`x` are those of the segment of the geodesic from {lean}`f a` to
+{lean}`f b` before {lean}`x`, this says that the track of {lean}`s` meets the edge between {lean}`a`
+and the region over {lean}`x`. -/
 private def TrackBefore (s : (dualGraph Γ Δ f).E) (a b : V) (x : Δ.V) : Prop :=
   ∃ q : DualDart Γ Δ f, q.fst = a ∧ q.snd = b ∧ Δ.Crosses (f a) x q.dart ∧ q.toDart = s
 
-/-- Two crossings of the same oriented edge of `Γ` on the same dart of the dual graph are equal:
-they lie over the same dart of `Δ`. -/
+/-- Two crossings of the same oriented edge of {lean}`Γ` on the same dart of the dual graph are
+equal: they lie over the same dart of {lean}`Δ`. -/
 private theorem DualDart.eq_of_fst_eq_of_snd_eq_of_toDart_eq {q q' : DualDart Γ Δ f}
     (hf : q.fst = q'.fst) (hs : q.snd = q'.snd) (h : q.toDart = q'.toDart) : q = q' :=
   DualDart.ext hf hs (by simpa using congrArg (dualGraphHom Γ Δ f).mapE h)
 
-/-- The crossing of `(a, b)` on `s` before `x` and the crossing of `(b, a)` on `rev s` before `x`
-cannot both exist: the reverse of the second would be the first, crossed after `x`. -/
+/-- The crossing of $`(a, b)` on {lean}`s` before {lean}`x` and the crossing of $`(b, a)` on
+{forward_lean}`rev s` before {lean}`x` cannot both exist: the reverse of the second would be the
+first, crossed after {lean}`x`. -/
 private theorem not_trackBefore_and_trackBefore {s : (dualGraph Γ Δ f).E} {a b : V} {x : Δ.V} :
     ¬(TrackBefore s a b x ∧ TrackBefore ((dualGraph Γ Δ f).rev s) b a x) := by
   rintro ⟨⟨q, rfl, rfl, hq, rfl⟩, ⟨q', hb, ha, hq', hs⟩⟩
@@ -80,8 +87,9 @@ private theorem not_trackBefore_and_trackBefore {s : (dualGraph Γ Δ f).E} {a b
   rw [DualDart.reverse_dart] at hq
   exact hq.not_crosses_right (crosses_rev.mpr hq')
 
-/-- Splitting the edge `(a, b)` at a vertex `x` between `f a` and `f b`: its crossing on `s` lies
-before `x`, or its reverse is the crossing of `(b, a)` on `rev s` before `x`. -/
+/-- Splitting the edge $`(a, b)` at a vertex {lean}`x` between {lean}`f a` and {lean}`f b`: its
+crossing on {lean}`s` lies before {lean}`x`, or its reverse is the crossing of $`(b, a)` on
+{forward_lean}`rev s` before {lean}`x`. -/
 private theorem trackBefore_iff (hΔ : Δ.IsAcyclic) {s : (dualGraph Γ Δ f).E} {a b : V} {x : Δ.V}
     (hx : Δ.IsBetween (f a) x (f b)) : TrackBefore s a b (f b) ↔
       TrackBefore s a b x ∨ TrackBefore ((dualGraph Γ Δ f).rev s) b a x := by
@@ -98,9 +106,10 @@ private theorem trackBefore_iff (hΔ : Δ.IsAcyclic) {s : (dualGraph Γ Δ f).E}
         exact q.crosses
       · rw [← dualGraph_rev_toDart, hs, rev_rev]
 
-/-- Along two sides `(a, b)` and `(a, c)` of a triangle of `Γ` (or twice the same side), a track
-met along `(a, b)` before a vertex `x` is also met along `(a, c)` before `x`, as soon as `x` lies
-between `f a` and `f c`; no betweenness is required on the side of `(a, b)`. -/
+/-- Along two sides $`(a, b)` and $`(a, c)` of a triangle of {lean}`Γ` (or twice the same side), a
+track met along $`(a, b)` before a vertex {lean}`x` is also met along $`(a, c)` before {lean}`x`, as
+soon as {lean}`x` lies between {lean}`f a` and {lean}`f c`; no betweenness is required on the side
+of $`(a, b)`. -/
 private theorem TrackBefore.of_isBetween {s : (dualGraph Γ Δ f).E} {a b c : V} {x : Δ.V}
     (h : TrackBefore s a b x) (hac : a = c ∨ Γ.Adj a c) (hbc : b = c ∨ Γ.Adj b c)
     (hx : Δ.IsBetween (f a) x (f c)) : TrackBefore s a c x := by
@@ -113,8 +122,8 @@ private theorem TrackBefore.of_isBetween {s : (dualGraph Γ Δ f).E} {a b c : V}
   have hl : q.Linked q' := DualDart.linked_iff.mpr ⟨rfl, .inl rfl, hbc, .inl rfl⟩
   exact ⟨q', rfl, rfl, hq, hl.toDart_eq.symm⟩
 
-/-- Before the target of the dart of a crossing `q`, the edge of `q` meets the tracks it meets
-before the source of that dart, and the track of `q`. -/
+/-- Before the target of the dart of a crossing {lean}`q`, the edge of {lean}`q` meets the tracks it
+meets before the source of that dart, and the track of {lean}`q`. -/
 private theorem trackBefore_tgt_iff (hΔ : Δ.IsAcyclic) (q : DualDart Γ Δ f)
     {s : (dualGraph Γ Δ f).E} : TrackBefore s q.fst q.snd (Δ.tgt q.dart) ↔
       TrackBefore s q.fst q.snd (Δ.src q.dart) ∨ s = q.toDart := by
@@ -132,7 +141,7 @@ private theorem trackBefore_tgt_iff (hΔ : Δ.IsAcyclic) (q : DualDart Γ Δ f)
   · rintro (⟨q', ha, hb, h, hs⟩ | rfl)
     exacts [⟨q', ha, hb, .inl h, hs⟩, ⟨q, rfl, rfl, .inr rfl, rfl⟩]
 
-/-- The track of a crossing `q` is not met along its edge before the source of its dart. -/
+/-- The track of a crossing {lean}`q` is not met along its edge before the source of its dart. -/
 private theorem not_trackBefore_src (q : DualDart Γ Δ f) :
     ¬TrackBefore q.toDart q.fst q.snd (Δ.src q.dart) := by
   rintro ⟨q', ha, hb, hq', hs⟩
@@ -148,18 +157,19 @@ section Cochain
 
 variable {A : Type*} [AddCommGroup A]
 
-/-- The signed number of crossings of the edge `(a, b)` with the track of the dart `t` of the dual
-graph over darts of `Δ` crossed from `f a` to `x`: `a₀` for a crossing on `t`, `-a₀` for one on
-the reverse of `t`. When `Δ` is acyclic and `x` lies between `f a` and `f b`, it counts the
-crossings between `a` and the region over `x`. It is the indicator of the set of darts whose
-tracks are met, at `t` minus at the reverse of `t`. -/
+/-- The signed number of crossings of the edge $`(a, b)` with the track of the dart {lean}`t` of the
+dual graph over darts of {lean}`Δ` crossed from {lean}`f a` to {lean}`x`: {lean}`a₀` for a crossing
+on {lean}`t`, $`-a_0` for one on the reverse of {lean}`t`. When {lean}`Δ` is acyclic and {lean}`x`
+lies between {lean}`f a` and {lean}`f b`, it counts the crossings between {lean}`a` and the region
+over {lean}`x`. It is the indicator of the set of darts whose tracks are met, at {lean}`t` minus at
+the reverse of {lean}`t`. -/
 private noncomputable def trackCount (a₀ : A) (t : (dualGraph Γ Δ f).E) (a b : V) (x : Δ.V) : A :=
   {s | TrackBefore s a b x}.indicator (fun _ => a₀) t -
     {s | TrackBefore s a b x}.indicator (fun _ => a₀) ((dualGraph Γ Δ f).rev t)
 
 variable (a₀ : A) (t : (dualGraph Γ Δ f).E)
 
-/-- Splitting the count of an edge `(a, b)` at a vertex between `f a` and `f b`. -/
+/-- Splitting the count of an edge $`(a, b)` at a vertex between {lean}`f a` and {lean}`f b`. -/
 private theorem trackCount_eq_sub (hΔ : Δ.IsAcyclic) {a b : V} {x : Δ.V}
     (hx : Δ.IsBetween (f a) x (f b)) :
     trackCount a₀ t a b (f b) = trackCount a₀ t a b x - trackCount a₀ t b a x := by
@@ -177,8 +187,8 @@ private theorem trackCount_eq_sub (hΔ : Δ.IsAcyclic) {a b : V} {x : Δ.V}
   simp only [trackCount, h, Set.indicator_union_of_disjoint hd, hT, rev_rev, T]
   abel
 
-/-- Along two sides `(a, b)` and `(a, c)` of a triangle (or twice the same side) the counts before
-a vertex between `f a` and both `f b` and `f c` agree. -/
+/-- Along two sides $`(a, b)` and $`(a, c)` of a triangle (or twice the same side) the counts before
+a vertex between {lean}`f a` and both {lean}`f b` and {lean}`f c` agree. -/
 private theorem trackCount_eq_of_isBetween {a b c : V} {x : Δ.V} (hab : a = b ∨ Γ.Adj a b)
     (hac : a = c ∨ Γ.Adj a c) (hbc : b = c ∨ Γ.Adj b c) (hxb : Δ.IsBetween (f a) x (f b))
     (hxc : Δ.IsBetween (f a) x (f c)) : trackCount a₀ t a b x = trackCount a₀ t a c x := by
@@ -186,8 +196,9 @@ private theorem trackCount_eq_of_isBetween {a b c : V} {x : Δ.V} (hab : a = b �
     ⟨fun h => h.of_isBetween hac hbc hxc, fun h => h.of_isBetween hab (hbc.imp Eq.symm .symm) hxb⟩
   simp [trackCount, key]
 
-/-- Crossing the dart of a crossing `q` changes the count along its edge by `a₀` if `q` lies on
-`t`, by `-a₀` if it lies on the reverse of `t`, and not at all otherwise. -/
+/-- Crossing the dart of a crossing {lean}`q` changes the count along its edge by {lean}`a₀` if
+{lean}`q` lies on {lean}`t`, by $`-a_0` if it lies on the reverse of {lean}`t`, and not at all
+otherwise. -/
 private theorem trackCount_tgt (hΔ : Δ.IsAcyclic) (q : DualDart Γ Δ f) :
     trackCount a₀ t q.fst q.snd (Δ.tgt q.dart) = trackCount a₀ t q.fst q.snd (Δ.src q.dart) +
       (({q.toDart} : Set _).indicator (fun _ => a₀) t -
@@ -200,8 +211,8 @@ private theorem trackCount_tgt (hΔ : Δ.IsAcyclic) (q : DualDart Γ Δ f) :
   simp only [trackCount, h, Set.indicator_union_of_disjoint hd]
   abel
 
-/-- The counts along the edges of `Γ` form a one-cochain of its flag complex: reversing an edge
-changes the sign of its count. -/
+/-- The counts along the edges of {lean}`Γ` form a one-cochain of its flag complex: reversing an
+edge changes the sign of its count. -/
 private theorem trackCount_swap (hΔ : Δ.IsAcyclic) {a b : V} (hab : Nonempty (Δ.Path (f a) (f b))) :
     trackCount a₀ t b a (f a) = -trackCount a₀ t a b (f b) := by
   have h := trackCount_eq_sub a₀ t hΔ (isBetween_left hab)
@@ -209,8 +220,8 @@ private theorem trackCount_swap (hΔ : Δ.IsAcyclic) {a b : V} (hab : Nonempty (
   have h0 : trackCount a₀ t a b (f a) = 0 := by simp [trackCount, not_trackBefore_self]
   rw [h, h0, zero_sub, neg_neg]
 
-/-- The cochain of the counts is a cocycle: on a triangle of `Γ`, the counts along two sides add
-up to the count along the third side. -/
+/-- The cochain of the counts is a cocycle: on a triangle of {lean}`Γ`, the counts along two sides
+add up to the count along the third side. -/
 private theorem trackCount_add (hΔ : Δ.IsAcyclic) {a b c : V}
     (hab' : Nonempty (Δ.Path (f a) (f b))) (hac' : Nonempty (Δ.Path (f a) (f c)))
     (hab : Γ.Adj a b) (hbc : Γ.Adj b c) (hac : Γ.Adj a c) :
@@ -225,13 +236,13 @@ private theorem trackCount_add (hΔ : Δ.IsAcyclic) {a b c : V}
       h₃.symm]
   abel
 
-/-- The colour of a place: the value of `c` at its first end plus the count of its edge before
-its vertex of `Δ`. -/
+/-- The colour of a place: the value of {lean}`c` at its first end plus the count of its edge before
+its vertex of {lean}`Δ`. -/
 private noncomputable def placeColour (c : V → A) (p : DualPlace Γ Δ f) : A :=
   c p.fst + trackCount a₀ t p.fst p.snd p.pt
 
-/-- When `c` is a primitive of the cochain of the track, exchanging the ends of a place does not
-change its colour. -/
+/-- When {lean}`c` is a primitive of the cochain of the track, exchanging the ends of a place does
+not change its colour. -/
 private theorem placeColour_swap (hΔ : Δ.IsAcyclic) {c : V → A}
     (hc : ∀ a b, Γ.Adj a b → trackCount a₀ t a b (f b) = c b - c a) (p : DualPlace Γ Δ f) :
     placeColour a₀ t c p.swap = placeColour a₀ t c p := by
@@ -240,8 +251,8 @@ private theorem placeColour_swap (hΔ : Δ.IsAcyclic) {c : V → A}
   rw [add_comm (c a)]
   exact sub_eq_sub_iff_add_eq_add.mp ((hc a b hab).symm.trans (trackCount_eq_sub a₀ t hΔ hx))
 
-/-- Two places over the same vertex of `Δ` with the same first end and equal or adjacent second
-ends have the same colour. -/
+/-- Two places over the same vertex of {lean}`Δ` with the same first end and equal or adjacent
+second ends have the same colour. -/
 private theorem placeColour_eq_of_fst_eq_of_pt_eq_of_snd_eq_or_adj (c : V → A)
     {p q : DualPlace Γ Δ f} (h₁ : p.fst = q.fst) (h₂ : p.pt = q.pt)
     (h₃ : p.snd = q.snd ∨ Γ.Adj p.snd q.snd) :
@@ -279,8 +290,8 @@ private noncomputable def vertexColour (hΔ : Δ.IsAcyclic) {c : V → A}
     vertexColour a₀ t hΔ hc p.toVertex = placeColour a₀ t c p :=
   DualPlace.liftVertex_toVertex _ _ p
 
-/-- Across a crossing `q` the colour changes by `a₀` if `q` lies on `t`, by `-a₀` if it lies on
-the reverse of `t`, and not at all otherwise. -/
+/-- Across a crossing {lean}`q` the colour changes by {lean}`a₀` if {lean}`q` lies on {lean}`t`, by
+$`-a_0` if it lies on the reverse of {lean}`t`, and not at all otherwise. -/
 private theorem placeColour_reverse_srcPlace (hΔ : Δ.IsAcyclic) {c : V → A}
     (hc : ∀ a b, Γ.Adj a b → trackCount a₀ t a b (f b) = c b - c a) (q : DualDart Γ Δ f) :
     placeColour a₀ t c q.reverse.srcPlace = placeColour a₀ t c q.srcPlace +
@@ -292,9 +303,9 @@ private theorem placeColour_reverse_srcPlace (hΔ : Δ.IsAcyclic) {c : V → A}
     DualDart.reverse_snd, DualDart.reverse_dart, src_rev, trackCount_tgt a₀ t hΔ q]
   abel
 
-/-- If the cochain of the track of `t` has a primitive `c`, then every path of the dual graph from
-the target of `t` back to its source passes through `t` or its reverse: the colour of the places
-changes across the track of `t`, and nowhere else. -/
+/-- If the cochain of the track of {lean}`t` has a primitive {lean}`c`, then every path of the dual
+graph from the target of {lean}`t` back to its source passes through {lean}`t` or its reverse: the
+colour of the places changes across the track of {lean}`t`, and nowhere else. -/
 private theorem mem_or_rev_mem_darts_of_primitive (hΔ : Δ.IsAcyclic) (ha₀ : a₀ ≠ 0) {c : V → A}
     (hc : ∀ a b, Γ.Adj a b → trackCount a₀ t a b (f b) = c b - c a)
     (P : (dualGraph Γ Δ f).Path ((dualGraph Γ Δ f).tgt t) ((dualGraph Γ Δ f).src t)) :
@@ -328,8 +339,9 @@ private theorem mem_or_rev_mem_darts_of_primitive (hΔ : Δ.IsAcyclic) (ha₀ : 
 end Cochain
 
 /-- The graph dual to the pattern of a map to an acyclic graph is acyclic when the images of
-adjacent vertices of `Γ` are joined and the flag complex of `Γ` has trivial first cohomology with
-coefficients in some nontrivial abelian group `A`, such as `ℤ/2` (as in Dunwoody) or `ℤ`. -/
+adjacent vertices of {lean}`Γ` are joined and the flag complex of {lean}`Γ` has trivial first
+cohomology with coefficients in some nontrivial abelian group {lean}`A`, such as $`\mathbb{Z}/2` (as
+in Dunwoody) or $`\mathbb{Z}`. -/
 theorem isAcyclic_dualGraph {A : Type*} [AddCommGroup A] [Nontrivial A] (hΔ : Δ.IsAcyclic)
     (hf : ∀ ⦃a b⦄, Γ.Adj a b → Nonempty (Δ.Path (f a) (f b)))
     (hac : Γ.HasTrivialFlagFirstCohomology A) : (dualGraph Γ Δ f).IsAcyclic := by
@@ -341,10 +353,11 @@ theorem isAcyclic_dualGraph {A : Type*} [AddCommGroup A] [Nontrivial A] (hΔ : �
     fun _ _ _ h₁ h₂ h₃ => trackCount_add a₀ t hΔ (hf h₁) (hf h₃) h₁ h₂ h₃
   exact mem_or_rev_mem_darts_of_primitive a₀ t hΔ ha₀ hc P
 
-/-- **The dual graph is a tree** (Dunwoody). If `Γ` is a connected graph whose flag complex has
-trivial first cohomology with coefficients in a nontrivial abelian group `A`, such as `ℤ/2`, and
-`f` maps adjacent vertices of `Γ` to vertices joined in an acyclic graph `Δ` (for instance, `Δ` is
-a tree), then the graph dual to the pattern of `f` is a tree. -/
+/-- *The dual graph is a tree* (Dunwoody). If {lean}`Γ` is a connected graph whose flag complex has
+trivial first cohomology with coefficients in a nontrivial abelian group {lean}`A`, such as
+$`\mathbb{Z}/2`, and {lean}`f` maps adjacent vertices of {lean}`Γ` to vertices joined in an acyclic
+graph {lean}`Δ` (for instance, {lean}`Δ` is a tree), then the graph dual to the pattern of {lean}`f`
+is a tree. -/
 theorem isTree_dualGraph {A : Type*} [AddCommGroup A] [Nontrivial A] (hΔ : Δ.IsAcyclic)
     (hf : ∀ ⦃a b⦄, Γ.Adj a b → Nonempty (Δ.Path (f a) (f b))) (hΓ : Γ.Connected)
     (hac : Γ.HasTrivialFlagFirstCohomology A) : (dualGraph Γ Δ f).IsTree :=

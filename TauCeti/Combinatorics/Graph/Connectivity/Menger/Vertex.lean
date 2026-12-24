@@ -10,70 +10,74 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Separator
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Network.Menger.Vertex
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for vertex-disjoint paths in multigraphs
 
-Let `G : Graph α β` be a multigraph and let `s ≠ t` be points that no edge of `G` joins. Two walks
-of `G` from `s` to `t` are *internally disjoint* when they share no vertex other than `s` and `t`.
-A *vertex separator* is a set `X` of actual vertices, avoiding `s` and `t`, such that `s` and `t`
-are not reachable in `G.deleteVerts X`. With a capacity `c v : ℕ` on every vertex, a *packing* is a
-finite indexed family of `s`–`t` paths, repetitions allowed, in which every vertex `v` other than
-`s` and `t` lies on at most `c v` members, and the weight of a vertex separator `X` is
-`∑ v ∈ X, c v`.
+Let $`G : \operatorname{Graph}(\alpha, \beta)` be a multigraph and let $`s \ne t` be points that no
+edge of $`G` joins. Two walks of $`G` from $`s` to $`t` are _internally disjoint_ when they share no
+vertex other than $`s` and $`t`. A _vertex separator_ is a set $`X` of actual vertices, avoiding
+$`s` and $`t`, such that $`s` and $`t` are not reachable in {name}`Graph.deleteVerts` of $`G` and
+$`X`. With a capacity $`c v : \mathbb{N}` on every vertex, a _packing_ is a finite indexed family of
+$`s`–$`t` paths, repetitions allowed, in which every vertex $`v` other than $`s` and $`t` lies on at
+most $`c(v)` members, and the weight of a vertex separator $`X` is $`\sum_{v \in X} c(v)`.
 
 This file proves the local vertex form of Menger's theorem for multigraphs with finitely many
-actual vertices: the largest number of pairwise internally disjoint `s`–`t` paths equals the least
+actual vertices: the largest number of pairwise internally disjoint $`s`–$`t` paths equals the least
 size of a vertex separator. More generally, the largest packing has as many members as the least
 weight of a vertex separator. The edge set may be infinite: loops and parallel edges change
 neither side, since the statements concern only the vertices that walks visit. Weak duality needs
-no finiteness: each member of a packing visits a vertex of the separator other than `s` and `t`.
-Without the hypothesis that no edge joins `s` and `t`, no vertex separator exists, and a single
-edge from `s` to `t` could be repeated arbitrarily often in a packing.
+no finiteness: each member of a packing visits a vertex of the separator other than $`s` and $`t`.
+Without the hypothesis that no edge joins $`s` and $`t`, no vertex separator exists, and a single
+edge from $`s` to $`t` could be repeated arbitrarily often in a packing.
 
 ## Main results
 
-* `Graph.card_le_sum_of_isVertexSeparator`: **weak duality** for vertex-capacitated
+* {forward}`Graph.card_le_sum_of_isVertexSeparator`: *weak duality* for vertex-capacitated
   packings.
-* `Graph.exists_paths_vertexSeparator_sum_eq`: **vertex-capacitated Menger's theorem**, a packing
-  and a vertex separator of equal size and weight.
-* `Graph.card_le_encard_of_isVertexSeparator`: weak duality for families of pairwise
+* {forward}`Graph.exists_paths_vertexSeparator_sum_eq`: *vertex-capacitated Menger's theorem*, a
+  packing and a vertex separator of equal size and weight.
+* {forward}`Graph.card_le_encard_of_isVertexSeparator`: weak duality for families of pairwise
   internally disjoint walks.
-* `Graph.exists_paths_vertexSeparator_card_eq`: **Menger's theorem** for internally
+* {forward}`Graph.exists_paths_vertexSeparator_card_eq`: *Menger's theorem* for internally
   vertex-disjoint paths in a multigraph, in witness form.
-* `Graph.forall_reachable_deleteVerts_iff_exists_paths`: its predicate form: `s` and `t` stay
-  reachable after deleting any fewer than `k` vertices other than `s` and `t` exactly when there
-  are `k` pairwise internally disjoint `s`–`t` paths.
+* {forward}`Graph.forall_reachable_deleteVerts_iff_exists_paths`: its predicate form: $`s` and $`t`
+  stay reachable after deleting any fewer than $`k` vertices other than $`s` and $`t` exactly when
+  there are $`k` pairwise internally disjoint $`s`–$`t` paths.
 
-* `Graph.isVertexReachable_iff_exists_paths`: the same equivalence stated through the
-  vertex-reachability predicate of the underlying simple graph, for arbitrary actual vertices `s`
-  and `t`.
-* `Graph.isVertexConnected_iff_forall_exists_paths`: the **global form of Menger's theorem**: a
-  multigraph with finitely many actual vertices, more than `k` of them, is `k`-vertex-connected
-  exactly when every two distinct actual vertices, adjacent or not, are joined by `k` distinct
+* {forward}`Graph.isVertexReachable_iff_exists_paths`: the same equivalence stated through the
+  vertex-reachability predicate of the underlying simple graph, for arbitrary actual vertices $`s`
+  and $`t`.
+* {forward}`Graph.isVertexConnected_iff_forall_exists_paths`: the *global form of Menger's theorem*:
+  a multigraph with finitely many actual vertices, more than $`k` of them, is $`k`-vertex-connected
+  exactly when every two distinct actual vertices, adjacent or not, are joined by $`k` distinct
   internally disjoint paths.
 
 ## Implementation notes
 
 Attainment is transported from the corresponding theorems for directed walks of an arrow family
-(`TauCeti.exists_paths_vertexSeparator_sum_eq` and `TauCeti.exists_paths_vertexSeparator_card_eq`)
-applied to the bidirected arrow family `Graph.BidirectedHom G` on the actual vertices of `G`. Its
-directed walks are the walks of `G` with the same vertex sequences
-(`Graph.Walk.bidirectedEquiv`), it has no arrow from `s` to `t` exactly when no edge joins them, and
-reachability avoiding a vertex set is reachability after deleting it
-(`Graph.reachableAvoiding_bidirectedHom_iff`). The directed theorems allow infinite arrow types,
-so no finiteness of the edge set is needed.
+({name}`TauCeti.exists_paths_vertexSeparator_sum_eq` and
+{name}`TauCeti.exists_paths_vertexSeparator_card_eq`) applied to the bidirected arrow family
+{forward_lean}`Graph.BidirectedHom G` on the actual vertices of $`G`. Its directed walks are the
+walks of $`G` with the same vertex sequences ({name}`Graph.Walk.bidirectedEquiv`), it has no arrow
+from $`s` to $`t` exactly when no edge joins them, and reachability avoiding a vertex set is
+reachability after deleting it ({name}`Graph.reachableAvoiding_bidirectedHom_iff`). The directed
+theorems allow infinite arrow types, so no finiteness of the edge set is needed.
 
-The global form is inherited from `SimpleGraph.isVertexConnected_iff_forall_exists_paths` for the
-underlying simple graph `G.toSimpleGraph`, which defines vertex connectivity. Its paths are lifted
-to `G` by choosing an actual edge for each adjacency (`SimpleGraph.Walk.liftToGraph`); the lift
-keeps vertex sequences, so it is injective and preserves internal disjointness. For adjacent
-vertices this avoids counting the possibly infinitely many parallel edges joining them.
+The global form is inherited from {name}`SimpleGraph.isVertexConnected_iff_forall_exists_paths` for
+the underlying simple graph {name}`Graph.toSimpleGraph` of $`G`, which defines vertex connectivity.
+Its paths are lifted to $`G` by choosing an actual edge for each adjacency
+({name}`SimpleGraph.Walk.liftToGraph`); the lift keeps vertex sequences, so it is injective and
+preserves internal disjointness. For adjacent vertices this avoids counting the possibly infinitely
+many parallel edges joining them.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -89,10 +93,10 @@ variable {α : Type u} {β : Type v} {G : Graph α β} {s t : α}
 
 /-! ### Weak duality -/
 
-/-- **Weak duality for vertex-capacitated packings.** A family of `s`–`t` walks, from an actual
-vertex `s`, in which every vertex `v` other than `s` and `t` lies on at most `c v` members has at
-most `∑ v ∈ X, c v` members, for every set `X` of vertices avoiding `s` and `t` whose deletion
-leaves `s` and `t` unreachable. -/
+/-- *Weak duality for vertex-capacitated packings.* A family of {lean}`s`–{lean}`t` walks, from an
+actual vertex {lean}`s`, in which every vertex $`v` other than {lean}`s` and {lean}`t` lies on at
+most $`c(v)` members has at most {lean}`∑ v ∈ X, c v` members, for every set {lean}`X` of vertices
+avoiding {lean}`s` and {lean}`t` whose deletion leaves {lean}`s` and {lean}`t` unreachable. -/
 theorem card_le_sum_of_isVertexSeparator [DecidableEq α] {ι : Type*} [Fintype ι]
     {P : ι → G.Walk s t} {c : α → ℕ} (hP : ∀ v, v ≠ s → v ≠ t → #{i | v ∈ (P i).support} ≤ c v)
     (hs : s ∈ V(G)) {X : Finset α} (hX : G.IsVertexSeparator X s t) :
@@ -110,9 +114,10 @@ theorem card_le_sum_of_isVertexSeparator [DecidableEq α] {ι : Type*} [Fintype 
   simp only [mem_filter, mem_univ, true_and] at hi ⊢
   exact hi ▸ hg i
 
-/-- **Weak duality for internally vertex-disjoint walks.** A family of `s`–`t` walks, from an
-actual vertex `s`, pairwise sharing no vertex other than `s` and `t` has at most as many members as
-any set of vertices avoiding `s` and `t` whose deletion leaves `s` and `t` unreachable. -/
+/-- *Weak duality for internally vertex-disjoint walks.* A family of {lean}`s`–{lean}`t` walks, from
+an actual vertex {lean}`s`, pairwise sharing no vertex other than {lean}`s` and {lean}`t` has at
+most as many members as any set of vertices avoiding {lean}`s` and {lean}`t` whose deletion leaves
+{lean}`s` and {lean}`t` unreachable. -/
 theorem card_le_encard_of_isVertexSeparator {ι : Type*} {P : ι → G.Walk s t}
     (hP : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) (hs : s ∈ V(G)) {X : Set α}
     (hX : G.IsVertexSeparator X s t) :
@@ -132,13 +137,13 @@ theorem card_le_encard_of_isVertexSeparator {ι : Type*} {P : ι → G.Walk s t}
 
 /-! ### Attainment -/
 
-/-- **Vertex-capacitated Menger's theorem for multigraphs.** Let `s ≠ t` be points of a multigraph
-with finitely many actual vertices, joined by no edge, and let `c v` be a capacity on every vertex.
-Some family of `k` paths from `s` to `t`, in which every vertex `v` other than `s` and `t` lies on
-at most `c v` members, and some set `X` of actual vertices avoiding `s` and `t`, whose deletion
-leaves `s` and `t` unreachable, satisfy `∑ v ∈ X, c v = k`. By
-`Graph.card_le_sum_of_isVertexSeparator`, the family is then largest and the separator of
-least weight. -/
+/-- *Vertex-capacitated Menger's theorem for multigraphs.* Let $`s \ne t` be points of a multigraph
+with finitely many actual vertices, joined by no edge, and let $`c(v)` be a capacity on every
+vertex. Some family of $`k` paths from {lean}`s` to {lean}`t`, in which every vertex $`v` other than
+{lean}`s` and {lean}`t` lies on at most $`c(v)` members, and some set $`X` of actual vertices
+avoiding {lean}`s` and {lean}`t`, whose deletion leaves {lean}`s` and {lean}`t` unreachable, satisfy
+$`\sum_{v \in X} c(v) = k`. By {name}`Graph.card_le_sum_of_isVertexSeparator`, the family is then
+largest and the separator of least weight. -/
 theorem exists_paths_vertexSeparator_sum_eq [Finite V(G)] [DecidableEq α] (c : α → ℕ)
     (hst : s ≠ t) (hadj : ¬G.Adj s t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (X : Finset α), (∀ i, (P i).IsPath) ∧
@@ -168,11 +173,12 @@ theorem exists_paths_vertexSeparator_sum_eq [Finite V(G)] [DecidableEq α] (c : 
     · refine (card_eq_zero.2 (filter_eq_empty_iff.2 fun i _ h ↦ ?_)).trans_le (Nat.zero_le _)
       exact hv ((P i).mem_support_toGraphWalk_iff.1 h).1
 
-/-- **Menger's theorem for internally vertex-disjoint paths in a multigraph.** Let `s ≠ t` be
-points of a multigraph with finitely many actual vertices, joined by no edge. Some family of `k`
-distinct paths from `s` to `t`, pairwise sharing no vertex other than `s` and `t`, and some set of
-`k` actual vertices avoiding `s` and `t`, whose deletion leaves `s` and `t` unreachable, exist. By
-`Graph.card_le_encard_of_isVertexSeparator`, the family is then largest and the separator
+/-- *Menger's theorem for internally vertex-disjoint paths in a multigraph.* Let $`s \ne t` be
+points of a multigraph with finitely many actual vertices, joined by no edge. Some family of $`k`
+distinct paths from {lean}`s` to {lean}`t`, pairwise sharing no vertex other than {lean}`s` and
+{lean}`t`, and some set of $`k` actual vertices avoiding {lean}`s` and {lean}`t`, whose deletion
+leaves {lean}`s` and {lean}`t` unreachable, exist. By
+{name}`Graph.card_le_encard_of_isVertexSeparator`, the family is then largest and the separator
 smallest. -/
 theorem exists_paths_vertexSeparator_card_eq [Finite V(G)] (hst : s ≠ t) (hadj : ¬G.Adj s t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (X : Finset α), Function.Injective P ∧
@@ -194,10 +200,11 @@ theorem exists_paths_vertexSeparator_card_eq [Finite V(G)] (hst : s ≠ t) (hadj
     isVertexSeparator_def.mpr ⟨by simp [hsX], by simp [htX],
       not_reachable_deleteVerts_map_subtype hX⟩, by rwa [card_map]⟩
 
-/-- **Menger's theorem for internally vertex-disjoint paths in a multigraph, predicate form.** Let
-`s ≠ t` be points of a multigraph with finitely many actual vertices, joined by no edge. Then `s`
-and `t` stay reachable after deleting any fewer than `k` vertices other than `s` and `t` exactly
-when there are `k` paths from `s` to `t` pairwise sharing no vertex other than `s` and `t`. -/
+/-- *Menger's theorem for internally vertex-disjoint paths in a multigraph, predicate form.* Let
+$`s \ne t` be points of a multigraph with finitely many actual vertices, joined by no edge. Then
+{lean}`s` and {lean}`t` stay reachable after deleting any fewer than {lean}`k` vertices other than
+{lean}`s` and {lean}`t` exactly when there are {lean}`k` paths from {lean}`s` to {lean}`t` pairwise
+sharing no vertex other than {lean}`s` and {lean}`t`. -/
 theorem forall_reachable_deleteVerts_iff_exists_paths [Finite V(G)] (hst : s ≠ t)
     (hadj : ¬G.Adj s t) (k : ℕ) :
     (∀ X : Finset α, s ∉ X → t ∉ X → #X < k → (G.deleteVerts X).Reachable s t) ↔
@@ -220,7 +227,7 @@ theorem forall_reachable_deleteVerts_iff_exists_paths [Finite V(G)] (hst : s ≠
       Nat.cast_le] at this
     omega
 
-/-- **Weak duality for vertex reachability.** Internally vertex-disjoint native walks
+/-- *Weak duality for vertex reachability.* Internally vertex-disjoint native walks
 make their actual endpoints vertex-reachable, without finiteness or nonadjacency assumptions. -/
 theorem isVertexReachable_of_pairwise_internallyDisjoint {s t : V(G)} {n : ℕ}
     {P : Fin n → G.Walk s t}
@@ -233,10 +240,10 @@ theorem isVertexReachable_of_pairwise_internallyDisjoint {s t : V(G)} {n : ℕ}
     (isVertexSeparator_def.mpr ⟨hs, ht, hn⟩)
   exact hX.not_ge (by simpa using hle)
 
-/-- **Menger's theorem for the vertex-reachability predicate.** For actual vertices `s` and `t` of
-a multigraph with finitely many actual vertices, `k`-vertex-reachability is equivalent to the
-existence of `k` internally vertex-disjoint native paths. For `s = t`, and for adjacent `s` and
-`t`, both sides hold. No finite-edge assumption is needed. -/
+/-- *Menger's theorem for the vertex-reachability predicate.* For actual vertices {lean}`s` and
+{lean}`t` of a multigraph with finitely many actual vertices, {lean}`k`-vertex-reachability is
+equivalent to the existence of {lean}`k` internally vertex-disjoint native paths. For $`s = t`, and
+for adjacent {lean}`s` and {lean}`t`, both sides hold. No finite-edge assumption is needed. -/
 theorem isVertexReachable_iff_exists_paths [Finite V(G)] {s t : V(G)} (k : ℕ) :
     G.IsVertexReachable k s t ↔ ∃ P : Fin k → G.Walk s t, (∀ i, (P i).IsPath) ∧
       Pairwise fun i j ↦ (P i).InternallyDisjoint (P j) := by
@@ -248,10 +255,10 @@ theorem isVertexReachable_iff_exists_paths [Finite V(G)] {s t : V(G)} (k : ℕ) 
 
 /-! ### The global form -/
 
-/-- **The global form of Menger's theorem for multigraphs.** A multigraph with finitely many
-actual vertices, more than `k` of them, is `k`-vertex-connected exactly when every two distinct
-actual vertices `s` and `t`, adjacent or not, are joined by `k` distinct paths pairwise sharing no
-vertex other than `s` and `t`. The edge set may be infinite. -/
+/-- *The global form of Menger's theorem for multigraphs.* A multigraph with finitely many actual
+vertices, more than {lean}`k` of them, is {lean}`k`-vertex-connected exactly when every two distinct
+actual vertices $`s` and $`t`, adjacent or not, are joined by {lean}`k` distinct paths pairwise
+sharing no vertex other than $`s` and $`t`. The edge set may be infinite. -/
 theorem isVertexConnected_iff_forall_exists_paths [Finite V(G)] {k : ℕ}
     (hk : k < Nat.card V(G)) :
     G.IsVertexConnected k ↔ ∀ s t : V(G), s ≠ t → ∃ P : Fin k → G.Walk s t,

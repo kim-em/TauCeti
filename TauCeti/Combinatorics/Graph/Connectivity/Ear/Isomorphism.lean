@@ -7,33 +7,40 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting ear decompositions along multigraph isomorphisms
 
-A multigraph isomorphism `f : G.Iso H` transports ears, initial stages, and ear decompositions of
-subgraphs of `G` to those of the corresponding subgraphs of `H`. Edges are transported
-individually along `f.edgeEquiv`, so loops, parallel edges, and the kind of every ear are
-preserved. The transport sends each stage graph to its image under `Graph.Iso.mapSubgraph` and
-each ear walk to its image under `Graph.Iso.mapWalk`; transporting back along the inverse
-isomorphism recovers the original data. Consequently the existence of ear decompositions, of open
-ear decompositions, and of vertex-started ear decompositions is invariant under isomorphism.
+A multigraph isomorphism $`f` from $`G` to $`H` (a {name}`Graph.Iso`) transports ears, initial
+stages, and ear decompositions of subgraphs of $`G` to those of the corresponding subgraphs of
+$`H`. Edges are transported
+individually along {name}`Graph.Iso.edgeEquiv` of $`f`, so loops, parallel edges, and the kind of
+every ear are preserved. The transport sends each stage graph to its image under
+{name}`Graph.Iso.mapSubgraph` and each ear walk to its image under {name}`Graph.Iso.mapWalk`;
+transporting back along the inverse isomorphism recovers the original data. Consequently the
+existence of ear decompositions, of open ear decompositions, and of vertex-started ear
+decompositions is invariant under isomorphism.
 
 ## Main definitions
 
-* `Graph.Iso.mapEar`: transport of an ear over a subgraph.
-* `Graph.Iso.mapEarStart`: transport of the initial vertex or cycle.
-* `Graph.Iso.mapEarDecomposition`: transport of an ear decomposition.
-* `Graph.Iso.earDecompositionEquiv`: the equivalence between the ear decompositions of a subgraph
-  and those of its image.
+* {forward}`Graph.Iso.mapEar`: transport of an ear over a subgraph.
+* {forward}`Graph.Iso.mapEarStart`: transport of the initial vertex or cycle.
+* {forward}`Graph.Iso.mapEarDecomposition`: transport of an ear decomposition.
+* {forward}`Graph.Iso.earDecompositionEquiv`: the equivalence between the ear decompositions of a
+  subgraph and those of its image.
 
 ## Main statements
 
-* `Graph.Iso.isOpen_mapEarDecomposition`, `Graph.Iso.isVertexStart_mapEarDecomposition`: transport
-  preserves and reflects open and vertex-started decompositions.
-* `Graph.Iso.nonempty_earDecomposition_iff`, `Graph.Iso.exists_isOpen_earDecomposition_iff`,
-  `Graph.Iso.exists_isVertexStart_earDecomposition_iff`: isomorphism invariance of the existence of
-  ear decompositions of the whole graph.
+* {forward}`Graph.Iso.isOpen_mapEarDecomposition`,
+  {forward}`Graph.Iso.isVertexStart_mapEarDecomposition`: transport preserves and reflects open and
+  vertex-started decompositions.
+* {forward}`Graph.Iso.nonempty_earDecomposition_iff`,
+  {forward}`Graph.Iso.exists_isOpen_earDecomposition_iff`,
+  {forward}`Graph.Iso.exists_isVertexStart_earDecomposition_iff`: isomorphism invariance of the
+  existence of ear decompositions of the whole graph.
 -/
 
 public section

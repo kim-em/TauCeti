@@ -8,37 +8,44 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Existence
 import Mathlib.Probability.Moments.Variance
 import TauCeti.Combinatorics.DenseGraphLimits.Separation.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dissociated exchangeable graph laws are sampling laws
 
 A graphon mixture over an arbitrary probability carrier is dissociated exactly when its mixing
-measure is the Dirac mass at one graphon class (`isDissociated_mixtureExchangeableLaw_iff`). Hence a
-dissociated exchangeable graph law is the sampling law of a single graphon, which can be taken on
-any atomless standard Borel carrier, such as the unit interval (`exists_graphon_of_isDissociated`).
-Together with `isDissociated_sampleExchangeableLaw` this identifies the dissociated exchangeable
-graph laws with the sampling laws of graphons.
+measure is the Dirac mass at one graphon class
+({forward (full := TauCeti.DenseGraphLimits.isDissociated_mixtureExchangeableLaw_iff)}`isDissociated_mixtureExchangeableLaw_iff`).
+Hence a dissociated exchangeable graph law is the sampling law of a single graphon, which can be
+taken on any atomless standard Borel carrier, such as the unit interval
+({forward (full := TauCeti.DenseGraphLimits.exists_graphon_of_isDissociated)}`exists_graphon_of_isDissociated`).
+Together with
+{name (full := TauCeti.DenseGraphLimits.isDissociated_sampleExchangeableLaw)}`isDissociated_sampleExchangeableLaw`
+this identifies the dissociated exchangeable graph laws with the sampling laws of graphons.
 
-The route is through the homomorphism-density coordinates. Under any mixing measure of a
-dissociated law, every homomorphism density is almost surely equal to the corresponding upper mass
-(`ae_homDensityOnSpace_eq_upperMass_of_isDissociated`), so all homomorphism-density coordinates are
-almost surely constant at once; since they separate graphon classes, almost every class is the same
-one. The representing graphon is unique only up to cut distance zero.
+The route is through the homomorphism-density coordinates. Under any mixing measure of a dissociated
+law, every homomorphism density is almost surely equal to the corresponding upper mass
+({forward (full := TauCeti.DenseGraphLimits.ae_homDensityOnSpace_eq_upperMass_of_isDissociated)}`ae_homDensityOnSpace_eq_upperMass_of_isDissociated`),
+so all homomorphism-density coordinates are almost surely constant at once; since they separate
+graphon classes, almost every class is the same one. The representing graphon is unique only up to
+cut distance zero.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.ae_homDensityOnSpace_eq_upperMass_of_isDissociated` — under a mixing
-  measure of a dissociated law, `t(F, ·)` is almost surely the upper mass of `F`.
-* `TauCeti.DenseGraphLimits.isDissociated_mixtureExchangeableLaw_iff` — a graphon mixture is
-  dissociated exactly when its mixing measure is a Dirac mass.
-* `TauCeti.DenseGraphLimits.exists_graphon_of_isDissociated` — **every dissociated exchangeable
-  graph law is the sampling law of a graphon on every atomless standard Borel carrier.**
+* {forward}`TauCeti.DenseGraphLimits.ae_homDensityOnSpace_eq_upperMass_of_isDissociated` — under a
+  mixing measure of a dissociated law, $`t(F, \cdot)` is almost surely the upper mass of $`F`.
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_mixtureExchangeableLaw_iff` — a graphon mixture
+  is dissociated exactly when its mixing measure is a Dirac mass.
+* {forward}`TauCeti.DenseGraphLimits.exists_graphon_of_isDissociated` — *every dissociated
+  exchangeable graph law is the sampling law of a graphon on every atomless standard Borel carrier.*
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Section 5.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Section 11.3.
 -/
 
@@ -83,7 +90,7 @@ theorem ae_homDensityOnSpace_eq_upperMass_of_isDissociated
   filter_upwards [ae_eq_integral_of_variance_eq_zero hmem hvar] with x hx
   rw [hx, upperMass_mixtureExchangeableLaw]
 
-/-- **Dissociated mixtures are Dirac mixtures.** A graphon mixture, over an arbitrary probability
+/-- *Dissociated mixtures are Dirac mixtures.* A graphon mixture, over an arbitrary probability
 carrier, is dissociated exactly when its mixing measure is the Dirac mass at one graphon class. -/
 theorem isDissociated_mixtureExchangeableLaw_iff (P : ProbabilityMeasure (GraphonSpace Ω μ)) :
     (mixtureExchangeableLaw P).IsDissociated ↔
@@ -115,8 +122,8 @@ theorem isDissociated_mixtureExchangeableLaw_iff (P : ProbabilityMeasure (Grapho
     exact isDissociated_sampleExchangeableLaw W
 
 variable (μ) in
-/-- **Dissociated laws are sampling laws.** Every dissociated exchangeable graph law is the
-sampling law of a graphon on every atomless standard Borel carrier `(Ω, μ)`, such as the unit
+/-- *Dissociated laws are sampling laws.* Every dissociated exchangeable graph law is the sampling
+law of a graphon on every atomless standard Borel carrier $`(\Omega, \mu)`, such as the unit
 interval. -/
 theorem exists_graphon_of_isDissociated [StandardBorelSpace Ω] [NullSingletonClass μ]
     (L : ExchangeableGraphLaw) (h : L.IsDissociated) :

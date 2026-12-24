@@ -9,6 +9,9 @@ import Mathlib.GroupTheory.Perm.Finite
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 public import TauCeti.Combinatorics.Enumerative.SuccessorArray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Last-exit reconstruction of a finite path
@@ -20,42 +23,44 @@ among itself and fixes its last entry, following the reordered successor rows pr
 prefix with the same endpoint and the same transition counts.
 
 The fixed-last hypothesis is essential: it is the last-exit condition which prevents the
-reconstructed path from closing a proper subtrail before all prescribed successor entries have
-been used. It enters exactly once, in
-`TauCeti.visitCount_pathOfReindexedSuccessors_lt_visitCount`, where it rules out the maximal
-deficient index being skipped. The proof follows Lemma 1(b) of Fortini, Ladelli, Petris, and
-Regazzini, *On mixtures of distributions of Markov chains*, Stochastic Processes and their
+reconstructed path from closing a proper subtrail before all prescribed successor entries have been
+used. It enters exactly once, in
+{forward}`TauCeti.visitCount_pathOfReindexedSuccessors_lt_visitCount`, where it rules out the
+maximal deficient index being skipped. The proof follows Lemma 1(b) of Fortini, Ladelli, Petris, and
+Regazzini, _On mixtures of distributions of Markov chains_, Stochastic Processes and their
 Applications 100 (2002), 147--165.
 
 ## Main definitions
 
-* `TauCeti.LastExitAdmissible`: packages the two hypotheses of finite last-exit reconstruction.
-* `TauCeti.pathOfReindexedSuccessors`: the path rebuilt after reindexing each row of the successor
-  array of the original path.
+* {forward}`TauCeti.LastExitAdmissible`: packages the two hypotheses of finite last-exit
+  reconstruction.
+* {forward}`TauCeti.pathOfReindexedSuccessors`: the path rebuilt after reindexing each row of the
+  successor array of the original path.
 
 ## Main results
 
-* `TauCeti.lastExitAdmissible_of_support_lt_visitCount`: deterministic support criterion for
-  last-exit admissibility.
-* `TauCeti.eventually_lastExitAdmissible_of_recurrent`: along a path that revisits every attained
-  row moved by `π` infinitely often, a finitely supported `π` is admissible for every sufficiently
-  long prefix.
-* `TauCeti.visitCount_pathOfReindexedSuccessors_lt_visitCount`: the last-exit lemma — the
+* {forward}`TauCeti.lastExitAdmissible_of_support_lt_visitCount`: deterministic support criterion
+  for last-exit admissibility.
+* {forward}`TauCeti.eventually_lastExitAdmissible_of_recurrent`: along a path that revisits every
+  attained row moved by $`\pi` infinitely often, a finitely supported $`\pi` is admissible for every
+  sufficiently long prefix.
+* {forward}`TauCeti.visitCount_pathOfReindexedSuccessors_lt_visitCount`: the last-exit lemma — the
   reconstruction only ever consumes successor entries that the original prefix consumes too.
-* `TauCeti.successorArray_pathOfReindexedSuccessors_of_lt_visitCount`: the entries it consumes are
-  the prescribed reindexed ones.
-* `TauCeti.visitCount_pathOfReindexedSuccessors`, `TauCeti.pathOfReindexedSuccessors_eq` and
-  `TauCeti.transitionCount_pathOfReindexedSuccessors`: the last-exit reconstruction has the same
-  visit counts, the same endpoint, and the same transition counts as the original prefix.
-* `TauCeti.LastExitAdmissible.symm_pathOfReindexedSuccessors` and
-  `TauCeti.pathOfReindexedSuccessors_symm_apply_apply`: inverse row reindexing is admissible and
-  recovers the original finite prefix.
+* {forward}`TauCeti.successorArray_pathOfReindexedSuccessors_of_lt_visitCount`: the entries it
+  consumes are the prescribed reindexed ones.
+* {forward}`TauCeti.visitCount_pathOfReindexedSuccessors`,
+  {forward}`TauCeti.pathOfReindexedSuccessors_eq` and
+  {forward}`TauCeti.transitionCount_pathOfReindexedSuccessors`: the last-exit reconstruction has the
+  same visit counts, the same endpoint, and the same transition counts as the original prefix.
+* {forward}`TauCeti.LastExitAdmissible.symm_pathOfReindexedSuccessors` and
+  {forward}`TauCeti.pathOfReindexedSuccessors_symm_apply_apply`: inverse row reindexing is
+  admissible and recovers the original finite prefix.
 
 ## References
 
 * S. Fortini, L. Ladelli, G. Petris, and E. Regazzini, "On mixtures of distributions of Markov
-  chains", *Stochastic Processes and their Applications* 100 (2002), 147--165, Lemma 1(b).
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+  chains", _Stochastic Processes and their Applications_ 100 (2002), 147--165, Lemma 1(b).
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115--130.
 -/
 
@@ -74,9 +79,9 @@ variable {α : Type*}
 
 attribute [local instance] Classical.decEq
 
-/-- A family of successor-row permutations is **last-exit admissible** for the prefix of `x`
-before time `m` when it preserves every used row prefix and fixes the final used position in each
-nonempty row.
+/-- A family of successor-row permutations is *last-exit admissible* for the prefix of {lean}`x`
+before time {lean}`m` when it preserves every used row prefix and fixes the final used position in
+each nonempty row.
 
 These are exactly the two hypotheses needed by finite last-exit reconstruction: the first keeps
 every reindexed successor entry inside the finite prefix, and the second prevents reconstruction
@@ -130,9 +135,9 @@ theorem lastExitAdmissible_of_support_lt_visitCount {π : α → Equiv.Perm ℕ}
     have hlt := h a ha (visitCount x a m - 1) hlast
     omega
 
-/-- **Finitely many moved cells on attained rows are eventually last-exit admissible along a
-recurrent path.** Recurrence is needed only for attained rows on which `π` moves a cell: each such
-row's visit count eventually exceeds every moved position in the finite attained support. -/
+/-- *Finitely many moved cells on attained rows are eventually last-exit admissible along a
+recurrent path.* Recurrence is needed only for attained rows on which {lean}`π` moves a cell: each
+such row's visit count eventually exceeds every moved position in the finite attained support. -/
 theorem eventually_lastExitAdmissible_of_recurrent {π : α → Equiv.Perm ℕ} {x : ℕ → α}
     (hrec : ∀ a, (∃ k, π a k ≠ k) → (∃ t, x t = a) → {n | x n = a}.Infinite)
     (hπ : {p : α × ℕ | π p.1 p.2 ≠ p.2 ∧ ∃ t, x t = p.1}.Finite) :
@@ -157,8 +162,8 @@ theorem eventually_lastExitAdmissible_of_recurrent {π : α → Equiv.Perm ℕ} 
     omega
   exact hm (a, k) ⟨hk, hvisited⟩
 
-/-- **Last-exit admissibility through time `m` only depends on the sequence up to `m`.** Both of
-its conditions are stated in terms of the visit counts before `m`. -/
+/-- *Last-exit admissibility through time {lean}`m` only depends on the sequence up to {lean}`m`.*
+Both of its conditions are stated in terms of the visit counts before {lean}`m`. -/
 theorem LastExitAdmissible.congr {π : α → Equiv.Perm ℕ} {x y : ℕ → α} {m : ℕ}
     (h : LastExitAdmissible π x m) (hxy : ∀ i ≤ m, x i = y i) :
     LastExitAdmissible π y m := by
@@ -171,7 +176,8 @@ theorem LastExitAdmissible.congr {π : α → Equiv.Perm ℕ} {x y : ℕ → α}
   · rw [hcount a] at ha ⊢
     exact h.apply_visitCount_sub_one ha
 
-/-- Rebuild `x` after reindexing the entries in each row of its successor array by `π`. -/
+/-- Rebuild {lean}`x` after reindexing the entries in each row of its successor array by {lean}`π`.
+-/
 def pathOfReindexedSuccessors (π : α → Equiv.Perm ℕ) (x : ℕ → α) : ℕ → α :=
   pathOfSuccessors (x 0) fun a k => successorArray x a (π a k)
 
@@ -213,9 +219,10 @@ theorem successorArray_pathOfReindexedSuccessors_of_lt_visitCount (π : α → E
     (s := fun b l => successorArray x b (π b l)) hk
 
 /-- The time at which the original prefix consumes the successor entry that the reconstruction
-consumes at time `i`: the visit of `x` to the state `pathOfReindexedSuccessors π x i` indexed by
-the reindexed visit count. The hypothesis `hmaps` keeps that index below the number of visits `x`
-makes before `m`, so the time is one of the first `m`. -/
+consumes at time {lean}`i`: the visit of {lean}`x` to the state
+{lean}`pathOfReindexedSuccessors π x i` indexed by the reindexed visit count. The hypothesis
+{lean}`hmaps` keeps that index below the number of visits {lean}`x` makes before {lean}`m`, so the
+time is one of the first {lean}`m`. -/
 private def reindexStepIndex (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m i : ℕ)
     (hki : visitCount (pathOfReindexedSuccessors π x) (pathOfReindexedSuccessors π x i) i <
       visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -225,7 +232,7 @@ private def reindexStepIndex (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m i 
         (visitCount (pathOfReindexedSuccessors π x) (pathOfReindexedSuccessors π x i) i)),
     visitTime_lt_of_lt_visitCount (hmaps _ _ hki)⟩
 
-/-- The value of `TauCeti.reindexStepIndex`. This is the only place its body is unfolded. -/
+/-- The value of {name}`TauCeti.reindexStepIndex`. This is the only place its body is unfolded. -/
 private theorem reindexStepIndex_val (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m i : ℕ)
     (hki : visitCount (pathOfReindexedSuccessors π x) (pathOfReindexedSuccessors π x i) i <
       visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -289,7 +296,8 @@ private def reindexStepEmbedding (π : α → Equiv.Perm ℕ) (x : ℕ → α) (
     rw [hsource]
     exact (π (pathOfReindexedSuccessors π x j)).injective (hi.symm.trans hj)
 
-/-- The value of `TauCeti.reindexStepEmbedding`. This is the only place its body is unfolded. -/
+/-- The value of {name}`TauCeti.reindexStepEmbedding`. This is the only place its body is unfolded.
+-/
 private theorem reindexStepEmbedding_apply (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m t : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
       (pathOfReindexedSuccessors π x i) i < visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -298,7 +306,7 @@ private theorem reindexStepEmbedding_apply (π : α → Equiv.Perm ℕ) (x : ℕ
       reindexStepIndex π x m i (hused i i.isLt) hmaps :=
   rfl
 
-/-- `TauCeti.reindexStepIndex_source`, read off the embedding. -/
+/-- {name}`TauCeti.reindexStepIndex_source`, read off the embedding. -/
 private theorem reindexStepEmbedding_source (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m t : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
       (pathOfReindexedSuccessors π x i) i < visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -308,7 +316,7 @@ private theorem reindexStepEmbedding_source (π : α → Equiv.Perm ℕ) (x : �
   rw [reindexStepEmbedding_apply]
   exact reindexStepIndex_source π x m i (hused i i.isLt) hmaps
 
-/-- `TauCeti.reindexStepIndex_target`, read off the embedding. -/
+/-- {name}`TauCeti.reindexStepIndex_target`, read off the embedding. -/
 private theorem reindexStepEmbedding_target (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m t : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
       (pathOfReindexedSuccessors π x i) i < visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -318,8 +326,8 @@ private theorem reindexStepEmbedding_target (π : α → Equiv.Perm ℕ) (x : �
   rw [reindexStepEmbedding_apply]
   exact reindexStepIndex_target π x m i (hused i i.isLt) hmaps
 
-/-- A reconstruction of length `t` arrives at each state at most as often as the original prefix
-does over its whole length. -/
+/-- A reconstruction of length {lean}`t` arrives at each state at most as often as the original
+prefix does over its whole length. -/
 private theorem occCount_pathOfReindexedSuccessors_le (π : α → Equiv.Perm ℕ) (x : ℕ → α)
     (m t : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
@@ -330,8 +338,8 @@ private theorem occCount_pathOfReindexedSuccessors_le (π : α → Equiv.Perm �
   occCount_le_of_comp (reindexStepEmbedding π x m t hused hmaps)
     (reindexStepEmbedding_target π x m t hused hmaps) b
 
-/-- A reconstruction of length `t` departs from each state at most as often as the original prefix
-does over its whole length. -/
+/-- A reconstruction of length {lean}`t` departs from each state at most as often as the original
+prefix does over its whole length. -/
 private theorem visitCount_pathOfReindexedSuccessors_le (π : α → Equiv.Perm ℕ) (x : ℕ → α)
     (m t : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
@@ -342,8 +350,8 @@ private theorem visitCount_pathOfReindexedSuccessors_le (π : α → Equiv.Perm 
   exact occCount_le_of_comp (reindexStepEmbedding π x m t hused hmaps)
     (reindexStepEmbedding_source π x m t hused hmaps) a
 
-/-- A reconstruction of length `t` that skips the original's step at time `r` arrives at
-`x (r + 1)` strictly less often than the original prefix does. -/
+/-- A reconstruction of length {lean}`t` that skips the original's step at time {lean}`r` arrives at
+{lean}`x (r + 1)` strictly less often than the original prefix does. -/
 private theorem occCount_pathOfReindexedSuccessors_lt (π : α → Equiv.Perm ℕ) (x : ℕ → α)
     (m t r : ℕ) (hr : r < m)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
@@ -355,7 +363,7 @@ private theorem occCount_pathOfReindexedSuccessors_lt (π : α → Equiv.Perm �
   occCount_lt_of_comp (j := ⟨r, hr⟩) (reindexStepEmbedding π x m t hused hmaps)
     (reindexStepEmbedding_target π x m t hused hmaps) rfl fun i => Fin.ne_of_val_ne (homit i)
 
-/-- **A reconstruction that has exhausted its current row ends where the original prefix does.**
+/-- *A reconstruction that has exhausted its current row ends where the original prefix does.*
 The arrival/departure balance at the reconstruction's own endpoint forces it to coincide with the
 original endpoint, because the reconstruction never arrives anywhere more often. -/
 private theorem pathOfReindexedSuccessors_eq_of_visitCount_eq (π : α → Equiv.Perm ℕ) (x : ℕ → α)
@@ -378,7 +386,7 @@ private theorem pathOfReindexedSuccessors_eq_of_visitCount_eq (π : α → Equiv
   rw [ite_eq_right hxm] at hx
   omega
 
-/-- **Matching departure counts at a common endpoint match the arrival counts too.** -/
+/-- *Matching departure counts at a common endpoint match the arrival counts too.* -/
 private theorem occCount_pathOfReindexedSuccessors_eq_of_visitCount_eq (π : α → Equiv.Perm ℕ)
     (x : ℕ → α) (m t : ℕ) (b : α)
     (hcount : visitCount (pathOfReindexedSuccessors π x) b t = visitCount x b m)
@@ -391,8 +399,8 @@ private theorem occCount_pathOfReindexedSuccessors_eq_of_visitCount_eq (π : α 
   rw [pathOfReindexedSuccessors_zero, hend, hcount] at hy
   omega
 
-/-- **A strictly shorter reconstruction is still deficient somewhere, and there is a last such
-index.** If the reconstruction had already matched the original's visit count at every state the
+/-- *A strictly shorter reconstruction is still deficient somewhere, and there is a last such
+index.* If the reconstruction had already matched the original's visit count at every state the
 original visits, summing the visit counts over the states used would force the two prefixes to have
 the same length. -/
 private theorem exists_maximal_visitCount_lt (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m t : ℕ)
@@ -443,9 +451,9 @@ private theorem exists_maximal_visitCount_lt (π : α → Equiv.Perm ℕ) (x : �
   have hle := hrmax j (Finset.mem_filter.2 ⟨Finset.mem_range.2 hjm, hlt⟩)
   omega
 
-/-- **The reconstruction cannot consume a fixed last exit.** If `π` fixes the index of the last
-visit of `x` to `x r` and the reconstruction has not yet used up that state's row, then no step of
-the reconstruction is paired with time `r`. -/
+/-- *The reconstruction cannot consume a fixed last exit.* If {lean}`π` fixes the index of the last
+visit of {lean}`x` to {lean}`x r` and the reconstruction has not yet used up that state's row, then
+no step of the reconstruction is paired with time {lean}`r`. -/
 private theorem reindexStepEmbedding_val_ne (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m t r : ℕ)
     (hused : ∀ i < t, visitCount (pathOfReindexedSuccessors π x)
       (pathOfReindexedSuccessors π x i) i < visitCount x (pathOfReindexedSuccessors π x i) m)
@@ -473,10 +481,10 @@ private theorem reindexStepEmbedding_val_ne (π : α → Equiv.Perm ℕ) (x : �
     (π (x r)).injective (hp.symm.trans hfixed.symm)
   omega
 
-/-- **The last-exit lemma.** Under a last-exit reindexing, every step of the reconstruction
-consumes a successor entry that the original prefix consumes too: at each time `i < m` the
+/-- *The last-exit lemma.* Under a last-exit reindexing, every step of the reconstruction
+consumes a successor entry that the original prefix consumes too: at each time $`i < m` the
 reconstruction has visited its current state strictly fewer times than the original prefix visits
-it before `m`.
+it before {lean}`m`.
 
 This is Lemma 1(b) of Fortini, Ladelli, Petris, and Regazzini. -/
 theorem visitCount_pathOfReindexedSuccessors_lt_visitCount (π : α → Equiv.Perm ℕ) (x : ℕ → α)
@@ -528,8 +536,8 @@ theorem visitCount_pathOfReindexedSuccessors_lt_visitCount (π : α → Equiv.Pe
     exact absurd (occCount_pathOfReindexedSuccessors_eq_of_visitCount_eq π x m t (x (r + 1))
       hbcount hend) (Nat.ne_of_lt hblt)
 
-/-- The pairing of times at the full horizon `m`, promoted to a permutation of `Fin m`: an
-injective self-map of a finite type is a bijection. -/
+/-- The pairing of times at the full horizon {lean}`m`, promoted to a permutation of {lean}`Fin m`:
+an injective self-map of a finite type is a bijection. -/
 private def reindexStepEquiv (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m : ℕ)
     (hmaps : ∀ a k, k < visitCount x a m → π a k < visitCount x a m)
     (hlast : ∀ a, 0 < visitCount x a m →
@@ -538,7 +546,7 @@ private def reindexStepEquiv (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m : 
     (visitCount_pathOfReindexedSuccessors_lt_visitCount π x m ⟨hmaps, hlast⟩)
     hmaps).equivOfFiniteSelfEmbedding
 
-/-- The value of `TauCeti.reindexStepEquiv`. This is the only place its body is unfolded. -/
+/-- The value of {name}`TauCeti.reindexStepEquiv`. This is the only place its body is unfolded. -/
 private theorem reindexStepEquiv_apply (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m : ℕ)
     (hmaps : ∀ a k, k < visitCount x a m → π a k < visitCount x a m)
     (hlast : ∀ a, 0 < visitCount x a m →
@@ -550,7 +558,7 @@ private theorem reindexStepEquiv_apply (π : α → Equiv.Perm ℕ) (x : ℕ →
     rw [reindexStepEquiv, ← Equiv.coe_toEmbedding,
       Function.Embedding.toEmbedding_equivOfFiniteSelfEmbedding]
 
-/-- `TauCeti.reindexStepIndex_source`, read off the permutation. -/
+/-- {name}`TauCeti.reindexStepIndex_source`, read off the permutation. -/
 private theorem reindexStepEquiv_source (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m : ℕ)
     (hmaps : ∀ a k, k < visitCount x a m → π a k < visitCount x a m)
     (hlast : ∀ a, 0 < visitCount x a m →
@@ -559,7 +567,7 @@ private theorem reindexStepEquiv_source (π : α → Equiv.Perm ℕ) (x : ℕ �
   rw [reindexStepEquiv_apply]
   exact reindexStepEmbedding_source π x m m _ hmaps i
 
-/-- `TauCeti.reindexStepIndex_target`, read off the permutation. -/
+/-- {name}`TauCeti.reindexStepIndex_target`, read off the permutation. -/
 private theorem reindexStepEquiv_target (π : α → Equiv.Perm ℕ) (x : ℕ → α) (m : ℕ)
     (hmaps : ∀ a k, k < visitCount x a m → π a k < visitCount x a m)
     (hlast : ∀ a, 0 < visitCount x a m →
@@ -612,7 +620,7 @@ theorem transitionCount_pathOfReindexedSuccessors (π : α → Equiv.Perm ℕ) (
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_castSucc, Fin.val_succ]
   rw [reindexStepEquiv_source π x m hmaps hlast i, reindexStepEquiv_target π x m hmaps hlast i]
 
-/-- **The inverse row permutations are last-exit admissible for the reconstructed prefix.** This
+/-- *The inverse row permutations are last-exit admissible for the reconstructed prefix.* This
 allows the reconstructed path to be reindexed in reverse through the same finite horizon. -/
 theorem LastExitAdmissible.symm_pathOfReindexedSuccessors {π : α → Equiv.Perm ℕ}
     {x : ℕ → α} {m : ℕ} (h : LastExitAdmissible π x m) :
@@ -630,12 +638,13 @@ theorem LastExitAdmissible.symm_pathOfReindexedSuccessors {π : α → Equiv.Per
     rw [← hlast, (π a).symm_apply_apply]
     exact hlast.symm
 
-/-- **Reindexing a finite prefix by inverse row permutations recovers the prefix.** If `π` is
-last-exit admissible through time `m`, then reconstructing from the `π`-reindexed successor rows
-and subsequently from the `π⁻¹`-reindexed rows returns `x i` for every `i ≤ m`.
+/-- *Reindexing a finite prefix by inverse row permutations recovers the prefix.* If {lean}`π` is
+last-exit admissible through time {lean}`m`, then reconstructing from the {lean}`π`-reindexed
+successor rows and subsequently from the $`\pi^{-1}`-reindexed rows returns {lean}`x i` for every
+$`i \le m`.
 
 The conclusion is deliberately restricted to the admissible finite horizon: unused successor
-entries are unconstrained, so the two infinite reconstructions need not agree after `m`. -/
+entries are unconstrained, so the two infinite reconstructions need not agree after {lean}`m`. -/
 @[grind =>]
 theorem pathOfReindexedSuccessors_symm_apply_apply {π : α → Equiv.Perm ℕ} {x : ℕ → α} {m : ℕ}
     (h : LastExitAdmissible π x m) {i : ℕ} (hi : i ≤ m) :
@@ -667,9 +676,9 @@ theorem pathOfReindexedSuccessors_symm_apply_apply {π : α → Equiv.Perm ℕ} 
         (π (x j)).apply_symm_apply, successorArray_visitCount]
   simpa only [z, y] using hzxi
 
-/-- **A last-exit reconstruction through time `m` only depends on the sequence up to `m`.** Every
-successor entry the reconstruction consumes before `m` is one the original prefix consumes, so it
-is read off the first `m + 1` values alone.
+/-- *A last-exit reconstruction through time {lean}`m` only depends on the sequence up to
+{lean}`m`.* Every successor entry the reconstruction consumes before {lean}`m` is one the original
+prefix consumes, so it is read off the first $`m + 1` values alone.
 
 This is what lets the reconstruction be applied to a finite path word rather than to a whole
 sequence. -/

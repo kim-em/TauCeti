@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Degree
 
+set_option doc.verso true
+
 /-!
 # Degrees of cut vertices in the block--cut forest of a multigraph
 
@@ -24,7 +26,7 @@ namespace Graph
 
 variable {α : Type u} {β : Type*} {G : Graph α β} {v : V(G)}
 
-/-- **The multigraph block--cut degree formula.** For a cut vertex of a multigraph with finitely
+/-- *The multigraph block--cut degree formula.* For a cut vertex of a multigraph with finitely
 many actual vertices, deleting that vertex adds its degree in the block--cut forest of the
 underlying simple graph minus one to the number of components. -/
 theorem IsCutVertex.componentCount_deleteVerts_add_one_eq_add_blockCutDegree

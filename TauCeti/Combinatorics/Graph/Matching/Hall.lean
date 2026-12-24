@@ -6,57 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Matching.Capacitated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capacitated Kőnig–Ore formula and Hall's theorem
 
-Let `G : Graph α β` be a multigraph with finitely many actual edges and a bipartition `L, R`, and
-let `b v : ℕ` be a capacity on every actual vertex. For a set `S` of actual vertices, `N(S)` is the
-set of vertices of `R` joined by an edge to a vertex of `S`; parallel edges contribute a neighbour
-only once. Write `b(S)` for `∑ v ∈ S, b v`.
+Let $`G`, a {name}`Graph` on $`\alpha` and $`\beta`, be a multigraph with finitely many actual edges
+and a bipartition $`L, R`, and let $`b v : \mathbb{N}` be a capacity on every actual vertex. For a
+set $`S` of actual vertices, $`N(S)` is the set of vertices of $`R` joined by an edge to a vertex of
+$`S`; parallel edges contribute a neighbour only once. Write $`b(S)` for $`\sum_{v \in S} b(v)`.
 
 This file proves the capacitated Kőnig–Ore formula in witness form: some multiset capacitated
-matching `x` and some `S ⊆ L` satisfy `∑ e, x e + b(S) = b(L) + b(N(S))`, while every multiset
-capacitated matching `x` and every `S ⊆ L` satisfy `∑ e, x e + b(S) ≤ b(L) + b(N(S))`. The largest
-size of a multiset capacitated matching is therefore `b(L) - max_{S ⊆ L} (b(S) - b(N(S)))`, with
-truncated subtraction. Specializations are:
+matching $`x` and some $`S \subseteq L` satisfy $`\sum_e x(e) + b(S) = b(L) + b(N(S))`, while every
+multiset capacitated matching $`x` and every $`S \subseteq L` satisfy
+$`\sum_e x(e) + b(S) \le b(L) + b(N(S))`. The largest size of a multiset capacitated matching is
+therefore $`b(L) - \max_{S \subseteq L} (b(S) - b(N(S)))`, with truncated subtraction.
+Specializations are:
 
-* **capacitated Hall**: some multiset capacitated matching saturates every vertex of `L`, that is,
-  uses `v` exactly `b v` times for every `v ∈ L`, if and only if `b(S) ≤ b(N(S))` for every
-  `S ⊆ L`;
+* *capacitated Hall*: some multiset capacitated matching saturates every vertex of $`L`, that is,
+  uses $`v` exactly $`b(v)` times for every $`v \in L`, if and only if $`b(S) \le b(N(S))` for every
+  $`S \subseteq L`;
 * some multiset capacitated matching saturates every actual vertex if and only if moreover
-  `b(L) = b(R)`.
+  $`b(L) = b(R)`.
 
-Since `IsBipartition` is symmetric in its two sides, applying these results to the exchanged
-bipartition `Graph.IsBipartition.symm` gives the versions saturating `R`. At `b = 1` a multiset
-capacitated matching is an ordinary matching, and these become the Kőnig–Ore deficiency formula
-`|M| + |S| = |L| + |N(S)|` and Hall's marriage theorem.
+Since {forward_lean (ns := Graph.IsBipartition)}`IsBipartition` is symmetric in its two sides,
+applying these results to the exchanged bipartition {name}`Graph.IsBipartition.symm` gives the
+versions saturating $`R`. At $`b = 1` a multiset capacitated matching is an ordinary matching, and
+these become the Kőnig–Ore deficiency formula $`|M| + |S| = |L| + |N(S)|` and Hall's marriage
+theorem.
 
 ## Main results
 
-* `Graph.IsCapacitatedMatching.sum_add_sum_le`: the capacitated Kőnig–Ore inequality.
-* `Graph.IsBipartition.exists_isCapacitatedMatching_sum_add_sum_eq`: the capacitated Kőnig–Ore
-  formula in witness form.
-* `Graph.IsBipartition.isGreatest_sum_isCapacitatedMatching`: the largest size of a multiset
-  capacitated matching.
-* `Graph.IsBipartition.exists_isCapacitatedMatching_saturating_left_iff`: **Hall's theorem** for
-  multiset capacitated matchings.
-* `Graph.IsBipartition.exists_isCapacitatedMatching_saturating_iff`: the condition for a multiset
-  capacitated matching saturating every actual vertex.
+* {forward}`Graph.IsCapacitatedMatching.sum_add_sum_le`: the capacitated Kőnig–Ore inequality.
+* {forward}`Graph.IsBipartition.exists_isCapacitatedMatching_sum_add_sum_eq`: the capacitated
+  Kőnig–Ore formula in witness form.
+* {forward}`Graph.IsBipartition.isGreatest_sum_isCapacitatedMatching`: the largest size of a
+  multiset capacitated matching.
+* {forward}`Graph.IsBipartition.exists_isCapacitatedMatching_saturating_left_iff`: *Hall's theorem*
+  for multiset capacitated matchings.
+* {forward}`Graph.IsBipartition.exists_isCapacitatedMatching_saturating_iff`: the condition for a
+  multiset capacitated matching saturating every actual vertex.
 
 ## Implementation notes
 
 The formula follows from Kőnig's theorem
-`Graph.IsBipartition.exists_isCapacitatedMatching_isVertexCover_sum_eq`. For `S ⊆ L`, the set
-`(L ∖ S) ∪ N(S)` is a vertex cover of weight `b(L) - b(S) + b(N(S))`, which gives the inequality.
-Conversely, for a vertex cover `C` of least weight, the set `S = L ∖ C` has all its neighbours in
-`C ∩ R`, so `b(L) - b(S) + b(N(S)) ≤ b(C ∩ L) + b(C ∩ R) = b(C)`.
+{name}`Graph.IsBipartition.exists_isCapacitatedMatching_isVertexCover_sum_eq`. For $`S \subseteq L`,
+the set $`(L \setminus S) \cup N(S)` is a vertex cover of weight $`b(L) - b(S) + b(N(S))`, which
+gives the inequality. Conversely, for a vertex cover $`C` of least weight, the set
+$`S = L \setminus C` has all its neighbours in $`C \cap R`, so
+$`b(L) - b(S) + b(N(S)) \le b(C \cap L) + b(C \cap R) = b(C)`.
 
 ## References
 
-* P. Hall, *On representatives of subsets*, J. London Math. Soc. 10 (1935).
-* Ø. Ore, *Graphs and matching theorems*, Duke Math. J. 22 (1955).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* P. Hall, _On representatives of subsets_, J. London Math. Soc. 10 (1935).
+* Ø. Ore, _Graphs and matching theorems_, Duke Math. J. 22 (1955).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Chapters 16 and 21.
 -/
 
@@ -77,9 +83,9 @@ variable [Fintype E(G)] {L R : Finset V(G)} {b : V(G) → ℕ} {x : E(G) → ℕ
 
 namespace IsCapacitatedMatching
 
-/-- **The capacitated Kőnig–Ore inequality.** In a bipartite multigraph with sides `L` and `R`,
-every multiset capacitated matching `x` and every `S ⊆ L` satisfy
-`∑ e, x e + b(S) ≤ b(L) + b(N(S))`, where `N(S)` is the set of neighbours of `S`. -/
+/-- *The capacitated Kőnig–Ore inequality.* In a bipartite multigraph with sides {lean}`L` and
+{lean}`R`, every multiset capacitated matching {lean}`x` and every $`S \subseteq L` satisfy
+$`\sum_e x(e) + b(S) \le b(L) + b(N(S))`, where $`N(S)` is the set of neighbours of {lean}`S`. -/
 theorem sum_add_sum_le (hx : G.IsCapacitatedMatching b x) (hLR : G.IsBipartition L R)
     {S : Finset V(G)} (hS : S ⊆ L) :
     ∑ e, x e + ∑ v ∈ S, b v ≤ ∑ v ∈ L, b v + ∑ v ∈ G.neighborsIn S R, b v := by
@@ -101,11 +107,11 @@ end IsCapacitatedMatching
 
 namespace IsBipartition
 
-/-- **The capacitated Kőnig–Ore formula.** In a bipartite multigraph with sides `L` and `R`, some
-multiset capacitated matching `x` and some `S ⊆ L` satisfy `∑ e, x e + b(S) = b(L) + b(N(S))`,
-where `N(S)` is the set of neighbours of `S`. By
-`Graph.IsCapacitatedMatching.sum_add_sum_le`, this matching is then largest and `S` maximizes
-`b(S) - b(N(S))`. -/
+/-- *The capacitated Kőnig–Ore formula.* In a bipartite multigraph with sides {lean}`L` and
+{lean}`R`, some multiset capacitated matching $`x` and some $`S \subseteq L` satisfy
+$`\sum_e x(e) + b(S) = b(L) + b(N(S))`, where $`N(S)` is the set of neighbours of $`S`. By
+{name}`Graph.IsCapacitatedMatching.sum_add_sum_le`, this matching is then largest and $`S` maximizes
+$`b(S) - b(N(S))`. -/
 theorem exists_isCapacitatedMatching_sum_add_sum_eq (hLR : G.IsBipartition L R)
     (b : V(G) → ℕ) :
     ∃ (x : E(G) → ℕ) (S : Finset V(G)), G.IsCapacitatedMatching b x ∧ S ⊆ L ∧
@@ -127,9 +133,10 @@ theorem exists_isCapacitatedMatching_sum_add_sum_eq (hLR : G.IsBipartition L R)
   rw [sdiff_sdiff_right_self] at this
   omega
 
-/-- **The largest multiset capacitated matching.** In a bipartite multigraph with sides `L` and
-`R`, the largest size of a multiset capacitated matching is `b(L) - max_{S ⊆ L} (b(S) - b(N(S)))`,
-with truncated subtraction, where `N(S)` is the set of neighbours of `S`. -/
+/-- *The largest multiset capacitated matching.* In a bipartite multigraph with sides {lean}`L` and
+{lean}`R`, the largest size of a multiset capacitated matching is
+$`b(L) - \max_{S \subseteq L} (b(S) - b(N(S)))`, with truncated subtraction, where $`N(S)` is the
+set of neighbours of $`S`. -/
 theorem isGreatest_sum_isCapacitatedMatching (hLR : G.IsBipartition L R) (b : V(G) → ℕ) :
     IsGreatest {n | ∃ x : E(G) → ℕ, G.IsCapacitatedMatching b x ∧ ∑ e, x e = n}
       (∑ v ∈ L, b v -
@@ -151,9 +158,10 @@ theorem isGreatest_sum_isCapacitatedMatching (hLR : G.IsBipartition L R) (b : V(
   have := hub hx
   exact ⟨x, hx, by omega⟩
 
-/-- **Hall's theorem for multiset capacitated matchings.** In a bipartite multigraph with sides
-`L` and `R`, some multiset capacitated matching saturates every vertex of `L` if and only if
-`b(S) ≤ b(N(S))` for every `S ⊆ L`, where `N(S)` is the set of neighbours of `S`. -/
+/-- *Hall's theorem for multiset capacitated matchings.* In a bipartite multigraph with sides
+{lean}`L` and {lean}`R`, some multiset capacitated matching saturates every vertex of {lean}`L` if
+and only if $`b(S) \le b(N(S))` for every $`S \subseteq L`, where $`N(S)` is the set of neighbours
+of $`S`. -/
 theorem exists_isCapacitatedMatching_saturating_left_iff (hLR : G.IsBipartition L R)
     (b : V(G) → ℕ) :
     (∃ x : E(G) → ℕ, G.IsCapacitatedMatching b x ∧
@@ -171,9 +179,9 @@ theorem exists_isCapacitatedMatching_saturating_left_iff (hLR : G.IsBipartition 
     have := hHall S hS
     omega
 
-/-- In a bipartite multigraph with sides `L` and `R`, some multiset capacitated matching saturates
-every actual vertex if and only if `b(L) = b(R)` and `b(S) ≤ b(N(S))` for every `S ⊆ L`, where
-`N(S)` is the set of neighbours of `S`. -/
+/-- In a bipartite multigraph with sides {lean}`L` and {lean}`R`, some multiset capacitated matching
+saturates every actual vertex if and only if $`b(L) = b(R)` and $`b(S) \le b(N(S))` for every
+$`S \subseteq L`, where $`N(S)` is the set of neighbours of $`S`. -/
 theorem exists_isCapacitatedMatching_saturating_iff (hLR : G.IsBipartition L R)
     (b : V(G) → ℕ) :
     (∃ x : E(G) → ℕ, G.IsCapacitatedMatching b x ∧

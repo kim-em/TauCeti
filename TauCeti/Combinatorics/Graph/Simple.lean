@@ -12,48 +12,54 @@ public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import TauCeti.Combinatorics.Graph.EdgeEnds
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple multigraphs and their underlying simple graphs
 
 A simple multigraph has no loops and at most one edge between any two vertices. Consequently,
-its actual edges are canonically equivalent to the edges of its underlying `SimpleGraph`, by
+its actual edges are canonically equivalent to the edges of its underlying {name}`SimpleGraph`, by
 sending an edge to its unordered pair of ends.
 
-This edge equivalence combines with the identity equivalence on actual vertices to identify a
-simple multigraph `G` with `Graph.ofSimpleGraph G.toSimpleGraph`. It supplies the reverse of
-Mathlib's `Graph.toSimpleGraphOfSimpleGraphIso`, so the two graph representations can be used
-interchangeably when edge identities carry no additional information.
+This edge equivalence combines with the identity equivalence on actual vertices to identify a simple
+multigraph $`G` with {forward_lean}`Graph.ofSimpleGraph (G : Graph V E).toSimpleGraph`. It supplies
+the reverse of Mathlib's {name}`Graph.toSimpleGraphOfSimpleGraphIso`, so the two graph
+representations can be used interchangeably when edge identities carry no additional information.
 
-For a simple graph `G`, this file also identifies `G.Subgraph` with the graphs below
-`Graph.ofSimpleGraph G`: `SimpleGraph.Subgraph.toGraph` equips a simple subgraph with unordered
-pairs as edge identities, while `Graph.toSimpleGraphSubgraph` forgets those redundant identities.
-Together they assemble into an order isomorphism
-`SimpleGraph.subgraphOfSimpleGraphOrderIso : G.Subgraph ≃o Set.Iic (Graph.ofSimpleGraph G)`
+For a simple graph $`G`, this file also identifies {forward_lean}`(G : SimpleGraph V).Subgraph` with
+the graphs below {forward_lean}`Graph.ofSimpleGraph G`: {forward}`SimpleGraph.Subgraph.toGraph`
+equips a simple subgraph with unordered pairs as edge identities, while
+{forward}`Graph.toSimpleGraphSubgraph` forgets those redundant identities. Together they assemble
+into an order isomorphism
+{forward_lean}`(SimpleGraph.subgraphOfSimpleGraphOrderIso G : (G : SimpleGraph V).Subgraph ≃o Set.Iic (Graph.ofSimpleGraph G))`
 compatible with intersections, compatible multigraph unions, vertex and edge deletion, spanning and
 induced subgraph predicates, simplicity, and edge-set finiteness, along with canonical isomorphisms
-`S.toGraph.toSimpleGraph ≃g S.coe` and `Graph.Iso (Graph.ofSimpleGraph S.coe) S.toGraph`.
+{forward_lean}`(S : SimpleGraph.Subgraph G).toGraph.toSimpleGraph ≃g S.coe` and
+{forward_lean}`Graph.Iso (Graph.ofSimpleGraph (S : SimpleGraph.Subgraph G).coe) S.toGraph`.
 
 ## Main declarations
 
-* `Graph.edgeEndsEquiv`: actual edges of a simple multigraph are the edges of its underlying
-  simple graph.
-* `Graph.ofSimpleGraphEdgeSetEquiv`: actual edges of the multigraph built from a simple graph
-  are the edges of that simple graph.
-* `Graph.ofSimpleGraphToSimpleGraphIso`: the canonical multigraph isomorphism from the graph
-  reconstructed from the underlying simple graph to the original simple multigraph.
-* `Graph.Iso.toSimpleGraphIso`: an arbitrary multigraph isomorphism induces an isomorphism of
-  underlying simple graphs.
-* `SimpleGraph.Subgraph.toGraph` and `Graph.toSimpleGraphSubgraph`: the correspondence between
-  subgraphs of `G` and graphs below `Graph.ofSimpleGraph G`.
-* `SimpleGraph.Subgraph.toSimpleGraphToGraphIso`: canonical simple-graph isomorphism
-  `S.toGraph.toSimpleGraph ≃g S.coe`.
-* `SimpleGraph.Subgraph.ofSimpleGraphCoeIso`: canonical multigraph isomorphism
-  `Graph.Iso (Graph.ofSimpleGraph S.coe) S.toGraph`.
-* `SimpleGraph.subgraphOfSimpleGraphOrderIso`: the order isomorphism
-  `G.Subgraph ≃o Set.Iic (Graph.ofSimpleGraph G)`.
-* `SimpleGraph.ofSimpleGraphVertexEquiv` and `SimpleGraph.toOfSimpleGraphFinset`: canonical
-  equivalence and transport of finite vertex sets of `G` into `Graph.ofSimpleGraph G`.
+* {forward}`Graph.edgeEndsEquiv`: actual edges of a simple multigraph are the edges of its
+  underlying simple graph.
+* {forward}`Graph.ofSimpleGraphEdgeSetEquiv`: actual edges of the multigraph built from a simple
+  graph are the edges of that simple graph.
+* {forward}`Graph.ofSimpleGraphToSimpleGraphIso`: the canonical multigraph isomorphism from the
+  graph reconstructed from the underlying simple graph to the original simple multigraph.
+* {forward}`Graph.Iso.toSimpleGraphIso`: an arbitrary multigraph isomorphism induces an isomorphism
+  of underlying simple graphs.
+* {forward}`SimpleGraph.Subgraph.toGraph` and {forward}`Graph.toSimpleGraphSubgraph`: the
+  correspondence between subgraphs of $`G` and graphs below {forward_lean}`Graph.ofSimpleGraph G`.
+* {forward}`SimpleGraph.Subgraph.toSimpleGraphToGraphIso`: canonical simple-graph isomorphism
+  {forward_lean}`(S : SimpleGraph.Subgraph G).toGraph.toSimpleGraph ≃g S.coe`.
+* {forward}`SimpleGraph.Subgraph.ofSimpleGraphCoeIso`: canonical multigraph isomorphism
+  {forward_lean}`Graph.Iso (Graph.ofSimpleGraph (S : SimpleGraph.Subgraph G).coe) S.toGraph`.
+* {forward}`SimpleGraph.subgraphOfSimpleGraphOrderIso`: the order isomorphism
+  {forward_lean}`(G : SimpleGraph V).Subgraph ≃o Set.Iic (Graph.ofSimpleGraph G)`.
+* {forward}`SimpleGraph.ofSimpleGraphVertexEquiv` and {forward}`SimpleGraph.toOfSimpleGraphFinset`:
+  canonical equivalence and transport of finite vertex sets of $`G` into
+  {forward_lean}`Graph.ofSimpleGraph G`.
 -/
 
 public section
@@ -113,7 +119,7 @@ noncomputable def edgeEndsEquiv (G : Graph V E) [G.Simple] :
     ⟨fun _ _ h ↦ edgeEnds_injective (Subtype.ext_iff.mp h), edgeEnds_surjective⟩
 
 /-- The edge equivalence from a simple multigraph to its underlying simple graph is given by
-`Graph.edgeEnds`. -/
+{name}`Graph.edgeEnds`. -/
 @[simp]
 theorem coe_edgeEndsEquiv_apply (G : Graph V E) [G.Simple] (e : G.edgeSet) :
     (G.edgeEndsEquiv e : Sym2 G.vertexSet) = G.edgeEnds e :=
@@ -132,7 +138,7 @@ def ofSimpleGraphEdgeSetEquiv {α : Type*} (H : SimpleGraph α) :
     (ofSimpleGraph H).edgeSet ≃ H.edgeSet :=
   Equiv.subtypeEquivRight fun _ ↦ by rw [edgeSet_ofSimpleGraph]
 
-/-- The edge equivalence `Graph.ofSimpleGraphEdgeSetEquiv` does not change the underlying
+/-- The edge equivalence {name}`Graph.ofSimpleGraphEdgeSetEquiv` does not change the underlying
 unordered pair. -/
 @[simp]
 theorem coe_ofSimpleGraphEdgeSetEquiv_apply {α : Type*} (H : SimpleGraph α)
@@ -140,7 +146,7 @@ theorem coe_ofSimpleGraphEdgeSetEquiv_apply {α : Type*} (H : SimpleGraph α)
     (ofSimpleGraphEdgeSetEquiv H e : Sym2 α) = e :=
   (rfl)
 
-/-- The inverse of `Graph.ofSimpleGraphEdgeSetEquiv` does not change the underlying unordered
+/-- The inverse of {name}`Graph.ofSimpleGraphEdgeSetEquiv` does not change the underlying unordered
 pair. -/
 @[simp]
 theorem coe_ofSimpleGraphEdgeSetEquiv_symm_apply {α : Type*} (H : SimpleGraph α)
@@ -172,9 +178,9 @@ theorem ofSimpleGraphToSimpleGraphIso_vertexEquiv_apply (G : Graph V E) [G.Simpl
   (rfl)
 
 /-- The original edge corresponding to an edge of the reconstructed graph has exactly the
-displayed unordered pair of ends. This is not a simp lemma: `Graph.Iso.edgeEnds_edgeEquiv`
+displayed unordered pair of ends. This is not a simp lemma: {name}`Graph.Iso.edgeEnds_edgeEquiv`
 rewrites its left-hand side, and
-`Graph.map_vertexEquiv_edgeEnds_ofSimpleGraphToSimpleGraphIso` is the simp-normal form. -/
+{forward}`Graph.map_vertexEquiv_edgeEnds_ofSimpleGraphToSimpleGraphIso` is the simp-normal form. -/
 theorem edgeEnds_ofSimpleGraphToSimpleGraphIso_edgeEquiv_apply
     (G : Graph V E) [G.Simple] (e : (ofSimpleGraph G.toSimpleGraph).edgeSet) :
     G.edgeEnds (G.ofSimpleGraphToSimpleGraphIso.edgeEquiv e) = e :=
@@ -306,8 +312,8 @@ namespace Graph
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- A subgraph of `Graph.ofSimpleGraph G`, expressed as a subgraph of `G` with the same vertices
-and adjacencies. -/
+/-- A subgraph of {lean}`Graph.ofSimpleGraph G`, expressed as a subgraph of {lean}`G` with the same
+vertices and adjacencies. -/
 def toSimpleGraphSubgraph (K : Graph V (Sym2 V)) (hK : K ≤ Graph.ofSimpleGraph G) : G.Subgraph where
   verts := K.vertexSet
   Adj := K.Adj
@@ -331,7 +337,7 @@ theorem _root_.SimpleGraph.Subgraph.toSimpleGraphSubgraph_toGraph (H : G.Subgrap
   · rfl
   · simp
 
-/-- A subgraph of `Graph.ofSimpleGraph G` is recovered from its associated simple subgraph. -/
+/-- A subgraph of {lean}`Graph.ofSimpleGraph G` is recovered from its associated simple subgraph. -/
 @[simp]
 theorem toGraph_toSimpleGraphSubgraph (K : Graph V (Sym2 V))
     (hK : K ≤ Graph.ofSimpleGraph G) : (K.toSimpleGraphSubgraph hK).toGraph = K := by
@@ -474,7 +480,7 @@ theorem toGraph_deleteVerts (S : G.Subgraph) (X : Set V) :
   · rintro ⟨⟨rfl, hxy⟩, hx, hy⟩
     exact ⟨rfl, S.edge_vert hxy, hx, S.edge_vert hxy.symm, hy, hxy⟩
 
-/-- When `S.edgeSet` is finite, `S.toGraph` has finitely many actual edges. -/
+/-- When {lean}`S.edgeSet` is finite, {lean}`S.toGraph` has finitely many actual edges. -/
 instance instFiniteEdgeSetToGraph (S : G.Subgraph) [Finite S.edgeSet] : Finite E(S.toGraph) := by
   rw [S.edgeSet_toGraph]; infer_instance
 
@@ -496,7 +502,7 @@ theorem isInducedSubgraph_toGraph_iff {S : G.Subgraph} :
     exact (S.toGraph_isLink _ _ _).mpr
       ⟨rfl, h (S.vertexSet_toGraph ▸ hx) (S.vertexSet_toGraph ▸ hy) (G.mem_edgeSet.mp he)⟩
 
-/-- The underlying simple graph of `S.toGraph` is canonically isomorphic to `S.coe`. -/
+/-- The underlying simple graph of {lean}`S.toGraph` is canonically isomorphic to {lean}`S.coe`. -/
 def toSimpleGraphToGraphIso (S : G.Subgraph) : S.toGraph.toSimpleGraph ≃g S.coe where
   toEquiv := Equiv.subtypeEquivRight fun _ ↦ by rw [S.vertexSet_toGraph]
   map_rel_iff' {x y} := by rw [S.toGraph.toSimpleGraph_adj_iff, S.toGraph_adj, S.coe_adj]; rfl
@@ -507,8 +513,8 @@ def toSimpleGraphToGraphIso (S : G.Subgraph) : S.toGraph.toSimpleGraph ≃g S.co
 @[simp] theorem coe_toSimpleGraphToGraphIso_symm_apply (S : G.Subgraph) (x : S.verts) :
     (S.toSimpleGraphToGraphIso.symm x : V) = x := (rfl)
 
-/-- The multigraph built from the coerced simple graph `S.coe` is canonically isomorphic to
-`S.toGraph`. -/
+/-- The multigraph built from the coerced simple graph {lean}`S.coe` is canonically isomorphic to
+{lean}`S.toGraph`. -/
 noncomputable def ofSimpleGraphCoeIso (S : G.Subgraph) :
     Graph.Iso (Graph.ofSimpleGraph S.coe) S.toGraph where
   vertexEquiv := (Equiv.Set.univ S.verts).trans
@@ -562,7 +568,7 @@ theorem toSimpleGraphSubgraph_bot
   ext x y <;> simp [toSimpleGraphSubgraph, Graph.Adj]
 
 /-- Forgetting edge identities reflects and preserves inclusion between subgraphs of
-`Graph.ofSimpleGraph G`. -/
+{lean}`Graph.ofSimpleGraph G`. -/
 @[simp]
 theorem toSimpleGraphSubgraph_le_toSimpleGraphSubgraph
     (K L : Graph V (Sym2 V)) (hK : K ≤ Graph.ofSimpleGraph G)
@@ -572,7 +578,7 @@ theorem toSimpleGraphSubgraph_le_toSimpleGraphSubgraph
   simp
 
 /-- Forgetting edge identities reflects and preserves strict inclusion between subgraphs of
-`Graph.ofSimpleGraph G`. -/
+{lean}`Graph.ofSimpleGraph G`. -/
 @[simp]
 theorem toSimpleGraphSubgraph_lt_toSimpleGraphSubgraph
     (K L : Graph V (Sym2 V)) (hK : K ≤ Graph.ofSimpleGraph G)
@@ -581,7 +587,7 @@ theorem toSimpleGraphSubgraph_lt_toSimpleGraphSubgraph
   lt_iff_lt_of_le_iff_le' (toSimpleGraphSubgraph_le_toSimpleGraphSubgraph L K hL hK)
     (toSimpleGraphSubgraph_le_toSimpleGraphSubgraph K L hK hL)
 
-/-- Forgetting edge identities is injective on subgraphs of `Graph.ofSimpleGraph G`. -/
+/-- Forgetting edge identities is injective on subgraphs of {lean}`Graph.ofSimpleGraph G`. -/
 @[simp]
 theorem toSimpleGraphSubgraph_inj
     {K L : Graph V (Sym2 V)} (hK : K ≤ Graph.ofSimpleGraph G)
@@ -605,8 +611,8 @@ theorem isInduced_toSimpleGraphSubgraph_iff {K : Graph V (Sym2 V)}
     (K.toSimpleGraphSubgraph hK).IsInduced ↔ K.IsInducedSubgraph (Graph.ofSimpleGraph G) := by
   rw [← SimpleGraph.Subgraph.isInducedSubgraph_toGraph_iff, toGraph_toSimpleGraphSubgraph]
 
-/-- Converting the intersection of two subgraphs of `Graph.ofSimpleGraph G` to a simple subgraph
-commutes with `⊓`. -/
+/-- Converting the intersection of two subgraphs of {lean}`Graph.ofSimpleGraph G` to a simple
+subgraph commutes with $`\sqcap`. -/
 theorem toSimpleGraphSubgraph_inf {K L : Graph V (Sym2 V)}
     (hK : K ≤ Graph.ofSimpleGraph G) (hL : L ≤ Graph.ofSimpleGraph G)
     (hKL : K ⊓ L ≤ Graph.ofSimpleGraph G) :
@@ -614,8 +620,8 @@ theorem toSimpleGraphSubgraph_inf {K L : Graph V (Sym2 V)}
       K.toSimpleGraphSubgraph hK ⊓ L.toSimpleGraphSubgraph hL :=
   SimpleGraph.Subgraph.toGraph_injective (by simp)
 
-/-- Converting the compatible union of two subgraphs of `Graph.ofSimpleGraph G` to a simple
-subgraph commutes with `⊔`. -/
+/-- Converting the compatible union of two subgraphs of {lean}`Graph.ofSimpleGraph G` to a simple
+subgraph commutes with $`\sqcup`. -/
 @[simp]
 theorem toSimpleGraphSubgraph_union {K L : Graph V (Sym2 V)} (h : K.Compatible L)
     (hKL : h.union ≤ Graph.ofSimpleGraph G) :
@@ -644,7 +650,8 @@ theorem toSimpleGraphSubgraph_deleteVerts (K : Graph V (Sym2 V))
   apply SimpleGraph.Subgraph.toGraph_injective
   simp
 
-/-- When `G.edgeSet` is finite, `Graph.ofSimpleGraph G` has finitely many actual edges. -/
+/-- When {lean}`G.edgeSet` is finite, {lean}`Graph.ofSimpleGraph G` has finitely many actual edges.
+-/
 instance instFiniteEdgeSetOfSimpleGraph (G : SimpleGraph V) [Finite G.edgeSet] :
     Finite E(Graph.ofSimpleGraph G) := by
   rw [Graph.edgeSet_ofSimpleGraph]; infer_instance
@@ -655,8 +662,8 @@ namespace SimpleGraph
 
 variable {V : Type u}
 
-/-- Subgraphs `S : G.Subgraph` of a simple graph `G` are order-isomorphic to multigraph subgraphs
-`K ≤ Graph.ofSimpleGraph G`. -/
+/-- Subgraphs $`S` in {lean}`G.Subgraph` of a simple graph {lean}`G` are order-isomorphic to
+multigraph subgraphs {forward_lean}`K ≤ Graph.ofSimpleGraph G`. -/
 def subgraphOfSimpleGraphOrderIso (G : SimpleGraph V) :
     G.Subgraph ≃o Set.Iic (Graph.ofSimpleGraph G) where
   toFun S := ⟨S.toGraph, S.toGraph_le_ofSimpleGraph⟩
@@ -695,7 +702,7 @@ theorem ofSimpleGraphVertexEquiv_symm_apply
     G.ofSimpleGraphVertexEquiv.symm x = x.val :=
   (rfl)
 
-/-- Include a finite vertex set in the full vertex set of `Graph.ofSimpleGraph G`. -/
+/-- Include a finite vertex set in the full vertex set of {lean}`Graph.ofSimpleGraph G`. -/
 def toOfSimpleGraphFinset (S : Finset V) :
     Finset (Graph.ofSimpleGraph G).vertexSet :=
   S.map G.ofSimpleGraphVertexEquiv.toEmbedding

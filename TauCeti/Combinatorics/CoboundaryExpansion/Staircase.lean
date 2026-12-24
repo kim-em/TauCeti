@@ -12,40 +12,52 @@ import TauCeti.Combinatorics.CoboundaryExpansion.StarBound
 import TauCeti.Combinatorics.SimpleGraph.Staircase
 import Mathlib.Data.Nat.Factors
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kozlov's staircase graphs and the binary coboundary constant
 
-Kozlov's staircase graph `SimpleGraph.staircase q t` on `q (2 t + 1)` vertices is cut-minimal
-(`SimpleGraph.isCutMinimal_staircase`) and satisfies
-`#oddTriangleFinset = q (2 t + 1) / 3 * #edgeFinset`
-(`SimpleGraph.card_oddTriangleFinset_staircase`). Its cochain, a transposition on the
-edges and `1` elsewhere, therefore has ratio `q (2 t + 1) / 3`
-(`SimpleGraph.h1_complete_movedNorm_le_of_isCutMinimal`), which gives
+Kozlov's staircase graph {forward_lean}`SimpleGraph.staircase q t` on $`q(2t + 1)` vertices is
+cut-minimal ({name}`SimpleGraph.isCutMinimal_staircase`) and satisfies
+$`\#\operatorname{oddTriangleFinset} = q(2t + 1) / 3 \cdot \#\operatorname{edgeFinset}`
+({name}`SimpleGraph.card_oddTriangleFinset_staircase`). Its cochain, a transposition on the edges
+and $`1` elsewhere, therefore has ratio $`q(2t + 1) / 3`
+({name}`SimpleGraph.h1_complete_movedNorm_le_of_isCutMinimal`), which gives
 
-* `h1_complete_movedNorm_le_of_card_eq_mul`: `h1 (complete V) (movedNorm α) ≤ card V / 3`
-  whenever `card V = q (2 t + 1)` with `t ≥ 1`, for every finite type `α`.
+* {forward (full := TauCeti.h1_complete_movedNorm_le_of_card_eq_mul)}`h1_complete_movedNorm_le_of_card_eq_mul`:
+  $`h_1(\operatorname{complete}(V), \operatorname{movedNorm}(\alpha)) \le \operatorname{card} V / 3`
+  whenever $`\operatorname{card} V = q(2t + 1)` with $`t \ge 1`, for every finite type $`\alpha`.
 
-With `α = Fin 3` it covers the vertex counts that are not multiples of four in the `Sym(3)`
-theorem. With `α = Fin 2`, together with the star bound, it gives Kozlov's theorem:
+With {forward_lean}`α = Fin 3` it covers the vertex counts that are not multiples of four in the
+$`\operatorname{Sym}(3)` theorem. With {forward_lean}`α = Fin 2`, together with the star bound, it
+gives Kozlov's theorem:
 
-* `h1_complete_movedNorm_fin_two`: the binary coboundary constant
-  `h1 (complete V) (movedNorm (Fin 2))` is `card V / 3` whenever `card V` is not a power of two.
+* {forward (full := TauCeti.h1_complete_movedNorm_fin_two)}`h1_complete_movedNorm_fin_two`: the
+  binary coboundary constant
+  $`h_1(\operatorname{complete}(V), \operatorname{movedNorm}(\operatorname{Fin} 2))` is
+  $`\operatorname{card} V / 3` whenever $`\operatorname{card} V` is not a power of two.
 
-Every such `card V` other than `0` is `q (2 t + 1)` with `q, t ≥ 1`, through an odd prime factor.
-Nothing is asserted at powers of two, which are never of the form `q (2 t + 1)` with `t ≥ 1`.
+Every such $`\operatorname{card} V` other than $`0` is $`q(2t + 1)` with $`q, t \ge 1`, through an
+odd prime factor. Nothing is asserted at powers of two, which are never of the form $`q(2t + 1)`
+with $`t \ge 1`.
 
 ## References
 
-* D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136,
+* D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136,
   Definition 3.2 and §3.1 (staircase graphs), Lemma 3.8 and Corollary 3.13 (cut-minimality),
   Lemma 3.10 (triangle count), Theorem 4.2.
 * Jeromie Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
   k≥4*, version 7, Zenodo, doi:10.5281/zenodo.23245792,
-  Corollary 7 and Theorem 8 (the `Sym(3)` transfer).
-* Jeromie Beasley, `coboundary-k3-lean` (MIT), https://github.com/dicipler-pixel/coboundary-k3-lean,
-  commit `7f5f2c6`: this file adapts the staircase witness of `CoboundaryK3/Staircase.lean`, with
-  the counting replaced by `SimpleGraph.staircase`.
+  Corollary 7 and Theorem 8 (the $`\operatorname{Sym}(3)` transfer).
+* Jeromie Beasley, [coboundary-k3-lean](https://github.com/dicipler-pixel/coboundary-k3-lean) (MIT),
+  https://github.com/dicipler-pixel/coboundary-k3-lean, commit [7f5f2c6][coboundaryk3lean-7f5f2c6]:
+  this file adapts the staircase witness of [CoboundaryK3/Staircase.lean][Staircase], with the
+  counting replaced by {name}`SimpleGraph.staircase`.
+
+[coboundaryk3lean-7f5f2c6]: https://github.com/dicipler-pixel/coboundary-k3-lean/tree/7f5f2c6c12ea9efbac7245518a8b451e7362011c
+[Staircase]: https://github.com/dicipler-pixel/coboundary-k3-lean/blob/7f5f2c6c12ea9efbac7245518a8b451e7362011c/CoboundaryK3/Staircase.lean
 -/
 
 public section
@@ -56,9 +68,9 @@ open Finset Equiv TwoComplex
 
 variable {V α : Type*} [Fintype V] [LinearOrder V] [Fintype α] [DecidableEq α]
 
-/-- **The staircase upper bound.** If `card V = q (2 t + 1)` with `t ≥ 1`, then
-`h1 (complete V) (movedNorm α) ≤ card V / 3`, witnessed by Kozlov's staircase graph
-`SimpleGraph.staircase q t`. -/
+/-- *The staircase upper bound.* If $`\operatorname{card} V = q(2t + 1)` with $`t \ge 1`, then
+$`h_1(\operatorname{complete}(V), \operatorname{movedNorm}(\alpha)) \le \operatorname{card} V / 3`,
+witnessed by Kozlov's staircase graph {lean}`SimpleGraph.staircase q t`. -/
 theorem h1_complete_movedNorm_le_of_card_eq_mul {q t : ℕ} (ht : 0 < t)
     (hV : Fintype.card V = q * (2 * t + 1)) :
     h1 (complete V) (Perm.movedNorm α) ≤ (Fintype.card V : ℝ) / 3 := by
@@ -85,8 +97,9 @@ theorem h1_complete_movedNorm_le_of_card_eq_mul {q t : ℕ} (ht : 0 < t)
   push_cast
   ring
 
-/-- **Kozlov's theorem.** The binary coboundary constant `h1 (complete V) (movedNorm (Fin 2))` of
-the complete complex is `card V / 3` whenever `card V` is not a power of two. -/
+/-- *Kozlov's theorem.* The binary coboundary constant
+$`h_1(\operatorname{complete}(V), \operatorname{movedNorm}(\operatorname{Fin} 2))` of the complete
+complex is $`\operatorname{card} V / 3` whenever $`\operatorname{card} V` is not a power of two. -/
 theorem h1_complete_movedNorm_fin_two (hpow : ¬ ∃ a : ℕ, Fintype.card V = 2 ^ a) :
     h1 (complete V) (Perm.movedNorm (Fin 2)) = (Fintype.card V : ℝ) / 3 := by
   obtain ⟨_, hp, ⟨q, hq⟩, t, rfl⟩ :=

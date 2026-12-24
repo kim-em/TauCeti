@@ -12,13 +12,16 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 public import TauCeti.Combinatorics.SimpleGraph.Paths
 public import TauCeti.Combinatorics.Graph.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks in graphs constructed from simple graphs
 
-This file identifies Mathlib's vertex-based walks in a simple graph `H` with the edge-labelled
-walks in `Graph.ofSimpleGraph H`.  In the latter graph, the edge joining `x` and `y` is the
-unordered pair `s(x, y)`, so no edge choice is lost in either direction.
+This file identifies Mathlib's vertex-based walks in a simple graph $`H` with the edge-labelled
+walks in {forward_lean}`Graph.ofSimpleGraph H`. In the latter graph, the edge joining $`x` and $`y`
+is the unordered pair $`s(x, y)`, so no edge choice is lost in either direction.
 
 The two conversions preserve length, vertex support, edge lists, concatenation, reversal,
 trails, paths, cycles, and internal vertex-disjointness. Their equivalence also identifies the
@@ -26,16 +29,19 @@ two reachability predicates, providing the basic bridge through which simple-gra
 results can be used for multigraph walks. Edge-disjointness follows directly from preservation of
 the edge lists.
 
-In the other direction, reachability by edge-labelled walks in a multigraph `G` agrees with
-reachability in its underlying simple graph `G.toSimpleGraph`. A walk in the underlying simple
-graph can be lifted to the multigraph by choosing one actual edge for each adjacency; this lift
-preserves the vertex sequence and hence the path predicate.
+In the other direction, reachability by edge-labelled walks in a multigraph $`G` agrees with
+reachability in its underlying simple graph {name}`Graph.toSimpleGraph` of $`G`. A walk in the
+underlying simple graph can be lifted to the multigraph by choosing one actual edge for each
+adjacency; this lift preserves the vertex sequence and hence the path predicate.
 
-For any subgraph `S : H.Subgraph`, ambient simple-graph walks `p : H.Walk x y` with
-`p.toSubgraph ≤ S` transfer to walks in `S.toGraph` via `SimpleGraph.Subgraph.walkToGraph`,
-yielding a bijection `SimpleGraph.Subgraph.walkToGraphEquiv` when `x ∈ S.verts` and identifying
-reachability in `S.toGraph` with reachability in `S.coe`
-(`SimpleGraph.Subgraph.reachable_toGraph_iff`).
+For any subgraph $`S`, a {name}`SimpleGraph.Subgraph` of $`H`, ambient simple-graph walks $`p`, a
+{name}`SimpleGraph.Walk` of $`H` from $`x` to $`y` with {name}`SimpleGraph.Walk.toSubgraph` of $`p`
+at most $`S` transfer to walks in {name}`SimpleGraph.Subgraph.toGraph` of $`S` via
+{forward}`SimpleGraph.Subgraph.walkToGraph`, yielding a bijection
+{forward}`SimpleGraph.Subgraph.walkToGraphEquiv` when $`x` lies in
+{name}`SimpleGraph.Subgraph.verts` of $`S` and identifying reachability in
+{name}`SimpleGraph.Subgraph.toGraph` of $`S` with reachability in {name}`SimpleGraph.Subgraph.coe`
+of $`S` ({forward}`SimpleGraph.Subgraph.reachable_toGraph_iff`).
 -/
 
 public section
@@ -50,7 +56,7 @@ variable {α : Type u} {H : SimpleGraph α} {x y z : α}
 
 namespace Walk
 
-/-- Regard a simple-graph walk as an edge-labelled walk in `Graph.ofSimpleGraph H`. -/
+/-- Regard a simple-graph walk as an edge-labelled walk in {lean}`Graph.ofSimpleGraph H`. -/
 def toGraph : {x y : α} → H.Walk x y → (Graph.ofSimpleGraph H).Walk x y
   | _, _, .nil => .nil
   | x, _, .cons (v := y) h p =>
@@ -95,7 +101,7 @@ namespace Graph.Walk
 
 variable {α : Type u} {H : SimpleGraph α} {x y z : α}
 
-/-- Forget the redundant edge labels of a walk in `Graph.ofSimpleGraph H`. -/
+/-- Forget the redundant edge labels of a walk in {lean}`Graph.ofSimpleGraph H`. -/
 def toSimpleGraph : {x y : α} → (Graph.ofSimpleGraph H).Walk x y → H.Walk x y
   | _, _, .nil => .nil
   | _, _, .cons e h p => .cons (by
@@ -171,7 +177,7 @@ theorem toSimpleGraph_reverse (p : (Graph.ofSimpleGraph H).Walk x y) :
   conv_lhs => rw [← toGraph_toSimpleGraph p, ← SimpleGraph.Walk.toGraph_reverse,
     SimpleGraph.Walk.toSimpleGraph_toGraph]
 
-/-- The traced graph of a walk in `Graph.ofSimpleGraph H` becomes the subgraph traced by the
+/-- The traced graph of a walk in {lean}`Graph.ofSimpleGraph H` becomes the subgraph traced by the
 corresponding simple-graph walk. -/
 @[simp]
 theorem toSimpleGraphSubgraph_walkGraph (p : (Graph.ofSimpleGraph H).Walk x y)
@@ -215,7 +221,8 @@ theorem nil_toGraph_iff (p : H.Walk x y) : p.toGraph.Nil ↔ p.Nil := by
 
 end Walk
 
-/-- Walks in a simple graph are equivalent to edge-labelled walks in its associated `Graph`. -/
+/-- Walks in a simple graph are equivalent to edge-labelled walks in its associated {name}`Graph`.
+-/
 def walkEquivOfSimpleGraph (H : SimpleGraph α) (x y : α) :
     H.Walk x y ≃ (Graph.ofSimpleGraph H).Walk x y where
   toFun := Walk.toGraph
@@ -233,7 +240,7 @@ theorem walkEquivOfSimpleGraph_symm_apply (H : SimpleGraph α)
     (H.walkEquivOfSimpleGraph x y).symm p = p.toSimpleGraph := (rfl)
 
 /-- Endpoint-indexed walks in a simple graph are equivalent to endpoint-indexed walks in its
-associated `Graph`. -/
+associated {name}`Graph`. -/
 def sigmaWalkEquivOfSimpleGraph (H : SimpleGraph α) :
     (Σ u v : α, H.Walk u v) ≃ Σ u v : α, (Graph.ofSimpleGraph H).Walk u v :=
   Equiv.sigmaCongrRight fun u ↦ Equiv.sigmaCongrRight fun v ↦ H.walkEquivOfSimpleGraph u v
@@ -282,7 +289,8 @@ theorem disjoint_edges_toGraph_iff {x' y' : α} (p : H.Walk x y) (q : H.Walk x' 
 
 end Walk
 
-/-- Multigraph reachability in `Graph.ofSimpleGraph H` is simple-graph reachability in `H`. -/
+/-- Multigraph reachability in {lean}`Graph.ofSimpleGraph H` is simple-graph reachability in
+{lean}`H`. -/
 @[simp]
 theorem reachable_ofSimpleGraph_iff (H : SimpleGraph α) (x y : α) :
     (Graph.ofSimpleGraph H).Reachable x y ↔ H.Reachable x y := by
@@ -430,8 +438,8 @@ namespace Graph
 
 variable {α β : Type*} {G H : Graph α β}
 
-/-- A subgraph inclusion `H ≤ G` induces a homomorphism of underlying simple graphs, sending each
-actual vertex of `H` to itself. -/
+/-- A subgraph inclusion $`H \le G` induces a homomorphism of underlying simple graphs, sending each
+actual vertex of {lean}`H` to itself. -/
 def toSimpleGraphHomOfLE (hHG : H ≤ G) : H.toSimpleGraph →g G.toSimpleGraph where
   toFun z := ⟨z, hHG.vertexSet_mono z.property⟩
   map_rel' hzw :=
@@ -482,8 +490,8 @@ theorem reachable_iff_eq_of_isIsolated {x y : α} (hx : x ∈ V(G))
   · rintro rfl
     exact Reachable.refl hx
 
-/-- Two actual vertices are reachable after deleting `S` exactly when some walk between them in
-the underlying simple graph avoids `S`. -/
+/-- Two actual vertices are reachable after deleting {lean}`S` exactly when some walk between them
+in the underlying simple graph avoids {lean}`S`. -/
 theorem toSimpleGraph_reachable_deleteVerts_iff_exists_walk {S : Set α} {x y : V(G)} :
     (G.deleteVerts S).Reachable x y ↔ ∃ p : G.toSimpleGraph.Walk x y, ∀ z ∈ p.support, ↑z ∉ S := by
   constructor
@@ -521,8 +529,8 @@ namespace SimpleGraph.Subgraph
 
 variable {α : Type u} {H : SimpleGraph α} {S : H.Subgraph}
 
-/-- Transfer an ambient simple-graph walk contained in `S` to an edge-labelled walk in
-`S.toGraph`. -/
+/-- Transfer an ambient simple-graph walk contained in {lean}`S` to an edge-labelled walk in
+{lean}`S.toGraph`. -/
 def walkToGraph {x y : α} (p : H.Walk x y) (hp : p.toSubgraph ≤ S) : S.toGraph.Walk x y :=
   p.toGraph.transfer S.toGraph_le_ofSimpleGraph fun e he ↦ by
     rw [S.edgeSet_toGraph]; rw [SimpleGraph.Walk.edges_toGraph] at he
@@ -546,7 +554,7 @@ theorem walkToGraph_cons {x y z : α} (h : H.Adj x y) (p : H.Walk y z)
         (S.walkToGraph p (le_trans le_sup_right hp)) :=
   Graph.Walk.mapLe_injective S.toGraph_le_ofSimpleGraph x z (by simp)
 
-/-- `walkToGraph` is independent of the proof that `p.toSubgraph ≤ S`. -/
+/-- {name}`walkToGraph` is independent of the proof that {lean}`p.toSubgraph ≤ S`. -/
 theorem walkToGraph_congr {x y : α} {p q : H.Walk x y}
     (hp : p.toSubgraph ≤ S) (hq : q.toSubgraph ≤ S) (hpq : p = q) :
     S.walkToGraph p hp = S.walkToGraph q hq := by
@@ -633,8 +641,8 @@ theorem walkToGraph_toSimpleGraph_mapLe {x y : α} (q : S.toGraph.Walk x y)
     S.walkToGraph (q.mapLe S.toGraph_le_ofSimpleGraph).toSimpleGraph hq = q :=
   Graph.Walk.mapLe_injective S.toGraph_le_ofSimpleGraph x y (by simp)
 
-/-- When `x ∈ S.verts`, an edge-labelled walk from `x` to `y` in `S.toGraph` traces a simple-graph
-walk in `H` whose `toSubgraph` is contained in `S`. -/
+/-- When {lean}`x ∈ S.verts`, an edge-labelled walk from {lean}`x` to {lean}`y` in {lean}`S.toGraph`
+traces a simple-graph walk in {lean}`H` whose {name}`toSubgraph` is contained in {lean}`S`. -/
 theorem toSubgraph_toSimpleGraph_mapLe_le {x y : α} (hx : x ∈ S.verts)
     (p : S.toGraph.Walk x y) :
     (p.mapLe S.toGraph_le_ofSimpleGraph).toSimpleGraph.toSubgraph ≤ S := by
@@ -642,8 +650,9 @@ theorem toSubgraph_toSimpleGraph_mapLe_le {x y : α} (hx : x ∈ S.verts)
     Graph.Walk.walkGraph_mapLe]
   exact p.walkGraph_le (S.vertexSet_toGraph.symm ▸ hx)
 
-/-- For `x ∈ S.verts`, ambient walks `p : H.Walk x y` with `p.toSubgraph ≤ S` correspond
-bijectively to edge-labelled walks in `S.toGraph`. -/
+/-- For {lean}`x ∈ S.verts`, ambient walks $`p`, a {name}`SimpleGraph.Walk` of $`H` from $`x` to
+$`y` with {name}`SimpleGraph.Walk.toSubgraph` of $`p` at most $`S` correspond bijectively to
+edge-labelled walks in {lean}`S.toGraph`. -/
 def walkToGraphEquiv (S : H.Subgraph) {x : α} (hx : x ∈ S.verts) (y : α) :
     {p : H.Walk x y // p.toSubgraph ≤ S} ≃ S.toGraph.Walk x y where
   toFun p := S.walkToGraph p.val p.property
@@ -661,7 +670,8 @@ def walkToGraphEquiv (S : H.Subgraph) {x : α} (hx : x ∈ S.verts) (y : α) :
     ((S.walkToGraphEquiv hx y).symm q : H.Walk x y) =
       (q.mapLe S.toGraph_le_ofSimpleGraph).toSimpleGraph := (rfl)
 
-/-- Reachability in `S.toGraph` agrees with reachability in `S.coe` on `S.verts`. -/
+/-- Reachability in {lean}`S.toGraph` agrees with reachability in {lean}`S.coe` on {lean}`S.verts`.
+-/
 @[simp]
 theorem reachable_toGraph_iff {x y : α} :
     S.toGraph.Reachable x y ↔

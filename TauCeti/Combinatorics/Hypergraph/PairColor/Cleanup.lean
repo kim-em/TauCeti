@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.Hypergraph.PairColor.Regularization
 public import TauCeti.Combinatorics.Hypergraph.PairColor.Diagonal
 import TauCeti.Data.Finset.Basic
 import Mathlib.Data.Rat.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cleaning up irregular pairs of vertex cells
@@ -25,13 +28,16 @@ vertex partition, with one fresh reversal-fixed color. The edit bound charges ir
 rectangles and within-cell distinct pairs separately. These constructions are used to replace
 a lower skeleton that is regular outside a small exceptional set by an everywhere regular one.
 
-The two existence theorems are `PairColorSystem.exists_recoloring_regular_offDiag` and
-`PairColorSystem.exists_recoloring_isPairColorRegular`. Neither requires equitable cells;
-the size assumption depends only on the tolerance and the size of the original palette.
+The two existence theorems are
+{forward (full := TauCeti.PairColorSystem.exists_recoloring_regular_offDiag)}`PairColorSystem.exists_recoloring_regular_offDiag`
+and
+{forward (full := TauCeti.PairColorSystem.exists_recoloring_isPairColorRegular)}`PairColorSystem.exists_recoloring_isPairColorRegular`.
+Neither requires equitable cells; the size assumption depends only on the tolerance and the size of
+the original palette.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the edited-approximation construction.
 -/
 
@@ -142,10 +148,10 @@ private theorem card_edits_le_irregularPairs (R : PairColorSystem κ V)
   exact (card_le_card hsub).trans (card_biUnion_le.trans_eq (by simp only [card_product]))
 
 open Classical in
-/-- Recolor all irregular off-diagonal cell pairs simultaneously. The palette reversal,
-within-cell colors, and all originally `ε`-regular cell pairs are preserved. Every distinct
-cell pair becomes `2ε`-regular, its color densities change by at most `ε`, and the ordered-pair
-edit count is at most the original irregular-pair mass. -/
+/-- Recolor all irregular off-diagonal cell pairs simultaneously. The palette reversal, within-cell
+colors, and all originally {lean}`ε`-regular cell pairs are preserved. Every distinct cell pair
+becomes $`2\varepsilon`-regular, its color densities change by at most {lean}`ε`, and the
+ordered-pair edit count is at most the original irregular-pair mass. -/
 theorem exists_recoloring_regular_offDiag [Fintype κ] (hε : 0 < ε)
     (hsize : ∀ A ∈ P.parts, Fintype.card κ + 1 ≤ ε ^ 6 * #A) :
     ∃ T : PairColorSystem κ V, T.rev = S.rev ∧
@@ -177,11 +183,11 @@ theorem exists_recoloring_regular_offDiag [Fintype κ] (hε : 0 < ε)
     exact (hpairs ⟨A, hA⟩ ⟨B, hB⟩ (fun h ↦ hne (congrArg Subtype.val h))).2
 
 open Classical in
-/-- Replace a lower skeleton by an everywhere regular one on the same cells. The palette
-adds a fresh reversal-fixed color for diagonal blocks. Original colors' off-diagonal densities
-change by at most `ε`; the fresh color has density at most `ε` there, compared to zero. The
-ordered-pair edit bound is the original irregular-pair mass plus the within-cell distinct-pair
-mass. -/
+/-- Replace a lower skeleton by an everywhere regular one on the same cells. The palette adds a
+fresh reversal-fixed color for diagonal blocks. Original colors' off-diagonal densities change by at
+most {lean}`ε`; the fresh color has density at most {lean}`ε` there, compared to zero. The
+ordered-pair edit bound is the original irregular-pair mass plus the within-cell distinct-pair mass.
+-/
 theorem exists_recoloring_isPairColorRegular [Fintype κ] (hε : 0 < ε)
     (hsize : ∀ A ∈ P.parts, Fintype.card κ + 1 ≤ ε ^ 6 * #A) :
     ∃ T : PairColorSystem (Option κ) V, T.rev = Option.map S.rev ∧

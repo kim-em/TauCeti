@@ -9,41 +9,45 @@ public import TauCeti.Combinatorics.Hypergraph.Polyad.TopRegular
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of top regularity under small changes of the support
 
-Recoloring the pairs of a lower skeleton moves triples between polyads. A polyad `P'` of the new
-skeleton then has a counterpart `P` of the old one, for instance the polyad with the same cells
-and colors, whose support differs from that of `P'` only in the moved triples. If the moved
-triples are at most an `η`-fraction of both supports, top regularity of a coloring over `P`
-passes to `P'` at a parameter `ε` with `δ + 2η + η / ε ≤ ε`, at the same rank.
+Recoloring the pairs of a lower skeleton moves triples between polyads. A polyad $`P'` of the new
+skeleton then has a counterpart $`P` of the old one, for instance the polyad with the same cells and
+colors, whose support differs from that of $`P'` only in the moved triples. If the moved triples are
+at most an $`\eta`-fraction of both supports, top regularity of a coloring over $`P` passes to $`P'`
+at a parameter $`\varepsilon` with $`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`, at the
+same rank.
 
-The two polyads may live over different skeletons, and neither pair graph need lie in the other,
-so neither the slicing lemma nor density inheritance applies. Instead, every subpolyad of `P'`
-is restricted to `P` (`Subpolyad3.restrict`), and the densities over the two supports are both
-compared with the density over their intersection. All supports count role-ordered injective
-triples.
+The two polyads may live over different skeletons, and neither pair graph need lie in the other, so
+neither the slicing lemma nor density inheritance applies. Instead, every subpolyad of $`P'` is
+restricted to $`P` ({name (full := TauCeti.Subpolyad3.restrict)}`Subpolyad3.restrict`), and the
+densities over the two supports are both compared with the density over their intersection. All
+supports count role-ordered injective triples.
 
-Globally, fix an injective map `f` from polyads over `S` to polyads over `T`, and call a triple
-*moved* if its polyad over `T` is not the image under `f` of its polyad over `S`. A polyad `f P`
-whose support and that of `P` differ in at most an `η`-fraction of each inherits top regularity
-from `P`. Every other polyad over `T` is charged to its moved triples, with a loss of `1 / η`.
-The support of the irregular polyads over `T` is therefore at most that over `S` plus
-`(1 + 2 / η)` times the number of moved triples.
+Globally, fix an injective map $`f` from polyads over $`S` to polyads over $`T`, and call a triple
+_moved_ if its polyad over $`T` is not the image under $`f` of its polyad over $`S`. A polyad `f P`
+whose support and that of $`P` differ in at most an $`\eta`-fraction of each inherits top regularity
+from $`P`. Every other polyad over $`T` is charged to its moved triples, with a loss of $`1 / \eta`.
+The support of the irregular polyads over $`T` is therefore at most that over $`S` plus
+$`(1 + 2 / \eta)` times the number of moved triples.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_card_sdiff_support_le`: top regularity
-  over `P` passes to every polyad `P'` whose support differs from that of `P` in a small
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_card_sdiff_support_le`: top regularity
+  over $`P` passes to every polyad $`P'` whose support differs from that of $`P` in a small
   fraction of each.
-* `TauCeti.Colored3Graph.sum_card_support_not_isTopRegularOverPolyad_le_of_injective`: under an
-  injective map of polyads, the support of the irregular polyads grows by at most a multiple of
-  the moved triples.
+* {forward}`TauCeti.Colored3Graph.sum_card_support_not_isTopRegularOverPolyad_le_of_injective`:
+  under an injective map of polyads, the support of the irregular polyads grows by at most a
+  multiple of the moved triples.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -59,9 +63,10 @@ variable {κ κ₂ κ₂' V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ
   {S : PairSkeleton3 κ₂ V} {S' : PairSkeleton3 κ₂' V} {P : Polyad3 S} {P' : Polyad3 S'}
   {H : Colored3Graph κ V} {δ ε η : ℝ} {r : ℕ}
 
-/-- The size bookkeeping in the change-of-support transfer: removing at most `η * p'` triples
-from a set of size at least `ε * p'` leaves at least `δ * p` triples, when `p'` is at least
-`(1 - η) * p` and `δ + 2 * η + η / ε ≤ ε`. -/
+/-- The size bookkeeping in the change-of-support transfer: removing at most $`\eta \cdot p'`
+triples from a set of size at least $`\varepsilon \cdot p'` leaves at least $`\delta \cdot p`
+triples, when {lean}`p'` is at least $`(1 - \eta) \cdot p` and
+$`\delta + 2 \cdot \eta + \eta / \varepsilon \le \varepsilon`. -/
 private theorem mul_le_of_card_sdiff_le {δ ε η p p' s u t : ℝ} (hδ : 0 ≤ δ) (hε : 0 < ε)
     (hε₁ : ε < 1) (hη : 0 ≤ η) (hbudget : δ + 2 * η + η / ε ≤ ε) (hp : 0 ≤ p)
     (hPP' : (1 - η) * p ≤ p') (hs : s ≤ η * p') (hsum : s + u = t) (ht : ε * p' ≤ t) :
@@ -74,7 +79,7 @@ private theorem mul_le_of_card_sdiff_le {δ ε η p p' s u t : ℝ} (hδ : 0 ≤
     _ ≤ (ε - η) * p' := by rw [mul_assoc]; gcongr
     _ ≤ _ := by linarith
 
-/-- The four-term triangle inequality used to compare densities over `Q`, its restriction, and
+/-- The four-term triangle inequality used to compare densities over $`Q`, its restriction, and
 the two supports. -/
 private theorem abs_sub_le_four (a b c d e : ℝ) :
     |a - d| ≤ |a - b| + |b - c| + |c - e| + |d - e| := by
@@ -84,10 +89,11 @@ private theorem abs_sub_le_four (a b c d e : ℝ) :
   rw [abs_sub_comm e d] at h₃
   linarith
 
-/-- **Top regularity under a change of support.** If `H` is `(δ, r)`-top-regular over `P`, and
-the supports of `P` and `P'` each have at most an `η`-fraction of their triples outside the
-other, then `H` is `(ε, r)`-top-regular over `P'` whenever `δ + 2η + η / ε ≤ ε`. The polyads may
-live over different skeletons. -/
+/-- *Top regularity under a change of support.* If {lean}`H` is $`(\delta, r)`-top-regular over
+{lean}`P`, and the supports of {lean}`P` and {lean}`P'` each have at most an {lean}`η`-fraction of
+their triples outside the other, then {lean}`H` is $`(\varepsilon, r)`-top-regular over {lean}`P'`
+whenever $`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`. The polyads may live over different
+skeletons. -/
 theorem IsTopRegularOverPolyad.of_card_sdiff_support_le (h : H.IsTopRegularOverPolyad P δ r)
     (hε : 0 < ε) (hη : 0 ≤ η) (hbudget : δ + 2 * η + η / ε ≤ ε)
     (h₁ : (#(P'.support \ P.support) : ℝ) ≤ η * #P'.support)
@@ -143,7 +149,7 @@ variable {T : PairSkeleton3 κ₂' V} {f : Polyad3 S → Polyad3 T}
 
 open Classical in
 /-- One polyad and its image: if the image is irregular, it is charged to the irregular support
-of the original polyad and to the moved triples, collected in `M`, in either support. -/
+of the original polyad and to the moved triples, collected in {lean}`M`, in either support. -/
 private theorem card_support_not_isTopRegularOverPolyad_le (hf : Function.Injective f)
     (hε : 0 < ε) (hη : 0 < η) (hbudget : δ + 2 * η + η / ε ≤ ε)
     {M : Finset {x : Fin 3 → V // Function.Injective x}}
@@ -194,11 +200,12 @@ private theorem card_support_not_isTopRegularOverPolyad_le (hf : Function.Inject
     linarith
 
 open Classical in
-/-- **Exceptional support after recoloring the pairs.** Let `f` be an injective map from polyads
-over `S` to polyads over `T`, and call a triple moved when its polyad over `T` is not the image
-of its polyad over `S`. If the parameters satisfy `δ + 2η + η / ε ≤ ε`, the support of the
-polyads over `T` that are not `(ε, r)`-top-regular is at most that of the polyads over `S` that
-are not `(δ, r)`-top-regular, plus `(1 + 2 / η)` times the number of moved triples. -/
+/-- *Exceptional support after recoloring the pairs.* Let {lean}`f` be an injective map from polyads
+over {lean}`S` to polyads over {lean}`T`, and call a triple moved when its polyad over {lean}`T` is
+not the image of its polyad over {lean}`S`. If the parameters satisfy
+$`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`, the support of the polyads over {lean}`T`
+that are not $`(\varepsilon, r)`-top-regular is at most that of the polyads over {lean}`S` that are
+not $`(\delta, r)`-top-regular, plus $`(1 + 2 / \eta)` times the number of moved triples. -/
 theorem sum_card_support_not_isTopRegularOverPolyad_le_of_injective [Fintype κ₂] [Fintype κ₂']
     [DecidableEq κ₂'] (hf : Function.Injective f)
     (hε : 0 < ε) (hη : 0 < η) (hbudget : δ + 2 * η + η / ε ≤ ε) :

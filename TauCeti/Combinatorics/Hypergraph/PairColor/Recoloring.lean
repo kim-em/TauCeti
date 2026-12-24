@@ -13,52 +13,61 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.Enumerative.CoupledRecoloring
 import TauCeti.Combinatorics.Enumerative.RandomColoring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular recolorings of a pair of disjoint sets
 
-Let `S` be a pair-color system with a finite palette `κ`, let `s` and `t` be disjoint vertex
-sets, and let `p` be a probability distribution on `κ`. If `s` and `t` are large enough in terms
-of `ε` and the palette size, the pairs between `s` and `t` can be recolored so that every color
-`c` has density within `ε` of `p c` on every rectangle `s' ×ˢ t'` with `s' ⊆ s`, `t' ⊆ t`,
-`ε * #s ≤ #s'` and `ε * #t ≤ #t'`. The new system has the same palette reversal and the same
-colors on all pairs that do not join `s` and `t`; the pairs from `t` to `s` receive the reversed
-colors. In particular `(s, t)` becomes a `2ε`-regular pair whose color densities are within `ε`
-of `p`.
+Let $`S` be a pair-color system with a finite palette $`\kappa`, let $`s` and $`t` be disjoint
+vertex sets, and let $`p` be a probability distribution on $`\kappa`. If $`s` and $`t` are large
+enough in terms of $`\varepsilon` and the palette size, the pairs between $`s` and $`t` can be
+recolored so that every color $`c` has density within $`\varepsilon` of $`p(c)` on every rectangle
+{forward_lean}`s' ×ˢ t'` with $`s' \subseteq s`, $`t' \subseteq t`,
+$`\varepsilon \cdot \#s \le \#s'` and $`\varepsilon \cdot \#t \le \#t'`. The new system has the same
+palette reversal and the same colors on all pairs that do not join $`s` and $`t`; the pairs from
+$`t` to $`s` receive the reversed colors. In particular $`(s, t)` becomes a $`2\varepsilon`-regular
+pair whose color densities are within $`\varepsilon` of $`p`.
 
-Thus any prescribed color densities are realized up to `ε` by a regular pair. This is the step
-of a regular approximation in which the coloring of an irregular pair of cells, or of a pair of
+Thus any prescribed color densities are realized up to $`\varepsilon` by a regular pair. This is the
+step of a regular approximation in which the coloring of an irregular pair of cells, or of a pair of
 cells whose densities must be adjusted, is replaced by a quasi-random coloring with the required
-densities, while the rest of the coloring is kept. When `(s, t)` is already `η`-regular for `S`,
-coupled low-discrepancy recoloring (`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`)
-achieves small rectangle discrepancy toward `p` while editing at most half the `L¹` density shift
-plus `card κ * η * (#s * #t)` pairs on `s ×ˢ t`.
+densities, while the rest of the coloring is kept. When $`(s, t)` is already $`\eta`-regular for
+$`S`, coupled low-discrepancy recoloring
+({name}`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`) achieves small rectangle
+discrepancy toward $`p` while editing at most half the $`L^1` density shift plus
+$`\operatorname{card}(\kappa) \cdot \eta \cdot (\#s \cdot \#t)` pairs on {forward_lean}`s ×ˢ t`.
 
-The uncoupled coloring is a random coloring of `s ×ˢ t` with distribution `p`, whose color counts
-on all rectangles are simultaneously close to their means
-(`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`). The size condition
-`card κ + 1 ≤ ε ^ 6 * #s` and `card κ + 1 ≤ ε ^ 6 * #t` makes the union bound over the
-`2 ^ (#s + #t)` rectangles and the palette succeed.
+The uncoupled coloring is a random coloring of {forward_lean}`s ×ˢ t` with distribution $`p`, whose
+color counts on all rectangles are simultaneously close to their means
+({name}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`). The size condition
+$`\operatorname{card}(\kappa) + 1 \le \varepsilon^6 \cdot \#s` and
+$`\operatorname{card}(\kappa) + 1 \le \varepsilon^6 \cdot \#t` makes the union bound over the
+$`2^{\#s + \#t}` rectangles and the palette succeed.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.exists_recoloring_abs_pairColorDensity_sub_le`: a recoloring between
-  `s` and `t` in which every large rectangle has color densities within `ε` of `p`.
-* `TauCeti.PairColorSystem.exists_recoloring_isRegularPair`: a recoloring between `s` and `t`
-  that makes `(s, t)` a `2ε`-regular pair with color densities within `ε` of `p`.
-* `TauCeti.PairColorSystem.exists_coupled_recoloring_abs_card_filter_sub_le`: a recoloring between
-  `s` and `t` with small rectangle discrepancy toward `p` and, when `S.IsRegularPair η s t`,
-  total-variation edit bound on `s ×ˢ t`.
-* `TauCeti.PairColorSystem.exists_recoloring_colorOfPair_eq`: keyed gluing of local
-  pair-color systems across a partition `P` into a single reversal-preserving system.
+* {forward}`TauCeti.PairColorSystem.exists_recoloring_abs_pairColorDensity_sub_le`: a recoloring
+  between $`s` and $`t` in which every large rectangle has color densities within $`\varepsilon` of
+  $`p`.
+* {forward}`TauCeti.PairColorSystem.exists_recoloring_isRegularPair`: a recoloring between $`s` and
+  $`t` that makes $`(s, t)` a $`2\varepsilon`-regular pair with color densities within
+  $`\varepsilon` of $`p`.
+* {forward}`TauCeti.PairColorSystem.exists_coupled_recoloring_abs_card_filter_sub_le`: a recoloring
+  between $`s` and $`t` with small rectangle discrepancy toward $`p` and, when $`(s, t)` is an
+  $`\eta`-regular pair for $`S` ({name}`TauCeti.PairColorSystem.IsRegularPair`), total-variation
+  edit bound on {forward_lean}`s ×ˢ t`.
+* {forward}`TauCeti.PairColorSystem.exists_recoloring_colorOfPair_eq`: keyed gluing of local
+  pair-color systems across a partition $`P` into a single reversal-preserving system.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the regular approximation lemma.
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), coupled edge modification.
-* N. Alon and J. H. Spencer, *The Probabilistic Method*, 4th ed., Wiley (2016), §9.3
+* N. Alon and J. H. Spencer, _The Probabilistic Method_, 4th ed., Wiley (2016), §9.3
   (quasi-random graphs).
 -/
 
@@ -73,8 +82,8 @@ namespace PairColorSystem
 variable {κ V : Type*}
 
 open Classical in
-/-- Recolor the pairs from `s` to `t` by `x`, the pairs from `t` to `s` by the reversed colors,
-and keep all other colors of `S`. -/
+/-- Recolor the pairs from {lean}`s` to {lean}`t` by {lean}`x`, the pairs from {lean}`t` to
+{lean}`s` by the reversed colors, and keep all other colors of {lean}`S`. -/
 private noncomputable def recolorProduct (S : PairColorSystem κ V) {s t : Finset V}
     (hst : Disjoint s t) (x : V × V → κ) : PairColorSystem κ V where
   color q :=
@@ -110,19 +119,21 @@ private theorem colorOfPair_recolorProduct_of_not_mem {u v : V} (hs : u ∈ s �
   rw [colorOfPair_of_ne _ huv, colorOfPair_of_ne _ huv]
   simp [recolorProduct, h₁, h₂]
 
-/-- The size condition `card κ + 1 ≤ ε ^ 6 * #u` forces `u` to be nonempty. -/
+/-- The size condition {forward_lean}`card κ + 1 ≤ ε ^ 6 * #u` forces {lean}`u` to be nonempty. -/
 private theorem cast_card_pos_of_add_one_le [Fintype κ] {ε : ℝ} {u : Finset V}
     (h : Fintype.card κ + 1 ≤ ε ^ 6 * #u) : (0 : ℝ) < #u := by
   by_contra! h'
   have : ε ^ 6 * #u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) h'
   linarith [(Nat.cast_nonneg (Fintype.card κ) : (0 : ℝ) ≤ _)]
 
-/-- **Regular recoloring with prescribed densities.** Let `S` be a pair-color system with a
-finite palette `κ`, let `s` and `t` be disjoint vertex sets with `card κ + 1 ≤ ε ^ 6 * #s` and
-`card κ + 1 ≤ ε ^ 6 * #t`, and let `p` be a probability distribution on `κ`. Then there is a
-pair-color system `S'` with the palette reversal of `S` that agrees with `S` on all pairs not
-joining `s` and `t`, such that on every rectangle `s' ×ˢ t'` with `s' ⊆ s`, `t' ⊆ t`,
-`ε * #s ≤ #s'` and `ε * #t ≤ #t'` the density of every color `c` is within `ε` of `p c`. -/
+/-- *Regular recoloring with prescribed densities.* Let {lean}`S` be a pair-color system with a
+finite palette {lean}`κ`, let {lean}`s` and {lean}`t` be disjoint vertex sets with
+{forward_lean}`card κ + 1 ≤ ε ^ 6 * #s` and {forward_lean}`card κ + 1 ≤ ε ^ 6 * #t`, and let
+{lean}`p` be a probability distribution on {lean}`κ`. Then there is a pair-color system $`S'` with
+the palette reversal of {lean}`S` that agrees with {lean}`S` on all pairs not joining {lean}`s` and
+{lean}`t`, such that on every rectangle {forward_lean}`s' ×ˢ t'` with $`s' \subseteq s`,
+$`t' \subseteq t`, {forward_lean}`ε * #s ≤ #s'` and {forward_lean}`ε * #t ≤ #t'` the density of
+every color $`c` is within {lean}`ε` of $`p(c)`. -/
 theorem exists_recoloring_abs_pairColorDensity_sub_le [Fintype κ] (S : PairColorSystem κ V)
     (hst : Disjoint s t) {p : κ → ℝ} (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1) {ε : ℝ}
     (hε : 0 < ε) (hs : Fintype.card κ + 1 ≤ ε ^ 6 * #s) (ht : Fintype.card κ + 1 ≤ ε ^ 6 * #t) :
@@ -169,11 +180,11 @@ theorem exists_recoloring_abs_pairColorDensity_sub_le [Fintype κ] (S : PairColo
     _ = ε * ((ε * #s) * (ε * #t)) := by ring
     _ ≤ ε * (#s' * #t') := by gcongr
 
-/-- **Regular recoloring.** Under the hypotheses of
-`TauCeti.PairColorSystem.exists_recoloring_abs_pairColorDensity_sub_le`, the pairs between `s`
-and `t` can be recolored so that `(s, t)` becomes a `2ε`-regular pair whose color densities are
-within `ε` of `p`, keeping the palette reversal and all colors on pairs not joining `s` and
-`t`. -/
+/-- *Regular recoloring.* Under the hypotheses of
+{name}`TauCeti.PairColorSystem.exists_recoloring_abs_pairColorDensity_sub_le`, the pairs between
+{lean}`s` and {lean}`t` can be recolored so that $`(s, t)` becomes a $`2\varepsilon`-regular pair
+whose color densities are within {lean}`ε` of {lean}`p`, keeping the palette reversal and all colors
+on pairs not joining {lean}`s` and {lean}`t`. -/
 theorem exists_recoloring_isRegularPair [Fintype κ] (S : PairColorSystem κ V)
     (hst : Disjoint s t) {p : κ → ℝ} (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1) {ε : ℝ}
     (hε : 0 < ε) (hs : Fintype.card κ + 1 ≤ ε ^ 6 * #s) (ht : Fintype.card κ + 1 ≤ ε ^ 6 * #t) :
@@ -207,14 +218,16 @@ theorem exists_recoloring_isRegularPair [Fintype κ] (S : PairColorSystem κ V)
     _ ≤ 2 * ε := by rw [abs_sub_comm (p c)]; linarith
 
 open Classical in
-/-- **Coupled regular recoloring with rectangle discrepancy and edit bound.** Let `S` be a
-pair-color system on a finite palette `κ`, let `s` and `t` be disjoint vertex sets with
-`card κ + 3 ≤ η ^ 2 * #s` and `card κ + 3 ≤ η ^ 2 * #t`, and let `p` be a probability
-distribution on `κ`. Then there is a pair-color system `S'` with `S'.rev = S.rev` agreeing with
-`S` outside pairs joining `s` and `t`, whose rectangle counts on `s' ×ˢ t'` lie within
-`2 * max (card κ) 1 * η * (#s * #t)` of `p d * (#s' * #t')`, and which—whenever
-`S.IsRegularPair η s t`—edits at most
-`(∑ c, |d_c(s, t) - p c| * (#s * #t)) / 2 + card κ * η * (#s * #t)` pairs of `s ×ˢ t`. -/
+/-- *Coupled regular recoloring with rectangle discrepancy and edit bound.* Let {lean}`S` be a
+pair-color system on a finite palette {lean}`κ`, let {lean}`s` and {lean}`t` be disjoint vertex sets
+with {forward_lean}`card κ + 3 ≤ η ^ 2 * #s` and {forward_lean}`card κ + 3 ≤ η ^ 2 * #t`, and let
+{lean}`p` be a probability distribution on {lean}`κ`. Then there is a pair-color system $`S'` with
+the palette reversal ({name}`TauCeti.PairColorSystem.rev`) of $`S'` equal to that of {lean}`S`
+agreeing with {lean}`S` outside pairs joining {lean}`s` and {lean}`t`, whose rectangle counts on
+{forward_lean}`s' ×ˢ t'` lie within {forward_lean}`2 * max (card κ) 1 * η * (#s * #t)` of
+$`p(d) \cdot (\#s' \cdot \#t')`, and which—whenever {lean}`S.IsRegularPair η s t`—edits at most
+$`\left(\sum_c \lvert d_c(s, t) - p(c)\rvert \cdot (\#s \cdot \#t)\right) / 2 + \operatorname{card}(\kappa) \cdot \eta \cdot (\#s \cdot \#t)`
+pairs of {lean}`s ×ˢ t`. -/
 theorem exists_coupled_recoloring_abs_card_filter_sub_le [Fintype κ] (S : PairColorSystem κ V)
     (hst : Disjoint s t) {p : κ → ℝ} (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1) {η : ℝ}
     (hη : 0 < η) (hs : Fintype.card κ + 3 ≤ η ^ 2 * #s)
@@ -345,12 +358,14 @@ theorem exists_coupled_recoloring_abs_card_filter_sub_le [Fintype κ] (S : PairC
       _ ≤ 2 * (max (Fintype.card κ) 1 : ℕ) * η * (#s * #t) := by
           nlinarith [mul_pos hs0 ht0]
 
-/-- **Keyed gluing of local pair-color systems.** Given a partition `P` of `V`, a key
-`f : P.parts → α` into a linearly ordered type `α`, and local systems `T A B` with
-`(T A B).rev = S.rev` whenever `f A < f B`, selecting `T A B` for `f A < f B`, `T B A` for
-`f B < f A`, and `S` for `f A = f B` produces a global `R : PairColorSystem κ V` with
-`R.rev = S.rev` agreeing with `T A B` on `A ×ˢ B` whenever `f A < f B` and with `S` whenever
-`f A = f B`. -/
+/-- *Keyed gluing of local pair-color systems.* Given a partition {lean}`P` of {lean}`V`, a key
+{lean}`f : P.parts → α` into a linearly ordered type {lean}`α`, and local systems $`T(A, B)` with
+the palette reversal ({name}`TauCeti.PairColorSystem.rev`) of $`T(A, B)` equal to that of {lean}`S`
+whenever $`f(A) < f(B)`, selecting $`T(A, B)` for $`f(A) < f(B)`, $`T(B, A)` for $`f(B) < f(A)`, and
+{lean}`S` for $`f(A) = f(B)` produces a global $`R` of type {lean}`PairColorSystem κ V` with the
+palette reversal ({name}`TauCeti.PairColorSystem.rev`) of $`R` equal to that of {lean}`S` agreeing
+with $`T(A, B)` on {forward_lean}`A ×ˢ B` whenever $`f(A) < f(B)` and with {lean}`S` whenever
+$`f(A) = f(B)`. -/
 theorem exists_recoloring_colorOfPair_eq {α : Type*} [LinearOrder α] [Fintype V] [DecidableEq V]
     (S : PairColorSystem κ V) (P : Finpartition (univ : Finset V))
     (f : P.parts → α) (T : P.parts → P.parts → PairColorSystem κ V)

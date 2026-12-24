@@ -10,45 +10,52 @@ public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Basic
 
 import Mathlib.Tactic.Module
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Designs and strongly regular graphs
 
-The *block graph* of an incidence relation `inc : P → L → Prop` for an intersection size `x`
-(`TauCeti.Design.blockGraph`) has the blocks as vertices, two distinct blocks being adjacent when
-they have exactly `x` common points. If any two distinct blocks of a `2`-design meet in `x` or in
-`y` points (a quasi-symmetric design), then the block graph for `x` is strongly regular: with
-`N` the incidence matrix and `A` the adjacency matrix of the block graph,
-`Nᵀ N = (k - y) I + (x - y) A + y J`, and the Gram identity `N Nᵀ = (r - ℓ) I + ℓ J` turns
-`(Nᵀ N)²` into a combination of `Nᵀ N`, `I` and `J`.
+The _block graph_ of an incidence relation $`\operatorname{inc} : P \to L \to \mathrm{Prop}` for an
+intersection size $`x` ({forward}`TauCeti.Design.blockGraph`) has the blocks as vertices, two
+distinct blocks being adjacent when they have exactly $`x` common points. If any two distinct blocks
+of a $`2`-design meet in $`x` or in $`y` points (a quasi-symmetric design), then the block graph for
+$`x` is strongly regular: with $`N` the incidence matrix and $`A` the adjacency matrix of the block
+graph, $`N^T N = (k - y) I + (x - y) A + y J`, and the Gram identity
+$`N N^T = (r - \mathcal{l}) I + \mathcal{l} J` turns $`(N^T N)^2` into a combination of $`N^T N`,
+$`I` and $`J`.
 
-Conversely, a strongly regular graph with `ℓ = μ` is the incidence relation of a symmetric design
-whose blocks are the neighbourhoods, and one with `μ = ℓ + 2` gives a symmetric design whose
-blocks are the closed neighbourhoods.
+Conversely, a strongly regular graph with $`\mathcal{l} = \mu` is the incidence relation of a
+symmetric design whose blocks are the neighbourhoods, and one with $`\mu = \mathcal{l} + 2` gives a
+symmetric design whose blocks are the closed neighbourhoods.
 
 ## Main definitions
 
-* `TauCeti.Design.blockGraph inc x`: the block graph for intersection size `x`.
+* {forward}`TauCeti.Design.blockGraph` applied to $`\operatorname{inc}` and $`x`: the block graph
+  for intersection size $`x`.
 
 ## Main results
 
-* `TauCeti.Design.IsTwoDesign.exists_isSRGWith_blockGraph`: the block graph of a quasi-symmetric
-  `2`-design is strongly regular.
-* `SimpleGraph.IsSRGWith.isSymmetricDesign`: a strongly regular graph with parameters
-  `(n, k, ℓ, ℓ)`, `2 ≤ k < n`, is a symmetric `2`-`(n, k, ℓ)` design under adjacency.
-* `SimpleGraph.IsSRGWith.isSymmetricDesign_eq_or_adj`: a strongly regular graph with parameters
-  `(n, k, ℓ, ℓ + 2)`, `k + 1 < n`, is a symmetric `2`-`(n, k + 1, ℓ + 2)` design under
-  "equal or adjacent".
+* {forward}`TauCeti.Design.IsTwoDesign.exists_isSRGWith_blockGraph`: the block graph of a
+  quasi-symmetric $`2`-design is strongly regular.
+* {forward}`SimpleGraph.IsSRGWith.isSymmetricDesign`: a strongly regular graph with parameters
+  $`(n, k, \mathcal{l}, \mathcal{l})`, $`2 \le k < n`, is a symmetric $`2`-$`(n, k, \mathcal{l})`
+  design under adjacency.
+* {forward}`SimpleGraph.IsSRGWith.isSymmetricDesign_eq_or_adj`: a strongly regular graph with
+  parameters $`(n, k, \mathcal{l}, \mathcal{l} + 2)`, $`k + 1 < n`, is a symmetric
+  $`2`-$`(n, k + 1, \mathcal{l} + 2)` design under "equal or adjacent".
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   §9.1.10, pp. 121–122, and §9.1.11, p. 122.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, §8.3.1, p. 201.
 
-The proof for `ℓ = μ` is adapted from `ASGT/StronglyRegularGraphsAndDesigns/Design.lean` of the
-project [lean-ASGT](https://github.com/bjbraams/lean-ASGT).
+The proof for $`\mathcal{l} = \mu` is adapted from
+[ASGT/StronglyRegularGraphsAndDesigns/Design.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/StronglyRegularGraphsAndDesigns/Design.lean)
+of the project [lean-ASGT](https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -62,13 +69,13 @@ variable {P L : Type*} {inc : P → L → Prop} {v k ℓ : ℕ}
 /-! ### The block graph -/
 
 variable (inc) in
-/-- The block graph of `inc` for an intersection size `x`: distinct blocks are adjacent when
-they have exactly `x` common points. -/
+/-- The block graph of {lean}`inc` for an intersection size {lean}`x`: distinct blocks are adjacent
+when they have exactly {lean}`x` common points. -/
 def blockGraph [Fintype P] [DecidableRel inc] (x : ℕ) : SimpleGraph L :=
   SimpleGraph.fromRel fun l l' ↦ #{p | inc p l ∧ inc p l'} = x
 
-/-- Two blocks are adjacent in the block graph for `x` exactly when they are distinct and have
-exactly `x` common points. -/
+/-- Two blocks are adjacent in the block graph for {lean}`x` exactly when they are distinct and have
+exactly {lean}`x` common points. -/
 @[simp]
 theorem blockGraph_adj [Fintype P] [DecidableRel inc] {x : ℕ} {l l' : L} :
     (blockGraph inc x).Adj l l' ↔ l ≠ l' ∧ #{p | inc p l ∧ inc p l'} = x := by
@@ -78,9 +85,9 @@ instance instDecidableRelBlockGraph [Fintype P] [DecidableRel inc] [DecidableEq 
     DecidableRel (blockGraph inc x).Adj :=
   fun _ _ ↦ decidable_of_iff' _ blockGraph_adj
 
-/-- If any two distinct blocks meet in `x` or in `y` points, then the intersection matrix
-`Nᵀ * N` is `(k - y) I + (x - y) A + y J`, for `A` the adjacency matrix of the block graph for
-`x`. -/
+/-- If any two distinct blocks meet in {lean}`x` or in {lean}`y` points, then the intersection
+matrix $`N^T \cdot N` is $`(k - y) I + (x - y) A + y J`, for $`A` the adjacency matrix of the block
+graph for {lean}`x`. -/
 theorem IsTwoDesign.transpose_incMatrix_mul_eq [Fintype P] [DecidableEq L] [DecidableRel inc]
     {R : Type*} [NonAssocRing R] (h : IsTwoDesign inc v k ℓ) {x y : ℕ}
     (hq : ∀ l l', l ≠ l' → #{p | inc p l ∧ inc p l'} = x ∨ #{p | inc p l ∧ inc p l'} = y) :
@@ -99,8 +106,9 @@ theorem IsTwoDesign.transpose_incMatrix_mul_eq [Fintype P] [DecidableEq L] [Deci
       · simp [hne, hy]
       · simp [hne, hy, Ne.symm hxy]
 
-/-- **Quasi-symmetric designs give strongly regular graphs.** If any two distinct blocks of a
-`2`-design meet in `x` or in `y` points, then the block graph for `x` is strongly regular. -/
+/-- *Quasi-symmetric designs give strongly regular graphs.* If any two distinct blocks of a
+$`2`-design meet in {lean}`x` or in {lean}`y` points, then the block graph for {lean}`x` is strongly
+regular. -/
 theorem IsTwoDesign.exists_isSRGWith_blockGraph [Fintype P] [Fintype L] [DecidableEq L]
     [DecidableRel inc] (h : IsTwoDesign inc v k ℓ) {x y : ℕ}
     (hq : ∀ l l', l ≠ l' → #{p | inc p l ∧ inc p l'} = x ∨ #{p | inc p l ∧ inc p l'} = y) :
@@ -156,9 +164,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n k ℓ : ℕ}
 
-/-- **Strongly regular graphs with `ℓ = μ`.** If `G` is strongly regular with parameters
-`(n, k, ℓ, ℓ)` and `2 ≤ k < n`, then adjacency is the incidence relation of a symmetric
-`2`-`(n, k, ℓ)` design on the vertex set. -/
+/-- *Strongly regular graphs with $`\mathcal{l} = \mu`.* If {lean}`G` is strongly regular with
+parameters $`(n, k, \mathcal{l}, \mathcal{l})` and $`2 \le k < n`, then adjacency is the incidence
+relation of a symmetric $`2`-$`(n, k, \mathcal{l})` design on the vertex set. -/
 theorem IsSRGWith.isSymmetricDesign (h : G.IsSRGWith n k ℓ ℓ) (hk : 2 ≤ k) (hkn : k < n) :
     TauCeti.Design.IsSymmetricDesign G.Adj n k ℓ := by
   have hpair (p q : V) (hpq : p ≠ q) :
@@ -181,9 +189,9 @@ theorem IsSRGWith.isSymmetricDesign (h : G.IsSRGWith n k ℓ ℓ) (hk : 2 ≤ k)
   rw [← h.regular.degree_eq l, ← card_neighborSet_eq_degree, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ G.adj_comm _ _)
 
-/-- **Strongly regular graphs with `μ = ℓ + 2`.** If `G` is strongly regular with parameters
-`(n, k, ℓ, ℓ + 2)` and `k + 1 < n`, then "equal or adjacent" is the incidence relation of a
-symmetric `2`-`(n, k + 1, ℓ + 2)` design on the vertex set. -/
+/-- *Strongly regular graphs with $`\mu = \mathcal{l} + 2`.* If {lean}`G` is strongly regular with
+parameters $`(n, k, \mathcal{l}, \mathcal{l} + 2)` and $`k + 1 < n`, then "equal or adjacent" is the
+incidence relation of a symmetric $`2`-$`(n, k + 1, \mathcal{l} + 2)` design on the vertex set. -/
 theorem IsSRGWith.isSymmetricDesign_eq_or_adj (h : G.IsSRGWith n k ℓ (ℓ + 2)) (hkn : k + 1 < n) :
     TauCeti.Design.IsSymmetricDesign (fun x y : V ↦ x = y ∨ G.Adj x y) n (k + 1) (ℓ + 2) := by
   classical

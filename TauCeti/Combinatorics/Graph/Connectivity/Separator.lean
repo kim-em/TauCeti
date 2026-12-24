@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeCut.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 public import TauCeti.Combinatorics.Graph.Delete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separators in multigraphs
@@ -29,10 +32,10 @@ path--separator duality arguments.
 
 ## Main definitions
 
-* `Graph.IsVertexSeparator`: a terminal-avoiding vertex separator between two vertices.
-* `Graph.IsEdgeSeparator`: an edge separator between two vertices.
-* `Graph.IsVertexSetSeparator`: a vertex separator between two vertex sets.
-* `Graph.IsEdgeSetSeparator`: an edge separator between two vertex sets.
+* {forward}`Graph.IsVertexSeparator`: a terminal-avoiding vertex separator between two vertices.
+* {forward}`Graph.IsEdgeSeparator`: an edge separator between two vertices.
+* {forward}`Graph.IsVertexSetSeparator`: a vertex separator between two vertex sets.
+* {forward}`Graph.IsEdgeSetSeparator`: an edge separator between two vertex sets.
 -/
 
 public section
@@ -46,22 +49,22 @@ namespace Graph
 variable {α : Type u} {β : Type v} {G H : Graph α β}
 variable {X Y A B A' B' : Set α} {F D : Set β} {s t : α}
 
-/-- A set of vertices separates `s` from `t` if it avoids both terminals and deleting it makes
-them unreachable. -/
+/-- A set of vertices separates {lean}`s` from {lean}`t` if it avoids both terminals and deleting it
+makes them unreachable. -/
 def IsVertexSeparator (G : Graph α β) (X : Set α) (s t : α) : Prop :=
   s ∉ X ∧ t ∉ X ∧ ¬(G.deleteVerts X).Reachable s t
 
-/-- A set of edges separates `s` from `t` if deleting it makes them unreachable. -/
+/-- A set of edges separates {lean}`s` from {lean}`t` if deleting it makes them unreachable. -/
 def IsEdgeSeparator (G : Graph α β) (F : Set β) (s t : α) : Prop :=
   ¬(G.deleteEdges F).Reachable s t
 
-/-- A set of vertices separates `A` from `B` if deleting it leaves no vertex of `B` reachable
-from a vertex of `A`. The separator may meet either terminal set. -/
+/-- A set of vertices separates {lean}`A` from {lean}`B` if deleting it leaves no vertex of
+{lean}`B` reachable from a vertex of {lean}`A`. The separator may meet either terminal set. -/
 def IsVertexSetSeparator (G : Graph α β) (X A B : Set α) : Prop :=
   ∀ a ∈ A, ∀ b ∈ B, ¬(G.deleteVerts X).Reachable a b
 
-/-- A set of edges separates `A` from `B` if deleting it leaves no vertex of `B` reachable from
-a vertex of `A`. -/
+/-- A set of edges separates {lean}`A` from {lean}`B` if deleting it leaves no vertex of {lean}`B`
+reachable from a vertex of {lean}`A`. -/
 def IsEdgeSetSeparator (G : Graph α β) (F : Set β) (A B : Set α) : Prop :=
   ∀ a ∈ A, ∀ b ∈ B, ¬(G.deleteEdges F).Reachable a b
 

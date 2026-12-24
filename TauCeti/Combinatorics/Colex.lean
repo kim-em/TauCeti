@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Colex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise domination and the colexicographic order
 
-Let `s t : α → ι` be maps from a finite type into a linear order, with `t` injective. If `s` lies
-pointwise below `t`, then the image of `s` lies below the image of `t` in the colexicographic order.
-Indeed, if the image of `t` were colex-smaller, let `a` be the largest element of the symmetric
-difference; it lies in the image of `s` only. Every value of `t` at least `a` is then a value of
-`s`, so the image of `s` has more elements at least `a` than the image of `t`. But every index at
-which `s` is at least `a` is one at which `t` is, and `t` is injective.
+Let $`s t : \alpha \to \iota` be maps from a finite type into a linear order, with $`t` injective.
+If $`s` lies pointwise below $`t`, then the image of $`s` lies below the image of $`t` in the
+colexicographic order. Indeed, if the image of $`t` were colex-smaller, let $`a` be the largest
+element of the symmetric difference; it lies in the image of $`s` only. Every value of $`t` at least
+$`a` is then a value of $`s`, so the image of $`s` has more elements at least $`a` than the image of
+$`t`. But every index at which $`s` is at least $`a` is one at which $`t` is, and $`t` is injective.
 
-The image of a non-injective `t` can be colex-smaller: for `s = (0, 1)` and `t = (1, 1)` the image
-`{1}` of `t` is colex-smaller than the image `{0, 1}` of `s`.
+The image of a non-injective $`t` can be colex-smaller: for $`s = (0, 1)` and $`t = (1, 1)` the
+image $`\{1\}` of $`t` is colex-smaller than the image $`\{0, 1\}` of $`s`.
 
-This is the combinatorial step showing that compound matrices of upper triangular matrices are
-upper triangular for the colexicographic order on subsets
-(`Matrix.IsUpperTriangular.compound_apply_eq_zero`).
+This is the combinatorial step showing that compound matrices of upper triangular matrices are upper
+triangular for the colexicographic order on subsets
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Compound")}`Matrix.IsUpperTriangular.compound_apply_eq_zero`).
 
 ## Main results
 
-* `Finset.Colex.toColex_image_le_toColex_image_of_le`: if `s` lies pointwise below an injective
-  `t`, the image of `s` lies below the image of `t` in the colexicographic order.
+* {forward}`Finset.Colex.toColex_image_le_toColex_image_of_le`: if $`s` lies pointwise below an
+  injective $`t`, the image of $`s` lies below the image of $`t` in the colexicographic order.
 -/
 
 public section
@@ -38,8 +41,9 @@ namespace Finset.Colex
 
 variable {α ι : Type*} [Fintype α] [LinearOrder ι] {s t : α → ι}
 
-/-- If `s t : α → ι` are maps from a finite type with `t` injective and `s i ≤ t i` for every `i`,
-then the image of `s` is at most the image of `t` in the colexicographic order. -/
+/-- If $`s t : \alpha \to \iota` are maps from a finite type with {lean}`t` injective and
+$`s i \le t i` for every $`i`, then the image of {lean}`s` is at most the image of {lean}`t` in the
+colexicographic order. -/
 theorem toColex_image_le_toColex_image_of_le (ht : t.Injective) (h : ∀ i, s i ≤ t i) :
     toColex (univ.image s) ≤ toColex (univ.image t) := by
   classical

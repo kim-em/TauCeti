@@ -7,33 +7,41 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Iso
 import TauCeti.Combinatorics.Graph.Serre.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of Serre graphs
 
-The connected component `Γ.component v` of a vertex `v` in a Serre graph `Γ` is the subgraph
-(`SerreGraph.subgraph`) spanned by the vertices and darts reachable from `v`. It is always
-connected, and when `Γ` is preconnected `Γ.componentIsoOfPreconnected` identifies `Γ.component v`
-with `Γ`.
+The connected component {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).component v` of a vertex
+$`v` in a Serre graph $`\Gamma` is the subgraph
+({name (full := TauCeti.SerreGraph.subgraph)}`SerreGraph.subgraph`) spanned by the vertices and
+darts reachable from $`v`. It is always connected, and when $`\Gamma` is preconnected
+{forward}`TauCeti.SerreGraph.componentIsoOfPreconnected` (written Γ.componentIsoOfPreconnected)
+identifies {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).component v` with $`\Gamma`.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.componentVertices`, `TauCeti.SerreGraph.componentDarts`: the vertices and
-  darts of `Γ` reachable from `v`.
-* `TauCeti.SerreGraph.component`, `TauCeti.SerreGraph.componentBase`,
-  `TauCeti.SerreGraph.componentInclusion`: the connected component subgraph, its base vertex, and
-  inclusion morphism.
-* `TauCeti.SerreGraph.componentIsoOfPreconnected`: the isomorphism `(Γ.component v).Iso Γ` when
-  `Γ` is preconnected.
+* {forward}`TauCeti.SerreGraph.componentVertices`, {forward}`TauCeti.SerreGraph.componentDarts`: the
+  vertices and darts of $`\Gamma` reachable from $`v`.
+* {forward}`TauCeti.SerreGraph.component`, {forward}`TauCeti.SerreGraph.componentBase`,
+  {forward}`TauCeti.SerreGraph.componentInclusion`: the connected component subgraph, its base
+  vertex, and inclusion morphism.
+* {forward}`TauCeti.SerreGraph.componentIsoOfPreconnected`: the isomorphism
+  {forward_lean (ns := TauCeti)}`((Γ : SerreGraph).component v).Iso Γ` when $`\Gamma` is
+  preconnected.
 
 ## Main results
 
-* `TauCeti.SerreGraph.exists_component_path`: every path of `Γ` starting in `Γ.component v` lifts.
-* `TauCeti.SerreGraph.component_connected`: `Γ.component v` is connected.
+* {forward}`TauCeti.SerreGraph.exists_component_path`: every path of $`\Gamma` starting in
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).component v` lifts.
+* {forward}`TauCeti.SerreGraph.component_connected`:
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).component v` is connected.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1–§2.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.1–§2.2.
 -/
 
 public section
@@ -44,20 +52,20 @@ namespace TauCeti.SerreGraph
 
 variable (Γ : SerreGraph.{u, v}) (v : Γ.V)
 
-/-- The vertices of `Γ` reachable from `v` by an edge path. -/
+/-- The vertices of {lean}`Γ` reachable from {lean}`v` by an edge path. -/
 def componentVertices : Set Γ.V := {a | Nonempty (Γ.Path v a)}
 
 theorem mem_componentVertices_iff (a : Γ.V) :
     a ∈ Γ.componentVertices v ↔ Nonempty (Γ.Path v a) := Iff.rfl
 
-/-- The base vertex `v` belongs to its own connected component. -/
+/-- The base vertex {lean}`v` belongs to its own connected component. -/
 @[simp] theorem self_mem_componentVertices : v ∈ Γ.componentVertices v := ⟨.nil⟩
 
-/-- If the source of a dart lies in the component of `v`, so does its target. -/
+/-- If the source of a dart lies in the component of {lean}`v`, so does its target. -/
 theorem tgt_mem_componentVertices_of_src_mem {e : Γ.E} (he : Γ.src e ∈ Γ.componentVertices v) :
     Γ.tgt e ∈ Γ.componentVertices v := he.map (·.cons (Γ.dart e))
 
-/-- The target of a dart lies in the component of `v` if and only if its source does. -/
+/-- The target of a dart lies in the component of {lean}`v` if and only if its source does. -/
 theorem tgt_mem_componentVertices_iff (e : Γ.E) :
     Γ.tgt e ∈ Γ.componentVertices v ↔ Γ.src e ∈ Γ.componentVertices v :=
   ⟨fun h => by
@@ -65,11 +73,11 @@ theorem tgt_mem_componentVertices_iff (e : Γ.E) :
     simpa only [Γ.tgt_rev] using Γ.tgt_mem_componentVertices_of_src_mem v hrev,
     Γ.tgt_mem_componentVertices_of_src_mem v⟩
 
-/-- Reachability from a vertex in the component of `v` implies membership in the component. -/
+/-- Reachability from a vertex in the component of {lean}`v` implies membership in the component. -/
 theorem mem_componentVertices_of_path {a b : Γ.V} (ha : a ∈ Γ.componentVertices v)
     (p : Γ.Path a b) : b ∈ Γ.componentVertices v := ha.map (·.comp p)
 
-/-- The darts of `Γ` whose source lies in the connected component of `v`. -/
+/-- The darts of {lean}`Γ` whose source lies in the connected component of {lean}`v`. -/
 def componentDarts : Set Γ.E := {e | Γ.src e ∈ Γ.componentVertices v}
 
 theorem mem_componentDarts_iff (e : Γ.E) :
@@ -88,15 +96,15 @@ theorem src_mem_componentVertices {e : Γ.E} (he : e ∈ Γ.componentDarts v) :
 theorem tgt_mem_componentVertices {e : Γ.E} (he : e ∈ Γ.componentDarts v) :
     Γ.tgt e ∈ Γ.componentVertices v := Γ.tgt_mem_componentVertices_of_src_mem v he
 
-/-- The connected component of `v` in `Γ`, as a Serre graph. -/
+/-- The connected component of {lean}`v` in {lean}`Γ`, as a Serre graph. -/
 abbrev component : SerreGraph.{u, v} :=
   Γ.subgraph (Γ.componentVertices v) (Γ.componentDarts v) (fun _ => Γ.src_mem_componentVertices v)
     fun e => (Γ.rev_mem_componentDarts_iff v e).mpr
 
-/-- The base vertex `v` as a vertex of `Γ.component v`. -/
+/-- The base vertex {lean}`v` as a vertex of {lean}`Γ.component v`. -/
 def componentBase : (Γ.component v).V := ⟨v, Γ.self_mem_componentVertices v⟩
 
-/-- The inclusion morphism from `Γ.component v` into `Γ`. -/
+/-- The inclusion morphism from {lean}`Γ.component v` into {lean}`Γ`. -/
 abbrev componentInclusion : (Γ.component v).Hom Γ := Γ.subgraphInclusion _ _ _ _
 
 @[simp] theorem componentBase_val : (Γ.componentBase v).val = v := (rfl)
@@ -105,7 +113,8 @@ instance : Nonempty (Γ.component v).V := ⟨Γ.componentBase v⟩
 
 instance [IsEmpty Γ.E] : IsEmpty (Γ.component v).E := ⟨fun e => isEmptyElim e.val⟩
 
-/-- Every path in `Γ` starting at a vertex in the component of `v` lifts to `Γ.component v`. -/
+/-- Every path in {lean}`Γ` starting at a vertex in the component of {lean}`v` lifts to
+{lean}`Γ.component v`. -/
 theorem exists_component_path {a b : Γ.V} (p : Γ.Path a b) (ha : a ∈ Γ.componentVertices v) :
     ∃ q : (Γ.component v).Path ⟨a, ha⟩ ⟨b, Γ.mem_componentVertices_of_path v ha p⟩,
       (Γ.componentInclusion v).toPrefunctor.mapPath q = p :=
@@ -114,7 +123,8 @@ theorem exists_component_path {a b : Γ.V} (p : Γ.Path a b) (ha : a ∈ Γ.comp
       Γ.mem_componentVertices_of_path v ha q)
     ha _
 
-/-- Every vertex of `Γ.component v` is reachable from `Γ.componentBase v` within `Γ.component v`. -/
+/-- Every vertex of {lean}`Γ.component v` is reachable from {lean}`Γ.componentBase v` within
+{lean}`Γ.component v`. -/
 theorem component_reachable (a : (Γ.component v).V) :
     Nonempty ((Γ.component v).Path (Γ.componentBase v) a) := by
   obtain ⟨a, ha⟩ := a; obtain ⟨p⟩ := (Γ.mem_componentVertices_iff v a).mp ha
@@ -128,13 +138,14 @@ theorem component_preconnected : (Γ.component v).Preconnected :=
 theorem component_connected : (Γ.component v).Connected :=
   ((Γ.component v).connected_iff).mpr ⟨⟨Γ.componentBase v⟩, Γ.component_preconnected v⟩
 
-/-- When the connected component of `v` has no darts, it consists solely of `v`. -/
+/-- When the connected component of {lean}`v` has no darts, it consists solely of {lean}`v`. -/
 instance [IsEmpty (Γ.component v).E] : Unique (Γ.component v).V :=
   @uniqueOfSubsingleton _ (Γ.component_preconnected v).subsingleton_of_isEmpty (Γ.componentBase v)
 
 variable {v}
 
-/-- When `Γ` is preconnected, the inclusion of `Γ.component v` is an isomorphism onto `Γ`. -/
+/-- When {lean}`Γ` is preconnected, the inclusion of {lean}`Γ.component v` is an isomorphism onto
+{lean}`Γ`. -/
 def componentIsoOfPreconnected (hΓ : Γ.Preconnected) : (Γ.component v).Iso Γ where
   equivV := Equiv.subtypeUnivEquiv fun a =>
     (Γ.mem_componentVertices_iff v a).mpr (Γ.preconnected_iff.mp hΓ v a)

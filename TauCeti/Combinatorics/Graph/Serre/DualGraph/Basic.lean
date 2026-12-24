@@ -7,77 +7,87 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Between
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph dual to the pattern of a map from a flag complex to a tree
 
-Let `Γ` be a simple graph, `Δ` a tree and `f` a map from the vertices of `Γ` to the vertices of
-`Δ`. Extend `f` over the two-skeleton of the flag complex of `Γ`, sending each edge to the
-geodesic joining the images of its ends and each triangle to the tripod spanned by the images of
-its vertices. The preimage of the midpoints of the edges of `Δ` is a *pattern* in the sense of
-Dunwoody: it meets the edge `{a, b}` of `Γ` in `dist (f a) (f b)` points, one for each dart of `Δ`
-crossed from `f a` to `f b`, and it meets a triangle in straight arcs joining the points of two
-sides which lie over the same dart. Its connected components are *tracks*.
+Let $`\Gamma` be a simple graph, $`\Delta` a tree and $`f` a map from the vertices of $`\Gamma` to
+the vertices of $`\Delta`. Extend $`f` over the two-skeleton of the flag complex of $`\Gamma`,
+sending each edge to the geodesic joining the images of its ends and each triangle to the tripod
+spanned by the images of its vertices. The preimage of the midpoints of the edges of $`\Delta` is a
+_pattern_ in the sense of Dunwoody: it meets the edge $`\{a, b\}` of $`\Gamma` in
+$`\operatorname{dist}(f(a), f(b))` points, one for each dart of $`\Delta` crossed from $`f(a)` to
+$`f(b)`, and it meets a triangle in straight arcs joining the points of two sides which lie over the
+same dart. Its connected components are _tracks_.
 
-The *dual graph* (`SerreGraph.dualGraph`) has the components of the complement of the pattern as
-vertices and the tracks, with a transverse orientation, as darts. Both are described without
-points of the realization: a *place* (`SerreGraph.DualPlace`) is a vertex or an edge `{a, b}` of
-`Γ` with a vertex `x` of `Δ` between `f a` and `f b`, and two places with the same `x` are
-linked when their ends span a vertex, an edge or a triangle of `Γ` and they share an end; a
-*crossing* (`SerreGraph.DualDart`) is an edge of `Γ` with a dart of `Δ` crossed along it, and two
-crossings of the same dart are linked when their edges are two sides of a triangle. The vertices
-and the darts of the dual graph are the classes of places and of crossings
-(`SerreGraph.DualPlace.toVertex`, `SerreGraph.DualDart.toDart`). Sending a place to its vertex
-`x` and a crossing to its dart defines a morphism from the dual graph to `Δ`
-(`SerreGraph.dualGraphHom`).
+The _dual graph_ ({forward (full := TauCeti.SerreGraph.dualGraph)}`SerreGraph.dualGraph`) has the
+components of the complement of the pattern as vertices and the tracks, with a transverse
+orientation, as darts. Both are described without points of the realization: a _place_
+({forward (full := TauCeti.SerreGraph.DualPlace)}`SerreGraph.DualPlace`) is a vertex or an edge
+$`\{a, b\}` of $`\Gamma` with a vertex $`x` of $`\Delta` between $`f(a)` and $`f(b)`, and two places
+with the same $`x` are linked when their ends span a vertex, an edge or a triangle of $`\Gamma` and
+they share an end; a _crossing_
+({forward (full := TauCeti.SerreGraph.DualDart)}`SerreGraph.DualDart`) is an edge of $`\Gamma` with
+a dart of $`\Delta` crossed along it, and two crossings of the same dart are linked when their edges
+are two sides of a triangle. The vertices and the darts of the dual graph are the classes of places
+and of crossings
+({forward (full := TauCeti.SerreGraph.DualPlace.toVertex)}`SerreGraph.DualPlace.toVertex`,
+{forward (full := TauCeti.SerreGraph.DualDart.toDart)}`SerreGraph.DualDart.toDart`). Sending a place
+to its vertex $`x` and a crossing to its dart defines a morphism from the dual graph to $`\Delta`
+({forward (full := TauCeti.SerreGraph.dualGraphHom)}`SerreGraph.dualGraphHom`).
 
-The definitions make sense for any Serre graph `Δ`. The dual graph is preconnected when `Γ` is
-and the images of adjacent vertices of `Γ` are joined in `Δ` (for instance, when `Δ` is
-preconnected), and connected when moreover `Γ` is nonempty. A *band*
-(`SerreGraph.IsBandVertex`) is a component of the complement which contains no vertex of `Γ` and
-no central region of a triangle; when `Δ` is acyclic, exactly two darts of the dual graph start
-at a band, and they lie over distinct darts of `Δ`: the band is the product of a track with an
-interval. For instance, a place strictly inside an edge of `Γ` lying in no triangle lies in a
-band.
+The definitions make sense for any Serre graph $`\Delta`. The dual graph is preconnected when
+$`\Gamma` is and the images of adjacent vertices of $`\Gamma` are joined in $`\Delta` (for instance,
+when $`\Delta` is preconnected), and connected when moreover $`\Gamma` is nonempty. A _band_
+({forward (full := TauCeti.SerreGraph.IsBandVertex)}`SerreGraph.IsBandVertex`) is a component of the
+complement which contains no vertex of $`\Gamma` and no central region of a triangle; when $`\Delta`
+is acyclic, exactly two darts of the dual graph start at a band, and they lie over distinct darts of
+$`\Delta`: the band is the product of a track with an interval. For instance, a place strictly
+inside an edge of $`\Gamma` lying in no triangle lies in a band.
 
-When `Δ` is acyclic, the images of adjacent vertices of `Γ` are joined in `Δ` (for instance, when
-`Δ` is a tree) and the flag complex of `Γ` has trivial first cohomology with coefficients in some
-nontrivial abelian group, such as `ℤ/2` or `ℤ`, the dual graph is acyclic; it is a tree when
-moreover `Γ` is connected. This is proved in
-`TauCeti/Combinatorics/Graph/Serre/DualGraph/Tree.lean`.
+When $`\Delta` is acyclic, the images of adjacent vertices of $`\Gamma` are joined in $`\Delta` (for
+instance, when $`\Delta` is a tree) and the flag complex of $`\Gamma` has trivial first cohomology
+with coefficients in some nontrivial abelian group, such as $`\mathbb{Z}/2` or $`\mathbb{Z}`, the
+dual graph is acyclic; it is a tree when moreover $`\Gamma` is connected. This is proved in
+{module -checked}`TauCeti.Combinatorics.Graph.Serre.DualGraph.Tree`.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.dualGraph`: the graph dual to the pattern of `f`.
-* `TauCeti.SerreGraph.DualPlace.toVertex`, `TauCeti.SerreGraph.DualDart.toDart`: the vertex of the
-  dual graph containing a place and the dart through a crossing.
-* `TauCeti.SerreGraph.DualPlace.liftVertex`: a function on places which agrees on linked places,
-  as a function on the vertices of the dual graph.
-* `TauCeti.SerreGraph.DualPlace.swap`: a place with its two ends exchanged, in the same vertex of
-  the dual graph.
-* `TauCeti.SerreGraph.dualVertex`: the component of the complement containing a vertex of `Γ`.
-* `TauCeti.SerreGraph.dualGraphHom`: the morphism from the dual graph to `Δ`.
-* `TauCeti.SerreGraph.IsBandVertex`: a component of the complement containing no vertex of `Γ`
-  and meeting no triangle in its central region.
+* {forward}`TauCeti.SerreGraph.dualGraph`: the graph dual to the pattern of $`f`.
+* {forward}`TauCeti.SerreGraph.DualPlace.toVertex`, {forward}`TauCeti.SerreGraph.DualDart.toDart`:
+  the vertex of the dual graph containing a place and the dart through a crossing.
+* {forward}`TauCeti.SerreGraph.DualPlace.liftVertex`: a function on places which agrees on linked
+  places, as a function on the vertices of the dual graph.
+* {forward}`TauCeti.SerreGraph.DualPlace.swap`: a place with its two ends exchanged, in the same
+  vertex of the dual graph.
+* {forward}`TauCeti.SerreGraph.dualVertex`: the component of the complement containing a vertex of
+  $`\Gamma`.
+* {forward}`TauCeti.SerreGraph.dualGraphHom`: the morphism from the dual graph to $`\Delta`.
+* {forward}`TauCeti.SerreGraph.IsBandVertex`: a component of the complement containing no vertex of
+  $`\Gamma` and meeting no triangle in its central region.
 
 ## Main results
 
-* `TauCeti.SerreGraph.dualGraph_preconnected`, `TauCeti.SerreGraph.dualGraph_connected`: the
-  dual graph is preconnected when `Γ` is and the images of adjacent vertices are joined in `Δ`,
-  connected when moreover `Γ` is connected.
-* `TauCeti.SerreGraph.DualDart.eq_of_fst_eq_of_snd_eq_of_toGeomEdge_eq`: a track meets each
-  oriented edge of `Γ` in at most one crossing.
-* `TauCeti.SerreGraph.IsBandVertex.exists_darts`: when `Δ` is acyclic, a band has exactly two
-  darts, over distinct darts of `Δ`.
-* `TauCeti.SerreGraph.isBandVertex_toVertex`: a place strictly inside an edge lying in no
+* {forward}`TauCeti.SerreGraph.dualGraph_preconnected`,
+  {forward}`TauCeti.SerreGraph.dualGraph_connected`: the dual graph is preconnected when $`\Gamma`
+  is and the images of adjacent vertices are joined in $`\Delta`, connected when moreover $`\Gamma`
+  is connected.
+* {forward}`TauCeti.SerreGraph.DualDart.eq_of_fst_eq_of_snd_eq_of_toGeomEdge_eq`: a track meets each
+  oriented edge of $`\Gamma` in at most one crossing.
+* {forward}`TauCeti.SerreGraph.IsBandVertex.exists_darts`: when $`\Delta` is acyclic, a band has
+  exactly two darts, over distinct darts of $`\Delta`.
+* {forward}`TauCeti.SerreGraph.isBandVertex_toVertex`: a place strictly inside an edge lying in no
   triangle is in a band.
 
 ## References
 
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457: §2 (tracks, bands, Proposition 2.3) and the construction of the dual tree in the
   proof of Theorem 5.1.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), proof of
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), proof of
   Proposition 2.24.
 -/
 
@@ -91,47 +101,58 @@ namespace SerreGraph
 
 variable {V : Type w} (Γ : SimpleGraph V) (Δ : SerreGraph.{u, v}) (f : V → Δ.V)
 
-/-- A *place* of the pattern of `f`: a vertex (`fst = snd`) or an edge `{fst, snd}` of `Γ`
-together with a vertex `pt` of `Δ` lying between the images of its ends. When `Δ` is acyclic, it
-stands for the part of the vertex or edge sent to the open star of `pt`. -/
+/-- A _place_ of the pattern of {lean}`f`: a vertex
+({forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`fst = snd`) or an edge
+$`\{\operatorname{fst}, \operatorname{snd}\}` of {lean}`Γ` together with a vertex
+{forward (full := TauCeti.SerreGraph.DualPlace.pt)}`pt` of {lean}`Δ` lying between the images of its
+ends. When {lean}`Δ` is acyclic, it stands for the part of the vertex or edge sent to the open star
+of {forward (full := TauCeti.SerreGraph.DualPlace.pt)}`pt`.
+-/
 @[ext] structure DualPlace where
   /-- The first end. -/
   fst : V
   /-- The second end. -/
   snd : V
-  /-- The vertex of `Δ`. -/
+  /-- The vertex of {lean}`Δ`. -/
   pt : Δ.V
   /-- The two ends are equal or adjacent. -/
   eq_or_adj : fst = snd ∨ Γ.Adj fst snd
-  /-- The vertex of `Δ` lies between the images of the ends. -/
+  /-- The vertex of {lean}`Δ` lies between the images of the ends. -/
   isBetween : Δ.IsBetween (f fst) pt (f snd)
 
 variable {Γ Δ f} in
-/-- Two places are *linked* when they have the same vertex of `Δ`, their ends span a vertex, an
-edge or a triangle of `Γ` (they are pairwise equal or adjacent), and they share an end. -/
+/-- Two places are _linked_ when they have the same vertex of {lean}`Δ`, their ends span a vertex,
+an edge or a triangle of {lean}`Γ` (they are pairwise equal or adjacent), and they share an end. -/
 def DualPlace.Linked (p q : DualPlace Γ Δ f) : Prop :=
   p.pt = q.pt ∧ (p.fst = q.fst ∨ Γ.Adj p.fst q.fst) ∧ (p.fst = q.snd ∨ Γ.Adj p.fst q.snd) ∧
     (p.snd = q.fst ∨ Γ.Adj p.snd q.fst) ∧ (p.snd = q.snd ∨ Γ.Adj p.snd q.snd) ∧
     (p.fst = q.fst ∨ p.fst = q.snd ∨ p.snd = q.fst ∨ p.snd = q.snd)
 
-/-- A *crossing* of the pattern of `f`: an oriented edge `(fst, snd)` of `Γ` together with a
-dart of `Δ` crossed from the image of `fst` to the image of `snd`. It stands for a point of the
-pattern on the edge, with the transverse orientation from `fst` to `snd`. -/
+/-- A _crossing_ of the pattern of {lean}`f`: an oriented edge
+{forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`(fst, snd)` of {lean}`Γ` together with a
+dart of {lean}`Δ` crossed from the image of
+{forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`fst` to the image of
+{forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`snd`. It stands for a point of the pattern
+on the edge, with the transverse orientation from
+{forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`fst` to
+{forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`snd`. -/
 @[ext] structure DualDart where
   /-- The end on the source side. -/
   fst : V
   /-- The end on the target side. -/
   snd : V
-  /-- The dart of `Δ`. -/
+  /-- The dart of {lean}`Δ`. -/
   dart : Δ.E
   /-- The two ends are adjacent. -/
   adj : Γ.Adj fst snd
-  /-- The dart is crossed from the image of `fst` to the image of `snd`. -/
+  /-- The dart is crossed from the image of
+  {forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`fst` to the image of
+  {forward_lean (ns := TauCeti.SerreGraph.DualDart.Linked)}`snd`. -/
   crosses : Δ.Crosses (f fst) (f snd) dart
 
 variable {Γ Δ f} in
-/-- Two crossings are *linked* when they cross the same dart of `Δ` and their edges are equal or
-are two sides of a triangle of `Γ`: an arc of the pattern joins the two points. -/
+/-- Two crossings are _linked_ when they cross the same dart of {lean}`Δ` and their edges are equal
+or are two sides of a triangle of {lean}`Γ`: an arc of the pattern joins the two points. -/
 def DualDart.Linked (p q : DualDart Γ Δ f) : Prop :=
   p.dart = q.dart ∧ (p.fst = q.fst ∨ Γ.Adj p.fst q.fst) ∧ (p.snd = q.snd ∨ Γ.Adj p.snd q.snd) ∧
     (p.fst = q.fst ∨ p.snd = q.snd)
@@ -236,8 +257,8 @@ theorem DualDart.Linked.reverse {p q : DualDart Γ Δ f} (h : p.Linked q) :
 
 variable (Γ Δ f)
 
-/-- The graph dual to the pattern of `f`: its vertices are the classes of places, which stand for
-the components of the complement of the pattern, and its darts are the classes of crossings,
+/-- The graph dual to the pattern of {lean}`f`: its vertices are the classes of places, which stand
+for the components of the complement of the pattern, and its darts are the classes of crossings,
 which stand for the tracks with a transverse orientation. -/
 def dualGraph : SerreGraph.{max w u, max w v} where
   V := Quot (DualPlace.Linked (Γ := Γ) (Δ := Δ) (f := f))
@@ -352,16 +373,17 @@ theorem DualDart.of_toDart_eq {P : DualDart Γ Δ f → Prop} {p q : DualDart Γ
 
 variable (Γ Δ f)
 
-/-- The vertex of the dual graph containing a vertex of `Γ`. -/
+/-- The vertex of the dual graph containing a vertex of {lean}`Γ`. -/
 def dualVertex (a : V) : (dualGraph Γ Δ f).V :=
   DualPlace.toVertex ⟨a, a, f a, .inl rfl, isBetween_self _⟩
 
-/-- The vertex of the dual graph containing `a` is the class of the place `(a, a, f a)`. -/
+/-- The vertex of the dual graph containing {lean}`a` is the class of the place {lean}`(a, a, f a)`.
+-/
 theorem dualVertex_def (a : V) :
     dualVertex Γ Δ f a = DualPlace.toVertex ⟨a, a, f a, .inl rfl, isBetween_self _⟩ := (rfl)
 
-/-- The morphism from the dual graph to `Δ` which sends the class of a place to its vertex and
-that of a crossing to its dart: it sends each track to the edge of `Δ` whose midpoint it lies
+/-- The morphism from the dual graph to {lean}`Δ` which sends the class of a place to its vertex and
+that of a crossing to its dart: it sends each track to the edge of {lean}`Δ` whose midpoint it lies
 over. -/
 def dualGraphHom : (dualGraph Γ Δ f).Hom Δ where
   mapV := Quot.lift DualPlace.pt fun _ _ h => h.1
@@ -381,8 +403,8 @@ variable {Γ Δ f} in
     (dualGraphHom Γ Δ f).mapV (dualVertex Γ Δ f a) = f a := (rfl)
 
 variable {Γ Δ f} in
-/-- A track meets each oriented edge of `Γ` in at most one crossing: two crossings of the same
-oriented edge of `Γ` lying on the same edge of the dual graph are equal. -/
+/-- A track meets each oriented edge of {lean}`Γ` in at most one crossing: two crossings of the same
+oriented edge of {lean}`Γ` lying on the same edge of the dual graph are equal. -/
 theorem DualDart.eq_of_fst_eq_of_snd_eq_of_toGeomEdge_eq {q q' : DualDart Γ Δ f}
     (hf : q.fst = q'.fst) (hs : q.snd = q'.snd)
     (h : (dualGraph Γ Δ f).toGeomEdge q.toDart = (dualGraph Γ Δ f).toGeomEdge q'.toDart) :
@@ -396,10 +418,10 @@ theorem DualDart.eq_of_fst_eq_of_snd_eq_of_toGeomEdge_eq {q q' : DualDart Γ Δ 
   · exact DualDart.ext hf hs hd.symm
   · exact (q.crosses.not_crosses_rev (hd ▸ hc)).elim
 
-/-- A vertex of the dual graph is a *band* when it contains no vertex of `Γ` and no central
-region of a triangle: none of its places has its vertex of `Δ` at the image of an end, or between
-any two of the images of the vertices of a triangle containing the place (at their median, when
-`Δ` is a tree). -/
+/-- A vertex of the dual graph is a _band_ when it contains no vertex of {lean}`Γ` and no central
+region of a triangle: none of its places has its vertex of {lean}`Δ` at the image of an end, or
+between any two of the images of the vertices of a triangle containing the place (at their median,
+when {lean}`Δ` is a tree). -/
 def IsBandVertex (x : (dualGraph Γ Δ f).V) : Prop :=
   ∀ p : DualPlace Γ Δ f, p.toVertex = x →
     p.pt ≠ f p.fst ∧ p.pt ≠ f p.snd ∧
@@ -416,13 +438,14 @@ theorem isBandVertex_iff {x : (dualGraph Γ Δ f).V} : IsBandVertex Γ Δ f x �
           ¬Δ.IsBetween (f c) p.pt (f p.snd) :=
   Iff.rfl
 
-/-- The vertex of the dual graph containing a vertex of `Γ` is not a band. -/
+/-- The vertex of the dual graph containing a vertex of {lean}`Γ` is not a band. -/
 theorem not_isBandVertex_dualVertex (a : V) : ¬IsBandVertex Γ Δ f (dualVertex Γ Δ f a) :=
   fun h => (h _ rfl).1 rfl
 
 /-! ### Connectedness -/
 
-/-- A place whose vertex of `Δ` is not the image of its first end lies on an edge of `Γ`. -/
+/-- A place whose vertex of {lean}`Δ` is not the image of its first end lies on an edge of
+{lean}`Γ`. -/
 private theorem DualPlace.adj_of_pt_ne {p : DualPlace Γ Δ f} (h : p.pt ≠ f p.fst) :
     Γ.Adj p.fst p.snd :=
   p.eq_or_adj.resolve_left fun he => h (isBetween_self_iff.mp (he ▸ p.isBetween))
@@ -460,8 +483,8 @@ private theorem nonempty_path_dualVertex_fst (p : DualPlace Γ Δ f) :
     rw [← hsrc, ← htgt]
     exact ((dualGraph Γ Δ f).dart _).toPath
 
-/-- The vertices of the dual graph containing adjacent vertices of `Γ` are joined by a path when
-the images of these vertices are. -/
+/-- The vertices of the dual graph containing adjacent vertices of {lean}`Γ` are joined by a path
+when the images of these vertices are. -/
 private theorem nonempty_path_dualVertex_of_adj {a b : V} (h : Γ.Adj a b)
     (hab : Nonempty (Δ.Path (f a) (f b))) :
     Nonempty ((dualGraph Γ Δ f).Path (dualVertex Γ Δ f a) (dualVertex Γ Δ f b)) := by
@@ -472,8 +495,8 @@ private theorem nonempty_path_dualVertex_of_adj {a b : V} (h : Γ.Adj a b)
       ⟨rfl, .inr h.symm, .inl rfl, .inr h.symm, .inl rfl, .inr (.inl rfl)⟩
   exact hv ▸ ⟨r⟩
 
-/-- The vertices of the dual graph containing vertices of `Γ` joined by a walk are joined by a
-path, when the images of adjacent vertices of `Γ` are joined in `Δ`. -/
+/-- The vertices of the dual graph containing vertices of {lean}`Γ` joined by a walk are joined by a
+path, when the images of adjacent vertices of {lean}`Γ` are joined in {lean}`Δ`. -/
 private theorem nonempty_path_dualVertex_of_reachable
     (hf : ∀ ⦃a b⦄, Γ.Adj a b → Nonempty (Δ.Path (f a) (f b))) {a b : V} (h : Γ.Reachable a b) :
     Nonempty ((dualGraph Γ Δ f).Path (dualVertex Γ Δ f a) (dualVertex Γ Δ f b)) := by
@@ -506,8 +529,8 @@ theorem dualGraph_connected (hf : ∀ ⦃a b⦄, Γ.Adj a b → Nonempty (Δ.Pat
 
 /-! ### Bands -/
 
-/-- A place strictly inside an edge of `Γ` which lies in no triangle is a band: all the places
-in its class are places of the same edge over the same vertex of `Δ`. -/
+/-- A place strictly inside an edge of {lean}`Γ` which lies in no triangle is a band: all the places
+in its class are places of the same edge over the same vertex of {lean}`Δ`. -/
 theorem isBandVertex_toVertex {p : DualPlace Γ Δ f} (h₁ : p.pt ≠ f p.fst) (h₂ : p.pt ≠ f p.snd)
     (h : ∀ c : V, Γ.Adj p.fst c → ¬Γ.Adj p.snd c) : IsBandVertex Γ Δ f p.toVertex := by
   -- The places of the class lie over `p.pt`, and their ends are ends of `p`.
@@ -541,9 +564,10 @@ theorem DualDart.srcPlace_injective (hΔ : Δ.IsAcyclic) :
   rw [← hc, ← hd] at hg
   exact DualDart.ext hc hd (hΔ.eq_of_crosses_of_src_eq q.crosses hg hs)
 
-/-- Let a place `(a, b, src g)` be linked to the source place of a crossing `(c, d, g)` sharing
-the end `a` or `b`, with `src g` not the median of the triangle. Then `g` is also crossed from
-`f a` to `f b`: the arc of the track through the crossing leaves the triangle through `{a, b}`. -/
+/-- Let a place {forward_lean}`(a, b, src g)` be linked to the source place of a crossing
+$`(c, d, g)` sharing the end {lean}`a` or {lean}`b`, with {forward_lean}`src g` not the median of
+the triangle. Then {lean}`g` is also crossed from {lean}`f a` to {lean}`f b`: the arc of the track
+through the crossing leaves the triangle through $`\{a, b\}`. -/
 private theorem crosses_of_linked (hΔ : Δ.IsAcyclic) {a b c d : V} {g : Δ.E} (hr : Γ.Adj a b)
     (hy : Δ.IsBetween (f a) (Δ.src g) (f b)) (hg : Δ.Crosses (f c) (f d) g)
     (ac : a = c ∨ Γ.Adj a c) (bd : b = d ∨ Γ.Adj b d)
@@ -561,9 +585,9 @@ private theorem crosses_of_linked (hΔ : Δ.IsAcyclic) {a b c d : V} {g : Δ.E} 
     · exact (hg.isBetween_src.nonempty_path_left.some).comp hy.symm.nonempty_path_right.some
     · exact (hmed a hac.symm hr.symm).elim (· h.isBetween_src) (· hy)
 
-/-- A crossing whose source place is linked to an edge place `r` and does not lie at the centre
-of a triangle containing its edge is linked to a crossing with source place `r`, or `r` with its
-ends exchanged. -/
+/-- A crossing whose source place is linked to an edge place {lean}`r` and does not lie at the
+centre of a triangle containing its edge is linked to a crossing with source place {lean}`r`, or
+{lean}`r` with its ends exchanged. -/
 private theorem exists_linked_of_linked_srcPlace (hΔ : Δ.IsAcyclic) {r : DualPlace Γ Δ f}
     (hr : Γ.Adj r.fst r.snd) {q' : DualDart Γ Δ f} (hl : r.Linked q'.srcPlace)
     (hmed : ∀ c : V, Γ.Adj q'.fst c → Γ.Adj q'.snd c →
@@ -581,9 +605,9 @@ private theorem exists_linked_of_linked_srcPlace (hΔ : Δ.IsAcyclic) {r : DualP
   · exact ⟨⟨b, a, g, hr.symm, crosses_of_linked hΔ hr.symm hy.symm hg bc ad hmed h⟩, .inr rfl,
       rfl, bc, ad, h⟩
 
-/-- In a band, a crossing whose source place is a place `r'` linked to a place `r` of the band, or
-`r'` with its ends exchanged, is linked to a crossing with source place `r` or `r` with its ends
-exchanged. -/
+/-- In a band, a crossing whose source place is a place {lean}`r'` linked to a place {lean}`r` of
+the band, or {lean}`r'` with its ends exchanged, is linked to a crossing with source place {lean}`r`
+or {lean}`r` with its ends exchanged. -/
 private theorem exists_linked_of_isBandVertex (hΔ : Δ.IsAcyclic) {x : (dualGraph Γ Δ f).V}
     (hx : IsBandVertex Γ Δ f x) {r r' : DualPlace Γ Δ f} (hrr' : r.Linked r')
     (hr : r.toVertex = x) {q' : DualDart Γ Δ f} (hq' : q'.srcPlace = r' ∨ q'.srcPlace = r'.swap) :

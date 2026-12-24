@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Complex.Counting
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-complex bridge examples
 
@@ -75,7 +77,7 @@ example : (ofPreAbstractSimplicialComplex (simplex ({4, 9, 16} : Finset ℕ))
   exact toPreAbstractSimplicialComplex_ofPreAbstractSimplicialComplex _ _
     (fun s hs => by simpa using card_le_card (mem_simplex.mp hs).2)
 
-/-! ### Labeled copies -/
+/-! ## Labeled copies -/
 
 /-- The boundary of the triangle has all three edges but no triple face. Its rank bound is two. -/
 noncomputable def triangleBoundary : HypergraphComplex 2 (Fin 3) :=

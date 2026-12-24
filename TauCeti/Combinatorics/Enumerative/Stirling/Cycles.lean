@@ -9,29 +9,35 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import Mathlib.GroupTheory.Perm.Option
 import TauCeti.GroupTheory.Perm.OrbitCount.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutations counted by their number of cycles
 
-The permutations of an `n`-element type with `k` cycles, fixed points counted, number `[n k]`,
-the unsigned Stirling number of the first kind `Nat.stirlingFirst n k`.
+The permutations of an $`n`-element type with $`k` cycles, fixed points counted, number
+$`\left[{n \atop k}\right]`, the unsigned Stirling number of the first kind
+{forward_lean}`Nat.stirlingFirst n k`.
 
 The proof is by induction on the number of points, through Mathlib's decomposition
-`Equiv.Perm.decomposeOption` of a permutation of `Option α` into the image of `none` and a
-permutation of `α`. Inserting `none` as a fixed point adds one cycle; inserting it into a cycle
-of `τ` keeps the number of cycles. This is the recurrence `Nat.stirlingFirst_succ_succ`.
+{name}`Equiv.Perm.decomposeOption` of a permutation of {forward_lean}`Option α` into the image of
+{name}`none` and a permutation of $`\alpha`. Inserting {name}`none` as a fixed point adds one cycle;
+inserting it into a cycle of $`\tau` keeps the number of cycles. This is the recurrence
+{name}`Nat.stirlingFirst_succ_succ`.
 
 ## Main results
 
-* `Nat.card_orbitCount_option_succ` gives the recurrence for the count on `Option α`.
-* `Nat.card_orbitCount_eq_stirlingFirst`: the permutations of an `n`-element type with `k`
-  cycles number `Nat.stirlingFirst n k`.
+* {forward}`Nat.card_orbitCount_option_succ` gives the recurrence for the count on
+  {forward_lean}`Option α`.
+* {forward}`Nat.card_orbitCount_eq_stirlingFirst`: the permutations of an $`n`-element type with
+  $`k` cycles number {forward_lean}`Nat.stirlingFirst n k`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, 2nd ed., Cambridge University Press, 2012,
   Lemma 1.3.6.
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994,
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley, 1994,
   (6.8).
 -/
 
@@ -43,8 +49,9 @@ namespace Nat
 
 variable {α : Type*}
 
-/-- The number of permutations of `Option α` with `k + 1` cycles is the number of permutations of
-`α` with `k` cycles plus `#α` times the number with `k + 1` cycles. -/
+/-- The number of permutations of {lean}`Option α` with $`k + 1` cycles is the number of
+permutations of {lean}`α` with {lean}`k` cycles plus {lean}`Fintype.card α` times the number with
+$`k + 1` cycles. -/
 theorem card_orbitCount_option_succ [Fintype α] (k : ℕ) :
     Nat.card {σ : Perm (Option α) // orbitCount σ = k + 1} =
       Nat.card {τ : Perm α // orbitCount τ = k} +
@@ -56,9 +63,9 @@ theorem card_orbitCount_option_succ [Fintype α] (k : ℕ) :
     Fintype.sum_option]
   simp [Perm.decomposeOption_symm_apply, ← Perm.one_def]
 
-/-- **Permutations by number of cycles** (Stanley EC1, Lemma 1.3.6; Graham–Knuth–Patashnik
-(6.8)): the permutations of an `n`-element type with `k` cycles, fixed points counted, number
-`[n k]`. -/
+/-- *Permutations by number of cycles* (Stanley EC1, Lemma 1.3.6; Graham–Knuth–Patashnik
+(6.8)): the permutations of an $`n`-element type with {lean}`k` cycles, fixed points counted, number
+$`\left[{n \atop k}\right]`. -/
 theorem card_orbitCount_eq_stirlingFirst [Fintype α] (k : ℕ) :
     Nat.card {σ : Perm α // orbitCount σ = k} = Nat.stirlingFirst (Fintype.card α) k := by
   classical

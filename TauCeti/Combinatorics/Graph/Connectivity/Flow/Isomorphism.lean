@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Flow.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism invariance of weighted multigraph flows
 
-A multigraph isomorphism `f : Graph.Iso G H` carries edge capacities `c : E(G) → K` to the
-capacities `c ∘ f.edgeEquiv.symm` on `H`. This file proves that this relabelling preserves the
-flows of the bidirected network together with their values and maximality.
+A multigraph isomorphism $`f`, a {name}`Graph.Iso` from $`G` to $`H` carries edge capacities
+$`c : E(G) \to K` to the capacities $`c` composed with the inverse of {name}`Graph.Iso.edgeEquiv` of
+$`f` on $`H`. This file proves that this relabelling preserves the flows of the bidirected network
+together with their values and maximality.
 
-`Graph.Iso.edgeCutCapacity_map` has exactly the shape of the set-function compatibility hypothesis
-of the generic relabelling results along a vertex equivalence, such as
-`TauCeti.TerminalCut.isMinimum_map_iff` and `TauCeti.TerminalCut.pairMinimumValue_map`. Minimum
-cuts and minimum cut values of weighted multigraphs therefore transport through those results
-applied to `f.vertexEquiv`, and cut trees through `TauCeti.TerminalCut.isCutTree_map_iff` for any
-tree isomorphism with underlying equivalence `f.vertexEquiv`.
+{name}`Graph.Iso.edgeCutCapacity_map` has exactly the shape of the set-function compatibility
+hypothesis of the generic relabelling results along a vertex equivalence, such as
+{name}`TauCeti.TerminalCut.isMinimum_map_iff` and {name}`TauCeti.TerminalCut.pairMinimumValue_map`.
+Minimum cuts and minimum cut values of weighted multigraphs therefore transport through those
+results applied to {name}`Graph.Iso.vertexEquiv` of $`f`, and cut trees through
+{name (scope := "TauCeti.Combinatorics.Network.MinimumCut.Transport")}`TauCeti.TerminalCut.isCutTree_map_iff`
+for any tree isomorphism with underlying equivalence {name}`Graph.Iso.vertexEquiv` of $`f`.
 
-Flows of a weighted multigraph are flows of its bidirected arrow family `Graph.BidirectedHom G`
-for the capacities `Graph.bidirectedCapacity`, an explicit assignment rather than a bundled
-`TauCeti.Network`. They are transported by the arrow equivalence `Graph.Iso.bidirectedHomEquiv`,
-which retains edge identities, so parallel edges and loops are transported individually.
+Flows of a weighted multigraph are flows of its bidirected arrow family
+{forward_lean}`Graph.BidirectedHom G` for the capacities {name}`Graph.bidirectedCapacity`, an
+explicit assignment rather than a bundled {name}`TauCeti.Network`. They are transported by the arrow
+equivalence {name}`Graph.Iso.bidirectedHomEquiv`, which retains edge identities, so parallel edges
+and loops are transported individually.
 
 ## Main definitions
 
-* `Graph.Iso.assignmentEquiv`: transport of assignments on the bidirected arrow families.
-* `Graph.Iso.flowEquiv`: transport of `s`–`t` flows of a weighted multigraph.
+* {forward}`Graph.Iso.assignmentEquiv`: transport of assignments on the bidirected arrow families.
+* {forward}`Graph.Iso.flowEquiv`: transport of $`s`–$`t` flows of a weighted multigraph.
 
 ## Main results
 
-* `Graph.Iso.assignmentEquiv_refl`, `Graph.Iso.assignmentEquiv_trans`, and
-  `Graph.Iso.assignmentEquiv_symm`: assignment transport is functorial.
-* `Graph.Iso.flowEquiv_refl_toFun`, `Graph.Iso.flowEquiv_trans_toFun`, and
-  `Graph.Iso.flowEquiv_symm_toFun`: the corresponding characterization laws for flows.
-* `Graph.Iso.val_flowEquiv`, `Graph.Iso.isMaximum_flowEquiv_iff`: flow transport preserves the
-  value and maximality of a flow.
+* {forward}`Graph.Iso.assignmentEquiv_refl`, {forward}`Graph.Iso.assignmentEquiv_trans`, and
+  {forward}`Graph.Iso.assignmentEquiv_symm`: assignment transport is functorial.
+* {forward}`Graph.Iso.flowEquiv_refl_toFun`, {forward}`Graph.Iso.flowEquiv_trans_toFun`, and
+  {forward}`Graph.Iso.flowEquiv_symm_toFun`: the corresponding characterization laws for flows.
+* {forward}`Graph.Iso.val_flowEquiv`, {forward}`Graph.Iso.isMaximum_flowEquiv_iff`: flow transport
+  preserves the value and maximality of a flow.
 -/
 
 public section
@@ -67,7 +73,8 @@ private theorem apply_eq_of_fst_eq {R : Type w'} (φ : Assignment G.BidirectedHo
   rw [Subtype.ext hab]
 
 /-- Transport of assignments on the bidirected arrow family along a graph isomorphism. The
-transported assignment takes, on every arrow of `H`, the value of the corresponding arrow of `G`.
+transported assignment takes, on every arrow of {lean}`H`, the value of the corresponding arrow of
+{lean}`G`.
 -/
 def assignmentEquiv (f : Iso G H) (R : Type w') :
     Assignment G.BidirectedHom R ≃ Assignment H.BidirectedHom R where
@@ -80,7 +87,7 @@ def assignmentEquiv (f : Iso G H) (R : Type w') :
     funext x y b
     exact apply_eq_of_fst_eq ψ _ b (by simp) (by simp) (by simp)
 
-/-- A transported assignment takes, on an arrow of `H`, the value of the inverse image of that
+/-- A transported assignment takes, on an arrow of {lean}`H`, the value of the inverse image of that
 arrow. -/
 @[simp low]
 theorem assignmentEquiv_apply (f : Iso G H) {R : Type w'} (φ : Assignment G.BidirectedHom R)
@@ -95,7 +102,7 @@ theorem assignmentEquiv_apply_mapHom (f : Iso G H) {R : Type w'}
     f.assignmentEquiv R φ (f.mapHom a) = φ a :=
   apply_eq_of_fst_eq φ _ a (by simp) (by simp) (by simp)
 
-/-- An assignment pulled back along an isomorphism takes, on an arrow of `G`, the value of its
+/-- An assignment pulled back along an isomorphism takes, on an arrow of {lean}`G`, the value of its
 image. -/
 @[simp]
 theorem assignmentEquiv_symm_apply (f : Iso G H) {R : Type w'}
@@ -176,8 +183,8 @@ variable [Fintype V(G)] [Fintype V(H)]
 variable [∀ x y, Fintype (G.BidirectedHom x y)] [∀ x y, Fintype (H.BidirectedHom x y)]
 variable [AddCommGroup K] [Preorder K]
 
-/-- Transport of `s`–`t` flows of a weighted multigraph along a graph isomorphism, relabelling the
-edge capacities and the terminals with it. -/
+/-- Transport of {lean}`s`–{lean}`t` flows of a weighted multigraph along a graph isomorphism,
+relabelling the edge capacities and the terminals with it. -/
 def flowEquiv (f : Iso G H) (c : E(G) → K) (s t : V(G)) :
     Flow (G.bidirectedCapacity c) s t ≃
       Flow (H.bidirectedCapacity (c ∘ f.edgeEquiv.symm)) (f.vertexEquiv s) (f.vertexEquiv t) where

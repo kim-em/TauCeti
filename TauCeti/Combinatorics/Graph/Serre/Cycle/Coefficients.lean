@@ -8,17 +8,20 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basis
 public import TauCeti.Data.Finsupp.Single
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for graph cycles
 
-The integral cycle lattice determines the incidence kernel over any ring by extension of
-scalars. The comparison sends a pure tensor `r ⊗ c` to the chain with coefficients
-`r * (c e : R)`. In particular, tensoring with `ZMod 2` identifies integral cycles modulo
-two with the binary cycle space, not merely with an abstract vector space of the same rank.
+The integral cycle lattice determines the incidence kernel over any ring by extension of scalars.
+The comparison sends a pure tensor $`r \otimes c` to the chain with coefficients
+$`r \cdot (c(e) : R)`. In particular, tensoring with {lean}`ZMod 2` identifies integral cycles
+modulo two with the binary cycle space, not merely with an abstract vector space of the same rank.
 
-Spanning-forest bases prove the comparison is bijective. The coordinate formula shows that
-it is independent of the forest and carries `r ⊗` an integral fundamental cycle to `r` times the
+Spanning-forest bases prove the comparison is bijective. The coordinate formula shows that it is
+independent of the forest and carries $`r \otimes` an integral fundamental cycle to $`r` times the
 fundamental cycle over the new coefficient ring; the coordinates of a fundamental cycle over any
 ring are the casts of the integral ones. The comparison needs no finiteness, connectedness or
 orientation assumption; loops and parallel edges are retained. On a loop, the integral unit cycle
@@ -26,8 +29,8 @@ reduces to the binary unit cycle on the same loop.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §2.2 (incidence boundaries and coefficients).
-* R. Diestel, *Graph Theory*, §1.9 (fundamental cycle bases).
+* A. Hatcher, _Algebraic Topology_, §2.2 (incidence boundaries and coefficients).
+* R. Diestel, _Graph Theory_, §1.9 (fundamental cycle bases).
 -/
 
 public section
@@ -39,7 +42,7 @@ namespace TauCeti.SerreGraph
 variable {Γ : SerreGraph} {O F : Set Γ.E} {R : Type*} [Ring R]
 
 /-- Extension of scalars identifies the integral cycle lattice with the incidence kernel
-over any ring. Its action on actual edge coordinates is `cycleBaseChangeEquiv_tmul`.
+over any ring. Its action on actual edge coordinates is {forward}`cycleBaseChangeEquiv_tmul`.
 The spanning forest used to construct the equivalence does not affect this action. -/
 noncomputable def cycleBaseChangeEquiv (Γ : SerreGraph) (O : Set Γ.E)
     (R : Type*) [Ring R] :
@@ -73,9 +76,9 @@ theorem cycleBaseChangeEquiv_tmul_eq (r : R) (c : (Γ.incidenceBoundary O ℤ).k
     (Γ.cycleBaseChangeEquiv O R (r ⊗ₜ[ℤ] c)).val e = r * (c.val e : R) := by
   simp [cycleBaseChangeEquiv_tmul_eq]
 
-/-- Extension of scalars sends `r ⊗` an integral fundamental cycle to `r` times the fundamental
-cycle on the same chord; for `r = 1`, the integral fundamental cycle becomes the fundamental cycle.
-This also expresses compatibility with any choice of spanning forest. -/
+/-- Extension of scalars sends $`r \otimes` an integral fundamental cycle to {lean}`r` times the
+fundamental cycle on the same chord; for $`r = 1`, the integral fundamental cycle becomes the
+fundamental cycle. This also expresses compatibility with any choice of spanning forest. -/
 @[simp] theorem IsSpanningForest.cycleBaseChangeEquiv_tmul_cycleBasis
     (hF : Γ.IsSpanningForest O F) (r : R) (e : ↥(O \ F)) :
     Γ.cycleBaseChangeEquiv O R (r ⊗ₜ[ℤ] hF.cycleBasis ℤ e) = r • hF.cycleBasis R e := by
@@ -107,7 +110,7 @@ noncomputable def cycleLatticeModTwoEquiv (Γ : SerreGraph) (O : Set Γ.E) :
 
 /-- The integral unit cycle on a dart reduces to the binary unit cycle on the same dart. The
 unit chain on a dart is an integral cycle exactly when the dart is a loop
-(`single_mem_cycleLattice_iff`). -/
+({name}`single_mem_cycleLattice_iff`). -/
 @[simp] theorem cycleLatticeModTwoEquiv_one_tmul_single (e : O)
     (hc : Finsupp.single e 1 ∈ Γ.cycleLattice O) :
     (Γ.cycleLatticeModTwoEquiv O (1 ⊗ₜ[ℤ] ⟨Finsupp.single e 1, hc⟩)).val =

@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.DissociatedRepresentation
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Relational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dissociated exchangeable graph laws as dissociated relational laws
 
-An exchangeable graph law is dissociated (`ExchangeableGraphLaw.IsDissociated`) when the random
-graphs it induces on disjoint label windows are independent; an exchangeable relational law is
-dissociated (`TauCeti.Probability.ExchangeableRelationalLaw.IsDissociated`) when the random
-configurations it induces on disjoint vertex windows are. Encoding simple graphs as configurations
-of the language of graphs commutes with restriction to a window, and the encoding is a measurable
-embedding, so it neither creates nor destroys independence: a graph law is dissociated exactly when
-its relational law is.
+An exchangeable graph law is dissociated
+({name (full := TauCeti.DenseGraphLimits.ExchangeableGraphLaw.IsDissociated)}`ExchangeableGraphLaw.IsDissociated`)
+when the random graphs it induces on disjoint label windows are independent; an exchangeable
+relational law is dissociated ({name}`TauCeti.Probability.ExchangeableRelationalLaw.IsDissociated`)
+when the random configurations it induces on disjoint vertex windows are. Encoding simple graphs as
+configurations of the language of graphs commutes with restriction to a window, and the encoding is
+a measurable embedding, so it neither creates nor destroys independence: a graph law is dissociated
+exactly when its relational law is.
 
 Combined with the extremality of graphon sampling laws among exchangeable graph laws
-(`exists_graphon_of_isDissociated`), this identifies the dissociated exchangeable relational laws
-of the language of graphs concentrated on simple graphs: they are exactly the relational laws of
-graphon sampling laws.
+({name (full := TauCeti.DenseGraphLimits.exists_graphon_of_isDissociated)}`exists_graphon_of_isDissociated`),
+this identifies the dissociated exchangeable relational laws of the language of graphs concentrated
+on simple graphs: they are exactly the relational laws of graphon sampling laws.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.isDissociated_toRelationalLaw_iff` — a graph law
-  is dissociated exactly when its relational law is;
-* `TauCeti.DenseGraphLimits.isDissociated_iff_exists_toRelationalLaw_sampleExchangeableLaw` — an
-  exchangeable relational law of the language of graphs concentrated on simple graphs is
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.isDissociated_toRelationalLaw_iff` — a
+  graph law is dissociated exactly when its relational law is;
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_exists_toRelationalLaw_sampleExchangeableLaw`
+  — an exchangeable relational law of the language of graphs concentrated on simple graphs is
   dissociated exactly when it is the relational law of a graphon sampling law.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -51,7 +55,7 @@ namespace DenseGraphLimits
 
 namespace ExchangeableGraphLaw
 
-/-- Reading the two windows of the encoded level-`(k + l)` marginal is encoding the two windows
+/-- Reading the two windows of the encoded level-$`(k + l)` marginal is encoding the two windows
 of the graph marginal. -/
 private theorem toRelationalLaw_law_map_restrict_pair (L : ExchangeableGraphLaw) (k l : ℕ) :
     (L.toRelationalLaw.law (k + l)).map
@@ -71,7 +75,7 @@ private theorem toRelationalLaw_law_map_restrict_pair (L : ExchangeableGraphLaw)
       SimpleGraph.measurable_toRelationalConfiguration)
       ((SimpleGraph.measurable_comap _).prodMk (SimpleGraph.measurable_comap _))]
 
-/-- **A graph law is dissociated exactly when its relational law is**: encoding graphs as
+/-- *A graph law is dissociated exactly when its relational law is*: encoding graphs as
 configurations of the language of graphs neither creates nor destroys independence of disjoint
 windows. -/
 @[simp]
@@ -93,10 +97,10 @@ end ExchangeableGraphLaw
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 variable (μ) in
-/-- **Dissociated relational laws of graphs are graphon sampling laws.** An exchangeable relational
+/-- *Dissociated relational laws of graphs are graphon sampling laws.* An exchangeable relational
 law of the language of graphs whose marginals are concentrated on simple graphs is dissociated
 exactly when it is the relational law of the sampling law of a graphon, which may be taken on any
-atomless standard Borel carrier `(Ω, μ)`, such as the unit interval. -/
+atomless standard Borel carrier $`(\Omega, \mu)`, such as the unit interval. -/
 theorem isDissociated_iff_exists_toRelationalLaw_sampleExchangeableLaw [StandardBorelSpace Ω]
     [NullSingletonClass μ] {ν : ExchangeableRelationalLaw Language.graph}
     (hν : ∀ n, ∀ᵐ c ∂ν.law n, IsSimpleGraph c) :

@@ -12,14 +12,17 @@ public import TauCeti.Combinatorics.Graph.VertexCover.Basic
 
 import TauCeti.Combinatorics.Graph.Simple
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartitions of multigraphs
 
-A *bipartition* of a multigraph `G : Graph α β` is a pair of disjoint finite sets `L` and `R` of
-actual vertices, together covering `V(G)`, such that every edge joins a vertex of `L` to a vertex
-of `R`. Parallel edges are allowed, isolated vertices may lie on either side, and either side may
-be empty; loops are excluded, since the two ends of a loop coincide.
+A _bipartition_ of a multigraph {forward_lean}`(G : Graph α β)` is a pair of disjoint finite sets
+$`L` and $`R` of actual vertices, together covering $`V(G)`, such that every edge joins a vertex of
+$`L` to a vertex of $`R`. Parallel edges are allowed, isolated vertices may lie on either side, and
+either side may be empty; loops are excluded, since the two ends of a loop coincide.
 
 The sides are finite sets of actual vertices, so that sums of vertex capacities over a side, or
 over a part of it, are finite sums; in particular a multigraph with a bipartition has finitely many
@@ -29,35 +32,40 @@ usage of either side by edge multiplicities equals their sum.
 
 ## Main definitions
 
-* `Graph.IsBipartition G L R`: the finite sets `L` and `R` of actual vertices form a bipartition of
-  `G`.
-* `Graph.BipartiteHom G L`: one arrow for every actual edge, directed from `L` to its other end.
-* `Graph.BipartiteHom.arrowEquiv`: the equivalence between all such arrows and actual edges.
+* {forward_lean}`Graph.IsBipartition G L R`: the finite sets $`L` and $`R` of actual vertices form a
+  bipartition of $`G`.
+* {forward_lean}`Graph.BipartiteHom G L`: one arrow for every actual edge, directed from $`L` to its
+  other end.
+* {forward}`Graph.BipartiteHom.arrowEquiv`: the equivalence between all such arrows and actual
+  edges.
 
 ## Main results
 
-* `Graph.isBipartition_comm`: a bipartition is symmetric in its two sides.
-* `Graph.IsBipartition.loopless`: a multigraph with a bipartition has no loops.
-* `Graph.IsBipartition.finite`: a multigraph with a bipartition has finitely many actual vertices.
-* `Graph.IsBipartition.deleteEdges`: deleting edges preserves a displayed bipartition.
-* `Graph.Iso.isBipartition_map_iff`: a graph isomorphism preserves and reflects bipartitions.
-* `SimpleGraph.isBipartition_ofSimpleGraph_iff`: covering bipartitions of
-  `Graph.ofSimpleGraph H` are precisely bipartitions of `H` whose two sides cover every vertex.
-* `SimpleGraph.IsBipartiteWith.exists_isBipartition_ofSimpleGraph`: on a finite vertex type, any
-  bipartition `(s, t)` of `H` extends to a covering bipartition of `Graph.ofSimpleGraph H` with
-  left side `s` and right side `sᶜ`.
-* `SimpleGraph.isBipartite_iff_exists_isBipartition_ofSimpleGraph`: on a finite vertex type,
-  bipartite simple graphs are precisely those whose associated multigraph admits a covering
+* {forward}`Graph.isBipartition_comm`: a bipartition is symmetric in its two sides.
+* {forward}`Graph.IsBipartition.loopless`: a multigraph with a bipartition has no loops.
+* {forward}`Graph.IsBipartition.finite`: a multigraph with a bipartition has finitely many actual
+  vertices.
+* {forward}`Graph.IsBipartition.deleteEdges`: deleting edges preserves a displayed bipartition.
+* {forward}`Graph.Iso.isBipartition_map_iff`: a graph isomorphism preserves and reflects
+  bipartitions.
+* {forward}`SimpleGraph.isBipartition_ofSimpleGraph_iff`: covering bipartitions of
+  {forward_lean}`Graph.ofSimpleGraph H` are precisely bipartitions of $`H` whose two sides cover
+  every vertex.
+* {forward}`SimpleGraph.IsBipartiteWith.exists_isBipartition_ofSimpleGraph`: on a finite vertex
+  type, any bipartition $`(s, t)` of $`H` extends to a covering bipartition of
+  {forward_lean}`Graph.ofSimpleGraph H` with left side $`s` and right side $`s^c`.
+* {forward}`SimpleGraph.isBipartite_iff_exists_isBipartition_ofSimpleGraph`: on a finite vertex
+  type, bipartite simple graphs are precisely those whose associated multigraph admits a covering
   bipartition.
-* `Graph.IsBipartition.isVertexCover_left`: the side `L` of a bipartition is a vertex cover, and
-  similarly for `R`.
-* `Graph.IsBipartition.sum_sum_incidentEdges_left`: summing over `L` the values of the edges
-  incident with each vertex sums every actual edge once, and similarly for `R`.
-* `Graph.BipartiteHom.sum_outgoing_eq_sum_incidentEdges` and
-  `Graph.BipartiteHom.sum_incoming_eq_sum_incidentEdges`: sums over arrows at a vertex agree with
-  sums over its incident edges.
-* `SimpleGraph.IsBipartite.exists_isBipartition_ofSimpleGraph`: a finite bipartite simple graph
-  admits a displayed bipartition of its associated edge-labelled multigraph.
+* {forward}`Graph.IsBipartition.isVertexCover_left`: the side $`L` of a bipartition is a vertex
+  cover, and similarly for $`R`.
+* {forward}`Graph.IsBipartition.sum_sum_incidentEdges_left`: summing over $`L` the values of the
+  edges incident with each vertex sums every actual edge once, and similarly for $`R`.
+* {forward}`Graph.BipartiteHom.sum_outgoing_eq_sum_incidentEdges` and
+  {forward}`Graph.BipartiteHom.sum_incoming_eq_sum_incidentEdges`: sums over arrows at a vertex
+  agree with sums over its incident edges.
+* {forward}`SimpleGraph.IsBipartite.exists_isBipartition_ofSimpleGraph`: a finite bipartite simple
+  graph admits a displayed bipartition of its associated edge-labelled multigraph.
 -/
 
 public section
@@ -72,9 +80,9 @@ namespace Graph
 variable {α : Type u} {β : Type v} {G : Graph α β} {L R : Finset V(G)}
 
 variable (G) in
-/-- The finite sets `L` and `R` of actual vertices form a *bipartition* of the multigraph `G`: they
-are disjoint, every actual vertex lies in one of them, and every edge joins a vertex of `L` to a
-vertex of `R`. -/
+/-- The finite sets {lean}`L` and {lean}`R` of actual vertices form a _bipartition_ of the
+multigraph {lean}`G`: they are disjoint, every actual vertex lies in one of them, and every edge
+joins a vertex of {lean}`L` to a vertex of {lean}`R`. -/
 structure IsBipartition (L R : Finset V(G)) : Prop where
   disjoint : Disjoint L R
   mem_or_mem (x : V(G)) : x ∈ L ∨ x ∈ R
@@ -88,20 +96,20 @@ protected theorem symm (h : G.IsBipartition L R) : G.IsBipartition R L where
   mem_or_mem x := (h.mem_or_mem x).symm
   isLink he := (h.isLink he).symm
 
-/-- An actual vertex outside `L` lies in `R`. -/
+/-- An actual vertex outside {lean}`L` lies in {lean}`R`. -/
 theorem notMem_left_iff (h : G.IsBipartition L R) {x : V(G)} : x ∉ L ↔ x ∈ R :=
   ⟨(h.mem_or_mem x).resolve_left, fun hx ↦ disjoint_right.1 h.disjoint hx⟩
 
-/-- An actual vertex outside `R` lies in `L`. -/
+/-- An actual vertex outside {lean}`R` lies in {lean}`L`. -/
 theorem notMem_right_iff (h : G.IsBipartition L R) {x : V(G)} : x ∉ R ↔ x ∈ L :=
   h.symm.notMem_left_iff
 
-/-- An edge with one end in `L` has its other end in `R`. -/
+/-- An edge with one end in {lean}`L` has its other end in {lean}`R`. -/
 theorem mem_right_of_isLink (h : G.IsBipartition L R) {e : β} {x y : V(G)}
     (he : G.IsLink e x y) (hx : x ∈ L) : y ∈ R :=
   (h.isLink he).elim And.right fun hxy ↦ absurd hx (h.notMem_left_iff.2 hxy.1)
 
-/-- An edge with one end in `R` has its other end in `L`. -/
+/-- An edge with one end in {lean}`R` has its other end in {lean}`L`. -/
 theorem mem_left_of_isLink (h : G.IsBipartition L R) {e : β} {x y : V(G)}
     (he : G.IsLink e x y) (hx : x ∈ R) : y ∈ L :=
   h.symm.mem_right_of_isLink he hx
@@ -127,15 +135,15 @@ theorem deleteEdges (h : G.IsBipartition L R) (F : Set β) :
   mem_or_mem := h.mem_or_mem
   isLink he := h.isLink (he.mono Graph.deleteEdges_le)
 
-/-- The side `L` of a bipartition is a vertex cover. -/
+/-- The side {lean}`L` of a bipartition is a vertex cover. -/
 theorem isVertexCover_left (h : G.IsBipartition L R) : G.IsVertexCover (L : Set V(G)) :=
   isVertexCover_def.2 fun _ _ _ he ↦ (h.isLink he).imp And.left And.right
 
-/-- The side `R` of a bipartition is a vertex cover. -/
+/-- The side {lean}`R` of a bipartition is a vertex cover. -/
 theorem isVertexCover_right (h : G.IsBipartition L R) : G.IsVertexCover (R : Set V(G)) :=
   h.symm.isVertexCover_left
 
-/-- Every actual edge has exactly one end in `L`. -/
+/-- Every actual edge has exactly one end in {lean}`L`. -/
 theorem existsUnique_mem_left_inc (h : G.IsBipartition L R) (e : E(G)) :
     ∃! x : V(G), x ∈ L ∧ G.Inc e x := by
   obtain ⟨x, y, he⟩ := G.exists_isLink_of_mem_edgeSet e.property
@@ -153,15 +161,15 @@ theorem existsUnique_mem_left_inc (h : G.IsBipartition L R) (e : E(G)) :
   · have hyR := h.mem_right_of_isLink (y := ⟨y, he.right_mem⟩) he hxL
     exact absurd hzL (h.notMem_left_iff.2 ((Subtype.ext hzy : z = ⟨y, he.right_mem⟩) ▸ hyR))
 
-/-- Every actual edge has exactly one end in `R`. -/
+/-- Every actual edge has exactly one end in {lean}`R`. -/
 theorem existsUnique_mem_right_inc (h : G.IsBipartition L R) (e : E(G)) :
     ∃! x : V(G), x ∈ R ∧ G.Inc e x :=
   h.symm.existsUnique_mem_left_inc e
 
 variable [Fintype E(G)] {M : Type*} [AddCommMonoid M]
 
-/-- Every actual edge has exactly one end in `L`, so summing over `L` the values of the edges
-incident with each vertex sums every actual edge once. -/
+/-- Every actual edge has exactly one end in {lean}`L`, so summing over {lean}`L` the values of the
+edges incident with each vertex sums every actual edge once. -/
 theorem sum_sum_incidentEdges_left (h : G.IsBipartition L R) (f : E(G) → M) :
     ∑ x ∈ L, ∑ e ∈ G.incidentEdges {x}, f e = ∑ e, f e := by
   classical
@@ -171,8 +179,8 @@ theorem sum_sum_incidentEdges_left (h : G.IsBipartition L R) (f : E(G) → M) :
   rw [eq_singleton_iff_unique_mem.2 ⟨mem_filter.2 hx, fun y hy ↦ hxu y (mem_filter.1 hy)⟩,
     sum_singleton]
 
-/-- Every actual edge has exactly one end in `R`, so summing over `R` the values of the edges
-incident with each vertex sums every actual edge once. -/
+/-- Every actual edge has exactly one end in {lean}`R`, so summing over {lean}`R` the values of the
+edges incident with each vertex sums every actual edge once. -/
 theorem sum_sum_incidentEdges_right (h : G.IsBipartition L R) (f : E(G) → M) :
     ∑ x ∈ R, ∑ e ∈ G.incidentEdges {x}, f e = ∑ e, f e :=
   h.symm.sum_sum_incidentEdges_left f
@@ -210,8 +218,9 @@ end Iso
 
 /-! ### Bipartite arrow family -/
 
-/-- The arrow family obtained by directing every actual edge of `G` from its end in `L` to its
-other end. Under a bipartition by `L, R`, these are exactly the edges directed from `L` to `R`. -/
+/-- The arrow family obtained by directing every actual edge of {lean}`G` from its end in {lean}`L`
+to its other end. Under a bipartition by $`L, R`, these are exactly the edges directed from
+{lean}`L` to $`R`. -/
 @[expose] def BipartiteHom (G : Graph α β) (L : Finset V(G)) (x y : V(G)) : Type v :=
   {e : E(G) // G.IsLink e x y ∧ x ∈ L}
 
@@ -244,11 +253,11 @@ theorem ext {L : Finset V(G)} {x y : V(G)} {e e' : G.BipartiteHom L x y}
     (h : e.edge = e'.edge) : e = e' :=
   Subtype.ext h
 
-/-- The source of every bipartite arrow belongs to `L`. -/
+/-- The source of every bipartite arrow belongs to {lean}`L`. -/
 theorem source_mem {L : Finset V(G)} {x y : V(G)} (e : G.BipartiteHom L x y) : x ∈ L :=
   e.property.2
 
-/-- The target of every bipartite arrow belongs to `R`. -/
+/-- The target of every bipartite arrow belongs to {lean}`R`. -/
 theorem target_mem {L R : Finset V(G)} (hLR : G.IsBipartition L R) {x y : V(G)}
     (e : G.BipartiteHom L x y) : y ∈ R :=
   hLR.mem_right_of_isLink e.isLink e.source_mem
@@ -379,11 +388,12 @@ namespace SimpleGraph
 
 variable {α : Type u}
 
-/-- Finite sets `L` and `R` form a covering bipartition of the multigraph associated to a simple
-graph `H` exactly when they are bipartition classes of `H` and cover its entire vertex type.
+/-- Finite sets {lean}`L` and {lean}`R` form a covering bipartition of the multigraph associated to
+a simple graph {lean}`H` exactly when they are bipartition classes of {lean}`H` and cover its entire
+vertex type.
 
-The covering condition is separate because `SimpleGraph.IsBipartiteWith` permits isolated
-vertices outside both displayed sets, whereas `Graph.IsBipartition` partitions all actual
+The covering condition is separate because {name}`SimpleGraph.IsBipartiteWith` permits isolated
+vertices outside both displayed sets, whereas {name}`Graph.IsBipartition` partitions all actual
 vertices. -/
 theorem isBipartition_ofSimpleGraph_iff (H : SimpleGraph α)
     (L R : Finset V(Graph.ofSimpleGraph H)) :
@@ -429,9 +439,9 @@ theorem isBipartition_ofSimpleGraph_iff (H : SimpleGraph α)
         obtain ⟨y', hy'L, hyy'⟩ := hxy.2
         exact Or.inr ⟨Subtype.ext hxx' ▸ hx'R, Subtype.ext hyy' ▸ hy'L⟩
 
-/-- On a finite vertex type, any bipartition `(s, t)` of a simple graph extends to a covering
-bipartition `(L, R)` of `Graph.ofSimpleGraph H` with left side `s` and right side `sᶜ`
-(which contains `t`). -/
+/-- On a finite vertex type, any bipartition $`(s, t)` of a simple graph extends to a covering
+bipartition $`(L, R)` of {lean}`Graph.ofSimpleGraph H` with left side {lean}`s` and right side
+$`s^c` (which contains {lean}`t`). -/
 theorem IsBipartiteWith.exists_isBipartition_ofSimpleGraph [Finite α] {H : SimpleGraph α}
     {s t : Set α} (h : H.IsBipartiteWith s t) :
     ∃ L R : Finset V(Graph.ofSimpleGraph H),

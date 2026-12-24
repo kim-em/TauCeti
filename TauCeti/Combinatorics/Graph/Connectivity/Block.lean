@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Block
 
+set_option doc.verso true
+
 /-!
 # Vertex blocks of multigraphs
 
 Vertex blocks and cut vertices do not see loops or parallel-edge multiplicities. This file
 therefore transports the simple-graph block theory to a multigraph through its underlying simple
 graph on the actual vertices. Since native multigraph cut vertices agree with the cut vertices of
-the simplification (`Graph.isCutVertex_iff_toSimpleGraph_isCutVertex`), the simple-graph block
+the simplification ({name}`Graph.isCutVertex_iff_toSimpleGraph_isCutVertex`), the simple-graph block
 incidence criteria transfer directly.
 
 In particular, every nonloop edge of a multigraph has both endpoints in a unique
 vertex block. Parallel edges have the same endpoint block, while loops lie in every induced block
 containing their incident vertex; vertex blocks are not intended to partition loop identities.
 
-The block convention follows R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics
+The block convention follows R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics
 173, Springer, 2017, Section 3.1.
 -/
 
@@ -35,7 +37,7 @@ namespace Graph
 variable {α : Type u} {β : Type v}
 variable {G : Graph α β}
 
-/-! ### Vertex blocks -/
+/-! ## Vertex blocks -/
 
 /-- A vertex block of a multigraph is a block of its underlying simple graph on the actual
 vertices. Thus loops and parallel edges do not change the collection of vertex blocks. -/

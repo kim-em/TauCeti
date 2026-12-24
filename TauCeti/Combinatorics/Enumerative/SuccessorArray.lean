@@ -7,64 +7,71 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.TransitionCount
 public import TauCeti.Data.Nat.Nth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The successor array of a sequence
 
-For a sequence `x : ℕ → α`, its successor array records, for each value `a`, the values that
-follow successive visits to `a`. Together with `x 0`, this array determines the original sequence.
-The reconstruction is total: entries after the last genuine visit use the junk value supplied by
-`Nat.nth`, but the round-trip theorem never reads them.
+For a sequence $`x : \mathbb{N} \to \alpha`, its successor array records, for each value $`a`, the
+values that follow successive visits to $`a`. Together with $`x(0)`, this array determines the
+original sequence. The reconstruction is total: entries after the last genuine visit use the junk
+value supplied by {name}`Nat.nth`, but the round-trip theorem never reads them.
 
 ## Main definitions
 
-* `TauCeti.visitCount`: the number of visits to a value before a given index.
-* `TauCeti.visitTime`: the index of a given visit to a value.
-* `TauCeti.successorArray`: the values following successive visits to each value.
-* `TauCeti.visitedSuccessorArray`: the successor array with the rows of unvisited values reset to
-  constants.
-* `TauCeti.visitCell`: the cell of the successor array a sequence uses at a given time.
-* `TauCeti.pathOfSuccessors`: reconstruction from an initial value and successor array.
+* {forward}`TauCeti.visitCount`: the number of visits to a value before a given index.
+* {forward}`TauCeti.visitTime`: the index of a given visit to a value.
+* {forward}`TauCeti.successorArray`: the values following successive visits to each value.
+* {forward}`TauCeti.visitedSuccessorArray`: the successor array with the rows of unvisited values
+  reset to constants.
+* {forward}`TauCeti.visitCell`: the cell of the successor array a sequence uses at a given time.
+* {forward}`TauCeti.pathOfSuccessors`: reconstruction from an initial value and successor array.
 
 ## Main results
 
-* `TauCeti.visitCount_monotone`: visit counts are monotone in the horizon.
-* `TauCeti.visitCount_add`: a visit count splits at any intermediate index.
-* `TauCeti.sum_range_eq_sum_visitCount_smul`: a sum along a prefix of a sequence, grouped by value
-  and weighted by the visit counts.
-* `TauCeti.visitTime_eq_of_eqOn`: a visit time is read off any sequence agreeing with the original
-  up to that time.
-* `TauCeti.successorArray_visitCount`: the defining step relation of the successor array.
-* `TauCeti.visitTime_eq_iff`: the fibres of the visit times, including the junk-value branch.
-* `TauCeti.successorArray_eq_successorArray_zero_of_forall_ne`: the successor row of a value the
-  sequence never visits is constant, and repeats the cell the starting value indexes.
-* `TauCeti.apply_visitTime_of_infinite` and `TauCeti.visitTime_strictMono_of_infinite`: visit
-  times are genuine and strictly increasing when the value occurs infinitely often.
-* `TauCeti.apply_visitTime_of_le` and `TauCeti.visitTime_lt_visitTime_of_le`: the same two facts
-  below a visit that is known to exist.
-* `TauCeti.visitTime_lt_of_lt_visitCount`: a visit indexed below a visit count is realised before
-  the horizon.
-* `TauCeti.apply_visitTime_of_lt_visitCount`: such an index names a genuine visit.
-* `TauCeti.visitCount_visitTime_of_lt_visitCount`: exactly the indexed number of visits precede
-  that visit.
-* `TauCeti.occCount_succ_add_zero_eq_visitCount_add_last`: the arrival/departure balance of a
-  finite prefix.
-* `TauCeti.successorArray_pathOfSuccessors_of_lt_visitCount`: a reconstruction consumes exactly the
-  successor entries it was prescribed.
-* `TauCeti.eq_pathOfSuccessors`: the uniqueness principle for the reconstruction.
-* `TauCeti.pathOfSuccessors_successorArray`: reconstruction inverts the successor decomposition.
-* `TauCeti.visitCell_injective`: distinct times use distinct cells.
-* `TauCeti.eqOn_iff_successorArray_visitCell`: a finite initial segment of a sequence is pinned
-  down by its initial value together with the successor-array entries at the cells that segment
-  designates. This is the finite-horizon form of `TauCeti.eq_pathOfSuccessors`, and the form a
-  finite-path event needs: the cells are read off a *reference* sequence, so they do not move with
-  the sequence being described. `TauCeti.eqOn_iff_visitCell_of_apply_visitCell_eq_succ` is the same
-  criterion for any array agreeing with the successor array at the cells the sequence consumes,
-  such as `TauCeti.visitedSuccessorArray`.
+* {forward}`TauCeti.visitCount_monotone`: visit counts are monotone in the horizon.
+* {forward}`TauCeti.visitCount_add`: a visit count splits at any intermediate index.
+* {forward}`TauCeti.sum_range_eq_sum_visitCount_smul`: a sum along a prefix of a sequence, grouped
+  by value and weighted by the visit counts.
+* {forward}`TauCeti.visitTime_eq_of_eqOn`: a visit time is read off any sequence agreeing with the
+  original up to that time.
+* {forward}`TauCeti.successorArray_visitCount`: the defining step relation of the successor array.
+* {forward}`TauCeti.visitTime_eq_iff`: the fibres of the visit times, including the junk-value
+  branch.
+* {forward}`TauCeti.successorArray_eq_successorArray_zero_of_forall_ne`: the successor row of a
+  value the sequence never visits is constant, and repeats the cell the starting value indexes.
+* {forward}`TauCeti.apply_visitTime_of_infinite` and
+  {forward}`TauCeti.visitTime_strictMono_of_infinite`: visit times are genuine and strictly
+  increasing when the value occurs infinitely often.
+* {forward}`TauCeti.apply_visitTime_of_le` and {forward}`TauCeti.visitTime_lt_visitTime_of_le`: the
+  same two facts below a visit that is known to exist.
+* {forward}`TauCeti.visitTime_lt_of_lt_visitCount`: a visit indexed below a visit count is realised
+  before the horizon.
+* {forward}`TauCeti.apply_visitTime_of_lt_visitCount`: such an index names a genuine visit.
+* {forward}`TauCeti.visitCount_visitTime_of_lt_visitCount`: exactly the indexed number of visits
+  precede that visit.
+* {forward}`TauCeti.occCount_succ_add_zero_eq_visitCount_add_last`: the arrival/departure balance of
+  a finite prefix.
+* {forward}`TauCeti.successorArray_pathOfSuccessors_of_lt_visitCount`: a reconstruction consumes
+  exactly the successor entries it was prescribed.
+* {forward}`TauCeti.eq_pathOfSuccessors`: the uniqueness principle for the reconstruction.
+* {forward}`TauCeti.pathOfSuccessors_successorArray`: reconstruction inverts the successor
+  decomposition.
+* {forward}`TauCeti.visitCell_injective`: distinct times use distinct cells.
+* {forward}`TauCeti.eqOn_iff_successorArray_visitCell`: a finite initial segment of a sequence is
+  pinned down by its initial value together with the successor-array entries at the cells that
+  segment designates. This is the finite-horizon form of {forward}`TauCeti.eq_pathOfSuccessors`, and
+  the form a finite-path event needs: the cells are read off a _reference_ sequence, so they do not
+  move with the sequence being described.
+  {forward}`TauCeti.eqOn_iff_visitCell_of_apply_visitCell_eq_succ` is the same criterion for any
+  array agreeing with the successor array at the cells the sequence consumes, such as
+  {forward}`TauCeti.visitedSuccessorArray`.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -80,25 +87,26 @@ section Defs
 
 variable {α : Type*}
 
-/-- The number of times the sequence `x` visits `a` strictly before `n`. -/
+/-- The number of times the sequence {lean}`x` visits {lean}`a` strictly before {lean}`n`. -/
 def visitCount (x : ℕ → α) (a : α) (n : ℕ) : ℕ :=
   occCount (fun i : Fin n => x i.val) a
 
-/-- The index of the `k`-th visit of `x` to `a`, or the junk value `0` if there is no such
-visit. -/
+/-- The index of the {lean}`k`-th visit of {lean}`x` to {lean}`a`, or the junk value $`0` if there
+is no such visit. -/
 def visitTime (x : ℕ → α) (a : α) (k : ℕ) : ℕ :=
   Nat.nth (fun i => x i = a) k
 
-/-- The value immediately following the `k`-th visit of `x` to `a`. It is junk if that visit does
-not exist. -/
+/-- The value immediately following the {lean}`k`-th visit of {lean}`x` to {lean}`a`. It is junk if
+that visit does not exist. -/
 def successorArray (x : ℕ → α) (a : α) (k : ℕ) : α :=
   x (visitTime x a k + 1)
 
 open Classical in
 /-- The successor array with the rows of the values the sequence never visits reset to a constant:
-the `(a, k)`-entry is `successorArray x a k` if `x` visits `a`, and `a` itself otherwise. Unlike
-`TauCeti.successorArray`, whose unvisited rows repeat a genuine successor entry, the unvisited rows
-of this array carry no information about the sequence beyond the fact that it avoids them. -/
+the $`(a, k)`-entry is {lean}`successorArray x a k` if {lean}`x` visits {lean}`a`, and {lean}`a`
+itself otherwise. Unlike {name}`TauCeti.successorArray`, whose unvisited rows repeat a genuine
+successor entry, the unvisited rows of this array carry no information about the sequence beyond the
+fact that it avoids them. -/
 def visitedSuccessorArray (x : ℕ → α) (a : α) (k : ℕ) : α :=
   if ∃ n, x n = a then successorArray x a k else a
 
@@ -158,7 +166,7 @@ attribute [local instance] Classical.decEq
 
 variable {α : Type*} {x y : ℕ → α} {a : α} {j k m n : ℕ}
 
-/-- Visit counts are `Nat.count` of the visiting predicate. -/
+/-- Visit counts are {name}`Nat.count` of the visiting predicate. -/
 theorem visitCount_eq_count [DecidableEq α] (x : ℕ → α) (a : α) (n : ℕ) :
     visitCount x a n = Nat.count (fun i => x i = a) n := by
   rw [visitCount, occCount_eq_sum, Nat.count_eq_card_filter_range, Finset.card_filter,
@@ -175,7 +183,7 @@ theorem visitCount_monotone (x : ℕ → α) (a : α) : Monotone (visitCount x a
   intro m n hmn
   simpa only [visitCount_eq_count] using Nat.count_monotone (fun i => x i = a) hmn
 
-/-- Visit counts before `n` depend only on sequence values before `n`. -/
+/-- Visit counts before {lean}`n` depend only on sequence values before {lean}`n`. -/
 theorem visitCount_congr (h : ∀ i < n, x i = y i) : visitCount x a n = visitCount y a n := by
   unfold visitCount
   apply congrArg (fun z => occCount z a)
@@ -211,28 +219,30 @@ theorem visitCount_succ_of_ne (h : x n ≠ a) : visitCount x a (n + 1) = visitCo
   classical
   rw [visitCount_succ, ite_eq_right h]
 
-/-- **Splitting a visit count at an intermediate index.** The visits before `m + n` are the visits
-before `m` together with the visits the sequence shifted by `m` makes before `n`. -/
+/-- *Splitting a visit count at an intermediate index.* The visits before $`m + n` are the visits
+before {lean}`m` together with the visits the sequence shifted by {lean}`m` makes before {lean}`n`.
+-/
 theorem visitCount_add (x : ℕ → α) (a : α) (m n : ℕ) :
     visitCount x a (m + n) = visitCount x a m + visitCount (fun i => x (m + i)) a n := by
   classical
   simpa only [visitCount_eq_count] using Nat.count_add (p := fun i => x i = a) m n
 
-/-- A sequence makes at most `n` visits before time `n`. -/
+/-- A sequence makes at most {lean}`n` visits before time {lean}`n`. -/
 theorem visitCount_le (x : ℕ → α) (a : α) (n : ℕ) : visitCount x a n ≤ n := by
   simpa only [visitCount_eq_count] using Nat.count_le (p := fun i => x i = a) (n := n)
 
-/-- **Summing along a prefix by value.** A sum of `f (x k)` over the times `k < n` counts each
-value `a` once per visit to `a` before `n`. -/
+/-- *Summing along a prefix by value.* A sum of $`f(x(k))` over the times $`k < n` counts each
+value $`a` once per visit to $`a` before {lean}`n`. -/
 theorem sum_range_eq_sum_visitCount_smul [Fintype α] {M : Type*} [AddCommMonoid M]
     (x : ℕ → α) (f : α → M) (n : ℕ) :
     ∑ k ∈ Finset.range n, f (x k) = ∑ a, visitCount x a n • f a := by
   simp only [← Finset.sum_fiberwise' (Finset.range n) x f, Finset.sum_const, visitCount_eq_count,
     Nat.count_eq_card_filter_range]
 
-/-- **The arrival/departure balance of a finite prefix.** Reading the first `t` successors of `z`
-as a word, its occurrences of `b` together with a possible occurrence of `b` at time `0` match the
-visits of `z` to `b` before `t` together with a possible visit at time `t`. -/
+/-- *The arrival/departure balance of a finite prefix.* Reading the first {lean}`t` successors of
+{lean}`z` as a word, its occurrences of {lean}`b` together with a possible occurrence of {lean}`b`
+at time $`0` match the visits of {lean}`z` to {lean}`b` before {lean}`t` together with a possible
+visit at time {lean}`t`. -/
 theorem occCount_succ_add_zero_eq_visitCount_add_last (z : ℕ → α) (b : α) (t : ℕ) :
     occCount (fun i : Fin t => z (i.val + 1)) b + (if z 0 = b then 1 else 0) =
       visitCount z b t + (if z t = b then 1 else 0) := by
@@ -253,7 +263,7 @@ theorem occCount_succ_add_zero_eq_visitCount_add_last (z : ℕ → α) (b : α) 
     rw [Nat.add_zero]
     exact h
 
-/-- A stretch of a sequence that avoids `a` contributes nothing to its visit count. -/
+/-- A stretch of a sequence that avoids {lean}`a` contributes nothing to its visit count. -/
 theorem visitCount_eq_zero_of_forall_ne (h : ∀ i < n, x i ≠ a) : visitCount x a n = 0 := by
   classical
   simpa only [visitCount_eq_count] using Nat.count_iff_forall_not.2 h
@@ -264,8 +274,8 @@ theorem visitCount_pos_iff : 0 < visitCount x a n ↔ ∃ i < n, x i = a := by
   simp only [Nat.pos_iff_ne_zero, ne_eq, visitCount_eq_count, Nat.count_iff_forall_not, not_forall,
     not_not, exists_prop]
 
-/-- If time `r` is a visit and the sequence does not return to `x r` before `m`, its visit count
-at `m` is its visit count at `r` plus that final visit. -/
+/-- If time {lean}`r` is a visit and the sequence does not return to {lean}`x r` before {lean}`m`,
+its visit count at {lean}`m` is its visit count at {lean}`r` plus that final visit. -/
 theorem visitCount_eq_succ_of_forall_ne (x : ℕ → α) {r m : ℕ} (hr : r < m)
     (hne : ∀ j, r < j → j < m → x j ≠ x r) :
     visitCount x (x r) m = visitCount x (x r) r + 1 := by
@@ -279,15 +289,17 @@ theorem visitCount_eq_succ_of_forall_ne (x : ℕ → α) {r m : ℕ} (hr : r < m
           (m - (r + 1)) := visitCount_add x (x r) (r + 1) (m - (r + 1))
     _ = visitCount x (x r) r + 1 := by rw [hzero, Nat.add_zero, visitCount_succ_of_eq rfl]
 
-/-- A time at which `x` has value `a` is the visit indexed by the number of earlier visits. -/
+/-- A time at which {lean}`x` has value {lean}`a` is the visit indexed by the number of earlier
+visits. -/
 @[simp]
 theorem visitTime_visitCount (h : x n = a) : visitTime x a (visitCount x a n) = n := by
   classical
   rw [visitTime, visitCount_eq_count, Nat.nth_count h]
 
-/-- **A visit time is read off any sequence agreeing with the original up to that time.** If `x`
-and `y` agree through index `n`, and `n` is a visit of `y` to `a` preceded by exactly `k` earlier
-visits, then `n` is the `k`-th visit of `x` as well.
+/-- *A visit time is read off any sequence agreeing with the original up to that time.* If {lean}`x`
+and {lean}`y` agree through index {lean}`n`, and {lean}`n` is a visit of {lean}`y` to {lean}`a`
+preceded by exactly {lean}`k` earlier visits, then {lean}`n` is the {lean}`k`-th visit of {lean}`x`
+as well.
 
 This is what transfers the visit structure of a reference path to a process known only to spell
 that path out over a finite horizon. -/
@@ -298,7 +310,7 @@ theorem visitTime_eq_of_eqOn (hxy : ∀ i ≤ n, x i = y i) (hy : y n = a)
   rw [← hxc]
   exact visitTime_visitCount ((hxy n le_rfl).trans hy)
 
-/-- The fibres of `visitTime`, including the junk-value branch. -/
+/-- The fibres of {name}`visitTime`, including the junk-value branch. -/
 theorem visitTime_eq_iff :
     visitTime x a k = m ↔
       (x m = a ∧ visitCount x a m = k) ∨ (m = 0 ∧ ∀ n, ¬(x n = a ∧ visitCount x a n = k)) := by
@@ -306,7 +318,7 @@ theorem visitTime_eq_iff :
   simpa only [visitTime_def, visitCount_eq_count] using
     Nat.nth_eq_iff (p := fun i => x i = a) (k := k) (m := m)
 
-/-- If `x` visits `a` infinitely often, every visit time is a genuine visit. -/
+/-- If {lean}`x` visits {lean}`a` infinitely often, every visit time is a genuine visit. -/
 theorem apply_visitTime_of_infinite (h : {n | x n = a}.Infinite) (k : ℕ) :
     x (visitTime x a k) = a := by
   simpa only [visitTime_def] using Nat.nth_mem_of_infinite h k
@@ -320,18 +332,18 @@ theorem visitTime_strictMono_of_infinite (h : {n | x n = a}.Infinite) :
   rw [heq]
   exact Nat.nth_strictMono h
 
-/-- If a sequence starts at `a`, its zeroth visit to `a` occurs at time zero. -/
+/-- If a sequence starts at {lean}`a`, its zeroth visit to {lean}`a` occurs at time zero. -/
 @[simp]
 theorem visitTime_zero_of_eq (h : x 0 = a) : visitTime x a 0 = 0 := by
   rw [visitTime_def, Nat.nth_zero_of_zero h]
 
-/-- **A value the sequence never takes has junk visit times.** Every one of them is `Nat.nth`'s
-junk value `0`, so the whole successor row of such a value is read off at time zero. -/
+/-- *A value the sequence never takes has junk visit times.* Every one of them is {name}`Nat.nth`'s
+junk value $`0`, so the whole successor row of such a value is read off at time zero. -/
 @[simp]
 theorem visitTime_eq_zero_of_forall_ne (h : ∀ n, x n ≠ a) : visitTime x a k = 0 :=
   visitTime_eq_iff.2 (Or.inr ⟨rfl, fun n hn => h n hn.1⟩)
 
-/-- **The successor row of a value the sequence never visits is constant**, equal to the
+/-- *The successor row of a value the sequence never visits is constant*, equal to the
 sequence's entry at time one. -/
 @[simp]
 theorem successorArray_eq_of_forall_ne (h : ∀ n, x n ≠ a) : successorArray x a k = x 1 := by
@@ -342,15 +354,15 @@ theorem successorArray_eq_of_forall_ne (h : ∀ n, x n ≠ a) : successorArray x
 theorem successorArray_zero_of_eq (h : x 0 = a) : successorArray x a 0 = x 1 := by
   rw [successorArray_def, visitTime_zero_of_eq h]
 
-/-- **An unvisited row of the successor array duplicates the cell `(x 0, 0)`.** The row of a value
-the sequence never takes carries no information of its own: each of its entries repeats the first
-successor of the value the sequence starts at.
+/-- *An unvisited row of the successor array duplicates the cell {lean}`(x 0, 0)`.* The row of a
+value the sequence never takes carries no information of its own: each of its entries repeats the
+first successor of the value the sequence starts at.
 
 This ties two cells of the successor array of any sequence that leaves a value unvisited, so a
-reindexing that moves the second of them can break the tie, and with it the array. Whether it
-does depends on the sequence;
-`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess` exhibits one where
-it does. -/
+reindexing that moves the second of them can break the tie, and with it the array. Whether it does
+depends on the sequence;
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.UnvisitedRow")}`TauCeti.Probability.spareStateProcess_not_rowExchangeable_successorProcess`
+exhibits one where it does. -/
 theorem successorArray_eq_successorArray_zero_of_forall_ne (h : ∀ n, x n ≠ a) :
     successorArray x a k = successorArray x (x 0) 0 := by
   rw [successorArray_eq_of_forall_ne h, successorArray_zero_of_eq rfl]
@@ -361,31 +373,31 @@ private theorem lt_card_of_lt_visitCount (h : k < visitCount x a n) :
     ∀ hf : {i | x i = a}.Finite, k < hf.toFinset.card := fun hf =>
   h.trans_le (by rw [visitCount_eq_count]; exact Nat.count_le_card hf n)
 
-/-- If `x` visits `a` only finitely often, the number of visits before a genuine visit is smaller
-than the total number of visits. -/
+/-- If {lean}`x` visits {lean}`a` only finitely often, the number of visits before a genuine visit
+is smaller than the total number of visits. -/
 theorem visitCount_lt_card (hf : {n | x n = a}.Finite) (hn : x n = a) :
     visitCount x a n < hf.toFinset.card :=
   lt_card_of_lt_visitCount (n := n + 1) (by rw [visitCount_succ_of_eq hn]; omega) hf
 
-/-- A visit index below the visit count at time `n` is realised strictly before `n`. -/
+/-- A visit index below the visit count at time {lean}`n` is realised strictly before {lean}`n`. -/
 theorem visitTime_lt_of_lt_visitCount (h : k < visitCount x a n) : visitTime x a k < n := by
   rw [visitTime_def]
   apply Nat.nth_lt_of_lt_count
   simpa only [visitCount_eq_count] using h
 
-/-- A visit index below the visit count at time `n` names a genuine visit. -/
+/-- A visit index below the visit count at time {lean}`n` names a genuine visit. -/
 theorem apply_visitTime_of_lt_visitCount (h : k < visitCount x a n) :
     x (visitTime x a k) = a := by
   simpa only [visitTime_def] using Nat.nth_mem k (lt_card_of_lt_visitCount h)
 
-/-- Before a realised visit indexed by `k`, there are exactly `k` earlier visits. -/
+/-- Before a realised visit indexed by {lean}`k`, there are exactly {lean}`k` earlier visits. -/
 theorem visitCount_visitTime_of_lt_visitCount (h : k < visitCount x a n) :
     visitCount x a (visitTime x a k) = k := by
   simpa only [visitCount_eq_count, visitTime_def] using Nat.count_nth (lt_card_of_lt_visitCount h)
 
-/-- **A consumed successor entry is read off any sequence agreeing with the original over the
-horizon that consumes it.** Below the visit count at time `m`, the entry `successorArray x a k`
-is realised at a visit before `m`, so it only sees the values of `x` up to `m`. -/
+/-- *A consumed successor entry is read off any sequence agreeing with the original over the horizon
+that consumes it.* Below the visit count at time {lean}`m`, the entry {lean}`successorArray x a k`
+is realised at a visit before {lean}`m`, so it only sees the values of {lean}`x` up to {lean}`m`. -/
 theorem successorArray_congr {m : ℕ} (hxy : ∀ i ≤ m, x i = y i) (hk : k < visitCount x a m) :
     successorArray x a k = successorArray y a k := by
   have ht : visitTime x a k < m := visitTime_lt_of_lt_visitCount hk
@@ -401,8 +413,8 @@ private theorem lt_visitCount_succ_of_le (hn : x n = a) (hcount : visitCount x a
   rw [visitCount_succ_of_eq hn, hcount]
   omega
 
-/-- If some time is the `m`-th visit of `x` to `a`, then every earlier visit is realised too: for
-`k ≤ m` some time is the `k`-th visit. -/
+/-- If some time is the {lean}`m`-th visit of {lean}`x` to {lean}`a`, then every earlier visit is
+realised too: for $`k \le m` some time is the {lean}`k`-th visit. -/
 theorem exists_visitCount_of_le (h : ∃ n, x n = a ∧ visitCount x a n = m) (hk : k ≤ m) :
     ∃ n, x n = a ∧ visitCount x a n = k := by
   obtain ⟨n, hn, hcount⟩ := h
@@ -410,22 +422,22 @@ theorem exists_visitCount_of_le (h : ∃ n, x n = a ∧ visitCount x a n = m) (h
   exact ⟨visitTime x a k, apply_visitTime_of_lt_visitCount hlt,
     visitCount_visitTime_of_lt_visitCount hlt⟩
 
-/-- If some time is the `m`-th visit of `x` to `a`, then the `k`-th visit time is a genuine visit
-for every `k ≤ m`. -/
+/-- If some time is the {lean}`m`-th visit of {lean}`x` to {lean}`a`, then the {lean}`k`-th visit
+time is a genuine visit for every $`k \le m`. -/
 theorem apply_visitTime_of_le (h : ∃ n, x n = a ∧ visitCount x a n = m) (hk : k ≤ m) :
     x (visitTime x a k) = a := by
   obtain ⟨n, hn, hcount⟩ := h
   exact apply_visitTime_of_lt_visitCount (lt_visitCount_succ_of_le hn hcount hk)
 
-/-- If some time is the `m`-th visit of `x` to `a`, the visit times up to `m` are strictly
-increasing. -/
+/-- If some time is the {lean}`m`-th visit of {lean}`x` to {lean}`a`, the visit times up to
+{lean}`m` are strictly increasing. -/
 theorem visitTime_lt_visitTime_of_le (h : ∃ n, x n = a ∧ visitCount x a n = m) (hkj : k < j)
     (hj : j ≤ m) : visitTime x a k < visitTime x a j := by
   obtain ⟨n, hn, hcount⟩ := h
   simpa only [visitTime_def] using
     Nat.nth_lt_nth' hkj (lt_card_of_lt_visitCount (lt_visitCount_succ_of_le hn hcount hj))
 
-/-- If `x` visits `a` infinitely often, every visit count is realised. -/
+/-- If {lean}`x` visits {lean}`a` infinitely often, every visit count is realised. -/
 theorem exists_visitCount_of_infinite (h : {n | x n = a}.Infinite) (m : ℕ) :
     ∃ n, x n = a ∧ visitCount x a n = m := by
   refine ⟨visitTime x a m, apply_visitTime_of_infinite h m, ?_⟩
@@ -438,7 +450,8 @@ section Reconstruction
 
 variable {α : Type*} {x y : ℕ → α} {a a₀ : α} {s : α → ℕ → α} {i n : ℕ}
 
-/-- At a visit to `a`, the sequence moves to the corresponding entry of its successor array. -/
+/-- At a visit to {lean}`a`, the sequence moves to the corresponding entry of its successor array.
+-/
 @[simp]
 theorem successorArray_visitCount_of_eq (h : x n = a) :
     successorArray x a (visitCount x a n) = x (n + 1) := by
@@ -503,9 +516,9 @@ theorem eq_pathOfSuccessors (h₀ : y 0 = a₀)
       rw [hstep, pathOfSuccessors_succ, hle n (le_refl n),
         visitCount_congr fun i hi => hle i hi.le]
 
-/-- **Every entry a rebuilt sequence has already consumed is the prescribed one.** Below the visit
-count of `a` at any horizon, the successor array of the reconstruction agrees with the successor
-array it was built from, even though the two may differ on unused entries. -/
+/-- *Every entry a rebuilt sequence has already consumed is the prescribed one.* Below the visit
+count of {lean}`a` at any horizon, the successor array of the reconstruction agrees with the
+successor array it was built from, even though the two may differ on unused entries. -/
 theorem successorArray_pathOfSuccessors_of_lt_visitCount {k : ℕ}
     (hk : k < visitCount (pathOfSuccessors a₀ s) a n) :
     successorArray (pathOfSuccessors a₀ s) a k = s a k := by
@@ -529,8 +542,8 @@ section Cells
 
 variable {α : Type*} {w x : ℕ → α} {i n : ℕ}
 
-/-- The cell of the successor array that `x` uses at time `n`: the value it takes there, paired
-with the number of earlier visits to that value. -/
+/-- The cell of the successor array that {lean}`x` uses at time {lean}`n`: the value it takes there,
+paired with the number of earlier visits to that value. -/
 def visitCell (x : ℕ → α) (n : ℕ) : α × ℕ :=
   (x n, visitCount x (x n) n)
 
@@ -540,7 +553,7 @@ def visitCell (x : ℕ → α) (n : ℕ) : α × ℕ :=
 theorem visitCell_def (x : ℕ → α) (n : ℕ) : visitCell x n = (x n, visitCount x (x n) n) :=
   (rfl)
 
-/-- **Distinct times use distinct cells.** Two times carrying the same value are separated by that
+/-- *Distinct times use distinct cells.* Two times carrying the same value are separated by that
 value's visit counts, which strictly increase across the earlier of the two. -/
 theorem visitCell_injective (x : ℕ → α) : Function.Injective (visitCell x) := by
   classical
@@ -561,8 +574,8 @@ theorem visitCell_injective (x : ℕ → α) : Function.Injective (visitCell x) 
   · exact h
   · exact absurd hcell.symm (key j i h)
 
-/-- Along a sequence agreeing with `w` up to `n`, the successor-array entries at the cells `w`
-designates are the successors `w` prescribes. -/
+/-- Along a sequence agreeing with {lean}`w` up to {lean}`n`, the successor-array entries at the
+cells {lean}`w` designates are the successors {lean}`w` prescribes. -/
 theorem successorArray_visitCell_eq_of_eqOn (h : ∀ i ≤ n, x i = w i) (hi : i < n) :
     successorArray x (visitCell w i).1 (visitCell w i).2 = w (i + 1) := by
   have hxi : x i = w i := h i hi.le
@@ -573,8 +586,9 @@ theorem successorArray_visitCell_eq_of_eqOn (h : ∀ i ≤ n, x i = w i) (hi : i
   rw [successorArray_visitCount x i]
   exact h (i + 1) hi
 
-/-- Conversely, a sequence with the same initial value as `w` whose successor-array entries at the
-cells `w` designates are the ones `w` prescribes agrees with `w` up to `n`. -/
+/-- Conversely, a sequence with the same initial value as {lean}`w` whose successor-array entries at
+the cells {lean}`w` designates are the ones {lean}`w` prescribes agrees with {lean}`w` up to
+{lean}`n`. -/
 theorem eqOn_of_successorArray_visitCell_eq (h₀ : x 0 = w 0)
     (h : ∀ i < n, successorArray x (visitCell w i).1 (visitCell w i).2 = w (i + 1)) :
     ∀ i ≤ n, x i = w i := by
@@ -600,11 +614,12 @@ theorem eqOn_of_successorArray_visitCell_eq (h₀ : x 0 = w 0)
   intro i hi
   exact key n (le_refl n) i hi
 
-/-- **The criterion of `TauCeti.eqOn_iff_successorArray_visitCell` for any array that records the
-successors at the cells the sequence consumes.** Only the entries of `s` at the cells
-`visitCell x i` are constrained: the remaining entries, including the unconsumed cells of a visited
-row, are arbitrary. The cells a reference sequence designates are consumed by any sequence agreeing
-with it, so such an `s` pins the initial segment down just as well as the successor array. -/
+/-- *The criterion of {forward}`TauCeti.eqOn_iff_successorArray_visitCell` for any array that
+records the successors at the cells the sequence consumes.* Only the entries of {lean}`s` at the
+cells {forward_lean}`visitCell x i` are constrained: the remaining entries, including the unconsumed
+cells of a visited row, are arbitrary. The cells a reference sequence designates are consumed by any
+sequence agreeing with it, so such an {lean}`s` pins the initial segment down just as well as the
+successor array. -/
 theorem eqOn_iff_visitCell_of_apply_visitCell_eq_succ {s : α → ℕ → α}
     (hs : ∀ i, s (visitCell x i).1 (visitCell x i).2 = x (i + 1)) (w : ℕ → α) (n : ℕ) :
     (∀ i ≤ n, x i = w i) ↔
@@ -636,10 +651,10 @@ theorem eqOn_iff_visitCell_of_apply_visitCell_eq_succ {s : α → ℕ → α}
         exact h.2 i (hi.trans_le hj)
     exact key n le_rfl
 
-/-- **A finite initial segment is pinned down by its initial value and the successor-array entries
-at the cells it designates.** Both the cells and the prescribed successors are read off the
-reference sequence `w`, so the right-hand side is a condition on `x` through finitely many entries
-of its successor array at cells that do not depend on `x`. -/
+/-- *A finite initial segment is pinned down by its initial value and the successor-array entries at
+the cells it designates.* Both the cells and the prescribed successors are read off the reference
+sequence {lean}`w`, so the right-hand side is a condition on {lean}`x` through finitely many entries
+of its successor array at cells that do not depend on {lean}`x`. -/
 theorem eqOn_iff_successorArray_visitCell (w x : ℕ → α) (n : ℕ) :
     (∀ i ≤ n, x i = w i) ↔
       x 0 = w 0 ∧ ∀ i < n, successorArray x (visitCell w i).1 (visitCell w i).2 = w (i + 1) :=
@@ -687,9 +702,9 @@ theorem pathOfSuccessors_visitedSuccessorArray (x : ℕ → α) :
   exact eq_pathOfSuccessors rfl fun n => by
     simpa only [visitCell_def] using (visitedSuccessorArray_visitCell x n).symm
 
-/-- **A consumed entry of the visited successor array is read off any sequence agreeing with the
-original over the horizon that consumes it.** A row with a visit before `m` is visited by both
-sequences, so this is `TauCeti.successorArray_congr`. -/
+/-- *A consumed entry of the visited successor array is read off any sequence agreeing with the
+original over the horizon that consumes it.* A row with a visit before {lean}`m` is visited by both
+sequences, so this is {name}`TauCeti.successorArray_congr`. -/
 theorem visitedSuccessorArray_congr (hxy : ∀ i ≤ m, x i = y i) (hk : k < visitCount x a m) :
     visitedSuccessorArray x a k = visitedSuccessorArray y a k := by
   have hx := apply_visitTime_of_lt_visitCount hk

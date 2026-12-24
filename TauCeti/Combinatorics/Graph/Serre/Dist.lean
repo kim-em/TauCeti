@@ -11,15 +11,17 @@ public import TauCeti.Combinatorics.Quiver.Symmetric
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso true
+
 /-!
 # The path distance of a Serre graph
 
-The distance between two vertices of a Serre graph is the least length of a path joining them,
-and `0` when there is no such path, following Mathlib's `SimpleGraph.dist`. Between joined
-vertices it vanishes exactly on the diagonal, is symmetric, and satisfies the triangle
-inequality. Graph morphisms do not increase it. Every piece of a shortest path is a shortest path,
-so that along a shortest path the distance between two vertices is the difference of their
-positions.
+The distance between two vertices of a Serre graph is the least length of a path joining them, and
+$`0` when there is no such path, following Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Metric")}`SimpleGraph.dist`. Between joined
+vertices it vanishes exactly on the diagonal, is symmetric, and satisfies the triangle inequality.
+Graph morphisms do not increase it. Every piece of a shortest path is a shortest path, so that along
+a shortest path the distance between two vertices is the difference of their positions.
 
 A path no longer than the distance between its endpoints is reduced. None of its darts ends at
 its start or starts at its end, so it leaves its start only through its first dart and enters its
@@ -34,7 +36,7 @@ this applies to the reduced path.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.2.
 -/
 
 public section
@@ -45,7 +47,7 @@ namespace SerreGraph
 variable (Γ : SerreGraph)
 
 /-- The distance between two vertices of a Serre graph: the least length of a path from the
-first to the second, or `0` when there is none. -/
+first to the second, or $`0` when there is none. -/
 noncomputable def dist (a b : Γ.V) : ℕ :=
   sInf (Set.range (Quiver.Path.length : Γ.Path a b → ℕ))
 
@@ -196,8 +198,8 @@ theorem Hom.dist_le {Δ : SerreGraph} (f : Γ.Hom Δ) {a b : Γ.V} (h : Nonempty
         dist_le_length (f.toPrefunctor.mapPath p)
     _ = Γ.dist a b := by rw [Prefunctor.length_mapPath, hp]
 
-/-- In a path with at least two darts, the target of the first dart `f` and the source of the
-last dart `e` are at distance at most the length of the path minus two. -/
+/-- In a path with at least two darts, the target of the first dart {lean}`f` and the source of the
+last dart {lean}`e` are at distance at most the length of the path minus two. -/
 theorem Path.dist_tgt_src_add_two_le {a b : Γ.V} (p : Γ.Path a b) {e f : Γ.E}
     (hf : f ∈ (Path.darts Γ p).head?) (he : e ∈ (Path.darts Γ p).getLast?)
     (h : 2 ≤ p.length) : Γ.dist (Γ.tgt f) (Γ.src e) + 2 ≤ p.length := by
@@ -269,9 +271,9 @@ theorem IsAcyclic.dist_eq_length (h : Γ.IsAcyclic) {a b : Γ.V} {p : Γ.Path a 
   rw [← hq, h.eq_of_isReduced hp (Path.isReduced_reduce Γ q)]
   exact Path.length_reduce_le Γ q
 
-/-- In an acyclic graph, a dart `e` issuing from the end `w` of a reduced path `q.cons g` from `a`,
-other than the reverse of its last dart `g`, leads one step farther from `a`: it extends the path
-to a longer reduced path. -/
+/-- In an acyclic graph, a dart {lean}`e` issuing from the end {lean}`w` of a reduced path
+{lean}`q.cons g` from {lean}`a`, other than the reverse of its last dart {lean}`g`, leads one step
+farther from {lean}`a`: it extends the path to a longer reduced path. -/
 theorem IsAcyclic.dist_tgt_eq_succ (h : Γ.IsAcyclic) {a v w : Γ.V} {q : Γ.Path a v}
     {g : v ⟶ w} (hq : Path.IsReduced Γ (q.cons g)) {e : Γ.E} (hes : Γ.src e = w)
     (her : e ≠ Γ.rev g.val) : Γ.dist a (Γ.tgt e) = Γ.dist a w + 1 := by
@@ -318,8 +320,8 @@ theorem exists_forall_dist_le {C : Set Γ.V} (hC : C.Nonempty) (v : Γ.V) :
   obtain ⟨a, ha, hmin⟩ := exists_minimalFor_of_wellFoundedLT (· ∈ C) (Γ.dist v) hC
   exact ⟨a, ha, fun b hb => (le_total _ _).elim id (hmin hb)⟩
 
-/-- If `a` minimizes the distance from `v` on a set `C` of vertices, then no dart of a shortest
-path from `v` to `a` starts in `C`. -/
+/-- If {lean}`a` minimizes the distance from {lean}`v` on a set {lean}`C` of vertices, then no dart
+of a shortest path from {lean}`v` to {lean}`a` starts in {lean}`C`. -/
 theorem Path.src_notMem_of_forall_dist_le {C : Set Γ.V} {v a : Γ.V}
     (hmin : ∀ b ∈ C, Γ.dist v a ≤ Γ.dist v b) {q : Γ.Path v a} (hq : q.length ≤ Γ.dist v a)
     {e : Γ.E} (he : e ∈ Path.darts Γ q) : Γ.src e ∉ C := by
@@ -329,8 +331,8 @@ theorem Path.src_notMem_of_forall_dist_le {C : Set Γ.V} {v a : Γ.V}
   rw [Quiver.Path.length_comp, Quiver.Path.length_cons] at hq
   omega
 
-/-- In an acyclic graph, if `a` minimizes the distance from `v` on a set `C` of vertices, then no
-dart of the reduced path from `v` to `a` starts in `C`. -/
+/-- In an acyclic graph, if {lean}`a` minimizes the distance from {lean}`v` on a set {lean}`C` of
+vertices, then no dart of the reduced path from {lean}`v` to {lean}`a` starts in {lean}`C`. -/
 theorem IsAcyclic.src_notMem_of_forall_dist_le (h : Γ.IsAcyclic) {C : Set Γ.V} {v a : Γ.V}
     (hmin : ∀ b ∈ C, Γ.dist v a ≤ Γ.dist v b) {q : Γ.Path v a} (hq : Path.IsReduced Γ q)
     {e : Γ.E} (he : e ∈ Path.darts Γ q) : Γ.src e ∉ C :=

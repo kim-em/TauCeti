@@ -10,26 +10,31 @@ public import Mathlib.Data.Matrix.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.Fintype.Card.Embedding
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triadic polyads
 
-A `Polyad3` records three vertex cells of a lower skeleton and one pair color for each of the
-three canonically oriented role pairs. Its support is computed from this data: it consists of the
-role-ordered injective triples in the chosen cells whose coordinate pairs have the chosen colors.
-Thus a polyad carries no independently chosen support. Conversely, an injective triple determines
-the unique polyad `Polyad3.ofTriple` whose support contains it, so the supports of distinct
-polyads are disjoint and split every finite set of injective triples
-(`Polyad3.sum_card_inter_support`, `Polyad3.sum_card_support_eq_descFactorial`).
+A {forward (full := TauCeti.Polyad3)}`Polyad3` records three vertex cells of a lower skeleton and
+one pair color for each of the three canonically oriented role pairs. Its support is computed from
+this data: it consists of the role-ordered injective triples in the chosen cells whose coordinate
+pairs have the chosen colors. Thus a polyad carries no independently chosen support. Conversely, an
+injective triple determines the unique polyad
+{forward (full := TauCeti.Polyad3.ofTriple)}`Polyad3.ofTriple` whose support contains it, so the
+supports of distinct polyads are disjoint and split every finite set of injective triples
+({forward (full := TauCeti.Polyad3.sum_card_inter_support)}`Polyad3.sum_card_inter_support`,
+{forward (full := TauCeti.Polyad3.sum_card_support_eq_descFactorial)}`Polyad3.sum_card_support_eq_descFactorial`).
 
-The three pair supports expose the colored bigraphs whose arbitrary subgraphs form subpolyads.
-The `faceKey` convention translates colors indexed by role pairs to the omitted-coordinate
-indexing used by face-based descriptions of triads.
+The three pair supports expose the colored bigraphs whose arbitrary subgraphs form subpolyads. The
+{forward (full := TauCeti.faceKey)}`faceKey` convention translates colors indexed by role pairs to
+the omitted-coordinate indexing used by face-based descriptions of triads.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*.
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*.
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_.
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_.
 -/
 
 public section
@@ -55,11 +60,11 @@ structure Polyad3 (S : PairSkeleton3 κ V) where
   hc₁ : c₁ ∈ S.vertexPart.parts
   /-- The role-two cell belongs to the skeleton partition. -/
   hc₂ : c₂ ∈ S.vertexPart.parts
-  /-- The color on the ordered role pair `(0, 1)`. -/
+  /-- The color on the ordered role pair $`(0, 1)`. -/
   color₀₁ : κ
-  /-- The color on the ordered role pair `(0, 2)`. -/
+  /-- The color on the ordered role pair $`(0, 2)`. -/
   color₀₂ : κ
-  /-- The color on the ordered role pair `(1, 2)`. -/
+  /-- The color on the ordered role pair $`(1, 2)`. -/
   color₁₂ : κ
 
 /-- The injective triples in specified cells whose three canonically oriented coordinate pairs
@@ -161,37 +166,37 @@ def ofData (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
   color₀₂ := k₀₂
   color₁₂ := k₁₂
 
-/-- The role-zero cell of `ofData` is the given one. -/
+/-- The role-zero cell of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_c₀ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
     (ofData c₀ c₁ c₂ h₀ h₁ h₂ k₀₁ k₀₂ k₁₂).c₀ = c₀ := (rfl)
 
-/-- The role-one cell of `ofData` is the given one. -/
+/-- The role-one cell of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_c₁ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
     (ofData c₀ c₁ c₂ h₀ h₁ h₂ k₀₁ k₀₂ k₁₂).c₁ = c₁ := (rfl)
 
-/-- The role-two cell of `ofData` is the given one. -/
+/-- The role-two cell of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_c₂ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
     (ofData c₀ c₁ c₂ h₀ h₁ h₂ k₀₁ k₀₂ k₁₂).c₂ = c₂ := (rfl)
 
-/-- The color on roles zero and one of `ofData` is the given one. -/
+/-- The color on roles zero and one of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_color₀₁ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
     (ofData c₀ c₁ c₂ h₀ h₁ h₂ k₀₁ k₀₂ k₁₂).color₀₁ = k₀₁ := (rfl)
 
-/-- The color on roles zero and two of `ofData` is the given one. -/
+/-- The color on roles zero and two of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_color₀₂ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
     (ofData c₀ c₁ c₂ h₀ h₁ h₂ k₀₁ k₀₂ k₁₂).color₀₂ = k₀₂ := (rfl)
 
-/-- The color on roles one and two of `ofData` is the given one. -/
+/-- The color on roles one and two of {name}`ofData` is the given one. -/
 @[simp]
 theorem ofData_color₁₂ (c₀ c₁ c₂ : Finset V) (h₀ : c₀ ∈ S.vertexPart.parts)
     (h₁ : c₁ ∈ S.vertexPart.parts) (h₂ : c₂ ∈ S.vertexPart.parts) (k₀₁ k₀₂ k₁₂ : κ) :
@@ -272,7 +277,7 @@ theorem faceKey_one (k₀₁ k₀₂ k₁₂ : κ) : faceKey k₀₁ k₀₂ k�
 @[simp]
 theorem faceKey_two (k₀₁ k₀₂ k₁₂ : κ) : faceKey k₀₁ k₀₂ k₁₂ 2 = k₀₁ := (rfl)
 
-/-- The `(0, 1)` coordinate pair of a supported triple lies in the corresponding pair support. -/
+/-- The $`(0, 1)` coordinate pair of a supported triple lies in the corresponding pair support. -/
 theorem coordPair_mem_pairSupport₀₁ {S : PairSkeleton3 κ V} {P : Polyad3 S}
     {x : {x : Fin 3 → V // Function.Injective x}} (hx : x ∈ P.support) :
     coordPair x 0 1 (by decide) ∈ P.pairSupport₀₁ := by
@@ -281,7 +286,7 @@ theorem coordPair_mem_pairSupport₀₁ {S : PairSkeleton3 κ V} {P : Polyad3 S}
   rw [P.mem_pairSupport₀₁, coe_coordPair]
   exact ⟨h₀, h₁, (S.pairColors.color_coordPair_eq_iff _).2 hk⟩
 
-/-- The `(0, 2)` coordinate pair of a supported triple lies in the corresponding pair support. -/
+/-- The $`(0, 2)` coordinate pair of a supported triple lies in the corresponding pair support. -/
 theorem coordPair_mem_pairSupport₀₂ {S : PairSkeleton3 κ V} {P : Polyad3 S}
     {x : {x : Fin 3 → V // Function.Injective x}} (hx : x ∈ P.support) :
     coordPair x 0 2 (by decide) ∈ P.pairSupport₀₂ := by
@@ -290,7 +295,7 @@ theorem coordPair_mem_pairSupport₀₂ {S : PairSkeleton3 κ V} {P : Polyad3 S}
   rw [P.mem_pairSupport₀₂, coe_coordPair]
   exact ⟨h₀, h₂, (S.pairColors.color_coordPair_eq_iff _).2 hk⟩
 
-/-- The `(1, 2)` coordinate pair of a supported triple lies in the corresponding pair support. -/
+/-- The $`(1, 2)` coordinate pair of a supported triple lies in the corresponding pair support. -/
 theorem coordPair_mem_pairSupport₁₂ {S : PairSkeleton3 κ V} {P : Polyad3 S}
     {x : {x : Fin 3 → V // Function.Injective x}} (hx : x ∈ P.support) :
     coordPair x 1 2 (by decide) ∈ P.pairSupport₁₂ := by
@@ -327,38 +332,41 @@ noncomputable def ofTriple (x : {x : Fin 3 → V // Function.Injective x}) : Pol
 
 variable {S}
 
-/-- The role-zero cell of `ofTriple` is the cell containing the zeroth coordinate. -/
+/-- The role-zero cell of {name}`ofTriple` is the cell containing the zeroth coordinate. -/
 @[simp]
 theorem ofTriple_c₀ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).c₀ = S.vertexPart.part (x.val 0) := (rfl)
 
-/-- The role-one cell of `ofTriple` is the cell containing the first coordinate. -/
+/-- The role-one cell of {name}`ofTriple` is the cell containing the first coordinate. -/
 @[simp]
 theorem ofTriple_c₁ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).c₁ = S.vertexPart.part (x.val 1) := (rfl)
 
-/-- The role-two cell of `ofTriple` is the cell containing the second coordinate. -/
+/-- The role-two cell of {name}`ofTriple` is the cell containing the second coordinate. -/
 @[simp]
 theorem ofTriple_c₂ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).c₂ = S.vertexPart.part (x.val 2) := (rfl)
 
-/-- The color on roles zero and one of `ofTriple` is the color of the coordinate pair `(0, 1)`. -/
+/-- The color on roles zero and one of {name}`ofTriple` is the color of the coordinate pair
+$`(0, 1)`. -/
 @[simp]
 theorem ofTriple_color₀₁ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).color₀₁ = S.pairColors.color (coordPair x 0 1 (by decide)) := (rfl)
 
-/-- The color on roles zero and two of `ofTriple` is the color of the coordinate pair `(0, 2)`. -/
+/-- The color on roles zero and two of {name}`ofTriple` is the color of the coordinate pair
+$`(0, 2)`. -/
 @[simp]
 theorem ofTriple_color₀₂ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).color₀₂ = S.pairColors.color (coordPair x 0 2 (by decide)) := (rfl)
 
-/-- The color on roles one and two of `ofTriple` is the color of the coordinate pair `(1, 2)`. -/
+/-- The color on roles one and two of {name}`ofTriple` is the color of the coordinate pair
+$`(1, 2)`. -/
 @[simp]
 theorem ofTriple_color₁₂ (x : {x : Fin 3 → V // Function.Injective x}) :
     (ofTriple S x).color₁₂ = S.pairColors.color (coordPair x 1 2 (by decide)) := (rfl)
 
 /-- An injective triple lies in the support of its own polyad. The high priority lets this
-lemma fire before the general `mem_support` unfolds the support into color conditions. -/
+lemma fire before the general {name}`mem_support` unfolds the support into color conditions. -/
 @[simp high]
 theorem mem_support_ofTriple (x : {x : Fin 3 → V // Function.Injective x}) :
     x ∈ (ofTriple S x).support := by
@@ -367,8 +375,8 @@ theorem mem_support_ofTriple (x : {x : Fin 3 → V // Function.Injective x}) :
   exact ⟨(S.pairColors.color_coordPair_eq_iff _).1 rfl,
     (S.pairColors.color_coordPair_eq_iff _).1 rfl, (S.pairColors.color_coordPair_eq_iff _).1 rfl⟩
 
-/-- **A triple determines its polyad.** An injective triple lies in the support of exactly one
-polyad over a given lower skeleton, namely `Polyad3.ofTriple`. -/
+/-- *A triple determines its polyad.* An injective triple lies in the support of exactly one
+polyad over a given lower skeleton, namely {name}`Polyad3.ofTriple`. -/
 theorem mem_support_iff_eq_ofTriple {P : Polyad3 S}
     {x : {x : Fin 3 → V // Function.Injective x}} : x ∈ P.support ↔ P = ofTriple S x := by
   refine ⟨fun hx ↦ ?_, fun h ↦ h ▸ mem_support_ofTriple x⟩
@@ -381,9 +389,9 @@ theorem mem_support_iff_eq_ofTriple {P : Polyad3 S}
     (S.vertexPart.part_eq_of_mem P.hc₁ h₁).symm (S.vertexPart.part_eq_of_mem P.hc₂ h₂).symm
     k₀₁.2.2.symm k₀₂.2.2.symm k₁₂.2.2.symm
 
-/-- **Polyads under a refined skeleton.** If the vertex cells of `T` refine those of `S` and the
-pair colors of `S` factor through those of `T`, then two injective triples with the same polyad
-over `T` have the same polyad over `S`. -/
+/-- *Polyads under a refined skeleton.* If the vertex cells of {lean}`T` refine those of {lean}`S`
+and the pair colors of {lean}`S` factor through those of {lean}`T`, then two injective triples with
+the same polyad over {lean}`T` have the same polyad over {lean}`S`. -/
 theorem ofTriple_eq_ofTriple_of_le {κ' : Type*} {T : PairSkeleton3 κ' V}
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ' → κ)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p))
@@ -420,8 +428,8 @@ theorem sum_card_inter_support [Fintype κ] (s : Finset {x : Fin 3 → V // Func
   ext x
   rw [mem_inter, mem_filter, mem_support_iff_eq_ofTriple, eq_comm]
 
-/-- The supports of all polyads over a lower skeleton contain `|V|.descFactorial 3` injective
-triples in total. -/
+/-- The supports of all polyads over a lower skeleton contain
+{lean}`(Fintype.card V).descFactorial 3` injective triples in total. -/
 @[simp]
 theorem sum_card_support_eq_descFactorial [Fintype κ] (S : PairSkeleton3 κ V) :
     ∑ P : Polyad3 S, #P.support = (Fintype.card V).descFactorial 3 := by
@@ -441,8 +449,8 @@ theorem sum_comp_ofTriple [Fintype κ] {M : Type*} [AddCommMonoid M] (φ : Polya
   rw [mem_filter, mem_support_iff_eq_ofTriple, eq_comm, and_iff_right (mem_univ x)]
 
 open Classical in
-/-- If `π Q = P`, every triple in `Q.support \ P.support` has a polyad over `S` distinct from
-`π (ofTriple T x)`. -/
+/-- If {lean}`π Q = P`, every triple in {lean}`Q.support \ P.support` has a polyad over {lean}`S`
+distinct from {lean}`π (ofTriple T x)`. -/
 theorem support_sdiff_subset_filter_ofTriple_ne {κ' : Type*} {T : PairSkeleton3 κ' V}
     {π : Polyad3 T → Polyad3 S} {P : Polyad3 S} {Q : Polyad3 T} (hπ : π Q = P) :
     Q.support \ P.support ⊆ ({x | ofTriple S x ≠ π (ofTriple T x)} : Finset _) := by
@@ -452,8 +460,8 @@ theorem support_sdiff_subset_filter_ofTriple_ne {κ' : Type*} {T : PairSkeleton3
   rw [mem_support_iff_eq_ofTriple, h, ← mem_support_iff_eq_ofTriple.1 hxQ, hπ]
 
 open Classical in
-/-- If `π Q ≠ P`, every triple in `P.support ∩ Q.support` has a polyad over `S` distinct from
-`π (ofTriple T x)`. -/
+/-- If {lean}`π Q ≠ P`, every triple in {lean}`P.support ∩ Q.support` has a polyad over {lean}`S`
+distinct from {lean}`π (ofTriple T x)`. -/
 theorem inter_support_subset_filter_ofTriple_ne {κ' : Type*} {T : PairSkeleton3 κ' V}
     {π : Polyad3 T → Polyad3 S} {P : Polyad3 S} {Q : Polyad3 T} (hπ : π Q ≠ P) :
     P.support ∩ Q.support ⊆ ({x | ofTriple S x ≠ π (ofTriple T x)} : Finset _) := by
@@ -463,7 +471,8 @@ theorem inter_support_subset_filter_ofTriple_ne {κ' : Type*} {T : PairSkeleton3
   rw [mem_support_iff_eq_ofTriple.1 hxQ, ← h, ← mem_support_iff_eq_ofTriple.1 hxP]
 
 open Classical in
-/-- Fine supports assigned to `P` by `π` exceed `#P.support` only through moved triples. -/
+/-- Fine supports assigned to {lean}`P` by {lean}`π` exceed {lean}`#P.support` only through moved
+triples. -/
 theorem sum_card_support_polyadMap_le {κ' : Type*} [Fintype κ'] {T : PairSkeleton3 κ' V}
     (π : Polyad3 T → Polyad3 S) (P : Polyad3 S) :
     ∑ Q : Polyad3 T with π Q = P, #Q.support ≤

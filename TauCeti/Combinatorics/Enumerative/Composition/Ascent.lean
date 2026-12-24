@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Enumerative.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a word at its strict ascents
 
-A word `f : Fin n → τ` over a linear order is cut before each strict ascent by the composition
-`TauCeti.ascentComposition f`. For a weakly increasing word its blocks are the maximal constant
-runs: the word is constant on each block (`TauCeti.apply_blockStart_index`, which needs only that
-its ascents lie at boundaries of the composition), its values at the first positions
-`Composition.blockStart` of the blocks strictly increase (`TauCeti.strictMono_apply_blockStart`),
-and `φ ∘ β.index` has ascent composition `β` for every strictly increasing `φ`
-(`TauCeti.ascentComposition_comp_index`) and one coarser than `β` for every `φ`
-(`TauCeti.boundaries_ascentComposition_comp_index_subset`).
+A word $`f : \operatorname{Fin}(n) \to \tau` over a linear order is cut before each strict ascent by
+the composition {forward}`TauCeti.ascentComposition` of $`f`. For a weakly increasing word its
+blocks are the maximal constant runs: the word is constant on each block
+({forward}`TauCeti.apply_blockStart_index`, which needs only that its ascents lie at boundaries of
+the composition), its values at the first positions {name}`Composition.blockStart` of the blocks
+strictly increase ({forward}`TauCeti.strictMono_apply_blockStart`), and $`\varphi \circ`
+{name}`Composition.index` of $`\beta` has ascent composition $`\beta` for every strictly increasing
+$`\varphi` ({forward}`TauCeti.ascentComposition_comp_index`) and one coarser than $`\beta` for every
+$`\varphi` ({forward}`TauCeti.boundaries_ascentComposition_comp_index_subset`).
 
 These words are how the monomial and fundamental quasisymmetric polynomials are written as sums
-of monomials `x_(f 0) ⋯ x_(f (n-1))`.
+of monomials $`x_{f 0} \cdots x_{f (n-1)}`.
 -/
 
 public section
@@ -32,9 +36,9 @@ open Finset
 variable {n : ℕ} {τ : Type*} [LinearOrder τ]
 
 open Classical in
-/-- The composition of `n` that cuts a word `f : Fin n → τ` before each strict ascent: its
-boundaries are `0`, `n` and the positions `k = i + 1` with `f i < f k`. For a weakly increasing
-word, its blocks are the maximal constant runs of `f`. -/
+/-- The composition of {lean}`n` that cuts a word {lean}`f : Fin n → τ` before each strict ascent:
+its boundaries are $`0`, {lean}`n` and the positions $`k = i + 1` with $`f(i) < f(k)`. For a weakly
+increasing word, its blocks are the maximal constant runs of {lean}`f`. -/
 noncomputable def ascentComposition (f : Fin n → τ) : Composition n :=
   CompositionAsSet.toComposition
     { boundaries := univ.filter fun j => j = 0 ∨ j = Fin.last n ∨
@@ -42,8 +46,8 @@ noncomputable def ascentComposition (f : Fin n → τ) : Composition n :=
       zero_mem := by simp
       getLast_mem := by simp }
 
-/-- An interior point `k = i + 1` is a boundary of the ascent composition of `f` exactly when `f`
-strictly ascends from `i` to `k`. -/
+/-- An interior point $`k = i + 1` is a boundary of the ascent composition of {lean}`f` exactly when
+{lean}`f` strictly ascends from {lean}`i` to {lean}`k`. -/
 theorem castSucc_mem_boundaries_ascentComposition {f : Fin n → τ} {i k : Fin n}
     (hik : (k : ℕ) = i + 1) : k.castSucc ∈ (ascentComposition f).boundaries ↔ f i < f k := by
   simp only [ascentComposition, CompositionAsSet.toComposition_boundaries, mem_filter, mem_univ,
@@ -58,8 +62,8 @@ theorem castSucc_mem_boundaries_ascentComposition {f : Fin n → τ} {i k : Fin 
     obtain rfl : i' = i := Fin.ext (by omega)
     exact h
 
-/-- A word strictly increases at every interior boundary of `α` exactly when its ascent
-composition refines `α`. -/
+/-- A word strictly increases at every interior boundary of {lean}`α` exactly when its ascent
+composition refines {lean}`α`. -/
 theorem boundaries_subset_boundaries_ascentComposition_iff {α : Composition n} {f : Fin n → τ} :
     α.boundaries ⊆ (ascentComposition f).boundaries ↔
       ∀ i k : Fin n, (k : ℕ) = i + 1 → k.castSucc ∈ α.boundaries → f i < f k := by
@@ -67,8 +71,8 @@ theorem boundaries_subset_boundaries_ascentComposition_iff {α : Composition n} 
   exact ⟨fun h i k hik hk => (castSucc_mem_boundaries_ascentComposition hik).mp (h i k hik hk),
     fun h i k hik hk => (castSucc_mem_boundaries_ascentComposition hik).mpr (h i k hik hk)⟩
 
-/-- Composing any map `φ` with the block index of `β` gives a word that is constant on each block
-of `β`, so its ascent composition is coarser than `β`. -/
+/-- Composing any map {lean}`φ` with the block index of {lean}`β` gives a word that is constant on
+each block of {lean}`β`, so its ascent composition is coarser than {lean}`β`. -/
 theorem boundaries_ascentComposition_comp_index_subset (β : Composition n)
     (φ : Fin β.length → τ) : (ascentComposition (φ ∘ β.index)).boundaries ⊆ β.boundaries := by
   refine Composition.boundaries_subset_boundaries_iff.mpr fun i k hik hk => ?_
@@ -76,8 +80,8 @@ theorem boundaries_ascentComposition_comp_index_subset (β : Composition n)
   rw [← β.index_lt_index_iff_castSucc_mem_boundaries hik]
   exact (β.index_mono (Fin.le_def.mpr (by omega))).lt_of_ne fun h => hlt.ne (by simp [h])
 
-/-- Composing a strictly increasing map `φ` with the block index of `β` gives a word whose
-ascent composition is `β`. -/
+/-- Composing a strictly increasing map {lean}`φ` with the block index of {lean}`β` gives a word
+whose ascent composition is {lean}`β`. -/
 theorem ascentComposition_comp_index (β : Composition n) {φ : Fin β.length → τ}
     (hφ : StrictMono φ) : ascentComposition (φ ∘ β.index) = β := by
   refine Composition.boundaries_injective (subset_antisymm
@@ -86,9 +90,9 @@ theorem ascentComposition_comp_index (β : Composition n) {φ : Fin β.length �
   exact (castSucc_mem_boundaries_ascentComposition hik).mpr
     (hφ ((β.index_lt_index_iff_castSucc_mem_boundaries hik).mpr hk))
 
-/-- A weakly increasing word whose ascent composition is coarser than `β`, that is, whose strict
-ascents all lie at boundaries of `β`, is constant on each block of `β`: its letter at a position
-`i` is its letter at the first position of the block of `i`. -/
+/-- A weakly increasing word whose ascent composition is coarser than {lean}`β`, that is, whose
+strict ascents all lie at boundaries of {lean}`β`, is constant on each block of {lean}`β`: its
+letter at a position {lean}`i` is its letter at the first position of the block of {lean}`i`. -/
 theorem apply_blockStart_index {β : Composition n} {f : Fin n → τ} (hf : Monotone f)
     (hβ : (ascentComposition f).boundaries ⊆ β.boundaries) (i : Fin n) :
     f (β.blockStart (β.index i)) = f i := by
@@ -114,8 +118,8 @@ theorem apply_blockStart_index {β : Composition n} {f : Fin n → τ} (hf : Mon
   rw [← hidx, ih i' (by simp only [i']; omega) i' rfl]
   exact le_antisymm (hf hle) (not_lt.mp hnot)
 
-/-- The letters of a weakly increasing word with ascent composition `β` at the first positions of
-the blocks of `β` strictly increase. -/
+/-- The letters of a weakly increasing word with ascent composition {lean}`β` at the first positions
+of the blocks of {lean}`β` strictly increase. -/
 theorem strictMono_apply_blockStart {β : Composition n} {f : Fin n → τ} (hf : Monotone f)
     (hβ : ascentComposition f = β) : StrictMono fun k => f (β.blockStart k) := by
   intro k k' hkk'

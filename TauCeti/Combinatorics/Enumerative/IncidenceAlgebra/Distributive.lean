@@ -9,32 +9,38 @@ public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.Finset
 import TauCeti.Order.Lattice.Distributive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of a distributive lattice
 
-Let `L` be a locally finite distributive lattice and `s ≤ t`. The atoms of the interval `[s, t]`
-are the elements `a` with `s ⋖ a ≤ t`. If `t` is the join of these atoms, in the sense that every
-`u ∈ [s, t]` lying above all of them is `t`, and there are `k` of them, then `μ(s, t) = (-1) ^ k`;
-otherwise `μ(s, t) = 0` (`IncidenceAlgebra.mu_distribLattice`).
+Let $`L` be a locally finite distributive lattice and $`s \le t`. The atoms of the interval
+$`[s, t]` are the elements $`a` with $`s \lessdot a \le t`. If $`t` is the join of these atoms, in
+the sense that every $`u \in [s, t]` lying above all of them is $`t`, and there are $`k` of them,
+then $`\mu(s, t) = (-1)^k`; otherwise $`\mu(s, t) = 0`
+({forward}`IncidenceAlgebra.mu_distribLattice`).
 
-The second case is `IncidenceAlgebra.mu_eq_zero_of_forall_covBy_le`. In the first case the
-interval `[s, t]` is boolean: `Finset.IccOrderIsoIccOfCovBy` identifies it with the subsets of
-the set `A` of atoms of `[s, t]`. The value of `μ` on the subsets of a finite set
-(`Finset.mu_eq_neg_one_pow_card_sdiff`) and its invariance under isomorphisms of intervals
-(`OrderIso.mu_eq_mu_of_Icc`) then give `(-1) ^ #A`.
+The second case is {name}`IncidenceAlgebra.mu_eq_zero_of_forall_covBy_le`. In the first case the
+interval $`[s, t]` is boolean: {name}`Finset.IccOrderIsoIccOfCovBy` identifies it with the subsets
+of the set $`A` of atoms of $`[s, t]`. The value of $`\mu` on the subsets of a finite set
+({name}`Finset.mu_eq_neg_one_pow_card_sdiff`) and its invariance under isomorphisms of intervals
+({name}`OrderIso.mu_eq_mu_of_Icc`) then give $`(-1)^{\#A}`.
 
 ## Main results
 
-* `IncidenceAlgebra.mu_distribLattice`: in a locally finite distributive lattice, `μ(s, t)` is
-  `(-1) ^ k` if `t` is the join of the `k` atoms of `[s, t]`, and `0` otherwise.
+* {forward}`IncidenceAlgebra.mu_distribLattice`: in a locally finite distributive lattice,
+  $`\mu(s, t)` is $`(-1)^k` if $`t` is the join of the $`k` atoms of $`[s, t]`, and $`0` otherwise.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Example 3.9.6.
-* The library `PaperLib` of `google-deepmind/formal-papers` proves
-  `IncidenceAlgebra.mu_distribLattice_apply` (`PaperLib/Order/MobiusInversion/CrapoComplement.lean`)
-  with the condition that `[s, t]` is relatively complemented instead; this file does not use it.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Example 3.9.6.
+* The library PaperLib of
+  [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) proves a version
+  of {forward}`IncidenceAlgebra.mu_distribLattice` (in the file
+  PaperLib/Order/MobiusInversion/CrapoComplement.lean) with the condition that $`[s, t]` is
+  relatively complemented instead; this file does not use it.
 -/
 
 public section
@@ -44,8 +50,9 @@ open Finset
 namespace IncidenceAlgebra
 
 open Classical in
-/-- The boolean case: if `t` is the join of the atoms of `[s, t]`, then `[s, t]` is isomorphic to
-the subsets of the set `A` of atoms (`Finset.IccOrderIsoIccOfCovBy`), so `μ(s, t) = (-1) ^ #A`. -/
+/-- The boolean case: if {lean}`t` is the join of the atoms of $`[s, t]`, then $`[s, t]` is
+isomorphic to the subsets of the set $`A` of atoms ({name}`Finset.IccOrderIsoIccOfCovBy`), so
+$`\mu(s, t) = (-1)^{\#A}`. -/
 private theorem mu_eq_neg_one_pow_of_forall {L 𝕜 : Type*} [DistribLattice L]
     [LocallyFiniteOrder L] [DecidableEq L] [Ring 𝕜] {s t : L} (hst : s ≤ t)
     (h : ∀ u ∈ Icc s t, (∀ a, s ⋖ a → a ≤ t → a ≤ u) → u = t) :
@@ -58,9 +65,10 @@ private theorem mu_eq_neg_one_pow_of_forall {L 𝕜 : Type*} [DistribLattice L]
     Finset.mu_eq_neg_one_pow_card_sdiff (empty_subset _), sdiff_empty]
 
 open Classical in
-/-- *The Möbius function of a distributive lattice*: for `s ≤ t` in a locally finite
-distributive lattice, `μ(s, t) = (-1) ^ k` if `t` is the join of the `k` atoms of `[s, t]` (every
-`u ∈ [s, t]` lying above each `a` with `s ⋖ a ≤ t` is `t`), and `μ(s, t) = 0` otherwise. -/
+/-- _The Möbius function of a distributive lattice_: for $`s \le t` in a locally finite distributive
+lattice, $`\mu(s, t) = (-1)^k` if {lean}`t` is the join of the $`k` atoms of $`[s, t]` (every
+$`u \in [s, t]` lying above each $`a` with $`s \lessdot a \le t` is {lean}`t`), and $`\mu(s, t) = 0`
+otherwise. -/
 theorem mu_distribLattice {L 𝕜 : Type*} [DistribLattice L] [LocallyFiniteOrder L]
     [DecidableEq L] [Ring 𝕜] {s t : L} (hst : s ≤ t) :
     mu 𝕜 s t = if ∀ u ∈ Icc s t, (∀ a, s ⋖ a → a ≤ t → a ≤ u) → u = t

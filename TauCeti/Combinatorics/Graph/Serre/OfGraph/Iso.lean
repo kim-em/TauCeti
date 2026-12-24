@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Serre.OfGraph.ToGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre graph of a multigraph is unique up to isomorphism
 
-A multigraph `G` gives the Serre graph `G.toSerreGraph`, which attaches two darts to every edge
-after choosing an ordering of its two ends. Since isomorphisms of underlying multigraphs lift to
-isomorphisms of Serre graphs (`TauCeti.SerreGraph.Iso.ofToGraphIso`), a Serre graph carries no
-information beyond its underlying multigraph, up to isomorphism. So a Serre graph is isomorphic to
-`G.toSerreGraph` exactly when its underlying multigraph is isomorphic to `G`, isomorphic
-multigraphs have isomorphic Serre graphs, and passing from a Serre graph to its multigraph and
-back recovers the Serre graph; the other round trip, `G.toSerreGraph.toGraph ≅ G`, is
-`Graph.toSerreGraphToGraphIso`.
+A multigraph $`G` gives the Serre graph {name}`Graph.toSerreGraph` of $`G`, which attaches two darts
+to every edge after choosing an ordering of its two ends. Since isomorphisms of underlying
+multigraphs lift to isomorphisms of Serre graphs ({name}`TauCeti.SerreGraph.Iso.ofToGraphIso`), a
+Serre graph carries no information beyond its underlying multigraph, up to isomorphism. So a Serre
+graph is isomorphic to {name}`Graph.toSerreGraph` of $`G` exactly when its underlying multigraph is
+isomorphic to $`G`, isomorphic multigraphs have isomorphic Serre graphs, and passing from a Serre
+graph to its multigraph and back recovers the Serre graph; the other round trip,
+$`\operatorname{toGraph}(\operatorname{toSerreGraph}(G)) \cong G`, is
+{name}`Graph.toSerreGraphToGraphIso`.
 
-For an orientation `O` of a Serre graph `Γ`, the multigraph `Γ.endpointGraph O` of the darts of
-`O` is isomorphic to `Γ.toGraph`, so `Γ` is isomorphic to `G.toSerreGraph` exactly when
-`Γ.endpointGraph O` is isomorphic to `G`. Informally, this says that the choice of the ordering of
-the ends in `G.toSerreGraph` does not matter: a Serre graph obtained from `G` by ordering the ends
-of each edge in any way and adding the reverse darts has the orientation formed by the darts
-following the chosen orderings, and the multigraph of the darts of that orientation is isomorphic
-to `G`.
+For an orientation $`O` of a Serre graph $`\Gamma`, the multigraph
+$`\operatorname{endpointGraph}(\Gamma, O)` of the darts of $`O` is isomorphic to
+$`\operatorname{toGraph}(\Gamma)`, so $`\Gamma` is isomorphic to {name}`Graph.toSerreGraph` of $`G`
+exactly when $`\operatorname{endpointGraph}(\Gamma, O)` is isomorphic to $`G`. Informally, this says
+that the choice of the ordering of the ends in {name}`Graph.toSerreGraph` of $`G` does not matter: a
+Serre graph obtained from $`G` by ordering the ends of each edge in any way and adding the reverse
+darts has the orientation formed by the darts following the chosen orderings, and the multigraph of
+the darts of that orientation is isomorphic to $`G`.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.toGraphToSerreGraphIso`: the Serre graph of the underlying multigraph of a
-  Serre graph is isomorphic to it.
-* `Graph.nonempty_iso_toSerreGraph_iff`: the Serre graphs isomorphic to `G.toSerreGraph` are those
-  whose underlying multigraph is isomorphic to `G`.
-* `Graph.Iso.toSerreGraphIso`: an isomorphism of multigraphs lifts to an isomorphism of their
-  Serre graphs, and `Graph.nonempty_toSerreGraph_iso_iff`: two multigraphs have isomorphic Serre
-  graphs exactly when they are isomorphic.
-* `TauCeti.SerreGraph.IsOrientation.nonempty_iso_toSerreGraph_iff`: a Serre graph with an
-  orientation `O` is isomorphic to `G.toSerreGraph` exactly when the multigraph of the darts of `O`
-  is isomorphic to `G`.
+* {forward}`TauCeti.SerreGraph.toGraphToSerreGraphIso`: the Serre graph of the underlying multigraph
+  of a Serre graph is isomorphic to it.
+* {forward}`Graph.nonempty_iso_toSerreGraph_iff`: the Serre graphs isomorphic to
+  {name}`Graph.toSerreGraph` of $`G` are those whose underlying multigraph is isomorphic to $`G`.
+* {forward}`Graph.Iso.toSerreGraphIso`: an isomorphism of multigraphs lifts to an isomorphism of
+  their Serre graphs, and {forward}`Graph.nonempty_toSerreGraph_iso_iff`: two multigraphs have
+  isomorphic Serre graphs exactly when they are isomorphic.
+* {forward}`TauCeti.SerreGraph.IsOrientation.nonempty_iso_toSerreGraph_iff`: a Serre graph with an
+  orientation $`O` is isomorphic to {name}`Graph.toSerreGraph` of $`G` exactly when the multigraph
+  of the darts of $`O` is isomorphic to $`G`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 * I. Kapovich, R. Weidmann, A. Miasnikov, *Foldings, graphs of groups and the membership
   problem*, Convention 2.1 and Convention 3.2.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, Convention 2.2.
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, Convention 2.2.
 -/
 
 public section
@@ -54,13 +59,14 @@ universe u v
 
 namespace TauCeti.SerreGraph
 
-/-- A Serre graph is recovered from its underlying multigraph: the Serre graph of `Γ.toGraph` is
-isomorphic to `Γ`, by the identity on vertices and a bijection sending each dart of
-`Γ.toGraph.toSerreGraph` into the reversal orbit it lies over. -/
+/-- A Serre graph is recovered from its underlying multigraph: the Serre graph of {lean}`Γ.toGraph`
+is isomorphic to {lean}`Γ`, by the identity on vertices and a bijection sending each dart of
+{lean}`Γ.toGraph.toSerreGraph` into the reversal orbit it lies over. -/
 noncomputable def toGraphToSerreGraphIso (Γ : SerreGraph.{u, v}) : Γ.toGraph.toSerreGraph.Iso Γ :=
   Iso.ofToGraphIso Γ.toGraph.toSerreGraphToGraphIso
 
-/-- The isomorphism `Γ.toGraph.toSerreGraph ≅ Γ` is the identity on vertices. -/
+/-- The isomorphism $`\operatorname{toSerreGraph}(\operatorname{toGraph}(\Gamma)) \cong \Gamma` is
+the identity on vertices. -/
 @[simp] theorem toGraphToSerreGraphIso_equivV_apply (Γ : SerreGraph.{u, v})
     (a : Γ.toGraph.toSerreGraph.V) : Γ.toGraphToSerreGraphIso.equivV a = a.val := by
   simp [toGraphToSerreGraphIso]
@@ -69,8 +75,8 @@ noncomputable def toGraphToSerreGraphIso (Γ : SerreGraph.{u, v}) : Γ.toGraph.t
     (Γ.toGraphToSerreGraphIso.equivV.symm v).val = v := by
   simp [toGraphToSerreGraphIso]
 
-/-- The isomorphism `Γ.toGraph.toSerreGraph ≅ Γ` sends a dart over an edge of `Γ.toGraph` into
-that reversal orbit. -/
+/-- The isomorphism $`\operatorname{toSerreGraph}(\operatorname{toGraph}(\Gamma)) \cong \Gamma`
+sends a dart over an edge of {lean}`Γ.toGraph` into that reversal orbit. -/
 @[simp] theorem edge_toGraphToSerreGraphIso_equivE (Γ : SerreGraph.{u, v})
     (d : Γ.toGraph.toSerreGraph.E) : Γ.edge (Γ.toGraphToSerreGraphIso.equivE d) = d.1.val := by
   simp [toGraphToSerreGraphIso]
@@ -79,8 +85,10 @@ that reversal orbit. -/
     (Γ.toGraphToSerreGraphIso.equivE.symm e).1.val = Γ.edge e := by
   simpa using (Γ.edge_toGraphToSerreGraphIso_equivE (Γ.toGraphToSerreGraphIso.equivE.symm e)).symm
 
-/-- The isomorphism `Γ.toGraph.toSerreGraph ≅ Γ` induces the isomorphism
-`Γ.toGraph.toSerreGraph.toGraph ≅ Γ.toGraph` of the round trip from multigraphs. -/
+/-- The isomorphism $`\operatorname{toSerreGraph}(\operatorname{toGraph}(\Gamma)) \cong \Gamma`
+induces the isomorphism
+$`\operatorname{toGraph}(\operatorname{toSerreGraph}(\operatorname{toGraph}(\Gamma))) \cong \operatorname{toGraph}(\Gamma)`
+of the round trip from multigraphs. -/
 @[simp] theorem toGraphIso_toGraphToSerreGraphIso (Γ : SerreGraph.{u, v}) :
     Γ.toGraphToSerreGraphIso.toGraphIso = Γ.toGraph.toSerreGraphToGraphIso :=
   Iso.toGraphIso_ofToGraphIso _
@@ -93,8 +101,8 @@ open TauCeti
 
 variable {V E V' E' : Type*} {G : Graph V E} {H : Graph V' E'}
 
-/-- The Serre graph of a multigraph `G` is, up to isomorphism, the only Serre graph whose
-underlying multigraph is `G`. -/
+/-- The Serre graph of a multigraph {lean}`G` is, up to isomorphism, the only Serre graph whose
+underlying multigraph is {lean}`G`. -/
 theorem nonempty_iso_toSerreGraph_iff {Γ : SerreGraph} :
     Nonempty (Γ.Iso G.toSerreGraph) ↔ Nonempty (Γ.toGraph.Iso G) := by
   rw [SerreGraph.nonempty_iso_iff_nonempty_toGraph_iso]
@@ -147,13 +155,13 @@ namespace TauCeti.SerreGraph.IsOrientation
 
 variable {V E : Type*}
 
-/-- A Serre graph `Γ` with an orientation `O` is isomorphic to `G.toSerreGraph` exactly when the
-multigraph of the darts of `O` is isomorphic to `G`.
+/-- A Serre graph {lean}`Γ` with an orientation {lean}`O` is isomorphic to {lean}`G.toSerreGraph`
+exactly when the multigraph of the darts of {lean}`O` is isomorphic to {lean}`G`.
 
-Informally, a Serre graph obtained from `G` by ordering the ends of each edge in some way and
+Informally, a Serre graph obtained from {lean}`G` by ordering the ends of each edge in some way and
 adding the reverse darts has an orientation, formed by the darts following the chosen orderings,
-whose dart multigraph is isomorphic to `G`; so all such Serre graphs are isomorphic to
-`G.toSerreGraph`. -/
+whose dart multigraph is isomorphic to {lean}`G`; so all such Serre graphs are isomorphic to
+{lean}`G.toSerreGraph`. -/
 theorem nonempty_iso_toSerreGraph_iff {Γ : SerreGraph} {O : Set Γ.E} (hO : Γ.IsOrientation O)
     {G : Graph V E} : Nonempty (Γ.Iso G.toSerreGraph) ↔ Nonempty ((Γ.endpointGraph O).Iso G) := by
   rw [Graph.nonempty_iso_toSerreGraph_iff]

@@ -16,54 +16,66 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hives, gauge symmetries, and dihedral actions
 
-A normalized **hive** of size `n` with values in a preordered additive commutative monoid `R` is a
-function `h : Hive.Vertex n → R` vanishing at `A = (n, 0, 0)` such that on every unit rhombus
-`(a, b, c, d)` in perimeter order with obtuse corners `a, c`, `h b + h d ≤ h a + h c`.
-For ordered abelian group values, equivalently every unit-rhombus slack
-`h a + h c - (h b + h d)` is nonnegative, and every mixed second forward difference
-`(h(p + v + w) - h(p + w)) - (h(p + v) - h(p))` along unit lattice steps
-`v, w` of inner product `1` is nonpositive. Restricting to unit steps is essential: on `Δ₇` the
-hive `h(x, y, z) = 49 - x²` has unit slacks `0` and `2`, yet its mixed second difference at
-`(3, 4, 0)` along `(2, -3, 1)` and `(-3, -1, 4)` is `+12`.
+A normalized *hive* of size $`n` with values in a preordered additive commutative monoid $`R` is a
+function $`h` : {forward_lean (ns := TauCeti)}`Hive.Vertex n → R` vanishing at $`A = (n, 0, 0)` such
+that on every unit rhombus $`(a, b, c, d)` in perimeter order with obtuse corners $`a, c`,
+$`h b + h d \le h a + h c`. For ordered abelian group values, equivalently every unit-rhombus slack
+$`h(a) + h(c) - (h(b) + h(d))` is nonnegative, and every mixed second forward difference
+$`(h(p + v + w) - h(p + w)) - (h(p + v) - h(p))` along unit lattice steps $`v, w` of inner product
+$`1` is nonpositive. Restricting to unit steps is essential: on $`\Delta_7` the hive
+$`h(x, y, z) = 49 - x^2` has unit slacks $`0` and $`2`, yet its mixed second difference at
+$`(3, 4, 0)` along $`(2, -3, 1)` and $`(-3, -1, 4)` is $`+12`.
 
-Adding a barycentric-affine function `c₀ + x • α + y • β + z • γ` preserves every rhombus slack,
-and subtracting the value at `A` normalizes any rhombus-concave function (`Hive.ofRhombusConcave`).
-Normalized hives form an `AddCommMonoid` (`IntegerHive n`) and, over an ordered semiring, a pointed
-cone (`Hive.pointedCone`). Clockwise rotation (`Hive.rotate`) and reflection (`Hive.reflect`)
-generate a dihedral action on normalized hives. For the clockwise boundary operator and
-dominant-weight boundary triples, see `TauCeti.Combinatorics.Hive.Boundary`.
+Adding a barycentric-affine function $`c_0 + x \cdot \alpha + y \cdot \beta + z \cdot \gamma`
+preserves every rhombus slack, and subtracting the value at $`A` normalizes any rhombus-concave
+function ({forward (full := TauCeti.Hive.ofRhombusConcave)}`Hive.ofRhombusConcave`). Normalized
+hives form an {name}`AddCommMonoid`
+({forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`IntegerHive n`) and, over an ordered semiring,
+a pointed cone ({forward (full := TauCeti.Hive.pointedCone)}`Hive.pointedCone`). Clockwise rotation
+({forward (full := TauCeti.Hive.rotate)}`Hive.rotate`) and reflection
+({forward (full := TauCeti.Hive.reflect)}`Hive.reflect`) generate a dihedral action on normalized
+hives. For the clockwise boundary operator and dominant-weight boundary triples, see
+{module -checked}`TauCeti.Combinatorics.Hive.Boundary`.
 
 ## Main definitions
 
-* `TauCeti.Hive n R`, `TauCeti.IntegerHive n`, `TauCeti.RealHive n`: normalized hives.
-* `TauCeti.Hive.rhombusSlack`, `TauCeti.Hive.IsRhombusConcave`, `TauCeti.Hive.ofRhombusConcave`:
-  unit-rhombus slacks, unnormalized concavity, and corner normalization.
-* `TauCeti.Hive.barycentricLinear`, `TauCeti.Hive.affine`, `TauCeti.Hive.subtriangle`,
-  `TauCeti.Hive.pointedCone`: affine gauge maps, affine hives, subtriangles, and the hive cone.
-* `TauCeti.Hive.rotate`, `TauCeti.Hive.reflect`: dihedral symmetries of normalized hives.
-* `TauCeti.Hive.counterexampleSeven`, `TauCeti.Hive.exampleTwo`, `TauCeti.Hive.detTwo`: explicit
-  rank-`7` and rank-`2` hives.
+* {name}`TauCeti.Hive` $`n` $`R`, {forward_lean}`TauCeti.IntegerHive n`,
+  {forward_lean}`TauCeti.RealHive n`: normalized hives.
+* {forward}`TauCeti.Hive.rhombusSlack`, {forward}`TauCeti.Hive.IsRhombusConcave`,
+  {forward}`TauCeti.Hive.ofRhombusConcave`: unit-rhombus slacks, unnormalized concavity, and corner
+  normalization.
+* {forward}`TauCeti.Hive.barycentricLinear`, {forward}`TauCeti.Hive.affine`,
+  {forward}`TauCeti.Hive.subtriangle`, {forward}`TauCeti.Hive.pointedCone`: affine gauge maps,
+  affine hives, subtriangles, and the hive cone.
+* {forward}`TauCeti.Hive.rotate`, {forward}`TauCeti.Hive.reflect`: dihedral symmetries of normalized
+  hives.
+* {forward}`TauCeti.Hive.counterexampleSeven`, {forward}`TauCeti.Hive.exampleTwo`,
+  {forward}`TauCeti.Hive.detTwo`: explicit rank-$`7` and rank-$`2` hives.
 
 ## Main results
 
-* `TauCeti.Hive.isRhombusConcave_iff_ofChart`, `TauCeti.Hive.rhombusSlack_add_barycentricLinear`,
-  `TauCeti.Hive.ofRhombusConcave_eq_iff`.
-* `TauCeti.Hive.IsRhombusConcave.mixedDiff_nonpos_of_isUnitStep`,
-  `TauCeti.Hive.counterexampleSeven_nonunit_mixedDiff_pos`.
-* `TauCeti.Hive.rotate_rotate_apply`, `TauCeti.Hive.rotate_rotate_rotate`,
-  `TauCeti.Hive.reflect_rotate`.
+* {forward}`TauCeti.Hive.isRhombusConcave_iff_ofChart`,
+  {forward}`TauCeti.Hive.rhombusSlack_add_barycentricLinear`,
+  {forward}`TauCeti.Hive.ofRhombusConcave_eq_iff`.
+* {forward}`TauCeti.Hive.IsRhombusConcave.mixedDiff_nonpos_of_isUnitStep`,
+  {forward}`TauCeti.Hive.counterexampleSeven_nonunit_mixedDiff_pos`.
+* {forward}`TauCeti.Hive.rotate_rotate_apply`, {forward}`TauCeti.Hive.rotate_rotate_rotate`,
+  {forward}`TauCeti.Hive.reflect_rotate`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2 and
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2 and
   Appendix 2, Proposition 4.
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §2.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §2.
 -/
 
 public section
@@ -74,7 +86,7 @@ namespace TauCeti
 
 namespace Hive
 
-/-- A lattice function is **rhombus-concave** (an unnormalized hive) if on every unit rhombus the
+/-- A lattice function is *rhombus-concave* (an unnormalized hive) if on every unit rhombus the
 sum at the obtuse corners is at least the sum at the acute corners. -/
 def IsRhombusConcave {n : ℕ} {R : Type*} [Add R] [LE R] (f : Vertex n → R) : Prop :=
   ∀ ⦃a b c d : Vertex n⦄, IsRhombus a b c d → f b + f d ≤ f a + f c
@@ -96,9 +108,10 @@ theorem IsRhombusConcave.le [Add R] [LE R] {f : Vertex n → R}
     (hf : IsRhombusConcave f) {a b c d : Vertex n} (hr : IsRhombus a b c d) :
     f b + f d ≤ f a + f c := hf hr
 
-/-- **Product-chart characterization of rhombus concavity**: a lattice function `f : Vertex n → R`
-is rhombus-concave if and only if it satisfies the three product-chart unit-rhombus families
-(`isRhombus_ofChart_diag_y`, `isRhombus_ofChart_diag_z`, and `isRhombus_ofChart_diag_x`). -/
+/-- *Product-chart characterization of rhombus concavity*: a lattice function
+{lean}`f : Vertex n → R` is rhombus-concave if and only if it satisfies the three product-chart
+unit-rhombus families ({name}`isRhombus_ofChart_diag_y`, {name}`isRhombus_ofChart_diag_z`, and
+{name}`isRhombus_ofChart_diag_x`). -/
 theorem isRhombusConcave_iff_ofChart [AddCommMagma R] [LE R] (f : Vertex n → R) :
     IsRhombusConcave f ↔
       (∀ i j (hij : i < j) (hj : j < n),
@@ -208,23 +221,25 @@ end Concavity
 
 end Hive
 
-/-- A normalized **hive** of size `n` with values in a preordered additive commutative monoid `R`:
-a function on the triangular lattice `Hive.Vertex n` vanishing at `A = (n, 0, 0)` such that on
-every unit rhombus `(a, b, c, d)` in
-perimeter order with obtuse corners `a, c`, `value b + value d ≤ value a + value c`. -/
+/-- A normalized *hive* of size {lean}`n` with values in a preordered additive commutative monoid
+{lean}`R`: a function on the triangular lattice {lean}`Hive.Vertex n` vanishing at $`A = (n, 0, 0)`
+such that on every unit rhombus $`(a, b, c, d)` in perimeter order with obtuse corners $`a, c`,
+$`\operatorname{value}(b) + \operatorname{value}(d) \le \operatorname{value}(a) + \operatorname{value}(c)`.
+-/
 structure Hive (n : ℕ) (R : Type*) [AddCommMonoid R] [Preorder R] where
   /-- The value assigned to each vertex of the triangular lattice. -/
   value : Hive.Vertex n → R
-  /-- Hives are normalized to vanish at the top corner `A = (n, 0, 0)`. -/
+  /-- Hives are normalized to vanish at the top corner $`A = (n, 0, 0)`. -/
   value_cornerA' : value (Hive.Vertex.cornerA n) = 0
   /-- Every unit rhombus satisfies the obtuse-corner concavity inequality. -/
   le_of_isRhombus' : ∀ {a b c d : Hive.Vertex n}, Hive.IsRhombus a b c d →
     value b + value d ≤ value a + value c
 
-/-- Normalized integer-valued hives of size `n`, counted by Littlewood–Richardson multiplicities. -/
+/-- Normalized integer-valued hives of size {lean}`n`, counted by Littlewood–Richardson
+multiplicities. -/
 abbrev IntegerHive (n : ℕ) : Type := Hive n ℤ
 
-/-- Normalized real-valued hives of size `n`, the points of the real hive cone. -/
+/-- Normalized real-valued hives of size {lean}`n`, the points of the real hive cone. -/
 abbrev RealHive (n : ℕ) : Type := Hive n ℝ
 
 namespace Hive
@@ -256,10 +271,11 @@ instance [DecidableEq R] : DecidableEq (Hive n R) := fun h₁ h₂ =>
     (hr : ∀ {a b c d : Vertex n}, IsRhombus a b c d → f b + f d ≤ f a + f c) (p : Vertex n) :
     (⟨f, hA, hr⟩ : Hive n R) p = f p := (rfl)
 
-/-- Normalized hives vanish at the top corner `A = (n, 0, 0)`. -/
+/-- Normalized hives vanish at the top corner $`A = (n, 0, 0)`. -/
 @[simp] theorem apply_cornerA (h : Hive n R) : h (Vertex.cornerA n) = 0 := h.value_cornerA'
 
-/-- On every unit rhombus `(a, b, c, d)` with obtuse corners `a, c`, `h b + h d ≤ h a + h c`. -/
+/-- On every unit rhombus $`(a, b, c, d)` with obtuse corners $`a, c`,
+{lean}`h b + h d ≤ h a + h c`. -/
 theorem le_of_isRhombus (h : Hive n R) {a b c d : Vertex n} (hr : IsRhombus a b c d) :
     h b + h d ≤ h a + h c := h.le_of_isRhombus' hr
 
@@ -274,7 +290,8 @@ section Barycentric
 
 variable {n : ℕ} {R : Type*} [AddCommMonoid R]
 
-/-- A barycentric-affine function `p ↦ c₀ + p.x • α + p.y • β + p.z • γ` on `Vertex n`. -/
+/-- A barycentric-affine function {lean}`fun (p : Vertex n) => c₀ + p.x • α + p.y • β + p.z • γ` on
+{lean}`Vertex n`. -/
 def barycentricLinear (c₀ α β γ : R) (p : Vertex n) : R := c₀ + p.x • α + p.y • β + p.z • γ
 
 @[simp] theorem barycentricLinear_apply (c₀ α β γ : R) (p : Vertex n) :
@@ -316,7 +333,8 @@ section Gauge
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R]
 
-/-- The **rhombus slack** `f a + f c - (f b + f d)` on `(a, b, c, d)` with obtuse corners `a, c`. -/
+/-- The *rhombus slack* {lean}`f a + f c - (f b + f d)` on $`(a, b, c, d)` with obtuse corners
+$`a, c`. -/
 def rhombusSlack (f : Vertex n → R) (a b c d : Vertex n) : R := f a + f c - (f b + f d)
 
 theorem rhombusSlack_def (f : Vertex n → R) (a b c d : Vertex n) :
@@ -384,7 +402,7 @@ theorem isRhombusConcave_iff_rhombusSlack_nonneg (f : Vertex n → R) :
 theorem rhombusSlack_nonneg (h : Hive n R) {a b c d : Vertex n} (hr : IsRhombus a b c d) :
     0 ≤ rhombusSlack h a b c d := sub_nonneg.mpr (h.le_of_isRhombus hr)
 
-/-- Normalize an unnormalized rhombus-concave function by subtracting its value at `A = (n, 0, 0)`.
+/-- Normalize an unnormalized rhombus-concave function by subtracting its value at $`A = (n, 0, 0)`.
 -/
 def ofRhombusConcave (f : Vertex n → R) (hf : IsRhombusConcave f) : Hive n R where
   value p := f p - f (Vertex.cornerA n)
@@ -428,7 +446,8 @@ theorem coe_ofRhombusConcave (f : Vertex n → R) (hf : IsRhombusConcave f) :
       ofRhombusConcave f ((isRhombusConcave_sub_const_iff f k).mp hf) := by
   ext p; simp only [ofRhombusConcave_apply]; abel
 
-/-- Two unnormalized hives normalize to the same `Hive` iff they differ by an additive constant. -/
+/-- Two unnormalized hives normalize to the same {name}`Hive` iff they differ by an additive
+constant. -/
 theorem ofRhombusConcave_eq_iff {f₁ f₂ : Vertex n → R}
     (hf₁ : IsRhombusConcave f₁) (hf₂ : IsRhombusConcave f₂) :
     ofRhombusConcave f₁ hf₁ = ofRhombusConcave f₂ hf₂ ↔ ∃ c : R, ∀ p, f₁ p = f₂ p + c := by
@@ -521,7 +540,7 @@ instance : SMul ℕ (Hive n R) where
 instance : AddCommMonoid (Hive n R) :=
   DFunLike.coe_injective.addCommMonoid _ coe_zero coe_add fun _ _ => rfl
 
-/-- Evaluation as an additive monoid homomorphism from `Hive n R` to lattice functions. -/
+/-- Evaluation as an additive monoid homomorphism from {lean}`Hive n R` to lattice functions. -/
 def coeAddMonoidHom (n : ℕ) (R : Type*) [AddCommMonoid R] [Preorder R] [IsOrderedAddMonoid R] :
     Hive n R →+ (Vertex n → R) := ⟨⟨fun h => ⇑h, rfl⟩, fun _ _ => rfl⟩
 
@@ -545,7 +564,8 @@ instance instModuleNonneg {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRi
 
 end OrderedAdd
 
-/-- Normalized affine hive `p ↦ p.y • β + p.z • γ`, vanishing at `A` with zero slack everywhere. -/
+/-- Normalized affine hive {lean}`fun (p : Vertex n) => p.y • β + p.z • γ`, vanishing at $`A` with
+zero slack everywhere. -/
 def affine (n : ℕ) (β γ : R) : Hive n R where
   value p := p.y • β + p.z • γ
   value_cornerA' := by simp
@@ -625,8 +645,8 @@ variable [IsOrderedAddMonoid R]
     rw [← add_nsmul, ← add_nsmul, p.sum_eq]
   rw [hn]; abel
 
-/-- Restrict a hive on `Δ_{m + k}` to the subtriangle of side `k` translated by `p : Δ_m`,
-normalizing at `p.add (cornerA k)`. -/
+/-- Restrict a hive on $`\Delta_{m + k}` to the subtriangle of side {lean}`k` translated by
+$`p : \Delta_m`, normalizing at {lean}`p.add (Vertex.cornerA k)`. -/
 def subtriangle {m k : ℕ} (h : Hive (m + k) R) (p : Vertex m) : Hive k R :=
   ofRhombusConcave (fun q => h (p.add q)) (h.isRhombusConcave.subtriangle p)
 
@@ -693,7 +713,8 @@ section Cone
 
 variable {n : ℕ}
 
-/-- Embed `IntegerHive n` into `Hive n R` for any ordered ring `R` via `Int.cast`. -/
+/-- Embed {lean}`IntegerHive n` into {lean}`Hive n R` for any ordered ring {lean}`R` via
+{name}`Int.cast`. -/
 def ofInt (R : Type*) [Ring R] [PartialOrder R] [IsOrderedRing R] {n : ℕ} :
     IntegerHive n →+ Hive n R where
   toFun h := h.map ⟨⟨⟨Int.cast, Int.cast_zero⟩, Int.cast_add⟩, fun _ _ hle => Int.cast_mono hle⟩
@@ -729,7 +750,8 @@ theorem ofInt_injective (R : Type*) [Ring R] [PartialOrder R] [IsOrderedRing R] 
     {n : ℕ} : Function.Injective (ofInt R (n := n)) := fun _ _ heq =>
   ext fun p => Int.cast_injective (congrArg (fun k : Hive n R => k p) heq)
 
-/-- The pointed cone of normalized hives inside `Vertex n → R` over an ordered semiring `R`. -/
+/-- The pointed cone of normalized hives inside {lean}`Vertex n → R` over an ordered semiring
+{lean}`R`. -/
 def pointedCone (R : Type*) [Semiring R] [PartialOrder R] [IsOrderedRing R] (n : ℕ) :
     PointedCone R (Vertex n → R) where
   carrier := {f | f (Vertex.cornerA n) = 0 ∧ IsRhombusConcave f}
@@ -750,7 +772,7 @@ end Cone
 
 section UnitSteps
 
-/-- Along unit lattice steps of inner product `1`, a rhombus-concave labelling has nonpositive
+/-- Along unit lattice steps of inner product $`1`, a rhombus-concave labelling has nonpositive
 mixed second forward difference. -/
 theorem IsRhombusConcave.mixedDiff_nonpos_of_isUnitStep {n : ℕ} {R : Type*}
     [AddCommGroup R] [Preorder R] [IsOrderedAddMonoid R] {h : Vertex n → R}
@@ -763,8 +785,8 @@ theorem IsRhombusConcave.mixedDiff_nonpos_of_isUnitStep {n : ℕ} {R : Type*}
     _ ≤ (h pv + h pw) - (h pv + h pw) := sub_le_sub_right hle _
     _ = 0 := sub_self _
 
-/-- The quadratic hive `h(x, y, z) = 49 - x²` on `Δ₇`: all unit-rhombus slacks are `0` or `2`, yet
-non-unit directions of inner product `1` can have positive mixed second difference. -/
+/-- The quadratic hive $`h(x, y, z) = 49 - x^2` on $`\Delta_7`: all unit-rhombus slacks are $`0` or
+$`2`, yet non-unit directions of inner product $`1` can have positive mixed second difference. -/
 def counterexampleSeven : IntegerHive 7 where
   value p := 49 - (p.x : ℤ) ^ 2
   value_cornerA' := by norm_num
@@ -795,8 +817,9 @@ def counterexampleSeven : IntegerHive 7 where
 @[simp] theorem counterexampleSeven_apply (p : Vertex 7) :
     counterexampleSeven p = 49 - (p.x : ℤ) ^ 2 := (rfl)
 
-/-- On `Δ₇`, `counterexampleSeven` has positive mixed second difference `+12` at `p = (3, 4, 0)`
-along the non-unit steps `v = (2, -3, 1)` and `w = (-3, -1, 4)` of inner product `1`. -/
+/-- On $`\Delta_7`, {name}`counterexampleSeven` has positive mixed second difference $`+12` at
+$`p = (3, 4, 0)` along the non-unit steps $`v = (2, -3, 1)` and $`w = (-3, -1, 4)` of inner product
+$`1`. -/
 theorem counterexampleSeven_nonunit_mixedDiff_pos :
     let p : Vertex 7 := ⟨3, 4, 0, rfl⟩
     let pv : Vertex 7 := ⟨5, 1, 1, rfl⟩
@@ -823,7 +846,7 @@ section MonoidSymmetries
 
 variable {n : ℕ} {R : Type*} [AddCommMonoid R] [Preorder R]
 
-/-- Reflection of a normalized hive across `A`: pull back along `Vertex.reflect`. -/
+/-- Reflection of a normalized hive across $`A`: pull back along {name}`Vertex.reflect`. -/
 def reflect (h : Hive n R) : Hive n R :=
   ⟨fun p => h p.reflect, by simp, fun hr => h.isRhombusConcave.reflect hr⟩
 
@@ -867,7 +890,7 @@ section Symmetries
 
 variable {n : ℕ} {R : Type*} [AddCommGroup R] [Preorder R]
 
-/-- Clockwise rotation of a normalized hive, re-normalized at `A = (n, 0, 0)`. -/
+/-- Clockwise rotation of a normalized hive, re-normalized at $`A = (n, 0, 0)`. -/
 def rotate [IsOrderedAddMonoid R] (h : Hive n R) : Hive n R :=
   ofRhombusConcave (fun p => h p.rotate) h.isRhombusConcave.rotate
 
@@ -920,8 +943,8 @@ theorem coe_rotate [IsOrderedAddMonoid R] (h : Hive n R) :
     rhombusSlack h.rotate a b c d = rhombusSlack h a.rotate b.rotate c.rotate d.rotate := by
   simp only [rhombusSlack_def, rotate_apply]; abel
 
-/-- Two clockwise rotations evaluate `h` at `p.rotate.rotate`, re-normalized by subtracting the
-value at `C = (0, 0, n) = (cornerA n).rotate.rotate`. -/
+/-- Two clockwise rotations evaluate {lean}`h` at {lean}`p.rotate.rotate`, re-normalized by
+subtracting the value at $`C = (0, 0, n) =` {lean}`(Vertex.cornerA n).rotate.rotate`. -/
 theorem rotate_rotate_apply [IsOrderedAddMonoid R] (h : Hive n R) (p : Vertex n) :
     h.rotate.rotate p = h p.rotate.rotate - h (Vertex.cornerA n).rotate.rotate := by
   simp only [rotate_apply]; abel
@@ -949,14 +972,16 @@ section SmallRankMonoid
 
 variable {R : Type*} [AddCommMonoid R] [Preorder R]
 
-/-- At size `0`, the unique normalized hive is `0` with empty boundary. -/
+/-- At size $`0`, the unique normalized hive is $`0` with empty boundary. -/
 instance uniqueZero : Unique (Hive 0 R) where
   default := 0
   uniq h := ext fun p => by
     have hp : p = Vertex.cornerA 0 := by have := p.sum_eq; ext <;> simp <;> omega
     rw [hp, h.apply_cornerA, zero_apply]
 
-/-- At size `1`, there are no unit rhombi, so normalized hives correspond freely to `(h B, h C)`. -/
+/-- At size $`1`, there are no unit rhombi, so normalized hives correspond freely to
+$`(h(B), h(C))`.
+-/
 def equivOne : Hive 1 R ≃ (R × R) where
   toFun h := (h ⟨0, 1, 0, rfl⟩, h ⟨0, 0, 1, rfl⟩)
   invFun bc := ⟨fun p => if p.y = 1 then bc.1 else if p.z = 1 then bc.2 else 0, by simp,
@@ -980,7 +1005,8 @@ end SmallRankMonoid
 
 section SmallRank
 
-/-- Size-`2` check: clockwise perimeter `(0, 1, 1, 2, 2, 2)` has boundary `((1,0),(1,0),(0,-2))`. -/
+/-- Size-$`2` check: clockwise perimeter $`(0, 1, 1, 2, 2, 2)` has boundary $`((1,0),(1,0),(0,-2))`.
+-/
 def exampleTwo : IntegerHive 2 where
   value p := (if p.x = 2 then 0 else 1) + (if p.z = 0 then 0 else 1)
   value_cornerA' := by simp
@@ -1006,8 +1032,8 @@ theorem slacks_exampleTwo :
       (Vertex.cornerA 2).rotate.rotate (⟨1, 0, 1, rfl⟩ : Vertex 2).rotate.rotate
       (⟨0, 1, 1, rfl⟩ : Vertex 2).rotate.rotate = 1 := by simp [rhombusSlack_def]
 
-/-- Rank-`2` check for `λ = μ = (1, 0)`, `γ = (1, 1)`: perimeter `(0, 1, 1, 2, 2, 1)`, slacks
-`(0, 1, 0)`. -/
+/-- Rank-$`2` check for $`\lambda = \mu = (1, 0)`, $`\gamma = (1, 1)`: perimeter
+$`(0, 1, 1, 2, 2, 1)`, slacks $`(0, 1, 0)`. -/
 def detTwo : IntegerHive 2 where
   value p := (p.z : ℤ) + if p.y = 0 then 0 else 1
   value_cornerA' := by simp
@@ -1030,7 +1056,8 @@ theorem slacks_detTwo :
       (Vertex.cornerA 2).rotate.rotate (⟨1, 0, 1, rfl⟩ : Vertex 2).rotate.rotate
       (⟨0, 1, 1, rfl⟩ : Vertex 2).rotate.rotate = 0 := by simp [rhombusSlack_def]
 
-/-- Size-`2` non-hive check: setting `1` only at `m_BC = (0, 1, 1)` gives slack `-1` at `A`. -/
+/-- Size-$`2` non-hive check: setting $`1` only at $`m_{BC} = (0, 1, 1)` gives slack $`-1` at $`A`.
+-/
 theorem not_isRhombusConcave_indicator_mBC :
     let f : Vertex 2 → ℤ := fun p => if p = ⟨0, 1, 1, rfl⟩ then 1 else 0
     rhombusSlack f ⟨1, 1, 0, rfl⟩ (Vertex.cornerA 2) ⟨1, 0, 1, rfl⟩ ⟨0, 1, 1, rfl⟩ = -1 ∧

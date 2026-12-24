@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Graph.Subgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks in multigraphs
 
-This file defines edge-labelled walks in Mathlib's `Graph`.  Unlike walks in a simple graph, a
+This file defines edge-labelled walks in Mathlib's {name}`Graph`.  Unlike walks in a simple graph, a
 walk records the identity of each edge it traverses.  Thus parallel edges give distinct walks,
 while a loop has one length-one traversal.  The basic API includes vertex and edge lists,
 concatenation, reversal, paths, cycles, internally disjoint walks, and the induced reachability
 relation.
 
-The interface follows Mathlib's `SimpleGraph.Walk`, adapted so that walks retain actual multigraph
-edge identities.  The path-composition lemma `Graph.Walk.IsPath.isCycle_append` is adapted from
-Mathlib's theorem of the same name for simple-graph walks.
+The interface follows Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Basic")}`SimpleGraph.Walk`, adapted so that
+walks retain actual multigraph edge identities. The path-composition lemma
+{forward}`Graph.Walk.IsPath.isCycle_append` is adapted from Mathlib's theorem of the same name for
+simple-graph walks.
 -/
 
 public section
@@ -91,7 +96,7 @@ theorem copy_cons {x y z x' z' : α} (e : β) (h : G.IsLink e x y) (p : G.Walk y
 def _root_.Graph.IsLink.toWalk {e : β} (h : G.IsLink e x y) : G.Walk x y :=
   .cons e h .nil
 
-/-- A one-edge walk is the corresponding `cons` followed by the empty walk. -/
+/-- A one-edge walk is the corresponding {name}`cons` followed by the empty walk. -/
 theorem _root_.Graph.IsLink.toWalk_eq_cons {e : β} (h : G.IsLink e x y) :
     h.toWalk = .cons e h .nil :=
   (rfl)
@@ -134,7 +139,7 @@ theorem edgesAttach_cons (e : β) (h : G.IsLink e x y) (p : G.Walk y z) :
     (cons e h p).edgesAttach = ⟨e, h.edge_mem⟩ :: p.edgesAttach :=
   (rfl)
 
-/-- Forgetting actual-edge membership from `edgesAttach` gives the edge list. -/
+/-- Forgetting actual-edge membership from {name}`edgesAttach` gives the edge list. -/
 @[simp]
 theorem edgesAttach_unattach (p : G.Walk x y) : p.edgesAttach.unattach = p.edges := by
   simp [edgesAttach]
@@ -273,7 +278,7 @@ protected theorem Nil.eq {p : G.Walk x y} : p.Nil → x = y
 theorem nil_iff_support_eq {p : G.Walk x y} : p.Nil ↔ p.support = [x] := by
   cases p <;> simp
 
-/-- A walk with definitionally equal endpoints is nil exactly when it equals `nil`. -/
+/-- A walk with definitionally equal endpoints is nil exactly when it equals {name}`nil`. -/
 @[simp]
 theorem eq_nil_iff_nil {p : G.Walk x x} : p = nil ↔ p.Nil := by
   cases p <;> simp
@@ -568,7 +573,7 @@ theorem isPath_append (p : G.Walk x y) (q : G.Walk y z) :
   · rw [isPath_def, support_append]
     exact List.Nodup.append hp.support_nodup hq.support_nodup.tail hd
 
-/-- Symmetric form of `isPath_append`, using the support of the left part before its terminal
+/-- Symmetric form of {name}`isPath_append`, using the support of the left part before its terminal
 vertex. -/
 theorem isPath_append' (p : G.Walk x y) (q : G.Walk y z) :
     (p.append q).IsPath ↔
@@ -643,8 +648,8 @@ theorem IsPath.isCycle_append {p : G.Walk x y} {q : G.Walk y x} (hp : p.IsPath)
   · simpa only [List.tail_append_of_ne_nil p.support_ne_nil] using
       List.Nodup.append hp.support_nodup.tail hq.support_nodup.tail hv
 
-/-- Two walks from `x` to `y` are *internally disjoint* when they share no vertex other than `x`
-and `y`. -/
+/-- Two walks from {lean}`x` to {lean}`y` are _internally disjoint_ when they share no vertex other
+than {lean}`x` and {lean}`y`. -/
 def InternallyDisjoint (p q : G.Walk x y) : Prop :=
   ∀ v ∈ p.support, v ∈ q.support → v = x ∨ v = y
 

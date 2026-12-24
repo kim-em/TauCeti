@@ -11,42 +11,46 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrepancy of a real matrix
 
-A colouring of a finite set `V` is a map `x : V → ℤˣ`, read as a vector of signs `±1`; zero is
-not a colour. The discrepancy of a real matrix `A` with rows indexed by `ι` and columns by `V` is
-the least, over all colourings `x`, of the largest absolute row sum `|∑ j, A i j * x j|`, that is
-of the sup-norm of `A x`. For the `0/1` incidence matrix of a family of sets it measures how evenly
-a two-colouring of the points can split every set of the family.
+A colouring of a finite set $`V` is a map $`x : V \to \mathbb{Z}^x`, read as a vector of signs
+$`\pm1`; zero is not a colour. The discrepancy of a real matrix $`A` with rows indexed by $`\iota`
+and columns by $`V` is the least, over all colourings $`x`, of the largest absolute row sum
+$`\left|\sum_{j} A(i, j) \cdot x(j)\right|`, that is of the sup-norm of $`A x`. For the $`0/1`
+incidence matrix of a family of sets it measures how evenly a two-colouring of the points can split
+every set of the family.
 
 Since there are finitely many colourings the infimum is attained, and the discrepancy is at most
-`c ≥ 0` exactly when some colouring keeps every row sum within `[-c, c]`. With no rows the largest
-row sum is `0`, so the discrepancy of a matrix without rows (or without columns) is `0`.
+$`c \ge 0` exactly when some colouring keeps every row sum within $`[-c, c]`. With no rows the
+largest row sum is $`0`, so the discrepancy of a matrix without rows (or without columns) is $`0`.
 
 ## Main definitions
 
-* `Matrix.discrepancy A`: the discrepancy of a real matrix `A`.
+* {forward}`Matrix.discrepancy` $`A`: the discrepancy of a real matrix $`A`.
 
 ## Main results
 
-* `Matrix.discrepancy_nonneg`, `Matrix.discrepancy_le`: the discrepancy is nonnegative and at most
-  the largest row sum of any colouring.
-* `Matrix.exists_eq_discrepancy`: some colouring attains the discrepancy.
-* `Matrix.discrepancy_le_iff`, `Matrix.le_discrepancy_iff`: upper and lower bounds in terms of
-  colourings and row sums.
-* `Matrix.discrepancy_submatrix_le`: keeping only some of the rows (possibly with repetitions)
-  does not increase the discrepancy.
-* `Matrix.discrepancy_submatrix_equiv`: reindexing the rows and the columns along equivalences
-  does not change the discrepancy.
-* `Matrix.discrepancy_of_isEmpty_left`, `Matrix.discrepancy_of_isEmpty_right`: a matrix with no
-  rows or no columns has discrepancy `0`.
-* `Matrix.discrepancy_of_unique`: a `1 × 1` matrix `[a]` has discrepancy `|a|`.
+* {forward}`Matrix.discrepancy_nonneg`, {forward}`Matrix.discrepancy_le`: the discrepancy is
+  nonnegative and at most the largest row sum of any colouring.
+* {forward}`Matrix.exists_eq_discrepancy`: some colouring attains the discrepancy.
+* {forward}`Matrix.discrepancy_le_iff`, {forward}`Matrix.le_discrepancy_iff`: upper and lower bounds
+  in terms of colourings and row sums.
+* {forward}`Matrix.discrepancy_submatrix_le`: keeping only some of the rows (possibly with
+  repetitions) does not increase the discrepancy.
+* {forward}`Matrix.discrepancy_submatrix_equiv`: reindexing the rows and the columns along
+  equivalences does not change the discrepancy.
+* {forward}`Matrix.discrepancy_of_isEmpty_left`, {forward}`Matrix.discrepancy_of_isEmpty_right`: a
+  matrix with no rows or no columns has discrepancy $`0`.
+* {forward}`Matrix.discrepancy_of_unique`: a $`1 \times 1` matrix $`[a]` has discrepancy $`|a|`.
 
 ## References
 
-* N. Bansal and A. Nikolov, *Discrepancy Theory: An Algorithmic and Geometric Perspective*,
+* N. Bansal and A. Nikolov, _Discrepancy Theory: An Algorithmic and Geometric Perspective_,
   arXiv:2608.00140v1 (2026), §1.1.
 -/
 
@@ -56,9 +60,9 @@ namespace Matrix
 
 variable {ι κ V : Type*} [Fintype V]
 
-/-- The discrepancy of a real matrix `A` (rows indexed by `ι`, columns by `V`): the least, over
-colourings `x : V → ℤˣ`, of the largest absolute row sum `|∑ j, A i j * x j|`. With no rows the
-largest row sum is `0`. -/
+/-- The discrepancy of a real matrix {lean}`A` (rows indexed by {lean}`ι`, columns by {lean}`V`):
+the least, over colourings $`x : V \to \mathbb{Z}^x`, of the largest absolute row sum
+$`\left|\sum_{j} A(i, j) \cdot x(j)\right|`. With no rows the largest row sum is $`0`. -/
 noncomputable def discrepancy (A : Matrix ι V ℝ) : ℝ :=
   ⨅ x : V → ℤˣ, ⨆ i, |∑ j, A i j * ((x j : ℤ) : ℝ)|
 
@@ -85,8 +89,8 @@ theorem exists_eq_discrepancy (A : Matrix ι V ℝ) :
     ∃ x : V → ℤˣ, ⨆ i, |∑ j, A i j * ((x j : ℤ) : ℝ)| = A.discrepancy :=
   Finite.ciInf_mem _
 
-/-- For `c ≥ 0`, the discrepancy is at most `c` exactly when some colouring keeps every absolute
-row sum at most `c`. -/
+/-- For $`c \ge 0`, the discrepancy is at most {lean}`c` exactly when some colouring keeps every
+absolute row sum at most {lean}`c`. -/
 theorem discrepancy_le_iff [Finite ι] (A : Matrix ι V ℝ) {c : ℝ} (hc : 0 ≤ c) :
     A.discrepancy ≤ c ↔ ∃ x : V → ℤˣ, ∀ i, |∑ j, A i j * ((x j : ℤ) : ℝ)| ≤ c := by
   constructor
@@ -97,8 +101,8 @@ theorem discrepancy_le_iff [Finite ι] (A : Matrix ι V ℝ) {c : ℝ} (hc : 0 �
   · rintro ⟨x, hx⟩
     exact (A.discrepancy_le x).trans (Real.iSup_le hx hc)
 
-/-- For a matrix with at least one row, the discrepancy is at least `c` exactly when every
-colouring has some row whose absolute sum is at least `c`. -/
+/-- For a matrix with at least one row, the discrepancy is at least {lean}`c` exactly when every
+colouring has some row whose absolute sum is at least {lean}`c`. -/
 theorem le_discrepancy_iff [Finite ι] [Nonempty ι] (A : Matrix ι V ℝ) {c : ℝ} :
     c ≤ A.discrepancy ↔ ∀ x : V → ℤˣ, ∃ i, c ≤ |∑ j, A i j * ((x j : ℤ) : ℝ)| := by
   constructor
@@ -139,18 +143,18 @@ theorem discrepancy_submatrix_equiv {W : Type*} [Fintype W] (A : Matrix ι V ℝ
   simpa only [submatrix_submatrix, Equiv.self_comp_symm, submatrix_id_id]
     using (A.submatrix r e).discrepancy_submatrix_equiv_le r.symm e.symm
 
-/-- A matrix with no rows has discrepancy `0`. -/
+/-- A matrix with no rows has discrepancy $`0`. -/
 @[simp]
 theorem discrepancy_of_isEmpty_left [IsEmpty ι] (A : Matrix ι V ℝ) : A.discrepancy = 0 :=
   le_antisymm ((A.discrepancy_le_iff le_rfl).2 ⟨fun _ ↦ 1, isEmptyElim⟩) A.discrepancy_nonneg
 
-/-- A matrix with no columns has discrepancy `0`: every row sum is empty. -/
+/-- A matrix with no columns has discrepancy $`0`: every row sum is empty. -/
 @[simp]
 theorem discrepancy_of_isEmpty_right [IsEmpty V] (A : Matrix ι V ℝ) : A.discrepancy = 0 := by
   refine le_antisymm ((A.discrepancy_le isEmptyElim).trans ?_) A.discrepancy_nonneg
   simp
 
-/-- A `1 × 1` matrix `[a]` has discrepancy `|a|`: both colours give the row sum `±a`. -/
+/-- A $`1 \times 1` matrix $`[a]` has discrepancy $`|a|`: both colours give the row sum $`\pm a`. -/
 @[simp]
 theorem discrepancy_of_unique [Unique ι] [Unique V] (A : Matrix ι V ℝ) :
     A.discrepancy = |A default default| := by

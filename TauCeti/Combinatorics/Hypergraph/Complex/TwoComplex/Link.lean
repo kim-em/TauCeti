@@ -9,18 +9,20 @@ public import TauCeti.Combinatorics.Hypergraph.Complex.TwoComplex.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
+set_option doc.verso true
+
 /-!
 # Vertex links and weighted triangle incidence
 
-The edges in the link of a vertex `x` are the edges opposite `x` in filled triangles.
-Inserting `x` identifies these link edges with the triangles containing `x`. Consequently,
+The edges in the link of a vertex $`x` are the edges opposite $`x` in filled triangles.
+Inserting $`x` identifies these link edges with the triangles containing $`x`. Consequently,
 summing a triangle weight over all vertex links counts each triangle exactly three times.
 No vertex order or orientation is needed, and the weights may lie in any additive
 commutative monoid.
 
 This double count is the combinatorial part of the star-gauge identity: an edge opposite
 the star vertex contributes the weight of its triangle, while incident edges contribute zero.
-See Chapman–Lubotzky, *Stability of homomorphisms, coverings and cocycles II*,
+See Chapman–Lubotzky, _Stability of homomorphisms, coverings and cocycles II_,
 Proposition 3.2, and Beasley, *The Permutation Coboundary Constant of the Complete Complex
 Is k/3 for Every k≥4*, Proposition 1.
 -/
@@ -33,7 +35,7 @@ namespace TauCeti.TwoComplex
 
 variable {V A : Type*} [DecidableEq V]
 
-/-- The edges opposite `x` in the filled triangles containing `x`. -/
+/-- The edges opposite {lean}`x` in the filled triangles containing {lean}`x`. -/
 def linkEdges (X : TwoComplex V) (x : V) : Finset (Finset V) :=
   X.edges.filter fun e => x ∉ e ∧ insert x e ∈ X.triangles
 

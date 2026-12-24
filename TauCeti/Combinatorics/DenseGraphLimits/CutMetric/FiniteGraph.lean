@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Constant
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut distance of a finite graphon
 
-The complete graph on the uniform two-point carrier has cut distance `1/8` from the constant
-graphon `1/2` on any probability carrier. The distance is the cut norm of the difference kernel;
-its value follows by checking the finitely many rectangles of `Fin 2`.
+The complete graph on the uniform two-point carrier has cut distance $`1/8` from the constant
+graphon $`1/2` on any probability carrier. The distance is the cut norm of the difference kernel;
+its value follows by checking the finitely many rectangles of {lean}`Fin 2`.
 
 ## Main results
 
-* `cutDist_finiteGraphGraphonOnFin_top_two_const_half` — the exact distance `1/8`.
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_finiteGraphGraphonOnFin_top_two_const_half)}`cutDist_finiteGraphGraphonOnFin_top_two_const_half`
+  — the exact distance $`1/8`.
 -/
 
 public section
@@ -32,11 +36,11 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- **The complete graph on the uniform two-point carrier is at cut distance `1/8` from the
-constant graphon `1/2`**, whatever the probability carrier of the constant graphon.
+/-- *The complete graph on the uniform two-point carrier is at cut distance $`1/8` from the
+constant graphon $`1/2`*, whatever the probability carrier of the constant graphon.
 
-The difference kernel is `1/2` on the two off-diagonal cells and `-1/2` on the two diagonal cells,
-each of mass `1/4`; an off-diagonal cell attains `1/8`, and no rectangle does better. -/
+The difference kernel is $`1/2` on the two off-diagonal cells and $`-1/2` on the two diagonal cells,
+each of mass $`1/4`; an off-diagonal cell attains $`1/8`, and no rectangle does better. -/
 @[simp]
 theorem cutDist_finiteGraphGraphonOnFin_top_two_const_half {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] :

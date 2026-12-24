@@ -11,6 +11,9 @@ public import TauCeti.Combinatorics.Network.MinimumCut.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.PairCutCapacity
 public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capacities of undirected cuts
@@ -19,33 +22,33 @@ This file defines the capacity of a cut in a weighted multigraph. Parallel edges
 separately and loops never contribute. Aggregating the weights of all edges with the same unordered
 pair of distinct ends therefore preserves every cut capacity.
 
-For a simple graph, the multigraph cut capacity of `Graph.ofSimpleGraph G` agrees with
-`TauCeti.pairCutCapacity` when pair capacities vanish away from the edges of `G`.
+For a simple graph, the multigraph cut capacity of {forward_lean}`Graph.ofSimpleGraph G` agrees with
+{name}`TauCeti.pairCutCapacity` when pair capacities vanish away from the edges of $`G`.
 
 ## Main definitions
 
-* `Graph.edgeCutCapacity`: the capacity of a cut in a weighted multigraph.
-* `Graph.pairCapacity`: aggregation of multigraph edge weights by their distinct ends.
-* `SimpleGraph.ofSimpleGraphCapacity`: restriction of pair capacities to actual edges.
+* {forward}`Graph.edgeCutCapacity`: the capacity of a cut in a weighted multigraph.
+* {forward}`Graph.pairCapacity`: aggregation of multigraph edge weights by their distinct ends.
+* {forward}`SimpleGraph.ofSimpleGraphCapacity`: restriction of pair capacities to actual edges.
 
 ## Main result
 
-* `Graph.edgeCutCapacity_one`: a unit-capacity cut has value equal to the number of crossing
-  edge identities.
-* `Graph.pairCutCapacity_pairCapacity`: aggregation preserves the cut function.
-* `Graph.isMinimum_pairCutCapacity_pairCapacity_iff`: aggregation preserves minimizing source
-  sides for terminal-set cuts.
-* `Graph.minimumValue_pairCutCapacity_pairCapacity`: aggregation preserves terminal-set minimum
-  cut values.
-* `Graph.pairMinimumValue_pairCutCapacity_pairCapacity`: aggregation preserves pairwise
+* {forward}`Graph.edgeCutCapacity_one`: a unit-capacity cut has value equal to the number of
+  crossing edge identities.
+* {forward}`Graph.pairCutCapacity_pairCapacity`: aggregation preserves the cut function.
+* {forward}`Graph.isMinimum_pairCutCapacity_pairCapacity_iff`: aggregation preserves minimizing
+  source sides for terminal-set cuts.
+* {forward}`Graph.minimumValue_pairCutCapacity_pairCapacity`: aggregation preserves terminal-set
+  minimum cut values.
+* {forward}`Graph.pairMinimumValue_pairCutCapacity_pairCapacity`: aggregation preserves pairwise
   minimum-cut values.
-* `Graph.isSubmodular_edgeCutCapacity`: an edge-capacity function nonnegative on nonloop edges has
-  a submodular cut function.
-* `Graph.isSymmSubmodular_edgeCutCapacity`: the bundled symmetric-submodular result.
-* `SimpleGraph.edgeCutCapacity_eq_pairCutCapacity`: the simple-graph and multigraph cut-capacity
-  interfaces agree.
-* `SimpleGraph.unitCutCapacity_eq_edgeCutCapacity`: the native simple-graph unit cut agrees with
-  unit edge capacity on its multigraph realization.
+* {forward}`Graph.isSubmodular_edgeCutCapacity`: an edge-capacity function nonnegative on nonloop
+  edges has a submodular cut function.
+* {forward}`Graph.isSymmSubmodular_edgeCutCapacity`: the bundled symmetric-submodular result.
+* {forward}`SimpleGraph.edgeCutCapacity_eq_pairCutCapacity`: the simple-graph and multigraph
+  cut-capacity interfaces agree.
+* {forward}`SimpleGraph.unitCutCapacity_eq_edgeCutCapacity`: the native simple-graph unit cut agrees
+  with unit edge capacity on its multigraph realization.
 -/
 
 public section
@@ -63,7 +66,7 @@ noncomputable def edgeCutCapacity [Fintype G.edgeSet] [AddCommMonoid K]
   ∑ e : G.edgeSet,
     if e.val ∈ G.edgeCut (Subtype.val '' (S : Set G.vertexSet)) then c e else 0
 
-/-- The defining finite-sum formula for `edgeCutCapacity`. -/
+/-- The defining finite-sum formula for {name}`edgeCutCapacity`. -/
 theorem edgeCutCapacity_def [Fintype G.edgeSet] [AddCommMonoid K]
     (c : G.edgeSet → K) (S : Finset G.vertexSet)
     [DecidablePred fun e : G.edgeSet ↦
@@ -109,7 +112,7 @@ noncomputable def pairCapacity [Fintype G.edgeSet] [AddCommMonoid K]
     (c : G.edgeSet → K) (p : Sym2 G.vertexSet) : K :=
   ∑ e : G.edgeSet, if ¬p.IsDiag ∧ G.edgeEnds e = p then c e else 0
 
-/-- The defining finite-sum formula for `pairCapacity`. -/
+/-- The defining finite-sum formula for {name}`pairCapacity`. -/
 theorem pairCapacity_def [Fintype G.edgeSet] [AddCommMonoid K]
     (c : G.edgeSet → K) (p : Sym2 G.vertexSet)
     [DecidablePred fun e : G.edgeSet ↦ ¬p.IsDiag ∧ G.edgeEnds e = p] :
@@ -120,7 +123,7 @@ theorem pairCapacity_def [Fintype G.edgeSet] [AddCommMonoid K]
   intro e _
   by_cases he : ¬p.IsDiag ∧ G.edgeEnds e = p <;> simp [he]
 
-/-- On a pair of distinct vertices, `pairCapacity` sums exactly the weights of edges linking
+/-- On a pair of distinct vertices, {name}`pairCapacity` sums exactly the weights of edges linking
 those vertices. -/
 theorem pairCapacity_mk_of_ne [Fintype G.edgeSet] [AddCommMonoid K]
     (c : G.edgeSet → K) {x y : G.vertexSet} (hxy : x ≠ y)
@@ -232,7 +235,7 @@ theorem edgeCutCapacity_compl [Fintype G.vertexSet] [Fintype G.edgeSet]
   simp only [Finset.coe_compl, Sym2.crosses_compl]
 
 /-- The cut function of edge weights nonnegative on nonloop edges is submodular. Together with
-`edgeCutCapacity_compl`, this makes it a symmetric submodular set function. Parallel edges are
+{name}`edgeCutCapacity_compl`, this makes it a symmetric submodular set function. Parallel edges are
 counted separately, and loop weights are unrestricted. -/
 theorem isSubmodular_edgeCutCapacity [Fintype G.edgeSet] [DecidableEq G.vertexSet]
     [AddCommMonoid K] [Preorder K] [IsOrderedAddMonoid K]
@@ -275,7 +278,7 @@ noncomputable instance instFintypeOfSimpleGraphEdgeSet [Fintype V] :
   Fintype.ofFinite _
 
 /-- Restrict capacities on unordered vertex pairs to the actual edges of
-`Graph.ofSimpleGraph G`. -/
+{lean}`Graph.ofSimpleGraph G`. -/
 def ofSimpleGraphCapacity (c : Sym2 V → K) : (Graph.ofSimpleGraph G).edgeSet → K :=
   fun e ↦ c e.val
 
@@ -284,8 +287,8 @@ theorem ofSimpleGraphCapacity_apply (c : Sym2 V → K)
     (e : (Graph.ofSimpleGraph G).edgeSet) : G.ofSimpleGraphCapacity c e = c e.val :=
   (rfl)
 
-/-- Restricting pair capacities that are nonnegative on the edges of `G` produces nonnegative edge
-capacities on `Graph.ofSimpleGraph G`. Diagonal and non-edge values play no role. -/
+/-- Restricting pair capacities that are nonnegative on the edges of {lean}`G` produces nonnegative
+edge capacities on {lean}`Graph.ofSimpleGraph G`. Diagonal and non-edge values play no role. -/
 theorem ofSimpleGraphCapacity_nonneg [Zero K] [LE K] {c : Sym2 V → K}
     (hc : ∀ p ∈ G.edgeSet, 0 ≤ c p) :
     0 ≤ G.ofSimpleGraphCapacity c := by
@@ -293,8 +296,8 @@ theorem ofSimpleGraphCapacity_nonneg [Zero K] [LE K] {c : Sym2 V → K}
   rw [Pi.zero_apply, ofSimpleGraphCapacity_apply]
   exact hc e.val (by simpa using e.property)
 
-/-- The multigraph cut capacity of `Graph.ofSimpleGraph G` agrees with pair cut capacity when
-capacities vanish away from the edges of `G`. -/
+/-- The multigraph cut capacity of {lean}`Graph.ofSimpleGraph G` agrees with pair cut capacity when
+capacities vanish away from the edges of {lean}`G`. -/
 theorem edgeCutCapacity_eq_pairCutCapacity [Fintype V] [AddCommMonoid K]
     (c : Sym2 V → K) (hc : ∀ p, ¬p.IsDiag → p ∉ G.edgeSet → c p = 0)
     (S : Finset V) :

@@ -10,22 +10,26 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.Finsupp.Multiset
 import Mathlib.Data.Sym.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stars and bars for lists
 
-`List.lengthSumEquivFinSum` identifies natural-number lists of a fixed length and sum with
-finite functions having that sum. `List.card_length_sum_eq_choose` consequently counts those
-lists by stars and bars, using Mathlib's `Sym.equivNatSumOfFintype` and
-`Sym.card_sym_eq_choose`.
+{forward}`List.lengthSumEquivFinSum` identifies natural-number lists of a fixed length and sum with
+finite functions having that sum. {forward}`List.card_length_sum_eq_choose` consequently counts
+those lists by stars and bars, using Mathlib's {name}`Sym.equivNatSumOfFintype` and
+{name}`Sym.card_sym_eq_choose`.
 -/
 
 public section
 
 namespace List
 
-/-- The natural equivalence between natural-number words of length `n` and sum `m` and functions
-on `Fin n` with the same sum. The forward map is indexed lookup; the inverse is `List.ofFn`. -/
+/-- The natural equivalence between natural-number words of length {lean}`n` and sum {lean}`m` and
+functions on {lean}`Fin n` with the same sum. The forward map is indexed lookup; the inverse is
+{name}`List.ofFn`. -/
 noncomputable def lengthSumEquivFinSum (n m : ℕ) :
     {w : List ℕ // w.length = n ∧ w.sum = m} ≃ {P : Fin n → ℕ // ∑ i, P i = m} :=
   have ofFn_transport (w : List ℕ) {n : ℕ} (h : w.length = n) :
@@ -57,14 +61,14 @@ theorem lengthSumEquivFinSum_apply (n m : ℕ)
     (lengthSumEquivFinSum n m w).val i = w.val[i.val]'(w.property.1.symm ▸ i.isLt) := by
   rfl
 
-/-- The inverse projection is `List.ofFn`, by definition. -/
+/-- The inverse projection is {name}`List.ofFn`, by definition. -/
 @[simp]
 theorem lengthSumEquivFinSum_symm_apply (n m : ℕ)
     (f : {f : Fin n → ℕ // ∑ i, f i = m}) :
     ((lengthSumEquivFinSum n m).symm f).val = List.ofFn f.val := by
   rfl
 
-/-- Stars and bars counts natural-number words of length `n` and sum `m`. -/
+/-- Stars and bars counts natural-number words of length {lean}`n` and sum {lean}`m`. -/
 theorem card_length_sum_eq_choose (n m : ℕ) :
     Nat.card {w : List ℕ // w.length = n ∧ w.sum = m} = Nat.choose (n + m - 1) m := by
   calc

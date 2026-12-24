@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Graph.EdgeEnds
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of multigraphs
@@ -15,22 +18,23 @@ An orientation of a multigraph orders the two ends of every actual edge. The edg
 retained, so parallel edges can be oriented independently. A loop has equal tail and head and
 therefore gives one directed loop, without an additional choice of direction.
 
-The explicit arrow family `Graph.Orientation.Hom` has one arrow for each actual edge, from its
-chosen tail to its chosen head. It can be supplied directly to quiver and network constructions
-without installing a `Quiver` instance on the graph's vertex type. Reversing an orientation
-reverses every arrow while preserving its edge identity.
+The explicit arrow family {forward}`Graph.Orientation.Hom` has one arrow for each actual edge, from
+its chosen tail to its chosen head. It can be supplied directly to quiver and network constructions
+without installing a {name (scope := "Mathlib.Combinatorics.Quiver.Basic")}`Quiver` instance on
+the graph's vertex type. Reversing an orientation reverses every arrow while preserving its edge
+identity.
 
 ## Main declarations
 
-* `Graph.Orientation`: an ordering of the ends of every actual edge.
-* `Graph.Orientation.ofEdgeEnds`: an arbitrary orientation available for every multigraph.
-* `Graph.Orientation.ofHead`: the orientation with prescribed heads.
-* `Graph.Orientation.reverse`: reversal of every chosen edge direction.
-* `Graph.Orientation.reverseOn`: reversal on a selected set of actual edges.
-* `Graph.Orientation.Hom`: the associated explicit arrow family.
-* `Graph.Orientation.nonempty_hom_or_nonempty_hom_iff_adj`: adjacency is witnessed by an
+* {forward}`Graph.Orientation`: an ordering of the ends of every actual edge.
+* {forward}`Graph.Orientation.ofEdgeEnds`: an arbitrary orientation available for every multigraph.
+* {forward}`Graph.Orientation.ofHead`: the orientation with prescribed heads.
+* {forward}`Graph.Orientation.reverse`: reversal of every chosen edge direction.
+* {forward}`Graph.Orientation.reverseOn`: reversal on a selected set of actual edges.
+* {forward}`Graph.Orientation.Hom`: the associated explicit arrow family.
+* {forward}`Graph.Orientation.nonempty_hom_or_nonempty_hom_iff_adj`: adjacency is witnessed by an
   oriented arrow in one of the two directions.
-* `Graph.Orientation.totalHomEquiv`: the total arrows are equivalent to the actual edges.
+* {forward}`Graph.Orientation.totalHomEquiv`: the total arrows are equivalent to the actual edges.
 -/
 
 public section
@@ -256,8 +260,8 @@ theorem edgeEnds_isDiag_iff (o : Orientation G) (e : G.edgeSet) :
     (G.edgeEnds e).IsDiag ↔ o.tail e = o.head e := by
   rw [o.edgeEnds_eq e, Sym2.mk_isDiag_iff]
 
-/-- The explicit family of arrows selected by an orientation. An arrow from `x` to `y` is an
-actual edge whose chosen tail is `x` and whose chosen head is `y`. -/
+/-- The explicit family of arrows selected by an orientation. An arrow from {lean}`x` to {lean}`y`
+is an actual edge whose chosen tail is {lean}`x` and whose chosen head is {lean}`y`. -/
 @[ext]
 structure Hom (o : Orientation G) (x y : G.vertexSet) where
   /-- The actual edge underlying the arrow. -/

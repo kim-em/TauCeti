@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Unbiased
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Closeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected homomorphism densities in graphon samples
 
-For a fixed finite graph `F`, the expected ordinary homomorphism density of `F` in a graphon
-sample `G(n, W)` converges to the graphon homomorphism density `t(F, W)`. At every finite
-sample size `n ≥ |V(F)|`, the difference is at most `|V(F)|.choose 2 / n`.
+For a fixed finite graph $`F`, the expected ordinary homomorphism density of $`F` in a graphon
+sample $`G(n, W)` converges to the graphon homomorphism density $`t(F, W)`. At every finite
+sample size $`n \ge |V(F)|`, the difference is at most $`\binom{|V(F)|}{2} / n`.
 
 The proof compares the ordinary homomorphism density with the injective density. The injective
 density is exactly unbiased under graphon sampling, while the two finite densities differ only
@@ -21,14 +24,14 @@ when a sampled vertex map has a collision.
 
 ## Main results
 
-* `SimpleGraph.abs_integral_homDensityFin_sampleGraph_sub_le` bounds the finite-sample bias of
-  the ordinary homomorphism density for samples with at least `|V(F)|` vertices;
-* `SimpleGraph.tendsto_integral_homDensityFin_sampleGraph` gives convergence of its
+* {forward}`SimpleGraph.abs_integral_homDensityFin_sampleGraph_sub_le` bounds the finite-sample bias
+  of the ordinary homomorphism density for samples with at least $`|V(F)|` vertices;
+* {forward}`SimpleGraph.tendsto_integral_homDensityFin_sampleGraph` gives convergence of its
   expectation to the graphon homomorphism density.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Sections 5.2 and 10.1.
 -/
 
@@ -54,7 +57,7 @@ theorem abs_integral_homDensityFin_sampleGraph_sub_le {V : Type*} [Fintype V]
   rw [← integral_injHomDensity_sampleGraph W F hVn]
   simpa using abs_integral_homDensityFin_sub_integral_injHomDensity_le F (sampleGraph W n)
 
-/-- The expected ordinary homomorphism density of a fixed finite graph in `G(n, W)` converges to
+/-- The expected ordinary homomorphism density of a fixed finite graph in $`G(n, W)` converges to
 its graphon homomorphism density as the sample size tends to infinity. -/
 theorem tendsto_integral_homDensityFin_sampleGraph {V : Type*} [Fintype V]
     (F : SimpleGraph V) [DecidableRel F.Adj] (W : Graphon Ω μ) :

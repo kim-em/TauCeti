@@ -14,57 +14,61 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Int.ToNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conformal order, Graver bases and circuits
 
-For an integer matrix `A` with columns indexed by a finite type `ι`, a *move* of `A` is a vector
-`m : ι → ℤ` with `A *ᵥ m = 0`. A vector `h` is *conformal* to `g`, written `h ⊑ g` in the
-literature, when in every coordinate `h j` lies between `0` and `g j`: equivalently, the positive
-and negative parts of `h` are at most those of `g`. The *Graver basis* of `A` consists of the
-nonzero moves that are minimal for the conformal order among the nonzero moves, and the
-*circuits* of `A` are the nonzero moves of minimal support whose entries have no common divisor
-other than a unit.
+For an integer matrix $`A` with columns indexed by a finite type $`\iota`, a _move_ of $`A` is a
+vector $`m : \iota \to \mathbb{Z}` with $`A m = 0`. A vector $`h` is _conformal_ to $`g`, written
+$`h \sqsubseteq g` in the literature, when in every coordinate $`h(j)` lies between $`0` and
+$`g(j)`: equivalently, the positive and negative parts of $`h` are at most those of $`g`. The
+_Graver basis_ of $`A` consists of the nonzero moves that are minimal for the conformal order among
+the nonzero moves, and the _circuits_ of $`A` are the nonzero moves of minimal support whose entries
+have no common divisor other than a unit.
 
-The Graver basis of `A` is the union, over the orthants of `ℤ^ι`, of the minimal generating sets
-of the semigroups of moves lying in each orthant. By a theorem of Sturmfels, every element of
-every reduced Gröbner basis of the toric ideal of `A` is the binomial of a Graver element. This
-file proves that the Graver basis is finite, by Dickson's lemma: sending a vector to its pair of
-positive and negative parts embeds the Graver basis as an antichain of the well-quasi-ordered set
-`ℕ^ι × ℕ^ι`. It also proves that every circuit is a Graver element, by showing first that the
-moves supported inside the support of a circuit are its integer multiples.
+The Graver basis of $`A` is the union, over the orthants of $`\mathbb{Z}^{\iota}`, of the minimal
+generating sets of the semigroups of moves lying in each orthant. By a theorem of Sturmfels, every
+element of every reduced Gröbner basis of the toric ideal of $`A` is the binomial of a Graver
+element. This file proves that the Graver basis is finite, by Dickson's lemma: sending a vector to
+its pair of positive and negative parts embeds the Graver basis as an antichain of the
+well-quasi-ordered set $`\mathbb{N}^{\iota} \times \mathbb{N}^{\iota}`. It also proves that every
+circuit is a Graver element, by showing first that the moves supported inside the support of a
+circuit are its integer multiples.
 
 ## Main definitions
 
-* `TauCeti.IsConformal h g`: `h` is conformal to `g`, that is `0 ≤ h j * g j` and
-  `|h j| ≤ |g j|` for every `j`.
-* `Matrix.graverBasis A`: the nonzero moves of `A` that are minimal for the conformal order among
-  the nonzero moves of `A`.
-* `Matrix.circuits A`: the nonzero moves of `A` of minimal support whose entries have no common
-  divisor other than a unit.
+* {forward_lean}`TauCeti.IsConformal h g`: $`h` is conformal to $`g`, that is
+  $`0 \le h(j) \cdot g(j)` and $`|h j| \le |g j|` for every $`j`.
+* {forward}`Matrix.graverBasis` of $`A`: the nonzero moves of $`A` that are minimal for the
+  conformal order among the nonzero moves of $`A`.
+* {forward_lean}`Matrix.circuits A`: the nonzero moves of $`A` of minimal support whose entries
+  have no common divisor other than a unit.
 
 ## Main statements
 
-* `TauCeti.isConformal_iff_toNat_le`: `h ⊑ g` exactly when the positive and negative parts of
-  `h` are at most those of `g`.
-* `TauCeti.IsConformal.refl`, `TauCeti.IsConformal.trans`, `TauCeti.IsConformal.antisymm`: the
-  conformal order is a partial order.
-* `Matrix.graverBasis_finite`: the Graver basis of an integer matrix is finite.
-* `Matrix.exists_graverBasis_multiset_sum_eq`: every move is the sum of a multiset of Graver
-  elements, each conformal to it.
-* `Matrix.exists_eq_smul_of_mem_circuits`: a move whose support lies in the support of a circuit
-  `c` is an integer multiple of `c`.
-* `Matrix.circuits_subset_graverBasis`: every circuit is a Graver element.
-* `Matrix.circuits_finite`: an integer matrix has finitely many circuits.
+* {forward}`TauCeti.isConformal_iff_toNat_le`: $`h \sqsubseteq g` exactly when the positive and
+  negative parts of $`h` are at most those of $`g`.
+* {forward}`TauCeti.IsConformal.refl`, {forward}`TauCeti.IsConformal.trans`,
+  {forward}`TauCeti.IsConformal.antisymm`: the conformal order is a partial order.
+* {forward}`Matrix.graverBasis_finite`: the Graver basis of an integer matrix is finite.
+* {forward}`Matrix.exists_graverBasis_multiset_sum_eq`: every move is the sum of a multiset of
+  Graver elements, each conformal to it.
+* {forward}`Matrix.exists_eq_smul_of_mem_circuits`: a move whose support lies in the support of a
+  circuit $`c` is an integer multiple of $`c`.
+* {forward}`Matrix.circuits_subset_graverBasis`: every circuit is a Graver element.
+* {forward}`Matrix.circuits_finite`: an integer matrix has finitely many circuits.
 
 ## References
 
-* J. E. Graver, *On the foundations of linear and integer linear programming I*, Math. Programming
-  **9** (1975), 207–226.
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series **8**, American
+* J. E. Graver, _On the foundations of linear and integer linear programming I_, Math. Programming
+  *9* (1975), 207–226.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series *8*, American
   Mathematical Society, 1996, Chapter 4.
-* M. Drton, B. Sturmfels and S. Sullivant, *Lectures on Algebraic Statistics*, Oberwolfach
-  Seminars **39**, Birkhäuser, 2009, Section 1.3.
+* M. Drton, B. Sturmfels and S. Sullivant, _Lectures on Algebraic Statistics_, Oberwolfach
+  Seminars *39*, Birkhäuser, 2009, Section 1.3.
 -/
 
 public section
@@ -75,20 +79,20 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The vector `h` is *conformal* to `g` (written `h ⊑ g` in the literature): in every
-coordinate, `h j` has the sign of `g j`, in the weak sense `0 ≤ h j * g j`, and `|h j| ≤ |g j|`.
-Equivalently, `h j` lies between `0` and `g j` for every `j`. -/
+/-- The vector {lean}`h` is _conformal_ to {lean}`g` (written $`h \sqsubseteq g` in the literature):
+in every coordinate, $`h(j)` has the sign of $`g(j)`, in the weak sense $`0 \le h(j) \cdot g(j)`,
+and $`|h j| \le |g j|`. Equivalently, $`h(j)` lies between $`0` and $`g(j)` for every $`j`. -/
 def IsConformal (h g : ι → ℤ) : Prop :=
   ∀ j, 0 ≤ h j * g j ∧ |h j| ≤ |g j|
 
 variable {f g h : ι → ℤ}
 
-/-- Unfolding of `TauCeti.IsConformal`. -/
+/-- Unfolding of {name}`TauCeti.IsConformal`. -/
 theorem isConformal_iff : IsConformal h g ↔ ∀ j, 0 ≤ h j * g j ∧ |h j| ≤ |g j| := Iff.rfl
 
-/-- The vector `h` is conformal to `g` exactly when the positive and negative parts of `h` are at
-most those of `g` in every coordinate: `(h j).toNat ≤ (g j).toNat` and
-`(-h j).toNat ≤ (-g j).toNat`. -/
+/-- The vector {lean}`h` is conformal to {lean}`g` exactly when the positive and negative parts of
+{lean}`h` are at most those of {lean}`g` in every coordinate: {lean}`∀ j, (h j).toNat ≤ (g j).toNat`
+and {lean}`∀ j, (-h j).toNat ≤ (-g j).toNat`. -/
 theorem isConformal_iff_toNat_le :
     IsConformal h g ↔ ∀ j, (h j).toNat ≤ (g j).toNat ∧ (-h j).toNat ≤ (-g j).toNat :=
   forall_congr' fun j => Int.mul_nonneg_and_abs_le_abs_iff_toNat_le (h j) (g j)
@@ -111,7 +115,7 @@ theorem IsConformal.antisymm (hhg : IsConformal h g) (hgh : IsConformal g h) : h
   have := hgh j
   omega
 
-/-- A vector conformal to `g` vanishes wherever `g` does. -/
+/-- A vector conformal to {lean}`g` vanishes wherever {lean}`g` does. -/
 theorem IsConformal.support_subset (hhg : IsConformal h g) : support h ⊆ support g := by
   intro j hj
   rw [mem_support] at hj ⊢
@@ -137,13 +141,13 @@ theorem isConformal_zero_right : IsConformal h 0 ↔ h = 0 := by
     funext_iff]
   exact forall_congr' fun j => by omega
 
-/-- If `h ⊑ g`, then also `g - h ⊑ g`. -/
+/-- If $`h \sqsubseteq g`, then also $`g - h \sqsubseteq g`. -/
 theorem IsConformal.sub_left (hhg : IsConformal h g) : IsConformal (g - h) g := by
   rw [isConformal_iff_toNat_le] at *
   exact fun j => by have := hhg j; simp only [Pi.sub_apply]; omega
 
-/-- If `h ⊑ g`, then the absolute values of `h` and `g - h` add up to that of `g` in every
-coordinate. -/
+/-- If $`h \sqsubseteq g`, then the absolute values of {lean}`h` and $`g - h` add up to that of
+{lean}`g` in every coordinate. -/
 theorem IsConformal.natAbs_add_natAbs_sub (hhg : IsConformal h g) (j : ι) :
     (h j).natAbs + (g j - h j).natAbs = (g j).natAbs := by
   have := isConformal_iff_toNat_le.1 hhg j
@@ -157,13 +161,13 @@ open TauCeti
 
 variable {κ ι : Type*} [Fintype ι] {A : Matrix κ ι ℤ} {c g h : ι → ℤ}
 
-/-- The *Graver basis* of an integer matrix `A`: the nonzero moves `g` of `A` (`A *ᵥ g = 0`) such
-that every nonzero move of `A` conformal to `g` equals `g`. -/
+/-- The _Graver basis_ of an integer matrix {lean}`A`: the nonzero moves $`g` of {lean}`A`
+($`A g = 0`) such that every nonzero move of {lean}`A` conformal to $`g` equals $`g`. -/
 def graverBasis (A : Matrix κ ι ℤ) : Set (ι → ℤ) :=
   {g | g ≠ 0 ∧ A *ᵥ g = 0 ∧ ∀ h, h ≠ 0 → A *ᵥ h = 0 → IsConformal h g → h = g}
 
-/-- Membership in the Graver basis: `g` is a nonzero move of `A` and every nonzero move of `A`
-conformal to `g` equals `g`. -/
+/-- Membership in the Graver basis: {lean}`g` is a nonzero move of {lean}`A` and every nonzero move
+of {lean}`A` conformal to {lean}`g` equals {lean}`g`. -/
 theorem mem_graverBasis : g ∈ A.graverBasis ↔
     g ≠ 0 ∧ A *ᵥ g = 0 ∧ ∀ h, h ≠ 0 → A *ᵥ h = 0 → IsConformal h g → h = g :=
   Iff.rfl
@@ -171,7 +175,7 @@ theorem mem_graverBasis : g ∈ A.graverBasis ↔
 /-- Graver elements are nonzero. -/
 theorem ne_zero_of_mem_graverBasis (hg : g ∈ A.graverBasis) : g ≠ 0 := hg.1
 
-/-- Graver elements are moves of `A`. -/
+/-- Graver elements are moves of {lean}`A`. -/
 theorem mulVec_eq_zero_of_mem_graverBasis (hg : g ∈ A.graverBasis) : A *ᵥ g = 0 := hg.2.1
 
 /-- The zero vector is not a Graver element. -/
@@ -179,7 +183,9 @@ theorem mulVec_eq_zero_of_mem_graverBasis (hg : g ∈ A.graverBasis) : A *ᵥ g 
 theorem zero_notMem_graverBasis : (0 : ι → ℤ) ∉ A.graverBasis :=
   fun h0 => ne_zero_of_mem_graverBasis h0 rfl
 
-/-- Graver elements are conformally minimal: a nonzero move `h ⊑ g` of `A` equals `g`. -/
+/-- Graver elements are conformally minimal: a nonzero move $`h \sqsubseteq g` of {lean}`A` equals
+{lean}`g`.
+-/
 theorem eq_of_isConformal_of_mem_graverBasis (hg : g ∈ A.graverBasis) (h0 : h ≠ 0)
     (hA : A *ᵥ h = 0) (hhg : IsConformal h g) : h = g :=
   hg.2.2 h h0 hA hhg
@@ -194,7 +200,7 @@ theorem neg_mem_graverBasis_iff : -g ∈ A.graverBasis ↔ g ∈ A.graverBasis :
   rw [← neg_neg h, isConformal_neg] at hhg
   rw [← hmin (-h) (neg_ne_zero.2 h0) (by rw [mulVec_neg, hA, neg_zero]) hhg, neg_neg]
 
-/-- **Finiteness of the Graver basis** (Graver). An integer matrix has finitely many Graver
+/-- *Finiteness of the Graver basis* (Graver). An integer matrix has finitely many Graver
 elements. -/
 theorem graverBasis_finite (A : Matrix κ ι ℤ) : A.graverBasis.Finite := by
   let parts : (ι → ℤ) → (ι → ℕ) × (ι → ℕ) := fun g =>
@@ -209,8 +215,9 @@ theorem graverBasis_finite (A : Matrix κ ι ℤ) : A.graverBasis.Finite := by
   exact hne <| congrArg parts <|
     hh.2.2 g hg.1 hg.2.1 (isConformal_iff_toNat_le.2 fun j => ⟨hle.1 j, hle.2 j⟩)
 
-/-- Below every nonzero move `m` of `A` in the conformal order lies a Graver element of `A`. In
-particular the Graver basis of `A` is nonempty as soon as `A` has a nonzero move. -/
+/-- Below every nonzero move {lean}`m` of {lean}`A` in the conformal order lies a Graver element of
+{lean}`A`. In particular the Graver basis of {lean}`A` is nonempty as soon as {lean}`A` has a
+nonzero move. -/
 theorem exists_mem_graverBasis_isConformal {m : ι → ℤ} (hm0 : m ≠ 0) (hm : A *ᵥ m = 0) :
     ∃ g ∈ A.graverBasis, IsConformal g m := by
   -- A nonzero move conformal to `m` with the least total size `∑ j, |g j|` is a Graver element.
@@ -225,8 +232,8 @@ theorem exists_mem_graverBasis_isConformal {m : ι → ℤ} (hm0 : m ≠ 0) (hm 
   -- `measure size` relates `h` and `g` exactly when `size h < size g`.
   exact hmin h ⟨h0, hA, hhg.trans hgm⟩ hlt
 
-/-- Every move `x` of `A` is the sum of a multiset of Graver elements of `A`, each conformal to
-`x`. -/
+/-- Every move {lean}`x` of {lean}`A` is the sum of a multiset of Graver elements of {lean}`A`, each
+conformal to {lean}`x`. -/
 theorem exists_graverBasis_multiset_sum_eq {x : ι → ℤ} (hx : A *ᵥ x = 0) :
     ∃ s : Multiset (ι → ℤ), (∀ g ∈ s, g ∈ A.graverBasis ∧ IsConformal g x) ∧ s.sum = x := by
   -- Strong induction on `∑ j, |x j|`: a move that is neither `0` nor Graver splits as
@@ -261,16 +268,16 @@ theorem exists_graverBasis_multiset_sum_eq {x : ι → ℤ} (hx : A *ᵥ x = 0) 
   · exact ⟨(hs g hg).1, (hs g hg).2.trans hhx⟩
   · exact ⟨(ht g hg).1, (ht g hg).2.trans hhx.sub_left⟩
 
-/-- The *circuits* of an integer matrix `A`: the nonzero moves `c` of `A` of minimal support
-(every nonzero move of `A` whose support lies in that of `c` has the same support as `c`) whose
-entries have no common divisor other than a unit. -/
+/-- The _circuits_ of an integer matrix {lean}`A`: the nonzero moves $`c` of {lean}`A` of minimal
+support (every nonzero move of {lean}`A` whose support lies in that of $`c` has the same support as
+$`c`) whose entries have no common divisor other than a unit. -/
 def circuits (A : Matrix κ ι ℤ) : Set (ι → ℤ) :=
   {c | c ≠ 0 ∧ A *ᵥ c = 0 ∧
     (∀ h, h ≠ 0 → A *ᵥ h = 0 → support h ⊆ support c → support h = support c) ∧
     ∀ d : ℤ, (∀ j, d ∣ c j) → IsUnit d}
 
-/-- Membership in the circuits: `c` is a nonzero move of `A` of minimal support whose entries
-have no common divisor other than a unit. -/
+/-- Membership in the circuits: {lean}`c` is a nonzero move of {lean}`A` of minimal support whose
+entries have no common divisor other than a unit. -/
 theorem mem_circuits : c ∈ A.circuits ↔ c ≠ 0 ∧ A *ᵥ c = 0 ∧
     (∀ h, h ≠ 0 → A *ᵥ h = 0 → support h ⊆ support c → support h = support c) ∧
     ∀ d : ℤ, (∀ j, d ∣ c j) → IsUnit d :=
@@ -290,11 +297,11 @@ theorem ne_zero_of_mem_circuits (hc : c ∈ A.circuits) : c ≠ 0 := hc.1
 theorem zero_notMem_circuits : (0 : ι → ℤ) ∉ A.circuits :=
   fun h0 => ne_zero_of_mem_circuits h0 rfl
 
-/-- Circuits are moves of `A`. -/
+/-- Circuits are moves of {lean}`A`. -/
 theorem mulVec_eq_zero_of_mem_circuits (hc : c ∈ A.circuits) : A *ᵥ c = 0 := hc.2.1
 
-/-- Circuits have minimal support: a nonzero move of `A` whose support lies in that of a circuit
-`c` has the same support as `c`. -/
+/-- Circuits have minimal support: a nonzero move of {lean}`A` whose support lies in that of a
+circuit {lean}`c` has the same support as {lean}`c`. -/
 theorem support_eq_of_mem_circuits (hc : c ∈ A.circuits) (h0 : h ≠ 0) (hA : A *ᵥ h = 0)
     (hsupp : support h ⊆ support c) : support h = support c :=
   hc.2.2.1 h h0 hA hsupp
@@ -304,8 +311,8 @@ theorem isUnit_of_dvd_of_mem_circuits (hc : c ∈ A.circuits) {d : ℤ} (hd : �
     IsUnit d :=
   hc.2.2.2 d hd
 
-/-- A move of `A` whose support lies in the support of a circuit `c` of `A` is an integer multiple
-of `c`. -/
+/-- A move of {lean}`A` whose support lies in the support of a circuit {lean}`c` of {lean}`A` is an
+integer multiple of {lean}`c`. -/
 theorem exists_eq_smul_of_mem_circuits (hc : c ∈ A.circuits) (hh : A *ᵥ h = 0)
     (hs : support h ⊆ support c) : ∃ t : ℤ, h = t • c := by
   obtain ⟨-, hcA, hmin, hprim⟩ := hc
@@ -342,15 +349,15 @@ theorem exists_eq_smul_of_mem_circuits (hc : c ∈ A.circuits) (hh : A *ᵥ h = 
     simp only [Pi.smul_apply, smul_eq_mul]
     linear_combination p * hpk k - h k * hunit⟩
 
-/-- A move `h` of `A` whose support lies in the support of a circuit `c` is proportional to it:
-`c j * h k = h j * c k` for all `j` and `k`. -/
+/-- A move {lean}`h` of {lean}`A` whose support lies in the support of a circuit {lean}`c` is
+proportional to it: {lean}`c j * h k = h j * c k` for all {lean}`j` and {lean}`k`. -/
 theorem mul_eq_mul_of_mem_circuits (hc : c ∈ A.circuits) (hA : A *ᵥ h = 0)
     (hsupp : support h ⊆ support c) (j k : ι) : c j * h k = h j * c k := by
   obtain ⟨t, rfl⟩ := exists_eq_smul_of_mem_circuits hc hA hsupp
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **Circuits are Graver elements.** Every circuit of an integer matrix lies in its Graver
+/-- *Circuits are Graver elements.* Every circuit of an integer matrix lies in its Graver
 basis. -/
 theorem circuits_subset_graverBasis (A : Matrix κ ι ℤ) : A.circuits ⊆ A.graverBasis := by
   intro c hc

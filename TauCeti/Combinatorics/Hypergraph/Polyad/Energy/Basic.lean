@@ -9,62 +9,75 @@ public import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Density
 import TauCeti.Data.Fintype.Card.Embedding
 import Mathlib.Data.Rat.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polyad energy of a coloring of triples
 
-For a coloring `H` of the unordered triples of a finite vertex type `V` with a finite palette, and
-a lower skeleton `S` (vertex cells and pair colors), every injective triple `x` lies in the
-support of exactly one polyad `P_x = Polyad3.ofTriple S x`. The polyad energy is the mean, over
-the `|V| (|V| - 1) (|V| - 2)` injective triples, of the squared relative color densities at their
-polyads:
-`H.polyadEnergy S = (∑ x, ∑ c, d_H(c | P_x)²) / |V|.descFactorial 3`.
+For a coloring $`H` of the unordered triples of a finite vertex type $`V` with a finite palette, and
+a lower skeleton $`S` (vertex cells and pair colors), every injective triple $`x` lies in the
+support of exactly one polyad $`P_x`, given by {name}`TauCeti.Polyad3.ofTriple` applied to $`S` and
+$`x`. The polyad energy is the mean, over the $`|V| (|V| - 1) (|V| - 2)` injective triples, of the
+squared relative color densities at their polyads:
+$`\operatorname{polyadEnergy}_H(S) = \frac{\sum_x \sum_c d_H(c \mid P_x)^2}{\operatorname{descFactorial}(|V|, 3)}`.
 Grouping the triples by their polyads, it is the support-weighted sum
-`∑ P, ∑ c, (|P.support| / |V|.descFactorial 3) · d_H(c | P)²`
-(`Colored3Graph.polyadEnergy_eq_sum_polyad`). This is the index of Rödl and Schacht, with one
-term for each top color; it is the arity-three analogue of the size-weighted graph energy
-`SimpleGraph.weightedEnergy`, with polyads in place of pairs of vertex cells.
+$`\sum_P \sum_c \frac{|\operatorname{support}(P)|}{\operatorname{descFactorial}(|V|, 3)} \cdot d_H(c \mid P)^2`
+({forward (full := TauCeti.Colored3Graph.polyadEnergy_eq_sum_polyad)}`Colored3Graph.polyadEnergy_eq_sum_polyad`).
+This is the index of Rödl and Schacht, with one term for each top color; it is the arity-three
+analogue of the size-weighted graph energy
+{name (scope := "TauCeti.Combinatorics.Regularity.Partition.Energy")}`TauCeti.SimpleGraph.weightedEnergy`,
+with polyads in place of pairs of vertex cells.
 
-The energy is the mean square of a conditional expectation. The relative density of `c` at the
-polyad of `x` is the average, over the support of that polyad, of the indicator that a triple has
-color `c`; hence weighting any function constant on polyad supports by these densities is the
-same as summing it over the triples of color `c`
-(`Colored3Graph.sum_relativeDensity_ofTriple_mul`). Consequently, if every polyad over a skeleton
-`T` lies inside a polyad over `S` (for instance when the cells and pair colors of `T` refine those
-of `S`, `Polyad3.ofTriple_eq_ofTriple_of_le`), the mean square deviation of the fine densities
-from the coarse ones is exactly the energy gap (`Colored3Graph.polyadDensityDeviation_sq`). So the
-energy does not decrease under refinement, it lies in `[0, 1]`, and an energy gap of at most `ε`
-bounds the mean absolute deviation of each color density by `√ε`. These are the inputs of an
-energy-increment argument that regularizes a coloring over a refined lower skeleton.
+The energy is the mean square of a conditional expectation. The relative density of $`c` at the
+polyad of $`x` is the average, over the support of that polyad, of the indicator that a triple has
+color $`c`; hence weighting any function constant on polyad supports by these densities is the same
+as summing it over the triples of color $`c`
+({forward (full := TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_mul)}`Colored3Graph.sum_relativeDensity_ofTriple_mul`).
+Consequently, if every polyad over a skeleton $`T` lies inside a polyad over $`S` (for instance when
+the cells and pair colors of $`T` refine those of $`S`,
+{name (full := TauCeti.Polyad3.ofTriple_eq_ofTriple_of_le)}`Polyad3.ofTriple_eq_ofTriple_of_le`),
+the mean square deviation of the fine densities from the coarse ones is exactly the energy gap
+({forward (full := TauCeti.Colored3Graph.polyadDensityDeviation_sq)}`Colored3Graph.polyadDensityDeviation_sq`).
+So the energy does not decrease under refinement, it lies in $`[0, 1]`, and an energy gap of at most
+$`\varepsilon` bounds the mean absolute deviation of each color density by $`\sqrt{\varepsilon}`.
+These are the inputs of an energy-increment argument that regularizes a coloring over a refined
+lower skeleton.
 
 ## Main definitions
 
-* `TauCeti.Colored3Graph.polyadEnergy`: the polyad energy of a coloring over a lower skeleton.
+* {forward}`TauCeti.Colored3Graph.polyadEnergy`: the polyad energy of a coloring over a lower
+  skeleton.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_mul`: relative densities at polyads act as
-  conditional expectations of the color indicators.
-* `TauCeti.Colored3Graph.sum_sq_relativeDensity_le_one`: over every polyad, the squared relative
-  densities of all colors sum to at most one.
-* `TauCeti.Colored3Graph.polyadEnergy_nonneg` and `TauCeti.Colored3Graph.polyadEnergy_le_one`.
-* `TauCeti.Colored3Graph.polyadEnergy_eq_sum_polyad`: the support-weighted sum over polyads.
-* `TauCeti.Colored3Graph.polyadDensityDeviation_sq`: the refinement defect identity.
-* `TauCeti.Colored3Graph.polyadEnergy_mono_of_refines`: refining the skeleton does not decrease
-  the energy.
-* `TauCeti.Colored3Graph.polyadDensityDeviation_abs_le` and
-  `TauCeti.Colored3Graph.polyadDensityDeviation_sum_abs_le`: single-color and palette-summed
-  absolute-deviation bounds from an energy gap.
-* `TauCeti.Colored3Graph.polyadEnergy_const`: a constant coloring has energy one.
+* {forward}`TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_mul`: relative densities at polyads
+  act as conditional expectations of the color indicators.
+* {forward}`TauCeti.Colored3Graph.sum_sq_relativeDensity_le_one`: over every polyad, the squared
+  relative densities of all colors sum to at most one.
+* {forward}`TauCeti.Colored3Graph.polyadEnergy_nonneg` and
+  {forward}`TauCeti.Colored3Graph.polyadEnergy_le_one`.
+* {forward}`TauCeti.Colored3Graph.polyadEnergy_eq_sum_polyad`: the support-weighted sum over
+  polyads.
+* {forward}`TauCeti.Colored3Graph.polyadDensityDeviation_sq`: the refinement defect identity.
+* {forward}`TauCeti.Colored3Graph.polyadEnergy_mono_of_refines`: refining the skeleton does not
+  decrease the energy.
+* {forward}`TauCeti.Colored3Graph.polyadDensityDeviation_abs_le` and
+  {forward}`TauCeti.Colored3Graph.polyadDensityDeviation_sum_abs_le`: single-color and
+  palette-summed absolute-deviation bounds from an energy gap.
+* {forward}`TauCeti.Colored3Graph.polyadEnergy_const`: a constant coloring has energy one.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the index of a partition.
 * The mass-weighted polyad energy and its monotonicity under merging cells appear as
-  `polyadEnergy` and `polyadEnergy_comp_le` in the Lean library `cameronfreer/regularity-lemmata`
-  (`Hypergraph/PolyadEnergy.lean`), for observables on ordered tuples and colorings of lower
-  faces by `Fin K`.
+  {forward (full := TauCeti.Colored3Graph.polyadEnergy)}`polyadEnergy` and a companion lemma on
+  monotonicity under merging cells in the Lean library
+  [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata)
+  ([Hypergraph/PolyadEnergy.lean](https://github.com/cameronfreer/regularity-lemmata/blob/main/Hypergraph/PolyadEnergy.lean)),
+  for observables on ordered tuples and colorings of lower faces by {forward_lean}`Fin K`.
 -/
 
 public section
@@ -77,9 +90,10 @@ namespace Colored3Graph
 
 variable {κ κ₂ κ₂' V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ] (H : Colored3Graph κ V)
 
-/-- **Relative densities are conditional expectations.** If `φ` is constant on the support of
-each polyad over `S`, then weighting `φ` at each injective triple by the relative density of `c`
-at the polyad of that triple gives the sum of `φ` over the triples of color `c`. -/
+/-- *Relative densities are conditional expectations.* If {lean}`φ` is constant on the support of
+each polyad over {lean}`S`, then weighting {lean}`φ` at each injective triple by the relative
+density of {lean}`c` at the polyad of that triple gives the sum of {lean}`φ` over the triples of
+color {lean}`c`. -/
 theorem sum_relativeDensity_ofTriple_mul {S : PairSkeleton3 κ₂ V} (c : κ)
     (φ : {x : Fin 3 → V // Function.Injective x} → ℝ)
     (hφ : ∀ x y, Polyad3.ofTriple S x = Polyad3.ofTriple S y → φ x = φ y) :
@@ -126,16 +140,17 @@ theorem sum_sq_relativeDensity_le_one {S : PairSkeleton3 κ₂ V} (P : Polyad3 S
 
 variable (S : PairSkeleton3 κ₂ V)
 
-/-- The **polyad energy** of a coloring `H` over a lower skeleton `S`: the mean, over the injective
-triples `x`, of `∑ c, d_H(c | P_x)²`, where `P_x` is the polyad of `x` over `S` and
-`d_H(c | P) = H.relativeDensity c P`. It is the support-weighted sum of the squared relative
-densities over all polyads (`Colored3Graph.polyadEnergy_eq_sum_polyad`), and it is `0` when
-`V` has fewer than three vertices. -/
+/-- The *polyad energy* of a coloring {lean}`H` over a lower skeleton {lean}`S`: the mean, over the
+injective triples $`x`, of $`\sum_c d_H(c \mid P_x)^2`, where $`P_x` is the polyad of $`x` over
+{lean}`S` and $`d_H(c \mid P) = \operatorname{relativeDensity}_H(c, P)`. It is the support-weighted
+sum of the squared relative densities over all polyads
+({forward}`Colored3Graph.polyadEnergy_eq_sum_polyad`), and it is $`0` when {lean}`V` has fewer than
+three vertices. -/
 noncomputable def polyadEnergy : ℝ :=
   (∑ x : {x : Fin 3 → V // Function.Injective x}, ∑ c,
       (H.relativeDensity c (Polyad3.ofTriple S x) : ℝ) ^ 2) / (Fintype.card V).descFactorial 3
 
-/-- Unfolding lemma for `Colored3Graph.polyadEnergy`. -/
+/-- Unfolding lemma for {name}`Colored3Graph.polyadEnergy`. -/
 theorem polyadEnergy_def :
     H.polyadEnergy S = (∑ x : {x : Fin 3 → V // Function.Injective x}, ∑ c,
       (H.relativeDensity c (Polyad3.ofTriple S x) : ℝ) ^ 2) / (Fintype.card V).descFactorial 3 :=
@@ -146,7 +161,7 @@ theorem polyadEnergy_nonneg : 0 ≤ H.polyadEnergy S :=
   div_nonneg (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _) (Nat.cast_nonneg _)
 
 /-- The polyad energy is at most one, since at each triple the relative densities of all colors
-lie in `[0, 1]` and sum to one. -/
+lie in $`[0, 1]` and sum to one. -/
 theorem polyadEnergy_le_one : H.polyadEnergy S ≤ 1 := by
   refine div_le_one_of_le₀ ?_ (Nat.cast_nonneg _)
   calc _ ≤ ∑ _x : {x : Fin 3 → V // Function.Injective x}, (1 : ℝ) :=
@@ -154,8 +169,9 @@ theorem polyadEnergy_le_one : H.polyadEnergy S ≤ 1 := by
     _ = (Fintype.card V).descFactorial 3 := by
         rw [sum_const, card_univ, Fintype.card_subtype_injective, Fintype.card_fin, nsmul_one]
 
-/-- The polyad energy is the sum over all polyads `P` and colors `c` of
-`(|P.support| / |V|.descFactorial 3) · d_H(c | P)²`. -/
+/-- The polyad energy is the sum over all polyads $`P` and colors $`c` of
+$`\frac{|\operatorname{support}(P)|}{\operatorname{descFactorial}(|V|, 3)} \cdot d_H(c \mid P)^2`.
+-/
 theorem polyadEnergy_eq_sum_polyad [Fintype κ₂] :
     H.polyadEnergy S = ∑ P : Polyad3 S, ∑ c,
       (#P.support / ((Fintype.card V).descFactorial 3 : ℝ)) * (H.relativeDensity c P : ℝ) ^ 2 := by
@@ -192,9 +208,9 @@ private theorem sum_relativeDensity_mul_relativeDensity (c : κ) :
   rw [H.sum_relativeDensity_ofTriple_mul c _ fun x y hxy ↦ by rw [h x y hxy],
     H.sum_relativeDensity_ofTriple_mul c _ fun x y hxy ↦ by rw [hxy]]
 
-/-- **Refinement defect identity.** If every polyad over `T` lies in a polyad over `S`, the mean
-over the injective triples of the squared deviations of the relative densities at the fine polyads
-from those at the coarse polyads, summed over colors, equals the energy gap. -/
+/-- *Refinement defect identity.* If every polyad over {lean}`T` lies in a polyad over {lean}`S`,
+the mean over the injective triples of the squared deviations of the relative densities at the fine
+polyads from those at the coarse polyads, summed over colors, equals the energy gap. -/
 theorem polyadDensityDeviation_sq :
     (∑ x : {x : Fin 3 → V // Function.Injective x}, ∑ c,
         ((H.relativeDensity c (Polyad3.ofTriple T x) : ℝ) -
@@ -212,15 +228,16 @@ theorem polyadDensityDeviation_sq :
   rw [hc]
   ring
 
-/-- **Monotonicity under refinement.** If every polyad over `T` lies in a polyad over `S`, the
-energy over `T` is at least the energy over `S`. -/
+/-- *Monotonicity under refinement.* If every polyad over {lean}`T` lies in a polyad over {lean}`S`,
+the energy over {lean}`T` is at least the energy over {lean}`S`. -/
 theorem polyadEnergy_mono_of_refines : H.polyadEnergy S ≤ H.polyadEnergy T := by
   rw [← sub_nonneg, ← H.polyadDensityDeviation_sq h]
   exact div_nonneg (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _) (Nat.cast_nonneg _)
 
-/-- **Energy gap controls absolute deviation.** If every polyad over `T` lies in a polyad over `S`
-and the energy gap is at most `ε`, then for each color `c` the relative densities of `c` at the
-fine and at the coarse polyads differ by at most `√ε` on average over the injective triples. -/
+/-- *Energy gap controls absolute deviation.* If every polyad over {lean}`T` lies in a polyad over
+{lean}`S` and the energy gap is at most {lean}`ε`, then for each color {lean}`c` the relative
+densities of {lean}`c` at the fine and at the coarse polyads differ by at most $`\sqrt{\varepsilon}`
+on average over the injective triples. -/
 theorem polyadDensityDeviation_abs_le {ε : ℝ} (hgap : H.polyadEnergy T - H.polyadEnergy S ≤ ε)
     (c : κ) :
     ∑ x : {x : Fin 3 → V // Function.Injective x},
@@ -237,10 +254,10 @@ theorem polyadDensityDeviation_abs_le {ε : ℝ} (hgap : H.polyadEnergy T - H.po
   exact single_le_sum (f := fun c ↦ ((H.relativeDensity c (Polyad3.ofTriple T x) : ℝ) -
     H.relativeDensity c (Polyad3.ofTriple S x)) ^ 2) (fun _ _ ↦ sq_nonneg _) (mem_univ c)
 
-/-- **Energy gap controls total-variation deviation.** If every polyad over `T` lies in a polyad
-over `S` and the energy gap is at most `ε`, then the sum over all colors of the absolute deviations
-between the fine and the coarse relative densities is at most `√(|κ| ε)` on average over the
-injective triples. -/
+/-- *Energy gap controls total-variation deviation.* If every polyad over {lean}`T` lies in a polyad
+over {lean}`S` and the energy gap is at most {lean}`ε`, then the sum over all colors of the absolute
+deviations between the fine and the coarse relative densities is at most
+$`\sqrt{|\kappa| \varepsilon}` on average over the injective triples. -/
 theorem polyadDensityDeviation_sum_abs_le {ε : ℝ}
     (hgap : H.polyadEnergy T - H.polyadEnergy S ≤ ε) :
     ∑ x : {x : Fin 3 → V // Function.Injective x}, ∑ c,

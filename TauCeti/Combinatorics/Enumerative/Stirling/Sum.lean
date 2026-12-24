@@ -8,19 +8,21 @@ module
 public import Mathlib.Combinatorics.Enumerative.Stirling
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
 # A finite second-kind Stirling summation identity
 
 For an additive commutative monoid, the identity
-`∑_{l ≤ j} S(j,l) • (l • g l + g (l+1)) = ∑_{l ≤ j+1} S(j+1,l) • g l`
-uses Stirling numbers of the second kind (`Nat.stirlingSecond`). It drives the induction
+$`\sum_{l \le j} S(j,l) \cdot (l \cdot g l + g (l+1)) = \sum_{l \le j+1} S(j+1,l) \cdot g l`
+uses Stirling numbers of the second kind ({name}`Nat.stirlingSecond`). It drives the induction
 expanding Euler iterates into ordinary derivatives weighted by powers of the coordinate.
 The multiplicative form needs only a nonassociative semiring.
 
 ## Provenance
 
 This file extracts and generalizes the second-kind Stirling summation identity from
-`TauCeti/Combinatorics/Enumerative/Stirling.lean` in
+the file TauCeti/Combinatorics/Enumerative/Stirling.lean in
 [PR #58967](https://github.com/TauCetiProject/TauCeti/pull/58967).
 
 -/
@@ -45,8 +47,8 @@ lemma sum_stirlingSecond_nsmul_add_shift {M : Type*} [AddCommMonoid M]
       (by simp)
       (fun k _ ↦ by rw [stirlingSecond_succ_succ]; simp [add_nsmul, mul_nsmul])
 
-/-- For second-kind Stirling numbers S, the sum of `S(j,l) * (l * g(l) + g(l+1))`
-over `l ≤ j` equals the sum of `S(j+1,l) * g(l)` over `l ≤ j+1`.
+/-- For second-kind Stirling numbers S, the sum of $`S(j,l) \cdot (l \cdot g(l) + g(l+1))`
+over $`l \le j` equals the sum of $`S(j+1,l) \cdot g(l)` over $`l \le j+1`.
 The identity holds in every nonassociative semiring. -/
 lemma sum_stirlingSecond_mul_add_shift {R : Type*} [NonAssocSemiring R]
     (g : ℕ → R) (j : ℕ) :

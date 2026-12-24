@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Basic
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # A computed constant graphon density
 
@@ -24,7 +26,7 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- The triangle density of the constant `1/2` graphon is `1/8`. -/
+/-- The triangle density of the constant $`1/2` graphon is $`1/8`. -/
 theorem homDensity_top_three_const_half :
     homDensity (⊤ : SimpleGraph (Fin 3))
       (Graphon.const (volume : Measure I) ⟨(1 / 2 : ℝ), by norm_num, by norm_num⟩) = 1 / 8 := by

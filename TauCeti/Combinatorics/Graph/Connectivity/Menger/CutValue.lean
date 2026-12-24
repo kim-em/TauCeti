@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Graph.Connectivity.CutCapacity
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 public import TauCeti.Combinatorics.Graph.Connectivity.Separator
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge reachability and unit-capacity minimum cuts
@@ -24,19 +27,19 @@ minimum cut values, such as cut trees, apply to the deletion-based invariant.
 
 ## Main results
 
-* `Graph.isEdgeReachable_iff_le_pairMinimumValue`: edge reachability at threshold `k` is
-  equivalent to `k` being at most the minimum unit cut value.
-* `Graph.edgeReachability_eq_pairMinimumValue`: the numerical local edge reachability is the
-  minimum unit cut value, viewed in `ℕ∞`.
-* `Graph.edgeReachability_eq_pairMinimumValue_pairCapacity`: aggregating parallel unit edges by
-  their unordered endpoint pairs preserves this value.
-* `SimpleGraph.edgeReachability_eq_pairMinimumValue_unitCutCapacity`: the native simple-graph
-  specialization.
+* {forward}`Graph.isEdgeReachable_iff_le_pairMinimumValue`: edge reachability at threshold $`k` is
+  equivalent to $`k` being at most the minimum unit cut value.
+* {forward}`Graph.edgeReachability_eq_pairMinimumValue`: the numerical local edge reachability is
+  the minimum unit cut value, viewed in {lean}`ℕ∞`.
+* {forward}`Graph.edgeReachability_eq_pairMinimumValue_pairCapacity`: aggregating parallel unit
+  edges by their unordered endpoint pairs preserves this value.
+* {forward}`SimpleGraph.edgeReachability_eq_pairMinimumValue_unitCutCapacity`: the native
+  simple-graph specialization.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -50,8 +53,8 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β}
 
-/-- For distinct actual vertices of a finite multigraph, edge reachability at threshold `k` is
-equivalent to `k` being at most the minimum cut value when every edge has capacity one. -/
+/-- For distinct actual vertices of a finite multigraph, edge reachability at threshold {lean}`k` is
+equivalent to {lean}`k` being at most the minimum cut value when every edge has capacity one. -/
 theorem isEdgeReachable_iff_le_pairMinimumValue [Finite V(G)] [Fintype E(G)]
     {s t : V(G)} (hst : s ≠ t) (k : ℕ) :
     G.IsEdgeReachable k s t ↔
@@ -95,7 +98,7 @@ theorem isEdgeReachable_iff_le_pairMinimumValue [Finite V(G)] [Fintype E(G)]
     exact (not_lt_of_ge (hk.trans hmin)) hFcard
 
 /-- For distinct actual vertices of a finite multigraph, local edge reachability is its minimum
-unit-capacity cut value, viewed in `ℕ∞`. -/
+unit-capacity cut value, viewed in {lean}`ℕ∞`. -/
 theorem edgeReachability_eq_pairMinimumValue [Finite V(G)] [Fintype E(G)] {s t : V(G)}
     (hst : s ≠ t) :
     G.edgeReachability s t =
@@ -105,8 +108,8 @@ theorem edgeReachability_eq_pairMinimumValue [Finite V(G)] [Fintype E(G)] {s t :
   rw [← isEdgeReachable_iff_le_edgeReachability,
     isEdgeReachable_iff_le_pairMinimumValue hst, Nat.cast_le]
 
-/-- Local edge reachability is the pair minimum value extended to `ℕ∞`, with value `⊤` on
-the diagonal. -/
+/-- Local edge reachability is the pair minimum value extended to {lean}`ℕ∞`, with value
+{lean}`(⊤ : ℕ∞)` on the diagonal. -/
 theorem edgeReachability_eq_iInf_pairMinimumValue (G : Graph α β)
     [Finite V(G)] [Fintype E(G)] (s t : V(G)) :
     G.edgeReachability s t =
@@ -137,7 +140,7 @@ namespace SimpleGraph
 variable {V : Type*}
 
 /-- For distinct vertices, simple-graph edge reachability is the minimum unit cut value, viewed
-in `ℕ∞`. -/
+in {lean}`ℕ∞`. -/
 theorem edgeReachability_eq_pairMinimumValue_unitCutCapacity [Finite V] (G : SimpleGraph V)
     {s t : V} (hst : s ≠ t) :
     G.edgeReachability s t =
@@ -161,8 +164,8 @@ theorem edgeReachability_eq_pairMinimumValue_unitCutCapacity [Finite V] (G : Sim
     G.ofSimpleGraphVertexEquiv_apply_val] at hreach
   exact hreach.trans (congrArg (↑· : ℕ → ℕ∞) hmin)
 
-/-- Simple-graph edge reachability is the unit pair minimum value extended to `ℕ∞`, with
-value `⊤` on the diagonal. -/
+/-- Simple-graph edge reachability is the unit pair minimum value extended to {lean}`ℕ∞`, with
+value {lean}`(⊤ : ℕ∞)` on the diagonal. -/
 theorem edgeReachability_eq_iInf_pairMinimumValue_unitCutCapacity [Finite V]
     (G : SimpleGraph V) (s t : V) :
     G.edgeReachability s t =

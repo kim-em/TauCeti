@@ -8,12 +8,14 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 
+set_option doc.verso true
+
 /-!
 # Edge connectivity from ear decompositions
 
-This file proves the forward direction of the ear characterization of `2`-edge-connected
-multigraphs: adjoining an open or closed ear preserves `2`-edge-connectivity, so every stage graph
-and the final graph of any ear decomposition are `2`-edge-connected.  The proof works without
+This file proves the forward direction of the ear characterization of $`2`-edge-connected
+multigraphs: adjoining an open or closed ear preserves $`2`-edge-connectivity, so every stage graph
+and the final graph of any ear decomposition are $`2`-edge-connected.  The proof works without
 finiteness assumptions on the ambient vertex and edge types.
 
 The key point is that an open ear, together with a path in the old graph between its endpoints,
@@ -21,7 +23,7 @@ places every new edge on a cycle.  A closed ear is already such a cycle.  Thus a
 preserves both connectedness and the absence of bridges.
 
 The argument follows the ear-decomposition proof of the bridge criterion in R. Diestel,
-*Graph Theory*, Chapter 3, with edge identities retained for multigraphs.
+_Graph Theory_, Chapter 3, with edge identities retained for multigraphs.
 -/
 
 public section
@@ -34,7 +36,7 @@ variable {α : Type u} {β : Type v} {G H : Graph α β}
 
 namespace EarStart
 
-/-- Every permitted initial graph for an ear decomposition is `2`-edge-connected. -/
+/-- Every permitted initial graph for an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two {K : Graph α β} (start : G.EarStart K) :
     K.IsEdgeConnected 2 := by
   cases start with
@@ -58,7 +60,7 @@ theorem not_isBridge_add (hH : H.Connected) (hbridge : ∀ e, ¬ H.IsBridge e) (
   obtain ⟨_, p, hp, hep⟩ := ear.exists_isCycle_add_of_mem_edgeSet_toGraph hH heEar
   exact hp.not_isBridge_of_le le_rfl hep he
 
-/-- Adjoining an ear preserves `2`-edge-connectivity. -/
+/-- Adjoining an ear preserves $`2`-edge-connectivity. -/
 theorem isEdgeConnected_two_add (hH : H.IsEdgeConnected 2) : ear.add.IsEdgeConnected 2 := by
   rw [isEdgeConnected_two_iff_connected_and_forall_not_isBridge ear.base_vertexSet_nonempty] at hH
   rw [isEdgeConnected_two_iff_connected_and_forall_not_isBridge
@@ -69,7 +71,7 @@ end Ear
 
 namespace EarDecomposition
 
-/-- Every stage graph of an ear decomposition is `2`-edge-connected. -/
+/-- Every stage graph of an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two_graphAfter (d : G.EarDecomposition H) (i : Fin (d.length + 1)) :
     (d.graphAfter i).IsEdgeConnected 2 :=
   d.graphAfter_induction (P := fun K ↦ K.IsEdgeConnected 2)
@@ -79,7 +81,7 @@ theorem isEdgeConnected_two_graphAfter (d : G.EarDecomposition H) (i : Fin (d.le
       exact (d.earAt j).2.isEdgeConnected_two_add hj)
     i
 
-/-- Every graph admitting an ear decomposition is `2`-edge-connected. -/
+/-- Every graph admitting an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two (d : G.EarDecomposition H) : H.IsEdgeConnected 2 :=
   d.graphAfter_last ▸ d.isEdgeConnected_two_graphAfter (Fin.last d.length)
 

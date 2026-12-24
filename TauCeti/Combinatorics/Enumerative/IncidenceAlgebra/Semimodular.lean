@@ -10,31 +10,35 @@ public import Mathlib.Order.ModularLattice
 public import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Order.Grade
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of an upper semimodular lattice
 
-In an upper semimodular locally finite lattice (`a ⊓ b ⋖ a` implies `b ⋖ a ⊔ b`), Weisner's
-theorem becomes a recurrence over coatoms: if `s ⋖ a ≤ u`, then `μ(s, u) = -∑ μ(s, t)`, the sum
-over the coatoms `t` of `[s, u]` with `a ≰ t`. When the lattice is moreover graded, the rank of
-each such coatom is one less than that of `u`, so the recurrence preserves the sign
-`(-1) ^ (ρ(t) - ρ(s))`: this is Rota's sign theorem, `(-1) ^ (ρ(t) - ρ(s)) μ(s, t) ≥ 0`. Modular
-lattices, such as lattices of submodules, are upper semimodular. By
-`TauCeti.isUpperModularLattice_iff_isWeakUpperModularLattice`, a locally finite lattice is upper
-semimodular exactly when it is semimodular in Stanley's sense.
+In an upper semimodular locally finite lattice ($`a \sqcap b \lessdot a` implies
+$`b \lessdot a \sqcup b`), Weisner's theorem becomes a recurrence over coatoms: if
+$`s \lessdot a \le u`, then $`\mu(s, u) = -\sum \mu(s, t)`, the sum over the coatoms $`t` of
+$`[s, u]` with $`a \not\le t`. When the lattice is moreover graded, the rank of each such coatom is
+one less than that of $`u`, so the recurrence preserves the sign $`(-1)^{\rho(t) - \rho(s)}`: this
+is Rota's sign theorem, $`(-1)^{\rho(t) - \rho(s)} \mu(s, t) \ge 0`. Modular lattices, such as
+lattices of submodules, are upper semimodular. By
+{name (scope := "TauCeti.Order.ModularLattice.LocallyFinite")}`TauCeti.isUpperModularLattice_iff_isWeakUpperModularLattice`,
+a locally finite lattice is upper semimodular exactly when it is semimodular in Stanley's sense.
 
 ## Main results
 
-* `IncidenceAlgebra.mu_eq_neg_sum_filter_covBy`: the coatom recurrence
-  `μ(s, u) = -∑_{t ⋖ u, s ≤ t, a ≰ t} μ(s, t)` for `s ⋖ a ≤ u`.
-* `IncidenceAlgebra.neg_one_pow_mul_mu_nonneg`: *Rota's sign theorem*,
-  `0 ≤ (-1) ^ (ρ(t) - ρ(s)) μ(s, t)` for a grading `ρ`.
+* {forward}`IncidenceAlgebra.mu_eq_neg_sum_filter_covBy`: the coatom recurrence
+  $`\mu(s, u) = -\sum_{t \lessdot u,\ s \le t,\ a \not\le t} \mu(s, t)` for $`s \lessdot a \le u`.
+* {forward}`IncidenceAlgebra.neg_one_pow_mul_mu_nonneg`: _Rota's sign theorem_,
+  $`0 \le (-1)^{\rho(t) - \rho(s)} \mu(s, t)` for a grading $`\rho`.
 
 ## References
 
-* [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
+* \[EC1\] R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University
   Press, 2012, §3.10, equation (3.33) and Proposition 3.10.1.
-* G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
+* G.-C. Rota, _On the foundations of combinatorial theory I. Theory of Möbius functions_,
   Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368.
 -/
 
@@ -46,9 +50,9 @@ namespace IncidenceAlgebra
 
 variable {α : Type*} [Lattice α] [IsUpperModularLattice α] [LocallyFiniteOrder α] [DecidableEq α]
 
-/-- *The coatom recurrence* in an upper semimodular locally finite lattice: if `s ⋖ a ≤ u`, then
-`μ(s, u)` is minus the sum of `μ(s, t)` over the coatoms `t` of `[s, u]` that do not lie above
-`a`. -/
+/-- _The coatom recurrence_ in an upper semimodular locally finite lattice: if
+$`s \lessdot a \le u`, then $`\mu(s, u)` is minus the sum of $`\mu(s, t)` over the coatoms $`t` of
+$`[s, u]` that do not lie above {lean}`a`. -/
 theorem mu_eq_neg_sum_filter_covBy {𝕜 : Type*} [AddCommGroup 𝕜] [One 𝕜] [DecidableLE α]
     {s a u : α} [DecidablePred (· ⋖ u)] (hsa : s ⋖ a) (hau : a ≤ u) :
     mu 𝕜 s u = -∑ t ∈ Icc s u with t ⋖ u ∧ ¬a ≤ t, mu 𝕜 s t := by
@@ -77,8 +81,9 @@ theorem mu_eq_neg_sum_filter_covBy {𝕜 : Type*} [AddCommGroup 𝕜] [One 𝕜]
 
 variable [GradeOrder ℕ α]
 
-/-- *Rota's sign theorem*: in a graded upper semimodular locally finite lattice, the Möbius
-function alternates in sign with the rank, `0 ≤ (-1) ^ (ρ(t) - ρ(s)) μ(s, t)` for all `s` and `t`.
+/-- _Rota's sign theorem_: in a graded upper semimodular locally finite lattice, the Möbius function
+alternates in sign with the rank, $`0 \le (-1)^{\rho(t) - \rho(s)} \mu(s, t)` for all {lean}`s` and
+{lean}`t`.
 -/
 theorem neg_one_pow_mul_mu_nonneg (s t : α) :
     0 ≤ (-1) ^ (grade ℕ t - grade ℕ s) * mu ℤ s t := by

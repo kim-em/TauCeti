@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Coding
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Mixture
 import TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Joint.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aldous–Hoover codings and graphon mixing measures
@@ -18,15 +21,16 @@ pushforward of the uniform global variable along the classes of those graphons. 
 Aldous–Hoover representation and the Diaconis–Janson correspondence agree on their mixing
 measure, independently of the choice of coding or strict graphon representatives.
 
-Every exchangeable graph law admits a coding of its adjacency array with this mixing measure.
-The coding need not be pointwise symmetric or have a prescribed diagonal: `graphLawOfArray`
+Every exchangeable graph law admits a coding of its adjacency array with this mixing measure. The
+coding need not be pointwise symmetric or have a prescribed diagonal:
+{forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`graphLawOfArray`
 symmetrizes its entries and discards its diagonal.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Theorem 5.3 and Section 7.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section

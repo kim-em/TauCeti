@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Orientation.Indegree
 public import TauCeti.Combinatorics.Graph.Orientation.Walk
 public import TauCeti.Combinatorics.Graph.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of subgraphs and unions
@@ -28,17 +31,20 @@ for every vertex of a vertex-disjoint union.
 
 ## Main declarations
 
-* `Graph.Orientation.restrict`: the orientation of a subgraph induced by an orientation.
-* `Graph.Walk.followsOrientation_mapLe_iff`: walks in a subgraph follow the restricted
+* {forward}`Graph.Orientation.restrict`: the orientation of a subgraph induced by an orientation.
+* {forward}`Graph.Walk.followsOrientation_mapLe_iff`: walks in a subgraph follow the restricted
   orientation exactly when their images follow the original one.
-* `Graph.Orientation.nonempty_arrowWalk_of_restrict`: directed walks of a restricted orientation
-  lift to directed walks of the original orientation.
-* `Graph.Orientation.union`: the orientation of a compatible union built from two orientations.
-* `Graph.Orientation.unionEquiv`: orientations of an edge-disjoint union are pairs of
+* {forward}`Graph.Orientation.nonempty_arrowWalk_of_restrict`: directed walks of a restricted
+  orientation lift to directed walks of the original orientation.
+* {forward}`Graph.Orientation.union`: the orientation of a compatible union built from two
   orientations.
-* `Graph.Orientation.indegree_restrict_deleteEdges_add`: the indegree change under edge deletion.
-* `Graph.Orientation.indegree_union_left` and `Graph.Orientation.indegree_union_right`: indegrees
-  in a union at vertices of only one of the two graphs, with outdegree analogues.
+* {forward}`Graph.Orientation.unionEquiv`: orientations of an edge-disjoint union are pairs of
+  orientations.
+* {forward}`Graph.Orientation.indegree_restrict_deleteEdges_add`: the indegree change under edge
+  deletion.
+* {forward}`Graph.Orientation.indegree_union_left` and
+  {forward}`Graph.Orientation.indegree_union_right`: indegrees in a union at vertices of only one of
+  the two graphs, with outdegree analogues.
 -/
 
 public section
@@ -144,8 +150,8 @@ private theorem mem_right_of_notMem_left {e : h.union.edgeSet} (he : e.val ∉ E
   simpa [he] using e.property
 
 open Classical in
-/-- The orientation of a compatible union that directs the edges of `G` by `o₁` and the remaining
-edges, which belong to `H`, by `o₂`. -/
+/-- The orientation of a compatible union that directs the edges of {lean}`G` by {lean}`o₁` and the
+remaining edges, which belong to {lean}`H`, by {lean}`o₂`. -/
 noncomputable def union : Orientation h.union where
   tail e := if he : e.val ∈ E(G) then Set.inclusion h.left_le_union.vertexSet_mono (o₁.tail ⟨e, he⟩)
     else Set.inclusion h.right_le_union.vertexSet_mono (o₂.tail ⟨e, mem_right_of_notMem_left h he⟩)
@@ -158,25 +164,25 @@ noncomputable def union : Orientation h.union where
 
 variable {o₁ o₂ h}
 
-/-- An edge of `G` takes its tail from `o₁`. -/
+/-- An edge of {lean}`G` takes its tail from {lean}`o₁`. -/
 @[simp]
 theorem coe_union_tail_of_mem {e : h.union.edgeSet} (he : e.val ∈ E(G)) :
     ((o₁.union o₂ h).tail e : V) = o₁.tail ⟨e, he⟩ := by
   simp [union, he]
 
-/-- An edge of `G` takes its head from `o₁`. -/
+/-- An edge of {lean}`G` takes its head from {lean}`o₁`. -/
 @[simp]
 theorem coe_union_head_of_mem {e : h.union.edgeSet} (he : e.val ∈ E(G)) :
     ((o₁.union o₂ h).head e : V) = o₁.head ⟨e, he⟩ := by
   simp [union, he]
 
-/-- An edge of `H` outside `G` takes its tail from `o₂`. -/
+/-- An edge of {lean}`H` outside {lean}`G` takes its tail from {lean}`o₂`. -/
 @[simp]
 theorem coe_union_tail_of_notMem {e : h.union.edgeSet} (he : e.val ∉ E(G)) (he' : e.val ∈ E(H)) :
     ((o₁.union o₂ h).tail e : V) = o₂.tail ⟨e, he'⟩ := by
   simp [union, he]
 
-/-- An edge of `H` outside `G` takes its head from `o₂`. -/
+/-- An edge of {lean}`H` outside {lean}`G` takes its head from {lean}`o₂`. -/
 @[simp]
 theorem coe_union_head_of_notMem {e : h.union.edgeSet} (he : e.val ∉ E(G)) (he' : e.val ∈ E(H)) :
     ((o₁.union o₂ h).head e : V) = o₂.head ⟨e, he'⟩ := by
@@ -263,8 +269,8 @@ theorem indegree_restrict_le (o : Orientation G) (h : H ≤ G) (v : H.vertexSet)
   rw [indegree_restrict, indegree_def]
   exact card_le_card fun e he ↦ mem_filter.2 ⟨(mem_filter.1 he).1, (mem_filter.1 he).2.2⟩
 
-/-- If every edge with its head at `v` belongs to the subgraph, restriction does not change the
-indegree of `v`. -/
+/-- If every edge with its head at {lean}`v` belongs to the subgraph, restriction does not change
+the indegree of {lean}`v`. -/
 theorem indegree_restrict_of_forall (o : Orientation G) (h : H ≤ G) (v : H.vertexSet)
     (hv : ∀ e, o.head e = Set.inclusion h.vertexSet_mono v → e.val ∈ E(H)) :
     (o.restrict h).indegree v = o.indegree (Set.inclusion h.vertexSet_mono v) := by
@@ -323,7 +329,8 @@ theorem outdegree_restrict_deleteEdges_add {F : Set E} [Fintype (G.deleteEdges F
 variable {o₁ : Orientation G} {o₂ : Orientation H} {h : G.Compatible H} [Fintype h.union.edgeSet]
 
 omit [Fintype H.edgeSet] in
-/-- At a vertex of `G` outside `H`, the combined orientation has the indegree given by `o₁`. -/
+/-- At a vertex of {lean}`G` outside {lean}`H`, the combined orientation has the indegree given by
+{lean}`o₁`. -/
 theorem indegree_union_left (v : G.vertexSet) (hv : v.val ∉ V(H)) :
     (o₁.union o₂ h).indegree (Set.inclusion h.left_le_union.vertexSet_mono v) = o₁.indegree v := by
   have hv' (e) (he : (o₁.union o₂ h).head e = Set.inclusion h.left_le_union.vertexSet_mono v) :
@@ -335,7 +342,8 @@ theorem indegree_union_left (v : G.vertexSet) (hv : v.val ∉ V(H)) :
   rw [← (o₁.union o₂ h).indegree_restrict_of_forall h.left_le_union v hv', restrict_union_left]
 
 omit [Fintype G.edgeSet] in
-/-- At a vertex of `H` outside `G`, the combined orientation has the indegree given by `o₂`. -/
+/-- At a vertex of {lean}`H` outside {lean}`G`, the combined orientation has the indegree given by
+{lean}`o₂`. -/
 theorem indegree_union_right (v : H.vertexSet) (hv : v.val ∉ V(G)) :
     (o₁.union o₂ h).indegree (Set.inclusion h.right_le_union.vertexSet_mono v) =
       o₂.indegree v := by
@@ -359,14 +367,16 @@ theorem indegree_union_right (v : H.vertexSet) (hv : v.val ∉ V(G)) :
   · simp [Subtype.ext_iff, heG]
 
 omit [Fintype H.edgeSet] in
-/-- At a vertex of `G` outside `H`, the combined orientation has the outdegree given by `o₁`. -/
+/-- At a vertex of {lean}`G` outside {lean}`H`, the combined orientation has the outdegree given by
+{lean}`o₁`. -/
 theorem outdegree_union_left (v : G.vertexSet) (hv : v.val ∉ V(H)) :
     (o₁.union o₂ h).outdegree (Set.inclusion h.left_le_union.vertexSet_mono v) =
       o₁.outdegree v := by
   rw [← indegree_reverse, ← indegree_reverse, reverse_union, indegree_union_left v hv]
 
 omit [Fintype G.edgeSet] in
-/-- At a vertex of `H` outside `G`, the combined orientation has the outdegree given by `o₂`. -/
+/-- At a vertex of {lean}`H` outside {lean}`G`, the combined orientation has the outdegree given by
+{lean}`o₂`. -/
 theorem outdegree_union_right (v : H.vertexSet) (hv : v.val ∉ V(G)) :
     (o₁.union o₂ h).outdegree (Set.inclusion h.right_le_union.vertexSet_mono v) =
       o₂.outdegree v := by

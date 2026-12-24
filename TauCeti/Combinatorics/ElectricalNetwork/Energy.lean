@@ -10,64 +10,69 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.Combinatorics.WeightedGraph.Cut
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet energy and Dirichlet's principle
 
-The Dirichlet energy of a potential `f` on a network with conductances `c` is
-`E(f) = ½ ∑ x, ∑ y, c x y * (f x - f y) ^ 2`, the energy dissipated by the currents that `f`
-drives through the edges. Each edge appears twice in the double sum, which the factor `½`
-compensates, and a loop contributes nothing. The energy is the quadratic form of the Laplacian,
-`E(f) = f ⬝ᵥ L f`, by Green's identity.
+The Dirichlet energy of a potential $`f` on a network with conductances $`c` is
+$`E(f) = \frac{1}{2} \sum_{x} \sum_{y} c(x, y) (f(x) - f(y))^2`, the energy dissipated by the
+currents that $`f` drives through the edges. Each edge appears twice in the double sum, which the
+factor $`\frac{1}{2}` compensates, and a loop contributes nothing. The energy is the quadratic form
+of the Laplacian, $`E(f) = f \cdot L f`, by Green's identity.
 
-A potential `u` harmonic away from a set `B` of vertices is orthogonal, for this quadratic form, to
-every potential vanishing on `B`. So the energy of a potential `f` that agrees with `u` on `B`
-splits as `E(f) = E(u) + E(f - u)`, and the harmonic extension of boundary values minimizes the
-energy among all potentials with those boundary values. No connectivity is needed for this.
+A potential $`u` harmonic away from a set $`B` of vertices is orthogonal, for this quadratic form,
+to every potential vanishing on $`B`. So the energy of a potential $`f` that agrees with $`u` on
+$`B` splits as $`E(f) = E(u) + E(f - u)`, and the harmonic extension of boundary values minimizes
+the energy among all potentials with those boundary values. No connectivity is needed for this.
 
-On a preconnected network and for `a ≠ z`, the harmonic potential equal to `1` at `a` and `0` at
-`z` is `v / R(a ↔ z)`, where `v` is the voltage of a unit current from `a` to `z`, and its energy is
-`1 / R(a ↔ z)`. This is **Dirichlet's principle**: the effective conductance `1 / R(a ↔ z)` is the
-least energy of a potential equal to `1` at `a` and `0` at `z`, and `v / R(a ↔ z)` is the only
-potential attaining it. It is the variational description of effective resistance from which
-monotonicity in the conductances follows.
+On a preconnected network and for $`a \ne z`, the harmonic potential equal to $`1` at $`a` and $`0`
+at $`z` is $`v / R(a \leftrightarrow z)`, where $`v` is the voltage of a unit current from $`a` to
+$`z`, and its energy is $`1 / R(a \leftrightarrow z)`. This is *Dirichlet's principle*: the
+effective conductance $`1 / R(a \leftrightarrow z)` is the least energy of a potential equal to $`1`
+at $`a` and $`0` at $`z`, and $`v / R(a \leftrightarrow z)` is the only potential attaining it. It
+is the variational description of effective resistance from which monotonicity in the conductances
+follows.
 
 ## Main definitions
 
-* `TauCeti.ElectricalNetwork.dirichletEnergy`: the Dirichlet energy
-  `½ ∑ x, ∑ y, c x y * (f x - f y) ^ 2` of a potential.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy`: the Dirichlet energy
+  $`\frac{1}{2} \sum_{x} \sum_{y} c(x, y) (f(x) - f(y))^2` of a potential.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.dotProduct_laplacian_mulVec`: Green's identity for the Laplacian of
-  a network, and `TauCeti.ElectricalNetwork.dirichletEnergy_eq_dotProduct`: the energy is the
-  quadratic form of the Laplacian.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_indicator`: the energy of the indicator of a set of
-  vertices is the weight `TauCeti.WeightedGraph.cutWeight` of its cut.
-* `TauCeti.ElectricalNetwork.posSemidef_laplacian`: the Laplacian is positive semidefinite.
-* `TauCeti.ElectricalNetwork.posDef_groundedLaplacian_iff`: the grounded Laplacian is positive
-  definite exactly when the network is connected.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_eq_zero_iff`: a potential has zero energy exactly
-  when it is constant along every edge.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_le_of_cond_le`: the energy of a potential does not
-  decrease when the conductances increase.
-* `TauCeti.ElectricalNetwork.reachable_of_forall_dirichletEnergy_eq_zero`: if the potentials of
-  zero energy for `N` have zero energy for `N'`, then reachability in `N'` implies reachability in
-  `N`.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_eq_add_dirichletEnergy_sub` and
-  `TauCeti.ElectricalNetwork.dirichletEnergy_le_of_harmonicAt`: the energy of a potential splits
-  over a harmonic potential with the same boundary values, which therefore has least energy.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_voltage`: the energy of the unit-current voltage is
-  the effective resistance.
-* `TauCeti.ElectricalNetwork.isLeast_dirichletEnergy`: **Dirichlet's principle**, the least energy
-  of a potential equal to `1` at `a` and `0` at `z` is `1 / R(a ↔ z)`.
-* `TauCeti.ElectricalNetwork.dirichletEnergy_eq_inv_effResistance_iff`: the minimizer is unique.
+* {forward}`TauCeti.ElectricalNetwork.dotProduct_laplacian_mulVec`: Green's identity for the
+  Laplacian of a network, and {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_eq_dotProduct`:
+  the energy is the quadratic form of the Laplacian.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_indicator`: the energy of the indicator of a
+  set of vertices is the weight {name}`TauCeti.WeightedGraph.cutWeight` of its cut.
+* {forward}`TauCeti.ElectricalNetwork.posSemidef_laplacian`: the Laplacian is positive semidefinite.
+* {forward}`TauCeti.ElectricalNetwork.posDef_groundedLaplacian_iff`: the grounded Laplacian is
+  positive definite exactly when the network is connected.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_eq_zero_iff`: a potential has zero energy
+  exactly when it is constant along every edge.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_le_of_cond_le`: the energy of a potential does
+  not decrease when the conductances increase.
+* {forward}`TauCeti.ElectricalNetwork.reachable_of_forall_dirichletEnergy_eq_zero`: if the
+  potentials of zero energy for $`N` have zero energy for $`N'`, then reachability in $`N'` implies
+  reachability in $`N`.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_eq_add_dirichletEnergy_sub` and
+  {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_le_of_harmonicAt`: the energy of a potential
+  splits over a harmonic potential with the same boundary values, which therefore has least energy.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_voltage`: the energy of the unit-current
+  voltage is the effective resistance.
+* {forward}`TauCeti.ElectricalNetwork.isLeast_dirichletEnergy`: *Dirichlet's principle*, the least
+  energy of a potential equal to $`1` at $`a` and $`0` at $`z` is $`1 / R(a \leftrightarrow z)`.
+* {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_eq_inv_effResistance_iff`: the minimizer is
+  unique.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Exercise 9.9 (a).
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.4 and Exercise 2.13.
 -/
 
@@ -81,9 +86,9 @@ variable {V : Type*} [Fintype V] (N : ElectricalNetwork V) {f u : V → ℝ} {a 
 
 /-! ### The Dirichlet energy -/
 
-/-- The Dirichlet energy `½ ∑ x, ∑ y, c x y * (f x - f y) ^ 2` of a potential `f`: the energy
-dissipated by the currents `f` drives through the edges. Each edge appears twice in the double sum
-and a loop contributes nothing. -/
+/-- The Dirichlet energy $`\frac{1}{2} \sum_{x} \sum_{y} c(x, y) (f(x) - f(y))^2` of a potential
+{lean}`f`: the energy dissipated by the currents {lean}`f` drives through the edges. Each edge
+appears twice in the double sum and a loop contributes nothing. -/
 noncomputable def dirichletEnergy (f : V → ℝ) : ℝ :=
   (∑ x, ∑ y, N.cond x y * (f x - f y) ^ 2) / 2
 
@@ -106,7 +111,7 @@ theorem dirichletEnergy_const (c : ℝ) : N.dirichletEnergy (fun _ => c) = 0 := 
 theorem dirichletEnergy_zero : N.dirichletEnergy 0 = 0 :=
   N.dirichletEnergy_const 0
 
-/-- The energy is quadratic: scaling a potential by `c` scales its energy by `c ^ 2`. -/
+/-- The energy is quadratic: scaling a potential by {lean}`c` scales its energy by $`c^2`. -/
 @[simp]
 theorem dirichletEnergy_smul (c : ℝ) (f : V → ℝ) :
     N.dirichletEnergy (c • f) = c ^ 2 * N.dirichletEnergy f := by
@@ -153,8 +158,8 @@ theorem dirichletEnergy_eq_zero_iff_of_preconnected (hN : N.graph.Preconnected) 
   | nil => rfl
   | cons hxy _ ih => exact (h _ _ hxy).trans ih
 
-/-- If every potential of zero energy in `N` has zero energy in `N'`, then two vertices joined by
-a walk in the graph of `N'` are joined by a walk in the graph of `N`. -/
+/-- If every potential of zero energy in {lean}`N` has zero energy in {lean}`N'`, then two vertices
+joined by a walk in the graph of {lean}`N'` are joined by a walk in the graph of {lean}`N`. -/
 theorem reachable_of_forall_dirichletEnergy_eq_zero {N' : ElectricalNetwork V}
     (h : ∀ f, N.dirichletEnergy f = 0 → N'.dirichletEnergy f = 0) {x y : V}
     (hxy : N'.graph.Reachable x y) : N.graph.Reachable x y := by
@@ -178,7 +183,7 @@ section Laplacian
 
 variable [DecidableEq V]
 
-/-- **Green's identity**: the Laplacian pairing of two potentials is half the conductance-weighted
+/-- *Green's identity*: the Laplacian pairing of two potentials is half the conductance-weighted
 sum of the products of their differences. -/
 theorem dotProduct_laplacian_mulVec (f g : V → ℝ) :
     f ⬝ᵥ (N.laplacian *ᵥ g) = (∑ x, ∑ y, N.cond x y * (f x - f y) * (g x - g y)) / 2 := by
@@ -191,8 +196,8 @@ theorem dirichletEnergy_eq_dotProduct (f : V → ℝ) :
     N.dirichletEnergy f = f ⬝ᵥ (N.laplacian *ᵥ f) := by
   simp only [dotProduct_laplacian_mulVec, dirichletEnergy_def, sq, mul_assoc]
 
-/-- The Dirichlet energy of the indicator of a set `S` of vertices is the weight
-`∑ x ∈ S, ∑ y ∉ S, c x y` of the cut between `S` and its complement. -/
+/-- The Dirichlet energy of the indicator of a set {lean}`S` of vertices is the weight
+$`\sum_{x \in S} \sum_{y \notin S} c(x, y)` of the cut between {lean}`S` and its complement. -/
 theorem dirichletEnergy_indicator (S : Finset V) :
     N.dirichletEnergy (fun x => if x ∈ S then 1 else 0) =
       WeightedGraph.cutWeight (of N.cond) S := by
@@ -238,9 +243,9 @@ end Laplacian
 
 /-! ### Harmonic potentials minimize the energy -/
 
-/-- **Pythagoras for the Dirichlet energy**: if `u` is harmonic at every vertex outside `B` and `f`
-agrees with `u` on `B`, then the energy of `f` is the energy of `u` plus the energy of `f - u`. No
-connectivity is assumed. -/
+/-- *Pythagoras for the Dirichlet energy*: if {lean}`u` is harmonic at every vertex outside
+{lean}`B` and {lean}`f` agrees with {lean}`u` on {lean}`B`, then the energy of {lean}`f` is the
+energy of {lean}`u` plus the energy of $`f - u`. No connectivity is assumed. -/
 theorem dirichletEnergy_eq_add_dirichletEnergy_sub {B : Set V} (hu : ∀ x ∉ B, N.HarmonicAt u x)
     (hf : Set.EqOn f u B) :
     N.dirichletEnergy f = N.dirichletEnergy u + N.dirichletEnergy (f - u) := by
@@ -254,8 +259,9 @@ theorem dirichletEnergy_eq_add_dirichletEnergy_sub {B : Set V} (hu : ∀ x ∉ B
     · simp [(N.harmonicAt_iff_laplacian_mulVec_apply_eq_zero.1 (hu x hx))]
   simpa [hcross] using N.dirichletEnergy_add u (f - u)
 
-/-- **Dirichlet's principle**, general form: a potential harmonic at every vertex outside `B` has
-the least energy among the potentials with the same values on `B`. No connectivity is assumed. -/
+/-- *Dirichlet's principle*, general form: a potential harmonic at every vertex outside {lean}`B`
+has the least energy among the potentials with the same values on {lean}`B`. No connectivity is
+assumed. -/
 theorem dirichletEnergy_le_of_harmonicAt {B : Set V} (hu : ∀ x ∉ B, N.HarmonicAt u x)
     (hf : Set.EqOn f u B) : N.dirichletEnergy u ≤ N.dirichletEnergy f := by
   rw [N.dirichletEnergy_eq_add_dirichletEnergy_sub hu hf]
@@ -267,9 +273,9 @@ section Voltage
 
 variable [DecidableEq V]
 
-/-- The energy of the voltage of a unit current from `a` to `z` is the effective resistance
-`R(a ↔ z)`. This holds on every network, through the junk values `0` of both sides when `a = z`
-or the network is disconnected. -/
+/-- The energy of the voltage of a unit current from {lean}`a` to {lean}`z` is the effective
+resistance $`R(a \leftrightarrow z)`. This holds on every network, through the junk values $`0` of
+both sides when $`a = z` or the network is disconnected. -/
 @[simp]
 theorem dirichletEnergy_voltage (a z : V) :
     N.dirichletEnergy (N.voltage a z) = N.effResistance a z := by
@@ -289,15 +295,17 @@ theorem dirichletEnergy_voltage (a z : V) :
     · simp [N.laplacian_mulVec_voltage_apply hN.preconnected hxz, hxa]
   · simp
 
-/-- The potential `v / R(a ↔ z)`, for the voltage `v` of a unit current from `a` to `z`, has energy
-`1 / R(a ↔ z)`. This holds on every network, through junk values when `R(a ↔ z) = 0`. -/
+/-- The potential $`v / R(a \leftrightarrow z)`, for the voltage $`v` of a unit current from
+{lean}`a` to {lean}`z`, has energy $`1 / R(a \leftrightarrow z)`. This holds on every network,
+through junk values when $`R(a \leftrightarrow z) = 0`. -/
 theorem dirichletEnergy_inv_effResistance_smul_voltage (a z : V) :
     N.dirichletEnergy ((N.effResistance a z)⁻¹ • N.voltage a z) = (N.effResistance a z)⁻¹ := by
   rw [dirichletEnergy_smul, dirichletEnergy_voltage, sq]
   simpa using mul_self_mul_inv (N.effResistance a z)⁻¹
 
-/-- On a preconnected network and for `a ≠ z`, a potential equal to `1` at `a` and `0` at `z`
-agrees on `{a, z}` with the harmonic potential `v / R(a ↔ z)`. -/
+/-- On a preconnected network and for $`a \ne z`, a potential equal to $`1` at {lean}`a` and $`0` at
+{lean}`z` agrees on {lean}`({a, z} : Set V)` with the harmonic potential
+$`v / R(a \leftrightarrow z)`. -/
 private theorem eqOn_inv_effResistance_smul_voltage (hN : N.graph.Preconnected) (ha : a ≠ z)
     (hfa : f a = 1) (hfz : f z = 0) :
     Set.EqOn f ((N.effResistance a z)⁻¹ • N.voltage a z) {a, z} := by
@@ -305,9 +313,9 @@ private theorem eqOn_inv_effResistance_smul_voltage (hN : N.graph.Preconnected) 
   · simp [hfa, ← effResistance_def, (N.effResistance_pos hN ha).ne']
   · simp [hfz]
 
-/-- **Dirichlet's principle**: on a preconnected network and for `a ≠ z`, the least Dirichlet
-energy of a potential equal to `1` at `a` and `0` at `z` is the effective conductance
-`1 / R(a ↔ z)`. -/
+/-- *Dirichlet's principle*: on a preconnected network and for $`a \ne z`, the least Dirichlet
+energy of a potential equal to $`1` at {lean}`a` and $`0` at {lean}`z` is the effective conductance
+$`1 / R(a \leftrightarrow z)`. -/
 theorem isLeast_dirichletEnergy (hN : N.graph.Preconnected) (ha : a ≠ z) :
     IsLeast (N.dirichletEnergy '' {f | f a = 1 ∧ f z = 0}) (N.effResistance a z)⁻¹ := by
   have hu (x : V) (hx : x ∉ ({a, z} : Set V)) :=
@@ -319,9 +327,10 @@ theorem isLeast_dirichletEnergy (hN : N.graph.Preconnected) (ha : a ≠ z) :
     exact N.dirichletEnergy_le_of_harmonicAt hu
       (N.eqOn_inv_effResistance_smul_voltage hN ha hfa hfz)
 
-/-- The minimizer in Dirichlet's principle is unique: on a preconnected network and for `a ≠ z`,
-a potential equal to `1` at `a` and `0` at `z` has energy `1 / R(a ↔ z)` exactly when it is
-`v / R(a ↔ z)`, for the voltage `v` of a unit current from `a` to `z`. -/
+/-- The minimizer in Dirichlet's principle is unique: on a preconnected network and for $`a \ne z`,
+a potential equal to $`1` at {lean}`a` and $`0` at {lean}`z` has energy
+$`1 / R(a \leftrightarrow z)` exactly when it is $`v / R(a \leftrightarrow z)`, for the voltage $`v`
+of a unit current from {lean}`a` to {lean}`z`. -/
 theorem dirichletEnergy_eq_inv_effResistance_iff (hN : N.graph.Preconnected) (ha : a ≠ z)
     (hfa : f a = 1) (hfz : f z = 0) :
     N.dirichletEnergy f = (N.effResistance a z)⁻¹ ↔

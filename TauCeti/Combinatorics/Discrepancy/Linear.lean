@@ -11,49 +11,55 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.Order.Floor.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear discrepancy of a real matrix
 
-Let `A` be a real matrix with rows indexed by `ι` and columns by `V`, and let a colouring be a map
-`x : V → ℤˣ`. For finite `ι` and `V`, the linear discrepancy
-of `A` is the largest, over weight vectors `w ∈ [-1, 1]^V`, of the least sup-norm `‖A (x - w)‖∞`
-over colourings `x`: it measures how well every vector of weights can be rounded to a vector of
-signs. The definition uses real suprema, so this description needs bounded families: for
-infinite `ι`, an unbounded supremum over the rows has the value `0`.
+Let $`A` be a real matrix with rows indexed by $`\iota` and columns by $`V`, and let a colouring be
+a map $`x : V \to \mathbb{Z}^x`. For finite $`\iota` and $`V`, the linear discrepancy of $`A` is the
+largest, over weight vectors $`w \in [-1, 1]^V`, of the least sup-norm $`\|A (x - w)\|\infty` over
+colourings $`x`: it measures how well every vector of weights can be rounded to a vector of signs.
+The definition uses real suprema, so this description needs bounded families: for infinite $`\iota`,
+an unbounded supremum over the rows has the value $`0`.
 
 The rounding theorem says that linear discrepancy is at most twice hereditary discrepancy. Write
-`h` for the hereditary discrepancy. For two colourings `a` and `b`, the vector `(a + b) / 2` has
-entries in `{-1, 0, 1}`; colouring its zero entries by a colouring of the corresponding column
-submatrix gives a colouring `x` with `‖A (x - (a + b) / 2)‖∞ ≤ h`. An induction on `q` then rounds
-every weight vector with entries in `2^(-q) ℤ ∩ [-1, 1]` with error at most `2 h`, and an
-approximation of an arbitrary weight vector by such vectors gives the bound `2 h` in general.
+$`h` for the hereditary discrepancy. For two colourings $`a` and $`b`, the vector $`(a + b) / 2` has
+entries in $`\{-1, 0, 1\}`; colouring its zero entries by a colouring of the corresponding column
+submatrix gives a colouring $`x` with $`\|A (x - (a + b) / 2)\|\infty \le h`. An induction on $`q`
+then rounds every weight vector with entries in $`2^{-q} \mathbb{Z} \cap [-1, 1]` with error at most
+$`2 h`, and an approximation of an arbitrary weight vector by such vectors gives the bound $`2 h` in
+general.
 
 ## Main definitions
 
-* `Matrix.linearDiscrepancy A`: the linear discrepancy of a real matrix `A`.
+* {forward}`Matrix.linearDiscrepancy` of $`A`: the linear discrepancy of a real matrix $`A`.
 
 ## Main statements
 
-* `Matrix.exists_not_bddAbove_abs_sum_mul_sub`: if some column of `A` is unbounded, then for
-  every `w` some colouring `x` has unbounded row errors `|∑ k, A i k * (x k - w k)|`.
-* `Matrix.linearDiscrepancy_le_two_mul_hereditaryDiscrepancy`: for finitely many columns, the
-  linear discrepancy is at most twice the hereditary discrepancy.
-* `Matrix.linearDiscrepancy_le_iff`: for finitely many rows and columns, the linear discrepancy
-  is at most `c ≥ 0` exactly when every weight vector can be rounded with every row error within
-  `[-c, c]`.
-* `Matrix.exists_int_forall_abs_sum_mul_sub_le_linearDiscrepancy_div_two`: every real vector has
-  an integer approximation with row errors at most half the linear discrepancy.
-* `Matrix.discrepancy_le_linearDiscrepancy`: for finitely many columns, the discrepancy is at
-  most the linear discrepancy.
+* {forward}`Matrix.exists_not_bddAbove_abs_sum_mul_sub`: if some column of $`A` is unbounded, then
+  for every $`w` some colouring $`x` has unbounded row errors
+  $`\left|\sum_{k} A(i, k) (x(k) - w(k))\right|`.
+* {forward}`Matrix.linearDiscrepancy_le_two_mul_hereditaryDiscrepancy`: for finitely many columns,
+  the linear discrepancy is at most twice the hereditary discrepancy.
+* {forward}`Matrix.linearDiscrepancy_le_iff`: for finitely many rows and columns, the linear
+  discrepancy is at most $`c \ge 0` exactly when every weight vector can be rounded with every row
+  error within $`[-c, c]`.
+* {forward}`Matrix.exists_int_forall_abs_sum_mul_sub_le_linearDiscrepancy_div_two`: every real
+  vector has an integer approximation with row errors at most half the linear discrepancy.
+* {forward}`Matrix.discrepancy_le_linearDiscrepancy`: for finitely many columns, the discrepancy is
+  at most the linear discrepancy.
 
 ## References
 
-* L. Lovász, J. Spencer and K. Vesztergombi, *Discrepancy of set-systems and matrices*,
+* L. Lovász, J. Spencer and K. Vesztergombi, _Discrepancy of set-systems and matrices_,
   European J. Combin. 7 (1986), 151-160.
-* N. Bansal and A. Nikolov, *Discrepancy Theory: An Algorithmic and Geometric Perspective*,
-  arXiv:2608.00140v1 (2026), Theorem 1.4 (the `0/1` form `lindisc ≤ herdisc`, equivalent to the
-  `±1` bound with constant `2`).
+* N. Bansal and A. Nikolov, _Discrepancy Theory: An Algorithmic and Geometric Perspective_,
+  arXiv:2608.00140v1 (2026), Theorem 1.4 (the $`0/1` form
+  $`\operatorname{lindisc} \le \operatorname{herdisc}`, equivalent to the $`\pm1` bound with
+  constant $`2`).
 -/
 
 public section
@@ -66,10 +72,11 @@ variable {ι V : Type*}
 
 /-! ### Linear discrepancy -/
 
-/-- The linear discrepancy of a real matrix `A`: the supremum, over weight vectors
-`w ∈ [-1, 1]^V`, of the least, over colourings `x : V → ℤˣ`, of the supremum over the rows `i`
-of `|∑ j, A i j * (x j - w j)|`. The supremum over rows is a real supremum, so it takes its junk
-value `0` for unbounded rows; for finite `ι` this does not happen. -/
+/-- The linear discrepancy of a real matrix {lean}`A`: the supremum, over weight vectors
+$`w \in [-1, 1]^V`, of the least, over colourings $`x : V \to \mathbb{Z}^x`, of the supremum over
+the rows $`i` of $`\left|\sum_{j} A(i, j) (x(j) - w(j))\right|`. The supremum over rows is a real
+supremum, so it takes its junk value $`0` for unbounded rows; for finite {lean}`ι` this does not
+happen. -/
 noncomputable def linearDiscrepancy [Fintype V] (A : Matrix ι V ℝ) : ℝ :=
   ⨆ w : V → Set.Icc (-1 : ℝ) 1, ⨅ x : V → ℤˣ,
     ⨆ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (w j : ℝ))|
@@ -84,20 +91,21 @@ theorem linearDiscrepancy_def [Fintype V] (A : Matrix ι V ℝ) :
 theorem linearDiscrepancy_nonneg [Fintype V] (A : Matrix ι V ℝ) : 0 ≤ A.linearDiscrepancy :=
   Real.iSup_nonneg fun _ ↦ Real.iInf_nonneg fun _ ↦ Real.iSup_nonneg fun _ ↦ abs_nonneg _
 
-/-- A matrix with no rows has linear discrepancy `0`. -/
+/-- A matrix with no rows has linear discrepancy $`0`. -/
 @[simp]
 theorem linearDiscrepancy_of_isEmpty_left [IsEmpty ι] [Fintype V] (A : Matrix ι V ℝ) :
     A.linearDiscrepancy = 0 := by
   simp [linearDiscrepancy_def]
 
-/-- A matrix with no columns has linear discrepancy `0`. -/
+/-- A matrix with no columns has linear discrepancy $`0`. -/
 @[simp]
 theorem linearDiscrepancy_of_isEmpty_right [Fintype V] [IsEmpty V] (A : Matrix ι V ℝ) :
     A.linearDiscrepancy = 0 := by
   simp [linearDiscrepancy_def]
 
-/-- If every weight vector `w ∈ [-1, 1]^V` can be rounded to a colouring `x` with every row of
-`A (x - w)` within `[-c, c]`, where `c ≥ 0`, then the linear discrepancy is at most `c`. -/
+/-- If every weight vector $`w \in [-1, 1]^V` can be rounded to a colouring $`x` with every row of
+$`A(x - w)` within $`[-c, c]`, where $`c \ge 0`, then the linear discrepancy is at most {lean}`c`.
+-/
 theorem linearDiscrepancy_le_of_forall [Fintype V] (A : Matrix ι V ℝ) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ w : V → Set.Icc (-1 : ℝ) 1, ∃ x : V → ℤˣ,
       ∀ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (w j : ℝ))| ≤ c) :
@@ -106,8 +114,10 @@ theorem linearDiscrepancy_le_of_forall [Fintype V] (A : Matrix ι V ℝ) {c : �
   obtain ⟨x, hx⟩ := h w
   exact (Finite.ciInf_le _ x).trans (Real.iSup_le hx hc)
 
-/-- If some column of `A` is unbounded in absolute value, then for every `w : V → ℝ` some
-colouring `x` has unbounded row errors `|∑ k, A i k * (x k - w k)|`. -/
+/-- If some column of {lean}`A` is unbounded in absolute value, then for every
+$`w : V \to \mathbb{R}` some colouring $`x` has unbounded row errors
+$`\left|\sum_{k} A(i, k) (x(k) - w(k))\right|`.
+-/
 theorem exists_not_bddAbove_abs_sum_mul_sub [Fintype V] (A : Matrix ι V ℝ) (w : V → ℝ)
     {j : V} (hj : ¬BddAbove (Set.range fun i ↦ |A i j|)) :
     ∃ x : V → ℤˣ, ¬BddAbove (Set.range fun i ↦ |∑ k, A i k * (((x k : ℤ) : ℝ) - w k)|) := by
@@ -134,8 +144,8 @@ theorem exists_not_bddAbove_abs_sum_mul_sub [Fintype V] (A : Matrix ι V ℝ) (w
 
 /-! ### Rounding: linear discrepancy is at most twice hereditary discrepancy -/
 
-/-- For a matrix with finitely many rows and columns and for two colourings `a` and `b`, some
-colouring `x` keeps every row of `A (x - (a + b) / 2)` within the hereditary discrepancy. -/
+/-- For a matrix with finitely many rows and columns and for two colourings {lean}`a` and {lean}`b`,
+some colouring $`x` keeps every row of $`A(x - (a + b) / 2)` within the hereditary discrepancy. -/
 theorem exists_forall_abs_sum_mul_sub_add_div_two_le_hereditaryDiscrepancy [Finite ι]
     [Fintype V] (A : Matrix ι V ℝ) (a b : V → ℤˣ) :
     ∃ x : V → ℤˣ, ∀ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (((a j : ℤ) : ℝ) + ((b j : ℤ) : ℝ)) / 2)|
@@ -157,8 +167,8 @@ theorem exists_forall_abs_sum_mul_sub_add_div_two_le_hereditaryDiscrepancy [Fini
   rw [Finset.sum_congr rfl fun j _ ↦ hterm j, ← Finset.sum_filter]
   exact hy i
 
-/-- Rounding of weights in `{-1, 0, 1}`: if `m : V → ℤ` has `|m j| ≤ 1` for every `j`, then
-some colouring `x` keeps every row of `A (x - m)` within the hereditary discrepancy. -/
+/-- Rounding of weights in $`\{-1, 0, 1\}`: if $`m : V \to \mathbb{Z}` has $`|m j| \le 1` for every
+$`j`, then some colouring $`x` keeps every row of $`A(x - m)` within the hereditary discrepancy. -/
 private theorem exists_forall_abs_sum_mul_sub_le_hereditaryDiscrepancy_of_abs_le_one [Finite ι]
     [Fintype V] (A : Matrix ι V ℝ) (m : V → ℤ) (hm : ∀ j, |m j| ≤ 1) :
     ∃ x : V → ℤˣ, ∀ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (m j : ℝ))|
@@ -180,8 +190,8 @@ private theorem exists_forall_abs_sum_mul_sub_le_hereditaryDiscrepancy_of_abs_le
   simp only [hm']
   exact hx i
 
-/-- Dyadic rounding: if `m : V → ℤ` has `|m j| ≤ 2 ^ q` for every `j`, then some colouring `x`
-keeps every row of `A (x - m / 2 ^ q)` within twice the hereditary discrepancy. -/
+/-- Dyadic rounding: if $`m : V \to \mathbb{Z}` has $`|m j| \le 2^q` for every $`j`, then some
+colouring $`x` keeps every row of $`A (x - m / 2^q)` within twice the hereditary discrepancy. -/
 private theorem exists_forall_abs_sum_mul_sub_div_two_pow_le [Finite ι] [Fintype V]
     (A : Matrix ι V ℝ) (q : ℕ) (m : V → ℤ) (hm : ∀ j, |m j| ≤ 2 ^ q) :
     ∃ x : V → ℤˣ, ∀ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (m j : ℝ) / 2 ^ q)|
@@ -227,9 +237,9 @@ private theorem exists_forall_abs_sum_mul_sub_div_two_pow_le [Finite ι] [Fintyp
         exacts [hx i, hx' i]
       _ = 2 * A.hereditaryDiscrepancy := by ring
 
-/-- For a matrix with finitely many rows and columns, every weight vector `w ∈ [-1, 1]^V` can be
-rounded to a colouring `x` with every row of `A (x - w)` within
-`2 * hereditaryDiscrepancy A + ε`, for every `ε > 0`. -/
+/-- For a matrix with finitely many rows and columns, every weight vector $`w \in [-1, 1]^V` can be
+rounded to a colouring $`x` with every row of $`A(x - w)` within
+{lean}`2 * hereditaryDiscrepancy A + ε`, for every $`\varepsilon > 0`. -/
 private theorem exists_forall_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy_add [Finite ι]
     [Fintype V] (A : Matrix ι V ℝ) {w : V → ℝ} (hw : ∀ j, w j ∈ Set.Icc (-1 : ℝ) 1) {ε : ℝ}
     (hε : 0 < ε) :
@@ -264,9 +274,9 @@ private theorem exists_forall_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy_a
     _ ≤ 2 * A.hereditaryDiscrepancy + ε := add_le_add (hx i)
         (((Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ ↦ hterm j)).trans hrow)
 
-/-- For a matrix with finitely many columns and for every weight vector `w ∈ [-1, 1]^V`, the
-least supremum of the row errors `|∑ j, A i j * (x j - w j)|` over colourings `x` is at most
-twice the hereditary discrepancy. -/
+/-- For a matrix with finitely many columns and for every weight vector $`w \in [-1, 1]^V`, the
+least supremum of the row errors $`\left|\sum_{j} A(i, j) (x(j) - w(j))\right|` over colourings $`x`
+is at most twice the hereditary discrepancy. -/
 private theorem iInf_iSup_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy [Fintype V]
     (A : Matrix ι V ℝ) (w : V → Set.Icc (-1 : ℝ) 1) :
     ⨅ x : V → ℤˣ, ⨆ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (w j : ℝ))|
@@ -301,22 +311,22 @@ private theorem iInf_iSup_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy [Fint
     positivity
 
 /-- For a matrix with finitely many columns, the least row errors over colourings, as a function
-of the weight vector `w ∈ [-1, 1]^V`, are bounded above. -/
+of the weight vector $`w \in [-1, 1]^V`, are bounded above. -/
 private theorem bddAbove_range_iInf_iSup_abs_sum_mul_sub [Fintype V] (A : Matrix ι V ℝ) :
     BddAbove (Set.range fun w : V → Set.Icc (-1 : ℝ) 1 ↦
       ⨅ x : V → ℤˣ, ⨆ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (w j : ℝ))|) :=
   ⟨2 * A.hereditaryDiscrepancy, Set.forall_mem_range.2
     A.iInf_iSup_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy⟩
 
-/-- **Rounding theorem** (Lovász, Spencer and Vesztergombi): the linear discrepancy of a real
+/-- *Rounding theorem* (Lovász, Spencer and Vesztergombi): the linear discrepancy of a real
 matrix with finitely many columns is at most twice its hereditary discrepancy. -/
 theorem linearDiscrepancy_le_two_mul_hereditaryDiscrepancy [Fintype V]
     (A : Matrix ι V ℝ) : A.linearDiscrepancy ≤ 2 * A.hereditaryDiscrepancy :=
   Real.iSup_le A.iInf_iSup_abs_sum_mul_sub_le_two_mul_hereditaryDiscrepancy
     (mul_nonneg zero_le_two A.hereditaryDiscrepancy_nonneg)
 
-/-- For a matrix with finitely many rows and columns, every weight vector `w ∈ [-1, 1]^V` can be
-rounded to a colouring `x` with every row of `A (x - w)` within the linear discrepancy. -/
+/-- For a matrix with finitely many rows and columns, every weight vector $`w \in [-1, 1]^V` can be
+rounded to a colouring $`x` with every row of $`A(x - w)` within the linear discrepancy. -/
 theorem exists_forall_abs_sum_mul_sub_le_linearDiscrepancy [Finite ι] [Fintype V]
     (A : Matrix ι V ℝ) (w : V → Set.Icc (-1 : ℝ) 1) :
     ∃ x : V → ℤˣ, ∀ i, |∑ j, A i j * (((x j : ℤ) : ℝ) - (w j : ℝ))| ≤ A.linearDiscrepancy := by
@@ -337,9 +347,9 @@ theorem discrepancy_le_linearDiscrepancy [Fintype V] (A : Matrix ι V ℝ) :
   rw [discrepancy_def, linearDiscrepancy_def]
   simpa only [sub_zero] using h
 
-/-- For a matrix with finitely many rows and columns and for `c ≥ 0`, the linear discrepancy is
-at most `c` exactly when every weight vector `w ∈ [-1, 1]^V` can be rounded to a colouring `x`
-with every row of `A (x - w)` within `[-c, c]`. -/
+/-- For a matrix with finitely many rows and columns and for $`c \ge 0`, the linear discrepancy is
+at most {lean}`c` exactly when every weight vector $`w \in [-1, 1]^V` can be rounded to a colouring
+$`x` with every row of $`A(x - w)` within $`[-c, c]`. -/
 theorem linearDiscrepancy_le_iff [Finite ι] [Fintype V] (A : Matrix ι V ℝ) {c : ℝ}
     (hc : 0 ≤ c) :
     A.linearDiscrepancy ≤ c ↔ ∀ w : V → Set.Icc (-1 : ℝ) 1, ∃ x : V → ℤˣ,

@@ -8,64 +8,68 @@ module
 public import Mathlib.Data.List.Intervals
 public import TauCeti.Combinatorics.Enumerative.LoopWord
 public import TauCeti.Combinatorics.Enumerative.SuccessorArray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excursion process of a sequence
 
-Fix a state `a` of a sequence `x : ℕ → α`.  Its `k`-th excursion from `a` is the finite
-list of values strictly between the `k`-th and `(k + 1)`-st visits to `a`.  This file defines that
-list as `TauCeti.excursion x a k` and packages the first `m` excursions as
-`TauCeti.excursionPrefix x a m`.
+Fix a state $`a` of a sequence $`x : \mathbb{N} \to \alpha`. Its $`k`-th excursion from $`a` is the
+finite list of values strictly between the $`k`-th and $`(k + 1)`-st visits to $`a`. This file
+defines that list as {forward_lean}`TauCeti.excursion x a k` and packages the first $`m` excursions
+as {forward_lean}`TauCeti.excursionPrefix x a m`.
 
-When the `m`-th visit exists, the visit times through `m` are genuine and strictly increasing.
-The main reconstruction theorem then says that spelling out the first `m` excursions with
-`TauCeti.loopPath` recovers exactly the segment of `x` between its zeroth and `m`-th visits:
+When the $`m`-th visit exists, the visit times through $`m` are genuine and strictly increasing.
+The main reconstruction theorem then says that spelling out the first $`m` excursions with
+{name}`TauCeti.loopPath` recovers exactly the segment of $`x` between its zeroth and $`m`-th visits:
 
-```text
-loopPath a (excursionPrefix x a m)
-  = (List.Ico (visitTime x a 0) (visitTime x a m + 1)).map x.
-```
+$$`\operatorname{loopPath}(a, \operatorname{excursionPrefix}(x, a, m))
+  = \operatorname{map}(x, \operatorname{Ico}(\operatorname{visitTime}(x, a, 0),
+    \operatorname{visitTime}(x, a, m) + 1)).`
 
-In particular this applies whenever `x` visits `a` infinitely often, and if `x 0 = a`, the result
-is the initial path segment through its `m`-th return to `a`.  Read as an equivalence
-(`TauCeti.eqOn_loopPathAt_iff_excursionPrefix_eq`), this is the combinatorial bridge from the finite
-excursion-reordering theorem in `TauCeti.Probability.Exchangeability.Excursion` to the
-exchangeability of the excursion process of a recurrent Markov exchangeable path, which is proved
-in `TauCeti.Probability.Exchangeability.Recurrence.Excursion`: a prescribed list of first
-excursions is nothing but a prescribed finite path.
+In particular this applies whenever $`x` visits $`a` infinitely often, and if $`x(0) = a`, the
+result is the initial path segment through its $`m`-th return to $`a`. Read as an equivalence
+({forward}`TauCeti.eqOn_loopPathAt_iff_excursionPrefix_eq`), this is the combinatorial bridge from
+the finite excursion-reordering theorem in
+{module -checked}`TauCeti.Probability.Exchangeability.Excursion` to the exchangeability of the
+excursion process of a recurrent Markov exchangeable path, which is proved in
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.Excursion`: a prescribed list of
+first excursions is nothing but a prescribed finite path.
 
 ## Main definitions
 
-* `TauCeti.excursion`: the finite word strictly between two consecutive visits to a state.
-* `TauCeti.excursionPrefix`: the list of the first `m` excursions.
-* `TauCeti.pathOfExcursions`: the sequence spelled out by a base state and an infinite sequence of
-  excursions.
+* {forward}`TauCeti.excursion`: the finite word strictly between two consecutive visits to a state.
+* {forward}`TauCeti.excursionPrefix`: the list of the first $`m` excursions.
+* {forward}`TauCeti.pathOfExcursions`: the sequence spelled out by a base state and an infinite
+  sequence of excursions.
 
 ## Main results
 
-* `TauCeti.not_mem_excursion`: an excursion does not visit its base state.
-* `TauCeti.loopPath_excursionPrefix`: the first excursions reconstruct the corresponding segment
-  of the original sequence.
-* `TauCeti.loopSteps_excursionPrefix`: the number of reconstructed transitions is the difference
-  of the endpoint visit times.
-* `TauCeti.visitCount_loopPathAt`: a loop visits its base state once per excursion.
-* `TauCeti.eqOn_loopPathAt_iff_excursionPrefix_eq`: for a path whose relevant return exists, having
-  prescribed first excursions is the same as spelling out their loop word.
-* `TauCeti.pathOfExcursions_excursion`: a sequence that starts at a state and returns to it
+* {forward}`TauCeti.not_mem_excursion`: an excursion does not visit its base state.
+* {forward}`TauCeti.loopPath_excursionPrefix`: the first excursions reconstruct the corresponding
+  segment of the original sequence.
+* {forward}`TauCeti.loopSteps_excursionPrefix`: the number of reconstructed transitions is the
+  difference of the endpoint visit times.
+* {forward}`TauCeti.visitCount_loopPathAt`: a loop visits its base state once per excursion.
+* {forward}`TauCeti.eqOn_loopPathAt_iff_excursionPrefix_eq`: for a path whose relevant return
+  exists, having prescribed first excursions is the same as spelling out their loop word.
+* {forward}`TauCeti.pathOfExcursions_excursion`: a sequence that starts at a state and returns to it
   infinitely often is rebuilt from its own excursions.
-* `TauCeti.excursion_pathOfExcursions`: conversely, a sequence spelled out by excursions avoiding
-  the base state has exactly those excursions.
-* `TauCeti.infinite_setOf_eq_of_forall_infinite_setOf_excursion_eq`: a sequence that starts at a
-  state, returns to it infinitely often and repeats each of its excursions infinitely often takes
-  each of its values infinitely often.
+* {forward}`TauCeti.excursion_pathOfExcursions`: conversely, a sequence spelled out by excursions
+  avoiding the base state has exactly those excursions.
+* {forward}`TauCeti.infinite_setOf_eq_of_forall_infinite_setOf_excursion_eq`: a sequence that starts
+  at a state, returns to it infinitely often and repeats each of its excursions infinitely often
+  takes each of its values infinitely often.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -78,11 +82,11 @@ variable {α : Type*} {x : ℕ → α} {a : α} {k m : ℕ}
 
 /-! ## Excursions and finite prefixes -/
 
-/-- The `k`-th excursion of `x` from `a`: the finite list of values at the times strictly between
-the `k`-th and `(k + 1)`-st visits to `a`.
+/-- The {lean}`k`-th excursion of {lean}`x` from {lean}`a`: the finite list of values at the times
+strictly between the {lean}`k`-th and $`(k + 1)`-st visits to {lean}`a`.
 
-If either visit does not exist, `visitTime` uses its documented junk value and this interval may
-be empty. -/
+If either visit does not exist, {name}`visitTime` uses its documented junk value and this interval
+may be empty. -/
 def excursion (x : ℕ → α) (a : α) (k : ℕ) : List α :=
   (List.Ico (visitTime x a k + 1) (visitTime x a (k + 1))).map x
 
@@ -92,7 +96,7 @@ theorem excursion_def (x : ℕ → α) (a : α) (k : ℕ) :
       (List.Ico (visitTime x a k + 1) (visitTime x a (k + 1))).map x :=
   (rfl)
 
-/-- The list of the first `m` excursions of `x` from `a`. -/
+/-- The list of the first {lean}`m` excursions of {lean}`x` from {lean}`a`. -/
 def excursionPrefix (x : ℕ → α) (a : α) (m : ℕ) : List (List α) :=
   (List.range m).map (excursion x a)
 
@@ -119,9 +123,9 @@ theorem length_excursionPrefix (x : ℕ → α) (a : α) (m : ℕ) :
 
 /-- Membership in an excursion is membership in the corresponding open interval of times.
 
-Deliberately not `@[simp]`: it would rewrite the left-hand side of the `@[simp]` lemma
-`TauCeti.not_mem_excursion` into an existential that `simp` cannot close, so `simp` would stop
-proving that an excursion avoids its base state. -/
+Deliberately not {attr}`@[simp]`: it would rewrite the left-hand side of the {attr}`@[simp]` lemma
+{forward}`TauCeti.not_mem_excursion` into an existential that {tactic}`simp` cannot close, so
+{tactic}`simp` would stop proving that an excursion avoids its base state. -/
 theorem mem_excursion_iff {b : α} :
     b ∈ excursion x a k ↔
       ∃ n, visitTime x a k < n ∧ n < visitTime x a (k + 1) ∧ x n = b := by
@@ -134,7 +138,7 @@ theorem mem_excursion_iff {b : α} :
   · rintro ⟨n, hnk, hnk1, hxn⟩
     exact List.mem_map.2 ⟨n, List.Ico.mem.2 ⟨by omega, hnk1⟩, hxn⟩
 
-/-- The `k`-th entry of a finite excursion prefix is the `k`-th excursion. -/
+/-- The {lean}`k`-th entry of a finite excursion prefix is the {lean}`k`-th excursion. -/
 @[simp]
 theorem getElem_excursionPrefix (hk : k < m) :
     (excursionPrefix x a m)[k]'(by simpa using hk) = excursion x a k := by
@@ -150,7 +154,7 @@ theorem length_excursion (x : ℕ → α) (a : α) (k : ℕ) :
   omega
 
 /-- An excursion never contains its base state.  This remains true in the finite-visit case,
-where `visitTime` may make the interval empty. -/
+where {name}`visitTime` may make the interval empty. -/
 @[simp]
 theorem not_mem_excursion (x : ℕ → α) (a : α) (k : ℕ) : a ∉ excursion x a k := by
   rw [excursion_def]
@@ -163,7 +167,7 @@ theorem not_mem_excursion (x : ℕ → α) (a : α) (k : ℕ) : a ∉ excursion 
   omega
 
 /-- No excursion of a finite excursion prefix visits the base state, so such a prefix is a
-legitimate argument for `TauCeti.loopPath_injOn`. -/
+legitimate argument for {name}`TauCeti.loopPath_injOn`. -/
 theorem forall_not_mem_excursionPrefix (x : ℕ → α) (a : α) (m : ℕ) :
     ∀ e ∈ excursionPrefix x a m, a ∉ e := by
   intro e he
@@ -171,7 +175,7 @@ theorem forall_not_mem_excursionPrefix (x : ℕ → α) (a : α) (m : ℕ) :
   obtain ⟨k, -, rfl⟩ := List.mem_map.1 he
   exact not_mem_excursion x a k
 
-/-- **A loop visits its base state once per excursion.** Counting the visits a loop makes to its
+/-- *A loop visits its base state once per excursion.* Counting the visits a loop makes to its
 base letter over its whole span counts its excursions, because an excursion never returns there. -/
 theorem visitCount_loopPathAt (a : α) {bs : List (List α)} (havoid : ∀ e ∈ bs, a ∉ e) :
     visitCount (loopPathAt a bs) a (loopSteps bs) = bs.length := by
@@ -218,14 +222,14 @@ theorem loopPath_singleton_excursion
   rw [hIco, List.map_append, List.map_append, List.map_singleton, List.map_singleton, hk, hk1]
   rfl
 
-/-- The infinite-visit form of `loopPath_singleton_excursion`. -/
+/-- The infinite-visit form of {name}`loopPath_singleton_excursion`. -/
 theorem loopPath_singleton_excursion_of_infinite (h : {n | x n = a}.Infinite) (k : ℕ) :
     loopPath a [excursion x a k] =
       (List.Ico (visitTime x a k) (visitTime x a (k + 1) + 1)).map x :=
   loopPath_singleton_excursion (exists_visitCount_of_infinite h (k + 1))
 
-/-- If the `m`-th visit exists, the loop path of the first `m` excursions is the original sequence
-segment from the zeroth through the `m`-th visit to the base state. -/
+/-- If the {lean}`m`-th visit exists, the loop path of the first {lean}`m` excursions is the
+original sequence segment from the zeroth through the {lean}`m`-th visit to the base state. -/
 theorem loopPath_excursionPrefix (h : ∃ n, x n = a ∧ visitCount x a n = m) :
     loopPath a (excursionPrefix x a m) =
       (List.Ico (visitTime x a 0) (visitTime x a m + 1)).map x := by
@@ -251,48 +255,48 @@ theorem loopPath_excursionPrefix (h : ∃ n, x n = a ∧ visitCount x a n = m) :
       rw [hdrop, ← List.map_append,
         List.Ico.append_consecutive hmono (hstep.le.trans (Nat.le_succ _))]
 
-/-- The infinite-visit form of `loopPath_excursionPrefix`. -/
+/-- The infinite-visit form of {name}`loopPath_excursionPrefix`. -/
 theorem loopPath_excursionPrefix_of_infinite (h : {n | x n = a}.Infinite) (m : ℕ) :
     loopPath a (excursionPrefix x a m) =
       (List.Ico (visitTime x a 0) (visitTime x a m + 1)).map x :=
   loopPath_excursionPrefix (exists_visitCount_of_infinite h m)
 
-/-- If the `m`-th visit exists, the first `m` excursions contain exactly the transitions between
-the zeroth and `m`-th visits to the base state. -/
+/-- If the {lean}`m`-th visit exists, the first {lean}`m` excursions contain exactly the transitions
+between the zeroth and {lean}`m`-th visits to the base state. -/
 theorem loopSteps_excursionPrefix (h : ∃ n, x n = a ∧ visitCount x a n = m) :
     loopSteps (excursionPrefix x a m) = visitTime x a m - visitTime x a 0 := by
   have hlen := congrArg List.length (loopPath_excursionPrefix h)
   rw [length_loopPath, List.length_map, List.Ico.length] at hlen
   omega
 
-/-- The infinite-visit form of `loopSteps_excursionPrefix`. -/
+/-- The infinite-visit form of {name}`loopSteps_excursionPrefix`. -/
 theorem loopSteps_excursionPrefix_of_infinite (h : {n | x n = a}.Infinite) (m : ℕ) :
     loopSteps (excursionPrefix x a m) = visitTime x a m - visitTime x a 0 :=
   loopSteps_excursionPrefix (exists_visitCount_of_infinite h m)
 
-/-- If the `m`-th visit exists for a sequence starting at `a`, its first `m` excursions reconstruct
-the initial segment through the `m`-th return. -/
+/-- If the {lean}`m`-th visit exists for a sequence starting at {lean}`a`, its first {lean}`m`
+excursions reconstruct the initial segment through the {lean}`m`-th return. -/
 theorem loopPath_excursionPrefix_of_zero
     (h : ∃ n, x n = a ∧ visitCount x a n = m) (h0 : x 0 = a) :
     loopPath a (excursionPrefix x a m) =
       (List.range (visitTime x a m + 1)).map x := by
   rw [loopPath_excursionPrefix h, visitTime_zero_of_eq h0, List.Ico.zero_bot]
 
-/-- The infinite-visit form of `loopPath_excursionPrefix_of_zero`. -/
+/-- The infinite-visit form of {name}`loopPath_excursionPrefix_of_zero`. -/
 theorem loopPath_excursionPrefix_of_infinite_of_zero
     (h : {n | x n = a}.Infinite) (h0 : x 0 = a) (m : ℕ) :
     loopPath a (excursionPrefix x a m) =
       (List.range (visitTime x a m + 1)).map x :=
   loopPath_excursionPrefix_of_zero (exists_visitCount_of_infinite h m) h0
 
-/-- If the `m`-th visit exists for a sequence starting at `a`, its first `m` excursions have total
-duration equal to the `m`-th return time. -/
+/-- If the {lean}`m`-th visit exists for a sequence starting at {lean}`a`, its first {lean}`m`
+excursions have total duration equal to the {lean}`m`-th return time. -/
 theorem loopSteps_excursionPrefix_of_zero
     (h : ∃ n, x n = a ∧ visitCount x a n = m) (h0 : x 0 = a) :
     loopSteps (excursionPrefix x a m) = visitTime x a m := by
   rw [loopSteps_excursionPrefix h, visitTime_zero_of_eq h0, Nat.sub_zero]
 
-/-- The infinite-visit form of `loopSteps_excursionPrefix_of_zero`. -/
+/-- The infinite-visit form of {name}`loopSteps_excursionPrefix_of_zero`. -/
 theorem loopSteps_excursionPrefix_of_infinite_of_zero
     (h : {n | x n = a}.Infinite) (h0 : x 0 = a) (m : ℕ) :
     loopSteps (excursionPrefix x a m) = visitTime x a m :=
@@ -300,12 +304,13 @@ theorem loopSteps_excursionPrefix_of_infinite_of_zero
 
 /-! ## Excursion prefixes as finite-path events -/
 
-/-- **A returning path has prescribed first excursions exactly when it spells out their loop.**
-For a sequence starting at `a` whose `bs.length`-th return to `a` exists, and a list `bs` of
-excursions avoiding `a`, the following are the same condition:
+/-- *A returning path has prescribed first excursions exactly when it spells out their loop.* For a
+sequence starting at {lean}`a` whose {lean}`bs.length`-th return to {lean}`a` exists, and a list
+{lean}`bs` of excursions avoiding {lean}`a`, the following are the same condition:
 
-* over the span `loopSteps bs` of the loop, the sequence agrees with the loop word of `bs`;
-* the first `bs.length` excursions of the sequence are `bs`.
+* over the span {lean}`loopSteps bs` of the loop, the sequence agrees with the loop word of
+  {lean}`bs`;
+* the first {lean}`bs.length` excursions of the sequence are {lean}`bs`.
 
 This is what turns a finite-dimensional event of the excursion process into a finite-path event of
 the sequence itself, which is the form Markov exchangeability constrains. -/
@@ -337,14 +342,15 @@ theorem eqOn_loopPathAt_iff_excursionPrefix_eq {bs : List (List α)} (havoid : �
 
 /-! ## The sequence spelled out by an infinite sequence of excursions -/
 
-/-- The sequence spelled out by a base state `a` and an infinite sequence `b` of excursions:
+/-- The sequence spelled out by a base state {lean}`a` and an infinite sequence {lean}`b` of
+excursions:
 
-```text
+```
 a, b 0, a, b 1, a, …
 ```
 
-Index `i` is read off the loop word of the first `i + 1` excursions, which already runs for at
-least `i + 1` steps, so the reading never falls off its end. -/
+Index {lean}`i` is read off the loop word of the first $`i + 1` excursions, which already runs for
+at least $`i + 1` steps, so the reading never falls off its end. -/
 def pathOfExcursions (a : α) (b : ℕ → List α) (i : ℕ) : α :=
   loopPathAt a ((List.range (i + 1)).map b) i
 
@@ -363,7 +369,7 @@ private theorem loopPathAt_map_range_eq (a : α) (b : ℕ → List α) {i m m' :
   obtain ⟨cs, hcs⟩ := exists_map_range_append b hm
   rw [hcs, loopPathAt_append_of_le _ _ _ hi]
 
-/-- **A sequence spelled out by excursions is read off any long enough loop word.** The definition
+/-- *A sequence spelled out by excursions is read off any long enough loop word.* The definition
 uses the shortest such word; this is the form the reconstruction theorems below need. -/
 theorem pathOfExcursions_eq_loopPathAt (a : α) (b : ℕ → List α) {i n : ℕ}
     (hi : i ≤ loopSteps ((List.range n).map b)) :
@@ -394,7 +400,7 @@ theorem pathOfExcursions_loopSteps (a : α) (b : ℕ → List α) (n : ℕ) :
     pathOfExcursions a b (loopSteps ((List.range n).map b)) = a := by
   rw [pathOfExcursions_eq_loopPathAt a b le_rfl, loopPathAt_loopSteps]
 
-/-- **A sequence spelled out by excursions returns to its base state infinitely often**, whatever
+/-- *A sequence spelled out by excursions returns to its base state infinitely often*, whatever
 the excursions are. -/
 theorem infinite_setOf_pathOfExcursions_eq (a : α) (b : ℕ → List α) :
     {n | pathOfExcursions a b n = a}.Infinite := by
@@ -407,8 +413,8 @@ theorem infinite_setOf_pathOfExcursions_eq (a : α) (b : ℕ → List α) :
 
 /-! ## The two reconstructions -/
 
-/-- **Excursions rebuild the sequence they came from.** A sequence that starts at `a` and returns
-to it infinitely often is spelled out by its own excursions. -/
+/-- *Excursions rebuild the sequence they came from.* A sequence that starts at {lean}`a` and
+returns to it infinitely often is spelled out by its own excursions. -/
 theorem pathOfExcursions_excursion (h : {n | x n = a}.Infinite) (h0 : x 0 = a) :
     pathOfExcursions a (excursion x a) = x := by
   have hvisit : ∀ n : ℕ, n ≤ visitTime x a n := by
@@ -433,7 +439,7 @@ theorem pathOfExcursions_excursion (h : {n | x n = a}.Infinite) (h0 : x 0 = a) :
   rw [hsteps]
   exact le_trans (Nat.le_succ i) (hvisit (i + 1))
 
-/-- **A sequence spelled out by excursions has the prescribed excursion prefix**, provided the
+/-- *A sequence spelled out by excursions has the prescribed excursion prefix*, provided the
 excursions in that prefix avoid the base state. -/
 @[simp]
 theorem excursionPrefix_pathOfExcursions {b : ℕ → List α} (n : ℕ)
@@ -455,7 +461,7 @@ theorem excursionPrefix_pathOfExcursions {b : ℕ → List α} (n : ℕ)
     (pathOfExcursions_zero a b)).mp heq
   rwa [hlen] at hmain
 
-/-- **Each excursion of a sequence spelled out by excursions is the corresponding one**, provided
+/-- *Each excursion of a sequence spelled out by excursions is the corresponding one*, provided
 that excursion and its predecessors avoid the base state. -/
 @[simp]
 theorem excursion_pathOfExcursions {b : ℕ → List α} (j : ℕ) (havoid : ∀ k ≤ j, a ∉ b k) :
@@ -467,9 +473,10 @@ theorem excursion_pathOfExcursions {b : ℕ → List α} (j : ℕ) (havoid : ∀
 
 /-! ## Recurring excursions -/
 
-/-- **A sequence whose excursions all recur takes each of its values infinitely often.** If `x`
-starts at `a`, returns to `a` infinitely often, and each of its excursions from `a` is repeated by
-infinitely many of its excursions, then `x` takes each of its values infinitely often. -/
+/-- *A sequence whose excursions all recur takes each of its values infinitely often.* If {lean}`x`
+starts at {lean}`a`, returns to {lean}`a` infinitely often, and each of its excursions from
+{lean}`a` is repeated by infinitely many of its excursions, then {lean}`x` takes each of its values
+infinitely often. -/
 theorem infinite_setOf_eq_of_forall_infinite_setOf_excursion_eq (h : {n | x n = a}.Infinite)
     (h0 : x 0 = a) (hexc : ∀ j, {i | excursion x a i = excursion x a j}.Infinite) (k : ℕ) :
     {n | x n = x k}.Infinite := by

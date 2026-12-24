@@ -10,32 +10,37 @@ public import TauCeti.Combinatorics.DecisionTree.Sensitivity
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Huang's theorem on induced subgraphs of the cube
 
-The inputs `x : Fin n → Bool` are the vertices of the cube `{0, 1}ⁿ`, and the neighbours of `x`
-are the inputs `flipBlock x {i}` that differ from `x` in exactly one variable `i`. This file
-proves that a set `H` of more than half of the vertices, that is `2 ^ n < 2 * #H`, contains a
-vertex with at least `√n` neighbours in `H`. For `n = 0` the statement says `0 ≤ 0`.
+The inputs $`x` of type {forward_lean (ns := TauCeti)}`Fin n → Bool` are the vertices of the cube
+$`\{0, 1\}^n`, and the neighbours of $`x` are the inputs
+{forward_lean (ns := TauCeti)}`flipBlock x {i}` that differ from $`x` in exactly one variable $`i`.
+This file proves that a set $`H` of more than half of the vertices, that is $`2^n < 2 \cdot \#H`,
+contains a vertex with at least $`\sqrt{n}` neighbours in $`H`. For $`n = 0` the statement says
+$`0 \le 0`.
 
-The proof uses the signed adjacency operator `A` of the cube on the real functions on the
-inputs, `(A v) x = ∑ i, (-1) ^ #{j < i | x j} * v (flipBlock x {i})`. It satisfies `A² = n`:
-the two paths of length two between inputs that differ in the variables `i < k` carry opposite
-signs. Hence `(A - √n) (A + √n) = 0`, and by rank-nullity the kernels of `A - √n` and of
-`A + √n` have dimensions that add up to at least `2 ^ n`. One of them, `E`, has dimension at
-least `2 ^ (n - 1)`, so `E` contains a nonzero function `v` that vanishes outside `H`. At an input
-`x` where `|v x|` is largest, `x ∈ H` and
-`√n * |v x| = |(A v) x| ≤ #{i | flipBlock x {i} ∈ H} * |v x|`.
+The proof uses the signed adjacency operator $`A` of the cube on the real functions on the inputs,
+$`(A v)(x) = \sum_i (-1)^{\#\{j < i \mid x(j)\}} \cdot v(\operatorname{flipBlock}(x, \{i\}))`. It
+satisfies $`A^2 = n`: the two paths of length two between inputs that differ in the variables
+$`i < k` carry opposite signs. Hence $`(A - \sqrt{n}) (A + \sqrt{n}) = 0`, and by rank-nullity the
+kernels of $`A - \sqrt{n}` and of $`A + \sqrt{n}` have dimensions that add up to at least $`2^n`.
+One of them, $`E`, has dimension at least $`2^{n - 1}`, so $`E` contains a nonzero function $`v`
+that vanishes outside $`H`. At an input $`x` where $`|v(x)|` is largest, $`x \in H` and
+$`\sqrt{n} \cdot |v(x)| = |(A v)(x)| \le \#\{i \mid \operatorname{flipBlock}(x, \{i\}) \in H\} \cdot |v(x)|`.
 
 ## Main statements
 
-* `TauCeti.exists_sqrt_le_card_flipBlock_mem`: a set of more than half of the inputs contains an
-  input with at least `√n` neighbours in the set.
+* {forward}`TauCeti.exists_sqrt_le_card_flipBlock_mem`: a set of more than half of the inputs
+  contains an input with at least $`\sqrt{n}` neighbours in the set.
 
 ## References
 
-* Hao Huang, *Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture*,
+* Hao Huang, _Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture_,
   Annals of Mathematics 190 (2019), 949–955; arXiv:1907.00847, version 1, Theorem 1.1 (p. 1)
   and Lemma 2.2 (p. 3), whose recursive matrices are the operator here up to the order of the
   coordinates.
@@ -49,29 +54,30 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The sign `(-1) ^ #{j < i | x j}` of the edge between `x` and its neighbour in direction `i`
-in the signed adjacency operator of the cube, as a product of the spins `spin x j` for `j < i`. -/
+/-- The sign {lean}`(-1) ^ #{j < i | x j}` of the edge between {lean}`x` and its neighbour in
+direction {lean}`i` in the signed adjacency operator of the cube, as a product of the spins
+{forward_lean}`spin x j` for $`j < i`. -/
 private noncomputable def cubeSign (i : Fin n) (x : Fin n → Bool) : ℝ :=
   ∏ j ∈ Iio i, spin x j
 
-/-- The square of a cube sign is `1`. -/
+/-- The square of a cube sign is $`1`. -/
 private theorem cubeSign_mul_self (i : Fin n) (x : Fin n → Bool) :
     cubeSign i x * cubeSign i x = 1 := by
   rw [cubeSign, ← prod_mul_distrib]
   exact prod_eq_one fun j _ ↦ spin_mul_spin x j
 
-/-- A cube sign has absolute value `1`. -/
+/-- A cube sign has absolute value $`1`. -/
 private theorem abs_cubeSign (i : Fin n) (x : Fin n → Bool) : |cubeSign i x| = 1 := by
   rw [cubeSign, abs_prod]
   exact prod_eq_one fun j _ ↦ abs_spin x j
 
-/-- Flipping a variable `i ≥ k` does not change the sign in direction `k`. -/
+/-- Flipping a variable $`i \ge k` does not change the sign in direction {lean}`k`. -/
 private theorem cubeSign_bitFlip_of_le {i k : Fin n} (h : k ≤ i) (x : Fin n → Bool) :
     cubeSign k (bitFlip i x) = cubeSign k x :=
   prod_congr rfl fun j hj ↦ by
     rw [spin_bitFlip_of_ne ((mem_Iio.1 hj).trans_le h).ne]
 
-/-- Flipping a variable `i < k` changes the sign in direction `k`. -/
+/-- Flipping a variable $`i < k` changes the sign in direction {lean}`k`. -/
 private theorem cubeSign_bitFlip_of_lt {i k : Fin n} (h : i < k) (x : Fin n → Bool) :
     cubeSign k (bitFlip i x) = -cubeSign k x := by
   have hi : i ∈ Iio k := mem_Iio.2 h
@@ -79,7 +85,7 @@ private theorem cubeSign_bitFlip_of_lt {i k : Fin n} (h : i < k) (x : Fin n → 
     prod_congr rfl fun j hj ↦ spin_bitFlip_of_ne (ne_of_mem_erase hj) x, neg_mul]
 
 /-- The signed adjacency operator of the cube:
-`(A v) x = ∑ i, cubeSign i x * v (bitFlip i x)`. -/
+$`(A v)(x) = \sum_i \operatorname{cubeSign}(i, x) \cdot v(\operatorname{bitFlip}(i, x))`. -/
 private noncomputable def signedAdj (n : ℕ) : Module.End ℝ ((Fin n → Bool) → ℝ) where
   toFun v x := ∑ i, cubeSign i x * v (bitFlip i x)
   map_add' v w := by
@@ -94,7 +100,7 @@ private theorem signedAdj_apply (v : (Fin n → Bool) → ℝ) (x : Fin n → Bo
     signedAdj n v x = ∑ i, cubeSign i x * v (bitFlip i x) :=
   rfl
 
-/-- The two paths of length two from `x` that flip two different variables carry opposite
+/-- The two paths of length two from {lean}`x` that flip two different variables carry opposite
 signs. -/
 private theorem cubeSign_mul_cubeSign_bitFlip_comm {i k : Fin n} (h : i ≠ k)
     (x : Fin n → Bool) :
@@ -105,7 +111,7 @@ private theorem cubeSign_mul_cubeSign_bitFlip_comm {i k : Fin n} (h : i ≠ k)
   · rw [cubeSign_bitFlip_of_lt h, cubeSign_bitFlip_of_le h.le]
     ring
 
-/-- The signed adjacency operator squares to `n`. -/
+/-- The signed adjacency operator squares to {lean}`n`. -/
 private theorem signedAdj_signedAdj (v : (Fin n → Bool) → ℝ) :
     signedAdj n (signedAdj n v) = (n : ℝ) • v := by
   ext x
@@ -122,8 +128,8 @@ private theorem signedAdj_signedAdj (v : (Fin n → Bool) → ℝ) :
   rw [hoff]
   simp [cubeSign_bitFlip_of_le le_rfl, cubeSign_mul_self]
 
-/-- For `c = √n` or `c = -√n`, the kernel of `A - c` has at least half the dimension `2 ^ n` of
-the space of real functions on the inputs. -/
+/-- For $`c = \sqrt{n}` or $`c = -\sqrt{n}`, the kernel of $`A - c` has at least half the dimension
+$`2^n` of the space of real functions on the inputs. -/
 private theorem exists_two_pow_le_two_mul_finrank_ker :
     ∃ c : ℝ, |c| = √(n : ℝ) ∧
       2 ^ n ≤ 2 * finrank ℝ (LinearMap.ker (signedAdj n - c • LinearMap.id)) := by
@@ -149,8 +155,9 @@ private theorem exists_two_pow_le_two_mul_finrank_ker :
     rw [hneg]
     omega
 
-/-- **Huang's theorem.** A set `H` of more than half of the inputs on `n` variables contains an
-input `x` with at least `√n` neighbours `flipBlock x {i}` in `H`. -/
+/-- *Huang's theorem.* A set {lean}`H` of more than half of the inputs on {lean}`n` variables
+contains an input $`x` with at least $`\sqrt{n}` neighbours {forward_lean}`flipBlock x {i}` in
+{lean}`H`. -/
 theorem exists_sqrt_le_card_flipBlock_mem (H : Finset (Fin n → Bool)) (hH : 2 ^ n < 2 * #H) :
     ∃ x ∈ H, √(n : ℝ) ≤ (#{i | flipBlock x {i} ∈ H} : ℝ) := by
   obtain ⟨c, hc, hE⟩ := exists_two_pow_le_two_mul_finrank_ker (n := n)

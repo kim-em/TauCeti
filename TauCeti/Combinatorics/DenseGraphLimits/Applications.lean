@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.SmallGraphs
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremal inequalities for graphons
@@ -14,10 +17,10 @@ import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 This file records the first analytic extremal consequences of the graphon API.  The main results
 are Goodman's inequality
 
-`t(K₃, W) ≥ 2 * t(K₂, W)^2 - t(K₂, W)`,
+$`t(K_3, W) \ge 2 \cdot t(K_2, W)^2 - t(K_2, W)`,
 
 and Sidorenko's inequality for the four-cycle.  Goodman's proof writes the nonnegative integral
-`∫ W(x,y) (1 - W(x,z)) (1 - W(y,z))` in two ways and uses Cauchy--Schwarz for the degree
+$`\int W(x,y)\,(1 - W(x,z))\,(1 - W(y,z))` in two ways and uses Cauchy--Schwarz for the degree
 function, followed by Mantel's triangle-free corollary.  The four-cycle proof identifies its
 density with the integral of the square of a two-step kernel and applies two second-moment
 inequalities.  All statements are for arbitrary probability carriers; no atomlessness or standard
@@ -27,15 +30,18 @@ They use only the strict graphon carrier and its edge, triangle, and product-int
 
 ## Main results
 
-* `goodman_triangle_density` — Goodman's lower bound for triangle density;
-* `mantel_triangle_free` — a triangle-free graphon has edge density at most `1 / 2`.
-* `sidorenko_cycleGraph_four` — the 4-cycle density is at least the fourth power of edge density.
+* {forward (full := TauCeti.DenseGraphLimits.goodman_triangle_density)}`goodman_triangle_density` —
+  Goodman's lower bound for triangle density;
+* {forward (full := TauCeti.DenseGraphLimits.mantel_triangle_free)}`mantel_triangle_free` — a
+  triangle-free graphon has edge density at most $`1 / 2`.
+* {forward (full := TauCeti.DenseGraphLimits.sidorenko_cycleGraph_four)}`sidorenko_cycleGraph_four`
+  — the 4-cycle density is at least the fourth power of edge density.
 
 ## References
 
-* A. Goodman, "On sets of acquaintances and strangers at a party", *American Mathematical Monthly*
-  66 (1959), 778--783; see also L. Lovász, *Large Networks and Graph Limits*, §7.2.
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* A. Goodman, "On sets of acquaintances and strangers at a party", _American Mathematical Monthly_
+  66 (1959), 778--783; see also L. Lovász, _Large Networks and Graph Limits_, §7.2.
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Theorem 5.2.1, [online notes](https://yufeizhao.com/gtacbook/gtacbook.pdf).
 -/
 
@@ -403,8 +409,8 @@ private theorem integral_goodman_witness_value (W : Graphon Ω μ) :
 
 /-! The public extremal inequalities. -/
 
-/-- **Goodman's inequality.**  For every graphon, triangle density is at least
-`2 * t(K₂, W)^2 - t(K₂, W)`. -/
+/-- *Goodman's inequality.*  For every graphon, triangle density is at least
+$`2 \cdot t(K_2, W)^2 - t(K_2, W)`. -/
 theorem goodman_triangle_density (W : Graphon Ω μ) :
     2 * homDensity (⊤ : SimpleGraph (Fin 2)) W ^ 2 -
         homDensity (⊤ : SimpleGraph (Fin 2)) W ≤
@@ -415,8 +421,8 @@ theorem goodman_triangle_density (W : Graphon Ω μ) :
   rw [integral_graphonDegree_eq_edge_density] at hsq
   nlinarith
 
-/-- **Mantel's inequality for graphons.**  A graphon with zero triangle density has edge
-density at most `1 / 2`. -/
+/-- *Mantel's inequality for graphons.*  A graphon with zero triangle density has edge
+density at most $`1 / 2`. -/
 theorem mantel_triangle_free (W : Graphon Ω μ)
     (htriangle : homDensity (⊤ : SimpleGraph (Fin 3)) W = 0) :
     homDensity (⊤ : SimpleGraph (Fin 2)) W ≤ 1 / 2 := by
@@ -426,9 +432,9 @@ theorem mantel_triangle_free (W : Graphon Ω μ)
 
 /-! ### The four-cycle inequality -/
 
-/-- **Sidorenko's inequality for the 4-cycle.**  The 4-cycle homomorphism density is at least the
+/-- *Sidorenko's inequality for the 4-cycle.*  The 4-cycle homomorphism density is at least the
 fourth power of the edge density, on every probability carrier. This is the graphon form of the
-`K_{2,2}` case in Y. Zhao, *Graph Theory and Additive Combinatorics*, Theorem 5.2.1. -/
+$`K_{2,2}` case in Y. Zhao, _Graph Theory and Additive Combinatorics_, Theorem 5.2.1. -/
 theorem sidorenko_cycleGraph_four (W : Graphon Ω μ) :
     homDensity (SimpleGraph.cycleGraph 4) W ≥
       homDensity (⊤ : SimpleGraph (Fin 2)) W ^ 4 := by

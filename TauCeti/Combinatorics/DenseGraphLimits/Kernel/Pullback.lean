@@ -8,28 +8,38 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 public import TauCeti.Dynamics.Ergodic.MeasurePreserving
 public import TauCeti.MeasureTheory.Measure.Map.RestrictDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut norm is invariant under measure-preserving pullback
 
-If `f : Ω' → Ω` pushes a probability measure `ν` forward to `μ`, then a symmetric kernel `K` on
-`(Ω, μ)` and its pullback `K.comap f` on `(Ω', ν)` have the *same* cut norm.
+If $`f : \Omega' \to \Omega` pushes a probability measure $`\nu` forward to $`\mu`, then a symmetric
+kernel $`K` on $`(\Omega, \mu)` and its pullback {name}`TauCeti.DenseGraphLimits.SymmKernel.comap`
+of $`K` along $`f` on $`(\Omega', \nu)` have the _same_ cut norm.
 
 One inequality is elementary and already available: a measurable rectangle downstairs pulls back to
-one upstairs with the same integral, so `cutNorm μ K ≤ cutNorm ν (K.comap f)`
-(`cutNorm_le_cutNorm_comap`). The reverse inequality is the substance of this file, and it is not
-elementary: a rectangle `S × T` upstairs need not be the preimage of anything, so its integral must
-be *pushed down* rather than transported. The push is by conditional density: the part of `ν`
-carried by `S` pushes forward to a measure below `μ`, whose Radon–Nikodym derivative
-`mapRestrictDensity f ν μ S` is a `[0, 1]`-valued function on `Ω`, and the rectangle integral
-upstairs
-equals the pairing of `K` against the two densities (`rectIntegral_comap_eq_testIntegral`). Since
-the cut norm already dominates every `[0, 1]`-test integral with no loss of constant
-(`abs_testIntegral_le_cutNorm`), the bound follows.
+one upstairs with the same integral, so
+$`\operatorname{cutNorm}(\mu, K) \le \operatorname{cutNorm}(\nu, \operatorname{comap}(K, f))`
+({name (full := TauCeti.DenseGraphLimits.cutNorm_le_cutNorm_comap)}`cutNorm_le_cutNorm_comap`). The
+reverse inequality is the substance of this file, and it is not elementary: a rectangle
+$`S \times T` upstairs need not be the preimage of anything, so its integral must be _pushed down_
+rather than transported. The push is by conditional density: the part of $`\nu` carried by $`S`
+pushes forward to a measure below $`\mu`, whose Radon–Nikodym derivative
+$`\operatorname{mapRestrictDensity}(f, \nu, \mu, S)` is a $`[0, 1]`-valued function on $`\Omega`,
+and the rectangle integral upstairs equals the pairing of $`K` against the two densities
+({forward (full := TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_comap_eq_testIntegral)}`rectIntegral_comap_eq_testIntegral`).
+Since the cut norm already dominates every $`[0, 1]`-test integral with no loss of constant
+({name (full := TauCeti.DenseGraphLimits.abs_testIntegral_le_cutNorm)}`abs_testIntegral_le_cutNorm`),
+the bound follows.
 
-**Why the `[0, 1]`-test form is the right input.** Replacing it by the signed cut norm would cost a
-factor of `4` (`cutNormSigned_le_four_mul_cutNorm`) and give only a comparison, not an equality;
-the sharp `abs_testIntegral_le_cutNorm` is what makes the invariance exact.
+*Why the $`[0, 1]`-test form is the right input.* Replacing it by the signed cut norm would cost a
+factor of $`4`
+({name (full := TauCeti.DenseGraphLimits.cutNormSigned_le_four_mul_cutNorm)}`cutNormSigned_le_four_mul_cutNorm`)
+and give only a comparison, not an equality; the sharp
+{name (full := TauCeti.DenseGraphLimits.abs_testIntegral_le_cutNorm)}`abs_testIntegral_le_cutNorm`
+is what makes the invariance exact.
 
 This is the analytic input to the arbitrary-carrier triangle inequality for the cut
 distance (Janson, Lemma 6.5). There a coupling of three carriers is built over the middle one, and
@@ -39,17 +49,17 @@ exactly the direction proved here. The triangle inequality itself is not proved 
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_comap_eq_testIntegral` — a rectangle integral
-  of a pullback is a `[0, 1]`-test integral of the original kernel.
-* `TauCeti.DenseGraphLimits.cutNorm_comap_le` — the cut norm does not increase under
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_comap_eq_testIntegral` — a rectangle
+  integral of a pullback is a $`[0, 1]`-test integral of the original kernel.
+* {forward}`TauCeti.DenseGraphLimits.cutNorm_comap_le` — the cut norm does not increase under
   measure-preserving pullback.
-* `TauCeti.DenseGraphLimits.cutNorm_comap` — hence it is invariant.
+* {forward}`TauCeti.DenseGraphLimits.cutNorm_comap` — hence it is invariant.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §4 and Lemma 6.5.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §8.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §8.2.
 -/
 
 public section
@@ -67,15 +77,14 @@ variable {μ : Measure Ω} {ν : Measure Ω'} {f : Ω' → Ω}
 
 namespace SymmKernel
 
-/-- **A rectangle integral upstairs is a `[0, 1]`-test integral downstairs.**  Integrating a
-pullback over `S × T` weights each point of the base by the conditional density of `S`, resp. `T`,
-above it.
+/-- *A rectangle integral upstairs is a $`[0, 1]`-test integral downstairs.* Integrating a pullback
+over $`S \times T` weights each point of the base by the conditional density of {lean}`S`, resp.
+{lean}`T`, above it.
 
-This is the transport that replaces `rectIntegral_comap_preimage` when the rectangle upstairs is
-*not* a preimage: instead of moving the rectangle, it moves the two indicators, which become the
-`[0, 1]`-valued densities `mapRestrictDensity f ν μ S` and `mapRestrictDensity f ν μ T`. Neither set
-needs to be
-measurable. -/
+This is the transport that replaces {name}`rectIntegral_comap_preimage` when the rectangle upstairs
+is _not_ a preimage: instead of moving the rectangle, it moves the two indicators, which become the
+$`[0, 1]`-valued densities {lean}`mapRestrictDensity f ν μ S` and
+{lean}`mapRestrictDensity f ν μ T`. Neither set needs to be measurable. -/
 theorem rectIntegral_comap_eq_testIntegral [IsFiniteMeasure ν]
     (hf : MeasurePreserving f ν μ) (K : SymmKernel Ω μ) (S T : Set Ω') :
     (K.comap f hf.measurable ν).rectIntegral ν S T =
@@ -112,13 +121,13 @@ theorem rectIntegral_comap_eq_testIntegral [IsFiniteMeasure ν]
 
 end SymmKernel
 
-/-- **The cut norm does not increase under measure-preserving pullback.**  This is the direction
+/-- *The cut norm does not increase under measure-preserving pullback.*  This is the direction
 that a change of variables cannot give, since a rectangle upstairs need not come from one
 downstairs.
 
-Every rectangle integral upstairs is a `[0, 1]`-test integral of `K` downstairs
-(`rectIntegral_comap_eq_testIntegral`), and the cut norm dominates those with no loss of constant
-(`abs_testIntegral_le_cutNorm`). -/
+Every rectangle integral upstairs is a $`[0, 1]`-test integral of {lean}`K` downstairs
+({name (full := TauCeti.DenseGraphLimits.SymmKernel.rectIntegral_comap_eq_testIntegral)}`rectIntegral_comap_eq_testIntegral`),
+and the cut norm dominates those with no loss of constant ({name}`abs_testIntegral_le_cutNorm`). -/
 theorem cutNorm_comap_le [IsFiniteMeasure ν] [IsFiniteMeasure μ] (hf : MeasurePreserving f ν μ)
     (K : SymmKernel Ω μ) :
     cutNorm ν (K.comap f hf.measurable ν) ≤ cutNorm μ K :=
@@ -128,12 +137,12 @@ theorem cutNorm_comap_le [IsFiniteMeasure ν] [IsFiniteMeasure μ] (hf : Measure
       (measurable_mapRestrictDensity f ν μ T) (mapRestrictDensity_mem_Icc f ν μ S)
       (mapRestrictDensity_mem_Icc f ν μ T)
 
-/-- **The cut norm is invariant under measure-preserving pullback.**  Pulling a kernel back along a
-map from any carrier that maps measure preservingly *onto* the kernel's own carrier leaves its cut
+/-- *The cut norm is invariant under measure-preserving pullback.*  Pulling a kernel back along a
+map from any carrier that maps measure preservingly _onto_ the kernel's own carrier leaves its cut
 norm unchanged.
 
-The two inequalities have different characters: `cutNorm_le_cutNorm_comap` transports rectangles
-along the map, while `cutNorm_comap_le` pushes them down by conditional density. -/
+The two inequalities have different characters: {name}`cutNorm_le_cutNorm_comap` transports
+rectangles along the map, while {name}`cutNorm_comap_le` pushes them down by conditional density. -/
 theorem cutNorm_comap [IsFiniteMeasure ν] [IsFiniteMeasure μ] (hf : MeasurePreserving f ν μ)
     (K : SymmKernel Ω μ) :
     cutNorm ν (K.comap f hf.measurable ν) = cutNorm μ K :=

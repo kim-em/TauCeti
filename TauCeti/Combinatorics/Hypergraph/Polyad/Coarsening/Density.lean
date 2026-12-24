@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative color densities under polyad coarsening
 
-When the fine skeleton `T` refines `S` along a pair-color projection `f` recovering
-`S.pairColors.color`, no injective triples move away from their coarse parent (`Q.coarsen hV f`).
-Consequently, the count-scaled deviation of `H.relDensityOn c W` from any real target `a : ℝ` on
-a subset `W ⊆ P.support` splits without moved-triple error across the fine children
-`Q.coarsen hV f = P`.
+When the fine skeleton $`T` refines $`S` along a pair-color projection $`f` recovering the pair
+coloring $`\operatorname{color}` of $`S`, no injective triples move away from their coarse parent
+({name}`TauCeti.Polyad3.coarsen` of $`Q` along $`hV` and $`f`). Consequently, the count-scaled
+deviation of $`\operatorname{relDensityOn}_H(c, W)` from any real target $`a : \mathbb{R}` on a
+subset $`W \subseteq \operatorname{support}(P)` splits without moved-triple error across the fine
+children $`\operatorname{coarsen}(Q, hV, f) = P`.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_sum_coarsen`: exact-coarsening
-  discrepancy aggregation along `Polyad3.coarsen`, valid for any real target `a : ℝ`.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_sum_coarsen`: exact-coarsening
+  discrepancy aggregation along {name (full := TauCeti.Polyad3.coarsen)}`Polyad3.coarsen`, valid for
+  any real target $`a : \mathbb{R}`.
 -/
 
 public section
@@ -35,10 +40,11 @@ variable {κ κ₂ κ₂' V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V
   {S : PairSkeleton3 κ₂ V} {T : PairSkeleton3 κ₂' V}
 
 open Classical in
-/-- For any subset `W ⊆ P.support`, vertex refinement `hV : T.vertexPart ≤ S.vertexPart`,
-pair-color projection `f` recovering `S.pairColors.color`, and `a : ℝ`, the count-scaled deviation
-of `H.relDensityOn c W` from `a` is bounded by the sum of count-scaled deviations on
-`W ∩ Q.support` over fine children `Q.coarsen hV f = P`. -/
+/-- For any subset {lean}`W ⊆ P.support`, vertex refinement
+{lean}`hV : T.vertexPart ≤ S.vertexPart`, pair-color projection {lean}`f` recovering
+{lean}`S.pairColors.color`, and $`a : \mathbb{R}`, the count-scaled deviation of
+{lean}`H.relDensityOn c W` from {lean}`a` is bounded by the sum of count-scaled deviations on
+$`W \cap \operatorname{support}(Q)` over fine children $`\operatorname{coarsen}(Q, hV, f) = P`. -/
 theorem abs_relDensityOn_sub_mul_card_le_sum_coarsen [Fintype κ₂']
     (H : Colored3Graph κ V) (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p))

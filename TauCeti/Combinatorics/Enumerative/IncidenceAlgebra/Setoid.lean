@@ -15,42 +15,51 @@ import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Setoid.Basic
 import TauCeti.Data.Setoid.Iic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the lattice of set partitions
 
-The equivalence relations on a type `α`, ordered by inclusion of relations (finer below coarser),
-form the lattice `Setoid α` of set partitions of `α`. For finite `α` this lattice is finite, and
-this file computes its Möbius function: for `σ ≤ π`,
-`μ(σ, π) = ∏_B (-1) ^ (k_B - 1) (k_B - 1)!`, the product over the classes `B` of `π`, where `k_B`
-is the number of classes of `σ` contained in `B`. In particular `μ(⊥, ⊤) = (-1) ^ (n - 1) (n - 1)!`
-when `α` has `n ≥ 1` elements.
+The equivalence relations on a type $`\alpha`, ordered by inclusion of relations (finer below
+coarser), form the lattice {forward_lean}`Setoid α` of set partitions of $`\alpha`. For finite
+$`\alpha` this lattice is finite, and this file computes its Möbius function: for $`\sigma \le \pi`,
+$`\mu(\sigma, \pi) = \prod_B (-1)^{k_B - 1} (k_B - 1)!`, the product over the classes $`B` of
+$`\pi`, where $`k_B` is the number of classes of $`\sigma` contained in $`B`. In particular
+$`\mu(\bot, \top) = (-1)^{n - 1} (n - 1)!` when $`\alpha` has $`n \ge 1` elements.
 
 The proof has three steps.
-* An upper interval `[r, s]` is the interval `[⊥, t]` of the lattice of equivalence relations on
-  `α ⧸ r`, through Mathlib's `Setoid.correspondence`; in particular `μ(r, ⊤)` is the value
-  `μ(⊥, ⊤)` for the quotient `α ⧸ r`.
-* `μ(⊥, ⊤) = (-1) ^ (n - 1) (n - 1)!` by induction on `n`: Weisner's theorem in the order dual,
-  for the coatom with the two classes `{b}ᶜ` and `{b}`, gives `μ(⊥, ⊤) = -∑_{c ≠ b} μ(y_c, ⊤)`,
-  where `y_c` identifies `b` and `c` only, and `α ⧸ y_c` has `n - 1` elements.
-* For `σ ≤ π` the interval `[σ, π]` is the product over the classes `c` of `π` of the intervals
-  `[σ|_c, ⊤]` of equivalence relations on `c`, and the Möbius function of a product is the
-  product of the Möbius functions.
+* An upper interval $`[r, s]` is the interval $`[\bot, t]` of the lattice of equivalence relations
+  on $`\alpha / r`, through Mathlib's {name}`Setoid.correspondence`; in particular $`\mu(r, \top)`
+  is the value $`\mu(\bot, \top)` for the quotient $`\alpha / r`.
+* $`\mu(\bot, \top) = (-1)^{n - 1} (n - 1)!` by induction on $`n`: Weisner's theorem in the order
+  dual, for the coatom with the two classes $`\{b\}^\complement` and $`\{b\}`, gives
+  $`\mu(\bot, \top) = -\sum_{c \ne b} \mu(y_c, \top)`, where $`y_c` identifies $`b` and $`c` only,
+  and $`\alpha / y_c` has $`n - 1` elements.
+* For $`\sigma \le \pi` the interval $`[\sigma, \pi]` is the product over the classes $`c` of $`\pi`
+  of the intervals $`[\sigma|_c, \top]` of equivalence relations on $`c`, and the Möbius function of
+  a product is the product of the Möbius functions.
 
 ## Main results
 
-* `Setoid.mu_bot_correspondence`: `μ(⊥, t) = μ(r, s)` where `t` corresponds to `s ≥ r` on `α ⧸ r`.
-* `Setoid.mu_top_eq_mu_bot_top`: `μ(r, ⊤)` is `μ(⊥, ⊤)` for the quotient `α ⧸ r`.
-* `Setoid.mu_bot_top`: on a type with `n` elements, `μ(⊥, ⊤) = (-1) ^ (n - 1) (n - 1)!`.
-* `Setoid.mu_eq_prod_mu_comap`: for `σ ≤ π`, `μ(σ, π) = ∏_c μ(σ|_c, ⊤)` over classes `c` of `π`.
-* `TauCeti.mu_setoid`: for `σ ≤ π`, `μ(σ, π)` is the product over the classes `B` of `π` of
-  `(-1) ^ (k - 1) (k - 1)!`, where `k` is the number of classes of `σ` contained in `B`.
+* {forward}`Setoid.mu_bot_correspondence`: $`\mu(\bot, t) = \mu(r, s)` where $`t` corresponds to
+  $`s \ge r` on $`\alpha / r`.
+* {forward}`Setoid.mu_top_eq_mu_bot_top`: $`\mu(r, \top)` is $`\mu(\bot, \top)` for the quotient
+  $`\alpha / r`.
+* {forward}`Setoid.mu_bot_top`: on a type with $`n` elements,
+  $`\mu(\bot, \top) = (-1)^{n - 1} (n - 1)!`.
+* {forward}`Setoid.mu_eq_prod_mu_comap`: for $`\sigma \le \pi`,
+  $`\mu(\sigma, \pi) = \prod_c \mu(\sigma|_c, \top)` over classes $`c` of $`\pi`.
+* {forward}`TauCeti.mu_setoid`: for $`\sigma \le \pi`, $`\mu(\sigma, \pi)` is the product over the
+  classes $`B` of $`\pi` of $`(-1)^{k - 1} (k - 1)!`, where $`k` is the number of classes of
+  $`\sigma` contained in $`B`.
 
 ## References
 
-* [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
+* \[EC1\] R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University
   Press, 2012, Example 3.10.4.
-* G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
+* G.-C. Rota, _On the foundations of combinatorial theory I. Theory of Möbius functions_,
   Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368, §7.
 -/
 
@@ -68,25 +77,26 @@ variable {𝕜 : Type*} [AddCommGroup 𝕜] [One 𝕜] [LocallyFiniteOrder (Seto
   [DecidableEq (Setoid α)] (r : Setoid α) [LocallyFiniteOrder (Setoid (Quotient r))]
   [DecidableEq (Setoid (Quotient r))]
 
-/-- The interval `[r, s]` of equivalence relations on `α` is isomorphic to the interval
-`[⊥, t]` of equivalence relations on `α ⧸ r`, where `t` is the image of `s` under
-`Setoid.correspondence`; hence the two Möbius values agree. -/
+/-- The interval $`[r, s]` of equivalence relations on {lean}`α` is isomorphic to the interval
+$`[\bot, t]` of equivalence relations on $`\alpha / r`, where $`t` is the image of {lean}`s` under
+{name}`Setoid.correspondence`; hence the two Möbius values agree. -/
 theorem mu_bot_correspondence (s : {s // r ≤ s}) :
     mu 𝕜 (⊥ : Setoid (Quotient r)) (r.correspondence s) = mu 𝕜 r s := by
   have h := OrderIso.mu_map_subtype (𝕜 := 𝕜) (s := Set.Ici r)
     r.correspondence.symm ⊥ (r.correspondence s)
   simpa using h.symm
 
-/-- The Möbius value `μ(r, ⊤)` in the lattice of equivalence relations on `α` is the Möbius value
-`μ(⊥, ⊤)` in the lattice of equivalence relations on `α ⧸ r`. -/
+/-- The Möbius value $`\mu(r, \top)` in the lattice of equivalence relations on {lean}`α` is the
+Möbius value $`\mu(\bot, \top)` in the lattice of equivalence relations on $`\alpha / r`. -/
 theorem mu_top_eq_mu_bot_top : mu 𝕜 r ⊤ = mu 𝕜 (⊥ : Setoid (Quotient r)) ⊤ := by
   rw [← correspondence_top, mu_bot_correspondence]
 
 end Correspondence
 
-/-- *Weisner's theorem* in the order dual of the lattice of equivalence relations, for the coatom
-with the classes `{b}ᶜ` and `{b}`: `μ(⊥, ⊤) + ∑_{c ≠ b} μ(y_c, ⊤) = 0`, where `y_c` identifies `b`
-and `c` only. -/
+/-- _Weisner's theorem_ in the order dual of the lattice of equivalence relations, for the coatom
+with the classes $`\{b\}^\complement` and $`\{b\}`:
+$`\mu(\bot, \top) + \sum_{c \ne b} \mu(y_c, \top) = 0`, where $`y_c` identifies {lean}`b` and $`c`
+only. -/
 private theorem mu_bot_top_add_sum_eq_zero [Fintype α] [DecidableEq α] [Nontrivial α]
     [LocallyFiniteOrder (Setoid α)] [DecidableEq (Setoid α)] (b : α) :
     mu ℤ (⊥ : Setoid α) ⊤ +
@@ -119,7 +129,8 @@ private theorem mu_bot_top_add_sum_eq_zero [Fintype α] [DecidableEq α] [Nontri
   have hinj : Set.InjOn y (univ.erase b : Finset α) := (ker_ite_injective b).injOn
   rwa [hset, sum_insert hbot, sum_image hinj] at hW
 
-/-- The integer-valued form of `Setoid.mu_bot_top`, proved by induction on the cardinality. -/
+/-- The integer-valued form of {forward}`Setoid.mu_bot_top`, proved by induction on the cardinality.
+-/
 private theorem mu_bot_top_int {β : Type*} [LocallyFiniteOrder (Setoid β)]
     [DecidableEq (Setoid β)] :
     mu ℤ (⊥ : Setoid β) ⊤ = (-1) ^ (Nat.card β - 1) * ((Nat.card β - 1).factorial : ℤ) := by
@@ -154,18 +165,18 @@ private theorem mu_bot_top_int {β : Type*} [LocallyFiniteOrder (Setoid β)]
   push_cast
   ring
 
-/-- On a type with `n` elements, the Möbius function of the lattice of equivalence relations
-takes the value `μ(⊥, ⊤) = (-1) ^ (n - 1) (n - 1)!`. (A locally finite lattice of equivalence
-relations forces the type to be finite; for the empty type both sides are `1`.) -/
+/-- On a type with $`n` elements, the Möbius function of the lattice of equivalence relations
+takes the value $`\mu(\bot, \top) = (-1)^{n - 1} (n - 1)!`. (A locally finite lattice of equivalence
+relations forces the type to be finite; for the empty type both sides are $`1`.) -/
 theorem mu_bot_top {𝕜 β : Type*} [Ring 𝕜] [LocallyFiniteOrder (Setoid β)]
     [DecidableEq (Setoid β)] :
     mu 𝕜 (⊥ : Setoid β) ⊤ = (-1) ^ (Nat.card β - 1) * ((Nat.card β - 1).factorial : 𝕜) := by
   rw [← map_mu (Int.castAddHom 𝕜) Int.cast_one, mu_bot_top_int]
   simp
 
-/-- For `σ ≤ π`, the interval `[σ, π]` is the product over the classes `c` of `π` of the
-intervals `[σ|_c, ⊤]` of equivalence relations on `c`, so `μ(σ, π)` is the product of the
-`μ(σ|_c, ⊤)`. -/
+/-- For $`\sigma \le \pi`, the interval $`[\sigma, \pi]` is the product over the classes $`c` of
+{lean}`π` of the intervals $`[\sigma|_c, \top]` of equivalence relations on $`c`, so
+$`\mu(\sigma, \pi)` is the product of the $`\mu(\sigma|_c, \top)`. -/
 theorem mu_eq_prod_mu_comap {𝕜 : Type*} [CommRing 𝕜] {σ π : Setoid α}
     [LocallyFiniteOrder (Setoid α)] [DecidableEq (Setoid α)] [Fintype (Quotient π)]
     [∀ c, LocallyFiniteOrder (Setoid {x // Quotient.mk π x = c})]
@@ -185,9 +196,10 @@ namespace TauCeti
 
 open _root_.Setoid
 
-/-- *The Möbius function of the lattice of set partitions*: for equivalence relations `σ ≤ π` on
-a finite type, `μ(σ, π)` is the product over the classes `B` of `π` of `(-1) ^ (k - 1) (k - 1)!`,
-where `k` is the number of classes of `σ` contained in `B`. -/
+/-- _The Möbius function of the lattice of set partitions_: for equivalence relations
+$`\sigma \le \pi` on a finite type, $`\mu(\sigma, \pi)` is the product over the classes $`B` of
+{lean}`π` of $`(-1)^{k - 1} (k - 1)!`, where $`k` is the number of classes of {lean}`σ` contained in
+$`B`. -/
 theorem mu_setoid {α : Type*} [Finite α] [LocallyFiniteOrder (Setoid α)]
     [DecidableEq (Setoid α)] {σ π : Setoid α} (h : σ ≤ π) :
     mu ℤ σ π = ∏ᶠ B ∈ π.classes,

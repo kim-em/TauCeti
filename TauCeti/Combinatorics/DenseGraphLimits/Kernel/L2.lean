@@ -7,47 +7,58 @@ module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` pairing of symmetric kernels
+# The $`L^2` pairing of symmetric kernels
 
-The Frieze--Kannan weak regularity argument runs on an `L²(μ ⊗ μ)` potential, so the block-average
-step graphons of a refinement chain must be compared in `L²` and not only in cut norm.  This file
-defines the integrals `l2inner μ K L = ∫ K · L` and `l2sq μ K = ∫ K²` at the level of strict
-symmetric kernels.  When `μ` is finite, bounded kernels are square-integrable, so these integrals
-are the `L²(μ ⊗ μ)` integral pairing and squared seminorm on strict representatives.  They induce
-the genuine inner product and norm squared after quotienting by a.e. equality.  The integrability
-of a single kernel over the product carrier is already available as
-`SymmKernel.integrable_uncurry` from the basic kernel layer, and everything here is built on it.
+The Frieze--Kannan weak regularity argument runs on an $`L^2(\mu \otimes \mu)` potential, so the
+block-average step graphons of a refinement chain must be compared in $`L^2` and not only in cut
+norm. This file defines the integrals $`\operatorname{l2inner}(\mu, K, L) = \int K \cdot L` and
+$`\operatorname{l2sq}(\mu, K) = \int K^2` at the level of strict symmetric kernels. When $`\mu` is
+finite, bounded kernels are square-integrable, so these integrals are the $`L^2(\mu \otimes \mu)`
+integral pairing and squared seminorm on strict representatives. They induce the genuine inner
+product and norm squared after quotienting by a.e. equality. The integrability of a single kernel
+over the product carrier is already available as
+{name (full := TauCeti.DenseGraphLimits.SymmKernel.integrable_uncurry)}`SymmKernel.integrable_uncurry`
+from the basic kernel layer, and everything here is built on it.
 
-**Why plain integrals and not `Lp`.**  A `SymmKernel` is a strict everywhere-defined
-representative, and the whole point of that convention is that a difference `K - L` is again a
-literal kernel.  Passing through `MeasureTheory.Lp` would replace each kernel by an a.e. class and
-force a.e. bookkeeping into a layer that has no need of it; the a.e. view is taken once, later, on
-the graphon quotient.  Kernels are bounded, so when `μ` is finite the integrals below converge and
-the expansion `l2sq_sub` needs no additional side conditions.
+*Why plain integrals and not {name (full := MeasureTheory.Lp)}`Lp`.* A
+{forward_lean (ns := TauCeti.DenseGraphLimits.SymmKernel)}`SymmKernel` is a strict
+everywhere-defined representative, and the whole point of that convention is that a difference
+$`K - L` is again a literal kernel. Passing through {name}`MeasureTheory.Lp` would replace each
+kernel by an a.e. class and force a.e. bookkeeping into a layer that has no need of it; the a.e.
+view is taken once, later, on the graphon quotient. Kernels are bounded, so when $`\mu` is finite
+the integrals below converge and the expansion
+{forward (full := TauCeti.DenseGraphLimits.l2sq_sub)}`l2sq_sub` needs no additional side conditions.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.l2inner` is the integral of the product of two symmetric kernels;
-* `TauCeti.DenseGraphLimits.l2sq` is the integral of the square of a symmetric kernel.
+* {forward}`TauCeti.DenseGraphLimits.l2inner` is the integral of the product of two symmetric
+  kernels;
+* {forward}`TauCeti.DenseGraphLimits.l2sq` is the integral of the square of a symmetric kernel.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.SymmKernel.integrable_mul` is the integrability behind both;
-* `TauCeti.DenseGraphLimits.l2sq_sub` expands the squared seminorm of a difference — the identity
-  the Pythagoras energy increment is read off from;
-* `TauCeti.DenseGraphLimits.sq_rectIntegral_le_measureReal_mul_l2sq` is the finite-measure
-  rectangle Cauchy--Schwarz bound, and `sq_rectIntegral_le_l2sq` is its probability specialization;
-* `TauCeti.DenseGraphLimits.l2sq_le_one_of_abs_le_one` bounds the squared seminorm of a kernel
-  with values in `[-1, 1]` over a probability carrier.
+* {forward}`TauCeti.DenseGraphLimits.SymmKernel.integrable_mul` is the integrability behind both;
+* {forward}`TauCeti.DenseGraphLimits.l2sq_sub` expands the squared seminorm of a difference — the
+  identity the Pythagoras energy increment is read off from;
+* {forward}`TauCeti.DenseGraphLimits.sq_rectIntegral_le_measureReal_mul_l2sq` is the finite-measure
+  rectangle Cauchy--Schwarz bound, and
+  {forward (full := TauCeti.DenseGraphLimits.sq_rectIntegral_le_l2sq)}`sq_rectIntegral_le_l2sq` is
+  its probability specialization;
+* {forward}`TauCeti.DenseGraphLimits.l2sq_le_one_of_abs_le_one` bounds the squared seminorm of a
+  kernel with values in $`[-1, 1]` over a probability carrier.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
-* The set-integral Cauchy--Schwarz argument follows `Graphon/Regularity.lean` in
-  `cameronfreer/graphon` (Apache 2.0) at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
+* The set-integral Cauchy--Schwarz argument follows
+  [Graphon/Regularity.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/Regularity.lean)
+  in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/commit/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699).
 -/
 
 public section
@@ -79,34 +90,36 @@ theorem integrable_sq [IsFiniteMeasure μ] (K : SymmKernel Ω μ) :
 
 end SymmKernel
 
-/-- The integral of the product of two symmetric kernels.  For finite `μ`, this is their
-`L²(μ ⊗ μ)` integral pairing, which becomes an inner product after quotienting by a.e. equality. -/
+/-- The integral of the product of two symmetric kernels. For finite {lean}`μ`, this is their
+$`L^2(\mu \otimes \mu)` integral pairing, which becomes an inner product after quotienting by a.e.
+equality. -/
 def l2inner (K L : SymmKernel Ω μ) : ℝ := ∫ p, K p.1 p.2 * L p.1 p.2 ∂(μ.prod μ)
 
-/-- The defining equation of `l2inner`. The definition's body is not exposed across module
+/-- The defining equation of {name}`l2inner`. The definition's body is not exposed across module
 boundaries, so this is the unfolding lemma downstream modules should use. -/
 theorem l2inner_def (K L : SymmKernel Ω μ) :
     l2inner μ K L = ∫ p, K p.1 p.2 * L p.1 p.2 ∂(μ.prod μ) := (rfl)
 
-/-- The integral of the square of a symmetric kernel.  For finite `μ`, this is its squared
-`L²(μ ⊗ μ)` seminorm, which becomes a squared norm after quotienting by a.e. equality. -/
+/-- The integral of the square of a symmetric kernel. For finite {lean}`μ`, this is its squared
+$`L^2(\mu \otimes \mu)` seminorm, which becomes a squared norm after quotienting by a.e. equality.
+-/
 def l2sq (K : SymmKernel Ω μ) : ℝ := ∫ p, K p.1 p.2 ^ 2 ∂(μ.prod μ)
 
-/-- The defining equation of `l2sq`. The definition's body is not exposed across module boundaries,
-so this is the unfolding lemma downstream modules should use. -/
+/-- The defining equation of {name}`l2sq`. The definition's body is not exposed across module
+boundaries, so this is the unfolding lemma downstream modules should use. -/
 theorem l2sq_def (K : SymmKernel Ω μ) :
     l2sq μ K = ∫ p, K p.1 p.2 ^ 2 ∂(μ.prod μ) := (rfl)
 
-/-- The squared `L²` seminorm is the integral pairing of a kernel with itself. -/
+/-- The squared $`L^2` seminorm is the integral pairing of a kernel with itself. -/
 theorem l2sq_eq_l2inner_self (K : SymmKernel Ω μ) : l2sq μ K = l2inner μ K K := by
   simp only [l2sq_def, l2inner_def, sq]
 
-/-- The squared `L²` seminorm is nonnegative: it is the integral of a square. -/
+/-- The squared $`L^2` seminorm is nonnegative: it is the integral of a square. -/
 theorem l2sq_nonneg (K : SymmKernel Ω μ) : 0 ≤ l2sq μ K := by
   rw [l2sq_def]
   exact integral_nonneg fun _ => sq_nonneg _
 
-/-- The `L²` integral pairing is symmetric. -/
+/-- The $`L^2` integral pairing is symmetric. -/
 theorem l2inner_comm (K L : SymmKernel Ω μ) : l2inner μ K L = l2inner μ L K := by
   simp only [l2inner_def, mul_comm]
 
@@ -147,12 +160,12 @@ theorem l2inner_smul_right (c : ℝ) (K L : SymmKernel Ω μ) :
 theorem l2sq_zero : l2sq μ (0 : SymmKernel Ω μ) = 0 := by
   simp [l2sq_def]
 
-/-- The squared `L²` seminorm is unchanged by negation. -/
+/-- The squared $`L^2` seminorm is unchanged by negation. -/
 @[simp]
 theorem l2sq_neg (K : SymmKernel Ω μ) : l2sq μ (-K) = l2sq μ K := by
   simp [l2sq_eq_l2inner_self]
 
-/-- Scaling a kernel scales its squared `L²` seminorm by the square of the scalar. -/
+/-- Scaling a kernel scales its squared $`L^2` seminorm by the square of the scalar. -/
 @[simp]
 theorem l2sq_smul (c : ℝ) (K : SymmKernel Ω μ) : l2sq μ (c • K) = c ^ 2 * l2sq μ K := by
   simp only [l2sq_eq_l2inner_self, l2inner_smul_left, l2inner_smul_right]
@@ -160,33 +173,33 @@ theorem l2sq_smul (c : ℝ) (K : SymmKernel Ω μ) : l2sq μ (c • K) = c ^ 2 *
 
 variable [IsFiniteMeasure μ]
 
-/-- The `L²` integral pairing is additive in its left argument. -/
+/-- The $`L^2` integral pairing is additive in its left argument. -/
 @[simp]
 theorem l2inner_add_left (K L M : SymmKernel Ω μ) :
     l2inner μ (K + L) M = l2inner μ K M + l2inner μ L M := by
   simp only [l2inner_def, SymmKernel.coe_add, Pi.add_apply, add_mul]
   exact integral_add (SymmKernel.integrable_mul μ K M) (SymmKernel.integrable_mul μ L M)
 
-/-- The `L²` integral pairing is additive in its right argument. -/
+/-- The $`L^2` integral pairing is additive in its right argument. -/
 @[simp]
 theorem l2inner_add_right (K L M : SymmKernel Ω μ) :
     l2inner μ K (L + M) = l2inner μ K L + l2inner μ K M := by
   rw [l2inner_comm, l2inner_add_left, l2inner_comm μ L K, l2inner_comm μ M K]
 
-/-- The `L²` integral pairing subtracts in its left argument. -/
+/-- The $`L^2` integral pairing subtracts in its left argument. -/
 @[simp]
 theorem l2inner_sub_left (K L M : SymmKernel Ω μ) :
     l2inner μ (K - L) M = l2inner μ K M - l2inner μ L M := by
   simp only [l2inner_def, SymmKernel.coe_sub, Pi.sub_apply, sub_mul]
   exact integral_sub (SymmKernel.integrable_mul μ K M) (SymmKernel.integrable_mul μ L M)
 
-/-- The `L²` integral pairing subtracts in its right argument. -/
+/-- The $`L^2` integral pairing subtracts in its right argument. -/
 @[simp]
 theorem l2inner_sub_right (K L M : SymmKernel Ω μ) :
     l2inner μ K (L - M) = l2inner μ K L - l2inner μ K M := by
   rw [l2inner_comm μ, l2inner_sub_left, l2inner_comm μ M K, l2inner_comm μ L K]
 
-/-- The expansion of the squared `L²` seminorm of a difference.  Read backwards with a vanishing
+/-- The expansion of the squared $`L^2` seminorm of a difference.  Read backwards with a vanishing
 cross term, this is the Pythagoras identity the energy increment uses. -/
 theorem l2sq_sub (K L : SymmKernel Ω μ) :
     l2sq μ (K - L) = l2sq μ K - 2 * l2inner μ K L + l2sq μ L := by
@@ -195,7 +208,7 @@ theorem l2sq_sub (K L : SymmKernel Ω μ) :
   ring
 
 /-- The square of a kernel's integral over a rectangle is at most the rectangle's measure times
-the kernel's squared `L²` seminorm. -/
+the kernel's squared $`L^2` seminorm. -/
 theorem sq_rectIntegral_le_measureReal_mul_l2sq (K : SymmKernel Ω μ) (S T : Set Ω) :
     (K.rectIntegral μ S T) ^ 2 ≤ (μ.prod μ).real (S ×ˢ T) * l2sq μ K := by
   rw [SymmKernel.rectIntegral_def, l2sq_def]
@@ -212,7 +225,7 @@ theorem sq_rectIntegral_le_measureReal_mul_l2sq (K : SymmKernel Ω μ) (S T : Se
         measureReal_nonneg
 
 omit [IsFiniteMeasure μ] in
-/-- The square of a kernel's integral over any rectangle is at most its squared `L²` seminorm
+/-- The square of a kernel's integral over any rectangle is at most its squared $`L^2` seminorm
 on a probability carrier. -/
 theorem sq_rectIntegral_le_l2sq [IsProbabilityMeasure μ] (K : SymmKernel Ω μ) (S T : Set Ω) :
     (K.rectIntegral μ S T) ^ 2 ≤ l2sq μ K := by
@@ -225,7 +238,7 @@ theorem sq_rectIntegral_le_l2sq [IsProbabilityMeasure μ] (K : SymmKernel Ω μ)
     _ = l2sq μ K := one_mul _
 
 omit [IsFiniteMeasure μ] in
-/-- A kernel with values in `[-1, 1]` has squared `L²` seminorm at most `1` over a probability
+/-- A kernel with values in $`[-1, 1]` has squared $`L^2` seminorm at most $`1` over a probability
 carrier. -/
 theorem l2sq_le_one_of_abs_le_one [IsProbabilityMeasure μ] (K : SymmKernel Ω μ)
     (h : ∀ x y, |K x y| ≤ 1) : l2sq μ K ≤ 1 := by

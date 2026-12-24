@@ -9,25 +9,28 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Component
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 
+set_option doc.verso true
+
 /-!
 # Vertex connectivity of multigraphs
 
-Vertex connectivity ignores loops and parallel edges. We use the vertex-connectivity predicates
-and numerical invariant of `G.toSimpleGraph`, whose carrier consists of the actual vertices of
-`G`, not its ambient vertex type. The deletion characterization relates these predicates to
-native multigraph reachability after deleting ambient vertex sets. Thus witnesses and separators
-can be expressed with the original vertices and edges even when the ambient types are infinite.
+Vertex connectivity ignores loops and parallel edges. We use the vertex-connectivity predicates and
+numerical invariant of the simple graph underlying $`G`, whose carrier consists of the actual
+vertices of $`G`, not its ambient vertex type. The deletion characterization relates these
+predicates to native multigraph reachability after deleting ambient vertex sets. Thus witnesses and
+separators can be expressed with the original vertices and edges even when the ambient types are
+infinite.
 
 The numerical invariant records exactly the natural thresholds on a nonempty actual vertex set.
 It is zero on empty and singleton actual vertex sets, and finite whenever the actual vertex set
-is finite. The simple-graph comparison uses Mathlib's `Graph.toSimpleGraphOfSimpleGraphIso`.
+is finite. The simple-graph comparison uses Mathlib's {name}`Graph.toSimpleGraphOfSimpleGraphIso`.
 
 Deleting at most one vertex leaves every remaining vertex of a path joined to one of the path's
-ends. Consequently the graph traced by a cycle is `2`-vertex-connected exactly when the cycle has
+ends. Consequently the graph traced by a cycle is $`2`-vertex-connected exactly when the cycle has
 at least three edges; this is the base case for open ear decompositions.
 
-The conventions follow R. Diestel, *Graph Theory*, 5th ed., Section 1.4, and the existing
-`SimpleGraph.IsVertexConnected` and `SimpleGraph.vertexConnectivity` interfaces.
+The conventions follow R. Diestel, _Graph Theory_, 5th ed., Section 1.4, and the existing
+{name}`SimpleGraph.IsVertexConnected` and {name}`SimpleGraph.vertexConnectivity` interfaces.
 -/
 
 public section
@@ -40,13 +43,13 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G H : Graph α β} {k l : ℕ}
 
-/-- Actual vertices are `k`-vertex-reachable when deletion of fewer than `k` other vertices
-cannot separate them. Loops and parallel edges do not affect this predicate. -/
+/-- Actual vertices are {lean}`k`-vertex-reachable when deletion of fewer than {lean}`k` other
+vertices cannot separate them. Loops and parallel edges do not affect this predicate. -/
 abbrev IsVertexReachable (G : Graph α β) (k : ℕ) (s t : V(G)) : Prop :=
   G.toSimpleGraph.IsVertexReachable k s t
 
-/-- A multigraph is `k`-vertex-connected when its underlying simple graph is. In particular,
-there must be more than `k` actual vertices. -/
+/-- A multigraph is {lean}`k`-vertex-connected when its underlying simple graph is. In particular,
+there must be more than {lean}`k` actual vertices. -/
 abbrev IsVertexConnected (G : Graph α β) (k : ℕ) : Prop :=
   G.toSimpleGraph.IsVertexConnected k
 
@@ -77,7 +80,7 @@ theorem isVertexReachable_iff {s t : V(G)} : G.IsVertexReachable k s t ↔
     -- definitionally `⟨s, hs⟩` and `⟨t, ht⟩`; only their membership proofs change.
     exact hr.map (G.toSimpleGraph.induceHomOfLE hsub).toHom
 
-/-- Every pair of actual vertices is `0`-vertex-reachable. -/
+/-- Every pair of actual vertices is $`0`-vertex-reachable. -/
 protected theorem IsVertexReachable.zero {s t : V(G)} : G.IsVertexReachable 0 s t := by
   simpa only [IsVertexReachable, Nat.cast_zero] using
     (SimpleGraph.IsVertexReachable.zero : G.toSimpleGraph.IsVertexReachable 0 s t)
@@ -88,7 +91,7 @@ theorem IsVertexReachable.anti (hkl : k ≤ l) {s t : V(G)}
     (h : G.IsVertexReachable l s t) : G.IsVertexReachable k s t :=
   SimpleGraph.IsVertexReachable.anti (Nat.cast_le.mpr hkl) h
 
-/-- The threshold `1` for vertex reachability is native multigraph reachability. -/
+/-- The threshold $`1` for vertex reachability is native multigraph reachability. -/
 @[simp]
 theorem isVertexReachable_one {s t : V(G)} :
     G.IsVertexReachable 1 s t ↔ G.Reachable s t :=
@@ -99,9 +102,9 @@ theorem IsVertexReachable.reachable (hk : k ≠ 0) {s t : V(G)}
     (h : G.IsVertexReachable k s t) : G.Reachable s t :=
   isVertexReachable_one.mp (h.anti (Nat.one_le_iff_ne_zero.mpr hk))
 
-/-- A multigraph is `k`-vertex-connected exactly when it has more than `k` actual vertices and any
-two actual vertices outside a set of fewer than `k` points remain reachable once that set is
-deleted. The deleted set may contain points outside the actual vertex set. -/
+/-- A multigraph is {lean}`k`-vertex-connected exactly when it has more than {lean}`k` actual
+vertices and any two actual vertices outside a set of fewer than {lean}`k` points remain reachable
+once that set is deleted. The deleted set may contain points outside the actual vertex set. -/
 theorem isVertexConnected_iff : G.IsVertexConnected k ↔
     (k : ℕ∞) + 1 ≤ V(G).encard ∧ ∀ ⦃X : Set α⦄, X.encard < k → ∀ ⦃x y : α⦄, x ∈ V(G) →
       y ∈ V(G) → x ∉ X → y ∉ X → (G.deleteVerts X).Reachable x y := by
@@ -110,7 +113,7 @@ theorem isVertexConnected_iff : G.IsVertexConnected k ↔
   · exact isVertexReachable_iff.mp (h ⟨x, hx⟩ ⟨y, hy⟩) hX hxX hyX
   · exact isVertexReachable_iff.mpr fun X hX hu hv ↦ h hX u.property v.property hu hv
 
-/-- A `k`-vertex-connected multigraph has more than `k` actual vertices. -/
+/-- A {lean}`k`-vertex-connected multigraph has more than {lean}`k` actual vertices. -/
 theorem IsVertexConnected.add_one_le_encard (h : G.IsVertexConnected k) :
     (k : ℕ∞) + 1 ≤ V(G).encard :=
   (isVertexConnected_iff.mp h).1
@@ -119,7 +122,7 @@ theorem IsVertexConnected.add_one_le_encard (h : G.IsVertexConnected k) :
 theorem isVertexConnected_zero : G.IsVertexConnected 0 ↔ V(G).Nonempty :=
   SimpleGraph.isVertexConnected_zero.trans Set.nonempty_coe_sort
 
-/-- A multigraph is `1`-vertex-connected exactly when it is connected and has at least two
+/-- A multigraph is $`1`-vertex-connected exactly when it is connected and has at least two
 actual vertices. In particular, a singleton with any number of loops is not 1-connected. -/
 @[simp]
 theorem isVertexConnected_one : G.IsVertexConnected 1 ↔ G.Connected ∧ V(G).Nontrivial := by
@@ -209,7 +212,7 @@ theorem vertexConnectivity_banana {u w : α} {F : Set β} (huw : u ≠ w) (hF : 
   · exact componentCount_eq_one_iff.mp (componentCount_banana hF)
   · simpa only [vertexSet_banana] using Set.encard_pair huw
 
-/-! ### Paths and cycles -/
+/-! ## Paths and cycles -/
 
 /-- After deleting at most one point, every remaining vertex of a path is still joined to one of
 the two ends of the path: the deleted point cannot lie both before and after it. -/
@@ -251,7 +254,7 @@ theorem Walk.IsCycle.encard_vertexSet_walkGraph {x : α} {c : G.Walk x x} (hc : 
     rw [hV, Set.encard_coe_eq_coe_finsetCard, List.toFinset_card_of_nodup hq,
       Walk.length_support, Walk.length_cons]
 
-/-- The graph traced by a cycle is `2`-vertex-connected exactly when the cycle has at least three
+/-- The graph traced by a cycle is $`2`-vertex-connected exactly when the cycle has at least three
 edges. A loop and two parallel edges trace cycles on fewer than three vertices. -/
 theorem Walk.IsCycle.isVertexConnected_two_walkGraph_iff {x : α} {c : G.Walk x x}
     (hc : c.IsCycle) : (G.walkGraph c).IsVertexConnected 2 ↔ 3 ≤ c.length := by
@@ -292,7 +295,7 @@ theorem Walk.IsCycle.isVertexConnected_two_walkGraph_iff {x : α} {c : G.Walk x 
     · exact hu'.trans hv'.symm
 
 /-- Local vertex reachability agrees with the simple-graph predicate on
-`Graph.ofSimpleGraph`. -/
+{name}`Graph.ofSimpleGraph`. -/
 @[simp]
 theorem isVertexReachable_ofSimpleGraph_iff (H : SimpleGraph α) (k : ℕ)
     (s t : V(Graph.ofSimpleGraph H)) :
@@ -308,7 +311,7 @@ theorem isVertexReachable_ofSimpleGraph_iff (H : SimpleGraph α) (k : ℕ)
       ⟨p.toGraph, by simp, by simpa only [SimpleGraph.Walk.support_toGraph] using hp⟩
 
 /-- The vertex-connectivity predicates agree with the simple-graph predicates on
-`Graph.ofSimpleGraph`. -/
+{name}`Graph.ofSimpleGraph`. -/
 @[simp]
 theorem isVertexConnected_ofSimpleGraph_iff (H : SimpleGraph α) (k : ℕ) :
     (Graph.ofSimpleGraph H).IsVertexConnected k ↔ H.IsVertexConnected k :=

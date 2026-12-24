@@ -12,45 +12,51 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Algebra.Order.BigOperators.Sum.Min
 import TauCeti.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gale–Ryser theorem for conjugate column sums
 
-Let `μ : ι → ℕ` and `ν : κ → ℕ` be finite families of natural numbers. A family of finite sets
-`S : κ → Finset ℕ` is a `0`-`1` matrix with rows indexed by `κ` and columns by `ℕ`: row `l` has
-its ones in the columns `S l`. This file characterizes when there is such a matrix with row sums
-`#(S l) = ν l` and column sums `#{l | i ∈ S l} = #{j | i < μ j}`, the column lengths of the Young
-diagram with rows `μ`: this happens exactly when `μ` and `ν` have the same total and every
-truncated sum `∑ j, min k (μ j)` is at most `∑ l, min k (ν l)`.
+Let $`\mu : \iota \to \mathbb{N}` and $`\nu : \kappa \to \mathbb{N}` be finite families of natural
+numbers. A family of finite sets $`S : \kappa \to \operatorname{Finset}(\mathbb{N})` is a $`0`-$`1`
+matrix with rows indexed by $`\kappa` and columns by $`\mathbb{N}`: row $`l` has its ones in the
+columns $`S(l)`. This file characterizes when there is such a matrix with row sums
+$`\#S(l) = \nu(l)` and column sums $`\#\{l \mid i \in S(l)\} = \#\{j \mid i < \mu(j)\}`, the column
+lengths of the Young diagram with rows $`\mu`: this happens exactly when $`\mu` and $`\nu` have the
+same total and every truncated sum $`\sum_j \min(k, \mu(j))` is at most $`\sum_l \min(k, \nu(l))`.
 
-The truncated sum `∑ j, min k (μ j)` counts the boxes in the first `k` columns of the diagram of
-`μ`, so the condition says that the column sums are dominated by the conjugate of the row sums.
-This is the Gale–Ryser theorem for a sequence of column sums which is already the conjugate of a
-partition. For partitions, the condition is dominance of `ν` by `μ`
-(`Nat.Partition.ofSums_dominates_ofSums_iff`).
+The truncated sum $`\sum_j \min(k, \mu(j))` counts the boxes in the first $`k` columns of the
+diagram of $`\mu`, so the condition says that the column sums are dominated by the conjugate of the
+row sums. This is the Gale–Ryser theorem for a sequence of column sums which is already the
+conjugate of a partition. For partitions, the condition is dominance of $`\nu` by $`\mu`
+({name (scope := "TauCeti.Combinatorics.Enumerative.Partition.Conjugate")}`Nat.Partition.ofSums_dominates_ofSums_iff`).
 
-Necessity is a double count: the ones in the first `k` columns number at most `min k (ν l)` in
-row `l`. Sufficiency is the greedy construction: fill column `0` with ones in the
-`#{j | 0 < μ j}` rows of largest `ν l`, then remove the first column of `μ` and recurse.
+Necessity is a double count: the ones in the first $`k` columns number at most $`\min(k, \nu(l))` in
+row $`l`. Sufficiency is the greedy construction: fill column $`0` with ones in the
+$`\#\{j \mid 0 < \mu(j)\}` rows of largest $`\nu l`, then remove the first column of $`\mu` and
+recurse.
 
-For a discrete valuation ring with maximal ideal `𝔪`, such a matrix describes a filtration of
-`∏ l, A ⧸ 𝔪 ^ ν l` with semisimple graded pieces of dimensions `#{j | i < μ j}`, by the
-submodules `∏ l, 𝔪 ^ #{a ∈ S l | a < i} (A ⧸ 𝔪 ^ ν l)`.
+For a discrete valuation ring with maximal ideal $`\mathfrak{m}`, such a matrix describes a
+filtration of $`\prod_l A / \mathfrak{m}^{\nu(l)}` with semisimple graded pieces of dimensions
+$`\#\{j \mid i < \mu(j)\}`, by the submodules
+$`\prod_l \mathfrak{m}^{\#\{a \in S(l) \mid a < i\}} (A / \mathfrak{m}^{\nu(l)})`.
 
 ## Main results
 
-* `TauCeti.sum_min_le_of_card_eq_card_filter_mem`, `TauCeti.sum_eq_of_card_eq_card_filter_mem`:
-  the column sums of a `0`-`1` matrix are dominated by the conjugate of its row sums, with the same
-  total.
-* `TauCeti.exists_finset_card_eq_card_filter_mem`: the greedy construction of a `0`-`1` matrix
-  with row sums `ν` and column sums the conjugate of `μ`.
-* `TauCeti.exists_finset_card_eq_card_filter_mem_iff`: such a matrix exists if and only if the
-  totals agree and the truncated sums of `μ` are at most those of `ν`.
+* {forward}`TauCeti.sum_min_le_of_card_eq_card_filter_mem`,
+  {forward}`TauCeti.sum_eq_of_card_eq_card_filter_mem`: the column sums of a $`0`-$`1` matrix are
+  dominated by the conjugate of its row sums, with the same total.
+* {forward}`TauCeti.exists_finset_card_eq_card_filter_mem`: the greedy construction of a $`0`-$`1`
+  matrix with row sums $`\nu` and column sums the conjugate of $`\mu`.
+* {forward}`TauCeti.exists_finset_card_eq_card_filter_mem_iff`: such a matrix exists if and only if
+  the totals agree and the truncated sums of $`\mu` are at most those of $`\nu`.
 
 ## References
 
-* D. Gale, *A theorem on flows in networks*, Pacific J. Math. 7 (1957), 1073–1082.
-* H. J. Ryser, *Combinatorial properties of matrices of zeros and ones*, Canad. J. Math. 9
+* D. Gale, _A theorem on flows in networks_, Pacific J. Math. 7 (1957), 1073–1082.
+* H. J. Ryser, _Combinatorial properties of matrices of zeros and ones_, Canad. J. Math. 9
   (1957), 371–377.
 -/
 
@@ -62,8 +68,10 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- If the columns of a `0`-`1` matrix with rows `S l` have the lengths `#{j | i < μ j}`, then the
-truncated sum `∑ j, min k (μ j)` counts the ones of the matrix in its first `k` columns. -/
+/-- If the columns of a $`0`-$`1` matrix with rows $`S(l)` have the lengths
+$`\#\{j \mid i < \mu(j)\}`, then the truncated sum {lean}`∑ j, min k (μ j)` counts the ones of the
+matrix in its first {lean}`k` columns.
+-/
 private theorem sum_min_eq_sum_card_filter_mem {μ : ι → ℕ} {S : κ → Finset ℕ}
     (hcol : ∀ i, #{l | i ∈ S l} = #{j | i < μ j}) (k : ℕ) :
     ∑ j, min k (μ j) = ∑ l, #{i ∈ range k | i ∈ S l} := by
@@ -71,9 +79,9 @@ private theorem sum_min_eq_sum_card_filter_mem {μ : ι → ℕ} {S : κ → Fin
   simp_rw [sum_min_eq_sum_range_card_filter_lt, ← hcol]
   exact (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow _).symm
 
-/-- **Gale–Ryser, necessity.** If a `0`-`1` matrix with rows `S l` has row sums `ν l` and column
-sums `#{j | i < μ j}`, then `∑ j, min k (μ j) ≤ ∑ l, min k (ν l)` for every `k`: its first `k`
-columns contain at most `min k (ν l)` ones of row `l`. -/
+/-- *Gale–Ryser, necessity.* If a $`0`-$`1` matrix with rows $`S(l)` has row sums $`\nu l` and
+column sums $`\#\{j \mid i < \mu(j)\}`, then {lean}`∑ j, min k (μ j) ≤ ∑ l, min k (ν l)` for every
+{lean}`k`: its first {lean}`k` columns contain at most $`\min(k, \nu(l))` ones of row $`l`. -/
 theorem sum_min_le_of_card_eq_card_filter_mem {μ : ι → ℕ} {ν : κ → ℕ} {S : κ → Finset ℕ}
     (hS : ∀ l, #(S l) = ν l) (hcol : ∀ i, #{l | i ∈ S l} = #{j | i < μ j}) (k : ℕ) :
     ∑ j, min k (μ j) ≤ ∑ l, min k (ν l) := by
@@ -82,7 +90,7 @@ theorem sum_min_le_of_card_eq_card_filter_mem {μ : ι → ℕ} {ν : κ → ℕ
   · exact (card_filter_le _ _).trans (card_range k).le
   · exact (hS l) ▸ card_le_card fun i hi ↦ (mem_filter.1 hi).2
 
-/-- The totals of the row sums and of the column sums of a `0`-`1` matrix agree. -/
+/-- The totals of the row sums and of the column sums of a $`0`-$`1` matrix agree. -/
 theorem sum_eq_of_card_eq_card_filter_mem {μ : ι → ℕ} {ν : κ → ℕ} {S : κ → Finset ℕ}
     (hS : ∀ l, #(S l) = ν l) (hcol : ∀ i, #{l | i ∈ S l} = #{j | i < μ j}) :
     ∑ j, μ j = ∑ l, ν l := by
@@ -101,14 +109,15 @@ section Sufficiency
 
 /-! ### The greedy step
 
-Column `0` receives its ones in a set `C` of `#{j | 0 < μ j}` rows carrying the largest values of
-`ν`. Removing that column leaves the families `μ j - 1` and `ν l - [l ∈ C]`. -/
+Column $`0` receives its ones in a set $`C` of $`\#\{j \mid 0 < \mu(j)\}` rows carrying the largest
+values of $`\nu`. Removing that column leaves the families $`\mu j - 1` and $`\nu l - [l \in C]`. -/
 
 variable {μ : ι → ℕ} {ν : κ → ℕ} {C : Finset κ} [DecidablePred (· ∈ C)]
 
-/-- The greedy step preserves the truncated-sum inequalities: if the rows `C`, with
-`#C = #{j | 0 < μ j}`, carry the largest positive values of `ν`, then the families `μ j - 1` and
-`ν l - [l ∈ C]` again satisfy `∑ j, min k (μ j - 1) ≤ ∑ l, min k (ν l - [l ∈ C])`. -/
+/-- The greedy step preserves the truncated-sum inequalities: if the rows {lean}`C`, with
+{lean}`#C = #{j | 0 < μ j}`, carry the largest positive values of {lean}`ν`, then the families
+$`\mu j - 1` and $`\nu l - [l \in C]` again satisfy
+$`\sum_j \min(k, \mu(j) - 1) \le \sum_l \min(k, \nu(l) - [l \in C])`. -/
 private theorem sum_min_le_of_greedy (hCpos : ∀ l ∈ C, 0 < ν l)
     (htop : ∀ l, 0 < ν l → l ∉ C → ∀ l' ∈ C, ν l ≤ ν l') (hC : #C = #{j | 0 < μ j})
     (h : ∀ k, ∑ j, min k (μ j) ≤ ∑ l, min k (ν l)) (k : ℕ) :
@@ -140,9 +149,9 @@ private theorem sum_min_le_of_greedy (hCpos : ∀ l ∈ C, 0 < ν l)
     rw [hμ, hν, filter_mem_eq_inter, univ_inter, hC] at this
     omega
 
-/-- The greedy step reversed: a `0`-`1` matrix for the families `μ j - 1` and
-`ν l - [l ∈ C]`, shifted by one column and completed by ones in column `0` on the rows `C`, is a
-matrix for `μ` and `ν`. -/
+/-- The greedy step reversed: a $`0`-$`1` matrix for the families $`\mu j - 1` and
+$`\nu l - [l \in C]`, shifted by one column and completed by ones in column $`0` on the rows
+{lean}`C`, is a matrix for {lean}`μ` and {lean}`ν`. -/
 private theorem exists_of_greedy (hCpos : ∀ l ∈ C, 0 < ν l) (hC : #C = #{j | 0 < μ j})
     {S' : κ → Finset ℕ} (hS' : ∀ l, #(S' l) = if l ∈ C then ν l - 1 else ν l)
     (hcol' : ∀ i, #{l | i ∈ S' l} = #{j | i < μ j - 1}) :
@@ -172,10 +181,10 @@ private theorem exists_of_greedy (hCpos : ∀ l ∈ C, 0 < ν l) (hC : #C = #{j 
 
 end Sufficiency
 
-/-- **Gale–Ryser, sufficiency.** If `μ` and `ν` have the same total and
-`∑ j, min k (μ j) ≤ ∑ l, min k (ν l)` for every `k`, there is a `0`-`1` matrix with rows `S l`
-whose row sums are `ν l` and whose column sums are the column lengths `#{j | i < μ j}` of the
-Young diagram with rows `μ`. -/
+/-- *Gale–Ryser, sufficiency.* If {lean}`μ` and {lean}`ν` have the same total and
+$`\sum_j \min(k, \mu(j)) \le \sum_l \min(k, \nu(l))` for every $`k`, there is a $`0`-$`1` matrix
+with rows $`S(l)` whose row sums are $`\nu l` and whose column sums are the column lengths
+$`\#\{j \mid i < \mu(j)\}` of the Young diagram with rows {lean}`μ`. -/
 theorem exists_finset_card_eq_card_filter_mem (μ : ι → ℕ) (ν : κ → ℕ)
     (hsum : ∑ j, μ j = ∑ l, ν l) (h : ∀ k, ∑ j, min k (μ j) ≤ ∑ l, min k (ν l)) :
     ∃ S : κ → Finset ℕ, (∀ l, #(S l) = ν l) ∧ ∀ i, #{l | i ∈ S l} = #{j | i < μ j} := by
@@ -209,10 +218,10 @@ theorem exists_finset_card_eq_card_filter_mem (μ : ι → ℕ) (ν : κ → ℕ
       fun j ↦ by have := hm j; omega
     exact exists_of_greedy hCpos hC hS' hcol'
 
-/-- **The Gale–Ryser theorem for conjugate column sums.** There is a `0`-`1` matrix with rows
-`S l`, row sums `ν l` and column sums the column lengths `#{j | i < μ j}` of the Young diagram with
-rows `μ` if and only if `μ` and `ν` have the same total and `∑ j, min k (μ j) ≤ ∑ l, min k (ν l)`
-for every `k`. -/
+/-- *The Gale–Ryser theorem for conjugate column sums.* There is a $`0`-$`1` matrix with rows
+$`S(l)`, row sums $`\nu l` and column sums the column lengths $`\#\{j \mid i < \mu(j)\}` of the
+Young diagram with rows {lean}`μ` if and only if {lean}`μ` and {lean}`ν` have the same total and
+$`\sum_j \min(k, \mu(j)) \le \sum_l \min(k, \nu(l))` for every $`k`. -/
 theorem exists_finset_card_eq_card_filter_mem_iff (μ : ι → ℕ) (ν : κ → ℕ) :
     (∃ S : κ → Finset ℕ, (∀ l, #(S l) = ν l) ∧ ∀ i, #{l | i ∈ S l} = #{j | i < μ j}) ↔
       ∑ j, μ j = ∑ l, ν l ∧ ∀ k, ∑ j, min k (μ j) ≤ ∑ l, min k (ν l) :=

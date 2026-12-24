@@ -9,22 +9,27 @@ public import TauCeti.Combinatorics.Hypergraph.Colored.Basic
 public import Mathlib.Data.Fintype.CardEmbedding
 
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced labeled copies of colored three-uniform patterns
 
-A `FiniteColored3Pattern` is a total coloring on `Fin k`. Its induced copies in a host
-are injective vertex maps matching every triple color, including any designated nonedge
-color. `Colored3Graph.inducedCopyCount` counts these labeled maps without dividing by
-automorphisms. It is bounded by the falling factorial of the host size. An injection is an
-induced copy exactly when it matches the pattern color of every increasing triple `i < j < l`
-(`Colored3Graph.isInducedCopy_iff_forall_lt`).
+A {forward (full := TauCeti.FiniteColored3Pattern)}`FiniteColored3Pattern` is a total coloring on
+{forward_lean}`Fin k`. Its induced copies in a host are injective vertex maps matching every triple
+color, including any designated nonedge color.
+{forward (full := TauCeti.Colored3Graph.inducedCopyCount)}`Colored3Graph.inducedCopyCount` counts
+these labeled maps without dividing by automorphisms. It is bounded by the falling factorial of the
+host size. An injection is an induced copy exactly when it matches the pattern color of every
+increasing triple $`i < j < l`
+({forward (full := TauCeti.Colored3Graph.isInducedCopy_iff_forall_lt)}`Colored3Graph.isInducedCopy_iff_forall_lt`).
 
-Patterns with fewer than three vertices impose no color conditions. Constant patterns in
-constant hosts of the same color attain the falling-factorial bound, whereas a conflicting
-pattern color forces the count to vanish. The single triple of color `c` has one induced copy
-for every injective triple of vertices whose underlying triple has color `c`
-(`Colored3Graph.inducedCopyCount_const_three`).
+Patterns with fewer than three vertices impose no color conditions. Constant patterns in constant
+hosts of the same color attain the falling-factorial bound, whereas a conflicting pattern color
+forces the count to vanish. The single triple of color $`c` has one induced copy for every injective
+triple of vertices whose underlying triple has color $`c`
+({forward (full := TauCeti.Colored3Graph.inducedCopyCount_const_three)}`Colored3Graph.inducedCopyCount_const_three`).
 -/
 
 public section
@@ -43,7 +48,7 @@ namespace FiniteColored3Pattern
 
 variable {κ : Type*}
 
-/-- The pattern with `k` labeled vertices and constant triple color `c`. -/
+/-- The pattern with {name}`k` labeled vertices and constant triple color {lean}`c`. -/
 def const (k : ℕ) (c : κ) : FiniteColored3Pattern κ := ⟨k, Colored3Graph.const c⟩
 
 @[simp]
@@ -53,10 +58,11 @@ theorem k_const (k : ℕ) (c : κ) : (const k c).k = k := (rfl)
 theorem graph_const (k : ℕ) (c : κ) :
     (const k c).graph = Colored3Graph.const c := (rfl)
 
-/-- The constant pattern is built from the constant coloring of the triples of `Fin k`. -/
+/-- The constant pattern is built from the constant coloring of the triples of {lean}`Fin k`. -/
 theorem const_def (k : ℕ) (c : κ) : const k c = ⟨k, Colored3Graph.const c⟩ := (rfl)
 
-/-- The color of the triple `{i, j, l}` of pattern vertices, given in increasing order. -/
+/-- The color of the triple {lean}`({i, j, l} : Finset (Fin F.k))` of pattern vertices, given in
+increasing order. -/
 def tripleColor (F : FiniteColored3Pattern κ) (i j l : Fin F.k) (hij : i < j) (hjl : j < l) : κ :=
   F.graph.color (Set.powersetCard.ofCard (s := {i, j, l})
     (Finset.card_eq_three.2 ⟨i, j, l, hij.ne, (hij.trans hjl).ne, hjl.ne, rfl⟩))
@@ -84,9 +90,9 @@ theorem isInducedCopy_iff (H : Colored3Graph κ V) (F : FiniteColored3Pattern κ
       H.color (Set.powersetCard.map 3 f s) = F.graph.color s := by
   simp only [IsInducedCopy, Colored3Graph.ext_iff, funext_iff, color_comap]
 
-/-- An injection is an induced copy exactly when, for every increasing triple `i < j < l` of
-pattern vertices, the image triple `{f i, f j, f l}` has the pattern color
-`F.tripleColor i j l`. -/
+/-- An injection is an induced copy exactly when, for every increasing triple $`i < j < l` of
+pattern vertices, the image triple $`\{f(i), f(j), f(l)\}` has the pattern color
+{name}`TauCeti.FiniteColored3Pattern.tripleColor` of $`F` at $`i, j, l`. -/
 theorem isInducedCopy_iff_forall_lt [DecidableEq V] (H : Colored3Graph κ V)
     (F : FiniteColored3Pattern κ) (f : Fin F.k ↪ V) :
     H.IsInducedCopy F f ↔ ∀ (i j l : Fin F.k) (hij : i < j) (hjl : j < l),
@@ -134,7 +140,7 @@ theorem mem_inducedCopies (H : Colored3Graph κ V) (F : FiniteColored3Pattern κ
   classical
   simp [inducedCopies]
 
-/-- The number of labeled induced injections of `F` into `H`. -/
+/-- The number of labeled induced injections of {lean}`F` into {lean}`H`. -/
 noncomputable def inducedCopyCount (H : Colored3Graph κ V) (F : FiniteColored3Pattern κ) : ℕ :=
   (H.inducedCopies F).card
 
@@ -198,8 +204,9 @@ theorem inducedCopyCount_const_eq_zero (c : κ) (F : FiniteColored3Pattern κ)
   simpa using ((isInducedCopy_iff _ _ _).mp ((mem_inducedCopies _ _ _).mp hf) s).symm
 
 open Finset in
-/-- **Induced copies of a single colored triple.** The labeled induced copies in `H` of the single
-triple of color `c` are the injective triples of vertices whose underlying triple has color `c`. -/
+/-- *Induced copies of a single colored triple.* The labeled induced copies in {lean}`H` of the
+single triple of color {lean}`c` are the injective triples of vertices whose underlying triple has
+color {lean}`c`. -/
 theorem inducedCopyCount_const_three [DecidableEq κ] [DecidableEq V] (H : Colored3Graph κ V)
     (c : κ) :
     H.inducedCopyCount (FiniteColored3Pattern.const 3 c) =

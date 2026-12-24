@@ -8,33 +8,36 @@ module
 public import TauCeti.Combinatorics.Expanders.Bipartite.Basic
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bipartite expander mixing lemma
 
-For a bijective `D`-regular bipartite multigraph `R : V × P → U × P` with `n` left vertices and
-second singular value `σ₂`, and for sets `S` of left and `T` of right vertices, the number
-`e(S, T)` of edges with left end in `S` and right end in `T` satisfies
+For a bijective $`D`-regular bipartite multigraph $`R : V \times P \to U \times P` with $`n` left
+vertices and second singular value $`\sigma_2`, and for sets $`S` of left and $`T` of right
+vertices, the number $`e(S, T)` of edges with left end in $`S` and right end in $`T` satisfies
 
-  `|e(S, T) - D |S| |T| / n| ≤ σ₂ √(|S| |T|)`.
+  $`|e(S, T) - D |S| |T| / n| \le \sigma_2 \sqrt{|S| |T|}`.
 
-So a graph with small `σ₂` distributes its edges between any two sets of vertices almost as a
+So a graph with small $`\sigma_2` distributes its edges between any two sets of vertices almost as a
 random graph of the same density would. This edge count is what the distance bounds for Tanner
 codes on expanders rest on.
 
 ## Main results
 
-* `TauCeti.card_edges_eq_sum`: `e(S, T)` is the sum over `T` of the number of ports whose edge
-  ends in `S`.
-* `TauCeti.abs_card_edges_sub_le`: the bipartite expander mixing lemma.
-* `TauCeti.card_edges_le_add_secondSingularValue_mul`: the edge-count bound
-  `e(S, T) ≤ D |S| |T| / n + σ₂ (|S| + |T|) / 2`.
+* {forward}`TauCeti.card_edges_eq_sum`: $`e(S, T)` is the sum over $`T` of the number of ports whose
+  edge ends in $`S`.
+* {forward}`TauCeti.abs_card_edges_sub_le`: the bipartite expander mixing lemma.
+* {forward}`TauCeti.card_edges_le_add_secondSingularValue_mul`: the edge-count bound
+  $`e(S, T) \le D |S| |T| / n + \sigma_2 (|S| + |T|) / 2`.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, draft of April 2, 2025, Theorem 29.1.3
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, draft of April 2, 2025, Theorem 29.1.3
   and Corollary 29.1.4.
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press, 2023,
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press, 2023,
   Theorem 3.2.9 and the proof of Theorem 3.2.4.
 -/
 
@@ -47,8 +50,9 @@ namespace TauCeti
 variable {U V P : Type*} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V] [Fintype P]
 
 omit [Fintype U] in
-/-- The number `e(S, T)` of edges with left end in `S` and right end in `T` is the sum over the
-right vertices `v ∈ T` of the number of ports of `v` whose edge has left end in `S`. -/
+/-- The number $`e(S, T)` of edges with left end in {lean}`S` and right end in {lean}`T` is the sum
+over the right vertices $`v \in T` of the number of ports of $`v` whose edge has left end in
+{lean}`S`. -/
 theorem card_edges_eq_sum (R : V × P → U × P) (S : Finset U) (T : Finset V) :
     #{p : V × P | (R p).1 ∈ S ∧ p.1 ∈ T} = ∑ v ∈ T, #{j : P | (R (v, j)).1 ∈ S} := by
   calc #{p : V × P | (R p).1 ∈ S ∧ p.1 ∈ T}
@@ -61,7 +65,8 @@ theorem card_edges_eq_sum (R : V × P → U × P) (S : Finset U) (T : Finset V) 
     _ = ∑ v ∈ T, #{j : P | (R (v, j)).1 ∈ S} := by
         rw [Finset.sum_ite_mem, Finset.univ_inter]
 
-/-- The indicator of `S` minus its mean `|S| / n` has squared norm `|S| - |S|² / n ≤ |S|`. -/
+/-- The indicator of {lean}`S` minus its mean $`|S| / n` has squared norm
+$`|S| - |S|^2 / n \le |S|`. -/
 private theorem sum_indicator_sub_sq_le (S : Finset U) :
     ∑ u : U, ((if u ∈ S then (1 : ℝ) else 0) - #S / Fintype.card U) ^ 2 ≤ (#S : ℝ) := by
   rcases isEmpty_or_nonempty U with hU | hU
@@ -80,9 +85,10 @@ private theorem sum_indicator_sub_sq_le (S : Finset U) :
   have : 0 ≤ (#S : ℝ) ^ 2 / Fintype.card U := by positivity
   linarith
 
-/-- **The bipartite expander mixing lemma.** For a bijective `R` with `D` ports, `n` left
-vertices and second singular value `σ₂`, the number `e(S, T)` of edges with left end in `S` and
-right end in `T` satisfies `|e(S, T) - D |S| |T| / n| ≤ σ₂ √(|S| |T|)`. -/
+/-- *The bipartite expander mixing lemma.* For a bijective {lean}`R` with $`D` ports, $`n` left
+vertices and second singular value $`\sigma_2`, the number $`e(S, T)` of edges with left end in
+{lean}`S` and right end in {lean}`T` satisfies
+$`|e(S, T) - D |S| |T| / n| \le \sigma_2 \sqrt{|S| |T|}`. -/
 theorem abs_card_edges_sub_le {R : V × P → U × P} (hR : Function.Bijective R) (S : Finset U)
     (T : Finset V) :
     |(#{p : V × P | (R p).1 ∈ S ∧ p.1 ∈ T} : ℝ) - Fintype.card P * #S * #T / Fintype.card U| ≤
@@ -133,10 +139,11 @@ theorem abs_card_edges_sub_le {R : V × P → U × P} (hR : Function.Bijective R
   rw [← hsum, ← Real.sqrt_sq hσ, ← Real.sqrt_mul (sq_nonneg _)]
   exact Real.abs_le_sqrt hsq
 
-/-- **The edge-count bound.** For a bijective `R` with `D` ports, `n` left vertices and second
-singular value `σ₂`, the number `e(S, T)` of edges with left end in `S` and right end in `T`
-satisfies `e(S, T) ≤ D |S| |T| / n + σ₂ (|S| + |T|) / 2`. For `S ∪ T` nonempty, multiply by
-`2 / (|S| + |T|)` to get a bound on the average degree of the subgraph spanned by `S ∪ T`. -/
+/-- *The edge-count bound.* For a bijective {lean}`R` with $`D` ports, $`n` left vertices and second
+singular value $`\sigma_2`, the number $`e(S, T)` of edges with left end in {lean}`S` and right end
+in {lean}`T` satisfies $`e(S, T) \le D |S| |T| / n + \sigma_2 (|S| + |T|) / 2`. For $`S \cup T`
+nonempty, multiply by $`2 / (|S| + |T|)` to get a bound on the average degree of the subgraph
+spanned by $`S \cup T`. -/
 theorem card_edges_le_add_secondSingularValue_mul {R : V × P → U × P} (hR : Function.Bijective R)
     (S : Finset U) (T : Finset V) :
     (#{p : V × P | (R p).1 ∈ S ∧ p.1 ∈ T} : ℝ) ≤

@@ -9,27 +9,33 @@ public import TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening.Density
 public import TauCeti.Combinatorics.Hypergraph.Polyad.TopRegular
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse top-regularity over a polyad from good fine children
 
-Given a fine lower skeleton `T` whose vertex partition refines that of a coarse lower skeleton `S`
-(`T.vertexPart ≤ S.vertexPart`) and a pair-color projection `f` recovering `S.pairColors.color`
-(`∀ p, S.pairColors.color p = f (T.pairColors.color p)`), every fine polyad `Q` over `T` has coarse
-parent `Q.coarsen hV f` over `S`.
+Given a fine lower skeleton $`T` whose vertex partition refines that of a coarse lower skeleton $`S`
+($`\operatorname{vertexPart}(T) \le \operatorname{vertexPart}(S)`) and a pair-color projection $`f`
+recovering $`\operatorname{color}(\operatorname{pairColors}(S))`
+($`\forall p,\ \operatorname{color}(\operatorname{pairColors}(S))(p) = f(\operatorname{color}(\operatorname{pairColors}(T))(p))`),
+every fine polyad $`Q` over $`T` has coarse parent {name}`TauCeti.Polyad3.coarsen` of $`Q` along
+$`hV` and $`f` over $`S`.
 
-For a coarse polyad `P : Polyad3 S`, if every subpolyad `S'` of every `Good` fine child `Q` of `P`
-has count-scaled discrepancy
-`|(H.relDensityOn c S'.support : ℝ) - a c| * #S'.support ≤ τ * #Q.support`
-from a target `a : κ → ℝ`, and the remaining `¬Good` fine children of `P` carry at most a
-`θ`-fraction of `#P.support`, then:
+For a coarse polyad $`P`, a {name}`TauCeti.Polyad3` over $`S`, if every subpolyad $`S'` of every
+$`\operatorname{Good}` fine child $`Q` of $`P` has count-scaled discrepancy
+$`|\operatorname{relDensityOn}(H, c, \operatorname{support}(S')) - a(c)| \cdot \#\operatorname{support}(S') \le \tau \cdot \#\operatorname{support}(Q)`
+from a target $`a : \kappa \to \mathbb{R}`, and the remaining $`\neg\operatorname{Good}` fine
+children of $`P` carry at most a $`\theta`-fraction of $`\#\operatorname{support}(P)`, then:
 
-* when `a` takes values in `[0, 1]`, the count-scaled discrepancy on every subpolyad `U` of `P` is
-  at most `(τ + θ) * #P.support`
-  (`TauCeti.Colored3Graph.abs_relDensityOn_sub_coarse_mul_card_le_of_good_children`);
-* for any real target `a : κ → ℝ` (clamped into `[0, 1]`), if `0 < δ`, `0 ≤ τ`, and
-  `2 * (τ + θ) ≤ δ ^ 2`, then `H` is `(δ, 1)`-top-regular over `P`
-  (`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_good_children`).
+* when $`a` takes values in $`[0, 1]`, the count-scaled discrepancy on every subpolyad $`U` of $`P`
+  is at most $`(\tau + \theta) \cdot \#\operatorname{support}(P)`
+  ({forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_coarse_mul_card_le_of_good_children`);
+* for any real target $`a : \kappa \to \mathbb{R}` (clamped into $`[0, 1]`), if $`0 < \delta`,
+  $`0 \le \tau`, and $`2 \cdot (\tau + \theta) \le \delta^2`, then $`H` is
+  $`(\delta, 1)`-top-regular over $`P`
+  ({forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_good_children`).
 -/
 
 public section
@@ -44,10 +50,10 @@ variable {κ κ₂ κ₂' V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ
   {S : PairSkeleton3 κ₂ V} {T : PairSkeleton3 κ₂' V}
 
 open Classical in
-/-- Aggregating subpolyad discrepancy of `H` against `[0, 1]`-valued target densities `a c` across
-good fine children of `P` (under `T.vertexPart ≤ S.vertexPart` and
-`∀ p, S.pairColors.color p = f (T.pairColors.color p)`), charging bad fine children trivially by
-`#Q.support`, for `0 ≤ τ`. -/
+/-- Aggregating subpolyad discrepancy of {lean}`H` against $`[0, 1]`-valued target densities
+{lean}`a c` across good fine children of {lean}`P` (under {lean}`T.vertexPart ≤ S.vertexPart` and
+{lean}`∀ p, S.pairColors.color p = f (T.pairColors.color p)`), charging bad fine children trivially
+by $`\#\operatorname{support}(Q)`, for $`0 \le \tau`. -/
 theorem abs_relDensityOn_sub_coarse_mul_card_le_of_good_children [Fintype κ₂']
     (H : Colored3Graph κ V) (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p))
@@ -91,12 +97,13 @@ theorem abs_relDensityOn_sub_coarse_mul_card_le_of_good_children [Fintype κ₂'
     _ ≤ (τ + θ) * #P.support := by linarith
 
 open Classical in
-/-- Rank-one coarse top regularity over `P` from good fine children (when the fine vertex
+/-- Rank-one coarse top regularity over {lean}`P` from good fine children (when the fine vertex
 partition refines the coarse one and projecting the fine color of every ordered distinct pair via
-`f` recovers its coarse color) whose count-scaled subpolyad discrepancy (the absolute density
-difference from an arbitrary real target `a c` scaled by `#S'.support`) is at most `τ * #Q.support`
-and whose bad-child mass is at most `θ * #P.support`, when `0 < δ`, `0 ≤ τ`, and
-`2 * (τ + θ) ≤ δ²`. -/
+{lean}`f` recovers its coarse color) whose count-scaled subpolyad discrepancy (the absolute density
+difference from an arbitrary real target {lean}`a c` scaled by $`\#\operatorname{support}(S')`) is
+at most $`\tau \cdot \#\operatorname{support}(Q)` and whose bad-child mass is at most
+{lean}`θ * #P.support`, when $`0 < \delta`, $`0 \le \tau`, and
+$`2 \cdot (\tau + \theta) \le \delta^2`. -/
 theorem isTopRegularOverPolyad_of_good_children [Fintype κ₂']
     (H : Colored3Graph κ V) (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p))

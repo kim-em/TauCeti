@@ -12,61 +12,69 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bridges and forests of multigraphs
 
-Mathlib defines a bridge of a multigraph `G : Graph α β` as an edge `e` forming a singleton edge
-cut, `Graph.IsBridge`.  This file characterizes bridges through edge-labelled walks:
+Mathlib defines a bridge of a multigraph $`G` of type {forward_lean}`Graph α β` as an edge $`e`
+forming a singleton edge cut, {name}`Graph.IsBridge`. This file characterizes bridges through
+edge-labelled walks:
 
-* `Graph.IsLink.isBridge_iff_not_reachable_deleteEdges`: an edge joining `x` and `y` is a bridge
-  exactly when `x` and `y` are not reachable from each other once the edge is deleted.
-* `Graph.isBridge_iff_exists_not_reachable_deleteEdges`: the same criterion with the ends of the
-  edge quantified existentially.
-* `Graph.IsLink.isBridge_iff_forall_walk_mem_edges`: equivalently, every walk between the ends of
-  the edge traverses it.
-* `Graph.isBridge_iff_forall_cycle_notMem`: an actual edge is a bridge exactly when it lies on no
-  cycle.
+* {forward}`Graph.IsLink.isBridge_iff_not_reachable_deleteEdges`: an edge joining $`x` and $`y` is a
+  bridge exactly when $`x` and $`y` are not reachable from each other once the edge is deleted.
+* {forward}`Graph.isBridge_iff_exists_not_reachable_deleteEdges`: the same criterion with the ends
+  of the edge quantified existentially.
+* {forward}`Graph.IsLink.isBridge_iff_forall_walk_mem_edges`: equivalently, every walk between the
+  ends of the edge traverses it.
+* {forward}`Graph.isBridge_iff_forall_cycle_notMem`: an actual edge is a bridge exactly when it lies
+  on no cycle.
 
 Consequently loops are never bridges, and neither is an edge having a distinct parallel edge.
 
-Deleting an edge joining `x` and `y` affects only the connected component containing them.
-`Graph.deleteEdgeComponentMap` maps the components after deletion to the original components and
-`Graph.deleteEdgeComponentMap_surjective` shows that it is surjective.  The fibre over the
-component of the ends consists exactly of their two components after deletion
-(`Graph.IsLink.deleteEdgeComponentMap_eq_iff`), which are distinct exactly when the edge is a
-bridge (`Graph.IsLink.isBridge_iff_connectedComponentOf_deleteEdges_ne`).  The supporting lemma
-`Graph.IsLink.reachable_iff_reachable_deleteEdges_or` gives the corresponding reachability
-alternative, while `Graph.IsLink.reachable_deleteEdges_iff_of_not_reachable` shows that
-reachability elsewhere is unchanged.  This component-splitting characterization follows R.
-Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 1.4.
-Counting components, `Graph.isBridge_iff_componentCount_deleteEdges_eq_add_one` shows that, when
-there are finitely many components, an edge is a bridge exactly when deleting it increases the
+Deleting an edge joining $`x` and $`y` affects only the connected component containing them.
+{forward}`Graph.deleteEdgeComponentMap` maps the components after deletion to the original
+components and {forward}`Graph.deleteEdgeComponentMap_surjective` shows that it is surjective. The
+fibre over the component of the ends consists exactly of their two components after deletion
+({forward}`Graph.IsLink.deleteEdgeComponentMap_eq_iff`), which are distinct exactly when the edge is
+a bridge ({forward}`Graph.IsLink.isBridge_iff_connectedComponentOf_deleteEdges_ne`). The supporting
+lemma {name}`Graph.IsLink.reachable_iff_reachable_deleteEdges_or` gives the corresponding
+reachability alternative, while {name}`Graph.IsLink.reachable_deleteEdges_iff_of_not_reachable`
+shows that reachability elsewhere is unchanged. This component-splitting characterization follows R.
+Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 1.4.
+Counting components, {forward}`Graph.isBridge_iff_componentCount_deleteEdges_eq_add_one` shows that,
+when there are finitely many components, an edge is a bridge exactly when deleting it increases the
 number of connected components by one; deleting any other edge leaves the number unchanged
-(`Graph.componentCount_deleteEdges_of_not_isBridge`).  Collecting the bridges into
-`Graph.bridgeSet`, `Graph.componentCount_deleteEdges_of_subset_bridgeSet_of_finite` shows that,
-with finitely many components, deleting a finite set of bridges adds one component per deleted
-bridge.  With finitely many actual vertices, `G` has finitely many bridges
-(`Graph.finite_bridgeSet`) and deleting all of them leaves exactly
-`G.componentCount + G.bridgeSet.ncard` components (`Graph.componentCount_deleteEdges_bridgeSet`).
-Deleting every bridge leaves a graph without bridges
-(`Graph.not_isBridge_deleteEdges_bridgeSet`).
+({forward}`Graph.componentCount_deleteEdges_of_not_isBridge`). Collecting the bridges into
+{forward}`Graph.bridgeSet`,
+{forward}`Graph.componentCount_deleteEdges_of_subset_bridgeSet_of_finite` shows that, with finitely
+many components, deleting a finite set of bridges adds one component per deleted bridge. With
+finitely many actual vertices, $`G` has finitely many bridges ({forward}`Graph.finite_bridgeSet`)
+and deleting all of them leaves exactly
+{forward_lean}`(G : Graph α β).componentCount + G.bridgeSet.ncard` components
+({forward}`Graph.componentCount_deleteEdges_bridgeSet`). Deleting every bridge leaves a graph
+without bridges ({forward}`Graph.not_isBridge_deleteEdges_bridgeSet`).
 
-A multigraph is a forest, `Graph.IsForest`, when it has no cycles; since loops and pairs of
+A multigraph is a forest, {forward}`Graph.IsForest`, when it has no cycles; since loops and pairs of
 parallel edges are cycles of multigraphs, a forest has neither.
-`Graph.isForest_iff_forall_isBridge` shows that a multigraph is a forest exactly when every actual
-edge is a bridge.  In a forest, a walk is a path exactly when it is a trail
-(`Graph.IsForest.isPath_iff_isTrail`).  Only the component counts assume finiteness: of the
+{forward}`Graph.isForest_iff_forall_isBridge` shows that a multigraph is a forest exactly when every
+actual edge is a bridge. In a forest, a walk is a path exactly when it is a trail
+({forward}`Graph.IsForest.isPath_iff_isTrail`). Only the component counts assume finiteness: of the
 components when deleting one bridge or finitely many bridges, and of the actual vertices when
 deleting all bridges; the other statements need no finiteness assumptions.
 
 The statements follow the corresponding results for simple graphs in Mathlib,
-`SimpleGraph.isBridge_iff`, `SimpleGraph.isBridge_iff_forall_walk_mem_edges`,
-`SimpleGraph.isBridge_iff_forall_cycle_notMem`, `SimpleGraph.IsBridge.notMem_edges_of_isCycle`,
-`SimpleGraph.isAcyclic_iff_forall_isBridge`, `SimpleGraph.IsAcyclic.isPath_iff_isTrail`, and
-`SimpleGraph.IsAcyclic.anti`, adapted to multigraphs whose walks record edge identities. The proof
-of `Graph.isForest_iff_forall_isBridge` is adapted from Mathlib's proof of
-`SimpleGraph.isAcyclic_iff_forall_isBridge`.
+{name}`SimpleGraph.isBridge_iff`, {name}`SimpleGraph.isBridge_iff_forall_walk_mem_edges`,
+{name}`SimpleGraph.isBridge_iff_forall_cycle_notMem`,
+{name}`SimpleGraph.IsBridge.notMem_edges_of_isCycle`,
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Acyclic")}`SimpleGraph.isAcyclic_iff_forall_isBridge`,
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Acyclic")}`SimpleGraph.IsAcyclic.isPath_iff_isTrail`,
+and {name (scope := "Mathlib.Combinatorics.SimpleGraph.Acyclic")}`SimpleGraph.IsAcyclic.anti`,
+adapted to multigraphs whose walks record edge identities. The proof of
+{forward}`Graph.isForest_iff_forall_isBridge` is adapted from Mathlib's proof of
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Acyclic")}`SimpleGraph.isAcyclic_iff_forall_isBridge`.
 -/
 
 public section
@@ -79,7 +87,7 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G H : Graph α β} {e f : β} {x y u w : α}
 
-/-! ### Bridges and deletion -/
+/-! ## Bridges and deletion -/
 
 /-- The ends of a link of a bridge are not reachable from each other once the bridge is
 deleted. -/
@@ -88,8 +96,8 @@ theorem IsBridge.not_reachable_deleteEdges (he : G.IsBridge e) (h : G.IsLink e x
   obtain ⟨S, -, hS, hx, hy⟩ := he.isEdgeCut_singleton.exists_of_isLink h (mem_singleton e)
   exact hS ▸ G.not_reachable_deleteEdges_edgeCut hx hy
 
-/-- An edge joining `x` and `y` is a bridge exactly when deleting it leaves `y` unreachable
-from `x`. -/
+/-- An edge joining {lean}`x` and {lean}`y` is a bridge exactly when deleting it leaves {lean}`y`
+unreachable from {lean}`x`. -/
 theorem IsLink.isBridge_iff_not_reachable_deleteEdges (h : G.IsLink e x y) :
     G.IsBridge e ↔ ¬ (G.deleteEdges {e}).Reachable x y := by
   refine ⟨fun he ↦ he.not_reachable_deleteEdges h, fun hxy ↦ ?_⟩
@@ -108,8 +116,8 @@ theorem isBridge_iff_exists_not_reachable_deleteEdges :
   obtain ⟨x, y, h⟩ := exists_isLink_of_mem_edgeSet he.mem_edgeSet
   exact ⟨x, y, h, he.not_reachable_deleteEdges h⟩
 
-/-- An edge joining `x` and `y` is a bridge exactly when every walk from `x` to `y` traverses
-it. -/
+/-- An edge joining {lean}`x` and {lean}`y` is a bridge exactly when every walk from {lean}`x` to
+{lean}`y` traverses it. -/
 theorem IsLink.isBridge_iff_forall_walk_mem_edges (h : G.IsLink e x y) :
     G.IsBridge e ↔ ∀ p : G.Walk x y, e ∈ p.edges := by
   rw [h.isBridge_iff_not_reachable_deleteEdges, reachable_deleteEdges_iff_exists_walk]
@@ -129,7 +137,7 @@ theorem IsLink.not_isBridge_of_isLink_of_ne (he : G.IsLink e x y) (hf : G.IsLink
   rw [deleteEdges_isLink]
   exact ⟨hf, hfe⟩
 
-/-- The set of bridges of `G`. -/
+/-- The set of bridges of {lean}`G`. -/
 def bridgeSet (G : Graph α β) : Set β := {e | G.IsBridge e}
 
 @[simp]
@@ -147,7 +155,7 @@ theorem IsLink.reachable_deleteEdges_bridgeSet (h : G.IsLink e x y) (he : ¬ G.I
 
 /-! ### Bridges and connected components -/
 
-/-- The map from components after deleting `e` to components of the original graph. -/
+/-- The map from components after deleting {lean}`e` to components of the original graph. -/
 noncomputable def deleteEdgeComponentMap (G : Graph α β) (e : β) :
     (G.deleteEdges {e}).ConnectedComponent → G.ConnectedComponent :=
   ConnectedComponent.mapOfLE deleteEdges_le
@@ -281,7 +289,7 @@ theorem IsBridge.componentCount_deleteEdges [Finite G.ConnectedComponent] (he : 
     ← Nat.card_congr (Equiv.optionSubtypeNe A), Finite.card_option,
     Nat.card_congr (Equiv.ofBijective ψ hψ)]
 
-/-- **Bridges by component counts.**  With finitely many connected components, an edge is a
+/-- *Bridges by component counts.*  With finitely many connected components, an edge is a
 bridge exactly when deleting it increases the number of connected components by one. -/
 theorem isBridge_iff_componentCount_deleteEdges_eq_add_one [Finite G.ConnectedComponent] :
     G.IsBridge e ↔ (G.deleteEdges {e}).componentCount = G.componentCount + 1 :=
@@ -328,8 +336,8 @@ theorem componentCount_deleteEdges_of_subset_bridgeSet [Finite V(G)] {F : Set β
     (hF : F ⊆ G.bridgeSet) : (G.deleteEdges F).componentCount = G.componentCount + F.ncard :=
   componentCount_deleteEdges_of_subset_bridgeSet_of_finite hF (finite_bridgeSet.subset hF)
 
-/-- **Counting bridges.**  With finitely many actual vertices, deleting all bridges leaves as
-many connected components as `G` has components and bridges together. -/
+/-- *Counting bridges.*  With finitely many actual vertices, deleting all bridges leaves as
+many connected components as {lean}`G` has components and bridges together. -/
 theorem componentCount_deleteEdges_bridgeSet [Finite V(G)] :
     (G.deleteEdges G.bridgeSet).componentCount = G.componentCount + G.bridgeSet.ncard :=
   componentCount_deleteEdges_of_subset_bridgeSet subset_rfl

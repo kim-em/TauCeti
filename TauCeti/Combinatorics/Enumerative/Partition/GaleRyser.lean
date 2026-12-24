@@ -9,60 +9,69 @@ public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 public import TauCeti.Data.Fintype.Fiber
 import Mathlib.Data.Finset.Fin
 import TauCeti.Combinatorics.Enumerative.GaleRyser
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gale–Ryser theorem
 
 A matrix of zeros and ones has a row sum for each row and a column sum for each column. The
-**Gale–Ryser theorem** says that a `0`-`1` matrix whose row sums are the parts of a partition `μ`
-and whose column sums are the parts of a partition `ν` of the same number exists exactly when the
-conjugate of `μ` dominates `ν` (`Nat.Partition.exists_zeroOne_matrix_iff_conjugate_dominates`).
+*Gale–Ryser theorem* says that a $`0`-$`1` matrix whose row sums are the parts of a partition $`\mu`
+and whose column sums are the parts of a partition $`\nu` of the same number exists exactly when the
+conjugate of $`\mu` dominates $`\nu`
+({forward}`Nat.Partition.exists_zeroOne_matrix_iff_conjugate_dominates`).
 
-The number `M_{μν}` of such matrices, with the rows and the columns listed in the order of
-decreasing parts, is `Nat.Partition.zeroOneMatrixCount μ ν`. It is the coefficient of the
-monomial symmetric function `m_ν` in the elementary symmetric function `e_μ`
-(`TauCeti.esymmPart_eq_sum_zeroOneMatrixCount_smul_msymm`), the reason these matrices matter for
-symmetric functions; reading each row of such a matrix as a set of letters, as that expansion
-does, gives `Nat.Partition.zeroOneMatrixCount_eq_card`. In these terms the theorem reads
-`M_{μν} ≠ 0 ↔ μᵗ ⊵ ν` (`Nat.Partition.zeroOneMatrixCount_ne_zero_iff`). Transposing matrices gives
-`M_{μν} = M_{νμ}` (`Nat.Partition.zeroOneMatrixCount_comm`), and the indicator matrix of the Young
-diagram of `μ` is the only matrix counted by `M_{μμᵗ}`
-(`Nat.Partition.zeroOneMatrixCount_conjugate`).
+The number $`M_{\mu\nu}` of such matrices, with the rows and the columns listed in the order of
+decreasing parts, is {forward_lean}`Nat.Partition.zeroOneMatrixCount μ ν`. It is the coefficient of
+the monomial symmetric function $`m_{\nu}` in the elementary symmetric function $`e_{\mu}`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary.Monomial")}`TauCeti.esymmPart_eq_sum_zeroOneMatrixCount_smul_msymm`),
+the reason these matrices matter for symmetric functions; reading each row of such a matrix as a set
+of letters, as that expansion does, gives {forward}`Nat.Partition.zeroOneMatrixCount_eq_card`. In
+these terms the theorem reads $`M_{\mu\nu} \ne 0 \iff \mu^t \trianglerighteq \nu`
+({forward}`Nat.Partition.zeroOneMatrixCount_ne_zero_iff`). Transposing matrices gives
+$`M_{\mu\nu} = M_{\nu\mu}` ({forward}`Nat.Partition.zeroOneMatrixCount_comm`), and the indicator
+matrix of the Young diagram of $`\mu` is the only matrix counted by $`M_{\mu\mu^t}`
+({forward}`Nat.Partition.zeroOneMatrixCount_conjugate`).
 
 The theorem is derived from the Gale–Ryser theorem for conjugate column sums
-(`TauCeti.exists_finset_card_eq_card_filter_mem_iff`). After sorting the rows and the columns into
-decreasing order of their sums, column `l` of the matrix is a set of row indices; row `i` of the
-diagram of `μ` has one cell for each part of `μᵗ` larger than `i`, so these sets form a family
-with row sums the parts of `ν` and column sums the conjugate of `μᵗ`. Its truncated-sum condition
-is dominance of `ν` by `μᵗ` (`Nat.Partition.dominates_iff_forall_sum_map_min_le`).
+({name}`TauCeti.exists_finset_card_eq_card_filter_mem_iff`). After sorting the rows and the columns
+into decreasing order of their sums, column $`l` of the matrix is a set of row indices; row $`i` of
+the diagram of $`\mu` has one cell for each part of $`\mu^t` larger than $`i`, so these sets form a
+family with row sums the parts of $`\nu` and column sums the conjugate of $`\mu^t`. Its
+truncated-sum condition is dominance of $`\nu` by $`\mu^t`
+({name}`Nat.Partition.dominates_iff_forall_sum_map_min_le`).
 
-For `M_{μμᵗ} = 1`, the ones of such a matrix in its first `k` columns are at most `min k μᵢ` in the
-row of `μᵢ`, and `∑ᵢ min k μᵢ` is the sum of the `k` largest parts of `μᵗ`
-(`Nat.Partition.sum_take_sort_conjugate_parts`), so every row bound is attained.
+For $`M_{\mu\mu^t} = 1`, the ones of such a matrix in its first $`k` columns are at most
+$`\min k \mu_i` in the row of $`\mu_i`, and $`\sum_i \min(k, \mu_i)` is the sum of the $`k` largest
+parts of $`\mu^t` ({name}`Nat.Partition.sum_take_sort_conjugate_parts`), so every row bound is
+attained.
 
 ## Main definitions
 
-* `Nat.Partition.zeroOneMatrixCount μ ν`: the number `M_{μν}` of `0`-`1` matrices with row sums
-  the parts of `μ` and column sums the parts of `ν`, both in decreasing order.
+* {forward_lean}`Nat.Partition.zeroOneMatrixCount μ ν`: the number $`M_{\mu\nu}` of $`0`-$`1`
+  matrices with row sums the parts of $`\mu` and column sums the parts of $`\nu`, both in decreasing
+  order.
 
 ## Main results
 
-* `Nat.Partition.exists_zeroOne_matrix_iff_conjugate_dominates`: the Gale–Ryser theorem.
-* `Nat.Partition.zeroOneMatrixCount_ne_zero_iff`, `Nat.Partition.zeroOneMatrixCount_pos_iff`:
-  `M_{μν} ≠ 0` exactly when `μᵗ` dominates `ν`.
-* `Nat.Partition.zeroOneMatrixCount_eq_card`: `M_{μν}` counts the families of sets of letters of
-  any alphabet, of sizes the parts of `μ`, in which the letters naming the parts of `ν` occur as
-  often as those parts are large and the other letters do not occur.
-* `Nat.Partition.zeroOneMatrixCount_comm`: `M_{μν} = M_{νμ}`.
-* `Nat.Partition.zeroOneMatrixCount_conjugate`: `M_{μμᵗ} = 1`.
+* {forward}`Nat.Partition.exists_zeroOne_matrix_iff_conjugate_dominates`: the Gale–Ryser theorem.
+* {forward}`Nat.Partition.zeroOneMatrixCount_ne_zero_iff`,
+  {forward}`Nat.Partition.zeroOneMatrixCount_pos_iff`: $`M_{\mu\nu} \ne 0` exactly when $`\mu^t`
+  dominates $`\nu`.
+* {forward}`Nat.Partition.zeroOneMatrixCount_eq_card`: $`M_{\mu\nu}` counts the families of sets of
+  letters of any alphabet, of sizes the parts of $`\mu`, in which the letters naming the parts of
+  $`\nu` occur as often as those parts are large and the other letters do not occur.
+* {forward}`Nat.Partition.zeroOneMatrixCount_comm`: $`M_{\mu\nu} = M_{\nu\mu}`.
+* {forward}`Nat.Partition.zeroOneMatrixCount_conjugate`: $`M_{\mu\mu^t} = 1`.
 
 ## References
 
-* D. Gale, *A theorem on flows in networks*, Pacific J. Math. **7** (1957), 1073–1082.
-* H. J. Ryser, *Combinatorial properties of matrices of zeros and ones*, Canad. J. Math. **9**
+* D. Gale, _A theorem on flows in networks_, Pacific J. Math. *7* (1957), 1073–1082.
+* H. J. Ryser, _Combinatorial properties of matrices of zeros and ones_, Canad. J. Math. *9*
   (1957), 371–377.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford, 1995,
-  Chapter I, Section 6: the matrices `M(e, m)` of transition from `e` to `m` and the Gale–Ryser
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford, 1995,
+  Chapter I, Section 6: the matrices $`M(e, m)` of transition from $`e` to $`m` and the Gale–Ryser
   theorem.
 -/
 
@@ -76,8 +85,9 @@ variable {n : ℕ}
 
 /-! ### Column sums in decreasing order -/
 
-/-- If the column sums of a `0`-`1` matrix are the parts of `ν` in decreasing order, then the sum
-of the `k` largest parts of `ν` is the number of ones in the first `k` columns. -/
+/-- If the column sums of a $`0`-$`1` matrix are the parts of {lean}`ν` in decreasing order, then
+the sum of the {lean}`k` largest parts of {lean}`ν` is the number of ones in the first {lean}`k`
+columns. -/
 private theorem sum_take_sort_parts_eq_sum_card {r : ℕ} {ν : n.Partition}
     {A : Fin r → Fin ν.parts.card → Bool}
     (hcol : ∀ j, #{i | A i j} = (YoungDiagram.ofPartition ν).rowLen j) (k : ℕ) :
@@ -103,8 +113,8 @@ private theorem sum_take_sort_parts_eq_sum_card {r : ℕ} {ν : n.Partition}
   refine sum_congr rfl fun j _ => ?_
   split_ifs with h <;> simp [h]
 
-/-- A `0`-`1` matrix whose column sums are the parts of `ν` can be rearranged, keeping each row
-sum, so that the column sums are the parts of `ν` in decreasing order. -/
+/-- A $`0`-$`1` matrix whose column sums are the parts of {lean}`ν` can be rearranged, keeping each
+row sum, so that the column sums are the parts of {lean}`ν` in decreasing order. -/
 private theorem exists_card_eq_rowLen {p c : ℕ} {ν : n.Partition} {A : Fin p → Fin c → Bool}
     (hcol : univ.val.map (fun j => #{i | A i j}) = ν.parts) :
     ∃ B : Fin p → Fin ν.parts.card → Bool, (∀ i, #{j | B i j} = #{j | A i j}) ∧
@@ -118,11 +128,11 @@ private theorem exists_card_eq_rowLen {p c : ℕ} {ν : n.Partition} {A : Fin p 
 
 /-! ### Reduction to the Gale–Ryser theorem for conjugate column sums -/
 
-/-- **Gale–Ryser for margins in decreasing order.** A `0`-`1` matrix with row sums the parts of
-`μ` and column sums the parts of `ν`, both in decreasing order, exists exactly when `μᵗ` dominates
-`ν`. The column `l` of such a matrix is a set `S l` of row indices, so the matrix is a family as in
-`TauCeti.exists_finset_card_eq_card_filter_mem_iff`, with row sums the parts of `ν` and column
-sums the column lengths of the diagram of `μᵗ`. -/
+/-- *Gale–Ryser for margins in decreasing order.* A $`0`-$`1` matrix with row sums the parts of
+{lean}`μ` and column sums the parts of {lean}`ν`, both in decreasing order, exists exactly when
+$`\mu^t` dominates {lean}`ν`. The column $`l` of such a matrix is a set $`S(l)` of row indices, so
+the matrix is a family as in {name}`TauCeti.exists_finset_card_eq_card_filter_mem_iff`, with row
+sums the parts of {lean}`ν` and column sums the column lengths of the diagram of $`\mu^t`. -/
 private theorem exists_card_eq_rowLen_iff {μ ν : n.Partition} :
     (∃ B : Fin μ.parts.card → Fin ν.parts.card → Bool,
         (∀ i, #{j | B i j} = (YoungDiagram.ofPartition μ).rowLen i) ∧
@@ -163,8 +173,8 @@ private theorem exists_card_eq_rowLen_iff {μ ν : n.Partition} :
 
 /-! ### The Young diagram as a matrix -/
 
-/-- The indicator matrix of the Young diagram of `μ`, with a row for each part of `μ` and a column
-for each part of `μᵗ`. -/
+/-- The indicator matrix of the Young diagram of {lean}`μ`, with a row for each part of {lean}`μ`
+and a column for each part of $`\mu^t`. -/
 private def diagramMatrix (μ : n.Partition) :
     Fin μ.parts.card → Fin μ.conjugate.parts.card → Bool :=
   fun i j => decide ((j : ℕ) < (YoungDiagram.ofPartition μ).rowLen i)
@@ -182,9 +192,10 @@ private theorem card_diagramMatrix_col (μ : n.Partition) (j : Fin μ.conjugate.
     YoungDiagram.rowLen_transpose, min_eq_right_iff, ← YoungDiagram.colLen_zero_ofPartition]
   exact YoungDiagram.colLen_anti _ _ _ (Nat.zero_le _)
 
-/-- In a `0`-`1` matrix with row sums the parts of `μ` and column sums the parts of `μᵗ`, both in
-decreasing order, the row of `μᵢ` has `min k μᵢ` ones in the first `k` columns. These are upper
-bounds, and they add up to the number of ones in the first `k` columns, so all are attained. -/
+/-- In a $`0`-$`1` matrix with row sums the parts of {lean}`μ` and column sums the parts of
+$`\mu^t`, both in decreasing order, the row of $`\mu_i` has $`\min k \mu_i` ones in the first
+{lean}`k` columns. These are upper bounds, and they add up to the number of ones in the first
+{lean}`k` columns, so all are attained. -/
 private theorem card_filter_lt_and_eq_min {μ : n.Partition}
     {B : Fin μ.parts.card → Fin μ.conjugate.parts.card → Bool}
     (hrow : ∀ i, #{j | B i j} = (YoungDiagram.ofPartition μ).rowLen i)
@@ -202,8 +213,8 @@ private theorem card_filter_lt_and_eq_min {μ : n.Partition}
   rw [sum_take_sort_conjugate_parts, ← YoungDiagram.sum_rowLen_ofPartition] at h
   exact (sum_eq_sum_iff_of_le fun i _ => hle i).mp h.symm i (mem_univ i)
 
-/-- The indicator matrix of the Young diagram of `μ` is the only `0`-`1` matrix with row sums the
-parts of `μ` and column sums the parts of `μᵗ`, both in decreasing order. -/
+/-- The indicator matrix of the Young diagram of {lean}`μ` is the only $`0`-$`1` matrix with row
+sums the parts of {lean}`μ` and column sums the parts of $`\mu^t`, both in decreasing order. -/
 private theorem eq_diagramMatrix {μ : n.Partition}
     {B : Fin μ.parts.card → Fin μ.conjugate.parts.card → Bool}
     (hrow : ∀ i, #{j | B i j} = (YoungDiagram.ofPartition μ).rowLen i)
@@ -241,8 +252,8 @@ private theorem eq_diagramMatrix {μ : n.Partition}
 
 /-! ### The Gale–Ryser theorem -/
 
-/-- **The Gale–Ryser theorem.** A `0`-`1` matrix with row sums the parts of `μ` and column sums the
-parts of `ν` exists exactly when the conjugate of `μ` dominates `ν`. -/
+/-- *The Gale–Ryser theorem.* A $`0`-$`1` matrix with row sums the parts of {lean}`μ` and column
+sums the parts of {lean}`ν` exists exactly when the conjugate of {lean}`μ` dominates {lean}`ν`. -/
 theorem exists_zeroOne_matrix_iff_conjugate_dominates {μ ν : n.Partition} :
     (∃ (r c : ℕ) (A : Fin r → Fin c → Bool),
         univ.val.map (fun i => #{j | A i j}) = μ.parts ∧
@@ -258,18 +269,20 @@ theorem exists_zeroOne_matrix_iff_conjugate_dominates {μ ν : n.Partition} :
   · exact ⟨_, _, B, by simp_rw [hrow]; exact YoungDiagram.map_univ_rowLen_ofPartition μ,
       by simp_rw [hcol]; exact YoungDiagram.map_univ_rowLen_ofPartition ν⟩
 
-/-- The number `M_{μν}` of `0`-`1` matrices with a row for each part of `μ` and a column for each
-part of `ν`, whose row sums are the parts of `μ` and whose column sums are the parts of `ν`, both
-listed in decreasing order. In the theory of symmetric functions it is the coefficient of the
-monomial symmetric function `m_ν` in the elementary symmetric function `e_μ`
-(`TauCeti.esymmPart_eq_sum_zeroOneMatrixCount_smul_msymm`). -/
+/-- The number $`M_{\mu\nu}` of $`0`-$`1` matrices with a row for each part of {lean}`μ` and a
+column for each part of {lean}`ν`, whose row sums are the parts of {lean}`μ` and whose column sums
+are the parts of {lean}`ν`, both listed in decreasing order. In the theory of symmetric functions it
+is the coefficient of the monomial symmetric function $`m_{\nu}` in the elementary symmetric
+function $`e_{\mu}`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary.Monomial")}`TauCeti.esymmPart_eq_sum_zeroOneMatrixCount_smul_msymm`).
+-/
 noncomputable def zeroOneMatrixCount (μ ν : n.Partition) : ℕ :=
   Nat.card {A : Fin μ.parts.card → Fin ν.parts.card → Bool //
     (∀ i, #{j | A i j} = (YoungDiagram.ofPartition μ).rowLen i) ∧
       ∀ j, #{i | A i j} = (YoungDiagram.ofPartition ν).rowLen j}
 
-/-- `M_{μν}` counts the `0`-`1` matrices with row sums and column sums the decreasingly listed parts
-of `μ` and of `ν`. -/
+/-- $`M_{\mu\nu}` counts the $`0`-$`1` matrices with row sums and column sums the decreasingly
+listed parts of {lean}`μ` and of {lean}`ν`. -/
 theorem zeroOneMatrixCount_def (μ ν : n.Partition) :
     zeroOneMatrixCount μ ν =
       Nat.card {A : Fin μ.parts.card → Fin ν.parts.card → Bool //
@@ -277,12 +290,13 @@ theorem zeroOneMatrixCount_def (μ ν : n.Partition) :
           ∀ j, #{i | A i j} = (YoungDiagram.ofPartition ν).rowLen j} :=
   (rfl)
 
-/-- **`M_{μν}` in any alphabet, row by row.** Name the parts of `ν` by letters of an alphabet `τ`
-through an injective map `g`, and let `w : τ → ℕ` give each letter the size of the part it names,
-and `0` to the letters naming no part. Reading the `i`-th row of a `0`-`1` matrix as the set of
-letters naming the columns where it has a one, the matrices counted by `M_{μν}` are the families
-of sets of letters, the `i`-th of size `μᵢ`, in which each letter `k` lies in exactly `w k` of the
-sets: a letter of weight `0` lies in none of them. -/
+/-- *$`M_{\mu\nu}` in any alphabet, row by row.* Name the parts of {lean}`ν` by letters of an
+alphabet {lean}`τ` through an injective map {lean}`g`, and let $`w : \tau \to \mathbb{N}` give each
+letter the size of the part it names, and $`0` to the letters naming no part. Reading the $`i`-th
+row of a $`0`-$`1` matrix as the set of letters naming the columns where it has a one, the matrices
+counted by $`M_{\mu\nu}` are the families of sets of letters, the $`i`-th of size $`\mu_i`, in which
+each letter $`k` lies in exactly $`w(k)` of the sets: a letter of weight $`0` lies in none of them.
+-/
 theorem zeroOneMatrixCount_eq_card {τ : Type*} [Fintype τ] [DecidableEq τ] (μ ν : n.Partition)
     {g : Fin ν.parts.card → τ} (hg : Function.Injective g) {w : τ → ℕ}
     (hw : ∀ j, w (g j) = (YoungDiagram.ofPartition ν).rowLen j)
@@ -332,27 +346,28 @@ theorem zeroOneMatrixCount_eq_card {τ : Type*} [Fintype τ] [DecidableEq τ] (�
     funext i
     simpa only [decide_eq_true_eq] using hmap hA.2 i
 
-/-- Transposition matches the matrices counted by `M_{μν}` with those counted by `M_{νμ}`. -/
+/-- Transposition matches the matrices counted by $`M_{\mu\nu}` with those counted by $`M_{\nu\mu}`.
+-/
 theorem zeroOneMatrixCount_comm (μ ν : n.Partition) :
     zeroOneMatrixCount μ ν = zeroOneMatrixCount ν μ :=
   Nat.card_congr
     { toFun A := ⟨fun j i => A.val i j, A.property.2, A.property.1⟩
       invFun A := ⟨fun i j => A.val j i, A.property.2, A.property.1⟩ }
 
-/-- **The Gale–Ryser theorem for `M_{μν}`.** There is a `0`-`1` matrix with row sums the parts of
-`μ` and column sums the parts of `ν` exactly when `μᵗ` dominates `ν`. -/
+/-- *The Gale–Ryser theorem for $`M_{\mu\nu}`.* There is a $`0`-$`1` matrix with row sums the parts
+of {lean}`μ` and column sums the parts of {lean}`ν` exactly when $`\mu^t` dominates {lean}`ν`. -/
 theorem zeroOneMatrixCount_ne_zero_iff {μ ν : n.Partition} :
     zeroOneMatrixCount μ ν ≠ 0 ↔ μ.conjugate.Dominates ν := by
   rw [zeroOneMatrixCount_def, Nat.card_ne_zero, ← exists_card_eq_rowLen_iff]
   exact ⟨fun ⟨⟨⟨B, hB⟩⟩, _⟩ => ⟨B, hB⟩, fun ⟨B, hB⟩ => ⟨⟨⟨B, hB⟩⟩, inferInstance⟩⟩
 
-/-- `M_{μν}` is positive exactly when `μᵗ` dominates `ν`. -/
+/-- $`M_{\mu\nu}` is positive exactly when $`\mu^t` dominates {lean}`ν`. -/
 theorem zeroOneMatrixCount_pos_iff {μ ν : n.Partition} :
     0 < zeroOneMatrixCount μ ν ↔ μ.conjugate.Dominates ν :=
   Nat.pos_iff_ne_zero.trans zeroOneMatrixCount_ne_zero_iff
 
-/-- **`M_{μμᵗ} = 1`**: the indicator matrix of the Young diagram of `μ` is the only `0`-`1` matrix
-with row sums the parts of `μ` and column sums the parts of `μᵗ`. -/
+/-- *$`M_{\mu\mu^t} = 1`*: the indicator matrix of the Young diagram of {lean}`μ` is the only
+$`0`-$`1` matrix with row sums the parts of {lean}`μ` and column sums the parts of $`\mu^t`. -/
 @[simp]
 theorem zeroOneMatrixCount_conjugate (μ : n.Partition) :
     zeroOneMatrixCount μ μ.conjugate = 1 := by

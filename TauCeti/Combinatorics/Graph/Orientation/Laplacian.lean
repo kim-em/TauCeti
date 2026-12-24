@@ -8,63 +8,72 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Component
 public import TauCeti.Combinatorics.Graph.HarmonicCochain
 public import TauCeti.Combinatorics.Graph.Orientation.Subgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Laplacian of a metric multigraph
 
-For a multigraph `G` with a chosen tail and head for every actual edge and rational edge lengths
-`ℓ`, the weighted Laplacian `Graph.edgeLaplacian` is the composite `f ↦ div_ℓ (d f)` of the edge
-differential and the weighted divergence. At a vertex `v` it sums `(f v - f w) / ℓ e` over the
-edges `e` from `v` to `w`, counting each endpoint of an edge separately, so loops contribute
-nothing and parallel edges contribute once each. Through the adjunction between `d` and `div_ℓ` it
-is the symmetric operator of the energy `(d f, d g)_ℓ`.
+For a multigraph $`G` with a chosen tail and head for every actual edge and rational edge lengths
+$`\mathcal{l}`, the weighted Laplacian {forward}`Graph.edgeLaplacian` is the composite
+$`f \mapsto \operatorname{div}_{\mathcal{l}}(d(f))` of the edge differential and the weighted
+divergence. At a vertex $`v` it sums $`(f v - f w) / \mathcal{l} e` over the edges $`e` from $`v` to
+$`w`, counting each endpoint of an edge separately, so loops contribute nothing and parallel edges
+contribute once each. Through the adjunction between $`d` and $`\operatorname{div}_{\mathcal{l}}` it
+is the symmetric operator of the energy $`(d f, d g)_{\mathcal{l}}`.
 
 For positive lengths and coefficients in a field of characteristic zero, the kernel of the
 Laplacian is the kernel of the edge differential: a harmonic exact cochain vanishes. For an
-orientation of `G` this is the space of potentials constant on each connected component, so when
+orientation of $`G` this is the space of potentials constant on each connected component, so when
 there are finitely many actual vertices the kernel has dimension the number of components and the
 Laplacian has rank the number of actual vertices minus the number of components. In particular
-a connected graph with `r` vertices, such as a connected component of `G` with its induced
-orientation, has a Laplacian of rank `r - 1`, over every field of characteristic zero.
-Positivity is essential: lengths `1` and `-1` on two parallel edges between distinct vertices give
+a connected graph with $`r` vertices, such as a connected component of $`G` with its induced
+orientation, has a Laplacian of rank $`r - 1`, over every field of characteristic zero.
+Positivity is essential: lengths $`1` and $`-1` on two parallel edges between distinct vertices give
 the zero Laplacian on a connected graph with two vertices.
 
-The Laplacians `TauCeti.ResistorNetwork.laplacian` of a resistor network and
-`TauCeti.WeightedGraph.laplacian` of a weighted adjacency matrix are the analogous operators for
-positive real weights, with real coefficients; their kernels are computed there by positivity of
-the energy, which is not available over a general field of characteristic zero. Here the
-lengths are rational, the carrier is the native multigraph with its edge cochains, and the kernel
-comes from the vanishing of harmonic exact cochains
-(`Graph.edgeDifferential_eq_zero_of_edgeDivergence_eq_zero`), which reduces to the rational case.
+The Laplacians
+{name (scope := "TauCeti.Combinatorics.ResistorNetwork.Basic")}`TauCeti.ResistorNetwork.laplacian`
+of a resistor network and
+{name (scope := "TauCeti.Combinatorics.WeightedGraph.Laplacian.Basic")}`TauCeti.WeightedGraph.laplacian`
+of a weighted adjacency matrix are the analogous operators for positive real weights, with real
+coefficients; their kernels are computed there by positivity of the energy, which is not available
+over a general field of characteristic zero. Here the lengths are rational, the carrier is the
+native multigraph with its edge cochains, and the kernel comes from the vanishing of harmonic exact
+cochains ({name}`Graph.edgeDifferential_eq_zero_of_edgeDivergence_eq_zero`), which reduces to the
+rational case.
 
 ## Main definitions
 
-* `Graph.edgeLaplacian`: the weighted Laplacian `div_ℓ ∘ d` on vertex potentials.
+* {forward}`Graph.edgeLaplacian`: the weighted Laplacian $`\operatorname{div}_{\mathcal{l}} \circ d`
+  on vertex potentials.
 
 ## Main results
 
-* `Graph.edgeLaplacian_apply_apply`: the vertex formula for the weighted Laplacian.
-* `Graph.edgeLaplacian_head_tail`, `Graph.edgeLaplacian_reverseOn`: the Laplacian does not depend
-  on the chosen edge directions.
-* `Graph.ker_edgeDifferentialLinear`: for an orientation, the potentials with zero differential
-  are those factoring through the connected components, and
-  `Graph.finrank_ker_edgeDifferentialLinear` counts them.
-* `Graph.sum_mul_edgeLaplacian`: `∑ᵥ g v * Δ f v = (d g, d f)_ℓ`, so the Laplacian is symmetric.
-* `Graph.ker_edgeLaplacian`: for positive lengths in characteristic zero, the Laplacian and the
-  edge differential have the same kernel.
-* `Graph.edgeLaplacian_eq_zero_iff`: the potentials with zero Laplacian are those constant on
-  connected components.
-* `Graph.finrank_ker_edgeLaplacian`: the kernel has dimension the number of components.
-* `Graph.finrank_range_edgeLaplacian`: the rank of the Laplacian is the number of vertices minus
-  the number of components.
-* `Graph.Connected.finrank_range_edgeLaplacian`: a connected graph with `r` vertices has a
-  Laplacian of rank `r - 1`.
-* `Graph.IsConnectedComponentOf.finrank_range_edgeLaplacian`: so has each connected component
-  with `r` vertices, with the restricted orientation and lengths.
+* {forward}`Graph.edgeLaplacian_apply_apply`: the vertex formula for the weighted Laplacian.
+* {forward}`Graph.edgeLaplacian_head_tail`, {forward}`Graph.edgeLaplacian_reverseOn`: the Laplacian
+  does not depend on the chosen edge directions.
+* {forward}`Graph.ker_edgeDifferentialLinear`: for an orientation, the potentials with zero
+  differential are those factoring through the connected components, and
+  {forward}`Graph.finrank_ker_edgeDifferentialLinear` counts them.
+* {forward}`Graph.sum_mul_edgeLaplacian`:
+  $`\sum_v g(v) \cdot \Delta f(v) = (d g, d f)_{\mathcal{l}}`, so the Laplacian is symmetric.
+* {forward}`Graph.ker_edgeLaplacian`: for positive lengths in characteristic zero, the Laplacian and
+  the edge differential have the same kernel.
+* {forward}`Graph.edgeLaplacian_eq_zero_iff`: the potentials with zero Laplacian are those constant
+  on connected components.
+* {forward}`Graph.finrank_ker_edgeLaplacian`: the kernel has dimension the number of components.
+* {forward}`Graph.finrank_range_edgeLaplacian`: the rank of the Laplacian is the number of vertices
+  minus the number of components.
+* {forward}`Graph.Connected.finrank_range_edgeLaplacian`: a connected graph with $`r` vertices has a
+  Laplacian of rank $`r - 1`.
+* {forward}`Graph.IsConnectedComponentOf.finrank_range_edgeLaplacian`: so has each connected
+  component with $`r` vertices, with the restricted orientation and lengths.
 
 ## References
 
-* A. Besser, *p-adic heights and Vologodsky integration*, arXiv:1711.06957, Definitions 4.1–4.3
+* A. Besser, _p-adic heights and Vologodsky integration_, arXiv:1711.06957, Definitions 4.1–4.3
   and Theorem 4.4.
 -/
 
@@ -83,9 +92,10 @@ section Laplacian
 variable (K : Type w) [DivisionRing K] [Fintype G.edgeSet] (tail head : G.edgeSet → G.vertexSet)
   (length : G.edgeSet → ℚ)
 
-/-- The weighted Laplacian `f ↦ div_ℓ (d f)` of vertex potentials, for chosen endpoint maps and
-rational edge lengths. With the tail-minus-head differential it is the positive Laplacian: at a
-vertex `v` it sums `(f v - f w) / ℓ e` over the edges `e` joining `v` to `w`. -/
+/-- The weighted Laplacian $`f \mapsto \operatorname{div}_{\mathcal{l}}(d(f))` of vertex potentials,
+for chosen endpoint maps and rational edge lengths. With the tail-minus-head differential it is the
+positive Laplacian: at a vertex $`v` it sums $`(f v - f w) / \mathcal{l} e` over the edges $`e`
+joining $`v` to $`w`. -/
 noncomputable def edgeLaplacian : (G.vertexSet → K) →ₗ[K] (G.vertexSet → K) :=
   (edgeDivergence K tail head length).comp (edgeDifferentialLinear K tail head)
 
@@ -96,9 +106,9 @@ theorem edgeLaplacian_apply (f : G.vertexSet → K) :
       edgeDivergence K tail head length (edgeDifferential tail head f) := by
   rw [edgeLaplacian, LinearMap.comp_apply, edgeDifferentialLinear_apply]
 
-/-- The vertex formula for the weighted Laplacian: each endpoint of an edge `e` at `v`
-contributes the difference between the potential at `v` and at the other endpoint, divided by
-`ℓ e`. A loop contributes zero at its vertex. -/
+/-- The vertex formula for the weighted Laplacian: each endpoint of an edge $`e` at {lean}`v`
+contributes the difference between the potential at {lean}`v` and at the other endpoint, divided by
+$`\mathcal{l} e`. A loop contributes zero at its vertex. -/
 theorem edgeLaplacian_apply_apply [DecidableEq G.vertexSet] (f : G.vertexSet → K)
     (v : G.vertexSet) :
     edgeLaplacian K tail head length f v =
@@ -144,7 +154,7 @@ variable {k : Type*} [Field k] [Fintype G.edgeSet] [Fintype G.vertexSet]
   (tail head : G.edgeSet → G.vertexSet) (length : G.edgeSet → ℚ)
 
 /-- Pairing a potential with the Laplacian of another gives the energy pairing of their
-differentials: `∑ᵥ g v * Δ f v = (d g, d f)_ℓ`. -/
+differentials: $`\sum_v g(v) \cdot \Delta f(v) = (d g, d f)_{\mathcal{l}}`. -/
 theorem sum_mul_edgeLaplacian (f g : G.vertexSet → k) :
     ∑ v, g v * edgeLaplacian k tail head length f v =
       edgePairing length (edgeDifferential tail head g) (edgeDifferential tail head f) := by
@@ -163,7 +173,7 @@ end Energy
 section Differential
 
 /-- For an orientation, the potentials with zero edge differential are exactly those that factor
-through the connected components of `G`. -/
+through the connected components of {lean}`G`. -/
 theorem ker_edgeDifferentialLinear (R : Type*) [Semiring R] {A : Type w} [AddCommGroup A]
     [Module R A] (o : G.Orientation) :
     LinearMap.ker (edgeDifferentialLinear R (A := A) o.tail o.head) =
@@ -178,7 +188,7 @@ theorem ker_edgeDifferentialLinear (R : Type*) [Semiring R] {A : Type w} [AddCom
     simp only [LinearMap.funLeft_apply, toSimpleGraph_connectedComponentMk_eq_iff.2 hxy]
 
 /-- For an orientation of a multigraph with finitely many actual vertices, the potentials with
-zero edge differential have `finrank` equal to the number of connected components. -/
+zero edge differential have {name}`Module.finrank` equal to the number of connected components. -/
 theorem finrank_ker_edgeDifferentialLinear (R : Type*) [Ring R] [StrongRankCondition R]
     [Finite G.vertexSet] (o : G.Orientation) :
     Module.finrank R (LinearMap.ker (edgeDifferentialLinear R (A := R) o.tail o.head)) =
@@ -238,8 +248,8 @@ theorem finrank_range_edgeLaplacian [Finite G.vertexSet] (o : G.Orientation)
     Fintype.card_eq_nat_card] at h
   omega
 
-/-- On a connected multigraph with `r` actual vertices, positive rational lengths and an
-orientation, the weighted Laplacian has rank `r - 1` over every field of characteristic zero.
+/-- On a connected multigraph with $`r` actual vertices, positive rational lengths and an
+orientation, the weighted Laplacian has rank $`r - 1` over every field of characteristic zero.
 Applied to the induced orientation of a connected component, this gives the rank of the
 Laplacian of each component. -/
 theorem Connected.finrank_range_edgeLaplacian [Finite G.vertexSet] (hG : G.Connected)
@@ -250,9 +260,9 @@ theorem Connected.finrank_range_edgeLaplacian [Finite G.vertexSet] (hG : G.Conne
 
 end Rank
 
-/-- A connected component `H` of a multigraph `G` with finitely many actual vertices, `r` of
-them in `H`, carries the orientation and positive rational lengths restricted from `G`; its
-weighted Laplacian has rank `r - 1` over every field of characteristic zero. -/
+/-- A connected component {lean}`H` of a multigraph {lean}`G` with finitely many actual vertices,
+$`r` of them in {lean}`H`, carries the orientation and positive rational lengths restricted from
+{lean}`G`; its weighted Laplacian has rank $`r - 1` over every field of characteristic zero. -/
 theorem IsConnectedComponentOf.finrank_range_edgeLaplacian {k : Type*} [Field k] [CharZero k]
     {H : Graph V E} [Finite G.vertexSet] [Fintype H.edgeSet] (hH : H.IsConnectedComponentOf G)
     (o : G.Orientation) (length : G.edgeSet → ℚ) (hpos : ∀ e, 0 < length e) :

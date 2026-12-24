@@ -11,11 +11,14 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.Combinatorics.Hall.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hall matchings for linearly independent families
 
-`LinearIndependent.exists_injective_mem_support` uses Hall's marriage theorem to choose
+{forward}`LinearIndependent.exists_injective_mem_support` uses Hall's marriage theorem to choose
 distinct support elements of a linearly independent family of finitely supported vectors.
 -/
 

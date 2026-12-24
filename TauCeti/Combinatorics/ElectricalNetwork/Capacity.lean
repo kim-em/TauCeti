@@ -6,67 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.ElectricalNetwork.EscapeProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capacities between sets of vertices
 
-For finite sets `A` and `B` of vertices of a finite electrical network, the capacity
-`cap(A, B) = ∑ x ∈ A, c x * P_x(τ_B < τ_A⁺)` weighs the escape probability from each vertex of
-`A` to `B` by the weight `c x` of the vertex. It is the potential-theoretic quantity through which
-hitting times and hitting probabilities of the random walk between `A` and `B` are estimated, and
-the normalized weights `c x * P_x(τ_B < τ_A⁺) / cap(A, B)` form the equilibrium measure on `A`.
-For two vertices `a ≠ z` of a preconnected network the capacity is the effective conductance
-`1 / R(a ↔ z)`.
+For finite sets $`A` and $`B` of vertices of a finite electrical network, the capacity
+$`\operatorname{cap}(A, B) = \sum_{x \in A} c(x) \cdot P_x(\tau_B < \tau_A^+)` weighs the escape
+probability from each vertex of $`A` to $`B` by the weight $`c(x)` of the vertex. It is the
+potential-theoretic quantity through which hitting times and hitting probabilities of the random
+walk between $`A` and $`B` are estimated, and the normalized weights
+$`c(x) \cdot P_x(\tau_B < \tau_A^+) / \operatorname{cap}(A, B)` form the equilibrium measure on
+$`A`. For two vertices $`a \ne z` of a preconnected network the capacity is the effective
+conductance $`1 / R(a \leftrightarrow z)`.
 
-For disjoint `A` and `B`, the capacity is the Dirichlet energy of the equilibrium potential
-`h = P_·(τ_A < τ_B)`, with no connectivity assumed. Summing by parts, `E(h) = ∑ x, h x * (L h) x`,
-where the Laplacian `L h` vanishes off `A ∪ B` by harmonicity, `h` vanishes on `B`, and at a vertex
-`x` of `A` the potential is `1` and `(L h) x = c x * P_x(τ_B < τ_A⁺)` is the current leaving `x`
-(`TauCeti.ElectricalNetwork.sum_cond_mul_sub_hitBefore`). On a component meeting `A ∪ B` the
-potential `P_·(τ_B < τ_A)` is `1 - h`, and on any other component both potentials are constant, so
-the two potentials have the same energy and the capacity is symmetric. On a preconnected network
-the capacity is positive when `A` and `B` are both nonempty, since `h` is then not constant.
+For disjoint $`A` and $`B`, the capacity is the Dirichlet energy of the equilibrium potential
+$`h = P_\cdot(\tau_A < \tau_B)`, with no connectivity assumed. Summing by parts,
+$`E(h) = \sum_x h(x) \cdot (L(h))(x)`, where the Laplacian $`L(h)` vanishes off $`A \cup B` by
+harmonicity, $`h` vanishes on $`B`, and at a vertex $`x` of $`A` the potential is $`1` and
+$`(L(h))(x) = c(x) \cdot P_x(\tau_B < \tau_A^+)` is the current leaving $`x`
+({name}`TauCeti.ElectricalNetwork.sum_cond_mul_sub_hitBefore`). On a component meeting $`A \cup B`
+the potential $`P_\cdot(\tau_B < \tau_A)` is $`1 - h`, and on any other component both potentials
+are constant, so the two potentials have the same energy and the capacity is symmetric. On a
+preconnected network the capacity is positive when $`A` and $`B` are both nonempty, since $`h` is
+then not constant.
 
-The equilibrium potential is harmonic off `A ∪ B`, so it has the least energy among the potentials
-equal to `1` on `A` and `0` on `B`. This is **Dirichlet's principle for sets**: the capacity is
-the least such energy, and on a preconnected network with `A ∪ B` nonempty the equilibrium
-potential is the only potential attaining it. Shrinking the admissible set shows that the capacity
-grows with `A` and with `B`, and raising the conductances raises every energy and hence every
-capacity.
+The equilibrium potential is harmonic off $`A \cup B`, so it has the least energy among the
+potentials equal to $`1` on $`A` and $`0` on $`B`. This is *Dirichlet's principle for sets*: the
+capacity is the least such energy, and on a preconnected network with $`A \cup B` nonempty the
+equilibrium potential is the only potential attaining it. Shrinking the admissible set shows that
+the capacity grows with $`A` and with $`B`, and raising the conductances raises every energy and
+hence every capacity.
 
 ## Main definitions
 
-* `TauCeti.ElectricalNetwork.capacity`: the capacity `cap(A, B)`.
-* `TauCeti.ElectricalNetwork.equilibriumMeasure`: the equilibrium measure on `A`, with mass
-  `c x * P_x(τ_B < τ_A⁺) / cap(A, B)` at `x ∈ A`.
+* {forward}`TauCeti.ElectricalNetwork.capacity`: the capacity $`\operatorname{cap}(A, B)`.
+* {forward}`TauCeti.ElectricalNetwork.equilibriumMeasure`: the equilibrium measure on $`A`, with
+  mass $`c(x) \cdot P_x(\tau_B < \tau_A^+) / \operatorname{cap}(A, B)` at $`x \in A`.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.isProbabilityMeasure_equilibriumMeasure`: the equilibrium measure is
-  a probability measure when the capacity is positive.
-* `TauCeti.ElectricalNetwork.capacity_eq_dirichletEnergy`: the capacity is the Dirichlet energy of
-  the equilibrium potential.
-* `TauCeti.ElectricalNetwork.capacity_comm` and `TauCeti.ElectricalNetwork.capacity_pos`: the
-  capacity is symmetric, and positive between disjoint nonempty sets of a preconnected network.
-* `TauCeti.ElectricalNetwork.isLeast_dirichletEnergy_capacity`: **Dirichlet's principle for
-  sets**, and `TauCeti.ElectricalNetwork.dirichletEnergy_eq_capacity_iff`: the equilibrium
+* {forward}`TauCeti.ElectricalNetwork.isProbabilityMeasure_equilibriumMeasure`: the equilibrium
+  measure is a probability measure when the capacity is positive.
+* {forward}`TauCeti.ElectricalNetwork.capacity_eq_dirichletEnergy`: the capacity is the Dirichlet
+  energy of the equilibrium potential.
+* {forward}`TauCeti.ElectricalNetwork.capacity_comm` and
+  {forward}`TauCeti.ElectricalNetwork.capacity_pos`: the capacity is symmetric, and positive between
+  disjoint nonempty sets of a preconnected network.
+* {forward}`TauCeti.ElectricalNetwork.isLeast_dirichletEnergy_capacity`: *Dirichlet's principle for
+  sets*, and {forward}`TauCeti.ElectricalNetwork.dirichletEnergy_eq_capacity_iff`: the equilibrium
   potential is its only minimizer.
-* `TauCeti.ElectricalNetwork.capacity_mono_left`, `TauCeti.ElectricalNetwork.capacity_mono_right`
-  and `TauCeti.ElectricalNetwork.capacity_le_of_cond_le`: monotonicity in the sets and Rayleigh's
-  monotonicity law.
-* `TauCeti.ElectricalNetwork.capacity_singleton`: the capacity between two vertices is the
+* {forward}`TauCeti.ElectricalNetwork.capacity_mono_left`,
+  {forward}`TauCeti.ElectricalNetwork.capacity_mono_right` and
+  {forward}`TauCeti.ElectricalNetwork.capacity_le_of_cond_le`: monotonicity in the sets and
+  Rayleigh's monotonicity law.
+* {forward}`TauCeti.ElectricalNetwork.capacity_singleton`: the capacity between two vertices is the
   effective conductance.
-* `TauCeti.ElectricalNetwork.dirichletGreen_apply`: **the Green function through capacities**,
-  `g_B x y = P_y(τ_x < τ_B) / cap({x}, B)` for the Green function
-  `g_B = TauCeti.ElectricalNetwork.dirichletGreen B` of the Dirichlet problem outside `B`.
+* {forward}`TauCeti.ElectricalNetwork.dirichletGreen_apply`: *the Green function through
+  capacities*, $`g_B(x, y) = P_y(\tau_x < \tau_B) / \operatorname{cap}(\{x\}, B)` for the Green
+  function $`g_B`, given by {forward}`TauCeti.ElectricalNetwork.dirichletGreen` applied to $`B`, of
+  the Dirichlet problem outside $`B`.
 
 ## References
 
-* C. Landim, *Metastable Markov chains*, Probab. Surveys 16 (2019), 143–227, §14, (14.1), (14.2),
+* C. Landim, _Metastable Markov chains_, Probab. Surveys 16 (2019), 143–227, §14, (14.1), (14.2),
   (14.6), (14.7), (14.11) and Theorem 14.2.
 * A. Bovier, M. Eckhoff, V. Gayrard and M. Klein, *Metastability and low lying spectra in
   reversible Markov chains*, Comm. Math. Phys. 228 (2002), 219–255, §2 and Theorem 3.1.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.2 and §2.4.
 -/
 
@@ -79,9 +88,9 @@ namespace TauCeti.ElectricalNetwork
 variable {V : Type*} [Fintype V] [MeasurableSpace V] [MeasurableSingletonClass V]
   (N : ElectricalNetwork V)
 
-/-- The capacity `cap(A, B) = ∑ x ∈ A, c x * P_x(τ_B < τ_A⁺)` between finite sets `A` and `B` of
-vertices: the escape probabilities from the vertices of `A` to `B`, weighted by the weights of the
-vertices. -/
+/-- The capacity $`\operatorname{cap}(A, B) = \sum_{x \in A} c(x) \cdot P_x(\tau_B < \tau_A^+)`
+between finite sets {lean}`A` and {lean}`B` of vertices: the escape probabilities from the vertices
+of {lean}`A` to {lean}`B`, weighted by the weights of the vertices. -/
 noncomputable def capacity (A B : Finset V) : ℝ :=
   ∑ x ∈ A, N.weight x * N.escapeProb A B x
 
@@ -89,9 +98,10 @@ noncomputable def capacity (A B : Finset V) : ℝ :=
 theorem capacity_def (A B : Finset V) :
     N.capacity A B = ∑ x ∈ A, N.weight x * N.escapeProb A B x := (rfl)
 
-/-- The equilibrium measure on `A` relative to `B`: the measure with mass
-`c x * P_x(τ_B < τ_A⁺) / cap(A, B)` at each `x ∈ A` and no mass off `A`. It is a probability
-measure when the capacity is positive, and the zero measure when the capacity vanishes. -/
+/-- The equilibrium measure on {lean}`A` relative to {lean}`B`: the measure with mass
+$`c(x) \cdot P_x(\tau_B < \tau_A^+) / \operatorname{cap}(A, B)` at each $`x \in A` and no mass off
+{lean}`A`. It is a probability measure when the capacity is positive, and the zero measure when the
+capacity vanishes. -/
 noncomputable def equilibriumMeasure (A B : Finset V) : Measure V :=
   ∑ x ∈ A, ENNReal.ofReal (N.weight x * N.escapeProb A B x / N.capacity A B) • Measure.dirac x
 
@@ -107,9 +117,10 @@ theorem capacity_singleton_left (x : V) (B : Finset V) :
   simp [capacity_def]
 
 open Matrix in
-/-- Outside `B`, the Laplacian of the equilibrium potential `P_·(τ_x < τ_B)` is `cap({x}, B)` at
-`x` and `0` elsewhere: the potential is harmonic outside `B ∪ {x}` and sends the current
-`cap({x}, B)` out of `x`. No connectivity is assumed. -/
+/-- Outside {lean}`B`, the Laplacian of the equilibrium potential $`P_\cdot(\tau_x < \tau_B)` is
+$`\operatorname{cap}(\{x\}, B)` at {lean}`x` and $`0` elsewhere: the potential is harmonic outside
+$`B \cup \{x\}` and sends the current $`\operatorname{cap}(\{x\}, B)` out of {lean}`x`. No
+connectivity is assumed. -/
 theorem laplacian_mulVec_hitBefore_singleton_comp_val [DecidableEq V] (x : {x // x ∉ B}) :
     (N.laplacian *ᵥ N.hitBefore {(x : V)} B) ∘ Subtype.val =
       N.capacity {(x : V)} B • Pi.single x 1 := by
@@ -125,9 +136,9 @@ theorem laplacian_mulVec_hitBefore_singleton_comp_val [DecidableEq V] (x : {x //
     exact harmonicAt_hitBefore (Set.mem_singleton_iff.not.2 (Subtype.coe_ne_coe.2 hw)) w.property
 
 open Matrix in
-/-- **The Green function through capacities.** If every vertex can reach `B`, as on a preconnected
-network with `B` nonempty, then for vertices `x` and `y` outside `B`,
-`g_B x y = P_y(τ_x < τ_B) / cap({x}, B)`. -/
+/-- *The Green function through capacities.* If every vertex can reach {lean}`B`, as on a
+preconnected network with {lean}`B` nonempty, then for vertices {lean}`x` and {lean}`y` outside
+{lean}`B`, $`g_B(x, y) = P_y(\tau_x < \tau_B) / \operatorname{cap}(\{x\}, B)`. -/
 theorem dirichletGreen_apply [DecidableEq V] (hB : ∀ v, ∃ b ∈ B, N.graph.Reachable v b)
     (x y : {x // x ∉ B}) :
     N.dirichletGreen B x y = N.hitBefore {(x : V)} B y / N.capacity {(x : V)} B := by
@@ -147,7 +158,7 @@ theorem dirichletGreen_apply [DecidableEq V] (hB : ∀ v, ∃ b ∈ B, N.graph.R
   rw [dirichletGreen_apply_comm, eq_div_iff hcap, mul_comm, happ]
 
 /-- The diagonal entries of the Green function are the inverse capacities:
-`g_B x x = 1 / cap({x}, B)` when every vertex can reach `B`. -/
+$`g_B(x, x) = 1 / \operatorname{cap}(\{x\}, B)` when every vertex can reach {lean}`B`. -/
 theorem dirichletGreen_apply_self [DecidableEq V] (hB : ∀ v, ∃ b ∈ B, N.graph.Reachable v b)
     (x : {x // x ∉ B}) : N.dirichletGreen B x x = (N.capacity {(x : V)} B)⁻¹ := by
   rw [dirichletGreen_apply hB, hitBefore_eq_one_of_mem_of_notMem (Set.mem_singleton _) x.property,
@@ -165,7 +176,8 @@ theorem capacity_empty_right (A : Finset V) : N.capacity A ∅ = 0 := by
 
 /-! ### The equilibrium measure -/
 
-/-- The equilibrium measure gives the vertex `x ∈ A` the mass `c x * P_x(τ_B < τ_A⁺) / cap(A, B)`.
+/-- The equilibrium measure gives the vertex $`x \in A` the mass
+$`c(x) \cdot P_x(\tau_B < \tau_A^+) / \operatorname{cap}(A, B)`.
 -/
 theorem equilibriumMeasure_singleton_of_mem (hx : x ∈ A) :
     N.equilibriumMeasure A B {x} =
@@ -175,7 +187,7 @@ theorem equilibriumMeasure_singleton_of_mem (hx : x ∈ A) :
   · intro y _ hyx
     simp [hyx]
 
-/-- The equilibrium measure on `A` gives no mass to vertices outside `A`. -/
+/-- The equilibrium measure on {lean}`A` gives no mass to vertices outside {lean}`A`. -/
 theorem equilibriumMeasure_singleton_of_notMem (hx : x ∉ A) :
     N.equilibriumMeasure A B {x} = 0 := by
   rw [equilibriumMeasure, _root_.sum_apply]
@@ -199,8 +211,8 @@ theorem isProbabilityMeasure_equilibriumMeasure (h : 0 < N.capacity A B) :
 
 /-! ### Capacity as energy -/
 
-/-- **Capacity as energy.** For disjoint `A` and `B`, the capacity is the Dirichlet energy of the
-equilibrium potential `P_·(τ_A < τ_B)`. No connectivity is assumed. -/
+/-- *Capacity as energy.* For disjoint {lean}`A` and {lean}`B`, the capacity is the Dirichlet energy
+of the equilibrium potential $`P_\cdot(\tau_A < \tau_B)`. No connectivity is assumed. -/
 theorem capacity_eq_dirichletEnergy (hAB : Disjoint A B) :
     N.capacity A B = N.dirichletEnergy (N.hitBefore A B) := by
   classical
@@ -216,9 +228,9 @@ theorem capacity_eq_dirichletEnergy (hAB : Disjoint A B) :
     · rw [(harmonicAt_iff_laplacian_mulVec_apply_eq_zero N).1
         (harmonicAt_hitBefore (mem_coe.not.2 hxA) (mem_coe.not.2 hxB)), mul_zero]
 
-/-- The equilibrium potentials `P_·(τ_A < τ_B)` and `P_·(τ_B < τ_A)` of disjoint sets have the same
-Dirichlet energy. On a component meeting `A ∪ B` they add up to `1`, and on any other component
-both are constant. -/
+/-- The equilibrium potentials $`P_\cdot(\tau_A < \tau_B)` and $`P_\cdot(\tau_B < \tau_A)` of
+disjoint sets have the same Dirichlet energy. On a component meeting $`A \cup B` they add up to
+$`1`, and on any other component both are constant. -/
 theorem dirichletEnergy_hitBefore_comm {A B : Set V} (hAB : Disjoint A B) :
     N.dirichletEnergy (N.hitBefore B A) = N.dirichletEnergy (N.hitBefore A B) := by
   simp only [dirichletEnergy_def]
@@ -236,13 +248,13 @@ theorem dirichletEnergy_hitBefore_comm {A B : Set V} (hAB : Disjoint A B) :
     rw [hitBefore_eq_of_reachable hx hxy, hitBefore_eq_of_reachable (fun b hb => hx b hb.symm) hxy,
       sub_self, sub_self]
 
-/-- **Symmetry of the capacity.** The capacity between disjoint sets does not depend on their
+/-- *Symmetry of the capacity.* The capacity between disjoint sets does not depend on their
 order. No connectivity is assumed. -/
 theorem capacity_comm (hAB : Disjoint A B) : N.capacity A B = N.capacity B A := by
   rw [capacity_eq_dirichletEnergy hAB, capacity_eq_dirichletEnergy hAB.symm,
     dirichletEnergy_hitBefore_comm (disjoint_coe.2 hAB)]
 
-/-- **Positivity of the capacity.** On a preconnected network the capacity between disjoint
+/-- *Positivity of the capacity.* On a preconnected network the capacity between disjoint
 nonempty sets is positive. -/
 theorem capacity_pos (hN : N.graph.Preconnected) (hAB : Disjoint A B) (hA : A.Nonempty)
     (hB : B.Nonempty) : 0 < N.capacity A B := by
@@ -258,17 +270,17 @@ theorem capacity_pos (hN : N.graph.Preconnected) (hAB : Disjoint A B) (hA : A.No
 
 /-! ### Dirichlet's principle for sets -/
 
-/-- For disjoint `A` and `B`, a potential equal to `1` on `A` and `0` on `B` agrees with the
-equilibrium potential on `A ∪ B`. -/
+/-- For disjoint {lean}`A` and {lean}`B`, a potential equal to $`1` on {lean}`A` and $`0` on
+{lean}`B` agrees with the equilibrium potential on $`A \cup B`. -/
 private theorem eqOn_hitBefore (hAB : Disjoint A B) {f : V → ℝ} (hfA : ∀ x ∈ A, f x = 1)
     (hfB : ∀ x ∈ B, f x = 0) : Set.EqOn f (N.hitBefore A B) (A ∪ B : Set V) := by
   rintro x (hx | hx)
   · rw [hfA x hx, hitBefore_eq_one_of_mem_of_disjoint (disjoint_coe.2 hAB) hx]
   · rw [hfB x hx, hitBefore_eq_zero_of_mem hx]
 
-/-- **Dirichlet's principle for sets.** For disjoint `A` and `B`, the capacity is the least
-Dirichlet energy of a potential equal to `1` on `A` and `0` on `B`, and the equilibrium potential
-attains it. No connectivity is assumed. -/
+/-- *Dirichlet's principle for sets.* For disjoint {lean}`A` and {lean}`B`, the capacity is the
+least Dirichlet energy of a potential equal to $`1` on {lean}`A` and $`0` on {lean}`B`, and the
+equilibrium potential attains it. No connectivity is assumed. -/
 theorem isLeast_dirichletEnergy_capacity (hAB : Disjoint A B) :
     IsLeast (N.dirichletEnergy '' {f | (∀ x ∈ A, f x = 1) ∧ ∀ x ∈ B, f x = 0})
       (N.capacity A B) := by
@@ -280,9 +292,10 @@ theorem isLeast_dirichletEnergy_capacity (hAB : Disjoint A B) :
     exact N.dirichletEnergy_le_of_harmonicAt
       (fun x hx => harmonicAt_hitBefore_of_notMem_union hx) (eqOn_hitBefore hAB hfA hfB)
 
-/-- **The minimizer in Dirichlet's principle for sets is unique.** On a preconnected network, for
-disjoint `A` and `B` with `A ∪ B` nonempty, a potential equal to `1` on `A` and `0` on `B` has
-energy `cap(A, B)` exactly when it is the equilibrium potential `P_·(τ_A < τ_B)`. -/
+/-- *The minimizer in Dirichlet's principle for sets is unique.* On a preconnected network, for
+disjoint {lean}`A` and {lean}`B` with $`A \cup B` nonempty, a potential equal to $`1` on {lean}`A`
+and $`0` on {lean}`B` has energy $`\operatorname{cap}(A, B)` exactly when it is the equilibrium
+potential $`P_\cdot(\tau_A < \tau_B)`. -/
 theorem dirichletEnergy_eq_capacity_iff (hN : N.graph.Preconnected) (hAB : Disjoint A B)
     (hne : ((A : Set V) ∪ B).Nonempty) {f : V → ℝ} (hfA : ∀ x ∈ A, f x = 1)
     (hfB : ∀ x ∈ B, f x = 0) :
@@ -296,8 +309,8 @@ theorem dirichletEnergy_eq_capacity_iff (hN : N.graph.Preconnected) (hAB : Disjo
   refine ⟨fun h => funext fun x => (h x b).trans ?_, fun h x y => by rw [h]; simp⟩
   simpa [sub_eq_zero] using hf hb
 
-/-- **Monotonicity of the capacity in the first set.** Enlarging `A` within the complement of `B`
-does not decrease `cap(A, B)`. -/
+/-- *Monotonicity of the capacity in the first set.* Enlarging {lean}`A` within the complement of
+{lean}`B` does not decrease $`\operatorname{cap}(A, B)`. -/
 theorem capacity_mono_left (hA'B : Disjoint A' B) (hAA' : A ⊆ A') :
     N.capacity A B ≤ N.capacity A' B := by
   obtain ⟨⟨f, ⟨hfA, hfB⟩, hf⟩, -⟩ := isLeast_dirichletEnergy_capacity (N := N) hA'B
@@ -305,8 +318,8 @@ theorem capacity_mono_left (hA'B : Disjoint A' B) (hAA' : A ⊆ A') :
   exact (isLeast_dirichletEnergy_capacity (hA'B.mono_left hAA')).2
     ⟨f, ⟨fun x hx => hfA x (hAA' hx), hfB⟩, rfl⟩
 
-/-- **Monotonicity of the capacity in the second set.** Enlarging `B` within the complement of `A`
-does not decrease `cap(A, B)`. -/
+/-- *Monotonicity of the capacity in the second set.* Enlarging {lean}`B` within the complement of
+{lean}`A` does not decrease $`\operatorname{cap}(A, B)`. -/
 theorem capacity_mono_right (hAB' : Disjoint A B') (hBB' : B ⊆ B') :
     N.capacity A B ≤ N.capacity A B' := by
   obtain ⟨⟨f, ⟨hfA, hfB⟩, hf⟩, -⟩ := isLeast_dirichletEnergy_capacity (N := N) hAB'
@@ -314,8 +327,9 @@ theorem capacity_mono_right (hAB' : Disjoint A B') (hBB' : B ⊆ B') :
   exact (isLeast_dirichletEnergy_capacity (hAB'.mono_right hBB')).2
     ⟨f, ⟨hfA, fun x hx => hfB x (hBB' hx)⟩, rfl⟩
 
-/-- **Rayleigh's monotonicity law for capacities.** If every conductance of `N'` is at least that
-of `N`, then the capacity between disjoint sets is at least as large in `N'` as in `N`. -/
+/-- *Rayleigh's monotonicity law for capacities.* If every conductance of {lean}`N'` is at least
+that of {lean}`N`, then the capacity between disjoint sets is at least as large in {lean}`N'` as in
+{lean}`N`. -/
 theorem capacity_le_of_cond_le {N N' : ElectricalNetwork V}
     (h : ∀ x y, N.cond x y ≤ N'.cond x y) (hAB : Disjoint A B) :
     N.capacity A B ≤ N'.capacity A B := by
@@ -324,8 +338,8 @@ theorem capacity_le_of_cond_le {N N' : ElectricalNetwork V}
   exact ((isLeast_dirichletEnergy_capacity hAB).2 ⟨f, hf, rfl⟩).trans
     (dirichletEnergy_le_of_cond_le h f)
 
-/-- **The capacity between two vertices is the effective conductance.** On a preconnected network
-with `a ≠ z`, `cap({a}, {z}) = 1 / R(a ↔ z)`. -/
+/-- *The capacity between two vertices is the effective conductance.* On a preconnected network
+with $`a \ne z`, $`\operatorname{cap}(\{a\}, \{z\}) = 1 / R(a \leftrightarrow z)`. -/
 theorem capacity_singleton [DecidableEq V] (hN : N.graph.Preconnected) {a z : V} (ha : a ≠ z) :
     N.capacity {a} {z} = (N.effResistance a z)⁻¹ := by
   have : Nontrivial V := ⟨a, z, ha⟩

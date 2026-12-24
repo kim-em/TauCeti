@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Approximation
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.CutNorm
 import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-norm limits of graphon sequences
@@ -20,7 +23,7 @@ The limit is built from block averages.  Along the canonical refining finite par
 carrier, the block averages of a cut-norm Cauchy sequence converge blockwise, because each block
 average is a cut-norm Lipschitz function of the graphon.  The limiting block values define a
 sequence of step graphons which is a bounded martingale for the square filtration of the canonical
-partitions, hence converges almost everywhere and in `L¹`; its limit, symmetrised and clamped, is
+partitions, hence converges almost everywhere and in $`L^1`; its limit, symmetrised and clamped, is
 the limiting graphon.  The cut-norm convergence of the original sequence then follows from the
 cut-norm contraction of block averaging, which makes the block approximation uniform along the
 Cauchy sequence.
@@ -31,13 +34,13 @@ limit.
 
 ## Main result
 
-* `TauCeti.DenseGraphLimits.exists_graphon_tendsto_cutNorm_of_cauchy_cutNorm` -- a cut-norm
+* {forward}`TauCeti.DenseGraphLimits.exists_graphon_tendsto_cutNorm_of_cauchy_cutNorm` -- a cut-norm
   Cauchy sequence of graphons converges in cut norm to a graphon.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.3.
-* L. Lovász and B. Szegedy, *Szemerédi's Lemma for the Analyst*, GAFA 17 (2007), §5.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.3.
+* L. Lovász and B. Szegedy, _Szemerédi's Lemma for the Analyst_, GAFA 17 (2007), §5.
 -/
 
 public section
@@ -57,8 +60,8 @@ section LimitStep
 
 variable (V : ℕ → Graphon Ω μ)
 
-/-- The limit of the block averages of the sequence over a block of the level-`n` canonical
-partition, as a point of `[0, 1]`; meaningful once the block averages converge. -/
+/-- The limit of the block averages of the sequence over a block of the level-{lean}`n` canonical
+partition, as a point of $`[0, 1]`; meaningful once the block averages converge. -/
 private def limitBlock (n : ℕ) (p q : (Finpartition.countablePartition Ω n).parts) :
     Set.Icc (0 : ℝ) 1 :=
   Set.projIcc 0 1 zero_le_one
@@ -68,7 +71,7 @@ private theorem limitBlock_comm (n : ℕ) (p q : (Finpartition.countablePartitio
     limitBlock V n p q = limitBlock V n q p := by
   simp only [limitBlock, blockAverage_comm]
 
-/-- The step graphon of the limiting block values on the level-`n` canonical partition. -/
+/-- The step graphon of the limiting block values on the level-{lean}`n` canonical partition. -/
 private def limitStep (n : ℕ) : Graphon Ω μ :=
   stepGraphon (Finpartition.countablePartition Ω n)
     (fun _ hp ↦ Finpartition.measurableSet_of_mem_countablePartition Ω n hp)
@@ -109,7 +112,7 @@ private theorem tendsto_blockAverage_limitBlock
   rw [hlim]
   exact hx
 
-/-- Along a cut-norm Cauchy sequence, the level-`n` block averages converge in cut norm to the
+/-- Along a cut-norm Cauchy sequence, the level-{lean}`n` block averages converge in cut norm to the
 limiting step graphon. -/
 private theorem tendsto_cutNorm_countableStepGraphonAvg_sub_limitStep
     (hV : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
@@ -147,8 +150,8 @@ private theorem tendsto_cutNorm_countableStepGraphonAvg_sub_limitStep
           |(blockAverage P (V k) p q : ℝ) - limitBlock V n p q|)
           (fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ abs_nonneg _) (Finset.mem_univ _)
 
-/-- The limiting step graphons are consistent under block averaging: averaging the level-`n + 1`
-limit over the level-`n` partition gives the level-`n` limit. -/
+/-- The limiting step graphons are consistent under block averaging: averaging the level-$`n + 1`
+limit over the level-{lean}`n` partition gives the level-{lean}`n` limit. -/
 private theorem stepGraphonAvg_limitStep_succ
     (hV : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
       cutNorm μ ((V m).toSymmKernel - (V n).toSymmKernel) < ε) (n : ℕ) :
@@ -223,7 +226,7 @@ private theorem uniformIntegrable_limitStep :
 end LimitStep
 
 /-- The limiting step graphons of a cut-norm Cauchy sequence converge in cut norm to a graphon:
-the martingale limit, symmetrised and clamped to `[0, 1]`. -/
+the martingale limit, symmetrised and clamped to $`[0, 1]`. -/
 private theorem exists_graphon_tendsto_cutNorm_limitStep (V : ℕ → Graphon Ω μ)
     (hV : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
       cutNorm μ ((V m).toSymmKernel - (V n).toSymmKernel) < ε) :
@@ -310,7 +313,7 @@ private theorem tendsto_cutNorm_of_tendsto_limitStep (V : ℕ → Graphon Ω μ)
         exact hN n hn N le_rfl
     _ = ε := by ring
 
-/-- **Cut-norm Cauchy sequences of graphons converge in cut norm.** On a countably generated
+/-- *Cut-norm Cauchy sequences of graphons converge in cut norm.* On a countably generated
 probability carrier, a sequence of graphons that is Cauchy for the cut norm has a graphon limit
 in the cut norm.  Together with the realisation of cut-distance Cauchy sequences on one carrier,
 this is the analytic input to the compactness of the space of graphons. -/

@@ -12,37 +12,45 @@ import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials and determinants of designs
 
-For a `2`-`(v, k, ℓ)` design with replication number `r`, the possibly rectangular incidence
-matrix `N` satisfies the Gram identity `N Nᵀ = (r - ℓ) I + ℓ J`. Over any commutative ring this
-gives `charpoly (N Nᵀ) = (X - r k) (X - (r - ℓ))^(v - 1)`
-(`TauCeti.Design.IsTwoDesign.charpoly_incMatrix_mul_transpose`).
+For a $`2`-$`(v, k, \mathcal{l})` design with replication number $`r`, the possibly rectangular
+incidence matrix $`N` satisfies the Gram identity $`N N^T = (r - \mathcal{l}) I + \mathcal{l} J`.
+Over any commutative ring this gives
+$`\operatorname{charpoly}(N N^T) = (X - r k)(X - (r - \ell))^{v - 1}`
+({forward}`TauCeti.Design.IsTwoDesign.charpoly_incMatrix_mul_transpose`).
 
-The incidence matrix `N` of a symmetric `2`-`(v, k, ℓ)` design is square once the blocks are
-indexed by the points through a bijection `e : P ≃ L`. Its Gram matrix is
-`N Nᵀ = (k - ℓ) I + ℓ J`, whose determinant is `(k - ℓ + v ℓ) (k - ℓ) ^ (v - 1)` by the matrix
-determinant lemma, and `k - ℓ + v ℓ = k²` by the parameter relation `k (k - 1) = ℓ (v - 1)`.
-Hence `(det N)² = k² (k - ℓ) ^ (v - 1)` over every commutative ring
-(`TauCeti.Design.IsSymmetricDesign.det_sq`).
+The incidence matrix $`N` of a symmetric $`2`-$`(v, k, \mathcal{l})` design is square once the
+blocks are indexed by the points through a bijection $`e : P \simeq L`. Its Gram matrix is
+$`N N^T = (k - \mathcal{l}) I + \mathcal{l} J`, whose determinant is
+$`(k - \mathcal{l} + v \mathcal{l}) (k - \mathcal{l})^{v - 1}` by the matrix determinant lemma, and
+$`k - \mathcal{l} + v \mathcal{l} = k^2` by the parameter relation
+$`k (k - 1) = \mathcal{l} (v - 1)`. Hence $`(\det N)^2 = k^2 (k - \mathcal{l})^{v - 1}` over every
+commutative ring ({forward}`TauCeti.Design.IsSymmetricDesign.det_sq`).
 
-Over `ℤ` this is a strong restriction on the parameters. If `v` is even then `v - 1` is odd, so
-`k - ℓ` is a rational square times `(det N)²`, hence a square: this is the even case of the
-Bruck–Ryser–Chowla theorem (`TauCeti.Design.IsSymmetricDesign.isSquare_of_even`). For instance
-no symmetric `2`-`(22, 7, 2)` design exists, although `7 · 6 = 2 · 21`.
+Over $`\mathbb{Z}` this is a strong restriction on the parameters. If $`v` is even then $`v - 1` is
+odd, so $`k - \mathcal{l}` is a rational square times $`(\det N)^2`, hence a square: this is the
+even case of the Bruck–Ryser–Chowla theorem
+({forward}`TauCeti.Design.IsSymmetricDesign.isSquare_of_even`). For instance no symmetric
+$`2`-$`(22, 7, 2)` design exists, although $`7 \cdot 6 = 2 \cdot 21`.
 
 ## Main results
 
-* `TauCeti.Design.IsTwoDesign.charpoly_incMatrix_mul_transpose`: the characteristic polynomial
-  `(X - r k) (X - (r - ℓ))^(v - 1)` of `N Nᵀ` for a `2`-design with replication number `r`.
-* `TauCeti.Design.IsSymmetricDesign.det_sq`: `(det N)² = k² (k - ℓ) ^ (v - 1)`.
-* `TauCeti.Design.IsSymmetricDesign.isSquare_of_even`: if `v` is even, `k - ℓ` is a square.
+* {forward}`TauCeti.Design.IsTwoDesign.charpoly_incMatrix_mul_transpose`: the characteristic
+  polynomial $`(X - r k) (X - (r - \mathcal{l}))^{v - 1}` of $`N N^T` for a $`2`-design with
+  replication number $`r`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.det_sq`: $`(\det N)^2 = k^2 (k - \mathcal{l})^{v - 1}`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.isSquare_of_even`: if $`v` is even, $`k - \mathcal{l}`
+  is a square.
 
 ## References
 
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Encyclopedia of Mathematics and
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Encyclopedia of Mathematics and
   its Applications 182, Cambridge University Press, 2022, §8.3.1 and Theorem 8.3.1, p. 201.
 -/
 
@@ -54,9 +62,9 @@ namespace TauCeti.Design
 
 variable {P L : Type*} {inc : P → L → Prop} {v k ℓ : ℕ}
 
-/-- **The characteristic polynomial of `N Nᵀ`** for a `2`-`(v, k, ℓ)` design with replication
-number `r`: by the Gram identity `N Nᵀ = (r - ℓ) I + ℓ J` it is `(X - r k) (X - (r - ℓ))^(v - 1)`,
-over any commutative ring. -/
+/-- *The characteristic polynomial of $`N N^T`* for a $`2`-$`(v, k, \mathcal{l})` design with
+replication number $`r`: by the Gram identity $`N N^T = (r - \mathcal{l}) I + \mathcal{l} J` it is
+$`(X - r k) (X - (r - \mathcal{l}))^{v - 1}`, over any commutative ring. -/
 theorem IsTwoDesign.charpoly_incMatrix_mul_transpose [Fintype P] [Fintype L] [DecidableEq P]
     [DecidableRel inc] {R : Type*} [CommRing R] (h : IsTwoDesign inc v k ℓ) :
     (incMatrix R inc * (incMatrix R inc)ᵀ).charpoly =
@@ -82,9 +90,10 @@ theorem IsTwoDesign.charpoly_incMatrix_mul_transpose [Fintype P] [Fintype L] [De
   simp [smul_eq_C_mul]
   ring
 
-/-- **The determinant of a symmetric design.** For a symmetric `2`-`(v, k, ℓ)` design and any
-bijection `e` from the points to the blocks, the square incidence matrix `N` with columns ordered
-by `e` satisfies `(det N)² = k² (k - ℓ) ^ (v - 1)` over every commutative ring. -/
+/-- *The determinant of a symmetric design.* For a symmetric $`2`-$`(v, k, \mathcal{l})` design and
+any bijection {lean}`e` from the points to the blocks, the square incidence matrix $`N` with columns
+ordered by {lean}`e` satisfies $`(\det N)^2 = k^2 (k - \mathcal{l})^{v - 1}` over every commutative
+ring. -/
 theorem IsSymmetricDesign.det_sq [Fintype P] [DecidableEq P] [DecidableRel inc]
     {R : Type*} [CommRing R] (h : IsSymmetricDesign inc v k ℓ) (e : P ≃ L) :
     ((incMatrix R inc).submatrix id e).det ^ 2 = (k : R) ^ 2 * ((k : R) - ℓ) ^ (v - 1) := by
@@ -100,8 +109,8 @@ theorem IsSymmetricDesign.det_sq [Fintype P] [DecidableEq P] [DecidableRel inc]
   push_cast at hsq ⊢
   linear_combination ((k : R) - ℓ) ^ w * hsq
 
-/-- **The Bruck–Ryser–Chowla theorem, even case.** If a symmetric `2`-`(v, k, ℓ)` design exists
-and `v` is even, then `k - ℓ` is a perfect square. -/
+/-- *The Bruck–Ryser–Chowla theorem, even case.* If a symmetric $`2`-$`(v, k, \mathcal{l})` design
+exists and {lean}`v` is even, then $`k - \mathcal{l}` is a perfect square. -/
 theorem IsSymmetricDesign.isSquare_of_even (h : IsSymmetricDesign inc v k ℓ) (hv : Even v) :
     IsSquare (k - ℓ) := by
   have := h.finite_points

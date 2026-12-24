@@ -13,63 +13,75 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Rat.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size-weighted energy of a uniform hypergraph
 
-For an `r`-uniform hypergraph `H` on `V` and an `r`-tuple of vertex sets `A : Fin r → Finset V`,
-the box density `H.boxDensity A` is the proportion of the ordered tuples `x` with `x i ∈ A i` for
-every `i` whose entries form an edge of `H`. Tuples with a repeated entry never form an edge, so
-the box of a repeated set `A i = A j` keeps all its ordered tuples in the denominator; for graphs
-this is the convention of `SimpleGraph.edgeDensity`.
+For an $`r`-uniform hypergraph $`H` on $`V` and an $`r`-tuple of vertex sets
+$`A \colon \operatorname{Fin}(r) \to \operatorname{Finset}(V)`, the box density $`d_H(A)`
+({forward}`TauCeti.UniformHypergraph.boxDensity` of $`H` and $`A`) is the proportion of the ordered
+tuples $`x` with $`x i \in A i` for every $`i` whose entries form an edge of $`H`. Tuples with a
+repeated entry never form an edge, so the box of a repeated set $`A(i) = A(j)` keeps all its ordered
+tuples in the denominator; for graphs this is the convention of {name}`SimpleGraph.edgeDensity`.
 
-For a partition `P` of the vertex set and `n = |V|`, the size-weighted energy is
-`H.weightedEnergy P = ∑ A, (∏ i, |A i| / nʳ) · d_H(A)²`,
-summed over all `r`-tuples `A` of parts of `P`, repeated parts included. It is the mean square of
-the box-average step function `x ↦ d_H(P.part ∘ x)` over all `nʳ` ordered tuples
-(`UniformHypergraph.weightedEnergy_eq_sum_part`). This is the `r`-uniform analogue of the
-size-weighted graph energy `SimpleGraph.weightedEnergy`, and for `r = 2` the two agree
-(`SimpleGraph.weightedEnergy_toUniformHypergraph`).
+For a partition $`P` of the vertex set and $`n = |V|`, the size-weighted energy is
+$`\operatorname{weightedEnergy}_H(P) = \sum_A \left(\prod_i |A(i)| / n^r\right) \cdot d_H(A)^2`,
+summed over all $`r`-tuples $`A` of parts of $`P`, repeated parts included. It is the mean square of
+the box-average step function $`x \mapsto d_H(\operatorname{part}_P \circ x)` over all $`n^r`
+ordered tuples
+({forward (full := TauCeti.UniformHypergraph.weightedEnergy_eq_sum_part)}`UniformHypergraph.weightedEnergy_eq_sum_part`).
+This is the $`r`-uniform analogue of the size-weighted graph energy
+{name}`SimpleGraph.weightedEnergy`, and for $`r = 2` the two agree
+({forward}`SimpleGraph.weightedEnergy_toUniformHypergraph`).
 
 Box densities are conditional expectations of the edge indicator of ordered tuples. Consequently,
-for a refinement `Q ≤ P`, the mean square deviation of the fine box densities from the coarse ones
-is the energy gap (`UniformHypergraph.weightedDensityDeviation_sq`), so the energy is monotone
-under refinement. By Cauchy–Schwarz, an energy gap of at most `ε` bounds the mean absolute
-deviation by `√ε` (`UniformHypergraph.sum_abs_boxDensity_part_sub_le`). Neither statement needs
-equitability or regularity.
+for a refinement $`Q \le P`, the mean square deviation of the fine box densities from the coarse
+ones is the energy gap
+({forward (full := TauCeti.UniformHypergraph.weightedDensityDeviation_sq)}`UniformHypergraph.weightedDensityDeviation_sq`),
+so the energy is monotone under refinement. By Cauchy–Schwarz, an energy gap of at most
+$`\varepsilon` bounds the mean absolute deviation by $`\sqrt{\varepsilon}`
+({forward (full := TauCeti.UniformHypergraph.sum_abs_boxDensity_part_sub_le)}`UniformHypergraph.sum_abs_boxDensity_part_sub_le`).
+Neither statement needs equitability or regularity.
 
-The conditional-expectation argument adapts `TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_mul`
-and the defect identity follows the tuple form of `TauCeti.Colored3Graph.polyadDensityDeviation_sq`,
-both in `TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic`, from polyads of a colored
-`3`-graph to boxes of parts of a uniform hypergraph.
+The conditional-expectation argument adapts
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic")}`TauCeti.Colored3Graph.sum_relativeDensity_ofTriple_mul`
+and the defect identity follows the tuple form of
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic")}`TauCeti.Colored3Graph.polyadDensityDeviation_sq`,
+both in {module -checked}`TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Basic`, from polyads of a
+colored $`3`-graph to boxes of parts of a uniform hypergraph.
 
 ## Main definitions
 
-* `TauCeti.UniformHypergraph.boxEdges`: the ordered tuples of a box forming an edge.
-* `TauCeti.UniformHypergraph.boxDensity`: the rational density of the edges in a box.
-* `TauCeti.UniformHypergraph.weightedEnergy`: the size-weighted energy of a vertex partition.
+* {forward}`TauCeti.UniformHypergraph.boxEdges`: the ordered tuples of a box forming an edge.
+* {forward}`TauCeti.UniformHypergraph.boxDensity`: the rational density of the edges in a box.
+* {forward}`TauCeti.UniformHypergraph.weightedEnergy`: the size-weighted energy of a vertex
+  partition.
 
 ## Main results
 
-* `TauCeti.UniformHypergraph.weightedEnergy_eq_sum_part`: the energy is the mean square of the
-  box-average step function.
-* `TauCeti.UniformHypergraph.weightedEnergy_nonneg` and
-  `TauCeti.UniformHypergraph.weightedEnergy_le_one`.
-* `TauCeti.UniformHypergraph.weightedDensityDeviation_sq`: the refinement defect identity.
-* `TauCeti.UniformHypergraph.weightedEnergy_mono_of_refines`: refining a partition does not
+* {forward}`TauCeti.UniformHypergraph.weightedEnergy_eq_sum_part`: the energy is the mean square of
+  the box-average step function.
+* {forward}`TauCeti.UniformHypergraph.weightedEnergy_nonneg` and
+  {forward}`TauCeti.UniformHypergraph.weightedEnergy_le_one`.
+* {forward}`TauCeti.UniformHypergraph.weightedDensityDeviation_sq`: the refinement defect identity.
+* {forward}`TauCeti.UniformHypergraph.weightedEnergy_mono_of_refines`: refining a partition does not
   decrease the energy.
-* `TauCeti.UniformHypergraph.sum_abs_boxDensity_part_sub_le`: the absolute-deviation bound from
-  an energy gap.
-* `SimpleGraph.weightedEnergy_toUniformHypergraph`: for the `2`-uniform hypergraph of
+* {forward}`TauCeti.UniformHypergraph.sum_abs_boxDensity_part_sub_le`: the absolute-deviation bound
+  from an energy gap.
+* {forward}`SimpleGraph.weightedEnergy_toUniformHypergraph`: for the $`2`-uniform hypergraph of
   a simple graph, the energy is the graph's size-weighted energy.
 
 ## References
 
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006).
-* Y. Zhao, *Graph Theory and Additive Combinatorics* (2023), ch. 2.
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006).
+* Y. Zhao, _Graph Theory and Additive Combinatorics_ (2023), ch. 2.
 * The size-weighted energy of a relation on ordered tuples and its refinement monotonicity also
-  appear as `energy` and `energy_mono` in the Lean library `cameronfreer/regularity-lemmata`
-  (`Partition/Energy.lean`).
+  appear as the library's energy definition and its refinement monotonicity lemma in the Lean
+  library [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata)
+  (file Partition/Energy.lean).
 -/
 
 public section
@@ -84,19 +96,22 @@ variable {r : ℕ} {V : Type*} [DecidableEq V] (H : UniformHypergraph r V)
 
 /-! ### Box densities -/
 
-/-- The ordered tuples `x` with `x i ∈ A i` for every `i` whose entries form an edge of `H`. -/
+/-- The ordered tuples $`x` with $`x i \in A i` for every $`i` whose entries form an edge of
+{lean}`H`. -/
 def boxEdges (A : Fin r → Finset V) : Finset (Fin r → V) :=
   (Fintype.piFinset A).filter fun x ↦ univ.image x ∈ H.edges
 
 variable {H} in
-/-- Membership in `UniformHypergraph.boxEdges`. -/
+/-- Membership in {name}`UniformHypergraph.boxEdges`. -/
 @[simp]
 theorem mem_boxEdges {A : Fin r → Finset V} {x : Fin r → V} :
     x ∈ H.boxEdges A ↔ (∀ i, x i ∈ A i) ∧ univ.image x ∈ H.edges := by
   simp [boxEdges]
 
-/-- The **box density** of `H` in the box `A 0 × ⋯ × A (r - 1)`: the proportion of its ordered
-tuples whose entries form an edge of `H`. It is `0` when some `A i` is empty. -/
+/-- The *box density* of {lean}`H` in the box $`A 0 \times \cdots \times A (r - 1)`: the proportion
+of its ordered tuples whose entries form an edge of {lean}`H`. It is $`0` when some $`A(i)` is
+empty.
+-/
 def boxDensity (A : Fin r → Finset V) : ℚ :=
   #(H.boxEdges A) / ∏ i, #(A i)
 
@@ -114,7 +129,7 @@ theorem boxDensity_nonneg (A : Fin r → Finset V) : 0 ≤ H.boxDensity A := by
   rw [boxDensity_def]
   positivity
 
-/-- The box density is at most `1`. -/
+/-- The box density is at most $`1`. -/
 theorem boxDensity_le_one (A : Fin r → Finset V) : H.boxDensity A ≤ 1 := by
   rw [boxDensity_def]
   refine div_le_one_of_le₀ ?_ (by positivity)
@@ -124,23 +139,24 @@ theorem boxDensity_le_one (A : Fin r → Finset V) : H.boxDensity A ≤ 1 := by
 
 variable [Fintype V]
 
-/-- The **size-weighted energy** of a partition `P` of the vertices of `H`:
-`∑ A, (∏ i, |A i| / |V|ʳ) · d_H(A)²`, summed over all `r`-tuples `A` of parts of `P`, repeated
-parts included. It is the mean square of the box-average step function
-(`UniformHypergraph.weightedEnergy_eq_sum_part`) and is monotone under refinement
-(`UniformHypergraph.weightedEnergy_mono_of_refines`). -/
+/-- The *size-weighted energy* of a partition {lean}`P` of the vertices of {lean}`H`:
+$`\sum_A \left(\prod_i |A(i)| / |V|^r\right) \cdot d_H(A)^2`, summed over all {lean}`r`-tuples $`A`
+of parts of {lean}`P`, repeated parts included. It is the mean square of the box-average step
+function ({forward}`UniformHypergraph.weightedEnergy_eq_sum_part`) and is monotone under refinement
+({forward}`UniformHypergraph.weightedEnergy_mono_of_refines`). -/
 noncomputable def weightedEnergy (P : Finpartition (univ : Finset V)) : ℝ :=
   ∑ A : Fin r → P.parts,
     (∏ i, (#(A i : Finset V) : ℝ)) / (Fintype.card V : ℝ) ^ r * (H.boxDensity (A ·) : ℝ) ^ 2
 
-/-- Unfolding lemma for `UniformHypergraph.weightedEnergy`. -/
+/-- Unfolding lemma for {name}`UniformHypergraph.weightedEnergy`. -/
 theorem weightedEnergy_def (P : Finpartition (univ : Finset V)) :
     H.weightedEnergy P = ∑ A : Fin r → P.parts,
       (∏ i, (#(A i : Finset V) : ℝ)) / (Fintype.card V : ℝ) ^ r * (H.boxDensity (A ·) : ℝ) ^ 2 :=
   (rfl)
 
-/-- The energy is the mean square of the box-average step function `x ↦ d_H(P.part ∘ x)` over
-all ordered `r`-tuples of vertices, repeated entries included. -/
+/-- The energy is the mean square of the box-average step function
+$`x \mapsto d_H(\operatorname{part}_P \circ x)` over all ordered {lean}`r`-tuples of vertices,
+repeated entries included. -/
 theorem weightedEnergy_eq_sum_part (P : Finpartition (univ : Finset V)) :
     H.weightedEnergy P = (∑ x : Fin r → V, (H.boxDensity (P.part ∘ x) : ℝ) ^ 2) /
       (Fintype.card V : ℝ) ^ r := by
@@ -157,7 +173,7 @@ theorem weightedEnergy_eq_sum_part (P : Finpartition (univ : Finset V)) :
 theorem weightedEnergy_nonneg (P : Finpartition (univ : Finset V)) : 0 ≤ H.weightedEnergy P :=
   sum_nonneg fun _ _ ↦ by positivity
 
-/-- The energy is at most one, since box densities lie in `[0, 1]`. -/
+/-- The energy is at most one, since box densities lie in $`[0, 1]`. -/
 theorem weightedEnergy_le_one (P : Finpartition (univ : Finset V)) : H.weightedEnergy P ≤ 1 := by
   rw [weightedEnergy_eq_sum_part]
   refine div_le_one_of_le₀ ?_ (by positivity)
@@ -166,9 +182,9 @@ theorem weightedEnergy_le_one (P : Finpartition (univ : Finset V)) : H.weightedE
         pow_le_one₀ (mod_cast H.boxDensity_nonneg _) (mod_cast H.boxDensity_le_one _)
     _ = (Fintype.card V : ℝ) ^ r := by simp
 
-/-- **Box densities are conditional expectations.** If `φ` is constant on each box of parts of
-`P`, then weighting `φ` at each tuple by the box density of its box of parts gives the sum of `φ`
-over the edge-forming tuples. -/
+/-- *Box densities are conditional expectations.* If {lean}`φ` is constant on each box of parts of
+{lean}`P`, then weighting {lean}`φ` at each tuple by the box density of its box of parts gives the
+sum of {lean}`φ` over the edge-forming tuples. -/
 private theorem sum_boxDensity_part_mul (P : Finpartition (univ : Finset V))
     (φ : (Fin r → V) → ℝ) (hφ : ∀ x y, P.part ∘ x = P.part ∘ y → φ x = φ y) :
     ∑ x, (H.boxDensity (P.part ∘ x) : ℝ) * φ x = ∑ x with univ.image x ∈ H.edges, φ x := by
@@ -228,8 +244,8 @@ private theorem sum_boxDensity_mul_boxDensity (h : Q ≤ P) :
   rw [H.sum_boxDensity_part_mul Q _ fun x y hxy ↦ by rw [hQP x y hxy],
     H.sum_boxDensity_part_mul P _ fun x y hxy ↦ by rw [hxy]]
 
-/-- **Refinement defect identity.** For a refinement `Q ≤ P`, the mean square deviation of the
-fine box densities from the coarse box densities, over all ordered `r`-tuples of vertices, equals
+/-- *Refinement defect identity.* For a refinement $`Q \le P`, the mean square deviation of the fine
+box densities from the coarse box densities, over all ordered {lean}`r`-tuples of vertices, equals
 the energy gap. No equitability or regularity is assumed. -/
 theorem weightedDensityDeviation_sq (h : Q ≤ P) :
     (∑ x : Fin r → V,
@@ -243,16 +259,16 @@ theorem weightedDensityDeviation_sq (h : Q ≤ P) :
   rw [hc]
   ring
 
-/-- **Monotonicity under refinement.** If `P` refines `Q` (`P ≤ Q`), then the energy of `P` is at
-least that of `Q`. -/
+/-- *Monotonicity under refinement.* If {lean}`P` refines {lean}`Q` ($`P \le Q`), then the energy of
+{lean}`P` is at least that of {lean}`Q`. -/
 theorem weightedEnergy_mono_of_refines (h : P ≤ Q) :
     H.weightedEnergy Q ≤ H.weightedEnergy P := by
   rw [← sub_nonneg, ← H.weightedDensityDeviation_sq h]
   positivity
 
-/-- **Energy gap controls absolute deviation.** For a refinement `Q ≤ P` whose energy gap is at
-most `ε`, the box densities of the fine and the coarse boxes of parts through an ordered
-`r`-tuple differ by at most `√ε` on average over all `|V|ʳ` tuples. -/
+/-- *Energy gap controls absolute deviation.* For a refinement $`Q \le P` whose energy gap is at
+most {lean}`ε`, the box densities of the fine and the coarse boxes of parts through an ordered
+{lean}`r`-tuple differ by at most $`\sqrt{\varepsilon}` on average over all $`|V|^r` tuples. -/
 theorem sum_abs_boxDensity_part_sub_le (h : Q ≤ P) {ε : ℝ}
     (hgap : H.weightedEnergy Q - H.weightedEnergy P ≤ ε) :
     ∑ x : Fin r → V, |(H.boxDensity (Q.part ∘ x) : ℝ) - H.boxDensity (P.part ∘ x)| ≤
@@ -284,8 +300,8 @@ section SimpleGraph
 
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The box density of a simple graph's `2`-uniform hypergraph in a box `A 0 × A 1` is the edge
-density of `G` between `A 0` and `A 1`. -/
+/-- The box density of a simple graph's $`2`-uniform hypergraph in a box {lean}`A 0 × A 1` is the
+edge density of {lean}`G` between {lean}`A 0` and {lean}`A 1`. -/
 @[simp]
 theorem _root_.SimpleGraph.boxDensity_toUniformHypergraph (A : Fin 2 → Finset V) :
     G.toUniformHypergraph.boxDensity A = G.edgeDensity (A 0) (A 1) := by
@@ -299,8 +315,8 @@ theorem _root_.SimpleGraph.boxDensity_toUniformHypergraph (A : Fin 2 → Finset 
   push_cast
   rfl
 
-/-- **Comparison with graphs.** The energy of a simple graph's `2`-uniform hypergraph is the
-size-weighted energy `SimpleGraph.weightedEnergy` of the graph. -/
+/-- *Comparison with graphs.* The energy of a simple graph's $`2`-uniform hypergraph is the
+size-weighted energy {name}`SimpleGraph.weightedEnergy` of the graph. -/
 @[simp]
 theorem _root_.SimpleGraph.weightedEnergy_toUniformHypergraph (P : Finpartition (univ : Finset V)) :
     G.toUniformHypergraph.weightedEnergy P = G.weightedEnergy P := by

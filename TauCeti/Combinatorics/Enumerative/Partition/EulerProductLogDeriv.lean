@@ -12,27 +12,32 @@ public import TauCeti.Combinatorics.Enumerative.Partition.WeightedGenFun
 import TauCeti.Combinatorics.Enumerative.Partition.DivisorSum
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic derivative of the Euler product
 
-Write `E = ∏_{k ≥ 1} (1 - Xᵏ)` for the Euler product, which is Mathlib's
-`PowerSeries.pentagonalSeries`, and `σ(k)` for the sum of the divisors of `k`. Over every
-commutative ring, `X E' = -E · ∑_{k ≥ 1} σ(k) Xᵏ`. Coefficientwise, the
-coefficients `e_k` of `E` satisfy `k e_k = -∑_{j=1}^{k} σ(j) e_{k-j}` for every `k`.
+Write $`E = \prod_{k \ge 1} (1 - X^k)` for the Euler product, which is Mathlib's
+{name}`PowerSeries.pentagonalSeries`, and $`\sigma(k)` for the sum of the divisors of $`k`. Over
+every commutative ring, $`X E' = -E \cdot \sum_{k \ge 1} \sigma(k) X^k`. Coefficientwise, the
+coefficients $`e_k` of $`E` satisfy $`k e_k = -\sum_{j=1}^k \sigma(j) e_{k-j}` for every $`k`.
 
-The partition series `Π = ∑ p(n) Xⁿ` is `Nat.Partition.partCountGenFun 1`. It satisfies
-`Π E = 1`, and the divisor-sum recurrence for all partitions gives `X Π' = Π · ∑ σ(k) Xᵏ`.
-Applying the derivation `d⁄dX` to `Π E = 1` gives `Π' E + Π E' = 0`, and multiplying by `X E`
-gives the identity for `E`. The coefficient form of the identity for `Π` is the recurrence
-`n p(n) = ∑_{k=1}^{n} σ(k) p(n - k)` for the partition numbers, which is DLMF 27.14.7.
+The partition series $`\Pi = \sum p(n) X^n` is {lean}`Nat.Partition.partCountGenFun 1`. It satisfies
+$`\Pi E = 1`, and the divisor-sum recurrence for all partitions gives
+$`X \Pi' = \Pi \cdot \sum \sigma(k) X^k`. Applying the derivation $`\frac{d}{dX}` to $`\Pi E = 1`
+gives $`\Pi' E + \Pi E' = 0`, and multiplying by $`X E` gives the identity for $`E`. The coefficient
+form of the identity for $`\Pi` is the recurrence $`n p(n) = \sum_{k=1}^n \sigma(k) p(n - k)` for
+the partition numbers, which is DLMF 27.14.7.
 
 ## Main results
 
-* `Nat.Partition.X_mul_derivative_partCountGenFun_one`: `X Π' = Π · ∑ σ(k) Xᵏ` over every
-  commutative semiring.
-* `PowerSeries.X_mul_derivative_pentagonalSeries`: `X E' = -E · ∑ σ(k) Xᵏ`.
-* `PowerSeries.natCast_mul_coeff_pentagonalSeries`: `k e_k = -∑_{j=1}^{k} σ(j) e_{k-j}`.
+* {forward}`Nat.Partition.X_mul_derivative_partCountGenFun_one`:
+  $`X \Pi' = \Pi \cdot \sum \sigma(k) X^k` over every commutative semiring.
+* {forward}`PowerSeries.X_mul_derivative_pentagonalSeries`: $`X E' = -E \cdot \sum \sigma(k) X^k`.
+* {forward}`PowerSeries.natCast_mul_coeff_pentagonalSeries`:
+  $`k e_k = -\sum_{j=1}^k \sigma(j) e_{k-j}`.
 
 ## References
 
@@ -47,8 +52,8 @@ open Finset PowerSeries
 
 namespace Nat.Partition
 
-/-- **The formal divisor-sum recurrence for all partitions.** Over every commutative semiring,
-the partition series `Π = ∑ p(n) Xⁿ` satisfies `X Π' = Π · ∑ σ(k) Xᵏ`. -/
+/-- *The formal divisor-sum recurrence for all partitions.* Over every commutative semiring,
+the partition series $`\Pi = \sum p(n) X^n` satisfies $`X \Pi' = \Pi \cdot \sum \sigma(k) X^k`. -/
 theorem X_mul_derivative_partCountGenFun_one (R : Type*) [CommSemiring R] :
     X * d⁄dX (partCountGenFun (1 : R)) =
       partCountGenFun (1 : R) * PowerSeries.mk fun k => (ArithmeticFunction.sigma 1 k : R) := by
@@ -64,8 +69,9 @@ end Nat.Partition
 
 namespace PowerSeries
 
-/-- **The logarithmic derivative of the Euler product.** Over every commutative ring, the Euler
-product `E = ∏_{k ≥ 1} (1 - Xᵏ)` satisfies `X E' = -E · ∑_{k ≥ 1} σ(k) Xᵏ`. -/
+/-- *The logarithmic derivative of the Euler product.* Over every commutative ring, the Euler
+product $`E = \prod_{k \ge 1} (1 - X^k)` satisfies $`X E' = -E \cdot \sum_{k \ge 1} \sigma(k) X^k`.
+-/
 theorem X_mul_derivative_pentagonalSeries (R : Type*) [CommRing R] :
     X * d⁄dX (pentagonalSeries R) =
       -(pentagonalSeries R * PowerSeries.mk fun k => (ArithmeticFunction.sigma 1 k : R)) := by
@@ -78,9 +84,9 @@ theorem X_mul_derivative_pentagonalSeries (R : Type*) [CommRing R] :
   set S := PowerSeries.mk fun k => (ArithmeticFunction.sigma 1 k : R)
   linear_combination (-(X * d⁄dX E + E * S)) * hPE - E * hD - (E * E) * hP
 
-/-- **The divisor-sum recurrence for the coefficients of the Euler product.** The coefficients
-`e_k` of `E = ∏_{k ≥ 1} (1 - Xᵏ)` satisfy `k e_k = -∑_{j=1}^{k} σ(j) e_{k-j}` for every `k`
-(both sides vanish at `k = 0`). -/
+/-- *The divisor-sum recurrence for the coefficients of the Euler product.* The coefficients $`e_k`
+of $`E = \prod_{k \ge 1} (1 - X^k)` satisfy $`k e_k = -\sum_{j=1}^k \sigma(j) e_{k-j}` for every
+{lean}`k` (both sides vanish at $`k = 0`). -/
 theorem natCast_mul_coeff_pentagonalSeries (R : Type*) [CommRing R] (k : ℕ) :
     (k : R) * coeff k (pentagonalSeries R) =
       -∑ j ∈ Icc 1 k,

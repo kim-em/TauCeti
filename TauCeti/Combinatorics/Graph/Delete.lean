@@ -8,24 +8,27 @@ module
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Simple
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deletion in standard multigraphs
 
-This file computes edge deletion `Graph.deleteEdges` in two families of multigraphs: graphs
-`Graph.ofSimpleGraph H` built from simple graphs, where deletion corresponds to
-`SimpleGraph.deleteEdges`, and the graphs `Graph.banana u w F` on two vertices, where deletion
-removes edges from `F`. These identities let deletion-based connectivity predicates be compared
-with their simple-graph versions and evaluated on explicit examples. It also records that
-deletion is antitone in the deleted set, `Graph.deleteEdges_anti_right`, complementing Mathlib's
-`Graph.deleteEdges_mono_left`, and that it gives a spanning subgraph,
-`Graph.deleteEdges_isSpanningSubgraph`. Vertex deletion commutes with simplification up to the
-canonical isomorphism `Graph.toSimpleGraphDeleteVertsIso`; more generally,
-`Graph.toSimpleGraphInduceIso` identifies simplification after induction with induction after
-simplification when the inducing set consists of actual vertices. Both vertex maps retain the
-original point. The identities `Graph.deleteVerts_deleteVerts`,
-`Graph.deleteVerts_inter_vertexSet`, and `Graph.deleteEdges_inter_edgeSet` compose vertex
-deletions and normalize deleted sets to the actual vertices or edges of the graph.
+This file computes edge deletion {name}`Graph.deleteEdges` in two families of multigraphs: graphs
+{forward_lean}`Graph.ofSimpleGraph H` built from simple graphs, where deletion corresponds to
+{name}`SimpleGraph.deleteEdges`, and the graphs {forward_lean}`Graph.banana u w F` on two vertices,
+where deletion removes edges from $`F`. These identities let deletion-based connectivity predicates
+be compared with their simple-graph versions and evaluated on explicit examples. It also records
+that deletion is antitone in the deleted set, {forward}`Graph.deleteEdges_anti_right`, complementing
+Mathlib's {name}`Graph.deleteEdges_mono_left`, and that it gives a spanning subgraph,
+{forward}`Graph.deleteEdges_isSpanningSubgraph`. Vertex deletion commutes with simplification up to
+the canonical isomorphism {forward}`Graph.toSimpleGraphDeleteVertsIso`; more generally,
+{forward}`Graph.toSimpleGraphInduceIso` identifies simplification after induction with induction
+after simplification when the inducing set consists of actual vertices. Both vertex maps retain the
+original point. The identities {forward}`Graph.deleteVerts_deleteVerts`,
+{forward}`Graph.deleteVerts_inter_vertexSet`, and {forward}`Graph.deleteEdges_inter_edgeSet` compose
+vertex deletions and normalize deleted sets to the actual vertices or edges of the graph.
 -/
 
 public section

@@ -8,41 +8,44 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.Pullback
 public import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 import Mathlib.Order.Setoid.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Step graphons
 
 A step graphon is specified by a measurable finite partition of its probability carrier and a
-symmetric matrix of values in `[0, 1]`, indexed by the parts.  The resulting graphon is constant
+symmetric matrix of values in $`[0, 1]`, indexed by the parts.  The resulting graphon is constant
 on every rectangle cut out by the partition.  Step graphons carry the block averages
-`stepGraphonAvg` and the output of Frieze--Kannan weak regularity.
+{forward}`stepGraphonAvg` and the output of Frieze--Kannan weak regularity.
 
-The definition uses Mathlib's `Finpartition` directly.  Its value is written as a finite sum of
-indicators of the measurable rectangles.  Pairwise disjointness and coverage of the partition
-then show that exactly one summand is nonzero at every point.  This presentation makes joint
-measurability immediate and does not choose a distinguished index for each point of the carrier.
+The definition uses Mathlib's {name}`Finpartition` directly. Its value is written as a finite sum of
+indicators of the measurable rectangles. Pairwise disjointness and coverage of the partition then
+show that exactly one summand is nonzero at every point. This presentation makes joint measurability
+immediate and does not choose a distinguished index for each point of the carrier.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.stepGraphon` is the graphon associated to a measurable finite
+* {forward}`TauCeti.DenseGraphLimits.stepGraphon` is the graphon associated to a measurable finite
   partition and a symmetric matrix of block values.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.stepGraphon_apply` evaluates the graphon on a specified block;
-* `TauCeti.DenseGraphLimits.stepGraphon_inj` says that, for a fixed partition, two step graphons
-  are equal exactly when their block values agree;
-* `TauCeti.DenseGraphLimits.stepGraphon_const` identifies a constant block matrix with the
+* {forward}`TauCeti.DenseGraphLimits.stepGraphon_apply` evaluates the graphon on a specified block;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphon_inj` says that, for a fixed partition, two step
+  graphons are equal exactly when their block values agree;
+* {forward}`TauCeti.DenseGraphLimits.stepGraphon_const` identifies a constant block matrix with the
   constant graphon;
-* `TauCeti.DenseGraphLimits.exists_stepGraphon_eq_iff` says that a graphon is a step graphon on a
-  given partition exactly when it is constant on each of its rectangles;
-* `TauCeti.DenseGraphLimits.exists_stepGraphon_ofFibers_eq_comap` says that the pullback of a
-  graphon on a finite discrete carrier along a measurable map is a step graphon on the fibres of
+* {forward}`TauCeti.DenseGraphLimits.exists_stepGraphon_eq_iff` says that a graphon is a step
+  graphon on a given partition exactly when it is constant on each of its rectangles;
+* {forward}`TauCeti.DenseGraphLimits.exists_stepGraphon_ofFibers_eq_comap` says that the pullback of
+  a graphon on a finite discrete carrier along a measurable map is a step graphon on the fibres of
   that map.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section
@@ -94,10 +97,10 @@ private theorem stepValue_apply (val : P.parts → P.parts → Set.Icc (0 : ℝ)
 end StepValue
 
 /-- The step graphon associated to a measurable finite partition and a symmetric matrix of block
-values in `[0, 1]`.
+values in $`[0, 1]`.
 
-The matrix is indexed by the subtype of parts of `P`; consequently it has no entries unrelated to
-an actual block of the partition.  Use `stepGraphon_apply` as the evaluation rule. -/
+The matrix is indexed by the subtype of parts of {lean}`P`; consequently it has no entries unrelated
+to an actual block of the partition. Use {forward}`stepGraphon_apply` as the evaluation rule. -/
 def stepGraphon (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ p q, val p q = val q p) :
@@ -177,9 +180,9 @@ theorem stepGraphon_const (P : Finpartition (Set.univ : Set Ω))
   rw [stepGraphon_apply P hP (fun _ _ => c) (fun _ _ => rfl) (P.indexedPartition.mem_index x)
     (P.indexedPartition.mem_index y), Graphon.const_apply]
 
-/-- **Step graphons on a fixed partition are the graphons constant on its rectangles.** A graphon
-is a step graphon on `P` exactly when its value at `(x, y)` depends only on the parts of `P`
-containing `x` and `y`. -/
+/-- *Step graphons on a fixed partition are the graphons constant on its rectangles.* A graphon is a
+step graphon on {lean}`P` exactly when its value at $`(x, y)` depends only on the parts of {lean}`P`
+containing $`x` and $`y`. -/
 theorem exists_stepGraphon_eq_iff (P : Finpartition (Set.univ : Set Ω))
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) :
     (∃ (val : P.parts → P.parts → Set.Icc (0 : ℝ) 1) (hsymm : ∀ p q, val p q = val q p),
@@ -198,9 +201,9 @@ theorem exists_stepGraphon_eq_iff (P : Finpartition (Set.univ : Set Ω))
     rw [stepGraphon_apply P hP _ _ hx hy]
     exact hW _ _ _ (P.indexedPartition.some_mem _) x hx _ (P.indexedPartition.some_mem _) y hy
 
-/-- **The pullback of a graphon on a finite carrier is a step graphon.** Reading a graphon on a
-finite discrete probability space -- a weighted graph -- along a measurable map `g` gives a step
-graphon on the partition into the fibres of `g`. -/
+/-- *The pullback of a graphon on a finite carrier is a step graphon.* Reading a graphon on a finite
+discrete probability space -- a weighted graph -- along a measurable map {lean}`g` gives a step
+graphon on the partition into the fibres of {lean}`g`. -/
 theorem exists_stepGraphon_ofFibers_eq_comap {κ : Type*} [Finite κ] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] {ν : MeasureTheory.Measure κ}
     [MeasureTheory.IsProbabilityMeasure ν] (W : Graphon κ ν) {g : Ω → κ} (hg : Measurable g) :

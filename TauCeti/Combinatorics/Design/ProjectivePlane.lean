@@ -9,37 +9,41 @@ public import Mathlib.Combinatorics.Configuration
 public import TauCeti.Combinatorics.Design.Basic
 
 import TauCeti.Combinatorics.Configuration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective planes and symmetric designs
 
-A finite projective plane of order `q` (Mathlib's `Configuration.ProjectivePlane`, with
-`Configuration.ProjectivePlane.order`) has `q² + q + 1` points and as many lines, every line has
-`q + 1` points, and two distinct points lie on exactly one line. Hence its incidence relation
-`p ∈ l` is a symmetric `2`-`(q² + q + 1, q + 1, 1)` design.
+A finite projective plane of order $`q` (Mathlib's {name}`Configuration.ProjectivePlane`, with
+{name}`Configuration.ProjectivePlane.order`) has $`q^2 + q + 1` points and as many lines, every line
+has $`q + 1` points, and two distinct points lie on exactly one line. Hence its incidence relation
+$`p \in l` is a symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design.
 
-Conversely, for `q ≥ 2`, a symmetric `2`-`(q² + q + 1, q + 1, 1)` design on `[Membership P L]` is
-a projective plane: two distinct points lie on a unique block, two distinct blocks meet in a
-unique point because the dual design has the same parameters, and the configuration of three
-points and three lines in general position exists because two blocks together cover at most
-`2 (q + 1) < q² + q + 1` points. For `q = 1` the triangle is a symmetric `2`-`(3, 2, 1)` design
-but not a projective plane, since each of its lines misses only one point.
+Conversely, for $`q \ge 2`, a symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design on
+{forward_lean}`[Membership P L]` is a projective plane: two distinct points lie on a unique block,
+two distinct blocks meet in a unique point because the dual design has the same parameters, and the
+configuration of three points and three lines in general position exists because two blocks together
+cover at most $`2 (q + 1) < q^2 + q + 1` points. For $`q = 1` the triangle is a symmetric
+$`2`-$`(3, 2, 1)` design but not a projective plane, since each of its lines misses only one point.
 
 ## Main results
 
-* `TauCeti.Design.isSymmetricDesign_of_projectivePlane`: a projective plane of order `q` with
-  finitely many points is a symmetric `2`-`(q² + q + 1, q + 1, 1)` design.
-* `TauCeti.Design.nonempty_projectivePlane_of_isSymmetricDesign`: for `q ≥ 2`, a symmetric
-  `2`-`(q² + q + 1, q + 1, 1)` design is a projective plane.
+* {forward}`TauCeti.Design.isSymmetricDesign_of_projectivePlane`: a projective plane of order $`q`
+  with finitely many points is a symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design.
+* {forward}`TauCeti.Design.nonempty_projectivePlane_of_isSymmetricDesign`: for $`q \ge 2`, a
+  symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design is a projective plane.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207,
   Springer, 2001, §5.10, p. 94.
 
-Both statements and their proofs are adapted from lean-ASGT,
-`ASGT/StronglyRegularGraphsAndDesigns/Design.lean` (`isSymmetricDesign_of_projectivePlane`,
-`nonempty_projectivePlane_of_isSymmetricDesign`).
+Both statements and their proofs are adapted from lean-ASGT, its design file in
+StronglyRegularGraphsAndDesigns
+({forward (full := TauCeti.Design.isSymmetricDesign_of_projectivePlane)}`isSymmetricDesign_of_projectivePlane`,
+{forward (full := TauCeti.Design.nonempty_projectivePlane_of_isSymmetricDesign)}`nonempty_projectivePlane_of_isSymmetricDesign`).
 -/
 
 public section
@@ -48,9 +52,9 @@ namespace TauCeti.Design
 
 variable {P L : Type*} [Membership P L]
 
-/-- **Projective planes are symmetric designs.** A projective plane with finitely many points, of
-order `q`, is a symmetric `2`-`(q² + q + 1, q + 1, 1)` design for the incidence relation
-`p ∈ l`. -/
+/-- *Projective planes are symmetric designs.* A projective plane with finitely many points, of
+order $`q`, is a symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design for the incidence relation
+$`p \in l`. -/
 theorem isSymmetricDesign_of_projectivePlane [Finite P] [Configuration.ProjectivePlane P L] :
     IsSymmetricDesign (fun (p : P) (l : L) ↦ p ∈ l)
       (Configuration.ProjectivePlane.order P L ^ 2 + Configuration.ProjectivePlane.order P L + 1)
@@ -67,9 +71,9 @@ theorem isSymmetricDesign_of_projectivePlane [Finite P] [Configuration.Projectiv
       ⟨⟨fun a b ↦ Subtype.ext ((hu a a.property).trans (hu b b.property).symm)⟩, ⟨⟨l, hl⟩⟩⟩
   · rw [Nat.card_eq_fintype_card, Configuration.ProjectivePlane.card_lines P L]
 
-/-- **Symmetric designs with `ℓ = 1` are projective planes.** For `q ≥ 2`, a symmetric
-`2`-`(q² + q + 1, q + 1, 1)` design for the incidence relation `p ∈ l` carries the structure of a
-projective plane. -/
+/-- *Symmetric designs with $`\mathcal{l} = 1` are projective planes.* For $`q \ge 2`, a symmetric
+$`2`-$`(q^2 + q + 1, q + 1, 1)` design for the incidence relation $`p \in l` carries the structure
+of a projective plane. -/
 theorem nonempty_projectivePlane_of_isSymmetricDesign {q : ℕ} (hq : 2 ≤ q)
     (h : IsSymmetricDesign (fun (p : P) (l : L) ↦ p ∈ l) (q ^ 2 + q + 1) (q + 1) 1) :
     Nonempty (Configuration.ProjectivePlane P L) := by

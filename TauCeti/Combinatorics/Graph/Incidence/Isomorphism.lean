@@ -8,12 +8,14 @@ module
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphism invariance of multigraph incidence counts
 
 A multigraph isomorphism carries the edges at an actual vertex to the edges at its image, and the
-loops at that vertex to the loops at its image (`Graph.Iso.mapEdgeSet_incidenceSet`,
-`Graph.Iso.mapEdgeSet_loopSet`). Consequently it preserves both vertex incidence counts, the
+loops at that vertex to the loops at its image ({name}`Graph.Iso.mapEdgeSet_incidenceSet`,
+{name}`Graph.Iso.mapEdgeSet_loopSet`). Consequently it preserves both vertex incidence counts, the
 finite sets of edges internal to or incident with a finite set of actual vertices, and the
 neighbours of one finite set of actual vertices within another. Edge identities are part of the
 isomorphism, so parallel edges and loops are counted exactly as in the original graph, and no
@@ -48,8 +50,8 @@ theorem nonloopIncidenceCount_vertexEquiv (f : Iso G H) (x : V(G)) :
     ← f.mapEdgeSet_loopSet, ← f.mapEdgeSet_sdiff,
     f.ncard_mapEdgeSet (sdiff_subset.trans (G.incidenceSet_subset_edgeSet x))]
 
-/-- A graph isomorphism carries the neighbours in `T` of `S` to the neighbours in the image of
-`T` of the image of `S`. -/
+/-- A graph isomorphism carries the neighbours in {lean}`T` of {lean}`S` to the neighbours in the
+image of {lean}`T` of the image of {lean}`S`. -/
 @[simp]
 theorem neighborsIn_map (f : Iso G H) (S T : Finset V(G)) :
     H.neighborsIn (S.map f.vertexEquiv.toEmbedding) (T.map f.vertexEquiv.toEmbedding) =
@@ -65,7 +67,8 @@ section FiniteEdges
 
 variable [Fintype G.edgeSet] [Fintype H.edgeSet]
 
-/-- A graph isomorphism carries the edges internal to `S` to the edges internal to its image. -/
+/-- A graph isomorphism carries the edges internal to {lean}`S` to the edges internal to its image.
+-/
 @[simp]
 theorem internalEdges_map (f : Iso G H) (S : Finset V(G)) :
     H.internalEdges (S.map f.vertexEquiv.toEmbedding) =
@@ -87,7 +90,7 @@ theorem internalEdges_singleton_vertexEquiv (f : Iso G H) (x : V(G)) :
     H.internalEdges {f.vertexEquiv x} = (G.internalEdges {x}).map f.edgeEquiv.toEmbedding := by
   simpa using f.internalEdges_map {x}
 
-/-- A graph isomorphism carries the edges incident with `S` to the edges incident with its
+/-- A graph isomorphism carries the edges incident with {lean}`S` to the edges incident with its
 image. -/
 @[simp]
 theorem incidentEdges_map (f : Iso G H) (S : Finset V(G)) :

@@ -10,31 +10,36 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worpitzky's identity in symmetric form
 
-Worpitzky's identity `xⁿ = ∑ₖ A(n, k) C(x + k, n)` for the Eulerian numbers, and the resulting
-expansions of `xⁿ` in the binomial basis and of `Xⁿ` in the falling-factorial basis.
+Worpitzky's identity $`x^n = \sum_{k} A(n, k) C(x + k, n)` for the Eulerian numbers, and the
+resulting expansions of $`x^n` in the binomial basis and of $`X^n` in the falling-factorial basis.
 
 ## Main results
 
-* `TauCeti.pow_eq_sum_eulerianNumber_mul_add_choose` — Worpitzky's identity
-  `xⁿ = ∑ₖ A(n, k) C(x + k, n)` for `x : ℕ`.
-* `TauCeti.pow_eq_sum_sum_eulerianNumber_mul_choose_mul_choose` — the expansion of `xⁿ` in the
-  binomial basis `C(x, j)` with coefficients `∑ₖ A(n, k) C(k, n - j)`.
-* `TauCeti.X_pow_eq_sum_sum_eulerianNumber_mul_choose_div_factorial_mul_descPochhammer` — the
-  same expansion of `Xⁿ` as a polynomial over a division ring of characteristic zero, in the
+* {forward}`TauCeti.pow_eq_sum_eulerianNumber_mul_add_choose` — Worpitzky's identity
+  $`x^n = \sum_{k} A(n, k) C(x + k, n)` for $`x : \mathbb{N}`.
+* {forward}`TauCeti.pow_eq_sum_sum_eulerianNumber_mul_choose_mul_choose` — the expansion of $`x^n`
+  in the binomial basis $`C(x, j)` with coefficients $`\sum_{k} A(n, k) C(k, n - j)`.
+* {forward}`TauCeti.X_pow_eq_sum_sum_eulerianNumber_mul_choose_div_factorial_mul_descPochhammer` —
+  the same expansion of $`X^n` as a polynomial over a division ring of characteristic zero, in the
   falling-factorial basis.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994,
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley, 1994,
   §6.2, (6.37).
 
-Worpitzky's identity was formalized earlier, for binomial rings, by B. Braams in `lean-COMB`
-(<https://github.com/bjbraams/lean-COMB>), file `COMB/Stirling/Eulerian.lean`
-(`COMB.pow_eq_sum_eulerian_mul_choose`).
+Worpitzky's identity was formalized earlier, for binomial rings, by B. Braams in
+[bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file
+[COMB/Stirling/Eulerian.lean](https://github.com/bjbraams/lean-COMB/blob/main/COMB/Stirling/Eulerian.lean)
+(the lemma COMB.pow\_eq\_sum\_eulerian\_mul\_choose).
 -/
 
 public section
@@ -43,9 +48,9 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- **Worpitzky's identity**, symmetric form: `xⁿ = ∑ₖ A(n, k) C(x + k, n)` for `x : ℕ`
-(Graham–Knuth–Patashnik, (6.37)). This is the reflected form of
-`TauCeti.add_one_pow_eq_sum_eulerianNumber_mul_choose`. -/
+/-- *Worpitzky's identity*, symmetric form: $`x^n = \sum_{k} A(n, k) C(x + k, n)` for
+$`x : \mathbb{N}` (Graham–Knuth–Patashnik, (6.37)). This is the reflected form of
+{name}`TauCeti.add_one_pow_eq_sum_eulerianNumber_mul_choose`. -/
 theorem pow_eq_sum_eulerianNumber_mul_add_choose (n x : ℕ) :
     x ^ n = ∑ k ∈ range (n + 1), eulerianNumber n k * (x + k).choose n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -74,8 +79,8 @@ theorem pow_eq_sum_eulerianNumber_mul_add_choose (n x : ℕ) :
   congr 2
   omega
 
-/-- The expansion of `xⁿ` in the binomial basis: `xⁿ = ∑ⱼ (∑ₖ A(n, k) C(k, n - j)) C(x, j)` for
-`x : ℕ`. -/
+/-- The expansion of $`x^n` in the binomial basis:
+$`x^n = \sum_{j} \left(\sum_{k} A(n, k) C(k, n - j)\right) C(x, j)` for $`x : \mathbb{N}`. -/
 theorem pow_eq_sum_sum_eulerianNumber_mul_choose_mul_choose (n x : ℕ) :
     x ^ n = ∑ j ∈ range (n + 1),
       (∑ k ∈ range (n + 1), eulerianNumber n k * k.choose (n - j)) * x.choose j := by
@@ -85,8 +90,8 @@ theorem pow_eq_sum_sum_eulerianNumber_mul_choose_mul_choose (n x : ℕ) :
   refine sum_congr rfl fun j _ => sum_congr rfl fun k _ => ?_
   ring
 
-/-- The expansion of `Xⁿ` in the falling-factorial basis over a division ring of characteristic
-zero, with the Eulerian coefficients `(∑ₖ A(n, k) C(k, n - j)) / j!`. -/
+/-- The expansion of $`X^n` in the falling-factorial basis over a division ring of characteristic
+zero, with the Eulerian coefficients $`\left(\sum_{k} A(n, k) C(k, n - j)\right) / j!`. -/
 theorem X_pow_eq_sum_sum_eulerianNumber_mul_choose_div_factorial_mul_descPochhammer {K : Type*}
     [DivisionRing K] [CharZero K] (n : ℕ) :
     (X ^ n : K[X]) = ∑ j ∈ range (n + 1),

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Isomorphism
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Complete labelled graphs
 
@@ -21,7 +23,7 @@ vertices, and is invariant under isomorphism.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 8, Definition 8.1, and the edge count in the proof of Corollary 8.4.
 -/
 

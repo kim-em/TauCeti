@@ -18,37 +18,52 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Convex.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit triangles and the simplicial subdivision of the hive triangle
 
 This file constructs the unit-triangle subdivision of the continuous barycentric simplex
-`barycentricSimplex n = {x : Fin 3 → ℝ | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = n}` and its Euclidean image
-`planarSimplex n = planeLinear '' barycentricSimplex n`. Polyhedral unit cells, continuous affine
-barycentric weights, and the active-vertex overlap lemma give the cover and boundary-agreement data
-for continuous piecewise-affine hive interpolation, while adjacency across interior unit edges
-encodes the unit rhombi of `Vertex n`.
+{forward_lean (ns := TauCeti.Hive.IsRhombus)}`barycentricSimplex n = {x : Fin 3 → ℝ | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = n}`
+and its Euclidean image
+{forward_lean (ns := TauCeti.Hive.IsRhombus)}`planarSimplex n = planeLinear '' barycentricSimplex n`.
+Polyhedral unit cells, continuous affine barycentric weights, and the active-vertex overlap lemma
+give the cover and boundary-agreement data for continuous piecewise-affine hive interpolation, while
+adjacency across interior unit edges encodes the unit rhombi of
+{forward_lean (ns := TauCeti.Hive.IsRhombus)}`Vertex n`.
 
-Unit triangles `TauCeti.Hive.UnitTriangle n` have two orientations (`UnitTriangle 0` is empty and
-`UnitTriangle 1` has only `up (cornerA 0)`):
-- `n = m + 1`: upward triangles `up base` (`base : Vertex m`), `base.coord i ≤ x i`, vertices
-  `base.add (Vertex.edgePoint 1 i 0)`;
-- `n = m + 2`: downward triangles `down base` (`base : Vertex m`), `x i ≤ base.coord i + 1`,
-  vertices `base.add (Vertex.edgePoint 2 (i + 1) 1)`.
+Unit triangles {forward_lean}`TauCeti.Hive.UnitTriangle n` have two orientations
+({forward_lean (ns := TauCeti.Hive.IsRhombus)}`UnitTriangle 0` is empty and
+{forward_lean (ns := TauCeti.Hive.IsRhombus)}`UnitTriangle 1` has only
+$`\operatorname{up}(\operatorname{cornerA}(0))`):
+- $`n = m + 1`: upward triangles $`\operatorname{up}(\mathit{base})` ($`\mathit{base}` of type
+  {name}`TauCeti.Hive.Vertex` $`m`), $`\operatorname{coord}(\mathit{base})(i) \le x(i)`, vertices
+  $`\operatorname{add}(\mathit{base}, \operatorname{edgePoint}(1, i, 0))`;
+- $`n = m + 2`: downward triangles $`\operatorname{down}(\mathit{base})` ($`\mathit{base}` of type
+  {name}`TauCeti.Hive.Vertex` $`m`), $`x(i) \le \operatorname{coord}(\mathit{base})(i) + 1`,
+  vertices $`\operatorname{add}(\mathit{base}, \operatorname{edgePoint}(2, i + 1, 1))`.
 
 ## Main definitions and results
 
-* `TauCeti.Hive.barycentricSimplex`, `TauCeti.Hive.planeInvAffine`,
-  `TauCeti.Hive.planarSimplex`.
-* `TauCeti.Hive.UnitTriangle` (`card`, `weight`, `cell`, `isConvexPolyhedron_cell`,
-  `cell_eq_convexHull`, `iUnion_cell_eq_barycentricSimplex`, `mem_range_vertex_of_weight_pos`).
-* `TauCeti.Hive.adjacentUp`, `TauCeti.Hive.adjacentCell`, `TauCeti.Hive.exists_cell_of_isUnitEdge`,
-  `TauCeti.Hive.IsRhombus.exists_adjacentUp`.
+* {forward}`TauCeti.Hive.barycentricSimplex`, {forward}`TauCeti.Hive.planeInvAffine`,
+  {forward}`TauCeti.Hive.planarSimplex`.
+* {forward}`TauCeti.Hive.UnitTriangle` ({forward (full := TauCeti.Hive.UnitTriangle.card)}`card`,
+  {forward (full := TauCeti.Hive.UnitTriangle.weight)}`weight`,
+  {forward (full := TauCeti.Hive.UnitTriangle.cell)}`cell`,
+  {forward (full := TauCeti.Hive.UnitTriangle.isConvexPolyhedron_cell)}`isConvexPolyhedron_cell`,
+  {forward (full := TauCeti.Hive.UnitTriangle.cell_eq_convexHull)}`cell_eq_convexHull`,
+  {forward (full := TauCeti.Hive.UnitTriangle.iUnion_cell_eq_barycentricSimplex)}`iUnion_cell_eq_barycentricSimplex`,
+  {forward (full := TauCeti.Hive.UnitTriangle.mem_range_vertex_of_weight_pos)}`mem_range_vertex_of_weight_pos`).
+* {forward}`TauCeti.Hive.adjacentUp`, {forward}`TauCeti.Hive.adjacentCell`,
+  {forward}`TauCeti.Hive.exists_cell_of_isUnitEdge`,
+  {forward}`TauCeti.Hive.IsRhombus.exists_adjacentUp`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2, App. 2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2, App. 2.
 -/
 
 public section
@@ -64,7 +79,8 @@ section
 
 variable {n m k : ℕ}
 
-/-- The continuous size-`n` barycentric simplex `{x | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = n}`. -/
+/-- The continuous size-{lean}`n` barycentric simplex
+{lean}`{x : Fin 3 → ℝ | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = n}`. -/
 def barycentricSimplex (n : ℕ) : Set (Fin 3 → ℝ) := {x | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = (n : ℝ)}
 
 @[simp] theorem mem_barycentricSimplex_iff {x : Fin 3 → ℝ} :
@@ -87,7 +103,7 @@ theorem reflect_mem_barycentricSimplex_iff {x : Fin 3 → ℝ} :
   and_congr ⟨fun h i => by simpa using h (-i), fun h i => h _⟩ <| by
     rw [Fintype.sum_equiv (Equiv.neg (Fin 3)) (fun k => x (-k)) x fun _ => rfl]
 
-/-- The continuous barycentric simplex `barycentricSimplex n` is a convex polyhedron. -/
+/-- The continuous barycentric simplex {lean}`barycentricSimplex n` is a convex polyhedron. -/
 theorem isConvexPolyhedron_barycentricSimplex (n : ℕ) :
     IsConvexPolyhedron (barycentricSimplex n) := by
   let p (i : Fin 3) : (Fin 3 → ℝ) →ᴬ[ℝ] ℝ := (ContinuousLinearMap.proj i).toContinuousAffineMap
@@ -122,8 +138,8 @@ private theorem barycentricSimplex_eq_smul (n : ℕ) :
     · rintro ⟨y, hy, rfl⟩
       exact ⟨fun i => mul_nonneg hn0.le (hy.1 i), by simp [← Finset.mul_sum, hy.2]⟩
 
-/-- `barycentricSimplex n` is the convex hull of the three perimeter corners `(n, 0, 0)`,
-`(0, n, 0)`, `(0, 0, n)`. -/
+/-- {lean}`barycentricSimplex n` is the convex hull of the three perimeter corners $`(n, 0, 0)`,
+$`(0, n, 0)`, $`(0, 0, n)`. -/
 theorem barycentricSimplex_eq_convexHull_corners (n : ℕ) : barycentricSimplex n =
     convexHull ℝ (Set.range fun s : Fin 3 => (Vertex.edgePoint n s 0).barycentric) := by
   rw [barycentricSimplex_eq_smul, barycentricSimplex_one_eq_convexHull, ← convexHull_smul,
@@ -137,7 +153,8 @@ theorem barycentricSimplex_eq_convexHull (n : ℕ) :
     (convexHull_min (fun _ ⟨_, h⟩ => h ▸ barycentric_mem_barycentricSimplex _)
       (convex_barycentricSimplex _))
 
-/-- Continuous affine inverse of `planeLinear` onto the affine hyperplane `{x | ∑ i, x i = n}`. -/
+/-- Continuous affine inverse of {name}`planeLinear` onto the affine hyperplane
+{lean}`{x : Fin 3 → ℝ | ∑ i, x i = n}`. -/
 noncomputable def planeInvAffine (n : ℕ) : EuclideanSpace ℝ (Fin 2) →ᴬ[ℝ] (Fin 3 → ℝ) :=
   let p₀ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 => ℝ) 0
   let p₁ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 => ℝ) 1
@@ -164,7 +181,7 @@ theorem planeInvAffine_planeLinear {x : Fin 3 → ℝ} (hx : ∑ i, x i = (n : �
 @[simp] theorem planeInvAffine_plane (p : Vertex n) : planeInvAffine n p.plane = p.barycentric := by
   rw [← planeLinear_barycentric, planeInvAffine_planeLinear p.sum_barycentric]
 
-/-- The continuous size-`n` equilateral triangle in `EuclideanSpace ℝ (Fin 2)`. -/
+/-- The continuous size-{lean}`n` equilateral triangle in {lean}`EuclideanSpace ℝ (Fin 2)`. -/
 noncomputable def planarSimplex (n : ℕ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   planeLinear '' barycentricSimplex n
 
@@ -195,13 +212,15 @@ end
 
 /-! ### Unit triangles -/
 
-/-- A unit equilateral lattice triangle inside `Δₙ`: either an **upward** triangle `up base` for
-`n = m + 1` (`base : Vertex m`), or a **downward** triangle `down base` for `n = m + 2`
-(`base : Vertex m`). `UnitTriangle 0` is empty, and `UnitTriangle 1` has only `up (cornerA 0)`. -/
+/-- A unit equilateral lattice triangle inside $`\Delta_n`: either an *upward* triangle
+$`\operatorname{up}(\mathit{base})` for $`n = m + 1` ($`\mathit{base}` of type
+{name}`TauCeti.Hive.Vertex` $`m`), or a *downward* triangle $`\operatorname{down}(\mathit{base})`
+for $`n = m + 2` ($`\mathit{base}` of type {name}`TauCeti.Hive.Vertex` $`m`). {lean}`UnitTriangle 0`
+is empty, and {lean}`UnitTriangle 1` has only $`\operatorname{up}(\operatorname{cornerA}(0))`. -/
 inductive UnitTriangle : ℕ → Type
-  /-- An upward unit triangle of `Δ_{m + 1}` with base vertex `base : Vertex m`. -/
+  /-- An upward unit triangle of $`\Delta_{m + 1}` with base vertex {lean}`base : Vertex m`. -/
   | up {m : ℕ} (base : Vertex m) : UnitTriangle (m + 1)
-  /-- A downward unit triangle of `Δ_{m + 2}` with base vertex `base : Vertex m`. -/
+  /-- A downward unit triangle of $`\Delta_{m + 2}` with base vertex {lean}`base : Vertex m`. -/
   | down {m : ℕ} (base : Vertex m) : UnitTriangle (m + 2)
 
 namespace UnitTriangle
@@ -210,16 +229,17 @@ variable {n m k : ℕ}
 
 instance isEmptyZero : IsEmpty (UnitTriangle 0) := ⟨fun T => nomatch T⟩
 instance instInhabited : Inhabited (UnitTriangle (m + 1)) := ⟨up (Vertex.cornerA m)⟩
-/-- Equivalence `UnitTriangle 1 ≃ Vertex 0` sending `up base` to `base`. -/
+/-- Equivalence {lean}`UnitTriangle 1 ≃ Vertex 0` sending $`\operatorname{up}(\mathit{base})` to
+$`\mathit{base}`. -/
 def equivOne : UnitTriangle 1 ≃ Vertex 0 :=
   ⟨fun | up b => b, up, fun | up _ => rfl, fun _ => rfl⟩
 @[simp] theorem equivOne_up (base : Vertex 0) : equivOne (up base) = base := (rfl)
 @[simp] theorem equivOne_symm_apply (base : Vertex 0) : equivOne.symm base = up base := (rfl)
-/-- At size `1`, the unique unit triangle is `up (cornerA 0)`. -/
+/-- At size $`1`, the unique unit triangle is $`\operatorname{up}(\operatorname{cornerA}(0))`. -/
 instance uniqueOne : Unique (UnitTriangle 1) := ⟨⟨default⟩, fun _ =>
   equivOne.injective (Subsingleton.elim _ _)⟩
-/-- For `n = m + 2`, unit triangles decompose into upward (`Vertex (m + 1)`) and downward
-(`Vertex m`) triangles. -/
+/-- For $`n = m + 2`, unit triangles decompose into upward ({lean}`Vertex (m + 1)`) and downward
+({lean}`Vertex m`) triangles. -/
 def equivSuccSucc (m : ℕ) : UnitTriangle (m + 2) ≃ Vertex (m + 1) ⊕ Vertex m :=
   ⟨fun | up b => .inl b | down b => .inr b, fun | .inl b => up b | .inr b => down b,
     fun | up _ => rfl | down _ => rfl, fun | .inl _ => rfl | .inr _ => rfl⟩
@@ -237,7 +257,7 @@ instance instDecidableEq : {n : ℕ} → DecidableEq (UnitTriangle n)
 instance instFintype : (n : ℕ) → Fintype (UnitTriangle n)
   | 0 => Fintype.ofIsEmpty | 1 => Fintype.ofEquiv (Vertex 0) equivOne.symm
   | m + 2 => Fintype.ofEquiv (Vertex (m + 1) ⊕ Vertex m) (equivSuccSucc m).symm
-/-- There are `n ^ 2` unit triangles in `UnitTriangle n`. -/
+/-- There are $`n^2` unit triangles in {lean}`UnitTriangle n`. -/
 @[simp] theorem card (n : ℕ) : Fintype.card (UnitTriangle n) = n ^ 2 := by
   match n with
   | 0 => simp | 1 => rw [Fintype.card_congr equivOne, Vertex.card 0]; norm_num
@@ -249,7 +269,7 @@ instance instFintype : (n : ℕ) → Fintype (UnitTriangle n)
       Nat.mul_div_cancel' (Nat.even_mul_succ_self (m + 1)).two_dvd
     exact Nat.mul_left_cancel Nat.zero_lt_two (by linarith)
 
-/-- The `i`-th vertex of a unit triangle `T : UnitTriangle n`. -/
+/-- The $`i`-th vertex of a unit triangle $`T` of type {lean}`UnitTriangle n`. -/
 def vertex : UnitTriangle n → Fin 3 → Vertex n
   | up base, i => base.add (Vertex.edgePoint 1 i 0)
   | down base, i => base.add (Vertex.edgePoint 2 (i + 1) 1)
@@ -280,7 +300,7 @@ theorem rotate_injective : Function.Injective (rotate (n := n)) := fun _ _ h => 
   simpa using congrArg (fun r => r.rotate.rotate) h
 theorem vertex_rotate (T : UnitTriangle n) (i : Fin 3) :
     T.rotate.vertex (i + 1) = (T.vertex i).rotate := by cases T <;> simp
-/-- Reflection of a unit triangle fixing `A = (n, 0, 0)` and interchanging `B` and `C`. -/
+/-- Reflection of a unit triangle fixing $`A = (n, 0, 0)` and interchanging $`B` and $`C`. -/
 def reflect : UnitTriangle n → UnitTriangle n
   | up base => up base.reflect | down base => down base.reflect
 @[simp] theorem reflect_up (b : Vertex m) : (up b).reflect = up b.reflect := (rfl)
@@ -293,7 +313,8 @@ theorem reflect_injective : Function.Injective (reflect (n := n)) :=
 theorem vertex_reflect (T : UnitTriangle n) (i : Fin 3) :
     T.reflect.vertex (-i) = (T.vertex i).reflect := by
   cases T <;> fin_cases i <;> ext <;> simp [Fin.neg_def]
-/-- Translate a unit triangle of `Δₙ` into `Δ_{k + n}` by adding `p : Vertex k`. -/
+/-- Translate a unit triangle of $`\Delta_n` into $`\Delta_{k + n}` by adding {lean}`p : Vertex k`.
+-/
 def addLeft (p : Vertex k) : UnitTriangle n → UnitTriangle (k + n)
   | up base => up (p.add base) | down base => down (p.add base)
 @[simp] theorem addLeft_up (p : Vertex k) (b : Vertex m) : (up b).addLeft p = up (p.add b) := (rfl)
@@ -309,8 +330,11 @@ def addLeft (p : Vertex k) : UnitTriangle n → UnitTriangle (k + n)
 
 /-! ### Continuous affine barycentric weights and polyhedral cells -/
 
-/-- The `i`-th local barycentric weight of `T : UnitTriangle n` as a continuous affine functional
-on `Fin 3 → ℝ`: `x i - base.coord i` on `up base` and `base.coord i + 1 - x i` on `down base`. -/
+/-- The $`i`-th local barycentric weight of $`T : \operatorname{UnitTriangle}(n)` as a continuous
+affine functional on {lean}`Fin 3 → ℝ`: $`x(i) - \operatorname{coord}(\mathit{base})(i)` on
+$`\operatorname{up}(\mathit{base})` and $`\operatorname{coord}(\mathit{base})(i) + 1 - x(i)` on
+$`\operatorname{down}(\mathit{base})`.
+-/
 def weight : UnitTriangle n → Fin 3 → (Fin 3 → ℝ) →ᴬ[ℝ] ℝ
   | up base, i => (ContinuousLinearMap.proj i).toContinuousAffineMap -
       ContinuousAffineMap.const ℝ (Fin 3 → ℝ) (base.coord i : ℝ)
@@ -347,8 +371,8 @@ theorem weight_reflect_apply (T : UnitTriangle n) (i : Fin 3) (x : Fin 3 → ℝ
     (x : Fin 3 → ℝ) : (T.addLeft p).weight i (p.barycentric + x) = T.weight i x := by
   cases T <;> simp; ring
 
-/-- The closed continuous cell of a unit triangle `T : UnitTriangle n` inside
-`barycentricSimplex n`. -/
+/-- The closed continuous cell of a unit triangle {lean}`T : UnitTriangle n` inside
+{lean}`barycentricSimplex n`. -/
 def cell (T : UnitTriangle n) : Set (Fin 3 → ℝ) :=
   {x ∈ barycentricSimplex n | ∀ i, 0 ≤ T.weight i x}
 @[simp] theorem mem_cell_iff {T : UnitTriangle n} {x : Fin 3 → ℝ} :
@@ -432,12 +456,12 @@ theorem cell_eq_convexHull (T : UnitTriangle n) :
     rw [hcell, barycentricSimplex_one_eq_convexHull, AffineMap.image_convexHull, ← Set.range_comp]
     exact congrArg (convexHull ℝ) (congrArg Set.range (funext fun i => by
       ext j; fin_cases i <;> fin_cases j <;> simp [A]))
-/-- At size `1`, the single upward unit triangle covers all of `barycentricSimplex 1`. -/
+/-- At size $`1`, the single upward unit triangle covers all of {lean}`barycentricSimplex 1`. -/
 @[simp] theorem cell_up_cornerA_zero : (up (Vertex.cornerA 0)).cell = barycentricSimplex 1 := by
   ext x; simp only [mem_cell_iff, mem_barycentricSimplex_iff, weight_up_apply, and_iff_left_iff_imp]
   exact fun hx i => by fin_cases i <;> simp [hx.1 _]
-/-- If `x ∈ T.cell` has positive `i`-th weight, then the `i`-th vertex of `T` lies strictly within
-`1` of `x` in every coordinate. -/
+/-- If {lean}`x ∈ T.cell` has positive {lean}`i`-th weight, then the {lean}`i`-th vertex of
+{lean}`T` lies strictly within $`1` of {lean}`x` in every coordinate. -/
 theorem abs_vertex_sub_lt_one_of_weight_pos {T : UnitTriangle n} {x : Fin 3 → ℝ} (hx : x ∈ T.cell)
     {i : Fin 3} (hi : 0 < T.weight i x) (k : Fin 3) : |((T.vertex i).coord k : ℝ) - x k| < 1 := by
   have hsum : T.weight 0 x + T.weight 1 x + T.weight 2 x = 1 := by
@@ -445,8 +469,8 @@ theorem abs_vertex_sub_lt_one_of_weight_pos {T : UnitTriangle n} {x : Fin 3 → 
   have h0 := hx.2 0; have h1 := hx.2 1; have h2 := hx.2 2
   cases T <;> [rw [coord_vertex_up]; rw [coord_vertex_down]] <;> rw [Nat.cast_add, abs_lt] <;>
     constructor <;> fin_cases i <;> fin_cases k <;> simp at hsum hi h0 h1 h2 ⊢ <;> linarith
-/-- Any lattice vertex `p : Vertex n` whose real embedding lies in `T.cell` is one of the three
-vertices of `T`. -/
+/-- Any lattice vertex {lean}`p : Vertex n` whose real embedding lies in {lean}`T.cell` is one of
+the three vertices of {lean}`T`. -/
 theorem mem_range_vertex_of_barycentric_mem_cell {T : UnitTriangle n} {p : Vertex n}
     (hp : p.barycentric ∈ T.cell) : p ∈ Set.range T.vertex := by
   have hp_sum := p.sum_eq; cases T with
@@ -463,8 +487,8 @@ theorem mem_range_vertex_of_barycentric_mem_cell {T : UnitTriangle n} {p : Verte
     have h0 := h 0; have h1 := h 1; have h2 := h 2; simp at h0 h1 h2
     rcases (by omega : p.x = b.x ∨ p.y = b.y ∨ p.z = b.z) with h | h | h <;>
       [refine ⟨0, ?_⟩; refine ⟨1, ?_⟩; refine ⟨2, ?_⟩] <;> ext <;> simp <;> omega
-/-- **Active-vertex overlap lemma**: if `x ∈ T₁.cell ∩ T₂.cell` and `T₁.weight i x > 0`, then
-`T₁.vertex i` is also a vertex of `T₂`. -/
+/-- *Active-vertex overlap lemma*: if {lean}`x ∈ T₁.cell ∩ T₂.cell` and {lean}`T₁.weight i x > 0`,
+then {lean}`T₁.vertex i` is also a vertex of {lean}`T₂`. -/
 theorem mem_range_vertex_of_weight_pos {T₁ T₂ : UnitTriangle n} {x : Fin 3 → ℝ} (hx₁ : x ∈ T₁.cell)
     (hx₂ : x ∈ T₂.cell) {i : Fin 3} (hi : 0 < T₁.weight i x) :
     T₁.vertex i ∈ Set.range T₂.vertex := by
@@ -474,7 +498,8 @@ theorem mem_range_vertex_of_weight_pos {T₁ T₂ : UnitTriangle n} {x : Fin 3 �
   cases T₂ <;> simp only [weight_up_apply, weight_down_apply, Vertex.barycentric_apply,
     sub_nonneg] at hxk ⊢ <;>
     exact_mod_cast Nat.lt_succ_iff.mp (Nat.cast_lt (α := ℝ).mp (by push_cast; linarith))
-/-- For `n = m + 1 ≥ 1`, the `n ^ 2` unit-triangle cells cover `barycentricSimplex (m + 1)`. -/
+/-- For $`n = m + 1 \ge 1`, the $`n^2` unit-triangle cells cover {lean}`barycentricSimplex (m + 1)`.
+-/
 theorem iUnion_cell_eq_barycentricSimplex (m : ℕ) :
     (⋃ T : UnitTriangle (m + 1), T.cell) = barycentricSimplex (m + 1) := by
   refine Subset.antisymm (iUnion_subset fun T => T.cell_subset_barycentricSimplex) fun x hx => ?_
@@ -500,7 +525,7 @@ theorem iUnion_cell_eq_barycentricSimplex (m : ℕ) :
        refine ⟨up ⟨b 0, b 1 - 1, b 2, by omega⟩, hx, ?_⟩;
        refine ⟨up ⟨b 0, b 1, b 2 - 1, by omega⟩, hx, ?_⟩] <;>
       exact fun i => by fin_cases i <;> simp [hx_eq _, Nat.cast_sub hb]
-/-- Every point of `barycentricSimplex (m + 1)` lies in at least one unit-triangle cell. -/
+/-- Every point of {lean}`barycentricSimplex (m + 1)` lies in at least one unit-triangle cell. -/
 theorem exists_mem_cell {x : Fin 3 → ℝ} (hx : x ∈ barycentricSimplex (m + 1)) :
     ∃ T : UnitTriangle (m + 1), x ∈ T.cell :=
   mem_iUnion.mp ((iUnion_cell_eq_barycentricSimplex m).symm ▸ hx)
@@ -508,7 +533,7 @@ end UnitTriangle
 
 variable {n m k : ℕ}
 
-/-- Every unit lattice edge `(a, c)` in `Vertex n` lies in the cell of a unit triangle. -/
+/-- Every unit lattice edge $`(a, c)` in {lean}`Vertex n` lies in the cell of a unit triangle. -/
 theorem exists_cell_of_isUnitEdge {a c : Vertex n} (h : IsUnitEdge a c) :
     ∃ T : UnitTriangle n, a.barycentric ∈ T.cell ∧ c.barycentric ∈ T.cell := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp h.one_le)
@@ -538,8 +563,12 @@ theorem exists_cell_of_isUnitEdge {a c : Vertex n} (h : IsUnitEdge a c) :
 
 /-! ### Adjacent unit triangles and union rhombus cells -/
 
-/-- The upward unit triangle sharing the edge of `down s` opposite `(down s).vertex i`
-(joining `(down s).vertex (i + 1)` and `(down s).vertex (i + 2)` along `x i = s.coord i + 1`). -/
+/-- The upward unit triangle sharing the edge of
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`down s` opposite
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex i` (joining
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex (i + 1)` and
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex (i + 2)` along
+$`x(i) = \operatorname{coord}(s)(i) + 1`). -/
 def adjacentUp (s : Vertex m) (i : Fin 3) : UnitTriangle (m + 2) :=
   UnitTriangle.up (s.add (Vertex.edgePoint 1 i 0))
 theorem adjacentUp_def (s : Vertex m) (i : Fin 3) :
@@ -562,17 +591,21 @@ theorem vertex_adjacentUp (s : Vertex m) (i j : Fin 3) :
 @[simp] theorem weight_adjacentUp_apply (s : Vertex m) (i j : Fin 3) (x : Fin 3 → ℝ) :
     (adjacentUp s i).weight j x = x j - ((s.coord j : ℝ) + if i = j then 1 else 0) := by
   simp [adjacentUp]
-/-- The `(i + 1)`-th vertex of `adjacentUp s i` coincides with `(down s).vertex (i + 2)`. -/
+/-- The $`(i + 1)`-th vertex of {lean}`adjacentUp s i` coincides with
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex (i + 2)`. -/
 theorem vertex_adjacentUp_add_one (s : Vertex m) (i : Fin 3) :
     (adjacentUp s i).vertex (i + 1) = (UnitTriangle.down s).vertex (i + 2) :=
   Vertex.ext_coord fun j => by fin_cases i <;> fin_cases j <;> simp [adjacentUp]
-/-- The `(i + 2)`-th vertex of `adjacentUp s i` coincides with `(down s).vertex (i + 1)`. -/
+/-- The $`(i + 2)`-th vertex of {lean}`adjacentUp s i` coincides with
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex (i + 1)`. -/
 theorem vertex_adjacentUp_add_two (s : Vertex m) (i : Fin 3) :
     (adjacentUp s i).vertex (i + 2) = (UnitTriangle.down s).vertex (i + 1) :=
   Vertex.ext_coord fun j => by fin_cases i <;> fin_cases j <;> simp [adjacentUp]
-/-- The upward triangle `adjacentUp s i` and the downward triangle `down s` form a unit rhombus
-with obtuse corners on their shared edge opposite `(down s).vertex i` and acute corners
-`(adjacentUp s i).vertex i` and `(down s).vertex i`. -/
+/-- The upward triangle {lean}`adjacentUp s i` and the downward triangle
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`down s` form a unit rhombus with obtuse corners on
+their shared edge opposite {forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex i` and
+acute corners {lean}`(adjacentUp s i).vertex i` and
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`(down s).vertex i`. -/
 theorem isRhombus_adjacent (s : Vertex m) (i : Fin 3) :
     IsRhombus ((UnitTriangle.down s).vertex (i + 2)) ((adjacentUp s i).vertex i)
       ((UnitTriangle.down s).vertex (i + 1)) ((UnitTriangle.down s).vertex i) := by
@@ -583,9 +616,10 @@ theorem isRhombus_adjacent (s : Vertex m) (i : Fin 3) :
   · convert isRhombus_at_cornerA.add s using 1 <;> exact hv _ _
   · convert isRhombus_at_cornerA.rotate.add s using 1 <;> exact hv _ _
   · convert isRhombus_at_cornerA.rotate.rotate.add s using 1 <;> exact hv _ _
-/-- Every unit rhombus `(a, b, c, d)` in `Vertex (m + 2)` arises from a downward unit triangle
-`down s` and an adjacent upward triangle `adjacentUp s i` up to exchanging the obtuse corners
-`a, c` and exchanging the acute corners `b, d`. -/
+/-- Every unit rhombus $`(a, b, c, d)` in {lean}`Vertex (m + 2)` arises from a downward unit
+triangle {forward_lean (ns := TauCeti.Hive.UnitTriangle)}`down s` and an adjacent upward triangle
+{forward_lean}`adjacentUp s i` up to exchanging the obtuse corners $`a, c` and exchanging the acute
+corners $`b, d`. -/
 theorem IsRhombus.exists_adjacentUp {a b c d : Vertex (m + 2)} (hr : IsRhombus a b c d) :
     ∃ (s : Vertex m) (i : Fin 3),
       ((a = (UnitTriangle.down s).vertex (i + 2) ∧ c = (UnitTriangle.down s).vertex (i + 1)) ∨
@@ -612,14 +646,15 @@ theorem IsRhombus.exists_adjacentUp {a b c d : Vertex (m + 2)} (hr : IsRhombus a
     refine ⟨Vertex.ofChart m i j hij (by omega), 0, Or.inl ⟨?_, ?_⟩, Or.inl ⟨?_, ?_⟩⟩
     all_goals (ext <;> simp [adjacentUp] <;> omega)
 
-/-- The union of the cells of `adjacentUp s i` and `down s`, a continuous unit rhombus inside
-`barycentricSimplex (m + 2)`. -/
+/-- The union of the cells of {lean}`adjacentUp s i` and
+{forward_lean (ns := TauCeti.Hive.UnitTriangle)}`down s`, a continuous unit rhombus inside
+{lean}`barycentricSimplex (m + 2)`. -/
 def adjacentCell (s : Vertex m) (i : Fin 3) : Set (Fin 3 → ℝ) :=
   (adjacentUp s i).cell ∪ (UnitTriangle.down s).cell
 @[simp] theorem mem_adjacentCell_iff {s : Vertex m} {i : Fin 3} {x : Fin 3 → ℝ} :
     x ∈ adjacentCell s i ↔ x ∈ (adjacentUp s i).cell ∨ x ∈ (UnitTriangle.down s).cell := Iff.rfl
-/-- `adjacentCell s i` is cut out inside `barycentricSimplex (m + 2)` by bounding the two
-coordinates other than `i` to `[s_{i+1}, s_{i+1} + 1]` and `[s_{i+2}, s_{i+2} + 1]`. -/
+/-- {lean}`adjacentCell s i` is cut out inside {lean}`barycentricSimplex (m + 2)` by bounding the
+two coordinates other than {lean}`i` to $`[s_{i+1}, s_{i+1} + 1]` and $`[s_{i+2}, s_{i+2} + 1]`. -/
 theorem adjacentCell_eq (s : Vertex m) (i : Fin 3) :
     adjacentCell s i = {x ∈ barycentricSimplex (m + 2) |
       (s.coord (i + 1) : ℝ) ≤ x (i + 1) ∧ x (i + 1) ≤ (s.coord (i + 1) : ℝ) + 1 ∧
@@ -635,7 +670,7 @@ theorem adjacentCell_eq (s : Vertex m) (i : Fin 3) :
     rcases le_total ((s.coord i : ℝ) + 1) (x i) with h | h <;>
       [refine Or.inl ⟨hx, fun k => ?_⟩; refine Or.inr ⟨hx, fun k => ?_⟩] <;>
       (fin_cases i <;> fin_cases k <;> simp at h1 h2 h3 h4 h ⊢ <;> linarith)
-/-- Every union rhombus cell `adjacentCell s i` is a convex polyhedron. -/
+/-- Every union rhombus cell {lean}`adjacentCell s i` is a convex polyhedron. -/
 theorem isConvexPolyhedron_adjacentCell (s : Vertex m) (i : Fin 3) :
     IsConvexPolyhedron (adjacentCell s i) := by
   let p (k : Fin 3) : (Fin 3 → ℝ) →ᴬ[ℝ] ℝ := (ContinuousLinearMap.proj k).toContinuousAffineMap

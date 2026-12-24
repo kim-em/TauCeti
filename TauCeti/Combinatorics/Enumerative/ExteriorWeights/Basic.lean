@@ -11,6 +11,8 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Card
 
+set_option doc.verso true
+
 /-!
 # Weight multiplicities of exterior powers
 
@@ -27,25 +29,25 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- Number of size-`k` subsets of the weight list `w` whose weights sum to `t`. -/
+/-- Number of size-{lean}`k` subsets of the weight list {lean}`w` whose weights sum to {lean}`t`. -/
 def wedgeMultiplicity (w : Fin m → ℤ) (k : ℕ) (t : ℤ) : ℕ :=
   ((Finset.univ.powersetCard k).filter (fun s => ∑ i ∈ s, w i = t)).card
 
-/-- The defining filtered subset count for the multiplicity of weight `t`. -/
+/-- The defining filtered subset count for the multiplicity of weight {lean}`t`. -/
 theorem wedgeMultiplicity_def (w : Fin m → ℤ) (k : ℕ) (t : ℤ) :
     wedgeMultiplicity w k t =
       ((Finset.univ.powersetCard k).filter (fun s => ∑ i ∈ s, w i = t)).card := (rfl)
 
-/-- A positive multiplicity is witnessed by a set of `k` indices of total weight `t`. -/
+/-- A positive multiplicity is witnessed by a set of {lean}`k` indices of total weight {lean}`t`. -/
 theorem wedgeMultiplicity_pos_iff (w : Fin m → ℤ) (k : ℕ) (t : ℤ) :
     0 < wedgeMultiplicity w k t ↔ ∃ s : Finset (Fin m), s.card = k ∧ ∑ i ∈ s, w i = t := by
   simp [wedgeMultiplicity, Finset.card_pos, Finset.Nonempty, Finset.mem_powersetCard]
 
-/-- The finite set of weights in degree `k`. -/
+/-- The finite set of weights in degree {lean}`k`. -/
 def wedgeWeightSupport (w : Fin m → ℤ) (k : ℕ) : Finset ℤ :=
   (Finset.univ.powersetCard k).image (fun s => ∑ i ∈ s, w i)
 
-/-- The support is the image of all size-`k` subsets under the weight-sum map. -/
+/-- The support is the image of all size-{lean}`k` subsets under the weight-sum map. -/
 theorem wedgeWeightSupport_def (w : Fin m → ℤ) (k : ℕ) :
     wedgeWeightSupport w k = (Finset.univ.powersetCard k).image (fun s => ∑ i ∈ s, w i) := (rfl)
 
@@ -66,7 +68,8 @@ theorem finite_support_wedgeMultiplicity (w : Fin m → ℤ) (k : ℕ) :
   rw [← coe_wedgeWeightSupport]
   exact Finset.finite_toSet _
 
-/-- Some weight occurs in exterior degree `k` exactly when there are at least `k` indices. -/
+/-- Some weight occurs in exterior degree {lean}`k` exactly when there are at least {lean}`k`
+indices. -/
 @[simp] theorem wedgeWeightSupport_nonempty_iff (w : Fin m → ℤ) (k : ℕ) :
     (wedgeWeightSupport w k).Nonempty ↔ k ≤ m := by
   simp [wedgeWeightSupport_def, Finset.powersetCard_nonempty]
@@ -88,14 +91,15 @@ theorem finite_support_wedgeMultiplicity (w : Fin m → ℤ) (k : ℕ) :
   simp only [Finset.card_univ, Fintype.card_fin] at h
   simp [wedgeWeightSupport_def, h]
 
-/-- The sum of the weight multiplicities in degree `k` is the dimension of the exterior power. -/
+/-- The sum of the weight multiplicities in degree {lean}`k` is the dimension of the exterior power.
+-/
 theorem sum_wedgeMultiplicity (w : Fin m → ℤ) (k : ℕ) :
     ∑ t ∈ wedgeWeightSupport w k, wedgeMultiplicity w k t = m.choose k := by
   rw [wedgeWeightSupport]
   simp only [wedgeMultiplicity, ← Finset.card_eq_sum_card_image, Finset.card_powersetCard,
     Finset.card_univ, Fintype.card_fin]
 
-/-- Adding a constant to every weight translates each degree-`k` sum by `k * b`. -/
+/-- Adding a constant to every weight translates each degree-{lean}`k` sum by $`k \cdot b`. -/
 theorem wedgeMultiplicity_add (w : Fin m → ℤ) (k : ℕ) (t b : ℤ) :
     wedgeMultiplicity (fun i => w i + b) k (t + (k : ℤ) * b) = wedgeMultiplicity w k t := by
   unfold wedgeMultiplicity
@@ -104,8 +108,8 @@ theorem wedgeMultiplicity_add (w : Fin m → ℤ) (k : ℕ) (t b : ℤ) :
   intro s hs
   simp [Finset.sum_add_distrib, (Finset.mem_powersetCard.mp hs).2]
 
-/-- Taking complements identifies degree `m-k`, weight `t`, with degree `k` and
-weight equal to the total weight minus `t`. -/
+/-- Taking complements identifies degree $`m-k`, weight {lean}`t`, with degree {lean}`k` and
+weight equal to the total weight minus {lean}`t`. -/
 theorem wedgeMultiplicity_compl (w : Fin m → ℤ) {k : ℕ} (hk : k ≤ m) (t : ℤ) :
     wedgeMultiplicity w (m - k) t = wedgeMultiplicity w k ((∑ i, w i) - t) := by
   unfold wedgeMultiplicity
@@ -123,7 +127,8 @@ theorem wedgeMultiplicity_compl (w : Fin m → ℤ) {k : ℕ} (hk : k ≤ m) (t 
   · exact fun s _ => compl_compl s
   · exact fun s _ => compl_compl s
 
-/-- Translating the weights by `b` translates the entire degree-`k` support by `k * b`. -/
+/-- Translating the weights by {lean}`b` translates the entire degree-{lean}`k` support by
+$`k \cdot b`. -/
 theorem wedgeWeightSupport_add (w : Fin m → ℤ) (k : ℕ) (b : ℤ) :
     wedgeWeightSupport (fun i ↦ w i + b) k =
       (wedgeWeightSupport w k).image (fun t ↦ t + (k : ℤ) * b) := by
@@ -136,7 +141,7 @@ theorem wedgeWeightSupport_add (w : Fin m → ℤ) (k : ℕ) (b : ℤ) :
   · rintro ⟨s, hs, rfl⟩
     rwa [wedgeMultiplicity_add]
 
-/-- Reflection about half the total weight sends the degree-`k` support to the complementary
+/-- Reflection about half the total weight sends the degree-{lean}`k` support to the complementary
 degree support. -/
 theorem wedgeWeightSupport_compl (w : Fin m → ℤ) {k : ℕ} (hk : k ≤ m) :
     wedgeWeightSupport w (m - k) =

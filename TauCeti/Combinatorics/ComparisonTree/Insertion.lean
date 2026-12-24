@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Combinatorics.ComparisonTree.Complexity
 public import Mathlib.Data.Nat.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary insertion in comparison trees
 
-Binary insertion locates an item's position among a sorted list of items using at most
-`Nat.clog 2 (l.length + 1)` comparisons. Composing these insertions constructs a comparison
-tree that sorts `n` items with depth at most the sum of `Nat.clog 2 i` for `1 ≤ i ≤ n`.
-The list-valued trees work over every linear order, including inputs with ties; the final
-permutation-valued tree returns the ranking on inputs with pairwise different values.
+Binary insertion locates an item's position among a sorted list $`l` of items using at most
+$`\lceil \log_2(\operatorname{length}(l) + 1) \rceil` comparisons ({name}`Nat.clog`). Composing
+these insertions constructs a comparison tree that sorts $`n` items with depth at most the sum of
+{forward_lean}`Nat.clog 2 i` for
+$`1 \le i \le n`. The list-valued trees work over every linear order, including inputs with ties;
+the final permutation-valued tree returns the ranking on inputs with pairwise different values.
 
 ## Main definitions
 
-* `TauCeti.CompTree.binaryInsertWithHeight`: binary insertion with an explicit comparison budget.
-* `TauCeti.CompTree.binaryInsert`: insert an item into a sorted list by bisection.
-* `TauCeti.CompTree.binaryInsertionSort`: sort a list by successive binary insertions.
+* {forward}`TauCeti.CompTree.binaryInsertWithHeight`: binary insertion with an explicit comparison
+  budget.
+* {forward}`TauCeti.CompTree.binaryInsert`: insert an item into a sorted list by bisection.
+* {forward}`TauCeti.CompTree.binaryInsertionSort`: sort a list by successive binary insertions.
 
 ## Main results
 
-* `TauCeti.CompTree.depth_binaryInsert_le`: the logarithmic depth bound for one insertion.
-* `TauCeti.CompTree.depth_binaryInsertionSort_le`: the sum of logarithmic insertion bounds.
-* `TauCeti.CompTree.exists_sorting_tree_depth_le`: a permutation-valued sorting tree with
+* {forward}`TauCeti.CompTree.depth_binaryInsert_le`: the logarithmic depth bound for one insertion.
+* {forward}`TauCeti.CompTree.depth_binaryInsertionSort_le`: the sum of logarithmic insertion bounds.
+* {forward}`TauCeti.CompTree.exists_sorting_tree_depth_le`: a permutation-valued sorting tree with
   this depth bound for every number of items.
 
 ## References
 
-* Carnegie Mellon University, *Algorithms* (15-451), Fall 2011, Lecture 6, §6.4.1:
+* Carnegie Mellon University, _Algorithms_ (15-451), Fall 2011, Lecture 6, §6.4.1:
   sorting by binary insertion (stated there for a power-of-two number of items).
 -/
 
@@ -42,9 +47,10 @@ namespace TauCeti.CompTree
 
 variable {n : ℕ} {β : Type*} [LinearOrder β]
 
-/-- Insert an item by bisection with a budget of `h` comparisons on every branch.
-At height zero the item is prepended. For a sorted list `l`, insertion is sorted whenever
-`l.length < 2 ^ h`. The explicit budget permits composing trees with a uniform depth bound. -/
+/-- Insert an item by bisection with a budget of $`h` comparisons on every branch. At height zero
+the item is prepended. For a sorted list $`l`, insertion is sorted whenever
+{lean}`∀ (l : List (Fin n)) (h : ℕ), l.length < 2 ^ h`. The explicit budget permits composing trees
+with a uniform depth bound. -/
 def binaryInsertWithHeight : ℕ → Fin n → List (Fin n) → CompTree n (List (Fin n))
   | 0, a, l => .leaf (a :: l)
   | h + 1, a, l =>
@@ -135,7 +141,8 @@ theorem eval_binaryInsertWithHeight_pairwise (h : ℕ) (a : Fin n) (l : List (Fi
         refine List.pairwise_append.mpr ⟨hs, hbr, ?_⟩
         grind [hp.mem_iff]
 
-/-- Insert item `a` into the sorted list `l` by bisection among its `l.length + 1` gaps. -/
+/-- Insert item {lean}`a` into the sorted list {lean}`l` by bisection among its {lean}`l.length + 1`
+gaps. -/
 def binaryInsert (a : Fin n) (l : List (Fin n)) : CompTree n (List (Fin n)) :=
   binaryInsertWithHeight (Nat.clog 2 (l.length + 1)) a l
 
@@ -221,8 +228,8 @@ theorem depth_binaryInsertionSort_le (l : List (Fin n)) :
     exact (depth_bind_le _ _ (fun _ => depth_binaryInsertWithHeight_le _ _ _)).trans
       (Nat.add_le_add_right ih _)
 
-/-- **Binary insertion sorting bound.** There exists a tree that returns the ranking of every
-input and has depth at most `⌈log₂ 1⌉ + ⋯ + ⌈log₂ n⌉`. -/
+/-- *Binary insertion sorting bound.* There exists a tree that returns the ranking of every
+input and has depth at most $`\lceil\log_2 1\rceil + \cdots + \lceil\log_2 n\rceil`. -/
 theorem exists_sorting_tree_depth_le (n : ℕ) :
     ∃ t : CompTree n (Equiv.Perm (Fin n)),
       t.Solves Set.univ (fun σ τ => τ = σ) ∧

@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Dist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced subgraphs of Serre graphs
 
-The subgraph `Γ.induce C` induced on a set `C` of vertices of a Serre graph `Γ` has the vertices
-of `C` and the darts of `Γ` with both endpoints in `C`. Every reduced path between vertices of a
-convex set lifts to it. Hence the subgraph induced on a convex set keeps the distances between its
-vertices, and it is preconnected exactly when its vertices are pairwise joined in `Γ`. A subgraph
-induced in an acyclic graph is acyclic, so the subgraph induced on a nonempty convex set of
-vertices of a tree is a tree: the subtree spanned by the set.
+The subgraph {name}`TauCeti.SerreGraph.induce` induced on a set $`C` of vertices of a Serre graph
+$`\Gamma` has the vertices of $`C` and the darts of $`\Gamma` with both endpoints in $`C`. Every
+reduced path between vertices of a convex set lifts to it. Hence the subgraph induced on a convex
+set keeps the distances between its vertices, and it is preconnected exactly when its vertices are
+pairwise joined in $`\Gamma`. A subgraph induced in an acyclic graph is acyclic, so the
+subgraph induced on a nonempty convex set of vertices of a tree is a tree: the subtree spanned by
+the set.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.IsConvex.exists_induce_path`: reduced paths between vertices of a convex
-  set lift to the induced subgraph.
-* `TauCeti.SerreGraph.IsConvex.preconnected_induce_iff`,
-  `TauCeti.SerreGraph.IsConvex.dist_induce`: connectivity and distances of the subgraph induced
-  on a convex set.
-* `TauCeti.SerreGraph.IsTree.induce`: the subgraph induced on a nonempty convex set of vertices of
-  a tree is a tree.
+* {forward}`TauCeti.SerreGraph.IsConvex.exists_induce_path`: reduced paths between vertices of a
+  convex set lift to the induced subgraph.
+* {forward}`TauCeti.SerreGraph.IsConvex.preconnected_induce_iff`,
+  {forward}`TauCeti.SerreGraph.IsConvex.dist_induce`: connectivity and distances of the subgraph
+  induced on a convex set.
+* {forward}`TauCeti.SerreGraph.IsTree.induce`: the subgraph induced on a nonempty convex set of
+  vertices of a tree is a tree.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2.
+* J.-P. Serre, _Trees_, Chapter I, §2.2.
 -/
 
 public section
@@ -43,8 +47,8 @@ namespace SerreGraph
 
 variable {Γ : SerreGraph.{u, v}} {C : Set Γ.V}
 
-/-- A reduced path of `Γ` between vertices of a convex set `C` lifts to the subgraph induced
-on `C`. -/
+/-- A reduced path of {lean}`Γ` between vertices of a convex set {lean}`C` lifts to the subgraph
+induced on {lean}`C`. -/
 theorem IsConvex.exists_induce_path (hC : Γ.IsConvex C) {a b : (Γ.induce C).V}
     (p : Γ.Path a.val b.val)
     (hp : Path.IsReduced Γ p) :
@@ -59,7 +63,7 @@ theorem IsAcyclic.induce (h : Γ.IsAcyclic) (C : Set Γ.V) : (Γ.induce C).IsAcy
   h.comap (Γ.induceInclusion C) fun _ _ _ he => Γ.subgraphInclusion_mapE_injective _ _ _ _ he
 
 /-- The subgraph induced on a convex set of vertices is preconnected exactly when any two vertices
-of the set are joined by a path of `Γ`. -/
+of the set are joined by a path of {lean}`Γ`. -/
 theorem IsConvex.preconnected_induce_iff (hC : Γ.IsConvex C) :
     (Γ.induce C).Preconnected ↔ ∀ a ∈ C, ∀ b ∈ C, Nonempty (Γ.Path a b) := by
   refine ⟨fun h a ha b hb => ?_, fun h => (preconnected_iff _).2 fun a b => ?_⟩

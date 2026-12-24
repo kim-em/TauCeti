@@ -12,37 +12,42 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Convex.DoublyStochasticMatrix
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of rotation maps
 
-For rotation maps `R : V × P → V × P` and `S : W × Q → W × Q`, the tensor product
-`TauCeti.rotationTensor R S` is the rotation map on `V × W` with ports `P × Q` that moves both
-coordinates at once: along the port `(i, j)` it follows `R` from the first coordinate along `i`
-and `S` from the second along `j`. It is involutive when `R` and `S` are
-(`TauCeti.rotationTensor_involutive`). Its adjacency counts and its normalized adjacency matrix
-are the Kronecker products of those of `R` and `S` (`TauCeti.adjCount_rotationTensor`,
-`TauCeti.normAdj_rotationTensor`).
+For rotation maps $`R : V \times P \to V \times P` and $`S : W \times Q \to W \times Q`, the tensor
+product {forward_lean}`TauCeti.rotationTensor R S` is the rotation map on $`V \times W` with ports
+$`P \times Q` that moves both coordinates at once: along the port $`(i, j)` it follows $`R` from the
+first coordinate along $`i` and $`S` from the second along $`j`. It is involutive when $`R` and $`S`
+are ({forward}`TauCeti.rotationTensor_involutive`). Its adjacency counts and its normalized
+adjacency matrix are the Kronecker products of those of $`R` and $`S`
+({forward}`TauCeti.adjCount_rotationTensor`, {forward}`TauCeti.normAdj_rotationTensor`).
 
-The spectral parameter of the product is the larger of the two parameters: for involutive `R`
-and `S` with nonempty vertex and port types, `λ(R ⊗ S) = max (λ(R), λ(S))`
-(`TauCeti.secondEigenvalue_rotationTensor`). The upper bound
-`TauCeti.secondEigenvalue_rotationTensor_le` needs no nonemptiness. The lower bounds
-`TauCeti.secondEigenvalue_le_secondEigenvalue_rotationTensor_left` and
-`TauCeti.secondEigenvalue_le_secondEigenvalue_rotationTensor_right` need neither map to be
+The spectral parameter of the product is the larger of the two parameters: for involutive $`R`
+and $`S` with nonempty vertex and port types, $`\lambda(R \otimes S) = \max(\lambda(R), \lambda(S))`
+({forward}`TauCeti.secondEigenvalue_rotationTensor`). The upper bound
+{forward}`TauCeti.secondEigenvalue_rotationTensor_le` needs no nonemptiness. The lower bounds
+{forward}`TauCeti.secondEigenvalue_le_secondEigenvalue_rotationTensor_left` and
+{forward}`TauCeti.secondEigenvalue_le_secondEigenvalue_rotationTensor_right` need neither map to be
 involutive: a zero-sum vector on one factor, tensored with the normalized constant vector on the
 other, has the same quadratic form for the product.
 
 ## Implementation notes
 
 Instead of the tensor eigenbasis of Reingold–Vadhan–Wigderson, the upper bound splits a zero-sum
-vector `x` on `V × W` as `x = u + r`, where `u (v, w) = g w` with `g w` the average of `x` over
-the first coordinate, and `r` has sum zero along the first coordinate for each second coordinate.
-The Kronecker product `normAdj R ⊗ₖ normAdj S` maps `u` to a vector constant along the first
-coordinate and `r` to one with sums zero along it, so the cross terms vanish. On `u` the quadratic
-form is `|V|` times that of `normAdj S` at `g`, which has sum zero, so it is bounded by `λ(S)`. On
-`r`, `normAdj S` acting on the second coordinate does not increase the sum of squares, since it is
-doubly stochastic, and `normAdj R` acting on the first shrinks it by `λ(R)`.
+vector $`x` on $`V \times W` as $`x = u + r`, where $`u(v, w) = g(w)` with $`g(w)` the average of
+$`x` over the first coordinate, and $`r` has sum zero along the first coordinate for each second
+coordinate. The Kronecker product $`\operatorname{normAdj}(R) \otimes \operatorname{normAdj}(S)`
+maps $`u` to a vector constant along the first coordinate and $`r` to one with sums zero along it,
+so the cross terms vanish. On $`u` the quadratic form is $`|V|` times that of
+$`\operatorname{normAdj}(S)` at $`g`, which has sum zero, so it is bounded by $`\lambda(S)`. On
+$`r`, $`\operatorname{normAdj}(S)` acting on the second coordinate does not increase the sum of
+squares, since it is doubly stochastic, and $`\operatorname{normAdj}(R)` acting on the first shrinks
+it by $`\lambda(R)`.
 
 ## References
 
@@ -59,9 +64,9 @@ namespace TauCeti
 
 variable {V W P Q : Type*}
 
-/-- The tensor product of `R` (vertices `V`, ports `P`) and `S` (vertices `W`, ports `Q`): from
-`(v, w)` along the port `(i, j)`, it moves `v` along `i` by `R` and `w` along `j` by `S`, and
-returns the two arrival ports. -/
+/-- The tensor product of {lean}`R` (vertices {lean}`V`, ports {lean}`P`) and {lean}`S` (vertices
+{lean}`W`, ports {lean}`Q`): from $`(v, w)` along the port $`(i, j)`, it moves $`v` along $`i` by
+{lean}`R` and $`w` along $`j` by {lean}`S`, and returns the two arrival ports. -/
 def rotationTensor (R : V × P → V × P) (S : W × Q → W × Q) :
     (V × W) × (P × Q) → (V × W) × (P × Q) :=
   fun x ↦
@@ -69,7 +74,7 @@ def rotationTensor (R : V × P → V × P) (S : W × Q → W × Q) :
     let b := S (x.1.2, x.2.2)
     ((a.1, b.1), (a.2, b.2))
 
-/-- The tensor product follows `R` in the first coordinate and `S` in the second. -/
+/-- The tensor product follows {lean}`R` in the first coordinate and {lean}`S` in the second. -/
 @[simp] theorem rotationTensor_apply (R : V × P → V × P) (S : W × Q → W × Q) (v : V) (w : W)
     (i : P) (j : Q) :
     rotationTensor R S ((v, w), (i, j)) =
@@ -102,8 +107,8 @@ theorem normAdj_rotationTensor [DecidableEq V] [DecidableEq W] (R : V × P → V
 
 variable [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
 
-/-- The quadratic form of the tensor product at a product vector `(v, w) ↦ u v * y w` is the
-product of the quadratic forms of the factors, so it is bounded by the spectral parameter of the
+/-- The quadratic form of the tensor product at a product vector {lean}`fun (v, w) ↦ u v * y w` is
+the product of the quadratic forms of the factors, so it is bounded by the spectral parameter of the
 tensor product when the product vector has sum zero and sum of squares at most one. -/
 private theorem abs_mul_le_secondEigenvalue_rotationTensor (R : V × P → V × P)
     (S : W × Q → W × Q) {u : V → ℝ} {y : W → ℝ} (h0 : (∑ v, u v) * ∑ w, y w = 0)
@@ -116,9 +121,10 @@ private theorem abs_mul_le_secondEigenvalue_rotationTensor (R : V × P → V × 
   · simpa [Fintype.sum_prod_type, mul_pow, ← Finset.mul_sum, ← Finset.sum_mul] using h1
 
 omit [DecidableEq V] [Fintype V] [DecidableEq W] in
-/-- The normalized constant vector `w ↦ 1 / √|W|` has sum of squares one, written both as a sum
-and as a dot product with itself. Since `normAdj S` fixes constant vectors when there is a port
-(`normAdj_mulVec_const`), the dot product form is its quadratic form for `normAdj S`. -/
+/-- The normalized constant vector $`w \mapsto 1 / \sqrt{|}W|` has sum of squares one, written both
+as a sum and as a dot product with itself. Since $`\operatorname{normAdj}(S)` fixes constant vectors
+when there is a port ({name}`normAdj_mulVec_const`), the dot product form is its quadratic form for
+$`\operatorname{normAdj}(S)`. -/
 private theorem sum_sq_and_dotProduct_const_inv_sqrt_card [Nonempty W] :
     (∑ _w : W, ((√(Fintype.card W : ℝ))⁻¹) ^ 2 = 1) ∧
       (fun _ : W ↦ (√(Fintype.card W : ℝ))⁻¹) ⬝ᵥ (fun _ ↦ (√(Fintype.card W : ℝ))⁻¹) = 1 := by
@@ -151,10 +157,10 @@ theorem secondEigenvalue_le_secondEigenvalue_rotationTensor_right [Nonempty V] [
     (u := fun _ ↦ (√(Fintype.card V : ℝ))⁻¹) (y := y) (by rw [hy, mul_zero])
     (by rwa [hsum, one_mul])
 
-/-- The Kronecker product `normAdj R ⊗ₖ normAdj S` of involutions maps a vector with sum zero along
-the first coordinate to such a vector, and its quadratic form there is bounded by
-`secondEigenvalue R`: `normAdj S` acts along the second coordinate without increasing the sum of
-squares, and `normAdj R` acts along the first on vectors of sum zero. -/
+/-- The Kronecker product {lean}`normAdj R ⊗ₖ normAdj S` of involutions maps a vector with sum zero
+along the first coordinate to such a vector, and its quadratic form there is bounded by
+{lean}`secondEigenvalue R`: {lean}`normAdj S` acts along the second coordinate without increasing
+the sum of squares, and {lean}`normAdj R` acts along the first on vectors of sum zero. -/
 private theorem kronecker_normAdj_mulVec_of_sum_fst_eq_zero [Nonempty Q] {R : V × P → V × P}
     {S : W × Q → W × Q} (hR : Function.Involutive R) (hS : Function.Involutive S)
     {h : V × W → ℝ} (hh : ∀ w, ∑ v, h (v, w) = 0) :
@@ -191,8 +197,8 @@ private theorem kronecker_normAdj_mulVec_of_sum_fst_eq_zero [Nonempty Q] {R : V 
   exact Matrix.abs_dotProduct_le_mul_dotProduct_self_of_dotProduct_self_le
     (secondEigenvalue_nonneg R) hKK
 
-/-- With a port in the first factor, the Kronecker product `normAdj R ⊗ₖ normAdj S` acts on a
-vector constant along the first coordinate by `normAdj S` along the second. -/
+/-- With a port in the first factor, the Kronecker product {lean}`normAdj R ⊗ₖ normAdj S` acts on a
+vector constant along the first coordinate by {lean}`normAdj S` along the second. -/
 private theorem kronecker_normAdj_mulVec_comp_snd [Nonempty P] (R : V × P → V × P)
     (S : W × Q → W × Q) (g : W → ℝ) :
     (normAdj R ⊗ₖ normAdj S) *ᵥ (fun p ↦ g p.2) = fun p ↦ (normAdj S *ᵥ g) p.2 := by
@@ -200,8 +206,8 @@ private theorem kronecker_normAdj_mulVec_comp_snd [Nonempty P] (R : V × P → V
   simp only [Matrix.kronecker_mulVec_apply, normAdj_mulVec_const]
 
 /-- With a vertex and a port in the first factor, the quadratic form of
-`normAdj R ⊗ₖ normAdj S` at a vector constant along the first coordinate, with values of sum
-zero, is bounded by `secondEigenvalue S`. -/
+{lean}`normAdj R ⊗ₖ normAdj S` at a vector constant along the first coordinate, with values of sum
+zero, is bounded by {lean}`secondEigenvalue S`. -/
 private theorem abs_dotProduct_kronecker_normAdj_mulVec_comp_snd_le [Nonempty V] [Nonempty P]
     (R : V × P → V × P) (S : W × Q → W × Q) {g : W → ℝ} (hg : ∑ w, g w = 0) :
     |(fun p : V × W ↦ g p.2) ⬝ᵥ ((normAdj R ⊗ₖ normAdj S) *ᵥ fun p ↦ g p.2)| ≤
@@ -217,10 +223,11 @@ private theorem abs_dotProduct_kronecker_normAdj_mulVec_comp_snd_le [Nonempty V]
   gcongr
   exact abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul S hg
 
-/-- The quadratic form of `normAdj R ⊗ₖ normAdj S` for involutions, at a vector with sum zero, is
-at most `max (secondEigenvalue R) (secondEigenvalue S)` times its sum of squares. The vector is
-split into its average `u` over the first coordinate and the remainder `r`; the cross terms
-vanish, `u` is controlled by `secondEigenvalue S` and `r` by `secondEigenvalue R`. -/
+/-- The quadratic form of {lean}`normAdj R ⊗ₖ normAdj S` for involutions, at a vector with sum zero,
+is at most {lean}`max (secondEigenvalue R) (secondEigenvalue S)` times its sum of squares. The
+vector is split into its average $`u` over the first coordinate and the remainder $`r`; the cross
+terms vanish, $`u` is controlled by {lean}`secondEigenvalue S` and $`r` by
+{lean}`secondEigenvalue R`. -/
 private theorem abs_dotProduct_kronecker_normAdj_mulVec_le [Nonempty V] [Nonempty P] [Nonempty Q]
     {R : V × P → V × P} {S : W × Q → W × Q} (hR : Function.Involutive R)
     (hS : Function.Involutive S) {x : V × W → ℝ} (hx : ∑ p, x p = 0) :

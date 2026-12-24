@@ -10,32 +10,53 @@ import TauCeti.Combinatorics.CoboundaryExpansion.Cochain.MovedNorm
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 import Mathlib.Data.List.GetD
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Explicit `Sym(3)` witnesses on five to eight vertices
+# Explicit $`\operatorname{Sym}(3)` witnesses on five to eight vertices
 
-`h1_complete_movedNorm_fin_three` in `Sym3/Complete.lean` gives
-`h1 (complete V) (movedNorm (Fin 3)) = card V / 3` for every `3 ≤ card V`.
-Beasley, Theorem 8 (the moved-point count, k/3 for every k ≥ 4) is that statement for
-`4 ≤ card V`; the Lean theorem also covers `card V = 3`.
-Beasley, Corollary 7, is the replicated-seed ratio in that module:
-`defect_replicatedSeed`, `gaugeDist_replicatedSeed` and
-`defect_div_gaugeDist_replicatedSeedOfCardEq`.
+{name (full := TauCeti.h1_complete_movedNorm_fin_three)}`h1_complete_movedNorm_fin_three` in
+{module}`TauCeti.Combinatorics.CoboundaryExpansion.Sym3.Complete` gives
+$`\operatorname{h1}(\operatorname{complete}(V), \operatorname{movedNorm}(\operatorname{Fin}(3))) = \operatorname{card}(V) / 3`
+for every $`3 \le \operatorname{card} V`. Beasley, Theorem 8 (the moved-point count, k/3 for every k
+≥ 4) is that statement for $`4 \le \operatorname{card} V`; the Lean theorem also covers
+$`\operatorname{card} V = 3`. Beasley, Corollary 7, is the replicated-seed ratio in that module:
+{name (full := TauCeti.Sym3.defect_replicatedSeed)}`defect_replicatedSeed`,
+{name (full := TauCeti.Sym3.gaugeDist_replicatedSeed)}`gaugeDist_replicatedSeed` and
+{name (full := TauCeti.Sym3.defect_div_gaugeDist_replicatedSeedOfCardEq)}`defect_div_gaugeDist_replicatedSeedOfCardEq`.
 
-`Sym3.witness5`, `Sym3.witness6`, `Sym3.witness7` and `Sym3.witness8` are the Appendix A cochains,
-each `Cochain.ofLt` of `Sym3.edge5` through `Sym3.edge8`. `defect_witness*` is the moved-point
-defect and `cost_one_witness*` is the identity-gauge cost. `gaugeDist_witness*` is the gauge
-distance, equal to that cost (`6`, `18`, `12` and `27`) and attained by the identity gauge.
-`defect_div_gaugeDist_witness*_eq_h1` is `defect / gaugeDist = h1`.
+{forward (full := TauCeti.Sym3.witness5)}`Sym3.witness5`,
+{forward (full := TauCeti.Sym3.witness6)}`Sym3.witness6`,
+{forward (full := TauCeti.Sym3.witness7)}`Sym3.witness7` and
+{forward (full := TauCeti.Sym3.witness8)}`Sym3.witness8` are the Appendix A cochains, each
+{name (full := TauCeti.Cochain.ofLt)}`Cochain.ofLt` of
+{forward (full := TauCeti.Sym3.edge5)}`Sym3.edge5` through
+{forward (full := TauCeti.Sym3.edge8)}`Sym3.edge8`.
+{forward}`TauCeti.Sym3.defect_witness5` through {forward}`TauCeti.Sym3.defect_witness8`
+give the moved-point defect and {forward}`TauCeti.Sym3.cost_one_witness5` through
+{forward}`TauCeti.Sym3.cost_one_witness8` the identity-gauge cost.
+{forward}`TauCeti.Sym3.gaugeDist_witness5` through {forward}`TauCeti.Sym3.gaugeDist_witness8`
+give the gauge distance, equal to that cost
+($`6`, $`18`, $`12` and $`27`) and attained by the identity gauge.
+{forward}`TauCeti.Sym3.defect_div_gaugeDist_witness5_eq_h1` through
+{forward}`TauCeti.Sym3.defect_div_gaugeDist_witness8_eq_h1` state
+$`\operatorname{defect} / \operatorname{gaugeDist} = \operatorname{h1}`.
 
 ## References
 
 * Jeromie Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
   k≥4*, version 7, Zenodo, doi:10.5281/zenodo.23245792, Corollary 7, Theorem 4 and Theorem 8,
   with Appendix A.
-* D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136, Definition 3.2.
-* Jeromie Beasley, `coboundary-k3-lean` (MIT), https://github.com/dicipler-pixel/coboundary-k3-lean,
-  commit `7f5f2c6`: `w5`, `w6`, `w7` and `w8` in `CoboundaryK3/Basic.lean`.
+* D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136, Definition 3.2.
+* Jeromie Beasley,
+  [dicipler-pixel/coboundary-k3-lean](https://github.com/dicipler-pixel/coboundary-k3-lean) (MIT),
+  https://github.com/dicipler-pixel/coboundary-k3-lean, commit [7f5f2c6][coboundaryk3lean-7f5f2c6]:
+  $`w_5`, $`w_6`, $`w_7` and $`w_8` in [CoboundaryK3/Basic.lean][Basic].
+
+[coboundaryk3lean-7f5f2c6]: https://github.com/dicipler-pixel/coboundary-k3-lean/tree/7f5f2c6c12ea9efbac7245518a8b451e7362011c
+[Basic]: https://github.com/dicipler-pixel/coboundary-k3-lean/blob/7f5f2c6c12ea9efbac7245518a8b451e7362011c/CoboundaryK3/Basic.lean
 -/
 
 public section
@@ -48,28 +69,30 @@ open TwoComplex
 
 namespace Sym3
 
-/-! ## Explicit witnesses for `k = 5, …, 8` -/
+/-! ## Explicit witnesses for $`k = 5, \ldots, 8` -/
 
-/-- Non-identity edges of the `k = 5` witness: `(0, 1)`, `(1, 2)` and `(2, 3)` carry `swap 0 1`. -/
+/-- Non-identity edges of the $`k = 5` witness: $`(0, 1)`, $`(1, 2)` and $`(2, 3)` carry
+{lean}`swap 0 1`. -/
 def edge5 (u v : Fin 5) : Perm (Fin 3) :=
   if u = 0 ∧ v = 1 then swap 0 1 else if u = 1 ∧ v = 2 then swap 0 1
   else if u = 2 ∧ v = 3 then swap 0 1 else 1
 
-/-- `edge5` sends `(0, 1)`, `(1, 2)` and `(2, 3)` to `swap 0 1`, and every other pair to `1`. -/
+/-- {name}`edge5` sends $`(0, 1)`, $`(1, 2)` and $`(2, 3)` to {lean}`swap 0 1`, and every other pair
+to $`1`. -/
 theorem edge5_apply (u v : Fin 5) : edge5 u v =
     if u = 0 ∧ v = 1 then swap 0 1 else if u = 1 ∧ v = 2 then swap 0 1
     else if u = 2 ∧ v = 3 then swap 0 1 else 1 :=
   (rfl)
 
-/-- Non-identity edges of the `k = 6` witness: `(0, 1)` and `(1, 3)` carry `finRotate 3`, and
-`(0, 3)`, `(0, 4)`, `(1, 5)` and `(4, 5)` carry its inverse. -/
+/-- Non-identity edges of the $`k = 6` witness: $`(0, 1)` and $`(1, 3)` carry {lean}`finRotate 3`,
+and $`(0, 3)`, $`(0, 4)`, $`(1, 5)` and $`(4, 5)` carry its inverse. -/
 def edge6 (u v : Fin 6) : Perm (Fin 3) :=
   if u = 0 ∧ v = 1 then finRotate 3 else if u = 1 ∧ v = 3 then finRotate 3
   else if u = 0 ∧ v = 3 then (finRotate 3)⁻¹ else if u = 0 ∧ v = 4 then (finRotate 3)⁻¹
   else if u = 1 ∧ v = 5 then (finRotate 3)⁻¹ else if u = 4 ∧ v = 5 then (finRotate 3)⁻¹ else 1
 
-/-- `edge6` is the Appendix A labelling on `Fin 6`: two edges carry `finRotate 3` and four carry
-its inverse. -/
+/-- {name}`edge6` is the Appendix A labelling on {lean}`Fin 6`: two edges carry {lean}`finRotate 3`
+and four carry its inverse. -/
 theorem edge6_apply (u v : Fin 6) : edge6 u v =
     if u = 0 ∧ v = 1 then finRotate 3 else if u = 1 ∧ v = 3 then finRotate 3
     else if u = 0 ∧ v = 3 then (finRotate 3)⁻¹ else if u = 0 ∧ v = 4 then (finRotate 3)⁻¹
@@ -77,23 +100,24 @@ theorem edge6_apply (u v : Fin 6) : edge6 u v =
     else 1 :=
   (rfl)
 
-/-- Non-identity edges of the `k = 7` witness: `(0, 1)`, `(0, 3)`, `(0, 4)`, `(1, 2)`, `(1, 5)`
-and `(2, 3)` carry `swap 0 1`. -/
+/-- Non-identity edges of the $`k = 7` witness: $`(0, 1)`, $`(0, 3)`, $`(0, 4)`, $`(1, 2)`,
+$`(1, 5)` and $`(2, 3)` carry {lean}`swap 0 1`. -/
 def edge7 (u v : Fin 7) : Perm (Fin 3) :=
   if u = 0 ∧ v = 1 then swap 0 1 else if u = 0 ∧ v = 3 then swap 0 1
   else if u = 0 ∧ v = 4 then swap 0 1 else if u = 1 ∧ v = 2 then swap 0 1
   else if u = 1 ∧ v = 5 then swap 0 1 else if u = 2 ∧ v = 3 then swap 0 1 else 1
 
-/-- `edge7` sends the six listed pairs to `swap 0 1` and every other pair to `1`. -/
+/-- {name}`edge7` sends the six listed pairs to {lean}`swap 0 1` and every other pair to $`1`. -/
 theorem edge7_apply (u v : Fin 7) : edge7 u v =
     if u = 0 ∧ v = 1 then swap 0 1 else if u = 0 ∧ v = 3 then swap 0 1
     else if u = 0 ∧ v = 4 then swap 0 1 else if u = 1 ∧ v = 2 then swap 0 1
     else if u = 1 ∧ v = 5 then swap 0 1 else if u = 2 ∧ v = 3 then swap 0 1 else 1 :=
   (rfl)
 
-/-- Non-identity edges of the `k = 8` witness, in four blocks: `(0, 1)`, `(0, 7)`, `(1, 2)`,
-`(2, 5)` and `(2, 7)` carry `swap 1 2`; `(1, 3)`, `(1, 4)`, `(1, 6)` and `(3, 7)` carry
-`swap 0 1`; `(0, 4)`, `(2, 3)` and `(2, 4)` carry `swap 0 2`; `(4, 7)` carries `(finRotate 3)⁻¹`. -/
+/-- Non-identity edges of the $`k = 8` witness, in four blocks: $`(0, 1)`, $`(0, 7)`, $`(1, 2)`,
+$`(2, 5)` and $`(2, 7)` carry {lean}`swap 1 2`; $`(1, 3)`, $`(1, 4)`, $`(1, 6)` and $`(3, 7)` carry
+{lean}`swap 0 1`; $`(0, 4)`, $`(2, 3)` and $`(2, 4)` carry {lean}`swap 0 2`; $`(4, 7)` carries
+{lean}`(finRotate 3)⁻¹`. -/
 def edge8 (u v : Fin 8) : Perm (Fin 3) :=
   if u = 0 ∧ v = 1 then swap 1 2 else if u = 0 ∧ v = 7 then swap 1 2
   else if u = 1 ∧ v = 2 then swap 1 2 else if u = 2 ∧ v = 5 then swap 1 2
@@ -103,7 +127,7 @@ def edge8 (u v : Fin 8) : Perm (Fin 3) :=
   else if u = 2 ∧ v = 3 then swap 0 2 else if u = 2 ∧ v = 4 then swap 0 2
   else if u = 4 ∧ v = 7 then (finRotate 3)⁻¹ else 1
 
-/-- `edge8` is the thirteen-edge Appendix A labelling on `Fin 8`. -/
+/-- {name}`edge8` is the thirteen-edge Appendix A labelling on {lean}`Fin 8`. -/
 theorem edge8_apply (u v : Fin 8) : edge8 u v =
     if u = 0 ∧ v = 1 then swap 1 2 else if u = 0 ∧ v = 7 then swap 1 2
     else if u = 1 ∧ v = 2 then swap 1 2 else if u = 2 ∧ v = 5 then swap 1 2
@@ -115,39 +139,40 @@ theorem edge8_apply (u v : Fin 8) : edge8 u v =
   (rfl)
 
 
-/-- The Beasley Appendix A witness on `Fin 5`: `(0, 1)`, `(1, 2)` and `(2, 3)` carry `swap 0 1`,
-and every other `u < v` carries `1`. -/
+/-- The Beasley Appendix A witness on {lean}`Fin 5`: $`(0, 1)`, $`(1, 2)` and $`(2, 3)` carry
+{lean}`swap 0 1`, and every other $`u < v` carries $`1`. -/
 noncomputable def witness5 : Cochain (complete (Fin 5)) (Perm (Fin 3)) :=
   Cochain.ofLt (complete (Fin 5)) edge5
 
-/-- `witness5` is the `Cochain.ofLt` cochain of `edge5`. -/
+/-- {name}`witness5` is the {name}`Cochain.ofLt` cochain of {name}`edge5`. -/
 theorem witness5_def : witness5 = Cochain.ofLt (complete (Fin 5)) edge5 := (rfl)
 
-/-- The Beasley Appendix A witness on `Fin 6`: `(0, 1)` and `(1, 3)` carry `finRotate 3`,
-`(0, 3)`, `(0, 4)`, `(1, 5)` and `(4, 5)` carry its inverse, and every other `u < v` carries `1`. -/
+/-- The Beasley Appendix A witness on {lean}`Fin 6`: $`(0, 1)` and $`(1, 3)` carry
+{lean}`finRotate 3`, $`(0, 3)`, $`(0, 4)`, $`(1, 5)` and $`(4, 5)` carry its inverse, and every
+other $`u < v` carries $`1`. -/
 noncomputable def witness6 : Cochain (complete (Fin 6)) (Perm (Fin 3)) :=
   Cochain.ofLt (complete (Fin 6)) edge6
 
-/-- `witness6` is the `Cochain.ofLt` cochain of `edge6`. -/
+/-- {name}`witness6` is the {name}`Cochain.ofLt` cochain of {name}`edge6`. -/
 theorem witness6_def : witness6 = Cochain.ofLt (complete (Fin 6)) edge6 := (rfl)
 
-/-- The Beasley Appendix A witness on `Fin 7`: `(0, 1)`, `(0, 3)`, `(0, 4)`, `(1, 2)`, `(1, 5)`
-and `(2, 3)` carry `swap 0 1`, and every other `u < v` carries `1`. -/
+/-- The Beasley Appendix A witness on {lean}`Fin 7`: $`(0, 1)`, $`(0, 3)`, $`(0, 4)`, $`(1, 2)`,
+$`(1, 5)` and $`(2, 3)` carry {lean}`swap 0 1`, and every other $`u < v` carries $`1`. -/
 noncomputable def witness7 : Cochain (complete (Fin 7)) (Perm (Fin 3)) :=
   Cochain.ofLt (complete (Fin 7)) edge7
 
-/-- `witness7` is the `Cochain.ofLt` cochain of `edge7`. -/
+/-- {name}`witness7` is the {name}`Cochain.ofLt` cochain of {name}`edge7`. -/
 theorem witness7_def : witness7 = Cochain.ofLt (complete (Fin 7)) edge7 := (rfl)
 
-/-- The Beasley Appendix A witness on `Fin 8`: the thirteen non-identity edges of `edge8`, and `1`
-on every other `u < v`. -/
+/-- The Beasley Appendix A witness on {lean}`Fin 8`: the thirteen non-identity edges of
+{name}`edge8`, and $`1` on every other $`u < v`. -/
 noncomputable def witness8 : Cochain (complete (Fin 8)) (Perm (Fin 3)) :=
   Cochain.ofLt (complete (Fin 8)) edge8
 
-/-- `witness8` is the `Cochain.ofLt` cochain of `edge8`. -/
+/-- {name}`witness8` is the {name}`Cochain.ofLt` cochain of {name}`edge8`. -/
 theorem witness8_def : witness8 = Cochain.ofLt (complete (Fin 8)) edge8 := (rfl)
 
-/-- `witness5` has moved-point defect `10`. -/
+/-- {name}`witness5` has moved-point defect $`10`. -/
 theorem defect_witness5 : witness5.defect (movedNorm (Fin 3)) = 10 := by
   rw [witness5, Cochain.defect_ofLt_complete_movedNorm]
   exact_mod_cast
@@ -155,7 +180,7 @@ theorem defect_witness5 : witness5.defect (movedNorm (Fin 3)) = 10 := by
         p.1 < p.2.1 ∧ p.2.1 < p.2.2),
       (edge5 p.1 p.2.1 * edge5 p.2.1 p.2.2 * (edge5 p.1 p.2.2)⁻¹).supportFinset.card = 10)
 
-/-- `witness6` has moved-point defect `36`. -/
+/-- {name}`witness6` has moved-point defect $`36`. -/
 theorem defect_witness6 : witness6.defect (movedNorm (Fin 3)) = 36 := by
   rw [witness6, Cochain.defect_ofLt_complete_movedNorm]
   exact_mod_cast
@@ -163,7 +188,7 @@ theorem defect_witness6 : witness6.defect (movedNorm (Fin 3)) = 36 := by
         p.1 < p.2.1 ∧ p.2.1 < p.2.2),
       (edge6 p.1 p.2.1 * edge6 p.2.1 p.2.2 * (edge6 p.1 p.2.2)⁻¹).supportFinset.card = 36)
 
-/-- `witness7` has moved-point defect `28`. -/
+/-- {name}`witness7` has moved-point defect $`28`. -/
 theorem defect_witness7 : witness7.defect (movedNorm (Fin 3)) = 28 := by
   rw [witness7, Cochain.defect_ofLt_complete_movedNorm]
   exact_mod_cast
@@ -171,7 +196,7 @@ theorem defect_witness7 : witness7.defect (movedNorm (Fin 3)) = 28 := by
         p.1 < p.2.1 ∧ p.2.1 < p.2.2),
       (edge7 p.1 p.2.1 * edge7 p.2.1 p.2.2 * (edge7 p.1 p.2.2)⁻¹).supportFinset.card = 28)
 
-/-- `witness8` has moved-point defect `72`. -/
+/-- {name}`witness8` has moved-point defect $`72`. -/
 theorem defect_witness8 : witness8.defect (movedNorm (Fin 3)) = 72 := by
   rw [witness8, Cochain.defect_ofLt_complete_movedNorm]
   exact_mod_cast
@@ -179,7 +204,7 @@ theorem defect_witness8 : witness8.defect (movedNorm (Fin 3)) = 72 := by
         p.1 < p.2.1 ∧ p.2.1 < p.2.2),
       (edge8 p.1 p.2.1 * edge8 p.2.1 p.2.2 * (edge8 p.1 p.2.2)⁻¹).supportFinset.card = 72)
 
-/-- The identity gauge costs `6` against `witness5`. -/
+/-- The identity gauge costs $`6` against {name}`witness5`. -/
 theorem cost_one_witness5 : witness5.cost (movedNorm (Fin 3)) (fun _ => 1) = 6 := by
   rw [witness5, Cochain.cost_ofLt_complete_movedNorm]
   simp only [inv_one, one_mul, mul_one]
@@ -187,7 +212,7 @@ theorem cost_one_witness5 : witness5.cost (movedNorm (Fin 3)) (fun _ => 1) = 6 :
     (by decide +kernel : ∑ p ∈ univ.filter (fun p : Fin 5 × Fin 5 => p.1 < p.2),
       (edge5 p.1 p.2).supportFinset.card = 6)
 
-/-- The identity gauge costs `18` against `witness6`. -/
+/-- The identity gauge costs $`18` against {name}`witness6`. -/
 theorem cost_one_witness6 : witness6.cost (movedNorm (Fin 3)) (fun _ => 1) = 18 := by
   rw [witness6, Cochain.cost_ofLt_complete_movedNorm]
   simp only [inv_one, one_mul, mul_one]
@@ -195,7 +220,7 @@ theorem cost_one_witness6 : witness6.cost (movedNorm (Fin 3)) (fun _ => 1) = 18 
     (by decide +kernel : ∑ p ∈ univ.filter (fun p : Fin 6 × Fin 6 => p.1 < p.2),
       (edge6 p.1 p.2).supportFinset.card = 18)
 
-/-- The identity gauge costs `12` against `witness7`. -/
+/-- The identity gauge costs $`12` against {name}`witness7`. -/
 theorem cost_one_witness7 : witness7.cost (movedNorm (Fin 3)) (fun _ => 1) = 12 := by
   rw [witness7, Cochain.cost_ofLt_complete_movedNorm]
   simp only [inv_one, one_mul, mul_one]
@@ -203,7 +228,7 @@ theorem cost_one_witness7 : witness7.cost (movedNorm (Fin 3)) (fun _ => 1) = 12 
     (by decide +kernel : ∑ p ∈ univ.filter (fun p : Fin 7 × Fin 7 => p.1 < p.2),
       (edge7 p.1 p.2).supportFinset.card = 12)
 
-/-- The identity gauge costs `27` against `witness8`. -/
+/-- The identity gauge costs $`27` against {name}`witness8`. -/
 theorem cost_one_witness8 : witness8.cost (movedNorm (Fin 3)) (fun _ => 1) = 27 := by
   rw [witness8, Cochain.cost_ofLt_complete_movedNorm]
   simp only [inv_one, one_mul, mul_one]
@@ -217,9 +242,10 @@ namespace Sym3
 
 /-! ## Gauge distance of the four witnesses
 
-`gaugeDist_witness*` equates the gauge distance with the identity-gauge cost. The matching lower
-bound searches gauges pinned at `0`, one element of `sym3Elems` at a time. At `k = 8` one
-declaration can afford only one six-leaf `decide` within the default heartbeat budget, so that
+{forward}`TauCeti.Sym3.gaugeDist_witness5` through {forward}`TauCeti.Sym3.gaugeDist_witness8`
+equate the gauge distance with the identity-gauge cost. The matching lower
+bound searches gauges pinned at $`0`, one element of {name}`sym3Elems` at a time. At $`k = 8` one
+declaration can afford only one six-leaf {name}`decide` within the default heartbeat budget, so that
 tree is checked node by node. -/
 
 private def g0 : Perm (Fin 3) := 1
@@ -343,13 +369,13 @@ private theorem pcost_ofFn {k : ℕ} (α : Fin k → Fin k → Perm (Fin 3)) (β
   rw [hmap, sum_edgeList]
 
 
-/-- The gauge prefixes of length `n` over `sym3Elems`. -/
+/-- The gauge prefixes of length $`n` over {name}`sym3Elems`. -/
 private def prefixes : ℕ → List (List (Perm (Fin 3)))
   | 0 => [[]]
   | n + 1 => sym3Elems.flatMap fun a => (prefixes n).map (a :: ·)
 
-/-- A search with fuel `f + n` succeeds once its extensions by every length-`n` prefix succeed with
-fuel `f`. -/
+/-- A search with fuel $`f + n` succeeds once its extensions by every length-{lean}`n` prefix
+succeed with fuel {lean}`f`. -/
 private theorem search_of_prefixes {k : ℕ} (α : Fin k → Fin k → Perm (Fin 3)) (D f : ℕ) :
     ∀ (n : ℕ) (l : List (Perm (Fin 3))),
       ((prefixes n).all fun p => search α D f (l ++ p)) = true → search α D (f + n) l = true
@@ -383,7 +409,7 @@ private theorem search5_root : search edge5 6 4 [g0] = true := by
 private theorem search6_root : search edge6 18 5 [g0] = true :=
   search_of_prefixes edge6 18 4 1 [g0] (by decide +kernel)
 
-/-- One step of the gauge search: the six extensions by `sym3Elems` give fuel `f + 1`. -/
+/-- One step of the gauge search: the six extensions by {name}`sym3Elems` give fuel $`f + 1`. -/
 private theorem search_step_of_six {k : ℕ} (α : Fin k → Fin k → Perm (Fin 3)) (D f : ℕ)
     (l : List (Perm (Fin 3)))
     (h0 : search α D f (l ++ [g0]) = true) (h1 : search α D f (l ++ [g1]) = true)
@@ -404,7 +430,8 @@ private theorem search7_root : search edge7 12 6 [g0] = true :=
     (search_of_prefixes edge7 12 4 1 [g0, g4] (by decide +kernel))
     (search_of_prefixes edge7 12 4 1 [g0, g5] (by decide +kernel))
 
-/-! At `k = 8` each node below is one `decide`. `search_step_of_six` assembles them. -/
+/-! At $`k = 8` each node below is one {name}`decide`. {forward}`TauCeti.Sym3.search_step_of_six`
+assembles them. -/
 
 private theorem search8_node_0_0 : search edge8 27 5 [g0, g0, g0] = true :=
   search_of_prefixes edge8 27 4 1 _ (by decide +kernel)
@@ -558,23 +585,24 @@ private theorem gaugeDist_ofLt_eq_of_search {m : ℕ}
   exact (Cochain.le_gaugeDist_iff_apply_eq_one isConjInvariant_movedNorm _ 0).mpr
     (le_cost_of_search α D hs)
 
-/-- `witness5` has gauge distance `6`, attained by the identity gauge. -/
+/-- {name}`witness5` has gauge distance $`6`, attained by the identity gauge. -/
 theorem gaugeDist_witness5 : witness5.gaugeDist (movedNorm (Fin 3)) = 6 :=
   gaugeDist_ofLt_eq_of_search edge5 6 cost_one_witness5 search5_root
 
-/-- `witness6` has gauge distance `18`, attained by the identity gauge. -/
+/-- {name}`witness6` has gauge distance $`18`, attained by the identity gauge. -/
 theorem gaugeDist_witness6 : witness6.gaugeDist (movedNorm (Fin 3)) = 18 :=
   gaugeDist_ofLt_eq_of_search edge6 18 cost_one_witness6 search6_root
 
-/-- `witness7` has gauge distance `12`, attained by the identity gauge. -/
+/-- {name}`witness7` has gauge distance $`12`, attained by the identity gauge. -/
 theorem gaugeDist_witness7 : witness7.gaugeDist (movedNorm (Fin 3)) = 12 :=
   gaugeDist_ofLt_eq_of_search edge7 12 cost_one_witness7 search7_root
 
-/-- `witness8` has gauge distance `27`, attained by the identity gauge. -/
+/-- {name}`witness8` has gauge distance $`27`, attained by the identity gauge. -/
 theorem gaugeDist_witness8 : witness8.gaugeDist (movedNorm (Fin 3)) = 27 :=
   gaugeDist_ofLt_eq_of_search edge8 27 cost_one_witness8 search8_root
 
-/-- `defect / gaugeDist` for `witness5` equals `h1 (complete (Fin 5)) (movedNorm (Fin 3))`. -/
+/-- $`\operatorname{defect} / \operatorname{gaugeDist}` for {name}`witness5` equals
+{lean}`h1 (complete (Fin 5)) (movedNorm (Fin 3))`. -/
 theorem defect_div_gaugeDist_witness5_eq_h1 :
     witness5.defect (movedNorm (Fin 3)) / witness5.gaugeDist (movedNorm (Fin 3)) =
       h1 (complete (Fin 5)) (movedNorm (Fin 3)) := by
@@ -582,7 +610,8 @@ theorem defect_div_gaugeDist_witness5_eq_h1 :
     h1_complete_movedNorm_fin_three (V := Fin 5) (by simp)]
   norm_num
 
-/-- `defect / gaugeDist` for `witness6` equals `h1 (complete (Fin 6)) (movedNorm (Fin 3))`. -/
+/-- $`\operatorname{defect} / \operatorname{gaugeDist}` for {name}`witness6` equals
+{lean}`h1 (complete (Fin 6)) (movedNorm (Fin 3))`. -/
 theorem defect_div_gaugeDist_witness6_eq_h1 :
     witness6.defect (movedNorm (Fin 3)) / witness6.gaugeDist (movedNorm (Fin 3)) =
       h1 (complete (Fin 6)) (movedNorm (Fin 3)) := by
@@ -590,7 +619,8 @@ theorem defect_div_gaugeDist_witness6_eq_h1 :
     h1_complete_movedNorm_fin_three (V := Fin 6) (by simp)]
   norm_num
 
-/-- `defect / gaugeDist` for `witness7` equals `h1 (complete (Fin 7)) (movedNorm (Fin 3))`. -/
+/-- $`\operatorname{defect} / \operatorname{gaugeDist}` for {name}`witness7` equals
+{lean}`h1 (complete (Fin 7)) (movedNorm (Fin 3))`. -/
 theorem defect_div_gaugeDist_witness7_eq_h1 :
     witness7.defect (movedNorm (Fin 3)) / witness7.gaugeDist (movedNorm (Fin 3)) =
       h1 (complete (Fin 7)) (movedNorm (Fin 3)) := by
@@ -598,7 +628,8 @@ theorem defect_div_gaugeDist_witness7_eq_h1 :
     h1_complete_movedNorm_fin_three (V := Fin 7) (by simp)]
   norm_num
 
-/-- `defect / gaugeDist` for `witness8` equals `h1 (complete (Fin 8)) (movedNorm (Fin 3))`. -/
+/-- $`\operatorname{defect} / \operatorname{gaugeDist}` for {name}`witness8` equals
+{lean}`h1 (complete (Fin 8)) (movedNorm (Fin 3))`. -/
 theorem defect_div_gaugeDist_witness8_eq_h1 :
     witness8.defect (movedNorm (Fin 3)) / witness8.gaugeDist (movedNorm (Fin 3)) =
       h1 (complete (Fin 8)) (movedNorm (Fin 3)) := by
@@ -610,8 +641,9 @@ end Sym3
 
 /-! ## Checks at small sizes
 
-The replicated seed at `q = 2` and `witness8` are different cochains on eight vertices, with
-defects and gauge distances `(64, 24)` and `(72, 27)` and the same ratio `8 / 3`. -/
+The replicated seed at $`q = 2` and {forward (full := TauCeti.Sym3.witness8)}`witness8` are
+different cochains on eight vertices, with defects and gauge distances $`(64, 24)` and $`(72, 27)`
+and the same ratio $`8 / 3`. -/
 
 example : (Sym3.replicatedSeed 1).defect (movedNorm (Fin 3)) = 8 ∧
     (Sym3.replicatedSeed 1).gaugeDist (movedNorm (Fin 3)) = 6 := by

@@ -12,38 +12,43 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Combinatorics.Quiver.Cast
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of Serre graphs
 
 An automorphism of a Serre graph is an isomorphism of the graph with itself, that is, a pair of
-bijections of its vertices and darts commuting with the source and reversal maps. Automorphisms
-form a group, `SerreGraph.Aut Γ`, under composition of isomorphisms, acting on the vertices, on the
-darts and on the geometric edges. A group action on a Serre graph is then a homomorphism into this
-group, as in Serre's *Trees*.
+bijections of its vertices and darts commuting with the source and reversal maps. Automorphisms form
+a group, {forward_lean (ns := TauCeti.SerreGraph.Aut)}`SerreGraph.Aut Γ`, under composition of
+isomorphisms, acting on the vertices, on the darts and on the geometric edges. A group action on a
+Serre graph is then a homomorphism into this group, as in Serre's _Trees_.
 
-An automorphism translates a path to a path of the same length through the translated darts,
-reduced exactly when the original path is; translation of paths commutes with concatenation and
-reversal and is compatible with the group law. Hence automorphisms preserve distances, and the
-`n`-th power of an automorphism moves a vertex joined to its image by at most `|n|` times as
-much as the automorphism. In an acyclic graph an automorphism fixing two vertices fixes every
-dart of the reduced path between them, so the fixed vertices of an automorphism form a convex set.
-It also fixes a vertex as soon as it fixes the targets of two distinct darts issuing from it. In a
-finite tree, an automorphism fixing a vertex and moving only vertices of degree at least three is
-therefore the identity (`SerreGraph.IsTree.eq_one_of_three_le_degree`): a moved vertex farthest
-from the fixed one would have two darts leading away from it to fixed vertices.
-Automorphisms map convex sets of vertices to convex sets, commute with convex hulls, and map the
-darts induced by a set of vertices to the darts induced by its translate.
+An automorphism translates a path to a path of the same length through the translated darts, reduced
+exactly when the original path is; translation of paths commutes with concatenation and reversal and
+is compatible with the group law. Hence automorphisms preserve distances, and the $`n`-th power of
+an automorphism moves a vertex joined to its image by at most $`|n|` times as much as the
+automorphism. In an acyclic graph an automorphism fixing two vertices fixes every dart of the
+reduced path between them, so the fixed vertices of an automorphism form a convex set. It also fixes
+a vertex as soon as it fixes the targets of two distinct darts issuing from it. In a finite tree, an
+automorphism fixing a vertex and moving only vertices of degree at least three is therefore the
+identity
+({forward (full := TauCeti.SerreGraph.IsTree.eq_one_of_three_le_degree)}`SerreGraph.IsTree.eq_one_of_three_le_degree`):
+a moved vertex farthest from the fixed one would have two darts leading away from it to fixed
+vertices. Automorphisms map convex sets of vertices to convex sets, commute with convex hulls, and
+map the darts induced by a set of vertices to the darts induced by its translate.
 
-The segment carries the automorphism exchanging its two vertices; it maps the edge to its
-reverse, which is the kind of inversion excluded from actions on trees. It is an involution, so
-the group of order two acts on the segment, `SerreGraph.segmentSwapHom`.
-An inversion admits no invariant morphism of Serre graphs, so in particular no morphism out of
-the segment is invariant under the exchange of its two vertices.
+The segment carries the automorphism exchanging its two vertices; it maps the edge to its reverse,
+which is the kind of inversion excluded from actions on trees. It is an involution, so the group of
+order two acts on the segment,
+{forward (full := TauCeti.SerreGraph.segmentSwapHom)}`SerreGraph.segmentSwapHom`. An inversion
+admits no invariant morphism of Serre graphs, so in particular no morphism out of the segment is
+invariant under the exchange of its two vertices.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1, §3.1 and §6.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1, §3.1 and §6.1.
 -/
 
 public section
@@ -61,7 +66,8 @@ namespace Aut
 
 variable {Γ}
 
-/-- Automorphisms form a group under composition, with `φ * ψ` acting as `ψ` followed by `φ`. -/
+/-- Automorphisms form a group under composition, with $`\varphi \cdot \psi` acting as $`\psi`
+followed by $`\varphi`. -/
 instance : Group Γ.Aut where
   one := Iso.refl Γ
   mul φ ψ := ψ.trans φ
@@ -220,8 +226,8 @@ theorem mul_smulPath (φ ψ : Γ.Aut) {a b : Γ.V} (p : Γ.Path a b) :
   refine (key φ a b).antisymm ?_
   simpa only [inv_smul_smul] using key φ⁻¹ (φ • a) (φ • b)
 
-/-- The `n`-th power of an automorphism moves a vertex by at most `n` times as much as the
-automorphism, provided that the vertex is joined to its image. -/
+/-- The {lean}`n`-th power of an automorphism moves a vertex by at most {lean}`n` times as much as
+the automorphism, provided that the vertex is joined to its image. -/
 theorem dist_pow_smul_le (φ : Γ.Aut) {v : Γ.V} (h : Nonempty (Γ.Path v (φ • v))) (n : ℕ) :
     Γ.dist v (φ ^ n • v) ≤ n * Γ.dist v (φ • v) := by
   obtain ⟨p⟩ := h
@@ -239,8 +245,8 @@ theorem dist_pow_smul_le (φ : Γ.Aut) {v : Γ.V} (h : Nonempty (Γ.Path v (φ �
       exact ⟨⟨q.comp ((φ ^ n).smulPath p)⟩, by omega⟩
   exact (key n).2
 
-/-- The `n`-th power of an automorphism, for an integer `n`, moves a vertex by at most `|n|` times
-as much as the automorphism, provided that the vertex is joined to its image. -/
+/-- The {lean}`n`-th power of an automorphism, for an integer {lean}`n`, moves a vertex by at most
+$`|n|` times as much as the automorphism, provided that the vertex is joined to its image. -/
 theorem dist_zpow_smul_le (φ : Γ.Aut) {v : Γ.V} (h : Nonempty (Γ.Path v (φ • v))) (n : ℤ) :
     Γ.dist v (φ ^ n • v) ≤ n.natAbs * Γ.dist v (φ • v) := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
@@ -326,10 +332,10 @@ end Aut
 
 variable {Γ}
 
-/-- **Automorphisms of finite trees fixing a vertex.** In a tree with finitely many vertices, an
-automorphism fixing a vertex `a` fixes every vertex, provided every vertex it moves has degree at
-least three. A moved vertex farthest from `a` would have two darts leading away from `a` to fixed
-vertices, which forces it to be fixed. -/
+/-- *Automorphisms of finite trees fixing a vertex.* In a tree with finitely many vertices, an
+automorphism fixing a vertex {lean}`a` fixes every vertex, provided every vertex it moves has degree
+at least three. A moved vertex farthest from {lean}`a` would have two darts leading away from
+{lean}`a` to fixed vertices, which forces it to be fixed. -/
 theorem IsTree.smul_eq_of_three_le_degree [Finite Γ.V] (h : Γ.IsTree) (φ : Γ.Aut) {a : Γ.V}
     (ha : φ • a = a) (hdeg : ∀ v, φ • v ≠ v → 3 ≤ Γ.degree v) (v : Γ.V) : φ • v = v := by
   by_contra hv
@@ -353,7 +359,7 @@ theorem IsTree.smul_eq_of_three_le_degree [Finite Γ.V] (h : Γ.IsTree) (φ : Γ
   exact Aut.smul_src_eq_of_smul_tgt_eq h.isAcyclic φ hef (hes.trans hfs.symm) (key e hes her)
     (key f hfs hfr)
 
-/-- **Rigidity of automorphisms of finite trees.** In a tree with finitely many vertices, an
+/-- *Rigidity of automorphisms of finite trees.* In a tree with finitely many vertices, an
 automorphism fixing a vertex is the identity, provided every vertex it moves has degree at least
 three. -/
 theorem IsTree.eq_one_of_three_le_degree [Finite Γ.V] (h : Γ.IsTree) (φ : Γ.Aut) {a : Γ.V}

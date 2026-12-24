@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Combinatorics.Digraph.Hamiltonian.Basic
 public import TauCeti.Combinatorics.Digraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tournaments and their spanning paths
 
 A tournament is a digraph with exactly one arc between any two distinct vertices and no loops
-(J. W. Moon, *Topics on Tournaments*, 1968, §1). Its adjacency relation is asymmetric
-(`Std.Asymm`) and trichotomous (`Std.Trichotomous`).
+(J. W. Moon, _Topics on Tournaments_, 1968, §1). Its adjacency relation is asymmetric
+({name}`Std.Asymm`) and trichotomous ({name}`Std.Trichotomous`).
 
-The main result is Rédei's theorem in its existence form: every tournament on a finite vertex
-type has a spanning path (L. Rédei, 1934; Moon, §9; R. Diestel, *Graph Theory*, sixth edition,
-2025, Chapter 10, Exercise 1). The proof is the classical induction, which inserts each vertex
-into a spanning path of the vertices before it, in the form of `Digraph.exists_isSpanningPath`.
+The main result is Rédei's theorem in its existence form: every tournament on a finite vertex type
+has a spanning path (L. Rédei, 1934; Moon, §9; R. Diestel, _Graph Theory_, sixth edition, 2025,
+Chapter 10, Exercise 1). The proof is the classical induction, which inserts each vertex into a
+spanning path of the vertices before it, in the form of {name}`Digraph.exists_isSpanningPath`.
 
 ## Main definitions
 
-* `Digraph.IsTournament`: the digraph has exactly one arc between any two distinct vertices and
-  no loops.
+* {forward}`Digraph.IsTournament`: the digraph has exactly one arc between any two distinct vertices
+  and no loops.
 
 ## Main results
 
-* `Digraph.IsTournament.exists_isSpanningPath`: every tournament on a finite vertex type has a
-  spanning path.
-* `Digraph.isTournament_of_asymm_of_trichotomous`: a digraph with an asymmetric and trichotomous
-  adjacency relation is a tournament.
-* `Digraph.isTournament_iff_forall`: a digraph is a tournament exactly when no two vertices have
-  arcs in both directions and any two distinct vertices have an arc in one direction.
-* `Digraph.IsTournament.adj_or_adj`, `Digraph.IsTournament.adj_iff_not_adj`: between two distinct
-  vertices of a tournament there is an arc in exactly one direction.
+* {forward}`Digraph.IsTournament.exists_isSpanningPath`: every tournament on a finite vertex type
+  has a spanning path.
+* {forward}`Digraph.isTournament_of_asymm_of_trichotomous`: a digraph with an asymmetric and
+  trichotomous adjacency relation is a tournament.
+* {forward}`Digraph.isTournament_iff_forall`: a digraph is a tournament exactly when no two vertices
+  have arcs in both directions and any two distinct vertices have an arc in one direction.
+* {forward}`Digraph.IsTournament.adj_or_adj`, {forward}`Digraph.IsTournament.adj_iff_not_adj`:
+  between two distinct vertices of a tournament there is an arc in exactly one direction.
 -/
 
 public section
@@ -90,7 +93,7 @@ theorem exists_isSpanningPath [Finite W] (hT : T.IsTournament) : ∃ l, T.IsSpan
 end IsTournament
 
 /-- A digraph whose adjacency relation is asymmetric and trichotomous is a tournament, for example
-the digraph of the strict order `<` of a linear order. -/
+the digraph of the strict order $`<` of a linear order. -/
 theorem isTournament_of_asymm_of_trichotomous {T : Digraph W} [Std.Asymm T.Adj]
     [Std.Trichotomous T.Adj] : T.IsTournament :=
   ⟨inferInstance, inferInstance⟩

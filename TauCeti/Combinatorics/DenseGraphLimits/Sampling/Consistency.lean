@@ -9,43 +9,48 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Finite
 public import TauCeti.Combinatorics.SimpleGraph.Maps
 public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 public import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistency of graphon sampling under restriction of labels
 
-Sampling `l` independent points from a graphon and then tossing an independent coin for each
-unordered pair produces a law on `SimpleGraph (Fin l)`. Restricting such a sample to a window of
-`k` labels is the same as running the `k`-point sampling procedure from the start: the window
-reads `k` of the `l` independent points, which are again independent with the same law, and the
-coins outside the window are simply not looked at.
+Sampling $`l` independent points from a graphon and then tossing an independent coin for each
+unordered pair produces a law on {forward_lean}`SimpleGraph (Fin l)`. Restricting such a sample to a
+window of $`k` labels is the same as running the $`k`-point sampling procedure from the start: the
+window reads $`k` of the $`l` independent points, which are again independent with the same law, and
+the coins outside the window are simply not looked at.
 
-The combinatorial half is that the graphs on `Fin l` restricting to a fixed `H` along an
-injection `f` are exactly the graphs whose edges meet the window `⊤.map f` in the image of the
-edges of `H`. Summing the conditional masses over that family collapses the coins outside the
-window, leaving the conditional mass of `H` at the restricted positions. The probabilistic half is
-that restricting an independent family of positions along an injection is measure preserving.
+The combinatorial half is that the graphs on {forward_lean}`Fin l` restricting to a fixed $`H` along
+an injection $`f` are exactly the graphs whose edges meet the window
+{forward_lean}`(⊤ : SimpleGraph (Fin k)).map (f : Fin k ↪ Fin l)` in the image of the edges of $`H`.
+Summing the conditional masses over that family collapses the coins outside the window, leaving the
+conditional mass of $`H` at the restricted positions. The probabilistic half is that restricting an
+independent family of positions along an injection is measure preserving.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.sum_sampleIntegrand_comap_eq` — at fixed positions, the conditional
-  masses of the graphs restricting to `H` sum to the conditional mass of `H` at the restricted
-  positions;
-* `TauCeti.DenseGraphLimits.sum_sampleMass_comap_eq` — the same identity after integrating out
-  the positions;
-* `TauCeti.DenseGraphLimits.sampleGraph_map_comap` — the sampling laws are consistent under
+* {forward}`TauCeti.DenseGraphLimits.sum_sampleIntegrand_comap_eq` — at fixed positions, the
+  conditional masses of the graphs restricting to $`H` sum to the conditional mass of $`H` at the
+  restricted positions;
+* {forward}`TauCeti.DenseGraphLimits.sum_sampleMass_comap_eq` — the same identity after integrating
+  out the positions;
+* {forward}`TauCeti.DenseGraphLimits.sampleGraph_map_comap` — the sampling laws are consistent under
   restriction along every injection of labels.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Section 10.1.
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0,
-  `Graphon/ExchangeableGraphLaw.lean`. The consistency statement follows that source; the proof
-  here is written for Tau Ceti's strict graphon carrier and reduces the combinatorial step to the
-  prescribed-trace mass formula.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/ExchangeableGraphLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/ExchangeableGraphLaw.lean).
+  The consistency statement follows that source; the proof here is written for Tau Ceti's strict
+  graphon carrier and reduces the combinatorial step to the prescribed-trace mass formula.
 -/
 
 public section
@@ -62,9 +67,10 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 variable {k l : ℕ} (W : Graphon Ω μ) (f : Fin k ↪ Fin l) (H : SimpleGraph (Fin k))
 
 open Classical in
-/-- At fixed vertex positions, the conditional masses of the graphs restricting to `H` along `f`
-sum to the conditional mass of `H` at the restricted positions: such a graph is prescribed on the
-window seen by `f` and free outside it, and the free coins contribute `1`. -/
+/-- At fixed vertex positions, the conditional masses of the graphs restricting to {lean}`H` along
+{lean}`f` sum to the conditional mass of {lean}`H` at the restricted positions: such a graph is
+prescribed on the window seen by {lean}`f` and free outside it, and the free coins contribute $`1`.
+-/
 theorem sum_sampleIntegrand_comap_eq (x : Fin l → Ω) :
     ∑ G ∈ Finset.univ.filter (fun G : SimpleGraph (Fin l) => SimpleGraph.comap ⇑f G = H),
         sampleIntegrand W G x = sampleIntegrand W H (x ∘ ⇑f) := by
@@ -96,9 +102,9 @@ theorem sum_sampleIntegrand_comap_eq (x : Fin l → Ω) :
   simp_rw [edgeFactor_map]
 
 open Classical in
-/-- The masses of the graphs restricting to `H` along `f` sum to the mass of `H`: integrating the
-conditional identity over the positions, which the restriction to the window redistributes without
-changing their law. -/
+/-- The masses of the graphs restricting to {lean}`H` along {lean}`f` sum to the mass of {lean}`H`:
+integrating the conditional identity over the positions, which the restriction to the window
+redistributes without changing their law. -/
 theorem sum_sampleMass_comap_eq :
     ∑ G ∈ Finset.univ.filter (fun G : SimpleGraph (Fin l) => SimpleGraph.comap ⇑f G = H),
         sampleMass W G = sampleMass W H := by
@@ -121,8 +127,8 @@ theorem sum_sampleMass_comap_eq :
         rfl
     _ = sampleMass W H := (sampleMass_def W H).symm
 
-/-- **Consistency of graphon sampling.** Restricting a sample on `Fin l` to a window of `k`
-labels has the law of a sample on `Fin k`. -/
+/-- *Consistency of graphon sampling.* Restricting a sample on {lean}`Fin l` to a window of
+{lean}`k` labels has the law of a sample on {lean}`Fin k`. -/
 @[simp]
 theorem sampleGraph_map_comap :
     (sampleGraph W l).map (SimpleGraph.comap ⇑f) = sampleGraph W k := by

@@ -7,13 +7,15 @@ module
 
 public import Mathlib.Combinatorics.Graph.Basic
 
+set_option doc.verso true
+
 /-!
 # The multigraph of a family of edges with given endpoints
 
-Given a set `S` of edges and two endpoint maps `src tgt : S → V`, `Graph.ofEndpoints S src tgt`
-is the multigraph on all of `V` whose edges are the elements of `S`, each joining its two
-endpoints. Loops and parallel edges remain distinct edges, and the orientation of each edge is
-forgotten.
+Given a set $`S` of edges and two endpoint maps $`\operatorname{src}, \operatorname{tgt} : S \to V`,
+{forward}`Graph.ofEndpoints` applied to $`S`, $`\operatorname{src}` and $`\operatorname{tgt}` is the
+multigraph on all of $`V` whose edges are the elements of $`S`, each joining its two endpoints.
+Loops and parallel edges remain distinct edges, and the orientation of each edge is forgotten.
 -/
 
 public section
@@ -22,8 +24,9 @@ namespace Graph
 
 variable {V E : Type*} (S : Set E) (src tgt : S → V)
 
-/-- The multigraph on all vertices whose edges are the elements of `S`, each joining `src e` and
-`tgt e`. Loops and parallel edges remain distinct edges. -/
+/-- The multigraph on all vertices whose edges are the elements of {lean}`S`, each joining
+$`\operatorname{src}(e)` and $`\operatorname{tgt}(e)`. Loops and parallel edges remain distinct
+edges. -/
 def ofEndpoints : Graph V E where
   vertexSet := Set.univ
   edgeSet := S
@@ -42,8 +45,8 @@ theorem vertexSet_ofEndpoints : (ofEndpoints S src tgt).vertexSet = Set.univ := 
 @[simp]
 theorem edgeSet_ofEndpoints : (ofEndpoints S src tgt).edgeSet = S := (rfl)
 
-/-- An edge of `ofEndpoints S src tgt` joins `x` and `y` exactly when it lies in `S` and its two
-endpoints are `x` and `y` in some order. -/
+/-- An edge of {lean}`ofEndpoints S src tgt` joins {lean}`x` and {lean}`y` exactly when it lies in
+{lean}`S` and its two endpoints are {lean}`x` and {lean}`y` in some order. -/
 @[simp]
 theorem ofEndpoints_isLink (e : E) (x y : V) :
     (ofEndpoints S src tgt).IsLink e x y ↔ ∃ he : e ∈ S, s(src ⟨e, he⟩, tgt ⟨e, he⟩) = s(x, y) :=

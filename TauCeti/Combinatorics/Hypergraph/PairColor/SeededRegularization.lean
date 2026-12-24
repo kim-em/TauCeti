@@ -12,15 +12,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Combinatorics.Regularity.Partition.Equitabilise
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equitable pair-color regularity preserving a seed
 
 A pair-color system can be regularized by refining any prescribed equitable vertex partition
 exactly. The irregular ordered pairs of distinct cells then have total vertex mass at most
-`ε |V|²`, with a bound on the number of cells depending only on `ε` and the initial number of
-cells. This allows repeated regularization of a lower skeleton without forgetting its earlier
-vertex cells.
+$`\varepsilon |V|^2`, with a bound on the number of cells depending only on $`\varepsilon` and the
+initial number of cells. This allows repeated regularization of a lower skeleton without forgetting
+its earlier vertex cells.
 
 The energy increment cuts cells along irregularity witnesses, then equitabilises within each
 old cell rather than across the host. The resulting partition remains an exact refinement.
@@ -28,26 +31,27 @@ The moved-point bound for this cellwise rebalancing controls the loss of pair-co
 
 ## Main definitions
 
-* `TauCeti.equitablePairColorRegularityBound`: the bound on the number of parts, shared by the
-  seeded and unseeded equitable regularity lemmas.
+* {forward}`TauCeti.equitablePairColorRegularityBound`: the bound on the number of parts, shared by
+  the seeded and unseeded equitable regularity lemmas.
 
 ## Main results
 
-* `PairColorSystem.exists_refining_equipartition_energy_add_lt`: an equitable energy increment
-  preserving the old cells.
-* `PairColorSystem.exists_refining_equipartition_sum_irregularPairs_le`: equitable regularity
-  refining a given equipartition.
+* {forward (full := TauCeti.PairColorSystem.exists_refining_equipartition_energy_add_lt)}`PairColorSystem.exists_refining_equipartition_energy_add_lt`:
+  an equitable energy increment preserving the old cells.
+* {forward (full := TauCeti.PairColorSystem.exists_refining_equipartition_sum_irregularPairs_le)}`PairColorSystem.exists_refining_equipartition_sum_irregularPairs_le`:
+  equitable regularity refining a given equipartition.
 
 ## References
 
-* E. Szemerédi, *Regular partitions of graphs* (1978).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* E. Szemerédi, _Regular partitions of graphs_ (1978).
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 
 The induction adapts the original unseeded equitable pair-color energy argument from
-`TauCeti.Combinatorics.Hypergraph.PairColor.EquitableRegularization`, with cellwise rebalancing.
-That argument follows Y. Dillies and B. Mehta, *Formalising Szemerédi's Regularity Lemma in Lean*,
-ITP 2022, and Mathlib's `szemeredi_regularity`.
+{module -checked}`TauCeti.Combinatorics.Hypergraph.PairColor.EquitableRegularization`, with cellwise
+rebalancing. That argument follows Y. Dillies and B. Mehta, _Formalising Szemerédi's Regularity
+Lemma in Lean_, ITP 2022, and Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma")}`szemeredi_regularity`.
 -/
 
 public section
@@ -57,13 +61,13 @@ open Finset Finpartition
 namespace TauCeti
 
 /-- The bound on the number of parts in the equitable regularity lemma for pair-color systems,
-asking for at least `l` parts. Each round of the energy increment replaces a number `k` of parts
-by `⌈8 / ε⁵⌉ * (k * 4 ^ k ^ 2)`, and `⌊2 / ε⁵⌋ + 1` rounds suffice, starting from `max l 1`
-parts. -/
+asking for at least {lean}`l` parts. Each round of the energy increment replaces a number $`k` of
+parts by $`\lceil8 / \varepsilon^5\rceil \cdot (k \cdot 4^{k^2})`, and
+$`\lfloor2 / \varepsilon^5\rfloor + 1` rounds suffice, starting from {lean}`max l 1` parts. -/
 noncomputable def equitablePairColorRegularityBound (ε : ℝ) (l : ℕ) : ℕ :=
   (fun k ↦ ⌈8 / ε ^ 5⌉₊ * (k * 4 ^ k ^ 2))^[⌊2 / ε ^ 5⌋₊ + 1] (max l 1)
 
-/-- Unfolding lemma for `TauCeti.equitablePairColorRegularityBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.equitablePairColorRegularityBound`. -/
 theorem equitablePairColorRegularityBound_def (ε : ℝ) (l : ℕ) :
     equitablePairColorRegularityBound ε l =
       (fun k ↦ ⌈8 / ε ^ 5⌉₊ * (k * 4 ^ k ^ 2))^[⌊2 / ε ^ 5⌋₊ + 1] (max l 1) :=
@@ -82,7 +86,8 @@ theorem le_ceil_mul_mul_four_pow_sq {ε : ℝ} (hε : 0 < ε) (k : ℕ) :
     _ ≤ ⌈8 / ε ^ 5⌉₊ * (k * 4 ^ k ^ 2) :=
       Nat.le_mul_of_pos_left _ (Nat.ceil_pos.2 (by positivity))
 
-/-- Seeded equitable pair-color regularity does not decrease the number of parts when `0 < ε`. -/
+/-- Seeded equitable pair-color regularity does not decrease the number of parts when
+$`0 < \varepsilon`. -/
 theorem le_equitablePairColorRegularityBound {ε : ℝ} (hε : 0 < ε) (l : ℕ) :
     l ≤ equitablePairColorRegularityBound ε l := by
   rw [equitablePairColorRegularityBound_def]
@@ -93,10 +98,11 @@ namespace PairColorSystem
 
 variable {κ V : Type*} [Fintype V] [DecidableEq V] (S : PairColorSystem κ V)
 
-/-- **Equitable energy increment preserving the seed.** If the irregular pairs of an
-equipartition `P` cover more than `ε |V|²` ordered pairs, splitting each cell into `a` cells
-raises the energy by more than `ε⁵ / 2`, provided the host is large enough and
-`8 (#P.parts * 4 ^ #P.parts²) ≤ ε⁵ (a * #P.parts)`. -/
+/-- *Equitable energy increment preserving the seed.* If the irregular pairs of an equipartition
+{lean}`P` cover more than $`\varepsilon |V|^2` ordered pairs, splitting each cell into {lean}`a`
+cells raises the energy by more than $`\varepsilon^5 / 2`, provided the host is large enough and
+$`8 \left(\#\operatorname{parts}(P) \cdot 4^{(\#\operatorname{parts}(P))^2}\right) \le \varepsilon^5 \left(a \cdot \#\operatorname{parts}(P)\right)`.
+-/
 theorem exists_refining_equipartition_energy_add_lt [Fintype κ]
     (P : Finpartition (univ : Finset V)) (hP : P.IsEquipartition) {ε : ℝ} (hε : 0 < ε)
     (hbad : ε * (Fintype.card V : ℝ) ^ 2 <
@@ -154,8 +160,8 @@ theorem exists_refining_equipartition_energy_add_lt [Fintype κ]
       mul_le_mul_of_nonneg_left hden (pow_nonneg hε.le 5)]
   exact ⟨Q, hQP, hQ, hQcard, by linarith⟩
 
-/-- Run equitable energy increments below `P₀`. Unless the irregular mass is small, the
-energy after `j` rounds is at least `j ε⁵ / 2`. -/
+/-- Run equitable energy increments below {lean}`P₀`. Unless the irregular mass is small, the
+energy after {lean}`j` rounds is at least $`j \varepsilon^5 / 2`. -/
 private theorem exists_refining_equipartition_iterate [Fintype κ]
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition)
     {ε : ℝ} (hε : 0 < ε) (j : ℕ)
@@ -197,9 +203,9 @@ private theorem exists_refining_equipartition_iterate [Fintype κ]
     push_cast
     linarith
 
-/-- **Equitable pair-color regularity refining a seed.** Every equipartition `P₀` has an exact
-equitable refinement with at most `equitablePairColorRegularityBound ε #P₀.parts` cells whose
-irregular distinct-cell pairs cover at most `ε |V|²` ordered vertex pairs. -/
+/-- *Equitable pair-color regularity refining a seed.* Every equipartition {lean}`P₀` has an exact
+equitable refinement with at most {lean}`equitablePairColorRegularityBound ε #P₀.parts` cells whose
+irregular distinct-cell pairs cover at most $`\varepsilon |V|^2` ordered vertex pairs. -/
 theorem exists_refining_equipartition_sum_irregularPairs_le [Finite κ]
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition) {ε : ℝ} (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset V), P ≤ P₀ ∧ P.IsEquipartition ∧

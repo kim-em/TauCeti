@@ -12,14 +12,17 @@ public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.Field.Rat
 import TauCeti.Data.Finset.Basic
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of coherent pair colors
 
-`pairColorDensity S c s t` is the proportion of ordered distinct pairs in `s ×ˢ t` with
-color `c`. The denominator excludes the diagonal even when the cells overlap. An empty
-support has density zero; consequently the palette densities sum to one only when there
-is at least one distinct pair. Reversing the cells reverses the palette color.
+{forward_lean (ns := TauCeti)}`pairColorDensity S c s t` is the proportion of ordered distinct pairs
+in {forward_lean}`s ×ˢ t` with color $`c`. The denominator excludes the diagonal even when the cells
+overlap. An empty support has density zero; consequently the palette densities sum to one only when
+there is at least one distinct pair. Reversing the cells reverses the palette color.
 
 These densities supply the pair factors in predictions for colored hypergraph counts.
 -/
@@ -65,8 +68,8 @@ theorem pairColorDensity_mul_card_support [DecidableEq κ] [DecidableEq V]
     simp [pairColorDensity_def, h, hc]
   · rw [pairColorDensity_def, div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr h)]
 
-/-- For disjoint sets, every pair in `s ×ˢ t` is a distinct pair, so the density times
-`#s * #t` is the color count. -/
+/-- For disjoint sets, every pair in {lean}`s ×ˢ t` is a distinct pair, so the density times
+{lean}`#s * #t` is the color count. -/
 theorem pairColorDensity_mul_card_of_disjoint [DecidableEq κ] (S : PairColorSystem κ V) (c : κ)
     {s t : Finset V} (hst : Disjoint s t) :
     pairColorDensity S c s t * (#s * #t) =

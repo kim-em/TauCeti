@@ -9,48 +9,55 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Electrical networks given by conductances
 
-An electrical network on a vertex type `V` is a symmetric nonnegative conductance function
-`c : V → V → ℝ`. The pairs of distinct vertices with positive conductance are the edges of the
-network; a positive value `c x x` is a loop at `x`, and parallel edges are not modelled separately,
-their conductances adding up to one value of `c`. This is the setting in which reversible random
-walks on finite graphs and electrical networks are two descriptions of the same object: the walk
-steps from `x` to `y` with probability `c x y / c x`, where `c x = ∑ y, c x y` is the weight of
-`x` (see `TauCeti.Combinatorics.ElectricalNetwork.RandomWalk`).
+An electrical network on a vertex type $`V` is a symmetric nonnegative conductance function
+$`c : V \to V \to \mathbb{R}`. The pairs of distinct vertices with positive conductance are the
+edges of the network; a positive value $`c(x, x)` is a loop at $`x`, and parallel edges are not
+modelled separately, their conductances adding up to one value of $`c`. This is the setting in which
+reversible random walks on finite graphs and electrical networks are two descriptions of the same
+object: the walk steps from $`x` to $`y` with probability $`c(x, y) / c(x)`, where
+$`c(x) = \sum_y c(x, y)` is the weight of $`x` (see
+{module -checked}`TauCeti.Combinatorics.ElectricalNetwork.RandomWalk`).
 
-The edge-indexed `TauCeti.ResistorNetwork` describes a network by a family of resistors with
-positive resistances, which may be parallel. Here a network is determined by its conductance
-function alone, which is what the random walk and the voltage problem depend on.
+The edge-indexed
+{name (scope := "TauCeti.Combinatorics.ResistorNetwork.Basic")}`TauCeti.ResistorNetwork` describes a
+network by a family of resistors with positive resistances, which may be parallel. Here a network is
+determined by its conductance function alone, which is what the random walk and the voltage problem
+depend on.
 
 ## Main definitions
 
-* `TauCeti.ElectricalNetwork`: a symmetric nonnegative conductance function.
-* `TauCeti.ElectricalNetwork.weight`: the weight `c x = ∑ y, c x y` of a vertex, counting a loop
-  once.
-* `TauCeti.ElectricalNetwork.totalWeight`: the total weight `c_G = ∑ x, c x`.
-* `TauCeti.ElectricalNetwork.graph`: the simple graph whose edges join distinct vertices of
+* {forward}`TauCeti.ElectricalNetwork`: a symmetric nonnegative conductance function.
+* {forward}`TauCeti.ElectricalNetwork.weight`: the weight $`c(x) = \sum_y c(x, y)` of a vertex,
+  counting a loop once.
+* {forward}`TauCeti.ElectricalNetwork.totalWeight`: the total weight $`c_G = \sum_x c(x)`.
+* {forward}`TauCeti.ElectricalNetwork.graph`: the simple graph whose edges join distinct vertices of
   positive conductance; the network is connected when this graph is.
-* `TauCeti.ElectricalNetwork.edgeCond`: the conductance of an unordered pair of vertices.
-* `TauCeti.ElectricalNetwork.reweight`: scale conductances by factors on unordered pairs.
-* `SimpleGraph.unitNetwork`: the electrical network of a simple graph with unit conductances.
+* {forward}`TauCeti.ElectricalNetwork.edgeCond`: the conductance of an unordered pair of vertices.
+* {forward}`TauCeti.ElectricalNetwork.reweight`: scale conductances by factors on unordered pairs.
+* {forward}`SimpleGraph.unitNetwork`: the electrical network of a simple graph with unit
+  conductances.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.weight_eq_zero_iff`: a vertex has weight zero exactly when it carries
-  no edge and no loop.
-* `TauCeti.ElectricalNetwork.weight_pos_of_preconnected`: on a preconnected, in particular on a
-  connected, network with at least two vertices every weight is positive.
-* `SimpleGraph.graph_unitNetwork` and `SimpleGraph.weight_unitNetwork`: the graph of the unit
-  network of `G` is `G`, and the weight of a vertex is its degree.
+* {forward}`TauCeti.ElectricalNetwork.weight_eq_zero_iff`: a vertex has weight zero exactly when it
+  carries no edge and no loop.
+* {forward}`TauCeti.ElectricalNetwork.weight_pos_of_preconnected`: on a preconnected, in particular
+  on a connected, network with at least two vertices every weight is positive.
+* {forward}`SimpleGraph.graph_unitNetwork` and {forward}`SimpleGraph.weight_unitNetwork`: the graph
+  of the unit network of $`G` is $`G`, and the weight of a vertex is its degree.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, §9.1.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.1.
 -/
 
@@ -61,9 +68,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- An electrical network on the vertex type `V`: a conductance `cond x y` for every two
-vertices, symmetric and nonnegative. Distinct vertices with positive conductance are joined by an
-edge, and `0 < cond x x` is a loop at `x`. -/
+/-- An electrical network on the vertex type {lean}`V`: a conductance {forward_lean}`cond x y` for
+every two vertices, symmetric and nonnegative. Distinct vertices with positive conductance are
+joined by an edge, and $`0 < \operatorname{cond}(x, x)` is a loop at $`x`. -/
 @[ext]
 structure ElectricalNetwork (V : Type*) where
   /-- The conductance between two vertices. -/
@@ -98,13 +105,13 @@ theorem reachable_of_cond_pos {x y : V} (h : 0 < N.cond x y) : N.graph.Reachable
   · rfl
   · exact (N.graph_adj.2 ⟨hne, h⟩).reachable
 
-/-- Distinct nonadjacent vertices have conductance `0`. -/
+/-- Distinct nonadjacent vertices have conductance $`0`. -/
 theorem cond_eq_zero_of_not_adj {x y : V} (hxy : x ≠ y) (h : ¬N.graph.Adj x y) :
     N.cond x y = 0 :=
   (N.nonneg x y).antisymm' (not_lt.1 fun hc => h (N.graph_adj.2 ⟨hxy, hc⟩))
 
-/-- Raising conductances keeps every edge: if each conductance of `N` is at most that of `N'`,
-the graph of `N` is a subgraph of the graph of `N'`. -/
+/-- Raising conductances keeps every edge: if each conductance of {lean}`N` is at most that of
+{lean}`N'`, the graph of {lean}`N` is a subgraph of the graph of {lean}`N'`. -/
 theorem graph_le_of_cond_le {N N' : ElectricalNetwork V} (h : ∀ x y, N.cond x y ≤ N'.cond x y) :
     N.graph ≤ N'.graph := fun x y hxy =>
   N'.graph_adj.2 ⟨(N.graph_adj.1 hxy).1, (N.graph_adj.1 hxy).2.trans_le (h x y)⟩
@@ -113,7 +120,7 @@ theorem graph_le_of_cond_le {N N' : ElectricalNetwork V} (h : ∀ x y, N.cond x 
 def edgeCond : Sym2 V → ℝ :=
   Sym2.lift ⟨N.cond, N.symm⟩
 
-/-- The conductance of the unordered pair `s(x, y)` is `cond x y`. -/
+/-- The conductance of the unordered pair $`s(x, y)` is {forward_lean}`cond x y`. -/
 @[simp]
 theorem edgeCond_mk (x y : V) : N.edgeCond s(x, y) = N.cond x y :=
   Sym2.lift_mk _ x y
@@ -128,14 +135,14 @@ theorem edgeCond_pos_of_mem_edgeSet {e : Sym2 V} (h : e ∈ N.graph.edgeSet) : 0
   induction e with
   | _ x y => simpa using N.cond_pos_of_adj (N.graph.mem_edgeSet.1 h)
 
-/-- Multiply each conductance of `N` by the nonnegative factor `w` on its unordered pair
+/-- Multiply each conductance of {lean}`N` by the nonnegative factor {lean}`w` on its unordered pair
 of endpoints, including loops. -/
 def reweight (N : ElectricalNetwork V) (w : Sym2 V → ℝ≥0) : ElectricalNetwork V where
   cond x y := (w s(x, y) : ℝ) * N.cond x y
   symm x y := congrArg₂ (· * ·) (congrArg (fun p => (w p : ℝ)) Sym2.eq_swap) (N.symm x y)
   nonneg x y := mul_nonneg (w s(x, y)).coe_nonneg (N.nonneg x y)
 
-/-- The conductance of `N.reweight w` is the original conductance scaled by the factor
+/-- The conductance of {lean}`N.reweight w` is the original conductance scaled by the factor
 for its unordered pair. -/
 @[simp]
 theorem reweight_cond (N : ElectricalNetwork V) (w : Sym2 V → ℝ≥0) (x y : V) :
@@ -157,12 +164,13 @@ theorem graph_reweight_le (N : ElectricalNetwork V) (w : Sym2 V → ℝ≥0) :
 
 variable [Fintype V]
 
-/-- The weight `c x = ∑ y, c x y` of a vertex, in which a loop at `x` is counted once. -/
+/-- The weight $`c(x) = \sum_y c(x, y)` of a vertex, in which a loop at {lean}`x` is counted once.
+-/
 def weight (x : V) : ℝ :=
   ∑ y, N.cond x y
 
-/-- The total weight `c_G = ∑ x, c x = ∑ x, ∑ y, c x y` of a network. On a network without loops
-it is twice the sum of the conductances of the edges. -/
+/-- The total weight $`c_G = \sum_x c(x) = \sum_x \sum_y c(x, y)` of a network. On a network without
+loops it is twice the sum of the conductances of the edges. -/
 def totalWeight : ℝ :=
   ∑ x, N.weight x
 
@@ -183,7 +191,7 @@ theorem weight_nonneg (x : V) : 0 ≤ N.weight x :=
 theorem totalWeight_nonneg : 0 ≤ N.totalWeight :=
   Finset.sum_nonneg fun x _ => N.weight_nonneg x
 
-/-- Every conductance at `x` is at most the weight of `x`. -/
+/-- Every conductance at {lean}`x` is at most the weight of {lean}`x`. -/
 theorem cond_le_weight (x y : V) : N.cond x y ≤ N.weight x :=
   Finset.single_le_sum (fun z _ => N.nonneg x z) (Finset.mem_univ y)
 
@@ -231,18 +239,18 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The electrical network of a simple graph with unit conductances: the conductance between `x`
-and `y` is `1` when they are adjacent and `0` otherwise. -/
+/-- The electrical network of a simple graph with unit conductances: the conductance between $`x`
+and $`y` is $`1` when they are adjacent and $`0` otherwise. -/
 def unitNetwork : TauCeti.ElectricalNetwork V where
   cond x y := if G.Adj x y then 1 else 0
   symm x y := by simp only [G.adj_comm]
   nonneg x y := by split_ifs <;> norm_num
 
-/-- The conductance of the unit network is `1` on the edges of the graph and `0` elsewhere. -/
+/-- The conductance of the unit network is $`1` on the edges of the graph and $`0` elsewhere. -/
 @[simp]
 theorem unitNetwork_cond (x y : V) : G.unitNetwork.cond x y = if G.Adj x y then 1 else 0 := (rfl)
 
-/-- The graph of the unit network of `G` is `G`. -/
+/-- The graph of the unit network of {lean}`G` is {lean}`G`. -/
 @[simp]
 theorem graph_unitNetwork : G.unitNetwork.graph = G := by
   ext x y
@@ -253,7 +261,7 @@ theorem graph_unitNetwork : G.unitNetwork.graph = G := by
 
 variable [Fintype V]
 
-/-- The weight of a vertex in the unit network of `G` is its degree in `G`. -/
+/-- The weight of a vertex in the unit network of {lean}`G` is its degree in {lean}`G`. -/
 @[simp]
 theorem weight_unitNetwork (x : V) : G.unitNetwork.weight x = G.degree x := by
   simp [TauCeti.ElectricalNetwork.weight_def, sum_ite, sum_const,

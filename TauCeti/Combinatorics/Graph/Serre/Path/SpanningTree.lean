@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Path.Group
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 
+set_option doc.verso true
+
 /-!
 # Based tree loops in reduced path groups
 
@@ -20,12 +22,12 @@ based through the tree is conjugated by a change of spanning tree, so the normal
 family of based closed paths does not depend on the tree.
 
 The comparison with spanning-tree presentations and free groups is developed in
-`TauCeti.GroupTheory.GraphOfGroups.PathGroup`.
+{module -checked}`TauCeti.GroupTheory.GraphOfGroups.PathGroup`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {Γ : SerreGraph.{u, w}} (T : Γ.SpanningTree) (v : Γ.V)
 
 noncomputable section
 
-/-- Base a path at `v` by adjoining the tree paths to its endpoints. -/
+/-- Base a path at {lean}`v` by adjoining the tree paths to its endpoints. -/
 def basedPath {a b : Γ.V} (p : Γ.Path a b) : PathGroup Γ v :=
   PathGroup.ofPath (((T.path v a).comp p).comp (T.path b v))
 
@@ -74,7 +76,8 @@ theorem basedPath_def {a b : Γ.V} (p : Γ.Path a b) :
 /-- The based tree loop through a dart. -/
 def loop (e : Γ.E) : PathGroup Γ v := T.basedPath v (Γ.dart e).toPath
 
-/-- The loop through `e` follows the tree out and back, retaining the direction of `e`. -/
+/-- The loop through {lean}`e` follows the tree out and back, retaining the direction of {lean}`e`.
+-/
 theorem loop_def (e : Γ.E) :
     T.loop v e = PathGroup.ofPath
       (((T.path v (Γ.src e)).cons (Γ.dart e)).comp (T.path (Γ.tgt e) v)) := (rfl)
@@ -90,7 +93,7 @@ theorem loop_def (e : Γ.E) :
   simpa only [Quiver.Path.reverse_toPath, basedPath_toPath, Γ.reverse_val, Γ.dart_val] using
     T.basedPath_reverse v (Γ.dart e).toPath
 
-/-- A path contained in the tree is trivial after basing it at `v`. -/
+/-- A path contained in the tree is trivial after basing it at {lean}`v`. -/
 theorem basedPath_eq_one {a b : Γ.V} (p : Γ.Path a b)
     (hp : ∀ e ∈ Path.darts Γ p, e ∈ T.darts) : T.basedPath v p = 1 := by
   apply PathGroup.ext
@@ -124,9 +127,9 @@ theorem ofPath_eq_prod_loop (p : Γ.Path v v) :
     PathGroup.ofPath p = ((Path.darts Γ p).map (T.loop v)).prod := by
   rw [← T.basedPath_self, basedPath_eq_prod_loop]
 
-/-- Change of spanning tree: the tree loop of a dart relative to `T'` is the product of the tree
-loops relative to `T` of the darts on the `T'`-path to its source, of the dart itself, and of
-the darts on the `T'`-path back from its target. -/
+/-- Change of spanning tree: the tree loop of a dart relative to {lean}`T'` is the product of the
+tree loops relative to {lean}`T` of the darts on the {lean}`T'`-path to its source, of the dart
+itself, and of the darts on the {lean}`T'`-path back from its target. -/
 theorem loop_eq_prod_loop (T' : Γ.SpanningTree) (e : Γ.E) :
     T'.loop v e = ((Path.darts Γ (T'.path v (Γ.src e))).map (T.loop v)).prod * T.loop v e *
       ((Path.darts Γ (T'.path (Γ.tgt e) v)).map (T.loop v)).prod := by
@@ -138,8 +141,8 @@ theorem basedPath_eq_ofPath_comp_comp_reverse {a : Γ.V} (p : Γ.Path a a) :
     T.basedPath v p = PathGroup.ofPath (((T.path v a).comp p).comp (T.path v a).reverse) := by
   rw [basedPath_def, reverse_path]
 
-/-- The normal closure of a family of closed paths based at `v` through a spanning tree does not
-depend on the spanning tree. -/
+/-- The normal closure of a family of closed paths based at {lean}`v` through a spanning tree does
+not depend on the spanning tree. -/
 theorem normalClosure_range_basedPath (T' : Γ.SpanningTree) {ι : Sort*} {a : ι → Γ.V}
     (p : ∀ i, Γ.Path (a i) (a i)) :
     Subgroup.normalClosure (Set.range fun i => T.basedPath v (p i)) =

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Combinatorics.Hypergraph.Complex.TwoComplex.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling finite two-complexes
 
-A bijection of vertices transports the edges and triangles of a `TwoComplex`, including
-isolated vertices. Relabelling respects identities and composition and preserves the complete
-complex. The induced equivalences of edge and triangle types, and the corresponding sum
-formulas, allow edge costs and triangle defects to be reindexed without choosing orientations.
+A bijection of vertices transports the edges and triangles of a
+{forward_lean (ns := TauCeti.TwoComplex)}`TwoComplex`, including isolated vertices. Relabelling
+respects identities and composition and preserves the complete complex. The induced equivalences of
+edge and triangle types, and the corresponding sum formulas, allow edge costs and triangle defects
+to be reindexed without choosing orientations.
 -/
 
 public section

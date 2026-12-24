@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.Matching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism invariance of matchings
 
 A multigraph isomorphism transports sets of actual edges by its edge equivalence. This transport
 preserves and reflects matchings and perfect matchings, carries the endpoints of the selected edges
-to the endpoints of their images, and restricts to an isomorphism `Graph.Iso.matchingSubgraph`
-between the subgraphs of selected edges. Edge identities are part of the isomorphism, so parallel
-edges and loops are treated exactly as in the original graph.
+to the endpoints of their images, and restricts to an isomorphism
+{forward}`Graph.Iso.matchingSubgraph` between the subgraphs of selected edges. Edge identities are
+part of the isomorphism, so parallel edges and loops are treated exactly as in the original graph.
 
 Proper edge-colourings are colourings of the line graph, so they are transported by
-`SimpleGraph.coloringCongr` applied to `Graph.Iso.lineGraph`.
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex")}`SimpleGraph.coloringCongr`
+applied to {name (scope := "TauCeti.Combinatorics.Graph.LineGraph")}`Graph.Iso.lineGraph`.
 -/
 
 public section
@@ -128,7 +132,7 @@ def matchingSubgraph (f : Iso G H) (M : Set E(G)) :
     · rintro ⟨-, -, h⟩
       exact ⟨(f.edgeEquiv _).property, ⟨_, heM, rfl⟩, hlink.2 h⟩
 
-/-- The vertex equivalence of `Graph.Iso.matchingSubgraph` is the vertex equivalence of the
+/-- The vertex equivalence of {name}`Graph.Iso.matchingSubgraph` is the vertex equivalence of the
 ambient isomorphism. -/
 @[simp]
 theorem coe_matchingSubgraph_vertexEquiv_apply (f : Iso G H) (M : Set E(G))
@@ -137,7 +141,7 @@ theorem coe_matchingSubgraph_vertexEquiv_apply (f : Iso G H) (M : Set E(G))
       f.vertexEquiv ⟨x, (G.matchingSubgraph_le M).vertexSet_mono x.property⟩ :=
   (rfl)
 
-/-- The inverse vertex equivalence of `Graph.Iso.matchingSubgraph` is the inverse vertex
+/-- The inverse vertex equivalence of {name}`Graph.Iso.matchingSubgraph` is the inverse vertex
 equivalence of the ambient isomorphism. -/
 @[simp]
 theorem coe_matchingSubgraph_vertexEquiv_symm_apply (f : Iso G H) (M : Set E(G))
@@ -146,8 +150,8 @@ theorem coe_matchingSubgraph_vertexEquiv_symm_apply (f : Iso G H) (M : Set E(G))
       f.vertexEquiv.symm ⟨y, (H.matchingSubgraph_le _).vertexSet_mono y.property⟩ :=
   (rfl)
 
-/-- The edge equivalence of `Graph.Iso.matchingSubgraph` is the edge equivalence of the ambient
-isomorphism. -/
+/-- The edge equivalence of {name}`Graph.Iso.matchingSubgraph` is the edge equivalence of the
+ambient isomorphism. -/
 @[simp]
 theorem coe_matchingSubgraph_edgeEquiv_apply (f : Iso G H) (M : Set E(G))
     (e : E(G.matchingSubgraph M)) :
@@ -155,8 +159,8 @@ theorem coe_matchingSubgraph_edgeEquiv_apply (f : Iso G H) (M : Set E(G))
       f.edgeEquiv ⟨e, (G.matchingSubgraph_le M).edgeSet_mono e.property⟩ :=
   (rfl)
 
-/-- The inverse edge equivalence of `Graph.Iso.matchingSubgraph` is the inverse edge equivalence
-of the ambient isomorphism. -/
+/-- The inverse edge equivalence of {name}`Graph.Iso.matchingSubgraph` is the inverse edge
+equivalence of the ambient isomorphism. -/
 @[simp]
 theorem coe_matchingSubgraph_edgeEquiv_symm_apply (f : Iso G H) (M : Set E(G))
     (e : E(H.matchingSubgraph (f.edgeEquiv '' M))) :

@@ -8,51 +8,56 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 public import TauCeti.Combinatorics.Network.Walk
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multigraph walks as directed walks of the bidirected arrow family
 
-The *bidirected arrow family* `Graph.BidirectedHom G` of a multigraph `G : Graph α β` lives on its
-actual vertices `V(G)`: the arrows from `x` to `y` are the edges `e` with `G.IsLink e x y`. A
-nonloop edge therefore gives one arrow in each direction, a loop gives a single loop arrow, and
-parallel edges give distinct parallel arrows. Directed walks along this family
-(`TauCeti.ArrowWalk`) are the objects on which the network theory runs: flows, residual
-reachability, and the directed forms of Menger's theorem.
+The _bidirected arrow family_ {forward_lean}`Graph.BidirectedHom G` of a multigraph
+{forward_lean}`(G : Graph α β)` lives on its actual vertices $`V(G)`: the arrows from $`x` to $`y`
+are the edges $`e` with {forward_lean}`Graph.IsLink G e x y`. A nonloop edge therefore gives one
+arrow in each direction, a loop gives a single loop arrow, and parallel edges give distinct parallel
+arrows. Directed walks along this family ({name}`TauCeti.ArrowWalk`) are the objects on which the
+network theory runs: flows, residual reachability, and the directed forms of Menger's theorem.
 
-This file identifies the edge-labelled walks of `G` between actual vertices with the directed
-walks of its bidirected arrow family (`Graph.Walk.bidirectedEquiv`). The identification preserves
+This file identifies the edge-labelled walks of $`G` between actual vertices with the directed walks
+of its bidirected arrow family ({forward}`Graph.Walk.bidirectedEquiv`). The identification preserves
 the length, the vertex sequence, and the edge sequence, hence paths. A directed cycle of the
 bidirected family corresponds to an undirected cycle exactly when it traverses no edge twice: the
-directed cycle `x → y → x` using the two opposite arrows of a single edge is not an undirected
-cycle. In particular, reachability in `G` is reachability along the bidirected arrow family, and
-reachability after deleting a set of vertices of `G` is reachability avoiding that set.
+directed cycle $`x \to y \to x` using the two opposite arrows of a single edge is not an undirected
+cycle. In particular, reachability in $`G` is reachability along the bidirected arrow family, and
+reachability after deleting a set of vertices of $`G` is reachability avoiding that set.
 
 ## Main definitions
 
-* `Graph.BidirectedHom G`: the bidirected arrow family of `G`, on its actual vertices.
-* `Graph.Walk.toBidirected`: a walk of `G` from an actual vertex as a directed walk.
-* `TauCeti.ArrowWalk.toGraphWalk`: a directed walk of the bidirected family as a walk of `G`.
-* `Graph.Walk.bidirectedEquiv`: these maps are inverse equivalences.
+* {forward_lean}`Graph.BidirectedHom G`: the bidirected arrow family of $`G`, on its actual
+  vertices.
+* {forward}`Graph.Walk.toBidirected`: a walk of $`G` from an actual vertex as a directed walk.
+* {forward}`TauCeti.ArrowWalk.toGraphWalk`: a directed walk of the bidirected family as a walk of
+  $`G`.
+* {forward}`Graph.Walk.bidirectedEquiv`: these maps are inverse equivalences.
 
 ## Main results
 
-* `Graph.Walk.vertices_toBidirected` and `Graph.Walk.edges_toBidirected`: the identification
-  preserves vertex and edge sequences.
-* `Graph.Walk.isPath_toBidirected_iff`: it preserves and reflects paths.
-* `Graph.Walk.IsTrail.nodup_arrows_toBidirected` and `Graph.Walk.disjoint_arrows_toBidirected`:
-  trails give directed walks with no repeated arrow, and walks with no common edge give directed
-  walks with no common arrow.
-* `TauCeti.ArrowWalk.mem_support_toGraphWalk_iff`: the points on the walk of a directed walk are
-  the vertices it visits.
-* `Graph.Walk.isCycle_iff_isCycle_toBidirected_and_isTrail`: an undirected cycle is a directed
-  cycle that is a trail.
-* `Graph.reachable_iff_nonempty_arrowWalk`: reachability between actual vertices is reachability
-  along the bidirected arrow family.
-* `Graph.reachableAvoiding_bidirectedHom_iff`: reachability after deleting a set of vertices is
-  reachability along the bidirected arrow family avoiding that set.
-* `Graph.reachableWithout_bidirectedHom_iff`: reachability after deleting a set of edges is
+* {forward}`Graph.Walk.vertices_toBidirected` and {forward}`Graph.Walk.edges_toBidirected`: the
+  identification preserves vertex and edge sequences.
+* {forward}`Graph.Walk.isPath_toBidirected_iff`: it preserves and reflects paths.
+* {forward}`Graph.Walk.IsTrail.nodup_arrows_toBidirected` and
+  {forward}`Graph.Walk.disjoint_arrows_toBidirected`: trails give directed walks with no repeated
+  arrow, and walks with no common edge give directed walks with no common arrow.
+* {forward}`TauCeti.ArrowWalk.mem_support_toGraphWalk_iff`: the points on the walk of a directed
+  walk are the vertices it visits.
+* {forward}`Graph.Walk.isCycle_iff_isCycle_toBidirected_and_isTrail`: an undirected cycle is a
+  directed cycle that is a trail.
+* {forward}`Graph.reachable_iff_nonempty_arrowWalk`: reachability between actual vertices is
+  reachability along the bidirected arrow family.
+* {forward}`Graph.reachableAvoiding_bidirectedHom_iff`: reachability after deleting a set of
+  vertices is reachability along the bidirected arrow family avoiding that set.
+* {forward}`Graph.reachableWithout_bidirectedHom_iff`: reachability after deleting a set of edges is
   reachability along the bidirected arrow family without the arrows those edges give.
-* `TauCeti.ArrowWalk.internallyDisjoint_toGraphWalk_iff`: the identification preserves and
+* {forward}`TauCeti.ArrowWalk.internallyDisjoint_toGraphWalk_iff`: the identification preserves and
   reflects internal disjointness.
 -/
 
@@ -66,9 +71,9 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} (G : Graph α β)
 
-/-- The bidirected arrow family of a multigraph on its actual vertices: the arrows from `x` to `y`
-are the edges linking `x` to `y`. A nonloop edge gives one arrow in each direction and a loop gives
-a single loop arrow. -/
+/-- The bidirected arrow family of a multigraph on its actual vertices: the arrows from {lean}`x` to
+{lean}`y` are the edges linking {lean}`x` to {lean}`y`. A nonloop edge gives one arrow in each
+direction and a loop gives a single loop arrow. -/
 abbrev BidirectedHom (x y : V(G)) : Type v :=
   {e : β // G.IsLink e x y}
 
@@ -89,7 +94,7 @@ theorem BidirectedHom.fst_cast {x y x' y' : V(G)} (a : G.BidirectedHom x y)
 
 variable {G}
 
-/-- The arrow of the bidirected arrow family given by an edge linking `x` to `y`. -/
+/-- The arrow of the bidirected arrow family given by an edge linking {lean}`x` to {lean}`y`. -/
 abbrev IsLink.toBidirectedHom {e : β} {x y : α} (h : G.IsLink e x y) :
     G.BidirectedHom ⟨x, h.left_mem⟩ ⟨y, h.right_mem⟩ :=
   ⟨e, h⟩
@@ -109,8 +114,8 @@ theorem bidirectedHom_edge_injOn_cut (S : Set V(G)) :
 
 namespace Walk
 
-/-- A walk of `G` from an actual vertex, as a directed walk of the bidirected arrow family that
-traverses the arrows given by the same edges in the same order. -/
+/-- A walk of {lean}`G` from an actual vertex, as a directed walk of the bidirected arrow family
+that traverses the arrows given by the same edges in the same order. -/
 def toBidirected : {x y : α} → (p : G.Walk x y) → (hx : x ∈ V(G)) →
     ArrowWalk G.BidirectedHom ⟨x, hx⟩ ⟨y, p.end_mem_vertexSet hx⟩
   | _, _, .nil, _ => ArrowWalk.nil _
@@ -158,8 +163,8 @@ open Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β}
 
-/-- A directed walk of the bidirected arrow family of `G`, as a walk of `G` traversing the edges
-of its arrows in the same order. -/
+/-- A directed walk of the bidirected arrow family of {lean}`G`, as a walk of {lean}`G` traversing
+the edges of its arrows in the same order. -/
 def toGraphWalk {x : V(G)} : {y : V(G)} → ArrowWalk G.BidirectedHom x y → G.Walk x y
   | _, @Quiver.Path.nil _ .(_) .(x) => .nil
   | _, @Quiver.Path.cons _ .(_) .(x) _ _ q a => (toGraphWalk q).append a.property.toWalk
@@ -201,7 +206,8 @@ theorem toGraphWalk_toBidirected (p : G.Walk x y) (hx : x ∈ V(G)) :
   | nil => rfl
   | cons e h p ih => simp [ih, IsLink.toWalk_eq_cons]
 
-/-- Every directed walk of the bidirected arrow family is the directed walk of its walk in `G`. -/
+/-- Every directed walk of the bidirected arrow family is the directed walk of its walk in
+{lean}`G`. -/
 @[simp]
 theorem toBidirected_toGraphWalk {x y : V(G)} (q : ArrowWalk G.BidirectedHom x y) :
     q.toGraphWalk.toBidirected x.property = q := by
@@ -212,8 +218,8 @@ theorem toBidirected_toGraphWalk {x y : V(G)} (q : ArrowWalk G.BidirectedHom x y
     simp [ih]
 
 variable (G) in
-/-- The walks of `G` between two actual vertices are the directed walks of the bidirected arrow
-family between them, with the same vertex and edge sequences. -/
+/-- The walks of {lean}`G` between two actual vertices are the directed walks of the bidirected
+arrow family between them, with the same vertex and edge sequences. -/
 def bidirectedEquiv (x y : V(G)) : G.Walk x y ≃ ArrowWalk G.BidirectedHom x y where
   toFun p := p.toBidirected x.property
   invFun q := q.toGraphWalk
@@ -335,8 +341,8 @@ theorem mem_support_toGraphWalk_iff (q : ArrowWalk G.BidirectedHom x y) {v : α}
     v ∈ q.toGraphWalk.support ↔ ∃ hv : v ∈ V(G), ⟨v, hv⟩ ∈ q.vertices := by
   simp [List.mem_unattach]
 
-/-- The walks in `G` of two directed walks are internally disjoint exactly when the directed walks
-are. -/
+/-- The walks in {lean}`G` of two directed walks are internally disjoint exactly when the directed
+walks are. -/
 @[simp]
 theorem internallyDisjoint_toGraphWalk_iff {p q : ArrowWalk G.BidirectedHom x y} :
     p.toGraphWalk.InternallyDisjoint q.toGraphWalk ↔ p.InternallyDisjoint q := by
@@ -348,7 +354,7 @@ theorem internallyDisjoint_toGraphWalk_iff {p q : ArrowWalk G.BidirectedHom x y}
     obtain ⟨_, hq'⟩ := (mem_support_toGraphWalk_iff _).1 hq
     exact (h ⟨v, hv⟩ hp' hq').imp (congrArg Subtype.val) (congrArg Subtype.val)
 
-/-- A directed walk is determined by its walk in `G`. -/
+/-- A directed walk is determined by its walk in {lean}`G`. -/
 theorem toGraphWalk_injective :
     Function.Injective (toGraphWalk : ArrowWalk G.BidirectedHom x y → G.Walk x y) :=
   (Walk.bidirectedEquiv G x y).symm.injective
@@ -373,15 +379,15 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β}
 
-/-- Two actual vertices are reachable in `G` exactly when a directed walk of the bidirected arrow
-family joins them. -/
+/-- Two actual vertices are reachable in {lean}`G` exactly when a directed walk of the bidirected
+arrow family joins them. -/
 theorem reachable_iff_nonempty_arrowWalk (x y : V(G)) :
     G.Reachable x y ↔ Nonempty (ArrowWalk G.BidirectedHom x y) := by
   rw [reachable_def, (Walk.bidirectedEquiv G x y).nonempty_congr]
   exact and_iff_right x.property
 
-/-- Two actual vertices are reachable after deleting a set `Y` of vertices of `G` exactly when a
-directed walk of the bidirected arrow family joins them avoiding `Y`. -/
+/-- Two actual vertices are reachable after deleting a set {lean}`Y` of vertices of {lean}`G`
+exactly when a directed walk of the bidirected arrow family joins them avoiding {lean}`Y`. -/
 theorem reachableAvoiding_bidirectedHom_iff {Y : Set α} {x y : V(G)} :
     ReachableAvoiding G.BidirectedHom (Subtype.val ⁻¹' Y) x y ↔
       (G.deleteVerts Y).Reachable x y := by
@@ -391,8 +397,9 @@ theorem reachableAvoiding_bidirectedHom_iff {Y : Set α} {x y : V(G)} :
   rw [← Walk.vertices_toBidirected p x.property]
   exact List.mem_unattach.2 ⟨v.property, hv⟩
 
-/-- Two actual vertices are reachable after deleting a set `E` of edges of `G` exactly when a
-directed walk of the bidirected arrow family joins them using no arrow given by an edge of `E`. -/
+/-- Two actual vertices are reachable after deleting a set {lean}`E` of edges of {lean}`G` exactly
+when a directed walk of the bidirected arrow family joins them using no arrow given by an edge of
+{lean}`E`. -/
 theorem reachableWithout_bidirectedHom_iff {E : Set β} {x y : V(G)} :
     ReachableWithout {a : Σ v w, G.BidirectedHom v w | a.2.2.val ∈ E} x y ↔
       (G.deleteEdges E).Reachable x y := by
@@ -405,8 +412,8 @@ theorem reachableWithout_bidirectedHom_iff {E : Set β} {x y : V(G)} :
   · rw [Walk.bidirectedEquiv_apply] at ha
     exact hp _ (Walk.edges_toBidirected p x.property ▸ List.mem_map_of_mem ha) haE
 
-/-- A set of actual vertices that the bidirected arrow family cannot avoid on its way from `x` to
-`y` separates `x` from `y` in `G`. -/
+/-- A set of actual vertices that the bidirected arrow family cannot avoid on its way from {lean}`x`
+to {lean}`y` separates {lean}`x` from {lean}`y` in {lean}`G`. -/
 theorem not_reachable_deleteVerts_map_subtype {X : Finset V(G)} {x y : V(G)}
     (h : ¬ReachableAvoiding G.BidirectedHom (X : Set V(G)) x y) :
     ¬(G.deleteVerts (X.map (Function.Embedding.subtype _) : Set α)).Reachable x y := by

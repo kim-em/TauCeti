@@ -16,62 +16,81 @@ import TauCeti.Combinatorics.Regularity.Partition.Equitabilise
 import TauCeti.Data.Finset.Basic
 import TauCeti.Order.Partition.Equipartition
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong regular approximation of pair-color systems
 
-Given a pair-color system `S` with a finite palette `κ`, an equitable vertex partition `P₀`, an
-edit tolerance `α > 0`, and a positive error schedule `F : ℕ → ℝ`, this file constructs an
-exact equitable refinement `P ≤ P₀` of bounded size together with a recolored pair-color system
-`T` over `Option κ` such that the lower skeleton `⟨P, T⟩` is `F`-regular at its own lower
-complexity, off-diagonal coarse block densities are preserved within `F (#P.parts + card κ + 1) / 2`
-(with zero density for the fresh diagonal color), and `T` disagrees with `some ∘ S.color` on at
-most `α |V|²` ordered distinct pairs. It also provides the same-palette off-diagonal strong regular
-approximation `PairColorSystem.exists_refining_equipartition_regular_offDiag` (preserving `S.rev`
-and all within-cell colors) and unseeded versions starting from a minimum part count `l`.
+Given a pair-color system $`S` with a finite palette $`\kappa`, an equitable vertex partition
+$`P_0`, an edit tolerance $`\alpha > 0`, and a positive error schedule
+$`F : \mathbb{N} \to \mathbb{R}`, this file constructs an exact equitable refinement $`P \le P_0` of
+bounded size together with a recolored pair-color system $`T` over {forward_lean}`Option κ` such
+that the lower skeleton $`\langle P, T\rangle` is $`F`-regular at its own lower complexity,
+off-diagonal coarse block densities are preserved within
+$`F(\#\operatorname{parts}(P) + \operatorname{card}(\kappa) + 1) / 2` (with zero density for the
+fresh diagonal color), and $`T` disagrees with $`\operatorname{some} \circ \operatorname{color}(S)`
+on at most $`\alpha |V|^2` ordered distinct pairs. It also provides the same-palette off-diagonal
+strong regular approximation
+{forward (full := TauCeti.PairColorSystem.exists_refining_equipartition_regular_offDiag)}`PairColorSystem.exists_refining_equipartition_regular_offDiag`
+(preserving $`\operatorname{rev}(S)` and all within-cell colors) and unseeded versions starting from
+a minimum part count $`l`.
 
-Unlike single-scale cleanup (`PairColorSystem.exists_recoloring_isPairColorRegular`), which takes
-a constant tolerance `ε` and cannot refine `P` without shrinking `F (#P.parts + card κ + 1)`,
-schedule-governed regular approximation uses two-scale strong regularity
-(`PairColorSystem.exists_strong_refining_equipartitions`) to obtain nested equipartitions
-`Q ≤ P ≤ P₀` with bounded energy gap `S.energy Q - S.energy P` and `Q` regular at a fine
-tolerance governed by `F (#P.parts + card κ + 1)`. By
-`PairColorSystem.sum_abs_pairColorDensity_sub_le`, the fine block densities of `S` are close in
-`L¹` to the coarse block densities on `P`. On each canonical off-diagonal fine block `A' ×ˢ B'`,
-`PairColorSystem.exists_coupled_recoloring_abs_card_filter_sub_le` adjusts regular fine blocks
-toward `pairColorDensity S · A B` while editing few pairs and replaces irregular fine blocks by
-quasi-random colorings. Summing rectangle discrepancies across the fine subblocks of each coarse
-pair `(A, B)` makes every off-diagonal coarse pair regular while keeping its color densities close
-to those of `S`, and `PairColorSystem.fillDiagonal` cleans up within-cell pairs.
+Unlike single-scale cleanup
+({name (scope := "TauCeti.Combinatorics.Hypergraph.PairColor.Cleanup")}`TauCeti.PairColorSystem.exists_recoloring_isPairColorRegular`),
+which takes a constant tolerance $`\varepsilon` and cannot refine $`P` without shrinking
+$`F(\#\operatorname{parts}(P) + \operatorname{card}(\kappa) + 1)`, schedule-governed regular
+approximation uses two-scale strong regularity
+({name (full := TauCeti.PairColorSystem.exists_strong_refining_equipartitions)}`PairColorSystem.exists_strong_refining_equipartitions`)
+to obtain nested equipartitions $`Q \le P \le P_0` with bounded energy gap
+$`\operatorname{energy}(S, Q) - \operatorname{energy}(S, P)` and $`Q` regular at a fine tolerance
+governed by $`F(\#\operatorname{parts}(P) + \operatorname{card}(\kappa) + 1)`. By
+{name (full := TauCeti.PairColorSystem.sum_abs_pairColorDensity_sub_le)}`PairColorSystem.sum_abs_pairColorDensity_sub_le`,
+the fine block densities of $`S` are close in $`L^1` to the coarse block densities on $`P`. On each
+canonical off-diagonal fine block {forward_lean}`A' ×ˢ B'`,
+{name (full := TauCeti.PairColorSystem.exists_coupled_recoloring_abs_card_filter_sub_le)}`PairColorSystem.exists_coupled_recoloring_abs_card_filter_sub_le`
+adjusts regular fine blocks toward $`\operatorname{pairColorDensity}(S) \cdot A(B)` while editing
+few pairs and replaces irregular fine blocks by quasi-random colorings. Summing rectangle
+discrepancies across the fine subblocks of each coarse pair $`(A, B)` makes every off-diagonal
+coarse pair regular while keeping its color densities close to those of $`S`, and
+{name (full := TauCeti.PairColorSystem.fillDiagonal)}`PairColorSystem.fillDiagonal` cleans up
+within-cell pairs.
 
 ## Main definitions
 
-* `TauCeti.pairOffDiagTolerance`, `TauCeti.pairOffDiagPartsBound`, `TauCeti.pairOffDiagBound`:
-  fine regularity tolerance, coarse cell-count bound, and host-size threshold for off-diagonal
-  strong regular approximation.
-* `TauCeti.pairApproximationTolerance`: fine regularity tolerance for a coarse partition size.
-* `TauCeti.pairApproximationPartsBound`: part-count bound for the returned coarse equipartition.
-* `TauCeti.pairApproximationBound`: host-size threshold for pair-color regular approximation.
+* {forward}`TauCeti.pairOffDiagTolerance`, {forward}`TauCeti.pairOffDiagPartsBound`,
+  {forward}`TauCeti.pairOffDiagBound`: fine regularity tolerance, coarse cell-count bound, and
+  host-size threshold for off-diagonal strong regular approximation.
+* {forward}`TauCeti.pairApproximationTolerance`: fine regularity tolerance for a coarse partition
+  size.
+* {forward}`TauCeti.pairApproximationPartsBound`: part-count bound for the returned coarse
+  equipartition.
+* {forward}`TauCeti.pairApproximationBound`: host-size threshold for pair-color regular
+  approximation.
 
 ## Main results
 
-* `PairColorSystem.exists_refining_equipartition_regular_offDiag` and
-  `PairColorSystem.exists_equipartition_regular_offDiag`: off-diagonal strong regular
-  approximation over the original palette `κ`, preserving `S.rev` and within-cell colors.
-* `PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le`:
+* {forward (full := TauCeti.PairColorSystem.exists_refining_equipartition_regular_offDiag)}`PairColorSystem.exists_refining_equipartition_regular_offDiag`
+  and
+  {forward (full := TauCeti.PairColorSystem.exists_equipartition_regular_offDiag)}`PairColorSystem.exists_equipartition_regular_offDiag`:
+  off-diagonal strong regular approximation over the original palette $`\kappa`, preserving
+  $`\operatorname{rev}(S)` and within-cell colors.
+* {forward (full := TauCeti.PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le)}`PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le`:
   strong regular approximation of a pair-color system refining a seed equipartition, preserving
   off-diagonal coarse block densities.
-* `PairColorSystem.exists_equipartition_lowerSkeletonRegular`: unseeded strong regular
-  approximation over `Option κ` with a minimum part count `l`.
-* `TauCeti.PairSkeleton3.exists_refining_lowerSkeletonRegular`: strong regular approximation of a
-  lower skeleton `PairSkeleton3 κ V` with minimum cell count `t₀` and finite palette
-  `Fin (Fintype.card κ + 1)`.
+* {forward (full := TauCeti.PairColorSystem.exists_equipartition_lowerSkeletonRegular)}`PairColorSystem.exists_equipartition_lowerSkeletonRegular`:
+  unseeded strong regular approximation over {forward_lean}`Option κ` with a minimum part count
+  $`l`.
+* {forward}`TauCeti.PairSkeleton3.exists_refining_lowerSkeletonRegular`: strong regular
+  approximation of a lower skeleton `PairSkeleton3 κ V` with minimum cell count $`t_0` and finite
+  palette $`\operatorname{Fin}(\operatorname{card}(\kappa) + 1)`.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), Lemma 4.2 / Theorem 2.5.
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000).
 -/
 
@@ -83,18 +102,20 @@ namespace TauCeti
 
 /-! ### Quantitative bounds -/
 
-/-- Fine pair-regularity tolerance requested over a `t`-cell coarse partition for off-diagonal
-strong regular approximation with `q` colors, edit budget `α`, and schedule `G`. -/
+/-- Fine pair-regularity tolerance requested over a {lean}`t`-cell coarse partition for off-diagonal
+strong regular approximation with {lean}`q` colors, edit budget {lean}`α`, and schedule {lean}`G`.
+-/
 noncomputable def pairOffDiagTolerance (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (t : ℕ) : ℝ :=
   min (α / (4 * ((max q 1 : ℕ) + 1))) ((min (1 / 2) (G t)) ^ 3 / (4 * (max q 1 : ℕ)))
 
-/-- Unfolding lemma for `TauCeti.pairOffDiagTolerance`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairOffDiagTolerance`. -/
 theorem pairOffDiagTolerance_def (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (t : ℕ) :
     pairOffDiagTolerance q α G t =
       min (α / (4 * ((max q 1 : ℕ) + 1))) ((min (1 / 2) (G t)) ^ 3 / (4 * (max q 1 : ℕ))) :=
   (rfl)
 
-/-- For positive `α` and a positive schedule `G`, `pairOffDiagTolerance` is positive. -/
+/-- For positive {lean}`α` and a positive schedule {lean}`G`, {name}`pairOffDiagTolerance` is
+positive. -/
 theorem pairOffDiagTolerance_pos (q : ℕ) {α : ℝ} (hα : 0 < α) {G : ℕ → ℝ}
     (hG : ∀ n, 0 < G n) (t : ℕ) :
     0 < pairOffDiagTolerance q α G t := by
@@ -102,7 +123,7 @@ theorem pairOffDiagTolerance_pos (q : ℕ) {α : ℝ} (hα : 0 < α) {G : ℕ �
   have hδ : 0 < min (1 / 2) (G t) := lt_min (by norm_num) (hG _)
   exact lt_min (by positivity) (by positivity)
 
-/-- `pairOffDiagTolerance` never exceeds `1 / 32`. -/
+/-- {name}`pairOffDiagTolerance` never exceeds $`1 / 32`. -/
 theorem pairOffDiagTolerance_le_one_div_32 (q : ℕ) (α : ℝ) {G : ℕ → ℝ}
     (hG : ∀ n, 0 < G n) (t : ℕ) :
     pairOffDiagTolerance q α G t ≤ 1 / 32 := by
@@ -116,37 +137,37 @@ theorem pairOffDiagTolerance_le_one_div_32 (q : ℕ) (α : ℝ) {G : ℕ → ℝ
     _ = 1 / 32 := by norm_num
 
 /-- Upper bound on the coarse cell count in off-diagonal strong regular approximation starting from
-`l₀` cells. -/
+{lean}`l₀` cells. -/
 noncomputable def pairOffDiagPartsBound (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ) : ℕ :=
   strongPairColorRegularityBound ((α / (4 * (max q 1 : ℕ))) ^ 2)
     (pairOffDiagTolerance q α G) l₀
 
-/-- Unfolding lemma for `TauCeti.pairOffDiagPartsBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairOffDiagPartsBound`. -/
 theorem pairOffDiagPartsBound_def (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ) :
     pairOffDiagPartsBound q α G l₀ =
       strongPairColorRegularityBound ((α / (4 * (max q 1 : ℕ))) ^ 2)
         (pairOffDiagTolerance q α G) l₀ :=
   (rfl)
 
-/-- `pairOffDiagPartsBound` is monotone in `l₀`. -/
+/-- {name}`pairOffDiagPartsBound` is monotone in $`l_0`. -/
 theorem pairOffDiagPartsBound_mono (q : ℕ) (α : ℝ) (G : ℕ → ℝ) :
     Monotone (pairOffDiagPartsBound q α G) :=
   strongPairColorRegularityBound_mono _ _
 
-/-- For positive parameters, `pairOffDiagPartsBound` is at least `l₀`. -/
+/-- For positive parameters, {name}`pairOffDiagPartsBound` is at least {lean}`l₀`. -/
 theorem le_pairOffDiagPartsBound (q : ℕ) {α : ℝ} (hα : 0 < α) {G : ℕ → ℝ}
     (hG : ∀ n, 0 < G n) (l₀ : ℕ) :
     l₀ ≤ pairOffDiagPartsBound q α G l₀ :=
   le_strongPairColorRegularityBound _ (pairOffDiagTolerance_pos q hα hG) l₀
 
-/-- Minimum host size `|V|` for off-diagonal strong regular approximation starting from `l₀`
+/-- Minimum host size $`|V|` for off-diagonal strong regular approximation starting from {lean}`l₀`
 cells. -/
 noncomputable def pairOffDiagBound (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ) : ℕ :=
   let M := pairOffDiagPartsBound q α G l₀
   max 1 (strongPairColorStepBound (pairOffDiagTolerance q α G) M) *
     ((range (M + 1)).sup (fun t ↦ ⌈(q + 3 : ℝ) / (pairOffDiagTolerance q α G t) ^ 2⌉₊) + 1)
 
-/-- Unfolding lemma for `TauCeti.pairOffDiagBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairOffDiagBound`. -/
 theorem pairOffDiagBound_def (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ) :
     pairOffDiagBound q α G l₀ =
       max 1 (strongPairColorStepBound (pairOffDiagTolerance q α G)
@@ -155,20 +176,20 @@ theorem pairOffDiagBound_def (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ)
           (fun t ↦ ⌈(q + 3 : ℝ) / (pairOffDiagTolerance q α G t) ^ 2⌉₊) + 1) :=
   (rfl)
 
-/-- `pairOffDiagBound` is always positive. -/
+/-- {name}`pairOffDiagBound` is always positive. -/
 theorem pairOffDiagBound_pos (q : ℕ) (α : ℝ) (G : ℕ → ℝ) (l₀ : ℕ) :
     0 < pairOffDiagBound q α G l₀ := by
   rw [pairOffDiagBound_def]
   exact Nat.mul_pos (lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)) (Nat.succ_pos _)
 
-/-- `pairOffDiagBound` is monotone in `l₀`. -/
+/-- {name}`pairOffDiagBound` is monotone in $`l_0`. -/
 theorem pairOffDiagBound_mono (q : ℕ) (α : ℝ) (G : ℕ → ℝ) :
     Monotone (pairOffDiagBound q α G) := fun _ _ h ↦ by
   have hM := pairOffDiagPartsBound_mono q α G h
   refine Nat.mul_le_mul (max_le_max le_rfl (strongPairColorStepBound_mono _ hM))
     (Nat.succ_le_succ (sup_mono (range_mono (Nat.succ_le_succ hM))))
 
-/-- For positive parameters, `pairOffDiagPartsBound ≤ pairOffDiagBound`. -/
+/-- For positive parameters, {lean}`pairOffDiagPartsBound ≤ pairOffDiagBound`. -/
 theorem pairOffDiagPartsBound_le_pairOffDiagBound (q : ℕ) {α : ℝ} (hα : 0 < α)
     {G : ℕ → ℝ} (hG : ∀ n, 0 < G n) (l₀ : ℕ) :
     pairOffDiagPartsBound q α G l₀ ≤ pairOffDiagBound q α G l₀ :=
@@ -182,66 +203,67 @@ theorem pairOffDiagPartsBound_le_pairOffDiagBound (q : ℕ) {α : ℝ} (hα : 0 
     _ ≤ pairOffDiagBound q α G l₀ :=
         Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
 
-/-- The fine pair-regularity tolerance requested over a coarse partition with `t` cells, for a
-palette of `q` colors, edit budget `α`, and schedule `F`. The `t + q + 1` argument accounts for
-the fresh diagonal color added by `PairColorSystem.fillDiagonal`. -/
+/-- The fine pair-regularity tolerance requested over a coarse partition with {lean}`t` cells, for a
+palette of {lean}`q` colors, edit budget {lean}`α`, and schedule {lean}`F`. The $`t + q + 1`
+argument accounts for the fresh diagonal color added by {name}`PairColorSystem.fillDiagonal`. -/
 noncomputable def pairApproximationTolerance (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (t : ℕ) : ℝ :=
   min (α / (4 * ((max q 1 : ℕ) + 1)))
     ((min (1 / 2) (F (t + q + 1))) ^ 3 / (4 * (max q 1 : ℕ)))
 
-/-- Unfolding lemma for `TauCeti.pairApproximationTolerance`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairApproximationTolerance`. -/
 theorem pairApproximationTolerance_def (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (t : ℕ) :
     pairApproximationTolerance q α F t =
       min (α / (4 * ((max q 1 : ℕ) + 1)))
         ((min (1 / 2) (F (t + q + 1))) ^ 3 / (4 * (max q 1 : ℕ))) :=
   (rfl)
 
-/-- For positive `α` and a positive schedule `F`, `pairApproximationTolerance` is positive. -/
+/-- For positive {lean}`α` and a positive schedule {lean}`F`, {name}`pairApproximationTolerance` is
+positive. -/
 theorem pairApproximationTolerance_pos (q : ℕ) {α : ℝ} (hα : 0 < α) {F : ℕ → ℝ}
     (hF : ∀ n, 0 < F n) (t : ℕ) :
     0 < pairApproximationTolerance q α F t :=
   pairOffDiagTolerance_pos q hα (fun _ ↦ hF _) t
 
-/-- `pairApproximationTolerance` never exceeds `1 / 32`. -/
+/-- {name}`pairApproximationTolerance` never exceeds $`1 / 32`. -/
 theorem pairApproximationTolerance_le_one_div_32 (q : ℕ) (α : ℝ) {F : ℕ → ℝ}
     (hF : ∀ n, 0 < F n) (t : ℕ) :
     pairApproximationTolerance q α F t ≤ 1 / 32 :=
   pairOffDiagTolerance_le_one_div_32 q α (fun _ ↦ hF _) t
 
 /-- Upper bound on the number of cells of the coarse equipartition in strong pair-color
-approximation, starting from an equipartition with `l₀` cells. -/
+approximation, starting from an equipartition with {lean}`l₀` cells. -/
 noncomputable def pairApproximationPartsBound (q : ℕ) (α : ℝ) (F : ℕ → ℝ)
     (l₀ : ℕ) : ℕ :=
   strongPairColorRegularityBound ((α / (4 * (max q 1 : ℕ))) ^ 2)
     (pairApproximationTolerance q α F) (max 1 ⌈4 / α⌉₊ * l₀)
 
-/-- Unfolding lemma for `TauCeti.pairApproximationPartsBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairApproximationPartsBound`. -/
 theorem pairApproximationPartsBound_def (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) :
     pairApproximationPartsBound q α F l₀ =
       strongPairColorRegularityBound ((α / (4 * (max q 1 : ℕ))) ^ 2)
         (pairApproximationTolerance q α F) (max 1 ⌈4 / α⌉₊ * l₀) :=
   (rfl)
 
-/-- `pairApproximationPartsBound` is monotone in the starting cell count `l₀`. -/
+/-- {name}`pairApproximationPartsBound` is monotone in the starting cell count $`l_0`. -/
 theorem pairApproximationPartsBound_mono (q : ℕ) (α : ℝ) (F : ℕ → ℝ) :
     Monotone (pairApproximationPartsBound q α F) := fun _ _ h ↦
   strongPairColorRegularityBound_mono _ _ (Nat.mul_le_mul_left _ h)
 
-/-- For positive parameters, `pairApproximationPartsBound` is at least
-`max 1 ⌈4 / α⌉₊ * l₀`. -/
+/-- For positive parameters, {name}`pairApproximationPartsBound` is at least
+{lean}`max 1 ⌈4 / α⌉₊ * l₀`. -/
 theorem mul_le_pairApproximationPartsBound (q : ℕ) {α : ℝ} (hα : 0 < α) {F : ℕ → ℝ}
     (hF : ∀ n, 0 < F n) (l₀ : ℕ) :
     max 1 ⌈4 / α⌉₊ * l₀ ≤ pairApproximationPartsBound q α F l₀ :=
   le_strongPairColorRegularityBound _ (pairApproximationTolerance_pos q hα hF) _
 
-/-- For positive parameters, `pairApproximationPartsBound` is at least `l₀`. -/
+/-- For positive parameters, {name}`pairApproximationPartsBound` is at least {lean}`l₀`. -/
 theorem le_pairApproximationPartsBound (q : ℕ) {α : ℝ} (hα : 0 < α) {F : ℕ → ℝ}
     (hF : ∀ n, 0 < F n) (l₀ : ℕ) :
     l₀ ≤ pairApproximationPartsBound q α F l₀ :=
   (Nat.le_mul_of_pos_left l₀ (lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _))).trans
     (mul_le_pairApproximationPartsBound q hα hF l₀)
 
-/-- Minimum host size `|V|` above which strong pair-color approximation succeeds: each cell of
+/-- Minimum host size $`|V|` above which strong pair-color approximation succeeds: each cell of
 the fine equipartition contains enough vertices for the union bound over subrectangles to beat
 one. -/
 noncomputable def pairApproximationBound (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) : ℕ :=
@@ -250,7 +272,7 @@ noncomputable def pairApproximationBound (q : ℕ) (α : ℝ) (F : ℕ → ℝ) 
     ((range (M + 1)).sup
       (fun t ↦ ⌈(q + 3 : ℝ) / (pairApproximationTolerance q α F t) ^ 2⌉₊) + 1)
 
-/-- Unfolding lemma for `TauCeti.pairApproximationBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairApproximationBound`. -/
 theorem pairApproximationBound_def (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) :
     pairApproximationBound q α F l₀ =
       max 1 (strongPairColorStepBound (pairApproximationTolerance q α F)
@@ -259,17 +281,18 @@ theorem pairApproximationBound_def (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (l₀ 
           (fun t ↦ ⌈(q + 3 : ℝ) / (pairApproximationTolerance q α F t) ^ 2⌉₊) + 1) :=
   (rfl)
 
-/-- `pairApproximationBound` is always positive. -/
+/-- {name}`pairApproximationBound` is always positive. -/
 theorem pairApproximationBound_pos (q : ℕ) (α : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) :
     0 < pairApproximationBound q α F l₀ :=
   pairOffDiagBound_pos q α (fun t ↦ F (t + q + 1)) (max 1 ⌈4 / α⌉₊ * l₀)
 
-/-- `pairApproximationBound` is monotone in `l₀`. -/
+/-- {name}`pairApproximationBound` is monotone in $`l_0`. -/
 theorem pairApproximationBound_mono (q : ℕ) (α : ℝ) (F : ℕ → ℝ) :
     Monotone (pairApproximationBound q α F) := fun _ _ h ↦
   pairOffDiagBound_mono q α (fun t ↦ F (t + q + 1)) (Nat.mul_le_mul_left _ h)
 
-/-- For positive parameters, `pairApproximationBound` bounds `pairApproximationPartsBound`. -/
+/-- For positive parameters, {name}`pairApproximationBound` bounds
+{name}`pairApproximationPartsBound`. -/
 theorem pairApproximationPartsBound_le_pairApproximationBound (q : ℕ) {α : ℝ} (hα : 0 < α)
     {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) (l₀ : ℕ) :
     pairApproximationPartsBound q α F l₀ ≤ pairApproximationBound q α F l₀ :=
@@ -282,9 +305,9 @@ namespace PairColorSystem
 section Assembly
 
 open Classical in
-/-- Summing rectangle discrepancies of `T_off` over the fine subblocks `A' ×ˢ B'` of a coarse
-block `A ×ˢ B` yields coarse `δ`-regularity and preserves the target densities `p` within `δ / 2`
-once `2 * τ ≤ δ ^ 3`. -/
+/-- Summing rectangle discrepancies of {lean}`T_off` over the fine subblocks
+{forward_lean}`A' ×ˢ B'` of a coarse block {lean}`A ×ˢ B` yields coarse {lean}`δ`-regularity and
+preserves the target densities {lean}`p` within $`\delta / 2` once $`2 \cdot \tau \le \delta^3`. -/
 private theorem isRegularPair_of_fine_discrepancy {κ V : Type*} [Fintype V] [DecidableEq V]
     {T_off : PairColorSystem κ V} {P Q : Finpartition (univ : Finset V)} (hQP : Q ≤ P)
     {A B : Finset V} (hA : A ∈ P.parts) (hB : B ∈ P.parts) (hAB : A ≠ B)
@@ -307,7 +330,7 @@ private theorem isRegularPair_of_fine_discrepancy {κ V : Type*} [Fintype V] [De
     linarith
   exact ⟨hres.1, fun d ↦ (hres.2 d).trans hτ_le⟩
 
-/-- Assemble a coherent off-diagonal recoloring from local systems ordered by `eP`. -/
+/-- Assemble a coherent off-diagonal recoloring from local systems ordered by {lean}`eP`. -/
 private noncomputable def assembleOffDiag {κ V : Type*} [Fintype V] [DecidableEq V]
     (S : PairColorSystem κ V) (P Q : Finpartition (univ : Finset V))
     (eP : P.parts ≃ Fin (Fintype.card P.parts))
@@ -338,8 +361,8 @@ private noncomputable def assembleOffDiag {κ V : Type*} [Fintype V] [DecidableE
           (blockSys pB.val pA.val (Q.part v) (Q.part u)).color_rev ⟨(u, v), huv⟩
       · simpa [pA, pB, h1, h2] using S.color_rev ⟨(u, v), huv⟩
 
-/-- On a canonical fine block `A' ×ˢ B'` (`eP A < eP B`), `assembleOffDiag` agrees with
-`blockSys A B A' B'`. -/
+/-- On a canonical fine block {lean}`A' ×ˢ B'` ($`\operatorname{eP}(A) < \operatorname{eP}(B)`),
+{name}`assembleOffDiag` agrees with {lean}`blockSys A B A' B'`. -/
 private theorem colorOfPair_assembleOffDiag {κ V : Type*} [Fintype V] [DecidableEq V]
     {S : PairColorSystem κ V} {P Q : Finpartition (univ : Finset V)}
     {eP : P.parts ≃ Fin (Fintype.card P.parts)}
@@ -359,8 +382,8 @@ private theorem colorOfPair_assembleOffDiag {κ V : Type*} [Fintype V] [Decidabl
   simp only [assembleOffDiag, hlt, ↓reduceIte, P.part_eq_of_mem hA huA,
     P.part_eq_of_mem hB hvB, Q.part_eq_of_mem hA' hu', Q.part_eq_of_mem hB' hv']
 
-/-- Fine cell pairs `(A', B')` in `Q.parts ×ˢ Q.parts` whose `P`-parents are strictly ordered
-under `eP`. -/
+/-- Fine cell pairs $`(A', B')` in {lean}`Q.parts ×ˢ Q.parts` whose {lean}`P`-parents are strictly
+ordered under {lean}`eP`. -/
 private noncomputable def canonicalFineBlocks {V : Type*} [Fintype V] [DecidableEq V]
     {P Q : Finpartition (univ : Finset V)} (hQP : Q ≤ P)
     (eP : P.parts ≃ Fin (Fintype.card P.parts)) : Finset (Finset V × Finset V) :=
@@ -380,8 +403,8 @@ private theorem mem_canonicalFineBlocks_elim {V : Type*} [Fintype V] [DecidableE
   exact ⟨h1, h2, by simpa only [h1, h2, ↓reduceDIte, Fin.lt_def] using hlt⟩
 
 open Classical in
-/-- Twice the pair mass of irregular canonical fine blocks is at most the `Q`-irregular pair
-budget `η |V|²`. -/
+/-- Twice the pair mass of irregular canonical fine blocks is at most the {lean}`Q`-irregular pair
+budget $`\eta |V|^2`. -/
 private theorem sum_irregular_canonicalFineBlocks_le
     {κ V : Type*} [Fintype V] [DecidableEq V]
     (S : PairColorSystem κ V) {P Q : Finpartition (univ : Finset V)}
@@ -420,8 +443,8 @@ private theorem sum_irregular_canonicalFineBlocks_le
     _ ≤ η * (Fintype.card V : ℝ) ^ 2 := hQirreg
 
 open Classical in
-/-- Twice the edits across `η`-regular canonical fine blocks is bounded by the `L¹` energy-gap
-term `(α / 4) |V|²` plus the coupling slack `2 |κ| η |V|²`. -/
+/-- Twice the edits across {lean}`η`-regular canonical fine blocks is bounded by the $`L^1`
+energy-gap term $`(\alpha / 4) |V|^2` plus the coupling slack $`2 |\kappa| \eta |V|^2`. -/
 private theorem sum_regular_canonicalFineBlocks_le
     {κ V : Type*} [Fintype V] [DecidableEq V] [Fintype κ]
     (S : PairColorSystem κ V) {P Q : Finpartition (univ : Finset V)}
@@ -586,7 +609,8 @@ private theorem E_pos_subset_canonicalFineBlocks {κ V : Type*} [Fintype V] [Dec
   simp only [hQ1, hQ2, ↓reduceDIte, hp1, hp2]; exact hlt
 
 open Classical in
-/-- Bound the edited ordered distinct pairs of `assembleOffDiag` by `3 * α / 4 * |V|²`. -/
+/-- Bound the edited ordered distinct pairs of {name}`assembleOffDiag` by
+$`3 \cdot \alpha / 4 \cdot |V|^2`. -/
 private theorem card_edit_assembleOffDiag_le
     {κ V : Type*} [Fintype V] [DecidableEq V] [Fintype κ]
     (S : PairColorSystem κ V) {P Q : Finpartition (univ : Finset V)}
@@ -679,8 +703,8 @@ private theorem card_edit_assembleOffDiag_le
   exact hE_off_cast.trans (hE_pos_sum.trans (mul_le_mul_of_nonneg_right hcoeff (sq_nonneg _)))
 
 open Classical in
-/-- Replacing within-cell pairs of `T_off` via `fillDiagonal P` adds at most `|V|² / #P.parts`
-edited ordered distinct pairs. -/
+/-- Replacing within-cell pairs of {lean}`T_off` via $`\operatorname{fillDiagonal}(P)` adds at most
+$`|V|^2 / \#\operatorname{parts}(P)` edited ordered distinct pairs. -/
 private theorem card_edit_fillDiagonal_le {κ V : Type*} [Fintype V] [DecidableEq V]
     (S T_off : PairColorSystem κ V) {P : Finpartition (univ : Finset V)}
     (hP : P.IsEquipartition) :
@@ -713,7 +737,8 @@ private theorem card_edit_fillDiagonal_le {κ V : Type*} [Fintype V] [DecidableE
   linarith
 
 open Classical in
-/-- Choose coupled/quasi-random local recolorings on every off-diagonal fine block `A' ×ˢ B'`. -/
+/-- Choose coupled/quasi-random local recolorings on every off-diagonal fine block
+{forward_lean}`A' ×ˢ B'`. -/
 private theorem exists_fine_block_recolorings {κ V : Type*} [Fintype V] [DecidableEq V]
     [Fintype κ] (S : PairColorSystem κ V) {P Q : Finpartition (univ : Finset V)} {η : ℝ}
     (hη : 0 < η) (hQsize : ∀ A' ∈ Q.parts, (Fintype.card κ + 3 : ℝ) ≤ η ^ 2 * #A') :
@@ -770,9 +795,10 @@ private theorem exists_fine_block_recolorings {κ V : Type*} [Fintype V] [Decida
     rw [hbs]; exact ⟨hsp.2.2.1, hsp.2.2.2⟩
 
 open Classical in
-/-- Auxiliary off-diagonal strong regular approximation returning both `min (1 / 2) (G #P.parts)`
-regularity, off-diagonal density preservation, `1 < min (1 / 2) (G #P.parts) * #A` on all cells,
-and the `3 * α / 4 * |V|²` edit bound needed for downstream diagonal filling. -/
+/-- Auxiliary off-diagonal strong regular approximation returning both
+$`\min(1/2, G(\#\operatorname{parts}(P)))` regularity, off-diagonal density preservation,
+$`1 < \min(1/2, G(\#\operatorname{parts}(P))) \cdot \#A` on all cells, and the
+$`3 \cdot \alpha / 4 \cdot |V|^2` edit bound needed for downstream diagonal filling. -/
 private theorem exists_refining_equipartition_regular_offDiag_aux
     {κ V : Type*} [Fintype V] [DecidableEq V] [Fintype κ] (S : PairColorSystem κ V)
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition) {α : ℝ} (hα : 0 < α)
@@ -876,13 +902,16 @@ end Assembly
 /-! ### Main strong regular approximation theorems -/
 
 open Classical in
-/-- **Off-diagonal strong regular approximation of a pair-color system**, seeded form. Given an
-equitable partition `P₀`, an edit budget `α > 0`, and a positive schedule `G`, if `V` has at least
-`pairOffDiagBound (card κ) α G #P₀.parts` vertices, there exist an equitable refinement `P ≤ P₀`
-with at most `pairOffDiagPartsBound (card κ) α G #P₀.parts` cells and a pair-color system `T` over
-the same palette `κ` preserving `S.rev` and all within-cell colors, such that every pair of
-distinct cells of `P` is `G #P.parts`-regular and `T` differs from `S` on at most `α |V|²` ordered
-distinct pairs. -/
+/-- *Off-diagonal strong regular approximation of a pair-color system*, seeded form. Given an
+equitable partition {lean}`P₀`, an edit budget $`\alpha > 0`, and a positive schedule {lean}`G`, if
+{lean}`V` has at least
+$`\operatorname{pairOffDiagBound}(\operatorname{card}(\kappa), \alpha, G, \#\operatorname{parts}(P_0))`
+vertices, there exist an equitable refinement $`P \le P_0` with at most
+$`\operatorname{pairOffDiagPartsBound}(\operatorname{card}(\kappa), \alpha, G, \#\operatorname{parts}(P_0))`
+cells and a pair-color system $`T` over the same palette {lean}`κ` preserving {lean}`S.rev` and all
+within-cell colors, such that every pair of distinct cells of $`P` is
+$`G(\#\operatorname{parts}(P))`-regular and $`T` differs from {lean}`S` on at most $`\alpha |V|^2`
+ordered distinct pairs. -/
 theorem exists_refining_equipartition_regular_offDiag {κ V : Type*}
     [Fintype V] [DecidableEq V] [Fintype κ] (S : PairColorSystem κ V)
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition) {α : ℝ} (hα : 0 < α)
@@ -903,13 +932,14 @@ theorem exists_refining_equipartition_regular_offDiag {κ V : Type*}
     hedit.trans (by nlinarith [sq_nonneg (Fintype.card V : ℝ)])⟩
 
 open Classical in
-/-- **Off-diagonal strong regular approximation of a pair-color system**, unseeded form. For an
-edit budget `α > 0`, a positive schedule `G`, and a minimum part count `l`, if `V` has at least
-`pairOffDiagBound (card κ) α G (max l 1)` vertices, there exist an equipartition `P` with
-`l ≤ #P.parts ≤ pairOffDiagPartsBound (card κ) α G (max l 1)` and a pair-color system `T` over the
-same palette `κ` preserving `S.rev` and all within-cell colors, such that every pair of distinct
-cells of `P` is `G #P.parts`-regular and `T` differs from `S` on at most `α |V|²` ordered distinct
-pairs. -/
+/-- *Off-diagonal strong regular approximation of a pair-color system*, unseeded form. For an edit
+budget $`\alpha > 0`, a positive schedule {lean}`G`, and a minimum part count {lean}`l`, if
+{lean}`V` has at least {forward_lean}`pairOffDiagBound (card κ) α G (max l 1)` vertices, there exist
+an equipartition $`P` with $`l \le \#\operatorname{parts}(P) \le`
+{forward_lean}`pairOffDiagPartsBound (card κ) α G (max l 1)` and a pair-color system $`T` over the
+same palette {lean}`κ` preserving {lean}`S.rev` and all within-cell colors, such that every pair of
+distinct cells of $`P` is $`G(\#\operatorname{parts}(P))`-regular and $`T` differs from {lean}`S` on
+at most $`\alpha |V|^2` ordered distinct pairs. -/
 theorem exists_equipartition_regular_offDiag {κ V : Type*}
     [Fintype V] [DecidableEq V] [Fintype κ] (S : PairColorSystem κ V) {l : ℕ}
     {α : ℝ} (hα : 0 < α) {G : ℕ → ℝ} (hG : ∀ n, 0 < G n)
@@ -934,15 +964,18 @@ theorem exists_equipartition_regular_offDiag {κ V : Type*}
     hrev, hdiag_eq, hoff, hedit⟩
 
 open Classical in
-/-- **Strong regular approximation of a pair-color system with off-diagonal density preservation.**
-Given an equitable partition `P₀`, an edit budget `α > 0`, and a positive error schedule `F`, if
-`V` has at least `pairApproximationBound (card κ) α F #P₀.parts` vertices, there exist an
-equitable refinement `P ≤ P₀` with at most `pairApproximationPartsBound (card κ) α F #P₀.parts`
-cells and a pair-color system `T` over `Option κ` with `T.rev = Option.map S.rev` such that
-`⟨P, T⟩` is `F`-regular at its lower complexity, every off-diagonal coarse block `(A, B)` preserves
-each original color's density within `F (#P.parts + card κ + 1) / 2` while assigning density zero
-to the fresh diagonal color `none`, and `T` differs from `some ∘ S.color` on at most `α |V|²`
-ordered distinct pairs. -/
+/-- *Strong regular approximation of a pair-color system with off-diagonal density preservation.*
+Given an equitable partition {lean}`P₀`, an edit budget $`\alpha > 0`, and a positive error schedule
+{lean}`F`, if {lean}`V` has at least
+$`\operatorname{pairApproximationBound}(\operatorname{card}(\kappa), \alpha, F, \#\operatorname{parts}(P_0))`
+vertices, there exist an equitable refinement $`P \le P_0` with at most
+$`\operatorname{pairApproximationPartsBound}(\operatorname{card}(\kappa), \alpha, F, \#\operatorname{parts}(P_0))`
+cells and a pair-color system $`T` over {lean}`Option κ` with reversal $`\operatorname{rev}(T)`
+equal to {lean}`Option.map S.rev` such that $`\langle P, T\rangle` is {lean}`F`-regular at its lower
+complexity, every off-diagonal coarse block $`(A, B)` preserves each original color's density within
+$`F(\#\operatorname{parts}(P) + \operatorname{card}(\kappa) + 1) / 2` while assigning density zero
+to the fresh diagonal color {name}`none`, and $`T` differs from {lean}`some ∘ S.color` on at most
+$`\alpha |V|^2` ordered distinct pairs. -/
 theorem exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le
     {κ V : Type*} [Fintype V] [DecidableEq V] [Fintype κ] (S : PairColorSystem κ V)
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition) {α : ℝ} (hα : 0 < α)
@@ -1010,12 +1043,14 @@ theorem exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_
     hlower, hdens, hnone, by linarith⟩
 
 open Classical in
-/-- **Strong regular approximation of a pair-color system**, unseeded form. For an edit budget
-`α > 0`, a positive error schedule `F`, and a minimum part count `l`, if `V` has at least
-`pairApproximationBound (card κ) α F (max l 1)` vertices, there exist an equipartition `P` with
-`l ≤ #P.parts ≤ pairApproximationPartsBound (card κ) α F (max l 1)` and a pair-color system `T`
-over `Option κ` with `T.rev = Option.map S.rev` such that `⟨P, T⟩` is `F`-regular at its lower
-complexity and `T` differs from `some ∘ S.color` on at most `α |V|²` ordered distinct pairs. -/
+/-- *Strong regular approximation of a pair-color system*, unseeded form. For an edit budget
+$`\alpha > 0`, a positive error schedule {lean}`F`, and a minimum part count {lean}`l`, if {lean}`V`
+has at least {forward_lean}`pairApproximationBound (card κ) α F (max l 1)` vertices, there exist an
+equipartition $`P` with $`l \le \#\operatorname{parts}(P) \le`
+{forward_lean}`pairApproximationPartsBound (card κ) α F (max l 1)` and a pair-color system $`T` over
+{lean}`Option κ` with reversal $`\operatorname{rev}(T)` equal to {lean}`Option.map S.rev` such that
+$`\langle P, T\rangle` is {lean}`F`-regular at its lower complexity and $`T` differs from
+{lean}`some ∘ S.color` on at most $`\alpha |V|^2` ordered distinct pairs. -/
 theorem exists_equipartition_lowerSkeletonRegular {κ V : Type*}
     [Fintype V] [DecidableEq V] [Fintype κ] (S : PairColorSystem κ V) {l : ℕ}
     {α : ℝ} (hα : 0 < α) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n)
@@ -1044,23 +1079,28 @@ end PairColorSystem
 
 namespace PairSkeleton3
 
-/-- **Strong regular approximation of a lower skeleton at a scheduled tolerance.**
-Given `S : PairSkeleton3 κ V` whose vertex partition is an equipartition, a minimum cell count
-`t₀`, a pair-edit budget `α > 0`, and a positive schedule `F : ℕ → ℝ`, once
-`pairApproximationBound (card κ) α F (max 1 t₀ * #S.vertexPart.parts) ≤ |V|` there exist a lower
-skeleton `T : PairSkeleton3 (Fin (card κ + 1)) V` and a palette embedding
-`g : κ ↪ Fin (card κ + 1)` such that:
+/-- *Strong regular approximation of a lower skeleton at a scheduled tolerance.* Given
+{lean}`S : PairSkeleton3 κ V` whose vertex partition is an equipartition, a minimum cell count
+{lean}`t₀`, a pair-edit budget $`\alpha > 0`, and a positive schedule
+$`F : \mathbb{N} \to \mathbb{R}`, once
+$`\operatorname{pairApproximationBound}(\operatorname{card}(\kappa), \alpha, F, \max(1, t_0) \cdot \#\operatorname{parts}(\operatorname{vertexPart}(S))) \le |V|`
+there exist a lower skeleton $`T` of type
+$`\operatorname{PairSkeleton3}(\operatorname{Fin}(\operatorname{card}(\kappa) + 1), V)` and a
+palette embedding `g : κ ↪ Fin (card κ + 1)` such that:
 
-* `T.vertexPart ≤ S.vertexPart`, `T.vertexPart.IsEquipartition`, and
-  `t₀ ≤ #T.vertexPart.parts ≤`
-  `pairApproximationPartsBound (card κ) α F (max 1 t₀ * #S.vertexPart.parts)`;
-* `T.LowerSkeletonRegular F`;
-* `g` intertwines palette reversals (`T.pairColors.rev (g c) = g (S.pairColors.rev c)`);
-* on every off-diagonal cell pair `(A, B)`, each embedded color `g c` keeps its density within
-  `F (#T.vertexPart.parts + card κ + 1) / 2` of `pairColorDensity S.pairColors c A B`, while the
-  fresh color outside `Set.range g` has density zero; and
-* `T.pairColors.color p ≠ g (S.pairColors.color p)` on at most `α |V|²` ordered distinct
-  pairs `p`. -/
+* $`\operatorname{vertexPart}(T) \le \operatorname{vertexPart}(S)`, $`\operatorname{vertexPart}(T)`
+  is an equipartition ({name}`Finpartition.IsEquipartition`), and
+  $`t_0 \le \#\operatorname{parts}(\operatorname{vertexPart}(T)) \le`
+  $`\operatorname{pairApproximationPartsBound}(\operatorname{card}(\kappa), \alpha, F, \max(1, t_0) \cdot \#\operatorname{parts}(\operatorname{vertexPart}(S)))`;
+* $`T` satisfies {name}`LowerSkeletonRegular` for $`F`;
+* $`g` intertwines palette reversals
+  ($`\operatorname{rev}(\operatorname{pairColors}(T), g(c)) = g(\operatorname{rev}(\operatorname{pairColors}(S), c))`);
+* on every off-diagonal cell pair $`(A, B)`, each embedded color $`g(c)` keeps its density within
+  $`F(\#\operatorname{parts}(\operatorname{vertexPart}(T)) + \operatorname{card}(\kappa) + 1) / 2`
+  of $`\operatorname{pairColorDensity}(\operatorname{pairColors}(S), c, A, B)`, while the fresh
+  color outside {forward_lean}`Set.range g` has density zero; and
+* $`\operatorname{color}(\operatorname{pairColors}(T), p) \ne g(\operatorname{color}(\operatorname{pairColors}(S), p))`
+  on at most $`\alpha |V|^2` ordered distinct pairs $`p`. -/
 theorem exists_refining_lowerSkeletonRegular {κ V : Type*} [Fintype V] [DecidableEq V]
     [Fintype κ] (S : PairSkeleton3 κ V) (hS : S.vertexPart.IsEquipartition) (t₀ : ℕ)
     {α : ℝ} (hα : 0 < α) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n)

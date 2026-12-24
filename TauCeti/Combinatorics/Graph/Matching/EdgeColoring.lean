@@ -8,27 +8,29 @@ module
 public import TauCeti.Combinatorics.Graph.Matching.Coloring
 public import TauCeti.Combinatorics.Graph.Matching.Regular
 
+set_option doc.verso true
+
 /-!
 # Edge-colouring bipartite multigraphs
 
 Kőnig's edge-colouring theorem says that a finite bipartite multigraph has a proper
-edge-colouring by `k` colours exactly when every vertex is incident with at most `k` edges.
+edge-colouring by $`k` colours exactly when every vertex is incident with at most $`k` edges.
 Parallel edges retain their identities and therefore receive different colours when they have a
-common end. The cases `k = 0`, an empty graph, and isolated vertices are included.
+common end. The cases $`k = 0`, an empty graph, and isolated vertices are included.
 
-The proof embeds the graph in a finite `k`-regular bipartite multigraph, decomposes the completion
-into `k` perfect matchings, colours by the matching indices, and restricts the colouring back to
+The proof embeds the graph in a finite $`k`-regular bipartite multigraph, decomposes the completion
+into $`k` perfect matchings, colours by the matching indices, and restricts the colouring back to
 the original graph. The matching-partition and chromatic-number formulations are included as
 equivalent interfaces. Consequently the least number of colours is the largest number of edges at
 a vertex, which is zero for the empty graph; for a simple graph this is its maximum degree.
 For a finite bipartite simple graph the theorem is also stated through colourings of Mathlib's
-`SimpleGraph.lineGraph`.
+{name}`SimpleGraph.lineGraph`.
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat.
   Természett. Ért. 34 (1916), 104--119.
-* R. Diestel, *Graph Theory*, 5th ed., Springer, 2017, Section 5.3.
+* R. Diestel, _Graph Theory_, 5th ed., Springer, 2017, Section 5.3.
 -/
 
 public section
@@ -43,9 +45,9 @@ variable {α : Type u} {β : Type v} {G : Graph α β} {L R : Finset V(G)} {k : 
 
 namespace IsBipartition
 
-/-- **Kőnig's edge-colouring theorem.** A finite bipartite multigraph admits a proper
-edge-colouring by `k` colours exactly when every actual vertex is incident with at most `k`
-actual edges. -/
+/-- *Kőnig's edge-colouring theorem.* A finite bipartite multigraph admits a proper edge-colouring
+by {lean}`k` colours exactly when every actual vertex is incident with at most {lean}`k` actual
+edges. -/
 theorem nonempty_edgeColoring_iff_forall_incidenceCount_le [Finite E(G)]
     (hLR : G.IsBipartition L R) :
     Nonempty (G.EdgeColoring (Fin k)) ↔
@@ -64,8 +66,9 @@ theorem nonempty_edgeColoring_iff_forall_incidenceCount_le [Finite E(G)]
         ⟨M, fun i ↦ (isPerfectMatching_def.mp (hM i)).1, hdisj, hcover⟩
     exact hc.map hC.restrictEdgeColoring
 
-/-- A finite bipartite multigraph has its actual edge set partitioned into `k` matchings exactly
-when every actual vertex is incident with at most `k` actual edges. Empty matchings are allowed. -/
+/-- A finite bipartite multigraph has its actual edge set partitioned into {lean}`k` matchings
+exactly when every actual vertex is incident with at most {lean}`k` actual edges. Empty matchings
+are allowed. -/
 theorem exists_matching_partition_iff_forall_incidenceCount_le [Finite E(G)]
     (hLR : G.IsBipartition L R) :
     (∃ M : Fin k → Set E(G), (∀ i, G.IsMatching (M i)) ∧
@@ -75,8 +78,8 @@ theorem exists_matching_partition_iff_forall_incidenceCount_le [Finite E(G)]
   rw [← hLR.nonempty_edgeColoring_iff_forall_incidenceCount_le,
     nonempty_edgeColoring_iff_exists_matchings]
 
-/-- For a finite bipartite multigraph, the line graph is colourable by at most `k` colours exactly
-when every actual vertex is incident with at most `k` actual edges. -/
+/-- For a finite bipartite multigraph, the line graph is colourable by at most {lean}`k` colours
+exactly when every actual vertex is incident with at most {lean}`k` actual edges. -/
 theorem chromaticNumber_lineGraph_le_iff_forall_incidenceCount_le [Finite E(G)]
     (hLR : G.IsBipartition L R) :
     G.lineGraph.chromaticNumber ≤ k ↔
@@ -85,8 +88,8 @@ theorem chromaticNumber_lineGraph_le_iff_forall_incidenceCount_le [Finite E(G)]
   exact hLR.nonempty_edgeColoring_iff_forall_incidenceCount_le
 
 /-- In a finite bipartite multigraph, the chromatic number of the line graph is the largest
-incidence count over the bipartition sides `L` and `R`, which cover all actual vertices. This
-supremum is zero for the empty graph, when `L = R = ∅`. -/
+incidence count over the bipartition sides {lean}`L` and {lean}`R`, which cover all actual vertices.
+This supremum is zero for the empty graph, when $`L = R = \emptyset`. -/
 theorem chromaticNumber_lineGraph_eq_sup_incidenceCount [Finite E(G)]
     (hLR : G.IsBipartition L R) :
     G.lineGraph.chromaticNumber =
@@ -113,7 +116,7 @@ namespace SimpleGraph
 
 variable {α : Type u} {k : ℕ}
 
-/-- **Kőnig's line-colouring theorem.** The chromatic index of a finite bipartite simple graph
+/-- *Kőnig's line-colouring theorem.* The chromatic index of a finite bipartite simple graph
 is its maximum degree. Both are zero when the vertex type is empty. -/
 theorem IsBipartite.chromaticIndex_eq_maxDegree {H : SimpleGraph α} [Fintype α]
     [DecidableRel H.Adj] (hH : H.IsBipartite) :
@@ -124,8 +127,8 @@ theorem IsBipartite.chromaticIndex_eq_maxDegree {H : SimpleGraph α} [Fintype α
   exact (hLR.chromaticNumber_lineGraph_le_iff_forall_incidenceCount_le).2
     fun x _ ↦ by simpa using H.degree_le_maxDegree x
 
-/-- **Kőnig's edge-colouring theorem.** A finite bipartite simple graph is edge-colourable by
-`k` colours exactly when its maximum degree is at most `k`. -/
+/-- *Kőnig's edge-colouring theorem.* A finite bipartite simple graph is edge-colourable by
+{lean}`k` colours exactly when its maximum degree is at most {lean}`k`. -/
 theorem IsBipartite.edgeColorable_iff_maxDegree_le {H : SimpleGraph α} [Fintype α]
     [DecidableRel H.Adj] (hH : H.IsBipartite) :
     H.EdgeColorable k ↔ H.maxDegree ≤ k := by

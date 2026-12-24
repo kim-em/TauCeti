@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Configuration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines of a configuration are determined by their points
 
-In a configuration in which any two lines meet (`Configuration.HasPoints`), such as a projective
-plane, two lines with the same points are equal: if `l ≠ l'` had the same points, they would have
-only their intersection point `p`, and a line not through `p` would meet `l` elsewhere. Hence a
-configuration of this kind with finitely many points has finitely many lines.
+In a configuration in which any two lines meet ({name}`Configuration.HasPoints`), such as a
+projective plane, two lines with the same points are equal: if $`l \ne l'` had the same points, they
+would have only their intersection point $`p`, and a line not through $`p` would meet $`l`
+elsewhere. Hence a configuration of this kind with finitely many points has finitely many lines.
 
 ## Main results
 
-* `Configuration.HasPoints.injective_setOf_mem`: a line is determined by its set of points.
-* `Configuration.HasPoints.finite_lines`: finitely many points give finitely many lines.
+* {forward}`Configuration.HasPoints.injective_setOf_mem`: a line is determined by its set of points.
+* {forward}`Configuration.HasPoints.finite_lines`: finitely many points give finitely many lines.
 -/
 
 public section

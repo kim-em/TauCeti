@@ -15,65 +15,78 @@ import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Round
 import TauCeti.NumberTheory.LegendreEquation
 import TauCeti.NumberTheory.SumTwoSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bruck–Ryser–Chowla theorem for odd `v` and the Bruck–Ryser theorem
+# The Bruck–Ryser–Chowla theorem for odd $`v` and the Bruck–Ryser theorem
 
-Let `N` be the incidence matrix of a symmetric `2`-`(v, k, ℓ)` design and `m = k - ℓ`. The Gram
-identity `N Nᵀ = m I + ℓ J` says that `N` carries the sum of squares `⟨1, …, 1⟩` of rank `v` to the
-form `m |x|² + ℓ (∑ᵢ xᵢ)²` over `ℚ`. Splitting off the all-ones vector, on which this form takes the
-value `v (m + v ℓ) = v k²`, and adjoining one more coordinate turns this into the congruence
-`⟨1, …, 1, m v⟩ ≅ ⟨m, …, m, v⟩` of diagonal forms of rank `v + 1`
-(`TauCeti.Design.IsSymmetricDesign.equivalent_weightedSumSquares`).
+Let $`N` be the incidence matrix of a symmetric $`2`-$`(v, k, \mathcal{l})` design and
+$`m = k - \mathcal{l}`. The Gram identity $`N N^T = m I + \mathcal{l} J` says that $`N` carries the
+sum of squares $`\langle1, \ldots, 1\rangle` of rank $`v` to the form
+$`m |x|^2 + \mathcal{l} (\sum_i x_i)^2` over $`\mathbb{Q}`. Splitting off the all-ones vector, on
+which this form takes the value $`v (m + v \mathcal{l}) = v k^2`, and adjoining one more coordinate
+turns this into the congruence
+$`\langle1, \ldots, 1, m v\rangle \cong \langle m, \ldots, m, v\rangle` of diagonal forms of rank
+$`v + 1` ({forward}`TauCeti.Design.IsSymmetricDesign.equivalent_weightedSumSquares`).
 
-The congruence holds for every square matrix `N` over a field with `N Nᵀ = m I + ℓ J`, where
-`m ≠ 0`, `n ≠ 0` and `m + n ℓ` is a nonzero square `k²`
-(`TauCeti.equivalent_weightedSumSquares_of_mul_transpose_eq`); this file applies it to the
+The congruence holds for every square matrix $`N` over a field with $`N N^T = m I + \mathcal{l} J`,
+where $`m \ne 0`, $`n \ne 0` and $`m + n \mathcal{l}` is a nonzero square $`k^2`
+({name}`TauCeti.equivalent_weightedSumSquares_of_mul_transpose_eq`); this file applies it to the
 square incidence matrix of the design.
 
-For odd `v` the congruence yields the Bruck–Ryser–Chowla condition: the equation
-`x² = m y² + (-1) ^ ((v - 1) / 2) ℓ z²` has an integer solution other than `0`
-(`TauCeti.Design.IsSymmetricDesign.exists_brc_solution`). The natural number `m` is a sum of four
-squares, so `⟨m, m, m, m⟩ ≅ ⟨1, 1, 1, 1⟩`
-(`TauCeti.RegularFormClass.four_nsmul_mk_eq_of_eq_natCast`), and Witt cancellation in
-`TauCeti.RegularFormClass ℚ` removes these blocks from the congruence. For
-`v ≡ 1 (mod 4)` this leaves `⟨1, m v⟩ ≅ ⟨m, v⟩`, so `m a² + v b² = 1` for some rationals `a`, `b`;
-for `v ≡ 3 (mod 4)` adjoining one more `⟨m⟩` leaves `⟨m, m v⟩ ≅ ⟨1, v⟩`, so `a² + v b² = m`. Unless
-`b = 0`, in which case `m` is a square, this exhibits `(-1) ^ ((v - 1) / 2) v` as a value
-`X² - m Y²` of the norm form of `ℚ(√m)`. So is `ℓ v = k² - m`, and the product of the two values,
-divided by `v²`, is a value `(-1) ^ ((v - 1) / 2) ℓ = x² - m y²`. Clearing denominators
-(`TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`) gives the integer solution.
+For odd $`v` the congruence yields the Bruck–Ryser–Chowla condition: the equation
+$`x^2 = m y^2 + (-1)^{(v - 1) / 2} \mathcal{l} z^2` has an integer solution other than $`0`
+({forward}`TauCeti.Design.IsSymmetricDesign.exists_brc_solution`). The natural number $`m` is a sum
+of four squares, so $`\langle m, m, m, m\rangle \cong \langle1, 1, 1, 1\rangle`
+({name}`TauCeti.RegularFormClass.four_nsmul_mk_eq_of_eq_natCast`), and Witt cancellation in
+{lean}`TauCeti.RegularFormClass ℚ` removes these blocks from the congruence. For
+$`v \equiv 1 (\operatorname{mod}(4))` this leaves $`\langle1, m v\rangle \cong \langle m, v\rangle`,
+so $`m a^2 + v b^2 = 1` for some rationals $`a`, $`b`; for $`v \equiv 3 (\operatorname{mod}(4))`
+adjoining one more $`\langle m\rangle` leaves $`\langle m, m v\rangle \cong \langle1, v\rangle`, so
+$`a^2 + v b^2 = m`. Unless $`b = 0`, in which case $`m` is a square, this exhibits
+$`(-1)^{(v - 1) / 2} v` as a value $`X^2 - m Y^2` of the norm form of $`\mathbb{Q}(\sqrt{m})`. So is
+$`\mathcal{l} v = k^2 - m`, and the product of the two values, divided by $`v^2`, is a value
+$`(-1)^{(v - 1) / 2} \mathcal{l} = x^2 - m y^2`. Clearing denominators
+({name}`TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`) gives the integer solution.
 
-For `ℓ = 1` and `v ≡ 3 (mod 4)` the equation reads `x² + z² = (k - 1) y²`; a solution other than
-`0` has `y ≠ 0`, so `k - 1` is a sum of two rational squares, hence of two natural squares
-(`Nat.eq_sq_add_sq_iff_rat`). A projective plane of order `q` is a symmetric
-`2`-`(q² + q + 1, q + 1, 1)` design, and `q² + q + 1 ≡ 3 (mod 4)` exactly when `q ≡ 1` or
-`2 (mod 4)`: this is the Bruck–Ryser theorem, and in particular there is no projective plane of
-order `6`.
+For $`\mathcal{l} = 1` and $`v \equiv 3 (\operatorname{mod}(4))` the equation reads
+$`x^2 + z^2 = (k - 1) y^2`; a solution other than $`0` has $`y \ne 0`, so $`k - 1` is a sum of two
+rational squares, hence of two natural squares ({name}`Nat.eq_sq_add_sq_iff_rat`). A projective
+plane of order $`q` is a symmetric $`2`-$`(q^2 + q + 1, q + 1, 1)` design, and
+$`q^2 + q + 1 \equiv 3 (\operatorname{mod}(4))` exactly when $`q \equiv 1` or
+$`2 (\operatorname{mod}(4))`: this is the Bruck–Ryser theorem, and in particular there is no
+projective plane of order $`6`.
 
 ## Main results
 
-* `TauCeti.Design.IsSymmetricDesign.equivalent_weightedSumSquares`: for a symmetric
-  `2`-`(v, k, ℓ)` design, `⟨1, …, 1, (k - ℓ) v⟩ ≅ ⟨k - ℓ, …, k - ℓ, v⟩` over `ℚ`.
-* `TauCeti.Design.IsSymmetricDesign.exists_brc_solution`: **the Bruck–Ryser–Chowla theorem** for
-  odd `v`.
-* `TauCeti.Design.IsSymmetricDesign.exists_eq_sq_add_sq`: for a symmetric `2`-`(v, k, 1)` design
-  with `v ≡ 3 (mod 4)`, `k - 1` is a sum of two squares.
-* `TauCeti.Design.exists_eq_sq_add_sq_of_projectivePlane`: **the Bruck–Ryser theorem**.
-* `TauCeti.Design.projectivePlane_order_ne_six`: no projective plane of order `6`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.equivalent_weightedSumSquares`: for a symmetric
+  $`2`-$`(v, k, \mathcal{l})` design,
+  $`\langle1, \ldots, 1, (k - \mathcal{l}) v\rangle \cong \langle k - \mathcal{l}, \ldots, k - \mathcal{l}, v\rangle`
+  over $`\mathbb{Q}`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.exists_brc_solution`: *the Bruck–Ryser–Chowla theorem*
+  for odd $`v`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.exists_eq_sq_add_sq`: for a symmetric $`2`-$`(v, k, 1)`
+  design with $`v \equiv 3 (\operatorname{mod}(4))`, $`k - 1` is a sum of two squares.
+* {forward}`TauCeti.Design.exists_eq_sq_add_sq_of_projectivePlane`: *the Bruck–Ryser theorem*.
+* {forward}`TauCeti.Design.projectivePlane_order_ne_six`: no projective plane of order $`6`.
 
 ## References
 
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Encyclopedia of Mathematics and
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Encyclopedia of Mathematics and
   its Applications 182, Cambridge University Press, 2022, §8.3.1 and Theorem 8.3.1, p. 201.
-* R. H. Bruck and H. J. Ryser, *The nonexistence of certain finite projective planes*, Canadian
+* R. H. Bruck and H. J. Ryser, _The nonexistence of certain finite projective planes_, Canadian
   Journal of Mathematics 1 (1949), 88–93.
-* S. Chowla and H. J. Ryser, *Combinatorial problems*, Canadian Journal of Mathematics 2 (1950),
+* S. Chowla and H. J. Ryser, _Combinatorial problems_, Canadian Journal of Mathematics 2 (1950),
   93–99.
 
-The proof of `projectivePlane_order_ne_six` is adapted from B. Braams, `lean-ASGT`,
-`ASGT/StronglyRegularGraphsAndDesigns/BruckRyserChowla.lean` (`projectivePlane_order_ne_six`),
-<https://github.com/bjbraams/lean-ASGT>.
+The proof of
+{forward (full := TauCeti.Design.projectivePlane_order_ne_six)}`projectivePlane_order_ne_six` is
+adapted from B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT),
+ASGT/StronglyRegularGraphsAndDesigns/BruckRyserChowla.lean
+({forward (full := TauCeti.Design.projectivePlane_order_ne_six)}`projectivePlane_order_ne_six`),
+{url}`https://github.com/bjbraams/lean-ASGT`.
 -/
 
 public section
@@ -84,8 +97,8 @@ namespace TauCeti.Design
 
 variable {P L : Type*} {inc : P → L → Prop} {v k ℓ : ℕ}
 
-/-- The parameter relation `k + ℓ (v - 1) = k²` of a symmetric design, cast to `ℚ` as
-`k² - (k - ℓ) = ℓ v`. -/
+/-- The parameter relation $`k + \mathcal{l} (v - 1) = k^2` of a symmetric design, cast to
+$`\mathbb{Q}` as $`k^2 - (k - \mathcal{l}) = \mathcal{l} v`. -/
 private theorem IsSymmetricDesign.cast_sq_sub_eq (h : IsSymmetricDesign inc v k ℓ) :
     (k : ℚ) ^ 2 - (k - ℓ) = ℓ * v := by
   have hsq : ((k + ℓ * (v - 1) : ℕ) : ℚ) = ((k ^ 2 : ℕ) : ℚ) := by
@@ -93,9 +106,9 @@ private theorem IsSymmetricDesign.cast_sq_sub_eq (h : IsSymmetricDesign inc v k 
   push_cast [Nat.cast_sub (show 1 ≤ v by have := h.lt_card; omega)] at hsq
   linear_combination -hsq
 
-/-- **The rational congruence of a symmetric design.** For a symmetric `2`-`(v, k, ℓ)` design, with
-`m = k - ℓ`, the diagonal forms `⟨1, …, 1, m v⟩` and `⟨m, …, m, v⟩` of rank `v + 1` are equivalent
-over `ℚ`. -/
+/-- *The rational congruence of a symmetric design.* For a symmetric $`2`-$`(v, k, \mathcal{l})`
+design, with $`m = k - \mathcal{l}`, the diagonal forms $`\langle1, \ldots, 1, m v\rangle` and
+$`\langle m, \ldots, m, v\rangle` of rank $`v + 1` are equivalent over $`\mathbb{Q}`. -/
 theorem IsSymmetricDesign.equivalent_weightedSumSquares (h : IsSymmetricDesign inc v k ℓ) :
     (weightedSumSquares ℚ fun i : Fin (v + 1) ↦
         if (i : ℕ) < v then (1 : ℚ) else ((k : ℚ) - ℓ) * v).Equivalent
@@ -123,13 +136,14 @@ theorem IsSymmetricDesign.equivalent_weightedSumSquares (h : IsSymmetricDesign i
 
 /-! ### The odd case -/
 
-/-- Splitting `(4 q + r) • x` as `q • (4 • x) + r • x`, the form in which `4 • b = 4 • a`
-applies. -/
+/-- Splitting $`(4 q + r) \cdot x` as $`q \cdot (4 \cdot x) + r \cdot x`, the form in which
+$`4 \cdot b = 4 \cdot a` applies. -/
 private theorem four_mul_add_nsmul {M : Type*} [AddCommMonoid M] (q r : ℕ) (x : M) :
     (4 * q + r) • x = q • (4 • x) + r • x := by
   rw [add_nsmul, mul_nsmul]
 
-/-- Cancellation of `4 • b = 4 • a` from `v • a + c = v • b + d` when `v ≡ 1 (mod 4)`. -/
+/-- Cancellation of $`4 \cdot b = 4 \cdot a` from $`v \cdot a + c = v \cdot b + d` when
+$`v \equiv 1 (\operatorname{mod}(4))`. -/
 private theorem add_eq_add_of_mod_four_eq_one {M : Type*} [AddCommMonoid M] [IsLeftCancelAdd M]
     {a b c d : M} {v : ℕ} (hv : v % 4 = 1) (h4 : 4 • b = 4 • a)
     (h : v • a + c = v • b + d) : a + c = b + d := by
@@ -137,8 +151,9 @@ private theorem add_eq_add_of_mod_four_eq_one {M : Type*} [AddCommMonoid M] [IsL
   simp only [four_mul_add_nsmul, one_nsmul, h4, add_assoc] at h
   exact add_left_cancel h
 
-/-- Cancellation of `4 • b = 4 • a` from `v • a + c = v • b + d` when `v ≡ 3 (mod 4)`: adding `b`
-to both sides turns `v • b + b` into `(v + 1) • a`. -/
+/-- Cancellation of $`4 \cdot b = 4 \cdot a` from $`v \cdot a + c = v \cdot b + d` when
+$`v \equiv 3 (\operatorname{mod}(4))`: adding {lean}`b` to both sides turns $`v \cdot b + b` into
+$`(v + 1) \cdot a`. -/
 private theorem add_eq_add_of_mod_four_eq_three {M : Type*} [AddCommMonoid M]
     [IsLeftCancelAdd M] {a b c d : M} {v : ℕ} (hv : v % 4 = 3) (h4 : 4 • b = 4 • a)
     (h : v • a + c = v • b + d) : b + c = a + d := by
@@ -150,9 +165,11 @@ private theorem add_eq_add_of_mod_four_eq_three {M : Type*} [AddCommMonoid M]
     _ = (v • b + b) + d := by rw [h]; abel
     _ = v • a + (a + d) := by rw [hb]; abel
 
-/-- The last step of the odd case: if `X² - m Y² = ε v`, then `x² = m y² + ε ℓ z²` has a rational
-solution with `z = 1`. Here `m = k - ℓ` and `k² - m = ℓ v`, so this is the product of two values
-`X² - m Y²` and `k² - m · 1²` of the norm form of `ℚ(√m)`, divided by `v²`. -/
+/-- The last step of the odd case: if $`X^2 - m Y^2 = \varepsilon v`, then
+$`x^2 = m y^2 + \varepsilon \mathcal{l} z^2` has a rational solution with $`z = 1`. Here
+$`m = k - \mathcal{l}` and $`k^2 - m = \mathcal{l} v`, so this is the product of two values
+$`X^2 - m Y^2` and $`k^2 - m \cdot 1^2` of the norm form of $`\mathbb{Q}(\sqrt{m})`, divided by
+$`v^2`. -/
 private theorem exists_brc_solution_of_sq_sub_mul_sq {k ℓ v ε X Y : ℚ} (hv : v ≠ 0)
     (hrel : k ^ 2 - (k - ℓ) = ℓ * v) (h : X ^ 2 - (k - ℓ) * Y ^ 2 = ε * v) :
     ∃ x y z : ℚ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧ x ^ 2 = (k - ℓ) * y ^ 2 + ε * ℓ * z ^ 2 := by
@@ -160,8 +177,8 @@ private theorem exists_brc_solution_of_sq_sub_mul_sq {k ℓ v ε X Y : ℚ} (hv 
   field_simp
   linear_combination (k ^ 2 - (k - ℓ)) * h + ε * v * hrel
 
-/-- The case `v ≡ 1 (mod 4)` of the odd case: if `m a² + v b² = 1`, then `x² = m y² + ℓ z²` has a
-nonzero rational solution. -/
+/-- The case $`v \equiv 1 (\operatorname{mod}(4))` of the odd case: if $`m a^2 + v b^2 = 1`, then
+$`x^2 = m y^2 + \mathcal{l} z^2` has a nonzero rational solution. -/
 private theorem exists_brc_solution_of_add_eq_one {k ℓ v a b : ℚ} (hv : v ≠ 0)
     (hrel : k ^ 2 - (k - ℓ) = ℓ * v) (hab : (k - ℓ) * a ^ 2 + v * b ^ 2 = 1) :
     ∃ x y z : ℚ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧ x ^ 2 = (k - ℓ) * y ^ 2 + 1 * ℓ * z ^ 2 := by
@@ -174,8 +191,8 @@ private theorem exists_brc_solution_of_add_eq_one {k ℓ v a b : ℚ} (hv : v �
     field_simp
     linear_combination -hab
 
-/-- The case `v ≡ 3 (mod 4)` of the odd case: if `a² + v b² = m`, then `x² = m y² - ℓ z²` has a
-nonzero rational solution. -/
+/-- The case $`v \equiv 3 (\operatorname{mod}(4))` of the odd case: if $`a^2 + v b^2 = m`, then
+$`x^2 = m y^2 - \mathcal{l} z^2` has a nonzero rational solution. -/
 private theorem exists_brc_solution_of_add_eq_sub {k ℓ v a b : ℚ} (hv : v ≠ 0)
     (hrel : k ^ 2 - (k - ℓ) = ℓ * v) (hab : a ^ 2 + v * b ^ 2 = k - ℓ) :
     ∃ x y z : ℚ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧ x ^ 2 = (k - ℓ) * y ^ 2 + -1 * ℓ * z ^ 2 := by
@@ -188,7 +205,8 @@ private theorem exists_brc_solution_of_add_eq_sub {k ℓ v a b : ℚ} (hv : v �
     field_simp
     linear_combination hab
 
-/-- The weights of `⟨a, …, a, b⟩`, with `v` copies of `a`, as an `if` on the index. -/
+/-- The weights of $`\langle a, \ldots, a, b\rangle`, with {lean}`v` copies of {lean}`a`, as an
+{tactic}`if` on the index. -/
 private theorem coe_snoc_const (a b : ℚˣ) :
     (fun i : Fin (v + 1) ↦ (Fin.snoc (α := fun _ ↦ ℚˣ) (fun _ : Fin v ↦ a) b i : ℚ)) =
       fun i : Fin (v + 1) ↦ if (i : ℕ) < v then (a : ℚ) else b := by
@@ -196,7 +214,8 @@ private theorem coe_snoc_const (a b : ℚˣ) :
   induction i using Fin.lastCases <;> simp
 
 /-- The rational congruence of a symmetric design as an equation of isometry classes:
-`v • ⟨1⟩ + ⟨m v⟩ = v • ⟨m⟩ + ⟨v⟩`, for units `m = k - ℓ` and `v`. -/
+$`v \cdot \langle1\rangle + \langle m v\rangle = v \cdot \langle m\rangle + \langle v\rangle`, for
+units $`m = k - \mathcal{l}` and {lean}`v`. -/
 private theorem IsSymmetricDesign.nsmul_add_eq (h : IsSymmetricDesign inc v k ℓ) {m w : ℚˣ}
     (hm : (m : ℚ) = k - ℓ) (hw : (w : ℚ) = v) :
     v • Quotient.mk (regularFormSetoid ℚ) ⟨1, fun _ ↦ 1⟩ +
@@ -208,9 +227,10 @@ private theorem IsSymmetricDesign.nsmul_add_eq (h : IsSymmetricDesign inc v k �
     presentedForm_eq_weightedSumSquares_coe, coe_snoc_const, coe_snoc_const]
   simpa only [Units.val_one, Units.val_mul, hm, hw] using h.equivalent_weightedSumSquares
 
-/-- **The Bruck–Ryser–Chowla theorem, odd case.** If a symmetric `2`-`(v, k, ℓ)` design exists
-and `v` is odd, then `x² = (k - ℓ) y² + (-1) ^ ((v - 1) / 2) ℓ z²` has an integer solution with
-`x`, `y`, `z` not all zero. -/
+/-- *The Bruck–Ryser–Chowla theorem, odd case.* If a symmetric $`2`-$`(v, k, \mathcal{l})` design
+exists and {lean}`v` is odd, then
+$`x^2 = (k - \mathcal{l}) y^2 + (-1)^{(v - 1) / 2} \mathcal{l} z^2` has an integer solution with
+$`x`, $`y`, $`z` not all zero. -/
 theorem IsSymmetricDesign.exists_brc_solution (h : IsSymmetricDesign inc v k ℓ) (hv : Odd v) :
     ∃ x y z : ℤ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧
       x ^ 2 = ((k : ℤ) - ℓ) * y ^ 2 + (-1) ^ ((v - 1) / 2) * ℓ * z ^ 2 := by
@@ -244,8 +264,8 @@ theorem IsSymmetricDesign.exists_brc_solution (h : IsSymmetricDesign inc v k ℓ
 
 section BruckRyser
 
-/-- **The Bruck–Ryser condition for `ℓ = 1`.** If a symmetric `2`-`(v, k, 1)` design exists and
-`v ≡ 3 (mod 4)`, then `k - 1` is a sum of two squares. -/
+/-- *The Bruck–Ryser condition for $`\mathcal{l} = 1`.* If a symmetric $`2`-$`(v, k, 1)` design
+exists and $`v \equiv 3 (\operatorname{mod}(4))`, then $`k - 1` is a sum of two squares. -/
 theorem IsSymmetricDesign.exists_eq_sq_add_sq (h : IsSymmetricDesign inc v k 1) (hv : v % 4 = 3) :
     ∃ a b : ℕ, k - 1 = a ^ 2 + b ^ 2 := by
   have hk : 1 < k := h.lt
@@ -266,8 +286,8 @@ theorem IsSymmetricDesign.exists_eq_sq_add_sq (h : IsSymmetricDesign inc v k 1) 
 
 variable [Membership P L]
 
-/-- **The Bruck–Ryser theorem.** If a projective plane with finitely many points has order
-`q ≡ 1` or `2 (mod 4)`, then `q` is a sum of two squares. -/
+/-- *The Bruck–Ryser theorem.* If a projective plane with finitely many points has order
+$`q \equiv 1` or $`2 (\operatorname{mod}(4))`, then $`q` is a sum of two squares. -/
 theorem exists_eq_sq_add_sq_of_projectivePlane [Finite P] [Configuration.ProjectivePlane P L]
     (hq : Configuration.ProjectivePlane.order P L % 4 = 1 ∨
       Configuration.ProjectivePlane.order P L % 4 = 2) :
@@ -278,7 +298,8 @@ theorem exists_eq_sq_add_sq_of_projectivePlane [Finite P] [Configuration.Project
     rcases hq with hq | hq <;> rw [hq]
   simpa using (isSymmetricDesign_of_projectivePlane (P := P) (L := L)).exists_eq_sq_add_sq hv
 
-/-- **There is no projective plane of order `6`**: `6 ≡ 2 (mod 4)` is not a sum of two squares. -/
+/-- *There is no projective plane of order $`6`*: $`6 \equiv 2 (\operatorname{mod}(4))` is not a sum
+of two squares. -/
 theorem projectivePlane_order_ne_six [Finite P] [Configuration.ProjectivePlane P L] :
     Configuration.ProjectivePlane.order P L ≠ 6 := by
   intro h6

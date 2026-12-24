@@ -11,55 +11,63 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Combinatorics.Enumerative.PPartition
 import Mathlib.Order.Interval.Finset.Fin
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating function of P-partitions
 
-For a finite poset `P` with a labelling `γ : P → L`, the natural-number valued `(P, γ)`-partitions
-`f : P → ℕ` with a given size `|f| = ∑ s, f s` are finitely many. Their generating function
-`∑_f q^|f|` is the power series `TauCeti.pPartitionGenFun R γ` in `R⟦q⟧`. It is the coefficientwise
-limit of the principal specializations `x_i = q^i` of the P-partition enumerator `K_(P,γ)` in the
-alphabets `Fin d` (`TauCeti.coeff_aeval_pow_pPartitionEnumerator`).
+For a finite poset $`P` with a labelling $`\gamma : P \to L`, the natural-number valued
+$`(P, \gamma)`-partitions $`f : P \to \mathbb{N}` with a given size $`|f| = \sum_s f(s)` are
+finitely many. Their generating function $`\sum_f q^{|f|}` is the power series
+{forward}`TauCeti.pPartitionGenFun` (applied to $`R` and $`\gamma`) in $`R[[q]]`. It is the
+coefficientwise limit of the principal specializations $`x_i = q^i` of the P-partition
+enumerator $`K_{P,\gamma}` in the alphabets
+{forward_lean}`Fin d`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Quasisymmetric.PPartition")}`TauCeti.coeff_aeval_pow_pPartitionEnumerator`).
 
-**Stanley's theorem.** For an injective labelling and `n = |P|`,
+*Stanley's theorem.* For an injective labelling and $`n = |P|`,
 
-`(∑_f q^|f|) · ∏_(k=1)^n (1 - q^k) = ∑_w q^(comaj(γ ∘ w))`,
+$`\left(\sum_f q^{|f|}\right) \cdot \prod_{k=1}^n (1 - q^k) = \sum_w q^{\operatorname{comaj}(\gamma \circ w)}`,
 
-the sum over the linear extensions `w` of `P`. Here the comajor index of a word `u` of length `n`
-is `comaj(u) = ∑_i (n - 1 - i)` over its descents `i`, the positions with `u (i + 1) < u i`
-(`TauCeti.descentSet`), counted from `0` (`TauCeti.comaj`).
+the sum over the linear extensions $`w` of $`P`. Here the comajor index of a word $`u` of length
+$`n` is $`\operatorname{comaj}(u) = \sum_i (n - 1 - i)` over its descents $`i`, the positions with
+$`u(i + 1) < u(i)` ({name}`TauCeti.descentSet`), counted from $`0` ({name}`TauCeti.comaj`).
 
-By the fundamental theorem of P-partitions the generating function of `P` is the sum of those of
-the chains `Fin n` labelled by the words `γ ∘ w`. The partitions of such a chain are the weakly
-increasing sequences `f : Fin n → ℕ` that increase strictly from `i` to `i + 1` at each descent `i`
-of the word. For any set `D` of positions, the weakly increasing sequences that increase strictly
-after each `i ∈ D` correspond to their increments beyond the forced ones, and their generating
-function is `q^(∑_(i ∈ D) (n - 1 - i)) / ∏_(k=1)^n (1 - q^k)`. In the language of quasisymmetric
-functions, this is the principal specialization `x_i = q^i` of the fundamental quasisymmetric
-function `F_D`, the sum of the monomials `x_(f 0) ⋯ x_(f (n - 1))` over the same sequences `f`.
+By the fundamental theorem of P-partitions the generating function of $`P` is the sum of those of
+the chains {forward_lean}`Fin n` labelled by the words $`\gamma \circ w`. The partitions of such a
+chain are the weakly increasing sequences $`f : \operatorname{Fin} n \to \mathbb{N}` that increase
+strictly from $`i` to $`i + 1` at each descent $`i` of the word. For any set $`D` of positions, the
+weakly increasing sequences that increase strictly after each $`i \in D` correspond to their
+increments beyond the forced ones, and their generating function is
+$`q^{\sum_{i \in D} (n - 1 - i)} / \prod_{k=1}^n (1 - q^k)`. In the language of quasisymmetric
+functions, this is the principal specialization $`x_i = q^i` of the fundamental quasisymmetric
+function $`F_D`, the sum of the monomials $`x_{f 0} \cdots x_{f (n - 1)}` over the same sequences
+$`f`.
 
 ## Main definitions
 
-* `TauCeti.pPartitionGenFun R γ`: the generating function `∑_f q^|f|` of the natural-number valued
-  `(P, γ)`-partitions.
+* {forward}`TauCeti.pPartitionGenFun` (applied to $`R` and $`\gamma`): the generating function
+  $`\sum_f q^{|f|}` of the natural-number valued $`(P, \gamma)`-partitions.
 
 ## Main results
 
-* `TauCeti.mk_card_monotone_mul_prod_one_sub_X_pow`: the generating function of the weakly
-  increasing sequences of length `n` that increase strictly after each position in `D`.
-* `TauCeti.pPartitionGenFun_fin_mul_prod_one_sub_X_pow`: the case of a labelled chain.
-* `TauCeti.pPartitionGenFun_eq_sum_pPartitionGenFun_comp`: the generating function of `P` is the
-  sum of those of the chains of its linear extensions.
-* `TauCeti.pPartitionGenFun_mul_prod_one_sub_X_pow`: Stanley's theorem.
-* `TauCeti.pPartitionGenFun_orderDual_mul_prod_one_sub_X_pow`: Stanley's theorem for the dual
-  poset, with the major index in place of the comajor index.
+* {forward}`TauCeti.mk_card_monotone_mul_prod_one_sub_X_pow`: the generating function of the weakly
+  increasing sequences of length $`n` that increase strictly after each position in $`D`.
+* {forward}`TauCeti.pPartitionGenFun_fin_mul_prod_one_sub_X_pow`: the case of a labelled chain.
+* {forward}`TauCeti.pPartitionGenFun_eq_sum_pPartitionGenFun_comp`: the generating function of $`P`
+  is the sum of those of the chains of its linear extensions.
+* {forward}`TauCeti.pPartitionGenFun_mul_prod_one_sub_X_pow`: Stanley's theorem.
+* {forward}`TauCeti.pPartitionGenFun_orderDual_mul_prod_one_sub_X_pow`: Stanley's theorem for the
+  dual poset, with the major index in place of the comajor index.
 
 ## References
 
-* R. P. Stanley, *Ordered structures and partitions*, Memoirs of the AMS 119 (1972).
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 1, second edition, §3.15, where the
+* R. P. Stanley, _Ordered structures and partitions_, Memoirs of the AMS 119 (1972).
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 1, second edition, §3.15, where the
   P-partitions are order-reversing and the comajor index becomes the major index.
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
 -/
 
@@ -73,14 +81,14 @@ section GenFun
 
 variable (R : Type*) [Semiring R] {P L : Type*} [PartialOrder P] [Fintype P]
 
-/-- The **generating function of the P-partitions**: the power series whose coefficient of `q^m`
-is the number of `(P, γ)`-partitions `f : P → ℕ` of size `∑ s, f s = m`. -/
+/-- The *generating function of the P-partitions*: the power series whose coefficient of $`q^m`
+is the number of $`(P, \gamma)`-partitions $`f : P \to \mathbb{N}` of size $`\sum_s f(s) = m`. -/
 noncomputable def pPartitionGenFun [LT L] (γ : P → L) : R⟦X⟧ :=
   open Classical in
   mk fun m => (#{f ∈ piAntidiag univ m | IsPPartition γ f} : R)
 
-/-- The coefficient of `q^m` in the generating function of the P-partitions is the number of
-`(P, γ)`-partitions `f : P → ℕ` of size `m`. -/
+/-- The coefficient of $`q^m` in the generating function of the P-partitions is the number of
+$`(P, \gamma)`-partitions $`f : P \to \mathbb{N}` of size {lean}`m`. -/
 @[simp]
 theorem coeff_pPartitionGenFun [LT L] [DecidableEq P] (γ : P → L)
     [DecidablePred (IsPPartition (σ := ℕ) γ)] (m : ℕ) :
@@ -92,10 +100,10 @@ theorem coeff_pPartitionGenFun [LT L] [DecidableEq P] (γ : P → L)
 variable {R}
 
 open Classical in
-/-- **The generating function of `P` is the sum of those of its linear extensions**: for an
-injective labelling `γ` and `n = |P|`, `∑_f q^|f|` over the `(P, γ)`-partitions is the sum, over
-the linear extensions `w : Fin n ≃ P`, of the generating functions of the chains `Fin n` labelled
-by `γ ∘ w`. -/
+/-- *The generating function of {lean}`P` is the sum of those of its linear extensions*: for an
+injective labelling {lean}`γ` and $`n = |P|`, $`\sum_f q^{|f|}` over the $`(P, \gamma)`-partitions
+is the sum, over the linear extensions $`w : \operatorname{Fin} n \simeq P`, of the generating
+functions of the chains {lean}`Fin n` labelled by $`\gamma \circ w`. -/
 theorem pPartitionGenFun_eq_sum_pPartitionGenFun_comp [LinearOrder L] {γ : P → L}
     (hγ : Function.Injective γ) {n : ℕ} (hn : Fintype.card P = n) :
     pPartitionGenFun R γ =
@@ -123,8 +131,8 @@ section Monotone
 
 variable {n : ℕ} (D : Finset ℕ)
 
-/-- The number of positions `k ∈ D` before `i`: the forced increases of a sequence that increases
-strictly after each position in `D`, up to position `i`. -/
+/-- The number of positions $`k \in D` before {lean}`i`: the forced increases of a sequence that
+increases strictly after each position in {lean}`D`, up to position {lean}`i`. -/
 private def forcedCount (i : ℕ) : ℕ := #{k ∈ D | k < i}
 
 private theorem forcedCount_succ (i : ℕ) :
@@ -141,7 +149,7 @@ private theorem forcedCount_mono : Monotone (forcedCount D) := fun _ _ h =>
     rw [mem_filter] at hk ⊢
     exact ⟨hk.1, hk.2.trans_le h⟩
 
-/-- The sum of the forced counts over the positions `i < n` is `∑_(k ∈ D) (n - 1 - k)`. -/
+/-- The sum of the forced counts over the positions $`i < n` is $`\sum_{k \in D} (n - 1 - k)`. -/
 private theorem sum_forcedCount :
     ∑ i : Fin n, forcedCount D i = ∑ k ∈ D, (n - 1 - k) := by
   simp only [forcedCount, card_filter]
@@ -155,7 +163,8 @@ private theorem sum_forcedCount :
   rw [this, Nat.card_Ioo]
   omega
 
-/-- The sequence with increments `e` beyond the forced increases after the positions in `D`. -/
+/-- The sequence with increments {lean}`e` beyond the forced increases after the positions in
+{lean}`D`. -/
 private def ofIncr (e : Fin n → ℕ) (i : Fin n) : ℕ := ∑ j ∈ Iic i, e j + forcedCount D i
 
 private theorem ofIncr_of_val_eq_zero (e : Fin n → ℕ) {i : Fin n} (hi : (i : ℕ) = 0) :
@@ -183,7 +192,8 @@ private theorem ofIncr_lt_ofIncr (e : Fin n → ℕ) {i j : Fin n} (hi : (i : �
   rw [ofIncr_of_val_eq_succ D e hij, ite_eq_left hi]
   omega
 
-/-- The size of the sequence with increments `e` is `∑_j e j * (n - j) + ∑_(k ∈ D) (n - 1 - k)`. -/
+/-- The size of the sequence with increments {lean}`e` is
+$`\sum_j e(j) \cdot (n - j) + \sum_{k \in D} (n - 1 - k)`. -/
 private theorem sum_ofIncr (e : Fin n → ℕ) :
     ∑ i, ofIncr D e i = ∑ j, e j * (n - j) + ∑ k ∈ D, (n - 1 - k) := by
   simp only [ofIncr, sum_add_distrib, sum_forcedCount]
@@ -191,7 +201,7 @@ private theorem sum_ofIncr (e : Fin n → ℕ) :
   rw [sum_comm' (s' := fun j => Ici j) (t' := univ) fun i j => by simp]
   simp [Fin.card_Ici, mul_comm]
 
-/-- The increments of `f` beyond the forced increases after the positions in `D`. -/
+/-- The increments of {lean}`f` beyond the forced increases after the positions in {lean}`D`. -/
 private def toIncr (f : Fin n → ℕ) (j : Fin n) : ℕ :=
   if h : (j : ℕ) = 0 then f j
   else f j - f ⟨j - 1, by omega⟩ - if (j : ℕ) - 1 ∈ D then 1 else 0
@@ -230,9 +240,9 @@ private theorem ofIncr_toIncr {f : Fin n → ℕ} (hm : Monotone f)
     omega
 
 open Classical in
-/-- The weakly increasing sequences of size `m` that increase strictly after each position in `D`
-correspond to their increments `e` beyond the forced increases, which satisfy
-`∑ j, e j * (n - j) + ∑_(k ∈ D) (n - 1 - k) = m`. -/
+/-- The weakly increasing sequences of size {lean}`m` that increase strictly after each position in
+{lean}`D` correspond to their increments $`e` beyond the forced increases, which satisfy
+$`\sum_j e(j) \cdot (n - j) + \sum_{k \in D} (n - 1 - k) = m`. -/
 private theorem card_filter_monotone (m : ℕ) :
     #{f ∈ piAntidiag (univ : Finset (Fin n)) m | Monotone f ∧
       ∀ i j : Fin n, (i : ℕ) ∈ D → (j : ℕ) = i + 1 → f i < f j} =
@@ -254,13 +264,14 @@ private theorem card_filter_monotone (m : ℕ) :
 variable (R : Type*) [CommRing R]
 
 open Classical in
-/-- **The generating function of the weakly increasing sequences strict at `D`**: the series whose
-coefficient of `q^m` is the number of monotone `f : Fin n → ℕ` of size `m` with `f i < f (i + 1)`
-for each `i ∈ D` satisfies
+/-- *The generating function of the weakly increasing sequences strict at {lean}`D`*: the series
+whose coefficient of $`q^m` is the number of monotone $`f : \operatorname{Fin} n \to \mathbb{N}` of
+size $`m` with $`f(i) < f(i + 1)` for each $`i \in D` satisfies
 
-`(∑_f q^|f|) · ∏_(k=1)^n (1 - q^k) = q^(comaj(D))`,
+$`\left(\sum_f q^{|f|}\right) \cdot \prod_{k=1}^n (1 - q^k) = q^{\operatorname{comaj}(D)}`,
 
-where `comaj(D) = ∑_(i ∈ D) (n - 1 - i)` is the comajor index (`TauCeti.comaj`). -/
+where $`\operatorname{comaj}(D) = \sum_{i \in D} (n - 1 - i)` is the comajor index
+({name}`TauCeti.comaj`). -/
 theorem mk_card_monotone_mul_prod_one_sub_X_pow :
     mk (fun m => (#{f ∈ piAntidiag (univ : Finset (Fin n)) m | Monotone f ∧
         ∀ i j : Fin n, (i : ℕ) ∈ D → (j : ℕ) = i + 1 → f i < f j} : R)) *
@@ -303,9 +314,11 @@ section Stanley
 
 variable {R : Type*} [CommRing R] {L : Type*} [LinearOrder L]
 
-/-- **The generating function of a labelled chain**: the `(Fin n, u)`-partitions `f : Fin n → ℕ`
-satisfy `(∑_f q^|f|) · ∏_(k=1)^n (1 - q^k) = q^(comaj(u))`, where the comajor index `comaj(u)` is
-`∑ (n - 1 - i)` over the descents `i` of `u` (`TauCeti.comaj`, `TauCeti.descentSet`). -/
+/-- *The generating function of a labelled chain*: the {lean}`(Fin n, u)`-partitions
+$`f : \operatorname{Fin} n \to \mathbb{N}` satisfy
+$`\left(\sum_f q^{|f|}\right) \cdot \prod_{k=1}^n (1 - q^k) = q^{\operatorname{comaj}(u)}`, where
+the comajor index $`\operatorname{comaj}(u)` is $`\sum (n - 1 - i)` over the descents $`i` of
+{lean}`u` ({name}`TauCeti.comaj`, {name}`TauCeti.descentSet`). -/
 theorem pPartitionGenFun_fin_mul_prod_one_sub_X_pow {n : ℕ} (u : Fin n → L) :
     pPartitionGenFun R u * ∏ i ∈ range n, (1 - X ^ (i + 1)) = X ^ comaj (descentSet u) n := by
   classical
@@ -316,13 +329,15 @@ theorem pPartitionGenFun_fin_mul_prod_one_sub_X_pow {n : ℕ} (u : Fin n → L) 
   exact congrArg _ (congrArg _ (filter_congr fun f _ => isPPartition_fin_iff_monotone_descentSet))
 
 open Classical in
-/-- **Stanley's theorem on the generating function of P-partitions**: for a finite poset `P` with
-an injective labelling `γ` and `n = |P|`, the `(P, γ)`-partitions `f : P → ℕ` satisfy
+/-- *Stanley's theorem on the generating function of P-partitions*: for a finite poset {lean}`P`
+with an injective labelling {lean}`γ` and $`n = |P|`, the $`(P, \gamma)`-partitions
+$`f : P \to \mathbb{N}` satisfy
 
-`(∑_f q^|f|) · ∏_(k=1)^n (1 - q^k) = ∑_w q^(comaj(γ ∘ w))`,
+$`\left(\sum_f q^{|f|}\right) \cdot \prod_{k=1}^n (1 - q^k) = \sum_w q^{\operatorname{comaj}(\gamma \circ w)}`,
 
-the sum over the linear extensions `w : Fin n ≃ P` of `P`, where the comajor index of the word
-`γ ∘ w` is `∑ (n - 1 - i)` over its descents `i` (`TauCeti.comaj`). -/
+the sum over the linear extensions $`w : \operatorname{Fin} n \simeq P` of {lean}`P`, where the
+comajor index of the word $`\gamma \circ w` is $`\sum (n - 1 - i)` over its descents $`i`
+({name}`TauCeti.comaj`). -/
 theorem pPartitionGenFun_mul_prod_one_sub_X_pow {P : Type*} [PartialOrder P] [Fintype P]
     {γ : P → L} (hγ : Function.Injective γ) {n : ℕ} (hn : Fintype.card P = n) :
     pPartitionGenFun R γ * ∏ i ∈ range n, (1 - X ^ (i + 1)) =
@@ -331,15 +346,16 @@ theorem pPartitionGenFun_mul_prod_one_sub_X_pow {P : Type*} [PartialOrder P] [Fi
   exact sum_congr rfl fun w _ => pPartitionGenFun_fin_mul_prod_one_sub_X_pow _
 
 open Classical in
-/-- **Stanley's theorem for the dual poset**: for a finite poset `P` with an injective labelling `γ`
-and `n = |P|`, the partitions `f : P → ℕ` of the dual poset `Pᵒᵈ`, with the labels compared in the
-reversed order, satisfy
+/-- *Stanley's theorem for the dual poset*: for a finite poset {lean}`P` with an injective labelling
+{lean}`γ` and $`n = |P|`, the partitions $`f : P \to \mathbb{N}` of the dual poset $`P^{od}`, with
+the labels compared in the reversed order, satisfy
 
-`(∑_f q^|f|) · ∏_(k=1)^n (1 - q^k) = ∑_w q^(maj(γ ∘ w))`,
+$`\left(\sum_f q^{|f|}\right) \cdot \prod_{k=1}^n (1 - q^k) = \sum_w q^{\operatorname{maj}(\gamma \circ w)}`,
 
-the sum over the linear extensions `w : Fin n ≃ P` of `P`, where the major index of the word
-`γ ∘ w` is `∑ (i + 1)` over its descents `i` (`TauCeti.maj`). These `f` are the order-reversing maps
-that strictly decrease along the pairs `s < t` with `γ t < γ s`. -/
+the sum over the linear extensions $`w : \operatorname{Fin} n \simeq P` of {lean}`P`, where the
+major index of the word $`\gamma \circ w` is $`\sum (i + 1)` over its descents $`i`
+({name}`TauCeti.maj`). These $`f` are the order-reversing maps that strictly decrease along the
+pairs $`s < t` with $`\gamma t < \gamma s`. -/
 theorem pPartitionGenFun_orderDual_mul_prod_one_sub_X_pow {P : Type*} [PartialOrder P] [Fintype P]
     {γ : P → L} (hγ : Function.Injective γ) {n : ℕ} (hn : Fintype.card P = n) :
     pPartitionGenFun R (OrderDual.toDual ∘ γ ∘ OrderDual.ofDual : Pᵒᵈ → Lᵒᵈ) *

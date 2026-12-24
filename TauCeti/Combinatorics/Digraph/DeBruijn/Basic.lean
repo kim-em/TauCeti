@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Bruijn graphs and their adjacency powers
 
-The de Bruijn multidigraph on words of length `n` has one outgoing arrow for each
+The de Bruijn multidigraph on words of length $`n` has one outgoing arrow for each
 letter: delete the first letter and append the chosen letter. Arrow multiplicities
-matter at `n = 0`, where the unique empty word has one loop for each letter.
+matter at $`n = 0`, where the unique empty word has one loop for each letter.
 
-After reading `n` letters, the register contains precisely those letters, independently
-of its initial word. Consequently the `n`th power of the adjacency matrix is the
+After reading $`n` letters, the register contains precisely those letters, independently
+of its initial word. Consequently the $`n`th power of the adjacency matrix is the
 all-ones matrix. More generally, an entry of any adjacency power counts the input
 words taking one register state to another. These identities supply the walk counts
 used in enumerating de Bruijn sequences.
 
-The graph and power identity follow R. P. Stanley, *Topics in Algebraic Combinatorics*,
+The graph and power identity follow R. P. Stanley, _Topics in Algebraic Combinatorics_,
 draft of 1 February 2013, Example 10.8 and Lemma 10.9, pp. 195–197, with an arbitrary
 finite alphabet in place of the two-letter alphabet.
 -/
@@ -64,8 +67,8 @@ theorem step_def (u : Fin n → α) (a : α) :
       (fun u a ↦ by simpa only [step] using (congrArg Fin.tail (step_succ u a)).symm), ih]
     simpa only [Fin.init_def] using (Fin.snoc_init_self v)
 
-/-- After reading the input `l`, the register holds the last `n` letters of its initial
-contents followed by `l`. -/
+/-- After reading the input {lean}`l`, the register holds the last {lean}`n` letters of its initial
+contents followed by {lean}`l`. -/
 theorem foldl_step_apply (u : Fin n → α) (l : List α) (j : Fin n) :
     l.foldl step u j = (List.ofFn u ++ l)[l.length + j]'(by simp; omega) := by
   have hL : l.foldl step u = (List.ofFn u ++ l).foldl step u := by
@@ -81,9 +84,9 @@ section Finite
 
 variable [Fintype α] [DecidableEq α]
 
-/-- The adjacency matrix of the de Bruijn multidigraph on words of length `n`.
-Each letter contributes one arrow from `u` to `step u a`, including parallel loops
-when `n = 0`. -/
+/-- The adjacency matrix of the de Bruijn multidigraph on words of length {lean}`n`.
+Each letter contributes one arrow from $`u` to {forward_lean}`step u a`, including parallel loops
+when $`n = 0`. -/
 def adjacency (n : ℕ) : Matrix (Fin n → α) (Fin n → α) ℕ :=
   fun u v ↦ ∑ a : α, if step u a = v then 1 else 0
 
@@ -96,8 +99,8 @@ theorem adjacency_apply (u v : Fin n → α) :
     adjacency 0 u v = Fintype.card α := by
   simp [adjacency_apply, Subsingleton.elim u v]
 
-/-- For nonempty registers there is one arrow exactly when the last `n` letters
-of the source agree with the first `n` letters of the target. -/
+/-- For nonempty registers there is one arrow exactly when the last {lean}`n` letters
+of the source agree with the first {lean}`n` letters of the target. -/
 @[simp] theorem adjacency_succ (u v : Fin (n + 1) → α) :
     adjacency (n + 1) u v = if Fin.tail u = Fin.init v then 1 else 0 := by
   have h (a : α) : step u a = v ↔ Fin.tail u = Fin.init v ∧ a = v (Fin.last n) := by
@@ -124,7 +127,7 @@ theorem adjacency_mul_apply (M : Matrix (Fin n → α) (Fin n → α) ℕ)
   rw [sum_comm]
   simp
 
-/-- Each vertex has incoming degree `Fintype.card α`, counting multiplicity.
+/-- Each vertex has incoming degree {lean}`Fintype.card α`, counting multiplicity.
 For a nonempty target, its predecessors are indexed by their first letter.
 In particular the de Bruijn multidigraph is balanced, including its loops. -/
 @[simp] theorem sum_adjacency_column (v : Fin n → α) :
@@ -153,8 +156,8 @@ theorem adjacency_pow_apply (t : ℕ) (u v : Fin n → α) :
     exact Fintype.sum_equiv (Fin.consEquiv fun _ : Fin (t + 1) ↦ α) _ _ fun w ↦ by
       simp [Fin.consEquiv_apply, List.ofFn_succ]
 
-/-- There is exactly one length-`n` walk between each pair of length-`n` words:
-the `n`th adjacency power is the all-ones matrix. This includes the empty register,
+/-- There is exactly one length-{lean}`n` walk between each pair of length-{lean}`n` words:
+the {lean}`n`th adjacency power is the all-ones matrix. This includes the empty register,
 where the zeroth power of the one-by-one matrix is one. -/
 @[simp] theorem adjacency_pow_length :
     adjacency (α := α) n ^ n = Matrix.of (fun _ _ ↦ 1) := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Embedding
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup containment as a morphism of subgroup graphs
@@ -18,22 +21,22 @@ unique. Thus subgroup inclusion can be read directly from based folded cores, wi
 generation or a finite alphabet.
 
 The inclusion morphisms make the subgroup graph a functor from the poset of subgroups to based
-labelled graphs (`TauCeti.subgroupGraphFunctor`), and it is fully faithful
-(`TauCeti.subgroupGraphFunctorFullyFaithful`): subgroups embed in based labelled graphs as a
-full subcategory. The inclusion morphisms need not be injective on vertices: inclusion of a
-proper finite-index subgroup into the whole free group maps its multi-vertex graph to the
-one-vertex rose.
+labelled graphs ({forward}`TauCeti.subgroupGraphFunctor`), and it is fully faithful
+({forward}`TauCeti.subgroupGraphFunctorFullyFaithful`): subgroups embed in based labelled graphs as
+a full subcategory. The inclusion morphisms need not be injective on vertices: inclusion of a proper
+finite-index subgroup into the whole free group maps its multi-vertex graph to the one-vertex rose.
 
 ## Main declarations
 
-* `Subgroup.nonempty_hom_subgroupGraph_iff`: containment of subgroups is the existence of a based
-  labelled morphism of their subgroup graphs.
-* `TauCeti.subgroupGraphFunctor`: the subgroup graph, as a functor out of the poset of subgroups.
-* `TauCeti.subgroupGraphFunctorFullyFaithful`: **that functor is fully faithful.**
+* {forward}`Subgroup.nonempty_hom_subgroupGraph_iff`: containment of subgroups is the existence of a
+  based labelled morphism of their subgroup graphs.
+* {forward}`TauCeti.subgroupGraphFunctor`: the subgroup graph, as a functor out of the poset of
+  subgroups.
+* {forward}`TauCeti.subgroupGraphFunctorFullyFaithful`: *that functor is fully faithful.*
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 4, Lemmas 4.1–4.2 and Proposition 4.3; Section 5, Theorem 5.1.
 -/
 
@@ -73,8 +76,8 @@ open CategoryTheory
 variable {α : Type*} (H K : Subgroup (FreeGroup α))
 
 variable (α) in
-/-- **The subgroup graph as a functor**: a subgroup inclusion `H ≤ K` goes to the unique based
-labelled morphism `Γ(H) → Γ(K)`. -/
+/-- *The subgroup graph as a functor*: a subgroup inclusion $`H \le K` goes to the unique based
+labelled morphism $`\Gamma(H) \to \Gamma(K)`. -/
 noncomputable def subgroupGraphFunctor : Subgroup (FreeGroup α) ⥤ StallingsGraph α where
   obj H := H.subgroupGraph
   map {H K} f := ((H.nonempty_hom_subgroupGraph_iff K).mpr f.le).some
@@ -85,15 +88,15 @@ noncomputable def subgroupGraphFunctor : Subgroup (FreeGroup α) ⥤ StallingsGr
 theorem subgroupGraphFunctor_obj : (subgroupGraphFunctor α).obj H = H.subgroupGraph :=
   (rfl)
 
-/-- Between two graphs in the image of `subgroupGraphFunctor` there is at most one morphism, so
-every morphism between them is the image of the subgroup inclusion. -/
+/-- Between two graphs in the image of {name}`subgroupGraphFunctor` there is at most one morphism,
+so every morphism between them is the image of the subgroup inclusion. -/
 instance : Subsingleton ((subgroupGraphFunctor α).obj H ⟶ (subgroupGraphFunctor α).obj K) := by
   rw [subgroupGraphFunctor_obj, subgroupGraphFunctor_obj]
   infer_instance
 
 variable (α) in
-/-- **Subgroups of a free group are a full subcategory of based labelled graphs**: every based
-labelled morphism `Γ(H) → Γ(K)` comes from the inclusion `H ≤ K`. -/
+/-- *Subgroups of a free group are a full subcategory of based labelled graphs*: every based
+labelled morphism $`\Gamma(H) \to \Gamma(K)` comes from the inclusion $`H \le K`. -/
 noncomputable def subgroupGraphFunctorFullyFaithful : (subgroupGraphFunctor α).FullyFaithful where
   preimage {H K} f := homOfLE ((H.nonempty_hom_subgroupGraph_iff K).mp ⟨f⟩)
   map_preimage _ := Subsingleton.elim _ _

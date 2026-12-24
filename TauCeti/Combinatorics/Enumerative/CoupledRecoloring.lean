@@ -12,46 +12,55 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.Enumerative.RandomColoring
 import TauCeti.Probability.Kernel.Matrix.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coupled recolorings with small discrepancy and few edits
 
-Let `x₀ : ι → κ` be a coloring of a finite set `Ω` whose color classes already have small
-discrepancy on a finite family of test sets `T i ⊆ Ω`, and let `p` be a target probability
-distribution on `κ`. Resampling all of `Ω` independently from `p` approximates the target color
-counts `p c * #(T i)` within a prescribed discrepancy bound on every test set
-(`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`), but may recolor a constant fraction
-of `Ω` even when the empirical distribution `q` of `x₀` on `Ω` is already close to `p`.
+Let $`x_0 : \iota \to \kappa` be a coloring of a finite set $`\Omega` whose color classes already
+have small discrepancy on a finite family of test sets $`T i \subseteq \Omega`, and let $`p` be a
+target probability distribution on $`\kappa`. Resampling all of $`\Omega` independently from $`p`
+approximates the target color counts $`p(c) \cdot \#(T i)` within a prescribed discrepancy bound on
+every test set ({name}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`), but may recolor a
+constant fraction of $`\Omega` even when the empirical distribution $`q` of $`x_0` on $`\Omega` is
+already close to $`p`.
 
-To preserve agreement with `x₀` while adjusting densities to `p` and retaining quasi-randomness on
-test sets, we couple `q` to `p` through a maximal-coupling Markov transition kernel
-`M : κ → κ → ℝ` (`TauCeti.exists_transition_coupling`): each color `a` keeps itself with mass
-`min (q a) (p a)` and redistributes its excess `max (q a - p a) 0` across colors proportionally to
-their deficits `max (p c - q c) 0`. Applying `TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt`
-on each color fiber `Ω_a` of `x₀` with distribution `M a` to the restricted test sets `T i ∩ Ω_a`
-together with `Ω_a` itself yields a deterministic coloring `x` agreeing with `x₀` outside `Ω`
-(`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_lt`) that simultaneously:
+To preserve agreement with $`x_0` while adjusting densities to $`p` and retaining quasi-randomness
+on test sets, we couple $`q` to $`p` through a maximal-coupling Markov transition kernel
+$`M : \kappa \to \kappa \to \mathbb{R}` ({name}`TauCeti.exists_transition_coupling`): each color
+$`a` keeps itself with mass $`\min(q(a), p(a))` and redistributes its excess $`\max(q(a) - p(a), 0)`
+across colors proportionally to their deficits $`\max(p(c) - q(c), 0)`. Applying
+{name}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt` on each color fiber $`\Omega_a` of
+$`x_0` with distribution $`M(a)` to the restricted test sets $`T i \cap \Omega_a` together with
+$`\Omega_a` itself yields a deterministic coloring $`x` agreeing with $`x_0` outside $`\Omega`
+({forward}`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_lt`) that simultaneously:
 
-* edits strictly fewer than `(∑ c, |#{e ∈ Ω | x₀ e = c} - p c * #Ω|) / 2 + card κ * a` points of
-  `Ω`, matching half the `ℓ¹` distance between `q` and `p` up to concentration slack; and
-* controls the discrepancy `|#{e ∈ T i | x e = d} - p d * #(T i)|` on every test set `T i` by
-  `card κ * a` plus the sum over `c : κ` of the fiber discrepancies of `x₀` on `T i`.
+* edits strictly fewer than
+  $`\left(\sum_c \left|\#\{e \in \Omega \mid x_0(e) = c\} - p(c) \cdot \#\Omega\right|\right) / 2 + \operatorname{card} \kappa \cdot a`
+  points of $`\Omega`, matching half the $`\mathcal{l}^1` distance between $`q` and $`p` up to
+  concentration slack; and
+* controls the discrepancy $`\left|\#\{e \in T i \mid x(e) = d\} - p(d) \cdot \#(T i)\right|` on
+  every test set $`T i` by $`\operatorname{card} \kappa \cdot a` plus the sum over $`c : \kappa` of
+  the fiber discrepancies of $`x_0` on $`T i`.
 
-Specializing to a uniform fiber-discrepancy bound `b` gives
-`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`.
+Specializing to a uniform fiber-discrepancy bound $`b` gives
+{forward}`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`.
 
 ## Main results
 
-* `TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_lt`: coupled low-discrepancy recoloring
-  toward a target distribution with total-variation edit bound and fiberwise discrepancy control.
-* `TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`: specialization under a uniform
-  fiber-discrepancy bound.
+* {forward}`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_lt`: coupled low-discrepancy
+  recoloring toward a target distribution with total-variation edit bound and fiberwise discrepancy
+  control.
+* {forward}`TauCeti.exists_recoloring_abs_card_filter_sub_mul_card_le`: specialization under a
+  uniform fiber-discrepancy bound.
 
 ## References
 
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), Lemma 4.2 (coupled edge-modification in strong regularity).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), Theorem 2.3 and Lemma 4.2.
 -/
 
@@ -61,17 +70,22 @@ open Finset Real
 
 namespace TauCeti
 
-/-- **Coupled low-discrepancy recoloring (fiberwise discrepancy bound).** Let `x₀ : ι → κ` be a
-coloring of a finite set `Ω`, let `p` be a probability distribution on `κ`, and let
-`T : I → Finset ι` be a finite family of test subsets of `Ω`. If
-`2 * (card I + 1) * card κ * exp (-2 a² / #Ω) < 1` for some `a > 0`, then there is a coloring
-`x : ι → κ` agreeing with `x₀` outside `Ω` that:
+/-- *Coupled low-discrepancy recoloring (fiberwise discrepancy bound).* Let
+$`x_0 : \iota \to \kappa` be a coloring of a finite set {lean}`Ω`, let {lean}`p` be a probability
+distribution on {lean}`κ`, and let {lean}`T : I → Finset ι` be a finite family of test subsets of
+{lean}`Ω`. If
+$`2 \cdot (\operatorname{card} I + 1) \cdot \operatorname{card} \kappa \cdot \exp(-2 a^2 / \#\Omega) < 1`
+for some $`a > 0`, then there is a coloring $`x : \iota \to \kappa` agreeing with {lean}`x₀` outside
+{lean}`Ω` that:
 
-1. edits strictly fewer than `(∑ c, |#{e ∈ Ω | x₀ e = c} - p c * #Ω|) / 2 + card κ * a` points
-   of `Ω`; and
-2. on every test set `T i` and color `d`, deviates from `p d * #(T i)` by strictly less than
-   `card κ * a` plus the sum over `c : κ` of the fiber discrepancies
-   `|#{e ∈ T i | x₀ e = c} - (#{e ∈ Ω | x₀ e = c} / #Ω) * #(T i)|`. -/
+1. edits strictly fewer than
+   $`\left(\sum_c \left|\#\{e \in \Omega \mid x_0(e) = c\} - p(c) \cdot \#\Omega\right|\right) / 2 + \operatorname{card} \kappa \cdot a`
+   points of {lean}`Ω`; and
+2. on every test set $`T i` and color $`d`, deviates from $`p(d) \cdot \#(T i)` by strictly less
+   than $`\operatorname{card} \kappa \cdot a` plus the sum over $`c : \kappa` of the fiber
+   discrepancies
+   $`\left|\#\{e \in T i \mid x_0(e) = c\} - \frac{\#\{e \in \Omega \mid x_0(e) = c\}}{\#\Omega} \cdot \#(T i)\right|`.
+-/
 theorem exists_recoloring_abs_card_filter_sub_mul_card_lt {ι κ : Type*}
     [Fintype κ] [DecidableEq κ] (Ω : Finset ι) (x₀ : ι → κ) {p : κ → ℝ}
     (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1)
@@ -197,13 +211,16 @@ theorem exists_recoloring_abs_card_filter_sub_mul_card_lt {ι κ : Type*}
             ∑ c, |(#{e ∈ T i | x₀ e = c} : ℝ) - (#{e ∈ Ω | x₀ e = c} : ℝ) / #Ω * #(T i)| := by
           rw [sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
 
-/-- **Coupled low-discrepancy recoloring.** Let `x₀ : ι → κ` be a coloring whose color classes on
-a finite set `Ω` have discrepancy at most `b` from their empirical frequencies on every test set
-`T i ⊆ Ω`, and let `p` be a probability distribution on `κ`. If
-`2 * (card I + 1) * card κ * exp (-2 a² / #Ω) < 1` for some `a > 0`, then there is a coloring
-`x : ι → κ` agreeing with `x₀` outside `Ω` that edits at most
-`(∑ c, |#{e ∈ Ω | x₀ e = c} - p c * #Ω|) / 2 + card κ * a` points of `Ω` and whose color counts
-on every test set `T i` lie within `card κ * (a + b)` of `p c * #(T i)`. -/
+/-- *Coupled low-discrepancy recoloring.* Let $`x_0 : \iota \to \kappa` be a coloring whose color
+classes on a finite set {lean}`Ω` have discrepancy at most {lean}`b` from their empirical
+frequencies on every test set $`T i \subseteq \Omega`, and let {lean}`p` be a probability
+distribution on {lean}`κ`. If
+$`2 \cdot (\operatorname{card} I + 1) \cdot \operatorname{card} \kappa \cdot \exp(-2 a^2 / \#\Omega) < 1`
+for some $`a > 0`, then there is a coloring $`x : \iota \to \kappa` agreeing with {lean}`x₀` outside
+{lean}`Ω` that edits at most
+$`\left(\sum_c \left|\#\{e \in \Omega \mid x_0(e) = c\} - p(c) \cdot \#\Omega\right|\right) / 2 + \operatorname{card} \kappa \cdot a`
+points of {lean}`Ω` and whose color counts on every test set $`T i` lie within
+$`\operatorname{card} \kappa \cdot (a + b)` of $`p(c) \cdot \#(T i)`. -/
 theorem exists_recoloring_abs_card_filter_sub_mul_card_le {ι κ : Type*}
     [Fintype κ] [DecidableEq κ] (Ω : Finset ι) (x₀ : ι → κ) {p : κ → ℝ}
     (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1)

@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Combinatorics.CoboundaryExpansion.CrossDegree.Cochain
 public import TauCeti.Combinatorics.CoboundaryExpansion.Replication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cross-degree replication and `Fin 4` seed evaluations
+# Cross-degree replication and {lean}`Fin 4` seed evaluations
 
-This file develops balanced cluster replication and `Fin 4` three-transposition evaluations for
-cross-degree cochain distances (`TauCeti.Cochain`) and arbitrary-vertex-type pullbacks (`Equiv`):
+This file develops balanced cluster replication and {lean}`Fin 4` three-transposition evaluations
+for cross-degree cochain distances ({name}`TauCeti.Cochain`) and arbitrary-vertex-type pullbacks
+({name}`Equiv`):
 
-* **Cochain cluster replication and `Fin 4` seeds** (`TauCeti.Cochain.costErr_replicate`,
-  `TauCeti.Cochain.ciInf_costErr_replicate`,
-  `TauCeti.Cochain.card_sq_mul_ciInf_costErr_le_replicate`,
-  `TauCeti.Cochain.ciInf_costErr_replicate_eq`,
-  `TauCeti.Cochain.gaugeDistErr_replicate_of_forall_le`,
-  `TauCeti.Cochain.ciInf_costErr_fin_four_of_eq_setOf_isSwap`, and
-  `TauCeti.Cochain.gaugeDistErr_fin_four_of_eq_setOf_isSwap`): replicating a cochain along `V ×ₗ ι`
-  adds `(Fintype.card V * (Fintype.card ι).choose 2) * (1 - min n m / max n m)` to
-  `Fintype.card ι ^ 2` times the base degree-`m` infimum, multiplies `gaugeDistErr` by
-  `Fintype.card ι ^ 2` whenever `gaugeDistErr` is attained at degree `n ≥ 2`, and gives exact
-  `gaugeDistErr = 2` for normalised (`α 0 v = 1` for `0 < v`) three-transposition cochains on
-  `complete (Fin 4)`.
-* **Arbitrary-vertex-type pullbacks and multiples of four**
-  (`Equiv.ciInf_sum_filter_lt_distErr_prod`,
-  `Equiv.ciInf₂_sum_filter_lt_distErr_prod_eq_card_sq_mul_ciInf_of_le_of_forall_le`,
-  `Equiv.ciInf₂_sum_filter_lt_distErr_fin_four_prod_of_eq_setOf_isSwap`, and
-  `TauCeti.exists_equiv_fin_four_prod_ciInf₂_sum_distErr_eq_card_sq_div_eight`): pulling the
-  cluster replication of a skew-symmetric assignment on `U` back along an arbitrary bijection
-  `e : V ≃ U × ι` (requiring neither order preservation of `e` nor any order on `ι`) satisfies the
-  same replication formulas and, for a normalised (`α 0 v = 1` for `0 < v`) three-transposition seed
-  on `Fin 4`, yields exact cross-degree infimum `Fintype.card V ^ 2 / 8` whenever
-  `4 ∣ Fintype.card V`.
+* *Cochain cluster replication and {lean}`Fin 4` seeds*
+  ({forward}`TauCeti.Cochain.costErr_replicate`, {forward}`TauCeti.Cochain.ciInf_costErr_replicate`,
+  {forward}`TauCeti.Cochain.card_sq_mul_ciInf_costErr_le_replicate`,
+  {forward}`TauCeti.Cochain.ciInf_costErr_replicate_eq`,
+  {forward}`TauCeti.Cochain.gaugeDistErr_replicate_of_forall_le`,
+  {forward}`TauCeti.Cochain.ciInf_costErr_fin_four_of_eq_setOf_isSwap`, and
+  {forward}`TauCeti.Cochain.gaugeDistErr_fin_four_of_eq_setOf_isSwap`): replicating a cochain along
+  {forward_lean}`V ×ₗ ι` adds
+  $`\left(\operatorname{card}(V) \cdot \binom{\operatorname{card}(\iota)}{2}\right) \cdot \left(1 - \min(n, m) / \max(n, m)\right)`
+  to $`\operatorname{card}(\iota)^2` times the base degree-$`m` infimum, multiplies
+  {name}`TauCeti.Cochain.gaugeDistErr` by $`\operatorname{card}(\iota)^2` whenever
+  {name}`TauCeti.Cochain.gaugeDistErr` is attained at degree $`n \ge 2`, and gives exact
+  {name}`TauCeti.Cochain.gaugeDistErr` $`= 2` for normalised ($`\alpha 0 v = 1` for $`0 < v`)
+  three-transposition cochains on {forward_lean (ns := TauCeti.TwoComplex)}`complete (Fin 4)`.
+* *Arbitrary-vertex-type pullbacks and multiples of four*
+  ({forward}`Equiv.ciInf_sum_filter_lt_distErr_prod`,
+  {forward}`Equiv.ciInf₂_sum_filter_lt_distErr_prod_eq_card_sq_mul_ciInf_of_le_of_forall_le`,
+  {forward}`Equiv.ciInf₂_sum_filter_lt_distErr_fin_four_prod_of_eq_setOf_isSwap`, and
+  {forward}`TauCeti.exists_equiv_fin_four_prod_ciInf₂_sum_distErr_eq_card_sq_div_eight`): pulling
+  the cluster replication of a skew-symmetric assignment on $`U` back along an arbitrary bijection
+  $`e : V \simeq U \times \iota` (requiring neither order preservation of $`e` nor any order on
+  $`\iota`) satisfies the same replication formulas and, for a normalised ($`\alpha 0 v = 1` for
+  $`0 < v`) three-transposition seed on {lean}`Fin 4`, yields exact cross-degree infimum
+  $`\operatorname{card}(V)^2 / 8` whenever $`4 \mid \operatorname{card}(V)`.
 
 ## References
 
 * M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
   applications and open problems*, arXiv:2311.06706v3, Section 3.
-* J. Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*,
+* J. Beasley, _The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4_,
   version 7, Lemma 6 and Proposition 10.
 -/
 
@@ -59,8 +65,8 @@ section CochainReplication
 
 variable {V ι : Type*} [Fintype V] [Fintype ι] [LinearOrder V] [LinearOrder ι] {n m : ℕ}
 
-/-- Fixed-gauge `costErr` formula for the balanced replication `α.replicate ι` on
-`complete (V ×ₗ ι)` under linear orders on `V` and `ι`. -/
+/-- Fixed-gauge {name}`costErr` formula for the balanced replication {lean}`α.replicate ι` on
+{lean}`complete (V ×ₗ ι)` under linear orders on {lean}`V` and {lean}`ι`. -/
 theorem costErr_replicate
     (α : Cochain (complete V) (Perm (Fin n))) (β : (V ×ₗ ι) → Perm (Fin m)) :
     (α.replicate ι).costErr β =
@@ -72,7 +78,8 @@ theorem costErr_replicate
   rw [replicate_apply]
   by_cases h : (ofLex p.1).1 = (ofLex p.2).1 <;> simp [h]
 
-/-- Degree-`m` cross-degree cost infimum of `α.replicate ι` on `complete (V ×ₗ ι)`. -/
+/-- Degree-{lean}`m` cross-degree cost infimum of {lean}`α.replicate ι` on
+{lean}`complete (V ×ₗ ι)`. -/
 theorem ciInf_costErr_replicate
     (α : Cochain (complete V) (Perm (Fin n))) (m : ℕ) :
     (⨅ β : (V ×ₗ ι) → Perm (Fin m), (α.replicate ι).costErr β) =
@@ -81,7 +88,8 @@ theorem ciInf_costErr_replicate
   simp_rw [costErr_replicate, costErr_complete]
   exact ciInf_sum_distErr_lex (V := V) (ι := ι) α m
 
-/-- Replication multiplies the degree-`m` `costErr` infimum by at least `Fintype.card ι ^ 2`. -/
+/-- Replication multiplies the degree-{lean}`m` {name}`costErr` infimum by at least
+{lean}`Fintype.card ι ^ 2`. -/
 theorem card_sq_mul_ciInf_costErr_le_replicate
     (α : Cochain (complete V) (Perm (Fin n))) (m : ℕ) :
     (Fintype.card ι : ℝ) ^ 2 * (⨅ β₀ : V → Perm (Fin m), α.costErr β₀) ≤
@@ -89,8 +97,8 @@ theorem card_sq_mul_ciInf_costErr_le_replicate
   simp_rw [costErr_replicate, costErr_complete]
   exact card_sq_mul_ciInf_le_ciInf_sum_distErr_lex (V := V) (ι := ι) α m
 
-/-- In equal nonzero degree `n`, balanced replication multiplies the `costErr` infimum by
-`Fintype.card ι ^ 2`. -/
+/-- In equal nonzero degree {lean}`n`, balanced replication multiplies the {name}`costErr` infimum
+by {lean}`Fintype.card ι ^ 2`. -/
 theorem ciInf_costErr_replicate_eq [NeZero n]
     (α : Cochain (complete V) (Perm (Fin n))) :
     (⨅ β : (V ×ₗ ι) → Perm (Fin n), (α.replicate ι).costErr β) =
@@ -98,9 +106,9 @@ theorem ciInf_costErr_replicate_eq [NeZero n]
   simp_rw [costErr_replicate, costErr_complete]
   exact ciInf_sum_distErr_lex_eq_card_sq_mul_ciInf (V := V) (ι := ι) α
 
-/-- Whenever a degree-`n` cochain (`2 ≤ n`) on `complete V` attains its `gaugeDistErr` at its own
-degree `n`, its replication `α.replicate ι` also attains `gaugeDistErr` at degree `n`, with value
-multiplied by `Fintype.card ι ^ 2`. -/
+/-- Whenever a degree-{lean}`n` cochain ($`2 \le n`) on {lean}`complete V` attains its
+{name}`gaugeDistErr` at its own degree {lean}`n`, its replication {lean}`α.replicate ι` also attains
+{name}`gaugeDistErr` at degree {lean}`n`, with value multiplied by {lean}`Fintype.card ι ^ 2`. -/
 theorem gaugeDistErr_replicate_of_forall_le
     (α : Cochain (complete V) (Perm (Fin n))) (hn : 2 ≤ n)
     (hmin : ∀ m : ℕ,
@@ -115,8 +123,8 @@ theorem gaugeDistErr_replicate_of_forall_le
   simp_rw [costErr_complete] at hmin
   exact ciInf₂_sum_distErr_lex_eq_card_sq_mul_ciInf_of_le_of_forall_le (V := V) (ι := ι) α hn hmin
 
-/-- Exact degree-`m` `costErr` infimum for a normalised (`α 0 v = 1` for `0 < v`)
-three-transposition cochain on `complete (Fin 4)`. -/
+/-- Exact degree-{lean}`m` {name}`costErr` infimum for a normalised ($`\alpha 0 v = 1` for $`0 < v`)
+three-transposition cochain on {lean}`complete (Fin 4)`. -/
 theorem ciInf_costErr_fin_four_of_eq_setOf_isSwap
     (α : Cochain (complete (Fin 4)) (Perm (Fin 3)))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
@@ -125,8 +133,8 @@ theorem ciInf_costErr_fin_four_of_eq_setOf_isSwap
   simp_rw [costErr_complete]
   exact TauCeti.ciInf_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps m
 
-/-- Degree-`m` (`m ≥ 2`) `costErr` infimum lower bound `2` for a normalised (`α 0 v = 1` for
-`0 < v`) three-transposition cochain on `complete (Fin 4)`. -/
+/-- Degree-{lean}`m` ($`m \ge 2`) {name}`costErr` infimum lower bound $`2` for a normalised
+($`\alpha 0 v = 1` for $`0 < v`) three-transposition cochain on {lean}`complete (Fin 4)`. -/
 theorem two_le_ciInf_costErr_fin_four_of_eq_setOf_isSwap
     (α : Cochain (complete (Fin 4)) (Perm (Fin 3)))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
@@ -136,8 +144,8 @@ theorem two_le_ciInf_costErr_fin_four_of_eq_setOf_isSwap
   simp_rw [costErr_complete]
   exact le_ciInf (two_le_sum_distErr_fin_four_of_eq_setOf_isSwap α h0 hswaps)
 
-/-- A normalised (`α 0 v = 1` for `0 < v`) three-transposition cochain on `complete (Fin 4)` has
-cross-degree gauge distance `2`. -/
+/-- A normalised ($`\alpha 0 v = 1` for $`0 < v`) three-transposition cochain on
+{lean}`complete (Fin 4)` has cross-degree gauge distance $`2`. -/
 theorem gaugeDistErr_fin_four_of_eq_setOf_isSwap
     (α : Cochain (complete (Fin 4)) (Perm (Fin 3)))
     (h0 : ∀ v : Fin 4, 0 < v → α 0 v = 1)
@@ -190,12 +198,13 @@ private theorem costErr_completeOfFn
   refine sum_congr rfl fun p hp => ?_
   simp [completeOfFn, TwoComplex.adj_complete, (mem_filter.mp hp).2.ne]
 
-/-- Pulling the cluster replication of a skew-symmetric assignment on `U` (with identity labels
-inside each cluster `{u} × ι`) back along an arbitrary bijection `e : V ≃ U × ι`—requiring neither
-order preservation of `e` nor any linear order on `ι`—gives exact degree-`m` cross-degree
-gauge-cost infimum equal to the within-cluster correction
-`(Fintype.card U * (Fintype.card ι).choose 2) * (1 - min n m / max n m)` plus `Fintype.card ι ^ 2`
-times the base degree-`m` infimum on `U`. -/
+/-- Pulling the cluster replication of a skew-symmetric assignment on {lean}`U` (with identity
+labels inside each cluster $`\{u\} \times \iota`) back along an arbitrary bijection
+$`e : V \simeq U \times \iota`—requiring neither order preservation of {lean}`e` nor any linear
+order on {lean}`ι`—gives exact degree-{lean}`m` cross-degree gauge-cost infimum equal to the
+within-cluster correction
+{lean}`(Fintype.card U * (Fintype.card ι).choose 2) * (1 - min n m / max n m)` plus
+{lean}`Fintype.card ι ^ 2` times the base degree-{lean}`m` infimum on {lean}`U`. -/
 theorem ciInf_sum_filter_lt_distErr_prod {V U ι : Type*} [Fintype V] [LinearOrder V]
     [Fintype U] [LinearOrder U] [Fintype ι] {n : ℕ} (e : V ≃ U × ι) (α : U → U → Perm (Fin n))
     (hα : ∀ u v : U, u ≠ v → α v u = (α u v)⁻¹) (m : ℕ) :
@@ -213,10 +222,10 @@ theorem ciInf_sum_filter_lt_distErr_prod {V U ι : Type*} [Fintype V] [LinearOrd
   rw [((completeOfFn α hα).replicate ι).ciInf_costErr_relabelComplete (e.trans toLex).symm m]
   exact (completeOfFn α hα).ciInf_costErr_replicate m
 
-/-- Whenever a skew-symmetric degree-`n` assignment (`2 ≤ n`) on `U` attains its global cross-degree
-infimum over `m + 2 ≥ 2` at its own degree `n`, pulling its cluster replication on `U × ι` back
-along any bijection `e : V ≃ U × ι` multiplies the global cross-degree infimum by
-`Fintype.card ι ^ 2`. -/
+/-- Whenever a skew-symmetric degree-{lean}`n` assignment ($`2 \le n`) on {lean}`U` attains its
+global cross-degree infimum over $`m + 2 \ge 2` at its own degree {lean}`n`, pulling its cluster
+replication on $`U \times \iota` back along any bijection $`e : V \simeq U \times \iota` multiplies
+the global cross-degree infimum by {lean}`Fintype.card ι ^ 2`. -/
 theorem ciInf₂_sum_filter_lt_distErr_prod_eq_card_sq_mul_ciInf_of_le_of_forall_le
     {V U ι : Type*} [Fintype V] [LinearOrder V] [Fintype U] [LinearOrder U] [Fintype ι] {n : ℕ}
     (e : V ≃ U × ι) (α : U → U → Perm (Fin n))
@@ -250,11 +259,11 @@ theorem ciInf₂_sum_filter_lt_distErr_prod_eq_card_sq_mul_ciInf_of_le_of_forall
     Cochain.gaugeDistErr_relabelComplete,
     (completeOfFn α hα).gaugeDistErr_replicate_of_forall_le hn hmin', hbase_gd]
 
-/-- Pulling the cluster replication of a normalised (`α 0 v = 1` for `0 < v`) skew-symmetric
-three-transposition seed on `Fin 4` back along an arbitrary bijection `e : V ≃ Fin 4 × ι`
-(requiring neither order preservation of `e` nor any `Fintype` or `LinearOrder` structure on `ι`)
-yields exact cross-degree gauge-cost infimum `Fintype.card V ^ 2 / 8` across all gauge degrees
-`m + 2 ≥ 2`. -/
+/-- Pulling the cluster replication of a normalised ($`\alpha 0 v = 1` for $`0 < v`) skew-symmetric
+three-transposition seed on {lean}`Fin 4` back along an arbitrary bijection
+{lean}`e : V ≃ Fin 4 × ι` (requiring neither order preservation of {lean}`e` nor any {name}`Fintype`
+or {name}`LinearOrder` structure on {lean}`ι`) yields exact cross-degree gauge-cost infimum
+{lean}`Fintype.card V ^ 2 / 8` across all gauge degrees $`m + 2 \ge 2`. -/
 theorem ciInf₂_sum_filter_lt_distErr_fin_four_prod_of_eq_setOf_isSwap
     {V ι : Type*} [Fintype V] [LinearOrder V] (e : V ≃ Fin 4 × ι)
     (α : Fin 4 → Fin 4 → Perm (Fin 3))
@@ -293,10 +302,10 @@ namespace TauCeti
 
 open Equiv Equiv.Perm TwoComplex
 
-/-- When `4 ∣ Fintype.card V`, any normalised (`α 0 v = 1` for `0 < v`) skew-symmetric
-three-transposition seed on `Fin 4` admits a replicated pullback along a bijection
-`e : V ≃ Fin 4 × Fin (Fintype.card V / 4)` with global cross-degree gauge-cost infimum
-`Fintype.card V ^ 2 / 8`. -/
+/-- When {lean}`4 ∣ Fintype.card V`, any normalised ($`\alpha 0 v = 1` for $`0 < v`) skew-symmetric
+three-transposition seed on {lean}`Fin 4` admits a replicated pullback along a bijection
+$`e :` {lean}`V ≃ Fin 4 × Fin (Fintype.card V / 4)` with global cross-degree gauge-cost infimum
+{lean}`Fintype.card V ^ 2 / 8`. -/
 theorem exists_equiv_fin_four_prod_ciInf₂_sum_distErr_eq_card_sq_div_eight
     {V : Type*} [Fintype V] [LinearOrder V] (h4 : 4 ∣ Fintype.card V)
     (α : Fin 4 → Fin 4 → Perm (Fin 3))

@@ -11,61 +11,83 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.AdjArr
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Basic
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Dissociated
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable graph laws as jointly exchangeable array laws
 
-An exchangeable law on infinite graphs is the law of a symmetric `Bool`-valued array with `false`
-on the diagonal, jointly exchangeable under simultaneous relabelling of both axes. This file is the
-law-level adapter between the two: the array law `arrayLaw μ` of a law on graphs, the graph law
-`graphLawOfArray ρ` of a law on arrays, the bundled equivalence `graphLawArrayLawEquiv` between
+An exchangeable law on infinite graphs is the law of a symmetric {name}`Bool`-valued array with
+{name}`false` on the diagonal, jointly exchangeable under simultaneous relabelling of both axes.
+This file is the law-level adapter between the two: the array law
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`arrayLaw μ` of a law on graphs, the graph law
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`graphLawOfArray ρ` of a law on arrays, the bundled
+equivalence
+{forward (full := TauCeti.DenseGraphLimits.graphLawArrayLawEquiv)}`graphLawArrayLawEquiv` between
 exchangeable laws on infinite graphs and the jointly exchangeable probability laws carried by the
-symmetric `false`-diagonal arrays, and the dissociation compatibility that lets the array theory
-speak about graph laws.
+symmetric {name}`false`-diagonal arrays, and the dissociation compatibility that lets the array
+theory speak about graph laws.
 
-* **Dissociation.** The finite law attached to `L` is dissociated exactly when its array law is
-  jointly dissociated (`isDissociated_iff_jointlyDissociated`). The graph notion is independence
-  of two consecutive label windows; the array notion is independence of the arrays read along
-  disjoint index sets; for a jointly exchangeable law consecutive windows suffice
-  (`indepFun_restrict_of_forall_Ico`), and each window of a graph is the block restriction of its
-  array.
-* **Convex mixtures.** The array law and the graph law are pushforwards, so they are linear in
-  the measure (`arrayLaw_add`, `arrayLaw_smul`, `graphLawOfArray_add`, `graphLawOfArray_smul`),
-  and the array laws of graph laws are
-  exactly the jointly exchangeable probability laws carried by the symmetric `false`-diagonal
-  arrays. Extremality among those laws is joint dissociation
-  (`jointlyDissociated_iff_mem_extremePoints_on`), so dissociation of a graph law is extremality of
-  its array law (`isDissociated_iff_arrayLaw_mem_extremePoints`).
-* **Ergodicity.** Joint dissociation is ergodicity of the finitary permutations acting
-  diagonally on arrays (`jointlyDissociated_iff_ergodicSMul`), so dissociation of a graph law is
-  ergodicity of that action on its array law (`isDissociated_iff_ergodicSMul`).
+* *Dissociation.* The finite law attached to $`L` is dissociated exactly when its array law is
+  jointly dissociated
+  ({forward (full := TauCeti.DenseGraphLimits.isDissociated_iff_jointlyDissociated)}`isDissociated_iff_jointlyDissociated`).
+  The graph notion is independence of two consecutive label windows; the array notion is
+  independence of the arrays read along disjoint index sets; for a jointly exchangeable law
+  consecutive windows suffice
+  ({name (full := TauCeti.Probability.indepFun_restrict_of_forall_Ico)}`indepFun_restrict_of_forall_Ico`),
+  and each window of a graph is the block restriction of its array.
+* *Convex mixtures.* The array law and the graph law are pushforwards, so they are linear in the
+  measure ({forward (full := TauCeti.DenseGraphLimits.arrayLaw_add)}`arrayLaw_add`,
+  {forward (full := TauCeti.DenseGraphLimits.arrayLaw_smul)}`arrayLaw_smul`,
+  {forward (full := TauCeti.DenseGraphLimits.graphLawOfArray_add)}`graphLawOfArray_add`,
+  {forward (full := TauCeti.DenseGraphLimits.graphLawOfArray_smul)}`graphLawOfArray_smul`), and the
+  array laws of graph laws are exactly the jointly exchangeable probability laws carried by the
+  symmetric {name}`false`-diagonal arrays. Extremality among those laws is joint dissociation
+  ({name (full := TauCeti.Probability.jointlyDissociated_iff_mem_extremePoints_on)}`jointlyDissociated_iff_mem_extremePoints_on`),
+  so dissociation of a graph law is extremality of its array law
+  ({forward (full := TauCeti.DenseGraphLimits.isDissociated_iff_arrayLaw_mem_extremePoints)}`isDissociated_iff_arrayLaw_mem_extremePoints`).
+* *Ergodicity.* Joint dissociation is ergodicity of the finitary permutations acting diagonally on
+  arrays
+  ({name (full := TauCeti.Probability.jointlyDissociated_iff_ergodicSMul)}`jointlyDissociated_iff_ergodicSMul`),
+  so dissociation of a graph law is ergodicity of that action on its array law
+  ({forward (full := TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul)}`isDissociated_iff_ergodicSMul`).
 
 The carrier-level bridge, the adjacency array of a graph and the graph of an array, is
-`ExchangeableGraphLaw/AdjArray.lean`. The window of a graph on the labels `[k, k + n)` corresponds
-to the block `[k, k + n)²` of its adjacency array.
+{module}`TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.AdjArray`. The window of a
+graph on the labels $`[k, k + n)` corresponds to the block $`[k, k + n)^2` of its adjacency array.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.arrayLaw`, `graphLawOfArray`, `infiniteGraphLawOfArray` — the
-  law-level adapter with its defining pushforwards (`arrayLaw_def`, `graphLawOfArray_def`,
-  `infiniteGraphLawOfArray_law`) and the round trips (`graphLawOfArray_arrayLaw`,
-  `arrayLaw_graphLawOfArray`, `arrayLaw_infiniteGraphLawOfArray`), and
-  `graphLawArrayLawEquiv`, the bundled equivalence.
-* `TauCeti.DenseGraphLimits.isDissociated_iff_forall_indepFun_restrict` — dissociation of the
-  finite law is block independence of the array law at consecutive windows.
-* `TauCeti.DenseGraphLimits.isDissociated_iff_jointlyDissociated` — dissociation compatibility.
-* `TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul` — dissociation of a graph law is
+* {forward}`TauCeti.DenseGraphLimits.arrayLaw`,
+  {forward (full := TauCeti.DenseGraphLimits.graphLawOfArray)}`graphLawOfArray`,
+  {forward (full := TauCeti.DenseGraphLimits.infiniteGraphLawOfArray)}`infiniteGraphLawOfArray` —
+  the law-level adapter with its defining pushforwards
+  ({forward (full := TauCeti.DenseGraphLimits.arrayLaw_def)}`arrayLaw_def`,
+  {forward (full := TauCeti.DenseGraphLimits.graphLawOfArray_def)}`graphLawOfArray_def`,
+  {forward (full := TauCeti.DenseGraphLimits.infiniteGraphLawOfArray_law)}`infiniteGraphLawOfArray_law`)
+  and the round trips
+  ({forward (full := TauCeti.DenseGraphLimits.graphLawOfArray_arrayLaw)}`graphLawOfArray_arrayLaw`,
+  {forward (full := TauCeti.DenseGraphLimits.arrayLaw_graphLawOfArray)}`arrayLaw_graphLawOfArray`,
+  {forward (full := TauCeti.DenseGraphLimits.arrayLaw_infiniteGraphLawOfArray)}`arrayLaw_infiniteGraphLawOfArray`),
+  and {forward (full := TauCeti.DenseGraphLimits.graphLawArrayLawEquiv)}`graphLawArrayLawEquiv`, the
+  bundled equivalence.
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_forall_indepFun_restrict` — dissociation of
+  the finite law is block independence of the array law at consecutive windows.
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_jointlyDissociated` — dissociation
+  compatibility.
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul` — dissociation of a graph law is
   ergodicity of the finitary-permutation action on its array law.
-* `TauCeti.DenseGraphLimits.isDissociated_iff_arrayLaw_mem_extremePoints`,
-  `isDissociated_iff_graphLawArrayLawEquiv_mem_extremePoints`,
-  `isDissociated_graphLawArrayLawEquiv_symm` — dissociation of a graph law is extremality of its
-  array law, in either direction of the adapter.
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_arrayLaw_mem_extremePoints`,
+  {forward (full := TauCeti.DenseGraphLimits.isDissociated_iff_graphLawArrayLawEquiv_mem_extremePoints)}`isDissociated_iff_graphLawArrayLawEquiv_mem_extremePoints`,
+  {forward (full := TauCeti.DenseGraphLimits.isDissociated_graphLawArrayLawEquiv_symm)}`isDissociated_graphLawArrayLawEquiv_symm`
+  — dissociation of a graph law is extremality of its array law, in either direction of the adapter.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33–61, Section 5.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -103,7 +125,7 @@ theorem arrayLaw_smul (c : ℝ≥0∞) (μ : Measure (SimpleGraph ℕ)) :
     arrayLaw (c • μ) = c • arrayLaw μ :=
   Measure.map_smul c SimpleGraph.measurable_adjArray.aemeasurable
 
-/-- The array law of any law on graphs is carried by the symmetric `false`-diagonal arrays. -/
+/-- The array law of any law on graphs is carried by the symmetric {name}`false`-diagonal arrays. -/
 theorem arrayLaw_compl_symmetricArraysWithDiag_eq_zero (μ : Measure (SimpleGraph ℕ)) :
     arrayLaw μ (symmetricArraysWithDiag Bool false)ᶜ = 0 := by
   rw [arrayLaw_def, Measure.map_apply SimpleGraph.measurable_adjArray
@@ -130,7 +152,7 @@ theorem jointlyExchangeable_arrayLaw {μ : Measure (SimpleGraph ℕ)}
   rfl
 
 /-- The array law of an exchangeable law on infinite graphs is a jointly exchangeable probability
-law carried by the symmetric `false`-diagonal arrays. -/
+law carried by the symmetric {name}`false`-diagonal arrays. -/
 theorem arrayLaw_mem_jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag
     (L : InfiniteExchangeableGraphLaw) :
     arrayLaw L.law ∈ jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag Bool false :=
@@ -173,8 +195,8 @@ theorem graphLawOfArray_arrayLaw (μ : Measure (SimpleGraph ℕ)) :
   have : graphOfArray ∘ SimpleGraph.adjArray = id := funext SimpleGraph.graphOfArray_adjArray
   rw [this, Measure.map_id]
 
-/-- The array law of the graph law of a law carried by the symmetric `false`-diagonal arrays is
-the law. -/
+/-- The array law of the graph law of a law carried by the symmetric {name}`false`-diagonal arrays
+is the law. -/
 @[simp]
 theorem arrayLaw_graphLawOfArray {ρ : Measure (ℕ × ℕ → Bool)}
     (hρ : ρ (symmetricArraysWithDiag Bool false)ᶜ = 0) :
@@ -198,7 +220,7 @@ theorem map_comap_graphLawOfArray {ρ : Measure (ℕ × ℕ → Bool)} (σ : Equ
   simp only [Function.comp, graphOfArray_pairReindex]
 
 /-- The exchangeable law on infinite graphs of a jointly exchangeable probability law carried by
-the symmetric `false`-diagonal arrays. -/
+the symmetric {name}`false`-diagonal arrays. -/
 noncomputable def infiniteGraphLawOfArray
     (ρ : {ρ : Measure (ℕ × ℕ → Bool) //
       ρ ∈ jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag Bool false}) :
@@ -232,8 +254,8 @@ theorem arrayLaw_infiniteGraphLawOfArray
   exact arrayLaw_graphLawOfArray
     (mem_jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag_iff.1 ρ.property).2
 
-/-- **Exchangeable graph laws are the jointly exchangeable array laws carried by the symmetric
-`false`-diagonal arrays.** The bundled law-level adapter. -/
+/-- *Exchangeable graph laws are the jointly exchangeable array laws carried by the symmetric
+{name}`false`-diagonal arrays.* The bundled law-level adapter. -/
 noncomputable def graphLawArrayLawEquiv :
     InfiniteExchangeableGraphLaw ≃
       {ρ : Measure (ℕ × ℕ → Bool) //
@@ -260,7 +282,7 @@ theorem graphLawArrayLawEquiv_symm_apply
 
 /-! ### Dissociation -/
 
-/-- A block of `[k, m)²`, `m = k + n`, read as a pair of labels in `Fin n`. -/
+/-- A block of $`[k, m)^2`, $`m = k + n`, read as a pair of labels in {lean}`Fin n`. -/
 private def blockToFin (k n m : ℕ) (hm : k + n = m)
     (p : (Finset.Ico k m ×ˢ Finset.Ico k m : Finset (ℕ × ℕ))) : Fin n × Fin n :=
   (⟨p.val.1 - k, by have := (Finset.mem_Ico.1 (Finset.mem_product.1 p.property).1); omega⟩,
@@ -272,7 +294,8 @@ private theorem blockToFin_surjective (k n m : ℕ) (hm : k + n = m) :
     ⟨Finset.mem_Ico.2 ⟨by omega, by omega⟩, Finset.mem_Ico.2 ⟨by omega, by omega⟩⟩⟩, by
     simp [blockToFin]⟩
 
-/-- A graph on `Fin n` read on the block `[k, m)²`: its adjacency array along `blockToFin`. -/
+/-- A graph on {lean}`Fin n` read on the block $`[k, m)^2`: its adjacency array along
+{name}`blockToFin`. -/
 private noncomputable def finGraphBlockAt (k n m : ℕ) (hm : k + n = m) (H : SimpleGraph (Fin n)) :
     (Finset.Ico k m ×ˢ Finset.Ico k m : Finset (ℕ × ℕ)) → Bool :=
   H.adjArray ∘ blockToFin k n m hm
@@ -283,7 +306,8 @@ private theorem measurableEmbedding_finGraphBlockAt (k n m : ℕ) (hm : k + n = 
     SimpleGraph.adjArray_injective
       (funext fun q => by obtain ⟨p, rfl⟩ := blockToFin_surjective k n m hm q; exact congrFun h p)
 
-/-- The block restriction of the adjacency array on `[k, m)²` is the window at offset `k`. -/
+/-- The block restriction of the adjacency array on $`[k, m)^2` is the window at offset {lean}`k`.
+-/
 private theorem restrict_adjArray (k n m : ℕ) (hm : k + n = m) (G : SimpleGraph ℕ) :
     (Finset.Ico k m ×ˢ Finset.Ico k m).restrict G.adjArray
       = finGraphBlockAt k n m hm (SimpleGraph.comap (fun i : Fin n => k + (i : ℕ)) G) := by
@@ -294,16 +318,16 @@ private theorem restrict_adjArray (k n m : ℕ) (hm : k + n = m) (G : SimpleGrap
     SimpleGraph.adjArray_apply, SimpleGraph.comap_adj]
   congr 2 <;> simp only [] <;> omega
 
-/-- The block restriction of the adjacency array on `[0, n)²` is the window of length `n`: the
-general lemma at offset `0`. -/
+/-- The block restriction of the adjacency array on $`[0, n)^2` is the window of length {lean}`n`:
+the general lemma at offset $`0`. -/
 private theorem restrict_adjArray_zero (n : ℕ) (G : SimpleGraph ℕ) :
     (Finset.Ico 0 n ×ˢ Finset.Ico 0 n).restrict G.adjArray
       = finGraphBlockAt 0 n n (Nat.zero_add n) (G.restrictFin n) := by
   rw [restrict_adjArray 0 n n (Nat.zero_add n)]
   simp only [Nat.zero_add, SimpleGraph.comap_val]
 
-/-- The dissociation identity of the finite law at `(k, l)` is block independence of the array
-law at the windows `[0, k)²` and `[k, k + l)²`. -/
+/-- The dissociation identity of the finite law at $`(k, l)` is block independence of the array
+law at the windows $`[0, k)^2` and $`[k, k + l)^2`. -/
 theorem isDissociated_iff_forall_indepFun_restrict (L : InfiniteExchangeableGraphLaw) :
     (exchangeableGraphLawEquivInfinite.symm L).IsDissociated ↔
       ∀ k l : ℕ, IndepFun
@@ -361,7 +385,7 @@ theorem isDissociated_iff_forall_indepFun_restrict (L : InfiniteExchangeableGrap
     Measure.map_map (by fun_prop) (SimpleGraph.measurable_restrictFin _)]
   simp only [Function.comp_def, comap_restrictFin_castAdd]
 
-/-- **Dissociation is joint dissociation of the array law.** -/
+/-- *Dissociation is joint dissociation of the array law.* -/
 theorem isDissociated_iff_jointlyDissociated (L : InfiniteExchangeableGraphLaw) :
     (exchangeableGraphLawEquivInfinite.symm L).IsDissociated ↔
       JointlyDissociated (arrayLaw L.law) fun p x => x p := by
@@ -374,7 +398,7 @@ theorem isDissociated_iff_jointlyDissociated (L : InfiniteExchangeableGraphLaw) 
   simp only [Finset.mem_Ico] at hn hn'
   omega
 
-/-- **Dissociation is ergodicity**: an exchangeable law on infinite graphs is dissociated exactly
+/-- *Dissociation is ergodicity*: an exchangeable law on infinite graphs is dissociated exactly
 when the finitary permutations, relabelling both axes simultaneously, act ergodically on its array
 law. -/
 theorem isDissociated_iff_ergodicSMul (L : InfiniteExchangeableGraphLaw) :
@@ -383,7 +407,7 @@ theorem isDissociated_iff_ergodicSMul (L : InfiniteExchangeableGraphLaw) :
   rw [isDissociated_iff_jointlyDissociated,
     jointlyDissociated_iff_ergodicSMul (jointlyExchangeable_arrayLaw L.exchangeable)]
 
-/-- **Dissociation is extremality** for exchangeable laws on infinite graphs, read through their
+/-- *Dissociation is extremality* for exchangeable laws on infinite graphs, read through their
 array laws. -/
 theorem isDissociated_iff_arrayLaw_mem_extremePoints (L : InfiniteExchangeableGraphLaw) :
     (exchangeableGraphLawEquivInfinite.symm L).IsDissociated ↔
@@ -394,9 +418,9 @@ theorem isDissociated_iff_arrayLaw_mem_extremePoints (L : InfiniteExchangeableGr
       (arrayLaw_compl_symmetricArraysWithDiag_eq_zero _)]
   rw [jointlyExchangeableProbabilityMeasuresOnSymmetricArraysWithDiag_eq]
 
-/-- **Dissociation is extremality**, stated on the adapter: an exchangeable law on infinite
-graphs is dissociated exactly when its image under `graphLawArrayLawEquiv` is an extreme point of
-the jointly exchangeable laws carried by the symmetric arrays. -/
+/-- *Dissociation is extremality*, stated on the adapter: an exchangeable law on infinite graphs is
+dissociated exactly when its image under {name}`graphLawArrayLawEquiv` is an extreme point of the
+jointly exchangeable laws carried by the symmetric arrays. -/
 theorem isDissociated_iff_graphLawArrayLawEquiv_mem_extremePoints
     (L : InfiniteExchangeableGraphLaw) :
     (exchangeableGraphLawEquivInfinite.symm L).IsDissociated ↔

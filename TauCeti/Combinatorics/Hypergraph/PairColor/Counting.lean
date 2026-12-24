@@ -13,6 +13,9 @@ public import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair-color bounds for finite families of maps
@@ -23,33 +26,35 @@ The cells may overlap, and maps need not be injective. Additional pair-color or 
 conditions only restrict the family, so this bound applies without any regularity input.
 
 With regularity, the number of maps is determined up to a small error. Let the coordinates be
-linearly ordered, prescribe a color `c p` for each pair `p = (i, j)` with `i < j` of a set `E` of
-such pairs, and suppose that the cells of every pair in `E` are disjoint and form an `ε`-regular
-pair. Then the number of maps in the box realizing every prescribed color differs from the
-volume of the box times the product of the prescribed color densities by at most
-`#E * ε` times the volume. In a lower skeleton whose pair colors are `ε`-regular, this applies
-to all pairs of any family of pairwise distinct vertex cells, with error `(n choose 2) * ε` times
-the volume for `n` coordinates. No lower bound on the densities is needed.
+linearly ordered, prescribe a color $`c(p)` for each pair $`p = (i, j)` with $`i < j` of a set $`E`
+of such pairs, and suppose that the cells of every pair in $`E` are disjoint and form an
+$`\varepsilon`-regular pair. Then the number of maps in the box realizing every prescribed color
+differs from the volume of the box times the product of the prescribed color densities by at most
+$`\#E \cdot \varepsilon` times the volume. In a lower skeleton whose pair colors are
+$`\varepsilon`-regular, this applies to all pairs of any family of pairwise distinct vertex cells,
+with error $`\binom{n}{2} \cdot \varepsilon` times the volume for $`n` coordinates. No lower bound
+on the densities is needed.
 
 The argument is the telescoping proof of the graph counting lemma, as in
-`SimpleGraph.abs_card_induced_fin_three_sub_le` for three cells: the color indicators are
-replaced by their densities one pair at a time. Once the other coordinates are fixed, the
-remaining indicators split as a function of the `i`th value times a function of the `j`th value,
-both with values in `[0, 1]`, so each replacement costs at most the test-function discrepancy of
-the regular pair (`TauCeti.PairColorSystem.IsRegularPair.abs_sum_sum_mul_sub_le`).
+{name (scope := "TauCeti.Combinatorics.Regularity.Graph.Counting")}`SimpleGraph.abs_card_induced_fin_three_sub_le`
+for three cells: the color indicators are replaced by their densities one pair at a time. Once the
+other coordinates are fixed, the remaining indicators split as a function of the $`i`th value times
+a function of the $`j`th value, both with values in $`[0, 1]`, so each replacement costs at most the
+test-function discrepancy of the regular pair
+({name}`TauCeti.PairColorSystem.IsRegularPair.abs_sum_sum_mul_sub_le`).
 
 ## Main results
 
-* `TauCeti.PairColorSystem.card_le_pairColorDensity_mul_prod`: the density bound for one
+* {forward}`TauCeti.PairColorSystem.card_le_pairColorDensity_mul_prod`: the density bound for one
   prescribed pair color, without regularity.
-* `TauCeti.PairColorSystem.abs_card_filter_colorOfPair_sub_prod_le`: the counting lemma for the
-  prescribed colors of a set of pairs whose cells form regular pairs.
-* `TauCeti.PairSkeleton3.IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le`: the
+* {forward}`TauCeti.PairColorSystem.abs_card_filter_colorOfPair_sub_prod_le`: the counting lemma for
+  the prescribed colors of a set of pairs whose cells form regular pairs.
+* {forward}`TauCeti.PairSkeleton3.IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le`: the
   counting lemma for all pairs of distinct vertex cells of a regular lower skeleton.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 4 (the graph counting lemma).
 -/
 
@@ -116,7 +121,7 @@ open Function
 
 variable [LinearOrder ι] [DecidableEq κ] {ε : ℝ}
 
-/-- The indicator that the ordered pair `(x, y)` has color `c`. -/
+/-- The indicator that the ordered pair $`(x, y)` has color {lean}`c`. -/
 private noncomputable def colorWeight (S : PairColorSystem κ V) (c : κ) (x y : V) : ℝ :=
   if S.colorOfPair x y = some c then 1 else 0
 
@@ -128,16 +133,16 @@ private lemma colorWeight_le_one (S : PairColorSystem κ V) (c : κ) (x y : V) :
     colorWeight S c x y ≤ 1 := by
   unfold colorWeight; split_ifs <;> norm_num
 
-/-- The weight of a map `g` for the colored pairs in `E`: the indicator that `g` realizes each
-of their colors. -/
+/-- The weight of a map {lean}`g` for the colored pairs in {lean}`E`: the indicator that {lean}`g`
+realizes each of their colors. -/
 private noncomputable def routeWeight (S : PairColorSystem κ V)
     (c : {p : ι × ι // p.1 < p.2} → κ) (E : Finset {p : ι × ι // p.1 < p.2}) (g : ι → V) : ℝ :=
   ∏ q ∈ E, colorWeight S (c q) (g q.val.1) (g q.val.2)
 
 omit [Fintype ι] in
-/-- With every coordinate except the two coordinates of `p` fixed by `h`, the weight of a set
-`E` of pairs not containing `p` is a function of the value at `p.1.1` times a function of the
-value at `p.1.2`. -/
+/-- With every coordinate except the two coordinates of {lean}`p` fixed by {lean}`h`, the weight of
+a set {lean}`E` of pairs not containing {lean}`p` is a function of the value at {lean}`p.1.1` times
+a function of the value at {lean}`p.1.2`. -/
 private lemma routeWeight_update_update (S : PairColorSystem κ V)
     (c : {p : ι × ι // p.1 < p.2} → κ) {E : Finset {p : ι × ι // p.1 < p.2}}
     {p : {p : ι × ι // p.1 < p.2}} (hp : p ∉ E) (h : ι → V) (x y : V) :
@@ -170,8 +175,8 @@ private lemma routeWeight_update_update (S : PairColorSystem κ V)
       · simp [hlj, hl]
     rw [key _ hqi.1, key _ hqi.2]
 
-/-- One telescoping step: testing the deviation of the color indicator of a pair `p` from its
-density against the weight of the remaining pairs gives at most `ε` times the box volume. -/
+/-- One telescoping step: testing the deviation of the color indicator of a pair {lean}`p` from its
+density against the weight of the remaining pairs gives at most {lean}`ε` times the box volume. -/
 private lemma abs_sum_colorWeight_sub_mul_routeWeight_le (S : PairColorSystem κ V)
     (A : ι → Finset V) (c : {p : ι × ι // p.1 < p.2} → κ) {E : Finset {p : ι × ι // p.1 < p.2}}
     {p : {p : ι × ι // p.1 < p.2}} (hp : p ∉ E) (hdisj : Disjoint (A p.val.1) (A p.val.2))
@@ -221,12 +226,12 @@ private lemma abs_sum_colorWeight_sub_mul_routeWeight_le (S : PairColorSystem κ
     (fun _ _ ↦ prod_nonneg fun _ _ ↦ hw₀ _ _ _)
     (fun _ _ ↦ prod_le_one₀ (fun _ _ ↦ hw₀ _ _ _) fun _ _ ↦ hw₁ _ _ _)
 
-/-- **Counting lemma for prescribed pair colors.** Let `A` assign a cell to each coordinate of a
-linearly ordered finite type, and prescribe a color `c p` for every pair `p = (i, j)`, `i < j`,
-of a set `E`. If the cells of every pair in `E` are disjoint and form an `ε`-regular pair, then
-the number of maps `g` with `g i ∈ A i` realizing every prescribed color differs from
-`∏ i, |A i|` times the product over `E` of the prescribed color densities by at most
-`#E * ε * ∏ i, |A i|`. -/
+/-- *Counting lemma for prescribed pair colors.* Let {lean}`A` assign a cell to each coordinate of a
+linearly ordered finite type, and prescribe a color $`c(p)` for every pair $`p = (i, j)`, $`i < j`,
+of a set {lean}`E`. If the cells of every pair in {lean}`E` are disjoint and form an
+{lean}`ε`-regular pair, then the number of maps $`g` with $`g i \in A i` realizing every prescribed
+color differs from {lean}`∏ i, (#(A i) : ℝ)` times the product over {lean}`E` of the prescribed
+color densities by at most {lean}`#E * ε * ∏ i, (#(A i) : ℝ)`. -/
 theorem abs_card_filter_colorOfPair_sub_prod_le (S : PairColorSystem κ V) (A : ι → Finset V)
     (c : {p : ι × ι // p.1 < p.2} → κ) (E : Finset {p : ι × ι // p.1 < p.2})
     (hdisj : ∀ p ∈ E, Disjoint (A p.val.1) (A p.val.2))
@@ -285,12 +290,12 @@ namespace PairSkeleton3
 variable {ι κ V : Type*} [Fintype ι] [LinearOrder ι] [DecidableEq κ] [Fintype V]
   [DecidableEq V] {S : PairSkeleton3 κ V} {ε : ℝ}
 
-/-- **Counting lemma in a regular lower skeleton.** Let `A` assign pairwise distinct vertex
-cells of an `ε`-regular lower skeleton to the coordinates of a linearly ordered finite type,
-and prescribe a pair color `c p` for every pair `p = (i, j)` with `i < j`. Then the number of
-maps `g` with `g i ∈ A i` realizing every prescribed color differs from `∏ i, |A i|` times the
-product of the prescribed color densities by at most `(n choose 2) * ε * ∏ i, |A i|`, where `n`
-is the number of coordinates. -/
+/-- *Counting lemma in a regular lower skeleton.* Let {lean}`A` assign pairwise distinct vertex
+cells of an {lean}`ε`-regular lower skeleton to the coordinates of a linearly ordered finite type,
+and prescribe a pair color $`c(p)` for every pair $`p = (i, j)` with $`i < j`. Then the number of
+maps $`g` with $`g i \in A i` realizing every prescribed color differs from
+{lean}`∏ i, (#(A i) : ℝ)` times the product of the prescribed color densities by at most
+$`\binom{n}{2} \cdot \varepsilon \cdot \prod_i |A(i)|`, where $`n` is the number of coordinates. -/
 theorem IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le (h : S.IsPairColorRegular ε)
     (A : ι → Finset V) (hA : ∀ i, A i ∈ S.vertexPart.parts) (hA_inj : Function.Injective A)
     (c : {p : ι × ι // p.1 < p.2} → κ) :

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Basic
 public import TauCeti.Combinatorics.Graph.Orientation.Harmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic cochains carry no current through bridges
 
-Fix a multigraph `G` with finitely many actual edges and rational edge lengths `ℓ`. In
-`TauCeti.Combinatorics.Graph.HarmonicCochain`, Kirchhoff's current law for cuts
-(`Graph.sum_div_out_eq_sum_div_in_of_mem_harmonicCochains`) shows that a harmonic cochain vanishes
-on an edge that is the only one crossing a cut, provided its length is nonzero in the coefficient
-field.
+Fix a multigraph $`G` with finitely many actual edges and rational edge lengths $`\mathcal{l}`. In
+{module}`TauCeti.Combinatorics.Graph.HarmonicCochain`, Kirchhoff's current law for cuts
+({name}`Graph.sum_div_out_eq_sum_div_in_of_mem_harmonicCochains`) shows that a harmonic cochain
+vanishes on an edge that is the only one crossing a cut, provided its length is nonzero in the
+coefficient field.
 
-For an orientation of `G`, the edges crossing the cut of `S` in the sense of `Graph.edgeCut` are
-exactly the edges with one chosen endpoint in `S`. A bridge is an edge forming a cut by itself
-(`Graph.IsBridge`), so every harmonic cochain vanishes on every bridge whose length is nonzero in
-the coefficient field. When no length vanishes in the coefficient field the converse holds: an
-edge on which all harmonic cochains vanish is a bridge, since the cochain supported on that edge
-is then exact and a potential realizing it separates the two ends of the edge. Consequently the
-harmonic cochains are zero exactly when `G` is a forest, and a cochain vanishing off the bridges
-is exact. For positive lengths and coefficients of characteristic zero, the harmonic projection
-of a cochain vanishes on the bridges and does not depend on the values of the cochain there.
+For an orientation of $`G`, the edges crossing the cut of $`S` in the sense of {name}`Graph.edgeCut`
+are exactly the edges with one chosen endpoint in $`S`. A bridge is an edge forming a cut by itself
+({name}`Graph.IsBridge`), so every harmonic cochain vanishes on every bridge whose length is nonzero
+in the coefficient field. When no length vanishes in the coefficient field the converse holds: an
+edge on which all harmonic cochains vanish is a bridge, since the cochain supported on that edge is
+then exact and a potential realizing it separates the two ends of the edge. Consequently the
+harmonic cochains are zero exactly when $`G` is a forest, and a cochain vanishing off the bridges is
+exact. For positive lengths and coefficients of characteristic zero, the harmonic projection of a
+cochain vanishes on the bridges and does not depend on the values of the cochain there.
 
 When a tree is attached to a graph at one vertex, or a chain of edges is hung off it, every new
 edge is a bridge of the enlarged graph. So these edges carry no harmonic current, and the
@@ -35,22 +38,22 @@ normalization.
 
 ## Main results
 
-* `Graph.Orientation.apply_eq_zero_of_mem_harmonicCochains_of_isBridge`: harmonic cochains
+* {forward}`Graph.Orientation.apply_eq_zero_of_mem_harmonicCochains_of_isBridge`: harmonic cochains
   vanish on every bridge whose length is nonzero in the coefficient field.
-* `Graph.Orientation.isBridge_iff_forall_mem_harmonicCochains`: for nonzero lengths, an edge is a
-  bridge exactly when every harmonic cochain vanishes on it.
-* `Graph.Orientation.harmonicCochains_eq_bot_iff_isForest`: for nonzero lengths, the harmonic
-  cochains are zero exactly on a forest.
-* `Graph.Orientation.mem_exactCochains_of_forall_not_isBridge_apply_eq_zero`: a cochain supported
-  on bridges is exact.
-* `Graph.Orientation.harmonicProjectionOnto_eq_of_forall_not_isBridge_apply_eq`: the harmonic
-  projection only depends on the values off the bridges.
+* {forward}`Graph.Orientation.isBridge_iff_forall_mem_harmonicCochains`: for nonzero lengths, an
+  edge is a bridge exactly when every harmonic cochain vanishes on it.
+* {forward}`Graph.Orientation.harmonicCochains_eq_bot_iff_isForest`: for nonzero lengths, the
+  harmonic cochains are zero exactly on a forest.
+* {forward}`Graph.Orientation.mem_exactCochains_of_forall_not_isBridge_apply_eq_zero`: a cochain
+  supported on bridges is exact.
+* {forward}`Graph.Orientation.harmonicProjectionOnto_eq_of_forall_not_isBridge_apply_eq`: the
+  harmonic projection only depends on the values off the bridges.
 
 ## References
 
-* A. Besser and S. L. Zerbes, *Vologodsky integration on curves with semi-stable reduction*,
+* A. Besser and S. L. Zerbes, _Vologodsky integration on curves with semi-stable reduction_,
   arXiv:1711.06950, Corollary 1.2 and the subdivision argument preceding it.
-* A. Besser, *p-adic heights and Vologodsky integration*, arXiv:1711.06957, Theorem 4.4.
+* A. Besser, _p-adic heights and Vologodsky integration_, arXiv:1711.06957, Theorem 4.4.
 -/
 
 public section
@@ -67,8 +70,8 @@ namespace Orientation
 
 variable (o : G.Orientation)
 
-/-- An actual edge crosses the cut of a set `S` exactly when one of its chosen endpoints lies in
-`S` and the other does not. -/
+/-- An actual edge crosses the cut of a set {lean}`S` exactly when one of its chosen endpoints lies
+in {lean}`S` and the other does not. -/
 theorem val_mem_edgeCut_iff (S : Set V) (e : G.edgeSet) :
     e.val ∈ G.edgeCut S ↔ ¬((o.tail e : V) ∈ S ↔ (o.head e : V) ∈ S) := by
   rw [(o.isLink e).mem_edgeCut_iff]

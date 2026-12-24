@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # Internal and incident edges of compatible unions
 

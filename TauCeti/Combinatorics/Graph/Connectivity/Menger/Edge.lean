@@ -11,72 +11,76 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Walk.Bidirected
 public import TauCeti.Combinatorics.Graph.Connectivity.Walk.OfSimpleGraph
 public import TauCeti.Combinatorics.Network.Acyclic
 public import TauCeti.Combinatorics.Network.Menger.Edge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for edge-disjoint paths in multigraphs
 
-Let `G : Graph α β` be a multigraph and let `s ≠ t`. Two walks of `G` are *edge-disjoint* when no
-edge identity is traversed by both; distinct parallel edges are different edges, while a single
-edge cannot be shared even if the two walks traverse it in opposite directions. A set `F` of edges
-*separates* `s` from `t` when `s` and `t` are not reachable in `G.deleteEdges F`.
+Let $`G` : {name}`Graph` $`\alpha` $`\beta` be a multigraph and let $`s \ne t`. Two walks of $`G`
+are _edge-disjoint_ when no edge identity is traversed by both; distinct parallel edges are
+different edges, while a single edge cannot be shared even if the two walks traverse it in opposite
+directions. A set $`F` of edges _separates_ $`s` from $`t` when $`s` and $`t` are not reachable in
+{name}`Graph.deleteEdges` of $`G` and $`F`.
 
 This file proves the local edge form of Menger's theorem for multigraphs with finitely many actual
-vertices and edges: the largest number of pairwise edge-disjoint `s`–`t` paths equals the least
-number of edges separating `s` from `t`. Weak duality, that every family of pairwise edge-disjoint
-`s`–`t` walks has at most as many members as every separating set of edges, needs no finiteness:
-each member traverses an edge of the separating set, and different members traverse different
-edges. The predicate form identifies `k`-edge-reachability (`Graph.IsEdgeReachable`) with the
-existence of `k` pairwise edge-disjoint `s`–`t` paths. Through `Graph.ofSimpleGraph`, the same
-statements hold for simple graphs, with Mathlib's `SimpleGraph.IsEdgeReachable`.
+vertices and edges: the largest number of pairwise edge-disjoint $`s`–$`t` paths equals the least
+number of edges separating $`s` from $`t`. Weak duality, that every family of pairwise edge-disjoint
+$`s`–$`t` walks has at most as many members as every separating set of edges, needs no finiteness:
+each member traverses an edge of the separating set, and different members traverse different edges.
+The predicate form identifies $`k`-edge-reachability ({name}`Graph.IsEdgeReachable`) with the
+existence of $`k` pairwise edge-disjoint $`s`–$`t` paths. Through {name}`Graph.ofSimpleGraph`, the
+same statements hold for simple graphs, with Mathlib's {name}`SimpleGraph.IsEdgeReachable`.
 
-The set-to-set form allows disjoint terminal sets `A` and `B`. Its paths may share endpoints, but
+The set-to-set form allows disjoint terminal sets $`A` and $`B`. Its paths may share endpoints, but
 their internal vertices avoid both terminal sets. The largest number of pairwise edge-disjoint
-`A`–`B` paths equals the least number of edges whose deletion separates every vertex of `B` from
-every vertex of `A`. Set-to-set weak duality also needs no finiteness. Empty terminal sets are
+$`A`–$`B` paths equals the least number of edges whose deletion separates every vertex of $`B` from
+every vertex of $`A`. Set-to-set weak duality also needs no finiteness. Empty terminal sets are
 allowed.
 
 ## Main results
 
-* `Graph.card_le_encard_of_isEdgeSeparator`: **weak duality**, a family of pairwise
-  edge-disjoint `s`–`t` walks has at most as many members as any set of edges separating `s` from
-  `t`.
-* `Graph.exists_paths_edgeSeparator_card_eq`: **Menger's theorem** for edge-disjoint paths in a
-  multigraph, in witness form: there are a family of pairwise edge-disjoint `s`–`t` paths and a set
-  of actual edges separating `s` from `t` of the same size.
-* `Graph.isEdgeReachable_iff_exists_paths`: the predicate form, `s` and `t` are `k`-edge-reachable
-  exactly when there are `k` pairwise edge-disjoint `s`–`t` paths.
-* `Graph.card_le_encard_of_isEdgeSetSeparator`: set-to-set weak duality.
-* `TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val`: an integer flow between vertex sets of
-  the bidirected arrow family, with at most one unit on every arrow, gives as many pairwise
+* {forward}`Graph.card_le_encard_of_isEdgeSeparator`: *weak duality*, a family of pairwise
+  edge-disjoint $`s`–$`t` walks has at most as many members as any set of edges separating $`s` from
+  $`t`.
+* {forward}`Graph.exists_paths_edgeSeparator_card_eq`: *Menger's theorem* for edge-disjoint paths in
+  a multigraph, in witness form: there are a family of pairwise edge-disjoint $`s`–$`t` paths and a
+  set of actual edges separating $`s` from $`t` of the same size.
+* {forward}`Graph.isEdgeReachable_iff_exists_paths`: the predicate form, $`s` and $`t` are
+  $`k`-edge-reachable exactly when there are $`k` pairwise edge-disjoint $`s`–$`t` paths.
+* {forward}`Graph.card_le_encard_of_isEdgeSetSeparator`: set-to-set weak duality.
+* {forward}`TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val`: an integer flow between vertex
+  sets of the bidirected arrow family, with at most one unit on every arrow, gives as many pairwise
   edge-disjoint paths of the multigraph as its value.
-* `Graph.exists_paths_setEdgeSeparator_card_eq`: the corresponding witness theorem between
+* {forward}`Graph.exists_paths_setEdgeSeparator_card_eq`: the corresponding witness theorem between
   disjoint vertex sets.
-* `Graph.forall_exists_reachable_deleteEdges_iff_exists_paths`: its predicate form.
-* `SimpleGraph.card_le_encard_of_not_reachable_deleteEdges`,
-  `SimpleGraph.exists_paths_edgeSeparator_card_eq`, `SimpleGraph.isEdgeReachable_iff_exists_paths`:
-  the same statements for simple graphs.
-* `SimpleGraph.card_le_encard_of_forall_not_reachable_deleteEdges`,
-  `SimpleGraph.exists_paths_setEdgeSeparator_card_eq`,
-  `SimpleGraph.forall_exists_reachable_deleteEdges_iff_exists_paths`: the set-to-set theorems for
-  simple graphs.
+* {forward}`Graph.forall_exists_reachable_deleteEdges_iff_exists_paths`: its predicate form.
+* {forward}`SimpleGraph.card_le_encard_of_not_reachable_deleteEdges`,
+  {forward}`SimpleGraph.exists_paths_edgeSeparator_card_eq`,
+  {forward}`SimpleGraph.isEdgeReachable_iff_exists_paths`: the same statements for simple graphs.
+* {forward}`SimpleGraph.card_le_encard_of_forall_not_reachable_deleteEdges`,
+  {forward}`SimpleGraph.exists_paths_setEdgeSeparator_card_eq`,
+  {forward}`SimpleGraph.forall_exists_reachable_deleteEdges_iff_exists_paths`: the set-to-set
+  theorems for simple graphs.
 
 ## Implementation notes
 
-Attainment starts from `TauCeti.SetFlow.exists_val_eq_arrowSum` over `ℤ` on the bidirected arrow
-family `Graph.BidirectedHom G`, with capacity one on every arrow. A maximum set-to-set flow has the
-value of a cut `S`, the number of arrows leaving `S`. It is replaced by an acyclic flow of the same
-value using `TauCeti.SetFlow.exists_isAcyclic`, decomposed into arrow-disjoint unit paths, and
-trimmed so the path interiors avoid `A ∪ B`; this step is
-`TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val`. Acyclicity prevents two paths from using
-opposite orientations of one edge. Each cut edge supplies exactly one arrow leaving `S`, so the
-cut arrows have distinct underlying edges; deleting those edges separates `B` from `A`. The local
-theorem is the singleton-terminal corollary.
+Attainment starts from {name}`TauCeti.SetFlow.exists_val_eq_arrowSum` over $`\mathbb{Z}` on the
+bidirected arrow family {forward_lean}`Graph.BidirectedHom G`, with capacity one on every arrow. A
+maximum set-to-set flow has the value of a cut $`S`, the number of arrows leaving $`S`. It is
+replaced by an acyclic flow of the same value using {name}`TauCeti.SetFlow.exists_isAcyclic`,
+decomposed into arrow-disjoint unit paths, and trimmed so the path interiors avoid $`A \cup B`; this
+step is {forward}`TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val`. Acyclicity prevents two
+paths from using opposite orientations of one edge. Each cut edge supplies exactly one arrow leaving
+$`S`, so the cut arrows have distinct underlying edges; deleting those edges separates $`B` from
+$`A`. The local theorem is the singleton-terminal corollary.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* L. R. Ford, D. R. Fulkerson, *Maximal flow through a network*, Canad. J. Math. 8 (1956).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* L. R. Ford, D. R. Fulkerson, _Maximal flow through a network_, Canad. J. Math. 8 (1956).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Sections 9.1 and 9.2.
 -/
 
@@ -92,10 +96,10 @@ variable {α : Type u} {β : Type v} {G : Graph α β} {s t : α}
 
 /-! ### Edge-disjoint paths between vertex sets -/
 
-/-- **Weak duality for edge-disjoint set-to-set walks.** A family of walks, each from a vertex of
-`A` to a vertex of `B`, of which no two traverse a common edge has at most as many members as any
-set of edges whose deletion leaves no vertex of `B` reachable from a vertex of `A`. No finiteness
-assumption is needed, but every walk must start at an actual vertex. -/
+/-- *Weak duality for edge-disjoint set-to-set walks.* A family of walks, each from a vertex of
+{lean}`A` to a vertex of {lean}`B`, of which no two traverse a common edge has at most as many
+members as any set of edges whose deletion leaves no vertex of {lean}`B` reachable from a vertex of
+{lean}`A`. No finiteness assumption is needed, but every walk must start at an actual vertex. -/
 theorem card_le_encard_of_isEdgeSetSeparator {A B : Set α} {ι : Type*}
     {a b : ι → α} {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     (hstart : ∀ i, a i ∈ V(G))
@@ -133,12 +137,12 @@ private theorem pairwise_disjoint_edges_toGraphWalk {ι : Type*} {a b : ι → V
     exact hf.not_pos_and_pos (⟨_, hxy⟩ : G.BidirectedHom x y) ⟨_, hxy'⟩
       ⟨(hone i _ hai).symm ▸ one_pos, (hone j _ haj).symm ▸ one_pos⟩
 
-/-- **Unit set flows carry edge-disjoint paths.** An integer flow between two sets of actual
-vertices of a multigraph, carrying at most one unit on every arrow of the bidirected arrow
-family, gives as many pairwise edge-disjoint paths of the multigraph as its value. Each path runs
-from a vertex of `A` to a vertex of `B` and has no internal vertex in either set. The flow may use
-both arrows of an edge, but its acyclic normalization does not, so no edge is shared between two
-paths even in opposite directions. -/
+/-- *Unit set flows carry edge-disjoint paths.* An integer flow between two sets of actual vertices
+of a multigraph, carrying at most one unit on every arrow of the bidirected arrow family, gives as
+many pairwise edge-disjoint paths of the multigraph as its value. Each path runs from a vertex of
+{lean}`A` to a vertex of {lean}`B` and has no internal vertex in either set. The flow may use both
+arrows of an edge, but its acyclic normalization does not, so no edge is shared between two paths
+even in opposite directions. -/
 theorem _root_.TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val [Fintype V(G)]
     [∀ x y, Fintype (G.BidirectedHom x y)] {cap : Assignment G.BidirectedHom ℤ}
     {A B : Finset V(G)} (f : SetFlow cap A B) (hf : ∀ ⦃x y : V(G)⦄ (e : G.BidirectedHom x y),
@@ -159,11 +163,11 @@ theorem _root_.TauCeti.SetFlow.exists_edgeDisjoint_paths_card_eq_val [Fintype V(
   obtain ⟨_, hvP⟩ := (ArrowWalk.mem_support_toGraphWalk_iff _).1 hv
   exact hint i v hvP
 
-/-- **Menger's theorem for edge-disjoint paths between vertex sets in a multigraph.** Let `A` and
-`B` be disjoint finite vertex sets of a multigraph with finitely many actual vertices and edges.
-Some family of pairwise edge-disjoint paths from `A` to `B`, with no internal vertex in
-either terminal set, has as many members as some set of actual edges whose deletion separates
-`B` from `A`. Shared endpoints are allowed. -/
+/-- *Menger's theorem for edge-disjoint paths between vertex sets in a multigraph.* Let {lean}`A`
+and {lean}`B` be disjoint finite vertex sets of a multigraph with finitely many actual vertices and
+edges. Some family of pairwise edge-disjoint paths from {lean}`A` to {lean}`B`, with no internal
+vertex in either terminal set, has as many members as some set of actual edges whose deletion
+separates {lean}`B` from {lean}`A`. Shared endpoints are allowed. -/
 theorem exists_paths_setEdgeSeparator_card_eq [Finite V(G)] [Finite E(G)] {A B : Finset α}
     (hAB : Disjoint A B) :
     ∃ (k : ℕ) (a b : Fin k → α) (P : ∀ i, G.Walk (a i) (b i)) (F : Finset β),
@@ -219,9 +223,9 @@ theorem exists_paths_setEdgeSeparator_card_eq [Finite V(G)] [Finite E(G)] {A B :
 
 /-! ### Edge-disjoint paths between two vertices -/
 
-/-- **Weak duality for edge-disjoint walks.** A family of `s`–`t` walks, from an actual vertex `s`,
-of which no two traverse a common edge has at most as many members as any set of edges whose
-deletion leaves `s` and `t` unreachable. -/
+/-- *Weak duality for edge-disjoint walks.* A family of {lean}`s`–{lean}`t` walks, from an actual
+vertex {lean}`s`, of which no two traverse a common edge has at most as many members as any set of
+edges whose deletion leaves {lean}`s` and {lean}`t` unreachable. -/
 theorem card_le_encard_of_isEdgeSeparator {ι : Type*} {P : ι → G.Walk s t}
     (hP : Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) (hs : s ∈ V(G)) {F : Set β}
     (hF : G.IsEdgeSeparator F s t) : ENat.card ι ≤ F.encard :=
@@ -229,11 +233,12 @@ theorem card_le_encard_of_isEdgeSeparator {ι : Type*} {P : ι → G.Walk s t}
     (a := fun _ ↦ s) (b := fun _ ↦ t) (P := P) (by simp) (by simp) (fun _ ↦ hs) hP
       (isEdgeSeparator_iff_isEdgeSetSeparator.mp hF)
 
-/-- **Menger's theorem for edge-disjoint paths in a multigraph.** For distinct points `s` and `t`
-of a multigraph with finitely many actual vertices and edges, some family of `s`–`t` paths, no two
-of which traverse a common edge, has as many members as some set of actual edges whose deletion
-leaves `s` and `t` unreachable. By `Graph.card_le_encard_of_isEdgeSeparator`, the family
-is then largest and the set of edges smallest. -/
+/-- *Menger's theorem for edge-disjoint paths in a multigraph.* For distinct points {lean}`s` and
+{lean}`t` of a multigraph with finitely many actual vertices and edges, some family of
+{lean}`s`–{lean}`t` paths, no two of which traverse a common edge, has as many members as some set
+of actual edges whose deletion leaves {lean}`s` and {lean}`t` unreachable. By
+{name}`Graph.card_le_encard_of_isEdgeSeparator`, the family is then largest and the set of edges
+smallest. -/
 theorem exists_paths_edgeSeparator_card_eq [Finite V(G)] [Finite E(G)] (hst : s ≠ t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (F : Finset β), (∀ i, (P i).IsPath) ∧
       (Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) ∧ (F : Set β) ⊆ E(G) ∧
@@ -248,10 +253,10 @@ theorem exists_paths_edgeSeparator_card_eq [Finite V(G)] [Finite E(G)] (hst : s 
   exact ⟨k, P, F, hP, hdisjP, hFE,
     isEdgeSeparator_iff_isEdgeSetSeparator.mpr (by simpa using hF), hk⟩
 
-/-- **Menger's theorem for edge-disjoint paths in a multigraph, predicate form.** For an actual
-vertex `s` of a multigraph with finitely many actual vertices and edges, `s` and `t` stay reachable
-after deleting any fewer than `k` edges exactly when there are `k` `s`–`t` paths, no two of which
-traverse a common edge. -/
+/-- *Menger's theorem for edge-disjoint paths in a multigraph, predicate form.* For an actual vertex
+{lean}`s` of a multigraph with finitely many actual vertices and edges, {lean}`s` and {lean}`t` stay
+reachable after deleting any fewer than {lean}`k` edges exactly when there are {lean}`k`
+{lean}`s`–{lean}`t` paths, no two of which traverse a common edge. -/
 theorem isEdgeReachable_iff_exists_paths [Finite V(G)] [Finite E(G)] (hs : s ∈ V(G)) (k : ℕ) :
     G.IsEdgeReachable k s t ↔ ∃ P : Fin k → G.Walk s t, (∀ i, (P i).IsPath) ∧
       Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges := by
@@ -269,10 +274,11 @@ theorem isEdgeReachable_iff_exists_paths [Finite V(G)] [Finite E(G)] (hs : s ∈
       (isEdgeSeparator_def.mpr h)
     exact hF.not_ge (by simpa using hle)
 
-/-- **Menger's theorem for edge-disjoint paths between vertex sets in a multigraph, predicate
-form.** For disjoint finite sets `A` and `B` in a finite multigraph, deleting fewer than `k` edges
-always leaves some vertex of `B` reachable from some vertex of `A` exactly when there are `k`
-pairwise edge-disjoint `A`–`B` paths with no internal terminal vertex. -/
+/-- *Menger's theorem for edge-disjoint paths between vertex sets in a multigraph, predicate form.*
+For disjoint finite sets {lean}`A` and {lean}`B` in a finite multigraph, deleting fewer than
+{lean}`k` edges always leaves some vertex of {lean}`B` reachable from some vertex of {lean}`A`
+exactly when there are {lean}`k` pairwise edge-disjoint {lean}`A`–{lean}`B` paths with no internal
+terminal vertex. -/
 theorem forall_exists_reachable_deleteEdges_iff_exists_paths [Finite V(G)] [Finite E(G)]
     {A B : Finset α} (hAB : Disjoint A B) (k : ℕ) :
     (∀ F : Finset β, #F < k → ∃ a ∈ A, ∃ b ∈ B, (G.deleteEdges F).Reachable a b) ↔
@@ -309,11 +315,12 @@ namespace SimpleGraph
 
 variable {α : Type u} {G : SimpleGraph α} {s t : α}
 
-/-- **Menger's theorem for edge-disjoint paths in a simple graph.** For distinct vertices `s` and
-`t` of a finite simple graph, some family of `s`–`t` paths, no two of which traverse a common edge,
-has as many members as some set of edges of `G` whose deletion leaves `s` and `t` unreachable. By
-`SimpleGraph.card_le_encard_of_not_reachable_deleteEdges`, the family is then largest and the set
-of edges smallest. -/
+/-- *Menger's theorem for edge-disjoint paths in a simple graph.* For distinct vertices {lean}`s`
+and {lean}`t` of a finite simple graph, some family of {lean}`s`–{lean}`t` paths, no two of which
+traverse a common edge, has as many members as some set of edges of {lean}`G` whose deletion leaves
+{lean}`s` and {lean}`t` unreachable. By
+{forward}`SimpleGraph.card_le_encard_of_not_reachable_deleteEdges`, the family is then largest and
+the set of edges smallest. -/
 theorem exists_paths_edgeSeparator_card_eq [Finite α] (hst : s ≠ t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (F : Finset (Sym2 α)), (∀ i, (P i).IsPath) ∧
       (Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) ∧ (F : Set (Sym2 α)) ⊆ G.edgeSet ∧
@@ -328,9 +335,9 @@ theorem exists_paths_edgeSeparator_card_eq [Finite α] (hst : s ≠ t) :
   rw [Graph.isEdgeSeparator_def] at hF
   rwa [Graph.ofSimpleGraph_deleteEdges, reachable_ofSimpleGraph_iff] at hF
 
-/-- **Menger's theorem for edge-disjoint paths in a simple graph, predicate form.** In a finite
-simple graph, `s` and `t` stay reachable after deleting any fewer than `k` edges exactly when there
-are `k` `s`–`t` paths, no two of which traverse a common edge. -/
+/-- *Menger's theorem for edge-disjoint paths in a simple graph, predicate form.* In a finite simple
+graph, {lean}`s` and {lean}`t` stay reachable after deleting any fewer than {lean}`k` edges exactly
+when there are {lean}`k` {lean}`s`–{lean}`t` paths, no two of which traverse a common edge. -/
 theorem isEdgeReachable_iff_exists_paths [Finite α] (k : ℕ) :
     G.IsEdgeReachable k s t ↔ ∃ P : Fin k → G.Walk s t, (∀ i, (P i).IsPath) ∧
       Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges := by
@@ -347,9 +354,9 @@ theorem isEdgeReachable_iff_exists_paths [Finite α] (k : ℕ) :
 
 /-! ### Edge-disjoint paths between vertex sets -/
 
-/-- **Weak duality for edge-disjoint set-to-set walks in a simple graph.** A family of walks from
-`A` to `B`, of which no two traverse a common edge, has at most as many members as any set of edges
-whose deletion leaves no vertex of `B` reachable from a vertex of `A`. -/
+/-- *Weak duality for edge-disjoint set-to-set walks in a simple graph.* A family of walks from
+{lean}`A` to {lean}`B`, of which no two traverse a common edge, has at most as many members as any
+set of edges whose deletion leaves no vertex of {lean}`B` reachable from a vertex of {lean}`A`. -/
 theorem card_le_encard_of_forall_not_reachable_deleteEdges {A B : Set α} {ι : Type*}
     {a b : ι → α} {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     (hP : Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) {F : Set (Sym2 α)}
@@ -359,19 +366,19 @@ theorem card_le_encard_of_forall_not_reachable_deleteEdges {A B : Set α} {ι : 
     (Graph.isEdgeSetSeparator_def.mpr <| by
       simpa only [Graph.ofSimpleGraph_deleteEdges, reachable_ofSimpleGraph_iff] using hF)
 
-/-- **Weak duality for edge-disjoint walks in a simple graph.** A family of `s`–`t` walks of which
-no two traverse a common edge has at most as many members as any set of edges whose deletion leaves
-`s` and `t` unreachable. -/
+/-- *Weak duality for edge-disjoint walks in a simple graph.* A family of {lean}`s`–{lean}`t` walks
+of which no two traverse a common edge has at most as many members as any set of edges whose
+deletion leaves {lean}`s` and {lean}`t` unreachable. -/
 theorem card_le_encard_of_not_reachable_deleteEdges {ι : Type*} {P : ι → G.Walk s t}
     (hP : Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) {F : Set (Sym2 α)}
     (hF : ¬(G.deleteEdges F).Reachable s t) : ENat.card ι ≤ F.encard :=
   card_le_encard_of_forall_not_reachable_deleteEdges (G := G) (A := {s}) (B := {t})
     (a := fun _ ↦ s) (b := fun _ ↦ t) (P := P) (by simp) (by simp) hP (by simpa)
 
-/-- **Menger's theorem for edge-disjoint paths between vertex sets in a simple graph.** For
-disjoint finite vertex sets `A` and `B` in a finite simple graph, some family of pairwise
-edge-disjoint `A`–`B` paths with no internal terminal vertex and some separating edge set have the
-same cardinality. Shared endpoints are allowed. -/
+/-- *Menger's theorem for edge-disjoint paths between vertex sets in a simple graph.* For disjoint
+finite vertex sets {lean}`A` and {lean}`B` in a finite simple graph, some family of pairwise
+edge-disjoint {lean}`A`–{lean}`B` paths with no internal terminal vertex and some separating edge
+set have the same cardinality. Shared endpoints are allowed. -/
 theorem exists_paths_setEdgeSeparator_card_eq [Finite α] {A B : Finset α}
     (hAB : Disjoint A B) :
     ∃ (k : ℕ) (a b : Fin k → α) (P : ∀ i, G.Walk (a i) (b i)) (F : Finset (Sym2 α)),
@@ -390,10 +397,10 @@ theorem exists_paths_setEdgeSeparator_card_eq [Finite α] {A B : Finset α}
   · simpa [Graph.ofSimpleGraph_deleteEdges, reachable_ofSimpleGraph_iff] using
       Graph.isEdgeSetSeparator_def.mp hF
 
-/-- **Menger's theorem for edge-disjoint paths between vertex sets in a simple graph, predicate
-form.** For disjoint finite vertex sets `A` and `B` in a finite simple graph, deleting fewer than
-`k` edges always leaves an `A`–`B` connection exactly when there are `k` pairwise edge-disjoint
-`A`–`B` paths with no internal terminal vertex. -/
+/-- *Menger's theorem for edge-disjoint paths between vertex sets in a simple graph, predicate
+form.* For disjoint finite vertex sets {lean}`A` and {lean}`B` in a finite simple graph, deleting
+fewer than {lean}`k` edges always leaves an {lean}`A`–{lean}`B` connection exactly when there are
+{lean}`k` pairwise edge-disjoint {lean}`A`–{lean}`B` paths with no internal terminal vertex. -/
 theorem forall_exists_reachable_deleteEdges_iff_exists_paths [Finite α] {A B : Finset α}
     (hAB : Disjoint A B) (k : ℕ) :
     (∀ F : Finset (Sym2 α), #F < k → ∃ a ∈ A, ∃ b ∈ B, (G.deleteEdges F).Reachable a b) ↔

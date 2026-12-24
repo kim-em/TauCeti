@@ -8,33 +8,38 @@ module
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import TauCeti.Combinatorics.DenseGraphLimits.AEEqFun.Basic
 import TauCeti.MeasureTheory.Function.Lp.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of L¹-Cauchy graphon sequences
 
-A sequence of graphons whose kernels have an `L¹` Cauchy modulus tending to zero converges in cut
-distance to a graphon. The uncurried kernels converge in `L¹` by the general completeness result
-`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`, and a subsequence converges almost
-everywhere. The pointwise limit remains symmetric and `[0, 1]`-valued, so `exists_graphon_repr`
-turns its almost-everywhere class back into a strict graphon. Finally, the cut norm is bounded by
-the `L¹` norm.
+A sequence of graphons whose kernels have an $`L^1` Cauchy modulus tending to zero converges in cut
+distance to a graphon. The uncurried kernels converge in $`L^1` by the general completeness result
+{name}`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`, and a subsequence converges almost
+everywhere. The pointwise limit remains symmetric and $`[0, 1]`-valued, so
+{name (full := TauCeti.DenseGraphLimits.exists_graphon_repr)}`exists_graphon_repr` turns its
+almost-everywhere class back into a strict graphon. Finally, the cut norm is bounded by the $`L^1`
+norm.
 
 This form is designed for graphon compactness arguments: after representatives of a Cauchy
 subsequence have been realigned, this result supplies the limiting strict graphon.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound` constructs a
-  strict graphon `L¹` limit from an `L¹` Cauchy modulus tending to zero, at the rate of the
-  modulus.
-* `TauCeti.DenseGraphLimits.cutDist_le_eLpNorm_one_toReal` bounds cut distance by `L¹` distance.
-* `TauCeti.DenseGraphLimits.exists_graphon_tendsto_cutDist_of_tendsto_eLpNorm_bound` is the
+* {forward}`TauCeti.DenseGraphLimits.exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`
+  constructs a strict graphon $`L^1` limit from an $`L^1` Cauchy modulus tending to zero, at the
+  rate of the modulus.
+* {forward}`TauCeti.DenseGraphLimits.cutDist_le_eLpNorm_one_toReal` bounds cut distance by $`L^1`
+  distance.
+* {forward}`TauCeti.DenseGraphLimits.exists_graphon_tendsto_cutDist_of_tendsto_eLpNorm_bound` is the
   resulting cut-distance convergence, with the same rate.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.3.
-* L. Lovász and B. Szegedy, *Szemerédi's Lemma for the Analyst*, GAFA 17 (2007), §5.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.3.
+* L. Lovász and B. Szegedy, _Szemerédi's Lemma for the Analyst_, GAFA 17 (2007), §5.
 -/
 
 public section
@@ -49,13 +54,13 @@ namespace TauCeti.DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- A graphon sequence with an `L¹` Cauchy modulus tending to zero has a strict graphon limit in
-`L¹`, at rate `B`.
+/-- A graphon sequence with an $`L^1` Cauchy modulus tending to zero has a strict graphon limit in
+$`L^1`, at rate {lean}`B`.
 
-The bound `B N` controls every pair of terms whose indices are at least `N`, and it passes to the
-limit: every term of index at least `N` is within `B N` of the limit. This is the graphon form of
-`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`: the limit is again symmetric and
-`[0, 1]`-valued, and so is represented by a strict graphon. -/
+The bound $`B(N)` controls every pair of terms whose indices are at least $`N`, and it passes to the
+limit: every term of index at least $`N` is within $`B(N)` of the limit. This is the graphon form of
+{name}`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`: the limit is again symmetric and
+$`[0, 1]`-valued, and so is represented by a strict graphon. -/
 theorem exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound
     (W : ℕ → Graphon Ω μ) {B : ℕ → ℝ≥0∞} (hB : Tendsto B atTop (𝓝 0))
     (hCauchy : ∀ N n m, N ≤ n → N ≤ m →
@@ -118,7 +123,7 @@ theorem exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound
     hLp.congr fun n ↦ (hdist n).symm⟩
 
 /-- The cut distance between two graphons on the same probability space is bounded by the real
-`L¹` seminorm of the difference of their uncurried functions. -/
+$`L^1` seminorm of the difference of their uncurried functions. -/
 theorem cutDist_le_eLpNorm_one_toReal (U W : Graphon Ω μ) :
     cutDist U W ≤ (eLpNorm
       ((fun z : Ω × Ω ↦ U z.1 z.2) - fun z : Ω × Ω ↦ W z.1 z.2)
@@ -126,10 +131,10 @@ theorem cutDist_le_eLpNorm_one_toReal (U W : Graphon Ω μ) :
   refine (cutDist_le_cutNorm_sub U W).trans ((cutNorm_le_toReal_eLpNorm μ _).trans_eq ?_)
   simp only [SymmKernel.coe_sub, Pi.sub_apply, Graphon.coe_toSymmKernel, Pi.sub_def]
 
-/-- A graphon sequence with an `L¹` Cauchy modulus tending to zero converges in cut distance to a
-strict graphon, at rate `B`: every term of index at least `N` is within cut distance `B N` of the
-limit, compared in `ℝ≥0∞` since `B N` may be `∞`. This is the cut-distance consequence of
-`exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`. -/
+/-- A graphon sequence with an $`L^1` Cauchy modulus tending to zero converges in cut distance to a
+strict graphon, at rate {lean}`B`: every term of index at least $`N` is within cut distance $`B(N)`
+of the limit, compared in $`\mathbb{R}\ge0\infty` since $`B(N)` may be $`\infty`. This is the
+cut-distance consequence of {name}`exists_graphon_tendsto_eLpNorm_of_tendsto_eLpNorm_bound`. -/
 theorem exists_graphon_tendsto_cutDist_of_tendsto_eLpNorm_bound
     (W : ℕ → Graphon Ω μ) {B : ℕ → ℝ≥0∞} (hB : Tendsto B atTop (𝓝 0))
     (hCauchy : ∀ N n m, N ≤ n → N ≤ m →

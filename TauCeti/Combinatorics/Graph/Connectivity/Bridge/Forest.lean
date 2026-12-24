@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Basic
 public import TauCeti.Combinatorics.Graph.Delete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bridge forest of a multigraph
 
-Deleting every bridge of a multigraph `G : Graph α β` leaves the graph
-`G.deleteEdges G.bridgeSet`, whose connected components are the *bridge components* of `G`.
-The **bridge forest** `G.bridgeForest` has these components as its vertices and the bridges of
-`G` as its edges, each bridge joining the components that contain its two ends.  It is
-constructed directly from the component subgraphs, without a general theory of graph
-contraction.
+Deleting every bridge of a multigraph {forward_lean (ns := Graph)}`(G : Graph α β)` leaves the graph
+{name}`Graph.deleteEdges` of $`G` and {name}`Graph.bridgeSet` of $`G`, whose connected components
+are the _bridge components_ of $`G`. The *bridge forest* {forward}`Graph.bridgeForest` of $`G` has
+these components as its vertices and the bridges of $`G` as its edges, each bridge joining the
+components that contain its two ends. It is constructed directly from the component subgraphs,
+without a general theory of graph contraction.
 
-The bridge forest records how the bridgeless pieces of `G` are held together:
+The bridge forest records how the bridgeless pieces of $`G` are held together:
 
-* `Graph.isForest_bridgeForest`: the bridge forest is a forest, and in particular no two bridges
-  join the same pair of bridge components (`Graph.IsForest.eq_of_isLink`).
-* `Graph.IsBridge.bridgeComponentOf_ne`: the two ends of a bridge lie in distinct bridge
+* {forward}`Graph.isForest_bridgeForest`: the bridge forest is a forest, and in particular no two
+  bridges join the same pair of bridge components ({name}`Graph.IsForest.eq_of_isLink`).
+* {forward}`Graph.IsBridge.bridgeComponentOf_ne`: the two ends of a bridge lie in distinct bridge
   components.
-* `Graph.Walk.toBridgeForest`: a walk projects to the bridge forest by omitting precisely its
-  non-bridge edge traversals.  Paths project to paths.
-* `Graph.Walk.liftBridgeForest`: a forest walk lifts to a path between any prescribed vertices
-  of its endpoint components, without introducing bridge identities absent from the forest walk.
-* `Graph.reachable_deleteEdges_iff_reachable_bridgeForest_deleteEdges`: after deleting any set
-  `F` of bridges, two actual vertices of `G` are reachable from each other exactly when their
-  bridge components are reachable in the bridge forest with the edges of `F` deleted.  For
-  `F = ∅` this is `Graph.reachable_iff_reachable_bridgeForest`, and for `F = {e}` it says that
-  deleting a bridge `e` separates two vertices exactly when deleting the forest edge `e`
-  separates their bridge components.
-* `Graph.connectedComponentEquivBridgeForest`: the connected components of `G` correspond to
-  those of its bridge forest, so the two graphs have the same number of components and the
-  bridge forest is a tree exactly when `G` is connected (`Graph.connected_bridgeForest_iff`).
-* `Graph.BridgeComponent.not_isBridge`: every bridge component is a connected graph without
-  bridges, since deleting all bridges leaves none (`Graph.not_isBridge_deleteEdges_bridgeSet`).
+* {forward}`Graph.Walk.toBridgeForest`: a walk projects to the bridge forest by omitting precisely
+  its non-bridge edge traversals. Paths project to paths.
+* {forward}`Graph.Walk.liftBridgeForest`: a forest walk lifts to a path between any prescribed
+  vertices of its endpoint components, without introducing bridge identities absent from the forest
+  walk.
+* {forward}`Graph.reachable_deleteEdges_iff_reachable_bridgeForest_deleteEdges`: after deleting any
+  set $`F` of bridges, two actual vertices of $`G` are reachable from each other exactly when their
+  bridge components are reachable in the bridge forest with the edges of $`F` deleted. For
+  $`F = \emptyset` this is {forward}`Graph.reachable_iff_reachable_bridgeForest`, and for
+  $`F = \{e\}` it says that deleting a bridge $`e` separates two vertices exactly when deleting the
+  forest edge $`e` separates their bridge components.
+* {forward}`Graph.connectedComponentEquivBridgeForest`: the connected components of $`G` correspond
+  to those of its bridge forest, so the two graphs have the same number of components and the bridge
+  forest is a tree exactly when $`G` is connected ({forward}`Graph.connected_bridgeForest_iff`).
+* {forward}`Graph.BridgeComponent.not_isBridge`: every bridge component is a connected graph without
+  bridges, since deleting all bridges leaves none
+  ({name}`Graph.not_isBridge_deleteEdges_bridgeSet`).
 
 No statement here assumes finiteness.  Loops, parallel edges, disconnected graphs and the empty
 graph are all allowed; the empty graph has the empty bridge forest.
 
-The construction is an edge analogue of the block graph of R. Diestel, *Graph Theory*, 5th ed.,
-Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1.  That graph is the bipartite
-forest whose vertices are the blocks and cut vertices of a graph, each block joined to the cut
-vertices it contains; blocks may share cut vertices, whereas bridge components are disjoint and
-are joined directly by the bridges.  The choice of the bridge components as vertices, and
-the names `Graph.bridgeSet`, `Graph.BridgeComponent` and `Graph.bridgeComponentOf`, follow an
-earlier Tau Ceti attempt at this construction, https://github.com/TauCetiProject/TauCeti/pull/20726
-by @fzaiser.
+The construction is an edge analogue of the block graph of R. Diestel, _Graph Theory_, 5th ed.,
+Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1. That graph is the bipartite forest
+whose vertices are the blocks and cut vertices of a graph, each block joined to the cut vertices it
+contains; blocks may share cut vertices, whereas bridge components are disjoint and are joined
+directly by the bridges. The choice of the bridge components as vertices, and the names
+{name}`Graph.bridgeSet`, {forward}`Graph.BridgeComponent` and {forward}`Graph.bridgeComponentOf`,
+follow an earlier Tau Ceti attempt at this construction,
+https://github.com/TauCetiProject/TauCeti/pull/20726 by @fzaiser.
 -/
 
 public section
@@ -63,10 +68,10 @@ namespace Graph
 
 variable {α : Type u} {β : Type v} {G : Graph α β} {e : β} {x y : α}
 
-/-! ### Bridge components -/
+/-! ## Bridge components -/
 
-/-- The **bridge components** of `G` are the connected components left after deleting every
-bridge of `G`; they are the vertices of the bridge forest. -/
+/-- The *bridge components* of {lean}`G` are the connected components left after deleting every
+bridge of {lean}`G`; they are the vertices of the bridge forest. -/
 abbrev BridgeComponent (G : Graph α β) := (G.deleteEdges G.bridgeSet).ConnectedComponent
 
 /-- The bridge component containing an actual vertex. -/
@@ -80,8 +85,8 @@ theorem BridgeComponent.toSimple_bridgeComponentOf (hx : x ∈ V(G)) :
       (G.deleteEdges G.bridgeSet).toSimpleGraph.connectedComponentMk ⟨x, by simpa using hx⟩ :=
   ConnectedComponent.toSimple_connectedComponentOf _
 
-/-- The bridge component of `x` consists of the vertices reachable from `x` once all bridges are
-deleted. -/
+/-- The bridge component of {lean}`x` consists of the vertices reachable from {lean}`x` once all
+bridges are deleted. -/
 @[simp]
 theorem mem_vertexSet_bridgeComponentOf_iff (hx : x ∈ V(G)) :
     y ∈ V((G.bridgeComponentOf x hx).val) ↔ (G.deleteEdges G.bridgeSet).Reachable x y :=
@@ -100,7 +105,7 @@ theorem bridgeComponentOf_eq_bridgeComponentOf_iff (hx : x ∈ V(G)) (hy : y ∈
       (G.deleteEdges G.bridgeSet).Reachable x y :=
   connectedComponentOf_eq_connectedComponentOf_iff _ _
 
-/-- A vertex of a bridge component is an actual vertex of `G`. -/
+/-- A vertex of a bridge component is an actual vertex of {lean}`G`. -/
 theorem BridgeComponent.mem_vertexSet {C : G.BridgeComponent} (hx : x ∈ V(C.val)) : x ∈ V(G) := by
   simpa using C.property.le.vertexSet_mono hx
 
@@ -135,9 +140,9 @@ theorem BridgeComponent.not_isBridge (C : G.BridgeComponent) (e : β) : ¬ C.val
 
 /-! ### The bridge forest -/
 
-/-- The **bridge forest** of `G`.  Its vertices are the bridge components of `G`, the connected
-components left after deleting every bridge, and its edges are the bridges of `G`, each joining
-the bridge components that contain its two ends. -/
+/-- The *bridge forest* of {lean}`G`. Its vertices are the bridge components of {lean}`G`, the
+connected components left after deleting every bridge, and its edges are the bridges of {lean}`G`,
+each joining the bridge components that contain its two ends. -/
 def bridgeForest (G : Graph α β) : Graph G.BridgeComponent β where
   vertexSet := univ
   IsLink e C D := G.IsBridge e ∧ ∃ x ∈ V(C.val), ∃ y ∈ V(D.val), G.IsLink e x y
@@ -163,7 +168,7 @@ theorem IsBridge.isLink_bridgeForest (he : G.IsBridge e) (h : G.IsLink e x y) :
       (G.bridgeComponentOf y h.right_mem) :=
   ⟨he, x, mem_vertexSet_bridgeComponentOf_self _, y, mem_vertexSet_bridgeComponentOf_self _, h⟩
 
-/-- The edges of the bridge forest are exactly the bridges of `G`. -/
+/-- The edges of the bridge forest are exactly the bridges of {lean}`G`. -/
 @[simp]
 theorem edgeSet_bridgeForest : E(G.bridgeForest) = G.bridgeSet := by
   ext e
@@ -245,8 +250,8 @@ theorem Walk.edges_toBridgeForest_sublist (p : G.Walk x y) (hx : x ∈ V(G))
 
 /-! ### Reachability -/
 
-/-- A walk avoiding `F` maps to a walk in the bridge forest avoiding `F`, by omitting the edges
-that are not bridges. -/
+/-- A walk avoiding {lean}`F` maps to a walk in the bridge forest avoiding {lean}`F`, by omitting
+the edges that are not bridges. -/
 private theorem Walk.reachable_bridgeForest_deleteEdges {F : Set β} {x y : α} (p : G.Walk x y)
     (hx : x ∈ V(G)) (hy : y ∈ V(G)) (hp : ∀ f ∈ p.edges, f ∉ F) :
     (G.bridgeForest.deleteEdges F).Reachable (G.bridgeComponentOf x hx)
@@ -256,8 +261,8 @@ private theorem Walk.reachable_bridgeForest_deleteEdges {F : Set β} {x y : α} 
   intro f hf
   exact hp f ((p.edges_toBridgeForest_sublist hx hy).subset hf)
 
-/-- A walk of the bridge forest avoiding a set `F` of bridges lifts to walks of `G` avoiding `F`
-between any vertices of its end components. -/
+/-- A walk of the bridge forest avoiding a set {lean}`F` of bridges lifts to walks of {lean}`G`
+avoiding {lean}`F` between any vertices of its end components. -/
 private theorem Walk.reachable_deleteEdges_of_bridgeForest {F : Set β} (hF : F ⊆ G.bridgeSet)
     {C D : G.BridgeComponent} (q : G.bridgeForest.Walk C D) (hq : ∀ f ∈ q.edges, f ∉ F)
     (hx : x ∈ V(C.val)) (hy : y ∈ V(D.val)) : (G.deleteEdges F).Reachable x y := by
@@ -312,9 +317,9 @@ theorem Walk.mem_edges_of_mem_edges_liftBridgeForest {C D : G.BridgeComponent}
     (he : e ∈ (q.liftBridgeForest hx hy).edges) (heBridge : G.IsBridge e) : e ∈ q.edges :=
   (Classical.choose_spec (q.exists_liftBridgeForest_isPath hx hy)).2 e he heBridge
 
-/-- **Separation in the bridge forest.**  After deleting a set `F` of bridges, two actual
+/-- *Separation in the bridge forest.*  After deleting a set {lean}`F` of bridges, two actual
 vertices are reachable from each other exactly when their bridge components are reachable in the
-bridge forest with the edges of `F` deleted. -/
+bridge forest with the edges of {lean}`F` deleted. -/
 theorem reachable_deleteEdges_iff_reachable_bridgeForest_deleteEdges {F : Set β}
     (hF : F ⊆ G.bridgeSet) (hx : x ∈ V(G)) (hy : y ∈ V(G)) :
     (G.deleteEdges F).Reachable x y ↔
@@ -334,7 +339,7 @@ theorem reachable_iff_reachable_bridgeForest (hx : x ∈ V(G)) (hy : y ∈ V(G))
       (G.bridgeComponentOf y hy) := by
   simpa using reachable_deleteEdges_iff_reachable_bridgeForest_deleteEdges (empty_subset _) hx hy
 
-/-- **The bridge forest is a forest.** -/
+/-- *The bridge forest is a forest.* -/
 theorem isForest_bridgeForest (G : Graph α β) : G.bridgeForest.IsForest := by
   refine isForest_iff_forall_isBridge.mpr fun e he ↦ ?_
   obtain ⟨C, D, hCD⟩ := exists_isLink_of_mem_edgeSet he
@@ -354,7 +359,7 @@ theorem Walk.IsTrail.isPath_toBridgeForest {p : G.Walk x y} (hp : p.IsTrail)
 
 /-! ### Connected components -/
 
-/-- The connected components of the underlying simple graphs of `G` and of its bridge forest
+/-- The connected components of the underlying simple graphs of {lean}`G` and of its bridge forest
 correspond. -/
 private noncomputable def toSimpleGraphComponentEquivBridgeForest (G : Graph α β) :
     G.toSimpleGraph.ConnectedComponent ≃ G.bridgeForest.toSimpleGraph.ConnectedComponent := by
@@ -379,8 +384,8 @@ private theorem toSimpleGraphComponentEquivBridgeForest_connectedComponentMk (z 
           by simp⟩ :=
   rfl
 
-/-- The connected components of `G` correspond to those of its bridge forest: the component of an
-actual vertex `x` corresponds to the component of the bridge component of `x`. -/
+/-- The connected components of {lean}`G` correspond to those of its bridge forest: the component of
+an actual vertex $`x` corresponds to the component of the bridge component of $`x`. -/
 noncomputable def connectedComponentEquivBridgeForest (G : Graph α β) :
     G.ConnectedComponent ≃ G.bridgeForest.ConnectedComponent :=
   G.connectedComponentEquiv.trans <|
@@ -401,7 +406,7 @@ theorem componentCount_bridgeForest (G : Graph α β) :
   rw [componentCount_def, componentCount_def]
   exact (Nat.card_congr G.connectedComponentEquivBridgeForest).symm
 
-/-- The bridge forest is connected, hence a tree, exactly when `G` is connected. -/
+/-- The bridge forest is connected, hence a tree, exactly when {lean}`G` is connected. -/
 @[simp]
 theorem connected_bridgeForest_iff : G.bridgeForest.Connected ↔ G.Connected := by
   rw [← componentCount_eq_one_iff, ← componentCount_eq_one_iff, componentCount_bridgeForest]

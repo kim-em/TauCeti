@@ -10,55 +10,62 @@ public import TauCeti.Combinatorics.Graph.Serre.Path.SpanningTree
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the reduced path group
 
-A morphism of Serre graphs `f : Γ.Hom Δ` sends closed paths at `v` to closed paths at
-`f.mapV v`, and backtrack-homotopic paths to backtrack-homotopic paths. It therefore induces a
-homomorphism `PathGroup.map f` of reduced path groups, functorially in `f`. A morphism injective
-on the darts issuing from each vertex sends reduced paths to reduced paths, so the induced
-homomorphism is injective; in particular the reduced path group of a subgraph embeds in that of
-the ambient graph, with image the reduced loops all of whose darts lie in the subgraph. Every
-reduced loop at `v` comes from the based core at `v`, and lies in a finite connected based
-subgraph.
+A morphism of Serre graphs $`f` of type {forward_lean (ns := TauCeti.SerreGraph)}`Γ.Hom Δ` sends
+closed paths at $`v` to closed paths at {name}`TauCeti.SerreGraph.Hom.mapV` of $`f` applied to $`v`,
+and backtrack-homotopic paths to backtrack-homotopic paths. It therefore induces a homomorphism
+{forward_lean (ns := TauCeti.SerreGraph.SpanningTree)}`PathGroup.map f` of reduced path groups,
+functorially in $`f`. A morphism injective on the darts issuing from each vertex sends reduced paths
+to reduced paths, so the induced homomorphism is injective; in particular the reduced path group of
+a subgraph embeds in that of the ambient graph, with image the reduced loops all of whose darts lie
+in the subgraph. Every reduced loop at $`v` comes from the based core at $`v`, and lies in a finite
+connected based subgraph.
 
-A path `p` from `v` to `w` gives the change of base vertex `PathGroup.mulEquivOfPath p`,
-`g ↦ p⁻¹ g p`, which is natural in the graph.
+A path $`p` from $`v` to $`w` gives the change of base vertex
+{forward_lean (ns := TauCeti.SerreGraph.SpanningTree)}`PathGroup.mulEquivOfPath p`,
+$`g \mapsto p^{-1} g p`, which is natural in the graph.
 
-For spanning trees `T` of `Γ` and `T'` of `Δ` such that `f.mapE` carries the darts of `T` into
-`T'`, the induced homomorphism sends the tree loop of a dart `e` to the tree loop of `f.mapE e`;
-in particular the inclusion of a subgraph containing a spanning tree sends the tree loops of the
-restricted tree to the tree loops of the tree. Changing the base vertex along a tree path sends
-tree loops to tree loops.
+For spanning trees $`T` of $`\Gamma` and $`T'` of $`\Delta` such that
+{name}`TauCeti.SerreGraph.Hom.mapE` of $`f` carries the darts of $`T` into $`T'`, the induced
+homomorphism sends the tree loop of a dart $`e` to the tree loop of $`f(e)`; in particular the
+inclusion of a subgraph containing a spanning tree sends the tree loops of the restricted tree to
+the tree loops of the tree. Changing the base vertex along a tree path sends tree loops to tree
+loops.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.PathGroup.map`: the homomorphism of reduced path groups induced by a
+* {forward}`TauCeti.SerreGraph.PathGroup.map`: the homomorphism of reduced path groups induced by a
   morphism of Serre graphs.
-* `TauCeti.SerreGraph.PathGroup.mulEquivOfPath`: the change of base vertex along a path.
+* {forward}`TauCeti.SerreGraph.PathGroup.mulEquivOfPath`: the change of base vertex along a path.
 
 ## Main results
 
-* `TauCeti.SerreGraph.PathGroup.map_id`, `TauCeti.SerreGraph.PathGroup.map_comp`: functoriality.
-* `TauCeti.SerreGraph.PathGroup.map_injective`: a morphism injective on the darts issuing from
-  each vertex induces an injective homomorphism.
-* `TauCeti.SerreGraph.PathGroup.mem_range_map_restrictInclusion_iff`: the image of the reduced
-  path group of a subgraph.
-* `TauCeti.SerreGraph.PathGroup.exists_finite_connected_mem_range_map`: every reduced loop lies in
-  a finite connected based subgraph.
-* `TauCeti.SerreGraph.PathGroup.map_mulEquivOfPath`: induced homomorphisms commute with the
+* {forward}`TauCeti.SerreGraph.PathGroup.map_id`, {forward}`TauCeti.SerreGraph.PathGroup.map_comp`:
+  functoriality.
+* {forward}`TauCeti.SerreGraph.PathGroup.map_injective`: a morphism injective on the darts issuing
+  from each vertex induces an injective homomorphism.
+* {forward}`TauCeti.SerreGraph.PathGroup.mem_range_map_restrictInclusion_iff`: the image of the
+  reduced path group of a subgraph.
+* {forward}`TauCeti.SerreGraph.PathGroup.exists_finite_connected_mem_range_map`: every reduced loop
+  lies in a finite connected based subgraph.
+* {forward}`TauCeti.SerreGraph.PathGroup.map_mulEquivOfPath`: induced homomorphisms commute with the
   change of base vertex.
-* `TauCeti.SerreGraph.SpanningTree.map_loop`: induced homomorphisms send tree loops to tree
+* {forward}`TauCeti.SerreGraph.SpanningTree.map_loop`: induced homomorphisms send tree loops to tree
   loops.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.1 (induced homomorphisms; change of basepoint,
+* A. Hatcher, _Algebraic Topology_, §1.1 (induced homomorphisms; change of basepoint,
   Proposition 1.5) and §1.A, Proposition 1A.2.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, §3,
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, §3,
   Definition 3.5 and Lemma 3.7 (core graphs), §4, Lemma 4.1, and §6, Lemma 6.1.
-* J.-P. Serre, *Trees*, Chapter I, §§2.3–3.1.
+* J.-P. Serre, _Trees_, Chapter I, §§2.3–3.1.
 -/
 
 public section
@@ -75,10 +82,10 @@ namespace PathGroup
 
 /-! ### The induced homomorphism -/
 
-/-- The homomorphism of reduced path groups induced by a morphism of Serre graphs: the class of
-a closed path at `v` is sent to the class of its image, a closed path at `f.mapV v`. The base
-vertex `w` of the target is a parameter equal to `f.mapV v`, so that identities and composites of
-morphisms can be compared without transporting along equalities of vertices. -/
+/-- The homomorphism of reduced path groups induced by a morphism of Serre graphs: the class of a
+closed path at {lean}`v` is sent to the class of its image, a closed path at {lean}`f.mapV v`. The
+base vertex {lean}`w` of the target is a parameter equal to {lean}`f.mapV v`, so that identities and
+composites of morphisms can be compared without transporting along equalities of vertices. -/
 def map (f : Γ.Hom Δ) {v : Γ.V} {w : Δ.V} (h : f.mapV v = w) :
     PathGroup Γ v →* PathGroup Δ w where
   toFun g := ofPath ((f.toPrefunctor.mapPath g.toPath).cast
@@ -216,9 +223,10 @@ theorem mem_range_map_coreInclusion {v : Γ.V} (g : PathGroup Γ v) :
   have hc := (Quiver.Path.cast_eq_iff_heq hv hv _ _).mpr (heq_of_eq hq)
   exact ⟨ofPath q, (map_ofPath _ h q).trans ((congrArg ofPath hc).trans (ofPath_toPath g))⟩
 
-/-- Every reduced loop lies in a finite connected based subgraph: there are a finite connected
-Serre graph `Δ`, a morphism `f` from `Δ` to `Γ` injective on vertices and on darts, and a vertex
-of `Δ` over the base vertex, such that the loop is in the image of the induced homomorphism. -/
+/-- Every reduced loop lies in a finite connected based subgraph: there are a finite connected Serre
+graph $`\Delta`, a morphism $`f` from $`\Delta` to {lean}`Γ` injective on vertices and on darts, and
+a vertex of $`\Delta` over the base vertex, such that the loop is in the image of the induced
+homomorphism. -/
 theorem exists_finite_connected_mem_range_map {v : Γ.V} (g : PathGroup Γ v) :
     ∃ (Δ : SerreGraph.{u, w}) (f : Δ.Hom Γ) (v' : Δ.V) (h : f.mapV v' = v),
       Finite Δ.V ∧ Finite Δ.E ∧ Δ.Connected ∧ Function.Injective f.mapV ∧
@@ -268,8 +276,8 @@ private theorem ofPath_comp_toPath_ofPath_comp {v w : Γ.V} (p : Γ.Path v w) (a
   rw [ofPath_eq_iff_homotopic, toPath_ofPath]
   exact ((Path.homotopic_reduce Γ a).symm.comp_left Γ p).comp_right Γ q
 
-/-- The change of base vertex along a path `p` from `v` to `w`: the class of a closed path `a`
-at `v` is sent to the class of `p⁻¹ a p`, a closed path at `w`. -/
+/-- The change of base vertex along a path {lean}`p` from {lean}`v` to {lean}`w`: the class of a
+closed path $`a` at {lean}`v` is sent to the class of $`p^{-1} a p`, a closed path at {lean}`w`. -/
 def mulEquivOfPath {v w : Γ.V} (p : Γ.Path v w) : PathGroup Γ v ≃* PathGroup Γ w where
   toFun g := ofPath ((p.reverse.comp g.toPath).comp p)
   invFun g := ofPath ((p.comp g.toPath).comp p.reverse)
@@ -297,8 +305,8 @@ theorem mulEquivOfPath_apply {v w : Γ.V} (p : Γ.Path v w) (g : PathGroup Γ v)
     mulEquivOfPath p (ofPath a) = ofPath ((p.reverse.comp a).comp p) := by
   rw [mulEquivOfPath_apply, ofPath_comp_toPath_ofPath_comp]
 
-/-- The change of base vertex along `p` sends the class of `a` to the class of `b` exactly when
-`a p` and `p b` are backtrack homotopic. -/
+/-- The change of base vertex along {lean}`p` sends the class of {lean}`a` to the class of {lean}`b`
+exactly when {lean}`a.comp p` and {lean}`p.comp b` are backtrack homotopic. -/
 theorem mulEquivOfPath_ofPath_eq_iff {v w : Γ.V} (p : Γ.Path v w) (a : Γ.Path v v)
     (b : Γ.Path w w) :
     mulEquivOfPath p (ofPath a) = ofPath b ↔ Path.Homotopic Γ (a.comp p) (p.comp b) := by
@@ -391,8 +399,8 @@ variable (T : Γ.SpanningTree) (v : Γ.V)
     PathGroup.mulEquivOfPath (T.path v w) (T.loop v e) = T.loop w e := by
   simpa using T.mulEquivOfPath_path_basedPath v w (Γ.dart e).toPath
 
-/-- A morphism of Serre graphs carrying a spanning tree `T` into a spanning tree `T'` sends
-based classes relative to `T` to based classes relative to `T'`. -/
+/-- A morphism of Serre graphs carrying a spanning tree {lean}`T` into a spanning tree {lean}`T'`
+sends based classes relative to {lean}`T` to based classes relative to {lean}`T'`. -/
 theorem map_basedPath (f : Γ.Hom Δ) (T' : Δ.SpanningTree)
     (hT : ∀ e ∈ T.darts, f.mapE e ∈ T'.darts) {w : Δ.V} (h : f.mapV v = w) {a b : Γ.V}
     (p : Γ.Path a b) :
@@ -404,8 +412,8 @@ theorem map_basedPath (f : Γ.Hom Δ) (T' : Δ.SpanningTree)
   exact ((T.homotopic_mapPath_path f T' hT v a).comp Δ (.refl _)).comp Δ
     (T.homotopic_mapPath_path f T' hT b v)
 
-/-- A morphism of Serre graphs carrying a spanning tree `T` into a spanning tree `T'` sends the
-tree loop of a dart to the tree loop of its image. -/
+/-- A morphism of Serre graphs carrying a spanning tree {lean}`T` into a spanning tree {lean}`T'`
+sends the tree loop of a dart to the tree loop of its image. -/
 theorem map_loop (f : Γ.Hom Δ) (T' : Δ.SpanningTree)
     (hT : ∀ e ∈ T.darts, f.mapE e ∈ T'.darts) {w : Δ.V} (h : f.mapV v = w) (e : Γ.E) :
     PathGroup.map f h (T.loop v e) = T'.loop w (f.mapE e) := by

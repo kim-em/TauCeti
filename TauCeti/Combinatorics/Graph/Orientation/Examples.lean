@@ -9,16 +9,18 @@ public import TauCeti.Combinatorics.Graph.Orientation.Hakimi
 public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Examples of prescribed and bounded indegree orientations
 
 These examples exercise the boundary cases of the prescribed- and bounded-indegree theorems for
-finite multigraphs.  A loop contributes one unit of indegree, while parallel edges retain
-independent choices of head.  The examples also exhibit unequal feasible bounds, each of the two
-possible subset obstructions, failure of the total-balance condition despite all internal-edge
-inequalities, and the empty and isolated-vertex cases. On a triangle, cyclic and transitive
-orientations realize the indegree vectors `(1, 1, 1)` and `(2, 1, 0)`, while `(3, 0, 0)` fails the
-internal-edge inequality on the last two vertices.
+finite multigraphs. A loop contributes one unit of indegree, while parallel edges retain independent
+choices of head. The examples also exhibit unequal feasible bounds, each of the two possible subset
+obstructions, failure of the total-balance condition despite all internal-edge inequalities, and the
+empty and isolated-vertex cases. On a triangle, cyclic and transitive orientations realize the
+indegree vectors $`(1, 1, 1)` and $`(2, 1, 0)`, while $`(3, 0, 0)` fails the internal-edge
+inequality on the last two vertices.
 
 The orientation criteria are due to S. L. Hakimi, *On the degrees of the vertices of a directed
 graph*, J. Franklin Inst. 279 (1965), 290--308.
@@ -32,19 +34,19 @@ namespace TauCeti.Examples.IndegreeOrientation
 
 open Graph
 
-/-! ### Loops and parallel edges -/
+/-! ## Loops and parallel edges -/
 
 /-- The finite multigraph with one vertex and one loop used in the orientation examples. -/
 abbrev oneLoop : Graph Unit Unit :=
   bouquet () Set.univ
 
-/-- The finite vertex type of `oneLoop`. -/
+/-- The finite vertex type of {name}`oneLoop`. -/
 noncomputable local instance : Fintype V(oneLoop) := Fintype.ofFinite _
 
-/-- The finite edge type of `oneLoop`. -/
+/-- The finite edge type of {name}`oneLoop`. -/
 noncomputable local instance : Fintype E(oneLoop) := Fintype.ofFinite _
 
-/-- The unique vertex of `oneLoop`. -/
+/-- The unique vertex of {name}`oneLoop`. -/
 abbrev loopVertex : V(oneLoop) :=
   ⟨(), by simp [oneLoop]⟩
 
@@ -68,18 +70,18 @@ theorem oneLoopOrientation_indegree : oneLoopOrientation.indegree loopVertex = 1
 abbrev twoParallel : Graph Bool Bool :=
   banana false true Set.univ
 
-/-- The finite vertex type of `twoParallel`. -/
+/-- The finite vertex type of {name}`twoParallel`. -/
 noncomputable local instance : Fintype V(twoParallel) := Fintype.ofFinite _
 
-/-- The finite edge type of `twoParallel`. -/
+/-- The finite edge type of {name}`twoParallel`. -/
 noncomputable local instance : Fintype E(twoParallel) := Fintype.ofFinite _
 
-/-- A Boolean endpoint as an actual vertex of `twoParallel`. -/
+/-- A Boolean endpoint as an actual vertex of {name}`twoParallel`. -/
 abbrev parallelVertex (b : Bool) : V(twoParallel) :=
   ⟨b, by cases b <;> simp [twoParallel]⟩
 
-/-- Orient the two parallel edges in opposite directions by choosing the edge named `b` to have
-head `b`. -/
+/-- Orient the two parallel edges in opposite directions by choosing the edge named $`b` to have
+head $`b`. -/
 noncomputable def oppositeParallelOrientation : twoParallel.Orientation :=
   Orientation.ofHead (fun e ↦ parallelVertex e.val) fun e ↦ by
     cases e with
@@ -111,7 +113,7 @@ theorem oppositeParallelOrientation_indegree (v : V(twoParallel)) :
 abbrev triangle : Graph (Fin 3) (Sym2 (Fin 3)) :=
   Graph.ofSimpleGraph ⊤
 
-/-- The finite edge type of `triangle`. -/
+/-- The finite edge type of {name}`triangle`. -/
 noncomputable local instance : Fintype E(triangle) := Fintype.ofFinite _
 
 /-- A vertex of the triangle, regarded as an actual vertex. -/
@@ -163,7 +165,7 @@ private theorem triangleOrientationOfHead_head (f : Fin 3 → Fin 3)
   rw [triangleOrientationOfHead, Orientation.ofHead_head, triangleEdgeEquiv,
     Equiv.ofBijective_symm_apply_apply]
 
-/-- Orient the triangle cyclically: `0 → 1 → 2 → 0`. -/
+/-- Orient the triangle cyclically: $`0 \to 1 \to 2 \to 0`. -/
 noncomputable def cyclicTriangleOrientation : triangle.Orientation :=
   triangleOrientationOfHead ![1, 2, 0] fun i ↦ by
     fin_cases i <;> simp [Graph.Inc, triangle]
@@ -197,7 +199,7 @@ theorem transitiveTriangleOrientation_head (i : Fin 3) :
     transitiveTriangleOrientation.head (triangleEdge i) = triangleVertex (![0, 1, 0] i) := by
   exact triangleOrientationOfHead_head ![0, 1, 0] _ i
 
-/-- The transitive orientation realizes the indegree vector `(2, 1, 0)`. -/
+/-- The transitive orientation realizes the indegree vector $`(2, 1, 0)`. -/
 theorem transitiveTriangleOrientation_indegree (v : V(triangle)) :
     transitiveTriangleOrientation.indegree v = ![2, 1, 0] v.val := by
   calc
@@ -209,7 +211,7 @@ theorem transitiveTriangleOrientation_indegree (v : V(triangle)) :
         fin_cases w <;> decide
       exact hcard v.val
 
-/-- No orientation of the triangle has indegree vector `(3, 0, 0)`. The vertices `1` and `2`
+/-- No orientation of the triangle has indegree vector $`(3, 0, 0)`. The vertices $`1` and $`2`
 span an edge, so their total indegree cannot be zero. -/
 theorem not_exists_triangleOrientation_indegree_three_zero_zero :
     ¬∃ o : triangle.Orientation, ∀ v, o.indegree v = ![3, 0, 0] v.val := by
@@ -229,10 +231,10 @@ theorem not_exists_triangleOrientation_indegree_three_zero_zero :
 
 /-! ### Feasible unequal bounds -/
 
-/-- The constant zero lower indegree bound on `twoParallel`. -/
+/-- The constant zero lower indegree bound on {name}`twoParallel`. -/
 private def parallelLower (_ : V(twoParallel)) : ℕ := 0
 
-/-- The constant one upper indegree bound on `twoParallel`. -/
+/-- The constant one upper indegree bound on {name}`twoParallel`. -/
 private def parallelUpper (_ : V(twoParallel)) : ℕ := 1
 
 /-- The bounds zero and one are unequal at both vertices. -/
@@ -260,10 +262,10 @@ example : ∃ o : twoParallel.Orientation,
 
 /-! ### The two subset obstructions -/
 
-/-- The impossible zero upper indegree bound on the vertex of `oneLoop`. -/
+/-- The impossible zero upper indegree bound on the vertex of {name}`oneLoop`. -/
 private def loopUpper (_ : V(oneLoop)) : ℕ := 0
 
-/-- The singleton vertex set violates the upper-bound criterion for `loopUpper`. -/
+/-- The singleton vertex set violates the upper-bound criterion for {name}`loopUpper`. -/
 private theorem loopUpper_certificate :
     ∑ v ∈ ({loopVertex} : Finset V(oneLoop)), loopUpper v <
       #(oneLoop.internalEdges {loopVertex}) := by
@@ -289,13 +291,13 @@ example : ¬∃ o : oneLoop.Orientation, ∀ v, o.indegree v ≤ loopUpper v := 
 abbrev isolated : Graph Unit Unit :=
   noEdge Set.univ Unit
 
-/-- The finite vertex type of `isolated`. -/
+/-- The finite vertex type of {name}`isolated`. -/
 noncomputable local instance : Fintype V(isolated) := Fintype.ofFinite _
 
-/-- The finite edge type of `isolated`. -/
+/-- The finite edge type of {name}`isolated`. -/
 noncomputable local instance : Fintype E(isolated) := Fintype.ofFinite _
 
-/-- The unique vertex of `isolated`. -/
+/-- The unique vertex of {name}`isolated`. -/
 abbrev isolatedVertex : V(isolated) :=
   ⟨(), by simp [isolated]⟩
 
@@ -309,7 +311,7 @@ private theorem incidentEdges_isolatedVertex :
   have he : False := by simpa [isolated] using e.property
   exact he.elim
 
-/-- The singleton vertex set violates the lower-bound criterion for `isolatedLower`. -/
+/-- The singleton vertex set violates the lower-bound criterion for {name}`isolatedLower`. -/
 private theorem isolatedLower_certificate :
     #(isolated.incidentEdges {isolatedVertex}) <
       ∑ v ∈ ({isolatedVertex} : Finset V(isolated)), isolatedLower v := by
@@ -363,10 +365,10 @@ example (o : isolated.Orientation) : o.indegree isolatedVertex = 0 := by
 abbrev emptyGraph : Graph Empty Unit :=
   noEdge ∅ Unit
 
-/-- The finite vertex type of `emptyGraph`. -/
+/-- The finite vertex type of {name}`emptyGraph`. -/
 noncomputable local instance : Fintype V(emptyGraph) := Fintype.ofFinite _
 
-/-- The finite edge type of `emptyGraph`. -/
+/-- The finite edge type of {name}`emptyGraph`. -/
 noncomputable local instance : Fintype E(emptyGraph) := Fintype.ofFinite _
 
 /-- The empty graph admits a vacuous prescribed-indegree orientation. -/

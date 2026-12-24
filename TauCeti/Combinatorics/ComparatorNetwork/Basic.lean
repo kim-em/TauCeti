@@ -10,74 +10,79 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Order.Fin.Basic
 import Mathlib.Basic.Nontrivial.Basic
 import Mathlib.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparator networks and the zero-one principle
 
-A comparator network on `n` wires is a list of comparators, each a pair `(i, j)` of wires. The
-comparator `(i, j)` puts the smaller of the values on the wires `i` and `j` on the wire `i` and
-the larger on the wire `j`, and leaves the other wires unchanged. A network acts on an input
-`x : Fin n → β` with values in a linear order `β` by applying its comparators in the order of the
-list, and it sorts `β` when its output on every such input is monotone.
+A comparator network on $`n` wires is a list of comparators, each a pair $`(i, j)` of wires. The
+comparator $`(i, j)` puts the smaller of the values on the wires $`i` and $`j` on the wire $`i` and
+the larger on the wire $`j`, and leaves the other wires unchanged. A network acts on an input
+{forward_lean}`(x : Fin n → β)` with values in a linear order $`\beta` by applying its comparators
+in the order of the list, and it sorts $`\beta` when its output on every such input is monotone.
 
-A monotone map `f : β → γ` commutes with `min` and `max`, hence with every comparator and with
-every network. This gives the zero-one principle: if the output `y` of a network on `x` has
-`y j < y i` for wires `i ≤ j`, then the monotone map `β → Bool` that is `true` exactly on the
-values at least `y i` turns `x` into an input of zeros and ones whose output is not monotone
-either. Conversely, a strictly monotone map `Bool → β` shows that a network that sorts a linear
-order with two different elements sorts `Bool`.
+A monotone map $`f : \beta \to \gamma` commutes with {name}`min` and {name}`max`, hence with every
+comparator and with every network. This gives the zero-one principle: if the output $`y` of a
+network on $`x` has $`y(j) < y(i)` for wires $`i \le j`, then the monotone map
+{forward_lean}`β → Bool` that is {name}`true` exactly on the values at least $`y(i)` turns $`x` into
+an input of zeros and ones whose output is not monotone either. Conversely, a strictly monotone map
+{forward_lean}`Bool → β` shows that a network that sorts a linear order with two different elements
+sorts {name}`Bool`.
 
 ## Main definitions
 
-* `TauCeti.ComparatorNetwork n`: comparator networks on `n` wires.
-* `TauCeti.comparator`: the action of one comparator on an input.
-* `TauCeti.ComparatorNetwork.apply`: the output of a network on an input.
-* `TauCeti.ComparatorNetwork.Sorts`: the outputs of a network on all inputs from a linear order
-  are monotone.
+* {forward_lean}`TauCeti.ComparatorNetwork n`: comparator networks on $`n` wires.
+* {forward}`TauCeti.comparator`: the action of one comparator on an input.
+* {forward}`TauCeti.ComparatorNetwork.apply`: the output of a network on an input.
+* {forward}`TauCeti.ComparatorNetwork.Sorts`: the outputs of a network on all inputs from a linear
+  order are monotone.
 
 ## Main results
 
-* `TauCeti.ComparatorNetwork.apply_append`: the output of a concatenation.
-* `TauCeti.ComparatorNetwork.apply_comp_of_monotone`: a monotone map commutes with a network.
-* `TauCeti.ComparatorNetwork.sorts_of_sorts_bool`: the zero-one principle.
-* `TauCeti.ComparatorNetwork.sorts_iff_sorts_bool`: a network sorts a linear order with two
-  different elements if and only if it sorts `Bool`.
+* {forward}`TauCeti.ComparatorNetwork.apply_append`: the output of a concatenation.
+* {forward}`TauCeti.ComparatorNetwork.apply_comp_of_monotone`: a monotone map commutes with a
+  network.
+* {forward}`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`: the zero-one principle.
+* {forward}`TauCeti.ComparatorNetwork.sorts_iff_sorts_bool`: a network sorts a linear order with two
+  different elements if and only if it sorts {name}`Bool`.
 
 ## References
 
-* Hans Werner Lang, web pages *Sorting networks* and *The 0-1-principle*, at
-  `hwlang.de/algorithmen/sortieren/networks`.
+* Hans Werner Lang, web pages _Sorting networks_ and _The 0-1-principle_, at
+  [hwlang.de/algorithmen/sortieren/networks](https://www.hwlang.de/algorithmen/sortieren/networks/).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A comparator network on `n` wires: a list of comparators, each a pair of wires. -/
+/-- A comparator network on {lean}`n` wires: a list of comparators, each a pair of wires. -/
 abbrev ComparatorNetwork (n : ℕ) : Type := List (Fin n × Fin n)
 
 variable {n : ℕ} {β γ : Type*} [LinearOrder β] [LinearOrder γ]
 
-/-- The comparator `p` puts the smaller of the values of `x` on the wires `p.1` and `p.2` on the
-wire `p.1` and the larger on the wire `p.2`, and leaves the other wires unchanged. When
-`p.1 = p.2` it changes nothing. -/
+/-- The comparator {lean}`p` puts the smaller of the values of {lean}`x` on the wires {lean}`p.1`
+and {lean}`p.2` on the wire {lean}`p.1` and the larger on the wire {lean}`p.2`, and leaves the other
+wires unchanged. When {lean}`p.1 = p.2` it changes nothing. -/
 def comparator (p : Fin n × Fin n) (x : Fin n → β) : Fin n → β :=
   Function.update (Function.update x p.2 (max (x p.1) (x p.2))) p.1 (min (x p.1) (x p.2))
 
-/-- The value of `comparator p x` on the wire `k`. -/
+/-- The value of {lean}`comparator p x` on the wire {lean}`k`. -/
 theorem comparator_apply (p : Fin n × Fin n) (x : Fin n → β) (k : Fin n) :
     comparator p x k =
       if k = p.1 then min (x p.1) (x p.2) else if k = p.2 then max (x p.1) (x p.2) else x k := by
   simp only [comparator, Function.update_apply]
 
-/-- The comparator `p` puts the smaller of its two values on the wire `p.1`. -/
+/-- The comparator {lean}`p` puts the smaller of its two values on the wire {lean}`p.1`. -/
 @[simp]
 theorem comparator_apply_fst (p : Fin n × Fin n) (x : Fin n → β) :
     comparator p x p.1 = min (x p.1) (x p.2) :=
   Function.update_self ..
 
-/-- The comparator `p` puts the larger of its two values on the wire `p.2`. When `p.1 = p.2`
-both values are the same. -/
+/-- The comparator {lean}`p` puts the larger of its two values on the wire {lean}`p.2`. When
+{lean}`p.1 = p.2` both values are the same. -/
 @[simp]
 theorem comparator_apply_snd (p : Fin n × Fin n) (x : Fin n → β) :
     comparator p x p.2 = max (x p.1) (x p.2) := by
@@ -85,19 +90,19 @@ theorem comparator_apply_snd (p : Fin n × Fin n) (x : Fin n → β) :
 
 -- The lemma `comparator_apply_fst` does not fire on a constructor pair, since `simp` does not
 -- match `p.1` with `i`.
-/-- The comparator `(i, j)` puts the smaller of its two values on the wire `i`. -/
+/-- The comparator $`(i, j)` puts the smaller of its two values on the wire {lean}`i`. -/
 @[simp]
 theorem comparator_mk_apply_fst (i j : Fin n) (x : Fin n → β) :
     comparator (i, j) x i = min (x i) (x j) :=
   comparator_apply_fst (i, j) x
 
-/-- The comparator `(i, j)` puts the larger of its two values on the wire `j`. -/
+/-- The comparator $`(i, j)` puts the larger of its two values on the wire {lean}`j`. -/
 @[simp]
 theorem comparator_mk_apply_snd (i j : Fin n) (x : Fin n → β) :
     comparator (i, j) x j = max (x i) (x j) :=
   comparator_apply_snd (i, j) x
 
-/-- The comparator `p` leaves the wires other than `p.1` and `p.2` unchanged. -/
+/-- The comparator {lean}`p` leaves the wires other than {lean}`p.1` and {lean}`p.2` unchanged. -/
 @[simp]
 theorem comparator_apply_of_ne {p : Fin n × Fin n} {k : Fin n} (h₁ : k ≠ p.1) (h₂ : k ≠ p.2)
     (x : Fin n → β) : comparator p x k = x k := by
@@ -108,15 +113,15 @@ theorem comparator_apply_of_ne {p : Fin n × Fin n} {k : Fin n} (h₁ : k ≠ p.
 theorem comparator_self (i : Fin n) (x : Fin n → β) : comparator (i, i) x = x := by
   simp [comparator]
 
-/-- A comparator `(i, j)` that finds its two values in order changes nothing. -/
+/-- A comparator $`(i, j)` that finds its two values in order changes nothing. -/
 theorem comparator_eq_self_of_le {i j : Fin n} {x : Fin n → β} (h : x i ≤ x j) :
     comparator (i, j) x = x := by
   funext k
   simp only [comparator_apply, min_eq_left h, max_eq_right h]
   split_ifs <;> simp_all
 
-/-- A comparator `(i, j)` that finds a strictly larger value on the wire `i` than on the wire `j`
-exchanges the two values. -/
+/-- A comparator $`(i, j)` that finds a strictly larger value on the wire {lean}`i` than on the wire
+{lean}`j` exchanges the two values. -/
 theorem comparator_eq_comp_swap_of_lt {i j : Fin n} {x : Fin n → β} (h : x j < x i) :
     comparator (i, j) x = x ∘ Equiv.swap i j := by
   funext k
@@ -140,8 +145,8 @@ theorem comparator_comp_of_monotone {f : β → γ} (hf : Monotone f) (p : Fin n
 
 namespace ComparatorNetwork
 
-/-- The output of the network `c` on the input `x`: the left fold of the comparators of `c`
-over `x`, so that the comparators act in the order of the list. -/
+/-- The output of the network {lean}`c` on the input {lean}`x`: the left fold of the comparators of
+{lean}`c` over {lean}`x`, so that the comparators act in the order of the list. -/
 def apply (c : ComparatorNetwork n) (x : Fin n → β) : Fin n → β :=
   c.foldl (fun y p => comparator p y) x
 
@@ -150,14 +155,14 @@ def apply (c : ComparatorNetwork n) (x : Fin n → β) : Fin n → β :=
 theorem apply_nil (x : Fin n → β) : apply ([] : ComparatorNetwork n) x = x :=
   (rfl)
 
-/-- The network `p :: c` applies the comparator `p` first and then the network `c`. -/
+/-- The network $`p :: c` applies the comparator {lean}`p` first and then the network {lean}`c`. -/
 @[simp]
 theorem apply_cons (p : Fin n × Fin n) (c : ComparatorNetwork n) (x : Fin n → β) :
     apply (p :: c) x = c.apply (comparator p x) :=
   (rfl)
 
-/-- The output of the concatenation `c ++ c'` on `x` is the output of `c'` on the output of `c`
-on `x`. -/
+/-- The output of the concatenation $`c ++ c'` on {lean}`x` is the output of {lean}`c'` on the
+output of {lean}`c` on {lean}`x`. -/
 @[simp]
 theorem apply_append (c c' : ComparatorNetwork n) (x : Fin n → β) :
     (c ++ c').apply x = c'.apply (c.apply x) :=
@@ -188,12 +193,12 @@ theorem apply_comp_of_monotone {f : β → γ} (hf : Monotone f) (c : Comparator
     (x : Fin n → β) : c.apply (f ∘ x) = f ∘ c.apply x :=
   List.foldl_hom (f ∘ ·) fun y p => comparator_comp_of_monotone hf p y
 
-/-- The network `c` sorts the linear order `β` when its output on every input
-`x : Fin n → β` is monotone. -/
+/-- The network {lean}`c` sorts the linear order {lean}`β` when its output on every input
+{forward_lean}`(x : Fin n → β)` is monotone. -/
 def Sorts (c : ComparatorNetwork n) (β : Type*) [LinearOrder β] : Prop :=
   ∀ x : Fin n → β, Monotone (c.apply x)
 
-/-- The definition of `Sorts` as a statement. -/
+/-- The definition of {name}`Sorts` as a statement. -/
 theorem sorts_iff {c : ComparatorNetwork n} : c.Sorts β ↔ ∀ x : Fin n → β, Monotone (c.apply x) :=
   Iff.rfl
 
@@ -202,7 +207,7 @@ theorem sorts_iff {c : ComparatorNetwork n} : c.Sorts β ↔ ∀ x : Fin n → �
 theorem sorts_of_subsingleton [Subsingleton β] (c : ComparatorNetwork n) : c.Sorts β :=
   sorts_iff.2 fun x => Subsingleton.monotone' (c.apply x)
 
-/-- **The zero-one principle.** A network that sorts all inputs of zeros and ones sorts all inputs
+/-- *The zero-one principle.* A network that sorts all inputs of zeros and ones sorts all inputs
 from every linear order. -/
 theorem sorts_of_sorts_bool (c : ComparatorNetwork n) (h : c.Sorts Bool) (β : Type*)
     [LinearOrder β] : c.Sorts β := by
@@ -216,7 +221,7 @@ theorem sorts_of_sorts_bool (c : ComparatorNetwork n) (h : c.Sorts Bool) (β : T
   rw [apply_comp_of_monotone hf] at this
   exact hlt (of_decide_eq_true (Bool.le_iff_imp.1 this (decide_eq_true le_rfl)))
 
-/-- A network that sorts a linear order with two different elements sorts `Bool`. -/
+/-- A network that sorts a linear order with two different elements sorts {name}`Bool`. -/
 theorem Sorts.sorts_bool [Nontrivial β] {c : ComparatorNetwork n} (h : c.Sorts β) :
     c.Sorts Bool := by
   obtain ⟨a, b, hab⟩ := exists_pair_lt β
@@ -232,7 +237,7 @@ theorem Sorts.sorts_bool [Nontrivial β] {c : ComparatorNetwork n} (h : c.Sorts 
   exact hf.le_iff_le.1 this
 
 /-- A network sorts a linear order with two different elements if and only if it sorts
-`Bool`. -/
+{name}`Bool`. -/
 theorem sorts_iff_sorts_bool [Nontrivial β] {c : ComparatorNetwork n} :
     c.Sorts β ↔ c.Sorts Bool :=
   ⟨Sorts.sorts_bool, fun h => sorts_of_sorts_bool c h β⟩

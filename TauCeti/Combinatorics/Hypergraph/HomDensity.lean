@@ -12,68 +12,76 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities of uniform hypergraphs
 
-A vertex map `f : U → V` is a homomorphism from an `r`-uniform hypergraph `F` to an `r`-uniform
-hypergraph `H` when it maps every edge of `F` onto an edge of `H`
-(`TauCeti.UniformHypergraph.IsHom`). Since both edges have `r` vertices, a homomorphism is
-injective on every edge of `F`. This file counts homomorphisms and
-injective homomorphisms between uniform hypergraphs on finite vertex types, and normalizes the
-counts to densities:
+A vertex map $`f : U \to V` is a homomorphism from an $`r`-uniform hypergraph $`F` to an
+$`r`-uniform hypergraph $`H` when it maps every edge of $`F` onto an edge of $`H`
+({name}`TauCeti.UniformHypergraph.IsHom`). Since both edges have $`r` vertices, a homomorphism is
+injective on every edge of $`F`. This file counts homomorphisms and injective homomorphisms between
+uniform hypergraphs on finite vertex types, and normalizes the counts to densities:
 
-* `F.homDensity H = #Hom(F, H) / |V| ^ |U|`, the proportion of all vertex maps that are
-  homomorphisms;
-* `F.injHomDensity H = #Inj(F, H) / (|V|)_{|U|}`, the proportion of all vertex embeddings that are
-  homomorphisms, normalized by the falling factorial `(|V|)_{|U|} = (Fintype.card V).descFactorial
-  (Fintype.card U)`.
+* $`\operatorname{homDensity}(F, H) = \#\operatorname{Hom}(F, H) / |V|^{|U|}`, the proportion of all
+  vertex maps that are homomorphisms;
+* $`\operatorname{injHomDensity}(F, H) = \#\operatorname{Inj}(F, H) / (|V|)_{|U|}`, the proportion
+  of all vertex embeddings that are homomorphisms, normalized by the falling factorial
+  $`(|V|)_{|U|}`, which is {name}`Nat.descFactorial` applied to {name}`Fintype.card` of $`V` and
+  {name}`Fintype.card` of $`U`.
 
-Both densities lie in `[0, 1]` and are rational, like the edge density of
-`TauCeti.UniformHypergraph`.
-When the host is empty and the pattern is not, the denominator vanishes and the densities are `0`.
+Both densities lie in $`[0, 1]` and are rational, like the edge density of
+{name}`TauCeti.UniformHypergraph`.
+When the host is empty and the pattern is not, the denominator vanishes and the densities are $`0`.
 
 Both counts, and so both densities, are monotone in the host: a host containing every edge of
 another admits at least as many homomorphisms. Neither changes when the vertices of the pattern
-or of the host are relabelled along an equivalence (`TauCeti.UniformHypergraph.map`).
+or of the host are relabelled along an equivalence ({name}`TauCeti.UniformHypergraph.map`).
 
-The empty pattern has density `1` in every nonempty host, and every pattern has injective density
-`1` in a complete host with at least as many vertices. A single edge, the complete `r`-uniform
-hypergraph on `r` vertices, has homomorphism count `r! · #H.edges`, so its injective density is
-the edge density of `H`.
+The empty pattern has density $`1` in every nonempty host, and every pattern has injective density
+$`1` in a complete host with at least as many vertices. A single edge, the complete $`r`-uniform
+hypergraph on $`r` vertices, has homomorphism count $`r! \cdot \#\operatorname{edges}(H)`, so its
+injective density is the edge density of $`H`.
 
-For simple graphs, regarded as `2`-uniform hypergraphs through `SimpleGraph.toUniformHypergraph`,
-hypergraph homomorphisms are exactly graph homomorphisms. The two densities therefore agree with
-`TauCeti.DenseGraphLimits.homDensityFin` and `TauCeti.DenseGraphLimits.injHomDensity`, and the
-injective count is Mathlib's labelled copy count `SimpleGraph.labelledCopyCount`.
+For simple graphs, regarded as $`2`-uniform hypergraphs through
+{name}`SimpleGraph.toUniformHypergraph`, hypergraph homomorphisms are exactly graph homomorphisms.
+The two densities therefore agree with {name}`TauCeti.DenseGraphLimits.homDensityFin` and
+{name}`TauCeti.DenseGraphLimits.injHomDensity`, and the injective count is Mathlib's labelled copy
+count {name}`SimpleGraph.labelledCopyCount`.
 
 ## Main definitions
 
-* `TauCeti.UniformHypergraph.homCount` and `TauCeti.UniformHypergraph.injHomCount`: the numbers of
-  homomorphisms and of injective homomorphisms.
-* `TauCeti.UniformHypergraph.homDensity` and `TauCeti.UniformHypergraph.injHomDensity`: the
-  corresponding densities.
+* {forward}`TauCeti.UniformHypergraph.homCount` and
+  {forward}`TauCeti.UniformHypergraph.injHomCount`: the numbers of homomorphisms and of injective
+  homomorphisms.
+* {forward}`TauCeti.UniformHypergraph.homDensity` and
+  {forward}`TauCeti.UniformHypergraph.injHomDensity`: the corresponding densities.
 
 ## Main results
 
-* `TauCeti.UniformHypergraph.homDensity_le_one` and
-  `TauCeti.UniformHypergraph.injHomDensity_le_one`: both densities are at most `1`.
-* `TauCeti.UniformHypergraph.homDensity_mono_right` and
-  `TauCeti.UniformHypergraph.injHomDensity_mono_right`: both densities are monotone in the host.
-* `TauCeti.UniformHypergraph.homDensity_map_left`, `TauCeti.UniformHypergraph.homDensity_map_right`,
-  `TauCeti.UniformHypergraph.injHomDensity_map_left` and
-  `TauCeti.UniformHypergraph.injHomDensity_map_right`: both densities are invariant under
+* {forward}`TauCeti.UniformHypergraph.homDensity_le_one` and
+  {forward}`TauCeti.UniformHypergraph.injHomDensity_le_one`: both densities are at most $`1`.
+* {forward}`TauCeti.UniformHypergraph.homDensity_mono_right` and
+  {forward}`TauCeti.UniformHypergraph.injHomDensity_mono_right`: both densities are monotone in the
+  host.
+* {forward}`TauCeti.UniformHypergraph.homDensity_map_left`,
+  {forward}`TauCeti.UniformHypergraph.homDensity_map_right`,
+  {forward}`TauCeti.UniformHypergraph.injHomDensity_map_left` and
+  {forward}`TauCeti.UniformHypergraph.injHomDensity_map_right`: both densities are invariant under
   relabelling the pattern or the host.
-* `TauCeti.UniformHypergraph.homDensity_empty_left` and
-  `TauCeti.UniformHypergraph.injHomDensity_complete_right`: the two normalizations are exact.
-* `TauCeti.UniformHypergraph.injHomDensity_complete_left_of_card_eq`: the injective density of a
-  single edge is the edge density.
-* `SimpleGraph.homDensity_toUniformHypergraph` and
-  `SimpleGraph.injHomDensity_toUniformHypergraph`: agreement with the graph densities.
+* {forward}`TauCeti.UniformHypergraph.homDensity_empty_left` and
+  {forward}`TauCeti.UniformHypergraph.injHomDensity_complete_right`: the two normalizations are
+  exact.
+* {forward}`TauCeti.UniformHypergraph.injHomDensity_complete_left_of_card_eq`: the injective density
+  of a single edge is the edge density.
+* {forward}`SimpleGraph.homDensity_toUniformHypergraph` and
+  {forward}`SimpleGraph.injHomDensity_toUniformHypergraph`: agreement with the graph densities.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §5.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §5.2.
 -/
 
 public section
@@ -93,11 +101,12 @@ section Count
 variable [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
   {F : UniformHypergraph r U} {H : UniformHypergraph r V}
 
-/-- The number of homomorphisms from `F` to `H`. -/
+/-- The number of homomorphisms from {lean}`F` to {lean}`H`. -/
 def homCount (F : UniformHypergraph r U) (H : UniformHypergraph r V) : ℕ :=
   #{f : U → V | F.IsHom H f}
 
-/-- The number of injective homomorphisms from `F` to `H`, counted as vertex embeddings. -/
+/-- The number of injective homomorphisms from {lean}`F` to {lean}`H`, counted as vertex embeddings.
+-/
 noncomputable def injHomCount (F : UniformHypergraph r U) (H : UniformHypergraph r V) : ℕ :=
   #{f : U ↪ V | F.IsHom H f}
 
@@ -110,12 +119,12 @@ omit [DecidableEq U] in
 theorem injHomCount_def (F : UniformHypergraph r U) (H : UniformHypergraph r V) :
     F.injHomCount H = #{f : U ↪ V | F.IsHom H f} := (rfl)
 
-/-- There are at most `|V| ^ |U|` homomorphisms, one for each vertex map at most. -/
+/-- There are at most $`|V|^{|U|}` homomorphisms, one for each vertex map at most. -/
 theorem homCount_le : F.homCount H ≤ Fintype.card V ^ Fintype.card U :=
   (card_filter_le _ _).trans_eq (by rw [card_univ, Fintype.card_fun])
 
 omit [DecidableEq U] in
-/-- There are at most `(|V|)_{|U|}` injective homomorphisms, one for each vertex embedding at
+/-- There are at most $`(|V|)_{|U|}` injective homomorphisms, one for each vertex embedding at
 most. -/
 theorem injHomCount_le : F.injHomCount H ≤ (Fintype.card V).descFactorial (Fintype.card U) :=
   (card_filter_le _ _).trans_eq (by rw [card_univ, Fintype.card_embedding_eq])
@@ -140,15 +149,15 @@ theorem injHomCount_eq_homCount (h : ∀ f : U → V, F.IsHom H f → Function.I
   rw [injHomCount_eq_card_filter, homCount_def]
   exact congrArg _ (filter_congr fun f _ ↦ and_iff_left_of_imp (h f))
 
-/-- The homomorphism count is monotone in the host: if every edge of `H` is an edge of `H'`, then
-`H'` admits at least as many homomorphisms. -/
+/-- The homomorphism count is monotone in the host: if every edge of {lean}`H` is an edge of
+{lean}`H'`, then {lean}`H'` admits at least as many homomorphisms. -/
 theorem homCount_mono_right {H' : UniformHypergraph r V} (hH : H.edges ⊆ H'.edges) :
     F.homCount H ≤ F.homCount H' :=
   card_le_card <| monotone_filter_right _ fun _ _ hf ↦ hf.mono_right hH
 
 omit [DecidableEq U] in
-/-- The injective homomorphism count is monotone in the host: if every edge of `H` is an edge of
-`H'`, then `H'` admits at least as many injective homomorphisms. -/
+/-- The injective homomorphism count is monotone in the host: if every edge of {lean}`H` is an edge
+of {lean}`H'`, then {lean}`H'` admits at least as many injective homomorphisms. -/
 theorem injHomCount_mono_right {H' : UniformHypergraph r V} (hH : H.edges ⊆ H'.edges) :
     F.injHomCount H ≤ F.injHomCount H' :=
   card_le_card <| monotone_filter_right _ fun _ _ hf ↦ hf.mono_right hH
@@ -229,8 +238,8 @@ theorem injHomCount_complete_right :
     card_univ, Fintype.card_embedding_eq]
 
 omit [DecidableEq U] in
-/-- The injective homomorphisms out of a single edge, the complete `r`-uniform hypergraph on `r`
-vertices, are the orderings of the edges of the host: there are `r!` for each edge. -/
+/-- The injective homomorphisms out of a single edge, the complete {lean}`r`-uniform hypergraph on
+{lean}`r` vertices, are the orderings of the edges of the host: there are $`r!` for each edge. -/
 theorem injHomCount_complete_left_of_card_eq (hU : Fintype.card U = r) :
     (complete r U).injHomCount H = r.factorial * #H.edges := by
   have hedges : (complete r U).edges = {univ} := by
@@ -254,8 +263,8 @@ theorem injHomCount_complete_left_of_card_eq (hU : Fintype.card U = r) :
   rintro rfl
   exact he
 
-/-- The homomorphisms out of a single edge, the complete `r`-uniform hypergraph on `r` vertices,
-are the orderings of the edges of the host: there are `r!` for each edge. -/
+/-- The homomorphisms out of a single edge, the complete {lean}`r`-uniform hypergraph on {lean}`r`
+vertices, are the orderings of the edges of the host: there are $`r!` for each edge. -/
 theorem homCount_complete_left_of_card_eq (hU : Fintype.card U = r) :
     (complete r U).homCount H = r.factorial * #H.edges := by
   rw [← injHomCount_eq_homCount fun _ ↦ injective_of_isHom_complete hU,
@@ -263,23 +272,23 @@ theorem homCount_complete_left_of_card_eq (hU : Fintype.card U = r) :
 
 /-! ### Densities -/
 
-/-- The **homomorphism density** `t(F, H) = #Hom(F, H) / |V| ^ |U|`: the proportion of vertex maps
-`U → V` that are homomorphisms from `F` to `H`. -/
+/-- The *homomorphism density* $`t(F, H) = \#\operatorname{Hom}(F, H) / |V|^{|U|}`: the proportion
+of vertex maps $`U \to V` that are homomorphisms from {lean}`F` to {lean}`H`. -/
 def homDensity (F : UniformHypergraph r U) (H : UniformHypergraph r V) : ℚ :=
   (F.homCount H : ℚ) / (Fintype.card V ^ Fintype.card U : ℚ)
 
-/-- The **injective homomorphism density** `t₀(F, H) = #Inj(F, H) / (|V|)_{|U|}`: the proportion of
-vertex embeddings `U ↪ V` that are homomorphisms from `F` to `H`, normalized by the falling
-factorial `(|V|)_{|U|}`. -/
+/-- The *injective homomorphism density* $`t_0(F, H) = \#\operatorname{Inj}(F, H) / (|V|)_{|U|}`:
+the proportion of vertex embeddings $`U \hookrightarrow V` that are homomorphisms from {lean}`F` to
+{lean}`H`, normalized by the falling factorial $`(|V|)_{|U|}`. -/
 noncomputable def injHomDensity (F : UniformHypergraph r U) (H : UniformHypergraph r V) : ℚ :=
   (F.injHomCount H : ℚ) / ((Fintype.card V).descFactorial (Fintype.card U) : ℚ)
 
-/-- The homomorphism density is the homomorphism count over `|V| ^ |U|`. -/
+/-- The homomorphism density is the homomorphism count over $`|V|^{|U|}`. -/
 theorem homDensity_def (F : UniformHypergraph r U) (H : UniformHypergraph r V) :
     F.homDensity H = (F.homCount H : ℚ) / (Fintype.card V ^ Fintype.card U : ℚ) := (rfl)
 
 omit [DecidableEq U] in
-/-- The injective homomorphism density is the injective homomorphism count over `(|V|)_{|U|}`. -/
+/-- The injective homomorphism density is the injective homomorphism count over $`(|V|)_{|U|}`. -/
 theorem injHomDensity_def (F : UniformHypergraph r U) (H : UniformHypergraph r V) :
     F.injHomDensity H =
       (F.injHomCount H : ℚ) / ((Fintype.card V).descFactorial (Fintype.card U) : ℚ) := (rfl)
@@ -295,28 +304,28 @@ theorem injHomDensity_nonneg : 0 ≤ F.injHomDensity H := by
   rw [injHomDensity_def]
   positivity
 
-/-- The homomorphism density is at most `1`. When the host is empty and the pattern is not, both
-the count and the denominator vanish, and the density is `0`. -/
+/-- The homomorphism density is at most $`1`. When the host is empty and the pattern is not, both
+the count and the denominator vanish, and the density is $`0`. -/
 theorem homDensity_le_one : F.homDensity H ≤ 1 := by
   rw [homDensity_def]
   exact div_le_one_of_le₀ (by exact_mod_cast (homCount_le (F := F) (H := H))) (by positivity)
 
 omit [DecidableEq U] in
-/-- The injective homomorphism density is at most `1`. When the host has fewer vertices than the
-pattern, both the count and the falling factorial vanish, and the density is `0`. -/
+/-- The injective homomorphism density is at most $`1`. When the host has fewer vertices than the
+pattern, both the count and the falling factorial vanish, and the density is $`0`. -/
 theorem injHomDensity_le_one : F.injHomDensity H ≤ 1 := by
   rw [injHomDensity_def]
   exact div_le_one_of_le₀ (by exact_mod_cast (injHomCount_le (F := F) (H := H))) (by positivity)
 
-/-- The empty pattern has homomorphism density `1` in every nonempty host: every vertex map is a
-homomorphism, and the power `|V| ^ |U|` counts them. -/
+/-- The empty pattern has homomorphism density $`1` in every nonempty host: every vertex map is a
+homomorphism, and the power $`|V|^{|U|}` counts them. -/
 @[simp]
 theorem homDensity_empty_left [Nonempty V] : (empty r U).homDensity H = 1 := by
   rw [homDensity_def, homCount_empty_left, Nat.cast_pow]
   exact div_self (pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero))
 
 omit [DecidableEq U] in
-/-- The empty pattern has injective homomorphism density `1` in every host with at least as many
+/-- The empty pattern has injective homomorphism density $`1` in every host with at least as many
 vertices: every vertex embedding is a homomorphism. -/
 @[simp]
 theorem injHomDensity_empty_left (h : Fintype.card U ≤ Fintype.card V) :
@@ -324,20 +333,20 @@ theorem injHomDensity_empty_left (h : Fintype.card U ≤ Fintype.card V) :
   rw [injHomDensity_def, injHomCount_empty_left]
   exact div_self (Nat.cast_ne_zero.2 (Nat.descFactorial_eq_zero_iff_lt.not.2 h.not_gt))
 
-/-- A pattern with an edge has homomorphism density `0` in the empty hypergraph. -/
+/-- A pattern with an edge has homomorphism density $`0` in the empty hypergraph. -/
 @[simp]
 theorem homDensity_empty_right (hF : F.edges.Nonempty) : F.homDensity (empty r V) = 0 := by
   rw [homDensity_def, homCount_empty_right hF, Nat.cast_zero, zero_div]
 
 omit [DecidableEq U] in
-/-- A pattern with an edge has injective homomorphism density `0` in the empty hypergraph. -/
+/-- A pattern with an edge has injective homomorphism density $`0` in the empty hypergraph. -/
 @[simp]
 theorem injHomDensity_empty_right (hF : F.edges.Nonempty) : F.injHomDensity (empty r V) = 0 := by
   rw [injHomDensity_def, injHomCount_empty_right hF, Nat.cast_zero, zero_div]
 
 omit [DecidableEq U] in
-/-- Every pattern has injective homomorphism density `1` in a complete host with at least as many
-vertices: every vertex embedding is a homomorphism, and the falling factorial `(|V|)_{|U|}` counts
+/-- Every pattern has injective homomorphism density $`1` in a complete host with at least as many
+vertices: every vertex embedding is a homomorphism, and the falling factorial $`(|V|)_{|U|}` counts
 them. -/
 @[simp]
 theorem injHomDensity_complete_right (h : Fintype.card U ≤ Fintype.card V) :
@@ -390,16 +399,16 @@ theorem injHomDensity_map_right {V' : Type*} [Fintype V'] [DecidableEq V'] (e : 
     F.injHomDensity (H.map e.toEmbedding) = F.injHomDensity H := by
   rw [injHomDensity_def, injHomDensity_def, injHomCount_map_right, Fintype.card_congr e]
 
-/-- The homomorphism density of a single edge, the complete `r`-uniform hypergraph on `r`
-vertices: `r!` orderings of each edge of the host, out of `|V| ^ r` vertex maps. -/
+/-- The homomorphism density of a single edge, the complete {lean}`r`-uniform hypergraph on
+{lean}`r` vertices: $`r!` orderings of each edge of the host, out of $`|V|^r` vertex maps. -/
 theorem homDensity_complete_left_of_card_eq (hU : Fintype.card U = r) :
     (complete r U).homDensity H = r.factorial * #H.edges / (Fintype.card V ^ r : ℚ) := by
   rw [homDensity_def, homCount_complete_left_of_card_eq hU, hU, Nat.cast_mul]
 
 omit [DecidableEq U] in
-/-- The injective homomorphism density of a single edge, the complete `r`-uniform hypergraph on
-`r` vertices, is the edge density of the host: the falling factorial `(|V|)_r` is `r!` times the
-number `(|V|).choose r` of possible edges. -/
+/-- The injective homomorphism density of a single edge, the complete {lean}`r`-uniform hypergraph
+on {lean}`r` vertices, is the edge density of the host: the falling factorial $`(|V|)_r` is $`r!`
+times the number $`\binom{|V|}{r}` of possible edges. -/
 theorem injHomDensity_complete_left_of_card_eq (hU : Fintype.card U = r) :
     (complete r U).injHomDensity H = H.edgeDensity := by
   rw [injHomDensity_def, injHomCount_complete_left_of_card_eq hU, edgeDensity_def, hU,
@@ -410,7 +419,7 @@ end Count
 
 end UniformHypergraph
 
-/-! ### Simple graphs as `2`-uniform hypergraphs -/
+/-! ### Simple graphs as $`2`-uniform hypergraphs -/
 
 section SimpleGraph
 
@@ -419,14 +428,14 @@ open UniformHypergraph
 variable {U V : Type*} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
   (F : SimpleGraph U) (G : SimpleGraph V) [DecidableRel F.Adj] [DecidableRel G.Adj]
 
-/-- The homomorphisms between the `2`-uniform hypergraphs of two simple graphs are counted by the
+/-- The homomorphisms between the $`2`-uniform hypergraphs of two simple graphs are counted by the
 graph homomorphisms. -/
 theorem _root_.SimpleGraph.homCount_toUniformHypergraph :
     F.toUniformHypergraph.homCount G.toUniformHypergraph = Nat.card (F →g G) := by
   rw [SimpleGraph.card_hom_eq_card_filter_adjPreserving, homCount_def]
   simp_rw [SimpleGraph.isHom_toUniformHypergraph_iff]
 
-/-- The injective homomorphisms between the `2`-uniform hypergraphs of two simple graphs are
+/-- The injective homomorphisms between the $`2`-uniform hypergraphs of two simple graphs are
 counted by Mathlib's labelled copy count. -/
 theorem _root_.SimpleGraph.injHomCount_toUniformHypergraph :
     F.toUniformHypergraph.injHomCount G.toUniformHypergraph = G.labelledCopyCount F := by
@@ -441,8 +450,8 @@ theorem _root_.SimpleGraph.injHomCount_toUniformHypergraph :
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
-/-- The homomorphism density of the `2`-uniform hypergraphs of two simple graphs is the graph
-homomorphism density `TauCeti.DenseGraphLimits.homDensityFin`. -/
+/-- The homomorphism density of the $`2`-uniform hypergraphs of two simple graphs is the graph
+homomorphism density {name}`TauCeti.DenseGraphLimits.homDensityFin`. -/
 theorem _root_.SimpleGraph.homDensity_toUniformHypergraph :
     (F.toUniformHypergraph.homDensity G.toUniformHypergraph : ℝ) =
       DenseGraphLimits.homDensityFin F G := by
@@ -450,8 +459,8 @@ theorem _root_.SimpleGraph.homDensity_toUniformHypergraph :
     SimpleGraph.homCount_toUniformHypergraph]
   simp
 
-/-- The injective homomorphism density of the `2`-uniform hypergraphs of two simple graphs is the
-injective graph homomorphism density `TauCeti.DenseGraphLimits.injHomDensity`. -/
+/-- The injective homomorphism density of the $`2`-uniform hypergraphs of two simple graphs is the
+injective graph homomorphism density {name}`TauCeti.DenseGraphLimits.injHomDensity`. -/
 theorem _root_.SimpleGraph.injHomDensity_toUniformHypergraph :
     (F.toUniformHypergraph.injHomDensity G.toUniformHypergraph : ℝ) =
       DenseGraphLimits.injHomDensity F G := by

@@ -6,38 +6,48 @@ Authors: Claude
 module
 
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading a graphon on another carrier
 
-A graphon on `(Ω, μ)` may be read on any other probability space through a measurable map
-`f : Ω' → Ω`, by evaluating it at the images of both arguments:
-`W.comap f hf μ' x y = W (f x) (f y)`. Symmetry, measurability and the `[0, 1]` range all survive,
-so the result is again a graphon.
+A graphon on $`(\Omega, \mu)` may be read on any other probability space through a measurable map
+$`f : \Omega' \to \Omega`, by evaluating it at the images of both arguments:
+$`\operatorname{comap}(W, f, hf, \mu')(x, y) = W(f(x), f(y))`. Symmetry, measurability and the
+$`[0, 1]` range all survive, so the result is again a graphon.
 
-This is `SymmKernel.comap` with the range constraint carried along, and it is the object that makes
-the cross-carrier theory run: the two graphons compared by the cut distance live on different
-spaces, and a coupling `π` of their carriers turns both into graphons on `(Ω₁ × Ω₂, π)` — the
-pullbacks along the two coordinate projections, whose difference is
-`TauCeti.DenseGraphLimits.overlayDiff`. Nothing here needs `f` to be measure preserving; that
-hypothesis enters only where an *integral* is transported, as in
-`TauCeti.DenseGraphLimits.homDensity_comap`.
+This is {name (full := TauCeti.DenseGraphLimits.SymmKernel.comap)}`SymmKernel.comap` with the range
+constraint carried along, and it is the object that makes the cross-carrier theory run: the two
+graphons compared by the cut distance live on different spaces, and a coupling $`\pi` of their
+carriers turns both into graphons on $`(\Omega_1 \times \Omega_2, \pi)` — the pullbacks along the
+two coordinate projections, whose difference is
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Coupling")}`TauCeti.DenseGraphLimits.overlayDiff`.
+Nothing here needs $`f` to be measure preserving; that hypothesis enters only where an _integral_ is
+transported, as in
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Pullback")}`TauCeti.DenseGraphLimits.homDensity_comap`.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.Graphon.comap` — the pullback of a graphon along a measurable map.
+* {forward}`TauCeti.DenseGraphLimits.Graphon.comap` — the pullback of a graphon along a measurable
+  map.
 
 ## Main results
 
-* `Graphon.comap_apply` — the eliminator `W.comap f hf μ' x y = W (f x) (f y)`;
-* `Graphon.toSymmKernel_comap` — the pullback of a graphon is the pullback of its kernel, which is
-  how the cut norm and the kernel algebra see it;
-* `Graphon.comap_id`, `Graphon.comap_comap`, `Graphon.comap_const` — functoriality and the constant
-  graphon.
+* {forward (full := TauCeti.DenseGraphLimits.Graphon.comap_apply)}`Graphon.comap_apply` — the
+  eliminator $`\operatorname{comap}(W, f, hf, \mu')(x, y) = W(f(x), f(y))`;
+* {forward (full := TauCeti.DenseGraphLimits.Graphon.toSymmKernel_comap)}`Graphon.toSymmKernel_comap`
+  — the pullback of a graphon is the pullback of its kernel, which is how the cut norm and the
+  kernel algebra see it;
+* {forward (full := TauCeti.DenseGraphLimits.Graphon.comap_id)}`Graphon.comap_id`,
+  {forward (full := TauCeti.DenseGraphLimits.Graphon.comap_comap)}`Graphon.comap_comap`,
+  {forward (full := TauCeti.DenseGraphLimits.Graphon.comap_const)}`Graphon.comap_const` —
+  functoriality and the constant graphon.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §6.
 -/
 
@@ -58,15 +68,15 @@ namespace Graphon
 variable {Ω Ω' Ω'' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [MeasurableSpace Ω'']
   {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- The **pullback of a graphon along a measurable map** `f : Ω' → Ω`, acting on both arguments:
-`W.comap f hf μ' x y = W (f x) (f y)`.
+/-- The *pullback of a graphon along a measurable map* $`f : \Omega' \to \Omega`, acting on both
+arguments: {lean}`∀ x y, W.comap f hf μ' x y = W (f x) (f y)`.
 
-The underlying kernel is `SymmKernel.comap`, so symmetry, measurability and boundedness are
-inherited from there; the `[0, 1]` range is inherited pointwise. As for kernels, no hypothesis on
-either measure is needed — `μ'` only has to be a probability measure for the result to be a
-*graphon* at all.
+The underlying kernel is {name}`SymmKernel.comap`, so symmetry, measurability and boundedness are
+inherited from there; the $`[0, 1]` range is inherited pointwise. As for kernels, no hypothesis on
+either measure is needed — {lean}`μ'` only has to be a probability measure for the result to be a
+_graphon_ at all.
 
-The argument order follows `SymmKernel.comap`: the map first, then its measurability, then the
+The argument order follows {name}`SymmKernel.comap`: the map first, then its measurability, then the
 carrier measure of the result, which the data does not determine. -/
 def comap (W : Graphon Ω μ) (f : Ω' → Ω) (hf : Measurable f) (μ' : Measure Ω')
     [IsProbabilityMeasure μ'] : Graphon Ω' μ' where
@@ -87,7 +97,7 @@ theorem comap_apply (x y : Ω') : W.comap f hf μ' x y = W (f x) (f y) := by
 
 /-- The underlying kernel of a pulled-back graphon is the pullback of its kernel. This is the form
 the cut norm and the kernel algebra consume, so it is the bridge between this file and
-`TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback`. -/
+{module -checked}`TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback`. -/
 @[simp]
 theorem toSymmKernel_comap : (W.comap f hf μ').toSymmKernel = W.toSymmKernel.comap f hf μ' := by
   ext x y

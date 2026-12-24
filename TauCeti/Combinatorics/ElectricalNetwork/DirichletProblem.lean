@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.ElectricalNetwork.Harmonic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # The Dirichlet problem on a finite electrical network
 
@@ -18,9 +20,9 @@ is square, arbitrary boundary data with zero interior currents have a solution.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, 2nd ed., Proposition 9.1 and
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, 2nd ed., Proposition 9.1 and
   Remark 9.3.
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, §2.1.
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, §2.1.
 -/
 
 public section
@@ -45,7 +47,7 @@ private theorem dirichletSystem_eq_indicator_iff (B : Set V) (f φ : V → ℝ) 
     by_cases hx : x ∈ B <;> simp [dirichletSystem, hx, harmonicAt_iff_netInwardCurrent_eq_zero]
   simp [funext_iff, row, forall_and, Set.EqOn]
 
-/-- **The Dirichlet problem.** If every vertex can reach the boundary, any prescribed boundary
+/-- *The Dirichlet problem.* If every vertex can reach the boundary, any prescribed boundary
 values extend uniquely to a potential harmonic off the boundary. In particular this applies to
 every nonempty boundary in a connected network. -/
 theorem existsUnique_harmonic_extension {B : Set V} (hB : ∀ v, ∃ b ∈ B, N.graph.Reachable v b)

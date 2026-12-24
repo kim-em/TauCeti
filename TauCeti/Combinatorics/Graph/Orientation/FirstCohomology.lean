@@ -12,18 +12,22 @@ public import TauCeti.Combinatorics.Graph.Orientation.OfSimpleGraph
 public import TauCeti.Combinatorics.Graph.Simple
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Map
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge cochains of an oriented simple graph and its first cohomology
 
-A simple graph `H` has two cochain models. Its multigraph realization `Graph.ofSimpleGraph H`,
-with an orientation `o`, has edge cochains `(Graph.ofSimpleGraph H).edgeSet → A`, the
-tail-minus-head differential `Graph.edgeDifferential` and the exact cochains
-`Graph.exactCochains`. The graph itself has the dart cochains `SimpleGraph.oneCochains`, the
-head-minus-tail coboundary `SimpleGraph.coboundary` and the first cohomology
-`SimpleGraph.FirstCohomology`, with coefficients written multiplicatively.
+A simple graph $`H` has two cochain models. Its multigraph realization
+{forward_lean}`Graph.ofSimpleGraph H`, with an orientation $`o`, has edge cochains
+{forward_lean}`(Graph.ofSimpleGraph H).edgeSet → A`, the tail-minus-head differential
+{name}`Graph.edgeDifferential` and the exact cochains {name}`Graph.exactCochains`. The graph itself
+has the dart cochains {name}`SimpleGraph.oneCochains`, the head-minus-tail coboundary
+{name}`SimpleGraph.coboundary` and the first cohomology {name}`SimpleGraph.FirstCohomology`, with
+coefficients written multiplicatively.
 
-Evaluating a dart cochain on the dart chosen by `o` over each edge identifies the two cochain
+Evaluating a dart cochain on the dart chosen by $`o` over each edge identifies the two cochain
 modules, preserving values. A cochain on edges is recovered on darts as its value on the chosen
 dart and the negative value on the reversed one. Under this identification the differential of a
 potential is the negative of its coboundary, so the identity on potentials and the negative of
@@ -36,27 +40,27 @@ the representative of a class is the harmonic projection of any cochain in it.
 
 ## Main definitions
 
-* `Graph.Orientation.oneCochainsEquiv`: the value-preserving identification of dart cochains
-  with edge cochains.
-* `Graph.Orientation.firstCohomologyEquiv`: first cohomology is edge cochains modulo exact
+* {forward}`Graph.Orientation.oneCochainsEquiv`: the value-preserving identification of dart
+  cochains with edge cochains.
+* {forward}`Graph.Orientation.firstCohomologyEquiv`: first cohomology is edge cochains modulo exact
   cochains.
-* `Graph.Orientation.harmonicCochainsEquivFirstCohomology`: harmonic cochains represent first
-  cohomology.
+* {forward}`Graph.Orientation.harmonicCochainsEquivFirstCohomology`: harmonic cochains represent
+  first cohomology.
 
 ## Main results
 
-* `Graph.Orientation.oneCochainsEquiv_coboundaryLinear`: the coboundary of a potential is the
-  negative of its edge differential.
-* `Graph.Orientation.map_range_coboundaryLinear`: the coboundaries correspond to the exact
+* {forward}`Graph.Orientation.oneCochainsEquiv_coboundaryLinear`: the coboundary of a potential is
+  the negative of its edge differential.
+* {forward}`Graph.Orientation.map_range_coboundaryLinear`: the coboundaries correspond to the exact
   cochains.
-* `Graph.Orientation.firstCohomologyEquiv_firstCohomologyMap`: the identification commutes with
-  changing coefficients along an additive homomorphism.
-* `Graph.Orientation.harmonicCochainsEquivFirstCohomology_symm_mkLinear`: the harmonic
+* {forward}`Graph.Orientation.firstCohomologyEquiv_firstCohomologyMap`: the identification commutes
+  with changing coefficients along an additive homomorphism.
+* {forward}`Graph.Orientation.harmonicCochainsEquivFirstCohomology_symm_mkLinear`: the harmonic
   representative of a class is the harmonic projection of a cochain in it.
 
 ## References
 
-* A. Besser, *p-adic heights and Vologodsky integration*, arXiv:1711.06957,
+* A. Besser, _p-adic heights and Vologodsky integration_, arXiv:1711.06957,
   Definitions 4.1–4.3 and Theorem 4.4.
 -/
 
@@ -110,7 +114,7 @@ section Semiring
 
 variable [Semiring R] [Module R A]
 
-/-- The **value-preserving identification** of the dart cochains of a simple graph with the edge
+/-- The *value-preserving identification* of the dart cochains of a simple graph with the edge
 cochains of its oriented multigraph realization: a dart cochain is evaluated on the dart chosen
 over each edge. The inverse takes the value on the chosen dart and its negative on the reversed
 dart. -/
@@ -149,9 +153,9 @@ theorem toAdd_oneCochainsEquiv_symm_apply (c : (Graph.ofSimpleGraph H).edgeSet �
       o.dartValue c d :=
   (rfl)
 
-/-- **Chain comparison.** The coboundary of a potential corresponds to the negative of its edge
-differential: `SimpleGraph.coboundary` is head minus tail while `Graph.edgeDifferential` is
-tail minus head. -/
+/-- *Chain comparison.* The coboundary of a potential corresponds to the negative of its edge
+differential: {name}`SimpleGraph.coboundary` is head minus tail while {name}`Graph.edgeDifferential`
+is tail minus head. -/
 theorem oneCochainsEquiv_coboundaryLinear (f : V → A) :
     o.oneCochainsEquiv R A (H.coboundaryLinear R A f) =
       -edgeDifferential o.tail o.head (f ∘ Subtype.val) := by
@@ -171,7 +175,7 @@ theorem oneCochainsEquiv_symm_edgeDifferential (g : (Graph.ofSimpleGraph H).vert
   exact congrArg g (Subtype.ext (H.ofSimpleGraphVertexEquiv_apply_val v.val).symm)
 
 variable (R A) in
-/-- **The coboundaries are the exact cochains.** Under the value-preserving identification the
+/-- *The coboundaries are the exact cochains.* Under the value-preserving identification the
 range of the coboundary is the space of edge differentials. -/
 theorem map_range_coboundaryLinear :
     (LinearMap.range (H.coboundaryLinear R A)).map (o.oneCochainsEquiv R A).toLinearMap =
@@ -201,7 +205,7 @@ section Ring
 
 variable [Ring R] [Module R A]
 
-/-- **First cohomology is edge cochains modulo exact cochains.** The value-preserving
+/-- *First cohomology is edge cochains modulo exact cochains.* The value-preserving
 identification descends to a linear equivalence between the first cohomology of a simple graph
 and the edge cochains of its oriented multigraph realization modulo exact cochains. -/
 noncomputable def firstCohomologyEquiv :
@@ -262,7 +266,7 @@ section Harmonic
 variable (K : Type*) [Field K] [CharZero K] [Fintype (Graph.ofSimpleGraph H).edgeSet]
   (length : (Graph.ofSimpleGraph H).edgeSet → ℚ) (hpos : ∀ e, 0 < length e)
 
-/-- **Harmonic representatives.** For positive rational edge lengths and coefficients in a field
+/-- *Harmonic representatives.* For positive rational edge lengths and coefficients in a field
 of characteristic zero, sending a harmonic edge cochain to the class of its dart cochain is a
 linear equivalence onto the first cohomology of the simple graph. -/
 noncomputable def harmonicCochainsEquivFirstCohomology :

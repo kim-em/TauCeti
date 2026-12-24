@@ -10,44 +10,50 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Ear.Extension
 public import TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart
 
 import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ear characterization of two-edge-connected multigraphs
 
-A multigraph with a nonempty actual vertex set and finitely many actual edges is
-`2`-edge-connected exactly when it admits an ear decomposition (equivalently, a vertex-started ear
-decomposition).  The forward direction iterates the finiteness-free single-ear extension theorem
-from `Ear.Extension`: as long as a partial ear decomposition covers only a proper subgraph `H < G`,
-`2`-edge-connectivity supplies an open or closed ear over `H` that strictly shrinks `E(G) \ E(H)`.
-Finiteness of `E(G)` alone makes this iteration terminate (`Graph.EarDecomposition.extend`), while
-preserving the starting partial decomposition as a prefix (`Graph.EarDecomposition.prefix_extend`).
+A multigraph with a nonempty actual vertex set and finitely many actual edges is $`2`-edge-connected
+exactly when it admits an ear decomposition (equivalently, a vertex-started ear decomposition). The
+forward direction iterates the finiteness-free single-ear extension theorem from
+{module}`TauCeti.Combinatorics.Graph.Connectivity.Ear.Extension`: as long as a partial ear
+decomposition covers only a proper subgraph $`H < G`, $`2`-edge-connectivity supplies an open or
+closed ear over $`H` that strictly shrinks $`E(G) \setminus E(H)`. Finiteness of $`E(G)` alone makes
+this iteration terminate ({forward}`Graph.EarDecomposition.extend`), while preserving the starting
+partial decomposition as a prefix ({forward}`Graph.EarDecomposition.prefix_extend`).
 
 In particular, starting from a prescribed actual vertex
-(`Graph.IsEdgeConnected.earDecompositionOfVertex`) or cycle
-(`Graph.IsEdgeConnected.earDecompositionOfCycle`) constructs a full ear decomposition beginning
-there.  Combined with cycle-to-vertex start normalization in `Ear.VertexStart` and the
-finiteness-free converse in `Ear.EdgeConnected`, this gives both the vertex-started and unrestricted
-ear characterizations for multigraphs and, via `Graph.ofSimpleGraph`, for simple graphs.
+({forward}`Graph.IsEdgeConnected.earDecompositionOfVertex`) or cycle
+({forward}`Graph.IsEdgeConnected.earDecompositionOfCycle`) constructs a full ear decomposition
+beginning there. Combined with cycle-to-vertex start normalization in
+{module}`TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart` and the finiteness-free converse
+in {module}`TauCeti.Combinatorics.Graph.Connectivity.Ear.EdgeConnected`, this gives both the
+vertex-started and unrestricted ear characterizations for multigraphs and, via
+{name}`Graph.ofSimpleGraph`, for simple graphs.
 
 The theorem goes back to H. E. Robbins (1939), *A theorem on graphs, with an application to a
 problem of traffic control*, Amer. Math. Monthly 46, 281–283; the argument follows R. Diestel,
-*Graph Theory*, Chapter 3, with edge identities retained for parallel edges and loops.
+_Graph Theory_, Chapter 3, with edge identities retained for parallel edges and loops.
 
 ## Main results
 
-* `Graph.EarDecomposition.extend`, `Graph.EarDecomposition.prefix_extend`: with finitely many
-  actual edges, complete any partial ear decomposition to the whole graph while preserving it as a
-  prefix.
-* `Graph.IsEdgeConnected.earDecompositionOfVertex`,
-  `Graph.IsEdgeConnected.earDecompositionOfCycle`: construct an ear decomposition starting at a
-  chosen actual vertex or cycle.
-* `Graph.isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition`,
-  `Graph.isEdgeConnected_two_iff_nonempty_earDecomposition`,
-  `Graph.connected_and_forall_not_isBridge_iff_nonempty_earDecomposition`: ear characterizations of
-  `2`-edge-connected multigraphs.
-* `SimpleGraph.isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition`,
-  `SimpleGraph.isEdgeConnected_two_iff_nonempty_earDecomposition_ofSimpleGraph`: the corresponding
-  simple-graph characterizations via `Graph.ofSimpleGraph`.
+* {forward}`Graph.EarDecomposition.extend`, {forward}`Graph.EarDecomposition.prefix_extend`: with
+  finitely many actual edges, complete any partial ear decomposition to the whole graph while
+  preserving it as a prefix.
+* {forward}`Graph.IsEdgeConnected.earDecompositionOfVertex`,
+  {forward}`Graph.IsEdgeConnected.earDecompositionOfCycle`: construct an ear decomposition starting
+  at a chosen actual vertex or cycle.
+* {forward}`Graph.isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition`,
+  {forward}`Graph.isEdgeConnected_two_iff_nonempty_earDecomposition`,
+  {forward}`Graph.connected_and_forall_not_isBridge_iff_nonempty_earDecomposition`: ear
+  characterizations of $`2`-edge-connected multigraphs.
+* {forward}`SimpleGraph.isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition`,
+  {forward}`SimpleGraph.isEdgeConnected_two_iff_nonempty_earDecomposition_ofSimpleGraph`: the
+  corresponding simple-graph characterizations via {name}`Graph.ofSimpleGraph`.
 -/
 
 public section
@@ -67,7 +73,7 @@ private theorem ncard_sdiff_add_lt [Finite E(G)] {H : Graph α β} (ear : G.Ear 
   Set.ncard_lt_ncard ear.sdiff_edgeSet_add_ssubset (Set.toFinite E(G)).sdiff
 
 open Classical in
-/-- Complete any partial ear decomposition in a `2`-edge-connected multigraph with finitely many
+/-- Complete any partial ear decomposition in a $`2`-edge-connected multigraph with finitely many
 actual edges to an ear decomposition of the whole multigraph. -/
 noncomputable def extend [Finite E(G)] (hG : G.IsEdgeConnected 2) {H : Graph α β}
     (d : G.EarDecomposition H) : G.EarDecomposition G :=
@@ -162,7 +168,7 @@ theorem isVertexStart_extend [Finite E(G)] (hG : G.IsEdgeConnected 2) {H : Graph
     (d : G.EarDecomposition H) : (d.extend hG).IsVertexStart ↔ d.IsVertexStart := by
   simp only [isVertexStart_iff, d.initial_extend hG]
 
-/-- Taking the prefix of `d.extend hG` of length `d.length` recovers `d`. -/
+/-- Taking the prefix of {lean}`d.extend hG` of length {lean}`d.length` recovers {lean}`d`. -/
 theorem prefix_extend [Finite E(G)] (hG : G.IsEdgeConnected 2) {H : Graph α β}
     (d : G.EarDecomposition H) :
     ((d.extend hG).prefix
@@ -191,14 +197,14 @@ theorem prefix_extend [Finite E(G)] (hG : G.IsEdgeConnected 2) {H : Graph α β}
 
 end EarDecomposition
 
-/-- An ear decomposition of a prefix subgraph of a `2`-edge-connected multigraph with finitely many
+/-- An ear decomposition of a prefix subgraph of a $`2`-edge-connected multigraph with finitely many
 actual edges extends to an ear decomposition of the whole graph with the same initial graph. -/
 theorem IsEdgeConnected.exists_earDecomposition_of_earDecomposition [Finite E(G)]
     (hG : G.IsEdgeConnected 2) (d₀ : G.EarDecomposition H) :
     ∃ d : G.EarDecomposition G, d.initial = d₀.initial :=
   ⟨d₀.extend hG, d₀.initial_extend hG⟩
 
-/-- Build an ear decomposition of a `2`-edge-connected multigraph with finitely many actual edges
+/-- Build an ear decomposition of a $`2`-edge-connected multigraph with finitely many actual edges
 starting from a prescribed actual vertex. -/
 noncomputable def IsEdgeConnected.earDecompositionOfVertex [Finite E(G)] (hG : G.IsEdgeConnected 2)
     (v : V(G)) : G.EarDecomposition G :=
@@ -223,13 +229,13 @@ theorem IsEdgeConnected.not_start_isCycle_earDecompositionOfVertex [Finite E(G)]
   rw [earDecompositionOfVertex, EarDecomposition.start_isCycle_extend]
   exact EarDecomposition.not_start_isCycle_vertex v
 
-/-- A `2`-edge-connected multigraph with finitely many actual edges has a vertex-starting ear
+/-- A $`2`-edge-connected multigraph with finitely many actual edges has a vertex-starting ear
 decomposition beginning at any chosen actual vertex. -/
 theorem IsEdgeConnected.exists_earDecomposition [Finite E(G)] (hG : G.IsEdgeConnected 2)
     (v : V(G)) : ∃ d : G.EarDecomposition G, d.initial = Graph.noEdge {v.val} β :=
   ⟨hG.earDecompositionOfVertex v, hG.initial_earDecompositionOfVertex v⟩
 
-/-- Build an ear decomposition of a `2`-edge-connected multigraph with finitely many actual edges
+/-- Build an ear decomposition of a $`2`-edge-connected multigraph with finitely many actual edges
 starting from a prescribed cycle. -/
 noncomputable def IsEdgeConnected.earDecompositionOfCycle [Finite E(G)] (hG : G.IsEdgeConnected 2)
     {s : α} (walk : G.Walk s s) (isCycle : walk.IsCycle) : G.EarDecomposition G :=
@@ -248,8 +254,8 @@ theorem IsEdgeConnected.start_isCycle_earDecompositionOfCycle [Finite E(G)]
   rw [earDecompositionOfCycle, EarDecomposition.start_isCycle_extend]
   exact EarDecomposition.start_isCycle_cycle walk isCycle
 
-/-- **Ear characterization of two-edge-connectivity** (vertex-started form). A multigraph with a
-nonempty actual vertex set and finitely many actual edges is `2`-edge-connected exactly when it
+/-- *Ear characterization of two-edge-connectivity* (vertex-started form). A multigraph with a
+nonempty actual vertex set and finitely many actual edges is $`2`-edge-connected exactly when it
 admits an ear decomposition built from one vertex by adjoining open or closed ears. -/
 theorem isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition
     [Finite E(G)] [Nonempty V(G)] :
@@ -259,8 +265,8 @@ theorem isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition
     ⟨hG.earDecompositionOfVertex v, hG.isVertexStart_earDecompositionOfVertex v⟩,
    fun ⟨d, _⟩ ↦ d.isEdgeConnected_two⟩
 
-/-- **Ear characterization of two-edge-connectivity**. A multigraph with a nonempty actual vertex
-set and finitely many actual edges is `2`-edge-connected if and only if it admits an ear
+/-- *Ear characterization of two-edge-connectivity*. A multigraph with a nonempty actual vertex
+set and finitely many actual edges is $`2`-edge-connected if and only if it admits an ear
 decomposition. -/
 theorem isEdgeConnected_two_iff_nonempty_earDecomposition [Finite E(G)] [Nonempty V(G)] :
     G.IsEdgeConnected 2 ↔ Nonempty (G.EarDecomposition G) := by
@@ -268,8 +274,8 @@ theorem isEdgeConnected_two_iff_nonempty_earDecomposition [Finite E(G)] [Nonempt
     isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition]
 
 /-- A multigraph with finitely many actual edges is connected and bridgeless if and only if it
-admits an ear decomposition. Unlike `isEdgeConnected_two_iff_nonempty_earDecomposition`, no separate
-vertex-nonemptiness assumption is needed because both sides imply `V(G).Nonempty`. -/
+admits an ear decomposition. Unlike {name}`isEdgeConnected_two_iff_nonempty_earDecomposition`, no
+separate vertex-nonemptiness assumption is needed because both sides imply {lean}`V(G).Nonempty`. -/
 theorem connected_and_forall_not_isBridge_iff_nonempty_earDecomposition [Finite E(G)] :
     (G.Connected ∧ ∀ e, ¬ G.IsBridge e) ↔ Nonempty (G.EarDecomposition G) := by
   constructor
@@ -287,9 +293,9 @@ namespace SimpleGraph
 
 variable {α : Type u}
 
-/-- **Ear characterization of `2`-edge-connected simple graphs** (vertex-started form). A simple
-graph on a nonempty vertex type with finitely many edges is `2`-edge-connected if and only if
-`Graph.ofSimpleGraph H` admits an ear decomposition starting from a single vertex. -/
+/-- *Ear characterization of $`2`-edge-connected simple graphs* (vertex-started form). A simple
+graph on a nonempty vertex type with finitely many edges is $`2`-edge-connected if and only if
+{lean}`Graph.ofSimpleGraph H` admits an ear decomposition starting from a single vertex. -/
 theorem isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition (H : SimpleGraph α)
     [Finite H.edgeSet] [Nonempty α] :
     H.IsEdgeConnected 2 ↔
@@ -302,8 +308,8 @@ theorem isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition (H : Simpl
   rw [← Nat.cast_ofNat, ← Graph.isEdgeConnected_ofSimpleGraph_iff,
     Graph.isEdgeConnected_two_iff_exists_isVertexStart_earDecomposition]
 
-/-- **Ear characterization of `2`-edge-connected simple graphs**. A simple graph on a nonempty
-vertex type with finitely many edges is `2`-edge-connected if and only if `Graph.ofSimpleGraph H`
+/-- *Ear characterization of $`2`-edge-connected simple graphs*. A simple graph on a nonempty vertex
+type with finitely many edges is $`2`-edge-connected if and only if {lean}`Graph.ofSimpleGraph H`
 admits an ear decomposition. -/
 theorem isEdgeConnected_two_iff_nonempty_earDecomposition_ofSimpleGraph (H : SimpleGraph α)
     [Finite H.edgeSet] [Nonempty α] :

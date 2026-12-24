@@ -9,55 +9,64 @@ public import TauCeti.Combinatorics.Expanders.RotationMap.ZigZag
 
 import TauCeti.Analysis.Convex.DoublyStochasticMatrix
 import TauCeti.Combinatorics.Expanders.RotationMap.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The replacement product of rotation maps
 
-Let `R : V × P → V × P` be a rotation map whose ports `P` are the vertices of a second rotation
-map `S : P × Q → P × Q`. The replacement product `TauCeti.replacement R S` is a rotation map on
-the vertices `V × P` with ports `Option Q`: the port `some i` at `(v, k)` takes a step of `S`
-inside the cloud `{v} × P`, while the port `none` takes the step of `R` between clouds. It is
-involutive whenever `R` and `S` are (`TauCeti.replacement_involutive`).
+Let $`R : V \times P \to V \times P` be a rotation map whose ports $`P` are the vertices of a second
+rotation map $`S : P \times Q \to P \times Q`. The replacement product
+{forward_lean}`TauCeti.replacement R S` is a rotation map on the vertices $`V \times P` with ports
+{forward_lean}`Option Q`: the port {forward_lean}`some i` at $`(v, k)` takes a step of $`S` inside
+the cloud $`\{v\} \times P`, while the port {name}`none` takes the step of $`R` between clouds. It
+is involutive whenever $`R` and $`S` are ({forward}`TauCeti.replacement_involutive`).
 
-Its normalized adjacency matrix is `M = (D + 1)⁻¹ • (A + D • B)`, where `D = Fintype.card Q`,
-`A` is the permutation matrix of `R` on `V × P`, and `B = 1 ⊗ₖ normAdj S` acts by `normAdj S`
-inside each cloud (`Equiv.Perm.normAdj_replacement`, for any permutation `R` and any `S`). For
-involutive `R` and `S`, its cubed spectral parameter satisfies the Reingold–Vadhan–Wigderson
-bound, and with nonempty `Q` it stays strictly below `1` when those of `R` and `S` do.
+Its normalized adjacency matrix is $`M = (D + 1)^{-1} \cdot (A + D \cdot B)`, where $`D` =
+{name}`Fintype.card` $`Q`, $`A` is the permutation matrix of $`R` on $`V \times P`, and
+$`B = 1 \otimes \operatorname{normAdj}(S)` (a Kronecker product) acts by
+$`\operatorname{normAdj}(S)` inside each cloud ({forward}`Equiv.Perm.normAdj_replacement`, for any
+permutation $`R` and any $`S`). For involutive $`R` and $`S`, its cubed spectral parameter satisfies
+the Reingold–Vadhan–Wigderson bound, and with nonempty $`Q` it stays strictly below $`1` when those
+of $`R` and $`S` do.
 
 ## Main definitions
 
-* `TauCeti.replacement`: the replacement product of two rotation maps.
+* {forward}`TauCeti.replacement`: the replacement product of two rotation maps.
 
 ## Main results
 
-* `TauCeti.replacement_involutive`: the replacement product of involutive rotation maps is
+* {forward}`TauCeti.replacement_involutive`: the replacement product of involutive rotation maps is
   involutive.
-* `Equiv.Perm.normAdj_replacement`: the normalized adjacency matrix decomposition of the
+* {forward}`Equiv.Perm.normAdj_replacement`: the normalized adjacency matrix decomposition of the
   replacement product.
-* `TauCeti.secondEigenvalue_replacement_pow_three_le_secondEigenvalue_zigZag`: for involutive
-  `R` and `S`, the cubed spectral parameter bound in terms of that of `zigZag R S`.
-* `TauCeti.secondEigenvalue_replacement_pow_three_le`: for involutive `R` and `S`, the
+* {forward}`TauCeti.secondEigenvalue_replacement_pow_three_le_secondEigenvalue_zigZag`: for
+  involutive $`R` and $`S`, the cubed spectral parameter bound in terms of that of
+  {forward_lean (ns := TauCeti)}`zigZag R S`.
+* {forward}`TauCeti.secondEigenvalue_replacement_pow_three_le`: for involutive $`R` and $`S`, the
   Reingold–Vadhan–Wigderson cubed spectral parameter bound.
-* `TauCeti.secondEigenvalue_replacement_lt_one`: for involutive `R` and `S` and nonempty `Q`,
-  the replacement product preserves spectral parameter strictly below `1`.
+* {forward}`TauCeti.secondEigenvalue_replacement_lt_one`: for involutive $`R` and $`S` and nonempty
+  $`Q`, the replacement product preserves spectral parameter strictly below $`1`.
 
 ## Implementation notes
 
-For involutive `R` and `S`, expanding `M ^ 3` separates the zig-zag word
-`B * A * B = normAdj (zigZag R S)` with weight `p = D ^ 2 / (D + 1) ^ 3` from the remaining seven
-degree-three words in `A` and `B`, whose convex combination `C` is doubly stochastic. This gives
-`λ(M) ^ 3 ≤ p * λ(zigZag R S) + (1 - p)`, and `secondEigenvalue_zigZag_le` (respectively
-`secondEigenvalue_zigZag_lt_one`) yields both spectral results (note that Theorem 6.4 in
-Reingold–Vadhan–Wigderson prints `p` and `1 - p` swapped, whereas the decomposition in its proof
-gives `p * f + (1 - p)` as formalized here).
+For involutive $`R` and $`S`, expanding $`M^3` separates the zig-zag word
+$`B \cdot A \cdot B = \operatorname{normAdj}(\operatorname{zigZag}(R, S))` with weight
+$`p = D^2 / (D + 1)^3` from the remaining seven degree-three words in $`A` and $`B`, whose convex
+combination $`C` is doubly stochastic. This gives
+$`\lambda(M)^3 \le p \cdot \lambda(\operatorname{zigZag}(R, S)) + (1 - p)`, and
+{name (full := TauCeti.secondEigenvalue_zigZag_le)}`secondEigenvalue_zigZag_le` (respectively
+{name (full := TauCeti.secondEigenvalue_zigZag_lt_one)}`secondEigenvalue_zigZag_lt_one`) yields both
+spectral results (note that Theorem 6.4 in Reingold–Vadhan–Wigderson prints $`p` and $`1 - p`
+swapped, whereas the decomposition in its proof gives $`p \cdot f + (1 - p)` as formalized here).
 
 ## References
 
 * O. Reingold, S. Vadhan and A. Wigderson, *Entropy waves, the zig-zag graph product, and new
   constant-degree expanders*, Annals of Mathematics 155 (2002), Definition 6.3 and Theorem 6.4,
   p. 183. [arXiv:math/0406038](https://arxiv.org/abs/math/0406038)
-* S. Hoory, N. Linial and A. Wigderson, *Expander graphs and their applications*, Bulletin of the
+* S. Hoory, N. Linial and A. Wigderson, _Expander graphs and their applications_, Bulletin of the
   American Mathematical Society 43 (2006), Section 9.3, p. 510.
 -/
 
@@ -69,20 +78,21 @@ namespace TauCeti
 
 variable {V P Q : Type*}
 
-/-- The replacement product of `R` (vertices `V`, ports `P`) and `S` (vertices `P`, ports `Q`).
-On `(V × P) × Option Q`, each port `some i` follows `S` inside the cloud `{v} × P` and the port
-`none` follows `R` between clouds. -/
+/-- The replacement product of {lean}`R` (vertices {lean}`V`, ports {lean}`P`) and {lean}`S`
+(vertices {lean}`P`, ports {lean}`Q`). On {lean}`(V × P) × Option Q`, each port
+{forward_lean}`some i` follows {lean}`S` inside the cloud $`\{v\} \times P` and the port
+{name}`none` follows {lean}`R` between clouds. -/
 def replacement (R : V × P → V × P) (S : P × Q → P × Q) :
     (V × P) × Option Q → (V × P) × Option Q
   | (x, some i) => let a := S (x.2, i); ((x.1, a.1), some a.2)
   | (x, none) => (R x, none)
 
-/-- Along port `some i`, the replacement product follows `S` inside the cloud. -/
+/-- Along port {lean}`some i`, the replacement product follows {lean}`S` inside the cloud. -/
 @[simp] theorem replacement_apply_some (R : V × P → V × P) (S : P × Q → P × Q)
     (x : V × P) (i : Q) :
     replacement R S (x, some i) = let a := S (x.2, i); ((x.1, a.1), some a.2) := (rfl)
 
-/-- Along port `none`, the replacement product follows `R` between clouds. -/
+/-- Along port {name}`none`, the replacement product follows {lean}`R` between clouds. -/
 @[simp] theorem replacement_apply_none (R : V × P → V × P) (S : P × Q → P × Q) (x : V × P) :
     replacement R S (x, none) = (R x, none) := (rfl)
 
@@ -100,10 +110,12 @@ namespace Equiv.Perm
 
 variable {V P Q : Type*} [DecidableEq V] [DecidableEq P] [Fintype Q]
 
-/-- The normalized adjacency matrix of the replacement product of a permutation `R` of `V × P`
-with `S : P × Q → P × Q` is `(D + 1)⁻¹ • (A + D • B)`, where `D = Fintype.card Q`, `A` is the
-permutation matrix of `R`, and `B = 1 ⊗ₖ normAdj S` acts by `normAdj S` inside each cloud.
-Neither involutivity nor nonempty ports is needed. -/
+/-- The normalized adjacency matrix of the replacement product of a permutation {lean}`R` of
+$`V \times P` with $`S : P \times Q \to P \times Q` is $`(D + 1)^{-1} \cdot (A + D \cdot B)`, where
+$`D` = {lean}`Fintype.card Q`, $`A` is the permutation matrix of {lean}`R`, and $`B` =
+{lean}`(1 : Matrix V V ℝ) ⊗ₖ TauCeti.normAdj S` acts by $`\operatorname{normAdj}(S)` inside each
+cloud. Neither involutivity nor nonempty ports is needed.
+-/
 theorem normAdj_replacement (R : Equiv.Perm (V × P)) (S : P × Q → P × Q) :
     TauCeti.normAdj (TauCeti.replacement R S) =
       ((Fintype.card Q : ℝ) + 1)⁻¹ •
@@ -133,9 +145,11 @@ namespace TauCeti
 
 variable {V P Q : Type*} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] [Fintype Q]
 
-/-- Reingold–Vadhan–Wigderson convex decomposition of the cubed normalized adjacency matrix:
-for involutive `R` and `S`, `normAdj (replacement R S) ^ 3 = p • normAdj (zigZag R S) + (1 - p) • C`
-for a doubly stochastic matrix `C`, where `p = D² / (D + 1)³` and `D = Fintype.card Q`. -/
+/-- Reingold–Vadhan–Wigderson convex decomposition of the cubed normalized adjacency matrix: for
+involutive {lean}`R` and {lean}`S`,
+$`\operatorname{normAdj}(\operatorname{replacement}(R, S))^3 = p \cdot \operatorname{normAdj}(\operatorname{zigZag}(R, S)) + (1 - p) \cdot C`
+for a doubly stochastic matrix $`C`, where $`p = D^2 / (D + 1)^3` and $`D` = {lean}`Fintype.card Q`.
+-/
 private theorem exists_mem_doublyStochastic_normAdj_replacement_pow_three
     {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) :
@@ -179,9 +193,9 @@ private theorem exists_mem_doublyStochastic_normAdj_replacement_pow_three
     Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_assoc]
   abel
 
-/-- For involutive rotation maps `R` and `S`, with `D = Fintype.card Q` and `p = D² / (D + 1)³`,
-the cubed spectral parameter of `replacement R S` is at most
-`p * secondEigenvalue (zigZag R S) + (1 - p)`. -/
+/-- For involutive rotation maps {lean}`R` and {lean}`S`, with $`D` = {lean}`Fintype.card Q` and
+$`p = D^2 / (D + 1)^3`, the cubed spectral parameter of {lean}`replacement R S` is at most
+$`p \cdot \operatorname{secondEigenvalue}(\operatorname{zigZag}(R, S)) + (1 - p)`. -/
 theorem secondEigenvalue_replacement_pow_three_le_secondEigenvalue_zigZag {R : V × P → V × P}
     {S : P × Q → P × Q} (hR : Function.Involutive R) (hS : Function.Involutive S) :
     secondEigenvalue (replacement R S) ^ 3 ≤
@@ -206,10 +220,11 @@ theorem secondEigenvalue_replacement_pow_three_le_secondEigenvalue_zigZag {R : V
         rw [abs_mul, abs_mul, abs_of_nonneg hp0, abs_of_nonneg hp1]
     _ ≤ p * secondEigenvalue (zigZag R S) + (1 - p) := by nlinarith
 
-/-- **Spectral bound for the replacement product** (Reingold–Vadhan–Wigderson, Theorem 6.4):
-for involutive rotation maps `R` and `S`, with `D = Fintype.card Q` and `p = D² / (D + 1)³`,
-the cubed spectral parameter of `replacement R S` is at most
-`p * zigZagBound (secondEigenvalue R) (secondEigenvalue S) + (1 - p)`. -/
+/-- *Spectral bound for the replacement product* (Reingold–Vadhan–Wigderson, Theorem 6.4): for
+involutive rotation maps {lean}`R` and {lean}`S`, with $`D` = {lean}`Fintype.card Q` and
+$`p = D^2 / (D + 1)^3`, the cubed spectral parameter of {lean}`replacement R S` is at most
+$`p \cdot \operatorname{zigZagBound}(\operatorname{secondEigenvalue}(R), \operatorname{secondEigenvalue}(S)) + (1 - p)`.
+-/
 theorem secondEigenvalue_replacement_pow_three_le {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) :
     secondEigenvalue (replacement R S) ^ 3 ≤
@@ -220,8 +235,8 @@ theorem secondEigenvalue_replacement_pow_three_le {R : V × P → V × P} {S : P
     gcongr
     exact secondEigenvalue_zigZag_le hR hS
 
-/-- With a nonempty inner port type `Q`, the replacement product of two involutive rotation maps
-with spectral parameters below `1` has spectral parameter below `1`. -/
+/-- With a nonempty inner port type {lean}`Q`, the replacement product of two involutive rotation
+maps with spectral parameters below $`1` has spectral parameter below $`1`. -/
 theorem secondEigenvalue_replacement_lt_one [Nonempty Q] {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) (ha : secondEigenvalue R < 1)
     (hb : secondEigenvalue S < 1) : secondEigenvalue (replacement R S) < 1 := by

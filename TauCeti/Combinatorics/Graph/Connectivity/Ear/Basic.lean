@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Component
 
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Ear decompositions of multigraphs
 
@@ -22,11 +24,11 @@ two-edge closed ear.
 The prefix interface exposes the graph after every initial segment, the ear added at every step,
 and a decomposition of each prefix, together with connectedness of every stage and the cycles
 created by new edges. Vertex and edge coverage is developed in
-`TauCeti.Combinatorics.Graph.Connectivity.Ear.Coverage`.
+{module -checked}`TauCeti.Combinatorics.Graph.Connectivity.Ear.Coverage`.
 Replacing the initial stage and normalizing cycle-started decompositions to vertex-started ones are
-developed in `TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart`.
+developed in {module -checked}`TauCeti.Combinatorics.Graph.Connectivity.Ear.VertexStart`.
 
-The definitions follow the ear-decomposition conventions of R. Diestel, *Graph Theory*,
+The definitions follow the ear-decomposition conventions of R. Diestel, _Graph Theory_,
 Chapter 3, adapted to multigraphs by retaining edge identities.
 -/
 
@@ -46,11 +48,11 @@ inductive EarKind
   | closed
   deriving DecidableEq
 
-/-- An ear of `G` relative to a subgraph `H`.
+/-- An ear of {lean}`G` relative to a subgraph {lean}`H`.
 
-An open ear is a positive path with distinct endpoints in `H`, internal vertices outside `H`,
-and edge identities outside `H`.  A closed ear is a cycle meeting `H` only at its base vertex
-and using no edge of `H`. -/
+An open ear is a positive path with distinct endpoints in {lean}`H`, internal vertices outside
+{lean}`H`, and edge identities outside {lean}`H`. A closed ear is a cycle meeting {lean}`H` only at
+its base vertex and using no edge of {lean}`H`. -/
 inductive Ear (H : Graph α β) : Type (max u v)
   | open (hHG : H ≤ G) {s t : α} (walk : G.Walk s t) (isPath : walk.IsPath)
       (start_mem : s ∈ V(H)) (end_mem : t ∈ V(H)) (endpoints_ne : s ≠ t)
@@ -146,8 +148,8 @@ theorem ext (e f : G.Ear H) (hwalk : e.toWalk = f.toWalk) : e = f := by
   · cases hwalk
     rfl
 
-/-- Two bundled `(base, ear)` pairs are equal when their base graphs and underlying walks
-agree. -/
+/-- Two bundled $`(\mathrm{base}, \mathrm{ear})` pairs are equal when their base graphs and
+underlying walks agree. -/
 theorem sigma_ext {p q : Σ K : Graph α β, G.Ear K}
     (h1 : p.1 = q.1) (hw : p.2.toWalk = q.2.toWalk) : p = q := by
   rcases p with ⟨K, e₁⟩
@@ -264,7 +266,7 @@ theorem vertexSet_add (e : G.Ear H) : V(e.add) = V(H) ∪ V(e.toGraph) :=
 theorem edgeSet_add (e : G.Ear H) : E(e.add) = E(H) ∪ E(e.toGraph) :=
   e.compatible.edgeSet_union
 
-/-- A link of `e.add` is a link of the base graph or of the ear's traced graph. -/
+/-- A link of {lean}`e.add` is a link of the base graph or of the ear's traced graph. -/
 @[simp]
 theorem add_isLink (e : G.Ear H) (f : β) (x y : α) :
     e.add.IsLink f x y ↔ H.IsLink f x y ∨ e.toGraph.IsLink f x y :=
@@ -436,7 +438,7 @@ theorem exists_isCycle_add_of_mem_edgeSet_toGraph (ear : G.Ear H) (hH : H.Connec
       exact ⟨s, c, hc, by
         simpa only [c, Walk.edges_transfer] using (p.mem_edgeSet_walkGraph e).mp he⟩
 
-/-- A single unused link between distinct vertices of `H` forms an open ear. -/
+/-- A single unused link between distinct vertices of {lean}`H` forms an open ear. -/
 def ofIsLink {f : β} {s t : α} (hHG : H ≤ G) (h : G.IsLink f s t)
     (hs : s ∈ V(H)) (ht : t ∈ V(H)) (hst : s ≠ t) (hf : f ∉ E(H)) : G.Ear H :=
   .open hHG h.toWalk (h.isPath_toWalk_iff.mpr hst) hs ht hst
@@ -460,7 +462,7 @@ theorem toWalk_ofIsLink {f : β} {s t : α} (hHG : H ≤ G) (h : G.IsLink f s t)
     (ofIsLink hHG h hs ht hst hf).toWalk = ⟨s, t, h.toWalk⟩ := by
   rw [ofIsLink, toWalk_open]
 
-/-- A single unused loop at a vertex of `H` forms a closed ear. -/
+/-- A single unused loop at a vertex of {lean}`H` forms a closed ear. -/
 def ofIsLoopAt {f : β} {s : α} (hHG : H ≤ G) (h : G.IsLoopAt f s)
     (hs : s ∈ V(H)) (hf : f ∉ E(H)) : G.Ear H :=
   let hl : G.IsLink f s s := isLink_self_iff.mpr h
@@ -485,8 +487,8 @@ theorem toWalk_ofIsLoopAt {f : β} {s : α} (hHG : H ≤ G) (h : G.IsLoopAt f s)
     (ofIsLoopAt hHG h hs hf).toWalk = ⟨s, s, (isLink_self_iff.mpr h).toWalk⟩ := by
   rw [ofIsLoopAt, toWalk_closed]
 
-/-- Any cycle based at `s` forms a closed ear over the edgeless single-vertex subgraph
-`Graph.noEdge {s} β`. -/
+/-- Any cycle based at {lean}`s` forms a closed ear over the edgeless single-vertex subgraph
+{lean}`Graph.noEdge {s} β`. -/
 def ofIsCycle {s : α} (walk : G.Walk s s) (isCycle : walk.IsCycle) :
     G.Ear (Graph.noEdge {s} β) :=
   .closed (Graph.noEdge_le_iff.mpr (singleton_subset_iff.mpr isCycle.start_mem)) walk isCycle
@@ -602,10 +604,10 @@ theorem edgeSet_nonempty_of_isCycle : ∀ {start : G.EarStart H}, start.IsCycle 
 
 end EarStart
 
-/-- A finite ear decomposition in `G`, indexed by its final graph `H`.
+/-- A finite ear decomposition in {lean}`G`, indexed by its final graph {lean}`H`.
 
-The stage sequence and successor equations determine the construction completely.  In
-particular, a term of `G.EarDecomposition G` covers every actual vertex and edge of `G`. -/
+The stage sequence and successor equations determine the construction completely. In particular, a
+term of {lean}`G.EarDecomposition G` covers every actual vertex and edge of {lean}`G`. -/
 structure EarDecomposition (G H : Graph α β) : Type (max u v) where
   /-- The number of ears following the initial graph. -/
   length : ℕ
@@ -764,7 +766,7 @@ theorem graphAfter_vertex_zero (v : V(G)) :
     (vertex v).graphAfter 0 = Graph.noEdge {v.val} β := by
   rw [vertex]
 
-/-- The initial stage data of `vertex v` is `EarStart.vertex v`. -/
+/-- The initial stage data of {lean}`vertex v` is {lean}`EarStart.vertex v`. -/
 theorem heq_start_vertex (v : V(G)) : HEq (vertex v).start (EarStart.vertex v) :=
   HEq.rfl
 
@@ -801,7 +803,7 @@ theorem graphAfter_cycle_zero {s : α} (walk : G.Walk s s) (isCycle : walk.IsCyc
     (cycle walk isCycle).graphAfter 0 = G.walkGraph walk := by
   rw [cycle]
 
-/-- The initial stage data of `cycle walk isCycle` is `EarStart.cycle walk isCycle`. -/
+/-- The initial stage data of {lean}`cycle walk isCycle` is {lean}`EarStart.cycle walk isCycle`. -/
 theorem heq_start_cycle {s : α} (walk : G.Walk s s) (isCycle : walk.IsCycle) :
     HEq (cycle walk isCycle).start (EarStart.cycle walk isCycle) :=
   HEq.rfl
@@ -894,7 +896,7 @@ theorem walkAt_copy {H' : Graph α β} (d : G.EarDecomposition H) (h : H = H')
 theorem isOpen_copy {H' : Graph α β} (d : G.EarDecomposition H) (h : H = H') :
     (d.copy h).IsOpen ↔ d.IsOpen := Iff.rfl
 
-/-- Reindexing the final graph along an equality `H₁ = H₂` is an equivalence of multigraph ear
+/-- Reindexing the final graph along an equality $`H_1 = H_2` is an equivalence of multigraph ear
 decompositions. -/
 def copyEquiv {H₁ H₂ : Graph α β} (h : H₁ = H₂) :
     G.EarDecomposition H₁ ≃ G.EarDecomposition H₂ where
@@ -997,7 +999,7 @@ theorem kindAt_snoc_castSucc (d : G.EarDecomposition H) (ear : G.Ear H)
     (d.snoc ear).kindAt (Fin.cast (length_snoc d ear).symm i.castSucc) = d.kindAt i := by
   rw [kindAt_eq, earAt_snoc_castSucc, ← kindAt_eq]
 
-/-- The last ear of `d.snoc ear` has kind `ear.kind`. -/
+/-- The last ear of {lean}`d.snoc ear` has kind {lean}`ear.kind`. -/
 theorem kindAt_snoc_last (d : G.EarDecomposition H) (ear : G.Ear H) :
     (d.snoc ear).kindAt (Fin.cast (length_snoc d ear).symm (Fin.last d.length)) =
       ear.kind := by
@@ -1025,8 +1027,8 @@ theorem isOpen_snoc (d : G.EarDecomposition H) (ear : G.Ear H) :
       · exact kindAt_snoc_castSucc d ear k |>.trans (hkinds k)
     simpa using hkind (Fin.cast (length_snoc d ear) i)
 
-/-- A length-`1` vertex-started ear decomposition formed by adjoining a single ear over an edgeless
-single-vertex base `Graph.noEdge {s} β`. -/
+/-- A length-$`1` vertex-started ear decomposition formed by adjoining a single ear over an edgeless
+single-vertex base {lean}`Graph.noEdge {s} β`. -/
 def ofEar {s : α} (ear : G.Ear (Graph.noEdge {s} β)) : G.EarDecomposition ear.add :=
   (vertex ⟨s, singleton_subset_iff.mp (Graph.noEdge_le_iff.mp ear.base_le)⟩).snoc ear
 
@@ -1039,7 +1041,7 @@ theorem graphAfter_ofEar_zero {s : α} (ear : G.Ear (Graph.noEdge {s} β)) :
     (ofEar ear).graphAfter 0 = Graph.noEdge {s} β := by
   rw [ofEar, graphAfter_snoc_zero, graphAfter_vertex_zero]
 
-/-- The initial graph of `ofEar ear` is the single-vertex base `Graph.noEdge {s} β`. -/
+/-- The initial graph of {lean}`ofEar ear` is the single-vertex base {lean}`Graph.noEdge {s} β`. -/
 theorem initial_ofEar {s : α} (ear : G.Ear (Graph.noEdge {s} β)) :
     (ofEar ear).initial = Graph.noEdge {s} β := by
   rw [initial_eq_graphAfter, graphAfter_ofEar_zero]
@@ -1066,13 +1068,13 @@ theorem earAt_ofEar {s : α} (ear : G.Ear (Graph.noEdge {s} β))
   rw [hi]
   exact earAt_snoc_last (vertex v) ear
 
-/-- The unique ear of `ofEar ear` has kind `ear.kind`. -/
+/-- The unique ear of {lean}`ofEar ear` has kind {lean}`ear.kind`. -/
 theorem kindAt_ofEar {s : α} (ear : G.Ear (Graph.noEdge {s} β))
     (i : Fin (ofEar ear).length) :
     (ofEar ear).kindAt i = ear.kind := by
   rw [kindAt_eq, earAt_ofEar]
 
-/-- The unique ear of `ofEar ear` has walk `ear.toWalk`. -/
+/-- The unique ear of {lean}`ofEar ear` has walk {lean}`ear.toWalk`. -/
 theorem walkAt_ofEar {s : α} (ear : G.Ear (Graph.noEdge {s} β))
     (i : Fin (ofEar ear).length) :
     (ofEar ear).walkAt i = ear.toWalk := by
@@ -1147,7 +1149,7 @@ theorem connected_graphAfter (d : G.EarDecomposition H) (i : Fin (d.length + 1))
 theorem connected (d : G.EarDecomposition H) : H.Connected :=
   d.graphAfter_last ▸ d.connected_graphAfter (Fin.last d.length)
 
-/-- The graph traced by the `i`-th ear is contained in the stage immediately following it. -/
+/-- The graph traced by the {lean}`i`-th ear is contained in the stage immediately following it. -/
 theorem toGraph_earAt_le_graphAfter_succ (d : G.EarDecomposition H) (i : Fin d.length) :
     (d.earAt i).2.toGraph ≤ d.graphAfter i.succ := by
   rw [d.graphAfter_succ]
@@ -1158,7 +1160,7 @@ theorem toGraph_earAt_le (d : G.EarDecomposition H) (i : Fin d.length) :
     (d.earAt i).2.toGraph ≤ H :=
   (d.toGraph_earAt_le_graphAfter_succ i).trans (d.graphAfter_le_final i.succ)
 
-/-- The decomposition formed by the first `i` ears. -/
+/-- The decomposition formed by the first {lean}`i` ears. -/
 def «prefix» (d : G.EarDecomposition H) (i : Fin (d.length + 1)) :
     G.EarDecomposition (d.graphAfter i) where
   length := i.val

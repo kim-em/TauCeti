@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Bridge.Forest
 public import TauCeti.Combinatorics.Graph.Connectivity.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of bridge forests
 

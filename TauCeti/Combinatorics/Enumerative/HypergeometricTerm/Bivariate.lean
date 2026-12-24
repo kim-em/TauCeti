@@ -7,43 +7,49 @@ module
 
 public import TauCeti.FieldTheory.RatFunc.BivariateShift
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bivariate hypergeometric terms
 
-A function `F : ℕ → ℤ → K` is a *bivariate hypergeometric term* if its shift quotients
-`F(n + 1, k) / F(n, k)` and `F(n, k + 1) / F(n, k)` are rational functions `u` and `v` of `n` and
-`k` (Kauers–Paule, *The Concrete Tetrahedron*, p. 93). Here the relations are stated with the
-denominators of reduced representations `u = P₁ / Q₁` and `v = P₂ / Q₂` cleared, at every point of
-`ℕ × ℤ`:
+A function $`F : \mathbb{N} \to \mathbb{Z} \to K` is a _bivariate hypergeometric term_ if its shift
+quotients $`F(n + 1, k) / F(n, k)` and $`F(n, k + 1) / F(n, k)` are rational functions $`u` and $`v`
+of $`n` and $`k` (Kauers–Paule, _The Concrete Tetrahedron_, p. 93). Here the relations are stated
+with the denominators of reduced representations $`u = P_1 / Q_1` and $`v = P_2 / Q_2` cleared, at
+every point of $`\mathbb{N} \times \mathbb{Z}`:
 
-`Q₁(n, k) F(n + 1, k) = P₁(n, k) F(n, k)` and `Q₂(n, k) F(n, k + 1) = P₂(n, k) F(n, k)`.
+$`Q_1(n, k) F(n + 1, k) = P_1(n, k) F(n, k)` and $`Q_2(n, k) F(n, k + 1) = P_2(n, k) F(n, k)`.
 
-Kauers–Paule ask for `F(n + 1, k) = u(n, k) F(n, k)` wherever `u(n, k)` is defined, and take
-`n, k ∈ ℕ`. Reducedness (`IsRelPrime P₁ Q₁` and `IsRelPrime P₂ Q₂`) keeps a common factor of
-numerator and denominator from vanishing on a whole line, where the relation would say nothing.
+Kauers–Paule ask for $`F(n + 1, k) = u(n, k) F(n, k)` wherever $`u(n, k)` is defined, and take
+$`n, k \in \mathbb{N}`. Reducedness ({name}`IsRelPrime` $`P_1` $`Q_1` and {name}`IsRelPrime`
+$`P_2` $`Q_2`) keeps a common factor of numerator and denominator from vanishing on a whole line,
+where the relation would say nothing.
 
-The notion is meant for integral domains of characteristic zero: over a field with `ℓ` elements the
-relatively prime polynomials `n ^ ℓ - n` and `k ^ ℓ - k` vanish at every point of `ℕ × ℤ`, so
-every `F` would have the shift quotients `u = v = (n ^ ℓ - n) / (k ^ ℓ - k)`. As for
-`TauCeti.IsHypergeometricTerm`, the definitions do not assume the characteristic.
+The notion is meant for integral domains of characteristic zero: over a field with $`\mathcal{l}`
+elements the relatively prime polynomials $`n^{\mathcal{l}} - n` and $`k^{\mathcal{l}} - k` vanish
+at every point of $`\mathbb{N} \times \mathbb{Z}`, so every $`F` would have the shift quotients
+$`u = v = (n^{\mathcal{l}} - n) / (k^{\mathcal{l}} - k)`. As for
+{name (scope := "TauCeti.Combinatorics.Enumerative.HypergeometricTerm.Basic")}`TauCeti.IsHypergeometricTerm`,
+the definitions do not assume the characteristic.
 
 ## Main definitions
 
-* `TauCeti.HasShiftQuotients F u v`: `F` has the shift quotients `u` and `v`.
-* `TauCeti.IsHypergeometricTerm₂ F`: `F` is a bivariate hypergeometric term, that is, it has
-  shift quotients.
+* {forward}`TauCeti.HasShiftQuotients` $`F` $`u` $`v`: $`F` has the shift quotients $`u` and $`v`.
+* {forward}`TauCeti.IsHypergeometricTerm₂` $`F`: $`F` is a bivariate hypergeometric term, that is,
+  it has shift quotients.
 
 ## Main results
 
-* `TauCeti.HasShiftQuotients.compat`: if the nonzero values of `F` lie on no algebraic curve
-  (for every polynomial `D ≠ 0` some `(n, k)` has `F(n, k) ≠ 0` and `D(n, k) ≠ 0`), the shift
-  quotients are compatible: `u(n, k + 1) v(n, k) = v(n + 1, k) u(n, k)`. The density hypothesis
-  excludes, for instance, `F = 0`, which satisfies the relations for every reduced pair.
+* {forward}`TauCeti.HasShiftQuotients.compat`: if the nonzero values of $`F` lie on no algebraic
+  curve (for every polynomial $`D \ne 0` some $`(n, k)` has $`F(n, k) \ne 0` and $`D(n, k) \ne 0`),
+  the shift quotients are compatible: $`u(n, k + 1) v(n, k) = v(n + 1, k) u(n, k)`. The density
+  hypothesis excludes, for instance, $`F = 0`, which satisfies the relations for every reduced pair.
 
 ## References
 
-* M. Kauers, P. Paule, *The Concrete Tetrahedron*, Texts and Monographs in Symbolic Computation,
+* M. Kauers, P. Paule, _The Concrete Tetrahedron_, Texts and Monographs in Symbolic Computation,
   Springer, 2011, Section 5.2, p. 93.
 -/
 
@@ -55,12 +61,15 @@ namespace TauCeti
 
 variable {K : Type*} [CommRing K] [IsDomain K]
 
-/-- `F : ℕ → ℤ → K` has the *shift quotients* `u, v ∈ RatFunc₂ K` if there are reduced
-representations `u = P₁ / Q₁` and `v = P₂ / Q₂` (`IsRelPrime P₁ Q₁`, `IsRelPrime P₂ Q₂`) with
-`Q₁(n, k) F(n + 1, k) = P₁(n, k) F(n, k)` and `Q₂(n, k) F(n, k + 1) = P₂(n, k) F(n, k)` at every
-`(n, k) : ℕ × ℤ` (adapted from Kauers–Paule, p. 93: with denominators cleared, reduced, and with
-`k ∈ ℤ`). The notion is meant for characteristic zero; over a field with `ℓ` elements every `F`
-has the shift quotients `(n ^ ℓ - n) / (k ^ ℓ - k)`. -/
+/-- $`F : \mathbb{N} \to \mathbb{Z} \to K` has the _shift quotients_ {lean}`u`, {lean}`v` in
+{lean}`RatFunc₂ K` if there are reduced representations $`u = P_1 / Q_1` and $`v = P_2 / Q_2`
+({name}`IsRelPrime` $`P_1` $`Q_1`, {name}`IsRelPrime` $`P_2` $`Q_2`) with
+$`Q_1(n, k) F(n + 1, k) = P_1(n, k) F(n, k)` and $`Q_2(n, k) F(n, k + 1) = P_2(n, k) F(n, k)` at
+every $`(n, k) : \mathbb{N} \times \mathbb{Z}` (adapted from Kauers–Paule, p. 93: with denominators
+cleared, reduced, and with $`k \in \mathbb{Z}`). The notion is meant for characteristic zero; over
+a field with $`\mathcal{l}` elements every {lean}`F` has the shift quotients
+$`(n^{\mathcal{l}} - n) / (k^{\mathcal{l}} - k)`.
+-/
 def HasShiftQuotients (F : ℕ → ℤ → K) (u v : RatFunc₂ K) : Prop :=
   ∃ P₁ Q₁ P₂ Q₂ : MvPolynomial (Fin 2) K, Q₁ ≠ 0 ∧ Q₂ ≠ 0 ∧ IsRelPrime P₁ Q₁ ∧ IsRelPrime P₂ Q₂ ∧
     algebraMap _ (RatFunc₂ K) P₁ / algebraMap _ _ Q₁ = u ∧
@@ -68,7 +77,7 @@ def HasShiftQuotients (F : ℕ → ℤ → K) (u v : RatFunc₂ K) : Prop :=
     ∀ (n : ℕ) (k : ℤ), evalNK n k Q₁ * F (n + 1) k = evalNK n k P₁ * F n k ∧
       evalNK n k Q₂ * F n (k + 1) = evalNK n k P₂ * F n k
 
-/-- Unfolding `HasShiftQuotients`. -/
+/-- Unfolding {name}`HasShiftQuotients`. -/
 theorem hasShiftQuotients_iff {F : ℕ → ℤ → K} {u v : RatFunc₂ K} :
     HasShiftQuotients F u v ↔
       ∃ P₁ Q₁ P₂ Q₂ : MvPolynomial (Fin 2) K, Q₁ ≠ 0 ∧ Q₂ ≠ 0 ∧ IsRelPrime P₁ Q₁ ∧
@@ -78,13 +87,13 @@ theorem hasShiftQuotients_iff {F : ℕ → ℤ → K} {u v : RatFunc₂ K} :
           evalNK n k Q₂ * F n (k + 1) = evalNK n k P₂ * F n k :=
   Iff.rfl
 
-/-- `F : ℕ → ℤ → K` is a *bivariate hypergeometric term* if it has shift quotients
-(Kauers–Paule, p. 93). The notion is meant for characteristic zero: over a field with `ℓ`
-elements every `F` is one. -/
+/-- $`F : \mathbb{N} \to \mathbb{Z} \to K` is a _bivariate hypergeometric term_ if it has shift
+quotients (Kauers–Paule, p. 93). The notion is meant for characteristic zero: over a field with
+$`\mathcal{l}` elements every {lean}`F` is one. -/
 def IsHypergeometricTerm₂ (F : ℕ → ℤ → K) : Prop :=
   ∃ u v : RatFunc₂ K, HasShiftQuotients F u v
 
-/-- Unfolding `IsHypergeometricTerm₂`. -/
+/-- Unfolding {name}`IsHypergeometricTerm₂`. -/
 theorem isHypergeometricTerm₂_iff {F : ℕ → ℤ → K} :
     IsHypergeometricTerm₂ F ↔ ∃ u v : RatFunc₂ K, HasShiftQuotients F u v :=
   Iff.rfl
@@ -94,9 +103,9 @@ theorem HasShiftQuotients.isHypergeometricTerm₂ {F : ℕ → ℤ → K} {u v :
     (h : HasShiftQuotients F u v) : IsHypergeometricTerm₂ F :=
   ⟨u, v, h⟩
 
-/-- The compatibility of the shift quotients (Kauers–Paule, p. 93): if the nonzero values of `F`
-lie on no algebraic curve, that is, every polynomial `D ≠ 0` has `F(n, k) ≠ 0` and
-`D(n, k) ≠ 0` at some `(n, k)`, then `u(n, k + 1) v(n, k) = v(n + 1, k) u(n, k)`. -/
+/-- The compatibility of the shift quotients (Kauers–Paule, p. 93): if the nonzero values of
+{lean}`F` lie on no algebraic curve, that is, every polynomial $`D \ne 0` has $`F(n, k) \ne 0` and
+$`D(n, k) \ne 0` at some $`(n, k)`, then $`u(n, k + 1) v(n, k) = v(n + 1, k) u(n, k)`. -/
 theorem HasShiftQuotients.compat {F : ℕ → ℤ → K} {u v : RatFunc₂ K}
     (h : HasShiftQuotients F u v)
     (hF : ∀ D : MvPolynomial (Fin 2) K, D ≠ 0 → ∃ (n : ℕ) (k : ℤ), F n k ≠ 0 ∧ evalNK n k D ≠ 0) :

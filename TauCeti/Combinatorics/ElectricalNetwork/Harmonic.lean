@@ -11,6 +11,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Data.Fintype.Lattice
 
+set_option doc.verso true
+
 /-!
 # The maximum principle for electrical networks
 
@@ -22,8 +24,8 @@ component meets the boundary, any two harmonic extensions of the same boundary v
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, 2nd ed., Proposition 9.1.
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, §2.1.
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, 2nd ed., Proposition 9.1.
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, §2.1.
 -/
 
 public section
@@ -120,7 +122,7 @@ theorem HarmonicAt.eq_of_forall_le_of_adj (hf : N.HarmonicAt f x)
 
 variable (N)
 
-/-- **Maximum principle.** If the component of a vertex meets the boundary and the potential
+/-- *Maximum principle.* If the component of a vertex meets the boundary and the potential
 is harmonic at the interior vertices of that component, the vertex value is bounded above by
 a boundary value in the same component. -/
 theorem exists_mem_le_of_harmonicAt {B : Set V} (x : V) (hB : ∃ b ∈ B, N.graph.Reachable x b)

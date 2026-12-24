@@ -11,19 +11,23 @@ public import TauCeti.Combinatorics.Graph.Orientation.Indegree
 public import TauCeti.Combinatorics.Network.Walk
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 import TauCeti.Combinatorics.Graph.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of simple graphs as multigraph orientations
 
-Orienting the edges of `Graph.ofSimpleGraph H` is equivalent to choosing one dart from each
-reversed pair in `H`. The comparison retains the ordered endpoints of each edge and identifies
+Orienting the edges of {forward_lean}`Graph.ofSimpleGraph H` is equivalent to choosing one dart from
+each reversed pair in $`H`. The comparison retains the ordered endpoints of each edge and identifies
 the associated directed walks and strong connectivity. Edges correspond to selected darts, so the
 indegree and outdegree of a vertex count the selected darts ending and starting there. It lets
-results about multigraph orientations specialize to the existing `DoubledQuiver.Orientation`
-interface.
+results about multigraph orientations specialize to the existing
+{name (full := TauCeti.DoubledQuiver.Orientation)}`DoubledQuiver.Orientation` interface.
 
-The simple-graph side uses `TauCeti.DoubledQuiver.Orientation` and its
-`OrientedQuiver.homEquiv` to describe the selected arrows.
+The simple-graph side uses {name}`TauCeti.DoubledQuiver.Orientation` and its
+{name (full := TauCeti.DoubledQuiver.OrientedQuiver.homEquiv)}`OrientedQuiver.homEquiv` to describe
+the selected arrows.
 -/
 
 public section
@@ -193,7 +197,8 @@ theorem toDartOrientation_ofDartOrientation (o : DoubledQuiver.Orientation H) :
     rw [mem_toDartOrientation_iff]
     exact iff_of_false (fun htail ↦ d.snd_ne_fst (ht.symm.trans htail)) hn
 
-/-- Orientations of `Graph.ofSimpleGraph H` and dart orientations of `H` are the same data. -/
+/-- Orientations of {lean}`Graph.ofSimpleGraph H` and dart orientations of {lean}`H` are the same
+data. -/
 noncomputable def _root_.SimpleGraph.graphOrientationEquiv (H : SimpleGraph V) :
     (Graph.ofSimpleGraph H).Orientation ≃ DoubledQuiver.Orientation H where
   toFun := toDartOrientation

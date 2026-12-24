@@ -8,55 +8,58 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Flow.Basic
 public import TauCeti.Combinatorics.Graph.Connectivity.Menger.Edge
 public import TauCeti.Combinatorics.Network.Menger.Reduction.Edge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary-network reduction for edge Menger in multigraphs
 
-Let `G : Graph α β` be a multigraph with finitely many actual vertices and let `A` and `B` be
-disjoint sets of actual vertices. Edge-disjoint paths of `G` from `A` to `B` are counted by a
-maximum flow of the auxiliary network `TauCeti.edgeMengerCapacity` built on the bidirected arrow
-family `Graph.BidirectedHom G`: every nonloop edge gives one arrow in each direction and a loop a
-single loop arrow, all of capacity one; a fresh source is joined to every vertex of `A`, every
-vertex of `B` is joined to a fresh sink, and these new arrows have capacity one more than the
-number of original arrows.
+Let $`G` of type {forward_lean}`Graph α β` be a multigraph with finitely many actual vertices and
+let $`A` and $`B` be disjoint sets of actual vertices. Edge-disjoint paths of $`G` from $`A` to $`B`
+are counted by a maximum flow of the auxiliary network {name}`TauCeti.edgeMengerCapacity` built on
+the bidirected arrow family {forward_lean}`Graph.BidirectedHom G`: every nonloop edge gives one
+arrow in each direction and a loop a single loop arrow, all of capacity one; a fresh source is
+joined to every vertex of $`A`, every vertex of $`B` is joined to a fresh sink, and these new arrows
+have capacity one more than the number of original arrows.
 
 This file supplies the four certificates of that reduction for multigraphs.
 
-* A finite family of pairwise edge-disjoint trails from `A` to `B` gives an auxiliary flow whose
+* A finite family of pairwise edge-disjoint trails from $`A` to $`B` gives an auxiliary flow whose
   value is the number of trails.
-* Every integral auxiliary flow gives as many pairwise edge-disjoint paths of `G` from `A` to `B`,
-  with no internal vertex in either set. A flow may send units along both arrows of one edge;
+* Every integral auxiliary flow gives as many pairwise edge-disjoint paths of $`G` from $`A` to
+  $`B`, with no internal vertex in either set. A flow may send units along both arrows of one edge;
   its acyclic normalization does not, so no edge is shared even in opposite directions, while
   distinct parallel edges stay distinct.
-* For an auxiliary cut smaller than the large terminal capacity, the edges of `G` crossing its
-  original vertices separate `B` from `A`, and there are exactly as many of them as the capacity
+* For an auxiliary cut smaller than the large terminal capacity, the edges of $`G` crossing its
+  original vertices separate $`B` from $`A`, and there are exactly as many of them as the capacity
   of the cut.
-* Every finite set of edges whose deletion separates `B` from `A` gives an auxiliary cut whose
+* Every finite set of edges whose deletion separates $`B` from $`A` gives an auxiliary cut whose
   capacity is at most its size.
 
 The last bound is not the directed one applied to the arrows of the deleted edges, which can be
-twice as many as the edges. It uses the set of vertices reachable from `A` after the deletion
+twice as many as the edges. It uses the set of vertices reachable from $`A` after the deletion
 instead: each edge crossing that set gives exactly one arrow leaving it
-(`Graph.arrowSum_one_bidirectedHom`).
+({name}`Graph.arrowSum_one_bidirectedHom`).
 
 ## Main results
 
-* `Graph.edgeMengerFlowOfTrails` and `Graph.val_edgeMengerFlowOfTrails`: edge-disjoint trails give
-  an auxiliary flow of their number.
-* `TauCeti.Flow.exists_edgeDisjoint_paths_card_eq_val_edgeMenger`: integral auxiliary flows give
-  equally many edge-disjoint paths.
-* `Graph.arrowSum_edgeMengerCapacity_eq_ncard_edgeCut` and
-  `Graph.isEdgeSetSeparator_edgeCut_of_arrowSum_edgeMengerCapacity_lt`: a small auxiliary cut gives
-  an edge separator of exactly its capacity.
-* `Graph.exists_arrowSum_edgeMengerCapacity_le_card_of_isEdgeSetSeparator`: an edge separator gives
-  an auxiliary cut of no greater capacity.
+* {forward}`Graph.edgeMengerFlowOfTrails` and {forward}`Graph.val_edgeMengerFlowOfTrails`:
+  edge-disjoint trails give an auxiliary flow of their number.
+* {forward}`TauCeti.Flow.exists_edgeDisjoint_paths_card_eq_val_edgeMenger`: integral auxiliary flows
+  give equally many edge-disjoint paths.
+* {forward}`Graph.arrowSum_edgeMengerCapacity_eq_ncard_edgeCut` and
+  {forward}`Graph.isEdgeSetSeparator_edgeCut_of_arrowSum_edgeMengerCapacity_lt`: a small auxiliary
+  cut gives an edge separator of exactly its capacity.
+* {forward}`Graph.exists_arrowSum_edgeMengerCapacity_le_card_of_isEdgeSetSeparator`: an edge
+  separator gives an auxiliary cut of no greater capacity.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Maximal flow through a network*, Canad. J. Math. 8 (1956).
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2009,
+* L. R. Ford, D. R. Fulkerson, _Maximal flow through a network_, Canad. J. Math. 8 (1956).
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2009,
   Section 3.2.4.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Sections 9.1 and 9.2.
 -/
 
@@ -74,9 +77,9 @@ variable {α : Type u} {β : Type v} {G : Graph α β}
 
 /-! ### From edge-disjoint trails to auxiliary flows -/
 
-/-- The flow of the edge-Menger auxiliary network of the bidirected arrow family carried by a
-finite family of pairwise edge-disjoint trails of `G`, each from a vertex of `A` to a vertex of
-`B`: one unit along each trail. -/
+/-- The flow of the edge-Menger auxiliary network of the bidirected arrow family carried by a finite
+family of pairwise edge-disjoint trails of {lean}`G`, each from a vertex of {lean}`A` to a vertex of
+{lean}`B`: one unit along each trail. -/
 noncomputable def edgeMengerFlowOfTrails {k : ℕ} {a b : Fin k → V(G)}
     (P : ∀ i, G.Walk (a i) (b i)) (hAB : Disjoint A B) (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     (hP : ∀ i, (P i).IsTrail) (hdisj : Pairwise fun i j ↦ (P i).edges.Disjoint (P j).edges) :
@@ -100,10 +103,10 @@ theorem val_edgeMengerFlowOfTrails {k : ℕ} {a b : Fin k → V(G)}
 
 /-! ### From auxiliary flows to edge-disjoint paths -/
 
-/-- **Integral auxiliary flows carry edge-disjoint paths.** Every integral flow of the edge-Menger
+/-- *Integral auxiliary flows carry edge-disjoint paths.* Every integral flow of the edge-Menger
 auxiliary network of the bidirected arrow family yields as many pairwise edge-disjoint paths of
-`G` as its value, each from a vertex of `A` to a vertex of `B` with no internal vertex in either
-set. -/
+{lean}`G` as its value, each from a vertex of {lean}`A` to a vertex of {lean}`B` with no internal
+vertex in either set. -/
 theorem _root_.TauCeti.Flow.exists_edgeDisjoint_paths_card_eq_val_edgeMenger
     (g : Flow (edgeMengerCapacity (Q := G.BidirectedHom) A B) (inr false) (inr true))
     (hAB : Disjoint A B) :
@@ -121,7 +124,7 @@ theorem _root_.TauCeti.Flow.exists_edgeDisjoint_paths_card_eq_val_edgeMenger
 /-! ### Auxiliary cuts and edge separators -/
 
 /-- An auxiliary cut smaller than the large terminal capacity has capacity equal to the number of
-edges of `G` crossing its set of original vertices. -/
+edges of {lean}`G` crossing its set of original vertices. -/
 theorem arrowSum_edgeMengerCapacity_eq_ncard_edgeCut {S : Finset (V(G) ⊕ Bool)}
     (hsource : inr false ∈ S) (hsink : inr true ∉ S)
     (hsmall : arrowSum (edgeMengerCapacity (Q := G.BidirectedHom) A B) S Sᶜ <
@@ -134,8 +137,8 @@ theorem arrowSum_edgeMengerCapacity_eq_ncard_edgeCut {S : Finset (V(G) ⊕ Bool)
   ext e
   simp
 
-/-- For an auxiliary cut smaller than the large terminal capacity, the edges of `G` crossing its
-set of original vertices separate `B` from `A`. -/
+/-- For an auxiliary cut smaller than the large terminal capacity, the edges of {lean}`G` crossing
+its set of original vertices separate {lean}`B` from {lean}`A`. -/
 theorem isEdgeSetSeparator_edgeCut_of_arrowSum_edgeMengerCapacity_lt
     {S : Finset (V(G) ⊕ Bool)} (hsource : inr false ∈ S) (hsink : inr true ∉ S)
     (hsmall : arrowSum (edgeMengerCapacity (Q := G.BidirectedHom) A B) S Sᶜ <
@@ -147,8 +150,8 @@ theorem isEdgeSetSeparator_edgeCut_of_arrowSum_edgeMengerCapacity_lt
   rintro _ ⟨b, hb, rfl⟩ ⟨b', hb', hbb'⟩
   exact disjoint_left.1 hS.disjoint hb' (Subtype.ext hbb' ▸ hb)
 
-/-- Every finite set of edges separating `B` from `A` gives an auxiliary source-to-sink cut whose
-capacity is at most the number of edges. -/
+/-- Every finite set of edges separating {lean}`B` from {lean}`A` gives an auxiliary source-to-sink
+cut whose capacity is at most the number of edges. -/
 theorem exists_arrowSum_edgeMengerCapacity_le_card_of_isEdgeSetSeparator (F : Finset β)
     (hF : G.IsEdgeSetSeparator (F : Set β) (Subtype.val '' (A : Set V(G)))
       (Subtype.val '' (B : Set V(G)))) :

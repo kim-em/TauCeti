@@ -13,46 +13,57 @@ import TauCeti.Algebra.Group.Basic
 import TauCeti.Combinatorics.CoboundaryExpansion.SwapGraph
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochains of graphs with values in an involution
 
-For a graph `G` on a finite linear order `V` and an involution `t` of a group `K`, the cochain
-`Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1` carries `t` on the edges of `G`
-and `1` elsewhere. With `t` the transposition of `Equiv.Perm (Fin 2)` these are all the binary
-cochains, and the defect and gauge cost become counts of edges and triangles:
+For a graph $`G` on a finite linear order $`V` and an involution $`t` of a group $`K`, the cochain
+$`\operatorname{ofLt}(\operatorname{complete}(V), f)`, where $`f(u, v) = t` if
+$`\operatorname{Adj}_G(u, v)` and $`f(u, v) = 1` otherwise, carries $`t` on the edges of $`G` and
+$`1` elsewhere. With $`t` the transposition of {lean}`Equiv.Perm (Fin 2)` these are all the
+binary cochains, and the defect and gauge cost become counts of edges and triangles:
 
-* `SimpleGraph.defect_ofLt_ite_adj`: the defect is `ℓ t` times the number of triangles spanning an
-  odd number of edges of `G`;
-* `SimpleGraph.cost_ofLt_ite_adj`: the gauge equal to `t` on a set `S` of vertices and `1` elsewhere
-  costs `ℓ t` times the size of the symmetric difference of the edges of `G` with the cut edges of
-  `S`;
-* `TauCeti.Cochain.supportGraph`: the graph of edges on which a cochain is not `1`. For `t ≠ 1`
-  the support graph of the cochain of `G` is `G` (`SimpleGraph.supportGraph_ofLt_ite_adj`), and
-  every `Equiv.Perm (Fin 2)`-valued cochain on the complete complex is the cochain of its support
-  graph (`TauCeti.Cochain.eq_ofLt_ite_supportGraph`), with defect and costs given by
-  `TauCeti.Cochain.defect_eq_two_mul_card_oddTriangleFinset` and
-  `TauCeti.Cochain.cost_eq_two_mul_card_symmDiff`.
+* {forward}`SimpleGraph.defect_ofLt_ite_adj`: the defect is $`\mathcal{l} t` times the number of
+  triangles spanning an odd number of edges of $`G`;
+* {forward}`SimpleGraph.cost_ofLt_ite_adj`: the gauge equal to $`t` on a set $`S` of vertices and
+  $`1` elsewhere costs $`\mathcal{l} t` times the size of the symmetric difference of the edges of
+  $`G` with the cut edges of $`S`;
+* {forward}`TauCeti.Cochain.supportGraph`: the graph of edges on which a cochain is not $`1`. For
+  $`t \ne 1` the support graph of the cochain of $`G` is $`G`
+  ({forward}`SimpleGraph.supportGraph_ofLt_ite_adj`), and every {lean}`Equiv.Perm (Fin 2)`-valued
+  cochain on the complete complex is the cochain of its support graph
+  ({forward}`TauCeti.Cochain.eq_ofLt_ite_supportGraph`), with defect and costs given by
+  {forward}`TauCeti.Cochain.defect_eq_two_mul_card_oddTriangleFinset` and
+  {forward}`TauCeti.Cochain.cost_eq_two_mul_card_symmDiff`.
 
-For permutation coefficients `Equiv.Perm α` with the moved-point norm and a transposition `t`, every
-gauge costs at least the cut gauge of its odd-sign vertices
-(`SimpleGraph.two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap`), so the cheapest gauges
-are the cuts. Hence:
+For permutation coefficients {forward_lean}`Equiv.Perm α` with the moved-point norm and a
+transposition $`t`, every gauge costs at least the cut gauge of its odd-sign vertices
+({name}`SimpleGraph.two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap`), so the cheapest
+gauges are the cuts. Hence:
 
-* `SimpleGraph.isCutMinimal_iff_gaugeDist_eq`: `G` is cut-minimal exactly when the gauge distance
-  of its cochain is `2 * #G.edgeFinset`;
-* `SimpleGraph.h1_complete_movedNorm_le_of_isCutMinimal`: a cut-minimal graph `G` with an edge gives
-  `h1 (complete V) (movedNorm α) ≤ #G.oddTriangleFinset / #G.edgeFinset`.
+* {forward}`SimpleGraph.isCutMinimal_iff_gaugeDist_eq`: $`G` is cut-minimal exactly when the gauge
+  distance of its cochain is $`2 \cdot \#\operatorname{edgeFinset}(G)`;
+* {forward}`SimpleGraph.h1_complete_movedNorm_le_of_isCutMinimal`: a cut-minimal graph $`G` with an
+  edge gives
+  $`\operatorname{h1}(\operatorname{complete}(V), \operatorname{movedNorm}(\alpha)) \le \#\operatorname{oddTriangleFinset}(G) / \#\operatorname{edgeFinset}(G)`.
 
 ## References
 
-* D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136, Section 2
+* D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136, Section 2
   (binary cochains as graphs, cut-minimality, equation (2.5)).
 * Jeromie Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
   k≥4*, version 7, Zenodo, doi:10.5281/zenodo.23245792, Corollary 7 (the parity retraction).
-* Jeromie Beasley, `coboundary-k3-lean` (MIT), https://github.com/dicipler-pixel/coboundary-k3-lean,
-  commit `7f5f2c6`: the graph cochain and its parity bound adapt `CoboundaryK3/Basic.lean` and
-  `CoboundaryK3/Staircase.lean`.
+* Jeromie Beasley, [coboundary-k3-lean](https://github.com/dicipler-pixel/coboundary-k3-lean) (MIT),
+  https://github.com/dicipler-pixel/coboundary-k3-lean, commit [7f5f2c6][coboundaryk3lean-7f5f2c6]:
+  the graph cochain and its parity bound adapt [CoboundaryK3/Basic.lean][Basic] and
+  [CoboundaryK3/Staircase.lean][Staircase].
+
+[coboundaryk3lean-7f5f2c6]: https://github.com/dicipler-pixel/coboundary-k3-lean/tree/7f5f2c6c12ea9efbac7245518a8b451e7362011c
+[Basic]: https://github.com/dicipler-pixel/coboundary-k3-lean/blob/7f5f2c6c12ea9efbac7245518a8b451e7362011c/CoboundaryK3/Basic.lean
+[Staircase]: https://github.com/dicipler-pixel/coboundary-k3-lean/blob/7f5f2c6c12ea9efbac7245518a8b451e7362011c/CoboundaryK3/Staircase.lean
 -/
 
 public section
@@ -64,7 +75,7 @@ namespace SimpleGraph
 
 variable {V K : Type*} [Fintype V] [LinearOrder V] [Group K] {t : K}
 
-/-- The gauge cost of the cochain of `G` as a sum over the increasing pairs. -/
+/-- The gauge cost of the cochain of {lean}`G` as a sum over the increasing pairs. -/
 private theorem cost_ofLt_ite_adj_eq_sum (G : SimpleGraph V) [DecidableRel G.Adj]
     (ℓ : GroupNorm K) (β : V → K) :
     (Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1).cost ℓ β =
@@ -75,8 +86,8 @@ private theorem cost_ofLt_ite_adj_eq_sum (G : SimpleGraph V) [DecidableRel G.Adj
   have h := (mem_filter.mp he).2
   rw [Cochain.ofLt_apply_of_lt _ ((adj_complete _ _).mpr h.ne) h]
 
-/-- **Defect of a graph cochain.** The cochain equal to an involution `t` on the edges of `G` and
-`1` elsewhere has defect `ℓ t * #G.oddTriangleFinset`. -/
+/-- *Defect of a graph cochain.* The cochain equal to an involution {lean}`t` on the edges of
+{lean}`G` and $`1` elsewhere has defect {lean}`ℓ t * #G.oddTriangleFinset`. -/
 theorem defect_ofLt_ite_adj (G : SimpleGraph V) [DecidableRel G.Adj] (ℓ : GroupNorm K)
     (ht : t * t = 1) :
     (Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1).defect ℓ =
@@ -94,9 +105,9 @@ theorem defect_ofLt_ite_adj (G : SimpleGraph V) [DecidableRel G.Adj] (ℓ : Grou
   · rw [ite_eq_right h, ite_eq_right fun h' => h ⟨h'.1, h'.2.1⟩]
     simp
 
-/-- **Cost of a cut gauge.** Against the cochain equal to an involution `t` on the edges of `G`,
-the gauge equal to `t` on `S` and `1` elsewhere costs `ℓ t` times the number of pairs that are
-either edges of `G` or cross the cut `(S, Sᶜ)`, but not both. -/
+/-- *Cost of a cut gauge.* Against the cochain equal to an involution {lean}`t` on the edges of
+{lean}`G`, the gauge equal to {lean}`t` on {lean}`S` and $`1` elsewhere costs {lean}`ℓ t` times the
+number of pairs that are either edges of {lean}`G` or cross the cut $`(S, S^c)`, but not both. -/
 theorem cost_ofLt_ite_adj (G : SimpleGraph V) [DecidableRel G.Adj] (ℓ : GroupNorm K)
     (ht : t * t = 1) (S : Set V) [DecidablePred (· ∈ S)] :
     (Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1).cost ℓ
@@ -114,8 +125,8 @@ theorem cost_ofLt_ite_adj (G : SimpleGraph V) [DecidableRel G.Adj] (ℓ : GroupN
       simp [huv, huv.ne, ha, hu, hv, mem_symmDiff, between_adj]
   · simp [huv]
 
-/-- The trivial gauge costs `ℓ t * #G.edgeFinset` against the cochain of `G`, so this bounds its
-gauge distance. -/
+/-- The trivial gauge costs {lean}`ℓ t * #G.edgeFinset` against the cochain of {lean}`G`, so this
+bounds its gauge distance. -/
 theorem gaugeDist_ofLt_ite_adj_le (G : SimpleGraph V) [DecidableRel G.Adj] (ℓ : GroupNorm K) :
     (Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1).gaugeDist ℓ ≤
       ℓ t * #G.edgeFinset := by
@@ -134,8 +145,9 @@ section Perm
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- **Parity retraction against a cut-minimal graph.** For a transposition `t`, every gauge costs
-at least `2 * #G.edgeFinset` against the cochain equal to `t` on the edges of a cut-minimal `G`. -/
+/-- *Parity retraction against a cut-minimal graph.* For a transposition {lean}`t`, every gauge
+costs at least {lean}`2 * #G.edgeFinset` against the cochain equal to {lean}`t` on the edges of a
+cut-minimal {lean}`G`. -/
 theorem two_mul_card_edgeFinset_le_cost {t : Perm α} (ht : t.IsSwap) (G : SimpleGraph V)
     [DecidableRel G.Adj] (hG : G.IsCutMinimal) (β : V → Perm α) :
     (2 * #G.edgeFinset : ℝ) ≤
@@ -145,9 +157,9 @@ theorem two_mul_card_edgeFinset_le_cost {t : Perm α} (ht : t.IsSwap) (G : Simpl
   refine le_trans ?_ (G.two_mul_card_symmDiff_le_sum_filter_lt_movedNorm_ite_isSwap ht β)
   exact_mod_cast Nat.mul_le_mul_left 2 ((isCutMinimal_iff_card_le_card_symmDiff G).mp hG _)
 
-/-- **Cut-minimality as a gauge distance.** For a transposition `t`, a graph `G` is cut-minimal
-exactly when the cochain equal to `t` on its edges has gauge distance `2 * #G.edgeFinset`, the cost
-of the trivial gauge. -/
+/-- *Cut-minimality as a gauge distance.* For a transposition {lean}`t`, a graph {lean}`G` is
+cut-minimal exactly when the cochain equal to {lean}`t` on its edges has gauge distance
+{lean}`2 * #G.edgeFinset`, the cost of the trivial gauge. -/
 theorem isCutMinimal_iff_gaugeDist_eq {t : Perm α} (ht : t.IsSwap) (G : SimpleGraph V)
     [DecidableRel G.Adj] :
     G.IsCutMinimal ↔
@@ -157,9 +169,10 @@ theorem isCutMinimal_iff_gaugeDist_eq {t : Perm α} (ht : t.IsSwap) (G : SimpleG
   simp only [cost_ofLt_ite_adj_eq_sum]
   exact (G.ciInf_sum_filter_lt_movedNorm_ite_isSwap_eq_two_mul_card_iff ht).symm
 
-/-- **Cut-minimal graphs bound the permutation constant.** For a cut-minimal graph `G` on `V` with
-at least one edge,
-`h1 (complete V) (movedNorm α) ≤ #G.oddTriangleFinset / #G.edgeFinset`. -/
+/-- *Cut-minimal graphs bound the permutation constant.* For a cut-minimal graph {lean}`G` on
+{lean}`V` with at least one edge,
+$`\operatorname{h1}(\operatorname{complete}(V), \operatorname{movedNorm}(\alpha)) \le \#\operatorname{oddTriangleFinset}(G) / \#\operatorname{edgeFinset}(G)`.
+-/
 theorem h1_complete_movedNorm_le_of_isCutMinimal (G : SimpleGraph V) [DecidableRel G.Adj]
     (hG : G.IsCutMinimal) (hE : 0 < #G.edgeFinset) :
     h1 (complete V) (Perm.movedNorm α) ≤ (#G.oddTriangleFinset : ℝ) / #G.edgeFinset := by
@@ -183,7 +196,7 @@ namespace TauCeti.Cochain
 
 variable {V K : Type*} [Group K] {X : TwoComplex V}
 
-/-- The support graph of a cochain: two vertices are adjacent when the cochain is not `1` on the
+/-- The support graph of a cochain: two vertices are adjacent when the cochain is not $`1` on the
 pair. -/
 def supportGraph (α : Cochain X K) : SimpleGraph V where
   Adj u v := α u v ≠ 1
@@ -198,8 +211,8 @@ instance [DecidableEq K] (α : Cochain X K) : DecidableRel α.supportGraph.Adj :
 
 variable [Fintype V] [LinearOrder V]
 
-/-- Every `Equiv.Perm (Fin 2)`-valued cochain on the complete complex is the transposition on the
-edges of its support graph and `1` elsewhere. -/
+/-- Every {lean}`Equiv.Perm (Fin 2)`-valued cochain on the complete complex is the transposition on
+the edges of its support graph and $`1` elsewhere. -/
 theorem eq_ofLt_ite_supportGraph (α : Cochain (complete V) (Perm (Fin 2))) :
     α = Cochain.ofLt (complete V) fun u v => if α.supportGraph.Adj u v then swap 0 1 else 1 := by
   refine ext_of_lt fun u v huv hadj => ?_
@@ -207,7 +220,7 @@ theorem eq_ofLt_ite_supportGraph (α : Cochain (complete V) (Perm (Fin 2))) :
   refine if_congr ?_ rfl rfl
   simp [SimpleGraph.fromRel_adj, huv.ne, α.apply_swap v u]
 
-/-- The defect of an `Equiv.Perm (Fin 2)`-valued cochain on the complete complex is twice the
+/-- The defect of an {lean}`Equiv.Perm (Fin 2)`-valued cochain on the complete complex is twice the
 number of triangles spanning an odd number of edges of its support graph. -/
 theorem defect_eq_two_mul_card_oddTriangleFinset (α : Cochain (complete V) (Perm (Fin 2))) :
     α.defect (Perm.movedNorm (Fin 2)) = 2 * #α.supportGraph.oddTriangleFinset := by
@@ -215,9 +228,9 @@ theorem defect_eq_two_mul_card_oddTriangleFinset (α : Cochain (complete V) (Per
   rw [SimpleGraph.defect_ofLt_ite_adj _ _ (swap_mul_self 0 1),
     Perm.IsSwap.movedNorm ⟨0, 1, by decide, rfl⟩]
 
-/-- The cost of a gauge `β` against an `Equiv.Perm (Fin 2)`-valued cochain on the complete complex
-is twice the number of pairs that are either edges of its support graph or cross the cut
-`(S, Sᶜ)` of the vertices where `β` is not `1`, but not both. -/
+/-- The cost of a gauge {lean}`β` against an {lean}`Equiv.Perm (Fin 2)`-valued cochain on the
+complete complex is twice the number of pairs that are either edges of its support graph or cross
+the cut $`(S, S^c)` of the vertices where {lean}`β` is not $`1`, but not both. -/
 theorem cost_eq_two_mul_card_symmDiff (α : Cochain (complete V) (Perm (Fin 2)))
     (β : V → Perm (Fin 2)) :
     α.cost (Perm.movedNorm (Fin 2)) β =
@@ -233,8 +246,8 @@ namespace SimpleGraph
 
 variable {V K : Type*} [Fintype V] [LinearOrder V] [Group K]
 
-/-- For `t ≠ 1`, the support graph of the cochain equal to `t` on the edges of `G` and `1` elsewhere
-is `G`. -/
+/-- For $`t \ne 1`, the support graph of the cochain equal to {lean}`t` on the edges of {lean}`G`
+and $`1` elsewhere is {lean}`G`. -/
 theorem supportGraph_ofLt_ite_adj (G : SimpleGraph V) [DecidableRel G.Adj] {t : K} (ht : t ≠ 1) :
     (Cochain.ofLt (complete V) fun u v => if G.Adj u v then t else 1).supportGraph = G := by
   ext u v

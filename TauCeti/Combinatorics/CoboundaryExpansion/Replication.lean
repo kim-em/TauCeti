@@ -7,37 +7,49 @@ module
 
 public import TauCeti.Combinatorics.CoboundaryExpansion.CheegerConstant
 public import TauCeti.Combinatorics.Optimization.Replication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced replication of cochains on the complete complex
 
-For a cochain `α` on the complete two-complex `complete V` and a finite type `ι`, the balanced
-replication `α.replicate ι` is the cochain on `complete (V ×ₗ ι)` that reads every pair of
-vertices through the cluster projection `x ↦ (ofLex x).1` (a special case of the pullback
-`Cochain.comapComplete`). Each vertex `i : V` becomes the cluster `{i} ×ₗ ι`, edges inside a
-cluster carry `α i i = 1`, and every edge from cluster `i` to cluster `j ≠ i` carries `α i j`.
+For a cochain $`\alpha` on the complete two-complex $`\operatorname{complete}(V)` and a finite type
+$`\iota`, the balanced replication {forward (full := TauCeti.Cochain.replicate)}`Cochain.replicate`
+of $`\alpha` along $`\iota` (written α.replicate ι) is the cochain on
+$`\operatorname{complete}(V \times_\ell \iota)` that reads every pair of vertices through the
+cluster projection $`x \mapsto (\operatorname{ofLex}(x))_1` (a special case of the pullback
+{name (full := TauCeti.Cochain.comapComplete)}`Cochain.comapComplete`). Each vertex $`i : V` becomes
+the cluster $`\{i\} \times_\ell \iota`, edges inside a cluster carry $`\alpha i i = 1`, and every
+edge from cluster $`i` to cluster $`j \ne i` carries $`\alpha i j`.
 
-With the lexicographic order on `V ×ₗ ι` and for every group norm `ℓ` (no conjugation invariance
-is needed):
+With the lexicographic order on {forward_lean}`V ×ₗ ι` and for every group norm $`\mathcal{l}` (no
+conjugation invariance is needed):
 
-* `Cochain.defect_replicate`: the defect is multiplied by `(Fintype.card ι) ^ 3`, because a
-  triangle meeting three clusters carries the holonomy of the underlying triangle, each triangle
-  of `complete V` has `(Fintype.card ι) ^ 3` lifts, and every other triangle has trivial holonomy;
-* `Cochain.gaugeDist_replicate`: the gauge distance is multiplied by `(Fintype.card ι) ^ 2`.
-  Copying a gauge across each cluster gives the upper bound. The lower bound averages over the
-  sections choosing one vertex in each cluster (`Finset.ciInf_add_sum_eq_card_sq_mul_ciInf_sum`),
-  without assuming that gauges are constant on clusters or that the infimum is attained;
-* `Cochain.cost_replicate_comp`: a gauge constant on each cluster has cost multiplied by
-  `(Fintype.card ι) ^ 2`;
-* `Cochain.defect_div_gaugeDist_replicate`: hence the expansion ratio is multiplied by
-  `Fintype.card ι`, and `TauCeti.h1_complete_lex_le_card_mul_div` bounds the Cheeger constant of
-  `complete (V ×ₗ ι)` by `Fintype.card ι` times the ratio of any cochain on `complete V` at
-  positive gauge distance.
+* {forward (full := TauCeti.Cochain.defect_replicate)}`Cochain.defect_replicate`: the defect is
+  multiplied by {forward_lean}`(Fintype.card ι) ^ 3`, because a triangle meeting three clusters
+  carries the holonomy of the underlying triangle, each triangle of $`\operatorname{complete}(V)`
+  has {forward_lean}`(Fintype.card ι) ^ 3` lifts, and every other triangle has trivial holonomy;
+* {forward (full := TauCeti.Cochain.gaugeDist_replicate)}`Cochain.gaugeDist_replicate`: the gauge
+  distance is multiplied by {forward_lean}`(Fintype.card ι) ^ 2`. Copying a gauge across each
+  cluster gives the upper bound. The lower bound averages over the sections choosing one vertex in
+  each cluster ({name}`Finset.ciInf_add_sum_eq_card_sq_mul_ciInf_sum`), without assuming that
+  gauges are constant on clusters or that the infimum is attained;
+* {forward (full := TauCeti.Cochain.cost_replicate_comp)}`Cochain.cost_replicate_comp`: a gauge
+  constant on each cluster has cost multiplied by {forward_lean}`(Fintype.card ι) ^ 2`;
+* {forward (full := TauCeti.Cochain.defect_div_gaugeDist_replicate)}`Cochain.defect_div_gaugeDist_replicate`:
+  hence the expansion ratio is multiplied by {forward_lean}`Fintype.card ι`, and
+  {forward}`TauCeti.h1_complete_lex_le_card_mul_div` bounds the Cheeger constant of
+  $`\operatorname{complete}(V \times_\ell \iota)` by {forward_lean}`Fintype.card ι` times the
+  ratio of any cochain on $`\operatorname{complete}(V)` at positive gauge distance.
 
-In particular, if `ι` is nonempty and a cochain on `complete V` at positive gauge distance has
-ratio `Fintype.card V / 3`, then its replication has positive gauge distance and ratio
-`Fintype.card (V ×ₗ ι) / 3`. When `ℓ` is moreover conjugation invariant, the star bound
-`TauCeti.card_div_three_le_h1` then shows that this value equals `h1 (complete (V ×ₗ ι)) ℓ`.
+In particular, if $`\iota` is nonempty and a cochain on $`\operatorname{complete}(V)` at positive
+gauge distance has ratio {forward_lean}`(Fintype.card V : ℝ) / 3`, then its replication has
+positive gauge distance and ratio {forward_lean}`(Fintype.card (V ×ₗ ι) : ℝ) / 3`. When
+$`\mathcal{l}` is moreover conjugation invariant, the star bound
+{name (scope := "TauCeti.Combinatorics.CoboundaryExpansion.StarBound")}`TauCeti.card_div_three_le_h1`
+then shows that this value equals
+$`\operatorname{h1}(\operatorname{complete}(V \times_\ell \iota), \ell)`.
 
 ## References
 
@@ -59,9 +71,9 @@ variable {V G : Type*} [Group G] [Fintype V]
 
 /-! ### The replicated cochain -/
 
-/-- The balanced replication of a cochain on `complete V` along a finite type `ι`: the pullback of
-`α` to `complete (V ×ₗ ι)` along the cluster projection `x ↦ (ofLex x).1`. Edges inside a cluster
-carry `1`. -/
+/-- The balanced replication of a cochain on {lean}`complete V` along a finite type {lean}`ι`: the
+pullback of {lean}`α` to {lean}`complete (V ×ₗ ι)` along the cluster projection
+$`x \mapsto (\operatorname{ofLex}(x))_1`. Edges inside a cluster carry $`1`. -/
 def replicate (α : Cochain (complete V) G) (ι : Type*) [Fintype ι] :
     Cochain (complete (V ×ₗ ι)) G :=
   α.comapComplete fun x => (ofLex x).1
@@ -102,8 +114,8 @@ projection. -/
     (α.replicate ι).holonomy x y z = α.holonomy (ofLex x).1 (ofLex y).1 (ofLex z).1 :=
   holonomy_comapComplete α _ x y z
 
-/-- With at least one vertex per cluster, the replication of `α` is a coboundary exactly when `α`
-is one. -/
+/-- With at least one vertex per cluster, the replication of {lean}`α` is a coboundary exactly when
+{lean}`α` is one. -/
 @[simp] theorem isCoboundary_replicate_iff [Nonempty ι] (α : Cochain (complete V) G) :
     (α.replicate ι).IsCoboundary ↔ α.IsCoboundary :=
   α.isCoboundary_comapComplete_iff fun i => ⟨toLex (i, Classical.arbitrary ι), rfl⟩
@@ -112,7 +124,8 @@ is one. -/
 
 variable [LinearOrder V] [LinearOrder ι]
 
-/-- Balanced replication multiplies the defect by `(Fintype.card ι) ^ 3`, for every group norm. -/
+/-- Balanced replication multiplies the defect by {lean}`(Fintype.card ι) ^ 3`, for every group
+norm. -/
 @[simp] theorem defect_replicate (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     (α.replicate ι).defect ℓ = (Fintype.card ι : ℝ) ^ 3 * α.defect ℓ := by
   rw [defect_complete, defect_complete]
@@ -122,8 +135,8 @@ variable [LinearOrder V] [LinearOrder ι]
 
 /-! ### Gauge distance -/
 
-/-- Balanced replication multiplies the gauge distance by `(Fintype.card ι) ^ 2`, for every group
-norm, even when no optimal gauge exists. -/
+/-- Balanced replication multiplies the gauge distance by {lean}`(Fintype.card ι) ^ 2`, for every
+group norm, even when no optimal gauge exists. -/
 @[simp] theorem gaugeDist_replicate (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     (α.replicate ι).gaugeDist ℓ = (Fintype.card ι : ℝ) ^ 2 * α.gaugeDist ℓ := by
   set E : Finset (V × V) := {p : V × V | p.1 < p.2}
@@ -144,9 +157,9 @@ norm, even when no optimal gauge exists. -/
       (fun e g h => ℓ (g⁻¹ * α e.1 e.2 * h)) c hc hc_const, gaugeDist_def]
   simp_rw [cost_complete, E]
 
-/-- A gauge pulled back along the cluster projection has cost multiplied by `(Fintype.card ι) ^ 2`:
-edges inside a cluster carry `1`, and each base edge is copied once for every pair of cluster
-points. -/
+/-- A gauge pulled back along the cluster projection has cost multiplied by
+{lean}`(Fintype.card ι) ^ 2`: edges inside a cluster carry $`1`, and each base edge is copied once
+for every pair of cluster points. -/
 theorem cost_replicate_comp (ℓ : GroupNorm G) (α : Cochain (complete V) G) (β : V → G) :
     (α.replicate ι).cost ℓ (β ∘ fun x => (ofLex x).1) =
       (Fintype.card ι : ℝ) ^ 2 * α.cost ℓ β := by
@@ -156,8 +169,9 @@ theorem cost_replicate_comp (ℓ : GroupNorm G) (α : Cochain (complete V) G) (�
     nsmul_eq_mul, ← Finset.mul_sum]
   rw [← mul_assoc, ← pow_two]
 
-/-- Balanced replication multiplies the expansion ratio `defect / gaugeDist` by `Fintype.card ι`.
-No hypothesis is needed: when `ι` is empty or `α` has gauge distance zero, both sides vanish. -/
+/-- Balanced replication multiplies the expansion ratio {name}`defect` / {name}`gaugeDist` by
+{lean}`Fintype.card ι`. No hypothesis is needed: when {lean}`ι` is empty or {lean}`α` has gauge
+distance zero, both sides vanish. -/
 theorem defect_div_gaugeDist_replicate (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     (α.replicate ι).defect ℓ / (α.replicate ι).gaugeDist ℓ =
       Fintype.card ι * (α.defect ℓ / α.gaugeDist ℓ) := by
@@ -166,8 +180,8 @@ theorem defect_div_gaugeDist_replicate (ℓ : GroupNorm G) (α : Cochain (comple
   · simp [h]
   · rw [mul_div_mul_comm, pow_succ, mul_div_cancel_left₀ _ (pow_ne_zero 2 h)]
 
-/-- The replication of `α` has positive gauge distance exactly when `ι` is nonempty and `α` has
-positive gauge distance. -/
+/-- The replication of {lean}`α` has positive gauge distance exactly when {lean}`ι` is nonempty and
+{lean}`α` has positive gauge distance. -/
 theorem gaugeDist_replicate_pos_iff (ℓ : GroupNorm G) (α : Cochain (complete V) G) :
     0 < (α.replicate ι).gaugeDist ℓ ↔ Nonempty ι ∧ 0 < α.gaugeDist ℓ := by
   rw [gaugeDist_replicate, ← Fintype.card_pos_iff]
@@ -181,8 +195,9 @@ theorem gaugeDist_replicate_pos_iff (ℓ : GroupNorm G) (α : Cochain (complete 
 
 end Cochain
 
-/-- Replicating any cochain at positive gauge distance on `complete V` along a finite type `ι`
-bounds the Cheeger constant of `complete (V ×ₗ ι)` by `Fintype.card ι` times its expansion ratio. -/
+/-- Replicating any cochain at positive gauge distance on {lean}`complete V` along a finite type
+{lean}`ι` bounds the Cheeger constant of {lean}`complete (V ×ₗ ι)` by {lean}`Fintype.card ι` times
+its expansion ratio. -/
 theorem h1_complete_lex_le_card_mul_div {V ι G : Type*} [Group G] [Fintype V] [LinearOrder V]
     [Fintype ι] [LinearOrder ι] {ℓ : GroupNorm G} {α : Cochain (complete V) G}
     (hα : 0 < α.gaugeDist ℓ) :

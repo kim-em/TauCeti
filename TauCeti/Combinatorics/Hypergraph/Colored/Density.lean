@@ -12,51 +12,58 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative color densities and their stability under edits
 
-For a coloring `H` of the unordered triples of `V`, the relative density `H.relDensityOn c supp`
-of a color `c` over a finite support of injective triples is the fraction of the supported
-triples whose underlying unordered triple has color `c`. Colors are read through the underlying
-unordered triple, while the normalization counts the supported ordered injections, so a triple
-contributes once for each of its supported orderings, both to the count and to the normalization.
-The relative density is `0` on the empty support.
+For a coloring $`H` of the unordered triples of $`V`, the relative density
+$`\operatorname{relDensityOn}(H, c, \operatorname{supp})` of a color $`c` over a finite support of
+injective triples is the fraction of the supported triples whose underlying unordered triple has
+color $`c`. Colors are read through the underlying unordered triple, while the normalization counts
+the supported ordered injections, so a triple contributes once for each of its supported orderings,
+both to the count and to the normalization. The relative density is $`0` on the empty support.
 
-Relative densities lie between `0` and `1`, and on a nonempty support the densities of all colors
-sum to one. Splitting a color by a labelling of the triples splits its density: the densities of
-the split colors `(c, i)` sum to the density of `c`, and each lies within `b` of a `1 / |ι|` share
-of it once the count discrepancy `splitDiscrepancy` is at most `b` times the support size.
-Recoloring changes `relDensityOn`,
-multiplied by the support size, by at most the number of supported edited triples `editedOn`,
-defined in `TauCeti.Combinatorics.Hypergraph.Colored.EditDiscrepancy`.
+Relative densities lie between $`0` and $`1`, and on a nonempty support the densities of all colors
+sum to one. Splitting a color by a labelling of the triples splits its density: the densities of the
+split colors $`(c, i)` sum to the density of $`c`, and each lies within $`b` of a $`1 / |\iota|`
+share of it once the count discrepancy
+{forward (full := TauCeti.Colored3Graph.splitDiscrepancy)}`splitDiscrepancy` is at most $`b` times
+the support size. Recoloring changes
+{forward (full := TauCeti.Colored3Graph.relDensityOn)}`relDensityOn`, multiplied by the support
+size, by at most the number of supported edited triples
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Colored.EditDiscrepancy")}`TauCeti.Colored3Graph.editedOn`,
+defined in {module}`TauCeti.Combinatorics.Hypergraph.Colored.EditDiscrepancy`.
 
 ## Main definitions
 
-* `TauCeti.Colored3Graph.relDensityOn`: the relative density of a color over a support.
-* `TauCeti.Colored3Graph.splitDiscrepancy`: the count of a split color on a support minus a
-  `1 / |ι|` share of the count of its parent color.
+* {forward}`TauCeti.Colored3Graph.relDensityOn`: the relative density of a color over a support.
+* {forward}`TauCeti.Colored3Graph.splitDiscrepancy`: the count of a split color on a support minus a
+  $`1 / |\iota|` share of the count of its parent color.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_le_one`: the relative density on any support
-  differs from any target in `[0, 1]` by at most one.
-* `TauCeti.Colored3Graph.sum_relDensityOn`: on a nonempty support the densities sum to one.
-* `TauCeti.Colored3Graph.sum_relDensityOn_split`: the split densities of a color sum to its
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_le_one`: the relative density on any support
+  differs from any target in $`[0, 1]` by at most one.
+* {forward}`TauCeti.Colored3Graph.sum_relDensityOn`: on a nonempty support the densities sum to one.
+* {forward}`TauCeti.Colored3Graph.sum_relDensityOn_split`: the split densities of a color sum to its
   density.
-* `TauCeti.Colored3Graph.abs_relDensityOn_split_sub_le`: a small count discrepancy of a split
-  color gives a small density discrepancy.
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_card_editedOn`: the count-scaled
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_split_sub_le`: a small count discrepancy of a
+  split color gives a small density discrepancy.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le_card_editedOn`: the count-scaled
   density change is bounded by the supported edit count.
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_le_div_of_card_editedOn_le`: an `η`-fraction
-  of edits on a support changes density on an `ε`-fraction subsupport by at most `η / ε`.
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_le_div_of_card_sdiff_le`: removing few triples
-  from a support changes the density of every color by little.
-* `TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le` and
-  `TauCeti.Colored3Graph.sum_abs_relDensityOn_sub_mul_card_le`: count-scaled single-color and
-  palette-summed density bounds between any two supports, independent of the palette size.
-* `TauCeti.Colored3Graph.sum_card_mul_sq_relDensityOn_sub_le`: palette-independent perturbation
-  bound for support-weighted sums of squared relative densities.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_le_div_of_card_editedOn_le`: an
+  $`\eta`-fraction of edits on a support changes density on an $`\varepsilon`-fraction subsupport by
+  at most $`\eta / \varepsilon`.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_le_div_of_card_sdiff_le`: removing few
+  triples from a support changes the density of every color by little.
+* {forward}`TauCeti.Colored3Graph.abs_relDensityOn_sub_mul_card_le` and
+  {forward}`TauCeti.Colored3Graph.sum_abs_relDensityOn_sub_mul_card_le`: count-scaled single-color
+  and palette-summed density bounds between any two supports, independent of the palette size.
+* {forward}`TauCeti.Colored3Graph.sum_card_mul_sq_relDensityOn_sub_le`: palette-independent
+  perturbation bound for support-weighted sums of squared relative densities.
 -/
 
 public section
@@ -69,14 +76,14 @@ namespace Colored3Graph
 
 variable {κ V : Type*} [DecidableEq κ]
 
-/-- The relative density of the color `c` over a finite support of injective triples: the fraction
-of supported triples whose underlying unordered triple has color `c`. It is `0` on the empty
-support. -/
+/-- The relative density of the color {lean}`c` over a finite support of injective triples: the
+fraction of supported triples whose underlying unordered triple has color {lean}`c`. It is $`0` on
+the empty support. -/
 def relDensityOn (H : Colored3Graph κ V) (c : κ)
     (supp : Finset {x : Fin 3 → V // Function.Injective x}) : ℚ :=
   #{x ∈ supp | H.color (Set.powersetCard.ofFinEmb 3 V ⟨x.val, x.property⟩) = c} / #supp
 
-/-- The relative density counts supported triples whose underlying triple has color `c`. -/
+/-- The relative density counts supported triples whose underlying triple has color {lean}`c`. -/
 theorem relDensityOn_def (H : Colored3Graph κ V) (c : κ)
     (supp : Finset {x : Fin 3 → V // Function.Injective x}) :
     H.relDensityOn c supp =
@@ -110,8 +117,9 @@ theorem abs_relDensityOn_sub_mul_card_le_card_editedOn (H H' : Colored3Graph κ 
   · simp [h]
   · split_ifs <;> simp
 
-/-- Recoloring at most an `η`-fraction of `B` changes the density on any subsupport `A`
-carrying at least an `ε`-fraction of `B` by at most `η / ε`. Empty supports are allowed. -/
+/-- Recoloring at most an {lean}`η`-fraction of {lean}`B` changes the density on any subsupport
+{lean}`A` carrying at least an {lean}`ε`-fraction of {lean}`B` by at most $`\eta / \varepsilon`.
+Empty supports are allowed. -/
 theorem abs_relDensityOn_sub_le_div_of_card_editedOn_le (H H' : Colored3Graph κ V) (c : κ)
     {A B : Finset {x : Fin 3 → V // Function.Injective x}} {ε η : ℝ}
     (hAB : A ⊆ B) (hε : 0 < ε) (hη : 0 ≤ η) (hsize : ε * #B ≤ #A)
@@ -146,8 +154,8 @@ theorem relDensityOn_le_one (H : Colored3Graph κ V) (c : κ)
   rw [relDensityOn_def]
   exact div_le_one_of_le₀ (mod_cast card_filter_le _ _) (by positivity)
 
-/-- The relative density of `H` on any set of triples differs from any real target in `[0, 1]` by
-at most one. -/
+/-- The relative density of {lean}`H` on any set of triples differs from any real target in
+$`[0, 1]` by at most one. -/
 theorem abs_relDensityOn_sub_le_one (H : Colored3Graph κ V) (c : κ)
     (supp : Finset {x : Fin 3 → V // Function.Injective x}) {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) :
     |(H.relDensityOn c supp : ℝ) - a| ≤ 1 :=
@@ -159,7 +167,8 @@ section Subset
 variable [DecidableEq V]
 
 /-- Decompose the count-scaled difference of a color density between any two supports into the
-triples added to `W \ U` and those removed from `U \ W`, valid also on empty supports. -/
+triples added to {lean}`W \ U` and those removed from {lean}`U \ W`, valid also on empty supports.
+-/
 private theorem relDensityOn_sub_mul_card_eq_sdiff (H : Colored3Graph κ V) (c : κ)
     (W U : Finset {x : Fin 3 → V // Function.Injective x}) :
     (H.relDensityOn c W - H.relDensityOn c U) * #W =
@@ -193,9 +202,9 @@ private theorem relDensityOn_sub_mul_card_eq_sdiff (H : Colored3Graph κ V) (c :
   dsimp only [P] at hcol
   linarith
 
-/-- For any two supports `W` and `U`, the count-scaled density difference on `W` is bounded by
-`#(W \ U) + #(U \ W)`. Empty supports are allowed, and no containment or finite palette is
-required. -/
+/-- For any two supports {lean}`W` and {lean}`U`, the count-scaled density difference on {lean}`W`
+is bounded by {lean}`#(W \ U) + #(U \ W)`. Empty supports are allowed, and no containment or finite
+palette is required. -/
 theorem abs_relDensityOn_sub_mul_card_le (H : Colored3Graph κ V) (c : κ)
     (W U : Finset {x : Fin 3 → V // Function.Injective x}) :
     |H.relDensityOn c W - H.relDensityOn c U| * #W ≤ (#(W \ U) + #(U \ W) : ℚ) := by
@@ -226,8 +235,8 @@ theorem abs_relDensityOn_sub_mul_card_le_card_sdiff (H : Colored3Graph κ V) (c 
     |H.relDensityOn c B - H.relDensityOn c A| * #B ≤ (#(B \ A) : ℚ) := by
   simpa [sdiff_eq_empty_iff_subset.2 hAB] using H.abs_relDensityOn_sub_mul_card_le c B A
 
-/-- If at most `η N` triples are removed from a support `B` with `ε N ≤ #B`, the density of every
-color changes by at most `η / ε`. Empty supports are allowed. -/
+/-- If at most $`\eta N` triples are removed from a support {lean}`B` with {lean}`ε * N ≤ #B`, the
+density of every color changes by at most $`\eta / \varepsilon`. Empty supports are allowed. -/
 theorem abs_relDensityOn_sub_le_div_of_card_sdiff_le (H : Colored3Graph κ V) (c : κ)
     {A B : Finset {x : Fin 3 → V // Function.Injective x}} {N ε η : ℝ} (hAB : A ⊆ B)
     (hε : 0 < ε) (hη : 0 ≤ η) (hsize : ε * N ≤ #B) (hsdiff : (#(B \ A) : ℝ) ≤ η * N) :
@@ -244,7 +253,7 @@ theorem abs_relDensityOn_sub_le_div_of_card_sdiff_le (H : Colored3Graph κ V) (c
 
 end Subset
 
-/-- Every relative density over the empty support is `0`. -/
+/-- Every relative density over the empty support is $`0`. -/
 @[simp]
 theorem relDensityOn_empty (H : Colored3Graph κ V) (c : κ) : H.relDensityOn c ∅ = 0 := by
   simp [relDensityOn_def]
@@ -262,7 +271,7 @@ theorem relDensityOn_const_of_ne {c₀ c : κ} (h : c₀ ≠ c)
     (const c₀ : Colored3Graph κ V).relDensityOn c supp = 0 := by
   simp [relDensityOn_def, h]
 
-/-- **The relative densities of all colors sum to one** on a nonempty support. -/
+/-- *The relative densities of all colors sum to one* on a nonempty support. -/
 theorem sum_relDensityOn [Fintype κ] (H : Colored3Graph κ V)
     {supp : Finset {x : Fin 3 → V // Function.Injective x}} (h : supp.Nonempty) :
     ∑ c, H.relDensityOn c supp = 1 := by
@@ -291,9 +300,9 @@ section Perturbation
 
 variable [DecidableEq V]
 
-/-- **Total-variation support stability.** Summing the count-scaled density differences between
-`W` and `U` over all colors gives at most `2 (#(W \ U) + #(U \ W))`, with no factor depending on
-the size of the palette. -/
+/-- *Total-variation support stability.* Summing the count-scaled density differences between
+{lean}`W` and {lean}`U` over all colors gives at most {lean}`2 * (#(W \ U) + #(U \ W))`, with no
+factor depending on the size of the palette. -/
 theorem sum_abs_relDensityOn_sub_mul_card_le [Fintype κ] (H : Colored3Graph κ V)
     (W U : Finset {x : Fin 3 → V // Function.Injective x}) :
     (∑ c, |H.relDensityOn c W - H.relDensityOn c U|) * #W ≤
@@ -324,8 +333,8 @@ theorem sum_abs_relDensityOn_sub_mul_card_le [Fintype κ] (H : Colored3Graph κ 
   simp only [sum_add_distrib, ← sum_mul, hfib] at hsum
   linarith
 
-/-- Algebraic identity comparing the support-weighted squared density on `U` with that on a subset
-`I ⊆ U`, valid also when either set is empty. -/
+/-- Algebraic identity comparing the support-weighted squared density on {lean}`U` with that on a
+subset $`I \subseteq U`, valid also when either set is empty. -/
 private theorem card_mul_sq_relDensityOn_sub_of_subset (H : Colored3Graph κ V) (c : κ)
     {I U : Finset {x : Fin 3 → V // Function.Injective x}} (hIU : I ⊆ U) :
     (#U : ℚ) * H.relDensityOn c U ^ 2 - #I * H.relDensityOn c I ^ 2 =
@@ -355,8 +364,8 @@ private theorem card_mul_sq_relDensityOn_sub_of_subset (H : Colored3Graph κ V) 
           p * q * (#U - (#(U \ I) + #I)) := by ring
     _ = (p + q) * nD - #(U \ I) * p * q := by rw [hU, hI, hcard]; ring
 
-/-- Shrinking a support `U` to `I ⊆ U` increases the sum over colors of `#I * d(c | I)²` beyond
-`#U * d(c | U)²` by at most `#(U \ I)`. -/
+/-- Shrinking a support {lean}`U` to $`I \subseteq U` increases the sum over colors of
+$`\#I \cdot d(c \mid I)^2` beyond $`\#U \cdot d(c \mid U)^2` by at most {lean}`#(U \ I)`. -/
 private theorem neg_card_sdiff_le_sum_card_mul_sq_relDensityOn_sub [Fintype κ]
     (H : Colored3Graph κ V)
     {I U : Finset {x : Fin 3 → V // Function.Injective x}} (hIU : I ⊆ U) :
@@ -380,8 +389,8 @@ private theorem neg_card_sdiff_le_sum_card_mul_sq_relDensityOn_sub [Fintype κ]
     mul_le_of_le_one_right (Nat.cast_nonneg _) (H.sum_relDensityOn_le_one U)
   linarith
 
-/-- Shrinking a support `U` to `I ⊆ U` decreases the sum over colors of `#U * d(c | U)²` by at
-most `2 #(U \ I)`, independently of the palette size. -/
+/-- Shrinking a support {lean}`U` to $`I \subseteq U` decreases the sum over colors of
+$`\#U \cdot d(c \mid U)^2` by at most {lean}`2 * #(U \ I)`, independently of the palette size. -/
 private theorem sum_card_mul_sq_relDensityOn_sub_le_two_mul_card_sdiff [Fintype κ]
     (H : Colored3Graph κ V)
     {I U : Finset {x : Fin 3 → V // Function.Injective x}} (hIU : I ⊆ U) :
@@ -408,10 +417,10 @@ private theorem sum_card_mul_sq_relDensityOn_sub_le_two_mul_card_sdiff [Fintype 
   rw [← mul_sum, hfib] at hsum
   exact hsum
 
-/-- **Squared-density support perturbation.** Between any two supports `W` and `U`, the difference
-of the support-weighted sums of squared color densities is bounded by `2 #(W \ U) + #(U \ W)`,
-with no factor depending on the size of the palette. Swapping `W` and `U` gives the corresponding
-lower bound. -/
+/-- *Squared-density support perturbation.* Between any two supports {lean}`W` and {lean}`U`, the
+difference of the support-weighted sums of squared color densities is bounded by
+{lean}`2 * #(W \ U) + #(U \ W)`, with no factor depending on the size of the palette. Swapping
+{lean}`W` and {lean}`U` gives the corresponding lower bound. -/
 theorem sum_card_mul_sq_relDensityOn_sub_le [Fintype κ] (H : Colored3Graph κ V)
     (W U : Finset {x : Fin 3 → V // Function.Injective x}) :
     ∑ c, (#W : ℚ) * H.relDensityOn c W ^ 2 - ∑ c, (#U : ℚ) * H.relDensityOn c U ^ 2 ≤
@@ -426,7 +435,8 @@ theorem sum_card_mul_sq_relDensityOn_sub_le [Fintype κ] (H : Colored3Graph κ V
 
 end Perturbation
 
-/-- Merging the split colors `(c, i)` over all labels `i` recovers the relative density of `c`. -/
+/-- Merging the split colors $`(c, i)` over all labels $`i` recovers the relative density of
+{lean}`c`. -/
 theorem sum_relDensityOn_split {ι : Type*} [Fintype ι] [DecidableEq ι] (H : Colored3Graph κ V)
     (f : Set.powersetCard V 3 → ι) (c : κ)
     (supp : Finset {x : Fin 3 → V // Function.Injective x}) :
@@ -442,9 +452,9 @@ section Split
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The count discrepancy of the split color `(c, i)` on a set `s` of injective triples: the
-number of triples of `s` of split color `(c, i)` minus a `1 / |ι|` share of the number of triples
-of color `c`. -/
+/-- The count discrepancy of the split color $`(c, i)` on a set {lean}`s` of injective triples: the
+number of triples of {lean}`s` of split color $`(c, i)` minus a $`1 / |\iota|` share of the number
+of triples of color {lean}`c`. -/
 noncomputable def splitDiscrepancy (H : Colored3Graph κ V) (f : Set.powersetCard V 3 → ι) (c : κ)
     (i : ι) (s : Finset {x : Fin 3 → V // Function.Injective x}) : ℝ :=
   #{x ∈ s | (H.split f).color (Set.powersetCard.ofFinEmb 3 V ⟨x.val, x.property⟩) = (c, i)} -

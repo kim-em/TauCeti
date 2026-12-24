@@ -13,40 +13,48 @@ public import TauCeti.Combinatorics.Hypergraph.Polyad.Density
 import Mathlib.Algebra.Group.Action.Basic
 import Mathlib.Tactic.FinCases
 import TauCeti.Logic.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting the roles of a triadic polyad
 
-An unordered triple of vertices has six injective orderings `Fin 3 → V`, related by precomposition
-with permutations `σ : Equiv.Perm (Fin 3)`. When those orderings are classified by polyads over a
-lower skeleton `S`, precomposing a triple `x` with `σ` permutes the three vertex cells of
-`Polyad3.ofTriple S x` and re-orients its three pair colors using the palette reversal
-`S.pairColors.rev` whenever `σ` reverses a canonically oriented role pair.
+An unordered triple of vertices has six injective orderings {forward_lean}`Fin 3 → V`, related by
+precomposition with permutations `σ : Equiv.Perm (Fin 3)`. When those orderings are classified by
+polyads over a lower skeleton $`S`, precomposing a triple $`x` with $`\sigma` permutes the three
+vertex cells of `Polyad3.ofTriple S x` and re-orients its three pair colors using the palette
+reversal `S.pairColors.rev` whenever $`\sigma` reverses a canonically oriented role pair.
 
 This file packages that right action as `Polyad3.perm P σ` (together with the induced left
 `MulAction (Equiv.Perm (Fin 3))ᵐᵒᵖ (Polyad3 S)` instance), mediated by the role-indexed accessors
-`Polyad3.cell` and `Polyad3.colorAt`. These identities let random recolorings of unordered triples
-be chosen once per `Equiv.Perm (Fin 3)`-orbit of fine polyads while simultaneously controlling
-subpolyad counts on all six role orientations.
+{forward (full := TauCeti.Polyad3.cell)}`Polyad3.cell` and
+{forward (full := TauCeti.Polyad3.colorAt)}`Polyad3.colorAt`. These identities let random
+recolorings of unordered triples be chosen once per {lean}`Equiv.Perm (Fin 3)`-orbit of fine polyads
+while simultaneously controlling subpolyad counts on all six role orientations.
 
 ## Main definitions
 
-* `TauCeti.Polyad3.cell`: the vertex cell of a polyad at role `i : Fin 3`.
-* `TauCeti.Polyad3.colorAt`: the directed pair color of a polyad on distinct roles `(i, j)`.
-* `TauCeti.Polyad3.perm`: right action of `Equiv.Perm (Fin 3)` permuting the roles of a polyad.
-* `TauCeti.Polyad3.permEquiv`: role permutation by `σ` as an equivalence on `Polyad3 S`.
+* {forward}`TauCeti.Polyad3.cell`: the vertex cell of a polyad at role `i : Fin 3`.
+* {forward}`TauCeti.Polyad3.colorAt`: the directed pair color of a polyad on distinct roles
+  $`(i, j)`.
+* {forward}`TauCeti.Polyad3.perm`: right action of {lean}`Equiv.Perm (Fin 3)` permuting the roles of
+  a polyad.
+* {forward}`TauCeti.Polyad3.permEquiv`: role permutation by $`\sigma` as an equivalence on
+  `Polyad3 S`.
 
 ## Main results
 
-* `TauCeti.Polyad3.ofTriple_comp_perm`: precomposing an injective triple by `σ` permutes its
-  polyad by `σ`.
-* `TauCeti.Polyad3.card_support_perm`: role permutation preserves `#P.support`.
-* `TauCeti.Polyad3.map_perm`, `TauCeti.Polyad3.coarsen_perm`: role permutation commutes with
-  reversal-compatible polyad maps and coarsenings.
-* `TauCeti.Polyad3.coarsen_perm_of_support_nonempty`: on any fine polyad with nonempty support,
-  role permutation commutes with coarsening along any pair-color projection recovering the coarse
-  pair coloring.
-* `TauCeti.Colored3Graph.relativeDensity_perm`: role permutation preserves `H.relativeDensity c P`.
+* {forward}`TauCeti.Polyad3.ofTriple_comp_perm`: precomposing an injective triple by $`\sigma`
+  permutes its polyad by $`\sigma`.
+* {forward}`TauCeti.Polyad3.card_support_perm`: role permutation preserves `#P.support`.
+* {forward}`TauCeti.Polyad3.map_perm`, {forward}`TauCeti.Polyad3.coarsen_perm`: role permutation
+  commutes with reversal-compatible polyad maps and coarsenings.
+* {forward}`TauCeti.Polyad3.coarsen_perm_of_support_nonempty`: on any fine polyad with nonempty
+  support, role permutation commutes with coarsening along any pair-color projection recovering the
+  coarse pair coloring.
+* {forward}`TauCeti.Colored3Graph.relativeDensity_perm`: role permutation preserves
+  `H.relativeDensity c P`.
 -/
 
 public section
@@ -59,7 +67,7 @@ namespace Polyad3
 
 variable {κ V : Type*} [Fintype V] [DecidableEq V] {S : PairSkeleton3 κ V}
 
-/-- The vertex cell of `P` at role `i : Fin 3`. -/
+/-- The vertex cell of {lean}`P` at role `i : Fin 3`. -/
 def cell (P : Polyad3 S) : Fin 3 → Finset V :=
   ![P.c₀, P.c₁, P.c₂]
 
@@ -79,8 +87,8 @@ theorem cell_mem_parts (P : Polyad3 S) (i : Fin 3) : P.cell i ∈ S.vertexPart.p
   · exact P.hc₁
   · exact P.hc₂
 
-/-- The pair color prescribed by `P` on the distinct roles `(i, j)`, using palette reversal when
-`j < i`. -/
+/-- The pair color prescribed by {lean}`P` on the distinct roles $`(i, j)`, using palette reversal
+when $`j < i`. -/
 def colorAt (P : Polyad3 S) : (i j : Fin 3) → i ≠ j → κ
   | ⟨0, _⟩, ⟨1, _⟩, _ => P.color₀₁
   | ⟨0, _⟩, ⟨2, _⟩, _ => P.color₀₂
@@ -119,7 +127,7 @@ theorem colorAt_two_one (P : Polyad3 S) (h : (2 : Fin 3) ≠ 1) :
     P.colorAt 2 1 h = S.pairColors.rev P.color₁₂ :=
   (rfl)
 
-/-- Exchanging the two roles applies palette reversal to `colorAt`. -/
+/-- Exchanging the two roles applies palette reversal to {name}`colorAt`. -/
 theorem colorAt_swap (P : Polyad3 S) {i j : Fin 3} (hij : i ≠ j) :
     P.colorAt j i hij.symm = S.pairColors.rev (P.colorAt i j hij) := by
   fin_cases i <;> fin_cases j <;> dsimp at hij ⊢ <;>
@@ -154,7 +162,7 @@ theorem ofTriple_colorAt (x : {x : Fin 3 → V // Function.Injective x}) {i j : 
     exact congrArg S.pairColors.color (Subtype.ext (by simp))
   · exact absurd rfl hij
 
-/-- Permute the three roles of a polyad along `σ : Equiv.Perm (Fin 3)`. -/
+/-- Permute the three roles of a polyad along {lean}`σ : Equiv.Perm (Fin 3)`. -/
 def perm (P : Polyad3 S) (σ : Equiv.Perm (Fin 3)) : Polyad3 S :=
   ofData (P.cell (σ 0)) (P.cell (σ 1)) (P.cell (σ 2))
     (P.cell_mem_parts (σ 0)) (P.cell_mem_parts (σ 1)) (P.cell_mem_parts (σ 2))
@@ -212,18 +220,19 @@ theorem perm_colorAt (P : Polyad3 S) (σ : Equiv.Perm (Fin 3)) {i j : Fin 3} (hi
 theorem perm_one (P : Polyad3 S) : P.perm 1 = P :=
   ext_cell_colorAt (fun i ↦ by simp) (fun i j hij ↦ by simp)
 
-/-- Role permutation is a right action of `Equiv.Perm (Fin 3)` on `Polyad3 S`. -/
+/-- Role permutation is a right action of {lean}`Equiv.Perm (Fin 3)` on {lean}`Polyad3 S`. -/
 theorem perm_perm (P : Polyad3 S) (σ τ : Equiv.Perm (Fin 3)) :
     (P.perm σ).perm τ = P.perm (σ * τ) :=
   ext_cell_colorAt (fun i ↦ by simp) (fun i j hij ↦ by simp)
 
-/-- The right role-permutation action packaged as a left action of `(Equiv.Perm (Fin 3))ᵐᵒᵖ`. -/
+/-- The right role-permutation action packaged as a left action of {lean}`(Equiv.Perm (Fin 3))ᵐᵒᵖ`.
+-/
 instance : MulAction (Equiv.Perm (Fin 3))ᵐᵒᵖ (Polyad3 S) where
   smul g P := P.perm g.unop
   one_smul P := P.perm_one
   mul_smul g h P := (P.perm_perm h.unop g.unop).symm
 
-/-- Scalar multiplication by `MulOpposite.op σ` is role permutation by `σ`. -/
+/-- Scalar multiplication by {lean}`MulOpposite.op σ` is role permutation by {lean}`σ`. -/
 @[simp]
 theorem op_smul_eq_perm (σ : Equiv.Perm (Fin 3)) (P : Polyad3 S) :
     MulOpposite.op σ • P = P.perm σ :=
@@ -237,7 +246,7 @@ theorem perm_perm_inv (P : Polyad3 S) (σ : Equiv.Perm (Fin 3)) : (P.perm σ).pe
 theorem perm_inv_perm (P : Polyad3 S) (σ : Equiv.Perm (Fin 3)) : (P.perm σ⁻¹).perm σ = P := by
   simpa [← MulOpposite.op_inv] using smul_inv_smul (MulOpposite.op σ) P
 
-/-- Permuting the three roles by `σ` is an equivalence on `Polyad3 S`. -/
+/-- Permuting the three roles by {lean}`σ` is an equivalence on {lean}`Polyad3 S`. -/
 def permEquiv (σ : Equiv.Perm (Fin 3)) : Polyad3 S ≃ Polyad3 S :=
   MulAction.toPerm (MulOpposite.op σ)
 
@@ -251,12 +260,12 @@ theorem permEquiv_symm (σ : Equiv.Perm (Fin 3)) :
     (permEquiv (S := S) σ).symm = permEquiv σ⁻¹ :=
   Equiv.ext fun P ↦ by simp [permEquiv, ← MulOpposite.op_inv]
 
-/-- Role permutation by a fixed `σ` is injective on polyads. -/
+/-- Role permutation by a fixed {lean}`σ` is injective on polyads. -/
 theorem perm_injective (σ : Equiv.Perm (Fin 3)) :
     Function.Injective fun P : Polyad3 S ↦ P.perm σ :=
   MulAction.injective (MulOpposite.op σ)
 
-/-- Precomposing an injective triple with `σ` permutes its polyad by `σ`. -/
+/-- Precomposing an injective triple with {lean}`σ` permutes its polyad by {lean}`σ`. -/
 theorem ofTriple_comp_perm (x : {x : Fin 3 → V // Function.Injective x})
     (σ : Equiv.Perm (Fin 3)) :
     ofTriple S ⟨x.val ∘ σ, x.property.comp σ.injective⟩ = (ofTriple S x).perm σ :=
@@ -264,15 +273,16 @@ theorem ofTriple_comp_perm (x : {x : Fin 3 → V // Function.Injective x})
     simp only [ofTriple_colorAt, perm_colorAt]
     exact congrArg S.pairColors.color (Subtype.ext (by simp))
 
-/-- Precomposing `x` with `σ` lands in `(P.perm σ).support` if and only if `x ∈ P.support`. -/
+/-- Precomposing {lean}`x` with {lean}`σ` lands in {lean}`(P.perm σ).support` if and only if
+{lean}`x ∈ P.support`. -/
 theorem comp_mem_support_perm (P : Polyad3 S) (σ : Equiv.Perm (Fin 3))
     (x : {x : Fin 3 → V // Function.Injective x}) :
     ⟨x.val ∘ σ, x.property.comp σ.injective⟩ ∈ (P.perm σ).support ↔ x ∈ P.support := by
   rw [mem_support_iff_eq_ofTriple, ofTriple_comp_perm, (perm_injective σ).eq_iff,
     ← mem_support_iff_eq_ofTriple]
 
-/-- Membership in `(P.perm σ).support` is membership in `P.support` after precomposing with
-`σ⁻¹`. -/
+/-- Membership in {lean}`(P.perm σ).support` is membership in {lean}`P.support` after precomposing
+with $`\sigma^{-1}`. -/
 theorem mem_support_perm (P : Polyad3 S) (σ : Equiv.Perm (Fin 3))
     (x : {x : Fin 3 → V // Function.Injective x}) :
     x ∈ (P.perm σ).support ↔ ⟨x.val ∘ ⇑σ⁻¹, x.property.comp σ⁻¹.injective⟩ ∈ P.support := by
@@ -301,8 +311,8 @@ theorem map_cell {κ' : Type*} {T : PairSkeleton3 κ' V} (P : Polyad3 S)
     (P.map f g).cell i = (f ⟨P.cell i, P.cell_mem_parts i⟩ : Finset V) := by
   fin_cases i <;> simp
 
-/-- Mapping a polyad along a reversal-compatible color map applies `g` to `colorAt` on every
-directed role pair. -/
+/-- Mapping a polyad along a reversal-compatible color map applies {lean}`g` to {name}`colorAt` on
+every directed role pair. -/
 theorem map_colorAt {κ' : Type*} {T : PairSkeleton3 κ' V} (P : Polyad3 S)
     (f : S.vertexPart.parts → T.vertexPart.parts) (g : κ → κ')
     (hrev : ∀ c, g (S.pairColors.rev c) = T.pairColors.rev (g c)) {i j : Fin 3} (hij : i ≠ j) :
@@ -325,8 +335,8 @@ theorem coarsen_cell {κ' : Type*} {T : PairSkeleton3 κ' V} (P : Polyad3 T)
       (Finpartition.refinementParent hV ⟨P.cell i, P.cell_mem_parts i⟩).val := by
   rw [coarsen_def, map_cell]
 
-/-- Coarsening a polyad along a reversal-compatible color projection applies `f` to `colorAt` on
-every directed role pair. -/
+/-- Coarsening a polyad along a reversal-compatible color projection applies {lean}`f` to
+{name}`colorAt` on every directed role pair. -/
 theorem coarsen_colorAt {κ' : Type*} {T : PairSkeleton3 κ' V} (P : Polyad3 T)
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ' → κ)
     (hrev : ∀ c, f (T.pairColors.rev c) = S.pairColors.rev (f c)) {i j : Fin 3} (hij : i ≠ j) :
@@ -341,7 +351,7 @@ theorem coarsen_perm {κ' : Type*} {T : PairSkeleton3 κ' V} (P : Polyad3 T) (σ
     (P.perm σ).coarsen hV f = (P.coarsen hV f).perm σ := by
   rw [coarsen_def, coarsen_def, map_perm _ _ _ _ hrev]
 
-/-- On a fine polyad with nonempty support, coarsening along any pair-color projection `f`
+/-- On a fine polyad with nonempty support, coarsening along any pair-color projection {lean}`f`
 recovering the coarse pair coloring commutes with role permutation without assuming reversal
 compatibility on unused colors. -/
 theorem coarsen_perm_of_support_nonempty {κ' : Type*} {T : PairSkeleton3 κ' V}
@@ -359,8 +369,8 @@ end Polyad3
 namespace Colored3Graph
 
 /-- Role permutation leaves the relative density of every top color over a polyad unchanged, since
-colors are read through unordered 3-subsets while precomposition maps `P.support` bijectively onto
-`(P.perm σ).support`. -/
+colors are read through unordered 3-subsets while precomposition maps {lean}`P.support` bijectively
+onto {lean}`(P.perm σ).support`. -/
 @[simp]
 theorem relativeDensity_perm {κ κ₂ V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V]
     {S : PairSkeleton3 κ₂ V} (H : Colored3Graph κ V) (c : κ) (P : Polyad3 S)

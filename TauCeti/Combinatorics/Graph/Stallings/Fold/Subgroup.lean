@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Stallings.Fold.Basic
 
+set_option doc.verso true
+
 /-!
 # The subgroup accepted by a Stallings fold
 
@@ -17,7 +19,7 @@ is lifted dart by dart. This is the local step needed for finite folding.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Lemma 3.4.
 -/
 

@@ -13,39 +13,51 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial hive interpolation and zero-sum triangle gradients
 
-Simplicial interpolation on the `n²` unit equilateral triangles (`TauCeti.Hive.UnitTriangle n`)
-extends `f : Vertex n → ℝ` to a continuous piecewise-affine function `interpolate f` on
-`barycentricSimplex n` (defined by pulling back `TauCeti.Hive.interpolation f` along
-`x ↦ (x 1, x 2)`, `interpolate_eq_interpolation`, and via `planarInterpolate f` to
-`planarSimplex n ⊆ ℝ²`), agreeing on each unit triangle `T` with
-`triangleAffine T f = ∑ i, f (T.vertex i) • T.weight i`. Its finite differences along the
-outer-perimeter unit steps `(-1, 1, 0)`, `(0, -1, 1)`, `(1, 0, -1)` form the zero-sum triple
-`triangleGradient f T` over any additive abelian group (matching the directional derivatives of
-`triangleAffine T f` when `R = ℝ`); across the shared edge of `down s` and `adjacentUp s i`, the
-`(i + 1)`-coordinate is constant while the `i`-th jumps by the rhombus slack.
+Simplicial interpolation on the $`n^2` unit equilateral triangles
+({forward_lean}`TauCeti.Hive.UnitTriangle n`) extends
+{forward_lean (ns := TauCeti.Hive)}`f : Vertex n → ℝ` to a continuous piecewise-affine function
+{forward_lean (ns := TauCeti.Hive)}`interpolate f` on
+{forward_lean (ns := TauCeti.Hive)}`barycentricSimplex n` (defined by pulling back
+{name}`TauCeti.Hive.interpolation` applied to $`f` along $`x \mapsto (x 1, x 2)`,
+{forward (full := TauCeti.Hive.interpolate_eq_interpolation)}`interpolate_eq_interpolation`, and via
+{forward_lean (ns := TauCeti.Hive)}`planarInterpolate f` to
+$`\operatorname{planarSimplex}(n) \subseteq \mathbb{R}^2`), agreeing on each unit triangle $`T` with
+{forward_lean (ns := TauCeti.Hive)}`triangleAffine T f = ∑ i, f (T.vertex i) • T.weight i`. Its
+finite differences along the outer-perimeter unit steps $`(-1, 1, 0)`, $`(0, -1, 1)`, $`(1, 0, -1)`
+form the zero-sum triple {forward}`TauCeti.Hive.triangleGradient` of $`f` on $`T` over any additive
+abelian group (matching the directional derivatives of
+{forward_lean (ns := TauCeti.Hive)}`triangleAffine T f` when $`R = \mathbb{R}`); across the shared
+edge of $`\operatorname{down}(s)` and {forward_lean (ns := TauCeti.Hive)}`adjacentUp s i`, the
+$`(i + 1)`-coordinate is constant while the $`i`-th jumps by the rhombus slack.
 
 ## Main definitions and results
 
-* `TauCeti.Hive.triangleGradient`, `TauCeti.Hive.triangleAffine`, `TauCeti.Hive.interpolate`,
-  `TauCeti.Hive.planarInterpolate`.
-* `TauCeti.Hive.triangleGradient_adjacentUp_add_one`,
-  `TauCeti.Hive.triangleGradient_adjacentUp_sub_down_self`,
-  `TauCeti.Hive.triangleGradient_up_edgePoint`, `TauCeti.Hive.isRhombusConcave_iff_adjacent`.
-* `TauCeti.Hive.eq_triangleAffine_of_vertex`, `TauCeti.Hive.eqOn_interpolate_of_affineOn_cell`,
-  `TauCeti.Hive.eqOn_planarInterpolate_of_affineOn_cell`.
-* `TauCeti.Hive.triangleAffine_contLinear_unitStepVec`,
-  `TauCeti.Hive.interpolate_eq_interpolation`,
-  `TauCeti.Hive.isPiecewiseAffineOn_interpolate`, `TauCeti.Hive.continuousOn_interpolate`,
-  `TauCeti.Hive.isPiecewiseAffineOn_planarInterpolate`.
+* {forward}`TauCeti.Hive.triangleGradient`, {forward}`TauCeti.Hive.triangleAffine`,
+  {forward}`TauCeti.Hive.interpolate`, {forward}`TauCeti.Hive.planarInterpolate`.
+* {forward}`TauCeti.Hive.triangleGradient_adjacentUp_add_one`,
+  {forward}`TauCeti.Hive.triangleGradient_adjacentUp_sub_down_self`,
+  {forward}`TauCeti.Hive.triangleGradient_up_edgePoint`,
+  {forward}`TauCeti.Hive.isRhombusConcave_iff_adjacent`.
+* {forward}`TauCeti.Hive.eq_triangleAffine_of_vertex`,
+  {forward}`TauCeti.Hive.eqOn_interpolate_of_affineOn_cell`,
+  {forward}`TauCeti.Hive.eqOn_planarInterpolate_of_affineOn_cell`.
+* {forward}`TauCeti.Hive.triangleAffine_contLinear_unitStepVec`,
+  {forward}`TauCeti.Hive.interpolate_eq_interpolation`,
+  {forward}`TauCeti.Hive.isPiecewiseAffineOn_interpolate`,
+  {forward}`TauCeti.Hive.continuousOn_interpolate`,
+  {forward}`TauCeti.Hive.isPiecewiseAffineOn_planarInterpolate`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2, App. 2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2, App. 2.
 -/
 
 public section
@@ -63,14 +75,17 @@ section
 
 variable {R : Type*} [AddCommGroup R]
 
-/-- The zero-sum triple of finite differences of `f : Vertex n → R` on a unit triangle
-`T : UnitTriangle n` along the fixed outer-perimeter directions `A → B` (`s = 0`, `(-1, 1, 0)`),
-`B → C` (`s = 1`, `(0, -1, 1)`), and `C → A` (`s = 2`, `(1, 0, -1)`), bundled as an `S`-linear
-map in `f`. Both upward and downward vertex cycles `vertex 0 → vertex 1 → vertex 2` run
-clockwise in the plane: on `up b`, each edge `vertex s → vertex (s + 1)` matches the `s`-th
-perimeter direction (`f (vertex (s + 1)) - f (vertex s)`); on `down b`, each indexed edge
-`vertex s → vertex (s + 1)` points opposite to the `s`-th perimeter direction, giving
-`f (vertex s) - f (vertex (s + 1))`. -/
+/-- The zero-sum triple of finite differences of {forward_lean}`f : Vertex n → R` on a unit triangle
+{forward_lean}`T : UnitTriangle n` along the fixed outer-perimeter directions $`A \to B` ($`s = 0`,
+$`(-1, 1, 0)`), $`B \to C` ($`s = 1`, $`(0, -1, 1)`), and $`C \to A` ($`s = 2`, $`(1, 0, -1)`),
+bundled as an {lean}`S`-linear map in $`f`. Both upward and downward vertex cycles
+$`\operatorname{vertex}(0) \to \operatorname{vertex}(1) \to \operatorname{vertex}(2)` run clockwise
+in the plane: on {forward_lean}`up b`, each edge
+$`\operatorname{vertex}(s) \to \operatorname{vertex}(s + 1)` matches the $`s`-th perimeter direction
+($`f(\operatorname{vertex}(s + 1)) - f(\operatorname{vertex}(s))`); on $`\operatorname{down}(b)`,
+each indexed edge $`\operatorname{vertex}(s) \to \operatorname{vertex}(s + 1)` points opposite to
+the $`s`-th perimeter direction, giving
+$`f(\operatorname{vertex}(s)) - f(\operatorname{vertex}(s + 1))`. -/
 def triangleGradient (S : Type*) {n : ℕ} {R : Type*} [Semiring S] [AddCommGroup R]
     [Module S R] : (Vertex n → R) →ₗ[S] (UnitTriangle n → Fin 3 → R) :=
   LinearMap.pi fun T => LinearMap.pi fun s => match T with
@@ -157,16 +172,18 @@ theorem triangleGradient_comp_reflect (S : Type*) [Semiring S] [Module S R]
       f ((adjacentUp s i).vertex (j + 1)) - f ((adjacentUp s i).vertex j) := by
   rw [adjacentUp_def, triangleGradient_up, ← adjacentUp_def]
 
-/-- Across the shared edge of `down s` and `adjacentUp s i` opposite `(down s).vertex i`, the
-`(i + 1)`-coordinate of `triangleGradient` is constant. -/
+/-- Across the shared edge of $`\operatorname{down}(s)` and {lean}`adjacentUp s i` opposite
+{lean}`(UnitTriangle.down s).vertex i`, the $`(i + 1)`-coordinate of {name}`triangleGradient` is
+constant. -/
 theorem triangleGradient_adjacentUp_add_one (S : Type*) [Semiring S] [Module S R]
     (f : Vertex (m + 2) → R) (s : Vertex m) (i : Fin 3) :
     triangleGradient S f (adjacentUp s i) (i + 1) =
       triangleGradient S f (UnitTriangle.down s) (i + 1) := by
   rw [triangleGradient_adjacentUp, triangleGradient_down, (by fin_cases i <;> rfl : i + 1 + 1 =
     i + 2), vertex_adjacentUp_add_two, vertex_adjacentUp_add_one]
-/-- Across the shared edge of `down s` and `adjacentUp s i` opposite `(down s).vertex i`, the
-`i`-th coordinate of `triangleGradient` jumps by the unit-rhombus slack. -/
+/-- Across the shared edge of $`\operatorname{down}(s)` and {lean}`adjacentUp s i` opposite
+{lean}`(UnitTriangle.down s).vertex i`, the {lean}`i`-th coordinate of {name}`triangleGradient`
+jumps by the unit-rhombus slack. -/
 theorem triangleGradient_adjacentUp_sub_down_self (S : Type*) [Semiring S] [Module S R]
     (f : Vertex (m + 2) → R) (s : Vertex m) (i : Fin 3) :
     triangleGradient S f (adjacentUp s i) i - triangleGradient S f (UnitTriangle.down s) i =
@@ -174,8 +191,9 @@ theorem triangleGradient_adjacentUp_sub_down_self (S : Type*) [Semiring S] [Modu
         ((UnitTriangle.down s).vertex (i + 1)) ((UnitTriangle.down s).vertex i) := by
   rw [triangleGradient_adjacentUp, triangleGradient_down, rhombusSlack_def,
     vertex_adjacentUp_add_one]; abel
-/-- Across the shared edge of `down s` and `adjacentUp s i` opposite `(down s).vertex i`, the
-`(i + 2)`-th coordinate of `triangleGradient` jumps by minus the unit-rhombus slack. -/
+/-- Across the shared edge of $`\operatorname{down}(s)` and {lean}`adjacentUp s i` opposite
+{lean}`(UnitTriangle.down s).vertex i`, the $`(i + 2)`-th coordinate of {name}`triangleGradient`
+jumps by minus the unit-rhombus slack. -/
 theorem triangleGradient_adjacentUp_sub_down_add_two (S : Type*) [Semiring S] [Module S R]
     (f : Vertex (m + 2) → R) (s : Vertex m) (i : Fin 3) :
     triangleGradient S f (adjacentUp s i) (i + 2) -
@@ -185,8 +203,9 @@ theorem triangleGradient_adjacentUp_sub_down_add_two (S : Type*) [Semiring S] [M
   rw [triangleGradient_adjacentUp, triangleGradient_down, (by fin_cases i <;> rfl : i + 2 + 1 = i),
     rhombusSlack_def, vertex_adjacentUp_add_two]; abel
 
-/-- At size `m + 2`, rhombus concavity over any ordered additive abelian group is completely
-determined by the unit rhombi `isRhombus_adjacent s i` across shared interior unit edges. -/
+/-- At size $`m + 2`, rhombus concavity over any ordered additive abelian group is completely
+determined by the unit rhombi {forward_lean}`isRhombus_adjacent s i` across shared interior unit
+edges. -/
 theorem isRhombusConcave_iff_adjacent [Preorder R] [IsOrderedAddMonoid R]
     (f : Vertex (m + 2) → R) :
     IsRhombusConcave f ↔ ∀ (s : Vertex m) (i : Fin 3),
@@ -198,16 +217,17 @@ theorem isRhombusConcave_iff_adjacent [Preorder R] [IsOrderedAddMonoid R]
   rcases hac with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases hbd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simpa [rhombusSlack_def, add_comm] using hadj s i
 
-/-- Along side `s` of the perimeter, the `s`-th coordinate of `triangleGradient` on the upward
-perimeter triangle `up (edgePoint m s i)` equals `boundaryLinear S (m + 1) R f s i`. -/
+/-- Along side {lean}`s` of the perimeter, the {lean}`s`-th coordinate of {name}`triangleGradient`
+on the upward perimeter triangle $`\operatorname{up}(\operatorname{edgePoint}(m, s, i))` equals
+{lean}`boundaryLinear S (m + 1) R f s i`. -/
 theorem triangleGradient_up_edgePoint (S : Type*) [Semiring S] [Module S R]
     (f : Vertex (m + 1) → R) (s : Fin 3) (i : Fin (m + 1)) :
     triangleGradient S f (UnitTriangle.up (Vertex.edgePoint m s i)) s =
       boundaryLinear S (m + 1) R f s i := by
   fin_cases s <;> rw [triangleGradient_up, boundaryLinear_apply] <;>
     congr 2 <;> ext <;> simp <;> omega
-/-- At size `1`, the zero-sum gradient of the unique unit triangle equals the clockwise boundary
-`(λ₁, μ₁, ν₁)` of `f`. -/
+/-- At size $`1`, the zero-sum gradient of the unique unit triangle equals the clockwise boundary
+$`(\lambda_1, \mu_1, \nu_1)` of {lean}`f`. -/
 theorem triangleGradient_up_cornerA_zero (S : Type*) [Semiring S] [Module S R]
     (f : Vertex 1 → R) (s : Fin 3) :
     triangleGradient S f (UnitTriangle.up (Vertex.cornerA 0)) s =
@@ -218,8 +238,8 @@ end
 
 /-! ### Simplicial affine pieces and continuous piecewise-affine interpolation -/
 
-/-- Continuous affine extension of `f : Vertex n → ℝ` on a unit triangle `T : UnitTriangle n`,
-bundled as a linear map in `f`. -/
+/-- Continuous affine extension of {forward_lean (ns := TauCeti.Hive)}`f : Vertex n → ℝ` on a unit
+triangle {lean}`T : UnitTriangle n`, bundled as a linear map in $`f`. -/
 noncomputable def triangleAffine (T : UnitTriangle n) :
     (Vertex n → ℝ) →ₗ[ℝ] ((Fin 3 → ℝ) →ᴬ[ℝ] ℝ) :=
   (Fintype.linearCombination ℝ T.weight).comp (LinearMap.funLeft ℝ ℝ T.vertex)
@@ -265,8 +285,8 @@ theorem triangleAffine_reflect (h : RealHive n) (T : UnitTriangle n) (x : Fin 3 
 @[simp] theorem triangleAffine_vertex (f : Vertex n → ℝ) (T : UnitTriangle n) (i : Fin 3) :
     triangleAffine T f (T.vertex i).barycentric = f (T.vertex i) := by
   rw [triangleAffine_apply]; fin_cases i <;> simp
-/-- Any affine map agreeing with `f` on the vertices of `T` equals `triangleAffine T f` on the
-hyperplane `{x | ∑ i, x i = n}`. -/
+/-- Any affine map agreeing with {lean}`f` on the vertices of {lean}`T` equals
+{lean}`triangleAffine T f` on the hyperplane {lean}`{x : Fin 3 → ℝ | ∑ i, x i = (n : ℝ)}`. -/
 theorem eq_triangleAffine_of_vertex {f : Vertex n → ℝ} {T : UnitTriangle n}
     {A : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ} (hA : ∀ i, A (T.vertex i).barycentric = f (T.vertex i))
     {x : Fin 3 → ℝ} (hx : ∑ i, x i = (n : ℝ)) : A x = triangleAffine T f x := by
@@ -277,8 +297,8 @@ theorem eq_triangleAffine_of_vertex {f : Vertex n → ℝ} {T : UnitTriangle n}
     T.sum_weight_smul_vertex hx] at h
   rw [← h]
   simp [triangleAffine_apply, hA, mul_comm]
-/-- Any affine map agreeing with `f` on the vertices of `T` agrees with `triangleAffine T f` on
-`T.cell`. -/
+/-- Any affine map agreeing with {lean}`f` on the vertices of {lean}`T` agrees with
+{lean}`triangleAffine T f` on {lean}`T.cell`. -/
 theorem eqOn_triangleAffine_of_vertex {f : Vertex n → ℝ} {T : UnitTriangle n}
     {A : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ} (hA : ∀ i, A (T.vertex i).barycentric = f (T.vertex i)) :
     EqOn A (triangleAffine T f) T.cell := fun _ hx => eq_triangleAffine_of_vertex hA
@@ -296,7 +316,8 @@ theorem triangleAffine_affine (β γ : ℝ) (T : UnitTriangle n) {x : Fin 3 → 
   simpa [p, mul_comm] using (eq_triangleAffine_of_vertex (A := (β • p 1 + γ • p 2).toAffineMap)
     (fun i => by simp [p, mul_comm]) hx).symm
 
-/-- The `s`-th clockwise perimeter unit-step vector `(-1, 1, 0)`, `(0, -1, 1)`, `(1, 0, -1)`. -/
+/-- The {lean}`s`-th clockwise perimeter unit-step vector $`(-1, 1, 0)`, $`(0, -1, 1)`,
+$`(1, 0, -1)`. -/
 def unitStepVec (s : Fin 3) : Fin 3 → ℝ := Pi.single (s + 1) (1 : ℝ) - Pi.single s 1
 
 @[simp] theorem unitStepVec_apply (s k : Fin 3) :
@@ -305,8 +326,8 @@ def unitStepVec (s : Fin 3) : Fin 3 → ℝ := Pi.single (s + 1) (1 : ℝ) - Pi.
 theorem sum_unitStepVec (s : Fin 3) : ∑ i : Fin 3, unitStepVec s i = 0 := by
   simp [unitStepVec, Finset.sum_pi_single']
 
-/-- The directional derivative of `triangleAffine T f` along `unitStepVec s` equals the
-combinatorial edge slope `triangleGradient ℝ f T s`. -/
+/-- The directional derivative of {lean}`triangleAffine T f` along {lean}`unitStepVec s` equals the
+combinatorial edge slope {lean}`triangleGradient ℝ f T s`. -/
 @[simp] theorem triangleAffine_contLinear_unitStepVec (f : Vertex n → ℝ) (T : UnitTriangle n)
     (s : Fin 3) : (triangleAffine T f).contLinear (unitStepVec s) = triangleGradient ℝ f T s := by
   cases T <;> fin_cases s <;>
@@ -384,10 +405,12 @@ private theorem exists_linearMap_interpolateFun (n : ℕ) (x : Fin 3 → ℝ) :
   · refine ⟨LinearMap.proj (Vertex.cornerA n), fun f => ?_⟩
     simp [interpolateFun, hx]
 
-/-- Simplicial extension of `f : Vertex n → ℝ` to `Fin 3 → ℝ`, agreeing with
-`TauCeti.Hive.interpolation f (x 1, x 2)` (and with `triangleAffine T f` on each cell `T.cell`)
-on `barycentricSimplex n` and taking fallback value `f (cornerA n)` outside `barycentricSimplex n`
-(and for `n = 0`), bundled as a linear map in `f`. -/
+/-- Simplicial extension of {forward_lean (ns := TauCeti.Hive)}`f : Vertex n → ℝ` to
+{lean}`Fin 3 → ℝ`, agreeing with
+{forward_lean}`TauCeti.Hive.interpolation f ((x : Fin 3 → ℝ) 1, x 2)` (and with
+{forward_lean}`triangleAffine T f` on each cell {forward_lean}`(T : UnitTriangle n).cell`) on
+{lean}`barycentricSimplex n` and taking fallback value $`f(\operatorname{cornerA}(n))` outside
+{lean}`barycentricSimplex n` (and for $`n = 0`), bundled as a linear map in $`f`. -/
 noncomputable def interpolate {n : ℕ} : (Vertex n → ℝ) →ₗ[ℝ] ((Fin 3 → ℝ) → ℝ) where
   toFun := interpolateFun
   map_add' f g := funext fun x => by
@@ -397,19 +420,22 @@ noncomputable def interpolate {n : ℕ} : (Vertex n → ℝ) →ₗ[ℝ] ((Fin 3
     obtain ⟨L, hL⟩ := exists_linearMap_interpolateFun n x
     simp [hL]
 
-/-- On `barycentricSimplex n`, the simplicial interpolation `interpolate f` agrees with the
-`(y, z)`-chart interpolation `interpolation f` under the coordinate projection `x ↦ (x 1, x 2)`. -/
+/-- On {lean}`barycentricSimplex n`, the simplicial interpolation {lean}`interpolate f` agrees with
+the $`(y, z)`-chart interpolation {lean}`interpolation f` under the coordinate projection
+$`x \mapsto (x 1, x 2)`. -/
 theorem interpolate_eq_interpolation (f : Vertex n → ℝ) {x : Fin 3 → ℝ}
     (hx : x ∈ barycentricSimplex n) :
     interpolate f x = interpolation f (x 1, x 2) := by simp [interpolate, interpolateFun, hx]
 theorem interpolate_eq_triangleAffine (f : Vertex n → ℝ) {T : UnitTriangle n} {x : Fin 3 → ℝ}
     (hx : x ∈ T.cell) : interpolate f x = triangleAffine T f x :=
   interpolateFun_eq_triangleAffine f hx
-/-- Two unit triangles whose cells both contain `x` assign the same affine value at `x`. -/
+/-- Two unit triangles whose cells both contain {lean}`x` assign the same affine value at {lean}`x`.
+-/
 theorem triangleAffine_eq_of_mem_cell (f : Vertex n → ℝ) {T₁ T₂ : UnitTriangle n} {x : Fin 3 → ℝ}
     (hx₁ : x ∈ T₁.cell) (hx₂ : x ∈ T₂.cell) : triangleAffine T₁ f x = triangleAffine T₂ f x :=
   (interpolate_eq_triangleAffine f hx₁).symm.trans (interpolate_eq_triangleAffine f hx₂)
-/-- Outside `barycentricSimplex n`, `interpolate f` takes the fallback value `f (cornerA n)`. -/
+/-- Outside {lean}`barycentricSimplex n`, {lean}`interpolate f` takes the fallback value
+$`f(\operatorname{cornerA}(n))`. -/
 theorem interpolate_of_notMem_barycentricSimplex (f : Vertex n → ℝ) {x : Fin 3 → ℝ}
     (hx : x ∉ barycentricSimplex n) : interpolate f x = f (Vertex.cornerA n) := by
   simp [interpolate, interpolateFun, hx]
@@ -421,13 +447,14 @@ theorem interpolate_of_notMem_barycentricSimplex (f : Vertex n → ℝ) {x : Fin
     subst hx
     simpa using interpolation_vertex f (Vertex.cornerA 0)
   · exact interpolate_of_notMem_barycentricSimplex f hx
-/-- `interpolate f` extends `f` from the lattice vertices `Vertex n` via `Vertex.barycentric`. -/
+/-- {lean}`interpolate f` extends {lean}`f` from the lattice vertices {lean}`Vertex n` via
+{name}`Vertex.barycentric`. -/
 @[simp] theorem interpolate_barycentric (f : Vertex n → ℝ) (p : Vertex n) :
     interpolate f p.barycentric = f p := by
   rw [interpolate_eq_interpolation f (barycentric_mem_barycentricSimplex p)]
   simp
-/-- Any function that is affine on every unit-triangle cell and agrees with `f` on lattice vertices
-equals `interpolate f` on `barycentricSimplex n`. -/
+/-- Any function that is affine on every unit-triangle cell and agrees with {lean}`f` on lattice
+vertices equals {lean}`interpolate f` on {lean}`barycentricSimplex n`. -/
 theorem eqOn_interpolate_of_affineOn_cell {f : Vertex n → ℝ} {g : (Fin 3 → ℝ) → ℝ}
     (hg_vert : ∀ p : Vertex n, g p.barycentric = f p)
     (hg_aff : ∀ T : UnitTriangle n, ∃ A : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ, EqOn g A T.cell) :
@@ -439,7 +466,7 @@ theorem eqOn_interpolate_of_affineOn_cell {f : Vertex n → ℝ} {g : (Fin 3 →
     obtain ⟨A, hA⟩ := hg_aff T; rw [hA hT, interpolate_eq_triangleAffine f hT]
     exact eqOn_triangleAffine_of_vertex
       (fun i => (hA (T.barycentric_vertex_mem_cell i)).symm.trans (hg_vert _)) hT
-/-- Along any unit lattice edge `(a, c)`, `interpolate f` is affine on `[0, 1]`. -/
+/-- Along any unit lattice edge $`(a, c)`, {lean}`interpolate f` is affine on $`[0, 1]`. -/
 theorem interpolate_lineMap_of_isUnitEdge (f : Vertex n → ℝ) {a c : Vertex n} (h : IsUnitEdge a c)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     interpolate f (AffineMap.lineMap a.barycentric c.barycentric t) = (1 - t) * f a + t * f c := by
@@ -450,8 +477,8 @@ theorem interpolate_lineMap_of_isUnitEdge (f : Vertex n → ℝ) {a c : Vertex n
     (triangleAffine T f).apply_lineMap, triangleAffine_vertex, triangleAffine_vertex,
     AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul]
 
-/-- `interpolate f` is piecewise affine on `barycentricSimplex n` (outside which it uses the
-constant fallback `f (cornerA n)`). -/
+/-- {lean}`interpolate f` is piecewise affine on {lean}`barycentricSimplex n` (outside which it uses
+the constant fallback $`f(\operatorname{cornerA}(n))`). -/
 theorem isPiecewiseAffineOn_interpolate (f : Vertex n → ℝ) :
     IsPiecewiseAffineOn (interpolate f) (barycentricSimplex n) := by
   rcases n with _ | m
@@ -460,10 +487,10 @@ theorem isPiecewiseAffineOn_interpolate (f : Vertex n → ℝ) :
   · exact isPiecewiseAffineOn_of_finite (C := UnitTriangle.cell) (A := fun T => triangleAffine T f)
       (fun T => T.isConvexPolyhedron_cell) (by rw [UnitTriangle.iUnion_cell_eq_barycentricSimplex])
       fun _ _ hx => interpolate_eq_triangleAffine f hx.2
-/-- `interpolate f` is piecewise linear (`IsPLOn`) on `barycentricSimplex n`. -/
+/-- {lean}`interpolate f` is piecewise linear ({name}`IsPLOn`) on {lean}`barycentricSimplex n`. -/
 theorem isPLOn_interpolate (f : Vertex n → ℝ) : IsPLOn (interpolate f) (barycentricSimplex n) :=
   (isPiecewiseAffineOn_interpolate f).isPLOn
-/-- `interpolate f` is continuous on `barycentricSimplex n`. -/
+/-- {lean}`interpolate f` is continuous on {lean}`barycentricSimplex n`. -/
 theorem continuousOn_interpolate (f : Vertex n → ℝ) :
     ContinuousOn (interpolate f) (barycentricSimplex n) :=
   (isPiecewiseAffineOn_interpolate f).continuousOn
@@ -495,7 +522,7 @@ theorem interpolate_affine (β γ : ℝ) {x : Fin 3 → ℝ} (hx : x ∈ barycen
   · obtain ⟨T, hT⟩ := UnitTriangle.exists_mem_cell hx
     rw [interpolate_eq_triangleAffine _ hT,
       triangleAffine_affine _ _ T (mem_barycentricSimplex_iff.mp hx).2]
-/-- Compatibility of `interpolate` with lattice translation by `p : Vertex m`. -/
+/-- Compatibility of {name}`interpolate` with lattice translation by {lean}`p : Vertex m`. -/
 theorem interpolate_comp_add (f : Vertex (m + k) → ℝ) (p : Vertex m) {x : Fin 3 → ℝ}
     (hx : x ∈ barycentricSimplex k) :
     interpolate (fun q : Vertex k => f (p.add q)) x = interpolate f (p.barycentric + x) := by
@@ -505,13 +532,13 @@ theorem interpolate_comp_add (f : Vertex (m + k) → ℝ) (p : Vertex m) {x : Fi
     rw [interpolate_eq_triangleAffine _ hT,
       interpolate_eq_triangleAffine _ (UnitTriangle.mem_cell_addLeft_iff.mpr hT),
       triangleAffine_addLeft]
-/-- Compatibility of `interpolate` with restriction to `h.subtriangle p`. -/
+/-- Compatibility of {name}`interpolate` with restriction to {lean}`h.subtriangle p`. -/
 theorem interpolate_subtriangle (h : RealHive (m + k)) (p : Vertex m) {x : Fin 3 → ℝ}
     (hx : x ∈ barycentricSimplex k) : interpolate (h.subtriangle p) x =
       interpolate h (p.barycentric + x) - h (p.add (Vertex.cornerA k)) := by
   rw [coe_subtriangle, ← Pi.sub_def, map_sub, Pi.sub_apply,
     interpolate_comp_add h p hx, interpolate_const]
-/-- Compatibility of `interpolate` with clockwise rotation on `barycentricSimplex n`. -/
+/-- Compatibility of {name}`interpolate` with clockwise rotation on {lean}`barycentricSimplex n`. -/
 theorem interpolate_comp_rotate (f : Vertex n → ℝ) {x : Fin 3 → ℝ} (hx : x ∈ barycentricSimplex n) :
     interpolate (fun p => f p.rotate) x = interpolate f (fun k => x (k - 1)) := by
   rcases n with _ | m
@@ -521,12 +548,13 @@ theorem interpolate_comp_rotate (f : Vertex n → ℝ) {x : Fin 3 → ℝ} (hx :
     rw [interpolate_eq_triangleAffine _ hT,
       interpolate_eq_triangleAffine _ (UnitTriangle.mem_cell_rotate_iff.mpr hT),
       triangleAffine_comp_rotate]
-/-- Compatibility of `interpolate` with `Hive.rotate` on `barycentricSimplex n`. -/
+/-- Compatibility of {name}`interpolate` with {name}`Hive.rotate` on {lean}`barycentricSimplex n`.
+-/
 theorem interpolate_rotate (h : RealHive n) {x : Fin 3 → ℝ} (hx : x ∈ barycentricSimplex n) :
     interpolate h.rotate x = interpolate h (fun k => x (k - 1)) - h (Vertex.cornerA n).rotate := by
   rw [coe_rotate, ← Pi.sub_def, map_sub, Pi.sub_apply, interpolate_comp_rotate h hx,
     interpolate_const]
-/-- Compatibility of `interpolate` with reflection fixing `A = (n, 0, 0)`. -/
+/-- Compatibility of {name}`interpolate` with reflection fixing $`A = (n, 0, 0)`. -/
 theorem interpolate_comp_reflect (f : Vertex n → ℝ) (x : Fin 3 → ℝ) :
     interpolate (fun p => f p.reflect) x = interpolate f (fun k => x (-k)) := by
   by_cases hx : x ∈ barycentricSimplex n
@@ -540,14 +568,16 @@ theorem interpolate_comp_reflect (f : Vertex n → ℝ) (x : Fin 3 → ℝ) :
       mt reflect_mem_barycentricSimplex_iff.mp hx
     rw [interpolate_of_notMem_barycentricSimplex _ hx,
       interpolate_of_notMem_barycentricSimplex _ hx', Vertex.reflect_cornerA]
-/-- Compatibility of `interpolate` with `Hive.reflect`. -/
+/-- Compatibility of {name}`interpolate` with {name}`Hive.reflect`. -/
 theorem interpolate_reflect (h : RealHive n) (x : Fin 3 → ℝ) :
     interpolate h.reflect x = interpolate h (fun k => x (-k)) := by
   rw [coe_reflect]; exact interpolate_comp_reflect h x
 
-/-- Simplicial extension of `f : Vertex n → ℝ` to `EuclideanSpace ℝ (Fin 2)` that is continuous and
-piecewise affine on `planarSimplex n`, defined by pulling `interpolate f` back along
-`planeInvAffine n`, bundled as a linear map in `f`. -/
+/-- Simplicial extension of {forward_lean (ns := TauCeti.Hive)}`f : Vertex n → ℝ` to
+{lean}`EuclideanSpace ℝ (Fin 2)` that is continuous and piecewise affine on {lean}`planarSimplex n`,
+defined by pulling {forward_lean}`interpolate f` back along {lean}`planeInvAffine n`, bundled as a
+linear map in $`f`.
+-/
 noncomputable def planarInterpolate {n : ℕ} :
     (Vertex n → ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) → ℝ) :=
   (LinearMap.funLeft ℝ ℝ (planeInvAffine n)).comp interpolate
@@ -559,8 +589,9 @@ theorem planarInterpolate_def (f : Vertex n → ℝ) (u : EuclideanSpace ℝ (Fi
 theorem planarInterpolate_planeLinear (f : Vertex n → ℝ) {x : Fin 3 → ℝ}
     (hx : ∑ i, x i = (n : ℝ)) : planarInterpolate f (planeLinear x) = interpolate f x := by
   rw [planarInterpolate_def, planeInvAffine_planeLinear hx]
-/-- Any function that is affine on every planar unit-triangle cell `planeLinear '' T.cell` and
-agrees with `f` on `Vertex.plane` equals `planarInterpolate f` on `planarSimplex n`. -/
+/-- Any function that is affine on every planar unit-triangle cell
+{forward_lean}`planeLinear '' (T : UnitTriangle n).cell` and agrees with {lean}`f` on
+{name}`Vertex.plane` equals {lean}`planarInterpolate f` on {lean}`planarSimplex n`. -/
 theorem eqOn_planarInterpolate_of_affineOn_cell {f : Vertex n → ℝ}
     {g : EuclideanSpace ℝ (Fin 2) → ℝ} (hg_vert : ∀ p : Vertex n, g p.plane = f p)
     (hg_aff : ∀ T : UnitTriangle n,
@@ -570,13 +601,14 @@ theorem eqOn_planarInterpolate_of_affineOn_cell {f : Vertex n → ℝ}
     (g := g ∘ planeLinear) (fun p => by simp [hg_vert]) (fun T => let ⟨A, hA⟩ := hg_aff T
       ⟨A.comp planeLinear.toLinearMap.toAffineMap, fun x hx => hA ⟨x, hx, rfl⟩⟩)
     (mem_planarSimplex_iff.mp hu)
-/-- Outside `planarSimplex n`, `planarInterpolate f` takes the fallback value `f (cornerA n)`. -/
+/-- Outside {lean}`planarSimplex n`, {lean}`planarInterpolate f` takes the fallback value
+$`f(\operatorname{cornerA}(n))`. -/
 theorem planarInterpolate_of_notMem_planarSimplex (f : Vertex n → ℝ) {u : EuclideanSpace ℝ (Fin 2)}
     (hu : u ∉ planarSimplex n) : planarInterpolate f u = f (Vertex.cornerA n) :=
   interpolate_of_notMem_barycentricSimplex f (mt mem_planarSimplex_iff.mpr hu)
 @[simp] theorem planarInterpolate_rank_zero (f : Vertex 0 → ℝ) (u : EuclideanSpace ℝ (Fin 2)) :
     planarInterpolate f u = f (Vertex.cornerA 0) := by simp [planarInterpolate]
-/-- Along any unit lattice edge `(a, c)`, `planarInterpolate f` is affine on `[0, 1]`. -/
+/-- Along any unit lattice edge $`(a, c)`, {lean}`planarInterpolate f` is affine on $`[0, 1]`. -/
 theorem planarInterpolate_lineMap_of_isUnitEdge (f : Vertex n → ℝ) {a c : Vertex n}
     (h : IsUnitEdge a c) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     planarInterpolate f (AffineMap.lineMap a.plane c.plane t) = (1 - t) * f a + t * f c := by
@@ -593,18 +625,18 @@ theorem planarInterpolate_affine (β γ : ℝ) {u : EuclideanSpace ℝ (Fin 2)}
     planarInterpolate (affine n β γ) u =
       2 * u 1 / Real.sqrt 3 * β + (u 0 - u 1 / Real.sqrt 3) * γ := by
   simpa [planarInterpolate_def] using interpolate_affine (n := n) β γ (mem_planarSimplex_iff.mp hu)
-/-- `planarInterpolate f` is piecewise affine on `planarSimplex n` (outside which it uses the
-constant fallback `f (cornerA n)`). -/
+/-- {lean}`planarInterpolate f` is piecewise affine on {lean}`planarSimplex n` (outside which it
+uses the constant fallback $`f(\operatorname{cornerA}(n))`). -/
 theorem isPiecewiseAffineOn_planarInterpolate (f : Vertex n → ℝ) :
     IsPiecewiseAffineOn (planarInterpolate f) (planarSimplex n) :=
   (isPiecewiseAffineOn_interpolate f).comp
     (isPiecewiseAffineOn_continuousAffineMap (planeInvAffine n) (planarSimplex n))
     fun _ hu => mem_planarSimplex_iff.mp hu
-/-- `planarInterpolate f` is piecewise linear (`IsPLOn`) on `planarSimplex n`. -/
+/-- {lean}`planarInterpolate f` is piecewise linear ({name}`IsPLOn`) on {lean}`planarSimplex n`. -/
 theorem isPLOn_planarInterpolate (f : Vertex n → ℝ) :
     IsPLOn (planarInterpolate f) (planarSimplex n) :=
   (isPiecewiseAffineOn_planarInterpolate f).isPLOn
-/-- `planarInterpolate f` is continuous on `planarSimplex n`. -/
+/-- {lean}`planarInterpolate f` is continuous on {lean}`planarSimplex n`. -/
 theorem continuousOn_planarInterpolate (f : Vertex n → ℝ) :
     ContinuousOn (planarInterpolate f) (planarSimplex n) :=
   (isPiecewiseAffineOn_planarInterpolate f).continuousOn

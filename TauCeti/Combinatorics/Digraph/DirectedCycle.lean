@@ -8,16 +8,18 @@ module
 public import TauCeti.Combinatorics.Digraph.ArrowWalk
 public import TauCeti.Combinatorics.Network.DirectedCycle
 
+set_option doc.verso true
+
 /-!
 # Directed cycles and connectivity in digraphs
 
-This file specializes the directed-cycle criterion for explicit arrow families to `Digraph`.
-For an adjacency `s → t`, lying on a directed cycle is equivalent to reachability from `t`
-back to `s`. Consequently, a digraph is strongly connected exactly when its underlying undirected
+This file specializes the directed-cycle criterion for explicit arrow families to {name}`Digraph`.
+For an adjacency $`s \to t`, lying on a directed cycle is equivalent to reachability from $`t`
+back to $`s`. Consequently, a digraph is strongly connected exactly when its underlying undirected
 simple graph is preconnected and every adjacency can be completed to a directed cycle.
 
 The preconnected form also covers the empty digraph and so matches the convention for
-`Quiver.IsStronglyConnected`.
+{name}`Quiver.IsStronglyConnected`.
 
 The characterization follows J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and
 Applications*, 2nd ed., Springer, 2009, Section 5.3.
@@ -51,9 +53,9 @@ theorem isStronglyConnected_iff_preconnected_and_forall_liesOnCycle :
   refine and_congr Iff.rfl ⟨fun h v w hv ↦ h ⟨hv⟩, fun h v w e ↦ ?_⟩
   simpa only [Subsingleton.elim e ⟨e.down⟩] using h e.down
 
-/-- **Directed-cycle characterization of strong connectivity for digraphs.** Every vertex can
+/-- *Directed-cycle characterization of strong connectivity for digraphs.* Every vertex can
 reach every other vertex exactly when the underlying undirected simple graph is preconnected and
-every adjacency `v → w` can be completed by a directed walk from `w` back to `v`. -/
+every adjacency $`v \to w` can be completed by a directed walk from $`w` back to $`v`. -/
 theorem isStronglyConnected_iff_preconnected_and_forall_adj_reflTransGen :
     @Quiver.IsStronglyConnected V ⟨D.AdjHom⟩ ↔
       D.toSimpleGraphInclusive.Preconnected ∧

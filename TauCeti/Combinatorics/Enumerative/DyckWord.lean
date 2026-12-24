@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Enumerative.DyckWord
 
+set_option doc.verso true
+
 /-!
 # Basic counting lemmas for Dyck steps
 -/
@@ -15,7 +17,7 @@ public section
 
 namespace List
 
-/-- The numbers of `U` and `D` steps in a list sum to its length. -/
+/-- The numbers of $`U` and $`D` steps in a list sum to its length. -/
 theorem count_U_add_count_D (l : List DyckStep) :
     l.count DyckStep.U + l.count DyckStep.D = l.length := by
   induction l with

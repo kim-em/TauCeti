@@ -8,22 +8,27 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.AlmostSure.Basic
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.UnitIntervalEmbedding
 import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure convergence of sampled graphons
 
-The growing finite windows of one infinite graph sampled from a graphon converge almost surely
-to that graphon in cut distance. The generating graphon may have any probability carrier.
-Equivalently, the windows converge in the metric quotient `GraphonSpaceI` to the image of the
-graphon's class under the isometric embedding `toGraphonSpaceI`; for a graphon on the unit
-interval, that image is its own class.
+The growing finite windows of one infinite graph sampled from a graphon converge almost surely to
+that graphon in cut distance. The generating graphon may have any probability carrier. Equivalently,
+the windows converge in the metric quotient
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` to the image of the graphon's class
+under the isometric embedding {name}`TauCeti.DenseGraphLimits.toGraphonSpaceI`; for a graphon on the
+unit interval, that image is its own class.
 
-This is the simultaneous strong law for homomorphism densities, since convergence in cut distance
-is convergence of all homomorphism densities (`tendsto_cutDist_iff_forall_homDensity_tendsto`).
+This is the simultaneous strong law for homomorphism densities, since convergence in cut distance is
+convergence of all homomorphism densities
+({name (full := TauCeti.DenseGraphLimits.tendsto_cutDist_iff_forall_homDensity_tendsto)}`tendsto_cutDist_iff_forall_homDensity_tendsto`).
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits* (2012), §10.1 and Theorem 11.5.
+* L. Lovász, _Large Networks and Graph Limits_ (2012), §10.1 and Theorem 11.5.
 -/
 
 public section
@@ -37,8 +42,9 @@ namespace TauCeti.DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- Almost every infinite `W`-random graph has finite windows converging to `W` in cut distance.
-No standard-Borel or atomlessness assumption is needed on the generating probability space. -/
+/-- Almost every infinite {lean}`W`-random graph has finite windows converging to {lean}`W` in cut
+distance. No standard-Borel or atomlessness assumption is needed on the generating probability
+space. -/
 theorem infiniteSampleLaw_ae_tendsto_cutDist (W : Graphon Ω μ) :
     ∀ᵐ G ∂infiniteSampleLaw W,
       Tendsto (fun n => cutDist (finiteGraphGraphon (G.restrictFin n)) W) atTop (𝓝 0) := by
@@ -48,9 +54,9 @@ theorem infiniteSampleLaw_ae_tendsto_cutDist (W : Graphon Ω μ) :
   exact (tendsto_cutDist_iff_forall_homDensity_tendsto
     (fun n => finiteGraphGraphon (G.restrictFin (n + 1))) W).2 fun k F _ => hG k F
 
-/-- The growing nonempty windows of almost every infinite `W`-random graph converge in
-`GraphonSpaceI` to the image of the class of `W` under the isometric embedding
-`toGraphonSpaceI`, for a graphon `W` on any probability carrier. -/
+/-- The growing nonempty windows of almost every infinite {lean}`W`-random graph converge in
+{name}`GraphonSpaceI` to the image of the class of {lean}`W` under the isometric embedding
+{name}`toGraphonSpaceI`, for a graphon {lean}`W` on any probability carrier. -/
 theorem infiniteSampleLaw_ae_tendsto_toGraphonSpaceI (W : Graphon Ω μ) :
     ∀ᵐ G ∂infiniteSampleLaw W,
       Tendsto (fun n => (SeparationQuotient.mk

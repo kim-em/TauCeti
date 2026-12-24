@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Combinatorics.Enumerative.Partition.Glaisher
 public import TauCeti.RingTheory.QCalculus.FormalProgression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions with parts in residue classes
 
-The generating series of the partitions whose parts satisfy a predicate `P` is the inverse of the
-product of `1 - X^k` over the allowed parts `k`. For parts with remainder in a set `s` modulo a
-stride `d`, with `s ⊆ Ioo 0 d`, this product is `TauCeti.formalQPochhammerResidueProduct R s d`.
+The generating series of the partitions whose parts satisfy a predicate $`P` is the inverse of the
+product of $`1 - X^k` over the allowed parts $`k`. For parts with remainder in a set $`s` modulo a
+stride $`d`, with {forward_lean (ns := TauCeti)}`s ⊆ Finset.Ioo 0 d`, this product is
+{name}`TauCeti.formalQPochhammerResidueProduct` applied to $`R`, $`s` and $`d`.
 
 ## Main statements
 
-* `Nat.Partition.powerSeriesMk_card_restricted_mul_eq_one_of_hasProd`: the series of
-  `Nat.Partition.restricted` times the product of the factors `1 - X^k` over the allowed parts
-  `k ≥ 1` is one.
-* `Nat.Partition.powerSeriesMk_card_restricted_mod_eq_invOfUnit`: for `s ⊆ Ioo 0 d`, the series of
-  the partitions into parts with remainder in `s` modulo `d` is the inverse with constant
-  coefficient one of the residue product.
-* `TauCeti.coeff_invOfUnit_formalQPochhammerResidueProduct`: the same statement for each
+* {forward}`Nat.Partition.powerSeriesMk_card_restricted_mul_eq_one_of_hasProd`: the series of
+  {name}`Nat.Partition.restricted` times the product of the factors $`1 - X^k` over the allowed
+  parts $`k \ge 1` is one.
+* {forward}`Nat.Partition.powerSeriesMk_card_restricted_mod_eq_invOfUnit`: for
+  {forward_lean (ns := TauCeti)}`s ⊆ Finset.Ioo 0 d`, the series of the partitions into parts with
+  remainder in $`s` modulo $`d` is the inverse with constant coefficient one of the residue product.
+* {forward}`TauCeti.coeff_invOfUnit_formalQPochhammerResidueProduct`: the same statement for each
   coefficient.
 
 ## Implementation notes
 
-The proof multiplies the product formula `Nat.Partition.hasProd_powerSeriesMk_card_restricted`
-of `Mathlib.Combinatorics.Enumerative.Partition.Glaisher`, whose factors are geometric series,
-with the product of the factors `1 - X^k`, as Mathlib's proof of Glaisher's theorem does.
+The proof multiplies the product formula {name}`Nat.Partition.hasProd_powerSeriesMk_card_restricted`
+of {module}`Mathlib.Combinatorics.Enumerative.Partition.Glaisher`, whose factors are geometric
+series, with the product of the factors $`1 - X^k`, as Mathlib's proof of Glaisher's theorem does.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace Nat.Partition
 
 variable {R : Type*} [CommRing R]
 
-/-- In every topology on `R`, the product of the factors `1 - X^(i + 1)` over the `i` with
-`P (i + 1)` converges, and its coefficient of `Xⁿ` is that of the first `n + 1` factors. -/
+/-- In every topology on {lean}`R`, the product of the factors $`1 - X^{i + 1}` over the $`i` with
+$`P(i + 1)` converges, and its coefficient of $`X^n` is that of the first $`n + 1` factors. -/
 private theorem hasProd_ite_one_sub_X_pow [TopologicalSpace R] (P : ℕ → Prop) [DecidablePred P] :
     HasProd (fun i : ℕ ↦ if P (i + 1) then 1 - (X : R⟦X⟧) ^ (i + 1) else 1)
       (PowerSeries.mk fun n ↦ coeff n (∏ i ∈ range (n + 1),
@@ -54,8 +58,8 @@ private theorem hasProd_ite_one_sub_X_pow [TopologicalSpace R] (P : ℕ → Prop
     exact pow_dvd_pow X (by grind)
   · simp
 
-/-- The series of the partitions with every part in `P` times the coefficientwise product of the
-factors `1 - X^k` over the parts `k ≥ 1` in `P` is one. -/
+/-- The series of the partitions with every part in {lean}`P` times the coefficientwise product of
+the factors $`1 - X^k` over the parts $`k \ge 1` in {lean}`P` is one. -/
 private theorem powerSeriesMk_card_restricted_mul_mk_coeff_prod (P : ℕ → Prop)
     [DecidablePred P] :
     PowerSeries.mk (fun n ↦ (#(restricted n P) : R)) *
@@ -74,9 +78,9 @@ private theorem powerSeriesMk_card_restricted_mul_mk_coeff_prod (P : ℕ → Pro
   rw [hone] at hmul
   exact hmul.unique hasProd_one
 
-/-- The series of the partitions with every part in `P` times the product of the factors
-`1 - X^k` over the parts `k ≥ 1` in `P` is one. The product may converge in any Hausdorff
-topology on `R`. -/
+/-- The series of the partitions with every part in {lean}`P` times the product of the factors
+$`1 - X^k` over the parts $`k \ge 1` in {lean}`P` is one. The product may converge in any Hausdorff
+topology on {lean}`R`. -/
 theorem powerSeriesMk_card_restricted_mul_eq_one_of_hasProd [TopologicalSpace R] [T2Space R]
     (P : ℕ → Prop) [DecidablePred P] {G : R⟦X⟧}
     (hG : HasProd (fun i : ℕ ↦ if P (i + 1) then 1 - X ^ (i + 1) else 1) G) :
@@ -84,9 +88,9 @@ theorem powerSeriesMk_card_restricted_mul_eq_one_of_hasProd [TopologicalSpace R]
   rw [hG.unique (hasProd_ite_one_sub_X_pow P)]
   exact powerSeriesMk_card_restricted_mul_mk_coeff_prod P
 
-/-- For starts `s` strictly between `0` and the stride `d`, the series of the partitions into
-parts with remainder in `s` modulo `d` is the inverse with constant coefficient one of the
-product of `1 - X^k` over these parts `k`. -/
+/-- For starts {lean}`s` strictly between $`0` and the stride {lean}`d`, the series of the
+partitions into parts with remainder in {lean}`s` modulo {lean}`d` is the inverse with constant
+coefficient one of the product of $`1 - X^k` over these parts $`k`. -/
 theorem powerSeriesMk_card_restricted_mod_eq_invOfUnit {s : Finset ℕ} {d : ℕ+}
     (hs : s ⊆ Ioo 0 (d : ℕ)) :
     PowerSeries.mk (fun n ↦ (#(restricted n (· % (d : ℕ) ∈ s)) : R)) =
@@ -110,9 +114,9 @@ end Nat.Partition
 
 namespace TauCeti
 
-/-- For starts `s` strictly between `0` and the stride `d`, the coefficient of `Xⁿ` in the
-inverse of the residue product is the number of partitions of `n` into parts with remainder in
-`s` modulo `d`. -/
+/-- For starts {lean}`s` strictly between $`0` and the stride {lean}`d`, the coefficient of $`X^n`
+in the inverse of the residue product is the number of partitions of {lean}`n` into parts with
+remainder in {lean}`s` modulo {lean}`d`. -/
 theorem coeff_invOfUnit_formalQPochhammerResidueProduct {R : Type*} [CommRing R]
     {s : Finset ℕ} {d : ℕ+} (hs : s ⊆ Ioo 0 (d : ℕ)) (n : ℕ) :
     coeff n ((formalQPochhammerResidueProduct R s d).invOfUnit 1) =

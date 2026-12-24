@@ -11,21 +11,24 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Amplifying top regularity from rank one
 
-Rank-one top regularity controls signed color discrepancy on every subpolyad, including those
-below the density-test threshold. Intersections of subpolyads are subpolyads, so inclusion-exclusion
-then controls the discrepancy on unions of `r` subpolyads with loss at most `2 ^ r`. Choosing the
-rank-one parameter `δ` with `2 ^ r * δ ≤ ε ^ 2` gives rank-`r` top regularity at parameter `ε`.
-This supplies the quantitative conversion between single-subpolyad and union-subpolyad tests.
+Rank-one top regularity controls signed color discrepancy on every subpolyad, including those below
+the density-test threshold. Intersections of subpolyads are subpolyads, so inclusion-exclusion then
+controls the discrepancy on unions of $`r` subpolyads with loss at most $`2^r`. Choosing the
+rank-one parameter $`\delta` with $`2^r \cdot \delta \le \varepsilon^2` gives rank-$`r` top
+regularity at parameter $`\varepsilon`. This supplies the quantitative conversion between
+single-subpolyad and union-subpolyad tests.
 
 The argument follows the subpolyad tests of Rödl–Schacht and uses Mathlib's
-`Finset.inclusion_exclusion_sum_biUnion` for the central inclusion-exclusion identity.
+{name}`Finset.inclusion_exclusion_sum_biUnion` for the central inclusion-exclusion identity.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -106,8 +109,9 @@ theorem IsTopRegularOverPolyad.abs_relDensityOn_unionSupport_sub_mul_card_le
   dsimp only [f] at hsum
   simpa only [sum_color_discrepancy, abs_mul, Nat.abs_cast] using hsum
 
-/-- Rank-one regularity at parameter `δ` implies rank-`r` regularity at parameter `ε` whenever
-`2 ^ r * δ ≤ ε ^ 2` and `ε` is positive. The rank may be zero. -/
+/-- Rank-one regularity at parameter {lean}`δ` implies rank-{lean}`r` regularity at parameter
+{lean}`ε` whenever $`2^r \cdot \delta \le \varepsilon^2` and {lean}`ε` is positive. The rank may be
+zero. -/
 theorem IsTopRegularOverPolyad.of_rank_one (h : H.IsTopRegularOverPolyad P δ 1)
     {r : ℕ} (hε : 0 < ε) (hδε : (2 : ℝ) ^ r * δ ≤ ε ^ 2) :
     H.IsTopRegularOverPolyad P ε r := by
@@ -127,8 +131,8 @@ theorem IsTopRegularOverPolyad.of_rank_one (h : H.IsTopRegularOverPolyad P δ 1)
         _ ≤ ε * #(unionSupport Q) := by nlinarith
     exact (mul_le_mul_iff_left₀ hU).1 (by simpa [mul_comm] using hb)
 
-/-- The explicit calibration `ε ^ 2 / 2 ^ r` of rank-one regularity suffices for rank-`r`
-regularity at every positive parameter `ε`. -/
+/-- The explicit calibration $`\varepsilon^2 / 2^r` of rank-one regularity suffices for
+rank-{lean}`r` regularity at every positive parameter {lean}`ε`. -/
 theorem IsTopRegularOverPolyad.of_rank_one_div_pow {r : ℕ}
     (h : H.IsTopRegularOverPolyad P (ε ^ 2 / (2 : ℝ) ^ r) 1) (hε : 0 < ε) :
     H.IsTopRegularOverPolyad P ε r := by

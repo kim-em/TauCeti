@@ -16,47 +16,60 @@ import TauCeti.Algebra.LinearRecurrence.VariableCoefficient
 import TauCeti.Algebra.Polynomial.PowChar
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypergeometric terms
 
-A sequence `t : ℕ → K` over a field `K` of characteristic zero is a *hypergeometric term* when
-there are polynomials `p ≠ 0` and `q` with `p(k) t(k + 1) = q(k) t(k)` for every `k : ℕ`, so that
-the shift quotient `t(k + 1) / t(k)` is the rational function `q / p` wherever `p(k) t(k) ≠ 0`
-(Petkovšek–Wilf–Zeilberger, *A = B*, p. 77). The relation is required at every `k`, not only
-where the quotient is defined; finitely many exceptional `k` are absorbed by multiplying `p` and
-`q` by the descending Pochhammer polynomial `X (X - 1) ⋯ (X - N + 1)`, which vanishes at
-`0, …, N - 1` (`isHypergeometricTerm_iff_eventually`).
+A sequence $`t : \mathbb{N} \to K` over a field $`K` of characteristic zero is a _hypergeometric
+term_ when there are polynomials $`p \ne 0` and $`q` with $`p(k) t(k + 1) = q(k) t(k)` for every
+$`k : \mathbb{N}`, so that the shift quotient $`t(k + 1) / t(k)` is the rational function $`q / p`
+wherever $`p(k) t(k) \ne 0` (Petkovšek–Wilf–Zeilberger, _A = B_, p. 77). The relation is required at
+every $`k`, not only where the quotient is defined; finitely many exceptional $`k` are absorbed by
+multiplying $`p` and $`q` by the descending Pochhammer polynomial $`X (X - 1) \cdots (X - N + 1)`,
+which vanishes at $`0, \ldots, N - 1`
+({forward (full := TauCeti.isHypergeometricTerm_iff_eventually)}`isHypergeometricTerm_iff_eventually`).
 
 Hypergeometric terms are the objects of symbolic summation (Gosper's algorithm, Zeilberger's
 creative telescoping). This file gives their basic theory:
 
-* `IsHypergeometricTerm` and its eventual form `isHypergeometricTerm_iff_eventually`;
-* the dichotomy `IsHypergeometricTerm.eventually_eq_zero_or_eventually_ne_zero`: a hypergeometric
-  term is eventually zero or eventually nonzero;
-* uniqueness of the shift quotient, `mul_eq_mul_of_shift_relation`;
-* closure under products, reciprocals (with `0⁻¹ = 0`), quotients, dilations
-  `k ↦ t (u k + v)` (Kauers–Paule, *The Concrete Tetrahedron*, p. 92), rational multiples
-  (`IsHypergeometricTerm.of_eval_mul_eq`) and forward differences
-  (`IsHypergeometricTerm.fwdDiff`);
-* the criterion `IsHypergeometricTerm.isHypergeometricTerm_add_iff`: the sum of two eventually
-  nonzero hypergeometric terms is hypergeometric if and only if they are *similar*, that is,
-  rational multiples of each other for all sufficiently large indices (Kauers–Paule, p. 93);
-* the standard terms `zᵏ`, `P(k)`, `k!`, `(a)ₖ` and `C(n, k)`.
+* {forward (full := TauCeti.IsHypergeometricTerm)}`IsHypergeometricTerm` and its eventual form
+  {forward (full := TauCeti.isHypergeometricTerm_iff_eventually)}`isHypergeometricTerm_iff_eventually`;
+* the dichotomy
+  {forward (full := TauCeti.IsHypergeometricTerm.eventually_eq_zero_or_eventually_ne_zero)}`IsHypergeometricTerm.eventually_eq_zero_or_eventually_ne_zero`:
+  a hypergeometric term is eventually zero or eventually nonzero;
+* uniqueness of the shift quotient,
+  {forward (full := TauCeti.mul_eq_mul_of_shift_relation)}`mul_eq_mul_of_shift_relation`;
+* closure under products, reciprocals (with $`0^{-1} = 0`), quotients, dilations
+  $`k \mapsto t(u k + v)` (Kauers–Paule, _The Concrete Tetrahedron_, p. 92), rational multiples
+  ({forward (full := TauCeti.IsHypergeometricTerm.of_eval_mul_eq)}`IsHypergeometricTerm.of_eval_mul_eq`)
+  and forward differences
+  ({forward (full := TauCeti.IsHypergeometricTerm.fwdDiff)}`IsHypergeometricTerm.fwdDiff`);
+* the criterion
+  {forward (full := TauCeti.IsHypergeometricTerm.isHypergeometricTerm_add_iff)}`IsHypergeometricTerm.isHypergeometricTerm_add_iff`:
+  the sum of two eventually nonzero hypergeometric terms is hypergeometric if and only if they are
+  _similar_, that is, rational multiples of each other for all sufficiently large indices
+  (Kauers–Paule, p. 93);
+* the standard terms $`z^k`, $`P(k)`, $`k!`, $`(a)_k` and $`C(n, k)`.
 
-The definition makes sense over every field, but the theory needs characteristic zero: over a
-field of characteristic `ℓ > 0` the nonzero polynomial `X ^ ℓ - X` vanishes at every natural
-number, so every sequence is a hypergeometric term (`isHypergeometricTerm_of_charP`). The
-theorems that need it assume `[CharZero K]`; the closure properties hold over every field,
-trivially in positive characteristic (`isHypergeometricTerm_of_charZero_imp`).
+The definition makes sense over every field, but the theory needs characteristic zero: over a field
+of characteristic $`\mathcal{l} > 0` the nonzero polynomial $`X^{\mathcal{l}} - X` vanishes at every
+natural number, so every sequence is a hypergeometric term
+({forward (full := TauCeti.isHypergeometricTerm_of_charP)}`isHypergeometricTerm_of_charP`). The
+theorems that need it assume {name}`CharZero` $`K`; the closure properties hold over every field,
+trivially in positive characteristic
+({forward (full := TauCeti.isHypergeometricTerm_of_charZero_imp)}`isHypergeometricTerm_of_charZero_imp`).
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, p. 77.
-* M. Kauers, P. Paule, *The Concrete Tetrahedron*, Springer, 2011, Section 5.2, pp. 90–94.
-* B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>),
-  `COMB/Hypergeometric/Gosper.lean`: the predicate `COMB.IsHypergeometricTerm`, the same relation
-  over every field, which preceded `IsHypergeometricTerm`.
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, p. 77.
+* M. Kauers, P. Paule, _The Concrete Tetrahedron_, Springer, 2011, Section 5.2, pp. 90–94.
+* B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`),
+  file COMB/Hypergeometric/Gosper.lean: the predicate COMB.IsHypergeometricTerm, the same relation
+  over every field, which preceded
+  {forward (full := TauCeti.IsHypergeometricTerm)}`IsHypergeometricTerm`.
 -/
 
 public section
@@ -67,25 +80,27 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {s t : ℕ → K}
 
-/-- A sequence `t : ℕ → K` is a *hypergeometric term* if `p(k) t(k + 1) = q(k) t(k)` for every
-`k : ℕ`, for some polynomials `p ≠ 0` and `q` (Petkovšek–Wilf–Zeilberger, *A = B*, p. 77).
+/-- A sequence $`t : \mathbb{N} \to K` is a _hypergeometric term_ if $`p(k) t(k + 1) = q(k) t(k)`
+for every $`k : \mathbb{N}`, for some polynomials $`p \ne 0` and $`q` (Petkovšek–Wilf–Zeilberger, _A
+= B_, p. 77).
 
-The notion is meant for fields of characteristic zero, where the theory of this file lives: over
-a field of characteristic `ℓ > 0` the nonzero polynomial `X ^ ℓ - X` vanishes at every natural
-number, so every sequence is a hypergeometric term (`isHypergeometricTerm_of_charP`).
+The notion is meant for fields of characteristic zero, where the theory of this file lives: over a
+field of characteristic $`\mathcal{l} > 0` the nonzero polynomial $`X^{\mathcal{l}} - X` vanishes at
+every natural number, so every sequence is a hypergeometric term
+({forward}`isHypergeometricTerm_of_charP`).
 
-The same relation is the predicate `COMB.IsHypergeometricTerm` of B. Braams' `lean-COMB`
-(<https://github.com/bjbraams/lean-COMB>). -/
+The same relation is the predicate COMB.IsHypergeometricTerm of B. Braams' lean-COMB
+({url}`https://github.com/bjbraams/lean-COMB`). -/
 def IsHypergeometricTerm (t : ℕ → K) : Prop :=
   ∃ p q : K[X], p ≠ 0 ∧ ∀ k : ℕ, p.eval (k : K) * t (k + 1) = q.eval (k : K) * t k
 
-/-- Unfolding `IsHypergeometricTerm`. -/
+/-- Unfolding {name}`IsHypergeometricTerm`. -/
 theorem isHypergeometricTerm_iff :
     IsHypergeometricTerm t ↔
       ∃ p q : K[X], p ≠ 0 ∧ ∀ k : ℕ, p.eval (k : K) * t (k + 1) = q.eval (k : K) * t k :=
   Iff.rfl
 
-/-- The defining relation of a hypergeometric term may be required for large `k` only. -/
+/-- The defining relation of a hypergeometric term may be required for large $`k` only. -/
 theorem isHypergeometricTerm_iff_eventually :
     IsHypergeometricTerm t ↔
       ∃ p q : K[X], p ≠ 0 ∧
@@ -109,9 +124,9 @@ theorem isHypergeometricTerm_of_eventually_eq_zero (ht : ∀ᶠ k : ℕ in atTop
     filter_upwards [ht, (tendsto_add_atTop_nat 1).eventually ht] with k hk hk1
     simp [hk, hk1]⟩
 
-/-- Over a field of prime characteristic `ℓ` every sequence is a hypergeometric term, with
-`p = q = X ^ ℓ - X`, which vanishes at every natural number
-(`Polynomial.eval_natCast_X_pow_sub_X`). This is why the theory of hypergeometric terms is
+/-- Over a field of prime characteristic {lean}`ℓ` every sequence is a hypergeometric term, with
+$`p = q = X^{\mathcal{l}} - X`, which vanishes at every natural number
+({name}`Polynomial.eval_natCast_X_pow_sub_X`). This is why the theory of hypergeometric terms is
 developed in characteristic zero. -/
 theorem isHypergeometricTerm_of_charP (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ] (t : ℕ → K) :
     IsHypergeometricTerm t :=
@@ -120,7 +135,7 @@ theorem isHypergeometricTerm_of_charP (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ]
 
 /-- To show that a sequence is a hypergeometric term it suffices to do so in characteristic zero:
 every field has characteristic zero or prime characteristic, and in the latter case every
-sequence is a hypergeometric term (`isHypergeometricTerm_of_charP`). -/
+sequence is a hypergeometric term ({name}`isHypergeometricTerm_of_charP`). -/
 theorem isHypergeometricTerm_of_charZero_imp (h : CharZero K → IsHypergeometricTerm t) :
     IsHypergeometricTerm t := by
   obtain hK | ⟨ℓ, _, _⟩ := CharP.exists' K
@@ -151,9 +166,9 @@ theorem IsHypergeometricTerm.eventually_eq_zero_or_eventually_ne_zero [CharZero 
   · exact .inl (eventually_atTop.2 ⟨N, fun k hk ↦ (key k hk).2 htN⟩)
   · exact .inr (eventually_atTop.2 ⟨N, fun k hk ↦ (key k hk).not.2 htN⟩)
 
-/-- In characteristic zero the shift quotient `q / p` of a sequence with infinitely many nonzero
-values is unique: two relations `p(k) t(k + 1) = q(k) t(k)` and `p'(k) t(k + 1) = q'(k) t(k)`
-holding for large `k` give `p q' = p' q`. -/
+/-- In characteristic zero the shift quotient $`q / p` of a sequence with infinitely many nonzero
+values is unique: two relations $`p(k) t(k + 1) = q(k) t(k)` and $`p'(k) t(k + 1) = q'(k) t(k)`
+holding for large $`k` give $`p q' = p' q`. -/
 theorem mul_eq_mul_of_shift_relation {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     {t : ℕ → R} {p q p' q' : R[X]} (ht : ∃ᶠ k : ℕ in atTop, t k ≠ 0)
     (h : ∀ᶠ k : ℕ in atTop, p.eval (k : R) * t (k + 1) = q.eval (k : R) * t k)
@@ -184,8 +199,8 @@ theorem IsHypergeometricTerm.const_smul (ht : IsHypergeometricTerm t) (c : K) :
   simp only [Pi.smul_apply, smul_eq_mul]
   linear_combination c * h k
 
-/-- The reciprocal `t⁻¹` of a hypergeometric term, with Lean's `0⁻¹ = 0`, is a hypergeometric
-term (Kauers–Paule, p. 92). -/
+/-- The reciprocal $`t^{-1}` of a hypergeometric term, with Lean's $`0^{-1} = 0`, is a
+hypergeometric term (Kauers–Paule, p. 92). -/
 theorem IsHypergeometricTerm.inv (ht : IsHypergeometricTerm t) : IsHypergeometricTerm t⁻¹ := by
   refine isHypergeometricTerm_of_charZero_imp fun _ ↦ ?_
   rcases ht.eventually_eq_zero_or_eventually_ne_zero with h0 | h0
@@ -202,15 +217,16 @@ theorem IsHypergeometricTerm.inv (ht : IsHypergeometricTerm t) : IsHypergeometri
   field_simp
   linear_combination -h k
 
-/-- The quotient `s / t` of hypergeometric terms, with Lean's `x / 0 = 0`, is a hypergeometric
+/-- The quotient $`s / t` of hypergeometric terms, with Lean's $`x / 0 = 0`, is a hypergeometric
 term. -/
 theorem IsHypergeometricTerm.div (hs : IsHypergeometricTerm s)
     (ht : IsHypergeometricTerm t) : IsHypergeometricTerm (s / t) := by
   simpa only [div_eq_mul_inv] using hs.mul ht.inv
 
-/-- The dilations `k ↦ t (u k + v)` of a hypergeometric term are hypergeometric terms, with the
-relation `∏_{i<u} p(u k + v + i) · t(u (k + 1) + v) = ∏_{i<u} q(u k + v + i) · t(u k + v)`
-(Kauers–Paule, p. 92). For `u = 0` the sequence is constant. -/
+/-- The dilations $`k \mapsto t(u k + v)` of a hypergeometric term are hypergeometric terms, with
+the relation
+$`\prod_{i<u} p(u k + v + i) \cdot t(u (k + 1) + v) = \prod_{i<u} q(u k + v + i) \cdot t(u k + v)`
+(Kauers–Paule, p. 92). For $`u = 0` the sequence is constant. -/
 theorem IsHypergeometricTerm.comp_mul_add (ht : IsHypergeometricTerm t) (u v : ℕ) :
     IsHypergeometricTerm fun k ↦ t (u * k + v) := by
   refine isHypergeometricTerm_of_charZero_imp fun _ ↦ ?_
@@ -236,31 +252,31 @@ theorem IsHypergeometricTerm.comp_mul_add (ht : IsHypergeometricTerm t) (u v : �
 
 /-! ### Standard terms -/
 
-/-- Geometric sequences `zᵏ` are hypergeometric terms, with `(p, q) = (1, z)`. -/
+/-- Geometric sequences $`z^k` are hypergeometric terms, with $`(p, q) = (1, z)`. -/
 theorem isHypergeometricTerm_pow (z : K) : IsHypergeometricTerm fun k ↦ z ^ k :=
   ⟨1, C z, one_ne_zero, fun k ↦ by simp [pow_succ, mul_comm]⟩
 
-/-- The values `P(k)` of a polynomial form a hypergeometric term, with
-`(p, q) = (P, P(X + 1))` for `P ≠ 0` and `(p, q) = (1, 0)` for `P = 0`. -/
+/-- The values $`P(k)` of a polynomial form a hypergeometric term, with
+$`(p, q) = (P, P(X + 1))` for $`P \ne 0` and $`(p, q) = (1, 0)` for $`P = 0`. -/
 theorem _root_.Polynomial.isHypergeometricTerm_eval (P : K[X]) :
     IsHypergeometricTerm fun k ↦ P.eval (k : K) := by
   rcases eq_or_ne P 0 with rfl | hP
   · exact ⟨1, 0, one_ne_zero, fun k ↦ by simp⟩
   · exact ⟨P, P.comp (X + 1), hP, fun k ↦ by simp [mul_comm]⟩
 
-/-- Factorials `k!` form a hypergeometric term, with `(p, q) = (1, X + 1)`. -/
+/-- Factorials $`k!` form a hypergeometric term, with $`(p, q) = (1, X + 1)`. -/
 theorem isHypergeometricTerm_factorial : IsHypergeometricTerm fun k ↦ (k.factorial : K) :=
   ⟨1, X + 1, one_ne_zero, fun k ↦ by simp [Nat.factorial_succ]⟩
 
-/-- Rising factorials `(a)ₖ = a (a + 1) ⋯ (a + k - 1)` form a hypergeometric term, with
-`(p, q) = (1, X + a)`. -/
+/-- Rising factorials $`(a)_k = a (a + 1) \cdots (a + k - 1)` form a hypergeometric term, with
+$`(p, q) = (1, X + a)`. -/
 theorem isHypergeometricTerm_ascPochhammer_eval (a : K) :
     IsHypergeometricTerm fun k ↦ (ascPochhammer K k).eval a :=
   ⟨1, X + C a, one_ne_zero, fun k ↦ by simp [ascPochhammer_succ_eval, mul_comm, add_comm]⟩
 
-/-- For fixed `n`, the binomial coefficients `C(n, k)` form a hypergeometric term in `k`, with
-`(p, q) = (X + 1, n - X)`: `(k + 1) C(n, k + 1) = (n - k) C(n, k)` for every `k`, both sides
-vanishing for `k ≥ n`. -/
+/-- For fixed {lean}`n`, the binomial coefficients $`C(n, k)` form a hypergeometric term in $`k`,
+with $`(p, q) = (X + 1, n - X)`: $`(k + 1) C(n, k + 1) = (n - k) C(n, k)` for every $`k`, both sides
+vanishing for $`k \ge n`. -/
 theorem _root_.Nat.isHypergeometricTerm_choose (n : ℕ) :
     IsHypergeometricTerm fun k ↦ (n.choose k : K) := by
   refine ⟨X + 1, C (n : K) - X, X_add_C_ne_zero 1, fun k ↦ ?_⟩
@@ -273,10 +289,10 @@ theorem _root_.Nat.isHypergeometricTerm_choose (n : ℕ) :
 
 /-! ### Rational multiples and forward differences -/
 
-/-- A rational multiple of a hypergeometric term is a hypergeometric term: if `t` is one and
-`P(k) s(k) = Q(k) t(k)` for large `k` with `P ≠ 0`, then so is `s`. In characteristic zero, `s` is
-eventually `(Q / P) t`; in positive characteristic every sequence is a hypergeometric term
-(`isHypergeometricTerm_of_charP`). -/
+/-- A rational multiple of a hypergeometric term is a hypergeometric term: if {lean}`t` is one and
+$`P(k) s(k) = Q(k) t(k)` for large $`k` with $`P \ne 0`, then so is {lean}`s`. In characteristic
+zero, {lean}`s` is eventually $`(Q / P) t`; in positive characteristic every sequence is a
+hypergeometric term ({name}`isHypergeometricTerm_of_charP`). -/
 theorem IsHypergeometricTerm.of_eval_mul_eq (ht : IsHypergeometricTerm t) {P Q : K[X]}
     (hP : P ≠ 0) (h : ∀ᶠ k : ℕ in atTop, P.eval (k : K) * s k = Q.eval (k : K) * t k) :
     IsHypergeometricTerm s := by
@@ -289,9 +305,9 @@ theorem IsHypergeometricTerm.of_eval_mul_eq (ht : IsHypergeometricTerm t) {P Q :
   field_simp
   linear_combination hk'
 
-/-- The forward difference `k ↦ t (k + h) - t k` of a hypergeometric term `t` is a hypergeometric
-term. If `p(k) t(k + 1) = q(k) t(k)`, it is `((Q - P) / P) t` wherever `P(k) ≠ 0`, for
-`P = ∏_{i<h} p(X + i)` and `Q = ∏_{i<h} q(X + i)`. -/
+/-- The forward difference $`k \mapsto t (k + h) - t k` of a hypergeometric term {lean}`t` is a
+hypergeometric term. If $`p(k) t(k + 1) = q(k) t(k)`, it is $`((Q - P) / P) t` wherever
+$`P(k) \ne 0`, for $`P = \prod_{i<h} p(X + i)` and $`Q = \prod_{i<h} q(X + i)`. -/
 theorem IsHypergeometricTerm.fwdDiff (ht : IsHypergeometricTerm t) (h : ℕ) :
     IsHypergeometricTerm (fwdDiff h t) := by
   -- iterating the relation `h` times gives `P(k) t(k + h) = Q(k) t(k)`
@@ -309,9 +325,10 @@ theorem IsHypergeometricTerm.fwdDiff (ht : IsHypergeometricTerm t) (h : ℕ) :
 
 /-! ### Sums and similarity -/
 
-/-- If `t` is a hypergeometric term and `P(k) s(k) = Q(k) t(k)` for large `k` with `P ≠ 0`, then
-`s + t` is a hypergeometric term: `P(k) (s + t)(k) = (Q + P)(k) t(k)` for large `k`, so `s + t`
-is a rational multiple of `t` (`IsHypergeometricTerm.of_eval_mul_eq`). -/
+/-- If {lean}`t` is a hypergeometric term and $`P(k) s(k) = Q(k) t(k)` for large $`k` with
+$`P \ne 0`, then $`s + t` is a hypergeometric term: $`P(k) (s + t)(k) = (Q + P)(k) t(k)` for large
+$`k`, so $`s + t` is a rational multiple of {lean}`t` ({name}`IsHypergeometricTerm.of_eval_mul_eq`).
+-/
 theorem IsHypergeometricTerm.add_of_eval_mul_eq (ht : IsHypergeometricTerm t)
     {P Q : K[X]} (hP : P ≠ 0)
     (h : ∀ᶠ k : ℕ in atTop, P.eval (k : K) * s k = Q.eval (k : K) * t k) :
@@ -322,8 +339,8 @@ theorem IsHypergeometricTerm.add_of_eval_mul_eq (ht : IsHypergeometricTerm t)
   linear_combination hk
 
 /-- If two eventually nonzero sequences satisfy the same first-order relation
-`p(k) x(k + 1) = q(k) x(k)` for every `k`, with `p ≠ 0`, then they are similar: there are nonzero
-polynomials `P`, `Q` with `P(k) s(k) = Q(k) t(k)` for every `k`. -/
+$`p(k) x(k + 1) = q(k) x(k)` for every $`k`, with $`p \ne 0`, then they are similar: there are
+nonzero polynomials $`P`, $`Q` with $`P(k) s(k) = Q(k) t(k)` for every $`k`. -/
 private theorem exists_similar_of_shift_relation [CharZero K] {p q : K[X]} (hp : p ≠ 0)
     (hs₀ : ∀ᶠ k : ℕ in atTop, s k ≠ 0) (ht₀ : ∀ᶠ k : ℕ in atTop, t k ≠ 0)
     (hs : ∀ k : ℕ, p.eval (k : K) * s (k + 1) = q.eval (k : K) * s k)
@@ -339,8 +356,8 @@ private theorem exists_similar_of_shift_relation [CharZero K] {p q : K[X]} (hp :
     mul_ne_zero (monic_descPochhammer M).ne_zero (C_ne_zero.2 hsN), hM⟩
 
 /-- In characteristic zero the sum of two eventually nonzero hypergeometric terms is a
-hypergeometric term if and only if they are *similar*: `P(k) s(k) = Q(k) t(k)` for every `k`,
-for some polynomials `P, Q ≠ 0` (Kauers–Paule, p. 93). -/
+hypergeometric term if and only if they are _similar_: $`P(k) s(k) = Q(k) t(k)` for every $`k`,
+for some polynomials $`P, Q \ne 0` (Kauers–Paule, p. 93). -/
 theorem IsHypergeometricTerm.isHypergeometricTerm_add_iff [CharZero K]
     (hs : IsHypergeometricTerm s) (ht : IsHypergeometricTerm t)
     (hs₀ : ∀ᶠ k : ℕ in atTop, s k ≠ 0) (ht₀ : ∀ᶠ k : ℕ in atTop, t k ≠ 0) :

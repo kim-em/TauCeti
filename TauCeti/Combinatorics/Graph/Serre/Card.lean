@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Data.List.NodupEquivFin
 
+set_option doc.verso true
+
 /-!
 # Counting the edges of a Serre graph
 
@@ -19,7 +21,7 @@ edges has one dart for each geometric edge it traverses.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 -/
 
 public section

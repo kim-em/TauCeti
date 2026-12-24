@@ -11,54 +11,76 @@ public import TauCeti.Combinatorics.Hive.Octahedron.Lattice
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded octahedron recurrence and section-to-section state transitions
 
-For `1 ≤ n`, Henriques–Kamnitzer's bounded modified octahedron recurrence evolves functions on
-`[0, n]² × ℝ` and on the discrete space-time parity lattice `Lₙ = SpaceTimePoint n`:
+For $`1 \le n`, Henriques–Kamnitzer's bounded modified octahedron recurrence evolves functions on
+$`[0, n]^2 \times \mathbb{R}` and on the discrete space-time parity lattice
+{forward_lean (ns := TauCeti.Hive.Octahedron.SatisfiesRecurrence)}`Lₙ = SpaceTimePoint n`:
 
-* in the interior `0 < x, y < n`,
-  `f(x, y, t + 1) = max(f(x + 1, y, t) + f(x - 1, y, t), f(x, y + 1, t) + f(x, y - 1, t))`
-  `- f(x, y, t - 1)`;
-* along the horizontal walls `y ∈ {0, n}` (`0 < x < n`),
-  `f(x, y, t + 1) = f(x + 1, y, t) + f(x - 1, y, t) - f(x, y, t - 1)`;
-* along the vertical walls `x ∈ {0, n}` (`0 < y < n`),
-  `f(x, y, t + 1) = f(x, y + 1, t) + f(x, y - 1, t) - f(x, y, t - 1)`;
-* at each of the four corners `(0, 0), (0, n), (n, 0), (n, n)`,
-  `f(x, y, t + 1)` subtracts `f(x, y, t - 1)` from the sum of its two inward grid neighbours.
+* in the interior $`0 < x, y < n`,
+  $`f(x, y, t + 1) = \max(f(x + 1, y, t) + f(x - 1, y, t), f(x, y + 1, t) + f(x, y - 1, t))`
+  $`- f(x, y, t - 1)`;
+* along the horizontal walls $`y \in \{0, n\}` ($`0 < x < n`),
+  $`f(x, y, t + 1) = f(x + 1, y, t) + f(x - 1, y, t) - f(x, y, t - 1)`;
+* along the vertical walls $`x \in \{0, n\}` ($`0 < y < n`),
+  $`f(x, y, t + 1) = f(x, y + 1, t) + f(x, y - 1, t) - f(x, y, t - 1)`;
+* at each of the four corners $`(0, 0), (0, n), (n, 0), (n, n)`,
+  $`f(x, y, t + 1)` subtracts $`f(x, y, t - 1)` from the sum of its two inward grid neighbours.
 
 This file develops the recurrence and its associator restriction in four steps:
 
-1. **Unified two-branch spatial operator** (`branchNeighbors`, `branchSum`, `spatialSup`): all four
-   spatial regimes are expressed by two grid-adjacent neighbour pairs (`Bool`), which coincide on
-   walls and corners so `u ⊔ u = u`.
-2. **Involutivity, continuous/discrete recurrence, and wall propagation** (`octahedronRule`,
-   `octahedronMinRule`, `SatisfiesRealTimeRecurrence`, `SatisfiesRecurrence`,
-   `SatisfiesRecurrence.sub_eq_sub_of_horizontal_wall`): the interior update
-   `e ↦ (a + c) ⊔ (b + d) - e` is an involution in `e` so time reversal `t ↦ -t` inverts the
-   recurrence, and differences propagate along horizontal walls.
-3. **Finite dependency recursion and section transitions** (`evolveFuture`, `evolveFromSection`,
-   `solutionEquivSection`, `sectionTransition`): initial data on any section `τ : Section n`
-   determines a unique global solution on `Lₙ` (and uniquely determines values on any finite region
-   `{τ₁ ≤ t ≤ τ₂}`), yielding bijections `sectionTransition hn τ₁ τ₂` compatible with lattice-group
-   homomorphisms (`ℤ → ℚ → ℝ`) and nonnegative scalar actions.
-4. **Associator transition and dependency closure** (`associator_dependencies_mem`,
-   `associatorTransition`, `associatorTransition_eq_on_wall`, `map_associatorTransition`): every
-   dependency of an associator point strictly above `S` stays in `Aₙ` and uses the interior rule,
-   wall values lie on `S ∩ S'` and remain fixed, and `n = 0` is `Equiv.refl`.
+1. *Unified two-branch spatial operator*
+   ({forward (full := TauCeti.Hive.Octahedron.branchNeighbors)}`branchNeighbors`,
+   {forward (full := TauCeti.Hive.Octahedron.branchSum)}`branchSum`,
+   {forward (full := TauCeti.Hive.Octahedron.spatialSup)}`spatialSup`): all four spatial regimes are
+   expressed by two grid-adjacent neighbour pairs ({name}`Bool`), which coincide on walls and
+   corners so $`u \sqcup u = u`.
+2. *Involutivity, continuous/discrete recurrence, and wall propagation*
+   ({forward (full := TauCeti.Hive.Octahedron.octahedronRule)}`octahedronRule`,
+   {forward (full := TauCeti.Hive.Octahedron.octahedronMinRule)}`octahedronMinRule`,
+   {forward (full := TauCeti.Hive.Octahedron.SatisfiesRealTimeRecurrence)}`SatisfiesRealTimeRecurrence`,
+   {forward (full := TauCeti.Hive.Octahedron.SatisfiesRecurrence)}`SatisfiesRecurrence`,
+   {forward (full := TauCeti.Hive.Octahedron.SatisfiesRecurrence.sub_eq_sub_of_horizontal_wall)}`SatisfiesRecurrence.sub_eq_sub_of_horizontal_wall`):
+   the interior update $`e \mapsto (a + c) \sqcup (b + d) - e` is an involution in $`e` so time
+   reversal $`t \mapsto -t` inverts the recurrence, and differences propagate along horizontal
+   walls.
+3. *Finite dependency recursion and section transitions*
+   ({forward (full := TauCeti.Hive.Octahedron.evolveFuture)}`evolveFuture`,
+   {forward (full := TauCeti.Hive.Octahedron.evolveFromSection)}`evolveFromSection`,
+   {forward (full := TauCeti.Hive.Octahedron.solutionEquivSection)}`solutionEquivSection`,
+   {forward (full := TauCeti.Hive.Octahedron.sectionTransition)}`sectionTransition`): initial data
+   on any section {forward_lean (ns := TauCeti.Hive.Octahedron)}`τ : Section n` determines a unique
+   global solution on $`L_n` (and uniquely determines values on any finite region
+   $`\{\tau_1 \le t \le \tau_2\}`), yielding bijections
+   {forward (full := TauCeti.Hive.Octahedron.sectionTransition)}`sectionTransition` between the data
+   on any two sections $`\tau_1` and $`\tau_2`, compatible with
+   lattice-group homomorphisms ($`\mathbb{Z} \to \mathbb{Q} \to \mathbb{R}`) and nonnegative scalar
+   actions.
+4. *Associator transition and dependency closure*
+   ({forward (full := TauCeti.Hive.Octahedron.associator_dependencies_mem)}`associator_dependencies_mem`,
+   {forward (full := TauCeti.Hive.Octahedron.associatorTransition)}`associatorTransition`,
+   {forward (full := TauCeti.Hive.Octahedron.associatorTransition_eq_on_wall)}`associatorTransition_eq_on_wall`,
+   {forward (full := TauCeti.Hive.Octahedron.map_associatorTransition)}`map_associatorTransition`):
+   every dependency of an associator point strictly above $`S` stays in $`A_n` and uses the interior
+   rule, wall values lie on $`S \cap S'` and remain fixed, and $`n = 0` is {name}`Equiv.refl`.
 
-Associator hive-face gluing, the `n = 2` min-rule chirality counterexample, and exterior boundary
-preservation are developed in `TauCeti.Combinatorics.Hive.Octahedron.Gluing`; unit-cell excavation
-schedules and native piecewise-affineness (`TauCeti.IsPiecewiseAffineOn`) are developed in
-`TauCeti.Combinatorics.Hive.Octahedron.Excavation`.
+Associator hive-face gluing, the $`n = 2` min-rule chirality counterexample, and exterior boundary
+preservation are developed in {module -checked}`TauCeti.Combinatorics.Hive.Octahedron.Gluing`;
+unit-cell excavation schedules and native piecewise-affineness
+({name (scope := "TauCeti.Topology.PL.Map")}`TauCeti.IsPiecewiseAffineOn`) are developed in
+{module -checked}`TauCeti.Combinatorics.Hive.Octahedron.Excavation`.
 
 ## References
 
-* A. Henriques and J. Kamnitzer, *The octahedron recurrence and $\mathfrak{gl}_n$ crystals*,
-  Adv. Math. **206** (2006), 211–249, §3, eq. (5).
+* A. Henriques and J. Kamnitzer, _The octahedron recurrence and $`\mathfrak{gl}_n` crystals_,
+  Adv. Math. *206* (2006), 211–249, §3, eq. (5).
 * A. Knutson, T. Tao, and C. Woodward, *A positive proof of the Littlewood–Richardson rule using
-  the octahedron recurrence*, Electron. J. Combin. **11** (2004), R61, §5.
+  the octahedron recurrence*, Electron. J. Combin. *11* (2004), R61, §5.
 -/
 
 public section
@@ -71,10 +93,11 @@ section SpatialBranches
 
 variable {n : ℕ}
 
-/-- The two grid-adjacent spatial neighbours of `(x, y) ∈ [0, n]²` selected by branch `b : Bool`
-in Henriques–Kamnitzer's bounded recurrence (`1 ≤ n`). In the interior `(0, n)²`, `true` selects
-horizontal neighbours `(x ± 1, y)` and `false` selects vertical neighbours `(x, y ± 1)`; on walls
-and corners both `Bool` branches return the unique pair of boundary/inward neighbours. -/
+/-- The two grid-adjacent spatial neighbours of $`(x, y) \in [0, n]^2` selected by branch
+{lean}`b : Bool` in Henriques–Kamnitzer's bounded recurrence ($`1 \le n`). In the interior
+$`(0, n)^2`, {name}`true` selects horizontal neighbours $`(x \pm 1, y)` and {name}`false` selects
+vertical neighbours $`(x, y \pm 1)`; on walls and corners both {name}`Bool` branches return the
+unique pair of boundary/inward neighbours. -/
 def branchNeighbors (hn : 1 ≤ n) (b : Bool) (x y : Fin (n + 1)) :
     (Fin (n + 1) × Fin (n + 1)) × (Fin (n + 1) × Fin (n + 1)) :=
   if _hx0 : x.val = 0 then
@@ -104,7 +127,7 @@ def branchNeighbors (hn : 1 ≤ n) (b : Bool) (x y : Fin (n + 1)) :
       else
         ((x, ⟨y.val + 1, by omega⟩), (x, ⟨y.val - 1, by omega⟩))
 
-/-- Every neighbour returned by `branchNeighbors` is grid-adjacent to `(x, y)`. -/
+/-- Every neighbour returned by {name}`branchNeighbors` is grid-adjacent to $`(x, y)`. -/
 theorem gridAdj_branchNeighbors (hn : 1 ≤ n) (b : Bool) (x y : Fin (n + 1)) :
     GridAdj x y (branchNeighbors hn b x y).1.1 (branchNeighbors hn b x y).1.2 ∧
       GridAdj x y (branchNeighbors hn b x y).2.1 (branchNeighbors hn b x y).2.2 := by
@@ -112,7 +135,7 @@ theorem gridAdj_branchNeighbors (hn : 1 ≤ n) (b : Bool) (x y : Fin (n + 1)) :
   unfold branchNeighbors
   split_ifs <;> cases b <;> simp only [gridAdj_def, Fin.val_zero, Fin.val_last] <;> omega
 
-/-- Sum of `g` at the two spatial neighbours of `(x, y)` in branch `b`. -/
+/-- Sum of {lean}`g` at the two spatial neighbours of $`(x, y)` in branch {lean}`b`. -/
 def branchSum {R : Type*} [Add R] (hn : 1 ≤ n) (b : Bool)
     (g : Fin (n + 1) → Fin (n + 1) → R) (x y : Fin (n + 1)) : R :=
   g (branchNeighbors hn b x y).1.1 (branchNeighbors hn b x y).1.2 +
@@ -179,7 +202,7 @@ theorem branchNeighbors_corner_last_last (hn : 1 ≤ n) (b : Bool) :
       ((⟨n - 1, by omega⟩, Fin.last n), (Fin.last n, ⟨n - 1, by omega⟩)) := by
   unfold branchNeighbors; simp only [Fin.val_last]; split_ifs <;> first | rfl | omega
 
-/-- In the interior `(0, n)²`, `spatialSup` takes the maximum of horizontal and vertical
+/-- In the interior $`(0, n)^2`, {name}`spatialSup` takes the maximum of horizontal and vertical
 opposite-neighbour sums. -/
 theorem spatialSup_of_interior {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) {x y : Fin (n + 1)}
@@ -192,8 +215,8 @@ theorem spatialSup_of_interior {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 �
     branchNeighbors_of_interior hn false hx0 hxn hy0 hyn]
   simp
 
-/-- Along the horizontal walls `y = 0` or `y = n` (`0 < x < n`), `spatialSup` uses only
-`g(x + 1, y) + g(x - 1, y)`. -/
+/-- Along the horizontal walls $`y = 0` or $`y = n` ($`0 < x < n`), {name}`spatialSup` uses only
+$`g(x + 1, y) + g(x - 1, y)`. -/
 theorem spatialSup_of_horizontal_wall {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) {x y : Fin (n + 1)}
     (hx0 : 0 < x.val) (hxn : x.val < n) (hyw : y.val = 0 ∨ y.val = n) :
@@ -202,8 +225,8 @@ theorem spatialSup_of_horizontal_wall {R : Type*} [Add R] [SemilatticeSup R] (hn
   rw [branchNeighbors_of_horizontal_wall hn true hx0 hxn hyw,
     branchNeighbors_of_horizontal_wall hn false hx0 hxn hyw, sup_idem]
 
-/-- Along the vertical wall `x = 0` (`0 < y < n`), `spatialSup` uses only
-`g(0, y + 1) + g(0, y - 1)`. -/
+/-- Along the vertical wall $`x = 0` ($`0 < y < n`), {name}`spatialSup` uses only
+$`g(0, y + 1) + g(0, y - 1)`. -/
 theorem spatialSup_of_wall_x_zero {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) {y : Fin (n + 1)} (hy0 : 0 < y.val) (hyn : y.val < n) :
     spatialSup hn g 0 y = g 0 ⟨y.val + 1, by omega⟩ + g 0 ⟨y.val - 1, by omega⟩ := by
@@ -211,8 +234,8 @@ theorem spatialSup_of_wall_x_zero {R : Type*} [Add R] [SemilatticeSup R] (hn : 1
   rw [branchNeighbors_of_wall_x_zero hn true hy0 hyn,
     branchNeighbors_of_wall_x_zero hn false hy0 hyn, sup_idem]
 
-/-- Along the vertical wall `x = n` (`0 < y < n`), `spatialSup` uses only
-`g(n, y + 1) + g(n, y - 1)`. -/
+/-- Along the vertical wall $`x = n` ($`0 < y < n`), {name}`spatialSup` uses only
+$`g(n, y + 1) + g(n, y - 1)`. -/
 theorem spatialSup_of_wall_x_last {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) {y : Fin (n + 1)} (hy0 : 0 < y.val) (hyn : y.val < n) :
     spatialSup hn g (Fin.last n) y =
@@ -221,7 +244,7 @@ theorem spatialSup_of_wall_x_last {R : Type*} [Add R] [SemilatticeSup R] (hn : 1
   rw [branchNeighbors_of_wall_x_last hn true hy0 hyn,
     branchNeighbors_of_wall_x_last hn false hy0 hyn, sup_idem]
 
-/-- Corner rule at `(0, 0)`: sum of the two inward neighbours `(1, 0)` and `(0, 1)`. -/
+/-- Corner rule at $`(0, 0)`: sum of the two inward neighbours $`(1, 0)` and $`(0, 1)`. -/
 theorem spatialSup_corner_zero_zero {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) :
     spatialSup hn g 0 0 = g ⟨1, by omega⟩ 0 + g 0 ⟨1, by omega⟩ := by
@@ -229,7 +252,7 @@ theorem spatialSup_corner_zero_zero {R : Type*} [Add R] [SemilatticeSup R] (hn :
   rw [branchNeighbors_corner_zero_zero hn true,
     branchNeighbors_corner_zero_zero hn false, sup_idem]
 
-/-- Corner rule at `(0, n)`: sum of the two inward neighbours `(1, n)` and `(0, n - 1)`. -/
+/-- Corner rule at $`(0, n)`: sum of the two inward neighbours $`(1, n)` and $`(0, n - 1)`. -/
 theorem spatialSup_corner_zero_last {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) :
     spatialSup hn g 0 (Fin.last n) =
@@ -238,7 +261,7 @@ theorem spatialSup_corner_zero_last {R : Type*} [Add R] [SemilatticeSup R] (hn :
   rw [branchNeighbors_corner_zero_last hn true,
     branchNeighbors_corner_zero_last hn false, sup_idem]
 
-/-- Corner rule at `(n, 0)`: sum of the two inward neighbours `(n - 1, 0)` and `(n, 1)`. -/
+/-- Corner rule at $`(n, 0)`: sum of the two inward neighbours $`(n - 1, 0)` and $`(n, 1)`. -/
 theorem spatialSup_corner_last_zero {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) :
     spatialSup hn g (Fin.last n) 0 =
@@ -247,7 +270,7 @@ theorem spatialSup_corner_last_zero {R : Type*} [Add R] [SemilatticeSup R] (hn :
   rw [branchNeighbors_corner_last_zero hn true,
     branchNeighbors_corner_last_zero hn false, sup_idem]
 
-/-- Corner rule at `(n, n)`: sum of the two inward neighbours `(n - 1, n)` and `(n, n - 1)`. -/
+/-- Corner rule at $`(n, n)`: sum of the two inward neighbours $`(n - 1, n)` and $`(n, n - 1)`. -/
 theorem spatialSup_corner_last_last {R : Type*} [Add R] [SemilatticeSup R] (hn : 1 ≤ n)
     (g : Fin (n + 1) → Fin (n + 1) → R) :
     spatialSup hn g (Fin.last n) (Fin.last n) =
@@ -264,7 +287,7 @@ section RecurrenceRule
 
 variable {R : Type*} [AddCommGroup R]
 
-/-- The local interior octahedron update `e' = (a + c) ⊔ (b + d) - e`. -/
+/-- The local interior octahedron update $`e' = (a + c) \sqcup (b + d) - e`. -/
 def octahedronRule [SemilatticeSup R] (a b c d e : R) : R :=
   (a + c) ⊔ (b + d) - e
 
@@ -272,12 +295,12 @@ def octahedronRule [SemilatticeSup R] (a b c d e : R) : R :=
     octahedronRule a b c d e = (a + c) ⊔ (b + d) - e := by
   unfold octahedronRule; rfl
 
-/-- Applying `e ↦ (a + c) ⊔ (b + d) - e` twice returns `e`. -/
+/-- Applying $`e \mapsto (a + c) \sqcup (b + d) - e` twice returns $`e`. -/
 theorem octahedronRule_involutive [SemilatticeSup R] (a b c d : R) :
     Function.Involutive (octahedronRule a b c d) := fun e => by
   simp [octahedronRule_apply]
 
-/-- Dual local rule `e' = (a + c) ⊓ (b + d) - e` using `min` in place of `max`. -/
+/-- Dual local rule $`e' = (a + c) \sqcap (b + d) - e` using {name}`min` in place of {name}`max`. -/
 def octahedronMinRule [SemilatticeInf R] (a b c d e : R) : R :=
   (a + c) ⊓ (b + d) - e
 
@@ -285,12 +308,14 @@ def octahedronMinRule [SemilatticeInf R] (a b c d e : R) : R :=
     octahedronMinRule a b c d e = (a + c) ⊓ (b + d) - e := by
   unfold octahedronMinRule; rfl
 
-/-- The `min` rule is also an involution in `e`, although it fails to preserve hive concavity. -/
+/-- The {name}`min` rule is also an involution in $`e`, although it fails to preserve hive
+concavity. -/
 theorem octahedronMinRule_involutive [SemilatticeInf R] (a b c d : R) :
     Function.Involutive (octahedronMinRule a b c d) := fun e => by
   simp [octahedronMinRule_apply]
 
-/-- Henriques–Kamnitzer's bounded modified recurrence (equation (5)) on `[0, n]² × ℝ`. -/
+/-- Henriques–Kamnitzer's bounded modified recurrence (equation (5)) on
+$`[0, n]^2 \times \mathbb{R}`. -/
 def SatisfiesRealTimeRecurrence [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ n)
     (f : Fin (n + 1) → Fin (n + 1) → ℝ → R) : Prop :=
   ∀ x y : Fin (n + 1), ∀ t : ℝ,
@@ -319,7 +344,7 @@ theorem even_of_gridAdj_of_odd {n : ℕ} {x y x' y' : Fin (n + 1)} {t : ℤ}
   refine ⟨k + (((x'.val : ℤ) - x.val) + ((y'.val : ℤ) - y.val) + 1) / 2, ?_⟩
   omega
 
-/-- Spatial supremum on `SpaceTimePoint n` around an odd centre `(x, y, t)`. -/
+/-- Spatial supremum on {lean}`SpaceTimePoint n` around an odd centre $`(x, y, t)`. -/
 def paritySpatialSup [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ n) (f : SpaceTimePoint n → R)
     (x y : Fin (n + 1)) (t : ℤ) (hodd : Odd ((x.val : ℤ) + y.val + t)) : R :=
   let htrue := gridAdj_branchNeighbors hn true x y
@@ -376,7 +401,7 @@ theorem paritySpatialSup_eq_spatialSup [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ 
       spatialSup hn (fun x' y' => g x' y' t) x y :=
   paritySpatialSup_eq_spatialSup_of_eq hn hodd fun _ => rfl
 
-/-- Bounded modified octahedron recurrence on the discrete space-time parity lattice `Lₙ`. -/
+/-- Bounded modified octahedron recurrence on the discrete space-time parity lattice $`L_n`. -/
 def SatisfiesRecurrence [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ n)
     (f : SpaceTimePoint n → R) : Prop :=
   ∀ x y : Fin (n + 1), ∀ t : ℤ, ∀ hodd : Odd ((x.val : ℤ) + y.val + t),
@@ -391,8 +416,8 @@ theorem satisfiesRecurrence_def [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ n)
           paritySpatialSup hn f x y t hodd - f ⟨x, y, t - 1, even_sub_one_of_odd hodd⟩ := by
   unfold SatisfiesRecurrence; rfl
 
-/-- Restricting a continuous-time solution on `[0, n]² × ℝ` to `Lₙ` yields a parity-lattice
-solution. -/
+/-- Restricting a continuous-time solution on $`[0, n]^2 \times \mathbb{R}` to $`L_n` yields a
+parity-lattice solution. -/
 theorem SatisfiesRealTimeRecurrence.satisfiesRecurrence [SemilatticeSup R] {n : ℕ} {hn : 1 ≤ n}
     {f : Fin (n + 1) → Fin (n + 1) → ℝ → R} (hf : SatisfiesRealTimeRecurrence hn f) :
     SatisfiesRecurrence hn (fun p : SpaceTimePoint n => f p.x p.y (p.t : ℝ)) := by
@@ -404,13 +429,13 @@ theorem SatisfiesRealTimeRecurrence.satisfiesRecurrence [SemilatticeSup R] {n : 
   simpa [paritySpatialSup_eq_spatialSup (g := fun x' y' s => f x' y' (s : ℝ)), hcast1, hcast2]
     using hstep
 
-/-- Linear growth in time `(x, y, t) ↦ t` satisfies the continuous-time bounded recurrence on all
-of `[0, n]² × ℝ` (interior, walls, and corners). -/
+/-- Linear growth in time $`(x, y, t) \mapsto t` satisfies the continuous-time bounded recurrence on
+all of $`[0, n]^2 \times \mathbb{R}` (interior, walls, and corners). -/
 theorem satisfiesRealTimeRecurrence_time {n : ℕ} (hn : 1 ≤ n) :
     SatisfiesRealTimeRecurrence hn (fun (_ _ : Fin (n + 1)) (t : ℝ) => t) := fun x y t => by
   rw [spatialSup_def, branchSum_apply, branchSum_apply, sup_idem]; ring
 
-/-- Reversing time `(x, y, t) ↦ (x, y, -t)` preserves solutions of the bounded recurrence. -/
+/-- Reversing time $`(x, y, t) \mapsto (x, y, -t)` preserves solutions of the bounded recurrence. -/
 @[simp] theorem satisfiesRecurrence_timeRev_iff [SemilatticeSup R] {n : ℕ} (hn : 1 ≤ n)
     (f : SpaceTimePoint n → R) :
     SatisfiesRecurrence hn (fun p => f p.timeRev) ↔ SatisfiesRecurrence hn f := by
@@ -439,8 +464,8 @@ theorem satisfiesRealTimeRecurrence_time {n : ℕ} (hn : 1 ≤ n) :
     rw [htop, hbot, hsup, hstep, sub_sub_self]
   exact ⟨fun h => by simpa using hdir h, hdir⟩
 
-/-- Along either horizontal wall `y = 0` or `y = n` (`0 < x < n`), the bounded recurrence satisfies
-`f(x, y, t + 1) = f(x + 1, y, t) + f(x - 1, y, t) - f(x, y, t - 1)`, so differences along
+/-- Along either horizontal wall $`y = 0` or $`y = n` ($`0 < x < n`), the bounded recurrence
+satisfies $`f(x, y, t + 1) = f(x + 1, y, t) + f(x - 1, y, t) - f(x, y, t - 1)`, so differences along
 characteristics propagate unchanged. -/
 theorem SatisfiesRecurrence.sub_eq_sub_of_horizontal_wall [SemilatticeSup R] {n : ℕ} {hn : 1 ≤ n}
     {f : SpaceTimePoint n → R} (hf : SatisfiesRecurrence hn f)
@@ -485,7 +510,8 @@ private theorem sectionMinHeight_le (τ : Section n) (x y : Fin (n + 1)) :
 
 variable {R : Type*} [AddCommGroup R] [SemilatticeSup R]
 
-/-- Finite dependency recursion in forward time from initial data `F` on `τ : Section n`. -/
+/-- Finite dependency recursion in forward time from initial data {lean}`F` on
+{lean}`τ : Section n`. -/
 def evolveFuture (hn : 1 ≤ n) (τ : Section n) (F : Fin (n + 1) → Fin (n + 1) → R)
     (x : Fin (n + 1)) (y : Fin (n + 1)) (t : ℤ) : R :=
   if _h : t ≤ τ x y then
@@ -518,8 +544,8 @@ theorem evolveFuture_of_gt (hn : 1 ≤ n) (τ : Section n) (F : Fin (n + 1) → 
     evolveFuture hn τ F x y (τ x y) = F x y :=
   evolveFuture_of_le hn τ F le_rfl
 
-/-- Two-sided space-time evolution from initial data `F` on `τ : Section n`, combining forward
-recursion in `{τ ≤ t}` with time-reversed recursion in `{t < τ}`. -/
+/-- Two-sided space-time evolution from initial data {lean}`F` on {lean}`τ : Section n`, combining
+forward recursion in $`\{\tau \le t\}` with time-reversed recursion in $`\{t < \tau\}`. -/
 def evolveFromSection (hn : 1 ≤ n) (τ : Section n) (F : Fin (n + 1) → Fin (n + 1) → R)
     (p : SpaceTimePoint n) : R :=
   if τ p.x p.y ≤ p.t then
@@ -578,7 +604,8 @@ private theorem evolveFromSection_step_of_le (hn : 1 ≤ n) (τ : Section n)
   have ht12 : t + 1 - 2 = t - 1 := by ring
   rw [htop, hbot, hsup, evolveFuture_of_gt hn τ F (by omega), add_sub_cancel_right, ht12]
 
-/-- `evolveFromSection hn τ F` satisfies the bounded octahedron recurrence everywhere on `Lₙ`. -/
+/-- {lean}`evolveFromSection hn τ F` satisfies the bounded octahedron recurrence everywhere on
+$`L_n`. -/
 theorem satisfiesRecurrence_evolveFromSection (hn : 1 ≤ n) (τ : Section n)
     (F : Fin (n + 1) → Fin (n + 1) → R) :
     SatisfiesRecurrence hn (evolveFromSection hn τ F) := by
@@ -609,9 +636,9 @@ theorem satisfiesRecurrence_evolveFromSection (hn : 1 ≤ n) (τ : Section n)
     rw [htop, hbot, evolveFromSection_timeRev, evolveFromSection_timeRev, hsup] at hrev
     rw [hrev, sub_sub_self]
 
-/-- Uniqueness on any finite future region `{τ₁ ≤ t ≤ τ₂}`: two functions agreeing on `τ₁` and
-satisfying the bounded recurrence at all odd centres strictly between `τ₁` and `τ₂` agree on every
-point between `τ₁` and `τ₂`. -/
+/-- Uniqueness on any finite future region $`\{\tau_1 \le t \le \tau_2\}`: two functions agreeing on
+{lean}`τ₁` and satisfying the bounded recurrence at all odd centres strictly between {lean}`τ₁` and
+{lean}`τ₂` agree on every point between {lean}`τ₁` and {lean}`τ₂`. -/
 theorem eq_on_between_of_recurrence (hn : 1 ≤ n) {τ₁ τ₂ : Section n} {f g : SpaceTimePoint n → R}
     (hinit : ∀ x y, f (τ₁.point x y) = g (τ₁.point x y))
     (hrec : ∀ x y t (hodd : Odd ((x.val : ℤ) + y.val + t)),
@@ -679,8 +706,8 @@ private theorem eq_of_satisfiesRecurrence_of_ge (hn : 1 ≤ n) (σ : Section n)
         (satisfiesRecurrence_def hn f₂).mp hf₂ x y t hodd])
     p hge (by unfold σ_up; rw [Section.ofDistLeOne_apply]; omega)
 
-/-- Global uniqueness: a solution of `SatisfiesRecurrence hn` is uniquely determined by its
-values on any section `τ : Section n`. -/
+/-- Global uniqueness: a solution of {name}`SatisfiesRecurrence` for {lean}`hn` is uniquely
+determined by its values on any section {lean}`τ : Section n`. -/
 theorem eq_evolveFromSection_of_satisfiesRecurrence (hn : 1 ≤ n) (τ : Section n)
     {f : SpaceTimePoint n → R} (hf : SatisfiesRecurrence hn f) :
     f = evolveFromSection hn τ (fun x y => f (τ.point x y)) := by
@@ -701,8 +728,8 @@ theorem eq_evolveFromSection_of_satisfiesRecurrence (hn : 1 ≤ n) (τ : Section
       (p := p.timeRev) (by have := le_of_not_ge hge; simpa using this)
     simpa using hrev
 
-/-- Equivalence between global solutions of the bounded recurrence on `Lₙ` and unrestricted
-functions on any section `τ : Section n`. -/
+/-- Equivalence between global solutions of the bounded recurrence on $`L_n` and unrestricted
+functions on any section {lean}`τ : Section n`. -/
 def solutionEquivSection (hn : 1 ≤ n) (τ : Section n) :
     {f : SpaceTimePoint n → R // SatisfiesRecurrence hn f} ≃
       (Fin (n + 1) → Fin (n + 1) → R) where
@@ -746,7 +773,7 @@ theorem sectionTransition_apply (hn : 1 ≤ n) (τ₁ τ₂ : Section n)
   rw [Equiv.trans_assoc, ← Equiv.trans_assoc (solutionEquivSection hn τ₂),
     Equiv.self_trans_symm, Equiv.refl_trans]
 
-/-- Reversing time on both sections leaves `sectionTransition` unchanged. -/
+/-- Reversing time on both sections leaves {name}`sectionTransition` unchanged. -/
 @[simp] theorem sectionTransition_timeRev (hn : 1 ≤ n) (τ₁ τ₂ : Section n) :
     sectionTransition (R := R) hn τ₁.timeRev τ₂.timeRev = sectionTransition hn τ₁ τ₂ := by
   ext F x y
@@ -754,7 +781,8 @@ theorem sectionTransition_apply (hn : 1 ≤ n) (τ₁ τ₂ : Section n)
   have hpt : τ₂.timeRev.point x y = (τ₂.point x y).timeRev := by ext <;> simp
   rw [hpt, evolveFromSection_timeRev]
 
-/-- If `τ₁` and `τ₂` agree at `(x, y)`, then `sectionTransition hn τ₁ τ₂ F x y = F x y`. -/
+/-- If {lean}`τ₁` and {lean}`τ₂` agree at $`(x, y)`, then
+{lean}`sectionTransition hn τ₁ τ₂ F x y = F x y`. -/
 theorem sectionTransition_eq_self_of_eq (hn : 1 ≤ n) {τ₁ τ₂ : Section n}
     (F : Fin (n + 1) → Fin (n + 1) → R) {x y : Fin (n + 1)} (h : τ₁ x y = τ₂ x y) :
     sectionTransition hn τ₁ τ₂ F x y = F x y := by
@@ -762,8 +790,9 @@ theorem sectionTransition_eq_self_of_eq (hn : 1 ≤ n) {τ₁ τ₂ : Section n}
   have hpt : τ₂.point x y = τ₁.point x y := by ext <;> simp [h]
   rw [hpt, evolveFromSection_point]
 
-/-- Compatibility of `sectionTransition` with any additive group homomorphism preserving `⊔`
-(in particular `Int.castAddHom ℚ`, `Int.castAddHom ℝ`, and `(Rat.castHom ℝ).toAddMonoidHom`). -/
+/-- Compatibility of {name}`sectionTransition` with any additive group homomorphism preserving
+$`\sqcup` (in particular {lean}`Int.castAddHom ℚ`, {lean}`Int.castAddHom ℝ`, and
+{lean}`(Rat.castHom ℝ).toAddMonoidHom`). -/
 theorem map_sectionTransition {S : Type*} [AddCommGroup S] [SemilatticeSup S] (φ : R →+ S)
     (hsup : ∀ u v : R, φ (u ⊔ v) = φ u ⊔ φ v) (hn : 1 ≤ n) (τ₁ τ₂ : Section n)
     (F : Fin (n + 1) → Fin (n + 1) → R) (x y : Fin (n + 1)) :
@@ -786,9 +815,9 @@ theorem map_sectionTransition {S : Type*} [AddCommGroup S] [SemilatticeSup S] (�
 
 end Evolution
 
-/-- Nonnegative scaling equivariance of `sectionTransition` for any order-preserving distributive
-scalar action (`0 ≤ c`, including `c = 0` and external scalars such as `ℕ`, `ℤ`, `ℚ`, or
-`Nonneg S`). -/
+/-- Nonnegative scaling equivariance of {name}`sectionTransition` for any order-preserving
+distributive scalar action ($`0 \le c`, including $`c = 0` and external scalars such as
+$`\mathbb{N}`, $`\mathbb{Z}`, $`\mathbb{Q}`, or {lean}`Nonneg S`). -/
 theorem sectionTransition_smul_of_nonneg {n : ℕ} {S R : Type*} [Preorder S] [Zero S]
     [AddCommGroup R] [LinearOrder R] [DistribSMul S R] [PosSMulMono S R]
     (hn : 1 ≤ n) (τ₁ τ₂ : Section n) {c : S} (hc : 0 ≤ c)
@@ -798,12 +827,13 @@ theorem sectionTransition_smul_of_nonneg {n : ℕ} {S R : Type*} [Preorder S] [Z
   exact (map_sectionTransition (DistribSMul.toAddMonoidHom R c) (smul_max_of_nonneg hc)
     hn τ₁ τ₂ F x y).symm
 
-/-! ### Associator dependency closure, `n = 0` identity, and wall invariance -/
+/-! ### Associator dependency closure, $`n = 0` identity, and wall invariance -/
 
 section Associator
 
-/-- Every associator point `(x, y, t + 1) ∈ Aₙ` strictly above the lower section `S` lies strictly
-in the interior `(0, n)²`, and all five of its recurrence dependencies stay inside `Aₙ`. -/
+/-- Every associator point $`(x, y, t + 1) \in A_n` strictly above the lower section $`S` lies
+strictly in the interior $`(0, n)^2`, and all five of its recurrence dependencies stay inside
+$`A_n`. -/
 theorem associator_dependencies_mem {n : ℕ} {x y : Fin (n + 1)} {t : ℤ}
     (hodd : Odd ((x.val : ℤ) + y.val + t))
     (htop : (⟨x, y, t + 1, even_add_one_of_odd hodd⟩ : SpaceTimePoint n).IsAssociator)
@@ -825,9 +855,9 @@ theorem associator_dependencies_mem {n : ℕ} {x y : Fin (n + 1)} {t : ℤ}
     rw [SpaceTimePoint.isAssociator_iff_four_ineq]
     dsimp at h4 ⊢; omega
 
-/-- Associator transition from the lower section `S` to the upper section `S'`, defined for all
-`n : ℕ` (`Equiv.refl` at `n = 0`, where `S = S'` is a single point, and `sectionTransition` for
-`1 ≤ n`). -/
+/-- Associator transition from the lower section $`S` to the upper section $`S'`, defined for all
+$`n : \mathbb{N}` ({name}`Equiv.refl` at $`n = 0`, where $`S = S'` is a single point, and
+{name}`sectionTransition` for $`1 \le n`). -/
 def associatorTransition (n : ℕ) {R : Type*} [AddCommGroup R] [SemilatticeSup R] :
     (Fin (n + 1) → Fin (n + 1) → R) ≃ (Fin (n + 1) → Fin (n + 1) → R) :=
   if hn : 1 ≤ n then
@@ -844,8 +874,8 @@ theorem associatorTransition_of_one_le {n : ℕ} (hn : 1 ≤ n)
     associatorTransition (R := R) 0 = Equiv.refl _ := by
   ext F x y; unfold associatorTransition; simp
 
-/-- Every wall point `(x, y)` lies in `S ∩ S'`, so `associatorTransition` leaves all four walls
-unchanged. -/
+/-- Every wall point $`(x, y)` lies in $`S \cap S'`, so {name}`associatorTransition` leaves all four
+walls unchanged. -/
 theorem associatorTransition_eq_on_wall {n : ℕ} {R : Type*} [AddCommGroup R] [SemilatticeSup R]
     (F : Fin (n + 1) → Fin (n + 1) → R) {x y : Fin (n + 1)} (hw : IsWall x y) :
     associatorTransition n F x y = F x y := by
@@ -855,8 +885,8 @@ theorem associatorTransition_eq_on_wall {n : ℕ} {R : Type*} [AddCommGroup R] [
   · have hn0 : n = 0 := by omega
     subst hn0; simp
 
-/-- Compatibility of `associatorTransition` with any additive group homomorphism preserving `⊔`,
-for all `n : ℕ`. -/
+/-- Compatibility of {name}`associatorTransition` with any additive group homomorphism preserving
+$`\sqcup`, for all $`n : \mathbb{N}`. -/
 theorem map_associatorTransition (n : ℕ) {R S : Type*} [AddCommGroup R] [SemilatticeSup R]
     [AddCommGroup S] [SemilatticeSup S] (φ : R →+ S)
     (hsup : ∀ u v : R, φ (u ⊔ v) = φ u ⊔ φ v)
@@ -869,7 +899,8 @@ theorem map_associatorTransition (n : ℕ) {R S : Type*} [AddCommGroup R] [Semil
   · have hn0 : n = 0 := by omega
     subst hn0; simp
 
-/-- Nonnegative scaling equivariance of `associatorTransition n` for all `n : ℕ` and `0 ≤ c`. -/
+/-- Nonnegative scaling equivariance of {name}`associatorTransition` at $`n` for all
+$`n : \mathbb{N}` and $`0 \le c`. -/
 theorem associatorTransition_smul_of_nonneg (n : ℕ) {S R : Type*} [Preorder S] [Zero S]
     [AddCommGroup R] [LinearOrder R] [DistribSMul S R] [PosSMulMono S R]
     {c : S} (hc : 0 ≤ c) (F : Fin (n + 1) → Fin (n + 1) → R) :

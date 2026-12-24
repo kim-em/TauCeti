@@ -15,31 +15,34 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting bounds for comparison trees
 
-A comparison tree that gives pairwise different outputs on a finite set `A` of inputs satisfies
-Kraft's inequality `∑_{x ∈ A} 2⁻¹ ^ cost(x) ≤ 1`: each comparison halves the weight, and two
-inputs with different outputs end in different leaves. Hence some input of `A` costs at least
-`⌈log₂ |A|⌉` comparisons, and Jensen's inequality for the logarithm bounds the total cost below by
-`|A| log₂ |A|`.
+A comparison tree that gives pairwise different outputs on a finite set $`A` of inputs satisfies
+Kraft's inequality $`\sum_{x \in A} (2^{-1})^{\operatorname{cost}(x)} \le 1`: each comparison halves
+the weight, and two inputs with different outputs end in different leaves. Hence some input of $`A`
+costs at least $`\lceil\log_2 |A|\rceil` comparisons, and Jensen's inequality for the logarithm
+bounds the total cost below by $`|A| \log_2 |A|`.
 
 ## Main results
 
-* `TauCeti.CompTree.sum_two_inv_pow_cost_le_one`: Kraft's inequality for the costs.
-* `TauCeti.CompTree.exists_clog_card_le_cost`: some input of a nonempty `A` has cost at least
-  `Nat.clog 2 |A| = ⌈log₂ |A|⌉`.
-* `TauCeti.CompTree.card_mul_logb_card_le_sum_cost`: the total cost over `A` is at least
-  `|A| log₂ |A|`.
-* `TauCeti.CompTree.Solves.exists_clog_card_le_cost`,
-  `TauCeti.CompTree.Solves.card_mul_logb_card_le_sum_cost`: the same two bounds for a tree that
-  solves a problem in which an output is correct for at most one admissible ranking, over a finite
-  set `A` of admissible rankings.
+* {forward}`TauCeti.CompTree.sum_two_inv_pow_cost_le_one`: Kraft's inequality for the costs.
+* {forward}`TauCeti.CompTree.exists_clog_card_le_cost`: some input of a nonempty $`A` has cost at
+  least $`\lceil\log_2 |A|\rceil` (that is, {name}`Nat.clog` of $`2` and $`|A|`).
+* {forward}`TauCeti.CompTree.card_mul_logb_card_le_sum_cost`: the total cost over $`A` is at least
+  $`|A| \log_2 |A|`.
+* {forward}`TauCeti.CompTree.Solves.exists_clog_card_le_cost`,
+  {forward}`TauCeti.CompTree.Solves.card_mul_logb_card_le_sum_cost`: the same two bounds for a tree
+  that solves a problem in which an output is correct for at most one admissible ranking, over a
+  finite set $`A` of admissible rankings.
 
 ## References
 
-* J. Erickson, *Algorithms*, Lecture 12, §12.3.
+* J. Erickson, _Algorithms_, Lecture 12, §12.3.
 -/
 
 public section
@@ -52,8 +55,9 @@ namespace CompTree
 
 variable {n : ℕ} {α β : Type*} [LinearOrder β]
 
-/-- **Kraft's inequality for a comparison tree.** If a comparison tree gives pairwise different
-outputs on a finite set `A` of inputs, then `∑_{x ∈ A} 2⁻¹ ^ cost(x) ≤ 1`. -/
+/-- *Kraft's inequality for a comparison tree.* If a comparison tree gives pairwise different
+outputs on a finite set {lean}`A` of inputs, then
+$`\sum_{x \in A} (2^{-1})^{\operatorname{cost}(x)} \le 1`. -/
 theorem sum_two_inv_pow_cost_le_one (t : CompTree n α) {A : Finset (Fin n → β)}
     (hA : Set.InjOn t.eval (A : Set (Fin n → β))) : ∑ x ∈ A, (2⁻¹ : ℝ) ^ t.cost x ≤ 1 := by
   induction t generalizing A with
@@ -82,8 +86,8 @@ theorem sum_two_inv_pow_cost_le_one (t : CompTree n α) {A : Finset (Fin n → �
     rw [hl', hr']
     linarith
 
-/-- If a comparison tree gives pairwise different outputs on a nonempty finite set `A` of inputs,
-then some input of `A` costs at least `⌈log₂ |A|⌉` comparisons. -/
+/-- If a comparison tree gives pairwise different outputs on a nonempty finite set {lean}`A` of
+inputs, then some input of {lean}`A` costs at least $`\lceil\log_2 |A|\rceil` comparisons. -/
 theorem exists_clog_card_le_cost (t : CompTree n α) {A : Finset (Fin n → β)}
     (hA : Set.InjOn t.eval (A : Set (Fin n → β))) (hne : A.Nonempty) :
     ∃ x ∈ A, Nat.clog 2 #A ≤ t.cost x := by
@@ -99,8 +103,8 @@ theorem exists_clog_card_le_cost (t : CompTree n α) {A : Finset (Fin n → β)}
   rw [inv_pow, ← div_eq_mul_inv, div_le_one hpos] at hle
   exact_mod_cast hle
 
-/-- If a comparison tree gives pairwise different outputs on a finite set `A` of inputs, then the
-total cost over `A` is at least `|A| log₂ |A|`. -/
+/-- If a comparison tree gives pairwise different outputs on a finite set {lean}`A` of inputs, then
+the total cost over {lean}`A` is at least $`|A| \log_2 |A|`. -/
 theorem card_mul_logb_card_le_sum_cost (t : CompTree n α) {A : Finset (Fin n → β)}
     (hA : Set.InjOn t.eval (A : Set (Fin n → β))) :
     (#A : ℝ) * Real.logb 2 #A ≤ ∑ x ∈ A, (t.cost x : ℝ) := by
@@ -130,7 +134,7 @@ variable {t : CompTree n α} {R : Equiv.Perm (Fin n) → α → Prop}
   {A : Finset (Equiv.Perm (Fin n))}
 
 /-- If a tree solves a problem in which an output is correct for at most one admissible ranking,
-then the rankings of a finite set `A` of admissible rankings, seen as inputs, receive pairwise
+then the rankings of a finite set {lean}`A` of admissible rankings, seen as inputs, receive pairwise
 different outputs. -/
 private theorem Solves.injOn_eval_map (ht : t.Solves ↑A R)
     (hR : ∀ σ ∈ A, ∀ τ ∈ A, ∀ a, R σ a → R τ a → σ = τ) :
@@ -141,8 +145,8 @@ private theorem Solves.injOn_eval_map (ht : t.Solves ↑A R)
   exact (ht.injOn_eval hR).image_of_comp
 
 /-- If a tree solves a problem in which an output is correct for at most one admissible ranking,
-then it costs at least `⌈log₂ |A|⌉` comparisons on some ranking of a nonempty finite set `A` of
-admissible rankings. -/
+then it costs at least $`\lceil\log_2 |A|\rceil` comparisons on some ranking of a nonempty finite
+set {lean}`A` of admissible rankings. -/
 theorem Solves.exists_clog_card_le_cost (ht : t.Solves ↑A R)
     (hR : ∀ σ ∈ A, ∀ τ ∈ A, ∀ a, R σ a → R τ a → σ = τ) (hne : A.Nonempty) :
     ∃ σ ∈ A, Nat.clog 2 #A ≤ t.cost ⇑σ := by
@@ -151,7 +155,8 @@ theorem Solves.exists_clog_card_le_cost (ht : t.Solves ↑A R)
   exact ⟨σ, hσ, by simpa using hcost⟩
 
 /-- If a tree solves a problem in which an output is correct for at most one admissible ranking,
-then its total cost over a finite set `A` of admissible rankings is at least `|A| log₂ |A|`. -/
+then its total cost over a finite set {lean}`A` of admissible rankings is at least
+$`|A| \log_2 |A|`. -/
 theorem Solves.card_mul_logb_card_le_sum_cost (ht : t.Solves ↑A R)
     (hR : ∀ σ ∈ A, ∀ τ ∈ A, ∀ a, R σ a → R τ a → σ = τ) :
     (#A : ℝ) * Real.logb 2 #A ≤ ∑ σ ∈ A, (t.cost ⇑σ : ℝ) := by

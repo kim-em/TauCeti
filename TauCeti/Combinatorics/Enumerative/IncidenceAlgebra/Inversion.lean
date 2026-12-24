@@ -7,27 +7,32 @@ module
 
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Möbius inversion with finite principal order ideals
 
-Let `α` be a locally finite partial order in which every principal order ideal `Iic x` is finite.
-No bottom element is assumed. Then lower sums are inverted by the Möbius function of `α`, and the
-inversion is an equivalence. Mathlib's `IncidenceAlgebra.moebius_inversion_bot` is the forward
-implication for orders with a bottom element.
+Let $`\alpha` be a locally finite partial order in which every principal order ideal
+{name}`Finset.Iic` $`x` is finite. No bottom element is assumed. Then lower sums are inverted by the
+Möbius function of $`\alpha`, and the inversion is an equivalence. Mathlib's
+{name}`IncidenceAlgebra.moebius_inversion_bot` is the forward implication for orders with a bottom
+element.
 
 ## Main results
 
-* `IncidenceAlgebra.sum_Iic_eq_iff`: `g x = ∑_{y ≤ x} f y` for all `x` if and only if
-  `f x = ∑_{y ≤ x} μ(y, x) g y` for all `x`.
-* `IncidenceAlgebra.sum_Ici_eq_iff`: the dual form, for finite principal order filters `Ici x`.
+* {forward}`IncidenceAlgebra.sum_Iic_eq_iff`: $`g x = \sum_{y \le x} f y` for all $`x` if and only
+  if $`f x = \sum_{y \le x} \mu(y, x) g y` for all $`x`.
+* {forward}`IncidenceAlgebra.sum_Ici_eq_iff`: the dual form, for finite principal order filters
+  {name}`Finset.Ici` $`x`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Propositions 3.7.1 and 3.7.2,
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Propositions 3.7.1 and 3.7.2,
   pp. 264–265.
-* B. Braams, `lean-COMB`, file `COMB/GeneratingFunctions/Mobius.lean`,
-  <https://github.com/bjbraams/lean-COMB>.
+* B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB), file
+  COMB/GeneratingFunctions/Mobius.lean, {url}`https://github.com/bjbraams/lean-COMB`.
 -/
 
 public section
@@ -38,9 +43,9 @@ namespace IncidenceAlgebra
 
 variable {𝕜 α : Type*} [NonAssocRing 𝕜] [PartialOrder α] [LocallyFiniteOrder α] [DecidableEq α]
 
-/-- **Möbius inversion** in a locally finite partial order whose principal order ideals `Iic x` are
-finite, with no bottom element assumed: `g x = ∑_{y ≤ x} f y` for all `x` if and only if
-`f x = ∑_{y ≤ x} μ(y, x) g y` for all `x`. -/
+/-- *Möbius inversion* in a locally finite partial order whose principal order ideals
+{name}`Finset.Iic` $`x` are finite, with no bottom element assumed: $`g x = \sum_{y \le x} f y` for
+all $`x` if and only if $`f x = \sum_{y \le x} \mu(y, x) g y` for all $`x`. -/
 theorem sum_Iic_eq_iff [LocallyFiniteOrderBot α] (f g : α → 𝕜) :
     (∀ x, g x = ∑ y ∈ Iic x, f y) ↔ ∀ x, f x = ∑ y ∈ Iic x, mu 𝕜 y x * g y := by
   refine ⟨fun h x ↦ ?_, fun h x ↦ ?_⟩
@@ -52,9 +57,9 @@ theorem sum_Iic_eq_iff [LocallyFiniteOrderBot α] (f g : α → 𝕜) :
     simp [← sum_mul, hsum]
   · simp_rw [h, sum_Iic_sum_Iic_mu_mul]
 
-/-- **Möbius inversion**, dual form, in a locally finite partial order whose principal order filters
-`Ici x` are finite: `g x = ∑_{y ≥ x} f y` for all `x` if and only if
-`f x = ∑_{y ≥ x} μ(x, y) g y` for all `x`. -/
+/-- *Möbius inversion*, dual form, in a locally finite partial order whose principal order filters
+{name}`Finset.Ici` $`x` are finite: $`g x = \sum_{y \ge x} f y` for all $`x` if and only if
+$`f x = \sum_{y \ge x} \mu(x, y) g y` for all $`x`. -/
 theorem sum_Ici_eq_iff [LocallyFiniteOrderTop α] (f g : α → 𝕜) :
     (∀ x, g x = ∑ y ∈ Ici x, f y) ↔ ∀ x, f x = ∑ y ∈ Ici x, mu 𝕜 x y * g y := by
   have hdual (a b : α) : mu 𝕜 (OrderDual.toDual a) (OrderDual.toDual b) = mu 𝕜 b a := by

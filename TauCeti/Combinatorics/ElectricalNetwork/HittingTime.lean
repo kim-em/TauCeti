@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Combinatorics.ElectricalNetwork.CommuteTime
 public import TauCeti.Combinatorics.ElectricalNetwork.ResistanceMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hitting time identity
 
-For vertices `a` and `z` of a preconnected finite electrical network, the mean time for the random
-walk started at `a` to hit `z` is
+For vertices $`a` and $`z` of a preconnected finite electrical network, the mean time for the random
+walk started at $`a` to hit $`z` is
 
-`E_a τ_z = ∑ x, c x * v x`,
+$`E_a \tau_z = \sum_x c(x) v(x)`,
 
-where `c x` is the weight of `x` and `v` is the voltage of the unit current from `a` to `z`,
-grounded at `z`. This is Tetali's hitting time identity, in the form of Lyons and Peres for a
-single target vertex. For `a = z` both sides are `0`.
+where $`c(x)` is the weight of $`x` and $`v` is the voltage of the unit current from $`a` to $`z`,
+grounded at $`z`. This is Tetali's hitting time identity, in the form of Lyons and Peres for a
+single target vertex. For $`a = z` both sides are $`0`.
 
-The proof is a symmetry argument for the Laplacian `L` of the network. By first-step analysis, the
-mean hitting times `h x = E_x τ_z` satisfy `L h = c - c_G δ_z`
-(`TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`), while the voltage satisfies
-`L v = δ_a - δ_z` (`TauCeti.ElectricalNetwork.laplacian_mulVec_voltage`). Since `L` is symmetric and
-`v z = h z = 0`,
+The proof is a symmetry argument for the Laplacian $`L` of the network. By first-step analysis, the
+mean hitting times $`h x = E_x \tau_z` satisfy $`L h = c - c_G \delta_z`
+({name}`TauCeti.ElectricalNetwork.laplacian_mulVec_toReal_meanHittingTime`), while the voltage
+satisfies $`L v = \delta_a - \delta_z` ({name}`TauCeti.ElectricalNetwork.laplacian_mulVec_voltage`).
+Since $`L` is symmetric and $`v(z) = h(z) = 0`,
 
-`∑ x, c x * v x = ⟪L h + c_G δ_z, v⟫ = ⟪h, L v⟫ = h a - h z = h a`.
+$`\sum_x c(x) v(x) = \langle L h + c_G \delta_z, v \rangle = \langle h, L v \rangle = h(a) - h(z) = h(a)`.
 
 Expressing each voltage through effective resistances,
-`v x = (R(a ↔ z) + R(x ↔ z) - R(a ↔ x)) / 2` (`TauCeti.ElectricalNetwork.voltage_eq_effResistance`),
-turns the identity into **Tetali's formula**
+$`v x = (R(a \leftrightarrow z) + R(x \leftrightarrow z) - R(a \leftrightarrow x)) / 2`
+({name}`TauCeti.ElectricalNetwork.voltage_eq_effResistance`), turns the identity into *Tetali's
+formula*
 
-`E_a τ_z = (∑ x, c x * (R(a ↔ z) + R(z ↔ x) - R(x ↔ a))) / 2`,
+$`E_a \tau_z = \frac{1}{2} \sum_x c(x) \left(R(a \leftrightarrow z) + R(z \leftrightarrow x) - R(x \leftrightarrow a)\right)`,
 
-which gives mean hitting times in terms of effective resistances alone. Adding it for `(a, z)` and
-for `(z, a)` recovers the commute time identity `E_a τ_z + E_z τ_a = c_G R(a ↔ z)`.
+which gives mean hitting times in terms of effective resistances alone. Adding it for $`(a, z)` and
+for $`(z, a)` recovers the commute time identity
+$`E_a \tau_z + E_z \tau_a = c_G R(a \leftrightarrow z)`.
 
-Preconnectedness cannot be dropped: on two vertices with no edge the walk never leaves `a`, so
-`E_a τ_z = ⊤`, while every voltage and every effective resistance is the junk value `0`.
+Preconnectedness cannot be dropped: on two vertices with no edge the walk never leaves $`a`, so
+$`E_a \tau_z = \top`, while every voltage and every effective resistance is the junk value $`0`.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.toReal_meanHittingTime_walk_eq_sum`: the identity in `ℝ`.
-* `TauCeti.ElectricalNetwork.meanHittingTime_walk_eq_sum`: the identity in `ℝ≥0∞`.
-* `TauCeti.ElectricalNetwork.toReal_meanHittingTime_walk_eq_sum_effResistance`: Tetali's formula
-  in `ℝ`.
-* `TauCeti.ElectricalNetwork.meanHittingTime_walk_eq_sum_effResistance`: Tetali's formula in
-  `ℝ≥0∞`.
+* {forward}`TauCeti.ElectricalNetwork.toReal_meanHittingTime_walk_eq_sum`: the identity in
+  $`\mathbb{R}`.
+* {forward}`TauCeti.ElectricalNetwork.meanHittingTime_walk_eq_sum`: the identity in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.ElectricalNetwork.toReal_meanHittingTime_walk_eq_sum_effResistance`: Tetali's
+  formula in $`\mathbb{R}`.
+* {forward}`TauCeti.ElectricalNetwork.meanHittingTime_walk_eq_sum_effResistance`: Tetali's formula
+  in $`\mathbb{R}\ge0\infty`.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   Proposition 2.20 and Exercise 2.108.
 * P. Tetali, Random walks and the effective resistance of networks, *Journal of Theoretical
   Probability* 4 (1991), 101–109.
@@ -67,9 +74,9 @@ namespace TauCeti.ElectricalNetwork
 variable {V : Type*} [Fintype V] [MeasurableSpace V] [MeasurableSingletonClass V] [DecidableEq V]
   (N : ElectricalNetwork V)
 
-/-- **The hitting time identity, in `ℝ`.** On a preconnected network, the mean time for the walk
-started at `a` to hit `z`, read in `ℝ`, is `∑ x, c x * v x`, where `v` is the voltage of the unit
-current from `a` to `z`. -/
+/-- *The hitting time identity, in $`\mathbb{R}`.* On a preconnected network, the mean time for the
+walk started at {lean}`a` to hit {lean}`z`, read in $`\mathbb{R}`, is $`\sum_x c(x) v(x)`, where
+$`v` is the voltage of the unit current from {lean}`a` to {lean}`z`. -/
 theorem toReal_meanHittingTime_walk_eq_sum (hN : N.graph.Preconnected) (a z : V) :
     (N.walk.meanHittingTime (Measure.dirac a) {z}).toReal =
       ∑ x, N.weight x * N.voltage a z x := by
@@ -89,19 +96,21 @@ theorem toReal_meanHittingTime_walk_eq_sum (hN : N.graph.Preconnected) (a z : V)
         rw [hc, add_dotProduct, smul_dotProduct, single_dotProduct, voltage_apply_right, mul_zero,
           smul_zero, add_zero]
 
-/-- **The hitting time identity** (Tetali; Lyons–Peres, Proposition 2.20). On a preconnected
-network, in particular on a connected one, the mean time for the walk started at `a` to hit `z` is
-`E_a τ_z = ∑ x, c x * v x`, where `c x` is the weight of `x` and `v` is the voltage of the unit
-current from `a` to `z`, grounded at `z`. For `a = z` both sides are `0`. -/
+/-- *The hitting time identity* (Tetali; Lyons–Peres, Proposition 2.20). On a preconnected network,
+in particular on a connected one, the mean time for the walk started at {lean}`a` to hit {lean}`z`
+is $`E_a \tau_z = \sum_x c(x) v(x)`, where $`c(x)` is the weight of $`x` and $`v` is the voltage of
+the unit current from {lean}`a` to {lean}`z`, grounded at {lean}`z`. For $`a = z` both sides are
+$`0`. -/
 theorem meanHittingTime_walk_eq_sum (hN : N.graph.Preconnected) (a z : V) :
     N.walk.meanHittingTime (Measure.dirac a) {z} =
       ENNReal.ofReal (∑ x, N.weight x * N.voltage a z x) := by
   rw [← N.toReal_meanHittingTime_walk_eq_sum hN a z,
     ENNReal.ofReal_toReal (N.meanHittingTime_walk_ne_top hN a z)]
 
-/-- **Tetali's formula, in `ℝ`.** On a preconnected network, the mean time for the walk started at
-`a` to hit `z`, read in `ℝ`, is `(∑ x, c x * (R(a ↔ z) + R(z ↔ x) - R(x ↔ a))) / 2`, where `c x`
-is the weight of `x` and `R` the effective resistance. -/
+/-- *Tetali's formula, in $`\mathbb{R}`.* On a preconnected network, the mean time for the walk
+started at {lean}`a` to hit {lean}`z`, read in $`\mathbb{R}`, is
+$`\frac{1}{2} \sum_x c(x) \left(R(a \leftrightarrow z) + R(z \leftrightarrow x) - R(x \leftrightarrow a)\right)`,
+where $`c(x)` is the weight of $`x` and $`R` the effective resistance. -/
 theorem toReal_meanHittingTime_walk_eq_sum_effResistance (hN : N.graph.Preconnected) (a z : V) :
     (N.walk.meanHittingTime (Measure.dirac a) {z}).toReal =
       (∑ x, N.weight x *
@@ -111,10 +120,10 @@ theorem toReal_meanHittingTime_walk_eq_sum_effResistance (hN : N.graph.Preconnec
   rw [N.voltage_eq_effResistance, N.effResistance_comm x z, N.effResistance_comm a x]
   ring
 
-/-- **Tetali's formula** (Tetali; Lyons–Peres, Exercise 2.108). On a preconnected network, in
-particular on a connected one, the mean time for the walk started at `a` to hit `z` is
-`E_a τ_z = (∑ x, c x * (R(a ↔ z) + R(z ↔ x) - R(x ↔ a))) / 2`, where `c x` is the weight of `x`
-and `R` the effective resistance. -/
+/-- *Tetali's formula* (Tetali; Lyons–Peres, Exercise 2.108). On a preconnected network, in
+particular on a connected one, the mean time for the walk started at {lean}`a` to hit {lean}`z` is
+$`E_a \tau_z = \frac{1}{2} \sum_x c(x) \left(R(a \leftrightarrow z) + R(z \leftrightarrow x) - R(x \leftrightarrow a)\right)`,
+where $`c(x)` is the weight of $`x` and $`R` the effective resistance. -/
 theorem meanHittingTime_walk_eq_sum_effResistance (hN : N.graph.Preconnected) (a z : V) :
     N.walk.meanHittingTime (Measure.dirac a) {z} =
       ENNReal.ofReal ((∑ x, N.weight x *

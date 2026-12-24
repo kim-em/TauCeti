@@ -8,33 +8,39 @@ module
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.Graph.Serre.Multigraph
 public import TauCeti.Combinatorics.Graph.Serre.OfGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the darts of a multigraph recovers the multigraph
 
-The Serre graph `G.toSerreGraph` of a multigraph `G` attaches two darts to every actual edge of
-`G`, ordering the two ends of the edge arbitrarily. Passing back to the underlying multigraph
-identifies each dart with its reverse. This file shows that nothing is lost on the way: the two
-darts over an edge form exactly one reversal orbit, and the resulting multigraph
-`G.toSerreGraph.toGraph` is isomorphic to `G` by an isomorphism which is the identity on the
-actual vertices and sends the orbit of a dart to the edge it lies over. In particular the result
-does not depend on how the ends of the edges were ordered, a loop of `G` is again a single loop,
-and parallel edges stay distinct.
+The Serre graph {forward_lean}`(G : Graph V E).toSerreGraph` of a multigraph $`G` attaches two darts
+to every actual edge of $`G`, ordering the two ends of the edge arbitrarily. Passing back to the
+underlying multigraph identifies each dart with its reverse. This file shows that nothing is lost on
+the way: the two darts over an edge form exactly one reversal orbit, and the resulting multigraph
+{name}`TauCeti.SerreGraph.toGraph` of {name}`Graph.toSerreGraph` of $`G` is isomorphic to $`G` by an
+isomorphism which is the identity on the actual vertices and sends the orbit of a dart to the edge
+it lies over. In particular the result does not depend on how the ends of the edges were ordered, a
+loop of $`G` is again a single loop, and parallel edges stay distinct.
 
 ## Main declarations
 
-* `Graph.toSerreGraph_edge_eq_iff`: two darts of `G.toSerreGraph` are equal up to reversal exactly
-  when they lie over the same edge of `G`.
-* `Graph.toSerreGraphEdgeEquiv`: the actual edges of `G` are the reversal orbits of darts of
-  `G.toSerreGraph`.
-* `Graph.toSerreGraph_toGraph_isLink`: the incidence of `G.toSerreGraph.toGraph` is that of `G`.
-* `Graph.toSerreGraphToGraphIso`: the isomorphism from `G.toSerreGraph.toGraph` to `G`.
-* `Graph.connected_toGraph_toSerreGraph_iff`: `G.toSerreGraph.toGraph` is connected exactly when
-  `G` is.
+* {forward}`Graph.toSerreGraph_edge_eq_iff`: two darts of
+  {forward_lean}`(G : Graph V E).toSerreGraph` are equal up to reversal exactly when they lie over
+  the same edge of $`G`.
+* {forward}`Graph.toSerreGraphEdgeEquiv`: the actual edges of $`G` are the reversal orbits of darts
+  of {forward_lean}`(G : Graph V E).toSerreGraph`.
+* {forward}`Graph.toSerreGraph_toGraph_isLink`: the incidence of
+  {forward_lean}`(G : Graph V E).toSerreGraph.toGraph` is that of $`G`.
+* {forward}`Graph.toSerreGraphToGraphIso`: the isomorphism from {name}`TauCeti.SerreGraph.toGraph`
+  of {name}`Graph.toSerreGraph` of $`G` to $`G`.
+* {forward}`Graph.connected_toGraph_toSerreGraph_iff`: {name}`TauCeti.SerreGraph.toGraph` of
+  {name}`Graph.toSerreGraph` of $`G` is connected exactly when $`G` is.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 -/
 
 public section

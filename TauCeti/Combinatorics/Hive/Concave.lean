@@ -10,40 +10,48 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete concavity of rhombus-concave lattice functions
 
-A function `f : Vertex n → R` with values in an ordered abelian group that satisfies all
-unit-rhombus inequalities behaves like a concave function on the lattice points of `Δₙ`. Summing
-rhombus inequalities over a lattice parallelogram gives the parallelogram inequality, and an
-affine function that agrees with `f` on one unit triangle majorizes `f` on all of `Δₙ`.
+A function {forward_lean (ns := TauCeti.Hive)}`(f : Vertex n → R)` with values in an ordered abelian
+group that satisfies all unit-rhombus inequalities behaves like a concave function on the lattice
+points of $`\Delta_n`. Summing rhombus inequalities over a lattice parallelogram gives the
+parallelogram inequality, and an affine function that agrees with $`f` on one unit triangle
+majorizes $`f` on all of $`\Delta_n`.
 
 ## Main definitions
 
-* `TauCeti.Hive.yzTriangle 𝕜 n`: the triangle `0 ≤ y, 0 ≤ z, y + z ≤ n` of the `(y, z)` chart,
-  in `𝕜 × 𝕜`.
+* {forward}`TauCeti.Hive.yzTriangle` 𝕜 n: the triangle $`0 \le y, 0 \le z, y + z \le n` of the
+  $`(y, z)` chart, in $`\mathbb{k} \times \mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.Hive.IsRhombusConcave.parallelogram_le_yzStep`: the parallelogram inequality for every
-  lattice parallelogram spanned by two consecutive unit steps.
-* `TauCeti.Hive.IsRhombusConcave.parallelogram_le`, `TauCeti.Hive.parallelogram_le`: its
-  coordinate-aligned case `f(y₀, z₀) + f(y₁, z₁) ≤ f(y₁, z₀) + f(y₀, z₁)` on `[y₀, y₁] × [z₀, z₁]`.
-* `TauCeti.Hive.IsRhombusConcave.le_barycentricLinear`: discrete supporting planes.
+* {forward}`TauCeti.Hive.IsRhombusConcave.parallelogram_le_yzStep`: the parallelogram inequality for
+  every lattice parallelogram spanned by two consecutive unit steps.
+* {forward}`TauCeti.Hive.IsRhombusConcave.parallelogram_le`,
+  {forward}`TauCeti.Hive.parallelogram_le`: its coordinate-aligned case
+  $`f(y_0, z_0) + f(y_1, z_1) \le f(y_1, z_0) + f(y_0, z_1)` on $`[y_0, y_1] \times [z_0, z_1]`.
+* {forward}`TauCeti.Hive.IsRhombusConcave.le_barycentricLinear`: discrete supporting planes.
 
 ## Implementation notes
 
-The arguments work in the `(y, z)` chart, with `f` extended by zero to all of `ℤ × ℤ`. Around a
-corner of a unit triangle, the plane splits into the six sectors spanned by consecutive unit steps
-`yzStep k`, `yzStep (k + 1)`. In a sector, summing rhombus inequalities over a lattice
-parallelogram and along a lattice line bounds the function by its slopes at the corner, and the
-rhombi meeting at the corner bound those slopes by the slopes of the affine function.
+The arguments work in the $`(y, z)` chart, with $`f` extended by zero to all of
+$`\mathbb{Z} \times \mathbb{Z}`. Around a corner of a unit triangle, the plane splits into the six
+sectors spanned by consecutive unit steps
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`yzStep k`,
+{forward_lean (ns := TauCeti.Hive.IsRhombusConcave)}`yzStep (k + 1)`. In a sector, summing rhombus
+inequalities over a lattice parallelogram and along a lattice line bounds the function by its slopes
+at the corner, and the rhombi meeting at the corner bound those slopes by the slopes of the affine
+function.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §2.
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §2.
 -/
 
 public section
@@ -52,20 +60,21 @@ namespace TauCeti.Hive
 
 variable {n : ℕ}
 
-/-! ### The triangle of the `(y, z)` chart and the extension by zero -/
+/-! ### The triangle of the $`(y, z)` chart and the extension by zero -/
 
 section Triangle
 
 variable {𝕜 : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
 
 variable (𝕜) in
-/-- The triangle `0 ≤ y, 0 ≤ z, y + z ≤ n` of the `(y, z)` chart of `Δₙ`, in `𝕜 × 𝕜`. -/
+/-- The triangle $`0 \le y, 0 \le z, y + z \le n` of the $`(y, z)` chart of $`\Delta_n`, in
+$`\mathbb{k} \times \mathbb{k}`. -/
 def yzTriangle (n : ℕ) : Set (𝕜 × 𝕜) := {q | 0 ≤ q.1 ∧ 0 ≤ q.2 ∧ q.1 + q.2 ≤ n}
 
 @[simp] theorem mem_yzTriangle {q : 𝕜 × 𝕜} :
     q ∈ yzTriangle 𝕜 n ↔ 0 ≤ q.1 ∧ 0 ≤ q.2 ∧ q.1 + q.2 ≤ n := Iff.rfl
 
-/-- Every vertex of `Δₙ` lies in the triangle, at its `(y, z)` chart coordinates. -/
+/-- Every vertex of $`\Delta_n` lies in the triangle, at its $`(y, z)` chart coordinates. -/
 theorem natCast_mem_yzTriangle [IsOrderedRing 𝕜] (p : Vertex n) :
     ((p.y : 𝕜), (p.z : 𝕜)) ∈ yzTriangle 𝕜 n := by
   rw [mem_yzTriangle]
@@ -76,18 +85,19 @@ theorem natCast_mem_yzTriangle [IsOrderedRing 𝕜] (p : Vertex n) :
 
 end Triangle
 
-/-- `natCast_mem_yzTriangle` over `ℤ`, stated for the chart coordinates `Vertex.yz`. -/
+/-- {name}`natCast_mem_yzTriangle` over $`\mathbb{Z}`, stated for the chart coordinates
+{name}`Vertex.yz`. -/
 private theorem yz_mem_yzTriangle (p : Vertex n) : p.yz ∈ yzTriangle ℤ n :=
   (Prod.ext p.yz_fst p.yz_snd : p.yz = ((p.y : ℤ), (p.z : ℤ))) ▸ natCast_mem_yzTriangle p
 
-/-- The vertex with given `(y, z)` chart coordinates. -/
+/-- The vertex with given $`(y, z)` chart coordinates. -/
 private def yzVertex (p : ℤ × ℤ) (hp : p ∈ yzTriangle ℤ n) : Vertex n :=
   Vertex.ofYZ n p.1.toNat p.2.toNat (by obtain ⟨_, _, _⟩ := hp; omega)
 
 private theorem yzVertex_yz (p : Vertex n) : yzVertex p.yz (yz_mem_yzTriangle p) = p := by
   ext <;> simp [yzVertex]
 
-/-- Extend a lattice function by zero to all integer points of the `(y, z)` chart. -/
+/-- Extend a lattice function by zero to all integer points of the $`(y, z)` chart. -/
 private def yzExtend {R : Type*} [Zero R] (f : Vertex n → R) (p : ℤ × ℤ) : R :=
   if hp : 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ n then f (yzVertex p hp) else 0
 
@@ -102,7 +112,7 @@ private theorem yzExtend_of_yz_eq {R : Type*} [Zero R] (f : Vertex n → R) {x :
     {p : Vertex n} (h : p.yz = x) : yzExtend f x = f p := by
   rw [← h, yzExtend_yz]
 
-/-! ### Index arithmetic in `Fin 6` -/
+/-! ### Index arithmetic in {lean}`Fin 6` -/
 
 private theorem fin6_add_one_add_one (k : Fin 6) : k + 1 + 1 = k + 2 := by fin_cases k <;> rfl
 private theorem fin6_add_one_add_five (k : Fin 6) : k + 1 + 5 = k := by fin_cases k <;> rfl
@@ -126,7 +136,7 @@ section Linear
 
 variable {R : Type*} [AddCommGroup R]
 
-/-- The additive map `d ↦ d.1 • α + d.2 • β` on chart displacements. -/
+/-- The additive map {lean}`fun (d : ℤ × ℤ) ↦ d.1 • α + d.2 • β` on chart displacements. -/
 private def yzLinear (α β : R) : ℤ × ℤ →+ R := (zmultiplesHom R α).coprod (zmultiplesHom R β)
 
 private theorem yzLinear_apply (α β : R) (d : ℤ × ℤ) :
@@ -151,8 +161,8 @@ section Ordered
 
 variable {R : Type*} [AddCommGroup R] [PartialOrder R] [IsOrderedAddMonoid R]
 
-/-- The unit-rhombus inequalities in the `(y, z)` chart: on the rhombus with acute corners `p` and
-`p + yzStep k + yzStep (k + 1)`, the acute sum is at most the obtuse sum. -/
+/-- The unit-rhombus inequalities in the $`(y, z)` chart: on the rhombus with acute corners $`p` and
+{forward_lean}`p + yzStep k + yzStep (k + 1)`, the acute sum is at most the obtuse sum. -/
 private def YZConcave (n : ℕ) (g : ℤ × ℤ → R) : Prop :=
   ∀ (k : Fin 6) (p : ℤ × ℤ), p ∈ yzTriangle ℤ n → p + yzStep k ∈ yzTriangle ℤ n →
     p + yzStep (k + 1) ∈ yzTriangle ℤ n → p + yzStep k + yzStep (k + 1) ∈ yzTriangle ℤ n →
@@ -194,8 +204,8 @@ private theorem yzConcave_yzExtend {f : Vertex n → R} (hf : IsRhombusConcave f
 variable {g : ℤ × ℤ → R}
 
 omit [IsOrderedAddMonoid R] in
-/-- The rhombus whose short diagonal runs from `p` to `p + yzStep m`: its acute corners are
-`p + yzStep (m + 5)` and `p + yzStep (m + 1)`. -/
+/-- The rhombus whose short diagonal runs from {lean}`p` to {lean}`p + yzStep m`: its acute corners
+are {lean}`p + yzStep (m + 5)` and {lean}`p + yzStep (m + 1)`. -/
 private theorem YZConcave.corner (hg : YZConcave n g) (m : Fin 6) {p : ℤ × ℤ}
     (hp : p ∈ yzTriangle ℤ n) (hm : p + yzStep m ∈ yzTriangle ℤ n)
     (hm₁ : p + yzStep (m + 1) ∈ yzTriangle ℤ n) (hm₅ : p + yzStep (m + 5) ∈ yzTriangle ℤ n) :
@@ -211,8 +221,8 @@ private theorem YZConcave.corner (hg : YZConcave n g) (m : Fin 6) {p : ℤ × �
     (by rwa [hm₂, e₃])
   rwa [hm₂, e₃, e₁, e₀] at M
 
-/-- Line concavity from the two corner rhombi at `q` on the side of `yzStep j` and
-`yzStep (j + 1)`, where `j` is `k + 1` or `k + 4`. -/
+/-- Line concavity from the two corner rhombi at {lean}`q` on the side of {lean}`yzStep j` and
+{lean}`yzStep (j + 1)`, where {lean}`j` is $`k + 1` or $`k + 4`. -/
 private theorem YZConcave.line_of_side (hg : YZConcave n g) {k j : Fin 6} {q : ℤ × ℤ}
     (hj : j = k + 1 ∨ j = k + 4) (h₁ : q - yzStep k ∈ yzTriangle ℤ n) (h₂ : q ∈ yzTriangle ℤ n)
     (h₃ : q + yzStep k ∈ yzTriangle ℤ n) (h₄ : q + yzStep j ∈ yzTriangle ℤ n)
@@ -347,8 +357,9 @@ private theorem YZConcave.le_sector (hg : YZConcave n g) {k : Fin 6} {p : ℤ ×
           (g p + t • (g (p + yzStep (k + 1)) - g p)) - g p := by gcongr
     _ = g p + s • (g (p + yzStep k) - g p) + t • (g (p + yzStep (k + 1)) - g p) := by abel
 
-/-- At a corner `p` of a unit triangle on which `g` agrees with an affine function, the slope of
-`g` along each unit step leaving `p` is at most the slope of the affine function. -/
+/-- At a corner {lean}`p` of a unit triangle on which {lean}`g` agrees with an affine function, the
+slope of {lean}`g` along each unit step leaving {lean}`p` is at most the slope of the affine
+function. -/
 private theorem YZConcave.slope_le (hg : YZConcave n g) {k : Fin 6} {p : ℤ × ℤ}
     (hp : p ∈ yzTriangle ℤ n) (hk : p + yzStep k ∈ yzTriangle ℤ n)
     (hk₁ : p + yzStep (k + 1) ∈ yzTriangle ℤ n) {α β : R}
@@ -393,8 +404,8 @@ private theorem YZConcave.slope_le (hg : YZConcave n g) {k : Fin 6} {p : ℤ × 
         g (p + yzStep k) - g (p + yzStep (k + 1)) by abel, sub_le_sub_iff]
     simpa [add_comm] using M
 
-/-- Discrete supporting planes in the chart: an affine function agreeing with `g` on a unit
-triangle of `yzTriangle ℤ n` majorizes `g` at all of its lattice points. -/
+/-- Discrete supporting planes in the chart: an affine function agreeing with {lean}`g` on a unit
+triangle of {lean}`yzTriangle ℤ n` majorizes {lean}`g` at all of its lattice points. -/
 private theorem YZConcave.le_affine (hg : YZConcave n g) {k : Fin 6} {p : ℤ × ℤ}
     (hp : p ∈ yzTriangle ℤ n) (hk : p + yzStep k ∈ yzTriangle ℤ n)
     (hk₁ : p + yzStep (k + 1) ∈ yzTriangle ℤ n) {α β : R}
@@ -429,10 +440,10 @@ private theorem YZConcave.le_affine (hg : YZConcave n g) {k : Fin 6} {p : ℤ ×
 
 end Ordered
 
-/-- **Discrete supporting planes.** If a rhombus-concave function `f` agrees with a
-barycentric-affine function `L` at the three corners `p`, `q`, `r` of a unit triangle, then
-`f ≤ L` on all of `Δₙ`. Every unit triangle has this form: its corners, read from any one of them,
-differ in the `(y, z)` chart by two consecutive unit steps. -/
+/-- *Discrete supporting planes.* If a rhombus-concave function {lean}`f` agrees with a
+barycentric-affine function $`L` at the three corners {lean}`p`, {lean}`q`, {lean}`r` of a unit
+triangle, then $`f \le L` on all of $`\Delta_n`. Every unit triangle has this form: its corners,
+read from any one of them, differ in the $`(y, z)` chart by two consecutive unit steps. -/
 theorem IsRhombusConcave.le_barycentricLinear {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] {f : Vertex n → R} (hf : IsRhombusConcave f) {k : Fin 6}
     {p q r : Vertex n} (hq : q.yz = p.yz + yzStep k) (hr : r.yz = p.yz + yzStep (k + 1))
@@ -451,9 +462,10 @@ theorem IsRhombusConcave.le_barycentricLinear {R : Type*} [AddCommGroup R] [Part
     add_sub_cancel] at hle
   exact hle
 
-/-- **Parallelogram inequality.** Summing the unit-rhombus inequalities over the lattice
-parallelogram with corner `p` spanned by `s` steps `yzStep k` and `t` steps `yzStep (k + 1)` bounds
-the sum of `f` at the two acute corners `p`, `v` by its sum at the two obtuse corners `q`, `r`. -/
+/-- *Parallelogram inequality.* Summing the unit-rhombus inequalities over the lattice parallelogram
+with corner {lean}`p` spanned by {lean}`s` steps {lean}`yzStep k` and {lean}`t` steps
+{lean}`yzStep (k + 1)` bounds the sum of {lean}`f` at the two acute corners {lean}`p`, {lean}`v` by
+its sum at the two obtuse corners {lean}`q`, {lean}`r`. -/
 theorem IsRhombusConcave.parallelogram_le_yzStep {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] {f : Vertex n → R} (hf : IsRhombusConcave f) {k : Fin 6} {s t : ℕ}
     {p q r v : Vertex n} (hq : q.yz = p.yz + s • yzStep k) (hr : r.yz = p.yz + t • yzStep (k + 1))
@@ -468,7 +480,7 @@ section Parallelogram
 
 variable {R : Type*} [AddCommGroup R] [PartialOrder R] [IsOrderedAddMonoid R]
 
-/-- **Parallelogram inequality** for rhombus-concave functions on `[y₀, y₁] × [z₀, z₁]`. -/
+/-- *Parallelogram inequality* for rhombus-concave functions on $`[y_0, y_1] \times [z_0, z_1]`. -/
 theorem IsRhombusConcave.parallelogram_le {f : Vertex n → R} (hf : IsRhombusConcave f)
     {y₀ y₁ z₀ z₁ : ℕ} (hy : y₀ ≤ y₁) (hz : z₀ ≤ z₁) (hsum : y₁ + z₁ ≤ n) :
     f (Vertex.ofYZ n y₀ z₀ (by omega)) + f (Vertex.ofYZ n y₁ z₁ hsum) ≤
@@ -476,7 +488,7 @@ theorem IsRhombusConcave.parallelogram_le {f : Vertex n → R} (hf : IsRhombusCo
   refine hf.parallelogram_le_yzStep (k := 0) (s := y₁ - y₀) (t := z₁ - z₀) ?_ ?_ ?_ <;>
     ext <;> simp [yzStep_def] <;> omega
 
-/-- Parallelogram inequality specialized to a normalized `Hive`. -/
+/-- Parallelogram inequality specialized to a normalized {name}`Hive`. -/
 theorem parallelogram_le (h : Hive n R) {y₀ y₁ z₀ z₁ : ℕ} (hy : y₀ ≤ y₁) (hz : z₀ ≤ z₁)
     (hsum : y₁ + z₁ ≤ n) :
     h (Vertex.ofYZ n y₀ z₀ (by omega)) + h (Vertex.ofYZ n y₁ z₁ hsum) ≤

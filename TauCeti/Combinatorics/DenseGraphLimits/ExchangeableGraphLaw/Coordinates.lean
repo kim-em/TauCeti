@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 import Mathlib.Data.Finset.Sym
 import Mathlib.Order.Sym2
 import TauCeti.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge coordinates of an infinite simple graph
@@ -28,28 +31,31 @@ an honest equivalence of coordinates.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.EdgeIndex` is the type of unordered non-diagonal pairs of naturals;
-* `TauCeti.DenseGraphLimits.graphCoordEquiv` identifies infinite graphs with Boolean edge
+* {forward}`TauCeti.DenseGraphLimits.EdgeIndex` is the type of unordered non-diagonal pairs of
+  naturals;
+* {forward}`TauCeti.DenseGraphLimits.graphCoordEquiv` identifies infinite graphs with Boolean edge
   coordinates;
-* `Equiv.Perm.edgeIndexMap` is the coordinate relabelling induced by a permutation of the vertices.
+* {forward}`Equiv.Perm.edgeIndexMap` is the coordinate relabelling induced by a permutation of the
+  vertices.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.measurable_graphCoordEquiv` and
-  `TauCeti.DenseGraphLimits.measurable_graphCoordEquiv_symm` show that the coordinate equivalence
-  is measurable in both directions;
-* `TauCeti.DenseGraphLimits.graphCoordEquiv_eq_windowCoord` reads the coordinates below a bound
-  off the corresponding finite window;
-* `Equiv.Perm.graphCoordEquiv_comap` is the relabelling commuting square.
+* {forward}`TauCeti.DenseGraphLimits.measurable_graphCoordEquiv` and
+  {forward}`TauCeti.DenseGraphLimits.measurable_graphCoordEquiv_symm` show that the coordinate
+  equivalence is measurable in both directions;
+* {forward}`TauCeti.DenseGraphLimits.graphCoordEquiv_eq_windowCoord` reads the coordinates below a
+  bound off the corresponding finite window;
+* {forward}`Equiv.Perm.graphCoordEquiv_comap` is the relabelling commuting square.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 4.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0,
-  `Graphon/InfiniteGraph.lean`.  The off-diagonal coordinate representation and relabelling square
-  follow that source, adapted here to Mathlib's existing measurable space on `SimpleGraph ℕ`.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/InfiniteGraph.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/InfiniteGraph.lean).
+  The off-diagonal coordinate representation and relabelling square follow that source, adapted here
+  to Mathlib's existing measurable space on {lean}`SimpleGraph ℕ`.
 -/
 
 public section
@@ -91,7 +97,7 @@ namespace SimpleGraph
 
 open TauCeti.DenseGraphLimits
 
-/-- The coordinate at `e` is true exactly when `e` is an edge of the graph. -/
+/-- The coordinate at {lean}`e` is true exactly when {lean}`e` is an edge of the graph. -/
 @[simp]
 theorem graphCoordEquiv_apply (G : SimpleGraph ℕ) (e : EdgeIndex) :
     graphCoordEquiv G e = true ↔ e.val ∈ G.edgeSet :=
@@ -124,8 +130,8 @@ theorem measurable_graphCoordEquiv : Measurable ⇑graphCoordEquiv := by
   rw [hpre]
   exact (measurable_set_iff.1 SimpleGraph.measurable_edgeSet e.val).setOf
 
-/-- The coordinate-to-graph map is measurable, so `graphCoordEquiv` is a measurable equivalence in
-substance. -/
+/-- The coordinate-to-graph map is measurable, so {name}`graphCoordEquiv` is a measurable
+equivalence in substance. -/
 @[fun_prop]
 theorem measurable_graphCoordEquiv_symm : Measurable ⇑graphCoordEquiv.symm := by
   apply SimpleGraph.measurable_fromEdgeSet.comp
@@ -152,21 +158,21 @@ theorem measurable_graphCoordEquiv_symm : Measurable ⇑graphCoordEquiv.symm := 
 
 /-! ### Edge-coordinate windows -/
 
-/-- The edge coordinates both of whose endpoints are below `n`. -/
+/-- The edge coordinates both of whose endpoints are below {lean}`n`. -/
 def edgeWindow (n : ℕ) : Finset EdgeIndex :=
   (Finset.range n).sym2.subtype fun e => ¬ e.IsDiag
 
-/-- Membership in `edgeWindow n` means that both endpoints are below `n`. -/
+/-- Membership in {lean}`edgeWindow n` means that both endpoints are below {lean}`n`. -/
 @[simp]
 theorem mem_edgeWindow {n : ℕ} {e : EdgeIndex} :
     e ∈ edgeWindow n ↔ ∀ a ∈ e.val, a < n := by
   simp [edgeWindow, Finset.mem_sym2_iff]
 
-/-- A bound below which all endpoints of the coordinates in `J` lie. -/
+/-- A bound below which all endpoints of the coordinates in {lean}`J` lie. -/
 def windowBound (J : Finset EdgeIndex) : ℕ :=
   J.sup fun e => e.val.sup + 1
 
-/-- Every coordinate in a finite set lies in the window at its `windowBound`. -/
+/-- Every coordinate in a finite set lies in the window at its {name}`windowBound`. -/
 theorem subset_edgeWindow_windowBound (J : Finset EdgeIndex) :
     J ⊆ edgeWindow (windowBound J) := by
   intro e he
@@ -177,7 +183,7 @@ theorem subset_edgeWindow_windowBound (J : Finset EdgeIndex) :
   | _ x y =>
     rcases Sym2.mem_iff.1 ha with rfl | rfl <;> simp
 
-/-- The edge coordinates of a graph on `Fin n`, with its labels read in `ℕ`. -/
+/-- The edge coordinates of a graph on {lean}`Fin n`, with its labels read in $`\mathbb{N}`. -/
 def windowCoord {n : ℕ} (H : SimpleGraph (Fin n)) : EdgeIndex → Bool :=
   graphCoordEquiv (H.map Fin.valEmbedding)
 
@@ -210,7 +216,7 @@ namespace Equiv.Perm
 open TauCeti.DenseGraphLimits
 
 /-- A permutation of the vertices relabels the unordered non-diagonal edge coordinates: it is
-the restriction of `Sym2.equivCongr e` to the non-diagonal pairs, which it preserves. -/
+the restriction of {lean}`Sym2.equivCongr e` to the non-diagonal pairs, which it preserves. -/
 def edgeIndexMap (e : Equiv.Perm ℕ) : EdgeIndex ≃ EdgeIndex :=
   (Sym2.equivCongr e).subtypeEquiv fun p ↦ by
     rw [Sym2.equivCongr_apply, Sym2.isDiag_map e.injective]

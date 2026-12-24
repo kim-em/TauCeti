@@ -11,27 +11,33 @@ public import TauCeti.Combinatorics.Expanders.RotationMap.Spectral
 
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of rotation maps
 
 A rotation map sends a vertex and an outgoing port to the next vertex and its arrival port.
-Its `t`-th power follows a tuple of `t` outgoing ports and returns the arrival ports in
+Its $`t`-th power follows a tuple of $`t` outgoing ports and returns the arrival ports in
 reverse order. When the original rotation map is involutive, that tuple retraces the walk.
 
 Summing or averaging an endpoint function over the port tuples amounts to iterating the
-corresponding one-step operation. Using the matrices from `RotationMap.Basic`,
-`adjCount_rotationPower` and `normAdj_rotationPower` identify the adjacency-count and normalized
-adjacency matrices of a walk with powers of the respective one-step matrices.
+corresponding one-step operation. Using the matrices from
+{module}`TauCeti.Combinatorics.Expanders.RotationMap.Basic`,
+{forward (full := TauCeti.adjCount_rotationPower)}`adjCount_rotationPower` and
+{forward (full := TauCeti.normAdj_rotationPower)}`normAdj_rotationPower` identify the
+adjacency-count and normalized adjacency matrices of a walk with powers of the respective one-step
+matrices.
 
 For an involution, the spectral parameter of the power is the power of the spectral parameter,
-`λ(Rᵗ) = λ(R)ᵗ` for `t ≠ 0` (`TauCeti.secondEigenvalue_rotationPower`). The upper bound
-`TauCeti.secondEigenvalue_rotationPower_le` holds for every `t`: on vectors of coordinate sum
-zero, `Mᵗ` has operator norm at most `λ(R)ᵗ`, where `M` is the normalized adjacency matrix. The
-lower bound applies `Mᵗ` to an eigenvector of coordinate sum zero whose eigenvalue has absolute
-value `λ(R)` (`TauCeti.isGreatest_secondEigenvalue`). The upper bound fails without
-involutivity: for the directed triangle `(v, 0) ↦ (v + 1, 0)`, `λ(R) = λ(R²) = 1/2`, so
-`λ(R²) > λ(R)²`.
+$`\lambda(R^t) = \lambda(R)^t` for $`t \ne 0` ({forward}`TauCeti.secondEigenvalue_rotationPower`).
+The upper bound {forward}`TauCeti.secondEigenvalue_rotationPower_le` holds for every $`t`: on
+vectors of coordinate sum zero, $`M^t` has operator norm at most $`\lambda(R)^t`, where $`M` is the
+normalized adjacency matrix. The lower bound applies $`M^t` to an eigenvector of coordinate sum zero
+whose eigenvalue has absolute value $`\lambda(R)` ({name}`TauCeti.isGreatest_secondEigenvalue`). The
+upper bound fails without involutivity: for the directed triangle $`(v, 0) \mapsto (v + 1, 0)`,
+$`\lambda(R) = \lambda(R^2) = 1/2`, so $`\lambda(R^2) > \lambda(R)^2`.
 
 ## References
 
@@ -107,8 +113,8 @@ theorem rotationPower_involutive {R : V × P → V × P} (hR : Function.Involuti
     rw [hR (v, k 0)]
     simp only [Fin.cons_self_tail]
 
-/-- The sum of an endpoint function over length-`t` walks is the `t`-fold iterate of summing
-over one-step endpoints. -/
+/-- The sum of an endpoint function over length-{lean}`t` walks is the {lean}`t`-fold iterate of
+summing over one-step endpoints. -/
 theorem sum_rotationPower_fst {A : Type*} [AddCommMonoid A] [Fintype P]
     (t : ℕ) (f : V → A) (v : V) :
     (∑ k : Fin t → P, f (rotationPower R t (v, k)).1) =
@@ -120,8 +126,8 @@ theorem sum_rotationPower_fst {A : Type*} [AddCommMonoid A] [Fintype P]
       Function.iterate_succ_apply']
     simp only [Fin.consEquiv_apply, rotationPower_succ, Fin.cons_zero, Fin.tail_cons, ih]
 
-/-- The uniform average of an endpoint function over length-`t` walks is the `t`-fold iterate
-of averaging over one-step endpoints. -/
+/-- The uniform average of an endpoint function over length-{lean}`t` walks is the {lean}`t`-fold
+iterate of averaging over one-step endpoints. -/
 theorem expect_rotationPower_fst {A : Type*} [AddCommMonoid A] [Module ℚ≥0 A] [Fintype P]
     (t : ℕ) (f : V → A) (v : V) :
     (𝔼 k : Fin t → P, f (rotationPower R t (v, k)).1) =
@@ -134,8 +140,8 @@ theorem expect_rotationPower_fst {A : Type*} [AddCommMonoid A] [Module ℚ≥0 A
       Finset.expect_product, Function.iterate_succ_apply']
     simp only [Fin.consEquiv_apply, rotationPower_succ, Fin.cons_zero, Fin.tail_cons, ih]
 
-/-- Counting walks of length `t` gives the `t`-th power of the adjacency-count matrix,
-including the identity at `t = 0` (Reingold–Vadhan–Wigderson, §2.3). -/
+/-- Counting walks of length {lean}`t` gives the {lean}`t`-th power of the adjacency-count matrix,
+including the identity at $`t = 0` (Reingold–Vadhan–Wigderson, §2.3). -/
 theorem adjCount_rotationPower [DecidableEq V] [Fintype V] [Fintype P] (t : ℕ) :
     adjCount (rotationPower R t) = adjCount R ^ t := by
   have hwalk (n : ℕ) (g : V → ℕ) :
@@ -151,8 +157,8 @@ theorem adjCount_rotationPower [DecidableEq V] [Fintype V] [Fintype P] (t : ℕ)
   rw [hwalk, Matrix.mulVec_single_one, Matrix.col_apply] at h
   simpa only [Pi.single_apply, Finset.sum_boole, Nat.cast_id, adjCount_apply] using h
 
-/-- The normalized adjacency matrix of `rotationPower R t` is the `t`-th power of
-`normAdj R`, even when the port type is empty. -/
+/-- The normalized adjacency matrix of {lean}`rotationPower R t` is the {lean}`t`-th power of
+{lean}`normAdj R`, even when the port type is empty. -/
 theorem normAdj_rotationPower [DecidableEq V] [Fintype V] [Fintype P] (t : ℕ) :
     normAdj (rotationPower R t) = normAdj R ^ t := by
   have hcard : (Fintype.card (Fin t → P) : ℝ)⁻¹ = ((Fintype.card P : ℝ)⁻¹) ^ t := by
@@ -162,9 +168,9 @@ theorem normAdj_rotationPower [DecidableEq V] [Fintype V] [Fintype P] (t : ℕ) 
 
 variable [DecidableEq V] [Fintype V] [Fintype P] {R}
 
-/-- On vectors of coordinate sum zero, the `t`-th power of the normalized adjacency matrix of an
-involution keeps the coordinate sum zero and has Euclidean operator norm at most
-`secondEigenvalue R ^ t`. -/
+/-- On vectors of coordinate sum zero, the {lean}`t`-th power of the normalized adjacency matrix of
+an involution keeps the coordinate sum zero and has Euclidean operator norm at most
+{lean}`secondEigenvalue R ^ t`. -/
 private theorem norm_toLp_normAdj_pow_mulVec_le (hR : Function.Involutive R) (t : ℕ)
     {x : V → ℝ} (hx : ∑ v, x v = 0) :
     ∑ v, (normAdj R ^ t *ᵥ x) v = 0 ∧
@@ -176,8 +182,8 @@ private theorem norm_toLp_normAdj_pow_mulVec_le (hR : Function.Involutive R) (t 
     exact ⟨sum_normAdj_mulVec_eq_zero hR ih.1, (norm_toLp_normAdj_mulVec_le hR ih.1).trans
       (mul_le_mul_of_nonneg_left ih.2 (secondEigenvalue_nonneg R))⟩
 
-/-- The spectral parameter of the `t`-th power of an involution is at most the `t`-th power of
-its spectral parameter. This holds for every `t`, including `t = 0`. -/
+/-- The spectral parameter of the {lean}`t`-th power of an involution is at most the {lean}`t`-th
+power of its spectral parameter. This holds for every {lean}`t`, including $`t = 0`. -/
 theorem secondEigenvalue_rotationPower_le (hR : Function.Involutive R) (t : ℕ) :
     secondEigenvalue (rotationPower R t) ≤ secondEigenvalue R ^ t := by
   rw [secondEigenvalue_le_iff, normAdj_rotationPower]
@@ -193,10 +199,10 @@ theorem secondEigenvalue_rotationPower_le (hR : Function.Involutive R) (t : ℕ)
     _ = secondEigenvalue R ^ t * ‖WithLp.toLp 2 x‖ ^ 2 := by ring
     _ ≤ secondEigenvalue R ^ t := mul_le_of_le_one_right hpow hsq
 
-/-- The spectral parameter of the `t`-th power of an involution is the `t`-th power of its
-spectral parameter, for `t ≠ 0` (Reingold–Vadhan–Wigderson, Proposition 2.3, stated there as an
-upper bound). At `t = 0` the power is the identity, whose parameter is `0` on at most one vertex,
-while `secondEigenvalue R ^ 0 = 1`. -/
+/-- The spectral parameter of the {lean}`t`-th power of an involution is the {lean}`t`-th power of
+its spectral parameter, for $`t \ne 0` (Reingold–Vadhan–Wigderson, Proposition 2.3, stated there as
+an upper bound). At $`t = 0` the power is the identity, whose parameter is $`0` on at most one
+vertex, while {lean}`secondEigenvalue R ^ 0 = 1`. -/
 theorem secondEigenvalue_rotationPower (hR : Function.Involutive R) {t : ℕ} (ht : t ≠ 0) :
     secondEigenvalue (rotationPower R t) = secondEigenvalue R ^ t := by
   refine le_antisymm (secondEigenvalue_rotationPower_le hR t) ?_

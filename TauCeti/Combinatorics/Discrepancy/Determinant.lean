@@ -13,6 +13,8 @@ import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.LinearAlgebra.Countable
 import TauCeti.MeasureTheory.Group.FundamentalDomain
 
+set_option doc.verso true
+
 /-!
 # Determinant lower bounds for discrepancy
 
@@ -28,9 +30,9 @@ the determinant bound without losing an additional factor of two.
 
 ## References
 
-* L. Lovász, J. Spencer and K. Vesztergombi, *Discrepancy of set-systems and matrices*,
+* L. Lovász, J. Spencer and K. Vesztergombi, _Discrepancy of set-systems and matrices_,
   European J. Combin. 7 (1986), 151–160 (attribution).
-* N. Bansal and A. Nikolov, *Discrepancy Theory: An Algorithmic and Geometric Perspective*,
+* N. Bansal and A. Nikolov, _Discrepancy Theory: An Algorithmic and Geometric Perspective_,
   arXiv:2608.00140v1 (2026), Lemma 7.10 and Exercise 7.12. The periodic covering argument
   gives the sharper constant asked for in that exercise.
 -/
@@ -90,7 +92,7 @@ theorem abs_det_le_linearDiscrepancy_pow_card [Fintype V] [DecidableEq V]
     hbox, ← ENNReal.ofReal_mul (abs_nonneg _), ENNReal.one_le_ofReal, abs_inv] at h
   simpa using (le_inv_mul_iff₀ (abs_pos.2 hA)).1 h
 
-/-- **Volume bound** (Lovász–Spencer–Vesztergombi): for a nonempty square real matrix,
+/-- *Volume bound* (Lovász–Spencer–Vesztergombi): for a nonempty square real matrix,
 the absolute determinant raised to the reciprocal of the size is at most the linear
 discrepancy. -/
 theorem abs_det_rpow_le_linearDiscrepancy [Fintype V] [DecidableEq V] [Nonempty V]
@@ -100,7 +102,7 @@ theorem abs_det_rpow_le_linearDiscrepancy [Fintype V] [DecidableEq V] [Nonempty 
     (Nat.cast_pos.2 Fintype.card_pos), Real.rpow_natCast]
   exact A.abs_det_le_linearDiscrepancy_pow_card
 
-/-- **Determinant lower bound** (Lovász–Spencer–Vesztergombi): every nonempty square
+/-- *Determinant lower bound* (Lovász–Spencer–Vesztergombi): every nonempty square
 submatrix bounds the hereditary discrepancy from below. The row and column selections may
 repeat indices, in which case the determinant vanishes. -/
 theorem abs_det_submatrix_rpow_div_two_le_hereditaryDiscrepancy [Finite ι] [Finite V]

@@ -11,43 +11,54 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial ratios at integer shifts
 
-For an element `ℓ` of a field and an integer `d`, the *factorial ratio* `(ℓ + d)! / ℓ!` is the
-rising factorial `(ℓ + 1)(ℓ + 2) ⋯ (ℓ + d)` for `d ≥ 0` and the reciprocal
-`1 / ((ℓ + d + 1) ⋯ (ℓ - 1) ℓ)` for `d < 0`. No factorial of `ℓ` itself is involved. In a *proper
-hypergeometric term* `P(n, k) ∏ᵢ (aᵢ n + bᵢ k + cᵢ)! / ∏ⱼ (uⱼ n + vⱼ k + wⱼ)! · zᵏ` the factors of
-the shift quotients are factorial ratios, with `ℓ = a n + b k + c` in the field of rational
-functions of `n` and `k` (Petkovšek–Wilf–Zeilberger, *A = B*, (4.4.1), p. 64).
+For an element $`\mathcal{l}` of a field and an integer $`d`, the _factorial ratio_
+$`(\mathcal{l} + d)! / \mathcal{l}!` is the rising factorial
+$`(\mathcal{l} + 1)(\mathcal{l} + 2) \cdots (\mathcal{l} + d)` for $`d \ge 0` and the reciprocal
+$`1 / ((\mathcal{l} + d + 1) \cdots (\mathcal{l} - 1) \mathcal{l})` for $`d < 0`. No factorial of
+$`\mathcal{l}` itself is involved. In a *proper hypergeometric term*
+$`P(n, k) \prod_i (a_i n + b_i k + c_i)! / \prod_j (u_j n + v_j k + w_j)! \cdot z^k` the factors of
+the shift quotients are factorial ratios, with $`\mathcal{l} = a n + b k + c` in the field of
+rational functions of $`n` and $`k` (Petkovšek–Wilf–Zeilberger, _A = B_, (4.4.1), p. 64).
 
-With Lean's convention `0⁻¹ = 0` the ratio is defined for every `ℓ`, and it is `0` exactly when one
-of the factors `ℓ + m` is, for `m` in `(0, d]` or `(d, 0]`.
+With Lean's convention $`0^{-1} = 0` the ratio is defined for every $`\mathcal{l}`, and it is $`0`
+exactly when one of the factors $`\mathcal{l} + m` is, for $`m` in $`(0, d]` or $`(d, 0]`.
 
 ## Main definitions
 
-* `TauCeti.factorialRatio ℓ d`: the ratio `(ℓ + d)! / ℓ!`.
+* {forward}`TauCeti.factorialRatio` applied to $`\mathcal{l}` and $`d`: the ratio
+  $`(\mathcal{l} + d)! / \mathcal{l}!`.
 
 ## Main results
 
-* `TauCeti.factorialRatio_neg`: `(ℓ - d)! / ℓ!` is the reciprocal of `ℓ! / (ℓ - d)!`.
-* `TauCeti.factorialRatio_eq_zero_iff`: the ratio vanishes if and only if `ℓ + m = 0` for an
-  integer `m` strictly above the smaller and at most the larger of `0` and `d`.
-* `TauCeti.factorialRatio_add_of_ne_zero`, `TauCeti.factorialRatio_add`: the cocycle identity
-  `(ℓ + d + e)! / ℓ! = ((ℓ + d)! / ℓ!) ((ℓ + d + e)! / (ℓ + d)!)`, if the first ratio on the right
-  is not zero, and in particular if `ℓ` is not an integer.
-* `TauCeti.factorialRatio_ne_zero`: the ratio is not zero if `ℓ` is not an integer.
-* `TauCeti.factorial_mul_factorialRatio`: for natural numbers `n` and `d`, `n!` times
-  `factorialRatio n d` is `(n + d)!`.
+* {forward}`TauCeti.factorialRatio_neg`: $`(\mathcal{l} - d)! / \mathcal{l}!` is the reciprocal of
+  $`\mathcal{l}! / (\mathcal{l} - d)!`.
+* {forward}`TauCeti.factorialRatio_eq_zero_iff`: the ratio vanishes if and only if
+  $`\mathcal{l} + m = 0` for an integer $`m` strictly above the smaller and at most the larger of
+  $`0` and $`d`.
+* {forward}`TauCeti.factorialRatio_add_of_ne_zero`, {forward}`TauCeti.factorialRatio_add`: the
+  cocycle identity
+  $`(\mathcal{l} + d + e)! / \mathcal{l}! = ((\mathcal{l} + d)! / \mathcal{l}!) ((\mathcal{l} + d + e)! / (\mathcal{l} + d)!)`,
+  if the first ratio on the right is not zero, and in particular if $`\mathcal{l}` is not an
+  integer.
+* {forward}`TauCeti.factorialRatio_ne_zero`: the ratio is not zero if $`\mathcal{l}` is not an
+  integer.
+* {forward}`TauCeti.factorial_mul_factorialRatio`: for natural numbers $`n` and $`d`, $`n!` times
+  {forward}`TauCeti.factorialRatio` applied to $`n` and $`d` is $`(n + d)!`.
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, (4.4.1), p. 64.
-* M. Kauers, P. Paule, *The Concrete Tetrahedron*, Springer, 2011, p. 94.
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, (4.4.1), p. 64.
+* M. Kauers, P. Paule, _The Concrete Tetrahedron_, Springer, 2011, p. 94.
 
-Adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>),
-`COMB/Hypergeometric/ProperHypergeometric.lean` and `COMB/Hypergeometric/ShiftRatio.lean`.
+Adapted from B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`),
+COMB/Hypergeometric/ProperHypergeometric.lean and COMB/Hypergeometric/ShiftRatio.lean.
 -/
 
 public section
@@ -58,34 +69,37 @@ namespace TauCeti
 
 variable {L : Type*} [Field L]
 
-/-- The factorial ratio `(ℓ + d)! / ℓ!` for an integer `d`: the rising factorial `(ℓ + 1)_d` for
-`d ≥ 0`, and `1 / (ℓ + d + 1)_{-d}` for `d < 0`. -/
+/-- The factorial ratio $`(\mathcal{l} + d)! / \mathcal{l}!` for an integer {lean}`d`: the rising
+factorial $`(\mathcal{l} + 1)_d` for $`d \ge 0`, and $`1 / (\mathcal{l} + d + 1)_{-d}` for $`d < 0`.
+-/
 noncomputable def factorialRatio (ℓ : L) (d : ℤ) : L :=
   if 0 ≤ d then (ascPochhammer L d.toNat).eval (ℓ + 1)
   else ((ascPochhammer L (-d).toNat).eval (ℓ + d + 1))⁻¹
 
-/-- Unfolding `factorialRatio`. -/
+/-- Unfolding {name}`factorialRatio`. -/
 theorem factorialRatio_def (ℓ : L) (d : ℤ) :
     factorialRatio ℓ d = if 0 ≤ d then (ascPochhammer L d.toNat).eval (ℓ + 1)
       else ((ascPochhammer L (-d).toNat).eval (ℓ + d + 1))⁻¹ := by
   rw [factorialRatio]
 
-/-- For `d ∈ ℕ`, `(ℓ + d)! / ℓ!` is the rising factorial `(ℓ + 1)_d`. -/
+/-- For $`d \in \mathbb{N}`, $`(\mathcal{l} + d)! / \mathcal{l}!` is the rising factorial
+$`(\mathcal{l} + 1)_d`. -/
 theorem factorialRatio_natCast (ℓ : L) (d : ℕ) :
     factorialRatio ℓ d = (ascPochhammer L d).eval (ℓ + 1) := by
   simp [factorialRatio]
 
-/-- `(ℓ + 0)! / ℓ! = 1`. -/
+/-- $`(\mathcal{l} + 0)! / \mathcal{l}! = 1`. -/
 @[simp]
 theorem factorialRatio_zero (ℓ : L) : factorialRatio ℓ 0 = 1 := by
   simp [factorialRatio]
 
-/-- `(ℓ + 1)! / ℓ! = ℓ + 1`. -/
+/-- $`(\mathcal{l} + 1)! / \mathcal{l}! = \mathcal{l} + 1`. -/
 @[simp]
 theorem factorialRatio_one (ℓ : L) : factorialRatio ℓ 1 = ℓ + 1 := by
   simp [factorialRatio]
 
-/-- `(ℓ - d)! / ℓ!` is the reciprocal of `ℓ! / (ℓ - d)!`, for every integer `d` and every `ℓ`. -/
+/-- $`(\mathcal{l} - d)! / \mathcal{l}!` is the reciprocal of $`\mathcal{l}! / (\mathcal{l} - d)!`,
+for every integer {lean}`d` and every {lean}`ℓ`. -/
 theorem factorialRatio_neg (ℓ : L) (d : ℤ) :
     factorialRatio ℓ (-d) = (factorialRatio (ℓ - d) d)⁻¹ := by
   rcases lt_trichotomy d 0 with hd | rfl | hd
@@ -95,7 +109,7 @@ theorem factorialRatio_neg (ℓ : L) (d : ℤ) :
   · rw [factorialRatio, factorialRatio, ite_eq_right (by omega), ite_eq_left hd.le, neg_neg,
       Int.cast_neg, ← sub_eq_add_neg]
 
-/-- `(ℓ - 1)! / ℓ! = 1 / ℓ`. -/
+/-- $`(\mathcal{l} - 1)! / \mathcal{l}! = 1 / \mathcal{l}`. -/
 @[simp]
 theorem factorialRatio_neg_one (ℓ : L) : factorialRatio ℓ (-1) = ℓ⁻¹ := by
   simp [factorialRatio_neg]
@@ -108,15 +122,15 @@ theorem map_factorialRatio {M : Type*} [Field M] (φ : L →+* M) (ℓ : L) (d :
   rw [factorialRatio, factorialRatio]
   split_ifs <;> simp [key]
 
-/-- For natural numbers `n` and `d`, `n!` times the factorial ratio `factorialRatio n d` is
-`(n + d)!`. -/
+/-- For natural numbers {lean}`n` and {lean}`d`, $`n!` times the factorial ratio
+{forward}`TauCeti.factorialRatio` applied to $`n` and $`d` is $`(n + d)!`. -/
 theorem factorial_mul_factorialRatio (n d : ℕ) :
     (n.factorial : L) * factorialRatio (n : L) d = ((n + d).factorial : L) := by
   rw [factorialRatio_natCast, ← Nat.cast_add_one, ← Nat.factorial_mul_ascFactorial, Nat.cast_mul,
     ← ascPochhammer_nat_eq_ascFactorial, ascPochhammer_eval_cast]
 
-/-- The factorial ratio `(ℓ + d)! / ℓ!` is zero if and only if one of its factors `ℓ + m` is, where
-`0 < m ≤ d` or `d < m ≤ 0`. -/
+/-- The factorial ratio $`(\mathcal{l} + d)! / \mathcal{l}!` is zero if and only if one of its
+factors $`\mathcal{l} + m` is, where $`0 < m \le d` or $`d < m \le 0`. -/
 theorem factorialRatio_eq_zero_iff {ℓ : L} {d : ℤ} :
     factorialRatio ℓ d = 0 ↔ ∃ m ∈ Set.uIoc 0 d, ℓ + m = 0 := by
   rcases le_total 0 d with hd | hd
@@ -140,21 +154,23 @@ theorem factorialRatio_eq_zero_iff {ℓ : L} {d : ℤ} :
       push_cast
       linear_combination h
 
-/-- A factorial ratio `(ℓ + d)! / ℓ!` is not zero if `ℓ` is not an integer. -/
+/-- A factorial ratio $`(\mathcal{l} + d)! / \mathcal{l}!` is not zero if {lean}`ℓ` is not an
+integer. -/
 theorem factorialRatio_ne_zero (ℓ : L) (hℓ : ∀ m : ℤ, ℓ + m ≠ 0) (d : ℤ) :
     factorialRatio ℓ d ≠ 0 := fun h ↦
   let ⟨m, _, hm⟩ := factorialRatio_eq_zero_iff.1 h
   hℓ m hm
 
-/-- The cocycle identity for `d, e ∈ ℕ`, which holds for every `ℓ`. -/
+/-- The cocycle identity for $`d, e \in \mathbb{N}`, which holds for every {lean}`ℓ`. -/
 theorem factorialRatio_natCast_add_natCast (ℓ : L) (d e : ℕ) :
     factorialRatio ℓ (d + e) = factorialRatio ℓ d * factorialRatio (ℓ + d) e := by
   rw [← Nat.cast_add, factorialRatio_natCast, factorialRatio_natCast, factorialRatio_natCast,
     ascPochhammer_add_eval, add_right_comm]
 
-/-- The **cocycle identity** `(ℓ + d + e)! / ℓ! = ((ℓ + d)! / ℓ!) ((ℓ + d + e)! / (ℓ + d)!)` for
-integers `d` and `e`, provided `(ℓ + d)! / ℓ!` is not zero. If it is zero, then the identity holds
-only when the left side is zero too. -/
+/-- The *cocycle identity*
+$`(\mathcal{l} + d + e)! / \mathcal{l}! = ((\mathcal{l} + d)! / \mathcal{l}!) ((\mathcal{l} + d + e)! / (\mathcal{l} + d)!)`
+for integers {lean}`d` and {lean}`e`, provided $`(\mathcal{l} + d)! / \mathcal{l}!` is not zero. If
+it is zero, then the identity holds only when the left side is zero too. -/
 theorem factorialRatio_add_of_ne_zero {ℓ : L} {d : ℤ} (h : factorialRatio ℓ d ≠ 0) (e : ℤ) :
     factorialRatio ℓ (d + e) = factorialRatio ℓ d * factorialRatio (ℓ + d) e := by
   -- Every case is the identity for natural numbers, at the least of `ℓ`, `ℓ + d`, `ℓ + d + e`.
@@ -194,8 +210,9 @@ theorem factorialRatio_add_of_ne_zero {ℓ : L} {d : ℤ} (h : factorialRatio �
       ← sub_eq_add_neg, Int.cast_natCast, Int.cast_natCast, add_comm (d : ℤ), key, sub_add_cancel,
       mul_inv_rev]
 
-/-- The **cocycle identity** `(ℓ + d + e)! / ℓ! = ((ℓ + d)! / ℓ!) ((ℓ + d + e)! / (ℓ + d)!)` for
-integers `d` and `e`, if `ℓ` is not an integer. -/
+/-- The *cocycle identity*
+$`(\mathcal{l} + d + e)! / \mathcal{l}! = ((\mathcal{l} + d)! / \mathcal{l}!) ((\mathcal{l} + d + e)! / (\mathcal{l} + d)!)`
+for integers {lean}`d` and {lean}`e`, if {lean}`ℓ` is not an integer. -/
 theorem factorialRatio_add (ℓ : L) (hℓ : ∀ m : ℤ, ℓ + m ≠ 0) (d e : ℤ) :
     factorialRatio ℓ (d + e) = factorialRatio ℓ d * factorialRatio (ℓ + d) e :=
   factorialRatio_add_of_ne_zero (factorialRatio_ne_zero ℓ hℓ d) e

@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Graph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex covers of multigraphs
 
-A *vertex cover* of a multigraph `G : Graph α β` is a set of actual vertices meeting every edge:
-every edge has an end in the set. Parallel edges are allowed, and a loop at `v` is met only by sets
-containing `v`.
+A _vertex cover_ of a multigraph {forward_lean}`(G : Graph α β)` is a set of actual vertices meeting
+every edge: every edge has an end in the set. Parallel edges are allowed, and a loop at $`v` is met
+only by sets containing $`v`.
 
 ## Main definitions
 
-* `Graph.IsVertexCover G C`: the set `C` of actual vertices meets every edge of `G`.
+* {forward_lean}`Graph.IsVertexCover G C`: the set $`C` of actual vertices meets every edge of $`G`.
 
 ## Main results
 
-* `Graph.isVertexCover_iff_forall_exists_inc`: a set of actual vertices is a vertex cover exactly
-  when every actual edge is incident with one of its vertices.
-* `Graph.isVertexCover_empty_iff`: the empty set is a vertex cover exactly when there are no actual
-  edges.
+* {forward}`Graph.isVertexCover_iff_forall_exists_inc`: a set of actual vertices is a vertex cover
+  exactly when every actual edge is incident with one of its vertices.
+* {forward}`Graph.isVertexCover_empty_iff`: the empty set is a vertex cover exactly when there are
+  no actual edges.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace Graph
 variable {α : Type u} {β : Type v} {G : Graph α β}
 
 variable (G) in
-/-- The set `C` of actual vertices is a *vertex cover* of `G`: every edge has an end in `C`. A loop
-at `v` is met only by sets containing `v`. -/
+/-- The set {lean}`C` of actual vertices is a _vertex cover_ of {lean}`G`: every edge has an end in
+{lean}`C`. A loop at $`v` is met only by sets containing $`v`. -/
 def IsVertexCover (C : Set V(G)) : Prop :=
   ∀ ⦃e : β⦄ ⦃x y : V(G)⦄, G.IsLink e x y → x ∈ C ∨ y ∈ C
 

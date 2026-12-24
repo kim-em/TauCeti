@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Enumerative.LabelledClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The labelled set construction
 
-An object of the labelled set construction `SET(A)` on the labels `0, …, n - 1` is a set
-partition of the labels together with an `A`-object on each block, the block being relabelled
-along its increasing bijection with `Fin #B`. Restricting to partitions with exactly `k` blocks
-gives the construction `SETₖ(A)`.
+An object of the labelled set construction $`\operatorname{SET}(A)` on the labels
+$`0, \ldots, n - 1` is a set partition of the labels together with an $`A`-object on each block, the
+block being relabelled along its increasing bijection with {name}`Fin` $`\#B`. Restricting to
+partitions with exactly $`k` blocks gives the construction $`\operatorname{SET}_k(A)`.
 
-Counting objects block by block, `SET(A)` on `n` labels has `∑_P ∏_{B ∈ P} count_A(#B)` objects,
-the block-product sum of the counting sequence of `A`. When `A` has no object on the empty label
-set, the exponential formula then turns this into `SET(A)(x) = exp A(x)` for exponential
-generating functions, and the `k`-block form of the exponential formula gives
-`SETₖ(A)(x) = A(x)ᵏ / k!`.
+Counting objects block by block, $`\operatorname{SET}(A)` on $`n` labels has
+$`\sum_P \prod_{B \in P} \operatorname{count}_A(\#B)` objects, the block-product sum of the counting
+sequence of $`A`. When $`A` has no object on the empty label set, the exponential formula then turns
+this into $`\operatorname{SET}(A)(x) = \exp A(x)` for exponential generating functions, and the
+$`k`-block form of the exponential formula gives $`\operatorname{SET}_k(A)(x) = A(x)^k / k!`.
 
 ## Main definitions
 
-* `TauCeti.LabelledClass.set A`: the labelled set construction `SET(A)`.
-* `TauCeti.LabelledClass.setCard A k`: the construction `SETₖ(A)` of sets of `k` components.
+* {forward_lean}`TauCeti.LabelledClass.set A`: the labelled set construction
+  $`\operatorname{SET}(A)`.
+* {forward_lean}`TauCeti.LabelledClass.setCard A k`: the construction $`\operatorname{SET}_k(A)` of
+  sets of $`k` components.
 
 ## Main results
 
-* `TauCeti.LabelledClass.FiniteSizes.set`, `TauCeti.LabelledClass.FiniteSizes.setCard`: both
-  constructions preserve finiteness at each size.
-* `TauCeti.LabelledClass.count_set`: `SET(A)` is counted by the block-product sum of the counting
-  sequence of `A`.
-* `TauCeti.LabelledClass.egf_set`: if `A` has finite sizes and no object on the empty label set,
-  then `SET(A)(x) = exp A(x)`.
-* `TauCeti.LabelledClass.factorial_mul_egf_setCard`: under the same hypotheses,
-  `k! · SETₖ(A)(x) = A(x)ᵏ`.
+* {forward}`TauCeti.LabelledClass.FiniteSizes.set`,
+  {forward}`TauCeti.LabelledClass.FiniteSizes.setCard`: both constructions preserve finiteness at
+  each size.
+* {forward}`TauCeti.LabelledClass.count_set`: $`\operatorname{SET}(A)` is counted by the
+  block-product sum of the counting sequence of $`A`.
+* {forward}`TauCeti.LabelledClass.egf_set`: if $`A` has finite sizes and no object on the empty
+  label set, then $`\operatorname{SET}(A)(x) = \exp A(x)`.
+* {forward}`TauCeti.LabelledClass.factorial_mul_egf_setCard`: under the same hypotheses,
+  $`k! \cdot \operatorname{SET}_k(A)(x) = A(x)^k`.
 
 ## References
 
-* P. Flajolet, R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet, R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Theorem II.1, pp. 103–104.
 -/
 
@@ -56,24 +62,26 @@ namespace LabelledClass
 
 variable (A : LabelledClass.{u})
 
-/-- The **labelled set construction** `SET(A)`: a set partition of the labels with an `A`-object
-on each block, relabelled in increasing order. -/
+/-- The *labelled set construction* $`\operatorname{SET}(A)`: a set partition of the labels with an
+{lean}`A`-object on each block, relabelled in increasing order. -/
 def set : LabelledClass.{u} :=
   ⟨fun n ↦ Σ P : Finpartition (univ : Finset (Fin n)), (B : P.parts) → A.obj #B.val⟩
 
-/-- The construction `SETₖ(A)` of sets of `k` components: a set partition of the labels into
-exactly `k` blocks with an `A`-object on each block. -/
+/-- The construction $`\operatorname{SET}_k(A)` of sets of {lean}`k` components: a set partition of
+the labels into exactly {lean}`k` blocks with an {lean}`A`-object on each block. -/
 def setCard (k : ℕ) : LabelledClass.{u} :=
   ⟨fun n ↦ Σ P : {P : Finpartition (univ : Finset (Fin n)) // #P.parts = k},
     (B : P.val.parts) → A.obj #B.val⟩
 
-/-- Objects of `SET(A)` decorate the blocks of a set partition of the labels. -/
+/-- Objects of $`\operatorname{SET}(A)` decorate the blocks of a set partition of the labels. -/
 @[simp]
 theorem set_obj (n : ℕ) :
     A.set.obj n = (Σ P : Finpartition (univ : Finset (Fin n)), (B : P.parts) → A.obj #B.val) :=
   (rfl)
 
-/-- Objects of `SETₖ(A)` decorate the blocks of a set partition of the labels into `k` blocks. -/
+/-- Objects of $`\operatorname{SET}_k(A)` decorate the blocks of a set partition of the labels into
+{lean}`k` blocks.
+-/
 @[simp]
 theorem setCard_obj (k n : ℕ) :
     (A.setCard k).obj n = (Σ P : {P : Finpartition (univ : Finset (Fin n)) // #P.parts = k},
@@ -82,14 +90,14 @@ theorem setCard_obj (k n : ℕ) :
 
 variable {A}
 
-/-- If `A` has finite sizes, so does `SET(A)`. -/
+/-- If {lean}`A` has finite sizes, so does $`\operatorname{SET}(A)`. -/
 theorem FiniteSizes.set (hA : A.FiniteSizes) : A.set.FiniteSizes :=
   (finiteSizes_iff _).2 fun n ↦ by
     have : ∀ m, Finite (A.obj m) := (finiteSizes_iff _).1 hA
     rw [set_obj]
     infer_instance
 
-/-- If `A` has finite sizes, so does `SETₖ(A)`. -/
+/-- If {lean}`A` has finite sizes, so does $`\operatorname{SET}_k(A)`. -/
 theorem FiniteSizes.setCard (hA : A.FiniteSizes) (k : ℕ) : (A.setCard k).FiniteSizes :=
   (finiteSizes_iff _).2 fun n ↦ by
     have : ∀ m, Finite (A.obj m) := (finiteSizes_iff _).1 hA
@@ -104,17 +112,18 @@ private theorem card_pi_parts {n : ℕ}
   simp only [Nat.card_pi, ← count_def]
   exact prod_coe_sort P.parts fun B ↦ A.count #B
 
-/-- **`SET(A)` is counted by block products** (Flajolet–Sedgewick, Theorem II.1): the number of
-objects of `SET(A)` on `n` labels is the sum, over the set partitions of `Fin n`, of the products
-of the numbers of `A`-objects on the blocks. -/
+/-- *$`\operatorname{SET}(A)` is counted by block products* (Flajolet–Sedgewick, Theorem II.1): the
+number of objects of $`\operatorname{SET}(A)` on {lean}`n` labels is the sum, over the set
+partitions of {lean}`Fin n`, of the products of the numbers of {lean}`A`-objects on the blocks. -/
 @[simp]
 theorem count_set (hA : A.FiniteSizes) (n : ℕ) : A.set.count n = blockProductSum A.count n := by
   have : ∀ m, Finite (A.obj m) := (finiteSizes_iff _).1 hA
   rw [count_def, set_obj, Nat.card_sigma, blockProductSum_def]
   exact sum_congr rfl fun P _ ↦ card_pi_parts P
 
-/-- The number of objects of `SETₖ(A)` on `n` labels is the sum, over the set partitions of
-`Fin n` into `k` blocks, of the products of the numbers of `A`-objects on the blocks. -/
+/-- The number of objects of $`\operatorname{SET}_k(A)` on {lean}`n` labels is the sum, over the set
+partitions of {lean}`Fin n` into {lean}`k` blocks, of the products of the numbers of
+{lean}`A`-objects on the blocks. -/
 @[simp]
 theorem count_setCard (hA : A.FiniteSizes) (k n : ℕ) :
     (A.setCard k).count n =
@@ -124,9 +133,9 @@ theorem count_setCard (hA : A.FiniteSizes) (k n : ℕ) :
   simp_rw [card_pi_parts]
   rw [← sum_subtype_eq_sum_filter, subtype_univ]
 
-/-- **The labelled set construction** (Flajolet–Sedgewick, Theorem II.1): if `A` has finite
-sizes and no object on the empty label set, then `SET(A)(x) = exp A(x)`, the exponential being
-the substitution of `A(x)` into `PowerSeries.exp`. -/
+/-- *The labelled set construction* (Flajolet–Sedgewick, Theorem II.1): if {lean}`A` has finite
+sizes and no object on the empty label set, then $`\operatorname{SET}(A)(x) = \exp A(x)`, the
+exponential being the substitution of $`A(x)` into {name}`PowerSeries.exp`. -/
 @[simp]
 theorem egf_set (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
     (h0 : A.count 0 = 0) : A.set.egf R = (exp R).subst (A.egf R) := by
@@ -136,8 +145,8 @@ theorem egf_set (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
     simp only [Nat.cast_sum, Nat.cast_prod]
   rw [egf_def, hc, egf_blockProductSum _ (by rw [h0, Nat.cast_zero]), egf_def]
 
-/-- The identity `k! · SETₖ(A)(x) = A(x)ᵏ` over `ℚ`, coefficientwise from the `k`-block form of
-the exponential formula. -/
+/-- The identity $`k! \cdot \operatorname{SET}_k(A)(x) = A(x)^k` over $`\mathbb{Q}`, coefficientwise
+from the {lean}`k`-block form of the exponential formula. -/
 private theorem factorial_mul_egf_setCard_rat (hA : A.FiniteSizes) (h0 : A.count 0 = 0)
     (k : ℕ) : (k ! : ℚ⟦X⟧) * (A.setCard k).egf ℚ = A.egf ℚ ^ k := by
   ext n
@@ -154,9 +163,9 @@ private theorem factorial_mul_egf_setCard_rat (hA : A.FiniteSizes) (h0 : A.count
   rw [h]
   field_simp
 
-/-- **Sets of `k` components** (Flajolet–Sedgewick, Theorem II.1): if `A` has finite sizes and no
-object on the empty label set, then `k! · SETₖ(A)(x) = A(x)ᵏ`, that is,
-`SETₖ(A)(x) = A(x)ᵏ / k!`. -/
+/-- *Sets of {lean}`k` components* (Flajolet–Sedgewick, Theorem II.1): if {lean}`A` has finite sizes
+and no object on the empty label set, then $`k! \cdot \operatorname{SET}_k(A)(x) = A(x)^k`, that is,
+$`\operatorname{SET}_k(A)(x) = A(x)^k / k!`. -/
 theorem factorial_mul_egf_setCard (R : Type*) [Semiring R] [Algebra ℚ R] (hA : A.FiniteSizes)
     (h0 : A.count 0 = 0) (k : ℕ) : (k ! : R⟦X⟧) * (A.setCard k).egf R = A.egf R ^ k := by
   rw [← map_egf A R, ← map_egf (A.setCard k) R, ← map_natCast (PowerSeries.map (algebraMap ℚ R)),

@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Enumerative.ExteriorWeights.Basic
 public import TauCeti.Combinatorics.Enumerative.Eulerian
 import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso true
+
 /-!
 # Eulerian rows of exterior weights
 
@@ -17,9 +19,9 @@ function is a shifted multiple of a descent-indexed Eulerian row. The
 condition includes vanishing outside the row. Translation of the standard weights
 and complementation of subsets preserve it, with the corresponding changes of shift.
 
-For `n > 0` and `d > 0`, the support is exactly an interval of length `n`, the endpoint
-multiplicities are `d`, and the total dimension is `n! * d`. These facts give the extremal weights
-used in the classification of exterior powers with Eulerian multiplicities.
+For $`n > 0` and $`d > 0`, the support is exactly an interval of length $`n`, the endpoint
+multiplicities are $`d`, and the total dimension is $`n! \cdot d`. These facts give the extremal
+weights used in the classification of exterior powers with Eulerian multiplicities.
 
 ## References
 
@@ -34,7 +36,7 @@ namespace TauCeti
 variable {m n k d : ℕ} {w : Fin m → ℤ} {s : ℤ}
 
 /-- Every integer weight multiplicity is the shifted Eulerian row, including its
-vanishing outside `0 ≤ q < n`. Applications use `n ≥ 2` and `d > 0`. -/
+vanishing outside $`0 \le q < n`. Applications use $`n \ge 2` and $`d > 0`. -/
 def hasEulerianExteriorWeights (w : Fin m → ℤ) (k n d : ℕ) (s : ℤ) : Prop :=
   ∀ q : ℤ, wedgeMultiplicity w k (s + q) =
     if 0 ≤ q ∧ q < (n : ℤ) then d * eulerianNumber n q.toNat else 0
@@ -56,17 +58,17 @@ theorem multiplicity (h : hasEulerianExteriorWeights w k n d s) (t : ℤ) :
   rw [hsum] at ht
   simpa only [sub_nonneg, sub_lt_iff_lt_add, add_comm (n : ℤ) s] using ht
 
-/-- Within the row the multiplicity is `d` times the Eulerian number. -/
+/-- Within the row the multiplicity is {lean}`d` times the Eulerian number. -/
 theorem multiplicity_nat (h : hasEulerianExteriorWeights w k n d s) {q : ℕ} (hq : q < n) :
     wedgeMultiplicity w k (s + q) = d * eulerianNumber n q := by
   simpa [hq] using hasEulerianExteriorWeights_iff.mp h (q : ℤ)
 
-/-- The left endpoint of a nonempty Eulerian row has multiplicity `d`. -/
+/-- The left endpoint of a nonempty Eulerian row has multiplicity {lean}`d`. -/
 theorem multiplicity_left (h : hasEulerianExteriorWeights w k n d s) (hn : 0 < n) :
     wedgeMultiplicity w k s = d := by
   simpa using h.multiplicity_nat hn
 
-/-- The right endpoint of a nonempty Eulerian row has multiplicity `d`. -/
+/-- The right endpoint of a nonempty Eulerian row has multiplicity {lean}`d`. -/
 theorem multiplicity_right (h : hasEulerianExteriorWeights w k n d s) (hn : 0 < n) :
     wedgeMultiplicity w k (s + (n : ℤ) - 1) = d := by
   have he := eulerianNumber_symm (n := n) (q := 0) hn
@@ -113,7 +115,7 @@ theorem choose_eq (h : hasEulerianExteriorWeights w k n d s) (hn : 0 < n) :
       Finset.sum_congr rfl fun q hq => h.multiplicity_nat (Finset.mem_range.mp hq)
     _ = _ := by rw [← Finset.mul_sum, sum_range_eulerianNumber_of_pos hn, Nat.mul_comm]
 
-/-- Adding `b` to each standard weight adds `k * b` to the Eulerian shift. -/
+/-- Adding {lean}`b` to each standard weight adds $`k \cdot b` to the Eulerian shift. -/
 theorem add (h : hasEulerianExteriorWeights w k n d s) (b : ℤ) :
     hasEulerianExteriorWeights (fun i => w i + b) k n d (s + (k : ℤ) * b) := by
   rw [hasEulerianExteriorWeights_iff] at h ⊢
@@ -123,7 +125,7 @@ theorem add (h : hasEulerianExteriorWeights w k n d s) (b : ℤ) :
   exact h q
 
 /-- Complementation reverses the row; the new shift is the total standard weight
-minus the old right endpoint `s + n - 1`. -/
+minus the old right endpoint $`s + n - 1`. -/
 theorem compl (h : hasEulerianExteriorWeights w k n d s) (hk : k ≤ m) :
     hasEulerianExteriorWeights w (m - k) n d ((∑ i, w i) - s - (n : ℤ) + 1) := by
   rw [hasEulerianExteriorWeights_iff]
@@ -164,7 +166,7 @@ theorem hasEulerianExteriorWeights_compl_iff (hk : k ≤ m) :
     simpa only [hdegree, hshift] using h'
   · exact fun h => h.compl hk
 
-/-- The exterior square of weights `0, 0, 1, 1` realizes the threefold row `1, 4, 1`. -/
+/-- The exterior square of weights $`0, 0, 1, 1` realizes the threefold row $`1, 4, 1`. -/
 theorem hasEulerianExteriorWeights_threefold :
     hasEulerianExteriorWeights ![0, 0, 1, 1] 2 3 1 0 := by
   rw [hasEulerianExteriorWeights_iff]

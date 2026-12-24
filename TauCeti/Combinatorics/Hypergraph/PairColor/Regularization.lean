@@ -13,57 +13,62 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Data.Finset.Basic
 import TauCeti.Order.Partition.Equipartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A regularity lemma for pair-color systems
 
-Let `S` be a pair-color system with a finite palette on a finite vertex type `V`, and let
-`P₀` be a partition of the vertices. For `ε > 0`, `P₀` has a refinement `P` with a number of
-parts bounded independently of `S` and of `|V|`, all of its parts having at most `ε |V| + 1`
-vertices, such that the ordered pairs `(A, B)` of distinct parts of `P` that are not `ε`-regular
-for `S` cover at most `ε |V|²` ordered pairs of vertices
-(`TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`). Regularity is
-coordinatewise, `TauCeti.PairColorSystem.IsRegularPair`: every color is controlled at once, and
-colors need not be symmetric. For the two-color system of a simple graph, where regular pairs of
+Let $`S` be a pair-color system with a finite palette on a finite vertex type $`V`, and let $`P_0`
+be a partition of the vertices. For $`\varepsilon > 0`, $`P_0` has a refinement $`P` with a number
+of parts bounded independently of $`S` and of $`|V|`, all of its parts having at most
+$`\varepsilon |V| + 1` vertices, such that the ordered pairs $`(A, B)` of distinct parts of $`P`
+that are not $`\varepsilon`-regular for $`S` cover at most $`\varepsilon |V|^2` ordered pairs of
+vertices ({forward}`TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`). Regularity is
+coordinatewise, {name}`TauCeti.PairColorSystem.IsRegularPair`: every color is controlled at once,
+and colors need not be symmetric. For the two-color system of a simple graph, where regular pairs of
 disjoint sets are uniform at every larger parameter
-(`TauCeti.PairColorSystem.IsRegularPair.isUniform`), it gives a
-size-weighted form of Szemerédi's regularity lemma without equitability.
+({name (scope := "TauCeti.Combinatorics.Hypergraph.PairColor.Graph")}`TauCeti.PairColorSystem.IsRegularPair.isUniform`),
+it gives a size-weighted form of Szemerédi's regularity lemma without equitability.
 
-Diagonal pairs `(A, A)` are not tested for regularity, and the lemma says nothing about them.
-Since every part has at most `ε |V| + 1` vertices, the diagonal blocks together contain at most
-`∑ A, #A (#A - 1) ≤ ε |V| ∑ A, #A = ε |V|²` ordered distinct pairs.
+Diagonal pairs $`(A, A)` are not tested for regularity, and the lemma says nothing about them. Since
+every part has at most $`\varepsilon |V| + 1` vertices, the diagonal blocks together contain at most
+$`\sum_A \#A (\#A - 1) \le \varepsilon |V| \sum_A \#A = \varepsilon |V|^2` ordered distinct pairs.
 
-The proof first cuts `P₀` along an equipartition into `⌈1 / ε⌉` parts, which makes the parts
-small; refining further keeps them small. It then runs the energy increment argument for
-`TauCeti.PairColorSystem.energy`. If the irregular pairs of `P` cover more than `ε |V|²` pairs,
-choose for each of them a color and a witness rectangle `X ×ˢ Y` with `ε |A| ≤ |X|`,
-`ε |B| ≤ |Y|` and color density more than `ε` away from that of `A ×ˢ B`. Cutting all parts
-along all the witnesses (`Finpartition.atomise`) gives a refinement with at most
-`#P.parts * 4 ^ #P.parts ^ 2` parts, over which every witness is a union of parts, so its energy
-exceeds that of `P` by more than `ε⁵`
-(`TauCeti.PairColorSystem.exists_refinement_energy_add_lt`). The energy lies in `[0, 1]`, so
-`⌈1 / ε⁵⌉` rounds suffice.
+The proof first cuts $`P_0` along an equipartition into $`\lceil1 / \varepsilon\rceil` parts, which
+makes the parts small; refining further keeps them small. It then runs the energy increment argument
+for {name}`TauCeti.PairColorSystem.energy`. If the irregular pairs of $`P` cover more than
+$`\varepsilon |V|^2` pairs, choose for each of them a color and a witness rectangle
+{forward_lean}`X ×ˢ Y` with $`\varepsilon |A| \le |X|`, $`\varepsilon |B| \le |Y|` and color density
+more than $`\varepsilon` away from that of {forward_lean}`A ×ˢ B`. Cutting all parts along all the
+witnesses ({name}`Finpartition.atomise`) gives a refinement with at most
+$`\#\operatorname{parts}(P) \cdot 4^{\#\operatorname{parts}(P)^2}` parts, over which every witness
+is a union of parts, so its energy exceeds that of $`P` by more than $`\varepsilon^5`
+({forward}`TauCeti.PairColorSystem.exists_refinement_energy_add_lt`). The energy lies in $`[0, 1]`,
+so $`\lceil1 / \varepsilon^5\rceil` rounds suffice.
 
 ## Main definitions
 
-* `TauCeti.PairColorSystem.irregularPairs`: the ordered pairs of distinct parts that are not
-  `ε`-regular.
-* `TauCeti.pairColorRegularityBound`: the bound on the number of parts.
+* {forward}`TauCeti.PairColorSystem.irregularPairs`: the ordered pairs of distinct parts that are
+  not $`\varepsilon`-regular.
+* {forward}`TauCeti.pairColorRegularityBound`: the bound on the number of parts.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.exists_refinement_energy_add_lt`: the energy increment step.
-* `TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`: the regularity lemma,
+* {forward}`TauCeti.PairColorSystem.exists_refinement_energy_add_lt`: the energy increment step.
+* {forward}`TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`: the regularity lemma,
   refining a given partition.
 
 ## References
 
-* E. Szemerédi, *Regular partitions of graphs* (1978).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* E. Szemerédi, _Regular partitions of graphs_ (1978).
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), where the pair-level regularization of a partition of the
   pairs underlies the regularity lemma for three-uniform hypergraphs.
-* The cutting step follows Mathlib's `SzemerediRegularity.chunk`, which uses
-  `Finpartition.atomise` along nonuniformity witnesses.
+* The cutting step follows Mathlib's
+  {name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Chunk")}`SzemerediRegularity.chunk`,
+  which uses {name}`Finpartition.atomise` along nonuniformity witnesses.
 -/
 
 public section
@@ -72,14 +77,15 @@ open Finset Finpartition
 
 namespace TauCeti
 
-/-- The bound on the number of parts in the regularity lemma for pair-color systems, starting
-from `m` parts. Cutting along an equipartition into `⌈1 / ε⌉` parts gives at most `m ⌈1 / ε⌉`
-parts, each round of the energy increment multiplies a number `m'` of parts by at most
-`4 ^ m' ^ 2`, and `⌈1 / ε⁵⌉` rounds suffice. -/
+/-- The bound on the number of parts in the regularity lemma for pair-color systems, starting from
+{lean}`m` parts. Cutting along an equipartition into $`\lceil1 / \varepsilon\rceil` parts gives at
+most $`m \lceil1 / \varepsilon\rceil` parts, each round of the energy increment multiplies a number
+$`m'` of parts by at most {forward_lean}`4 ^ m' ^ 2`, and $`\lceil1 / \varepsilon^5\rceil` rounds
+suffice. -/
 noncomputable def pairColorRegularityBound (ε : ℝ) (m : ℕ) : ℕ :=
   (fun m ↦ m * 4 ^ m ^ 2)^[⌈1 / ε ^ 5⌉₊] (m * ⌈1 / ε⌉₊)
 
-/-- Unfolding lemma for `TauCeti.pairColorRegularityBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.pairColorRegularityBound`. -/
 theorem pairColorRegularityBound_def (ε : ℝ) (m : ℕ) :
     pairColorRegularityBound ε m = (fun m ↦ m * 4 ^ m ^ 2)^[⌈1 / ε ^ 5⌉₊] (m * ⌈1 / ε⌉₊) :=
   (rfl)
@@ -94,12 +100,13 @@ variable {κ V : Type*} [Fintype V] [DecidableEq V] (S : PairColorSystem κ V) {
   {P : Finpartition (univ : Finset V)}
 
 open Classical in
-/-- The ordered pairs `(A, B)` of distinct parts of `P` that are not `ε`-regular for `S`. -/
+/-- The ordered pairs $`(A, B)` of distinct parts of {lean}`P` that are not {lean}`ε`-regular for
+{lean}`S`. -/
 noncomputable def irregularPairs (ε : ℝ) (P : Finpartition (univ : Finset V)) :
     Finset (Finset V × Finset V) :=
   P.parts.offDiag.filter fun AB ↦ ¬S.IsRegularPair ε AB.1 AB.2
 
-/-- Membership in `TauCeti.PairColorSystem.irregularPairs`. -/
+/-- Membership in {name}`TauCeti.PairColorSystem.irregularPairs`. -/
 @[simp]
 theorem mem_irregularPairs {AB : Finset V × Finset V} :
     AB ∈ S.irregularPairs ε P ↔
@@ -111,7 +118,7 @@ theorem irregularPairs_subset_offDiag : S.irregularPairs ε P ⊆ P.parts.offDia
   obtain ⟨h₁, h₂, h₃, -⟩ := S.mem_irregularPairs.1 hAB
   exact mem_offDiag.2 ⟨h₁, h₂, h₃⟩
 
-/-- Choosing two sets for each irregular pair gives at most `2 * #P.parts ^ 2` sets. -/
+/-- Choosing two sets for each irregular pair gives at most {lean}`2 * #P.parts ^ 2` sets. -/
 private theorem card_image_union_irregularPairs_le (P : Finpartition (univ : Finset V))
     (X Y : Finset V × Finset V → Finset V) :
     #((S.irregularPairs ε P).image X ∪ (S.irregularPairs ε P).image Y) ≤ 2 * #P.parts ^ 2 := by
@@ -126,10 +133,11 @@ private theorem card_image_union_irregularPairs_le (P : Finpartition (univ : Fin
 
 variable [Fintype κ]
 
-/-- **Energy increment.** If the ordered pairs of distinct parts of `P` that are not `ε`-regular
-for `S` cover more than `ε |V|²` ordered pairs of vertices, then cutting the parts of `P` along
-witnesses of irregularity gives a refinement with at most `#P.parts * 4 ^ #P.parts ^ 2` parts
-whose energy exceeds that of `P` by more than `ε⁵`. -/
+/-- *Energy increment.* If the ordered pairs of distinct parts of {lean}`P` that are not
+{lean}`ε`-regular for {lean}`S` cover more than $`\varepsilon |V|^2` ordered pairs of vertices, then
+cutting the parts of {lean}`P` along witnesses of irregularity gives a refinement with at most
+{lean}`#P.parts * 4 ^ #P.parts ^ 2` parts whose energy exceeds that of {lean}`P` by more than
+$`\varepsilon^5`. -/
 theorem exists_refinement_energy_add_lt (P : Finpartition (univ : Finset V)) (hε : 0 < ε)
     (hbad : ε * (Fintype.card V : ℝ) ^ 2 <
       ∑ AB ∈ S.irregularPairs ε P, (#AB.1 * #AB.2 : ℝ)) :
@@ -196,8 +204,9 @@ theorem exists_refinement_energy_add_lt (P : Finpartition (univ : Finset V)) (h�
       exact h
     linarith [TauCeti.pow_five_lt_of_mul_div_le hε hD hDn hbad hgain]
 
-/-- The refinement invariant: after `k` rounds starting from `P₀`, either the irregular pairs
-cover at most `ε |V|²` ordered pairs of vertices, or the energy has grown by at least `k ε⁵`. -/
+/-- The refinement invariant: after {lean}`k` rounds starting from {lean}`P₀`, either the irregular
+pairs cover at most $`\varepsilon |V|^2` ordered pairs of vertices, or the energy has grown by at
+least $`k \varepsilon^5`. -/
 private theorem exists_le_sum_irregularPairs_le_or_energy_add_le
     (P₀ : Finpartition (univ : Finset V)) (hε : 0 < ε) (k : ℕ) :
     ∃ P : Finpartition (univ : Finset V), P ≤ P₀ ∧
@@ -221,13 +230,14 @@ private theorem exists_le_sum_irregularPairs_le_or_energy_add_le
       linarith [hP'.resolve_left hgood]
 
 omit [Fintype κ] in
-/-- **Regularity lemma for pair-color systems**, refining form. For `ε > 0`, every partition
-`P₀` of the vertices is refined by a partition `P` with at most
-`pairColorRegularityBound ε #P₀.parts` parts, each with at most `ε |V| + 1` vertices, such that
-the ordered pairs `(A, B)` of distinct parts of `P` that are not `ε`-regular for `S` cover at most
-`ε |V|²` ordered pairs of vertices. The bound depends only on `ε` and `#P₀.parts`. Diagonal pairs
-`(A, A)` are not tested for regularity; the bound on the parts makes their blocks contain at most
-`ε |V|²` ordered distinct pairs in total. -/
+/-- *Regularity lemma for pair-color systems*, refining form. For $`\varepsilon > 0`, every
+partition {lean}`P₀` of the vertices is refined by a partition $`P` with at most
+{lean}`pairColorRegularityBound ε #P₀.parts` parts, each with at most $`\varepsilon |V| + 1`
+vertices, such that the ordered pairs $`(A, B)` of distinct parts of $`P` that are not
+{lean}`ε`-regular for {lean}`S` cover at most $`\varepsilon |V|^2` ordered pairs of vertices. The
+bound depends only on {lean}`ε` and {lean}`#P₀.parts`. Diagonal pairs $`(A, A)` are not tested for
+regularity; the bound on the parts makes their blocks contain at most $`\varepsilon |V|^2` ordered
+distinct pairs in total. -/
 theorem exists_refinement_sum_irregularPairs_le [Finite κ] (P₀ : Finpartition (univ : Finset V))
     (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset V), P ≤ P₀ ∧

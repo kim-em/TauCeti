@@ -10,62 +10,66 @@ public import TauCeti.Combinatorics.Enumerative.Eulerian
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.NatFactorial
 import TauCeti.Algebra.Order.GroupWithZero.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparisons between Eulerian numbers of small descent number
 
-Write `Aⱼ = TauCeti.eulerianNumber n j` for the Eulerian numbers of a fixed row `n`. This file
-proves the following explicit inequalities between `n` and `A₁, …, A₇`:
+Write {forward_lean}`Aⱼ = TauCeti.eulerianNumber n j` for the Eulerian numbers of a fixed row $`n`.
+This file proves the following explicit inequalities between $`n` and $`A_1, \ldots, A_7`:
 
-* `(n - 1)² / 2 < A₁ - 1` for `n ≥ 3`, and `6 (n - 1) < A₁ - 1` for `n ≥ 5`;
-* `9 (n - 1) ≤ A₁` for `n ≥ 6`, and `247 ≤ A₁` for `n ≥ 8`;
-* `28 A₂ < 3 (A₁ - 1)²` and `n + 1 + (n - 1) A₁ / 2 < A₂` for `n ≥ 5`, `10 A₂ < A₁²` for
-  `n ≥ 2`, and `27 A₂ < A₁²` for `n ≥ 11`;
-* `78 n A₄ < (A₁ - 1)³` and `6 n A₄ < A₁² A₂` for `n ≥ 3`, `341 A₅ < A₁³` and `140 A₇ < A₁⁴`
-  for `n ≥ 2`, and `100 A₆ < (A₂ - 1)²` for `n ≥ 4`;
-* `(n - 1) A₁ / 2 + 4 A₃ / A₁ + 1 + √(2 A₅) + 1 < A₂` for `n ≥ 5`.
+* $`(n - 1)^2 / 2 < A_1 - 1` for $`n \ge 3`, and $`6 (n - 1) < A_1 - 1` for $`n \ge 5`;
+* $`9 (n - 1) \le A_1` for $`n \ge 6`, and $`247 \le A_1` for $`n \ge 8`;
+* $`28 A_2 < 3 (A_1 - 1)^2` and $`n + 1 + (n - 1) A_1 / 2 < A_2` for $`n \ge 5`, $`10 A_2 < A_1^2`
+  for $`n \ge 2`, and $`27 A_2 < A_1^2` for $`n \ge 11`;
+* $`78 n A_4 < (A_1 - 1)^3` and $`6 n A_4 < A_1^2 A_2` for $`n \ge 3`, $`341 A_5 < A_1^3` and
+  $`140 A_7 < A_1^4` for $`n \ge 2`, and $`100 A_6 < (A_2 - 1)^2` for $`n \ge 4`;
+* $`(n - 1) A_1 / 2 + 4 A_3 / A_1 + 1 + \sqrt{2 A_5} + 1 < A_2` for $`n \ge 5`.
 
-In particular all of them hold for `n ≥ 11`; each range is the exact range of validity except
-three: that of `247 ≤ A₁`, which is the first `n` with `A(n, 1) ≥ 247`, that of `9 (n - 1) ≤ A₁`,
-which fails for `2 ≤ n ≤ 5` but also holds trivially for `n ≤ 1`, where `n - 1 = 0`, and that of
-`27 A₂ < A₁²`, which fails for `3 ≤ n ≤ 10` but also holds at `n = 2`, where `A₂ = 0`. These are
-some of the comparisons between Eulerian numbers that Lawrence and Sawin use in their exclusion
-of exterior-power realizations of an Eulerian row (Appendix B, Lemmas B.11–B.31). They use them
-without proof, except `27 A₂ < A₁²`, which is their Lemma C.5; the others, for example those
-they use only for `5 ≤ n ≤ 10` or `6 ≤ n ≤ 19`, are not proved here.
-Statements with a quotient are stated with the denominator cleared, in `ℕ`; the one statement
-with a square root is stated in `ℝ`.
+In particular all of them hold for $`n \ge 11`; each range is the exact range of validity except
+three: that of $`247 \le A_1`, which is the first $`n` with $`A(n, 1) \ge 247`, that of
+$`9 (n - 1) \le A_1`, which fails for $`2 \le n \le 5` but also holds trivially for $`n \le 1`,
+where $`n - 1 = 0`, and that of $`27 A_2 < A_1^2`, which fails for $`3 \le n \le 10` but also holds
+at $`n = 2`, where $`A_2 = 0`. These are some of the comparisons between Eulerian numbers that
+Lawrence and Sawin use in their exclusion of exterior-power realizations of an Eulerian row
+(Appendix B, Lemmas B.11–B.31). They use them without proof, except $`27 A_2 < A_1^2`, which is
+their Lemma C.5; the others, for example those they use only for $`5 \le n \le 10` or
+$`6 \le n \le 19`, are not proved here. Statements with a quotient are stated with the denominator
+cleared, in $`\mathbb{N}`; the one statement with a square root is stated in $`\mathbb{R}`.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti`.
+All declarations are in the namespace TauCeti.
 
-* `sub_one_sq_lt_two_mul_eulerianNumber_one_right_sub_one`,
-  `mul_sub_one_lt_eulerianNumber_one_right_sub_one`,
-  `mul_sub_one_le_eulerianNumber_one_right`,
-  `two_hundred_forty_seven_le_eulerianNumber_one_right`:
-  comparisons of `A₁` with `n`.
-* `mul_eulerianNumber_two_right_lt_mul_eulerianNumber_one_right_sub_one_sq`,
-  `mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right`,
-  `twenty_seven_mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right`,
-  `add_mul_eulerianNumber_one_right_lt_two_mul_eulerianNumber_two_right`: comparisons of
-  `A₂` with `A₁`.
-* `mul_eulerianNumber_four_right_lt_eulerianNumber_one_right_sub_one_pow`,
-  `mul_eulerianNumber_five_right_lt_pow_eulerianNumber_one_right`,
-  `mul_eulerianNumber_four_right_lt_sq_eulerianNumber_one_right_mul_eulerianNumber_two_right`,
-  `mul_eulerianNumber_six_right_lt_eulerianNumber_two_right_sub_one_sq`,
-  `mul_eulerianNumber_seven_right_lt_pow_eulerianNumber_one_right`: upper bounds on
-  `A₄, …, A₇`.
-* `sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right`: the
-  comparison with `√(2 A₅)`.
+* {forward (full := TauCeti.sub_one_sq_lt_two_mul_eulerianNumber_one_right_sub_one)}`sub_one_sq_lt_two_mul_eulerianNumber_one_right_sub_one`,
+  {forward (full := TauCeti.mul_sub_one_lt_eulerianNumber_one_right_sub_one)}`mul_sub_one_lt_eulerianNumber_one_right_sub_one`,
+  {forward (full := TauCeti.mul_sub_one_le_eulerianNumber_one_right)}`mul_sub_one_le_eulerianNumber_one_right`,
+  {forward (full := TauCeti.two_hundred_forty_seven_le_eulerianNumber_one_right)}`two_hundred_forty_seven_le_eulerianNumber_one_right`:
+  comparisons of $`A_1` with $`n`.
+* {forward (full := TauCeti.mul_eulerianNumber_two_right_lt_mul_eulerianNumber_one_right_sub_one_sq)}`mul_eulerianNumber_two_right_lt_mul_eulerianNumber_one_right_sub_one_sq`,
+  {forward (full := TauCeti.mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right)}`mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right`,
+  {forward (full := TauCeti.twenty_seven_mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right)}`twenty_seven_mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right`,
+  {forward (full := TauCeti.add_mul_eulerianNumber_one_right_lt_two_mul_eulerianNumber_two_right)}`add_mul_eulerianNumber_one_right_lt_two_mul_eulerianNumber_two_right`:
+  comparisons of $`A_2` with $`A_1`.
+* {forward (full := TauCeti.mul_eulerianNumber_four_right_lt_eulerianNumber_one_right_sub_one_pow)}`mul_eulerianNumber_four_right_lt_eulerianNumber_one_right_sub_one_pow`,
+  {forward (full := TauCeti.mul_eulerianNumber_five_right_lt_pow_eulerianNumber_one_right)}`mul_eulerianNumber_five_right_lt_pow_eulerianNumber_one_right`,
+  {forward (full := TauCeti.mul_eulerianNumber_four_right_lt_sq_eulerianNumber_one_right_mul_eulerianNumber_two_right)}`mul_eulerianNumber_four_right_lt_sq_eulerianNumber_one_right_mul_eulerianNumber_two_right`,
+  {forward (full := TauCeti.mul_eulerianNumber_six_right_lt_eulerianNumber_two_right_sub_one_sq)}`mul_eulerianNumber_six_right_lt_eulerianNumber_two_right_sub_one_sq`,
+  {forward (full := TauCeti.mul_eulerianNumber_seven_right_lt_pow_eulerianNumber_one_right)}`mul_eulerianNumber_seven_right_lt_pow_eulerianNumber_one_right`:
+  upper bounds on $`A_4, \ldots, A_7`.
+* {forward (full := TauCeti.sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right)}`sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right`:
+  the comparison with $`\sqrt{2 A_5}`.
 
 ## Implementation notes
 
-Several of the comparisons are tight for moderate `n` (for instance `341 A₅ < A₁³` at `n = 14`,
-`78 n A₄ < (A₁ - 1)³` at `n = 11`). For `n` beyond an explicit threshold, the closed form
-`A₁ = 2ⁿ - n - 1`, the bounds `Aⱼ ≤ (j + 1)ⁿ` and `3ⁿ ≤ (n + 1) 2ⁿ + A₂` reduce each comparison to
-an inequality between exponentials. Below the threshold the Eulerian numbers are evaluated exactly
-by the alternating-sum formula `TauCeti.cast_eulerianNumber_eq_sum`.
+Several of the comparisons are tight for moderate $`n` (for instance $`341 A_5 < A_1^3` at
+$`n = 14`, $`78 n A_4 < (A_1 - 1)^3` at $`n = 11`). For $`n` beyond an explicit threshold, the
+closed form $`A_1 = 2^n - n - 1`, the bounds $`A_j \le (j + 1)^n` and $`3^n \le (n + 1) 2^n + A_2`
+reduce each comparison to an inequality between exponentials. Below the threshold the Eulerian
+numbers are evaluated exactly by the alternating-sum formula
+{name}`TauCeti.cast_eulerianNumber_eq_sum`.
 
 ## References
 
@@ -80,12 +84,12 @@ open Finset
 
 namespace TauCeti
 
-/-! ### Exponential bounds used for large `n`
+/-! ### Exponential bounds used for large $`n`
 
 The thresholds below are those at which the comparisons of this file reduce to inequalities
 between exponentials. -/
 
-/-- `8 (n + 1) 2ⁿ ≤ 3ⁿ` for `n ≥ 12`. -/
+/-- $`8 (n + 1) 2^n \le 3^n` for $`n \ge 12`. -/
 private lemma eight_mul_add_one_mul_two_pow_le_three_pow {n : ℕ} (hn : 12 ≤ n) :
     8 * (n + 1) * 2 ^ n ≤ 3 ^ n := by
   induction n, hn using Nat.le_induction with
@@ -96,7 +100,7 @@ private lemma eight_mul_add_one_mul_two_pow_le_three_pow {n : ℕ} (hn : 12 ≤ 
     rw [pow_succ, pow_succ]
     nlinarith
 
-/-- `n 5ⁿ ≤ 3 · 2ⁿ 3ⁿ` (that is, `n 5ⁿ ≤ 3 · 6ⁿ`) for `n ≥ 5`. -/
+/-- $`n 5^n \le 3 \cdot 2^n 3^n` (that is, $`n 5^n \le 3 \cdot 6^n`) for $`n \ge 5`. -/
 private lemma mul_five_pow_le_three_mul_two_pow_mul_three_pow {n : ℕ} (hn : 5 ≤ n) :
     n * 5 ^ n ≤ 3 * (2 ^ n * 3 ^ n) := by
   induction n, hn using Nat.le_induction with
@@ -106,9 +110,9 @@ private lemma mul_five_pow_le_three_mul_two_pow_mul_three_pow {n : ℕ} (hn : 5 
     rw [pow_succ, pow_succ, pow_succ]
     nlinarith
 
-/-! ### Bounds on `A₁` and `A₂` for large `n` -/
+/-! ### Bounds on $`A_1` and $`A_2` for large $`n` -/
 
-/-- `7 · 2ⁿ ≤ 8 (A₁ - 1)` for `n ≥ 6`. -/
+/-- $`7 \cdot 2^n \le 8 (A_1 - 1)` for $`n \ge 6`. -/
 private lemma seven_mul_two_pow_le_eight_mul_eulerianNumber_one_right_sub_one {n : ℕ} (hn : 6 ≤ n) :
     7 * 2 ^ n ≤ 8 * (eulerianNumber n 1 - 1) := by
   have h2 : 8 * (n + 2) ≤ 2 ^ n := by
@@ -118,7 +122,7 @@ private lemma seven_mul_two_pow_le_eight_mul_eulerianNumber_one_right_sub_one {n
   have h1 := eulerianNumber_one_right_add_add_one n
   omega
 
-/-- `7 · 3ⁿ ≤ 8 A₂` for `n ≥ 12`. -/
+/-- $`7 \cdot 3^n \le 8 A_2` for $`n \ge 12`. -/
 private lemma seven_mul_three_pow_le_eight_mul_eulerianNumber_two_right {n : ℕ} (hn : 12 ≤ n) :
     7 * 3 ^ n ≤ 8 * eulerianNumber n 2 := by
   have h1 := add_one_pow_le_add_eulerianNumber n 2
@@ -126,10 +130,10 @@ private lemma seven_mul_three_pow_le_eight_mul_eulerianNumber_two_right {n : ℕ
   norm_num at h1
   nlinarith
 
-/-! ### Comparisons of `A₁` with `n` -/
+/-! ### Comparisons of $`A_1` with $`n` -/
 
-/-- `(n - 1)² / 2 < A(n, 1) - 1` for `n ≥ 3`, with the denominator cleared. It fails at
-`n = 2`. -/
+/-- $`(n - 1)^2 / 2 < A(n, 1) - 1` for $`n \ge 3`, with the denominator cleared. It fails at
+$`n = 2`. -/
 theorem sub_one_sq_lt_two_mul_eulerianNumber_one_right_sub_one {n : ℕ} (hn : 3 ≤ n) :
     (n - 1) ^ 2 < 2 * (eulerianNumber n 1 - 1) := by
   rcases le_or_gt n 4 with h | h
@@ -148,7 +152,7 @@ theorem sub_one_sq_lt_two_mul_eulerianNumber_one_right_sub_one {n : ℕ} (hn : 3
     ring
   omega
 
-/-- `6 (n - 1) < A(n, 1) - 1` for `n ≥ 5`. -/
+/-- $`6 (n - 1) < A(n, 1) - 1` for $`n \ge 5`. -/
 theorem mul_sub_one_lt_eulerianNumber_one_right_sub_one {n : ℕ} (hn : 5 ≤ n) :
     6 * (n - 1) < eulerianNumber n 1 - 1 := by
   have h2 : 7 * n < 2 ^ n + 4 := by
@@ -158,8 +162,8 @@ theorem mul_sub_one_lt_eulerianNumber_one_right_sub_one {n : ℕ} (hn : 5 ≤ n)
   have h1 := eulerianNumber_one_right_add_add_one n
   omega
 
-/-- `9 (n - 1) ≤ A(n, 1)` for `n ≥ 6`. It fails for `2 ≤ n ≤ 5` and holds trivially for
-`n ≤ 1`. -/
+/-- $`9 (n - 1) \le A(n, 1)` for $`n \ge 6`. It fails for $`2 \le n \le 5` and holds trivially for
+$`n \le 1`. -/
 theorem mul_sub_one_le_eulerianNumber_one_right {n : ℕ} (hn : 6 ≤ n) :
     9 * (n - 1) ≤ eulerianNumber n 1 := by
   have h2 : 10 * n ≤ 2 ^ n + 8 := by
@@ -169,7 +173,7 @@ theorem mul_sub_one_le_eulerianNumber_one_right {n : ℕ} (hn : 6 ≤ n) :
   have h1 := eulerianNumber_one_right_add_add_one n
   omega
 
-/-- `247 ≤ A(n, 1)` for `n ≥ 8`, with equality at `n = 8`. -/
+/-- $`247 \le A(n, 1)` for $`n \ge 8`, with equality at $`n = 8`. -/
 theorem two_hundred_forty_seven_le_eulerianNumber_one_right {n : ℕ} (hn : 8 ≤ n) :
     247 ≤ eulerianNumber n 1 := by
   have h2 : n + 248 ≤ 2 ^ n := by
@@ -179,9 +183,9 @@ theorem two_hundred_forty_seven_le_eulerianNumber_one_right {n : ℕ} (hn : 8 �
   have h1 := eulerianNumber_one_right_add_add_one n
   omega
 
-/-! ### Comparisons of `A₂` with `A₁` -/
+/-! ### Comparisons of $`A_2` with $`A_1` -/
 
-/-- `28 A(n, 2) < 3 (A(n, 1) - 1)²` for `n ≥ 5`. -/
+/-- $`28 A(n, 2) < 3 (A(n, 1) - 1)^2` for $`n \ge 5`. -/
 theorem mul_eulerianNumber_two_right_lt_mul_eulerianNumber_one_right_sub_one_sq {n : ℕ}
     (hn : 5 ≤ n) :
     28 * eulerianNumber n 2 < 3 * (eulerianNumber n 1 - 1) ^ 2 := by
@@ -200,7 +204,7 @@ theorem mul_eulerianNumber_two_right_lt_mul_eulerianNumber_one_right_sub_one_sq 
     norm_num at hA
     nlinarith
 
-/-- `10 A(n, 2) < A(n, 1)²` for `n ≥ 2`. -/
+/-- $`10 A(n, 2) < A(n, 1)^2` for $`n \ge 2`. -/
 theorem mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right {n : ℕ} (hn : 2 ≤ n) :
     10 * eulerianNumber n 2 < eulerianNumber n 1 ^ 2 := by
   rcases le_or_gt n 8 with h | h
@@ -217,8 +221,8 @@ theorem mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right {n : ℕ} (h
     norm_num at hA
     nlinarith
 
-/-- `27 A(n, 2) < A(n, 1)²` for `n ≥ 11` (Lawrence–Sawin, Lemma C.5). It fails for
-`3 ≤ n ≤ 10`, for instance `27 A(10, 2) = 1291680 > 1026169 = A(10, 1)²`. -/
+/-- $`27 A(n, 2) < A(n, 1)^2` for $`n \ge 11` (Lawrence–Sawin, Lemma C.5). It fails for
+$`3 \le n \le 10`, for instance $`27 A(10, 2) = 1291680 > 1026169 = A(10, 1)^2`. -/
 theorem twenty_seven_mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right {n : ℕ}
     (hn : 11 ≤ n) : 27 * eulerianNumber n 2 < eulerianNumber n 1 ^ 2 := by
   rcases le_or_gt n 12 with h | h
@@ -235,7 +239,7 @@ theorem twenty_seven_mul_eulerianNumber_two_right_lt_sq_eulerianNumber_one_right
     norm_num at hA
     nlinarith
 
-/-- `n + 1 + (n - 1) A(n, 1) / 2 < A(n, 2)` for `n ≥ 5`, with the denominator cleared. -/
+/-- $`n + 1 + (n - 1) A(n, 1) / 2 < A(n, 2)` for $`n \ge 5`, with the denominator cleared. -/
 theorem add_mul_eulerianNumber_one_right_lt_two_mul_eulerianNumber_two_right {n : ℕ} (hn : 5 ≤ n) :
     2 * (n + 1) + (n - 1) * eulerianNumber n 1 < 2 * eulerianNumber n 2 := by
   rcases le_or_gt n 11 with h | h
@@ -251,9 +255,9 @@ theorem add_mul_eulerianNumber_one_right_lt_two_mul_eulerianNumber_two_right {n 
     norm_num at h2
     nlinarith
 
-/-! ### Upper bounds on `A₄, …, A₇` -/
+/-! ### Upper bounds on $`A_4, \ldots, A_7` -/
 
-/-- `78 n A(n, 4) < (A(n, 1) - 1)³` for `n ≥ 3`. -/
+/-- $`78 n A(n, 4) < (A(n, 1) - 1)^3` for $`n \ge 3`. -/
 theorem mul_eulerianNumber_four_right_lt_eulerianNumber_one_right_sub_one_pow {n : ℕ} (hn : 3 ≤ n) :
     78 * n * eulerianNumber n 4 < (eulerianNumber n 1 - 1) ^ 3 := by
   rcases le_or_gt n 20 with h | h
@@ -282,7 +286,7 @@ theorem mul_eulerianNumber_four_right_lt_eulerianNumber_one_right_sub_one_pow {n
       nlinarith
     nlinarith
 
-/-- `341 A(n, 5) < A(n, 1)³` for `n ≥ 2`. -/
+/-- $`341 A(n, 5) < A(n, 1)^3` for $`n \ge 2`. -/
 theorem mul_eulerianNumber_five_right_lt_pow_eulerianNumber_one_right {n : ℕ} (hn : 2 ≤ n) :
     341 * eulerianNumber n 5 < eulerianNumber n 1 ^ 3 := by
   rcases le_or_gt n 21 with h | h
@@ -306,7 +310,7 @@ theorem mul_eulerianNumber_five_right_lt_pow_eulerianNumber_one_right {n : ℕ} 
     replace hP' := Nat.mul_lt_mul_of_pos_left hP' hX
     nlinarith
 
-/-- `6 n A(n, 4) < A(n, 1)² A(n, 2)` for `n ≥ 3`. -/
+/-- $`6 n A(n, 4) < A(n, 1)^2 A(n, 2)` for $`n \ge 3`. -/
 theorem mul_eulerianNumber_four_right_lt_sq_eulerianNumber_one_right_mul_eulerianNumber_two_right
     {n : ℕ} (hn : 3 ≤ n) :
     6 * n * eulerianNumber n 4 < eulerianNumber n 1 ^ 2 * eulerianNumber n 2 := by
@@ -330,7 +334,7 @@ theorem mul_eulerianNumber_four_right_lt_sq_eulerianNumber_one_right_mul_euleria
     have hY : 0 < X * Y := by positivity
     nlinarith
 
-/-- `100 A(n, 6) < (A(n, 2) - 1)²` for `n ≥ 4`. -/
+/-- $`100 A(n, 6) < (A(n, 2) - 1)^2` for $`n \ge 4`. -/
 theorem mul_eulerianNumber_six_right_lt_eulerianNumber_two_right_sub_one_sq {n : ℕ} (hn : 4 ≤ n) :
     100 * eulerianNumber n 6 < (eulerianNumber n 2 - 1) ^ 2 := by
   rcases le_or_gt n 20 with h | h
@@ -351,7 +355,7 @@ theorem mul_eulerianNumber_six_right_lt_eulerianNumber_two_right_sub_one_sq {n :
     have hsq := Nat.mul_le_mul hd hd
     nlinarith
 
-/-- `140 A(n, 7) < A(n, 1)⁴` for `n ≥ 2`. -/
+/-- $`140 A(n, 7) < A(n, 1)^4` for $`n \ge 2`. -/
 theorem mul_eulerianNumber_seven_right_lt_pow_eulerianNumber_one_right {n : ℕ} (hn : 2 ≤ n) :
     140 * eulerianNumber n 7 < eulerianNumber n 1 ^ 4 := by
   rcases le_or_gt n 7 with h | h
@@ -372,11 +376,12 @@ theorem mul_eulerianNumber_seven_right_lt_pow_eulerianNumber_one_right {n : ℕ}
   have := Nat.mul_le_mul_left (X ^ 3) hX256
   nlinarith
 
-/-! ### The comparison involving `√(2 A₅)` -/
+/-! ### The comparison involving $`\sqrt{2 A_5}` -/
 
-/-- The algebraic core of the comparison with `√(2 A₅)` for large `n`: if `A₁ ≤ X ≤ 8 A₁ / 7`,
-`7 Y ≤ 8 A₂`, `A₃ ≤ X²`, `0 ≤ A₅ ≤ X Y` and `8 (n + 1) X ≤ Y` with `n ≥ 12` and `X ≥ 1`, then
-`T = 2 A₁ A₂ - (n - 1) A₁² - 8 A₃ - 4 A₁` satisfies `0 < T` and `8 A₁² A₅ < T²`. -/
+/-- The algebraic core of the comparison with $`\sqrt{2 A_5}` for large {lean}`n`: if
+$`A_1 \le X \le 8 A_1 / 7`, $`7 Y \le 8 A_2`, $`A_3 \le X^2`, $`0 \le A_5 \le X Y` and
+$`8 (n + 1) X \le Y` with $`n \ge 12` and $`X \ge 1`, then
+$`T = 2 A_1 A_2 - (n - 1) A_1^2 - 8 A_3 - 4 A_1` satisfies $`0 < T` and $`8 A_1^2 A_5 < T^2`. -/
 private lemma sqrt_comparison_of_bounds {n X Y a1 a2 a3 a5 : ℤ} (hn : 12 ≤ n) (hX : 1 ≤ X)
     (ha1 : a1 ≤ X) (ha1' : 7 * X ≤ 8 * a1) (ha2 : 7 * Y ≤ 8 * a2) (ha3 : a3 ≤ X * X)
     (ha5 : a5 ≤ X * Y) (ha5' : 0 ≤ a5) (hF : 8 * (n + 1) * X ≤ Y) :
@@ -415,8 +420,9 @@ private lemma sqrt_comparison_of_bounds {n X Y a1 a2 a3 a5 : ℤ} (hn : 12 ≤ n
   linarith
 
 /-- The integer form of
-`TauCeti.sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right`: with
-`T = 2 A₁ A₂ - (n - 1) A₁² - 8 A₃ - 4 A₁`, both `0 < T` and `8 A₁² A₅ < T²` for `n ≥ 5`. -/
+{forward}`TauCeti.sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right`:
+with $`T = 2 A_1 A_2 - (n - 1) A_1^2 - 8 A_3 - 4 A_1`, both $`0 < T` and $`8 A_1^2 A_5 < T^2` for
+$`n \ge 5`. -/
 private lemma eulerianNumber_sqrt_comparison_int {n : ℕ} (hn : 5 ≤ n) :
     0 < 2 * (eulerianNumber n 1 : ℤ) * eulerianNumber n 2 -
         ((n : ℤ) - 1) * (eulerianNumber n 1 : ℤ) ^ 2 - 8 * eulerianNumber n 3 -
@@ -442,7 +448,8 @@ private lemma eulerianNumber_sqrt_comparison_int {n : ℕ} (hn : 5 ≤ n) :
       (by exact_mod_cast h3) (by exact_mod_cast h5) (by positivity) ?_
     exact_mod_cast eight_mul_add_one_mul_two_pow_le_three_pow (n := n) h
 
-/-- `(n - 1) A(n, 1) / 2 + 4 A(n, 3) / A(n, 1) + 1 + √(2 A(n, 5)) + 1 < A(n, 2)` for `n ≥ 5`. -/
+/-- $`(n - 1) A(n, 1) / 2 + 4 A(n, 3) / A(n, 1) + 1 + \sqrt{2 A(n, 5)} + 1 < A(n, 2)` for
+$`n \ge 5`. -/
 theorem sub_one_mul_eulerianNumber_one_right_div_two_add_sqrt_lt_eulerianNumber_two_right {n : ℕ}
     (hn : 5 ≤ n) :
     ((n : ℝ) - 1) * eulerianNumber n 1 / 2 + 4 * eulerianNumber n 3 / eulerianNumber n 1 + 1 +

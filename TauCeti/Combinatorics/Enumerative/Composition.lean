@@ -19,123 +19,155 @@ import TauCeti.Data.Finset.Sort
 import TauCeti.Data.Finsupp.Single
 import TauCeti.Order.Monotone.Basic
 import TauCeti.Order.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order of the blocks of a composition, descent compositions, exponent vectors and quasi-shuffles
 
 The block index of a position in a composition is monotone, and a position lies in one of
-the first `k` blocks exactly when it precedes their total size; it lies in the block `i` exactly
-when it lies between the total sizes of the first `i` and the first `i + 1` blocks. This lets the
+the first $`k` blocks exactly when it precedes their total size; it lies in the block $`i` exactly
+when it lies between the total sizes of the first $`i` and the first $`i + 1` blocks. This lets the
 consecutive blocks of an arbitrary composition be used as the level sets of a monotone function,
 and hence as the blocks of a standard parabolic subgroup of a symmetric group. Since every block is
-nonempty, the total size of the first `i + j` blocks is at least that of the first `i` plus `j`.
-The level set of the block index at `i` has as many elements as the size of the `i`-th block
-(`Composition.card_filter_index_eq`).
+nonempty, the total size of the first $`i + j` blocks is at least that of the first $`i` plus $`j`.
+The level set of the block index at $`i` has as many elements as the size of the $`i`-th block
+({forward}`Composition.card_filter_index_eq`).
 
 The boundaries of a composition, the partial sums of its blocks, determine it
-(`Composition.boundaries_injective`), already through their interior points
-(`Composition.eq_of_forall_castSucc_mem_boundaries_iff`), and two adjacent positions lie in
+({forward}`Composition.boundaries_injective`), already through their interior points
+({forward}`Composition.eq_of_forall_castSucc_mem_boundaries_iff`), and two adjacent positions lie in
 different blocks exactly when the second one is a boundary
-(`Composition.index_lt_index_iff_castSucc_mem_boundaries`).
-Since `0` and `n` are always boundaries, an inclusion between the boundaries of two compositions
-only needs to be checked at the interior points (`Composition.boundaries_subset_boundaries_iff`).
-A set `D` of zero-indexed descent positions gives the composition `Composition.ofDescentSet n D`,
-whose interior boundaries are the `i + 1` with `i ∈ D`
-(`Composition.castSucc_mem_boundaries_ofDescentSet`). A word is weakly increasing on every block of
-`α` exactly when the composition of its descent set has all its boundaries among those of `α`
-(`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le`), with the strict version
-`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_lt` for injective words, such as
-permutations.
-The composition `(1, …, 1)` has every point as a boundary, and the composition `(n)` only `0` and
-`n`. A composition `β` of `n` is coarser than `α`, and `α` refines `β`, when the boundaries of `β`
-are among those of `α`. Through their boundaries, the compositions between two compositions `α` and
-`γ` in this refinement order are the sets between `α.boundaries` and `γ.boundaries`
-(`Composition.sum_boundaries_mem_Icc`), so the alternating sums `∑ (-1)^(ℓ(β) - ℓ(α))` and
-`∑ (-1)^(ℓ(γ) - ℓ(β))` over them are `1` if `α = γ` and `0` otherwise
-(`Composition.sum_neg_one_pow_length_sub_length` and
-`Composition.sum_neg_one_pow_length_sub_length_right`).
+({forward}`Composition.index_lt_index_iff_castSucc_mem_boundaries`). Since $`0` and $`n` are always
+boundaries, an inclusion between the boundaries of two compositions only needs to be checked at the
+interior points ({forward}`Composition.boundaries_subset_boundaries_iff`). A set $`D` of
+zero-indexed descent positions gives the composition {forward_lean}`Composition.ofDescentSet n D`,
+whose interior boundaries are the $`i + 1` with $`i \in D`
+({forward}`Composition.castSucc_mem_boundaries_ofDescentSet`). A word is weakly increasing on every
+block of $`\alpha` exactly when the composition of its descent set has all its boundaries among
+those of $`\alpha`
+({forward}`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le`), with the strict
+version {forward}`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_lt` for
+injective words, such as permutations. The composition $`(1, \ldots, 1)` has every point as a
+boundary, and the composition $`(n)` only $`0` and $`n`. A composition $`\beta` of $`n` is coarser
+than $`\alpha`, and $`\alpha` refines $`\beta`, when the boundaries of $`\beta` are among those of
+$`\alpha`. Through their boundaries, the compositions between two compositions $`\alpha` and
+$`\gamma` in this refinement order are the sets between
+{forward_lean (ns := Composition)}`(α : Composition n).boundaries` and
+{forward_lean (ns := Composition)}`(γ : Composition n).boundaries`
+({forward}`Composition.sum_boundaries_mem_Icc`), so the alternating sums
+$`\sum (-1)^{\ell(\beta) - \ell(\alpha)}` and $`\sum (-1)^{\ell(\gamma) - \ell(\beta)}` over them
+are $`1` if $`\alpha = \gamma` and $`0` otherwise
+({forward}`Composition.sum_neg_one_pow_length_sub_length` and
+{forward}`Composition.sum_neg_one_pow_length_sub_length_right`).
 
 Compositions of all sizes together are the lists of natural numbers, through
-`Composition.sigmaEquivList`, which lowers every block by one. This identifies the words of a free
-monoid on `ℕ` with compositions.
+{forward}`Composition.sigmaEquivList`, which lowers every block by one. This identifies the words of
+a free monoid on $`\mathbb{N}` with compositions.
 
-A composition also splits after any number `i` of its blocks, into the composition
-`Composition.take c i` of the first `i` blocks and the composition `Composition.drop c i` of
-the remaining ones, whose concatenation is `c` again (`Composition.take_append_drop`). These are the
-two halves in the deconcatenation coproduct of the quasisymmetric functions.
+A composition also splits after any number $`i` of its blocks, into the composition
+{forward_lean}`Composition.take c i` of the first $`i` blocks and the composition
+{forward_lean}`Composition.drop c i` of the remaining ones, whose concatenation is $`c` again
+({forward}`Composition.take_append_drop`). These are the two halves in the deconcatenation coproduct
+of the quasisymmetric functions.
 
 ## Concatenation and near-concatenation
 
-The boundaries of a concatenation `α.append β` of compositions of `m` and of `n` are those of `α`
-and those of `β` shifted by `m` (`Composition.boundaries_append`). The near-concatenation
-`α.nearAppend β` merges the last block of `α` with the first block of `β`
-(`Composition.nearAppend_append_single_blocks`); for nonempty `α` and `β` its boundaries are those
-of `α.append β` other than `m` (`Composition.boundaries_nearAppend`). Hence the compositions
-coarser than `α.append β` are the `γ.append δ` and the `γ.nearAppend δ`, for `γ` coarser than `α`
-and `δ` coarser than `β` (`Composition.sum_boundaries_subset_append`), and those coarser than
-`α.nearAppend β` are the `γ.nearAppend δ` (`Composition.sum_boundaries_subset_nearAppend`). These
-are the combinatorics of the product of ribbon functions. Both decompositions cut a composition of
-`m + n` at `m` into `Composition.restrictLeft` and `Composition.restrictRight`, which recover `γ`
-and `δ` from `γ.append δ` and from `γ.nearAppend δ`. In the other direction, the refinements of `α`
-that have the boundary `m` are the `γ.append δ` for `γ` refining the left piece of `α` and `δ`
-refining its right piece (`Composition.sum_subset_boundaries_and_mem`).
+The boundaries of a concatenation
+{forward_lean (ns := Composition)}`(α : Composition m).append (β : Composition n)` of compositions
+of $`m` and of $`n` are those of $`\alpha` and those of $`\beta` shifted by $`m`
+({forward}`Composition.boundaries_append`). The near-concatenation
+{forward_lean (ns := Composition)}`(α : Composition m).nearAppend (β : Composition n)` merges the
+last block of $`\alpha` with the first block of $`\beta`
+({forward}`Composition.nearAppend_append_single_blocks`); for nonempty $`\alpha` and $`\beta` its
+boundaries are those of
+{forward_lean (ns := Composition)}`(α : Composition m).append (β : Composition n)` other than $`m`
+({forward}`Composition.boundaries_nearAppend`). Hence the compositions coarser than
+{forward_lean (ns := Composition)}`(α : Composition m).append (β : Composition n)` are the
+{forward_lean (ns := Composition)}`(γ : Composition m).append (δ : Composition n)` and the
+{forward_lean (ns := Composition)}`(γ : Composition m).nearAppend (δ : Composition n)`, for
+$`\gamma` coarser than $`\alpha` and $`\delta` coarser than $`\beta`
+({forward}`Composition.sum_boundaries_subset_append`), and those coarser than
+{forward_lean (ns := Composition)}`(α : Composition m).nearAppend (β : Composition n)` are the
+{forward_lean (ns := Composition)}`(γ : Composition m).nearAppend (δ : Composition n)`
+({forward}`Composition.sum_boundaries_subset_nearAppend`). These are the combinatorics of the
+product of ribbon functions. Both decompositions cut a composition of $`m + n` at $`m` into
+{forward}`Composition.restrictLeft` and {forward}`Composition.restrictRight`, which recover
+$`\gamma` and $`\delta` from
+{forward_lean (ns := Composition)}`(γ : Composition m).append (δ : Composition n)` and from
+{forward_lean (ns := Composition)}`(γ : Composition m).nearAppend (δ : Composition n)`. In the other
+direction, the refinements of $`\alpha` that have the boundary $`m` are the
+{forward_lean (ns := Composition)}`(γ : Composition m).append (δ : Composition n)` for $`\gamma`
+refining the left piece of $`\alpha` and $`\delta` refining its right piece
+({forward}`Composition.sum_subset_boundaries_and_mem`).
 
 ## Reversal and block sizes
 
-Reversing a composition reverses its blocks: the `i`-th block of `Composition.reverse c` is the
-`i`-th block of `c` counted from the end (`Composition.reverse_blocksFun`). Its boundaries are the
-boundaries of `c` read backwards (`Composition.mem_boundaries_reverse`), so reversal preserves and
-reflects refinement (`Composition.boundaries_reverse_subset_boundaries_reverse_iff`).
+Reversing a composition reverses its blocks: the $`i`-th block of
+{forward_lean}`Composition.reverse c` is the $`i`-th block of $`c` counted from the end
+({forward}`Composition.reverse_blocksFun`). Its boundaries are the boundaries of $`c` read backwards
+({forward}`Composition.mem_boundaries_reverse`), so reversal preserves and reflects refinement
+({forward}`Composition.boundaries_reverse_subset_boundaries_reverse_iff`).
 
-A block and the number of blocks of a composition of `n` together exceed `n` by at most one
-(`Composition.add_length_le_of_mem_blocks`).
+A block and the number of blocks of a composition of $`n` together exceed $`n` by at most one
+({forward}`Composition.add_length_le_of_mem_blocks`).
 
 ## Descent compositions of words
 
-The descent composition `ofDescentSet n (descentSet w)` of a word `w : Fin n → τ` in a linear
-order is `c` exactly when `w` strictly descends from a position to the next exactly when they lie
-in different blocks of `c` (`Composition.ofDescentSet_descentSet_eq_iff`). A composition `β`
-refines it exactly when `w` weakly increases between adjacent positions in the same block of `β`
-(`Composition.boundaries_ofDescentSet_descentSet_subset_iff`), and `w` then weakly increases
-within each block of `β` (`Composition.apply_le_apply_of_index_eq`). Every composition of `n` is the
-descent composition of a permutation of `Fin n`
-(`Composition.exists_perm_ofDescentSet_descentSet_eq`).
+The descent composition $`\operatorname{ofDescentSet}(n, \operatorname{descentSet}(w))` of a word
+$`w : \operatorname{Fin}(n) \to \tau` in a linear order is $`c` exactly when $`w` strictly descends
+from a position to the next exactly when they lie in different blocks of $`c`
+({forward}`Composition.ofDescentSet_descentSet_eq_iff`). A composition $`\beta` refines it exactly
+when $`w` weakly increases between adjacent positions in the same block of $`\beta`
+({forward}`Composition.boundaries_ofDescentSet_descentSet_subset_iff`), and $`w` then weakly
+increases within each block of $`\beta` ({forward}`Composition.apply_le_apply_of_index_eq`). Every
+composition of $`n` is the descent composition of a permutation of {forward_lean}`Fin n`
+({forward}`Composition.exists_perm_ofDescentSet_descentSet_eq`).
 
 ## The composition of an exponent vector
 
-For a linearly ordered alphabet `σ`, an exponent vector `t : σ →₀ ℕ` of degree `n` has a
-composition of `n`: its blocks are the nonzero values of `t`, read in the increasing order of the
-letters (`Composition.ofFinsupp`). Enumerating the support of `t` increasingly by `φ`, the vector
-`t` is the exponent vector `∑ᵢ single (φ i) (aᵢ)` of the monomial `∏ᵢ x_(φ i)^(aᵢ)` of its
-composition `(a_0, …, a_(k-1))` (`Composition.sum_single_ofFinsupp_blocksFun`). Conversely, the
-composition of `∑ᵢ single (φ i) (cᵢ)` is `c` for every strictly increasing `φ`
-(`Composition.ofFinsupp_sum_single`), so a monomial of this shape determines its composition.
-These are the monomials whose coefficients make up a quasisymmetric polynomial.
-In particular, `c` is recovered from such an exponent vector `t` as the values of `t` on its
-support, read in increasing order (`Composition.blocks_eq_map_sort_support`). Renaming the letters
-along a strictly increasing map does not change the composition of an exponent vector
-(`Composition.ofFinsupp_mapDomain`, `Composition.sigma_mk_ofFinsupp_mapDomain`).
-An ordered product of values `g a` over the parts `a` of the composition of `t` may be taken over
-all the letters when `g 0 = 1` (`Composition.prod_map_blocks_ofFinsupp`).
+For a linearly ordered alphabet $`\sigma`, an exponent vector $`t` in
+{forward_lean (ns := Composition)}`σ →₀ ℕ` of degree $`n` has a composition of $`n`: its blocks are
+the nonzero values of $`t`, read in the increasing order of the letters
+({forward}`Composition.ofFinsupp`). Enumerating the support of $`t` increasingly by $`\varphi`, the
+vector $`t` is the exponent vector $`\sum_i \operatorname{single}(\varphi(i), a_i)` of the monomial
+$`\prod_i x_{\varphi(i)}^{a_i}` of its composition $`(a_0, \ldots, a_{k-1})`
+({forward}`Composition.sum_single_ofFinsupp_blocksFun`). Conversely, the composition of
+$`\sum_i \operatorname{single}(\varphi(i), c_i)` is $`c` for every strictly increasing $`\varphi`
+({forward}`Composition.ofFinsupp_sum_single`), so a monomial of this shape determines its
+composition. These are the monomials whose coefficients make up a quasisymmetric polynomial. In
+particular, $`c` is recovered from such an exponent vector $`t` as the values of $`t` on its
+support, read in increasing order ({forward}`Composition.blocks_eq_map_sort_support`). Renaming the
+letters along a strictly increasing map does not change the composition of an exponent vector
+({forward}`Composition.ofFinsupp_mapDomain`, {forward}`Composition.sigma_mk_ofFinsupp_mapDomain`).
+An ordered product of values $`g(a)` over the parts $`a` of the composition of $`t` may be taken
+over all the letters when $`g(0) = 1` ({forward}`Composition.prod_map_blocks_ofFinsupp`).
 
 ## Quasi-shuffles
 
-A *quasi-shuffle* of two compositions `α` and `β` with weight `γ` is a pair of strictly increasing
-maps `f : Fin α.length → Fin γ.length` and `g : Fin β.length → Fin γ.length` such that every part of
-`γ` is the sum of the parts of `α` and of `β` sent to it (`Composition.quasiShuffles`). Each part of
-`γ` then receives a part of `α`, a part of `β`, or one of each, so the images of `f` and `g` cover
-`Fin γ.length` (`Composition.range_union_range_eq_univ_of_mem_quasiShuffles`). Reading `γ` from
-left to right, a quasi-shuffle is a shuffle of the parts of `α` with those of `β` in which some
-parts of `α` are merged with the part of `β` that follows them. Every pair of strictly increasing
-maps from `Fin α.length` and `Fin β.length` to a linear order factors uniquely through a
-quasi-shuffle and a strictly increasing map (`Composition.existsUnique_mem_quasiShuffles_comp_eq`).
-The number of quasi-shuffles of `α` and `β` with weight `γ` is the multiplicity of the summand
-`M_γ` in the product rule for the monomial quasisymmetric polynomials `M_α M_β`.
+A _quasi-shuffle_ of two compositions $`\alpha` and $`\beta` with weight $`\gamma` is a pair of
+strictly increasing maps
+$`f : \operatorname{Fin}(\ell(\alpha)) \to \operatorname{Fin}(\ell(\gamma))` and
+$`g : \operatorname{Fin}(\ell(\beta)) \to \operatorname{Fin}(\ell(\gamma))` such that every part of
+$`\gamma` is the sum of the parts of $`\alpha` and of $`\beta` sent to it
+({forward}`Composition.quasiShuffles`). Each part of $`\gamma` then receives a part of $`\alpha`, a
+part of $`\beta`, or one of each, so the images of $`f` and $`g` cover
+{forward_lean (ns := Composition)}`Fin (γ : Composition (n + m)).length`
+({forward}`Composition.range_union_range_eq_univ_of_mem_quasiShuffles`). Reading $`\gamma` from left
+to right, a quasi-shuffle is a shuffle of the parts of $`\alpha` with those of $`\beta` in which
+some parts of $`\alpha` are merged with the part of $`\beta` that follows them. Every pair of
+strictly increasing maps from {forward_lean (ns := Composition)}`Fin (α : Composition n).length` and
+{forward_lean (ns := Composition)}`Fin (β : Composition m).length` to a linear order factors
+uniquely through a quasi-shuffle and a strictly increasing map
+({forward}`Composition.existsUnique_mem_quasiShuffles_comp_eq`). The number of quasi-shuffles of
+$`\alpha` and $`\beta` with weight $`\gamma` is the multiplicity of the summand $`M_{\gamma}` in the
+product rule for the monomial quasisymmetric polynomials $`M_{\alpha} M_{\beta}`.
 
 ## References
 
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, §5.1.
-* M. E. Hoffman, *Quasi-shuffle products*, J. Algebraic Combin. 11 (2000), 49–68.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, §5.1.
+* M. E. Hoffman, _Quasi-shuffle products_, J. Algebraic Combin. 11 (2000), 49–68.
 -/
 
 public section
@@ -144,9 +176,9 @@ namespace Composition
 
 variable {n : ℕ}
 
-/-- A block `k` of a composition of `n` and the number of blocks satisfy `k + c.length ≤ n + 1`,
-since each of the other blocks is at least `1`. In particular a composition with at least two
-blocks has all its blocks smaller than `n`. -/
+/-- A block {lean}`k` of a composition of {lean}`n` and the number of blocks satisfy
+{lean}`k + c.length ≤ n + 1`, since each of the other blocks is at least $`1`. In particular a
+composition with at least two blocks has all its blocks smaller than {lean}`n`. -/
 theorem add_length_le_of_mem_blocks (c : Composition n) {k : ℕ} (hk : k ∈ c.blocks) :
     k + c.length ≤ n + 1 := by
   have hsum := List.sum_erase hk
@@ -161,7 +193,7 @@ theorem index_mono (c : Composition n) : Monotone c.index := by
   intro a b hab
   exact Nat.find_mono (fun i hi ↦ ⟨lt_of_le_of_lt (Fin.le_def.mp hab) hi.1, hi.2⟩)
 
-/-- A position lies in one of the first `k` blocks exactly when it precedes the total size of
+/-- A position lies in one of the first {lean}`k` blocks exactly when it precedes the total size of
 those blocks. -/
 theorem index_lt_iff (c : Composition n) (x : Fin n) (k : ℕ) :
     (c.index x : ℕ) < k ↔ (x : ℕ) < c.sizeUpTo k := by
@@ -172,8 +204,8 @@ theorem index_lt_iff (c : Composition n) (x : Fin n) (k : ℕ) :
     by_contra hk
     exact ((c.monotone_sizeUpTo (not_lt.mp hk)).trans (c.sizeUpTo_index_le x)).not_gt h
 
-/-- A position lies in the block `i` exactly when it lies between the total sizes of the first
-`i` and the first `i + 1` blocks. -/
+/-- A position lies in the block {lean}`i` exactly when it lies between the total sizes of the first
+{lean}`i` and the first $`i + 1` blocks. -/
 theorem val_index_eq_iff (c : Composition n) (x : Fin n) (i : ℕ) :
     (c.index x : ℕ) = i ↔ c.sizeUpTo i ≤ x ∧ (x : ℕ) < c.sizeUpTo (i + 1) := by
   have h₁ := c.index_lt_iff x i
@@ -198,14 +230,14 @@ theorem sizeUpTo_add_le (c : Composition n) {i j : ℕ} (h : i + j ≤ c.length)
     rw [← add_assoc i j 1]
     omega
 
-/-- Every block is nonempty, so the total size of the first `b` blocks exceeds that of the first
-`a ≤ b` blocks by at least `b - a`. -/
+/-- Every block is nonempty, so the total size of the first {lean}`b` blocks exceeds that of the
+first $`a \le b` blocks by at least $`b - a`. -/
 theorem sizeUpTo_add_sub_le (c : Composition n) {a b : ℕ} (hab : a ≤ b) (hb : b ≤ c.length) :
     c.sizeUpTo a + (b - a) ≤ c.sizeUpTo b := by
   have h := c.sizeUpTo_add_le (i := a) (j := b - a) (by omega)
   rwa [Nat.add_sub_cancel' hab] at h
 
-/-- Every block is nonempty, so the first `b` blocks have total size at least `b`. -/
+/-- Every block is nonempty, so the first {lean}`b` blocks have total size at least {lean}`b`. -/
 theorem le_sizeUpTo (c : Composition n) {b : ℕ} (hb : b ≤ c.length) : b ≤ c.sizeUpTo b := by
   simpa using c.sizeUpTo_add_le (i := 0) (j := b) (by omega)
 
@@ -213,23 +245,23 @@ theorem le_sizeUpTo (c : Composition n) {b : ℕ} (hb : b ≤ c.length) : b ≤ 
 theorem val_index_le (c : Composition n) (x : Fin n) : (c.index x : ℕ) ≤ x :=
   (c.le_sizeUpTo (c.index x).isLt.le).trans (c.sizeUpTo_index_le x)
 
-/-- The `k`-th boundary of a composition is the total size of its first `k` blocks. -/
+/-- The {lean}`k`-th boundary of a composition is the total size of its first {lean}`k` blocks. -/
 @[simp]
 theorem val_boundary (c : Composition n) (k : Fin (c.length + 1)) :
     (c.boundary k : ℕ) = c.sizeUpTo k := (rfl)
 
-/-- `0` is a boundary of every composition. -/
+/-- $`0` is a boundary of every composition. -/
 @[simp]
 theorem zero_mem_boundaries (c : Composition n) : 0 ∈ c.boundaries := by
   simpa only [toCompositionAsSet_boundaries] using c.toCompositionAsSet.zero_mem
 
-/-- `n` is a boundary of every composition of `n`. -/
+/-- {lean}`n` is a boundary of every composition of {lean}`n`. -/
 @[simp]
 theorem last_mem_boundaries (c : Composition n) : Fin.last n ∈ c.boundaries := by
   simpa only [toCompositionAsSet_boundaries] using c.toCompositionAsSet.getLast_mem
 
-/-- A point of `Fin (n + 1)` is a boundary of a composition exactly when it is the total size of
-its first `k` blocks for some `k`. -/
+/-- A point of {lean}`Fin (n + 1)` is a boundary of a composition exactly when it is the total size
+of its first $`k` blocks for some $`k`. -/
 theorem mem_boundaries_iff (c : Composition n) {j : Fin (n + 1)} :
     j ∈ c.boundaries ↔ ∃ k, c.sizeUpTo k = j := by
   -- The boundaries are the range of `c.boundary`; a witness `k` past `c.length` is clamped to it.
@@ -254,7 +286,7 @@ theorem boundaries_injective : Function.Injective (boundaries : Composition n �
   simpa only [compositionEquiv, Equiv.coe_fn_mk, toCompositionAsSet_boundaries] using h
 
 /-- One composition has all the boundaries of another exactly when it does at the interior
-points, since every composition has the boundaries `0` and `n`. -/
+points, since every composition has the boundaries $`0` and {lean}`n`. -/
 theorem boundaries_subset_boundaries_iff {c d : Composition n} :
     c.boundaries ⊆ d.boundaries ↔ ∀ i k : Fin n, (k : ℕ) = i + 1 →
       k.castSucc ∈ c.boundaries → k.castSucc ∈ d.boundaries := by
@@ -275,13 +307,13 @@ theorem eq_of_forall_castSucc_mem_boundaries_iff {c d : Composition n}
     (boundaries_subset_boundaries_iff.mpr fun i k hik => (h i k hik).mp)
     (boundaries_subset_boundaries_iff.mpr fun i k hik => (h i k hik).mpr)
 
-/-- Every point of `Fin (n + 1)` is a boundary of the composition `(1, …, 1)`. -/
+/-- Every point of {lean}`Fin (n + 1)` is a boundary of the composition $`(1, \ldots, 1)`. -/
 @[simp]
 theorem boundaries_ones : (ones n).boundaries = Finset.univ := by
   refine Finset.eq_univ_of_forall fun j => (ones n).mem_boundaries_iff.mpr ⟨j, ?_⟩
   rw [ones_sizeUpTo, min_eq_left (Nat.lt_succ_iff.mp j.isLt)]
 
-/-- The only boundaries of the composition `(n)` with a single block are `0` and `n`. -/
+/-- The only boundaries of the composition $`(n)` with a single block are $`0` and {lean}`n`. -/
 @[simp]
 theorem boundaries_single (h : 0 < n) : (single n h).boundaries = {0, Fin.last n} := by
   ext j
@@ -297,8 +329,8 @@ theorem boundaries_single (h : 0 < n) : (single n h).boundaries = {0, Fin.last n
     · exact ⟨0, by rw [sizeUpTo_zero, hj]⟩
     · exact ⟨1, by rw [sizeUpTo_ofLength_le _ _ (by rw [single_length]), hj]⟩
 
-/-- Two adjacent positions `i` and `k = i + 1` lie in different blocks of a composition exactly
-when `k` is a boundary, that is, when `k` starts a block. -/
+/-- Two adjacent positions {lean}`i` and $`k = i + 1` lie in different blocks of a composition
+exactly when {lean}`k` is a boundary, that is, when {lean}`k` starts a block. -/
 theorem index_lt_index_iff_castSucc_mem_boundaries (c : Composition n) {i k : Fin n}
     (hik : (k : ℕ) = i + 1) : c.index i < c.index k ↔ k.castSucc ∈ c.boundaries := by
   rw [c.mem_boundaries_iff, Fin.lt_def]
@@ -315,15 +347,17 @@ theorem index_lt_index_iff_castSucc_mem_boundaries (c : Composition n) {i k : Fi
       omega
     omega
 
-/-- The composition of `n` with zero-indexed descent set `D`: its boundaries are `0`, `n` and the
-points `i + 1 < n` with `i ∈ D`, so that it cuts `n` after the position `i` exactly when `i ∈ D`.
-Elements of `D` from `n - 1` on are ignored. It is obtained from Mathlib's
-`compositionAsSetEquiv`, applied to the elements of `D` below `n - 1`. -/
+/-- The composition of {lean}`n` with zero-indexed descent set {lean}`D`: its boundaries are $`0`,
+{lean}`n` and the points $`i + 1 < n` with $`i \in D`, so that it cuts {lean}`n` after the position
+$`i` exactly when $`i \in D`. Elements of {lean}`D` from $`n - 1` on are ignored. It is obtained
+from Mathlib's {name}`compositionAsSetEquiv`, applied to the elements of {lean}`D` below $`n - 1`.
+-/
 def ofDescentSet (n : ℕ) (D : Finset ℕ) : Composition n :=
   ((compositionAsSetEquiv n).symm
     (Finset.univ.filter fun i : Fin (n - 1) => (i : ℕ) ∈ D)).toComposition
 
-/-- An interior point `k = i + 1` is a boundary of `ofDescentSet n D` exactly when `i ∈ D`. -/
+/-- An interior point $`k = i + 1` is a boundary of {lean}`ofDescentSet n D` exactly when
+$`i \in D`. -/
 theorem castSucc_mem_boundaries_ofDescentSet {D : Finset ℕ} {i k : Fin n}
     (hik : (k : ℕ) = i + 1) : k.castSucc ∈ (ofDescentSet n D).boundaries ↔ (i : ℕ) ∈ D := by
   simp only [ofDescentSet, compositionAsSetEquiv, Equiv.coe_fn_symm_mk,
@@ -338,10 +372,11 @@ theorem castSucc_mem_boundaries_ofDescentSet {D : Finset ℕ} {i k : Fin n}
   · omega
   · rwa [show (i : ℕ) = j by omega]
 
-/-- **The descents of a word are at the ends of the blocks of a composition exactly when the word is
-weakly increasing on the blocks**: the boundaries of the composition of the descent set of `u` are
-boundaries of `α`, that is, `i + 1` is a partial sum of `α` for every descent `i` of `u`, if and
-only if `u a ≤ u b` for all positions `a ≤ b` in a common block of `α`. -/
+/-- *The descents of a word are at the ends of the blocks of a composition exactly when the word is
+weakly increasing on the blocks*: the boundaries of the composition of the descent set of {lean}`u`
+are boundaries of {lean}`α`, that is, $`i + 1` is a partial sum of {lean}`α` for every descent $`i`
+of {lean}`u`, if and only if $`u a \le u b` for all positions $`a \le b` in a common block of
+{lean}`α`. -/
 theorem ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le (α : Composition n) {L : Type*}
     [LinearOrder L] {u : Fin n → L} :
     (ofDescentSet n (TauCeti.descentSet u)).boundaries ⊆ α.boundaries ↔
@@ -360,10 +395,10 @@ theorem ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le (α : Composit
       α.index_mono, true_and]
   exact hdescent.trans hweak
 
-/-- **The descents of an injective word are at the ends of the blocks of a composition exactly when
-the word is strictly increasing on the blocks**: the version of
-`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le` with strict inequalities. It
-applies to the word of values of a permutation. -/
+/-- *The descents of an injective word are at the ends of the blocks of a composition exactly when
+the word is strictly increasing on the blocks*: the version of
+{name}`Composition.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le` with strict
+inequalities. It applies to the word of values of a permutation. -/
 theorem ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_lt (α : Composition n) {L : Type*}
     [LinearOrder L] {u : Fin n → L} (hu : Function.Injective u) :
     (ofDescentSet n (TauCeti.descentSet u)).boundaries ⊆ α.boundaries ↔
@@ -371,10 +406,10 @@ theorem ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_lt (α : Composit
   rw [α.ofDescentSet_boundaries_subset_iff_forall_index_eq_imp_le,
     hu.forall_le_imp_le_iff_forall_lt_imp_lt]
 
-/-- The compositions `β` whose boundaries lie between those of `γ` and those of `α` correspond,
-through their boundaries, to the sets of points between `γ.boundaries` and `α.boundaries`: every
-set of points of `Fin (n + 1)` containing `0` and `n` is the set of boundaries of exactly one
-composition. -/
+/-- The compositions $`\beta` whose boundaries lie between those of {lean}`γ` and those of {lean}`α`
+correspond, through their boundaries, to the sets of points between {lean}`γ.boundaries` and
+{lean}`α.boundaries`: every set of points of {lean}`Fin (n + 1)` containing $`0` and {lean}`n` is
+the set of boundaries of exactly one composition. -/
 theorem sum_boundaries_mem_Icc {M : Type*} [AddCommMonoid M] (γ α : Composition n)
     (f : Finset (Fin (n + 1)) → M) :
     ∑ β : Composition n with γ.boundaries ⊆ β.boundaries ∧ β.boundaries ⊆ α.boundaries,
@@ -391,10 +426,12 @@ theorem sum_boundaries_mem_Icc {M : Type*} [AddCommMonoid M] (γ α : Compositio
         CompositionAsSet.toComposition_boundaries]
     exact ⟨h₁, h₂⟩
 
-/-- **The Möbius function of the refinement order on compositions**: the signed sum
-`∑ (-1)^(ℓ(β) - ℓ(α))` over the compositions `β` whose boundaries lie between those of `α` and
-those of `γ` is `1` if `α = γ` and `0` otherwise. Through the boundaries, these `β` are the sets
-between `α.boundaries` and `γ.boundaries`, and `ℓ(β) - ℓ(α)` is the difference of their sizes. -/
+/-- *The Möbius function of the refinement order on compositions*: the signed sum
+$`\sum (-1)^{\ell(\beta) - \ell(\alpha)}` over the compositions $`\beta` whose boundaries lie
+between those of {lean}`α` and those of {lean}`γ` is $`1` if $`\alpha = \gamma` and $`0` otherwise.
+Through the boundaries, these $`\beta` are the sets between {lean}`α.boundaries` and
+{lean}`γ.boundaries`, and $`\mathcal{l}(\beta) - \mathcal{l}(\alpha)` is the difference of their
+sizes. -/
 theorem sum_neg_one_pow_length_sub_length {R : Type*} [Ring R] (α γ : Composition n) :
     ∑ β : Composition n with α.boundaries ⊆ β.boundaries ∧ β.boundaries ⊆ γ.boundaries,
         (-1 : R) ^ (β.length - α.length) =
@@ -412,8 +449,9 @@ theorem length_le_length_of_boundaries_subset {α β : Composition n}
   rw [card_boundaries_eq_succ_length, card_boundaries_eq_succ_length] at this
   omega
 
-/-- Interchanging a double sum over a composition `β` coarser than `α` and a composition `γ`
-coarser than `β`: it is a sum over the `γ` coarser than `α` and the `β` between them. -/
+/-- Interchanging a double sum over a composition $`\beta` coarser than {lean}`α` and a composition
+$`\gamma` coarser than $`\beta`: it is a sum over the $`\gamma` coarser than {lean}`α` and the
+$`\beta` between them. -/
 theorem sum_sum_boundaries_subset_comm {M : Type*} [AddCommMonoid M] (α : Composition n)
     (f : Composition n → Composition n → M) :
     ∑ β : Composition n with β.boundaries ⊆ α.boundaries,
@@ -425,11 +463,12 @@ theorem sum_sum_boundaries_subset_comm {M : Type*} [AddCommMonoid M] (α : Compo
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
   exact ⟨fun ⟨hβ, hγ⟩ => ⟨⟨hγ, hβ⟩, hγ.trans hβ⟩, fun ⟨⟨hγ, hβ⟩, _⟩ => ⟨hβ, hγ⟩⟩
 
-/-- **The Möbius function of the refinement order on compositions, measured from the top**: the
-signed sum `∑ (-1)^(ℓ(γ) - ℓ(β))` over the compositions `β` whose boundaries lie between those of
-`α` and those of `γ` is `1` if `α = γ` and `0` otherwise. Its terms differ from those of
-`Composition.sum_neg_one_pow_length_sub_length` by the common sign `(-1)^(ℓ(γ) - ℓ(α))`, as for
-`Finset.sum_Icc_neg_one_pow_card_sub_card_right`. -/
+/-- *The Möbius function of the refinement order on compositions, measured from the top*: the signed
+sum $`\sum (-1)^{\ell(\gamma) - \ell(\beta)}` over the compositions $`\beta` whose boundaries lie
+between those of {lean}`α` and those of {lean}`γ` is $`1` if $`\alpha = \gamma` and $`0` otherwise.
+Its terms differ from those of {name}`Composition.sum_neg_one_pow_length_sub_length` by the common
+sign $`(-1)^{\mathcal{l}(\gamma) - \mathcal{l}(\alpha)}`, as for
+{name}`Finset.sum_Icc_neg_one_pow_card_sub_card_right`. -/
 theorem sum_neg_one_pow_length_sub_length_right {R : Type*} [Ring R] (α γ : Composition n) :
     ∑ β : Composition n with α.boundaries ⊆ β.boundaries ∧ β.boundaries ⊆ γ.boundaries,
         (-1 : R) ^ (γ.length - β.length) =
@@ -445,7 +484,7 @@ theorem sum_neg_one_pow_length_sub_length_right {R : Type*} [Ring R] (α γ : Co
 theorem blocksFinEquiv_apply (c : Composition n) (x : Σ i : Fin c.length, Fin (c.blocksFun i)) :
     c.blocksFinEquiv x = c.embedding x.1 x.2 := (rfl)
 
-/-- The `i`-th block of a composition contains `c.blocksFun i` positions. -/
+/-- The {lean}`i`-th block of a composition contains {lean}`c.blocksFun i` positions. -/
 @[simp]
 theorem card_filter_index_eq (c : Composition n) (i : Fin c.length) :
     (Finset.univ.filter (c.index · = i)).card = c.blocksFun i := by
@@ -454,23 +493,23 @@ theorem card_filter_index_eq (c : Composition n) (i : Fin c.length) :
     simpa [eq_comm] using (c.mem_range_embedding_iff' (j := x) (i := i)).symm
   rw [h, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
-/-- The first position of the block `k` of a composition. -/
+/-- The first position of the block {lean}`k` of a composition. -/
 def blockStart (c : Composition n) (k : Fin c.length) : Fin n :=
   c.embedding k ⟨0, c.one_le_blocksFun k⟩
 
-/-- The block `k` of a composition starts after the first `k` blocks. -/
+/-- The block {lean}`k` of a composition starts after the first {lean}`k` blocks. -/
 @[simp]
 theorem val_blockStart (c : Composition n) (k : Fin c.length) :
     (c.blockStart k : ℕ) = c.sizeUpTo k := by simp only [blockStart, coe_embedding, add_zero]
 
-/-- The first position of the block `k` lies in the block `k`. -/
+/-- The first position of the block {lean}`k` lies in the block {lean}`k`. -/
 @[simp]
 theorem index_blockStart (c : Composition n) (k : Fin c.length) : c.index (c.blockStart k) = k :=
   c.index_embedding k _
 
-/-- Compositions of all sizes are the lists of natural numbers: a composition `(a₁, …, a_k)` of
-`n` corresponds to the list `[a₁ - 1, …, a_k - 1]`, and a list `[r₁, …, r_k]` to the composition
-`(r₁ + 1, …, r_k + 1)` of `r₁ + ⋯ + r_k + k`. -/
+/-- Compositions of all sizes are the lists of natural numbers: a composition $`(a_1, \ldots, a_k)`
+of $`n` corresponds to the list $`[a_1 - 1, \ldots, a_k - 1]`, and a list $`[r_1, \ldots, r_k]` to
+the composition $`(r_1 + 1, \ldots, r_k + 1)` of $`r_1 + \cdots + r_k + k`. -/
 def sigmaEquivList : (Σ n, Composition n) ≃ List ℕ where
   toFun c := c.2.blocks.map (· - 1)
   invFun l := ⟨(l.map (· + 1)).sum, ⟨l.map (· + 1), by simp, rfl⟩⟩
@@ -494,13 +533,14 @@ theorem sigmaEquivList_symm_apply_fst (l : List ℕ) :
 theorem sigmaEquivList_symm_apply_snd_blocks (l : List ℕ) :
     (sigmaEquivList.symm l).2.blocks = l.map (· + 1) := (rfl)
 
-/-- The composition of `c.sizeUpTo i` formed by the first `i` blocks of `c`. -/
+/-- The composition of {lean}`c.sizeUpTo i` formed by the first {lean}`i` blocks of {lean}`c`. -/
 def take (c : Composition n) (i : ℕ) : Composition (c.sizeUpTo i) where
   blocks := c.blocks.take i
   blocks_pos h := c.blocks_pos (List.mem_of_mem_take h)
   blocks_sum := rfl
 
-/-- The composition of `n - c.sizeUpTo i` formed by the blocks of `c` after the first `i`. -/
+/-- The composition of {lean}`n - c.sizeUpTo i` formed by the blocks of {lean}`c` after the first
+{lean}`i`. -/
 def drop (c : Composition n) (i : ℕ) : Composition (n - c.sizeUpTo i) where
   blocks := c.blocks.drop i
   blocks_pos h := c.blocks_pos (List.mem_of_mem_drop h)
@@ -520,20 +560,20 @@ theorem length_take (c : Composition n) (i : ℕ) : (c.take i).length = min i c.
 theorem length_drop (c : Composition n) (i : ℕ) : (c.drop i).length = c.length - i := by
   simp [Composition.length]
 
-/-- The `j`-th block of `c.take i` is the `j`-th block of `c`. -/
+/-- The {lean}`j`-th block of {lean}`c.take i` is the {lean}`j`-th block of {lean}`c`. -/
 @[simp]
 theorem take_blocksFun (c : Composition n) (i : ℕ) (j : Fin (c.take i).length) :
     (c.take i).blocksFun j = c.blocksFun ⟨j, j.isLt.trans_le (by simp)⟩ := by simp [blocksFun]
 
-/-- The `j`-th block of `c.drop i` is the `(i + j)`-th block of `c`. -/
+/-- The {lean}`j`-th block of {lean}`c.drop i` is the $`(i + j)`-th block of {lean}`c`. -/
 @[simp]
 theorem drop_blocksFun (c : Composition n) (i : ℕ) (j : Fin (c.drop i).length) :
     (c.drop i).blocksFun j =
       c.blocksFun ⟨i + j, Nat.lt_sub_iff_add_lt'.mp (c.length_drop i ▸ j.isLt)⟩ := by
   simp [blocksFun]
 
-/-- Cutting a composition after its first `i` blocks and concatenating the two pieces gives it
-back. The cast is along `c.sizeUpTo i + (n - c.sizeUpTo i) = n`. -/
+/-- Cutting a composition after its first {lean}`i` blocks and concatenating the two pieces gives it
+back. The cast is along {lean}`c.sizeUpTo i + (n - c.sizeUpTo i) = n`. -/
 theorem take_append_drop (c : Composition n) (i : ℕ) :
     (c.take i).append (c.drop i) = c.cast (Nat.add_sub_of_le (c.sizeUpTo_le i)).symm :=
   Composition.ext (by simp)
@@ -550,14 +590,14 @@ theorem length_append (α : Composition m) (β : Composition n) :
     (α.append β).length = α.length + β.length := by
   simp only [← blocks_length, append_blocks, List.length_append]
 
-/-- The total size of the first `i` blocks of a concatenation: the first `i` blocks of `α` and
-the first `i - ℓ(α)` blocks of `β`. -/
+/-- The total size of the first {lean}`i` blocks of a concatenation: the first {lean}`i` blocks of
+{lean}`α` and the first $`i - \mathcal{l}(\alpha)` blocks of {lean}`β`. -/
 theorem sizeUpTo_append (α : Composition m) (β : Composition n) (i : ℕ) :
     (α.append β).sizeUpTo i = α.sizeUpTo i + β.sizeUpTo (i - α.length) := by
   simp only [sizeUpTo, append_blocks, List.take_append, List.sum_append, blocks_length]
 
-/-- **The boundaries of a concatenation**: the boundaries of `α`, followed by those of `β`
-shifted by `m`. -/
+/-- *The boundaries of a concatenation*: the boundaries of {lean}`α`, followed by those of {lean}`β`
+shifted by {lean}`m`. -/
 theorem boundaries_append (α : Composition m) (β : Composition n) :
     (α.append β).boundaries =
       α.boundaries.map (Fin.castLEEmb (by omega)) ∪ β.boundaries.map (Fin.natAddEmb m) := by
@@ -584,24 +624,27 @@ theorem boundaries_append (α : Composition m) (β : Composition n) :
       rw [← hk, ← hk', sizeUpTo_ofLength_le _ _ (Nat.le_add_right _ _),
         Nat.add_sub_cancel_left]
 
-/-- A point of `Fin (m + n + 1)` is a boundary of `α.append β` exactly when it is a boundary of
-`α`, or `m` plus a boundary of `β`. -/
+/-- A point of {lean}`Fin (m + n + 1)` is a boundary of {lean}`α.append β` exactly when it is a
+boundary of {lean}`α`, or {lean}`m` plus a boundary of {lean}`β`. -/
 theorem mem_boundaries_append_iff (α : Composition m) (β : Composition n) {j : Fin (m + n + 1)} :
     j ∈ (α.append β).boundaries ↔
       (∃ i ∈ α.boundaries, (i : ℕ) = j) ∨ ∃ i ∈ β.boundaries, m + (i : ℕ) = j := by
   simp [boundaries_append, Fin.ext_iff]
 
-/-- The point `m` is a boundary of `α.append β`: it is where the blocks of `β` start. -/
+/-- The point {lean}`m` is a boundary of {lean}`α.append β`: it is where the blocks of {lean}`β`
+start. -/
 theorem mk_mem_boundaries_append (α : Composition m) (β : Composition n) :
     (⟨m, by omega⟩ : Fin (m + n + 1)) ∈ (α.append β).boundaries :=
   (mem_boundaries_append_iff α β).2 (Or.inl ⟨Fin.last m, α.last_mem_boundaries, rfl⟩)
 
-/-- **Near-concatenation** `α ⊙ β` of a composition `α` of `m` with a composition `β` of `n`: the
-composition of `m + n` whose blocks are those of `α` followed by those of `β`, except that the
-last block of `α` and the first block of `β` are merged into one block. Its boundaries are those
-of `α.append β` other than `m` (`Composition.boundaries_nearAppend`). There are two blocks to merge
-only when both compositions are nonempty; otherwise `α ⊙ β` is the concatenation
-(`Composition.nearAppend_of_left_zero` and `Composition.nearAppend_of_right_zero`). -/
+/-- *Near-concatenation* $`\alpha \odot \beta` of a composition {lean}`α` of {lean}`m` with a
+composition {lean}`β` of {lean}`n`: the composition of $`m + n` whose blocks are those of {lean}`α`
+followed by those of {lean}`β`, except that the last block of {lean}`α` and the first block of
+{lean}`β` are merged into one block. Its boundaries are those of {lean}`α.append β` other than
+{lean}`m` ({forward}`Composition.boundaries_nearAppend`). There are two blocks to merge only when
+both compositions are nonempty; otherwise $`\alpha \odot \beta` is the concatenation
+({forward}`Composition.nearAppend_of_left_zero` and
+{forward}`Composition.nearAppend_of_right_zero`). -/
 def nearAppend (α : Composition m) (β : Composition n) : Composition (m + n) :=
   CompositionAsSet.toComposition
     { boundaries := insert 0 (insert (Fin.last (m + n))
@@ -609,8 +652,8 @@ def nearAppend (α : Composition m) (β : Composition n) : Composition (m + n) :
       zero_mem := Finset.mem_insert_self _ _
       getLast_mem := Finset.mem_insert_of_mem (Finset.mem_insert_self _ _) }
 
-/-- **The boundaries of a near-concatenation** of two nonempty compositions: those of the
-concatenation, except `m`. -/
+/-- *The boundaries of a near-concatenation* of two nonempty compositions: those of the
+concatenation, except {lean}`m`. -/
 theorem boundaries_nearAppend (α : Composition m) (β : Composition n) (hm : m ≠ 0) (hn : n ≠ 0) :
     (α.nearAppend β).boundaries = (α.append β).boundaries.erase ⟨m, by omega⟩ := by
   have h0 : (0 : Fin (m + n + 1)) ∈ (α.append β).boundaries.erase ⟨m, by omega⟩ :=
@@ -651,20 +694,21 @@ theorem length_nearAppend (α : Composition m) (β : Composition n) (hm : m ≠ 
     card_boundaries_eq_succ_length, length_append] at h
   omega
 
-/-- Near-concatenation merges two single blocks into one: `(a) ⊙ (b) = (a + b)`. -/
+/-- Near-concatenation merges two single blocks into one: $`(a) \odot (b) = (a + b)`. -/
 @[simp]
 theorem single_nearAppend_single {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     (single a ha).nearAppend (single b hb) = single (a + b) (by omega) := by
   rw [eq_single_iff_length, length_nearAppend _ _ ha.ne' hb.ne', single_length, single_length]
 
-/-- A point of `Fin (m + n + 1)` is a boundary of the near-concatenation of two nonempty
-compositions exactly when it is a boundary of their concatenation other than `m`. -/
+/-- A point of {lean}`Fin (m + n + 1)` is a boundary of the near-concatenation of two nonempty
+compositions exactly when it is a boundary of their concatenation other than {lean}`m`. -/
 theorem mem_boundaries_nearAppend_iff_of_ne_zero (α : Composition m) (β : Composition n)
     (hm : m ≠ 0) (hn : n ≠ 0) {j : Fin (m + n + 1)} :
     j ∈ (α.nearAppend β).boundaries ↔ j ∈ (α.append β).boundaries ∧ (j : ℕ) ≠ m := by
   rw [boundaries_nearAppend α β hm hn, Finset.mem_erase, Ne, Fin.ext_iff, and_comm]
 
-/-- The values of the boundaries of `α.append β`: those of `α`, and `m` plus those of `β`. -/
+/-- The values of the boundaries of {lean}`α.append β`: those of {lean}`α`, and {lean}`m` plus those
+of {lean}`β`. -/
 private theorem image_val_boundaries_append (α : Composition m) (β : Composition n) :
     (α.append β).boundaries.image Fin.val =
       α.boundaries.image Fin.val ∪ (β.boundaries.image Fin.val).image (m + ·) := by
@@ -673,7 +717,7 @@ private theorem image_val_boundaries_append (α : Composition m) (β : Compositi
   rfl
 
 /-- The values of the boundaries of a near-concatenation of nonempty compositions: those of the
-concatenation, other than `m`. -/
+concatenation, other than {lean}`m`. -/
 private theorem image_val_boundaries_nearAppend (α : Composition m) (β : Composition n)
     (hm : m ≠ 0) (hn : n ≠ 0) :
     (α.nearAppend β).boundaries.image Fin.val =
@@ -688,10 +732,11 @@ private theorem blocks_eq_of_image_val_boundaries_eq {N N' : ℕ} (d : Compositi
   subst hN
   exact congrArg blocks (boundaries_injective (Finset.image_injective Fin.val_injective h))
 
-/-- **The blocks of a near-concatenation**: `(α · (a)) ⊙ ((b) · β)` has the blocks of `α`, then
-the block `a + b`, then the blocks of `β`. Every nonempty composition is of the form `α · (a)`,
-and of the form `(b) · β`, so this describes `γ ⊙ δ` for all nonempty `γ` and `δ`: the last block
-of `γ` and the first block of `δ` are merged. -/
+/-- *The blocks of a near-concatenation*: $`(\alpha \cdot (a)) \odot ((b) \cdot \beta)` has the
+blocks of {lean}`α`, then the block $`a + b`, then the blocks of {lean}`β`. Every nonempty
+composition is of the form $`\alpha \cdot (a)`, and of the form $`(b) \cdot \beta`, so this
+describes $`\gamma \odot \delta` for all nonempty $`\gamma` and $`\delta`: the last block of
+$`\gamma` and the first block of $`\delta` are merged. -/
 theorem nearAppend_append_single_blocks (α : Composition m) (β : Composition n) {a b : ℕ}
     (ha : 0 < a) (hb : 0 < b) :
     ((α.append (single a ha)).nearAppend ((single b hb).append β)).blocks =
@@ -714,14 +759,17 @@ theorem nearAppend_append_single_blocks (α : Composition m) (β : Composition n
 
 /-! ### Coarsenings of concatenations
 
-A composition `ε` is coarser than `α` when the boundaries of `ε` are among those of `α`. The
-coarsenings of `α.append β` are the concatenations and the near-concatenations of a coarsening
-of `α` with a coarsening of `β`, according to whether `m` is a boundary; the coarsenings of
-`α.nearAppend β` are the near-concatenations. A coarsening `ε` of a composition of `m + n` is cut
-back into its two pieces by `Composition.restrictLeft` and `Composition.restrictRight`. -/
+A composition $`\varepsilon` is coarser than $`\alpha` when the boundaries of $`\varepsilon` are
+among those of $`\alpha`. The coarsenings of
+{forward_lean (ns := Composition)}`(α : Composition m).append (β : Composition n)` are the
+concatenations and the near-concatenations of a coarsening of $`\alpha` with a coarsening of
+$`\beta`, according to whether $`m` is a boundary; the coarsenings of
+{forward_lean (ns := Composition)}`(α : Composition m).nearAppend (β : Composition n)` are the
+near-concatenations. A coarsening $`\varepsilon` of a composition of $`m + n` is cut back into its
+two pieces by {forward}`Composition.restrictLeft` and {forward}`Composition.restrictRight`. -/
 
-/-- The composition of `m` whose boundaries are `m` and the boundaries of `ε` that are at most
-`m`. -/
+/-- The composition of {lean}`m` whose boundaries are {lean}`m` and the boundaries of {lean}`ε` that
+are at most {lean}`m`. -/
 def restrictLeft (ε : Composition (m + n)) : Composition m :=
   CompositionAsSet.toComposition
     { boundaries := insert (Fin.last m)
@@ -730,8 +778,8 @@ def restrictLeft (ε : Composition (m + n)) : Composition m :=
         (Finset.mem_filter.2 ⟨Finset.mem_univ _, ε.zero_mem_boundaries⟩)
       getLast_mem := Finset.mem_insert_self _ _ }
 
-/-- The composition of `n` whose boundaries are `0` and the boundaries of `ε` that are at least
-`m`, shifted down by `m`. -/
+/-- The composition of {lean}`n` whose boundaries are $`0` and the boundaries of {lean}`ε` that are
+at least {lean}`m`, shifted down by {lean}`m`. -/
 def restrictRight (ε : Composition (m + n)) : Composition n :=
   CompositionAsSet.toComposition
     { boundaries := insert 0
@@ -741,21 +789,22 @@ def restrictRight (ε : Composition (m + n)) : Composition n :=
       getLast_mem := Finset.mem_insert_of_mem
         (Finset.mem_filter.2 ⟨Finset.mem_univ _, ε.last_mem_boundaries⟩) }
 
-/-- The boundaries of `restrictLeft ε` are `m` and the boundaries of `ε` that are at most `m`. -/
+/-- The boundaries of {lean}`restrictLeft ε` are {lean}`m` and the boundaries of {lean}`ε` that are
+at most {lean}`m`. -/
 theorem mem_boundaries_restrictLeft_iff {ε : Composition (m + n)} {i : Fin (m + 1)} :
     i ∈ (restrictLeft ε).boundaries ↔
       (i : ℕ) = m ∨ (⟨i, by omega⟩ : Fin (m + n + 1)) ∈ ε.boundaries := by
   simp [restrictLeft, Fin.ext_iff]
 
-/-- The boundaries of `restrictRight ε` are `0` and the boundaries of `ε` that are at least `m`,
-shifted down by `m`. -/
+/-- The boundaries of {lean}`restrictRight ε` are $`0` and the boundaries of {lean}`ε` that are at
+least {lean}`m`, shifted down by {lean}`m`. -/
 theorem mem_boundaries_restrictRight_iff {ε : Composition (m + n)} {i : Fin (n + 1)} :
     i ∈ (restrictRight ε).boundaries ↔
       (i : ℕ) = 0 ∨ (⟨m + i, by omega⟩ : Fin (m + n + 1)) ∈ ε.boundaries := by
   simp only [restrictRight, CompositionAsSet.toComposition_boundaries, Finset.mem_insert,
     Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, Fin.val_zero]
 
-/-- Cutting a concatenation `γ.append δ` at `m` recovers `γ` on the left. -/
+/-- Cutting a concatenation {lean}`γ.append δ` at {lean}`m` recovers {lean}`γ` on the left. -/
 @[simp]
 theorem restrictLeft_append (γ : Composition m) (δ : Composition n) :
     restrictLeft (γ.append δ) = γ := by
@@ -769,7 +818,7 @@ theorem restrictLeft_append (γ : Composition m) (δ : Composition n) :
     · exact hlast.2 (by have := i.isLt; simp only at hai; omega) ▸ γ.last_mem_boundaries
   · exact fun hi => Or.inr (Or.inl ⟨i, hi, rfl⟩)
 
-/-- Cutting a concatenation `γ.append δ` at `m` recovers `δ` on the right. -/
+/-- Cutting a concatenation {lean}`γ.append δ` at {lean}`m` recovers {lean}`δ` on the right. -/
 @[simp]
 theorem restrictRight_append (γ : Composition m) (δ : Composition n) :
     restrictRight (γ.append δ) = δ := by
@@ -784,7 +833,8 @@ theorem restrictRight_append (γ : Composition m) (δ : Composition n) :
       exact hai' ▸ ha
   · exact fun hi => Or.inr (Or.inr ⟨i, hi, rfl⟩)
 
-/-- The boundaries of the two pieces of `ε`, put back together, are those of `ε` and `m`. -/
+/-- The boundaries of the two pieces of {lean}`ε`, put back together, are those of {lean}`ε` and
+{lean}`m`. -/
 theorem mem_boundaries_restrictLeft_append_restrictRight_iff (ε : Composition (m + n))
     {j : Fin (m + n + 1)} :
     j ∈ ((restrictLeft ε).append (restrictRight ε)).boundaries ↔
@@ -806,7 +856,7 @@ theorem mem_boundaries_restrictLeft_append_restrictRight_iff (ε : Composition (
           simp only; omega⟩
     · exact Or.inl ⟨Fin.last m, Or.inl rfl, hj.symm⟩
 
-/-- A composition of `m + n` with the boundary `m` is the concatenation of its two pieces. -/
+/-- A composition of $`m + n` with the boundary {lean}`m` is the concatenation of its two pieces. -/
 theorem restrictLeft_append_restrictRight (ε : Composition (m + n))
     (h : (⟨m, by omega⟩ : Fin (m + n + 1)) ∈ ε.boundaries) :
     (restrictLeft ε).append (restrictRight ε) = ε := by
@@ -814,7 +864,7 @@ theorem restrictLeft_append_restrictRight (ε : Composition (m + n))
   rw [mem_boundaries_restrictLeft_append_restrictRight_iff, or_iff_left_iff_imp]
   exact fun hj => (Fin.ext hj : j = ⟨m, by omega⟩) ▸ h
 
-/-- A composition of `m + n` without the boundary `m`, for nonempty pieces, is the
+/-- A composition of $`m + n` without the boundary {lean}`m`, for nonempty pieces, is the
 near-concatenation of its two pieces. -/
 theorem restrictLeft_nearAppend_restrictRight (ε : Composition (m + n)) (hm : m ≠ 0)
     (hn : n ≠ 0) (h : (⟨m, by omega⟩ : Fin (m + n + 1)) ∉ ε.boundaries) :
@@ -825,7 +875,8 @@ theorem restrictLeft_nearAppend_restrictRight (ε : Composition (m + n)) (hm : m
   refine ⟨fun ⟨hj, hjm⟩ => hj.resolve_right hjm, fun hj => ⟨Or.inl hj, fun hjm => h ?_⟩⟩
   exact (Fin.ext hjm : j = ⟨m, by omega⟩) ▸ hj
 
-/-- Cutting a near-concatenation `γ.nearAppend δ` at `m` recovers `γ` on the left. -/
+/-- Cutting a near-concatenation {lean}`γ.nearAppend δ` at {lean}`m` recovers {lean}`γ` on the left.
+-/
 @[simp]
 theorem restrictLeft_nearAppend (γ : Composition m) (δ : Composition n) :
     restrictLeft (γ.nearAppend δ) = γ := by
@@ -839,7 +890,8 @@ theorem restrictLeft_nearAppend (γ : Composition m) (δ : Composition n) :
   simp only
   tauto
 
-/-- Cutting a near-concatenation `γ.nearAppend δ` at `m` recovers `δ` on the right. -/
+/-- Cutting a near-concatenation {lean}`γ.nearAppend δ` at {lean}`m` recovers {lean}`δ` on the
+right. -/
 @[simp]
 theorem restrictRight_nearAppend (γ : Composition m) (δ : Composition n) :
     restrictRight (γ.nearAppend δ) = δ := by
@@ -853,7 +905,7 @@ theorem restrictRight_nearAppend (γ : Composition m) (δ : Composition n) :
   simp only
   grind
 
-/-- The left piece of a coarsening of `α.append β` is coarser than `α`. -/
+/-- The left piece of a coarsening of {lean}`α.append β` is coarser than {lean}`α`. -/
 theorem boundaries_restrictLeft_subset {α : Composition m} {β : Composition n}
     {ε : Composition (m + n)} (h : ε.boundaries ⊆ (α.append β).boundaries) :
     (restrictLeft ε).boundaries ⊆ α.boundaries := by
@@ -861,7 +913,7 @@ theorem boundaries_restrictLeft_subset {α : Composition m} {β : Composition n}
   rw [← restrictLeft_append α β, mem_boundaries_restrictLeft_iff]
   exact (mem_boundaries_restrictLeft_iff.1 hi).imp_right fun hj => h hj
 
-/-- The right piece of a coarsening of `α.append β` is coarser than `β`. -/
+/-- The right piece of a coarsening of {lean}`α.append β` is coarser than {lean}`β`. -/
 theorem boundaries_restrictRight_subset {α : Composition m} {β : Composition n}
     {ε : Composition (m + n)} (h : ε.boundaries ⊆ (α.append β).boundaries) :
     (restrictRight ε).boundaries ⊆ β.boundaries := by
@@ -869,8 +921,8 @@ theorem boundaries_restrictRight_subset {α : Composition m} {β : Composition n
   rw [← restrictRight_append α β, mem_boundaries_restrictRight_iff]
   exact (mem_boundaries_restrictRight_iff.1 hi).imp_right fun hj => h hj
 
-/-- Concatenation is monotone for coarsening: if `γ` is coarser than `α` and `δ` than `β`, then
-`γ.append δ` is coarser than `α.append β`. -/
+/-- Concatenation is monotone for coarsening: if {lean}`γ` is coarser than {lean}`α` and {lean}`δ`
+than {lean}`β`, then {lean}`γ.append δ` is coarser than {lean}`α.append β`. -/
 theorem boundaries_append_subset_boundaries_append {α γ : Composition m} {β δ : Composition n}
     (hγ : γ.boundaries ⊆ α.boundaries) (hδ : δ.boundaries ⊆ β.boundaries) :
     (γ.append δ).boundaries ⊆ (α.append β).boundaries := by
@@ -885,9 +937,10 @@ theorem boundaries_nearAppend_subset_boundaries_nearAppend {α γ : Composition 
   rw [boundaries_nearAppend _ _ hm hn, boundaries_nearAppend _ _ hm hn]
   exact Finset.erase_subset_erase _ (boundaries_append_subset_boundaries_append hγ hδ)
 
-/-- **The coarsenings of a near-concatenation** of two nonempty compositions are the
-near-concatenations of a coarsening of each: a sum over the compositions `ε` coarser than
-`α.nearAppend β` is a double sum over the `γ` coarser than `α` and the `δ` coarser than `β`. -/
+/-- *The coarsenings of a near-concatenation* of two nonempty compositions are the
+near-concatenations of a coarsening of each: a sum over the compositions $`\varepsilon` coarser than
+{lean}`α.nearAppend β` is a double sum over the $`\gamma` coarser than {lean}`α` and the $`\delta`
+coarser than {lean}`β`. -/
 theorem sum_boundaries_subset_nearAppend {M : Type*} [AddCommMonoid M] (α : Composition m)
     (β : Composition n) (hm : m ≠ 0) (hn : n ≠ 0) (f : Composition (m + n) → M) :
     ∑ ε : Composition (m + n) with ε.boundaries ⊆ (α.nearAppend β).boundaries, f ε =
@@ -911,10 +964,10 @@ theorem sum_boundaries_subset_nearAppend {M : Type*} [AddCommMonoid M] (α : Com
       Finset.subset_erase] at hε
     rw [restrictLeft_nearAppend_restrictRight ε hm hn hε.2]
 
-/-- **The refinements of `α` with the boundary `m`** are the concatenations of a refinement of the
-left piece of `α` with a refinement of its right piece: a sum over the compositions `β` refining
-`α` that have the boundary `m` is a double sum over the `γ` refining `α.restrictLeft` and the `δ`
-refining `α.restrictRight`. -/
+/-- *The refinements of {lean}`α` with the boundary {lean}`m`* are the concatenations of a
+refinement of the left piece of {lean}`α` with a refinement of its right piece: a sum over the
+compositions $`\beta` refining {lean}`α` that have the boundary {lean}`m` is a double sum over the
+$`\gamma` refining {lean}`α.restrictLeft` and the $`\delta` refining {lean}`α.restrictRight`. -/
 theorem sum_subset_boundaries_and_mem {M : Type*} [AddCommMonoid M] (α : Composition (m + n))
     (f : Composition (m + n) → M) :
     ∑ β : Composition (m + n) with
@@ -939,9 +992,12 @@ theorem sum_subset_boundaries_and_mem {M : Type*} [AddCommMonoid M] (α : Compos
   · rw [restrictLeft_append, restrictRight_append]
   · rw [restrictLeft_append_restrictRight β (Finset.mem_filter.1 hβ).2.2]
 
-/-- **The coarsenings of a concatenation** of two nonempty compositions: a composition coarser
-than `α.append β` is either `γ.append δ` or `γ.nearAppend δ`, for `γ` coarser than `α` and `δ`
-coarser than `β`, according to whether it has the boundary `m`. -/
+/-- *The coarsenings of a concatenation* of two nonempty compositions: a composition coarser than
+{lean}`α.append β` is either
+{forward_lean (ns := Composition)}`(γ : Composition m).append (δ : Composition n)` or
+{forward_lean (ns := Composition)}`(γ : Composition m).nearAppend (δ : Composition n)`, for
+$`\gamma` coarser than {lean}`α` and $`\delta` coarser than {lean}`β`, according to whether it has
+the boundary {lean}`m`. -/
 theorem sum_boundaries_subset_append {M : Type*} [AddCommMonoid M] (α : Composition m)
     (β : Composition n) (hm : m ≠ 0) (hn : n ≠ 0) (f : Composition (m + n) → M) :
     ∑ ε : Composition (m + n) with ε.boundaries ⊆ (α.append β).boundaries, f ε =
@@ -975,20 +1031,21 @@ end Append
 theorem length_reverse (c : Composition n) : c.reverse.length = c.length := by
   simp [Composition.length]
 
-/-- The `i`-th block of `c.reverse` is the `i`-th block of `c` counted from the end. -/
+/-- The {lean}`i`-th block of {lean}`c.reverse` is the {lean}`i`-th block of {lean}`c` counted from
+the end. -/
 @[simp]
 theorem reverse_blocksFun (c : Composition n) (i : Fin c.reverse.length) :
     c.reverse.blocksFun i = c.blocksFun (Fin.rev (Fin.cast c.length_reverse i)) := by
   simp [blocksFun, Nat.sub_sub, Nat.add_comm 1]
 
-/-- The first `k` blocks of `c.reverse` are the last `k` blocks of `c`, so their total size is `n`
-minus the total size of the other blocks of `c`. -/
+/-- The first {lean}`k` blocks of {lean}`c.reverse` are the last {lean}`k` blocks of {lean}`c`, so
+their total size is {lean}`n` minus the total size of the other blocks of {lean}`c`. -/
 theorem sizeUpTo_reverse (c : Composition n) (k : ℕ) :
     c.reverse.sizeUpTo k = n - c.sizeUpTo (c.length - k) := by
   rw [sizeUpTo, reverse_blocks, List.take_reverse, List.sum_reverse, blocks_length, ← drop_blocks]
   exact (c.drop (c.length - k)).blocks_sum
 
-/-- **The boundaries of the reversed composition** are the boundaries of `c` read backwards. -/
+/-- *The boundaries of the reversed composition* are the boundaries of {lean}`c` read backwards. -/
 @[simp]
 theorem mem_boundaries_reverse (c : Composition n) {j : Fin (n + 1)} :
     j ∈ c.reverse.boundaries ↔ j.rev ∈ c.boundaries := by
@@ -1003,8 +1060,8 @@ theorem mem_boundaries_reverse (c : Composition n) {j : Fin (n + 1)} :
     omega
   exact ⟨key c j, fun h => by simpa using key c.reverse j.rev (by simpa using h)⟩
 
-/-- **Reversal preserves and reflects refinement**: the reverse of `d` refines the reverse of `c`
-exactly when `d` refines `c`. -/
+/-- *Reversal preserves and reflects refinement*: the reverse of {lean}`d` refines the reverse of
+{lean}`c` exactly when {lean}`d` refines {lean}`c`. -/
 @[simp]
 theorem boundaries_reverse_subset_boundaries_reverse_iff {c d : Composition n} :
     c.reverse.boundaries ⊆ d.reverse.boundaries ↔ c.boundaries ⊆ d.boundaries := by
@@ -1018,16 +1075,17 @@ section ofFinsupp
 
 open Finsupp
 
-/-- The exponent vector `∑ᵢ single (φ i) (cᵢ)` of the monomial `∏ᵢ x_(φ i)^(cᵢ)` of a composition
-`c` of `n` has degree `n`. -/
+/-- The exponent vector $`\sum_i \operatorname{single}(\varphi(i), c_i)` of the monomial
+$`\prod_i x_{\varphi(i)}^{c_i}` of a composition {lean}`c` of {lean}`n` has degree {lean}`n`. -/
 theorem degree_sum_single_blocksFun {σ : Type*} (c : Composition n) (φ : Fin c.length → σ) :
     (∑ i, Finsupp.single (φ i) (c.blocksFun i)).degree = n := by
   rw [map_sum]
   simp only [degree_single, c.sum_blocksFun]
 
-/-- The letters occurring in the exponent vector `∑ᵢ single (φ i) (aᵢ)` of a composition
-`α = (a_0, …, a_(k-1))` placed along an injective map `φ : Fin k → σ` are the image of `φ`, since
-every part of `α` is positive. -/
+/-- The letters occurring in the exponent vector $`\sum_i \operatorname{single}(\varphi(i), a_i)` of
+a composition $`\alpha = (a_0, \ldots, a_{k-1})` placed along an injective map
+$`\varphi : \operatorname{Fin}(k) \to \sigma` are the image of {lean}`φ`, since every part of
+{lean}`α` is positive. -/
 theorem support_sum_single_blocksFun {σ : Type*} [DecidableEq σ] (α : Composition n)
     {φ : Fin α.length → σ} (hφ : Function.Injective φ) :
     (∑ i, Finsupp.single (φ i) (α.blocksFun i)).support = Finset.univ.image φ := by
@@ -1037,8 +1095,8 @@ theorem support_sum_single_blocksFun {σ : Type*} [DecidableEq σ] (α : Composi
 
 variable {σ : Type*} [LinearOrder σ]
 
-/-- **The composition of an exponent vector** `t` of degree `n`: its blocks are the nonzero values
-of `t`, read in the increasing order of the letters. -/
+/-- *The composition of an exponent vector* {lean}`t` of degree {lean}`n`: its blocks are the
+nonzero values of {lean}`t`, read in the increasing order of the letters. -/
 def ofFinsupp (t : σ →₀ ℕ) (h : t.degree = n) : Composition n where
   blocks := (t.support.sort (· ≤ ·)).map t
   blocks_pos hi := by
@@ -1061,22 +1119,22 @@ theorem ofFinsupp_length (t : σ →₀ ℕ) (h : t.degree = n) :
     (ofFinsupp t h).length = t.support.card := by
   rw [← blocks_length, ofFinsupp_blocks, List.length_map, Finset.length_sort]
 
-/-- The blocks of the composition of an exponent vector `t` are, up to order, the nonzero values of
-`t`. -/
+/-- The blocks of the composition of an exponent vector {lean}`t` are, up to order, the nonzero
+values of {lean}`t`. -/
 theorem coe_ofFinsupp_blocks (t : σ →₀ ℕ) (h : t.degree = n) :
     ((ofFinsupp t h).blocks : Multiset ℕ) = t.support.val.map t := by
   rw [ofFinsupp_blocks, ← Multiset.map_coe, Finset.sort_eq]
 
-/-- The `i`th block of the composition of an exponent vector `t` is the value of `t` at the `i`th
-letter of its support. -/
+/-- The {lean}`i`th block of the composition of an exponent vector {lean}`t` is the value of
+{lean}`t` at the {lean}`i`th letter of its support. -/
 theorem ofFinsupp_blocksFun (t : σ →₀ ℕ) (h : t.degree = n) (i : Fin (ofFinsupp t h).length) :
     (ofFinsupp t h).blocksFun i = t (t.support.orderEmbOfFin (ofFinsupp_length t h).symm i) := by
   simp only [blocksFun, ofFinsupp_blocks, List.get_eq_getElem, List.getElem_map,
     Finset.orderEmbOfFin_apply, Fin.getElem_fin]
 
-/-- **An exponent vector is the monomial of its composition**: enumerating the support of `t`
-increasingly by `φ`, `t = ∑ᵢ single (φ i) (aᵢ)` for the composition `(a_0, …, a_(k-1))` of
-`t`. -/
+/-- *An exponent vector is the monomial of its composition*: enumerating the support of {lean}`t`
+increasingly by $`\varphi`, $`t = \sum_i \operatorname{single}(\varphi(i), a_i)` for the composition
+$`(a_0, \ldots, a_{k-1})` of {lean}`t`. -/
 theorem sum_single_ofFinsupp_blocksFun (t : σ →₀ ℕ) (h : t.degree = n) :
     ∑ i, Finsupp.single (t.support.orderEmbOfFin (ofFinsupp_length t h).symm i)
       ((ofFinsupp t h).blocksFun i) = t := by
@@ -1087,9 +1145,10 @@ theorem sum_single_ofFinsupp_blocksFun (t : σ →₀ ℕ) (h : t.degree = n) :
         exact Finset.sum_congr rfl fun i _ => congrArg _ (ofFinsupp_blocksFun t h i)
     _ = t := by rw [Finset.map_orderEmbOfFin_univ]; exact t.sum_single
 
-/-- Renaming the letters of an exponent vector `t` along a map `f`: if the letters of the support of
-`t` are, in increasing order, `φ 0, …, φ (k-1)`, then `t.mapDomain f = ∑ᵢ single (f (φ i)) (aᵢ)` for
-the composition `(a_0, …, a_(k-1))` of `t`. -/
+/-- Renaming the letters of an exponent vector {lean}`t` along a map {lean}`f`: if the letters of
+the support of {lean}`t` are, in increasing order, $`\varphi 0, \ldots, \varphi (k-1)`, then
+$`\operatorname{mapDomain}(f, t) = \sum_i \operatorname{single}(f(\varphi(i)), a_i)` for the
+composition $`(a_0, \ldots, a_{k-1})` of {lean}`t`. -/
 theorem mapDomain_eq_sum_single_ofFinsupp_blocksFun {τ : Type*} (f : σ → τ) (t : σ →₀ ℕ)
     (h : t.degree = n) :
     t.mapDomain f = ∑ i, Finsupp.single (f (t.support.orderEmbOfFin (ofFinsupp_length t h).symm i))
@@ -1097,8 +1156,9 @@ theorem mapDomain_eq_sum_single_ofFinsupp_blocksFun {τ : Type*} (f : σ → τ)
   conv_lhs => rw [← sum_single_ofFinsupp_blocksFun t h]
   simp only [mapDomain_finsetSum, mapDomain_single]
 
-/-- **The composition of the monomial of a composition**: for a strictly increasing `φ`, the
-composition of the exponent vector `∑ᵢ single (φ i) (cᵢ)` of `∏ᵢ x_(φ i)^(cᵢ)` is `c`. -/
+/-- *The composition of the monomial of a composition*: for a strictly increasing {lean}`φ`, the
+composition of the exponent vector $`\sum_i \operatorname{single}(\varphi(i), c_i)` of
+$`\prod_i x_{\varphi(i)}^{c_i}` is {lean}`c`. -/
 theorem ofFinsupp_sum_single (c : Composition n) {φ : Fin c.length → σ} (hφ : StrictMono φ) :
     ofFinsupp (∑ i, Finsupp.single (φ i) (c.blocksFun i)) (c.degree_sum_single_blocksFun φ) =
       c := by
@@ -1119,7 +1179,7 @@ theorem ofFinsupp_sum_single (c : Composition n) {φ : Fin c.length → σ} (hφ
   simp only [List.map_map, List.ofFn_eq_map]
   exact List.map_congr_left fun i _ => ht i
 
-/-- **Moving an exponent vector along the alphabet keeps its composition**: renaming the letters
+/-- *Moving an exponent vector along the alphabet keeps its composition*: renaming the letters
 along a strictly increasing map does not change the composition of an exponent vector. -/
 @[simp]
 theorem ofFinsupp_mapDomain {τ : Type*} [LinearOrder τ] {f : σ → τ} (hf : StrictMono f)
@@ -1128,33 +1188,35 @@ theorem ofFinsupp_mapDomain {τ : Type*} [LinearOrder τ] {f : σ → τ} (hf : 
   simp only [mapDomain_eq_sum_single_ofFinsupp_blocksFun f t ((degree_mapDomain f t).symm.trans h)]
   exact ofFinsupp_sum_single _ (hf.comp (OrderEmbedding.strictMono _))
 
-/-- **Renaming the letters along a strictly increasing map does not change the index of a
-monomial** in `Σ n, Composition n`. -/
+/-- *Renaming the letters along a strictly increasing map does not change the index of a
+monomial* in {lean}`Σ n, Composition n`. -/
 theorem sigma_mk_ofFinsupp_mapDomain {τ : Type*} [LinearOrder τ] {f : σ → τ} (hf : StrictMono f)
     (t : σ →₀ ℕ) :
     (⟨(t.mapDomain f).degree, ofFinsupp (t.mapDomain f) rfl⟩ : Σ n : ℕ, Composition n) =
       ⟨t.degree, ofFinsupp t rfl⟩ := by
   rw [sigma_eq_iff_blocks_eq, ofFinsupp_mapDomain hf, ofFinsupp_blocks, ofFinsupp_blocks]
 
-/-- **Extending by zero along a strictly increasing embedding does not change the index of a
-monomial** in `Σ n, Composition n`. -/
+/-- *Extending by zero along a strictly increasing embedding does not change the index of a
+monomial* in {lean}`Σ n, Composition n`. -/
 theorem sigma_mk_ofFinsupp_embDomain {τ : Type*} [LinearOrder τ] {f : σ ↪ τ} (hf : StrictMono f)
     (t : σ →₀ ℕ) :
     (⟨(t.embDomain f).degree, ofFinsupp (t.embDomain f) rfl⟩ : Σ n : ℕ, Composition n) =
       ⟨t.degree, ofFinsupp t rfl⟩ := by rw [embDomain_eq_mapDomain, sigma_mk_ofFinsupp_mapDomain hf]
 
-/-- **A composition is recovered from an exponent vector of its shape.** If
-`t = ∑ᵢ single (φ i) (aᵢ)` for a composition `α = (a_0, …, a_(k-1))` and a strictly increasing map
-`φ : Fin k → σ`, the parts of `α` are the values of `t` at the letters of its support, in increasing
-order. -/
+/-- *A composition is recovered from an exponent vector of its shape.* If
+$`t = \sum_i \operatorname{single}(\varphi(i), a_i)` for a composition
+$`\alpha = (a_0, \ldots, a_{k-1})` and a strictly increasing map
+$`\varphi : \operatorname{Fin}(k) \to \sigma`, the parts of {lean}`α` are the values of {lean}`t` at
+the letters of its support, in increasing order. -/
 theorem blocks_eq_map_sort_support (α : Composition n) {φ : Fin α.length → σ} (hφ : StrictMono φ)
     {t : σ →₀ ℕ} (ht : ∑ i, Finsupp.single (φ i) (α.blocksFun i) = t) :
     α.blocks = t.support.sort.map t := by
   subst ht
   exact (congrArg blocks (α.ofFinsupp_sum_single hφ)).symm.trans (ofFinsupp_blocks _ _)
 
-/-- **Ordered products over the parts of an exponent vector.** If `g 0 = 1`, the ordered product
-of the `g a` over the parts `a` of `ofFinsupp t h` is the ordered product of all the `g (t i)`. -/
+/-- *Ordered products over the parts of an exponent vector.* If {lean}`g 0 = 1`, the ordered product
+of the $`g(a)` over the parts $`a` of {lean}`ofFinsupp t h` is the ordered product of all the
+$`g(t(i))`. -/
 theorem prod_map_blocks_ofFinsupp {M : Type*} [Monoid M] (g : ℕ → M) (hg : g 0 = 1) {d : ℕ}
     (t : Fin d →₀ ℕ) (h : t.degree = n) :
     ((ofFinsupp t h).blocks.map g).prod = (List.ofFn fun i => g (t i)).prod := by
@@ -1169,10 +1231,12 @@ end ofFinsupp
 variable {m : ℕ}
 
 open Classical in
-/-- The **quasi-shuffles** of the compositions `α` of `n` and `β` of `m` with weight `γ`, a
-composition of `n + m`: the pairs of strictly increasing maps `f : Fin α.length → Fin γ.length` and
-`g : Fin β.length → Fin γ.length` such that each part of `γ` is the sum of the parts of `α` and of
-`β` sent to it, `γ_t = ∑_(f i = t) α_i + ∑_(g j = t) β_j`. -/
+/-- The *quasi-shuffles* of the compositions {lean}`α` of {lean}`n` and {lean}`β` of {lean}`m` with
+weight {lean}`γ`, a composition of $`n + m`: the pairs of strictly increasing maps
+$`f : \operatorname{Fin}(\ell(\alpha)) \to \operatorname{Fin}(\ell(\gamma))` and
+$`g : \operatorname{Fin}(\ell(\beta)) \to \operatorname{Fin}(\ell(\gamma))` such that each part of
+{lean}`γ` is the sum of the parts of {lean}`α` and of {lean}`β` sent to it,
+$`\gamma_t = \sum_{f i = t} \alpha_i + \sum_{g j = t} \beta_j`. -/
 noncomputable def quasiShuffles (α : Composition n) (β : Composition m) (γ : Composition (n + m)) :
     Finset ((Fin α.length → Fin γ.length) × (Fin β.length → Fin γ.length)) :=
   {p | StrictMono p.1 ∧ StrictMono p.2 ∧ ∀ t, γ.blocksFun t =
@@ -1185,9 +1249,10 @@ theorem mem_quasiShuffles {α : Composition n} {β : Composition m} {γ : Compos
       ∑ i with p.1 i = t, α.blocksFun i + ∑ j with p.2 j = t, β.blocksFun j := by
   simp [quasiShuffles]
 
-/-- Along a quasi-shuffle `(f, g)` of `α` and `β` with weight `γ`, a sum over the parts of `γ` of
-an additive function of the part splits into the sums over the parts of `α` and of `β`:
-`∑_t h_t (γ_t) = ∑_i h_(f i) (α_i) + ∑_j h_(g j) (β_j)`. -/
+/-- Along a quasi-shuffle $`(f, g)` of {lean}`α` and {lean}`β` with weight {lean}`γ`, a sum over the
+parts of {lean}`γ` of an additive function of the part splits into the sums over the parts of
+{lean}`α` and of {lean}`β`:
+$`\sum_t h_t (\gamma_t) = \sum_i h_{f i} (\alpha_i) + \sum_j h_{g j} (\beta_j)`. -/
 theorem sum_blocksFun_of_mem_quasiShuffles {M : Type*} [AddCommMonoid M] {α : Composition n}
     {β : Composition m} {γ : Composition (n + m)}
     {p : (Fin α.length → Fin γ.length) × (Fin β.length → Fin γ.length)}
@@ -1202,9 +1267,9 @@ theorem sum_blocksFun_of_mem_quasiShuffles {M : Type*} [AddCommMonoid M] {α : C
       rw [(Finset.mem_filter.mp hi).2]
   simp only [(mem_quasiShuffles.mp hp).2.2, map_add, map_sum, Finset.sum_add_distrib, fiberwise]
 
-/-- Along a quasi-shuffle `(f, g)` of `α` and `β` with weight `γ`, the exponent vector obtained by
-placing the parts of `γ` at the letters `χ t` is that of the parts of `α` at the letters `χ (f i)`
-and of `β` at the letters `χ (g j)`. -/
+/-- Along a quasi-shuffle $`(f, g)` of {lean}`α` and {lean}`β` with weight {lean}`γ`, the exponent
+vector obtained by placing the parts of {lean}`γ` at the letters $`\chi t` is that of the parts of
+{lean}`α` at the letters $`\chi(f(i))` and of {lean}`β` at the letters $`\chi(g(j))`. -/
 theorem sum_single_blocksFun_of_mem_quasiShuffles {σ : Type*} {α : Composition n}
     {β : Composition m} {γ : Composition (n + m)}
     {p : (Fin α.length → Fin γ.length) × (Fin β.length → Fin γ.length)}
@@ -1214,8 +1279,8 @@ theorem sum_single_blocksFun_of_mem_quasiShuffles {σ : Type*} {α : Composition
         ∑ j, Finsupp.single (χ (p.2 j)) (β.blocksFun j) :=
   sum_blocksFun_of_mem_quasiShuffles hp fun t => Finsupp.singleAddHom (χ t)
 
-/-- The images of the two maps of a quasi-shuffle of `α` and `β` with weight `γ` cover the parts of
-`γ`, since every part of `γ` is positive. -/
+/-- The images of the two maps of a quasi-shuffle of {lean}`α` and {lean}`β` with weight {lean}`γ`
+cover the parts of {lean}`γ`, since every part of {lean}`γ` is positive. -/
 theorem range_union_range_eq_univ_of_mem_quasiShuffles {α : Composition n} {β : Composition m}
     {γ : Composition (n + m)} {p : (Fin α.length → Fin γ.length) × (Fin β.length → Fin γ.length)}
     (hp : p ∈ α.quasiShuffles β γ) : Set.range p.1 ∪ Set.range p.2 = Set.univ := by
@@ -1227,10 +1292,11 @@ theorem range_union_range_eq_univ_of_mem_quasiShuffles {α : Composition n} {β 
     Finset.sum_eq_zero fun j hj => absurd (Finset.mem_filter.mp hj).2 (h.2 j)] at ht
   exact Nat.one_le_iff_ne_zero.mp (γ.one_le_blocksFun t) ht
 
-/-- **Every pair of strictly increasing maps with jointly surjective images is a quasi-shuffle.**
-For strictly increasing maps `f : Fin α.length → Fin k` and `g : Fin β.length → Fin k` whose images
-cover `Fin k`, the parts `∑_(f i = t) α_i + ∑_(g j = t) β_j` are positive and form a composition
-`γ` of `n + m` with `k` parts, and `(f, g)` is a quasi-shuffle of `α` and `β` with weight `γ`. -/
+/-- *Every pair of strictly increasing maps with jointly surjective images is a quasi-shuffle.* For
+strictly increasing maps {lean}`f : Fin α.length → Fin k` and {lean}`g : Fin β.length → Fin k` whose
+images cover {lean}`Fin k`, the parts $`\sum_{f i = t} \alpha_i + \sum_{g j = t} \beta_j` are
+positive and form a composition $`\gamma` of $`n + m` with {lean}`k` parts, and $`(f, g)` is a
+quasi-shuffle of {lean}`α` and {lean}`β` with weight $`\gamma`. -/
 theorem exists_mem_quasiShuffles {α : Composition n} {β : Composition m} {k : ℕ}
     {f : Fin α.length → Fin k} {g : Fin β.length → Fin k} (hf : StrictMono f) (hg : StrictMono g)
     (hfg : ∀ t, t ∈ Set.range f ∨ t ∈ Set.range g) :
@@ -1258,12 +1324,13 @@ theorem exists_mem_quasiShuffles {α : Composition n} {β : Composition m} {k : 
     (Fin.cast_strictMono hγ.symm).comp hg, fun t => ?_⟩⟩
   simp only [hγw, hw, Function.comp_apply, Fin.ext_iff, Fin.val_cast]
 
-/-- **Every pair of strictly increasing maps factors uniquely through a quasi-shuffle.** For
-strictly increasing maps `φ : Fin α.length → σ` and `ψ : Fin β.length → σ` into a linear order,
-there are a unique composition `γ` of `n + m`, strictly increasing map `χ : Fin γ.length → σ` and
-quasi-shuffle `(f, g)` of `α` and `β` with weight `γ` such that `φ = χ ∘ f` and `ψ = χ ∘ g`: the map
-`χ` is the increasing enumeration of the union of the images of `φ` and `ψ`, and `γ_t` is the sum of
-the parts of `α` and of `β` placed at the letter `χ t`. -/
+/-- *Every pair of strictly increasing maps factors uniquely through a quasi-shuffle.* For strictly
+increasing maps {lean}`φ : Fin α.length → σ` and {lean}`ψ : Fin β.length → σ` into a linear order,
+there are a unique composition $`\gamma` of $`n + m`, strictly increasing map
+$`\chi : \operatorname{Fin}(\ell(\gamma)) \to \sigma` and quasi-shuffle $`(f, g)` of {lean}`α` and
+{lean}`β` with weight $`\gamma` such that $`\varphi = \chi \circ f` and $`\psi = \chi \circ g`: the
+map $`\chi` is the increasing enumeration of the union of the images of {lean}`φ` and {lean}`ψ`, and
+$`\gamma_t` is the sum of the parts of {lean}`α` and of {lean}`β` placed at the letter $`\chi t`. -/
 theorem existsUnique_mem_quasiShuffles_comp_eq {σ : Type*} [LinearOrder σ] {α : Composition n}
     {β : Composition m} {φ : Fin α.length → σ} {ψ : Fin β.length → σ} (hφ : StrictMono φ)
     (hψ : StrictMono ψ) :
@@ -1330,9 +1397,10 @@ variable {n : ℕ}
 
 variable {τ : Type*} [LinearOrder τ]
 
-/-- The **descent composition** `ofDescentSet n (descentSet w)` of a word `w : Fin n → τ` is `c`
-exactly when, for adjacent positions `i` and `k = i + 1`, `w` strictly descends from `i` to `k`
-exactly when `i` and `k` lie in different blocks of `c`. -/
+/-- The *descent composition* $`\operatorname{ofDescentSet}(n, \operatorname{descentSet}(w))` of a
+word {lean}`w : Fin n → τ` is {lean}`c` exactly when, for adjacent positions $`i` and $`k = i + 1`,
+{lean}`w` strictly descends from $`i` to $`k` exactly when $`i` and $`k` lie in different blocks of
+{lean}`c`. -/
 theorem ofDescentSet_descentSet_eq_iff {c : Composition n} {w : Fin n → τ} :
     ofDescentSet n (TauCeti.descentSet w) = c ↔
       ∀ i k : Fin n, (k : ℕ) = i + 1 → (w k < w i ↔ c.index i < c.index k) := by
@@ -1344,8 +1412,8 @@ theorem ofDescentSet_descentSet_eq_iff {c : Composition n} {w : Fin n → τ} :
     rw [index_lt_index_iff_castSucc_mem_boundaries _ hik, key hik]
   · rw [key hik, h i k hik, c.index_lt_index_iff_castSucc_mem_boundaries hik]
 
-/-- A composition `β` refines the descent composition of a word `w` exactly when `w` weakly
-increases between adjacent positions in the same block of `β`. -/
+/-- A composition {lean}`β` refines the descent composition of a word {lean}`w` exactly when
+{lean}`w` weakly increases between adjacent positions in the same block of {lean}`β`. -/
 theorem boundaries_ofDescentSet_descentSet_subset_iff {β : Composition n} {w : Fin n → τ} :
     (ofDescentSet n (TauCeti.descentSet w)).boundaries ⊆ β.boundaries ↔
       ∀ t t' : Fin n, (t' : ℕ) = t + 1 → β.index t = β.index t' → w t ≤ w t' := by
@@ -1356,7 +1424,7 @@ theorem boundaries_ofDescentSet_descentSet_subset_iff {β : Composition n} {w : 
     (β.index_mono (Fin.le_def.mpr (by omega))).lt_iff_ne, ← not_lt]
   exact imp_not_comm
 
-/-- A word weakly increases within each block of a composition `β` refining its descent
+/-- A word weakly increases within each block of a composition {lean}`β` refining its descent
 composition, in particular within each block of its descent composition. -/
 theorem apply_le_apply_of_index_eq {β : Composition n} {w : Fin n → τ}
     (hw : (ofDescentSet n (TauCeti.descentSet w)).boundaries ⊆ β.boundaries) {t₁ t₂ : Fin n}
@@ -1374,9 +1442,9 @@ theorem apply_le_apply_of_index_eq {β : Composition n} {w : Fin n → τ}
       le_antisymm (β.index_mono hs₁) (hi ▸ β.index_mono hs₂)
     exact (ih (by omega) his rfl).trans (hadj s t₂ (by dsimp only [s]; omega) (his ▸ hi))
 
-/-- **Every composition is a descent composition**: for every composition `α` of `n` there is a
-permutation of `Fin n` whose descents are the positions at the ends of the blocks of `α`, other than
-the last one. -/
+/-- *Every composition is a descent composition*: for every composition {lean}`α` of {lean}`n` there
+is a permutation of {lean}`Fin n` whose descents are the positions at the ends of the blocks of
+{lean}`α`, other than the last one. -/
 theorem exists_perm_ofDescentSet_descentSet_eq (α : Composition n) :
     ∃ u : Equiv.Perm (Fin n), ofDescentSet n (TauCeti.descentSet u) = α := by
   -- The permutation ranks the positions with the blocks listed from the last one to the first one,

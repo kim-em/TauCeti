@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Combinatorics.Graph.Subgraph
 
+set_option doc.verso true
+
 /-!
 # Unions of compatible multigraphs
 
-This file constructs the union of two compatible `Graph`s. Its vertices and edges are the
+This file constructs the union of two compatible {name}`Graph`s. Its vertices and edges are the
 set-theoretic unions, and an edge is linked exactly when it is linked in either input graph.
 Compatibility is essential: a shared edge must not acquire two different pairs of endpoints.
 The incident-edge, loop, and nonloop incident-edge sets at a vertex are likewise unions of the
@@ -133,8 +135,8 @@ theorem union_le_iff (h : G.Compatible H) : h.union ≤ K ↔ G ≤ K ∧ H ≤ 
 theorem union_comm (h : G.Compatible H) : h.union = h.symm.union := by
   ext <;> simp [Set.union_comm, or_comm]
 
-/-- The union of `G` and `H` is compatible with `K` when all three graphs are pairwise
-compatible. -/
+/-- The union of {lean}`G` and {lean}`H` is compatible with {lean}`K` when all three graphs are
+pairwise compatible. -/
 theorem union_compatible (hGH : G.Compatible H) (hGK : G.Compatible K)
     (hHK : H.Compatible K) : hGH.union.Compatible K := by
   intro e heGH heK x y
@@ -147,8 +149,8 @@ theorem union_compatible (hGH : G.Compatible H) (hGK : G.Compatible K)
     · exact Or.inl ((hGK.isLink_congr heG heK).mpr hxy)
     · exact Or.inr ((hHK.isLink_congr heH heK).mpr hxy)
 
-/-- `G` is compatible with the union of `H` and `K` when all three graphs are pairwise
-compatible. -/
+/-- {lean}`G` is compatible with the union of {lean}`H` and {lean}`K` when all three graphs are
+pairwise compatible. -/
 theorem compatible_union (hGH : G.Compatible H) (hGK : G.Compatible K)
     (hHK : H.Compatible K) : G.Compatible hHK.union :=
   (hHK.union_compatible hGH.symm hGK.symm).symm
@@ -163,7 +165,7 @@ end Compatible
 
 namespace IsSubgraph
 
-/-- The compatible union of two subgraphs of `K` remains a subgraph of `K`. -/
+/-- The compatible union of two subgraphs of {lean}`K` remains a subgraph of {lean}`K`. -/
 theorem union_le (hG : G ≤ K) (hH : H ≤ K) : (Compatible.of_le_le hG hH).union ≤ K :=
   (Compatible.of_le_le hG hH).union_le_iff.mpr ⟨hG, hH⟩
 

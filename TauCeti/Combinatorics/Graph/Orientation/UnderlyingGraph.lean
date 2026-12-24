@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Graph.Simple
 public import TauCeti.Combinatorics.Graph.Orientation.Basic
 public import TauCeti.Combinatorics.Quiver.UnderlyingGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The underlying graph of an orientation
@@ -18,8 +21,8 @@ underlying simple graph.
 
 ## Main results
 
-* `Graph.Orientation.underlyingGraph_hom`: the simple graph underlying an orientation's arrow
-  family is the underlying simple graph of the original multigraph.
+* {forward}`Graph.Orientation.underlyingGraph_hom`: the simple graph underlying an orientation's
+  arrow family is the underlying simple graph of the original multigraph.
 -/
 
 public section

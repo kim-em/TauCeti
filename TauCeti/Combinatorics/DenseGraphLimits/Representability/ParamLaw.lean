@@ -8,55 +8,60 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Representability.Moebius
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Dissociated
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exchangeable graph law of a graph parameter
 
-A graph parameter `f` satisfying the four structural conditions of the Lovász–Szegedy
+A graph parameter $`f` satisfying the four structural conditions of the Lovász–Szegedy
 representability theorem — isomorphism invariance, multiplicativity, normalization and reflection
-positivity — defines a random graph: its level-`n` law gives each graph `H` on `Fin n` the Möbius
-mass `f†(H)`.  The Möbius masses are nonnegative and sum to one at each level, and they are
-consistent along label injections, so these laws form an exchangeable graph law `L_f`.  By Möbius
-inversion its upper masses `P(F ≤ ·)` are the values `f(F)`, and multiplicativity of `f` then says
-exactly that `L_f` is dissociated.
+positivity — defines a random graph: its level-$`n` law gives each graph $`H` on
+{forward_lean}`Fin n` the Möbius mass $`f^\dagger(H)`. The Möbius masses are nonnegative and sum to
+one at each level, and they are consistent along label injections, so these laws form an
+exchangeable graph law $`L_f`. By Möbius inversion its upper masses $`P(F \le \cdot)` are the values
+$`f(F)`, and multiplicativity of $`f` then says exactly that $`L_f` is dissociated.
 
-This is the random object behind the classical proof of representability: a dissociated
-exchangeable graph law is the sampling law of a graphon `W`, whose upper masses are the homomorphism
-densities `t(·, W)`, so `f = t(·, W)`.  No graphon is involved in the construction here.
+This is the random object behind the classical proof of representability: a dissociated exchangeable
+graph law is the sampling law of a graphon $`W`, whose upper masses are the homomorphism densities
+$`t(\cdot, W)`, so $`f = t(\cdot, W)`. No graphon is involved in the construction here.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.paramGraphLaw` — the measure on the graphs on `Fin n` with mass `f†(H)`
-  at each `H`, as a weighted sum of Dirac masses;
-* `TauCeti.DenseGraphLimits.paramExchangeableLaw` — the exchangeable graph law `L_f` with these
-  level measures.
+* {forward}`TauCeti.DenseGraphLimits.paramGraphLaw` — the measure on the graphs on
+  {forward_lean}`Fin n` with mass $`f^\dagger(H)` at each $`H`, as a weighted sum of Dirac masses;
+* {forward}`TauCeti.DenseGraphLimits.paramExchangeableLaw` — the exchangeable graph law $`L_f` with
+  these level measures.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.paramGraphLaw_apply` — the mass of a set of graphs is the sum of the
-  clipped nonnegative Möbius weights of its members;
-* `TauCeti.DenseGraphLimits.isProbabilityMeasure_paramGraphLaw` — each level is a probability
-  measure;
-* `TauCeti.DenseGraphLimits.paramGraphLaw_map_comap` — the levels are consistent along label
-  injections;
-* `TauCeti.DenseGraphLimits.paramExchangeableLaw_upperMass` — the upper masses of `L_f` are the
-  values of `f`;
-* `TauCeti.DenseGraphLimits.isDissociated_paramExchangeableLaw` — `L_f` is dissociated.
+* {forward}`TauCeti.DenseGraphLimits.paramGraphLaw_apply` — the mass of a set of graphs is the sum
+  of the clipped nonnegative Möbius weights of its members;
+* {forward}`TauCeti.DenseGraphLimits.isProbabilityMeasure_paramGraphLaw` — each level is a
+  probability measure;
+* {forward}`TauCeti.DenseGraphLimits.paramGraphLaw_map_comap` — the levels are consistent along
+  label injections;
+* {forward}`TauCeti.DenseGraphLimits.paramExchangeableLaw_upperMass` — the upper masses of $`L_f`
+  are the values of $`f`;
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_paramExchangeableLaw` — $`L_f` is dissociated.
 
 ## Implementation
 
-The weights of `paramGraphLaw` are `ENNReal.ofReal (f†(H))`, so the measure is defined for every
-parameter; the structural conditions enter only through the theorems.  Nonnegativity of `f†`, a
-consequence of isomorphism invariance and reflection positivity, is what makes these weights
-faithful to the real identities of the Möbius calculus, which is why reflection positivity is a
-hypothesis of the consistency theorem even though the underlying identity
-`graphParamMobius_sum_comap` does not need it.
+The weights of {forward (full := TauCeti.DenseGraphLimits.paramGraphLaw)}`paramGraphLaw` are
+{name}`ENNReal.ofReal` of $`f^\dagger(H)`, so the measure is defined for every parameter; the
+structural conditions enter only through the theorems. Nonnegativity of $`f^\dagger`, a consequence
+of isomorphism invariance and reflection positivity, is what makes these weights faithful to the
+real identities of the Möbius calculus, which is why reflection positivity is a hypothesis of the
+consistency theorem even though the underlying identity
+{name (full := TauCeti.DenseGraphLimits.graphParamMobius_sum_comap)}`graphParamMobius_sum_comap`
+does not need it.
 
 ## References
 
-* L. Lovász, B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), 933–957, Section 2 —
-  the random graph with probabilities `f†` in the proof of Theorem 2.2.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), 933–957, Section 2 —
+  the random graph with probabilities $`f^\dagger` in the proof of Theorem 2.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Section 5.3 and Chapter 11.
 -/
 
@@ -68,14 +73,14 @@ open Finset MeasureTheory
 
 namespace TauCeti.DenseGraphLimits
 
-/-- The **level-`n` law of a graph parameter**: the measure on the graphs on `Fin n` with mass
-`f†(H)` at each `H`, clipped at `0`.  For a parameter satisfying the structural conditions it is a
-probability measure (`isProbabilityMeasure_paramGraphLaw`). -/
+/-- The *level-{lean}`n` law of a graph parameter*: the measure on the graphs on {lean}`Fin n` with
+mass $`f^\dagger(H)` at each $`H`, clipped at $`0`. For a parameter satisfying the structural
+conditions it is a probability measure ({forward}`isProbabilityMeasure_paramGraphLaw`). -/
 def paramGraphLaw (f : GraphParam) (n : ℕ) : Measure (SimpleGraph (Fin n)) :=
   ∑ H : SimpleGraph (Fin n), ENNReal.ofReal (graphParamMobius f n H) • Measure.dirac H
 
 open Classical in
-/-- The mass of a set of graphs under `paramGraphLaw` is the sum of the clipped nonnegative
+/-- The mass of a set of graphs under {name}`paramGraphLaw` is the sum of the clipped nonnegative
 Möbius weights of its members. -/
 theorem paramGraphLaw_apply (f : GraphParam) (n : ℕ) (s : Set (SimpleGraph (Fin n))) :
     paramGraphLaw f n s =
@@ -83,7 +88,8 @@ theorem paramGraphLaw_apply (f : GraphParam) (n : ℕ) (s : Set (SimpleGraph (Fi
   simp [paramGraphLaw, Measure.dirac_apply' _ (MeasurableSet.of_discrete (s := s)),
     Set.indicator_apply, sum_filter]
 
-/-- The mass of a single graph under `paramGraphLaw` is its clipped nonnegative Möbius weight. -/
+/-- The mass of a single graph under {name}`paramGraphLaw` is its clipped nonnegative Möbius weight.
+-/
 @[simp]
 theorem paramGraphLaw_singleton (f : GraphParam) (n : ℕ) (H : SimpleGraph (Fin n)) :
     paramGraphLaw f n {H} = ENNReal.ofReal (graphParamMobius f n H) := by
@@ -102,9 +108,9 @@ theorem isProbabilityMeasure_paramGraphLaw (f : GraphParam) (hiso : IsIsoInvaria
     fun H _ => graphParamMobius_nonneg f hiso hrp n H]
   simp [graphParamMobius_sum_eq_one f hmul hnorm n]
 
-/-- **Consistency of the level laws.** For a parameter satisfying the structural conditions,
-restricting the level-`n` law along a label injection `e : Fin k ↪ Fin n` gives the level-`k`
-law. -/
+/-- *Consistency of the level laws.* For a parameter satisfying the structural conditions,
+restricting the level-{lean}`n` law along a label injection {lean}`e : Fin k ↪ Fin n` gives the
+level-{lean}`k` law. -/
 theorem paramGraphLaw_map_comap (f : GraphParam) (hiso : IsIsoInvariant f)
     (hmul : IsMultiplicative f) (hnorm : IsNormalized f) (hrp : IsReflectionPositive f)
     {k n : ℕ} (e : Fin k ↪ Fin n) :
@@ -116,22 +122,23 @@ theorem paramGraphLaw_map_comap (f : GraphParam) (hiso : IsIsoInvariant f)
     ENNReal.ofReal_sum_of_nonneg fun H _ => graphParamMobius_nonneg f hiso hrp n H]
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
 
-/-- The **exchangeable graph law `L_f`** of a parameter satisfying the structural conditions: its
-level-`n` marginal gives each graph `H` on `Fin n` the Möbius mass `f†(H)`. -/
+/-- The *exchangeable graph law $`L_f`* of a parameter satisfying the structural conditions: its
+level-$`n` marginal gives each graph $`H` on {forward_lean}`Fin n` the Möbius mass $`f^\dagger(H)`.
+-/
 def paramExchangeableLaw (f : GraphParam) (hiso : IsIsoInvariant f) (hmul : IsMultiplicative f)
     (hnorm : IsNormalized f) (hrp : IsReflectionPositive f) : ExchangeableGraphLaw where
   law := paramGraphLaw f
   prob := isProbabilityMeasure_paramGraphLaw f hiso hmul hnorm hrp
   consistent := paramGraphLaw_map_comap f hiso hmul hnorm hrp
 
-/-- The marginals of `L_f` are the level laws `paramGraphLaw f`. -/
+/-- The marginals of $`L_f` are the level laws {lean}`paramGraphLaw f`. -/
 @[simp]
 theorem paramExchangeableLaw_law (f : GraphParam) (hiso : IsIsoInvariant f)
     (hmul : IsMultiplicative f) (hnorm : IsNormalized f) (hrp : IsReflectionPositive f) (n : ℕ) :
     (paramExchangeableLaw f hiso hmul hnorm hrp).law n = paramGraphLaw f n := (rfl)
 
-/-- **The upper masses of `L_f` are the values of `f`.**  By Möbius inversion, the probability
-that the level-`k` sample contains `F` is `∑_{G ≥ F} f†(G) = f(F)`. -/
+/-- *The upper masses of $`L_f` are the values of {lean}`f`.*  By Möbius inversion, the probability
+that the level-{lean}`k` sample contains {lean}`F` is $`\sum_{G \ge F} f^\dagger(G) = f(F)`. -/
 @[simp]
 theorem paramExchangeableLaw_upperMass (f : GraphParam) (hiso : IsIsoInvariant f)
     (hmul : IsMultiplicative f) (hnorm : IsNormalized f) (hrp : IsReflectionPositive f)
@@ -142,7 +149,7 @@ theorem paramExchangeableLaw_upperMass (f : GraphParam) (hiso : IsIsoInvariant f
   rw [paramExchangeableLaw_law, paramGraphLaw_singleton,
     ENNReal.toReal_ofReal (graphParamMobius_nonneg f hiso hrp k G)]
 
-/-- **`L_f` is dissociated.**  Its upper masses are the values of `f`, which are multiplicative
+/-- *$`L_f` is dissociated.*  Its upper masses are the values of {lean}`f`, which are multiplicative
 over disjoint unions. -/
 theorem isDissociated_paramExchangeableLaw (f : GraphParam) (hiso : IsIsoInvariant f)
     (hmul : IsMultiplicative f) (hnorm : IsNormalized f) (hrp : IsReflectionPositive f) :

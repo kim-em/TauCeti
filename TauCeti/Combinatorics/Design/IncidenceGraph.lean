@@ -11,56 +11,61 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 public import TauCeti.Data.Matrix.SupportGraph
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Charpoly.CyclicBlock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incidence graph of a design and its spectrum
 
-The incidence graph of a relation `inc : P → L → Prop` (`TauCeti.Design.incidenceGraph`) is the
-bipartite graph on `P ⊕ L` in which a point and a block are adjacent when they are incident. Its
-adjacency matrix is `[[0, N], [Nᵀ, 0]]`, for `N` the incidence matrix, and its square is
-`diag(N Nᵀ, Nᵀ N)`.
+The incidence graph of a relation $`\operatorname{inc} : P \to L \to \operatorname{Prop}`
+({forward}`TauCeti.Design.incidenceGraph`) is the bipartite graph on $`P \oplus L` in which a point
+and a block are adjacent when they are incident. Its adjacency matrix is $`[[0, N], [N^T, 0]]`, for
+$`N` the incidence matrix, and its square is $`\operatorname{diag}(N(N^T), N^T(N))`.
 
-For a `2`-`(v, k, ℓ)` design with replication number `r`, the Gram identity
-`N Nᵀ = (r - ℓ) I + ℓ J` gives the characteristic polynomial
-`(X - r k) (X - (r - ℓ))^(v - 1)` of `N Nᵀ`. A symmetric design has `r = k` and as many points as
-blocks, and since `A` exchanges the points and the blocks, the cyclic block
-identity gives `χ_A(X) = χ_{N Nᵀ}(X²)`: the incidence graph of a symmetric `2`-`(v, k, ℓ)` design
-has spectrum `k¹ (-k)¹ (√(k - ℓ))^(v - 1) (-√(k - ℓ))^(v - 1)`.
+For a $`2`-$`(v, k, \mathcal{l})` design with replication number $`r`, the Gram identity
+$`N N^T = (r - \mathcal{l}) I + \mathcal{l} J` gives the characteristic polynomial
+$`(X - r k) (X - (r - \mathcal{l}))^{v - 1}` of $`N N^T`. A symmetric design has $`r = k` and as
+many points as blocks, and since $`A` exchanges the points and the blocks, the cyclic block identity
+gives $`\chi_A(X) = \chi_{N N^T}(X^2)`: the incidence graph of a symmetric
+$`2`-$`(v, k, \mathcal{l})` design has spectrum
+$`k^1 (-k)^1 (\sqrt{k - \mathcal{l}})^{v - 1} (-\sqrt{k - \mathcal{l}})^{v - 1}`.
 
 ## Main definitions
 
-* `TauCeti.Design.incidenceGraph`: the incidence graph of `inc` on `P ⊕ L`.
+* {forward}`TauCeti.Design.incidenceGraph`: the incidence graph of $`\operatorname{inc}` on
+  $`P \oplus L`.
 
 ## Main results
 
-* `TauCeti.Design.supportGraph_incMatrix`: the incidence graph is the support graph of the
+* {forward}`TauCeti.Design.supportGraph_incMatrix`: the incidence graph is the support graph of the
   incidence matrix over any nontrivial coefficients.
-* `TauCeti.Design.isBipartite_incidenceGraph`: the incidence graph is bipartite.
-* `TauCeti.Design.incidenceGraphFlipIso`: the incidence graph of the dual relation `flip inc` is
-  isomorphic to that of `inc`.
-* `TauCeti.Design.IsTwoDesign.dist_incidenceGraph_inl_inl`: two distinct points of a `2`-design
-  are at distance `2`.
-* `TauCeti.Design.IsTwoDesign.dist_incidenceGraph_inl_inr`: a point and a block not through it are
-  at distance `3`.
-* `TauCeti.Design.IsSymmetricDesign.dist_incidenceGraph_inr_inr`: two distinct blocks of a
-  symmetric design are at distance `2`.
-* `TauCeti.Design.IsTwoDesign.connected_incidenceGraph`: the incidence graph of a `2`-design is
-  connected.
-* `TauCeti.Design.adjMatrix_incidenceGraph`: its adjacency matrix is `[[0, N], [Nᵀ, 0]]`.
-* `TauCeti.Design.IsSymmetricDesign.charpoly_adjMatrix_incidenceGraph`: the characteristic
-  polynomial `(X² - k²) (X² - (k - ℓ))^(v - 1)` of the incidence graph of a symmetric design,
-  over any commutative ring.
-* `TauCeti.Design.IsSymmetricDesign.adjSpectrum_incidenceGraph`: its adjacency spectrum
-  `k¹ (-k)¹ (√(k - ℓ))^(v - 1) (-√(k - ℓ))^(v - 1)`.
+* {forward}`TauCeti.Design.isBipartite_incidenceGraph`: the incidence graph is bipartite.
+* {forward}`TauCeti.Design.incidenceGraphFlipIso`: the incidence graph of the dual relation
+  {name}`flip` $`\operatorname{inc}` is isomorphic to that of $`\operatorname{inc}`.
+* {forward}`TauCeti.Design.IsTwoDesign.dist_incidenceGraph_inl_inl`: two distinct points of a
+  $`2`-design are at distance $`2`.
+* {forward}`TauCeti.Design.IsTwoDesign.dist_incidenceGraph_inl_inr`: a point and a block not through
+  it are at distance $`3`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.dist_incidenceGraph_inr_inr`: two distinct blocks of a
+  symmetric design are at distance $`2`.
+* {forward}`TauCeti.Design.IsTwoDesign.connected_incidenceGraph`: the incidence graph of a
+  $`2`-design is connected.
+* {forward}`TauCeti.Design.adjMatrix_incidenceGraph`: its adjacency matrix is $`[[0, N], [N^T, 0]]`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.charpoly_adjMatrix_incidenceGraph`: the characteristic
+  polynomial $`(X^2 - k^2) (X^2 - (k - \mathcal{l}))^{v - 1}` of the incidence graph of a symmetric
+  design, over any commutative ring.
+* {forward}`TauCeti.Design.IsSymmetricDesign.adjSpectrum_incidenceGraph`: its adjacency spectrum
+  $`k^1 (-k)^1 (\sqrt{k - \mathcal{l}})^{v - 1} (-\sqrt{k - \mathcal{l}})^{v - 1}`.
 
 ## References
 
-* B. Nica, *A Brief Introduction to Spectral Graph Theory*, EMS Textbooks in Mathematics,
+* B. Nica, _A Brief Introduction to Spectral Graph Theory_, EMS Textbooks in Mathematics,
   European Mathematical Society, 2018, Theorem 8.18, p. 80.
 
-The definition of `incidenceGraph` and its decidability instance are adapted from B. Braams,
-`lean-ASGT`, `ASGT/StronglyRegularGraphsAndDesigns/Design.lean`
-(<https://github.com/bjbraams/lean-ASGT>).
+The definition of {forward (full := TauCeti.Design.incidenceGraph)}`incidenceGraph` and its
+decidability instance are adapted from B. Braams, lean-ASGT, file
+ASGT/StronglyRegularGraphsAndDesigns/Design.lean ({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -74,8 +79,8 @@ variable {P L : Type*} {inc : P → L → Prop} {v k ℓ : ℕ}
 /-! ### The incidence graph -/
 
 variable (inc) in
-/-- The incidence graph of `inc`: the bipartite graph on `P ⊕ L` in which `p` and `l` are
-adjacent when they are incident. -/
+/-- The incidence graph of {lean}`inc`: the bipartite graph on $`P \oplus L` in which $`p` and $`l`
+are adjacent when they are incident. -/
 def incidenceGraph : SimpleGraph (P ⊕ L) where
   Adj x y := Sum.elim (fun p ↦ Sum.elim (fun _ ↦ False) (inc p))
     (fun l ↦ Sum.elim (fun p ↦ inc p l) (fun _ ↦ False)) x y
@@ -111,17 +116,17 @@ theorem incidenceGraph_not_adj_inr_inr (l m : L) : ¬(incidenceGraph inc).Adj (.
   id
 
 variable (inc) in
-/-- The incidence graph of the dual relation `flip inc` is isomorphic to the incidence graph of
-`inc`, by exchanging the two sides. -/
+/-- The incidence graph of the dual relation {lean}`flip inc` is isomorphic to the incidence graph
+of {lean}`inc`, by exchanging the two sides. -/
 def incidenceGraphFlipIso : incidenceGraph (flip inc) ≃g incidenceGraph inc where
   toEquiv := Equiv.sumComm L P
   map_rel_iff' := by rintro (l | p) (m | q) <;> exact Iff.rfl
 
-/-- The isomorphism `incidenceGraphFlipIso` sends a dual point to the original block. -/
+/-- The isomorphism {name}`incidenceGraphFlipIso` sends a dual point to the original block. -/
 @[simp]
 theorem incidenceGraphFlipIso_inl (l : L) : incidenceGraphFlipIso inc (.inl l) = .inr l := (rfl)
 
-/-- The isomorphism `incidenceGraphFlipIso` sends a dual block to the original point. -/
+/-- The isomorphism {name}`incidenceGraphFlipIso` sends a dual block to the original point. -/
 @[simp]
 theorem incidenceGraphFlipIso_inr (p : P) : incidenceGraphFlipIso inc (.inr p) = .inl p := (rfl)
 
@@ -132,7 +137,7 @@ theorem incidenceGraphFlipIso_symm :
 
 variable (inc) in
 /-- The incidence graph is the support graph of the incidence matrix, over any coefficients in
-which `1 ≠ 0`. -/
+which $`1 \ne 0`. -/
 @[simp]
 theorem supportGraph_incMatrix (R : Type*) [Zero R] [One R] [NeZero (1 : R)] [DecidableRel inc] :
     (incMatrix R inc).supportGraph = incidenceGraph inc := by
@@ -145,7 +150,7 @@ theorem isBipartite_incidenceGraph : (incidenceGraph inc).IsBipartite :=
     rintro (p | l) (q | m) h <;> simp_all
 
 variable (inc) in
-/-- The adjacency matrix of the incidence graph is `[[0, N], [Nᵀ, 0]]`, for `N` the incidence
+/-- The adjacency matrix of the incidence graph is $`[[0, N], [N^T, 0]]`, for $`N` the incidence
 matrix. -/
 theorem adjMatrix_incidenceGraph [DecidableRel inc] (R : Type*) [Zero R] [One R] :
     (incidenceGraph inc).adjMatrix R = fromBlocks 0 (incMatrix R inc) (incMatrix R inc)ᵀ 0 := by
@@ -156,7 +161,7 @@ theorem adjMatrix_incidenceGraph [DecidableRel inc] (R : Type*) [Zero R] [One R]
 section
 open SimpleGraph
 
-/-- In the incidence graph of a `2`-design, two distinct points are at distance `2`. -/
+/-- In the incidence graph of a $`2`-design, two distinct points are at distance $`2`. -/
 theorem IsTwoDesign.dist_incidenceGraph_inl_inl (h : IsTwoDesign inc v k ℓ) {p q : P}
     (hpq : p ≠ q) : (incidenceGraph inc).dist (.inl p) (.inl q) = 2 := by
   obtain ⟨l, hp, hq⟩ := h.exists_inc_inc p q
@@ -165,8 +170,8 @@ theorem IsTwoDesign.dist_incidenceGraph_inl_inl (h : IsTwoDesign inc v k ℓ) {p
       ⟨.inr l, by simp [mem_commonNeighbors, hp, hq]⟩⟩
   simp [SimpleGraph.dist, hd]
 
-/-- In the incidence graph of a `2`-design, a point and a block not through it are at
-distance `3`. -/
+/-- In the incidence graph of a $`2`-design, a point and a block not through it are at
+distance $`3`. -/
 theorem IsTwoDesign.dist_incidenceGraph_inl_inr (h : IsTwoDesign inc v k ℓ) {p : P} {l : L}
     (hpl : ¬inc p l) : (incidenceGraph inc).dist (.inl p) (.inr l) = 3 := by
   obtain ⟨q, hq⟩ := h.exists_inc l
@@ -182,7 +187,7 @@ theorem IsTwoDesign.dist_incidenceGraph_inl_inr (h : IsTwoDesign inc v k ℓ) {p
   have : 2 < (incidenceGraph inc).dist (.inl p) (.inr l) := by exact_mod_cast hlt
   omega
 
-/-- In the incidence graph of a symmetric design, two distinct blocks are at distance `2`. -/
+/-- In the incidence graph of a symmetric design, two distinct blocks are at distance $`2`. -/
 theorem IsSymmetricDesign.dist_incidenceGraph_inr_inr (h : IsSymmetricDesign inc v k ℓ)
     {l m : L} (hlm : l ≠ m) : (incidenceGraph inc).dist (.inr l) (.inr m) = 2 := by
   have he := (incidenceGraphFlipIso inc).dist_eq (.inl l) (.inl m)
@@ -190,7 +195,7 @@ theorem IsSymmetricDesign.dist_incidenceGraph_inr_inr (h : IsSymmetricDesign inc
   rw [he]
   exact h.flip.toIsTwoDesign.dist_incidenceGraph_inl_inl hlm
 
-/-- The incidence graph of a `2`-design is connected. -/
+/-- The incidence graph of a $`2`-design is connected. -/
 theorem IsTwoDesign.connected_incidenceGraph (h : IsTwoDesign inc v k ℓ) :
     (incidenceGraph inc).Connected := by
   have := h.nontrivial_points
@@ -208,8 +213,9 @@ end
 
 /-! ### Characteristic polynomials -/
 
-/-- **The characteristic polynomial of the incidence graph** of a symmetric `2`-`(v, k, ℓ)` design
-is `(X² - k²) (X² - (k - ℓ))^(v - 1)`, over any commutative ring. -/
+/-- *The characteristic polynomial of the incidence graph* of a symmetric
+$`2`-$`(v, k, \mathcal{l})` design is $`(X^2 - k^2) (X^2 - (k - \mathcal{l}))^{v - 1}`, over any
+commutative ring. -/
 theorem IsSymmetricDesign.charpoly_adjMatrix_incidenceGraph [Fintype P] [Fintype L]
     [DecidableEq P] [DecidableEq L] [DecidableRel inc] (R : Type*) [CommRing R]
     (h : IsSymmetricDesign inc v k ℓ) :
@@ -232,8 +238,8 @@ theorem IsSymmetricDesign.charpoly_adjMatrix_incidenceGraph [Fintype P] [Fintype
   rw [adjMatrix_incidenceGraph, (isRegular_X_pow _).left.eq_iff.mp hA]
   simp [q]
 
-/-- **The spectrum of the incidence graph** of a symmetric `2`-`(v, k, ℓ)` design: `±k` once
-each and `±√(k - ℓ)` each `v - 1` times. -/
+/-- *The spectrum of the incidence graph* of a symmetric $`2`-$`(v, k, \mathcal{l})` design:
+$`\pm k` once each and $`\pm\sqrt{k - \mathcal{l}}` each $`v - 1` times. -/
 theorem IsSymmetricDesign.adjSpectrum_incidenceGraph [Fintype P] [Fintype L] [DecidableEq P]
     [DecidableEq L] [DecidableRel inc] (h : IsSymmetricDesign inc v k ℓ) :
     (incidenceGraph inc).adjSpectrum = (k : ℝ) ::ₘ (-(k : ℝ)) ::ₘ

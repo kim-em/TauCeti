@@ -11,6 +11,9 @@ import TauCeti.Combinatorics.DenseGraphLimits.Graphon.OfMatrix
 import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 import TauCeti.MeasureTheory.OptimalTransport.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangle inequality for graphon cut distance
@@ -32,22 +35,23 @@ strict graphons on a fixed probability carrier with the cut-distance pseudometri
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.cutDist_triangle` proves the triangle inequality on arbitrary
+* {forward}`TauCeti.DenseGraphLimits.cutDist_triangle` proves the triangle inequality on arbitrary
   probability carriers.
-* `TauCeti.DenseGraphLimits.cutDist_congr_left` and
-  `TauCeti.DenseGraphLimits.cutDist_congr_right` say that graphons at cut distance zero have the
-  same cut distance to every graphon.
-* `TauCeti.DenseGraphLimits.cutDist_comap_right` states that reading the right-hand graphon along
-  a measure-preserving map leaves the cut distance unchanged.
-* `TauCeti.DenseGraphLimits.Graphon.instPseudoMetricSpace` is the cut-distance pseudometric on
-  strict graphons over one carrier, and
-  `TauCeti.DenseGraphLimits.Graphon.dist_eq_cutDist` identifies its distance with `cutDist`.
+* {forward}`TauCeti.DenseGraphLimits.cutDist_congr_left` and
+  {forward}`TauCeti.DenseGraphLimits.cutDist_congr_right` say that graphons at cut distance zero
+  have the same cut distance to every graphon.
+* {forward}`TauCeti.DenseGraphLimits.cutDist_comap_right` states that reading the right-hand graphon
+  along a measure-preserving map leaves the cut distance unchanged.
+* {forward}`TauCeti.DenseGraphLimits.Graphon.instPseudoMetricSpace` is the cut-distance pseudometric
+  on strict graphons over one carrier, and
+  {forward}`TauCeti.DenseGraphLimits.Graphon.dist_eq_cutDist` identifies its distance with
+  {name}`TauCeti.DenseGraphLimits.cutDist`.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 6.5.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Section 8.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Section 8.2.
 -/
 
 public section
@@ -67,9 +71,9 @@ variable [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂] [IsProbabilit
 
 /-- Pulling the three overlaid differences to a joint law makes the outer difference telescope.
 
-Here `gamma` has `pi12` as its `(Omega1, Omega2)` marginal and `pi23` as its
-`(Omega2, Omega3)` marginal.  Its outer marginal is therefore a coupling of `mu1` and `mu3`, and
-the cut norm along that coupling is at most the sum of the two input cut norms. -/
+Here $`\gamma` has $`\pi_{12}` as its $`(\Omega_1, \Omega_2)` marginal and $`\pi_{23}` as its
+$`(\Omega_2, \Omega_3)` marginal. Its outer marginal is therefore a coupling of $`\mu_1` and
+$`\mu_3`, and the cut norm along that coupling is at most the sum of the two input cut norms. -/
 private theorem exists_isCoupling_cutNorm_overlayDiff_le_of_glue
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) (X : Graphon Ω₃ μ₃)
     {π₁₂ : Measure (Ω₁ × Ω₂)} {π₂₃ : Measure (Ω₂ × Ω₃)}
@@ -125,8 +129,8 @@ private theorem exists_isCoupling_cutNorm_overlayDiff_le_of_glue
 /-- The coupling cut distance satisfies the triangle inequality when the intermediate carrier is
 countable and has measurable singletons.
 
-This is the case of `cutDist_triangle` that an arbitrary middle graphon is reduced to, by replacing
-it with a finite step graphon. -/
+This is the case of {forward}`cutDist_triangle` that an arbitrary middle graphon is reduced to, by
+replacing it with a finite step graphon. -/
 private theorem cutDist_triangle_of_countable_middle [Countable Ω₂]
     [MeasurableSingletonClass Ω₂] (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂)
     (X : Graphon Ω₃ μ₃) : cutDist U X ≤ cutDist U W + cutDist W X := by
@@ -201,28 +205,32 @@ theorem cutDist_triangle (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) (X 
   dsimp only [W'] at htransfer
   nlinarith
 
-/-- **The cut distance factors through vanishing cut distance in its left argument**: two graphons
-at cut distance zero, on arbitrary probability carriers, are at the same cut distance from every
-graphon. This is the zero-distance analogue of `cutDist_congr_ae_left`. -/
+/-- *The cut distance factors through vanishing cut distance in its left argument*: two graphons at
+cut distance zero, on arbitrary probability carriers, are at the same cut distance from every
+graphon. This is the zero-distance analogue of
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.AEEqFun.Basic")}`TauCeti.DenseGraphLimits.cutDist_congr_ae_left`.
+-/
 theorem cutDist_congr_left {U : Graphon Ω₁ μ₁} {U' : Graphon Ω₂ μ₂} (h : cutDist U U' = 0)
     (W : Graphon Ω₃ μ₃) : cutDist U W = cutDist U' W := by
   refine le_antisymm ?_ ?_
   · simpa [h] using cutDist_triangle U U' W
   · simpa [cutDist_comm U' U, h] using cutDist_triangle U' U W
 
-/-- **The cut distance factors through vanishing cut distance in its right argument**: every graphon
+/-- *The cut distance factors through vanishing cut distance in its right argument*: every graphon
 is at the same cut distance from two graphons at cut distance zero, on arbitrary probability
-carriers. This is the zero-distance analogue of `cutDist_congr_ae_right`. -/
+carriers. This is the zero-distance analogue of
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.AEEqFun.Basic")}`TauCeti.DenseGraphLimits.cutDist_congr_ae_right`.
+-/
 theorem cutDist_congr_right {W : Graphon Ω₂ μ₂} {W' : Graphon Ω₃ μ₃} (h : cutDist W W' = 0)
     (U : Graphon Ω₁ μ₁) : cutDist U W = cutDist U W' := by
   rw [cutDist_comm U W, cutDist_comm U W', cutDist_congr_left h U]
 
-/-- Reading the right-hand graphon along a measure-preserving map `f : Ω₂' → Ω₂` leaves the cut
-distance unchanged: `cutDist U (W.comap f hf.measurable μ₂') = cutDist U W`.
+/-- Reading the right-hand graphon along a measure-preserving map $`f : \Omega_2' \to \Omega_2`
+leaves the cut distance unchanged: {lean}`cutDist U (W.comap f hf.measurable μ₂') = cutDist U W`.
 
-Together with `cutDist_comm` this says that the cut distance only depends on a graphon through its
-measure-preserving pullbacks, on arbitrary probability carriers; the inequality `≥` alone is
-`cutDist_le_cutDist_comap_right`, and needs no triangle inequality. -/
+Together with {name}`cutDist_comm` this says that the cut distance only depends on a graphon through
+its measure-preserving pullbacks, on arbitrary probability carriers; the inequality $`\ge` alone is
+{name}`cutDist_le_cutDist_comap_right`, and needs no triangle inequality. -/
 theorem cutDist_comap_right {Ω₂' : Type*} [MeasurableSpace Ω₂'] {μ₂' : Measure Ω₂'}
     [IsProbabilityMeasure μ₂'] (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) {f : Ω₂' → Ω₂}
     (hf : MeasurePreserving f μ₂' μ₂) :
@@ -241,7 +249,7 @@ theorem cutDist_comap_right {Ω₂' : Type*} [MeasurableSpace Ω₂'] {μ₂' : 
 /-- The coupling cut distance gives strict graphons on one probability carrier a pseudometric.
 
 Distinct strict representatives can have distance zero, for example after a measure-preserving
-rearrangement, so this is intentionally not a `MetricSpace`. -/
+rearrangement, so this is intentionally not a {name}`MetricSpace`. -/
 instance Graphon.instPseudoMetricSpace {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] : PseudoMetricSpace (Graphon Ω μ) where
   dist := cutDist

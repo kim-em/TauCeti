@@ -8,36 +8,42 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Infinite
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Basic
 import TauCeti.Combinatorics.DenseGraphLimits.Sampling.AlmostSure.Marginals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure convergence of sampled homomorphism densities
 
-Sample the infinite `W`-random graph once, from the joint sampling law `infiniteSampleLaw W`, and
-read off its growing windows on the labels below `n`; each window has the law `G(n, W)`. This file
-shows that, almost surely, the homomorphism densities of the windows converge to those of `W`:
-for a fixed finite graph `F`, and simultaneously for every finite graph on `Fin k` and every `k`.
+Sample the infinite $`W`-random graph once, from the joint sampling law
+$`\operatorname{infiniteSampleLaw}(W)`, and read off its growing windows on the labels below $`n`;
+each window has the law $`G(n, W)`. This file shows that, almost surely, the homomorphism densities
+of the windows converge to those of $`W`: for a fixed finite graph $`F`, and simultaneously for
+every finite graph on {forward_lean}`Fin k` and every $`k`.
 
-The last form is phrased with the step graphons `finiteGraphGraphon` of the windows, which are
+The last form is phrased with the step graphons
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`finiteGraphGraphon` of the windows, which are
 graphons on the unit interval: almost surely every homomorphism density of the windows' step
-graphons converges to the corresponding density of `W`. Combined with the equivalence between
+graphons converges to the corresponding density of $`W`. Combined with the equivalence between
 convergence of all homomorphism densities and convergence in cut distance, this is what yields
-almost-sure convergence of the windows to `W` in cut distance.
+almost-sure convergence of the windows to $`W` in cut distance.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.tendsto_homDensityFin_infiniteSampleLaw_ae` — for a fixed finite graph
-  `F`, the homomorphism densities of the windows converge to `t(F, W)` almost surely.
-* `TauCeti.DenseGraphLimits.tendsto_homDensityFin_infiniteSampleLaw_ae_forall` — almost surely this
-  holds for every graph on `Fin k`, simultaneously for all `k`.
-* `TauCeti.DenseGraphLimits.tendsto_homDensity_finiteGraphGraphon_infiniteSampleLaw_ae_forall` —
-  the same statement for the step graphons of the windows.
+* {forward}`TauCeti.DenseGraphLimits.tendsto_homDensityFin_infiniteSampleLaw_ae` — for a fixed
+  finite graph $`F`, the homomorphism densities of the windows converge to $`t(F, W)` almost surely.
+* {forward}`TauCeti.DenseGraphLimits.tendsto_homDensityFin_infiniteSampleLaw_ae_forall` — almost
+  surely this holds for every graph on {forward_lean}`Fin k`, simultaneously for all $`k`.
+* {forward}`TauCeti.DenseGraphLimits.tendsto_homDensity_finiteGraphGraphon_infiniteSampleLaw_ae_forall`
+  — the same statement for the step graphons of the windows.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §10.1.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/AlmostSureSampling.lean`, whose
-  proof route is adapted here.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §10.1.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/AlmostSureSampling.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/AlmostSureSampling.lean),
+  whose proof route is adapted here.
 -/
 
 public section
@@ -54,11 +60,11 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- **Almost-sure convergence of a sampled homomorphism density.** For a fixed finite graph `F`,
-almost every infinite `W`-random graph `G` has windows whose homomorphism densities converge to
-the graphon density:
+/-- *Almost-sure convergence of a sampled homomorphism density.* For a fixed finite graph {lean}`F`,
+almost every infinite {lean}`W`-random graph $`G` has windows whose homomorphism densities converge
+to the graphon density:
 
-`t(F, G[{0, …, n - 1}]) → t(F, W)` as `n → ∞`. -/
+$`t(F, G[\{0, \ldots, n - 1\}]) \to t(F, W)` as $`n \to \infty`. -/
 theorem tendsto_homDensityFin_infiniteSampleLaw_ae (W : Graphon Ω μ) {V : Type*} [Fintype V]
     (F : SimpleGraph V) [DecidableRel F.Adj] :
     ∀ᵐ G ∂infiniteSampleLaw W,
@@ -67,9 +73,9 @@ theorem tendsto_homDensityFin_infiniteSampleLaw_ae (W : Graphon Ω μ) {V : Type
   SimpleGraph.ae_tendsto_homDensityFin_of_hasLaw_sampleGraph F W fun n ↦
     ⟨(SimpleGraph.measurable_restrictFin n).aemeasurable, infiniteSampleLaw_map_restrictFin W n⟩
 
-/-- **Almost-sure convergence of all sampled homomorphism densities.** Almost every infinite
-`W`-random graph `G` has windows whose homomorphism densities converge to those of `W`, for every
-finite graph on `Fin k` and every `k` at once. -/
+/-- *Almost-sure convergence of all sampled homomorphism densities.* Almost every infinite
+{lean}`W`-random graph $`G` has windows whose homomorphism densities converge to those of {lean}`W`,
+for every finite graph on {forward_lean}`Fin k` and every $`k` at once. -/
 theorem tendsto_homDensityFin_infiniteSampleLaw_ae_forall (W : Graphon Ω μ) :
     ∀ᵐ G ∂infiniteSampleLaw W, ∀ (k : ℕ) (F : SimpleGraph (Fin k)) [DecidableRel F.Adj],
       Tendsto (fun n => homDensityFin F (G.restrictFin n)) atTop (𝓝 (homDensity F W)) := by
@@ -81,10 +87,11 @@ theorem tendsto_homDensityFin_infiniteSampleLaw_ae_forall (W : Graphon Ω μ) :
   filter_upwards [h] with G hG k F _
   convert hG k F
 
-/-- **Almost-sure convergence of the sampled step graphons' homomorphism densities.** Almost every
-infinite `W`-random graph `G` has windows `G[{0, …, n}]` whose step graphons on the unit interval
-satisfy `t(F, W_{G[{0, …, n}]}) → t(F, W)` for every finite graph `F` on `Fin k` and every `k`
-at once. The window has `n + 1` vertices, so the step graphon is defined for every `n`. -/
+/-- *Almost-sure convergence of the sampled step graphons' homomorphism densities.* Almost every
+infinite {lean}`W`-random graph $`G` has windows $`G[\{0, \ldots, n\}]` whose step graphons on the
+unit interval satisfy $`t(F, W_{G[\{0, \ldots, n\}]}) \to t(F, W)` for every finite graph $`F` on
+{forward_lean}`Fin k` and every $`k` at once. The window has $`n + 1` vertices, so the step graphon
+is defined for every $`n`. -/
 theorem tendsto_homDensity_finiteGraphGraphon_infiniteSampleLaw_ae_forall (W : Graphon Ω μ) :
     ∀ᵐ G ∂infiniteSampleLaw W, ∀ (k : ℕ) (F : SimpleGraph (Fin k)) [DecidableRel F.Adj],
       Tendsto (fun n => homDensity F (finiteGraphGraphon (G.restrictFin (n + 1)))) atTop

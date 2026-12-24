@@ -6,35 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Serre.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of Serre graphs
 
-An isomorphism of Serre graphs is a pair of bijections, of the vertices and of the darts,
-commuting with the source and reversal maps. Unlike a morphism it can be inverted, so it transports
-every notion defined from the incidence structure in both directions: the geometric edges
-(`SerreGraph.Iso.geomEdgeEquiv`), the targets of darts, and connectedness
-(`SerreGraph.Iso.connected_iff`).
+An isomorphism of Serre graphs is a pair of bijections, of the vertices and of the darts, commuting
+with the source and reversal maps. Unlike a morphism it can be inverted, so it transports every
+notion defined from the incidence structure in both directions: the geometric edges
+({forward (full := TauCeti.SerreGraph.Iso.geomEdgeEquiv)}`SerreGraph.Iso.geomEdgeEquiv`), the
+targets of darts, and connectedness
+({forward (full := TauCeti.SerreGraph.Iso.connected_iff)}`SerreGraph.Iso.connected_iff`).
 
 Isomorphisms between two different graphs are what compares, for instance, the link of a vertex of
 a polygonal complex with the link of the corresponding vertex of an isomorphic complex.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.Iso`: isomorphisms of Serre graphs, with `SerreGraph.Iso.refl`,
-  `SerreGraph.Iso.symm` and `SerreGraph.Iso.trans`, which satisfy the groupoid laws
-  (`SerreGraph.Iso.trans_assoc`, `SerreGraph.Iso.refl_trans`, `SerreGraph.Iso.trans_refl`,
-  `SerreGraph.Iso.symm_trans_self`, `SerreGraph.Iso.self_trans_symm`).
-* `TauCeti.SerreGraph.Iso.toHom`: the underlying morphism, and conversely
-  `TauCeti.SerreGraph.Hom.toIso`: a morphism bijective on vertices and darts as an isomorphism.
-* `TauCeti.SerreGraph.Iso.geomEdgeEquiv`: the induced bijection of geometric edges, compatible
-  with identities, inverses and composites.
-* `TauCeti.SerreGraph.isoNoEdgePUnit`: isomorphism of any single-vertex edgeless Serre graph with
-  `SerreGraph.noEdge PUnit`.
+* {forward}`TauCeti.SerreGraph.Iso`: isomorphisms of Serre graphs, with
+  {forward (full := TauCeti.SerreGraph.Iso.refl)}`SerreGraph.Iso.refl`,
+  {forward (full := TauCeti.SerreGraph.Iso.symm)}`SerreGraph.Iso.symm` and
+  {forward (full := TauCeti.SerreGraph.Iso.trans)}`SerreGraph.Iso.trans`, which satisfy the groupoid
+  laws ({forward (full := TauCeti.SerreGraph.Iso.trans_assoc)}`SerreGraph.Iso.trans_assoc`,
+  {forward (full := TauCeti.SerreGraph.Iso.refl_trans)}`SerreGraph.Iso.refl_trans`,
+  {forward (full := TauCeti.SerreGraph.Iso.trans_refl)}`SerreGraph.Iso.trans_refl`,
+  {forward (full := TauCeti.SerreGraph.Iso.symm_trans_self)}`SerreGraph.Iso.symm_trans_self`,
+  {forward (full := TauCeti.SerreGraph.Iso.self_trans_symm)}`SerreGraph.Iso.self_trans_symm`).
+* {forward}`TauCeti.SerreGraph.Iso.toHom`: the underlying morphism, and conversely
+  {forward}`TauCeti.SerreGraph.Hom.toIso`: a morphism bijective on vertices and darts as an
+  isomorphism.
+* {forward}`TauCeti.SerreGraph.Iso.geomEdgeEquiv`: the induced bijection of geometric edges,
+  compatible with identities, inverses and composites.
+* {forward}`TauCeti.SerreGraph.isoNoEdgePUnit`: isomorphism of any single-vertex edgeless Serre
+  graph with {forward_lean (ns := TauCeti.SerreGraph.Iso)}`SerreGraph.noEdge PUnit`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 -/
 
 public section
@@ -133,7 +143,7 @@ theorem toHom_injective : Function.Injective (toHom : Γ.Iso Δ → Γ.Hom Δ) :
     Γ.tgt (φ.equivE.symm e) = φ.equivV.symm (Δ.tgt e) :=
   φ.symm.map_tgt e
 
-/-- The composite of two isomorphisms, `φ` followed by `ψ`. -/
+/-- The composite of two isomorphisms, {lean}`φ` followed by {lean}`ψ`. -/
 @[trans, expose] def trans (φ : Γ.Iso Δ) (ψ : Δ.Iso Θ) : Γ.Iso Θ where
   equivV := φ.equivV.trans ψ.equivV
   equivE := φ.equivE.trans ψ.equivE
@@ -226,7 +236,8 @@ noncomputable def Hom.toIso (f : Γ.Hom Δ) (hV : Function.Bijective f.mapV)
 @[simp] theorem Hom.toIso_toHom (f : Γ.Hom Δ) (hV : Function.Bijective f.mapV)
     (hE : Function.Bijective f.mapE) : (f.toIso hV hE).toHom = f := (rfl)
 
-/-- Any Serre graph with a unique vertex and no darts is isomorphic to `SerreGraph.noEdge PUnit`. -/
+/-- Any Serre graph with a unique vertex and no darts is isomorphic to
+{lean}`SerreGraph.noEdge PUnit`. -/
 def isoNoEdgePUnit (Γ : SerreGraph.{u, v}) [Unique Γ.V] [IsEmpty Γ.E] :
     Γ.Iso (SerreGraph.noEdge.{u', v'} PUnit) where
   equivV := Equiv.ofUnique _ _

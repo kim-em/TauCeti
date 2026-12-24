@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 public import TauCeti.Combinatorics.Graph.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indegrees and outdegrees of multigraph orientations
@@ -16,17 +19,18 @@ counts the actual edges whose chosen head is that vertex; the outdegree counts t
 tail is that vertex. Parallel edges are counted separately and a loop contributes one to each.
 Reversal exchanges the two counts, and summing either over all vertices counts every edge once.
 
-On a vertex set `S`, the total indegree lies between the number of edges internal to `S` and the
-number of edges incident with `S`: an internal edge has its head in `S`, and an edge with its head
-in `S` is incident with `S`. These are the necessary conditions of the prescribed and bounded
+On a vertex set $`S`, the total indegree lies between the number of edges internal to $`S` and the
+number of edges incident with $`S`: an internal edge has its head in $`S`, and an edge with its head
+in $`S` is incident with $`S`. These are the necessary conditions of the prescribed and bounded
 indegree theorems.
 
 ## Main declarations
 
-* `Graph.Orientation.indegree`, `Graph.Orientation.outdegree`: the two degree counts.
-* `Graph.Orientation.sum_indegree`: the indegrees sum to the number of actual edges.
-* `Graph.Orientation.card_internalEdges_le_sum_indegree` and
-  `Graph.Orientation.sum_indegree_le_card_incidentEdges`: the bounds on total indegree.
+* {forward}`Graph.Orientation.indegree`, {forward}`Graph.Orientation.outdegree`: the two degree
+  counts.
+* {forward}`Graph.Orientation.sum_indegree`: the indegrees sum to the number of actual edges.
+* {forward}`Graph.Orientation.card_internalEdges_le_sum_indegree` and
+  {forward}`Graph.Orientation.sum_indegree_le_card_incidentEdges`: the bounds on total indegree.
 -/
 
 public section
@@ -40,12 +44,12 @@ universe u v
 variable {V : Type u} {E : Type v} {G : Graph V E} [Fintype G.edgeSet]
 
 open Classical in
-/-- The number of actual edges whose chosen head is `v`. A loop at `v` counts once. -/
+/-- The number of actual edges whose chosen head is {lean}`v`. A loop at {lean}`v` counts once. -/
 noncomputable def indegree (o : Orientation G) (v : G.vertexSet) : ℕ :=
   #{e | o.head e = v}
 
 open Classical in
-/-- The number of actual edges whose chosen tail is `v`. A loop at `v` counts once. -/
+/-- The number of actual edges whose chosen tail is {lean}`v`. A loop at {lean}`v` counts once. -/
 noncomputable def outdegree (o : Orientation G) (v : G.vertexSet) : ℕ :=
   #{e | o.tail e = v}
 
@@ -77,7 +81,7 @@ theorem exists_outdegree_iff_exists_indegree (P : (G.vertexSet → ℕ) → Prop
   · simpa [funext o.indegree_reverse] using ho
   · simpa [funext o.outdegree_reverse] using ho
 
-/-- The total indegree on `S` counts the actual edges whose head lies in `S`. -/
+/-- The total indegree on {lean}`S` counts the actual edges whose head lies in {lean}`S`. -/
 theorem sum_indegree_eq_card_filter [DecidableEq G.vertexSet] (o : Orientation G)
     (S : Finset G.vertexSet) : ∑ v ∈ S, o.indegree v = #{e | o.head e ∈ S} := by
   simp only [indegree_def, card_filter]
@@ -95,8 +99,8 @@ theorem sum_outdegree [Fintype G.vertexSet] (o : Orientation G) :
     ∑ v, o.outdegree v = Fintype.card G.edgeSet := by
   simpa using o.reverse.sum_indegree
 
-/-- Every edge internal to `S` has its head in `S`, so it is counted by the total indegree on
-`S`. -/
+/-- Every edge internal to {lean}`S` has its head in {lean}`S`, so it is counted by the total
+indegree on {lean}`S`. -/
 theorem card_internalEdges_le_sum_indegree (o : Orientation G) (S : Finset G.vertexSet) :
     #(G.internalEdges S) ≤ ∑ v ∈ S, o.indegree v := by
   classical
@@ -107,8 +111,8 @@ theorem card_internalEdges_le_sum_indegree (o : Orientation G) (S : Finset G.ver
   · rwa [Subtype.ext h]
   · rwa [Subtype.ext h]
 
-/-- Every edge with its head in `S` is incident with `S`, so the total indegree on `S` is at most
-the number of edges incident with `S`. -/
+/-- Every edge with its head in {lean}`S` is incident with {lean}`S`, so the total indegree on
+{lean}`S` is at most the number of edges incident with {lean}`S`. -/
 theorem sum_indegree_le_card_incidentEdges (o : Orientation G) (S : Finset G.vertexSet) :
     ∑ v ∈ S, o.indegree v ≤ #(G.incidentEdges S) := by
   classical

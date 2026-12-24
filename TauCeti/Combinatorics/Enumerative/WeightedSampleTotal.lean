@@ -7,39 +7,51 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double counting of weighted sample totals
 
-In trace-identity and base-change arguments, one often compares a total `a` on a space `P` with a
-total `b` on a space `Q` without constructing a direct bijection between `P` and `Q`. Instead, one
-introduces a finitely supported **weight function** `w : P →₀ R` whose `K`-marginals are equal to a
-constant `c` (the **marginal constant**) on all admissible targets `y`, and records the `F`-total
-`a = Finsupp.linearCombination R F w`. Such a pair `(c, a)` satisfies
-`TauCeti.IsWeightedSampleTotal K F c a`.
+In trace-identity and base-change arguments, one often compares a total $`a` on a space $`P` with a
+total $`b` on a space $`Q` without constructing a direct bijection between $`P` and $`Q`. Instead,
+one introduces a finitely supported *weight function* $`w` from $`P` to $`R` whose $`K`-marginals
+are equal to a constant $`c` (the *marginal constant*) on all admissible targets $`y`, and records
+the $`F`-total $`a = \operatorname{linearCombination}_R(F)(w)`. Such a pair $`(c, a)` satisfies
+{forward}`TauCeti.IsWeightedSampleTotal` for $`K`, $`F`, $`c`, $`a`.
 
-Over a commutative semiring `R`, if `(K, F, c, a)` on `P` and `(K', F', d, b)` on `Q` are linked
-by a map `m : P → Q` such that `F' y = F x` whenever `F x ≠ 0` and `K' y (m x) ≠ 0`, and every `y`
-with `F' y ≠ 0` has some `z : P` with `K x z = K' y (m x)` for `F x ≠ 0` and `K x z = 0` for
-`F x = 0`, then double counting (`TauCeti.IsWeightedSampleTotal.mul_eq_mul`) yields `b * c = d * a`,
-allowing downstream proofs to deduce equality of totals (or of normalized totals) across `m`.
+Over a commutative semiring $`R`, if $`(K, F, c, a)` on $`P` and $`(K', F', d, b)` on $`Q` are
+linked by a map $`m : P \to Q` such that $`F'(y) = F(x)` whenever $`F x \ne 0` and
+$`K'(y, m(x)) \ne 0`, and every $`y` with $`F' y \ne 0` has some $`z : P` with
+$`K(x, z) = K'(y, m(x))` for $`F x \ne 0` and $`K(x, z) = 0` for $`F(x) = 0`, then double counting
+({forward}`TauCeti.IsWeightedSampleTotal.mul_eq_mul`) yields $`b \cdot c = d \cdot a`, allowing
+downstream proofs to deduce equality of totals (or of normalized totals) across $`m`.
 
 ## Main definitions and results
 
-* `TauCeti.IsWeightedSampleTotal`, `TauCeti.isWeightedSampleTotal_iff`,
-  `TauCeti.IsWeightedSampleTotal.intro`: weighted sample total of `F` with kernel `K` and marginal
-  constant `c`, its unfolding equivalence, and constructor.
-* `TauCeti.IsWeightedSampleTotal.zero`, `add`, `mul_left`: closure properties.
-* `TauCeti.IsWeightedSampleTotal.mul_eq_mul`: double counting identity `b * c = d * a`.
-* `TauCeti.IsWeightedSampleTotal.mul_eq_mul_of_bijOn`: `Set.ncard` / `Set.BijOn` specialization.
+* {forward}`TauCeti.IsWeightedSampleTotal`, {forward}`TauCeti.isWeightedSampleTotal_iff`,
+  {forward}`TauCeti.IsWeightedSampleTotal.intro`: weighted sample total of $`F` with kernel $`K` and
+  marginal constant $`c`, its unfolding equivalence, and constructor.
+* {forward}`TauCeti.IsWeightedSampleTotal.zero`,
+  {forward (full := TauCeti.IsWeightedSampleTotal.add)}`add`,
+  {forward (full := TauCeti.IsWeightedSampleTotal.mul_left)}`mul_left`: closure properties.
+* {forward}`TauCeti.IsWeightedSampleTotal.mul_eq_mul`: double counting identity
+  $`b \cdot c = d \cdot a`.
+* {forward}`TauCeti.IsWeightedSampleTotal.mul_eq_mul_of_bijOn`: {name}`Set.ncard` /
+  {name}`Set.BijOn` specialization.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean` (`New.IsSampleTotal`,
-`New.IsSampleTotal.mul_eq_mul_of_bijOn`), generalized from `ℂ` and move-set cardinalities to
-arbitrary kernels over a (commutative) semiring `R`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean][TwistedTraceIdentity] (the
+source's sample-total predicate, the source's bijection-based double counting lemma), generalized
+from $`\mathbb{C}` and move-set cardinalities to arbitrary kernels over a (commutative) semiring
+$`R`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TwistedTraceIdentity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean
 -/
 
 public section
@@ -50,16 +62,17 @@ section Semiring
 
 variable {P R : Type*} [Semiring R]
 
-/-- A value `a : R` is a weighted sample total for `F : P → R` and a kernel `K : P → P → R` with
-marginal constant `c : R` if some weight function `w : P →₀ R` satisfies
-`a = Finsupp.linearCombination R F w` and `Finsupp.linearCombination R (K · y) w = c` for every
-`y : P` with `∀ x, K x y ≠ 0 → F x ≠ 0`. -/
+/-- A value $`a : R` is a weighted sample total for $`F : P \to R` and a kernel $`K : P \to P \to R`
+with marginal constant $`c : R` if some weight function $`w` from $`P` to $`R` satisfies
+$`a = \operatorname{linearCombination}_R(F)(w)` and
+$`\operatorname{linearCombination}_R(K(\cdot, y))(w) = c` for every $`y : P` with
+$`\forall x, K(x, y) \ne 0 \to F(x) \ne 0`. -/
 def IsWeightedSampleTotal (K : P → P → R) (F : P → R) (c a : R) : Prop :=
   ∃ w : P →₀ R,
     a = Finsupp.linearCombination R F w ∧
     ∀ y : P, (∀ x : P, K x y ≠ 0 → F x ≠ 0) → Finsupp.linearCombination R (K · y) w = c
 
-/-- Unfolding characterization of `IsWeightedSampleTotal`. -/
+/-- Unfolding characterization of {name}`IsWeightedSampleTotal`. -/
 theorem isWeightedSampleTotal_iff {K : P → P → R} {F : P → R} {c a : R} :
     IsWeightedSampleTotal K F c a ↔
       ∃ w : P →₀ R,
@@ -67,14 +80,15 @@ theorem isWeightedSampleTotal_iff {K : P → P → R} {F : P → R} {c a : R} :
         ∀ y : P, (∀ x : P, K x y ≠ 0 → F x ≠ 0) → Finsupp.linearCombination R (K · y) w = c :=
   Iff.rfl
 
-/-- Constructor for `IsWeightedSampleTotal` from a witnessing weight function `w : P →₀ R`. -/
+/-- Constructor for {name}`IsWeightedSampleTotal` from a witnessing weight function
+{lean}`w : P →₀ R`. -/
 theorem IsWeightedSampleTotal.intro {K : P → P → R} {F : P → R} {c a : R} (w : P →₀ R)
     (ha : a = Finsupp.linearCombination R F w)
     (hc : ∀ y : P, (∀ x : P, K x y ≠ 0 → F x ≠ 0) → Finsupp.linearCombination R (K · y) w = c) :
     IsWeightedSampleTotal K F c a :=
   ⟨w, ha, hc⟩
 
-/-- Zero is a weighted sample total with marginal constant `0`, witnessed by the zero weight
+/-- Zero is a weighted sample total with marginal constant $`0`, witnessed by the zero weight
 function. -/
 @[simp]
 theorem IsWeightedSampleTotal.zero (K : P → P → R) (F : P → R) :
@@ -89,7 +103,7 @@ theorem IsWeightedSampleTotal.add {K : P → P → R} {F : P → R} {c₁ c₂ a
   obtain ⟨w₂, rfl, hw₂⟩ := h₂
   exact ⟨w₁ + w₂, by simp [map_add], fun y hy ↦ by simp [map_add, hw₁ y hy, hw₂ y hy]⟩
 
-/-- Left multiplication by `r : R` scales both the marginal constant and the total. -/
+/-- Left multiplication by $`r : R` scales both the marginal constant and the total. -/
 theorem IsWeightedSampleTotal.mul_left {K : P → P → R} {F : P → R} {c a : R}
     (h : IsWeightedSampleTotal K F c a) (r : R) :
     IsWeightedSampleTotal K F (r * c) (r * a) := by
@@ -102,11 +116,12 @@ section CommSemiring
 
 variable {P Q R : Type*} [CommSemiring R]
 
-/-- **Weighted double counting of matched sample totals.** Let `a` and `b` be weighted sample
-totals for `(K, F)` on `P` and `(K', F')` on `Q` over a commutative semiring `R`, with marginal
-constants `c` and `d`. Given `m : P → Q`, suppose `F' y = F x` whenever `F x ≠ 0` and
-`K' y (m x) ≠ 0`, and for each `y` with `F' y ≠ 0` there is `z : P` such that `K x z = K' y (m x)`
-when `F x ≠ 0` and `K x z = 0` when `F x = 0`. Then `b * c = d * a`. -/
+/-- *Weighted double counting of matched sample totals.* Let {lean}`a` and {lean}`b` be weighted
+sample totals for $`(K, F)` on {lean}`P` and $`(K', F')` on {lean}`Q` over a commutative semiring
+{lean}`R`, with marginal constants {lean}`c` and {lean}`d`. Given $`m : P \to Q`, suppose
+$`F'(y) = F(x)` whenever $`F x \ne 0` and $`K'(y, m(x)) \ne 0`, and for each $`y` with $`F' y \ne 0`
+there is $`z : P` such that $`K(x, z) = K'(y, m(x))` when $`F x \ne 0` and $`K(x, z) = 0` when
+$`F(x) = 0`. Then $`b \cdot c = d \cdot a`. -/
 theorem IsWeightedSampleTotal.mul_eq_mul
     {K : P → P → R} {K' : Q → Q → R} {F : P → R} {F' : Q → R} {c d a b : R}
     (h_tot : IsWeightedSampleTotal K F c a) (h_tot' : IsWeightedSampleTotal K' F' d b)
@@ -148,9 +163,10 @@ theorem IsWeightedSampleTotal.mul_eq_mul
       simp only [sum_to, Finset.mul_sum, mul_assoc, mul_left_comm]
     _ = _ := by simp only [Finset.mul_sum, mul_left_comm]
 
-/-- Specialization of `IsWeightedSampleTotal.mul_eq_mul` to kernels given by `Set.ncard` of move
-sets `M : P → P → Set A` and `N : Q → Q → Set B`, with matching witnessed by `Set.BijOn`
-bijections when `F x ≠ 0` and `(M x z).ncard = 0` when `F x = 0`. -/
+/-- Specialization of {name}`IsWeightedSampleTotal.mul_eq_mul` to kernels given by {name}`Set.ncard`
+of move sets {lean}`M : P → P → Set A` and {lean}`N : Q → Q → Set B`, with matching witnessed by
+{name}`Set.BijOn` bijections when $`F x \ne 0` and $`\operatorname{ncard}(M(x, z)) = 0` when
+$`F(x) = 0`. -/
 theorem IsWeightedSampleTotal.mul_eq_mul_of_bijOn
     {A B : Type*} {M : P → P → Set A} {N : Q → Q → Set B}
     {F : P → R} {F' : Q → R} {c d a b : R}

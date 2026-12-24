@@ -10,63 +10,69 @@ public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Basic
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.UnitIntervalEmbedding
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Structural
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism densities on graphon space
 
 Homomorphism density is invariant under zero cut distance, so it descends from strict graphon
-representatives to `GraphonSpace`.  The descended observable retains the quantitative counting
-bound: for a finite graph `F`, it is Lipschitz with constant equal to the number of edges of `F`.
-In particular every homomorphism density is continuous on graphon space. Homomorphism densities are
-also preserved by the isometric embedding of every fixed-carrier graphon space into the
-unit-interval one.
+representatives to {forward_lean (ns := TauCeti.DenseGraphLimits.Graphon)}`GraphonSpace`. The
+descended observable retains the quantitative counting bound: for a finite graph $`F`, it is
+Lipschitz with constant equal to the number of edges of $`F`. In particular every homomorphism
+density is continuous on graphon space. Homomorphism densities are also preserved by the isometric
+embedding of every fixed-carrier graphon space into the unit-interval one.
 
 These quotient-stable observables are the coordinates used by graphon separation, compactness, and
 the equivalence between cut-distance convergence and convergence of all homomorphism densities.
 
-The structural identities of homomorphism density descend as well: `t(⊥, ·) = 1`, relabelling
-along an embedding changes nothing, and `t(F₁ ⊕ F₂, ·) = t(F₁, ·) t(F₂, ·)`. So, as bounded
-continuous functions on graphon space, the homomorphism densities form a submonoid. This is the
-shape in which they serve as test functions: by Stone–Weierstrass a point-separating submonoid of
-bounded continuous functions determines finite measures
-(`TauCeti.MeasureTheory.ext_of_forall_mem_submonoid_integral_eq_of_polish`), so wherever the
-densities separate points, the integrals of all `t(F, ·)` determine a finite measure on graphon
-space.
+The structural identities of homomorphism density descend as well: $`t(\bot, \cdot) = 1`,
+relabelling along an embedding changes nothing, and
+$`t(F_1 \oplus F_2, \cdot) = t(F_1, \cdot) t(F_2, \cdot)`. So, as bounded continuous functions on
+graphon space, the homomorphism densities form a submonoid. This is the shape in which they serve as
+test functions: by Stone–Weierstrass a point-separating submonoid of bounded continuous functions
+determines finite measures
+({name (scope := "TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext")}`TauCeti.MeasureTheory.ext_of_forall_mem_submonoid_integral_eq_of_polish`),
+so wherever the densities separate points, the integrals of all $`t(F, \cdot)` determine a finite
+measure on graphon space.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.homDensityOnSpace` is homomorphism density on the cut-distance
+* {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace` is homomorphism density on the cut-distance
   quotient.
-* `TauCeti.DenseGraphLimits.homDensityBCF` is the same function, bundled as a bounded continuous
-  function.
-* `TauCeti.DenseGraphLimits.homDensitySubmonoid` is the submonoid of bounded continuous functions
-  on graphon space formed by the homomorphism densities of finite graphs.
+* {forward}`TauCeti.DenseGraphLimits.homDensityBCF` is the same function, bundled as a bounded
+  continuous function.
+* {forward}`TauCeti.DenseGraphLimits.homDensitySubmonoid` is the submonoid of bounded continuous
+  functions on graphon space formed by the homomorphism densities of finite graphs.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.lipschitzWith_homDensity` is the edge-count Lipschitz bound on strict
-  graphons, which makes the descent well defined;
-* `TauCeti.DenseGraphLimits.homDensityOnSpace_mk` computes it on a representative;
-* `TauCeti.DenseGraphLimits.homDensityOnSpace_nonneg` and
-  `TauCeti.DenseGraphLimits.homDensityOnSpace_le_one` bound it in `[0, 1]`;
-* `TauCeti.DenseGraphLimits.lipschitzWith_homDensityOnSpace` gives the edge-count Lipschitz bound;
-* `TauCeti.DenseGraphLimits.continuous_homDensityOnSpace` gives continuity on every fixed-carrier
-  graphon space;
-* `TauCeti.DenseGraphLimits.Graphon.homDensity_unitIntervalRepr` and
-  `TauCeti.DenseGraphLimits.homDensityOnSpace_toGraphonSpaceI` say that the unit-interval
+* {forward}`TauCeti.DenseGraphLimits.lipschitzWith_homDensity` is the edge-count Lipschitz bound on
+  strict graphons, which makes the descent well defined;
+* {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_mk` computes it on a representative;
+* {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_nonneg` and
+  {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_le_one` bound it in $`[0, 1]`;
+* {forward}`TauCeti.DenseGraphLimits.lipschitzWith_homDensityOnSpace` gives the edge-count Lipschitz
+  bound;
+* {forward}`TauCeti.DenseGraphLimits.continuous_homDensityOnSpace` gives continuity on every
+  fixed-carrier graphon space;
+* {forward}`TauCeti.DenseGraphLimits.Graphon.homDensity_unitIntervalRepr` and
+  {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_toGraphonSpaceI` say that the unit-interval
   representative and the embedding into the unit-interval graphon space preserve homomorphism
   densities;
-* `TauCeti.DenseGraphLimits.homDensityOnSpace_bot`,
-  `TauCeti.DenseGraphLimits.homDensityOnSpace_map_embedding` and
-  `TauCeti.DenseGraphLimits.homDensityOnSpace_sum` are normalization, relabelling invariance and
-  multiplicativity over disjoint unions on graphon space;
-* `TauCeti.DenseGraphLimits.homDensityBCF_mem_homDensitySubmonoid` says the homomorphism density
-  of a graph on any finite vertex type lies in `homDensitySubmonoid`.
+* {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_bot`,
+  {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_map_embedding` and
+  {forward}`TauCeti.DenseGraphLimits.homDensityOnSpace_sum` are normalization, relabelling
+  invariance and multiplicativity over disjoint unions on graphon space;
+* {forward}`TauCeti.DenseGraphLimits.homDensityBCF_mem_homDensitySubmonoid` says the homomorphism
+  density of a graph on any finite vertex type lies in
+  {forward (full := TauCeti.DenseGraphLimits.homDensitySubmonoid)}`homDensitySubmonoid`.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Lemma 10.23.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Lemma 10.23.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 7.2.
 -/
 
@@ -116,7 +122,7 @@ theorem homDensityOnSpace_nonneg (F : SimpleGraph V) [DecidableRel F.Adj] (W : G
   rw [homDensityOnSpace_mk]
   exact homDensity_nonneg F U
 
-/-- Homomorphism density on graphon space is at most `1`. -/
+/-- Homomorphism density on graphon space is at most $`1`. -/
 theorem homDensityOnSpace_le_one (F : SimpleGraph V) [DecidableRel F.Adj] (W : GraphonSpace Ω μ) :
     homDensityOnSpace F W ≤ 1 := by
   refine (SeparationQuotient.surjective_mk.forall
@@ -158,7 +164,7 @@ section Structural
 
 variable {V₁ V₂ : Type*} [Fintype V₁] [Fintype V₂]
 
-/-- **Normalization on graphon space.** The edgeless graph has homomorphism density `1`. -/
+/-- *Normalization on graphon space.* The edgeless graph has homomorphism density $`1`. -/
 @[simp]
 theorem homDensityOnSpace_bot (x : GraphonSpace Ω μ) :
     homDensityOnSpace (⊥ : SimpleGraph V) x = 1 := by
@@ -174,7 +180,7 @@ theorem homDensityOnSpace_map_embedding [DecidableEq V₂] (F : SimpleGraph V₁
   obtain ⟨W, rfl⟩ := SeparationQuotient.surjective_mk x
   rw [homDensityOnSpace_mk, homDensityOnSpace_mk, homDensity_map_embedding]
 
-/-- **Multiplicativity on graphon space.** `t(F₁ ⊕g F₂, x) = t(F₁, x) · t(F₂, x)`. -/
+/-- *Multiplicativity on graphon space.* $`t(F_1 \oplus g F_2, x) = t(F_1, x) \cdot t(F_2, x)`. -/
 @[simp]
 theorem homDensityOnSpace_sum (F₁ : SimpleGraph V₁) [DecidableRel F₁.Adj] (F₂ : SimpleGraph V₂)
     [DecidableRel F₂.Adj] (x : GraphonSpace Ω μ) :
@@ -191,7 +197,7 @@ section BoundedContinuous
 variable {V₁ V₂ : Type*} [Fintype V₁] [Fintype V₂]
 
 /-- The homomorphism density of a finite graph, as a bounded continuous function on graphon
-space. It takes values in `[0, 1]`. -/
+space. It takes values in $`[0, 1]`. -/
 def homDensityBCF (F : SimpleGraph V) [DecidableRel F.Adj] : GraphonSpace Ω μ →ᵇ ℝ :=
   .mkOfBound ⟨homDensityOnSpace F, continuous_homDensityOnSpace F⟩ 1 fun x y =>
     Real.dist_le_of_mem_Icc_01 ⟨homDensityOnSpace_nonneg F x, homDensityOnSpace_le_one F x⟩
@@ -201,7 +207,7 @@ def homDensityBCF (F : SimpleGraph V) [DecidableRel F.Adj] : GraphonSpace Ω μ 
 theorem homDensityBCF_apply (F : SimpleGraph V) [DecidableRel F.Adj] (x : GraphonSpace Ω μ) :
     homDensityBCF F x = homDensityOnSpace F x := (rfl)
 
-/-- The edgeless graph has constant homomorphism density `1` as a bounded continuous function. -/
+/-- The edgeless graph has constant homomorphism density $`1` as a bounded continuous function. -/
 @[simp]
 theorem homDensityBCF_bot :
     homDensityBCF (μ := μ) (⊥ : SimpleGraph V) = 1 := by
@@ -225,8 +231,8 @@ theorem homDensityBCF_sum (F₁ : SimpleGraph V₁) [DecidableRel F₁.Adj] (F�
   ext x
   simp
 
-/-- Every homomorphism density is that of a graph on some `Fin n`: relabel the vertices along
-`Fintype.equivFin`. -/
+/-- Every homomorphism density is that of a graph on some {forward_lean}`Fin n`: relabel the
+vertices along {name}`Fintype.equivFin`. -/
 private theorem exists_homDensityBCF_fin_eq (F : SimpleGraph V) [DecidableRel F.Adj] :
     ∃ (n : ℕ) (F' : SimpleGraph (Fin n)) (_ : DecidableRel F'.Adj),
       homDensityBCF (μ := μ) F' = homDensityBCF F := by
@@ -234,10 +240,11 @@ private theorem exists_homDensityBCF_fin_eq (F : SimpleGraph V) [DecidableRel F.
   ext x
   exact homDensityOnSpace_map_embedding F (Fintype.equivFin V).toEmbedding x
 
-/-- **The homomorphism-density submonoid.** The bounded continuous functions on graphon space of
-the form `t(F, ·)` for a finite graph `F`, indexed by graphs on `Fin n`. They are closed under
-products, since `t(F₁, ·) t(F₂, ·) = t(F₁ ⊕g F₂, ·)`, and contain the constant `1 = t(⊥, ·)`.
-`homDensityBCF_mem_homDensitySubmonoid` admits graphs on any finite vertex type. -/
+/-- *The homomorphism-density submonoid.* The bounded continuous functions on graphon space of the
+form $`t(F, \cdot)` for a finite graph $`F`, indexed by graphs on {forward_lean}`Fin n`. They are
+closed under products, since $`t(F_1, \cdot) t(F_2, \cdot) = t(F_1 \oplus g F_2, \cdot)`, and
+contain the constant $`1 = t(\bot, \cdot)`. {forward}`homDensityBCF_mem_homDensitySubmonoid` admits
+graphs on any finite vertex type. -/
 def homDensitySubmonoid : Submonoid (GraphonSpace Ω μ →ᵇ ℝ) where
   carrier := {g | ∃ (n : ℕ) (F : SimpleGraph (Fin n)) (_ : DecidableRel F.Adj),
     homDensityBCF F = g}
@@ -247,7 +254,8 @@ def homDensitySubmonoid : Submonoid (GraphonSpace Ω μ →ᵇ ℝ) where
     rw [← homDensityBCF_sum]
     exact exists_homDensityBCF_fin_eq (F₁ ⊕g F₂)
 
-/-- A member of the homomorphism-density submonoid is the density of a graph on some `Fin n`. -/
+/-- A member of the homomorphism-density submonoid is the density of a graph on some
+{forward_lean}`Fin n`. -/
 theorem mem_homDensitySubmonoid_iff {g : GraphonSpace Ω μ →ᵇ ℝ} :
     g ∈ homDensitySubmonoid ↔
       ∃ (n : ℕ) (F : SimpleGraph (Fin n)) (_ : DecidableRel F.Adj), homDensityBCF F = g :=

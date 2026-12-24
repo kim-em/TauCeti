@@ -10,55 +10,63 @@ public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 public import TauCeti.Combinatorics.Graph.Isomorphism.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line graphs and edge-colourings of multigraphs
 
-The line graph `G.lineGraph` of a multigraph `G : Graph α β` is the simple graph whose vertices are
-the actual edge identities `E(G)`, two distinct edges being adjacent when they have a common end.
-Edge identities are retained: distinct parallel edges are distinct, mutually adjacent vertices of
-the line graph, and a loop is adjacent to every other edge at its vertex.
+The line graph {forward_lean}`Graph.lineGraph G` of a multigraph {forward_lean}`(G : Graph α β)` is
+the simple graph whose vertices are the actual edge identities $`E(G)`, two distinct edges being
+adjacent when they have a common end. Edge identities are retained: distinct parallel edges are
+distinct, mutually adjacent vertices of the line graph, and a loop is adjacent to every other edge
+at its vertex.
 
-A proper edge-colouring `G.EdgeColoring C` is a colouring of the line graph: it assigns a colour in
-`C` to every actual edge so that distinct edges with a common end receive different colours. It is
-an abbreviation for `G.lineGraph.Coloring C`, so Mathlib's colouring API (relabelling colours by
-`SimpleGraph.recolorOfEmbedding`, colour classes, `SimpleGraph.Colorable`) applies directly, and the
-least number of colours of a proper edge-colouring is `G.lineGraph.chromaticNumber`.
+A proper edge-colouring {forward_lean}`Graph.EdgeColoring G C` is a colouring of the line graph: it
+assigns a colour in $`C` to every actual edge so that distinct edges with a common end receive
+different colours. It is an abbreviation for {forward_lean}`(Graph.lineGraph G).Coloring C`, so
+Mathlib's colouring API (relabelling colours by {name}`SimpleGraph.recolorOfEmbedding`, colour
+classes, {name}`SimpleGraph.Colorable`) applies directly, and the least number of colours of a
+proper edge-colouring is {forward_lean}`(Graph.lineGraph G).chromaticNumber`.
 
 The edges at a vertex form a clique of the line graph, so every proper edge-colouring uses at least
-`Graph.incidenceCount` colours at any vertex; this is the number of edges at that vertex when there
-are finitely many, and zero otherwise. Two vertices joined by a set `F` of parallel edges have a
-complete line graph, so they need exactly `F.encard` colours; for finite `F` this attains the
-bound. The converse bound for bipartite multigraphs is Kőnig's edge-colouring theorem (D. Kőnig,
-*Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természettud. Értesítő 34
-(1916), 104--119).
+{name}`Graph.incidenceCount` colours at any vertex; this is the number of edges at that vertex when
+there are finitely many, and zero otherwise. Two vertices joined by a set $`F` of parallel edges
+have a complete line graph, so they need exactly {forward_lean}`Set.encard F` colours; for finite
+$`F` this attains the bound. The converse bound for bipartite multigraphs is Kőnig's edge-colouring
+theorem (D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat.
+Természettud. Értesítő 34 (1916), 104--119).
 
 ## Main definitions
 
-* `Graph.lineGraph G`: the line graph of `G`, a simple graph on `E(G)`.
-* `Graph.lineGraphEmbeddingOfLE`: the line graph of a subgraph is an induced subgraph of the line
-  graph.
-* `Graph.Iso.lineGraph`: isomorphic multigraphs have isomorphic line graphs.
-* `Graph.lineGraphOfSimpleGraphIso`: the line graph of `Graph.ofSimpleGraph H` is `H.lineGraph`.
-* `SimpleGraph.edgeColoringEquivOfSimpleGraph`: colourings of `H.lineGraph` are proper
-  edge-colourings of `Graph.ofSimpleGraph H`.
-* `Graph.EdgeColoring G C`: proper edge-colourings of `G` by `C`, with the constructor
-  `Graph.EdgeColoring.mk` and the restriction `Graph.EdgeColoring.ofLE` to subgraphs, such as
-  `G.deleteEdges F`.
+* {forward_lean}`Graph.lineGraph G`: the line graph of $`G`, a simple graph on $`E(G)`.
+* {forward}`Graph.lineGraphEmbeddingOfLE`: the line graph of a subgraph is an induced subgraph of
+  the line graph.
+* {forward}`Graph.Iso.lineGraph`: isomorphic multigraphs have isomorphic line graphs.
+* {forward}`Graph.lineGraphOfSimpleGraphIso`: the line graph of
+  {forward_lean}`Graph.ofSimpleGraph H` is {forward_lean}`SimpleGraph.lineGraph H`.
+* {forward}`SimpleGraph.edgeColoringEquivOfSimpleGraph`: colourings of
+  {forward_lean}`SimpleGraph.lineGraph H` are proper edge-colourings of
+  {forward_lean}`Graph.ofSimpleGraph H`.
+* {forward_lean}`Graph.EdgeColoring G C`: proper edge-colourings of $`G` by $`C`, with the
+  constructor {forward}`Graph.EdgeColoring.mk` and the restriction
+  {forward}`Graph.EdgeColoring.ofLE` to subgraphs, such as {forward_lean}`Graph.deleteEdges G F`.
 
 ## Main results
 
-* `Graph.isClique_lineGraph_incidenceSet`: the edges at a vertex form a clique of the line graph.
-* `Graph.EdgeColoring.incidenceCount_le_card` and
-  `Graph.incidenceCount_le_chromaticNumber_lineGraph`: a proper edge-colouring needs at least
-  `Graph.incidenceCount x` colours, the number of edges at `x` when there are finitely many (and
-  zero otherwise).
-* `Graph.chromaticNumber_lineGraph_banana`: two vertices joined by a set `F` of parallel edges need
-  exactly `F.encard` colours.
-* `Graph.chromaticNumber_lineGraph_ofSimpleGraph`: for a simple graph the least number of colours
-  is that of Mathlib's `SimpleGraph.lineGraph`.
-* `SimpleGraph.edgeColoringEquivOfSimpleGraph`: proper edge-colourings of a simple graph agree with
-  those of its associated edge-labelled multigraph.
+* {forward}`Graph.isClique_lineGraph_incidenceSet`: the edges at a vertex form a clique of the line
+  graph.
+* {forward}`Graph.EdgeColoring.incidenceCount_le_card` and
+  {forward}`Graph.incidenceCount_le_chromaticNumber_lineGraph`: a proper edge-colouring needs at
+  least {forward_lean}`Graph.incidenceCount x` colours, the number of edges at $`x` when there are
+  finitely many (and zero otherwise).
+* {forward}`Graph.chromaticNumber_lineGraph_banana`: two vertices joined by a set $`F` of parallel
+  edges need exactly {forward_lean}`Set.encard F` colours.
+* {forward}`Graph.chromaticNumber_lineGraph_ofSimpleGraph`: for a simple graph the least number of
+  colours is that of Mathlib's {name}`SimpleGraph.lineGraph`.
+* {forward}`SimpleGraph.edgeColoringEquivOfSimpleGraph`: proper edge-colourings of a simple graph
+  agree with those of its associated edge-labelled multigraph.
 -/
 
 public section
@@ -74,9 +82,10 @@ variable {G H : Graph α β} {G' : Graph α' β'} {x : α}
 
 /-! ### The line graph -/
 
-/-- The line graph of a multigraph `G` is the simple graph on the actual edges of `G` in which two
-distinct edges are adjacent when they have a common end. Parallel edges remain distinct vertices
-and are adjacent to each other, and a loop is adjacent to every other edge at its vertex. -/
+/-- The line graph of a multigraph {lean}`G` is the simple graph on the actual edges of {lean}`G` in
+which two distinct edges are adjacent when they have a common end. Parallel edges remain distinct
+vertices and are adjacent to each other, and a loop is adjacent to every other edge at its vertex.
+-/
 def lineGraph (G : Graph α β) : SimpleGraph E(G) where
   Adj e f := e ≠ f ∧ ∃ x, G.Inc e x ∧ G.Inc f x
   symm := ⟨fun _ _ ⟨hne, x, he, hf⟩ ↦ ⟨hne.symm, x, hf, he⟩⟩
@@ -103,8 +112,8 @@ private theorem pairwise_lineGraph_adj_inclusion (G : Graph α β) (x : α) :
   fun e f hef ↦ G.isClique_lineGraph_incidenceSet x e.property f.property
     ((inclusion_injective (G.incidenceSet_subset_edgeSet x)).ne hef)
 
-/-- The line graph of a subgraph `H ≤ G` is the subgraph of the line graph of `G` induced on the
-actual edges of `H`. -/
+/-- The line graph of a subgraph $`H \le G` is the subgraph of the line graph of {lean}`G` induced
+on the actual edges of {lean}`H`. -/
 def lineGraphEmbeddingOfLE (h : H ≤ G) : H.lineGraph ↪g G.lineGraph where
   toFun := inclusion h.edgeSet_mono
   inj' := inclusion_injective h.edgeSet_mono
@@ -113,7 +122,7 @@ def lineGraphEmbeddingOfLE (h : H ≤ G) : H.lineGraph ↪g G.lineGraph where
       (inclusion_injective h.edgeSet_mono).eq_iff, ← h.inc_congr e.property,
           ← h.inc_congr f.property]
 
-/-- The embedding of line graphs induced by `H ≤ G` keeps each edge identity. -/
+/-- The embedding of line graphs induced by $`H \le G` keeps each edge identity. -/
 @[simp]
 theorem lineGraphEmbeddingOfLE_apply (h : H ≤ G) (e : E(H)) :
     lineGraphEmbeddingOfLE h e = inclusion h.edgeSet_mono e :=
@@ -137,8 +146,8 @@ equivalence. -/
 theorem Iso.lineGraph_apply (f : G.Iso G') (e : E(G)) : f.lineGraph e = f.edgeEquiv e :=
   (rfl)
 
-/-- The line graph of the multigraph `Graph.ofSimpleGraph H` is the line graph of `H`; both have
-the edges of `H` as vertices. -/
+/-- The line graph of the multigraph {lean}`Graph.ofSimpleGraph H` is the line graph of {lean}`H`;
+both have the edges of {lean}`H` as vertices. -/
 def lineGraphOfSimpleGraphIso (H : SimpleGraph α) :
     (ofSimpleGraph H).lineGraph ≃g H.lineGraph where
   toEquiv := equivOfEq (edgeSet_ofSimpleGraph H)
@@ -148,7 +157,7 @@ def lineGraphOfSimpleGraphIso (H : SimpleGraph α) :
     rw [edgeSet_ofSimpleGraph] at he hf
     simp [SimpleGraph.lineGraph_adj_iff_exists, he, hf, Subtype.ext_iff]
 
-/-- The isomorphism `Graph.lineGraphOfSimpleGraphIso` keeps each edge. -/
+/-- The isomorphism {name}`Graph.lineGraphOfSimpleGraphIso` keeps each edge. -/
 @[simp]
 theorem coe_lineGraphOfSimpleGraphIso_apply (H : SimpleGraph α) (e : E(ofSimpleGraph H)) :
     (lineGraphOfSimpleGraphIso H e : Sym2 α) = e :=
@@ -156,10 +165,10 @@ theorem coe_lineGraphOfSimpleGraphIso_apply (H : SimpleGraph α) (e : E(ofSimple
 
 /-! ### Edge-colourings -/
 
-/-- A proper edge-colouring of a multigraph `G` by colours in `C` assigns a colour to every actual
-edge so that distinct edges with a common end receive different colours. It is a colouring of the
-line graph; in particular, the colour of a loop differs from those of the other edges at its
-vertex. -/
+/-- A proper edge-colouring of a multigraph {lean}`G` by colours in {lean}`C` assigns a colour to
+every actual edge so that distinct edges with a common end receive different colours. It is a
+colouring of the line graph; in particular, the colour of a loop differs from those of the other
+edges at its vertex. -/
 abbrev EdgeColoring (G : Graph α β) (C : Type w) : Type (max v w) :=
   G.lineGraph.Coloring C
 
@@ -176,7 +185,7 @@ def mk (c : E(G) → C)
     let ⟨hef, _, he, hf⟩ := lineGraph_adj.1 h
     valid hef he hf
 
-/-- A proper edge-colouring built by `Graph.EdgeColoring.mk` is its colour function. -/
+/-- A proper edge-colouring built by {name}`Graph.EdgeColoring.mk` is its colour function. -/
 @[simp]
 theorem coe_mk (c : E(G) → C)
     (valid : ∀ ⦃e f : E(G)⦄ ⦃x : α⦄, e ≠ f → G.Inc e x → G.Inc f x → c e ≠ c f) :
@@ -193,8 +202,8 @@ theorem injOn_incidenceSet (c : G.EdgeColoring C) (x : α) :
     InjOn c (Subtype.val ⁻¹' G.incidenceSet x) :=
   fun _ he _ hf hcef ↦ by_contra fun hef ↦ c.ne_of_inc hef he hf hcef
 
-/-- The restriction of a proper edge-colouring of `G` to a subgraph `H ≤ G`, for instance to
-`G.deleteEdges F`. -/
+/-- The restriction of a proper edge-colouring of {lean}`G` to a subgraph $`H \le G`, for instance
+to {forward_lean}`Graph.deleteEdges G F`. -/
 def ofLE (h : H ≤ G) (c : G.EdgeColoring C) : H.EdgeColoring C :=
   c.comp (lineGraphEmbeddingOfLE h).toHom
 
@@ -214,16 +223,16 @@ theorem incidenceCount_le_card [Finite C] (c : G.EdgeColoring C) (x : α) :
 
 end EdgeColoring
 
-/-- The least number of colours of a proper edge-colouring is at least `G.incidenceCount x`, the
-number of actual edges at `x` when there are finitely many (and zero otherwise). -/
+/-- The least number of colours of a proper edge-colouring is at least {lean}`G.incidenceCount x`,
+the number of actual edges at {lean}`x` when there are finitely many (and zero otherwise). -/
 theorem incidenceCount_le_chromaticNumber_lineGraph (G : Graph α β) (x : α) :
     (G.incidenceCount x : ℕ∞) ≤ G.lineGraph.chromaticNumber := by
   rw [incidenceCount_def]
   exact SimpleGraph.le_chromaticNumber_of_pairwise_adj (Nat.card_coe_set_eq _).ge _
     (G.pairwise_lineGraph_adj_inclusion x)
 
-/-- The chromatic number of the line graph of `Graph.ofSimpleGraph H` is the chromatic index of
-the simple graph `H`. -/
+/-- The chromatic number of the line graph of {lean}`Graph.ofSimpleGraph H` is the chromatic index
+of the simple graph {lean}`H`. -/
 @[simp]
 theorem chromaticNumber_lineGraph_ofSimpleGraph (H : SimpleGraph α) :
     (ofSimpleGraph H).lineGraph.chromaticNumber = H.chromaticIndex :=
@@ -267,7 +276,7 @@ theorem edgeColorableWith_iff_nonempty_edgeColoring_ofSimpleGraph :
     G.EdgeColorableWith C ↔ Nonempty ((Graph.ofSimpleGraph G).EdgeColoring C) :=
   (edgeColoringEquivOfSimpleGraph G C).nonempty_congr
 
-/-- Edge-colourability by at most `k` colours agrees with edge-colourability of the associated
+/-- Edge-colourability by at most {lean}`k` colours agrees with edge-colourability of the associated
 edge-labelled multigraph. -/
 theorem edgeColorable_iff_nonempty_edgeColoring_ofSimpleGraph :
     G.EdgeColorable k ↔ Nonempty ((Graph.ofSimpleGraph G).EdgeColoring (Fin k)) :=
@@ -290,8 +299,8 @@ theorem lineGraph_banana (u v : α) (F : Set β) : (banana u v F).lineGraph = �
   simp only [lineGraph_adj, banana_inc, SimpleGraph.top_adj, and_iff_left_iff_imp]
   exact fun _ ↦ ⟨u, ⟨he, Or.inl rfl⟩, hf, Or.inl rfl⟩
 
-/-- Two vertices joined by a set `F` of parallel edges need exactly `F.encard` colours in a proper
-edge-colouring. -/
+/-- Two vertices joined by a set {lean}`F` of parallel edges need exactly {lean}`F.encard` colours
+in a proper edge-colouring. -/
 theorem chromaticNumber_lineGraph_banana (u v : α) (F : Set β) :
     (banana u v F).lineGraph.chromaticNumber = F.encard := by
   rw [lineGraph_banana, SimpleGraph.chromaticNumber_top_eq_enat_card, ENat.card_coe_set_eq,

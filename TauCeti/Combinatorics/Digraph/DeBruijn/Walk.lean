@@ -7,14 +7,19 @@ module
 
 public import TauCeti.Combinatorics.Digraph.DeBruijn.Arrows
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks in the de Bruijn graph as words
 
-A walk in the de Bruijn graph on words of length `n` is determined by its source and the letters
-it appends, and every word of input letters is read along a walk (`arrowWalkEquiv`). The arrow
-traversed at step `i` is the word of length `n + 1` at positions `i, …, i + n` of the source
-followed by the letters of the walk (`arrowEquivWord_getElem_arrows`).
+A walk in the de Bruijn graph on words of length $`n` is determined by its source and the letters it
+appends, and every word of input letters is read along a walk
+({forward (full := TauCeti.DeBruijn.arrowWalkEquiv)}`arrowWalkEquiv`). The arrow traversed at step
+$`i` is the word of length $`n + 1` at positions $`i, \ldots, i + n` of the source followed by the
+letters of the walk
+({forward (full := TauCeti.DeBruijn.arrowEquivWord_getElem_arrows)}`arrowEquivWord_getElem_arrows`).
 -/
 
 public section
@@ -34,7 +39,7 @@ theorem letters_def {s t : Fin n → α} (c : ArrowWalk Hom s t) :
     letters c = c.arrows.map fun e ↦ e.2.2.val :=
   (rfl)
 
-/-- The `i`th letter of a walk is the letter of its `i`th arrow. -/
+/-- The {lean}`i`th letter of a walk is the letter of its {lean}`i`th arrow. -/
 @[simp]
 theorem getElem_letters {s t : Fin n → α} (c : ArrowWalk Hom s t) {i : ℕ}
     (hi : i < (letters c).length) :
@@ -97,8 +102,8 @@ private theorem exists_letters_eq (s : Fin n → α) (l : List α) :
     rw [List.foldl_append]
     exact ⟨c.cons ⟨a, rfl⟩, by simp [hc]⟩
 
-/-- Walks in the de Bruijn graph from `s` to `t` are the input words taking the register from
-`s` to `t`. -/
+/-- Walks in the de Bruijn graph from {lean}`s` to {lean}`t` are the input words taking the register
+from {lean}`s` to {lean}`t`. -/
 noncomputable def arrowWalkEquiv (s t : Fin n → α) :
     ArrowWalk Hom s t ≃ {l : List α // l.foldl step s = t} :=
   Equiv.ofBijective (fun c ↦ ⟨letters c, foldl_step_letters c⟩)
@@ -118,8 +123,8 @@ theorem letters_arrowWalkEquiv_symm_apply {s t : Fin n → α}
     letters ((arrowWalkEquiv s t).symm l) = l := by
   rw [← arrowWalkEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- The `i`th arrow of a walk from `s` leaves the register reached after its first `i` letters,
-by its `i`th letter. -/
+/-- The {lean}`i`th arrow of a walk from {lean}`s` leaves the register reached after its first
+{lean}`i` letters, by its {lean}`i`th letter. -/
 private theorem arrowEquivWord_getElem_arrows_eq_snoc {s t : Fin n → α} (c : ArrowWalk Hom s t)
     {i : ℕ} (hi : i < c.arrows.length) :
     arrowEquivWord c.arrows[i] = Fin.snoc (((letters c).take i).foldl step s)
@@ -135,8 +140,9 @@ private theorem arrowEquivWord_getElem_arrows_eq_snoc {s t : Fin n → α} (c : 
     · have hl : (ArrowWalk.arrows p).length = (letters p).length := by simp [letters]
       simp [hl]
 
-/-- The word of length `n + 1` of the `i`th arrow of a walk from `s` consists of the letters at
-positions `i, …, i + n` of the initial register `s` followed by the letters of the walk. -/
+/-- The word of length $`n + 1` of the {lean}`i`th arrow of a walk from {lean}`s` consists of the
+letters at positions $`i, \ldots, i + n` of the initial register {lean}`s` followed by the letters
+of the walk. -/
 theorem arrowEquivWord_getElem_arrows {s t : Fin n → α} (c : ArrowWalk Hom s t) {i : ℕ}
     (hi : i < c.arrows.length) (j : Fin (n + 1)) :
     arrowEquivWord c.arrows[i] j =

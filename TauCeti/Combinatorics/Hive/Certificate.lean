@@ -9,46 +9,54 @@ public import TauCeti.Combinatorics.Hive.Fibre
 public import TauCeti.Geometry.Convex.Cone.Farkas
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.LinearAlgebra.Matrix.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Farkas certificates for hives with prescribed boundary
 
-The normalized hives with values in a linearly ordered field `K` and a prescribed clockwise
-boundary `B` are the solutions of the finite linear system `rhombusMatrix K n *ᵥ f ≤ 0`,
-`eqMatrix K n *ᵥ f = eqRHS B` (`TauCeti.Hive.exists_boundary_eq_iff_mulVec`). Farkas' lemma for
-such systems (`Matrix.forall_dotProduct_nonpos_iff_exists_vecMul_eq`,
-`Matrix.not_exists_mulVec_le_and_mulVec_eq_iff`) gives the dual description of the boundaries of
-hives.
+The normalized hives with values in a linearly ordered field $`K` and a prescribed clockwise
+boundary $`B` are the solutions of the finite linear system
+$`\operatorname{rhombusMatrix}(K, n) \cdot f \le 0`,
+$`\operatorname{eqMatrix}(K, n) \cdot f = \operatorname{eqRHS}(B)`
+({name}`TauCeti.Hive.exists_boundary_eq_iff_mulVec`). Farkas' lemma for such systems
+({name}`Matrix.forall_dotProduct_nonpos_iff_exists_vecMul_eq`,
+{name}`Matrix.not_exists_mulVec_le_and_mulVec_eq_iff`) gives the dual description of the boundaries
+of hives.
 
-* A linear functional `φ` on boundary triples is nonnegative on the boundary of every hive exactly
-  when `φ ∘ boundaryLinear` is a nonnegative combination of unit-rhombus slacks
-  (`TauCeti.Hive.forall_map_boundary_nonneg_iff_exists_sum_mul_rhombusSlack`). The certificate is an
-  identity of functionals on *all* lattice functions: no multiple of the normalization `f A` is
-  needed, because both sides vanish on constants. Since the range of `boundaryLinear` is the
-  trace-zero hyperplane (`TauCeti.Hive.exists_boundaryLinear_eq_iff_sum_eq_zero`), two functionals
-  have the same pullback, hence the same certificates, exactly when they differ by a multiple of the
-  cyclic trace `∑ s, ∑ i, β s i`
-  (`TauCeti.Hive.forall_map_boundaryLinear_eq_zero_iff_exists_eq_mul_sum`).
-* A boundary triple is the boundary of a hive exactly when every such functional is nonnegative
-  on it (`TauCeti.Hive.exists_boundary_eq_iff_forall_dual_nonneg`): the hive boundary cone equals
-  its bipolar, with no closure taken.
+* A linear functional $`\varphi` on boundary triples is nonnegative on the boundary of every hive
+  exactly when $`\varphi` composed with {forward_lean (ns := TauCeti.Hive)}`boundaryLinear` is a
+  nonnegative combination of unit-rhombus slacks
+  ({forward}`TauCeti.Hive.forall_map_boundary_nonneg_iff_exists_sum_mul_rhombusSlack`). The
+  certificate is an identity of functionals on _all_ lattice functions: no multiple of the
+  normalization $`f(A)` is needed, because both sides vanish on constants. Since the range of
+  {forward_lean (ns := TauCeti.Hive)}`boundaryLinear` is the trace-zero hyperplane
+  ({forward}`TauCeti.Hive.exists_boundaryLinear_eq_iff_sum_eq_zero`), two functionals have the same
+  pullback, hence the same certificates, exactly when they differ by a multiple of the cyclic trace
+  $`\sum_s \sum_i \beta(s, i)`
+  ({forward}`TauCeti.Hive.forall_map_boundaryLinear_eq_zero_iff_exists_eq_mul_sum`).
+* A boundary triple is the boundary of a hive exactly when every such functional is nonnegative on
+  it ({forward}`TauCeti.Hive.exists_boundary_eq_iff_forall_dual_nonneg`): the hive boundary cone
+  equals its bipolar, with no closure taken.
 
-Since certificates are finite data, the existence of a hive with given boundary is unchanged by
-an order-preserving extension of scalars (`TauCeti.Hive.exists_boundary_eq_map_iff`). For an
-integral boundary `B` this gives rational witnesses, and clearing their denominators shows that
-`B` is the boundary of a real hive exactly when some positive multiple `N • B` is the boundary of
-an integer hive (`TauCeti.Hive.exists_boundary_eq_intCast_iff_exists_boundary_eq_nsmul`), by
-`Matrix.exists_mulVec_le_and_mulVec_eq_intCast_iff_exists_nsmul`. Denominators of a single rational
-hive can be cleared directly: some positive multiple of it is an integer hive
-(`TauCeti.Hive.exists_ofInt_eq_nsmul`).
+Since certificates are finite data, the existence of a hive with given boundary is unchanged by an
+order-preserving extension of scalars ({forward}`TauCeti.Hive.exists_boundary_eq_map_iff`). For an
+integral boundary $`B` this gives rational witnesses, and clearing their denominators shows that
+$`B` is the boundary of a real hive exactly when some positive multiple $`N \cdot B` is the boundary
+of an integer hive
+({forward}`TauCeti.Hive.exists_boundary_eq_intCast_iff_exists_boundary_eq_nsmul`), by
+{name}`Matrix.exists_mulVec_le_and_mulVec_eq_intCast_iff_exists_nsmul`. Denominators of a single
+rational hive can be cleared directly: some positive multiple of it is an integer hive
+({forward}`TauCeti.Hive.exists_ofInt_eq_nsmul`).
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, §6.
-* A. Knutson, T. Tao, and C. Woodward, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, §6.
+* A. Knutson, T. Tao, and C. Woodward, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor
   products II: Puzzles determine facets of the Littlewood–Richardson cone*, J. Amer. Math. Soc.
-  **17** (2004), 19–48, §2.
+  *17* (2004), 19–48, §2.
 -/
 
 public section
@@ -60,7 +68,7 @@ namespace TauCeti.Hive
 variable {n : ℕ} {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A boundary triple is the clockwise edge-difference triple of some lattice function exactly when
-its cyclic trace `∑ s, ∑ i, B s i` vanishes. -/
+its cyclic trace {lean}`∑ s, ∑ i, B s i` vanishes. -/
 theorem exists_boundaryLinear_eq_iff_sum_eq_zero {R : Type*} [AddCommGroup R]
     (B : Fin 3 → Fin n → R) :
     (∃ f : Vertex n → R, boundaryLinear ℤ n R f = B) ↔ ∑ s : Fin 3, ∑ i : Fin n, B s i = 0 := by
@@ -98,9 +106,9 @@ theorem exists_boundaryLinear_eq_iff_sum_eq_zero {R : Type*} [AddCommGroup R]
   rw [boundaryLinear_apply, hf, hf, add_sub_add_left_eq_sub]
   exact hP s i
 
-/-- **Functionals determined modulo the cyclic trace.** A linear functional on boundary triples
+/-- *Functionals determined modulo the cyclic trace.* A linear functional on boundary triples
 vanishes on the clockwise edge differences of every lattice function exactly when it is a multiple
-of the cyclic trace `∑ s, ∑ i, B s i`. -/
+of the cyclic trace $`\sum_s \sum_i B(s, i)`. -/
 theorem forall_map_boundaryLinear_eq_zero_iff_exists_eq_mul_sum {R : Type*} [CommRing R]
     (φ : Module.Dual R (Fin 3 → Fin n → R)) :
     (∀ f : Vertex n → R, φ (boundaryLinear ℤ n R f) = 0) ↔
@@ -127,10 +135,11 @@ theorem sum_mul_rhombusSlack_nonneg {R : Type*} [Ring R] [PartialOrder R] [IsOrd
     0 ≤ ∑ r : Rhombus n, y r * rhombusSlack h r.val.1 r.val.2.1 r.val.2.2.1 r.val.2.2.2 :=
   Finset.sum_nonneg fun r _ => mul_nonneg (hy r) (rhombusSlack_nonneg h r.property)
 
-/-- **Valid boundary functionals are rhombus certificates.** A linear functional `φ` on cyclic
-boundary triples is nonnegative on the boundary of every hive with values in `K` exactly when, for
-some nonnegative weights `y` on the unit rhombi, `φ (boundaryLinear ℤ n K f)` equals the weighted
-sum of the rhombus slacks of `f` for every lattice function `f`. -/
+/-- *Valid boundary functionals are rhombus certificates.* A linear functional {lean}`φ` on cyclic
+boundary triples is nonnegative on the boundary of every hive with values in {lean}`K` exactly when,
+for some nonnegative weights $`y` on the unit rhombi,
+$`\varphi(\operatorname{boundaryLinear}(\mathbb{Z}, n, K, f))` equals the weighted sum of the
+rhombus slacks of $`f` for every lattice function $`f`. -/
 theorem forall_map_boundary_nonneg_iff_exists_sum_mul_rhombusSlack
     (φ : Module.Dual K (Fin 3 → Fin n → K)) :
     (∀ h : Hive n K, 0 ≤ φ h.boundary) ↔ ∃ y : Rhombus n → K, 0 ≤ y ∧ ∀ f : Vertex n → K,
@@ -158,9 +167,9 @@ theorem forall_map_boundary_nonneg_iff_exists_sum_mul_rhombusSlack
   · rw [← boundaryLinear_coe ℤ h, hφ]
     exact sum_mul_rhombusSlack_nonneg hy h
 
-/-- **Hive boundaries are cut out by their valid functionals.** A boundary triple `B` is the
-boundary of a hive with values in `K` exactly when `φ B` is nonnegative for every linear functional
-`φ` that is nonnegative on the boundaries of all hives. -/
+/-- *Hive boundaries are cut out by their valid functionals.* A boundary triple {lean}`B` is the
+boundary of a hive with values in {lean}`K` exactly when $`\varphi B` is nonnegative for every
+linear functional $`\varphi` that is nonnegative on the boundaries of all hives. -/
 theorem exists_boundary_eq_iff_forall_dual_nonneg (B : Fin 3 → Fin n → K) :
     (∃ h : Hive n K, h.boundary = B) ↔
       ∀ φ : Module.Dual K (Fin 3 → Fin n → K), (∀ h : Hive n K, 0 ≤ φ h.boundary) → 0 ≤ φ B := by
@@ -180,8 +189,9 @@ theorem exists_boundary_eq_iff_forall_dual_nonneg (B : Fin 3 → Fin n → K) :
   · simpa [hz] using hlt
 
 /-- The existence of a hive with prescribed boundary is unchanged by an order-preserving ring
-homomorphism `f : K →+* L` out of a linearly ordered field: a hive over `L` whose boundary is the
-image of `B` exists exactly when a hive over `K` with boundary `B` does. -/
+homomorphism {lean}`f : K →+* L` out of a linearly ordered field: a hive over {lean}`L` whose
+boundary is the image of {lean}`B` exists exactly when a hive over {lean}`K` with boundary {lean}`B`
+does. -/
 theorem exists_boundary_eq_map_iff {L : Type*} [Ring L] [PartialOrder L] [IsOrderedRing L]
     [Nontrivial L] (f : K →+* L) (hf : Monotone f) (B : Fin 3 → Fin n → K) :
     (∃ h : Hive n L, h.boundary = fun s i => f (B s i)) ↔ ∃ h : Hive n K, h.boundary = B := by
@@ -190,9 +200,9 @@ theorem exists_boundary_eq_map_iff {L : Type*} [Ring L] [PartialOrder L] [IsOrde
     ← eqRHS_map]
   simp
 
-/-- **Rational witnesses and clearing denominators.** An integral boundary triple `B` is the
-boundary of a hive with values in a linearly ordered field `L`, for instance `ℝ`, exactly when some
-positive multiple `N • B` is the boundary of an integer hive. -/
+/-- *Rational witnesses and clearing denominators.* An integral boundary triple {lean}`B` is the
+boundary of a hive with values in a linearly ordered field {lean}`L`, for instance $`\mathbb{R}`,
+exactly when some positive multiple $`N \cdot B` is the boundary of an integer hive. -/
 theorem exists_boundary_eq_intCast_iff_exists_boundary_eq_nsmul {L : Type*} [Field L]
     [LinearOrder L] [IsStrictOrderedRing L] (B : Fin 3 → Fin n → ℤ) :
     (∃ h : Hive n L, h.boundary = fun s i => (B s i : L)) ↔
@@ -208,7 +218,7 @@ theorem exists_boundary_eq_intCast_iff_exists_boundary_eq_nsmul {L : Type*} [Fie
   simp_rw [exists_boundary_eq_iff_mulVec]
   exact key
 
-/-- **Clearing denominators** for a single hive: every rational hive has a positive integer
+/-- *Clearing denominators* for a single hive: every rational hive has a positive integer
 multiple that is an integer hive. -/
 theorem exists_ofInt_eq_nsmul (h : Hive n ℚ) : ∃ N : ℕ, 0 < N ∧ ∃ g : IntegerHive n,
     ofInt ℚ g = N • h := by

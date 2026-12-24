@@ -9,55 +9,58 @@ public import TauCeti.Combinatorics.Graph.Serre.Cycle.SpanningTree
 public import TauCeti.Combinatorics.Graph.Serre.Path.SpanningTree
 public import TauCeti.Combinatorics.Quiver.Path.Weight
 public import Mathlib.GroupTheory.Abelianization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle classes of closed paths
 
-A path in a Serre graph has a chain on any chosen set `O` of darts: each dart it crosses
-contributes its unit chain, and minus the unit chain of its reverse, as far as these lie in `O`.
-When `O` is an orientation, exactly one of the two is present, the boundary of the chain of a
+A path in a Serre graph has a chain on any chosen set $`O` of darts: each dart it crosses
+contributes its unit chain, and minus the unit chain of its reverse, as far as these lie in $`O`.
+When $`O` is an orientation, exactly one of the two is present, the boundary of the chain of a
 path is its endpoint minus its starting point, and a closed path gives a cycle. Backtrack
 homotopic paths have the same chain, so this defines the cycle class homomorphism from the
 reduced path group to the kernel of the incidence boundary, over any coefficient ring.
 Extension of scalars carries the integral cycle class to the cycle class over any ring, whose
-coordinates are the casts of the integral ones; over `ZMod 2` the binary cycle class is the
+coordinates are the casts of the integral ones; over {lean}`ZMod 2` the binary cycle class is the
 reduction of the integral one.
 
 For a connected graph the integral cycle class identifies the abelianization of the path group
-with the integral cycle lattice. The inverse uses a spanning tree `T`: a chain `c` goes to the
-product of the tree loops through its darts, whose cycle class is `c` minus the tree paths to
-the vertices of the boundary of `c`, hence `c` itself when `c` is a cycle. The cycle class of
-the tree loop through a positive dart outside `T` is a fundamental cycle: among the positive
-darts outside `T` it has coordinate one at that dart and zero elsewhere. So it is the
-fundamental cycle of that dart in the basis of the cycle module given by `T`, over every
+with the integral cycle lattice. The inverse uses a spanning tree $`T`: a chain $`c` goes to the
+product of the tree loops through its darts, whose cycle class is $`c` minus the tree paths to
+the vertices of the boundary of $`c`, hence $`c` itself when $`c` is a cycle. The cycle class of
+the tree loop through a positive dart outside $`T` is a fundamental cycle: among the positive
+darts outside $`T` it has coordinate one at that dart and zero elsewhere. So it is the
+fundamental cycle of that dart in the basis of the cycle module given by $`T`, over every
 coefficient ring: the chain of the dart followed by the tree path from its target back to its
 source. The isomorphism matches the classes of the tree loops with the integral fundamental
 cycles.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.dartChain`: the signed chain of a dart.
-* `TauCeti.SerreGraph.Path.chain`: the chain of a path.
-* `TauCeti.SerreGraph.PathGroup.cycleClass`: the cycle class of a reduced closed path.
-* `TauCeti.SerreGraph.SpanningTree.abelianizationEquivCycle`: the abelianized path group is the
-  integral cycle lattice.
+* {forward}`TauCeti.SerreGraph.dartChain`: the signed chain of a dart.
+* {forward}`TauCeti.SerreGraph.Path.chain`: the chain of a path.
+* {forward}`TauCeti.SerreGraph.PathGroup.cycleClass`: the cycle class of a reduced closed path.
+* {forward}`TauCeti.SerreGraph.SpanningTree.abelianizationEquivCycle`: the abelianized path group is
+  the integral cycle lattice.
 
 ## Main results
 
-* `TauCeti.SerreGraph.Path.incidenceBoundary_chain`: the boundary of the chain of a path.
-* `TauCeti.SerreGraph.Path.Homotopic.chain_eq`: homotopic paths have the same chain.
-* `TauCeti.SerreGraph.SpanningTree.cycleChordCoordinates_cycleClass_loop`: tree loops have unit
-  coordinates outside the tree.
-* `TauCeti.SerreGraph.SpanningTree.cycleClass_loop`: the cycle class of a tree loop is the
+* {forward}`TauCeti.SerreGraph.Path.incidenceBoundary_chain`: the boundary of the chain of a path.
+* {forward}`TauCeti.SerreGraph.Path.Homotopic.chain_eq`: homotopic paths have the same chain.
+* {forward}`TauCeti.SerreGraph.SpanningTree.cycleChordCoordinates_cycleClass_loop`: tree loops have
+  unit coordinates outside the tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.cycleClass_loop`: the cycle class of a tree loop is the
   fundamental cycle of its dart.
-* `TauCeti.SerreGraph.SpanningTree.coe_cycleBasis`: the fundamental cycle of a dart outside the
-  tree is that dart followed by the tree path back to its source.
-* `TauCeti.SerreGraph.PathGroup.cycleBaseChangeEquiv_tmul_cycleClass`: extension of scalars
+* {forward}`TauCeti.SerreGraph.SpanningTree.coe_cycleBasis`: the fundamental cycle of a dart outside
+  the tree is that dart followed by the tree path back to its source.
+* {forward}`TauCeti.SerreGraph.PathGroup.cycleBaseChangeEquiv_tmul_cycleClass`: extension of scalars
   carries integral cycle classes to cycle classes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2 (tree loops), §2.2 (cellular
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2 (tree loops), §2.2 (cellular
   boundaries of one-dimensional complexes) and §2.A, Theorem 2A.1 (the first homology group is
   the abelianized fundamental group).
 -/
@@ -70,8 +73,8 @@ namespace TauCeti.SerreGraph
 
 variable (Γ : SerreGraph) (O : Set Γ.E) (R : Type*) [Ring R]
 
-/-- The signed chain of a dart on the chosen darts `O`: the unit chain of the dart, minus the
-unit chain of its reverse, keeping the coordinates in `O`. For an orientation it is the unit
+/-- The signed chain of a dart on the chosen darts {lean}`O`: the unit chain of the dart, minus the
+unit chain of its reverse, keeping the coordinates in {lean}`O`. For an orientation it is the unit
 chain of a positive dart and minus the unit chain of the reverse of a negative dart. -/
 noncomputable def dartChain (e : Γ.E) : O →₀ R :=
   (Finsupp.single e (1 : R) - Finsupp.single (Γ.rev e) 1).subtypeDomain (· ∈ O)
@@ -247,16 +250,16 @@ cycle class over any ring. -/
     (((cycleClass hO ℤ g).toAdd : O →₀ ℤ) f : R) = ((cycleClass hO R g).toAdd : O →₀ R) f := by
   rw [← mapRange_intCast_coe_cycleClass R hO, Finsupp.mapRange_apply]
 
-/-- Extension of scalars sends `r ⊗` the integral cycle class of a closed path to `r` times its
-cycle class over `R`. For `r = 1` and `R = ZMod 2`: the binary cycle class is the reduction of the
-integral one. -/
+/-- Extension of scalars sends $`r \otimes` the integral cycle class of a closed path to {lean}`r`
+times its cycle class over {lean}`R`. For $`r = 1` and {forward_lean}`R = ZMod 2`: the binary cycle
+class is the reduction of the integral one. -/
 @[simp] theorem cycleBaseChangeEquiv_tmul_cycleClass (hO : Γ.IsOrientation O) (r : R)
     (g : PathGroup Γ v) : Γ.cycleBaseChangeEquiv O R (r ⊗ₜ[ℤ] (cycleClass hO ℤ g).toAdd) =
       r • (cycleClass hO R g).toAdd := by
   rw [cycleBaseChangeEquiv_tmul_eq]
   exact congrArg (r • ·) (Subtype.ext (mapRange_intCast_coe_cycleClass R hO g))
 
-/-- The cycle class of a positive loop dart is its unit chain. Together with `map_inv`, such a
+/-- The cycle class of a positive loop dart is its unit chain. Together with {name}`map_inv`, such a
 loop and its reverse have opposite classes, nonzero over a nontrivial ring; this applies to every
 petal of a rose. -/
 theorem coe_cycleClass_ofPath_toPath (hO : Γ.IsOrientation O) (e : v ⟶ v) (he : e.val ∈ O) :
@@ -352,8 +355,8 @@ private theorem abCycleClass_of (hO : Γ.IsOrientation O) (g : PathGroup Γ v) :
       (PathGroup.cycleClass hO ℤ g).toAdd := by
   simp [abCycleClass]
 
-/-- The cycle class of the product of tree loops prescribed by a chain `c` is `c` corrected by
-the tree paths to the vertices of its boundary. -/
+/-- The cycle class of the product of tree loops prescribed by a chain {lean}`c` is {lean}`c`
+corrected by the tree paths to the vertices of its boundary. -/
 private theorem coe_abCycleClass_loopClass (hO : Γ.IsOrientation O) (c : O →₀ ℤ) :
     (abCycleClass v hO (T.loopClass v c) : O →₀ ℤ) =
       c - Finsupp.linearCombination ℤ (fun a => Path.chain Γ O ℤ (T.path v a))

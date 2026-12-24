@@ -10,31 +10,35 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 public import TauCeti.Combinatorics.SimpleGraph.Density
 import TauCeti.Combinatorics.SimpleGraph.Regularity.Uniform
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple graphs as pair-color systems
 
-A simple graph `G` colors each ordered distinct vertex pair by whether it is an edge. This
-symmetric two-color system `G.toPairColorSystem` is the arity-two specialization of the
-lower skeleton. Between disjoint vertex sets its two color densities are the edge densities of
-`G` and of its complement `Gᶜ`, and pair regularity is sandwiched between Mathlib's
-`SimpleGraph.IsUniform` at the same and at any larger parameter. Hence a pair-color regular
-skeleton of a graph gives a uniform partition in the sense of Szemerédi's regularity lemma.
+A simple graph $`G` colors each ordered distinct vertex pair by whether it is an edge. This
+symmetric two-color system {forward}`SimpleGraph.toPairColorSystem` of $`G` is the arity-two
+specialization of the lower skeleton. Between disjoint vertex sets its two color densities are the
+edge densities of $`G` and of its complement $`G^c`, and pair regularity is sandwiched between
+Mathlib's {name}`SimpleGraph.IsUniform` at the same and at any larger parameter. Hence a pair-color
+regular skeleton of a graph gives a uniform partition in the sense of Szemerédi's regularity lemma.
 
 Within a single vertex cell the densities are taken among distinct pairs, whereas Mathlib's
-`SimpleGraph.edgeDensity s s` divides by `#s ^ 2`; pair-color regularity also controls these
-diagonal blocks, which `Finpartition.IsUniform` ignores.
+{name}`SimpleGraph.edgeDensity` of $`s` with itself divides by $`\#s^2`; pair-color regularity also
+controls these diagonal blocks, which {name}`Finpartition.IsUniform` ignores.
 
 ## Main declarations
 
-* `SimpleGraph.toPairColorSystem`: the edge/non-edge coloring of a simple graph.
-* `SimpleGraph.pairColorDensity_toPairColorSystem_true`: the edge color has the edge density
-  between disjoint sets.
-* `SimpleGraph.pairColorDensity_toPairColorSystem_decide`: between disjoint nonempty sets, the
-  two colors have the edge and nonedge densities `SimpleGraph.patternDensity`.
-* `SimpleGraph.IsUniform.isRegularPair_ofGraph`, `TauCeti.PairColorSystem.IsRegularPair.isUniform`:
-  uniform and regular pairs of disjoint sets agree up to the strictness of the bound.
-* `TauCeti.PairSkeleton3.IsPairColorRegular.isUniform`: a pair-color regular skeleton of
+* {forward}`SimpleGraph.toPairColorSystem`: the edge/non-edge coloring of a simple graph.
+* {forward}`SimpleGraph.pairColorDensity_toPairColorSystem_true`: the edge color has the edge
+  density between disjoint sets.
+* {forward}`SimpleGraph.pairColorDensity_toPairColorSystem_decide`: between disjoint nonempty sets,
+  the two colors have the edge and nonedge densities {name}`SimpleGraph.patternDensity`.
+* {forward}`SimpleGraph.IsUniform.isRegularPair_ofGraph`,
+  {forward}`TauCeti.PairColorSystem.IsRegularPair.isUniform`: uniform and regular pairs of disjoint
+  sets agree up to the strictness of the bound.
+* {forward}`TauCeti.PairSkeleton3.IsPairColorRegular.isUniform`: a pair-color regular skeleton of
   a graph has a uniform vertex partition.
 -/
 
@@ -46,7 +50,7 @@ variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
 
 namespace SimpleGraph
 
-/-- The pair-color system of a simple graph: an ordered distinct pair has color `true` exactly
+/-- The pair-color system of a simple graph: an ordered distinct pair has color {name}`true` exactly
 when it is an edge. The palette reversal is the identity, since adjacency is symmetric. -/
 def toPairColorSystem : PairColorSystem Bool V where
   color p := decide (G.Adj p.val.1 p.val.2)
@@ -63,14 +67,14 @@ theorem toPairColorSystem_color (p : {p : V × V // p.1 ≠ p.2}) :
 theorem toPairColorSystem_rev (c : Bool) : G.toPairColorSystem.rev c = c :=
   (rfl)
 
-/-- The edge color marks exactly the edges of `G`. -/
+/-- The edge color marks exactly the edges of {lean}`G`. -/
 @[simp]
 theorem colorOfPair_toPairColorSystem_eq_some_true (u v : V) :
     G.toPairColorSystem.colorOfPair u v = some true ↔ G.Adj u v := by
   rw [PairColorSystem.colorOfPair_eq_some_iff]
   exact ⟨fun ⟨_, h⟩ => by simpa using h, fun h => ⟨h.ne, by simpa using h⟩⟩
 
-/-- The non-edge color marks exactly the edges of the complement `Gᶜ`. -/
+/-- The non-edge color marks exactly the edges of the complement $`G^c`. -/
 @[simp]
 theorem colorOfPair_toPairColorSystem_eq_some_false (u v : V) :
     G.toPairColorSystem.colorOfPair u v = some false ↔ Gᶜ.Adj u v := by
@@ -79,7 +83,7 @@ theorem colorOfPair_toPairColorSystem_eq_some_false (u v : V) :
 
 variable {s t : Finset V}
 
-/-- Between disjoint sets, the edge color has the edge density of `G`. -/
+/-- Between disjoint sets, the edge color has the edge density of {lean}`G`. -/
 theorem pairColorDensity_toPairColorSystem_true (hst : Disjoint s t) :
     pairColorDensity G.toPairColorSystem true s t = G.edgeDensity s t := by
   classical
@@ -87,15 +91,15 @@ theorem pairColorDensity_toPairColorSystem_true (hst : Disjoint s t) :
     SimpleGraph.interedges_def, card_product, Nat.cast_mul]
   simp
 
-/-- Between disjoint sets, the non-edge color has the edge density of the complement `Gᶜ`. -/
+/-- Between disjoint sets, the non-edge color has the edge density of the complement $`G^c`. -/
 theorem pairColorDensity_toPairColorSystem_false [DecidableEq V] (hst : Disjoint s t) :
     pairColorDensity G.toPairColorSystem false s t = Gᶜ.edgeDensity s t := by
   rw [pairColorDensity_def, filter_ne_product_of_disjoint hst, SimpleGraph.edgeDensity_def,
     SimpleGraph.interedges_def, card_product, Nat.cast_mul]
   simp
 
-/-- Between disjoint nonempty sets, the color `decide e` has the pattern density of `G`: the edge
-density if `e` holds and the nonedge density otherwise. -/
+/-- Between disjoint nonempty sets, the color {lean}`decide e` has the pattern density of {lean}`G`:
+the edge density if {lean}`e` holds and the nonedge density otherwise. -/
 theorem pairColorDensity_toPairColorSystem_decide {𝕜 : Type*} [DivisionRing 𝕜] [CharZero 𝕜]
     (e : Prop) [Decidable e] (hs : s.Nonempty) (ht : t.Nonempty) (hst : Disjoint s t) :
     (pairColorDensity G.toPairColorSystem (decide e) s t : 𝕜) = G.patternDensity e s t := by
@@ -134,8 +138,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} [DecidableRel G.Adj] {ε : ℝ} {s t : Finset V}
 
-/-- An `ε`-uniform pair of disjoint sets is `ε`-regular for the graph coloring: both the edge
-and the non-edge color densities are `ε`-stable. -/
+/-- An {lean}`ε`-uniform pair of disjoint sets is {lean}`ε`-regular for the graph coloring: both the
+edge and the non-edge color densities are {lean}`ε`-stable. -/
 theorem IsUniform.isRegularPair_ofGraph (h : G.IsUniform ε s t) (hst : Disjoint s t) :
     G.toPairColorSystem.IsRegularPair ε s t := by
   classical
@@ -156,7 +160,7 @@ namespace TauCeti.PairSkeleton3
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {P : Finpartition (univ : Finset V)} {ε ε' : ℝ}
 
-/-- If the lower skeleton of a graph with vertex cells `P` is pair-color regular, then any two
+/-- If the lower skeleton of a graph with vertex cells {lean}`P` is pair-color regular, then any two
 distinct cells form a uniform pair at every strictly larger parameter. -/
 theorem IsPairColorRegular.isUniform_of_ne
     (h : (⟨P, G.toPairColorSystem⟩ : PairSkeleton3 Bool V).IsPairColorRegular ε)
@@ -164,9 +168,9 @@ theorem IsPairColorRegular.isUniform_of_ne
     G.IsUniform ε' A B :=
   (h.isRegularPair hA hB).isUniform (P.disjoint hA hB hAB) hε
 
-/-- If the lower skeleton of a graph with vertex cells `P` is pair-color regular, then `P` is a
-uniform partition of `G` at every strictly larger parameter, in the sense of Szemerédi's
-regularity lemma: in fact no pair of distinct cells is non-uniform. -/
+/-- If the lower skeleton of a graph with vertex cells {lean}`P` is pair-color regular, then
+{lean}`P` is a uniform partition of {lean}`G` at every strictly larger parameter, in the sense of
+Szemerédi's regularity lemma: in fact no pair of distinct cells is non-uniform. -/
 theorem IsPairColorRegular.isUniform
     (h : (⟨P, G.toPairColorSystem⟩ : PairSkeleton3 Bool V).IsPairColorRegular ε)
     (hε : ε < ε') : P.IsUniform G ε' := by

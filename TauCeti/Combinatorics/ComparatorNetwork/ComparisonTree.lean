@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.ComparatorNetwork.Basic
 public import TauCeti.Combinatorics.ComparisonTree.Counting
 
+set_option doc.verso true
+
 /-!
 # Comparison trees for comparator networks
 
@@ -19,14 +21,15 @@ joining a wire to itself.
 
 Consequently a network preserves its input up to a permutation. If it sorts, its comparison
 tree distinguishes every ranking, and the counting bound for comparison trees gives the
-lower bound `⌈log₂ n!⌉` on its number of comparators.
+lower bound $`\lceil\log_2 n!\rceil` on its number of comparators.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, Lecture 12, Lower Bounds, §12.5 (Fall 2013):
+* Jeff Erickson, _Algorithms_, Lecture 12, Lower Bounds, §12.5 (Fall 2013):
   the counting bound for comparison sorting.
-* Hans Werner Lang, *Sorting networks* and *The 0-1-principle*,
-  `hwlang.de/algorithmen/sortieren/networks`: comparator networks and the zero-one principle.
+* Hans Werner Lang, _Sorting networks_ and _The 0-1-principle_,
+  [hwlang.de/algorithmen/sortieren/networks](https://hwlang.de/algorithmen/sortieren/networks):
+  comparator networks and the zero-one principle.
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace ComparatorNetwork
 
 variable {n : ℕ} {β : Type*} [LinearOrder β]
 
-/-- Simulate a network by a comparison tree, starting with item `π i` on wire `i`.
+/-- Simulate a network by a comparison tree, starting with item $`\pi i` on wire $`i`.
 The leaf reached records the final item on each wire. -/
 def toCompTree : ComparatorNetwork n → Equiv.Perm (Fin n) → CompTree n (Equiv.Perm (Fin n))
   | [], π => .leaf π
@@ -100,7 +103,7 @@ theorem Sorts.eval_toCompTree {c : ComparatorNetwork n} (hc : c.Sorts Bool)
   intro i
   exact σ.injective (congrFun hs i)
 
-/-- A network sorting all Boolean inputs needs at least `⌈log₂ n!⌉` comparators.
+/-- A network sorting all Boolean inputs needs at least $`\lceil\log_2 n!\rceil` comparators.
 No standardness or distinct-wire assumption is required. -/
 theorem clog_factorial_le_length (c : ComparatorNetwork n) (hc : c.Sorts Bool) :
     Nat.clog 2 n.factorial ≤ c.length := by

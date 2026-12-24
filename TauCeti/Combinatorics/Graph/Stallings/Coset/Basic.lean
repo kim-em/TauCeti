@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Stallings.Complete
 public import TauCeti.Combinatorics.Graph.Stallings.Core
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # The based coset graph of a free-group subgroup
 
@@ -20,10 +22,11 @@ subgroups that are not finitely generated.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 5, Theorem 5.1, and Section 8, Definition 8.1 for completeness.
-* Mathlib's `Quiver.SchreierGraph` gives the corresponding directed action graph;
-  here signed letters and edge reversal present it as a Serre graph.
+* Mathlib's {name (scope := "Mathlib.Combinatorics.Quiver.Schreier")}`Quiver.SchreierGraph` gives
+  the corresponding directed action graph; here signed letters and edge reversal present it as a
+  Serre graph.
 -/
 
 public section
@@ -62,8 +65,8 @@ theorem cosetStep_one_eq_iff (g : G) :
 
 variable {α : Type*} (H : Subgroup (FreeGroup α))
 
-/-- The Serre graph of left cosets of a subgroup. A signed letter `l` leaves `q`
-and arrives at `(mk [l])⁻¹ • q`. -/
+/-- The Serre graph of left cosets of a subgroup. A signed letter $`l` leaves $`q`
+and arrives at $`(mk [l])^{-1} \cdot q`. -/
 abbrev cosetGraph (H : Subgroup (FreeGroup α)) : StallingsGraph α where
   graph := {
     V := FreeGroup α ⧸ H

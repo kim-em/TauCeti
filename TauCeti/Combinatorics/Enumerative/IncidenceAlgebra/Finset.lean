@@ -8,23 +8,27 @@ module
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 public import Mathlib.Data.Finset.Interval
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the lattice of finite sets
 
-In the lattice `Finset α` of finite subsets of a type, ordered by inclusion, the Möbius function is
-`μ(s, t) = (-1) ^ #(t \ s)` for `s ⊆ t` (`Finset.mu_eq_neg_one_pow_card_sdiff`). The interval
-`[s, t]` consists of the sets `s ∪ u` for `u ⊆ t \ s`, and the alternating sum of `(-1) ^ #u` over
-the subsets `u` of a nonempty finite set vanishes, so `(s, t) ↦ (-1) ^ #(t \ s)` is a left inverse
-of the zeta function.
+In the lattice {forward_lean}`Finset α` of finite subsets of a type, ordered by inclusion, the
+Möbius function is $`\mu(s, t) = (-1)^{\# (t \setminus s)}` for $`s \subseteq t`
+({forward}`Finset.mu_eq_neg_one_pow_card_sdiff`). The interval $`[s, t]` consists of the sets
+$`s \cup u` for $`u \subseteq t \setminus s`, and the alternating sum of $`(-1)^{\# u}` over the
+subsets $`u` of a nonempty finite set vanishes, so $`(s, t) \mapsto (-1)^{\# (t \setminus s)}` is a
+left inverse of the zeta function.
 
 This is the Möbius function of a boolean algebra; through the invariance of the Möbius function
-under isomorphisms of intervals it evaluates `μ` on every interval isomorphic to the lattice of
+under isomorphisms of intervals it evaluates $`\mu` on every interval isomorphic to the lattice of
 subsets of a finite set.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Example 3.8.3.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Example 3.8.3.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace Finset
 
 variable {𝕜 α : Type*} [Ring 𝕜] [DecidableEq α] {s t : Finset α}
 
-/-- The Möbius function of the lattice of finite subsets of `α`: for `s ⊆ t`,
-`μ(s, t) = (-1) ^ #(t \ s)`. -/
+/-- The Möbius function of the lattice of finite subsets of {lean}`α`: for $`s \subseteq t`,
+$`\mu(s, t) = (-1)^{\# (t \setminus s)}`. -/
 theorem mu_eq_neg_one_pow_card_sdiff (h : s ⊆ t) : mu 𝕜 s t = (-1) ^ #(t \ s) := by
   -- The function `(s, t) ↦ (-1) ^ #(t \ s)` on `s ⊆ t` is a left inverse of `zeta`, hence `mu`.
   let f : IncidenceAlgebra 𝕜 (Finset α) :=

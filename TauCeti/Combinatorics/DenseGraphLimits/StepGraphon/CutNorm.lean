@@ -9,31 +9,36 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Average
 import TauCeti.MeasureTheory.Integral.Finpartition
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block averaging and the cut norm
 
-Block averaging a graphon over a measurable finite partition interacts well with the cut norm.
-Each block average is a Lipschitz function of the graphon in cut norm, with constant the inverse
-measure of the block (`abs_blockAverage_sub_blockAverage_le`), and block averaging is a
-contraction: the cut norm of the difference of two block-average step graphons is at most the cut
-norm of the difference of the graphons (`cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le`).
+Block averaging a graphon over a measurable finite partition interacts well with the cut norm. Each
+block average is a Lipschitz function of the graphon in cut norm, with constant the inverse measure
+of the block
+({forward (full := TauCeti.DenseGraphLimits.abs_blockAverage_sub_blockAverage_le)}`abs_blockAverage_sub_blockAverage_le`),
+and block averaging is a contraction: the cut norm of the difference of two block-average step
+graphons is at most the cut norm of the difference of the graphons
+({forward (full := TauCeti.DenseGraphLimits.cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le)}`cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le`).
 
 The contraction holds because the integral of a block-average step graphon over a measurable
-rectangle `S ×ˢ T` is the integral of the graphon against the two `[0, 1]`-valued test functions
-recording, on each part, the proportion of the part lying in `S` (respectively `T`); such test
-integrals are bounded by the cut norm.
+rectangle {forward_lean}`S ×ˢ T` is the integral of the graphon against the two $`[0, 1]`-valued
+test functions recording, on each part, the proportion of the part lying in $`S` (respectively
+$`T`); such test integrals are bounded by the cut norm.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.abs_blockAverage_sub_blockAverage_le` -- block averages are cut-norm
-  Lipschitz;
-* `TauCeti.DenseGraphLimits.cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le` -- block averaging is a
-  cut-norm contraction.
+* {forward}`TauCeti.DenseGraphLimits.abs_blockAverage_sub_blockAverage_le` -- block averages are
+  cut-norm Lipschitz;
+* {forward}`TauCeti.DenseGraphLimits.cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le` -- block
+  averaging is a cut-norm contraction.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section
@@ -61,8 +66,8 @@ theorem abs_blockAverage_sub_blockAverage_le
   exact mul_le_mul_of_nonneg_left
     (abs_rectIntegral_le_cutNorm μ _ _ _) (by positivity)
 
-/-- The proportion of the part containing `x` that lies in `S`, as a test function on `Ω`.  It is
-zero on null parts. -/
+/-- The proportion of the part containing {lean}`x` that lies in {lean}`S`, as a test function on
+{lean}`Ω`. It is zero on null parts. -/
 private def partProportion (S : Set Ω) (x : Ω) : ℝ :=
   μ.real ((P.indexedPartition.index x : Set Ω) ∩ S) / μ.real (P.indexedPartition.index x : Set Ω)
 
@@ -135,7 +140,7 @@ private theorem rectIntegral_stepGraphonAvg_sub_eq_testIntegral
     mul_inv, div_eq_mul_inv, div_eq_mul_inv]
   ring
 
-/-- **Block averaging is a cut-norm contraction.** -/
+/-- *Block averaging is a cut-norm contraction.* -/
 theorem cutNorm_stepGraphonAvg_sub_stepGraphonAvg_le (hP : ∀ p ∈ P.parts, MeasurableSet p)
     (W W' : Graphon Ω μ) :
     cutNorm μ ((stepGraphonAvg (μ := μ) P hP W).toSymmKernel -

@@ -9,27 +9,31 @@ public import TauCeti.Combinatorics.Graph.Serre.Iso
 public import Mathlib.Data.Set.Card
 
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of vertices of Serre graphs
 
 The degree of a vertex of a Serre graph is the number of darts issuing from it, as an extended
-natural number, so that vertices of infinite degree are allowed. A loop at a vertex contributes
-both of its darts and so counts twice, and parallel edges count separately: the rose with petals
-indexed by `α` has a vertex of degree `2 * ENat.card α`, while each end of the segment has
-degree one.
+natural number, so that vertices of infinite degree are allowed. A loop at a vertex contributes both
+of its darts and so counts twice, and parallel edges count separately: the rose with petals indexed
+by $`\alpha` has a vertex of degree {forward_lean}`2 * ENat.card α`, while each end of the segment
+has degree one.
 
-The degree is characterized by the number of darts issuing from the vertex: it vanishes exactly
-when there is none, is one exactly when there is a unique one, and is at least two (or three)
-exactly when there are two (or three) distinct ones. In a preconnected graph with at least two
-vertices no vertex has degree zero (`SerreGraph.Preconnected.degree_ne_zero`). A morphism
-injective on darts does not decrease degrees, and one bijective on darts and injective on vertices
-preserves them, as does an isomorphism. In a restriction or a subgraph, the degree counts the
-retained darts, and in the Serre graph of a simple graph it is the number of neighbours.
+The degree is characterized by the number of darts issuing from the vertex: it vanishes exactly when
+there is none, is one exactly when there is a unique one, and is at least two (or three) exactly
+when there are two (or three) distinct ones. In a preconnected graph with at least two vertices no
+vertex has degree zero
+({forward (full := TauCeti.SerreGraph.Preconnected.degree_ne_zero)}`SerreGraph.Preconnected.degree_ne_zero`).
+A morphism injective on darts does not decrease degrees, and one bijective on darts and injective on
+vertices preserves them, as does an isomorphism. In a restriction or a subgraph, the degree counts
+the retained darts, and in the Serre graph of a simple graph it is the number of neighbours.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*, Section 2,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_, Section 2,
   Convention 2.2 and the remark after Definition 2.3, where the degree of a vertex counts the
   edges of the doubled graph with that origin.
 -/
@@ -84,8 +88,8 @@ theorem three_le_degree_iff :
 @[simp] theorem degree_of_isEmpty [IsEmpty Γ.E] (a : Γ.V) : Γ.degree a = 0 :=
   degree_eq_zero_iff.mpr fun e => isEmptyElim e
 
-/-- **No isolated vertices.** In a preconnected graph with a vertex other than `a`, some dart issues
-from `a`. -/
+/-- *No isolated vertices.* In a preconnected graph with a vertex other than {lean}`a`, some dart
+issues from {lean}`a`. -/
 theorem Preconnected.degree_ne_zero (h : Γ.Preconnected) {b : Γ.V} (hb : b ≠ a) :
     Γ.degree a ≠ 0 := by
   obtain ⟨p⟩ := (preconnected_iff Γ).1 h b a
@@ -117,8 +121,8 @@ theorem Hom.degree_mapV {Δ : SerreGraph} (f : Γ.Hom Δ) (hV : Function.Injecti
     Γ.degree (φ.equivV.symm b) = Δ.degree b := by
   rw [← φ.degree_equivV, Equiv.apply_symm_apply]
 
-/-- The degree of a vertex in the restriction to a reversal-closed set `S` of darts counts the
-darts of `S` issuing from it. -/
+/-- The degree of a vertex in the restriction to a reversal-closed set {lean}`S` of darts counts the
+darts of {lean}`S` issuing from it. -/
 theorem degree_restrict (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S) (a : Γ.V) :
     (Γ.restrict S hS).degree a = {e ∈ S | Γ.src e = a}.encard := by
   have h : Subtype.val '' {e | (Γ.restrict S hS).src e = a} = {e ∈ S | Γ.src e = a} := by
@@ -126,8 +130,8 @@ theorem degree_restrict (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S) (a : �
     simp [and_comm]
   rw [degree_def, ← h, Subtype.val_injective.encard_image]
 
-/-- The degree of a vertex in the subgraph on a set `A` of vertices and a reversal-closed set `D`
-of darts counts the darts of `D` issuing from it. -/
+/-- The degree of a vertex in the subgraph on a set {lean}`A` of vertices and a reversal-closed set
+{lean}`D` of darts counts the darts of {lean}`D` issuing from it. -/
 theorem degree_subgraph (A : Set Γ.V) (D : Set Γ.E) (hsrc : ∀ e ∈ D, Γ.src e ∈ A)
     (hrev : ∀ e ∈ D, Γ.rev e ∈ D) {a : Γ.V} (ha : a ∈ A) :
     (Γ.subgraph A D hsrc hrev).degree ⟨a, ha⟩ = {e ∈ D | Γ.src e = a}.encard := by

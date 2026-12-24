@@ -10,23 +10,27 @@ import TauCeti.Combinatorics.Hypergraph.PairColor.Const
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of polyads, subpolyads and top regularity
 
 On four vertices with one vertex cell and one pair color, keep only the zero-one pairs
-`(0, 1)` and `(1, 2)` while leaving the other two pair graphs unchanged. The triples `(0, 1, 3)`
-and `(1, 2, 3)` survive, but `(0, 2, 3)` does not. No restriction of the three vertex cells can
+$`(0, 1)` and $`(1, 2)` while leaving the other two pair graphs unchanged. The triples $`(0, 1, 3)`
+and $`(1, 2, 3)` survive, but $`(0, 2, 3)` does not. No restriction of the three vertex cells can
 have this support: keeping the first two triples forces the third into any vertex box.
 
-On six vertices with the cells `{0, 1}`, `{2, 3}`, `{4, 5}` and one pair color, the polyad on the
-three cells has `8` triples. Color a triple with `a` when it contains `0` and with `b ≠ a`
-otherwise. Then both colors have relative density `1 / 2` over the polyad. The subpolyad keeping
-the role-zero-one pairs `(0, 2)`, `(0, 3)` and `(1, 2)` has `6` triples, `4` of them colored `a`,
-and its support is no vertex box. The vertex restriction to `{0}`, `{2, 3}`, `{4, 5}` carries half
-of the support with density one in `a`. So at every positive rank `r` the coloring is
-`(δ, r)`-top-regular over the polyad exactly when `1 / 2 ≤ δ`. With a third color in the palette,
-that color has density zero on every union of subpolyads, so a test of that color alone would
-pass at every `δ ≥ 0`: top regularity must test every color.
+On six vertices with the cells {lean}`({0, 1} : Finset (Fin 6))`, {lean}`({2, 3} : Finset (Fin 6))`,
+{lean}`({4, 5} : Finset (Fin 6))` and one pair color, the polyad on the three cells has $`8`
+triples. Color a triple with $`a` when it contains $`0` and with $`b \ne a` otherwise. Then both
+colors have relative density $`1 / 2` over the polyad. The subpolyad keeping the role-zero-one pairs
+$`(0, 2)`, $`(0, 3)` and $`(1, 2)` has $`6` triples, $`4` of them colored $`a`, and its support is
+no vertex box. The vertex restriction to {lean}`({0} : Finset (Fin 6))`,
+{lean}`({2, 3} : Finset (Fin 6))`, {lean}`({4, 5} : Finset (Fin 6))` carries half of the support
+with density one in $`a`. So at every positive rank $`r` the coloring is $`(\delta, r)`-top-regular
+over the polyad exactly when $`1 / 2 \le \delta`. With a third color in the palette, that color has
+density zero on every union of subpolyads, so a test of that color alone would pass at every
+$`\delta \ge 0`: top regularity must test every color.
 -/
 
 open Finset
@@ -103,9 +107,10 @@ example : (Subpolyad3.ofSubcells fullPolyad {0} {1} {3}).support = {triple013} :
   · rintro rfl
     exact ⟨pruned.support_subset triple013_mem, by decide, by decide, by decide⟩
 
-/-! ### A polyad on six vertices and its top-regularity threshold -/
+/-! ## A polyad on six vertices and its top-regularity threshold -/
 
-/-- Three vertex cells `{0, 1}`, `{2, 3}` and `{4, 5}` of six vertices. -/
+/-- Three vertex cells {lean}`({0, 1} : Finset (Fin 6))`, {lean}`({2, 3} : Finset (Fin 6))` and
+{lean}`({4, 5} : Finset (Fin 6))` of six vertices. -/
 private def sixCells : Finpartition (univ : Finset (Fin 6)) where
   parts := {{0, 1}, {2, 3}, {4, 5}}
   supIndep := by decide
@@ -116,7 +121,7 @@ private def sixSkeleton : PairSkeleton3 Unit (Fin 6) where
   vertexPart := sixCells
   pairColors := .const ()
 
-/-- The polyad on the three cells of `sixSkeleton`. -/
+/-- The polyad on the three cells of {name}`sixSkeleton`. -/
 private def sixPolyad : Polyad3 sixSkeleton where
   c₀ := {0, 1}
   c₁ := {2, 3}
@@ -128,7 +133,7 @@ private def sixPolyad : Polyad3 sixSkeleton where
   color₀₂ := ()
   color₁₂ := ()
 
-/-- With one pair color, the support of `sixPolyad` is cut out by the three cells. -/
+/-- With one pair color, the support of {name}`sixPolyad` is cut out by the three cells. -/
 private theorem mem_sixPolyad_support (x : {x : Fin 3 → Fin 6 // Function.Injective x}) :
     x ∈ sixPolyad.support ↔
       x.val 0 ∈ ({0, 1} : Finset (Fin 6)) ∧ x.val 1 ∈ ({2, 3} : Finset (Fin 6)) ∧
@@ -138,7 +143,7 @@ private theorem mem_sixPolyad_support (x : {x : Fin 3 → Fin 6 // Function.Inje
   have h₁₂ := x.property.ne (show (1 : Fin 3) ≠ 2 by decide)
   simp [sixPolyad, sixSkeleton, h₀₁, h₀₂, h₁₂]
 
-/-- The coordinate triples with one coordinate in each cell of `sixPolyad`. -/
+/-- The coordinate triples with one coordinate in each cell of {name}`sixPolyad`. -/
 private def cellProduct : Finset (Fin 6 × Fin 6 × Fin 6) :=
   ({0, 1} : Finset (Fin 6)) ×ˢ ({2, 3} : Finset (Fin 6)) ×ˢ ({4, 5} : Finset (Fin 6))
 
@@ -147,8 +152,8 @@ private theorem injective_of_mem_cellProduct {q : Fin 6 × Fin 6 × Fin 6}
   simp only [cellProduct, mem_product, mem_insert, mem_singleton] at hq
   obtain ⟨h₀ | h₀, h₁ | h₁, h₂ | h₂⟩ := hq <;> rw [h₀, h₁, h₂] <;> decide
 
-/-- Counting the supported triples of `sixPolyad` with a property of their coordinates reduces to
-counting points of `cellProduct`. -/
+/-- Counting the supported triples of {name}`sixPolyad` with a property of their coordinates reduces
+to counting points of {name}`cellProduct`. -/
 private theorem card_filter_sixPolyad_support (p : Fin 6 × Fin 6 × Fin 6 → Prop)
     [DecidablePred p] :
     #{x ∈ sixPolyad.support | p (x.val 0, x.val 1, x.val 2)} = #{q ∈ cellProduct | p q} := by
@@ -167,12 +172,13 @@ private theorem card_filter_sixPolyad_support (p : Fin 6 × Fin 6 × Fin 6 → P
 private theorem card_sixPolyad_support : #sixPolyad.support = 8 := by
   simpa using (card_filter_sixPolyad_support fun _ ↦ True).trans (by decide)
 
-/-- An injective triple of vertices of `Fin 6`, listed by its three coordinates. -/
+/-- An injective triple of vertices of {lean}`Fin 6`, listed by its three coordinates. -/
 private def triple (u v w : Fin 6) (h : Function.Injective ![u, v, w] := by decide) :
     {x : Fin 3 → Fin 6 // Function.Injective x} :=
   ⟨![u, v, w], h⟩
 
-/-- The vertex restriction of `sixPolyad` to `{0}` and the other two cells. -/
+/-- The vertex restriction of {name}`sixPolyad` to {lean}`({0} : Finset (Fin 6))` and the other two
+cells. -/
 private noncomputable def boxZero : Subpolyad3 sixPolyad :=
   Subpolyad3.ofSubcells sixPolyad {0} {2, 3} {4, 5}
 
@@ -181,8 +187,8 @@ private theorem card_boxZero_support : #boxZero.support = 4 := by
   exact (card_filter_sixPolyad_support fun q ↦ q.1 ∈ ({0} : Finset (Fin 6)) ∧
     q.2.1 ∈ ({2, 3} : Finset (Fin 6)) ∧ q.2.2 ∈ ({4, 5} : Finset (Fin 6))).trans (by decide)
 
-/-- The subpolyad of `sixPolyad` keeping the role-zero-one pairs `(0, 2)`, `(0, 3)` and `(1, 2)`
-and the whole of the other two pair graphs. -/
+/-- The subpolyad of {name}`sixPolyad` keeping the role-zero-one pairs $`(0, 2)`, $`(0, 3)` and
+$`(1, 2)` and the whole of the other two pair graphs. -/
 private noncomputable def threePairs : Subpolyad3 sixPolyad where
   pair₀₁ := sixPolyad.pairSupport₀₁.filter fun p ↦
     p.val = (0, 2) ∨ p.val = (0, 3) ∨ p.val = (1, 2)
@@ -210,8 +216,8 @@ private theorem card_threePairs_support : #threePairs.support = 6 := by
   exact (card_filter_sixPolyad_support fun q ↦
     (q.1, q.2.1) = (0, 2) ∨ (q.1, q.2.1) = (0, 3) ∨ (q.1, q.2.1) = (1, 2)).trans (by decide)
 
-/-- The support of `threePairs` is not the support of any vertex restriction: a vertex box
-containing the triples `(0, 3, 4)` and `(1, 2, 4)` also contains `(1, 3, 4)`. -/
+/-- The support of {name}`threePairs` is not the support of any vertex restriction: a vertex box
+containing the triples $`(0, 3, 4)` and $`(1, 2, 4)` also contains $`(1, 3, 4)`. -/
 private theorem threePairs_support_ne_ofSubcells (a₀ a₁ a₂ : Finset (Fin 6)) :
     threePairs.support ≠ (Subpolyad3.ofSubcells sixPolyad a₀ a₁ a₂).support := by
   intro h
@@ -231,12 +237,12 @@ private theorem threePairs_support_ne_ofSubcells (a₀ a₁ a₂ : Finset (Fin 6
 
 variable {κ : Type*}
 
-/-- The coloring giving a triple the color `a` when it contains the vertex `0`, and `b`
+/-- The coloring giving a triple the color {lean}`a` when it contains the vertex $`0`, and {lean}`b`
 otherwise. -/
 private def markZero (a b : κ) : Colored3Graph κ (Fin 6) :=
   ⟨fun s ↦ if (0 : Fin 6) ∈ (s : Finset (Fin 6)) then a else b⟩
 
-/-- Inside `sixPolyad` only the role-zero vertex can be `0`. -/
+/-- Inside {name}`sixPolyad` only the role-zero vertex can be $`0`. -/
 private theorem color_markZero {a b : κ} {x : {x : Fin 3 → Fin 6 // Function.Injective x}}
     (hx : x ∈ sixPolyad.support) :
     (markZero a b).color (Set.powersetCard.ofFinEmb 3 (Fin 6) ⟨x.val, x.property⟩) =
@@ -250,7 +256,8 @@ private theorem color_markZero {a b : κ} {x : {x : Fin 3 → Fin 6 // Function.
 
 variable [DecidableEq κ] {a b c : κ}
 
-/-- The triples of a set of supported triples with color `a` are those with `0` at role zero. -/
+/-- The triples of a set of supported triples with color {lean}`a` are those with $`0` at role zero.
+-/
 private theorem filter_color_markZero_left (hab : a ≠ b)
     {U : Finset {x : Fin 3 → Fin 6 // Function.Injective x}} (hU : U ⊆ sixPolyad.support) :
     {x ∈ U |
@@ -260,7 +267,7 @@ private theorem filter_color_markZero_left (hab : a ≠ b)
   rw [color_markZero (hU hx)]
   split_ifs with h <;> simp [h, hab.symm]
 
-/-- The triples of a set of supported triples with color `b` are those avoiding `0`. -/
+/-- The triples of a set of supported triples with color {lean}`b` are those avoiding $`0`. -/
 private theorem filter_color_markZero_right (hab : a ≠ b)
     {U : Finset {x : Fin 3 → Fin 6 // Function.Injective x}} (hU : U ⊆ sixPolyad.support) :
     {x ∈ U |
@@ -270,7 +277,7 @@ private theorem filter_color_markZero_right (hab : a ≠ b)
   rw [color_markZero (hU hx)]
   split_ifs with h <;> simp [h, hab]
 
-/-- A color other than `a` and `b` has density zero on every set of triples. -/
+/-- A color other than {lean}`a` and {lean}`b` has density zero on every set of triples. -/
 private theorem relDensityOn_markZero_of_ne (hca : c ≠ a) (hcb : c ≠ b)
     (U : Finset {x : Fin 3 → Fin 6 // Function.Injective x}) :
     (markZero a b).relDensityOn c U = 0 := by
@@ -297,7 +304,7 @@ private theorem relativeDensity_markZero_right (hab : a ≠ b) :
     filter_color_markZero_right hab Subset.rfl, h, card_sixPolyad_support]
   norm_num
 
-/-- Every triple of `boxZero` contains `0`, so it has density one in the color `a`. -/
+/-- Every triple of {name}`boxZero` contains $`0`, so it has density one in the color {lean}`a`. -/
 private theorem relDensityOn_markZero_boxZero (hab : a ≠ b) :
     (markZero a b).relDensityOn a boxZero.support = 1 := by
   rw [Colored3Graph.relDensityOn_def, filter_color_markZero_left hab boxZero.support_subset,
@@ -306,7 +313,7 @@ private theorem relDensityOn_markZero_boxZero (hab : a ≠ b) :
   · rw [boxZero, Subpolyad3.mem_ofSubcells_support] at hx
     simpa using hx.2.1
 
-/-- Four of the six triples of `threePairs` contain `0`. -/
+/-- Four of the six triples of {name}`threePairs` contain $`0`. -/
 private theorem relDensityOn_markZero_threePairs (hab : a ≠ b) :
     (markZero a b).relDensityOn a threePairs.support = 2 / 3 := by
   rw [Colored3Graph.relDensityOn_def, filter_color_markZero_left hab threePairs.support_subset,
@@ -319,9 +326,9 @@ private theorem relDensityOn_markZero_threePairs (hab : a ≠ b) :
   rw [h]
   norm_num
 
-/-- **The top-regularity threshold of `sixPolyad`.** At every positive rank, the coloring marking
-the triples through `0` with `a` and the others with `b` is `(δ, r)`-top-regular over
-`sixPolyad` exactly when `1 / 2 ≤ δ`. -/
+/-- *The top-regularity threshold of {name}`sixPolyad`.* At every positive rank, the coloring
+marking the triples through $`0` with {lean}`a` and the others with {lean}`b` is
+$`(\delta, r)`-top-regular over {name}`sixPolyad` exactly when $`1 / 2 \le \delta`. -/
 private theorem isTopRegularOverPolyad_markZero_iff (hab : a ≠ b) {δ : ℝ} {r : ℕ}
     (hr : 1 ≤ r) :
     (markZero a b).IsTopRegularOverPolyad sixPolyad δ r ↔ 1 / 2 ≤ δ := by
@@ -356,10 +363,10 @@ private theorem isTopRegularOverPolyad_markZero_iff (hab : a ≠ b) {δ : ℝ} {
     norm_num
     linarith
 
-/-! Color a triple red (`true`) when it contains `0` and blue (`false`) otherwise. The polyad on
-the three cells has `8` triples, half of them red. The subpolyad `threePairs` has `6` triples,
-`4` of them red, and its support is no vertex box. The coloring is `(δ, 1)`-top-regular over the
-polyad exactly when `δ ≥ 1 / 2`. -/
+/-! Color a triple red ({name}`true`) when it contains $`0` and blue ({name}`false`) otherwise. The
+polyad on the three cells has $`8` triples, half of them red. The subpolyad
+{forward}`TauCeti.threePairs` has $`6` triples, $`4` of them red, and its support is no vertex box.
+The coloring is $`(\delta, 1)`-top-regular over the polyad exactly when $`\delta \ge 1 / 2`. -/
 
 example : #sixPolyad.support = 8 := card_sixPolyad_support
 
@@ -378,11 +385,11 @@ example (a₀ a₁ a₂ : Finset (Fin 6)) :
 example (δ : ℝ) : (markZero true false).IsTopRegularOverPolyad sixPolyad δ 1 ↔ 1 / 2 ≤ δ :=
   isTopRegularOverPolyad_markZero_iff (by decide) le_rfl
 
-/-! With the palette `Fin 3`, read as red `0`, blue `1` and green `2`, color a triple blue when it
-contains `0` and green otherwise. Red has density zero on every union of subpolyads and over the
-polyad, so a condition testing only red would accept this coloring. The vertex restriction
-`boxZero` carries half of the support with blue density `1`, against `1 / 2` over the polyad, so
-the coloring is not `(δ, 1)`-top-regular for `δ < 1 / 2`. -/
+/-! With the palette {lean}`Fin 3`, read as red $`0`, blue $`1` and green $`2`, color a triple blue
+when it contains $`0` and green otherwise. Red has density zero on every union of subpolyads and
+over the polyad, so a condition testing only red would accept this coloring. The vertex restriction
+{name}`boxZero` carries half of the support with blue density $`1`, against $`1 / 2` over the
+polyad, so the coloring is not $`(\delta, 1)`-top-regular for $`\delta < 1 / 2`. -/
 
 example {r : ℕ} (Q : Fin r → Subpolyad3 sixPolyad) :
     (markZero (1 : Fin 3) 2).relDensityOn 0 (Subpolyad3.unionSupport Q) =

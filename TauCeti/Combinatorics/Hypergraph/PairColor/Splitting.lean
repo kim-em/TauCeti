@@ -14,59 +14,67 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasirandom splitting of pair colors
 
-A symmetric labelling `f : Sym2 V → ι` of the unordered vertex pairs splits every color `c` of a
-coherent pair coloring `S` into the colors `(c, i)`, for `i : ι`; this is `PairColorSystem.split`,
-defined in `TauCeti.Combinatorics.Hypergraph.PairColor.Basic`. This file shows that some
-splitting is quasirandom on a prescribed finite family of vertex cells: on every rectangle
-`A' ×ˢ B'` inside two cells `A` and `B`, each color `(c, i)` occupies a `1 / |ι|` share of the
-pairs of color `c`, up to an error `δ |A| |B|`
-(`PairColorSystem.exists_split_abs_card_sub_le`). The cells may coincide, so the diagonal cell
-pairs are covered as well.
+A symmetric labelling $`f : \operatorname{Sym2}(V) \to \iota` of the unordered vertex pairs splits
+every color $`c` of a coherent pair coloring $`S` into the colors $`(c, i)`, for $`i : \iota`; this
+is {name (full := TauCeti.PairColorSystem.split)}`PairColorSystem.split`, defined in
+{module}`TauCeti.Combinatorics.Hypergraph.PairColor.Basic`. This file shows that some splitting is
+quasirandom on a prescribed finite family of vertex cells: on every rectangle
+{forward_lean}`A' ×ˢ B'` inside two cells $`A` and $`B`, each color $`(c, i)` occupies a
+$`1 / |\iota|` share of the pairs of color $`c`, up to an error $`\delta |A| |B|`
+({forward (full := TauCeti.PairColorSystem.exists_split_abs_card_sub_le)}`PairColorSystem.exists_split_abs_card_sub_le`).
+The cells may coincide, so the diagonal cell pairs are covered as well.
 
 The proof is an averaging argument over all labellings of the unordered pairs inside the union of
-the cells; the vertex type itself may be infinite. The deviation of the indicator of `(c, i)`
-from a `1 / |ι|` share of the indicator of `c` has mean zero at every pair, independently over
+the cells; the vertex type itself may be infinite. The deviation of the indicator of $`(c, i)`
+from a $`1 / |\iota|` share of the indicator of $`c` has mean zero at every pair, independently over
 the unordered pairs. Its box sum on two cells, a weighted count of the
-rectangles `{x, x'} × {y, y'}`, therefore averages to the contribution of the degenerate
-rectangles, at most `|A| |B| (|A| + |B|) + |B| ^ 2` (`Fintype.sum_apply_mul_eq_zero`). Some
+rectangles $`\{x, x'\} \times \{y, y'\}`, therefore averages to the contribution of the degenerate
+rectangles, at most $`|A| |B| (|A| + |B|) + |B|^2` ({name}`Fintype.sum_apply_mul_eq_zero`). Some
 labelling achieves at most the average of the normalized box sums over all cells and colors,
 and two applications of the Cauchy–Schwarz inequality turn a small box sum into a small
-discrepancy on every rectangle (`Finset.sum_sum_pow_four_le`). No probability theory is used.
+discrepancy on every rectangle ({name}`Finset.sum_sum_pow_four_le`). No probability theory is used.
 
-Splitting preserves regularity: if `(A, B)` is an `ε`-regular pair for `S` and the splitting is
-quasirandom on `A` and `B` at scale `ε ^ 3 / 2`, then `(A, B)` is `2 ε`-regular for the split
-coloring (`PairColorSystem.IsRegularPair.split`). Consequently every regular lower skeleton with
-large vertex cells has a split palette, `|ι|` times larger, that is still regular and in which, on
-every pair of cells, the density of each split color is within `ε ^ 3` of a `1 / |ι|` share of the
-density of its parent (`PairSkeleton3.IsPairColorRegular.exists_split`). Splitting the one-color
-skeleton gives regular lower skeletons whose `|ι|` colors all have density within `ε ^ 3` of
-`1 / |ι|` on every cell pair.
+Splitting preserves regularity: if $`(A, B)` is an $`\varepsilon`-regular pair for $`S` and the
+splitting is quasirandom on $`A` and $`B` at scale $`\varepsilon^3 / 2`, then $`(A, B)` is
+$`2 \varepsilon`-regular for the split coloring
+({forward (full := TauCeti.PairColorSystem.IsRegularPair.split)}`PairColorSystem.IsRegularPair.split`).
+Consequently every regular lower skeleton with large vertex cells has a split palette, $`|\iota|`
+times larger, that is still regular and in which, on every pair of cells, the density of each split
+color is within $`\varepsilon^3` of a $`1 / |\iota|` share of the density of its parent
+({forward (full := TauCeti.PairSkeleton3.IsPairColorRegular.exists_split)}`PairSkeleton3.IsPairColorRegular.exists_split`).
+Splitting the one-color skeleton gives regular lower skeletons whose $`|\iota|` colors all have
+density within $`\varepsilon^3` of $`1 / |\iota|` on every cell pair.
 
 A coloring of triples carries no pair structure of its own, so a regular approximation of a
-three-uniform hypergraph has to construct pair colorings that are regular on every pair of
-cells, with prescribed densities. Quasirandom splittings supply such colorings: their classes
-are regular pieces of approximately a `1 / |ι|` share of their parent's density, and merging
-classes adjusts densities in steps of approximately `1 / |ι|` times the parent density, with the
-errors of the merged classes adding up.
+three-uniform hypergraph has to construct pair colorings that are regular on every pair of cells,
+with prescribed densities. Quasirandom splittings supply such colorings: their classes are regular
+pieces of approximately a $`1 / |\iota|` share of their parent's density, and merging classes
+adjusts densities in steps of approximately $`1 / |\iota|` times the parent density, with the errors
+of the merged classes adding up.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.exists_split_abs_card_sub_le`: a splitting that is quasirandom on
-  every pair of cells of a finite family.
-* `TauCeti.PairColorSystem.abs_pairColorDensity_split_sub_le`: the corresponding density bound.
-* `TauCeti.PairColorSystem.IsRegularPair.split`: quasirandom splitting preserves regularity.
-* `TauCeti.PairSkeleton3.IsPairColorRegular.exists_split`: a regular lower skeleton with large
-  cells has a regular quasirandom splitting of its palette.
+* {forward}`TauCeti.PairColorSystem.exists_split_abs_card_sub_le`: a splitting that is quasirandom
+  on every pair of cells of a finite family.
+* {forward}`TauCeti.PairColorSystem.abs_pairColorDensity_split_sub_le`: the corresponding density
+  bound.
+* {forward}`TauCeti.PairColorSystem.IsRegularPair.split`: quasirandom splitting preserves
+  regularity.
+* {forward}`TauCeti.PairSkeleton3.IsPairColorRegular.exists_split`: a regular lower skeleton with
+  large cells has a regular quasirandom splitting of its palette.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica 9 (1989):
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica 9 (1989):
   four-cycle counts control quasirandomness.
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007): regular approximation by perfectly regular partitions.
 -/
 
@@ -84,7 +92,7 @@ section ExtendLabel
 
 variable [Nonempty ι] [DecidableEq V] (U : Finset V)
 
-/-- Extend a labelling of the unordered pairs inside `U` to all unordered pairs. -/
+/-- Extend a labelling of the unordered pairs inside {lean}`U` to all unordered pairs. -/
 private noncomputable def extendLabel (g : U.sym2 → ι) (z : Sym2 V) : ι :=
   if h : z ∈ U.sym2 then g ⟨z, h⟩ else Classical.arbitrary ι
 
@@ -105,8 +113,8 @@ section Discrepancy
 
 variable [DecidableEq κ] [Fintype ι] [DecidableEq ι]
 
-/-- The deviation, at the pair `(x, y)` with label `v`, of the indicator of the split color
-`(c, i)` from a `1 / |ι|` share of the indicator of `c`. -/
+/-- The deviation, at the pair $`(x, y)` with label {lean}`v`, of the indicator of the split color
+$`(c, i)` from a $`1 / |\iota|` share of the indicator of {lean}`c`. -/
 private noncomputable def splitDev (S : PairColorSystem κ V) (c : κ) (i : ι) (x y : V) (v : ι) :
     ℝ :=
   Fintype.labelDev (S.colorOfPair x y = some c) i v
@@ -120,7 +128,7 @@ private theorem abs_splitDev_le_one (x y : V) (v : ι) :
     |splitDev S c i x y v| ≤ 1 :=
   Fintype.abs_labelDev_le_one ..
 
-/-- On a rectangle, the deviations add up to the count of the split color minus a `1 / |ι|`
+/-- On a rectangle, the deviations add up to the count of the split color minus a $`1 / |\iota|`
 share of the count of the original color. -/
 private theorem sum_sum_splitDev (f : Sym2 V → ι) (s t : Finset V) :
     ∑ x ∈ s, ∑ y ∈ t, splitDev S c i x y (f s(x, y)) =
@@ -155,8 +163,9 @@ theorem abs_pairColorDensity_split_sub_le [DecidableEq V] (f : Sym2 V → ι) (s
     _ = _ := by rw [sub_mul, div_mul_eq_mul_div, hsplit, hS]
     _ ≤ _ := h
 
-/-- The box sum of the deviations of the split color `(c, i)` on two cells `A` and `B`: a
-weighted count of the rectangles `{x, x'} × {y, y'}` with `x, x' ∈ A` and `y, y' ∈ B`. -/
+/-- The box sum of the deviations of the split color $`(c, i)` on two cells {lean}`A` and {lean}`B`:
+a weighted count of the rectangles $`\{x, x'\} \times \{y, y'\}` with $`x, x' \in A` and
+$`y, y' \in B`. -/
 private noncomputable def splitBox (f : Sym2 V → ι) (A B : Finset V) : ℝ :=
   ∑ y ∈ B, ∑ y' ∈ B,
     (∑ x ∈ A, splitDev S c i x y (f s(x, y)) * splitDev S c i x y' (f s(x, y'))) ^ 2
@@ -170,8 +179,8 @@ section Averaging
 
 variable [DecidableEq V] (U : Finset V)
 
-/-- A rectangle `{x, x'} × {y, y'}` inside `U` that is not degenerate contributes nothing on
-average: the label of `s(x, y)` occurs in only one of its four factors. -/
+/-- A rectangle $`\{x, x'\} \times \{y, y'\}` inside {lean}`U` that is not degenerate contributes
+nothing on average: the label of $`s(x, y)` occurs in only one of its four factors. -/
 private theorem sum_splitDev_mul_eq_zero {x x' y y' : V} (hxU : x ∈ U) (hyU : y ∈ U)
     (hx : x ≠ x') (hy : y ≠ y') (hxy : x = y' → y ≠ x') :
     ∑ g : U.sym2 → ι, splitDev S c i x y (extendLabel U g s(x, y)) *
@@ -199,8 +208,9 @@ private theorem sum_splitDev_mul_eq_zero {x x' y y' : V} (hxU : x ∈ U) (hyU : 
         extendLabel_update_of_ne U g ⟨s(x, y), he⟩ v h₂,
         extendLabel_update_of_ne U g ⟨s(x, y), he⟩ v h₃]
 
-/-- On average over the labellings of the pairs inside `U`, a rectangle `{x, x'} × {y, y'}`
-inside `U` contributes at most one, and nothing unless it is degenerate. -/
+/-- On average over the labellings of the pairs inside {lean}`U`, a rectangle
+$`\{x, x'\} \times \{y, y'\}` inside {lean}`U` contributes at most one, and nothing unless it is
+degenerate. -/
 private theorem sum_splitDev_mul_le {x y : V} (x' y' : V) (hxU : x ∈ U) (hyU : y ∈ U) :
     ∑ g : U.sym2 → ι, splitDev S c i x y (extendLabel U g s(x, y)) *
       splitDev S c i x y' (extendLabel U g s(x, y')) *
@@ -227,8 +237,9 @@ private theorem sum_splitDev_mul_le {x y : V} (x' y' : V) (hxU : x ∈ U) (hyU :
     rw [sum_splitDev_mul_eq_zero S c i U hxU hyU hd.1 hd.2.1 hd.2.2]
     positivity
 
-/-- The number of degenerate rectangles `(x, x', y, y')` in `A × A × B × B`, those with `x = x'`,
-`y = y'`, or `x = y'` and `y = x'`, is at most `#A #B² + #A² #B + #B²`. -/
+/-- The number of degenerate rectangles $`(x, x', y, y')` in $`A \times A \times B \times B`, those
+with $`x = x'`, $`y = y'`, or $`x = y'` and $`y = x'`, is at most $`|A| |B|^2 + |A|^2 |B| + |B|^2`.
+-/
 private theorem sum_degenerate_le (A B : Finset V) :
     ∑ y ∈ B, ∑ y' ∈ B, ∑ x ∈ A, ∑ x' ∈ A,
       ((if x = x' then (1 : ℝ) else 0) + (if y = y' then 1 else 0) +
@@ -267,8 +278,8 @@ private theorem sum_degenerate_le (A B : Finset V) :
   simp only [sum_add_distrib]
   exact add_le_add (add_le_add h₁ h₂) h₃
 
-/-- The box sum of the deviations on two cells inside `U` averages, over the labellings of the
-pairs inside `U`, to at most the number of degenerate rectangles. -/
+/-- The box sum of the deviations on two cells inside {lean}`U` averages, over the labellings of the
+pairs inside {lean}`U`, to at most the number of degenerate rectangles. -/
 private theorem sum_splitBox_le {A B : Finset V} (hA : A ⊆ U) (hB : B ⊆ U) :
     ∑ g : U.sym2 → ι, splitBox S c i (extendLabel U g) A B ≤
       Fintype.card (U.sym2 → ι) * (#A * #B ^ 2 + #A ^ 2 * #B + #B ^ 2) := by
@@ -297,9 +308,9 @@ private theorem sum_splitBox_le {A B : Finset V} (hA : A ⊆ U) (hB : B ⊆ U) :
         mul_le_mul_of_nonneg_left (sum_degenerate_le A B) (by positivity)
     _ = _ := by ring
 
-/-- Normalized by the squared cell sizes, the box sum on two cells inside `U` of size at least
-`N` averages to at most `3 / N` over the labellings of the pairs inside `U`: there are at most
-`|A| |B| (|A| + |B|) + |B| ^ 2 ≤ 3 |A| ^ 2 |B| ^ 2 / N` degenerate rectangles. -/
+/-- Normalized by the squared cell sizes, the box sum on two cells inside {lean}`U` of size at least
+{lean}`N` averages to at most $`3 / N` over the labellings of the pairs inside {lean}`U`: there are
+at most $`|A| |B| (|A| + |B|) + |B|^2 \le 3 |A|^2 |B|^2 / N` degenerate rectangles. -/
 private theorem sum_splitBox_div_le {A B : Finset V} (hA : A ⊆ U) (hB : B ⊆ U) {N : ℕ}
     (hN₀ : 0 < N) (hNA : N ≤ #A) (hNB : N ≤ #B) :
     ∑ g : U.sym2 → ι, splitBox S c i (extendLabel U g) A B / (#A * #B) ^ 2 ≤
@@ -325,9 +336,9 @@ private theorem sum_splitBox_div_le {A B : Finset V} (hA : A ⊆ U) (hB : B ⊆ 
 
 end Averaging
 
-/-- Normalized by the squared cell sizes, the box sums of the cell pairs of `𝒜 ×ˢ 𝒜` and the
-colors of `κ × ι` average to at most `3 |𝒜| ^ 2 |κ| |ι| / N` over all labellings, so that some
-labelling makes each of them at most this average. -/
+/-- Normalized by the squared cell sizes, the box sums of the cell pairs of {lean}`𝒜 ×ˢ 𝒜` and the
+colors of $`\kappa \times \iota` average to at most $`3 |\mathcal{A}|^2 |\kappa| |\iota| / N` over
+all labellings, so that some labelling makes each of them at most this average. -/
 private theorem exists_forall_splitBox_le [Fintype κ] (𝒜 : Finset (Finset V)) {N : ℕ}
     (hN₀ : 0 < N) (hN : ∀ A ∈ 𝒜, N ≤ #A) :
     ∃ f : Sym2 V → ι, ∀ A ∈ 𝒜, ∀ B ∈ 𝒜, ∀ (c : κ) (i : ι),
@@ -359,11 +370,12 @@ private theorem exists_forall_splitBox_le [Fintype κ] (𝒜 : Finset (Finset V)
     exact_mod_cast pow_pos (Nat.mul_pos (hN₀.trans_le (hN A hA)) (hN₀.trans_le (hN B hB))) 2
   rwa [div_le_iff₀ hAB] at hle
 
-/-- **Quasirandom splitting.** Let `𝒜` be a finite family of vertex cells, each of size at
-least `N`. If `3 |𝒜| ^ 2 |κ| |ι| ≤ δ ^ 4 N`, then some symmetric labelling `f : Sym2 V → ι` of
-the vertex pairs splits every color `c` evenly on every rectangle inside two cells of `𝒜`: for
-`A, B ∈ 𝒜`, `A' ⊆ A` and `B' ⊆ B`, the number of pairs of `A' ×ˢ B'` of split color `(c, i)` is
-within `δ |A| |B|` of `1 / |ι|` times the number of pairs of color `c`. -/
+/-- *Quasirandom splitting.* Let {lean}`𝒜` be a finite family of vertex cells, each of size at least
+{lean}`N`. If $`3 |\mathcal{A}|^2 |\kappa| |\iota| \le \delta^4 N`, then some symmetric labelling
+$`f : \operatorname{Sym2}(V) \to \iota` of the vertex pairs splits every color $`c` evenly on every
+rectangle inside two cells of {lean}`𝒜`: for $`A, B \in \mathcal{A}`, $`A' \subseteq A` and
+$`B' \subseteq B`, the number of pairs of {forward_lean}`A' ×ˢ B'` of split color $`(c, i)` is
+within $`\delta |A| |B|` of $`1 / |\iota|` times the number of pairs of color $`c`. -/
 theorem exists_split_abs_card_sub_le [Fintype κ] (𝒜 : Finset (Finset V)) {N : ℕ} {δ : ℝ}
     (hδ : 0 ≤ δ) (hN : ∀ A ∈ 𝒜, N ≤ #A)
     (h : 3 * #𝒜 ^ 2 * Fintype.card κ * Fintype.card ι ≤ δ ^ 4 * N) :
@@ -395,9 +407,10 @@ theorem exists_split_abs_card_sub_le [Fintype κ] (𝒜 : Finset (Finset V)) {N 
 
 variable {S} {ε : ℝ} {A B : Finset V} {f : Sym2 V → ι}
 
-/-- **Quasirandom splitting preserves regularity.** If `(A, B)` is `ε`-regular for `S`, the cell
-`B` has at least `1 / ε` vertices, and the splitting by `f` is quasirandom on `A` and `B` at
-scale `ε ^ 3 / 2`, then `(A, B)` is `2 ε`-regular for the split coloring. -/
+/-- *Quasirandom splitting preserves regularity.* If $`(A, B)` is {lean}`ε`-regular for {lean}`S`,
+the cell {lean}`B` has at least $`1 / \varepsilon` vertices, and the splitting by {lean}`f` is
+quasirandom on {lean}`A` and {lean}`B` at scale $`\varepsilon^3 / 2`, then $`(A, B)` is
+$`2 \varepsilon`-regular for the split coloring. -/
 theorem IsRegularPair.split (h : S.IsRegularPair ε A B) (hε : 0 < ε) (hB : 1 ≤ ε * #B)
     (hdisc : ∀ c i, ∀ A' ⊆ A, ∀ B' ⊆ B,
       |(#{p ∈ A' ×ˢ B' | (S.split f).colorOfPair p.1 p.2 = some (c, i)} : ℝ) -
@@ -454,12 +467,13 @@ namespace PairSkeleton3
 
 variable {κ ι V : Type*} [Fintype V] [DecidableEq V] [Fintype κ] [Fintype ι] [Nonempty ι]
 
-/-- **Regular lower skeletons split quasirandomly.** Let `S` be an `ε`-regular lower skeleton
-whose vertex cells all have at least `N` vertices, where
-`48 t ^ 2 |κ| |ι| ≤ ε ^ 12 N` for `t` vertex cells. Then some symmetric labelling of the vertex
-pairs by `ι` splits the palette of `S` into a `2 ε`-regular palette on the same vertex cells, in
-which each split color `(c, i)` has, on every pair of cells, density within `ε ^ 3` of
-`1 / |ι|` times the density of `c`. -/
+/-- *Regular lower skeletons split quasirandomly.* Let {lean}`S` be an {lean}`ε`-regular lower
+skeleton whose vertex cells all have at least {lean}`N` vertices, where
+$`48 t^2 |\kappa| |\iota| \le \varepsilon^{12} N` for $`t` vertex cells. Then some symmetric
+labelling of the vertex pairs by {lean}`ι` splits the palette of {lean}`S` into a
+$`2 \varepsilon`-regular palette on the same vertex cells, in which each split color $`(c, i)` has,
+on every pair of cells, density within $`\varepsilon^3` of $`1 / |\iota|` times the density of $`c`.
+-/
 theorem IsPairColorRegular.exists_split {S : PairSkeleton3 κ V} {ε : ℝ}
     (h : S.IsPairColorRegular ε) (hε : 0 < ε) {N : ℕ} (hN : ∀ A ∈ S.vertexPart.parts, N ≤ #A)
     (hNε : 48 * #S.vertexPart.parts ^ 2 * Fintype.card κ * Fintype.card ι ≤ ε ^ 12 * N) :

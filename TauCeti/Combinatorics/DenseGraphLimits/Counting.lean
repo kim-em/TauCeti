@@ -8,66 +8,77 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Distance
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Pullback
 public import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The counting lemma
 
-The **counting lemma** bounds the gap between the homomorphism densities of a finite graph `F` in
+The *counting lemma* bounds the gap between the homomorphism densities of a finite graph $`F` in
 two graphons on one carrier by the cut norm of their difference:
 
-`|t(F, U) - t(F, W)| ≤ e(F) · ‖U - W‖□`.
+$`|t(F, U) - t(F, W)| \le e(F) \cdot \|U - W\|_\square`.
 
 It is what makes the cut norm the right notion of distance for dense graph limits: the graph
-observables `t(F, ·)` are Lipschitz in it, uniformly in everything but the number of edges of `F`.
+observables $`t(F, \cdot)` are Lipschitz in it, uniformly in everything but the number of edges of
+$`F`.
 
-Two graphons on *different* carriers are compared through a coupling `π` of the two carriers, which
-reads both as graphons on `(Ω₁ × Ω₂, π)`; their difference there is the overlaid difference
-`overlayDiff U W π`. Since the coordinate projections out of a coupling are measure preserving,
-`homDensity_comap` says the two densities are unchanged by that reading, so the same-carrier
-statement transfers verbatim: `counting_lemma_coupling`. This is the cross-carrier engine of
-graphon separation, and the form in which the counting lemma meets the coupling-primary `cutDist`.
+Two graphons on _different_ carriers are compared through a coupling $`\pi` of the two carriers,
+which reads both as graphons on $`(\Omega_1 \times \Omega_2, \pi)`; their difference there is the
+overlaid difference $`\operatorname{overlayDiff}(U, W, \pi)`. Since the coordinate projections out
+of a coupling are measure preserving,
+{name (full := TauCeti.DenseGraphLimits.homDensity_comap)}`homDensity_comap` says the two densities
+are unchanged by that reading, so the same-carrier statement transfers verbatim:
+{forward (full := TauCeti.DenseGraphLimits.counting_lemma_coupling)}`counting_lemma_coupling`. This
+is the cross-carrier engine of graphon separation, and the form in which the counting lemma meets
+the coupling-primary {forward}`TauCeti.DenseGraphLimits.cutDist`.
 
-Since that bound holds along *every* coupling, taking the infimum over couplings replaces the
+Since that bound holds along _every_ coupling, taking the infimum over couplings replaces the
 overlaid cut norm by the cut distance itself:
 
-`|t(F, U) - t(F, W)| ≤ e(F) · δ□(U, W)`,
+$`|t(F, U) - t(F, W)| \le e(F) \cdot \delta_\square(U, W)`,
 
-the cut-distance form `abs_homDensity_sub_le_cutDist`. It needs no standard-Borel, atomlessness, or
-common-carrier assumption, and it is what makes each `t(F, ·)` Lipschitz — hence continuous — for
-the cut metric.
+the cut-distance form
+{forward (full := TauCeti.DenseGraphLimits.abs_homDensity_sub_le_cutDist)}`abs_homDensity_sub_le_cutDist`.
+It needs no standard-Borel, atomlessness, or common-carrier assumption, and it is what makes each
+$`t(F, \cdot)` Lipschitz — hence continuous — for the cut metric.
 
-**The proof is a telescope over the edges.** Swap the edges of `F` from `W` to `U` one at a time.
-Each swap changes the integrand at a single edge `e₀ = s(a, b)`, weighted by the product of edge
-factors over the *other* edges of `F`; the gap it contributes is bounded by `‖U - W‖□`, and there
-are `e(F)` swaps. The hybrid stage is indexed by a subset `D` of the edges — the edges already
-swapped — so the induction runs over `D` with the ambient edge set `E` fixed. That is the shape the
-argument needs: an induction on `E` alone would have to carry the already-fixed edge factor of the
-edge being peeled off, which is exactly the weight the single-edge bound consumes.
+*The proof is a telescope over the edges.* Swap the edges of $`F` from $`W` to $`U` one at a time.
+Each swap changes the integrand at a single edge $`e_0 = s(a, b)`, weighted by the product of edge
+factors over the _other_ edges of $`F`; the gap it contributes is bounded by $`\|U - W\|_\square`,
+and there are $`e(F)` swaps. The hybrid stage is indexed by a subset $`D` of the edges — the edges
+already swapped — so the induction runs over $`D` with the ambient edge set $`E` fixed. That is the
+shape the argument needs: an induction on $`E` alone would have to carry the already-fixed edge
+factor of the edge being peeled off, which is exactly the weight the single-edge bound consumes.
 
-**One swap is a rectangle test.** `F` is a *simple* graph, so no edge other than `e₀` joins `a` to
-`b`: every other edge misses `a`, or misses `b`, or both. Refreshing the two coordinates `a` and `b`
-(`TauCeti.integral_pi_eq_integral_integral_update`) therefore leaves an inner double
-integral whose weights *factor* — one `[0, 1]`-valued function of the new `a`-coordinate, one of the
-new `b`-coordinate — and `abs_testIntegral_le_cutNorm` bounds such a pairing by the cut norm, with
-no loss of constant. The outer integral is over a probability measure, so the bound survives it.
+*One swap is a rectangle test.* $`F` is a _simple_ graph, so no edge other than $`e_0` joins $`a` to
+$`b`: every other edge misses $`a`, or misses $`b`, or both. Refreshing the two coordinates $`a` and
+$`b` ({name}`TauCeti.integral_pi_eq_integral_integral_update`) therefore leaves an inner double
+integral whose weights _factor_ — one $`[0, 1]`-valued function of the new $`a`-coordinate, one of
+the new $`b`-coordinate — and
+{name (full := TauCeti.DenseGraphLimits.abs_testIntegral_le_cutNorm)}`abs_testIntegral_le_cutNorm`
+bounds such a pairing by the cut norm, with no loss of constant. The outer integral is over a
+probability measure, so the bound survives it.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.counting_lemma` — the forward counting lemma
-  `|t(F, U) - t(F, W)| ≤ e(F) · ‖U - W‖□`;
-* `TauCeti.DenseGraphLimits.counting_lemma_top_fin_two` and
-  `TauCeti.DenseGraphLimits.counting_lemma_top_fin_three` — the one-edge and triangle
-  specializations, with constants `1` and `3`;
-* `TauCeti.DenseGraphLimits.counting_lemma_coupling` — its cross-carrier coupling form, bounding the
-  density gap of two graphons on different carriers by the cut norm of the overlaid difference along
-  any coupling of the carriers;
-* `TauCeti.DenseGraphLimits.abs_homDensity_sub_le_cutDist` — its cut-distance form
-  `|t(F,U) − t(F,W)| ≤ e(F) · δ□(U, W)`, obtained by taking the infimum over couplings.
+* {forward}`TauCeti.DenseGraphLimits.counting_lemma` — the forward counting lemma
+  $`|t(F, U) - t(F, W)| \le e(F) \cdot \|U - W\|_\square`;
+* {forward}`TauCeti.DenseGraphLimits.counting_lemma_top_fin_two` and
+  {forward}`TauCeti.DenseGraphLimits.counting_lemma_top_fin_three` — the one-edge and triangle
+  specializations, with constants $`1` and $`3`;
+* {forward}`TauCeti.DenseGraphLimits.counting_lemma_coupling` — its cross-carrier coupling form,
+  bounding the density gap of two graphons on different carriers by the cut norm of the overlaid
+  difference along any coupling of the carriers;
+* {forward}`TauCeti.DenseGraphLimits.abs_homDensity_sub_le_cutDist` — its cut-distance form
+  $`|t(F,U) - t(F,W)| \le e(F) \cdot \delta_\square(U, W)`, obtained by taking the infimum over
+  couplings.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Lemma 10.23.
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Lemma 10.23.
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Lemma 7.2.
 -/
 
@@ -84,10 +95,10 @@ namespace DenseGraphLimits
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- **The analytic core of one swap.** If refreshing the two coordinates `a` and `b`
-factors the integrand as `p z u * q z t * K u t` with `[0, 1]`-valued weights, then the integral is
-bounded by the cut norm of `K`: the inner double integral is a `[0, 1]`-test pairing, and the outer
-integral averages over a probability measure. -/
+/-- *The analytic core of one swap.* If refreshing the two coordinates {lean}`a` and {lean}`b`
+factors the integrand as $`p(z, u) \cdot q(z, t) \cdot K(u, t)` with $`[0, 1]`-valued weights, then
+the integral is bounded by the cut norm of {lean}`K`: the inner double integral is a $`[0, 1]`-test
+pairing, and the outer integral averages over a probability measure. -/
 private theorem abs_integral_le_cutNorm_of_factors (K : SymmKernel Ω μ) (a b : V)
     (f : (V → Ω) → ℝ) (hf : Integrable f (Measure.pi fun _ : V => μ))
     (p q : (V → Ω) → Ω → ℝ) (hpm : ∀ z, Measurable (p z)) (hqm : ∀ z, Measurable (q z))
@@ -109,10 +120,10 @@ private theorem abs_integral_le_cutNorm_of_factors (K : SymmKernel Ω μ) (a b :
   simpa [Real.norm_eq_abs] using h
 
 omit [Fintype V] in
-/-- The edge-factor product over the edges other than `s(a, b)`, at an assignment whose `a`- and
-`b`-coordinates have been refreshed, splits into the edges missing `b`, read at the refreshed
-`a`-coordinate, times the edges containing `b` (hence missing `a`), read at the refreshed
-`b`-coordinate. -/
+/-- The edge-factor product over the edges other than $`s(a, b)`, at an assignment whose {lean}`a`-
+and {lean}`b`-coordinates have been refreshed, splits into the edges missing {lean}`b`, read at the
+refreshed {lean}`a`-coordinate, times the edges containing {lean}`b` (hence missing {lean}`a`), read
+at the refreshed {lean}`b`-coordinate. -/
 private theorem prod_edgeFactor_erase_update_update (E : Finset (Sym2 V))
     (G : Sym2 V → Graphon Ω μ) {a b : V} (hab : a ≠ b) (z : V → Ω) (u t : Ω) :
     (∏ e ∈ E.erase s(a, b), edgeFactor (G e) (update (update z a u) b t) e)
@@ -142,13 +153,13 @@ private theorem prod_edgeFactor_erase_update_update (E : Finset (Sym2 V))
     · rw [update_of_ne hvb' t (update z a u), update_of_ne hva' u z,
         update_of_ne hvb' t z]
 
-/-- **The single-edge bound, with the edge spelled out.** The difference of two graphons at the edge
-`s(a, b)`, weighted by edge factors over any finite family of *other* edges, integrates to at most
+/-- *The single-edge bound, with the edge spelled out.* The difference of two graphons at the edge
+$`s(a, b)`, weighted by edge factors over any finite family of _other_ edges, integrates to at most
 the cut norm of the difference.
 
-Every other edge misses `a` or misses `b` — it cannot contain both, since it would then *be*
-`s(a, b)` — so, once the coordinates `a` and `b` are refreshed, the weight splits into a function of
-the new `a`-coordinate times a function of the new `b`-coordinate. -/
+Every other edge misses {lean}`a` or misses {lean}`b` — it cannot contain both, since it would then
+_be_ $`s(a, b)` — so, once the coordinates {lean}`a` and {lean}`b` are refreshed, the weight splits
+into a function of the new {lean}`a`-coordinate times a function of the new {lean}`b`-coordinate. -/
 private theorem abs_integral_prod_mul_sub_le_aux (E : Finset (Sym2 V)) (G : Sym2 V → Graphon Ω μ)
     (U W : Graphon Ω μ) {a b : V} (hab : a ≠ b) :
     |∫ x, (∏ e ∈ E.erase s(a, b), edgeFactor (G e) x e)
@@ -185,8 +196,8 @@ private theorem abs_integral_prod_mul_sub_le_aux (E : Finset (Sym2 V)) (G : Sym2
       simp [SymmKernel.coe_sub]
     rw [prod_edgeFactor_erase_update_update E G hab z u t, hva, hvb, hK]
 
-/-- **The single-edge bound.** The same statement with the swapped edge given as a non-diagonal
-`Sym2` element, which is how the telescope below meets it. -/
+/-- *The single-edge bound.* The same statement with the swapped edge given as a non-diagonal
+{name}`Sym2` element, which is how the telescope below meets it. -/
 private theorem abs_integral_prod_mul_sub_le (E : Finset (Sym2 V)) (G : Sym2 V → Graphon Ω μ)
     (U W : Graphon Ω μ) (e₀ : Sym2 V) (he₀ : ¬ e₀.IsDiag) :
     |∫ x, (∏ e ∈ E.erase e₀, edgeFactor (G e) x e)
@@ -199,8 +210,8 @@ private theorem abs_integral_prod_mul_sub_le (E : Finset (Sym2 V)) (G : Sym2 V �
     have hab : a ≠ b := fun h => he₀ (Sym2.mk_isDiag_iff.2 h)
     simpa only [edgeFactor_mk] using abs_integral_prod_mul_sub_le_aux E G U W hab
 
-/-- **One swap.** Adding the edge `e₀ ∈ E` to the set `D'` of edges taken from `U` changes the
-integral of the edge product by at most `‖U - W‖□`. -/
+/-- *One swap.* Adding the edge $`e_0 \in E` to the set {lean}`D'` of edges taken from {lean}`U`
+changes the integral of the edge product by at most $`\|U - W\|_\square`. -/
 private theorem abs_integral_hybrid_insert_sub_le (E : Finset (Sym2 V))
     (U W : Graphon Ω μ) (e₀ : Sym2 V) (he₀ : ¬ e₀.IsDiag) (D' : Finset (Sym2 V))
     (he₀E : e₀ ∈ E) (he₀D' : e₀ ∉ D') :
@@ -239,8 +250,8 @@ private theorem abs_integral_hybrid_insert_sub_le (E : Finset (Sym2 V))
   rw [hfun]
   exact abs_integral_prod_mul_sub_le E _ U W e₀ he₀
 
-/-- **The telescope.** Swapping the edges in a subset `D` of `E` from `W` to `U`, one edge at a
-time, costs at most `‖U - W‖□` per swap. -/
+/-- *The telescope.* Swapping the edges in a subset {lean}`D` of {lean}`E` from {lean}`W` to
+{lean}`U`, one edge at a time, costs at most $`\|U - W\|_\square` per swap. -/
 private theorem abs_integral_hybrid_sub_le (E : Finset (Sym2 V)) (hE : ∀ e ∈ E, ¬ e.IsDiag)
     (U W : Graphon Ω μ) (D : Finset (Sym2 V)) : D ⊆ E →
     |(∫ x, ∏ e ∈ E, edgeFactor (if e ∈ D then U else W) x e ∂(Measure.pi fun _ : V => μ))
@@ -267,10 +278,10 @@ private theorem abs_integral_hybrid_sub_le (E : Finset (Sym2 V)) (hE : ∀ e ∈
     linarith [htri, hstep, ih hD'E]
 
 omit [DecidableEq V] in
-/-- **The counting lemma.** The homomorphism densities of a finite graph `F` in two graphons on one
-carrier differ by at most `e(F)` times the cut norm of their difference. The argument to `cutNorm`
-is the *kernel* `U - W`: a difference of graphons is not a graphon, which is exactly why the cut
-norm is defined on symmetric kernels. -/
+/-- *The counting lemma.* The homomorphism densities of a finite graph {lean}`F` in two graphons on
+one carrier differ by at most $`e(F)` times the cut norm of their difference. The argument to
+{name}`cutNorm` is the _kernel_ $`U - W`: a difference of graphons is not a graphon, which is
+exactly why the cut norm is defined on symmetric kernels. -/
 theorem counting_lemma (F : SimpleGraph V) [DecidableRel F.Adj] (U W : Graphon Ω μ) :
     |homDensity F U - homDensity F W|
       ≤ (F.edgeFinset.card : ℝ) * cutNorm μ (U.toSymmKernel - W.toSymmKernel) := by
@@ -286,7 +297,7 @@ theorem counting_lemma (F : SimpleGraph V) [DecidableRel F.Adj] (U W : Graphon �
   rw [homDensity_def, homDensity_def]
   exact h
 
-/-- **The counting lemma for one edge.** The edge densities of two graphons differ by at most the
+/-- *The counting lemma for one edge.* The edge densities of two graphons differ by at most the
 cut norm of their difference. -/
 theorem counting_lemma_top_fin_two (U W : Graphon Ω μ) :
     |homDensity (⊤ : SimpleGraph (Fin 2)) U - homDensity (⊤ : SimpleGraph (Fin 2)) W|
@@ -296,7 +307,7 @@ theorem counting_lemma_top_fin_two (U W : Graphon Ω μ) :
   norm_num at h
   exact h
 
-/-- **The counting lemma for a triangle.** The triangle densities of two graphons differ by at
+/-- *The counting lemma for a triangle.* The triangle densities of two graphons differ by at
 most three times the cut norm of their difference, one contribution for each edge. -/
 theorem counting_lemma_top_fin_three (U W : Graphon Ω μ) :
     |homDensity (⊤ : SimpleGraph (Fin 3)) U - homDensity (⊤ : SimpleGraph (Fin 3)) W|
@@ -312,21 +323,23 @@ variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂] {
   {μ₂ : Measure Ω₂} [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
 
 omit [DecidableEq V] in
-/-- **The counting lemma, coupling form.** For any coupling `π` of the two carriers, the
-homomorphism densities of `F` in two graphons living on *different* probability spaces differ by at
-most `e(F)` times the cut norm of their overlaid difference along `π`.
+/-- *The counting lemma, coupling form.* For any coupling {lean}`π` of the two carriers, the
+homomorphism densities of {lean}`F` in two graphons living on _different_ probability spaces differ
+by at most $`e(F)` times the cut norm of their overlaid difference along {lean}`π`.
 
 This is the cross-carrier engine: taking the infimum over couplings turns it into a bound by the
 cut distance, and hence into the forward direction of the separation theorem. No standard Borel or
 atomless hypothesis is needed, on either carrier.
 
-The proof is the same-carrier `counting_lemma` on the coupled space `(Ω₁ × Ω₂, π)`. Reading `U` and
-`W` there — as the pullbacks along the two coordinate projections, whose difference *is*
-`overlayDiff U W π` — changes neither density, because the projections out of a coupling are
-measure preserving (`homDensity_comap`).
+The proof is the same-carrier {name}`counting_lemma` on the coupled space
+$`(\Omega_1 \times \Omega_2, \pi)`. Reading {lean}`U` and {lean}`W` there — as the pullbacks along
+the two coordinate projections, whose difference _is_ {lean}`overlayDiff U W π` — changes neither
+density, because the projections out of a coupling are measure preserving
+({name}`homDensity_comap`).
 
-The `IsFiniteMeasure` instance the cut norm needs is supplied explicitly from the coupling, matching
-`TauCeti.DenseGraphLimits.cutDist_le`; being a `Prop` class it is interchangeable with any other. -/
+The {name}`IsFiniteMeasure` instance the cut norm needs is supplied explicitly from the coupling,
+matching {name}`TauCeti.DenseGraphLimits.cutDist_le`; being a {lean}`Prop` class it is
+interchangeable with any other. -/
 theorem counting_lemma_coupling (F : SimpleGraph V) [DecidableRel F.Adj] (U : Graphon Ω₁ μ₁)
     (W : Graphon Ω₂ μ₂) {π : Measure (Ω₁ × Ω₂)}
     (hπ : IsCoupling π μ₁ μ₂) :
@@ -347,9 +360,9 @@ theorem counting_lemma_coupling (F : SimpleGraph V) [DecidableRel F.Adj] (U : Gr
   exact h
 
 omit [DecidableEq V] in
-/-- **Homomorphism density is Lipschitz for the cross-carrier cut distance.** For a finite graph
-`F`, the density gap between graphons on arbitrary probability carriers is at most the number of
-edges of `F` times their coupling cut distance.
+/-- *Homomorphism density is Lipschitz for the cross-carrier cut distance.* For a finite graph
+{lean}`F`, the density gap between graphons on arbitrary probability carriers is at most the number
+of edges of {lean}`F` times their coupling cut distance.
 
 This is the coupling form of the counting lemma with the infimum over couplings taken. -/
 theorem abs_homDensity_sub_le_cutDist (F : SimpleGraph V) [DecidableRel F.Adj]

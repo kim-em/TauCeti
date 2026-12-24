@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Average
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 
+set_option doc.verso true
+
 /-!
 # Block averages as conditional expectations
 
@@ -22,7 +24,7 @@ null rectangles, while conditional expectation determines values only almost eve
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section

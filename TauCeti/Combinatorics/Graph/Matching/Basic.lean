@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Simple
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings in multigraphs
@@ -16,12 +19,12 @@ A matching in a multigraph is a set of actual edge identities with no loops and 
 members incident to a common vertex.  Thus parallel edges remain distinct choices, but at most one
 of them can belong to a matching.  A perfect matching is incident to every actual vertex.
 
-The graph `Graph.matchingSubgraph G M` has exactly the edges selected by `M` and exactly their
-endpoints as vertices.  It has no isolated vertices, and `Graph.IsMatching` is equivalent to this
-subgraph being loopless with exactly one incident edge at every one of its vertices.  Perfectness
-is equivalently the assertion that this canonical subgraph is spanning.  This connects the
-edge-set representation, convenient for deleting and partitioning multigraph edges, with the
-subgraph viewpoint used by Mathlib for simple-graph matchings.
+The graph {forward_lean}`Graph.matchingSubgraph G M` has exactly the edges selected by $`M` and
+exactly their endpoints as vertices. It has no isolated vertices, and {forward}`Graph.IsMatching` is
+equivalent to this subgraph being loopless with exactly one incident edge at every one of its
+vertices. Perfectness is equivalently the assertion that this canonical subgraph is spanning. This
+connects the edge-set representation, convenient for deleting and partitioning multigraph edges,
+with the subgraph viewpoint used by Mathlib for simple-graph matchings.
 
 A matching of a subgraph is a matching of the whole graph, and a perfect matching of a spanning
 subgraph is a perfect matching of the whole graph. Deleting a perfect matching lowers the incidence
@@ -30,17 +33,17 @@ splits the edge set of a regular bipartite multigraph into perfect matchings.
 
 ## Main definitions
 
-* `Graph.IsMatching G M`: the actual edges in `M` form a matching.
-* `Graph.IsPerfectMatching G M`: `M` is a matching incident to every actual vertex.
-* `Graph.matchingSubgraph G M`: the subgraph containing precisely the selected edges and their
-  endpoints.
+* {forward_lean}`Graph.IsMatching G M`: the actual edges in $`M` form a matching.
+* {forward_lean}`Graph.IsPerfectMatching G M`: $`M` is a matching incident to every actual vertex.
+* {forward_lean}`Graph.matchingSubgraph G M`: the subgraph containing precisely the selected edges
+  and their endpoints.
 
 ## Main results
 
-* `Graph.IsPerfectMatching.image_inclusion`: a perfect matching of a spanning subgraph is a perfect
-  matching of the whole graph.
-* `Graph.IsPerfectMatching.incidenceCount_deleteEdges_add_one`: deleting a perfect matching lowers
-  by one the incidence count of every actual vertex with finitely many incident edges.
+* {forward}`Graph.IsPerfectMatching.image_inclusion`: a perfect matching of a spanning subgraph is a
+  perfect matching of the whole graph.
+* {forward}`Graph.IsPerfectMatching.incidenceCount_deleteEdges_add_one`: deleting a perfect matching
+  lowers by one the incidence count of every actual vertex with finitely many incident edges.
 -/
 
 public section
@@ -137,7 +140,8 @@ theorem matchingSupport_empty (G : Graph α β) : G.matchingSupport ∅ = ∅ :=
   ext x
   simp
 
-/-- The subgraph whose edges are exactly `M` and whose vertices are exactly their endpoints. -/
+/-- The subgraph whose edges are exactly {lean}`M` and whose vertices are exactly their endpoints.
+-/
 def matchingSubgraph (G : Graph α β) (M : Set E(G)) : Graph α β :=
   (G.restrict (Subtype.val '' M)).induce (G.matchingSupport M)
 
@@ -170,7 +174,7 @@ theorem matchingSubgraph_isLink {e : β} {x y : α} :
       exact ⟨⟨⟨⟨e, heG⟩, heM, rfl⟩, hxy⟩,
         ⟨⟨e, heG⟩, heM, hxy.inc_left⟩, ⟨⟨e, heG⟩, heM, hxy.inc_right⟩⟩
 
-/-- Incidence in the canonical subgraph is incidence in `G` by a selected edge. -/
+/-- Incidence in the canonical subgraph is incidence in {lean}`G` by a selected edge. -/
 @[simp]
 theorem matchingSubgraph_inc {e : β} {x : α} :
     (G.matchingSubgraph M).Inc e x ↔
@@ -182,7 +186,7 @@ theorem matchingSubgraph_inc {e : β} {x : α} :
   · rintro ⟨heG, heM, y, hxy⟩
     exact ⟨y, matchingSubgraph_isLink.mpr ⟨heG, heM, hxy⟩⟩
 
-/-- A loop of the canonical subgraph is precisely a selected loop of `G`. -/
+/-- A loop of the canonical subgraph is precisely a selected loop of {lean}`G`. -/
 @[simp]
 theorem matchingSubgraph_isLoopAt {e : β} {x : α} :
     (G.matchingSubgraph M).IsLoopAt e x ↔

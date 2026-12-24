@@ -9,61 +9,68 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Representability.LabeledGra
 public import TauCeti.Combinatorics.SimpleGraph.Sum
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph parameters, connection matrices and reflection positivity
 
 A graph parameter assigns a real number to every finite simple graph.  Its connection matrices are
-the matrices of its values on the gluings of a finite family of `k`-labeled graphs; a parameter is
+the matrices of its values on the gluings of a finite family of $`k`-labeled graphs; a parameter is
 reflection positive when all of them are positive semidefinite.  Together with multiplicativity
 over disjoint unions and normalization at the one-vertex graph, these are the structural conditions
 of the Lovász–Szegedy representability theorem.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.GraphParam` is a real parameter of finite simple graphs, with
-  `TauCeti.DenseGraphLimits.IsIsoInvariant` imposing agreement along isomorphisms;
-* `TauCeti.DenseGraphLimits.connectionMatrix` is an indexed block of the connection matrix
-  `M(f, k)`;
-* `TauCeti.DenseGraphLimits.IsReflectionPositive`,
-  `TauCeti.DenseGraphLimits.IsMultiplicative` and
-  `TauCeti.DenseGraphLimits.IsNormalized` are the three remaining structural conditions.
+* {forward}`TauCeti.DenseGraphLimits.GraphParam` is a real parameter of finite simple graphs, with
+  {forward}`TauCeti.DenseGraphLimits.IsIsoInvariant` imposing agreement along isomorphisms;
+* {forward}`TauCeti.DenseGraphLimits.connectionMatrix` is an indexed block of the connection matrix
+  $`M(f, k)`;
+* {forward}`TauCeti.DenseGraphLimits.IsReflectionPositive`,
+  {forward}`TauCeti.DenseGraphLimits.IsMultiplicative` and
+  {forward}`TauCeti.DenseGraphLimits.IsNormalized` are the three remaining structural conditions.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.isIsoInvariant_iff`,
-  `TauCeti.DenseGraphLimits.isReflectionPositive_iff`,
-  `TauCeti.DenseGraphLimits.isMultiplicative_iff` and
-  `TauCeti.DenseGraphLimits.isNormalized_iff` are the characteristic laws of the four structural
-  conditions, by which each of them is both established and applied;
-* `TauCeti.DenseGraphLimits.isHermitian_connectionMatrix` — isomorphism invariance makes connection
-  matrices Hermitian because the two gluing orders are isomorphic;
-* `TauCeti.DenseGraphLimits.IsReflectionPositive.posSemidef` extends the definition, which
-  quantifies over `Fin n`-indexed families, to an arbitrary index type;
-* `TauCeti.DenseGraphLimits.IsReflectionPositive.nonneg_glue_self` is the diagonal consequence
-  `0 ≤ f` on a self-gluing;
-* `TauCeti.DenseGraphLimits.IsMultiplicative.apply_sum_bot` says adjoining any finite edgeless
-  graph does not change a multiplicative, normalized parameter, and
-  `TauCeti.DenseGraphLimits.IsMultiplicative.apply_map` that neither does relabeling a graph into a
-  larger vertex set along an injection, when the parameter is also isomorphism invariant.
+* {forward}`TauCeti.DenseGraphLimits.isIsoInvariant_iff`,
+  {forward}`TauCeti.DenseGraphLimits.isReflectionPositive_iff`,
+  {forward}`TauCeti.DenseGraphLimits.isMultiplicative_iff` and
+  {forward}`TauCeti.DenseGraphLimits.isNormalized_iff` are the characteristic laws of the four
+  structural conditions, by which each of them is both established and applied;
+* {forward}`TauCeti.DenseGraphLimits.isHermitian_connectionMatrix` — isomorphism invariance makes
+  connection matrices Hermitian because the two gluing orders are isomorphic;
+* {forward}`TauCeti.DenseGraphLimits.IsReflectionPositive.posSemidef` extends the definition, which
+  quantifies over {forward_lean}`Fin n`-indexed families, to an arbitrary index type;
+* {forward}`TauCeti.DenseGraphLimits.IsReflectionPositive.nonneg_glue_self` is the diagonal
+  consequence $`0 \le f` on a self-gluing;
+* {forward}`TauCeti.DenseGraphLimits.IsMultiplicative.apply_sum_bot` says adjoining any finite
+  edgeless graph does not change a multiplicative, normalized parameter, and
+  {forward}`TauCeti.DenseGraphLimits.IsMultiplicative.apply_map` that neither does relabeling a
+  graph into a larger vertex set along an injection, when the parameter is also isomorphism
+  invariant.
 
-The section `Examples` records that the four conditions are simultaneously satisfiable — the
-parameter constantly `1`, which is the homomorphism density of the constant graphon `W ≡ 1` — and
-that reflection positivity is not automatic.
+The section _Examples_ records that the four conditions are simultaneously satisfiable — the
+parameter constantly $`1`, which is the homomorphism density of the constant graphon $`W \equiv 1` —
+and that reflection positivity is not automatic.
 
 ## Implementation
 
-`connectionMatrix` takes an arbitrary index type: the `Matrix ι ι ℝ` it produces needs no
-finiteness, and `IsReflectionPositive` supplies `Fin n` where positive semidefiniteness is
-asserted.  `IsReflectionPositive.posSemidef` then recovers the arbitrary index case, since a matrix
-is positive semidefinite once every finite principal submatrix is, and each of those is, reindexed
-along `Finset.equivFin`, a connection matrix on a `Fin n`-indexed family.
+{forward (full := TauCeti.DenseGraphLimits.connectionMatrix)}`connectionMatrix` takes an arbitrary
+index type: the {forward_lean}`Matrix ι ι ℝ` it produces needs no finiteness, and
+{forward (full := TauCeti.DenseGraphLimits.IsReflectionPositive)}`IsReflectionPositive` supplies
+{forward_lean}`Fin n` where positive semidefiniteness is asserted.
+{forward (full := TauCeti.DenseGraphLimits.IsReflectionPositive.posSemidef)}`IsReflectionPositive.posSemidef`
+then recovers the arbitrary index case, since a matrix is positive semidefinite once every finite
+principal submatrix is, and each of those is, reindexed along {name}`Finset.equivFin`, a connection
+matrix on a {forward_lean}`Fin n`-indexed family.
 
 ## References
 
-* L. Lovász, B. Szegedy, *Limits of dense graph sequences*, JCTB 96 (2006), 933–957, Theorem 2.2 —
+* L. Lovász, B. Szegedy, _Limits of dense graph sequences_, JCTB 96 (2006), 933–957, Theorem 2.2 —
   the four structural conditions and the representability theorem they characterise.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), Chapters 5
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), Chapters 5
   and 6.
 -/
 
@@ -71,20 +78,21 @@ public section
 
 namespace TauCeti.DenseGraphLimits
 
-/-- A **graph parameter**: a real-valued parameter of finite simple graphs, indexed over the
-`Fin`-representatives.  Isomorphism invariance is imposed separately, as `IsIsoInvariant`. -/
+/-- A *graph parameter*: a real-valued parameter of finite simple graphs, indexed over the
+{name}`Fin`-representatives. Isomorphism invariance is imposed separately, as
+{forward}`IsIsoInvariant`. -/
 abbrev GraphParam := (n : ℕ) → SimpleGraph (Fin n) → ℝ
 
-/-- A graph parameter is **isomorphism invariant** when it agrees on isomorphic graphs.  This is
-the standing hypothesis that makes `f` a genuine parameter of graphs rather than a
-labelling-sensitive function on `Fin n`. -/
+/-- A graph parameter is *isomorphism invariant* when it agrees on isomorphic graphs.  This is
+the standing hypothesis that makes {lean}`f` a genuine parameter of graphs rather than a
+labelling-sensitive function on {forward_lean}`Fin n`. -/
 def IsIsoInvariant (f : GraphParam) : Prop :=
   ∀ (n₁ n₂ : ℕ) (F₁ : SimpleGraph (Fin n₁)) (F₂ : SimpleGraph (Fin n₂)),
     Nonempty (F₁ ≃g F₂) → f n₁ F₁ = f n₂ F₂
 
-/-- **Characteristic law of isomorphism invariance**: `f` is isomorphism invariant exactly when it
-takes equal values at any two isomorphic graphs.  This is both the way to prove `IsIsoInvariant`
-and the way to apply it. -/
+/-- *Characteristic law of isomorphism invariance*: {lean}`f` is isomorphism invariant exactly when
+it takes equal values at any two isomorphic graphs. This is both the way to prove
+{name}`IsIsoInvariant` and the way to apply it. -/
 theorem isIsoInvariant_iff {f : GraphParam} :
     IsIsoInvariant f ↔ ∀ (n₁ n₂ : ℕ) (F₁ : SimpleGraph (Fin n₁)) (F₂ : SimpleGraph (Fin n₂)),
       Nonempty (F₁ ≃g F₂) → f n₁ F₁ = f n₂ F₂ := (Iff.rfl)
@@ -95,10 +103,10 @@ theorem IsIsoInvariant.eq_of_iso {f : GraphParam} (hf : IsIsoInvariant f) {n₁ 
     f n₁ F₁ = f n₂ F₂ :=
   isIsoInvariant_iff.1 hf _ _ _ _ ⟨e⟩
 
-/-- The **connection matrix** of a graph parameter on a family `A : ι → LabeledGraph k` of
-`k`-labeled graphs: the `ι × ι` matrix whose `(i, j)` entry is `f` on the unlabeled graph
-underlying the gluing of `A i` and `A j`.  It is an indexed block of the full connection matrix
-`M(f, k)`. -/
+/-- The *connection matrix* of a graph parameter on a family {lean}`A : ι → LabeledGraph k` of
+{lean}`k`-labeled graphs: the $`\iota \times \iota` matrix whose $`(i, j)` entry is {lean}`f` on the
+unlabeled graph underlying the gluing of $`A(i)` and $`A(j)`. It is an indexed block of the full
+connection matrix $`M(f, k)`. -/
 noncomputable def connectionMatrix (f : GraphParam) {k : ℕ} {ι : Type*} (A : ι → LabeledGraph k) :
     Matrix ι ι ℝ :=
   Matrix.of fun i j =>
@@ -129,40 +137,40 @@ theorem isHermitian_connectionMatrix (f : GraphParam) (hf : IsIsoInvariant f) {k
   simp only [Matrix.conjTranspose_apply, star_trivial]
   exact connectionMatrix_comm f hf A j i
 
-/-- A graph parameter is **reflection positive** when every finite connection matrix is positive
-semidefinite — every finite principal block of each `M(f, k)` is PSD.  The definition quantifies
-over `Fin n`-indexed families; `IsReflectionPositive.posSemidef` recovers an arbitrary index
-type. -/
+/-- A graph parameter is *reflection positive* when every finite connection matrix is positive
+semidefinite — every finite principal block of each $`M(f, k)` is PSD. The definition quantifies
+over {forward_lean}`Fin n`-indexed families; {forward}`IsReflectionPositive.posSemidef` recovers an
+arbitrary index type. -/
 def IsReflectionPositive (f : GraphParam) : Prop :=
   ∀ (k n : ℕ) (A : Fin n → LabeledGraph k), (connectionMatrix f A).PosSemidef
 
-/-- **Characteristic law of reflection positivity**: `f` is reflection positive exactly when the
-connection matrix of every `Fin n`-indexed family of `k`-labeled graphs is positive semidefinite.
-This is both the way to prove `IsReflectionPositive` and the way to apply it. -/
+/-- *Characteristic law of reflection positivity*: {lean}`f` is reflection positive exactly when the
+connection matrix of every {forward_lean}`Fin n`-indexed family of $`k`-labeled graphs is positive
+semidefinite. This is both the way to prove {name}`IsReflectionPositive` and the way to apply it. -/
 theorem isReflectionPositive_iff {f : GraphParam} :
     IsReflectionPositive f ↔
       ∀ (k n : ℕ) (A : Fin n → LabeledGraph k), (connectionMatrix f A).PosSemidef := (Iff.rfl)
 
-/-- A graph parameter is **multiplicative** when it turns disjoint unions into products, with the
-disjoint union reindexed to `Fin (n₁ + n₂)` along `finSumFinEquiv` to stay on
-`Fin`-representatives. -/
+/-- A graph parameter is *multiplicative* when it turns disjoint unions into products, with the
+disjoint union reindexed to {forward_lean}`Fin (n₁ + n₂)` along {name}`finSumFinEquiv` to stay on
+{name}`Fin`-representatives. -/
 def IsMultiplicative (f : GraphParam) : Prop :=
   ∀ (n₁ n₂ : ℕ) (F₁ : SimpleGraph (Fin n₁)) (F₂ : SimpleGraph (Fin n₂)),
     f (n₁ + n₂) ((F₁ ⊕g F₂).map finSumFinEquiv.toEmbedding) = f n₁ F₁ * f n₂ F₂
 
-/-- **Characteristic law of multiplicativity**: `f` is multiplicative exactly when it sends every
-reindexed disjoint union to the product of the two values.  This is both the way to prove
-`IsMultiplicative` and the way to apply it. -/
+/-- *Characteristic law of multiplicativity*: {lean}`f` is multiplicative exactly when it sends
+every reindexed disjoint union to the product of the two values. This is both the way to prove
+{name}`IsMultiplicative` and the way to apply it. -/
 theorem isMultiplicative_iff {f : GraphParam} :
     IsMultiplicative f ↔ ∀ (n₁ n₂ : ℕ) (F₁ : SimpleGraph (Fin n₁)) (F₂ : SimpleGraph (Fin n₂)),
       f (n₁ + n₂) ((F₁ ⊕g F₂).map finSumFinEquiv.toEmbedding) = f n₁ F₁ * f n₂ F₂ := (Iff.rfl)
 
-/-- A graph parameter is **normalized** when its value on the one-vertex graph `K₁` is `1`. -/
+/-- A graph parameter is *normalized* when its value on the one-vertex graph $`K_1` is $`1`. -/
 def IsNormalized (f : GraphParam) : Prop := f 1 ⊥ = 1
 
-/-- **Characteristic law of normalization**: `f` is normalized exactly when its value at the
-one-vertex graph `K₁` is `1`.  This is both the way to prove `IsNormalized` and the way to apply
-it. -/
+/-- *Characteristic law of normalization*: {lean}`f` is normalized exactly when its value at the
+one-vertex graph $`K_1` is $`1`. This is both the way to prove {name}`IsNormalized` and the way to
+apply it. -/
 theorem isNormalized_iff {f : GraphParam} : IsNormalized f ↔ f 1 ⊥ = 1 := (Iff.rfl)
 
 /-- Every connection matrix of a reflection-positive graph parameter is positive semidefinite, for
@@ -186,7 +194,7 @@ theorem IsReflectionPositive.nonneg_glue_self {f : GraphParam} (hf : IsReflectio
   rw [connectionMatrix_apply, LabeledGraph.forgetLabels_def] at h
   exact h
 
-/-- A multiplicative, normalized parameter is `1` on every edgeless graph. -/
+/-- A multiplicative, normalized parameter is $`1` on every edgeless graph. -/
 theorem IsMultiplicative.apply_bot {f : GraphParam} (hmul : IsMultiplicative f)
     (hnorm : IsNormalized f) (n : ℕ) : f n (⊥ : SimpleGraph (Fin n)) = 1 := by
   induction n with
@@ -243,21 +251,21 @@ section Examples
 /-! ### Consistency and adversarial checks
 
 The four structural conditions are simultaneously satisfiable.  Reflection positivity is not
-implied by isomorphism invariance alone.  The parameter constantly `1` is the homomorphism density
-`t(·, W)` of the constant graphon `W ≡ 1`. -/
+implied by isomorphism invariance alone.  The parameter constantly $`1` is the homomorphism density
+$`t(\cdot, W)` of the constant graphon $`W \equiv 1`. -/
 
-/-- The constant parameter `1` is isomorphism invariant. -/
+/-- The constant parameter $`1` is isomorphism invariant. -/
 theorem isIsoInvariant_one : IsIsoInvariant fun _ _ => (1 : ℝ) := fun _ _ _ _ _ => rfl
 
-/-- The constant parameter `1` is multiplicative. -/
+/-- The constant parameter $`1` is multiplicative. -/
 theorem isMultiplicative_one : IsMultiplicative fun _ _ => (1 : ℝ) :=
   fun _ _ _ _ => (one_mul 1).symm
 
-/-- The constant parameter `1` is normalized. -/
+/-- The constant parameter $`1` is normalized. -/
 theorem isNormalized_one : IsNormalized fun _ _ => (1 : ℝ) := by
   simp only [IsNormalized]
 
-/-- The constant parameter `1` is reflection positive: its connection matrices are the all-ones
+/-- The constant parameter $`1` is reflection positive: its connection matrices are the all-ones
 matrices, the outer square of the all-ones vector. -/
 theorem isReflectionPositive_one : IsReflectionPositive fun _ _ => (1 : ℝ) := by
   intro k n A
@@ -268,7 +276,7 @@ theorem isReflectionPositive_one : IsReflectionPositive fun _ _ => (1 : ℝ) := 
   rw [h]
   exact Matrix.posSemidef_vecMulVec_self_star _
 
-/-- Isomorphism invariance alone does not imply reflection positivity: the constant parameter `-1`
+/-- Isomorphism invariance alone does not imply reflection positivity: the constant parameter $`-1`
 is isomorphism invariant, yet it is negative on a self-gluing. -/
 theorem not_isReflectionPositive_neg_one : ¬ IsReflectionPositive fun _ _ => (-1 : ℝ) := by
   intro h

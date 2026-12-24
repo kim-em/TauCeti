@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally colored three-uniform hypergraphs
 
-A `Colored3Graph κ V` assigns one color to each unordered three-element set of vertices.
-In particular, symmetry is built into the domain of the coloring. An absent edge can be
-represented by a distinguished palette value, so color-preserving injections preserve
-nonedges as well as edges. No finiteness assumption on the vertex type or palette is needed.
+A {forward_lean (ns := TauCeti.Colored3Graph)}`Colored3Graph κ V` assigns one color to each
+unordered three-element set of vertices. In particular, symmetry is built into the domain of the
+coloring. An absent edge can be represented by a distinguished palette value, so color-preserving
+injections preserve nonedges as well as edges. No finiteness assumption on the vertex type or
+palette is needed.
 
-Restriction along a vertex embedding is provided by `Colored3Graph.comap`.
-`Colored3Graph.extend` adds vertices on top of a background coloring, which colors every new
-triple; padding by one default color is the case of a constant background.
-`Colored3Graph.split` refines the palette by a labelling of the triples, pairing the color of
-each triple with its label.
+Restriction along a vertex embedding is provided by
+{forward (full := TauCeti.Colored3Graph.comap)}`Colored3Graph.comap`.
+{forward (full := TauCeti.Colored3Graph.extend)}`Colored3Graph.extend` adds vertices on top of a
+background coloring, which colors every new triple; padding by one default color is the case of a
+constant background. {forward (full := TauCeti.Colored3Graph.split)}`Colored3Graph.split` refines
+the palette by a labelling of the triples, pairing the color of each triple with its label.
 -/
 
 public section
@@ -36,7 +41,7 @@ namespace Colored3Graph
 
 variable {κ V W U : Type*}
 
-/-- The coloring in which every triple has color `c`. -/
+/-- The coloring in which every triple has color {lean}`c`. -/
 def const (c : κ) : Colored3Graph κ V := ⟨fun _ ↦ c⟩
 
 @[simp]
@@ -68,9 +73,10 @@ theorem comap_const (c : κ) (f : W ↪ V) : (const c).comap f = const c := by
   ext s
   simp
 
-/-- Extend a coloring along a vertex embedding on top of a background coloring `B` of the
-larger vertex set: triples in the image keep their original color, and every triple not wholly
-in the image takes its color in `B`. Padding by a single color `c` is the case `B = const c`. -/
+/-- Extend a coloring along a vertex embedding on top of a background coloring {lean}`B` of the
+larger vertex set: triples in the image keep their original color, and every triple not wholly in
+the image takes its color in {lean}`B`. Padding by a single color $`c` is the case
+{forward_lean}`B = const c`. -/
 noncomputable def extend (H : Colored3Graph κ V) (f : V ↪ W) (B : Colored3Graph κ W) :
     Colored3Graph κ W where
   color := Function.extend (Set.powersetCard.map 3 f) H.color B.color
@@ -120,8 +126,8 @@ theorem extend_const (c : κ) (f : V ↪ W) :
     (const c : Colored3Graph κ V).extend f (const c) = const c := by
   simpa only [comap_const] using (const c : Colored3Graph κ W).extend_comap_self f
 
-/-- Split every color `c` of `H` into the colors `(c, i)` by a labelling `f` of the triples: the
-color of a triple becomes its original color together with its label. -/
+/-- Split every color $`c` of {lean}`H` into the colors $`(c, i)` by a labelling {lean}`f` of the
+triples: the color of a triple becomes its original color together with its label. -/
 def split {ι : Type*} (H : Colored3Graph κ V) (f : Set.powersetCard V 3 → ι) :
     Colored3Graph (κ × ι) V where
   color s := (H.color s, f s)

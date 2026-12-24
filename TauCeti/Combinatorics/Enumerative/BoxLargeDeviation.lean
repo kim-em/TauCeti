@@ -9,53 +9,61 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Few lattice points of a box lie far below its centre
 
-For positive integers `r i`, `i : ι`, the box `∏ i, {0, …, r i}` has `∏ i, (r i + 1)` points
-`d`, and the normalized coordinate sum `∑ i, d i / r i` has mean `n / 2`, where `n = #ι`. This
-file proves that the points with `∑ i, d i / r i ≤ (n / 2) (1 - ε)` make up at most the fraction
-`exp (-ε² n / 2)` of the box.
+For positive integers $`r_i`, $`i : \iota`, the box $`\prod_i \{0, \ldots, r_i\}` has
+$`\prod_i (r_i + 1)` points $`d`, and the normalized coordinate sum $`\sum_i d_i / r_i` has mean
+$`n / 2`, where $`n = \#\iota`. This file proves that the points with
+$`\sum_i d_i / r_i \le (n / 2) (1 - \varepsilon)` make up at most the fraction
+$`\exp(-\varepsilon^2(n) / 2)` of the box.
 
 This is the counting estimate behind the auxiliary polynomial in Roth's theorem. There the
-unknowns are the coefficients of a polynomial in `n` variables of partial degrees at most `r i`,
-and vanishing to weighted index `(n / 2) (1 - ε)` at a diagonal point imposes one linear
-condition for each `d` in the small set counted here. Once `n` is large, the conditions are far
+unknowns are the coefficients of a polynomial in $`n` variables of partial degrees at most $`r_i`,
+and vanishing to weighted index $`(n / 2) (1 - \varepsilon)` at a diagonal point imposes one linear
+condition for each $`d` in the small set counted here. Once $`n` is large, the conditions are far
 fewer than the unknowns, so Siegel's lemma gives a solution with small coefficients.
 
 ## Main results
 
-* `TauCeti.card_piFinset_range`, `TauCeti.card_piFinset_range_le_two_pow`: the box has
-  `∏ i, (r i + 1) ≤ 2 ^ (∑ i, r i)` points.
-* `TauCeti.sum_range_exp_mul_div_sub_half_le`: Hoeffding's lemma on the grid
-  `{0, 1 / r, …, 1}`, `∑ k ≤ r, exp (t (k / r - 1 / 2)) ≤ (r + 1) exp (t² / 8)`.
-* `TauCeti.card_filter_sum_div_le_mul_one_sub_le`: the count
-  `#{d : ∑ i, d i / r i ≤ (n / 2) (1 - ε)} ≤ (∏ i, (r i + 1)) exp (-ε² n / 2)` for `ε ≥ 0`.
-* `TauCeti.two_mul_mul_card_filter_le`: if `2 D ≤ exp (ε² n / 2)`, then `2 D` times that count is
-  at most the size `∏ i, (r i + 1)` of the box.
-* `TauCeti.one_le_sum_of_le_exp`: such a bound with `D > 0` forces `n > 0`, so `∑ i, r i ≥ 1`.
+* {forward}`TauCeti.card_piFinset_range`, {forward}`TauCeti.card_piFinset_range_le_two_pow`: the box
+  has $`\prod_i (r_i + 1) \le 2^{\sum_i r_i}` points.
+* {forward}`TauCeti.sum_range_exp_mul_div_sub_half_le`: Hoeffding's lemma on the grid
+  $`\{0, 1 / r, \ldots, 1\}`, $`\sum_{k \le r} \exp(t (k / r - 1 / 2)) \le (r + 1) \exp(t^2 / 8)`.
+* {forward}`TauCeti.card_filter_sum_div_le_mul_one_sub_le`: the count
+  $`\#\{d : \sum_i d_i / r_i \le (n / 2) (1 - \varepsilon)\} \le \left(\prod_i (r_i + 1)\right) \exp(-\varepsilon^2 n / 2)`
+  for $`\varepsilon \ge 0`.
+* {forward}`TauCeti.two_mul_mul_card_filter_le`: if $`2 D \le \exp(\varepsilon^2(n) / 2)`, then
+  $`2 D` times that count is at most the size $`\prod_i (r_i + 1)` of the box.
+* {forward}`TauCeti.one_le_sum_of_le_exp`: such a bound with $`D > 0` forces $`n > 0`, so
+  $`\sum_i r_i \ge 1`.
 
 ## Implementation notes
 
-The proof is the Chernoff bound written as a count. Each point of the small set contributes at
-least `1` to `exp (2 ε ((n / 2) (1 - ε) - ∑ i, d i / r i))`, and the sum of this exponential over
-the whole box factors over the coordinates. In each coordinate, pairing `k` with `r - k` turns
-the exponential sum into a sum of hyperbolic cosines, which `Real.cosh_le_exp_half_sq` bounds.
+The proof is the Chernoff bound written as a count. Each point of the small set contributes at least
+$`1` to $`\exp(2 \varepsilon ((n / 2) (1 - \varepsilon) - \sum_i d_i / r_i))`, and the sum of this
+exponential over the whole box factors over the coordinates. In each coordinate, pairing $`k` with
+$`r - k` turns the exponential sum into a sum of hyperbolic cosines, which
+{name}`Real.cosh_le_exp_half_sq` bounds.
 
-Mathlib's measure-theoretic Hoeffding inequality `ProbabilityTheory.measure_sum_ge_le_of_iIndepFun`
+Mathlib's measure-theoretic Hoeffding inequality
+{name (scope := "Mathlib.Probability.Moments.SubGaussian")}`ProbabilityTheory.measure_sum_ge_le_of_iIndepFun`
 gives the same estimate, but applying it here would first require identifying the normalized
-counting measure on the box with a product of uniform measures on the coordinates, which is
-longer than the direct argument.
+counting measure on the box with a product of uniform measures on the coordinates, which is longer
+than the direct argument.
 
-Pottmeyer states the bound with `exp (-ε² n / 4)` and assumes `ε < 1`. The direct argument gives
-the exponent `ε² n / 2` and needs only `0 ≤ ε`; for negative `ε` the estimate fails, since the
-whole box can satisfy the condition.
+Pottmeyer states the bound with $`\exp(-\varepsilon^2(n) / 4)` and assumes $`\varepsilon < 1`. The
+direct argument gives the exponent $`\varepsilon^2 n / 2` and needs only $`0 \le \varepsilon`; for
+negative $`\varepsilon` the estimate fails, since the whole box can satisfy the condition.
 
 ## References
 
-* L. Pottmeyer, *Diophantine Approximation* (2022), Lemma 2.6.4.
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer.
+* L. Pottmeyer, _Diophantine Approximation_ (2022), Lemma 2.6.4.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer.
   Statist. Assoc. 58 (1963), 13–30.
 -/
 
@@ -65,21 +73,22 @@ open Finset Real
 
 namespace TauCeti
 
-/-- The box `∏ i, {0, …, r i}` has `∏ i, (r i + 1)` points. -/
+/-- The box $`\prod_i \{0, \ldots, r_i\}` has {lean}`∏ i, (r i + 1)` points. -/
 theorem card_piFinset_range {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → ℕ) :
     #(Fintype.piFinset fun i ↦ range (r i + 1)) = ∏ i, (r i + 1) := by
   simp [Fintype.card_piFinset]
 
-/-- The box `∏ i, {0, …, r i}` has at most `2 ^ (∑ i, r i)` points. -/
+/-- The box $`\prod_i \{0, \ldots, r_i\}` has at most {lean}`2 ^ (∑ i, r i)` points. -/
 theorem card_piFinset_range_le_two_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → ℕ) :
     #(Fintype.piFinset fun i ↦ range (r i + 1)) ≤ 2 ^ ∑ i, r i := by
   rw [card_piFinset_range, ← prod_pow_eq_pow_sum]
   gcongr with i
   exact Nat.lt_two_pow_self
 
-/-- **Hoeffding's lemma on the grid `{0, 1 / r, …, 1}`.** For `r ≠ 0` and every real `t`, the
-exponential moment of the uniformly distributed centred point `k / r - 1 / 2` satisfies
-`∑ k ∈ range (r + 1), exp (t (k / r - 1 / 2)) ≤ (r + 1) exp (t² / 8)`. -/
+/-- *Hoeffding's lemma on the grid $`\{0, 1 / r, \ldots, 1\}`.* For $`r \ne 0` and every real
+{lean}`t`, the exponential moment of the uniformly distributed centred point $`k / r - 1 / 2`
+satisfies
+$`\sum_{k \in \operatorname{range}(r + 1)} \exp(t (k / r - 1 / 2)) \le (r + 1) \exp(t^2 / 8)`. -/
 theorem sum_range_exp_mul_div_sub_half_le {r : ℕ} (hr : r ≠ 0) (t : ℝ) :
     ∑ k ∈ range (r + 1), exp (t * ((k : ℝ) / r - 1 / 2)) ≤ (r + 1) * exp (t ^ 2 / 8) := by
   set f : ℕ → ℝ := fun k ↦ t * ((k : ℝ) / r - 1 / 2) with hf
@@ -110,10 +119,10 @@ theorem sum_range_exp_mul_div_sub_half_le {r : ℕ} (hr : r ≠ 0) (t : ℝ) :
         sum_le_sum fun k hk ↦ (cosh_le_exp_half_sq _).trans (exp_le_exp.mpr (hsq k hk))
     _ = (r + 1) * exp (t ^ 2 / 8) := by simp
 
-/-- **Few points of a box lie far below its centre** (Pottmeyer, Lemma 2.6.4). Let `r i ≠ 0` for
-`i : ι` and `n = #ι`. Among the `∏ i, (r i + 1)` points `d` of the box `∏ i, {0, …, r i}`, at
-most `(∏ i, (r i + 1)) exp (-ε² n / 2)` satisfy `∑ i, d i / r i ≤ (n / 2) (1 - ε)`, for every
-`ε ≥ 0`. -/
+/-- *Few points of a box lie far below its centre* (Pottmeyer, Lemma 2.6.4). Let $`r i \ne 0` for
+$`i : \iota` and {forward_lean}`n = #ι`. Among the {lean}`∏ i, (r i + 1)` points $`d` of the box
+$`\prod_i \{0, \ldots, r_i\}`, at most $`\left(\prod_i (r_i + 1)\right) \exp(-\varepsilon^2 n / 2)`
+satisfy $`\sum_i d_i / r_i \le (n / 2) (1 - \varepsilon)`, for every $`\varepsilon \ge 0`. -/
 theorem card_filter_sum_div_le_mul_one_sub_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     {r : ι → ℕ} (hr : ∀ i, r i ≠ 0) {ε : ℝ} (hε : 0 ≤ ε) :
     (#{d ∈ Fintype.piFinset fun i ↦ range (r i + 1) |
@@ -152,9 +161,10 @@ theorem card_filter_sum_div_le_mul_one_sub_le {ι : Type*} [Fintype ι] [Decidab
         congr 2
         ring
 
-/-- Counting the equations: if `2 D ≤ exp (ε² n / 2)`, then `2 D` times the number of points `d`
-of the box `∏ᵢ {0, …, rᵢ}` with `∑ᵢ dᵢ / rᵢ ≤ (n / 2) (1 - ε)` is at most the number
-`∏ᵢ (rᵢ + 1)` of all points of the box. -/
+/-- Counting the equations: if $`2 D \le \exp(\varepsilon^2(n) / 2)`, then $`2 D` times the number
+of points $`d` of the box $`\prod_i \{0, \ldots, r_i\}` with
+$`\sum_i d_i / r_i \le (n / 2) (1 - \varepsilon)` is at most the number $`\prod_i (r_i + 1)` of all
+points of the box. -/
 theorem two_mul_mul_card_filter_le {ι : Type*} [Fintype ι] [DecidableEq ι] {r : ι → ℕ}
     (hr : ∀ i, r i ≠ 0) {ε : ℝ} (hε : 0 ≤ ε) {D : ℕ}
     (hDε : 2 * (D : ℝ) ≤ exp (ε ^ 2 * Fintype.card ι / 2)) :
@@ -169,8 +179,9 @@ theorem two_mul_mul_card_filter_le {ι : Type*} [Fintype ι] [DecidableEq ι] {r
   rw [← mul_assoc, mul_comm _ (exp _)]
   gcongr
 
-/-- If the number `n` of variables satisfies `2 D ≤ exp (ε² n / 2)` for some `D > 0`, then `n` is
-positive, so the total degree `∑ᵢ rᵢ` is at least one when every `rᵢ` is nonzero. -/
+/-- If the number $`n` of variables satisfies $`2 D \le \exp(\varepsilon^2(n) / 2)` for some
+$`D > 0`, then $`n` is positive, so the total degree $`\sum_i r_i` is at least one when every $`r_i`
+is nonzero. -/
 theorem one_le_sum_of_le_exp {ι : Type*} [Fintype ι] {r : ι → ℕ} (hr : ∀ i, r i ≠ 0) {ε : ℝ}
     {D : ℕ} (hD : 0 < D) (hDε : 2 * (D : ℝ) ≤ exp (ε ^ 2 * Fintype.card ι / 2)) : 1 ≤ ∑ i, r i := by
   have hι : Fintype.card ι ≠ 0 := by

@@ -9,58 +9,63 @@ public import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import TauCeti.MeasureTheory.Measure.WellFoundedOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable graph laws
 
-An exchangeable random graph on an unbounded label set is presented here by its finite marginals:
-a probability law on `SimpleGraph (Fin k)` for every `k`, consistent under pulling a graph back
-along every injection of labels `Fin k ↪ Fin l`. Consistency along *all* injections is a single
-hypothesis doing two jobs: the permutations of `Fin k` give invariance under relabelling, and the
-inclusions `Fin k ↪ Fin (k + 1)` give the projectivity that makes the family the
-finite-dimensional distributions of one random graph.
+An exchangeable random graph on an unbounded label set is presented here by its finite marginals: a
+probability law on {forward_lean}`SimpleGraph (Fin k)` for every $`k`, consistent under pulling a
+graph back along every injection of labels {forward_lean}`Fin k ↪ Fin l`. Consistency along _all_
+injections is a single hypothesis doing two jobs: the permutations of {forward_lean}`Fin k` give
+invariance under relabelling, and the inclusions {forward_lean}`Fin k ↪ Fin (k + 1)` give the
+projectivity that makes the family the finite-dimensional distributions of one random graph.
 
-The observable through which a graph parameter reads off such a law is the **upper mass** of a
-finite pattern `F`: the probability `P(F ≤ ·)` that the level-`k` sample contains `F`. Upper
-masses take values in `[0, 1]`, take the value `1` at the edgeless pattern, and are unchanged by
-relabelling a pattern along an injection — the consistency hypothesis seen on upper events. They
-are a complete observable: an upper mass is the total probability of the graphs above the pattern,
-so downward induction along the finite lattice of graphs recovers the probability of an individual
+The observable through which a graph parameter reads off such a law is the *upper mass* of a finite
+pattern $`F`: the probability $`P(F \le \cdot)` that the level-$`k` sample contains $`F`. Upper
+masses take values in $`[0, 1]`, take the value $`1` at the edgeless pattern, and are unchanged by
+relabelling a pattern along an injection — the consistency hypothesis seen on upper events. They are
+a complete observable: an upper mass is the total probability of the graphs above the pattern, so
+downward induction along the finite lattice of graphs recovers the probability of an individual
 graph, and hence the whole law, from the upper masses
-(`MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT`).
+({name}`MeasureTheory.Measure.ext_of_Ici_of_wellFoundedGT`).
 
-The label set is always a finite `Fin k`, so its graphs form a finite measurable space and every
-set of them is measurable; no measurability side conditions appear below.
+The label set is always a finite {forward_lean}`Fin k`, so its graphs form a finite measurable space
+and every set of them is measurable; no measurability side conditions appear below.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw` — a consistent family of finite graph laws, with
-  each marginal a probability measure by instance;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass` — the probability that the sample
-  contains a fixed finite pattern.
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw` — a consistent family of finite graph
+  laws, with each marginal a probability measure by instance;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass` — the probability that the
+  sample contains a fixed finite pattern.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_map` — upper masses are unchanged by
-  relabelling the pattern along an injection;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_antitone` — a stronger pattern has a
-  smaller upper mass;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_bot`,
-  `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_nonneg` and
-  `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_le_one` — the range of an upper mass;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_eq_sum` — an upper mass is the total
-  probability of the graphs containing the pattern;
-* `TauCeti.DenseGraphLimits.ExchangeableGraphLaw.ext_upperMass` — the upper masses determine the
-  law.
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_map` — upper masses are
+  unchanged by relabelling the pattern along an injection;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_antitone` — a stronger pattern
+  has a smaller upper mass;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_bot`,
+  {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_nonneg` and
+  {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_le_one` — the range of an upper
+  mass;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.upperMass_eq_sum` — an upper mass is the
+  total probability of the graphs containing the pattern;
+* {forward}`TauCeti.DenseGraphLimits.ExchangeableGraphLaw.ext_upperMass` — the upper masses
+  determine the law.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0,
-  `Graphon/ExchangeableGraphLaw.lean`. The presentation by consistent finite marginals and the
-  upper-mass observable follow its formulation.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  6eccca5bbe5c9df46d7129bf59575b8b9b1d6699, Apache-2.0,
+  [Graphon/ExchangeableGraphLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/ExchangeableGraphLaw.lean).
+  The presentation by consistent finite marginals and the upper-mass observable follow its
+  formulation.
 -/
 
 public section
@@ -73,11 +78,11 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- An exchangeable random graph presented by its consistent finite marginals: a probability law
-on the graphs with labels `Fin k` for every `k`, consistent under pulling back along every
-injection of labels. -/
+/-- An exchangeable random graph presented by its consistent finite marginals: a probability law on
+the graphs with labels {forward_lean}`Fin k` for every $`k`, consistent under pulling back along
+every injection of labels. -/
 structure ExchangeableGraphLaw where
-  /-- The level-`k` marginal law. -/
+  /-- The level-{lean}`k` marginal law. -/
   law : (k : ℕ) → Measure (SimpleGraph (Fin k))
   /-- Every marginal is a probability measure. -/
   prob : ∀ k, IsProbabilityMeasure (law k)
@@ -105,7 +110,8 @@ theorem ext {L L' : ExchangeableGraphLaw} (h : ∀ k, L.law k = L'.law k) : L = 
 
 variable (L : ExchangeableGraphLaw) {k l : ℕ}
 
-/-- The upper mass of a pattern `F`: the probability that the level-`k` sample contains `F`. -/
+/-- The upper mass of a pattern {lean}`F`: the probability that the level-{lean}`k` sample contains
+{lean}`F`. -/
 def upperMass (F : SimpleGraph (Fin k)) : ℝ := (L.law k {G | F ≤ G}).toReal
 
 /-- The defining probability of an upper mass. -/
@@ -116,7 +122,7 @@ theorem upperMass_def (F : SimpleGraph (Fin k)) :
 theorem upperMass_nonneg (F : SimpleGraph (Fin k)) : 0 ≤ L.upperMass F :=
   ENNReal.toReal_nonneg
 
-/-- An upper mass is at most `1`. -/
+/-- An upper mass is at most $`1`. -/
 theorem upperMass_le_one (F : SimpleGraph (Fin k)) : L.upperMass F ≤ 1 := by
   rw [upperMass_def, ← ENNReal.toReal_one]
   exact ENNReal.toReal_mono ENNReal.one_ne_top prob_le_one
@@ -125,15 +131,15 @@ theorem upperMass_le_one (F : SimpleGraph (Fin k)) : L.upperMass F ≤ 1 := by
 theorem upperMass_antitone : Antitone (L.upperMass (k := k)) := fun _ _ h =>
   ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono fun _ hG => h.trans hG)
 
-/-- Every graph contains the edgeless pattern, so its upper mass is `1`. -/
+/-- Every graph contains the edgeless pattern, so its upper mass is $`1`. -/
 @[simp]
 theorem upperMass_bot : L.upperMass (⊥ : SimpleGraph (Fin k)) = 1 := by
   have hset : {G : SimpleGraph (Fin k) | ⊥ ≤ G} = Set.univ := by simp
   rw [upperMass_def, hset, measure_univ, ENNReal.toReal_one]
 
 /-- Upper masses are unchanged by relabelling the pattern along an injection: the event that the
-level-`l` sample contains the relabelled pattern is the event that its restriction to the window
-contains the original one. -/
+level-{lean}`l` sample contains the relabelled pattern is the event that its restriction to the
+window contains the original one. -/
 @[simp]
 theorem upperMass_map (F : SimpleGraph (Fin k)) (f : Fin k ↪ Fin l) :
     L.upperMass (F.map ⇑f) = L.upperMass F := by
@@ -155,7 +161,7 @@ theorem upperMass_eq_sum (F : SimpleGraph (Fin k)) :
   rw [upperMass_def, hset, ← sum_measure_singleton,
     ENNReal.toReal_sum fun G _ => measure_ne_top _ _]
 
-/-- **The upper masses determine the law.** An upper mass is the mass of an upper ray in the finite
+/-- *The upper masses determine the law.* An upper mass is the mass of an upper ray in the finite
 lattice of graphs, and a finite measure on a finite partial order is determined by its upper rays:
 downward induction along the lattice recovers the probability of every individual graph. -/
 theorem ext_upperMass {L L' : ExchangeableGraphLaw}

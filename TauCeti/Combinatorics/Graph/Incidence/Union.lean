@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Incidence.Basic
 public import TauCeti.Combinatorics.Graph.Union
 
+set_option doc.verso true
+
 /-!
 # Incidence counts in compatible unions
 
@@ -16,9 +18,9 @@ unions of the corresponding sets in the two graphs. When the graphs have disjoin
 the finite counts add, even at a vertex common to both graphs. In particular, these formulas
 apply to disjoint unions. Parallel edge identities remain distinct and a loop counts once.
 
-The set identities in `TauCeti.Combinatorics.Graph.Union` need no finiteness. The counting
-identities here require only finiteness of the sets counted at the chosen vertex, not of all
-edges or vertices. This distinction matters for `Set.ncard`, which returns zero on infinite sets.
+The set identities in {module}`TauCeti.Combinatorics.Graph.Union` need no finiteness. The counting
+identities here require only finiteness of the sets counted at the chosen vertex, not of all edges
+or vertices. This distinction matters for {name}`Set.ncard`, which returns zero on infinite sets.
 -/
 
 public section

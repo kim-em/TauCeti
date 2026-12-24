@@ -7,72 +7,82 @@ module
 
 public import TauCeti.Combinatorics.Hive.GelfandTsetlin
 public import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hives and Littlewood–Richardson tableaux
 
-For Young diagrams `λ, μ, γ` with at most `n` rows, the normalized integer hives of size `n` with
-clockwise product boundary `(λ, μ, γ*)` correspond bijectively to the Littlewood–Richardson
-tableaux of shape `γ / λ` and content `μ` (`TauCeti.Hive.fixedIntegerHiveEquivLRTableau`). So
-the hive count of `(λ, μ, γ*)` is the Littlewood–Richardson coefficient `c^γ_{λ μ}`
-(`TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau`).
+For Young diagrams $`\lambda, \mu, \gamma` with at most $`n` rows, the normalized integer hives of
+size $`n` with clockwise product boundary $`(\lambda, \mu, \gamma^*)` correspond bijectively to the
+Littlewood–Richardson tableaux of shape $`\gamma / \lambda` and content $`\mu`
+({forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableau`). So the hive count of
+$`(\lambda, \mu, \gamma^*)` is the Littlewood–Richardson coefficient $`c^{\gamma}_{\lambda \mu}`
+({forward}`TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau`).
 
 The bijection factors through the hive's Gelfand–Tsetlin pattern of
-`TauCeti.Hive.fixedIntegerHiveEquivGTPattern`. A Littlewood–Richardson tableau `T` determines
-the pattern `T.toGTPattern n` whose entry `(k, j)` is the number of letters `k` in the first `j`
-rows of `T`. Under this dictionary, with `a r k` the number of letters `k` in row `r`:
+{name}`TauCeti.Hive.fixedIntegerHiveEquivGTPattern`. A Littlewood–Richardson tableau $`T` determines
+the pattern {forward}`TauCeti.LRTableau.toGTPattern` of $`T` and $`n` whose entry $`(k, j)` is the
+number of letters $`k` in the first $`j` rows of $`T`. Under this dictionary, with $`a(r, k)` the
+number of letters $`k` in row $`r`:
 
-* the first rhombus family (`P k j ≤ P k (j + 1)`) is the nonnegativity of `a r k`;
-* the second rhombus family (`P (k + 1) (j + 1) ≤ P k j`) is the ballot condition, in the row-count
-  form `TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`;
-* the remaining family `TauCeti.Hive.IsGTCompletable` is column strictness, in the row-count form
-  `TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`;
-* the top row of the pattern is the content `μ`, and its weight is `γ - λ` because the entries of
-  row `r` of a Littlewood–Richardson tableau are at most `r` (`TauCeti.LRTableau.entry_le`).
+* the first rhombus family ($`P k j \le P k (j + 1)`) is the nonnegativity of $`a(r, k)`;
+* the second rhombus family ($`P (k + 1) (j + 1) \le P k j`) is the ballot condition, in the
+  row-count form {name}`TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`;
+* the remaining family {name}`TauCeti.Hive.IsGTCompletable` is column strictness, in the row-count
+  form {name}`TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`;
+* the top row of the pattern is the content $`\mu`, and its weight is $`\gamma - \lambda` because
+  the entries of row $`r` of a Littlewood–Richardson tableau are at most $`r`
+  ({name}`TauCeti.LRTableau.entry_le`).
 
-Conversely a pattern is turned into row counts by the differences `P k (r + 1) - P k r`, and a
+Conversely a pattern is turned into row counts by the differences $`P(k, r + 1) - P(k, r)`, and a
 skew tableau is recovered from its row counts by sorting each row
-(`TauCeti.SkewSemistandardYoungTableau.ofRowCount`). In the product chart the hive value at
-`(i, j)` is `λ₀ + ⋯ + λⱼ₋₁` plus the number of letters below `i` in the first `j` rows
-(`TauCeti.Hive.fixedIntegerHiveEquivLRTableau_symm_apply_ofChart`), and the number of letters
-`k` in row `r` is the corresponding mixed difference of the hive
-(`TauCeti.Hive.natCast_rowCount_fixedIntegerHiveEquivLRTableau`).
+({name}`TauCeti.SkewSemistandardYoungTableau.ofRowCount`). In the product chart the hive value at
+$`(i, j)` is $`\lambda_0 + \cdots + \lambda_{j-1}` plus the number of letters below $`i` in the
+first $`j` rows ({forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableau_symm_apply_ofChart`), and the
+number of letters $`k` in row $`r` is the corresponding mixed difference of the hive
+({forward}`TauCeti.Hive.natCast_rowCount_fixedIntegerHiveEquivLRTableau`).
 
 ## Main definitions
 
-* `TauCeti.LRTableau.toGTPattern`: the Gelfand–Tsetlin pattern of row-count partial sums of a
-  Littlewood–Richardson tableau.
-* `TauCeti.Hive.lrTableauEquivGTPattern`: Littlewood–Richardson tableaux of shape `γ / λ` and
-  content `μ` correspond to hive-completable patterns with top row `μ` and weight `γ - λ`.
-* `TauCeti.Hive.fixedIntegerHiveEquivLRTableau`,
-  `TauCeti.Hive.fixedIntegerHiveEquivLRTableauShape`,
-  `TauCeti.Hive.fixedIntegerHiveEquivLRTableauOfShift`,
-  `TauCeti.Hive.fixedIntegerHiveDetShiftEquivLRTableau`: the hive–tableau bijections for
+* {forward}`TauCeti.LRTableau.toGTPattern`: the Gelfand–Tsetlin pattern of row-count partial sums of
+  a Littlewood–Richardson tableau.
+* {forward}`TauCeti.Hive.lrTableauEquivGTPattern`: Littlewood–Richardson tableaux of shape
+  $`\gamma / \lambda` and content $`\mu` correspond to hive-completable patterns with top row $`\mu`
+  and weight $`\gamma - \lambda`.
+* {forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableau`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableauShape`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableauOfShift`,
+  {forward}`TauCeti.Hive.fixedIntegerHiveDetShiftEquivLRTableau`: the hive–tableau bijections for
   Young diagrams, polynomial dominant weights, polynomial-shifted dominant weights, and canonical
-  determinant shifts. Transport between two admissible determinant-shift pairs `(a₁, b₁)` and
-  `(a₂, b₂)` is the composition of two `TauCeti.Hive.fixedIntegerHiveEquivLRTableauOfShift`
-  equivalences (`to₂ ∘ to₁.symm`).
+  determinant shifts. Transport between two admissible determinant-shift pairs $`(a_1, b_1)` and
+  $`(a_2, b_2)` is the composition of two
+  {forward}`TauCeti.Hive.fixedIntegerHiveEquivLRTableauOfShift` equivalences
+  ($`\operatorname{to}_2 \circ \operatorname{to}_1^{-1}`).
 
 ## Main results
 
-* `TauCeti.Hive.eq_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_iff`: row-count
+* {forward}`TauCeti.Hive.eq_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_iff`: row-count
   characterization of tableau transport across two admissible determinant-shift pairs.
-* `TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau`: the hive count of `(λ, μ, γ*)`
-  is the Littlewood–Richardson coefficient `c^γ_{λ μ}`.
-* `TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau_shape`,
-  `TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau_shift`,
-  `TauCeti.Hive.hiveCount_productBoundary_of_isPolynomial`,
-  `TauCeti.Hive.hiveCount_productBoundary`: the same for polynomial dominant weights of `GL n`, for
-  determinant-shifted weights, and unconditionally for arbitrary signed dominant weights.
-* `TauCeti.Hive.hiveCount_productBoundary_zero_left`: unit-weight fibre counts; the right-hand
-  analogue is `TauCeti.Hive.hiveCount_productBoundary_zero_right` in
-  `TauCeti.Combinatorics.Hive.Pieri`.
+* {forward}`TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau`: the hive count of
+  $`(\lambda, \mu, \gamma^*)` is the Littlewood–Richardson coefficient $`c^{\gamma}_{\lambda \mu}`.
+* {forward}`TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau_shape`,
+  {forward}`TauCeti.Hive.hiveCount_productBoundary_eq_natCard_lrTableau_shift`,
+  {forward}`TauCeti.Hive.hiveCount_productBoundary_of_isPolynomial`,
+  {forward}`TauCeti.Hive.hiveCount_productBoundary`: the same for polynomial dominant weights of
+  $`\operatorname{GL} n`, for determinant-shifted weights, and unconditionally for arbitrary signed
+  dominant weights.
+* {forward}`TauCeti.Hive.hiveCount_productBoundary_zero_left`: unit-weight fibre counts; the
+  right-hand analogue is
+  {name (scope := "TauCeti.Combinatorics.Hive.Pieri")}`TauCeti.Hive.hiveCount_productBoundary_zero_right`
+  in {module -checked}`TauCeti.Combinatorics.Hive.Pieri`.
 
 ## References
 
-* A. Knutson and T. Tao, *The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I:
-  proof of the saturation conjecture*, J. Amer. Math. Soc. **12** (1999), 1055–1090, Appendix 2.
-* A. S. Buch, *The saturation conjecture (after A. Knutson and T. Tao)*, Enseign. Math. **46**
+* A. Knutson and T. Tao, *The honeycomb model of $`\mathrm{GL}_n(\mathbb{C})` tensor products I:
+  proof of the saturation conjecture*, J. Amer. Math. Soc. *12* (1999), 1055–1090, Appendix 2.
+* A. S. Buch, _The saturation conjecture (after A. Knutson and T. Tao)_, Enseign. Math. *46*
   (2000), 43–60, Theorem 3.18.
 -/
 
@@ -88,10 +98,10 @@ namespace LRTableau
 
 variable {lam γ μ : YoungDiagram}
 
-/-- The **Gelfand–Tsetlin pattern of a Littlewood–Richardson tableau** `T`: its entry `(k, j)`
-is the number of letters `k` in the first `j ≤ n` rows of `T`. The ballot condition is the
-interlacing inequality `P (k + 1) (j + 1) ≤ P k j`, and since row `r` of `T` holds only letters
-`k ≤ r`, the entries with `j ≤ k` vanish. -/
+/-- The *Gelfand–Tsetlin pattern of a Littlewood–Richardson tableau* {lean}`T`: its entry $`(k, j)`
+is the number of letters $`k` in the first $`j \le n` rows of {lean}`T`. The ballot condition is the
+interlacing inequality $`P (k + 1) (j + 1) \le P k j`, and since row $`r` of {lean}`T` holds only
+letters $`k \le r`, the entries with $`j \le k` vanish. -/
 def toGTPattern (n : ℕ) (T : LRTableau lam γ μ) : GTPattern n where
   entry k j := if j ≤ n then ∑ r ∈ range j, (T.val.rowCount r k : ℤ) else 0
   zeros' {k j} h := by
@@ -114,20 +124,20 @@ theorem toGTPattern_apply_of_le {n : ℕ} (T : LRTableau lam γ μ) (k : ℕ) {j
     T.toGTPattern n k j = ∑ r ∈ range j, (T.val.rowCount r k : ℤ) := by
   rw [toGTPattern_apply, ite_eq_left hj]
 
-/-- Consecutive rows of `T.toGTPattern n` differ by the row counts of `T`. -/
+/-- Consecutive rows of {lean}`T.toGTPattern n` differ by the row counts of {lean}`T`. -/
 theorem toGTPattern_succ_sub {n : ℕ} (T : LRTableau lam γ μ) (k : ℕ) {r : ℕ} (hr : r < n) :
     T.toGTPattern n k (r + 1) - T.toGTPattern n k r = T.val.rowCount r k := by
   rw [toGTPattern_apply_of_le _ _ hr, toGTPattern_apply_of_le _ _ hr.le, sum_range_succ,
     add_sub_cancel_left]
 
-/-- The top row of `T.toGTPattern n` is the content `μ` of `T`. -/
+/-- The top row of {lean}`T.toGTPattern n` is the content {lean}`μ` of {lean}`T`. -/
 theorem topRow_toGTPattern {n : ℕ} (hγ : γ.colLen 0 ≤ n) (T : LRTableau lam γ μ) :
     (T.toGTPattern n).topRow = (weightOfShape n μ).val := by
   ext k
   rw [GTPattern.topRow_apply, toGTPattern_apply_of_le _ _ le_rfl, weightOfShape_apply,
     ← Nat.cast_sum, T.val.sum_range_rowCount_eq_content _ hγ, T.property.1]
 
-/-- The rows of `T.toGTPattern n` sum to the sizes of the first rows of the skew shape. -/
+/-- The rows of {lean}`T.toGTPattern n` sum to the sizes of the first rows of the skew shape. -/
 theorem rowSum_toGTPattern {n : ℕ} (T : LRTableau lam γ μ) {j : ℕ} (hj : j ≤ n) :
     (T.toGTPattern n).rowSum j = ∑ r ∈ range j, ((γ.rowLen r : ℤ) - lam.rowLen r) := by
   rw [GTPattern.rowSum_def, sum_congr rfl fun k _ => T.toGTPattern_apply_of_le k hj, sum_comm]
@@ -135,7 +145,7 @@ theorem rowSum_toGTPattern {n : ℕ} (T : LRTableau lam γ μ) {j : ℕ} (hj : j
   rw [← Nat.cast_sum, T.sum_range_rowCount_of_lt (mem_range.mp hr),
     Nat.cast_sub (YoungDiagram.rowLen_le_of_le T.val.le r)]
 
-/-- The weight of `T.toGTPattern n` is `γ - λ`. -/
+/-- The weight of {lean}`T.toGTPattern n` is $`\gamma - \lambda`. -/
 @[simp]
 theorem rowWeight_toGTPattern {n : ℕ} (T : LRTableau lam γ μ) :
     (T.toGTPattern n).rowWeight = (weightOfShape n γ).val - (weightOfShape n lam).val := by
@@ -144,7 +154,7 @@ theorem rowWeight_toGTPattern {n : ℕ} (T : LRTableau lam γ μ) :
     T.rowSum_toGTPattern r.isLt.le, sum_range_succ, add_sub_cancel_left, Pi.sub_apply,
     weightOfShape_apply, weightOfShape_apply]
 
-/-- Column strictness of `T` is the remaining rhombus family of the hive chart completion. -/
+/-- Column strictness of {lean}`T` is the remaining rhombus family of the hive chart completion. -/
 @[simp]
 theorem isGTCompletable_toGTPattern {n : ℕ} (T : LRTableau lam γ μ) :
     Hive.IsGTCompletable (weightOfShape n lam) (T.toGTPattern n) := by
@@ -166,9 +176,9 @@ section RowCount
 
 variable {n : ℕ} {lam γ μ : YoungDiagram}
 
-/-- The number of letters `k` in row `r` read off a pattern `P`: the difference
-`P k (r + 1) - P k r`, truncated at `0`. For the patterns of interest it is nonnegative in rows
-`r < n` and zero in rows `r ≥ n`. -/
+/-- The number of letters {lean}`k` in row {lean}`r` read off a pattern {lean}`P`: the difference
+{lean}`P k (r + 1) - P k r`, truncated at $`0`. For the patterns of interest it is nonnegative in
+rows $`r < n` and zero in rows $`r \ge n`. -/
 private def gtRowCount (P : GTPattern n) (r k : ℕ) : ℕ := (P k (r + 1) - P k r).toNat
 
 private theorem natCast_gtRowCount {P : GTPattern n} (hP : ∀ i : Fin n, 0 ≤ P.topRow i)
@@ -190,14 +200,16 @@ private theorem gtRowCount_eq_zero_of_lt (P : GTPattern n) {r k : ℕ} (hrk : r 
   rw [gtRowCount, P.entry_eq_zero_of_le hrk, P.entry_eq_zero_of_le hrk.le, sub_zero,
     Int.toNat_zero]
 
-/-- The row counts of `P` telescope along a column: the letters `k` in the first `x` rows. -/
+/-- The row counts of {lean}`P` telescope along a column: the letters {lean}`k` in the first
+{lean}`x` rows. -/
 private theorem sum_range_natCast_gtRowCount {P : GTPattern n}
     (hP : ∀ i : Fin n, 0 ≤ P.topRow i) {x : ℕ} (hx : x ≤ n) (k : ℕ) :
     ∑ r ∈ range x, (gtRowCount P r k : ℤ) = P k x := by
   rw [sum_congr rfl fun r hr => natCast_gtRowCount hP ((mem_range.mp hr).trans_le hx) k,
     sum_range_sub (fun r => P k r), P.entry_eq_zero_of_le (Nat.zero_le k), sub_zero]
 
-/-- The row counts of a pattern with weight `γ - λ` fill row `r` of the skew shape `γ / λ`. -/
+/-- The row counts of a pattern with weight $`\gamma - \lambda` fill row {lean}`r` of the skew shape
+$`\gamma / \lambda`. -/
 private theorem sum_range_natCast_gtRowCount_of_lt {P : GTPattern n}
     (hP : ∀ i : Fin n, 0 ≤ P.topRow i)
     (hW : P.rowWeight = (weightOfShape n γ).val - (weightOfShape n lam).val)
@@ -218,8 +230,8 @@ section OfGTPattern
 
 variable {n : ℕ} {lam γ μ : YoungDiagram}
 
-/-- The hypotheses on a pattern `P` under which its row counts are those of a
-Littlewood–Richardson tableau of shape `γ / λ` and content `μ`. -/
+/-- The hypotheses on a pattern {lean}`P` under which its row counts are those of a
+Littlewood–Richardson tableau of shape $`\gamma / \lambda` and content {lean}`μ`. -/
 private structure IsLRPattern (n : ℕ) (lam γ μ : YoungDiagram) (P : GTPattern n) : Prop where
   hlam : lam.colLen 0 ≤ n
   hγ : γ.colLen 0 ≤ n
@@ -236,7 +248,7 @@ variable {P : GTPattern n}
 private theorem topRow_nonneg (h : IsLRPattern n lam γ μ P) (i : Fin n) : 0 ≤ P.topRow i := by
   rw [h.top, weightOfShape_apply]; exact Nat.cast_nonneg _
 
-/-- The row counts of `P` fill the rows of `γ / λ`, so `λ ≤ γ`. -/
+/-- The row counts of {lean}`P` fill the rows of $`\gamma / \lambda`, so $`\lambda \le \gamma`. -/
 private theorem sum_range_gtRowCount (h : IsLRPattern n lam γ μ P) (r : ℕ) :
     ∑ k ∈ range n, gtRowCount P r k = γ.rowLen r - lam.rowLen r := by
   rcases lt_or_ge r n with hr | hr
@@ -254,9 +266,9 @@ private theorem le (h : IsLRPattern n lam γ μ P) : lam ≤ γ := by
     omega
   · rw [YoungDiagram.rowLen_eq_zero_iff.mpr (h.hlam.trans hr)]; exact Nat.zero_le _
 
-/-- Column strictness of the filling with the row counts of `P`: this is `IsGTCompletable` in
-rows `i + 1 < n` and letters `x ≤ i`; for larger letters both rows are full, and rows `i + 1 ≥ n`
-are empty. -/
+/-- Column strictness of the filling with the row counts of {lean}`P`: this is
+{name}`IsGTCompletable` in rows $`i + 1 < n` and letters $`x \le i`; for larger letters both rows
+are full, and rows $`i + 1 \ge n` are empty. -/
 private theorem col (h : IsLRPattern n lam γ μ P) (i x : ℕ) :
     lam.rowLen (i + 1) + ∑ l ∈ range (x + 1), gtRowCount P (i + 1) l ≤
       lam.rowLen i + ∑ l ∈ range x, gtRowCount P i l := by
@@ -279,7 +291,7 @@ private theorem col (h : IsLRPattern n lam γ μ P) (i x : ℕ) :
     push_cast [← Nat.cast_sum] at h₁ h₂
     omega
 
-/-- The skew tableau of shape `γ / λ` whose rows hold the row counts of `P`. -/
+/-- The skew tableau of shape $`\gamma / \lambda` whose rows hold the row counts of {lean}`P`. -/
 private def tableau (h : IsLRPattern n lam γ μ P) : SkewSemistandardYoungTableau lam γ :=
   .ofRowCount h.le n (gtRowCount P) h.sum_range_gtRowCount h.col
 
@@ -290,7 +302,7 @@ private theorem rowCount_tableau (h : IsLRPattern n lam γ μ P) (r k : ℕ) :
   · exact gtRowCount_eq_zero_of_le h.topRow_nonneg hi l
   · exact gtRowCount_eq_zero_of_lt P (hi.trans_le hl)
 
-/-- The letters `k` in the first `x ≤ n` rows of `h.tableau` number `P k x`. -/
+/-- The letters {lean}`k` in the first $`x \le n` rows of {lean}`h.tableau` number {lean}`P k x`. -/
 private theorem sum_range_natCast_rowCount_tableau (h : IsLRPattern n lam γ μ P) {x : ℕ}
     (hx : x ≤ n) (k : ℕ) : ∑ r ∈ range x, (h.tableau.rowCount r k : ℤ) = P k x := by
   simp only [rowCount_tableau, sum_range_natCast_gtRowCount h.topRow_nonneg hx]
@@ -307,7 +319,7 @@ private theorem content_tableau (h : IsLRPattern n lam γ μ P) :
   · rw [P.entry_eq_zero_of_le hk, Nat.cast_eq_zero] at hs
     rw [hs, YoungDiagram.rowLen_eq_zero_iff.mpr (h.hμ.trans hk)]
 
-/-- The ballot condition on `h.tableau` is the second interlacing inequality of `P`. -/
+/-- The ballot condition on {lean}`h.tableau` is the second interlacing inequality of {lean}`P`. -/
 private theorem isLatticeWord_tableau (h : IsLRPattern n lam γ μ P) :
     h.tableau.readingWord.IsLatticeWord := by
   refine h.tableau.isLatticeWord_readingWord_iff.mpr fun k x => ?_
@@ -328,7 +340,7 @@ private theorem isLatticeWord_tableau (h : IsLRPattern n lam γ μ P) :
     · exact P.entry_succ_le_entry hk
     · rw [P.entry_eq_zero_of_le hk]; exact P.entry_nonneg h.topRow_nonneg _ _
 
-/-- The Littlewood–Richardson tableau whose row counts are read off `P`. -/
+/-- The Littlewood–Richardson tableau whose row counts are read off {lean}`P`. -/
 private def lrTableau (h : IsLRPattern n lam γ μ P) : LRTableau lam γ μ :=
   ⟨h.tableau, h.content_tableau, h.isLatticeWord_tableau⟩
 
@@ -342,10 +354,11 @@ section Equiv
 
 variable {n : ℕ} {lam γ μ : YoungDiagram}
 
-/-- **Littlewood–Richardson tableaux as hive-completable patterns**: for Young diagrams `λ, μ, γ`
-with at most `n` rows, the Littlewood–Richardson tableaux of shape `γ / λ` and content `μ`
-correspond to the Gelfand–Tsetlin patterns with top row `μ`, weight `γ - λ` and
-`IsGTCompletable λ`, by counting the letters `k` in the first `j` rows. -/
+/-- *Littlewood–Richardson tableaux as hive-completable patterns*: for Young diagrams
+$`\lambda, \mu, \gamma` with at most {lean}`n` rows, the Littlewood–Richardson tableaux of shape
+$`\gamma / \lambda` and content {lean}`μ` correspond to the Gelfand–Tsetlin patterns with top row
+{lean}`μ`, weight $`\gamma - \lambda` and $`\operatorname{IsGTCompletable}(\lambda)`, by counting
+the letters $`k` in the first $`j` rows. -/
 def lrTableauEquivGTPattern (hlam : lam.colLen 0 ≤ n) (hγ : γ.colLen 0 ≤ n)
     (hμ : μ.colLen 0 ≤ n) :
     LRTableau lam γ μ ≃
@@ -379,7 +392,8 @@ theorem lrTableauEquivGTPattern_apply_coe (hlam : lam.colLen 0 ≤ n) (hγ : γ.
     (lrTableauEquivGTPattern hlam hγ hμ T).val = T.toGTPattern n :=
   (rfl)
 
-/-- The tableau of a pattern `P` has `P k (r + 1) - P k r` letters `k` in each row `r < n`. -/
+/-- The tableau of a pattern {lean}`P` has $`P(k, r + 1) - P(k, r)` letters {lean}`k` in each row
+$`r < n`. -/
 theorem natCast_rowCount_lrTableauEquivGTPattern_symm (hlam : lam.colLen 0 ≤ n)
     (hγ : γ.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n)
     (P : {P : GTPattern n // P.topRow = (weightOfShape n μ).val ∧
@@ -393,11 +407,12 @@ theorem natCast_rowCount_lrTableauEquivGTPattern_symm (hlam : lam.colLen 0 ≤ n
       P.property.2.2⟩
   exact (congrArg Nat.cast (h.rowCount_tableau r k)).trans (natCast_gtRowCount h.topRow_nonneg hr k)
 
-/-- **The hive–Littlewood–Richardson bijection**: for Young diagrams `λ, μ, γ` with at most `n`
-rows, the normalized integer hives with clockwise boundary `(λ, μ, γ*)` correspond to the
-Littlewood–Richardson tableaux of shape `γ / λ` and content `μ`. The hive value at `(i, j)` of the
-product chart is `λ₀ + ⋯ + λⱼ₋₁` plus the number of letters below `i` in the first `j` rows of the
-tableau. -/
+/-- *The hive–Littlewood–Richardson bijection*: for Young diagrams $`\lambda, \mu, \gamma` with at
+most {lean}`n` rows, the normalized integer hives with clockwise boundary
+$`(\lambda, \mu, \gamma^*)` correspond to the Littlewood–Richardson tableaux of shape
+$`\gamma / \lambda` and content {lean}`μ`. The hive value at $`(i, j)` of the product chart is
+$`\lambda_0 + \cdots + \lambda_{j-1}` plus the number of letters below $`i` in the first $`j` rows
+of the tableau. -/
 def fixedIntegerHiveEquivLRTableau (hlam : lam.colLen 0 ≤ n) (hγ : γ.colLen 0 ≤ n)
     (hμ : μ.colLen 0 ≤ n) :
     FixedIntegerHive (productBoundary (weightOfShape n lam)
@@ -405,9 +420,9 @@ def fixedIntegerHiveEquivLRTableau (hlam : lam.colLen 0 ≤ n) (hγ : γ.colLen 
       LRTableau lam γ μ :=
   (fixedIntegerHiveEquivGTPattern _ _ _).trans (lrTableauEquivGTPattern hlam hγ hμ).symm
 
-/-- The hive of a Littlewood–Richardson tableau `T` takes the value `λ₀ + ⋯ + λⱼ₋₁` plus the
-number of letters below `i` in the first `j` rows of `T` at the point `(i, j)` of the product
-chart. -/
+/-- The hive of a Littlewood–Richardson tableau {lean}`T` takes the value
+$`\lambda_0 + \cdots + \lambda_{j-1}` plus the number of letters below {lean}`i` in the first
+{lean}`j` rows of {lean}`T` at the point $`(i, j)` of the product chart. -/
 @[simp]
 theorem fixedIntegerHiveEquivLRTableau_symm_apply_ofChart (hlam : lam.colLen 0 ≤ n)
     (hγ : γ.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n) (T : LRTableau lam γ μ) {i j : ℕ}
@@ -419,11 +434,11 @@ theorem fixedIntegerHiveEquivLRTableau_symm_apply_ofChart (hlam : lam.colLen 0 �
     fixedIntegerHiveEquivGTPattern_symm_apply_coe, lrTableauEquivGTPattern_apply_coe,
     ofGTPattern_ofChart, gtCompletion_def, LRTableau.toGTPattern_apply_of_le _ _ hj]
 
-/-- The tableau of a hive `h` has `P k (r + 1) - P k r` letters `k` in each row `r < n`, where
-`P = h.toGTPattern` is the difference pattern `P k j = h(k + 1, j) - h(k, j)` (`k < j`) of the
-product chart. For `k < r` this is the mixed difference
-`h(k + 1, r + 1) - h(k, r + 1) - h(k + 1, r) + h(k, r)`, and for `k = r` it is
-`h(r + 1, r + 1) - h(r, r + 1)`. -/
+/-- The tableau of a hive {lean}`h` has $`P(k, r + 1) - P(k, r)` letters {lean}`k` in each row
+$`r < n`, where $`P` = {lean}`h.val.toGTPattern` is the difference pattern
+$`P(k, j) = h(k + 1, j) - h(k, j)` ($`k < j`) of the product chart. For $`k < r` this is the mixed
+difference $`h(k + 1, r + 1) - h(k, r + 1) - h(k + 1, r) + h(k, r)`, and for $`k = r` it is
+$`h(r + 1, r + 1) - h(r, r + 1)`. -/
 theorem natCast_rowCount_fixedIntegerHiveEquivLRTableau (hlam : lam.colLen 0 ≤ n)
     (hγ : γ.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n)
     (h : FixedIntegerHive (productBoundary (weightOfShape n lam)
@@ -435,8 +450,9 @@ theorem natCast_rowCount_fixedIntegerHiveEquivLRTableau (hlam : lam.colLen 0 ≤
     natCast_rowCount_lrTableauEquivGTPattern_symm hlam hγ hμ _ hr k,
     fixedIntegerHiveEquivGTPattern_apply_coe]
 
-/-- **Hive counts are Littlewood–Richardson coefficients**: for Young diagrams `λ, μ, γ` with at
-most `n` rows, the number of integer hives with boundary `(λ, μ, γ*)` is `c^γ_{λ μ}`. -/
+/-- *Hive counts are Littlewood–Richardson coefficients*: for Young diagrams $`\lambda, \mu, \gamma`
+with at most {lean}`n` rows, the number of integer hives with boundary $`(\lambda, \mu, \gamma^*)`
+is $`c^{\gamma}_{\lambda \mu}`. -/
 theorem hiveCount_productBoundary_eq_natCard_lrTableau (hlam : lam.colLen 0 ≤ n)
     (hγ : γ.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n) :
     hiveCount (productBoundary (weightOfShape n lam)
@@ -445,10 +461,11 @@ theorem hiveCount_productBoundary_eq_natCard_lrTableau (hlam : lam.colLen 0 ≤ 
   rw [← natCard_fixedIntegerHive]
   exact Nat.card_congr (fixedIntegerHiveEquivLRTableau hlam hγ hμ)
 
-/-- **The hive–Littlewood–Richardson bijection for polynomial dominant weights**: for polynomial
-dominant weights `λ, μ, γ` of `GL n`, normalized integer hives with boundary `productBoundary λ μ γ`
-correspond to Littlewood–Richardson tableaux of shape `γ.shape / λ.shape` and content
-`μ.shape`. -/
+/-- *The hive–Littlewood–Richardson bijection for polynomial dominant weights*: for polynomial
+dominant weights $`\lambda, \mu, \gamma` of $`\operatorname{GL} n`, normalized integer hives with
+boundary $`\operatorname{productBoundary}(\lambda, \mu, \gamma)` correspond to Littlewood–Richardson
+tableaux of shape $`\operatorname{shape}(\gamma) / \operatorname{shape}(\lambda)` and content
+{lean}`μ.shape`. -/
 def fixedIntegerHiveEquivLRTableauShape {lam μ γ : DominantWeight n}
     (hlam : lam.IsPolynomial) (hμ : μ.IsPolynomial) (hγ : γ.IsPolynomial) :
     FixedIntegerHive (productBoundary lam μ γ) ≃ LRTableau lam.shape γ.shape μ.shape :=
@@ -457,9 +474,10 @@ def fixedIntegerHiveEquivLRTableauShape {lam μ γ : DominantWeight n}
     (fixedIntegerHiveEquivLRTableau (DominantWeight.colLen_zero_shape_le lam)
       (DominantWeight.colLen_zero_shape_le γ) (DominantWeight.colLen_zero_shape_le μ))
 
-/-- The hive of a Littlewood–Richardson tableau `T` under `fixedIntegerHiveEquivLRTableauShape`
-takes the value `λ₀ + ⋯ + λⱼ₋₁` plus the number of letters below `i` in the first `j` rows of
-`T` at the point `(i, j)` of the product chart. -/
+/-- The hive of a Littlewood–Richardson tableau {lean}`T` under
+{name}`fixedIntegerHiveEquivLRTableauShape` takes the value $`\lambda_0 + \cdots + \lambda_{j-1}`
+plus the number of letters below {lean}`i` in the first {lean}`j` rows of {lean}`T` at the point
+$`(i, j)` of the product chart. -/
 @[simp]
 theorem fixedIntegerHiveEquivLRTableauShape_symm_apply_ofChart {lam μ γ : DominantWeight n}
     (hlam : lam.IsPolynomial) (hμ : μ.IsPolynomial) (hγ : γ.IsPolynomial)
@@ -471,8 +489,8 @@ theorem fixedIntegerHiveEquivLRTableauShape_symm_apply_ofChart {lam μ γ : Domi
     Equiv.subtypeEquivRight_symm_apply, fixedIntegerHiveEquivLRTableau_symm_apply_ofChart,
     weightOfShape_shape hlam]
 
-/-- The tableau of a hive `h` under `fixedIntegerHiveEquivLRTableauShape` has row counts given by
-the differences of `h.val.toGTPattern` for `r < n`. -/
+/-- The tableau of a hive {lean}`h` under {name}`fixedIntegerHiveEquivLRTableauShape` has row counts
+given by the differences of {lean}`h.val.toGTPattern` for $`r < n`. -/
 theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauShape {lam μ γ : DominantWeight n}
     (hlam : lam.IsPolynomial) (hμ : μ.IsPolynomial) (hγ : γ.IsPolynomial)
     (h : FixedIntegerHive (productBoundary lam μ γ)) {r : ℕ} (hr : r < n) (k : ℕ) :
@@ -481,17 +499,19 @@ theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauShape {lam μ γ : Domina
   rw [fixedIntegerHiveEquivLRTableauShape, Equiv.trans_apply,
     natCast_rowCount_fixedIntegerHiveEquivLRTableau _ _ _ _ hr k, Equiv.subtypeEquivRight_apply]
 
-/-- **Hive counts of polynomial weights are Littlewood–Richardson coefficients**: for polynomial
-dominant weights `λ, μ, γ` of `GL n`, the number of integer hives with boundary `(λ, μ, γ*)` is
-the Littlewood–Richardson coefficient of their Young diagrams. -/
+/-- *Hive counts of polynomial weights are Littlewood–Richardson coefficients*: for polynomial
+dominant weights $`\lambda, \mu, \gamma` of $`\operatorname{GL} n`, the number of integer hives with
+boundary $`(\lambda, \mu, \gamma^*)` is the Littlewood–Richardson coefficient of their Young
+diagrams. -/
 theorem hiveCount_productBoundary_eq_natCard_lrTableau_shape {lam μ γ : DominantWeight n}
     (hlam : lam.IsPolynomial) (hμ : μ.IsPolynomial) (hγ : γ.IsPolynomial) :
     hiveCount (productBoundary lam μ γ) = Nat.card (LRTableau lam.shape γ.shape μ.shape) :=
   (natCard_fixedIntegerHive _).symm.trans
     (Nat.card_congr (fixedIntegerHiveEquivLRTableauShape hlam hμ hγ))
 
-/-- **Rank independence of Littlewood–Richardson hive counts**: for polynomial dominant weights
-of possibly different ranks `m` and `n` with the same Young diagrams, the hive counts coincide. -/
+/-- *Rank independence of Littlewood–Richardson hive counts*: for polynomial dominant weights of
+possibly different ranks {lean}`m` and {lean}`n` with the same Young diagrams, the hive counts
+coincide. -/
 theorem hiveCount_productBoundary_eq_of_shape_eq {m n : ℕ}
     {lam₁ μ₁ γ₁ : DominantWeight m} {lam₂ μ₂ γ₂ : DominantWeight n}
     (hl₁ : lam₁.IsPolynomial) (hm₁ : μ₁.IsPolynomial) (hg₁ : γ₁.IsPolynomial)
@@ -501,11 +521,11 @@ theorem hiveCount_productBoundary_eq_of_shape_eq {m n : ℕ}
   rw [hiveCount_productBoundary_eq_natCard_lrTableau_shape hl₁ hm₁ hg₁,
     hiveCount_productBoundary_eq_natCard_lrTableau_shape hl₂ hm₂ hg₂, hlam, hμ, hγ]
 
-/-- **Hive counts of signed weights are Littlewood–Richardson coefficients**: if determinant
-shifts by `a` of `λ`, by `b` of `μ` and by `a + b` of `γ` make all three dominant weights of
-`GL n` polynomial, the number of integer hives with boundary `(λ, μ, γ*)` is the
-Littlewood–Richardson coefficient of the Young diagrams of the shifted weights. In particular this
-coefficient does not depend on the choice of such shifts. -/
+/-- *Hive counts of signed weights are Littlewood–Richardson coefficients*: if determinant shifts by
+{lean}`a` of $`\lambda`, by {lean}`b` of {lean}`μ` and by $`a + b` of {lean}`γ` make all three
+dominant weights of $`\operatorname{GL} n` polynomial, the number of integer hives with boundary
+$`(\lambda, \mu, \gamma^*)` is the Littlewood–Richardson coefficient of the Young diagrams of the
+shifted weights. In particular this coefficient does not depend on the choice of such shifts. -/
 theorem hiveCount_productBoundary_eq_natCard_lrTableau_shift {lam μ γ : DominantWeight n}
     {a b : ℤ} (hlam : (lam.shift a).IsPolynomial) (hμ : (μ.shift b).IsPolynomial)
     (hγ : (γ.shift (a + b)).IsPolynomial) :
@@ -523,8 +543,9 @@ section Signed
 variable {n : ℕ}
 
 open scoped Classical in
-/-- For polynomial input weights `lam, μ` and any dominant weight `γ`, `hiveCount` equals the
-Littlewood–Richardson coefficient when `γ` is polynomial and `0` otherwise. -/
+/-- For polynomial input weights {lean}`lam`, {lean}`μ` and any dominant weight {lean}`γ`,
+{name}`hiveCount` equals the Littlewood–Richardson coefficient when {lean}`γ` is polynomial and $`0`
+otherwise. -/
 theorem hiveCount_productBoundary_of_isPolynomial {lam μ : DominantWeight n}
     (hlam : lam.IsPolynomial) (hμ : μ.IsPolynomial) (γ : DominantWeight n) :
     hiveCount (productBoundary lam μ γ) =
@@ -533,9 +554,9 @@ theorem hiveCount_productBoundary_of_isPolynomial {lam μ : DominantWeight n}
   · exact hiveCount_productBoundary_eq_natCard_lrTableau_shape hlam hμ hγ
   · exact hiveCount_eq_zero_iff.mpr ⟨fun ⟨_, hb⟩ => hγ (isPolynomial_of_productBoundary hb hlam hμ)⟩
 
-/-- Object equivalence between `FixedIntegerHive (productBoundary lam μ γ)` and
+/-- Object equivalence between {lean}`FixedIntegerHive (productBoundary lam μ γ)` and
 Littlewood–Richardson tableaux for arbitrary signed dominant weights shifted into the polynomial
-cone by `(a, b)`. -/
+cone by $`(a, b)`. -/
 def fixedIntegerHiveEquivLRTableauOfShift {lam μ γ : DominantWeight n} {a b : ℤ}
     (hla : (lam.shift a).IsPolynomial) (hmb : (μ.shift b).IsPolynomial)
     (hgc : (γ.shift (a + b)).IsPolynomial) :
@@ -543,9 +564,9 @@ def fixedIntegerHiveEquivLRTableauOfShift {lam μ γ : DominantWeight n} {a b : 
       LRTableau (lam.shift a).shape (γ.shift (a + b)).shape (μ.shift b).shape :=
   (fixedIntegerHiveShiftEquiv lam μ γ a b).trans (fixedIntegerHiveEquivLRTableauShape hla hmb hgc)
 
-/-- The hive of a shifted Littlewood–Richardson tableau `T` takes the value
-`λ₀ + ⋯ + λⱼ₋₁ + (∑_{k < i, r < j} T.rowCount r k) - i * b` at the product-chart vertex
-`(i, j)`. -/
+/-- The hive of a shifted Littlewood–Richardson tableau {lean}`T` takes the value
+$`\lambda_0 + \cdots + \lambda_{j-1} + \left(\sum_{k < i,\, r < j} \operatorname{rowCount}(T, r, k)\right) - i \cdot b`
+at the product-chart vertex $`(i, j)`. -/
 @[simp]
 theorem fixedIntegerHiveEquivLRTableauOfShift_symm_apply_ofChart {lam μ γ : DominantWeight n}
     {a b : ℤ} (hla : (lam.shift a).IsPolynomial) (hmb : (μ.shift b).IsPolynomial)
@@ -563,9 +584,9 @@ theorem fixedIntegerHiveEquivLRTableauOfShift_symm_apply_ofChart {lam μ γ : Do
   rw [lam.prefixSum_shift a hj, Int.ofNat_sub hij]
   ring
 
-/-- The shifted Littlewood–Richardson tableau of a hive `h` has
-`(h.val.toGTPattern.shift b) k (r + 1) - (h.val.toGTPattern.shift b) k r` letters `k` in each
-row `r < n`. -/
+/-- The shifted Littlewood–Richardson tableau of a hive {lean}`h` has
+{lean}`(h.val.toGTPattern.shift b) k (r + 1) - (h.val.toGTPattern.shift b) k r` letters {lean}`k` in
+each row $`r < n`. -/
 theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift {lam μ γ : DominantWeight n}
     {a b : ℤ} (hla : (lam.shift a).IsPolynomial) (hmb : (μ.shift b).IsPolynomial)
     (hgc : (γ.shift (a + b)).IsPolynomial)
@@ -595,7 +616,8 @@ private theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_of_ne
   · rw [(fixedIntegerHiveEquivLRTableauOfShift hla hmb hgc h).val.rowCount_eq_zero_of_colLen_le
       ((DominantWeight.colLen_zero_shape_le _).trans (Nat.le_of_not_lt hr)), Nat.cast_zero]
 
-/-- Past row `n - 1` (`n ≤ r`), `fixedIntegerHiveEquivLRTableauOfShift` has zero row counts. -/
+/-- Past row $`n - 1` ($`n \le r`), {name}`fixedIntegerHiveEquivLRTableauOfShift` has zero row
+counts. -/
 @[simp] theorem rowCount_fixedIntegerHiveEquivLRTableauOfShift_eq_zero_of_le
     {lam μ γ : DominantWeight n} {a b : ℤ} (hla : (lam.shift a).IsPolynomial)
     (hmb : (μ.shift b).IsPolynomial) (hgc : (γ.shift (a + b)).IsPolynomial)
@@ -604,8 +626,8 @@ private theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_of_ne
   (fixedIntegerHiveEquivLRTableauOfShift hla hmb hgc h).val.rowCount_eq_zero_of_colLen_le
     ((DominantWeight.colLen_zero_shape_le _).trans hnr) k
 
-/-- Transporting a shifted Littlewood–Richardson tableau from `(a₁, b₁)` to `(a₂, b₂)` via
-`fixedIntegerHiveEquivLRTableauOfShift` preserves all off-diagonal row counts (`r ≠ k`). -/
+/-- Transporting a shifted Littlewood–Richardson tableau from $`(a_1, b_1)` to $`(a_2, b_2)` via
+{name}`fixedIntegerHiveEquivLRTableauOfShift` preserves all off-diagonal row counts ($`r \ne k`). -/
 @[simp] theorem rowCount_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_of_ne
     {lam μ γ : DominantWeight n} {a₁ b₁ a₂ b₂ : ℤ}
     (hla₁ : (lam.shift a₁).IsPolynomial) (hmb₁ : (μ.shift b₁).IsPolynomial)
@@ -623,9 +645,9 @@ private theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_of_ne
     (natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_of_ne hla₂ hmb₂ hgc₂ h hrk).trans
       (natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_of_ne hla₁ hmb₁ hgc₁ h hrk).symm
 
-/-- On the diagonal (`r < n`), transporting a shifted Littlewood–Richardson tableau from `(a₁, b₁)`
-to `(a₂, b₂)` via `fixedIntegerHiveEquivLRTableauOfShift` shifts the multiplicity of letter `r` in
-row `r` by `b₂ - b₁`. -/
+/-- On the diagonal ($`r < n`), transporting a shifted Littlewood–Richardson tableau from
+$`(a_1, b_1)` to $`(a_2, b_2)` via {name}`fixedIntegerHiveEquivLRTableauOfShift` shifts the
+multiplicity of letter {lean}`r` in row {lean}`r` by $`b_2 - b_1`. -/
 theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_diag
     {lam μ γ : DominantWeight n} {a₁ b₁ a₂ b₂ : ℤ}
     (hla₁ : (lam.shift a₁).IsPolynomial) (hmb₁ : (μ.shift b₁).IsPolynomial)
@@ -651,9 +673,9 @@ theorem natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_
   rw [hdiag a₂ b₂ hla₂ hmb₂ hgc₂, ← h₁, hdiag a₁ b₁ hla₁ hmb₁ hgc₁]
   omega
 
-/-- Characterization of shift transport across admissible pairs `(a₁, b₁)` and `(a₂, b₂)`: a
-shifted tableau `T₂` equals the transport of `T₁` iff its off-diagonal row counts match `T₁` and
-its diagonal row counts for `r < n` shift by `b₂ - b₁`. -/
+/-- Characterization of shift transport across admissible pairs $`(a_1, b_1)` and $`(a_2, b_2)`: a
+shifted tableau {lean}`T₂` equals the transport of {lean}`T₁` iff its off-diagonal row counts match
+{lean}`T₁` and its diagonal row counts for $`r < n` shift by $`b_2 - b_1`. -/
 theorem eq_fixedIntegerHiveEquivLRTableauOfShift_apply_symm_apply_iff
     {lam μ γ : DominantWeight n} {a₁ b₁ a₂ b₂ : ℤ}
     (hla₁ : (lam.shift a₁).IsPolynomial) (hmb₁ : (μ.shift b₁).IsPolynomial)
@@ -707,9 +729,10 @@ private theorem rowCount_lrTableauCast_symm {A₁ A₂ B₁ B₂ C₁ C₂ : You
     ((lrTableauCast hA hB hC).symm T).val.rowCount r k = T.val.rowCount r k := by
   subst hA; subst hB; subst hC; rfl
 
-/-- Canonical determinant-shifted equivalence between `FixedIntegerHive (productBoundary lam μ γ)`
-and Littlewood–Richardson tableaux of shapes `lam.detShiftShape` and `μ.detShiftShape`, whenever
-`lam.detShift + μ.detShift ≤ γ.detShift`. -/
+/-- Canonical determinant-shifted equivalence between
+{lean}`FixedIntegerHive (productBoundary lam μ γ)` and Littlewood–Richardson tableaux of shapes
+{lean}`lam.detShiftShape` and {lean}`μ.detShiftShape`, whenever
+{lean}`lam.detShift + μ.detShift ≤ γ.detShift`. -/
 def fixedIntegerHiveDetShiftEquivLRTableau {lam μ γ : DominantWeight n}
     (hdet : lam.detShift + μ.detShift ≤ γ.detShift) :
     FixedIntegerHive (productBoundary lam μ γ) ≃
@@ -727,9 +750,9 @@ def fixedIntegerHiveDetShiftEquivLRTableau {lam μ γ : DominantWeight n}
       (by rw [← shape_weightOfShape μ.colLen_zero_detShiftShape_le,
         μ.weightOfShape_detShiftShape]))
 
-/-- The hive of a determinant-shifted Littlewood–Richardson tableau `T` takes the value
-`λ₀ + ⋯ + λⱼ₋₁ + (∑_{k < i, r < j} T.rowCount r k) + i * μ.detShift` at the product-chart
-vertex `(i, j)`. -/
+/-- The hive of a determinant-shifted Littlewood–Richardson tableau {lean}`T` takes the value
+$`\lambda_0 + \cdots + \lambda_{j-1} + \left(\sum_{k < i,\, r < j} \operatorname{rowCount}(T, r, k)\right) + i \cdot \operatorname{detShift}(\mu)`
+at the product-chart vertex $`(i, j)`. -/
 @[simp]
 theorem fixedIntegerHiveDetShiftEquivLRTableau_symm_apply_ofChart {lam μ γ : DominantWeight n}
     (hdet : lam.detShift + μ.detShift ≤ γ.detShift)
@@ -743,9 +766,9 @@ theorem fixedIntegerHiveDetShiftEquivLRTableau_symm_apply_ofChart {lam μ γ : D
     fixedIntegerHiveEquivLRTableauOfShift_symm_apply_ofChart, rowCount_lrTableauCast_symm]
   ring
 
-/-- The determinant-shifted Littlewood–Richardson tableau of a hive `h` has
-`(h.val.toGTPattern.shift (-μ.detShift)) k (r + 1) - (h.val.toGTPattern.shift (-μ.detShift)) k r`
-letters `k` in each row `r < n`. -/
+/-- The determinant-shifted Littlewood–Richardson tableau of a hive {lean}`h` has
+{lean}`(h.val.toGTPattern.shift (-μ.detShift)) k (r + 1) - (h.val.toGTPattern.shift (-μ.detShift)) k r`
+letters {lean}`k` in each row $`r < n`. -/
 theorem natCast_rowCount_fixedIntegerHiveDetShiftEquivLRTableau {lam μ γ : DominantWeight n}
     (hdet : lam.detShift + μ.detShift ≤ γ.detShift)
     (h : FixedIntegerHive (productBoundary lam μ γ)) {r : ℕ} (hr : r < n) (k : ℕ) :
@@ -756,8 +779,8 @@ theorem natCast_rowCount_fixedIntegerHiveDetShiftEquivLRTableau {lam μ γ : Dom
     natCast_rowCount_fixedIntegerHiveEquivLRTableauOfShift _ _ _ h hr k]
 
 open scoped Classical in
-/-- **Littlewood–Richardson formula for `hiveCount` on arbitrary signed dominant weights** via the
-canonical determinant-twist decomposition. -/
+/-- *Littlewood–Richardson formula for {name}`hiveCount` on arbitrary signed dominant weights* via
+the canonical determinant-twist decomposition. -/
 theorem hiveCount_productBoundary (lam μ γ : DominantWeight n) :
     hiveCount (productBoundary lam μ γ) =
       if lam.detShift + μ.detShift ≤ γ.detShift then
@@ -770,8 +793,8 @@ theorem hiveCount_productBoundary (lam μ γ : DominantWeight n) :
   · exact hiveCount_eq_zero_iff.mpr ⟨fun ⟨_, hb⟩ => hdet (detShift_le_of_productBoundary hb)⟩
 
 open scoped Classical in
-/-- With trivial first input weight `0`, `productBoundary 0 μ γ` has one integer hive when `γ = μ`
-and none otherwise. -/
+/-- With trivial first input weight $`0`, {lean}`productBoundary 0 μ γ` has one integer hive when
+$`\gamma = \mu` and none otherwise. -/
 theorem hiveCount_productBoundary_zero_left (μ γ : DominantWeight n) :
     hiveCount (productBoundary 0 μ γ) = if γ = μ then 1 else 0 := by
   rw [← hiveCount_productBoundary_shift 0 μ γ 0 (-μ.detShift), zero_add,

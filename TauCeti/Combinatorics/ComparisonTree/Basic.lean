@@ -10,60 +10,74 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Order.Fin.Basic
 import Mathlib.Order.Lattice.Nat
 import TauCeti.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison trees
 
-A comparison tree on `n` items with outputs in `α` is a binary tree whose inner nodes each compare
-two items and whose leaves carry outputs. It is the model in which lower bounds for sorting and
-selection by pairwise comparisons are proved: such a bound says that every tree solving a problem
-has a long branch.
+A comparison tree on $`n` items with outputs in $`\alpha` is a binary tree whose inner nodes each
+compare two items and whose leaves carry outputs. It is the model in which lower bounds for sorting
+and selection by pairwise comparisons are proved: such a bound says that every tree solving a
+problem has a long branch.
 
-A node `CompTree.node i j l r` asks whether item `i` is smaller than item `j`; the inputs for which
-it is follow `l`, all others, ties included, follow `r`. A tree is evaluated on any
-`x : Fin n → β` with `β` a linear order, `x i` being the value of item `i`. Its output
-`CompTree.eval` is the label of the leaf reached, its cost `CompTree.cost` is the number of nodes
-passed on the way, and its depth `CompTree.depth` is the largest number of nodes on any branch,
-whether or not some input follows that branch.
+A node {forward_lean (ns := TauCeti.CompTree)}`CompTree.node i j l r` asks whether item $`i` is
+smaller than item $`j`; the inputs for which it is follow $`l`, all others, ties included, follow
+$`r`. A tree is evaluated on any {forward_lean (ns := TauCeti.CompTree)}`(x : Fin n → β)` with
+$`\beta` a linear order, $`x(i)` being the value of item $`i`. Its output
+{forward (full := TauCeti.CompTree.eval)}`CompTree.eval` is the label of the leaf reached, its cost
+{forward (full := TauCeti.CompTree.cost)}`CompTree.cost` is the number of nodes passed on the way,
+and its depth {forward (full := TauCeti.CompTree.depth)}`CompTree.depth` is the largest number of
+nodes on any branch, whether or not some input follows that branch.
 
 Only the relative order of the values matters: composing the input with a strictly monotone map
-changes neither output nor cost. Hence on an input with pairwise different values a tree behaves as
-on the ranking `(Tuple.sort x).symm` of that input, which gives item `i` the number of items with a
-smaller value as its rank (`Tuple.val_sort_symm_apply`). Composing with a strictly antitone map, in
-particular reversing a ranking, amounts to swapping the two items at every node
-(`CompTree.reverse`). The operations `CompTree.map` and `CompTree.bind` relabel leaves and
-compose trees, respectively.
+changes neither output nor cost. Hence on an input $`x` with pairwise different values a tree
+behaves as on the ranking of $`x`, the inverse of its sorting permutation {name}`Tuple.sort`, which
+gives item $`i` the number of items with a smaller value as its rank
+({name}`Tuple.val_sort_symm_apply`). Composing with a strictly antitone
+map, in particular reversing a ranking, amounts to swapping the two items at every node
+({forward (full := TauCeti.CompTree.reverse)}`CompTree.reverse`). The operations
+{forward (full := TauCeti.CompTree.map)}`CompTree.map` and
+{forward (full := TauCeti.CompTree.bind)}`CompTree.bind` relabel leaves and compose trees,
+respectively.
 
 ## Main definitions
 
-* `TauCeti.CompTree n α`: comparison trees on `n` items with outputs in `α`.
-* `TauCeti.CompTree.eval`, `TauCeti.CompTree.cost`: the output and the number of comparisons made
-  on an input.
-* `TauCeti.CompTree.depth`: the largest number of comparisons on any branch.
-* `TauCeti.CompTree.reverse`: the tree in which every comparison `(i, j)` becomes `(j, i)`.
-* `TauCeti.CompTree.map`, `TauCeti.CompTree.bind`: relabel leaves and compose trees.
+* {forward_lean}`TauCeti.CompTree n α`: comparison trees on $`n` items with outputs in $`\alpha`.
+* {forward}`TauCeti.CompTree.eval`, {forward}`TauCeti.CompTree.cost`: the output and the number of
+  comparisons made on an input.
+* {forward}`TauCeti.CompTree.depth`: the largest number of comparisons on any branch.
+* {forward}`TauCeti.CompTree.reverse`: the tree in which every comparison $`(i, j)` becomes
+  $`(j, i)`.
+* {forward}`TauCeti.CompTree.map`, {forward}`TauCeti.CompTree.bind`: relabel leaves and compose
+  trees.
 
 ## Main results
 
-* `TauCeti.CompTree.cost_le_depth`: the cost on every input is at most the depth.
-* `TauCeti.CompTree.eval_bind`, `TauCeti.CompTree.cost_bind`: composition evaluates the selected
-  continuation and adds its cost.
-* `TauCeti.CompTree.depth_bind_le`: a uniform continuation depth bound bounds composition depth.
-* `TauCeti.CompTree.depth_bind`: continuations of equal depth `d` add `d` to the depth.
-* `TauCeti.CompTree.exists_comparison_certificate`: comparisons on a computation suffice to
+* {forward}`TauCeti.CompTree.cost_le_depth`: the cost on every input is at most the depth.
+* {forward}`TauCeti.CompTree.eval_bind`, {forward}`TauCeti.CompTree.cost_bind`: composition
+  evaluates the selected continuation and adds its cost.
+* {forward}`TauCeti.CompTree.depth_bind_le`: a uniform continuation depth bound bounds composition
+  depth.
+* {forward}`TauCeti.CompTree.depth_bind`: continuations of equal depth $`d` add $`d` to the depth.
+* {forward}`TauCeti.CompTree.exists_comparison_certificate`: comparisons on a computation suffice to
   reproduce its output.
-* `TauCeti.CompTree.eval_comp_of_strictMono`, `TauCeti.CompTree.cost_comp_of_strictMono`: output
-  and cost are invariant under strictly monotone maps of the values.
-* `TauCeti.CompTree.eval_sort_symm`, `TauCeti.CompTree.cost_sort_symm`: on an injective input,
-  output and cost are those on its ranking.
-* `TauCeti.CompTree.exists_prune`: for a nonempty set `A` of inputs, some tree has the same output
-  and the same cost as `t` on every input in `A`, and its depth is the largest cost of `t` on `A`.
-* `TauCeti.CompTree.eval_reverse`, `TauCeti.CompTree.cost_reverse`: the reversed tree on a ranking
-  `σ` behaves as the original tree on the reversed ranking `i ↦ n - 1 - σ i`.
+* {forward}`TauCeti.CompTree.eval_comp_of_strictMono`,
+  {forward}`TauCeti.CompTree.cost_comp_of_strictMono`: output and cost are invariant under strictly
+  monotone maps of the values.
+* {forward}`TauCeti.CompTree.eval_sort_symm`, {forward}`TauCeti.CompTree.cost_sort_symm`: on an
+  injective input, output and cost are those on its ranking.
+* {forward}`TauCeti.CompTree.exists_prune`: for a nonempty set $`A` of inputs, some tree has the
+  same output and the same cost as $`t` on every input in $`A`, and its depth is the largest cost of
+  $`t` on $`A`.
+* {forward}`TauCeti.CompTree.eval_reverse`, {forward}`TauCeti.CompTree.cost_reverse`: the reversed
+  tree on a ranking $`\sigma` behaves as the original tree on the reversed ranking
+  $`i \mapsto n - 1 - \sigma i`.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, lecture notes, Lecture 12, "Lower Bounds", §12.2 and §12.5
+* Jeff Erickson, _Algorithms_, lecture notes, Lecture 12, "Lower Bounds", §12.2 and §12.5
   (revision of Fall 2013): the comparison tree model.
 -/
 
@@ -73,29 +87,32 @@ namespace TauCeti
 
 universe u
 
-/-- A comparison tree on `n` items with outputs in `α`. A leaf `leaf a` outputs `a`. A node
-`node i j l r` compares item `i` with item `j`: inputs in which item `i` is smaller than item `j`
-continue in `l`, all other inputs continue in `r`. -/
+/-- A comparison tree on {lean}`n` items with outputs in {lean}`α`. A leaf
+{forward_lean (ns := TauCeti.CompTree)}`leaf a` outputs $`a`. A node
+{forward_lean (ns := TauCeti.CompTree)}`node i j l r` compares item $`i` with item $`j`: inputs in
+which item $`i` is smaller than item $`j` continue in $`l`, all other inputs continue in $`r`. -/
 inductive CompTree (n : ℕ) (α : Type u) : Type u
-  /-- The leaf with output `a`. -/
+  /-- The leaf with output {lean}`a`. -/
   | leaf (a : α)
-  /-- The node comparing item `i` with item `j`, continuing in `l` when item `i` is smaller and in
-  `r` otherwise. -/
+  /-- The node comparing item {lean}`i` with item {lean}`j`, continuing in {lean}`l` when item
+  {lean}`i` is smaller and in {lean}`r` otherwise. -/
   | node (i j : Fin n) (l r : CompTree n α)
 
 namespace CompTree
 
 variable {n : ℕ} {α : Type u} {β γ : Type*} [LinearOrder β] [LinearOrder γ]
 
-/-- The output of a comparison tree on the input `x : Fin n → β`, where `x i` is the value of
-item `i`: the label of the leaf reached by following, at every node `node i j l r`, the subtree
-`l` when `x i < x j` and the subtree `r` otherwise. -/
+/-- The output of a comparison tree on the input
+{forward_lean (ns := TauCeti.CompTree)}`(x : Fin n → β)`, where $`x(i)` is the value of item $`i`:
+the label of the leaf reached by following, at every node {forward_lean}`node i j l r`, the subtree
+$`l` when $`x(i) < x(j)` and the subtree $`r` otherwise. -/
 def eval : CompTree n α → (Fin n → β) → α
   | leaf a, _ => a
   | node i j l r, x => if x i < x j then l.eval x else r.eval x
 
-/-- The cost of a comparison tree on the input `x : Fin n → β`: the number of nodes on the branch
-that `x` follows, that is, the number of comparisons made on `x`. -/
+/-- The cost of a comparison tree on the input
+{forward_lean (ns := TauCeti.CompTree)}`(x : Fin n → β)`: the number of nodes on the branch that
+$`x` follows, that is, the number of comparisons made on $`x`. -/
 def cost : CompTree n α → (Fin n → β) → ℕ
   | leaf _, _ => 0
   | node i j l r, x => (if x i < x j then l.cost x else r.cost x) + 1
@@ -106,7 +123,7 @@ def depth : CompTree n α → ℕ
   | leaf _ => 0
   | node _ _ l r => max l.depth r.depth + 1
 
-/-- The reversal of a comparison tree: every comparison `(i, j)` is replaced by `(j, i)`, keeping
+/-- The reversal of a comparison tree: every comparison $`(i, j)` is replaced by $`(j, i)`, keeping
 the two subtrees in place. -/
 def reverse : CompTree n α → CompTree n α
   | leaf a => leaf a
@@ -158,7 +175,7 @@ theorem cost_le_depth (t : CompTree n α) (x : Fin n → β) : t.cost x ≤ t.de
 
 /-! ### Relabelling and composition -/
 
-/-- Relabel every leaf using `f`, leaving the comparisons unchanged. -/
+/-- Relabel every leaf using {lean}`f`, leaving the comparisons unchanged. -/
 def map {δ : Type*} (f : α → δ) : CompTree n α → CompTree n δ
   | leaf a => leaf (f a)
   | node i j l r => node i j (l.map f) (r.map f)
@@ -188,7 +205,7 @@ theorem reverse_map {δ : Type*} (t : CompTree n α) (f : α → δ) :
     (t.map f).reverse = t.reverse.map f := by
   induction t <;> simp_all
 
-/-- Relabelling applies `f` to the output. -/
+/-- Relabelling applies {lean}`f` to the output. -/
 @[simp]
 theorem eval_map {δ : Type*} (f : α → δ) (t : CompTree n α) (x : Fin n → β) :
     (t.map f).eval x = f (t.eval x) := by
@@ -211,7 +228,7 @@ theorem depth_map {δ : Type*} (f : α → δ) (t : CompTree n α) : (t.map f).d
   | leaf a => simp
   | node i j l r ihl ihr => simp [ihl, ihr]
 
-/-- Replace each leaf labelled `a` with the tree `f a`. -/
+/-- Replace each leaf labelled $`a` with the tree $`f(a)`. -/
 def bind {δ : Type*} : CompTree n α → (α → CompTree n δ) → CompTree n δ
   | leaf a, f => f a
   | node i j l r, f => node i j (l.bind f) (r.bind f)
@@ -259,7 +276,7 @@ theorem reverse_bind {δ : Type*} (t : CompTree n α) (f : α → CompTree n δ)
     (t.bind f).reverse = t.reverse.bind (fun a => (f a).reverse) := by
   induction t <;> simp_all
 
-/-- Composition first evaluates `t` and then the tree selected by its output. -/
+/-- Composition first evaluates {lean}`t` and then the tree selected by its output. -/
 @[simp]
 theorem eval_bind {δ : Type*} (t : CompTree n α) (f : α → CompTree n δ) (x : Fin n → β) :
     (t.bind f).eval x = (f (t.eval x)).eval x := by
@@ -277,14 +294,15 @@ theorem cost_bind {δ : Type*} (t : CompTree n α) (f : α → CompTree n δ) (x
     simp only [bind_node, cost_node, eval_node, ihl, ihr]
     split_ifs <;> omega
 
-/-- If every continuation has depth at most `d`, composition adds at most `d` to the depth. -/
+/-- If every continuation has depth at most {lean}`d`, composition adds at most {lean}`d` to the
+depth. -/
 theorem depth_bind_le {δ : Type*} (t : CompTree n α) (f : α → CompTree n δ) {d : ℕ}
     (hf : ∀ a, (f a).depth ≤ d) : (t.bind f).depth ≤ t.depth + d := by
   induction t with
   | leaf a => simpa using hf a
   | node i j l r ihl ihr => simp only [bind_node, depth_node]; omega
 
-/-- If every continuation has depth `d`, composition adds exactly `d` to the depth. -/
+/-- If every continuation has depth {lean}`d`, composition adds exactly {lean}`d` to the depth. -/
 theorem depth_bind {δ : Type*} (t : CompTree n α) (f : α → CompTree n δ) {d : ℕ}
     (hf : ∀ a, (f a).depth = d) : (t.bind f).depth = t.depth + d := by
   induction t with
@@ -308,8 +326,8 @@ theorem cost_comp_of_strictMono {f : β → γ} (hf : StrictMono f) (t : CompTre
   | node i j l r ihl ihr => simp [hf.lt_iff_lt, ihl, ihr]
 
 /-- On an input with pairwise different values, the output is the output on the ranking of the
-input, which gives item `i` the number of items with a smaller value as its rank
-(`Tuple.val_sort_symm_apply`). -/
+input, which gives item $`i` the number of items with a smaller value as its rank
+({name}`Tuple.val_sort_symm_apply`). -/
 theorem eval_sort_symm {x : Fin n → β} (hx : Function.Injective x) (t : CompTree n α) :
     t.eval ⇑(Tuple.sort x).symm = t.eval x := by
   have h : (x ∘ Tuple.sort x) ∘ ⇑(Tuple.sort x).symm = x := by
@@ -318,8 +336,8 @@ theorem eval_sort_symm {x : Fin n → β} (hx : Function.Injective x) (t : CompT
   rw [← t.eval_comp_of_strictMono (Tuple.strictMono_comp_sort hx), h]
 
 /-- On an input with pairwise different values, the cost is the cost on the ranking of the input,
-which gives item `i` the number of items with a smaller value as its rank
-(`Tuple.val_sort_symm_apply`). -/
+which gives item $`i` the number of items with a smaller value as its rank
+({name}`Tuple.val_sort_symm_apply`). -/
 theorem cost_sort_symm {x : Fin n → β} (hx : Function.Injective x) (t : CompTree n α) :
     t.cost ⇑(Tuple.sort x).symm = t.cost x := by
   have h : (x ∘ Tuple.sort x) ∘ ⇑(Tuple.sort x).symm = x := by
@@ -359,8 +377,8 @@ theorem cost_comp_of_strictAnti {f : β → γ} (hf : StrictAnti f) (t : CompTre
   | leaf a => simp
   | node i j l r ihl ihr => simp [hf.lt_iff_gt, ihl, ihr]
 
-/-- The output of the reversed tree on a ranking `σ` is the output of the tree on the reversed
-ranking `i ↦ n - 1 - σ i`. -/
+/-- The output of the reversed tree on a ranking {lean}`σ` is the output of the tree on the reversed
+ranking $`i \mapsto n - 1 - \sigma i`. -/
 theorem eval_reverse (t : CompTree n α) (σ : Equiv.Perm (Fin n)) :
     t.reverse.eval ⇑σ = t.eval ⇑(σ.trans Fin.revPerm) := by
   have hrev : ⇑(σ.trans Fin.revPerm) = Fin.rev ∘ ⇑σ := by
@@ -368,8 +386,8 @@ theorem eval_reverse (t : CompTree n α) (σ : Equiv.Perm (Fin n)) :
     simp
   rw [hrev, t.eval_comp_of_strictAnti Fin.rev_strictAnti]
 
-/-- The cost of the reversed tree on a ranking `σ` is the cost of the tree on the reversed ranking
-`i ↦ n - 1 - σ i`. -/
+/-- The cost of the reversed tree on a ranking {lean}`σ` is the cost of the tree on the reversed
+ranking $`i \mapsto n - 1 - \sigma i`. -/
 theorem cost_reverse (t : CompTree n α) (σ : Equiv.Perm (Fin n)) :
     t.reverse.cost ⇑σ = t.cost ⇑(σ.trans Fin.revPerm) := by
   have hrev : ⇑(σ.trans Fin.revPerm) = Fin.rev ∘ ⇑σ := by
@@ -379,9 +397,9 @@ theorem cost_reverse (t : CompTree n α) (σ : Equiv.Perm (Fin n)) :
 
 /-! ### Pruning -/
 
-/-- For every set `A` of inputs there is a tree with the same output and cost as `t` on `A` whose
-depth is at most every bound on the costs of `t` on `A`; the output `a` labels the leaf used when
-`A` is empty. -/
+/-- For every set {lean}`A` of inputs there is a tree with the same output and cost as {lean}`t` on
+{lean}`A` whose depth is at most every bound on the costs of {lean}`t` on {lean}`A`; the output
+{lean}`a` labels the leaf used when {lean}`A` is empty. -/
 private theorem exists_eqOn_depth_le (a : α) (t : CompTree n α) (A : Set (Fin n → β)) :
     ∃ t' : CompTree n α, (∀ x ∈ A, t'.eval x = t.eval x ∧ t'.cost x = t.cost x) ∧
       ∀ k, (∀ x ∈ A, t.cost x ≤ k) → t'.depth ≤ k := by
@@ -410,8 +428,9 @@ private theorem exists_eqOn_depth_le (a : α) (t : CompTree n α) (A : Set (Fin 
       rw [depth_node]
       omega
 
-/-- Pruning: for a nonempty set `A` of inputs there is a tree with the same output and the same
-cost as `t` on every input in `A` whose depth is the largest cost of `t` on an input in `A`. -/
+/-- Pruning: for a nonempty set {lean}`A` of inputs there is a tree with the same output and the
+same cost as {lean}`t` on every input in {lean}`A` whose depth is the largest cost of {lean}`t` on
+an input in {lean}`A`. -/
 theorem exists_prune (t : CompTree n α) {A : Set (Fin n → β)} (hA : A.Nonempty) :
     ∃ t' : CompTree n α, (∀ x ∈ A, t'.eval x = t.eval x ∧ t'.cost x = t.cost x) ∧
       ∃ x ∈ A, (∀ y ∈ A, t.cost y ≤ t.cost x) ∧ t'.depth = t.cost x := by
@@ -424,8 +443,8 @@ theorem exists_prune (t : CompTree n α) {A : Set (Fin n → β)} (hA : A.Nonemp
   refine ⟨t', ht', x, hx, hmax, le_antisymm (hdepth _ hmax) ?_⟩
   exact (ht' x hx).2 ▸ t'.cost_le_depth x
 
-/-- The comparisons along the evaluation on `x` give a graph with at most `t.cost x` edges.
-Agreement on those edges suffices to reproduce the output. -/
+/-- The comparisons along the evaluation on {lean}`x` give a graph with at most {lean}`t.cost x`
+edges. Agreement on those edges suffices to reproduce the output. -/
 theorem exists_comparison_certificate {α β γ : Type*} [LinearOrder β] [LinearOrder γ]
     (t : CompTree n α) (x : Fin n → β) :
     ∃ G : SimpleGraph (Fin n), G.edgeSet.ncard ≤ t.cost x ∧

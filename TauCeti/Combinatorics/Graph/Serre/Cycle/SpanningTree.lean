@@ -7,40 +7,42 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Coefficients
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning trees as spanning forests: fundamental cycles and the edge count of a finite tree
 
-Let `T` be a spanning tree and `O` an orientation of `Γ`. Deleting a dart of `T` together with
-its reverse separates its endpoints, so the simple support of `T` is a tree, and the positive
-darts of `T` form a spanning forest of `O`. Its fundamental cycles, indexed by the positive darts
-outside `T`, form a basis of the cycle module over any ring: the cycle of such a dart has
-coordinate one at that dart and zero at the other positive darts outside `T`, and it is the unit
-chain of the dart when the dart is a loop. Extension of scalars carries `r ⊗` an integral
-fundamental cycle to `r` times the fundamental cycle of the same dart. Counting gives the
-edge count of a finite tree: a spanning tree of a graph with finitely many vertices has one
-positive dart fewer than there are vertices. Hence a connected graph with finitely many positive
-darts, which then has finitely many vertices, has `#O + 1 - #V` positive darts outside a spanning
-tree.
+Let $`T` be a spanning tree and $`O` an orientation of $`\Gamma`. Deleting a dart of $`T` together
+with its reverse separates its endpoints, so the simple support of $`T` is a tree, and the positive
+darts of $`T` form a spanning forest of $`O`. Its fundamental cycles, indexed by the positive darts
+outside $`T`, form a basis of the cycle module over any ring: the cycle of such a dart has
+coordinate one at that dart and zero at the other positive darts outside $`T`, and it is the unit
+chain of the dart when the dart is a loop. Extension of scalars carries $`r \otimes` an integral
+fundamental cycle to $`r` times the fundamental cycle of the same dart. Counting gives the edge
+count of a finite tree: a spanning tree of a graph with finitely many vertices has one positive dart
+fewer than there are vertices. Hence a connected graph with finitely many positive darts, which then
+has finitely many vertices, has $`\#O + 1 - \#V` positive darts outside a spanning tree.
 
 ## Main results
 
-* `TauCeti.SerreGraph.SpanningTree.isTree_supportGraph`: the simple support of a spanning tree
-  is a tree.
-* `TauCeti.SerreGraph.SpanningTree.isSpanningForest`: the positive darts of a spanning tree
+* {forward}`TauCeti.SerreGraph.SpanningTree.isTree_supportGraph`: the simple support of a spanning
+  tree is a tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.isSpanningForest`: the positive darts of a spanning tree
   form a spanning forest of the orientation.
-* `TauCeti.SerreGraph.SpanningTree.cycleBasis`: the fundamental cycle basis of a spanning tree,
-  indexed by the positive darts outside the tree.
-* `TauCeti.SerreGraph.SpanningTree.card_inter_add_one`: a spanning tree has `#V - 1` positive
-  darts.
-* `TauCeti.SerreGraph.SpanningTree.card_diff_add_card`: the number of positive darts outside a
-  spanning tree, plus the number of vertices, is the number of positive darts plus one.
+* {forward}`TauCeti.SerreGraph.SpanningTree.cycleBasis`: the fundamental cycle basis of a spanning
+  tree, indexed by the positive darts outside the tree.
+* {forward}`TauCeti.SerreGraph.SpanningTree.card_inter_add_one`: a spanning tree has $`\#V - 1`
+  positive darts.
+* {forward}`TauCeti.SerreGraph.SpanningTree.card_diff_add_card`: the number of positive darts
+  outside a spanning tree, plus the number of vertices, is the number of positive darts plus one.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.3.
-* I. Kapovich, A. Myasnikov, *Stallings foldings and subgroups of free groups*, §8, Lemma 8.2.
-* R. Diestel, *Graph Theory*, §1.9 (fundamental cycle bases).
+* J.-P. Serre, _Trees_, Chapter I, §2.3.
+* I. Kapovich, A. Myasnikov, _Stallings foldings and subgroups of free groups_, §8, Lemma 8.2.
+* R. Diestel, _Graph Theory_, §1.9 (fundamental cycle bases).
 -/
 
 public section
@@ -126,9 +128,9 @@ section CycleBasis
 
 variable (R : Type*) [Ring R]
 
-/-- The fundamental cycle basis of a spanning tree: the basis of the cycle module over `R` indexed
-by the positive darts outside the tree, whose cycle through such a dart has coordinate one at that
-dart and zero at the other positive darts outside the tree. -/
+/-- The fundamental cycle basis of a spanning tree: the basis of the cycle module over {lean}`R`
+indexed by the positive darts outside the tree, whose cycle through such a dart has coordinate one
+at that dart and zero at the other positive darts outside the tree. -/
 noncomputable def cycleBasis : Module.Basis ↥(O \ T.darts) R (Γ.incidenceBoundary O R).ker :=
   ((T.isSpanningForest hO).cycleBasis R).reindex (Set.equivOfEq Set.sdiff_inter_self_eq_sdiff)
 
@@ -165,8 +167,8 @@ theorem cycleBasis_of_loop (e : ↥(O \ T.darts)) (he : Γ.src e.val = Γ.tgt e.
     (T.cycleBasis hO R e).val = Finsupp.single ⟨e.val, e.property.1⟩ 1 := by
   simp [cycleBasis_apply, IsSpanningForest.cycleBasis_of_loop, he]
 
-/-- Extension of scalars sends `r ⊗` an integral fundamental cycle of a spanning tree to `r` times
-its fundamental cycle over `R`. -/
+/-- Extension of scalars sends $`r \otimes` an integral fundamental cycle of a spanning tree to
+{lean}`r` times its fundamental cycle over {lean}`R`. -/
 @[simp] theorem cycleBaseChangeEquiv_tmul_cycleBasis (r : R) (e : ↥(O \ T.darts)) :
     Γ.cycleBaseChangeEquiv O R (r ⊗ₜ[ℤ] T.cycleBasis hO ℤ e) = r • T.cycleBasis hO R e := by
   simp [cycleBasis_apply]

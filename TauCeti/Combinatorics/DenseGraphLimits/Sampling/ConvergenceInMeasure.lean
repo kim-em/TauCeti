@@ -9,28 +9,33 @@ public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.CutDistance
 public import TauCeti.Combinatorics.DenseGraphLimits.Sampling.Infinite
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.UnitIntervalEmbedding
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in measure of graphon samples
 
 The finite sampling laws of a graphon are the marginals of one infinite random graph. Applying the
 finite-graph graphon construction to its growing windows gives a sequence of points in the
-unit-interval cut-distance quotient `GraphonSpaceI`. The second sampling lemma says that this
-sequence converges in measure to the original graphon's class. The generating graphon may live on
-any probability carrier: its class is taken in `GraphonSpaceI` through the isometric embedding
-`toGraphonSpaceI`. The joint-law formulation allows the same random graph to be used at every
-window size.
+unit-interval cut-distance quotient {forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI`.
+The second sampling lemma says that this sequence converges in measure to the original graphon's
+class. The generating graphon may live on any probability carrier: its class is taken in
+{forward_lean (ns := TauCeti.DenseGraphLimits)}`GraphonSpaceI` through the isometric embedding
+{name}`TauCeti.DenseGraphLimits.toGraphonSpaceI`. The joint-law formulation allows the same random
+graph to be used at every window size.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.infiniteSampleLaw_tendstoInMeasure_toGraphonSpaceI` packages the
-  second sampling lemma on the joint probability space, for a graphon on any probability carrier.
-* `TauCeti.DenseGraphLimits.infiniteSampleLaw_tendstoInMeasure_cutDist` is its specialization to
-  graphons on the unit interval.
+* {forward}`TauCeti.DenseGraphLimits.infiniteSampleLaw_tendstoInMeasure_toGraphonSpaceI` packages
+  the second sampling lemma on the joint probability space, for a graphon on any probability
+  carrier.
+* {forward}`TauCeti.DenseGraphLimits.infiniteSampleLaw_tendstoInMeasure_cutDist` is its
+  specialization to graphons on the unit interval.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012),
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012),
   Lemma 10.16.
 -/
 
@@ -48,10 +53,10 @@ namespace DenseGraphLimits
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- Under the joint sampling law of a graphon `W` on any probability carrier, the graphon classes
-of the finite windows converge in measure, in `GraphonSpaceI`, to the image of the class of `W`
-under the isometric embedding `toGraphonSpaceI`. The window has `n + 1` vertices, so the
-construction also covers the first term without a nonempty-carrier convention. -/
+/-- Under the joint sampling law of a graphon {lean}`W` on any probability carrier, the graphon
+classes of the finite windows converge in measure, in {name}`GraphonSpaceI`, to the image of the
+class of {lean}`W` under the isometric embedding {name}`toGraphonSpaceI`. The window has $`n + 1`
+vertices, so the construction also covers the first term without a nonempty-carrier convention. -/
 theorem infiniteSampleLaw_tendstoInMeasure_toGraphonSpaceI (W : Graphon Ω μ) :
     TendstoInMeasure (infiniteSampleLaw W)
       (fun n G => (SeparationQuotient.mk

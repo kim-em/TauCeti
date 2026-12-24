@@ -8,50 +8,62 @@ module
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Regularity
 import TauCeti.Combinatorics.DenseGraphLimits.Graphon.OfMatrix
 public import Mathlib.Probability.Distributions.Bernoulli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block averaging with a nonempty null cell
 
-On a three-point carrier, put mass `1/2` at each of `0` and `1` and no mass at `2`.
-The complete adjacency matrix has value `1` between distinct points, including between the
-null atom and the positive atoms. Split off `{2}`, then refine the positive cell into singletons.
-The coarse energy is `1/4`, the fine energy is `1/2`, and both the coarse approximation defect
-and the refinement increment have squared `L²` seminorm `1/4`.
+On a three-point carrier, put mass $`1/2` at each of $`0` and $`1` and no mass at $`2`. The complete
+adjacency matrix has value $`1` between distinct points, including between the null atom and the
+positive atoms. Split off {lean}`({2} : Set (Fin 3))`, then refine the positive cell into
+singletons. The coarse energy is $`1/4`, the fine energy is $`1/2`, and both the coarse
+approximation defect and the refinement increment have squared $`L^2` seminorm $`1/4`.
 
-These computed values test the zero convention for rectangle averages separately from their
-weighted energy: averaging erases edges incident to `2` strictly, while the null cell contributes
-nothing to the integrals. The defect identity `l2sq_sub_stepGraphonAvg` and the Pythagoras
-increment `graphonPartitionEnergy_increment` are exercised on these partitions, together with
-a cut witness and the iteration's part-count bound, starting from the coarse partition at a
-tolerance that forces refinement and checking that the null singleton persists. Averaging over
-singletons does not recover the original strict representative: the zero-mass atom's row and
-column are replaced by
-zero. The exported witness `exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure` records this
-failure for a partition into all three singletons.
+These computed values test the zero convention for rectangle averages separately from their weighted
+energy: averaging erases edges incident to $`2` strictly, while the null cell contributes nothing to
+the integrals. The defect identity
+{name (full := TauCeti.DenseGraphLimits.l2sq_sub_stepGraphonAvg)}`l2sq_sub_stepGraphonAvg` and the
+Pythagoras increment
+{name (full := TauCeti.DenseGraphLimits.graphonPartitionEnergy_increment)}`graphonPartitionEnergy_increment`
+are exercised on these partitions, together with a cut witness and the iteration's part-count bound,
+starting from the coarse partition at a tolerance that forces refinement and checking that the null
+singleton persists. Averaging over singletons does not recover the original strict representative:
+the zero-mass atom's row and column are replaced by zero. The exported witness
+{forward (full := TauCeti.DenseGraphLimits.exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure)}`exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure`
+records this failure for a partition into all three singletons.
 
-The carrier, graphon, partitions and block averages live in the namespace `NullCellExample`, so
-the computed values can be cited by name.
+The carrier, graphon, partitions and block averages live in the namespace
+$`\operatorname{NullCellExample}`, so the computed values can be cited by name.
 
 ## Main results
 
-* `NullCellExample.coarse_energy`, `NullCellExample.fine_energy` — the energies `1/4` and `1/2`;
-* `NullCellExample.l2sq_adjacency_sub_coarseAvg` and
-  `NullCellExample.l2sq_adjacency_sub_coarseAvg_eq_sub` — the coarse defect, directly and through
-  `l2sq_sub_stepGraphonAvg`;
-* `NullCellExample.l2sq_fineAvg_sub_coarseAvg` and
-  `NullCellExample.fine_energy_eq_coarse_energy_add` — the refinement increment, directly
-  and through `graphonPartitionEnergy_increment`;
-* `NullCellExample.lt_cutNorm_adjacency_sub_coarseAvg` and
-  `NullCellExample.exists_refinement_coarse_energy_add_sq_lt` — the cut witness and the strict
-  energy gain it produces;
-* `NullCellExample.exists_refinement_coarse_cutNorm_le_one_div_sixteen` — the iteration bound at
-  tolerance `1/16`;
-* `exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure` — averaging over singletons can
-  change a strict graphon.
+* {forward (full := TauCeti.DenseGraphLimits.NullCellExample.coarse_energy)}`NullCellExample.coarse_energy`,
+  {forward (full := TauCeti.DenseGraphLimits.NullCellExample.fine_energy)}`NullCellExample.fine_energy`
+  — the energies $`1/4` and $`1/2`;
+* {forward (full := TauCeti.DenseGraphLimits.NullCellExample.l2sq_adjacency_sub_coarseAvg)}`NullCellExample.l2sq_adjacency_sub_coarseAvg`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.NullCellExample.l2sq_adjacency_sub_coarseAvg_eq_sub)}`NullCellExample.l2sq_adjacency_sub_coarseAvg_eq_sub`
+  — the coarse defect, directly and through
+  {name (full := TauCeti.DenseGraphLimits.l2sq_sub_stepGraphonAvg)}`l2sq_sub_stepGraphonAvg`;
+* {forward (full := TauCeti.DenseGraphLimits.NullCellExample.l2sq_fineAvg_sub_coarseAvg)}`NullCellExample.l2sq_fineAvg_sub_coarseAvg`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.NullCellExample.fine_energy_eq_coarse_energy_add)}`NullCellExample.fine_energy_eq_coarse_energy_add`
+  — the refinement increment, directly and through
+  {name (full := TauCeti.DenseGraphLimits.graphonPartitionEnergy_increment)}`graphonPartitionEnergy_increment`;
+* {forward (full := TauCeti.DenseGraphLimits.NullCellExample.lt_cutNorm_adjacency_sub_coarseAvg)}`NullCellExample.lt_cutNorm_adjacency_sub_coarseAvg`
+  and
+  {forward (full := TauCeti.DenseGraphLimits.NullCellExample.exists_refinement_coarse_energy_add_sq_lt)}`NullCellExample.exists_refinement_coarse_energy_add_sq_lt`
+  — the cut witness and the strict energy gain it produces;
+* {forward (full := TauCeti.DenseGraphLimits.NullCellExample.exists_refinement_coarse_cutNorm_le_one_div_sixteen)}`NullCellExample.exists_refinement_coarse_cutNorm_le_one_div_sixteen`
+  — the iteration bound at tolerance $`1/16`;
+* {forward (full := TauCeti.DenseGraphLimits.exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure)}`exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure`
+  — averaging over singletons can change a strict graphon.
 
 ## References
 
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 -/
 
 public section
@@ -65,35 +77,36 @@ namespace TauCeti.DenseGraphLimits
 
 namespace NullCellExample
 
-/-- The carrier weights: mass `1/2` at each of `0` and `1`, and no mass at `2`. -/
+/-- The carrier weights: mass $`1/2` at each of $`0` and $`1`, and no mass at $`2`. -/
 abbrev weights : Measure (Fin 3) :=
   bernoulliMeasure 0 1 ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- The complete adjacency matrix on `Fin 3`, as a graphon over `weights`: value `1` between
-distinct points, including between the null atom `2` and the positive atoms. -/
+/-- The complete adjacency matrix on {lean}`Fin 3`, as a graphon over {name}`weights`: value $`1`
+between distinct points, including between the null atom $`2` and the positive atoms. -/
 def adjacency : Graphon (Fin 3) weights :=
   Graphon.ofMatrix weights (fun i j ↦ if i = j then 0 else 1) (by
     intro i j
     simp [eq_comm])
 
-/-- `adjacency` is `0` on the diagonal and `1` off it. -/
+/-- {name}`adjacency` is $`0` on the diagonal and $`1` off it. -/
 @[simp] theorem adjacency_apply (i j : Fin 3) :
     adjacency i j = if i = j then 0 else 1 := by
   rw [adjacency, Graphon.ofMatrix_apply]
   split <;> simp
 
-/-- The coarse partition `{{2}, {0, 1}}`, splitting off the null atom. -/
+/-- The coarse partition {lean}`({{2}, {0, 1}} : Set (Set (Fin 3)))`, splitting off the null atom.
+-/
 def coarse : Finpartition (univ : Set (Fin 3)) := Finpartition.splitPartition univ {2}
 
-/-- The fine partition into singletons, refining `coarse`. -/
+/-- The fine partition into singletons, refining {name}`coarse`. -/
 def fine : Finpartition (univ : Set (Fin 3)) :=
   coarse ⊓ Finpartition.splitPartition univ {0}
 
-/-- The block average of `adjacency` over `coarse`. -/
+/-- The block average of {name}`adjacency` over {name}`coarse`. -/
 def coarseAvg : Graphon (Fin 3) weights :=
   stepGraphonAvg coarse (fun _ _ ↦ MeasurableSet.of_discrete) adjacency
 
-/-- The block average of `adjacency` over `fine`. -/
+/-- The block average of {name}`adjacency` over {name}`fine`. -/
 def fineAvg : Graphon (Fin 3) weights :=
   stepGraphonAvg fine (fun _ _ ↦ MeasurableSet.of_discrete) adjacency
 
@@ -104,13 +117,13 @@ private theorem integral_weights_prod (f : Fin 3 × Fin 3 → ℝ) :
   simp only [weights, integral_bernoulliMeasure, smul_eq_mul]
   ring
 
-/-- The parts of `coarse` are `{2}` and its complement. -/
+/-- The parts of {name}`coarse` are {lean}`({2} : Set (Fin 3))` and its complement. -/
 theorem coarse_parts : coarse.parts = {{2}, {2}ᶜ} := by
   rw [coarse, Set.compl_eq_univ_sdiff]
   exact Finpartition.parts_splitPartition_of_le (Set.subset_univ ({2} : Set (Fin 3)))
     (Set.singleton_nonempty _).ne_empty (Set.Nonempty.ne_empty ⟨0, by simp⟩)
 
-/-- The parts of `fine` are the three singletons. -/
+/-- The parts of {name}`fine` are the three singletons. -/
 theorem fine_parts : fine.parts = {{0}, {1}, {2}} := by
   classical
   have h02 : ({2} : Set (Fin 3)) ∩ {0} = ∅ := by ext x; fin_cases x <;> simp
@@ -135,7 +148,7 @@ private theorem stepGraphonAvg_adjacency_apply
     setAverage_eq, measureReal_prod_prod, ← integral_indicator (by measurability),
     integral_weights_prod, smul_eq_mul]
 
-/-- The coarse block average is `1/2` on the positive cell and `0` on every entry incident to
+/-- The coarse block average is $`1/2` on the positive cell and $`0` on every entry incident to
 the null atom. -/
 @[simp] theorem coarseAvg_apply (i j : Fin 3) :
     coarseAvg i j = if i = 2 ∨ j = 2 then 0 else 1 / 2 := by
@@ -149,8 +162,8 @@ the null atom. -/
     norm_num [p, q, weights, bernoulliMeasure_real_apply, adjacency_apply,
       Set.indicator_of_mem, Set.indicator_of_notMem]
 
-/-- The fine block average agrees with `adjacency` away from the null atom and is `0` on every
-entry incident to it. -/
+/-- The fine block average agrees with {name}`adjacency` away from the null atom and is $`0` on
+every entry incident to it. -/
 @[simp] theorem fineAvg_apply (i j : Fin 3) :
     fineAvg i j = if i = 2 ∨ j = 2 then 0 else if i = j then 0 else 1 := by
   classical
@@ -172,7 +185,7 @@ example : ({2} : Set (Fin 3)) ∈ coarse.parts ∧
 example : adjacency 2 0 = 1 ∧ fineAvg 2 0 = 0 ∧ fineAvg 0 2 = 0 := by
   norm_num [adjacency_apply, fineAvg_apply]
 
-/-- **The coarse energy is `1/4`.** -/
+/-- *The coarse energy is $`1/4`.* -/
 theorem coarse_energy :
     graphonPartitionEnergy weights coarse (fun _ _ ↦ MeasurableSet.of_discrete) adjacency =
       1 / 4 := by
@@ -181,7 +194,7 @@ theorem coarse_energy :
     norm_num [Graphon.coe_toSymmKernel, coarseAvg_apply]
   simpa only [graphonPartitionEnergy_eq, coarseAvg] using h
 
-/-- **The fine energy is `1/2`**, although the null cell is a part of `fine`. -/
+/-- *The fine energy is $`1/2`*, although the null cell is a part of {name}`fine`. -/
 theorem fine_energy :
     graphonPartitionEnergy weights fine (fun _ _ ↦ MeasurableSet.of_discrete) adjacency =
       1 / 2 := by
@@ -190,34 +203,36 @@ theorem fine_energy :
     norm_num [Graphon.coe_toSymmKernel, fineAvg_apply]
   simpa only [graphonPartitionEnergy_eq, fineAvg] using h
 
-/-- The squared `L²` seminorm of `adjacency` is `1/2`. -/
+/-- The squared $`L^2` seminorm of {name}`adjacency` is $`1/2`. -/
 theorem l2sq_adjacency : l2sq weights adjacency.toSymmKernel = 1 / 2 := by
   rw [l2sq_def, integral_weights_prod]
   norm_num [Graphon.coe_toSymmKernel, adjacency_apply]
 
-/-- **The coarse approximation defect**, computed directly: `‖W - W_coarse‖₂² = 1/4`. -/
+/-- *The coarse approximation defect*, computed directly: $`\|W - W_{\mathrm{coarse}}\|_2^2 = 1/4`.
+-/
 theorem l2sq_adjacency_sub_coarseAvg :
     l2sq weights (adjacency.toSymmKernel - coarseAvg.toSymmKernel) = 1 / 4 := by
   rw [l2sq_def, integral_weights_prod]
   norm_num [coarseAvg_apply, adjacency_apply]
 
-/-- **The defect identity** `l2sq_sub_stepGraphonAvg` on the coarse partition:
-`‖W - W_coarse‖₂² = ‖W‖₂² - energy(coarse) = 1/2 - 1/4`, in agreement with
-`l2sq_adjacency_sub_coarseAvg`. -/
+/-- *The defect identity* {name}`l2sq_sub_stepGraphonAvg` on the coarse partition:
+$`\|W - W_{\mathrm{coarse}}\|_2^2 = \|W\|_2^2 - \operatorname{energy}(\mathrm{coarse}) = 1/2 - 1/4`,
+in agreement with {name}`l2sq_adjacency_sub_coarseAvg`. -/
 theorem l2sq_adjacency_sub_coarseAvg_eq_sub :
     l2sq weights (adjacency.toSymmKernel - coarseAvg.toSymmKernel) = 1 / 2 - 1 / 4 := by
   rw [coarseAvg, l2sq_sub_stepGraphonAvg, l2sq_adjacency, coarse_energy]
 
-/-- **The refinement increment**, computed directly: `‖W_fine - W_coarse‖₂² = 1/4`, a positive
-gain despite the retained null part. -/
+/-- *The refinement increment*, computed directly:
+$`\|W_{\mathrm{fine}} - W_{\mathrm{coarse}}\|_2^2 = 1/4`, a positive gain despite the retained null
+part. -/
 theorem l2sq_fineAvg_sub_coarseAvg :
     l2sq weights (fineAvg.toSymmKernel - coarseAvg.toSymmKernel) = 1 / 4 := by
   rw [l2sq_def, integral_weights_prod]
   norm_num [coarseAvg_apply, fineAvg_apply]
 
-/-- **The Pythagoras increment** `graphonPartitionEnergy_increment` on `coarse ≥ fine`:
-`energy(fine) = energy(coarse) + ‖W_fine - W_coarse‖₂²`, that is `1/2 = 1/4 + 1/4`, in agreement
-with `l2sq_fineAvg_sub_coarseAvg`. -/
+/-- *The Pythagoras increment* {name}`graphonPartitionEnergy_increment` on {lean}`coarse ≥ fine`:
+$`\operatorname{energy}(\mathrm{fine}) = \operatorname{energy}(\mathrm{coarse}) + \|W_{\mathrm{fine}} - W_{\mathrm{coarse}}\|_2^2`,
+that is $`1/2 = 1/4 + 1/4`, in agreement with {name}`l2sq_fineAvg_sub_coarseAvg`. -/
 theorem fine_energy_eq_coarse_energy_add :
     1 / 2 = (1 / 4 : ℝ) + l2sq weights (fineAvg.toSymmKernel - coarseAvg.toSymmKernel) := by
   simpa only [coarse_energy, fine_energy, coarseAvg, fineAvg] using
@@ -229,8 +244,8 @@ example : coarse.parts.card = 2 ∧ fine.parts.card = 3 ∧ fine ≤ coarse := b
   classical
   refine ⟨?_, ?_, inf_le_left⟩ <;> simp [coarse_parts, fine_parts]
 
-/-- **A cut witness.** The rectangle `{0} × {1}` carries `1/8` of `W - W_coarse`, so the cut norm
-of the coarse defect exceeds `1/16`. -/
+/-- *A cut witness.* The rectangle $`\{0\} \times \{1\}` carries $`1/8` of
+$`W - W_{\mathrm{coarse}}`, so the cut norm of the coarse defect exceeds $`1/16`. -/
 theorem lt_cutNorm_adjacency_sub_coarseAvg :
     1 / 16 < cutNorm weights (adjacency.toSymmKernel - coarseAvg.toSymmKernel) := by
   have hrect : (adjacency.toSymmKernel - coarseAvg.toSymmKernel).rectIntegral
@@ -243,10 +258,10 @@ theorem lt_cutNorm_adjacency_sub_coarseAvg :
   rw [hrect] at hbound
   exact lt_of_lt_of_le (by norm_num) hbound
 
-/-- **The strict energy gain from the cut witness.** `exists_refinement_energy_add_sq_lt`, applied
-to `lt_cutNorm_adjacency_sub_coarseAvg` on an input partition containing a nonempty null part (no
-non-null-part assumption is supplied), refines `coarse` into at most `8` parts with energy above
-`1/4 + (1/16)²`. -/
+/-- *The strict energy gain from the cut witness.* {name}`exists_refinement_energy_add_sq_lt`,
+applied to {name}`lt_cutNorm_adjacency_sub_coarseAvg` on an input partition containing a nonempty
+null part (no non-null-part assumption is supplied), refines {name}`coarse` into at most $`8` parts
+with energy above $`1/4 + (1/16)^2`. -/
 theorem exists_refinement_coarse_energy_add_sq_lt : ∃ (Q : Finpartition (univ : Set (Fin 3)))
     (hQ : ∀ q ∈ Q.parts, MeasurableSet q), Q ≤ coarse ∧ Q.parts.card ≤ 8 ∧
       1 / 4 + (1 / 16 : ℝ) ^ 2 < graphonPartitionEnergy weights Q hQ adjacency := by
@@ -257,11 +272,11 @@ theorem exists_refinement_coarse_energy_add_sq_lt : ∃ (Q : Finpartition (univ 
   · simpa [coarse_parts] using hcard
   · simpa only [coarse_energy] using henergy
 
-/-- **The iteration bound at tolerance `1/16`.** Starting from `coarse`, which the cut witness
-rules out, the 256-step invariant `exists_partition_cutNorm_le_or_energy_add_mul_sq_lt` yields a
-proper refinement with at most `4 ^ ⌈1 / (1/16)²⌉ * 2` parts whose block average is within
-`1/16` in cut norm; its energy alternative contradicts the upper bound of one. The refinement
-retains the nonempty null singleton `{2}`. -/
+/-- *The iteration bound at tolerance $`1/16`.* Starting from {name}`coarse`, which the cut witness
+rules out, the 256-step invariant {name}`exists_partition_cutNorm_le_or_energy_add_mul_sq_lt` yields
+a proper refinement with at most $`4^{\lceil 1 / (1/16)^2 \rceil} \cdot 2` parts whose block average
+is within $`1/16` in cut norm; its energy alternative contradicts the upper bound of one. The
+refinement retains the nonempty null singleton {lean}`({2} : Set (Fin 3))`. -/
 theorem exists_refinement_coarse_cutNorm_le_one_div_sixteen :
     ∃ (Q : Finpartition (univ : Set (Fin 3)))
     (hQ : ∀ q ∈ Q.parts, MeasurableSet q), Q ≤ coarse ∧
@@ -313,7 +328,7 @@ example : ∃ (P : Finpartition (univ : Set (Fin 3)))
 end NullCellExample
 
 open NullCellExample in
-/-- On the three-point carrier with masses `1/2`, `1/2`, and `0`, averaging over the
+/-- On the three-point carrier with masses $`1/2`, $`1/2`, and $`0`, averaging over the
 singleton partition can change the original strict graphon. The zero-mass atom's incident
 edges are erased. -/
 theorem exists_partition_stepGraphonAvg_ne_self_bernoulliMeasure :

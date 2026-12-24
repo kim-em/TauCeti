@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Combinatorics.DepthFirstForest.Basic
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth-first forests and acyclicity
 
-This file applies depth-first forests (`TauCeti.IsDFSForest`) to a quiver, with an arc from `a`
-to `b` when there is an arrow `a ⟶ b`. The finishing times detect cycles: a back arc closes a
-cycle with the tree path from its head to its tail, and every other arc points to a vertex that
-finishes earlier.
+This file applies depth-first forests ({name}`TauCeti.IsDFSForest`) to a quiver, with an arc from
+$`a` to $`b` when there is an arrow $`a \longrightarrow b`. The finishing times detect cycles: a
+back arc closes a cycle with the tree path from its head to its tail, and every other arc points to
+a vertex that finishes earlier.
 
 ## Main statements
 
-* `TauCeti.IsDFSForest.isAcyclic_iff`: a quiver is acyclic exactly when the finishing times of a
-  depth-first forest decrease strictly along every arrow.
+* {forward}`TauCeti.IsDFSForest.isAcyclic_iff`: a quiver is acyclic exactly when the finishing times
+  of a depth-first forest decrease strictly along every arrow.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, first edition (2019), Chapter 6, "Depth-First Search": §6.2 and
+* Jeff Erickson, _Algorithms_, first edition (2019), Chapter 6, "Depth-First Search": §6.2 and
   §6.3 for acyclicity.
 -/
 

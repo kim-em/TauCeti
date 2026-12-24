@@ -6,44 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Serre.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing a set of edges of a Serre graph
 
-For a reversal-closed set `S` of darts of a Serre graph `Γ`, the collapse `Γ.collapse S hS` is the
-graph obtained by contracting every edge of `S` to a point. Its vertices are the classes of
-vertices of `Γ` joined by a path of darts in `S`, that is the connected components of the spanning
-subgraph `Γ.restrict S hS`, which keeps every vertex of `Γ`; its darts are the darts of `Γ` outside
-`S`. The collapse map `Γ.collapseVertex S hS` sends a vertex to its class, and a function on
-vertices agreeing at the endpoints of every dart of `S` descends to the collapse.
+For a reversal-closed set $`S` of darts of a Serre graph $`\Gamma`, the collapse
+{forward}`SerreGraph.collapse` of $`Γ`, $`S` and the reversal-closure proof $`hS` is the graph
+obtained by contracting every edge of $`S` to a point. Its vertices are the classes of vertices of
+$`\Gamma` joined by a path of darts in $`S`, that is the connected components of the spanning
+subgraph {name}`TauCeti.SerreGraph.restrict` of $`Γ`, $`S` and $`hS`, which keeps every vertex
+of $`\Gamma`; its darts are the darts of $`\Gamma` outside $`S`. The collapse map
+{forward}`SerreGraph.collapseVertex` of $`Γ`, $`S` and the reversal-closure proof $`hS` sends
+a vertex to its class, and a function on vertices agreeing at the endpoints of every dart of $`S`
+descends to the collapse.
 
 The collapse of a connected graph is connected, and the collapse of a forest is a forest: a
-reduced path of the collapse lifts to a reduced path of `Γ`, by inserting between consecutive
-darts a reduced path of darts in `S`. Hence the collapse of a tree is a tree. In a forest the
+reduced path of the collapse lifts to a reduced path of $`\Gamma`, by inserting between consecutive
+darts a reduced path of darts in $`S`. Hence the collapse of a tree is a tree. In a forest the
 preimage of a convex set of vertices of the collapse is convex; in particular the fibres of the
-collapse map of a tree are subtrees. An automorphism preserving `S` induces an automorphism of the
+collapse map of a tree are subtrees. An automorphism preserving $`S` induces an automorphism of the
 collapse.
 
-The collapse map is injective exactly when every dart of `S` is a loop, so in a forest exactly
-when `S` is empty: collapsing no dart identifies no vertices. The collapse has no dart exactly
-when every dart is collapsed, and at most one vertex exactly when `Γ.restrict S hS` is
-preconnected; a tree collapses to a single vertex exactly when every dart is collapsed.
+The collapse map is injective exactly when every dart of $`S` is a loop, so in a forest exactly when
+$`S` is empty: collapsing no dart identifies no vertices. The collapse has no dart exactly when
+every dart is collapsed, and at most one vertex exactly when
+{forward_lean (ns := SerreGraph)}`Γ.restrict S hS` is preconnected; a tree collapses to a single
+vertex exactly when every dart is collapsed.
 
 ## Main declarations
 
-* `TauCeti.SerreGraph.collapse`, `TauCeti.SerreGraph.collapseVertex`: the collapse and the
-  collapse map on vertices, with `TauCeti.SerreGraph.collapseVertex_eq_iff` and the descent of
-  functions `TauCeti.SerreGraph.collapseLift`.
-* `TauCeti.SerreGraph.IsAcyclic.collapse`, `TauCeti.SerreGraph.IsTree.collapse`: collapses of
-  forests and trees.
-* `TauCeti.SerreGraph.IsAcyclic.isConvex_collapseVertex_preimage`: in a forest, the preimage of a
-  convex set under the collapse map is convex.
-* `TauCeti.SerreGraph.Aut.collapse`: the automorphism of the collapse induced by an automorphism
-  preserving the collapsed darts.
+* {forward}`TauCeti.SerreGraph.collapse`, {forward}`TauCeti.SerreGraph.collapseVertex`: the collapse
+  and the collapse map on vertices, with {forward}`TauCeti.SerreGraph.collapseVertex_eq_iff` and the
+  descent of functions {forward}`TauCeti.SerreGraph.collapseLift`.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.collapse`, {forward}`TauCeti.SerreGraph.IsTree.collapse`:
+  collapses of forests and trees.
+* {forward}`TauCeti.SerreGraph.IsAcyclic.isConvex_collapseVertex_preimage`: in a forest, the
+  preimage of a convex set under the collapse map is convex.
+* {forward}`TauCeti.SerreGraph.Aut.collapse`: the automorphism of the collapse induced by an
+  automorphism preserving the collapsed darts.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.4.1
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.4.1
   (collapse maps) and the proof of Lemma 2.11 (the fibres of a collapse map are subtrees).
 -/
 
@@ -57,8 +64,9 @@ namespace SerreGraph
 
 variable (Γ : SerreGraph.{u, v}) (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S)
 
-/-- The equivalence relation on vertices of being joined by a path of darts in a reversal-closed
-set `S`. Its classes are the connected components of the spanning subgraph `Γ.restrict S hS`. -/
+/-- The equivalence relation on vertices of being joined by a path of darts in a reversal-closed set
+{lean}`S`. Its classes are the connected components of the spanning subgraph
+{lean}`Γ.restrict S hS`. -/
 def collapseSetoid : Setoid Γ.V where
   r a b := ∃ p : Γ.Path a b, ∀ e ∈ Path.darts Γ p, e ∈ S
   iseqv :=
@@ -75,13 +83,13 @@ def collapseSetoid : Setoid Γ.V where
         exact he.elim (hp e) (hq e) }
 
 variable {Γ S} in
-/-- Two vertices are related exactly when they are joined by a path of darts in `S`. -/
+/-- Two vertices are related exactly when they are joined by a path of darts in {lean}`S`. -/
 theorem collapseSetoid_iff {a b : Γ.V} :
     Γ.collapseSetoid S hS a b ↔ ∃ p : Γ.Path a b, ∀ e ∈ Path.darts Γ p, e ∈ S := Iff.rfl
 
-/-- The collapse of a Serre graph along a reversal-closed set `S` of darts: every edge of `S` is
-contracted to a point. The vertices are the classes of vertices joined by a path of darts in `S`
-and the darts are the darts outside `S`. -/
+/-- The collapse of a Serre graph along a reversal-closed set {lean}`S` of darts: every edge of
+{lean}`S` is contracted to a point. The vertices are the classes of vertices joined by a path of
+darts in {lean}`S` and the darts are the darts outside {lean}`S`. -/
 @[expose] def collapse : SerreGraph.{u, v} where
   V := Quotient (Γ.collapseSetoid S hS)
   E := {e : Γ.E // e ∉ S}

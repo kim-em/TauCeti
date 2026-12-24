@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Combinatorics.Graph.Bipartition
 public import TauCeti.Combinatorics.Graph.LineGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular multigraphs and regular bipartite completions
 
-A multigraph `G : Graph α β` is `k`-regular when every actual vertex is incident with exactly `k`
-actual edges. Edges are counted by identity, so parallel edges count separately and a loop counts
-once; on `Graph.ofSimpleGraph H` this is Mathlib's `SimpleGraph.IsRegularOfDegree`.
+A multigraph {forward_lean (ns := Graph)}`(G : Graph α β)` is $`k`-regular when every actual vertex
+is incident with exactly $`k` actual edges. Edges are counted by identity, so parallel edges count
+separately and a loop counts once; on {forward_lean}`Graph.ofSimpleGraph H` this is Mathlib's
+{name}`SimpleGraph.IsRegularOfDegree`.
 
-Every finite bipartite multigraph whose degrees are at most `k` embeds in a finite `k`-regular
-bipartite multigraph. A *regular completion* records such an embedding on the ambient types
-`α ⊕ ℕ` and `β ⊕ ℕ`: `Sum.inl` keeps the original vertex and edge identities, with the same links
-and sides, and `Sum.inr` supplies the additional vertices and edges. Deleting the added edges and
-vertices recovers `G`, even where an added edge joins two original vertices, so a proper
-edge-colouring of the completion restricts to one of `G`. Through a completion, results about
-regular bipartite multigraphs, such as their decomposition into perfect matchings, apply to
-bipartite multigraphs of bounded degree; this is the classical route to Kőnig's edge-colouring
-theorem.
+Every finite bipartite multigraph whose degrees are at most $`k` embeds in a finite $`k`-regular
+bipartite multigraph. A _regular completion_ records such an embedding on the ambient types
+$`\alpha \oplus \mathbb{N}` and $`\beta \oplus \mathbb{N}`: {name}`Sum.inl` keeps the original
+vertex and edge identities, with the same links and sides, and {name}`Sum.inr` supplies the
+additional vertices and edges. Deleting the added edges and vertices recovers $`G`, even where an
+added edge joins two original vertices, so a proper edge-colouring of the completion restricts to
+one of $`G`. Through a completion, results about regular bipartite multigraphs, such as their
+decomposition into perfect matchings, apply to bipartite multigraphs of bounded degree; this is the
+classical route to Kőnig's edge-colouring theorem.
 
 The completion is constructed by adding isolated vertices to the smaller side until both sides have
 the same size, so that both sides have the same total degree deficit, and then joining the
@@ -32,26 +36,28 @@ original edges.
 
 ## Main definitions
 
-* `Graph.IsRegularOfDegree G k`: every actual vertex of `G` has exactly `k` incident edges.
-* `Graph.IsRegularCompletion G L R k G' L' R'`: the finite `k`-regular multigraph `G'` with
-  bipartition `(L', R')` extends `G` with bipartition `(L, R)` along `Sum.inl`.
-* `Graph.IsRegularCompletion.isoRestrict`: `G` is isomorphic to the subgraph of `G'` on its original
-  vertices and edges.
-* `Graph.IsRegularCompletion.restrictEdgeColoring`: a proper edge-colouring of `G'` restricts to
-  one of `G`.
+* {forward_lean}`Graph.IsRegularOfDegree G k`: every actual vertex of $`G` has exactly $`k` incident
+  edges.
+* {forward_lean}`Graph.IsRegularCompletion G L R k G' L' R'`: the finite $`k`-regular multigraph
+  $`G'` with bipartition $`(L', R')` extends $`G` with bipartition $`(L, R)` along {name}`Sum.inl`.
+* {forward}`Graph.IsRegularCompletion.isoRestrict`: $`G` is isomorphic to the subgraph of $`G'` on
+  its original vertices and edges.
+* {forward}`Graph.IsRegularCompletion.restrictEdgeColoring`: a proper edge-colouring of $`G'`
+  restricts to one of $`G`.
 
 ## Main results
 
-* `Graph.isRegularOfDegree_iff_incidenceCount_eq`: with finite incidence sets, regularity is a
-  condition on incidence counts.
-* `Graph.isRegularOfDegree_ofSimpleGraph_iff`: regularity agrees with Mathlib's for simple graphs.
-* `Graph.Iso.isRegularOfDegree_iff`: isomorphic multigraphs are regular of the same degree.
-* `Graph.IsBipartition.exists_isRegularCompletion`: a finite bipartite multigraph whose degrees are
-  at most `k` has a `k`-regular bipartite completion.
+* {forward}`Graph.isRegularOfDegree_iff_incidenceCount_eq`: with finite incidence sets, regularity
+  is a condition on incidence counts.
+* {forward}`Graph.isRegularOfDegree_ofSimpleGraph_iff`: regularity agrees with Mathlib's for simple
+  graphs.
+* {forward}`Graph.Iso.isRegularOfDegree_iff`: isomorphic multigraphs are regular of the same degree.
+* {forward}`Graph.IsBipartition.exists_isRegularCompletion`: a finite bipartite multigraph whose
+  degrees are at most $`k` has a $`k`-regular bipartite completion.
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természettud.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat. Természettud.
   Értesítő 34 (1916), 104--119.
 -/
 
@@ -69,8 +75,9 @@ variable {α : Type u} {β : Type v} {G : Graph α β} {k : ℕ}
 /-! ### Regular multigraphs -/
 
 variable (G) in
-/-- A multigraph is `k`-regular when every actual vertex is incident with exactly `k` actual edges.
-Edges are counted by identity: parallel edges count separately and a loop counts once. -/
+/-- A multigraph is {lean}`k`-regular when every actual vertex is incident with exactly {lean}`k`
+actual edges. Edges are counted by identity: parallel edges count separately and a loop counts once.
+-/
 def IsRegularOfDegree (k : ℕ) : Prop :=
   ∀ x ∈ V(G), (G.incidenceSet x).encard = k
 
@@ -78,21 +85,21 @@ theorem isRegularOfDegree_def :
     G.IsRegularOfDegree k ↔ ∀ x ∈ V(G), (G.incidenceSet x).encard = k :=
   Iff.rfl
 
-/-- In a `k`-regular multigraph, every actual vertex has incidence count `k`. -/
+/-- In a {lean}`k`-regular multigraph, every actual vertex has incidence count {lean}`k`. -/
 theorem IsRegularOfDegree.incidenceCount_eq (h : G.IsRegularOfDegree k) {x : α}
     (hx : x ∈ V(G)) : G.incidenceCount x = k := by
   rw [incidenceCount_def, Set.ncard_def, isRegularOfDegree_def.1 h x hx, ENat.toNat_natCast]
 
-/-- With finite incidence sets, a multigraph is `k`-regular exactly when every actual vertex has
-incidence count `k`. -/
+/-- With finite incidence sets, a multigraph is {lean}`k`-regular exactly when every actual vertex
+has incidence count {lean}`k`. -/
 theorem isRegularOfDegree_iff_incidenceCount_eq
     (hfin : ∀ x ∈ V(G), (G.incidenceSet x).Finite) :
     G.IsRegularOfDegree k ↔ ∀ x ∈ V(G), G.incidenceCount x = k := by
   refine ⟨fun h _ hx ↦ h.incidenceCount_eq hx, fun h ↦ isRegularOfDegree_def.2 fun x hx ↦ ?_⟩
   rw [← (hfin x hx).cast_ncard_eq, ← incidenceCount_def, h x hx]
 
-/-- The multigraph of a locally finite simple graph is `k`-regular exactly when the simple graph
-is. -/
+/-- The multigraph of a locally finite simple graph is {lean}`k`-regular exactly when the simple
+graph is. -/
 theorem isRegularOfDegree_ofSimpleGraph_iff {H : SimpleGraph α} [H.LocallyFinite] :
     (ofSimpleGraph H).IsRegularOfDegree k ↔ H.IsRegularOfDegree k := by
   rw [isRegularOfDegree_def]
@@ -116,10 +123,11 @@ theorem Iso.isRegularOfDegree_iff {α' : Type u'} {β' : Type v'} {H : Graph α'
 variable {L R : Finset V(G)} {G' : Graph (α ⊕ ℕ) (β ⊕ ℕ)} {L' R' : Finset V(G')}
 
 variable (G) in
-/-- `G'` with bipartition `(L', R')` is a `k`-regular bipartite completion of `G` with
-bipartition `(L, R)`: `G'` is a `k`-regular multigraph with finitely many edges, and along
-`Sum.inl` it has the actual vertices, actual edges, links and sides of `G`. The vertices and edges
-in the range of `Sum.inr` are additional; an additional edge may join two original vertices. -/
+/-- {lean}`G'` with bipartition $`(L', R')` is a {lean}`k`-regular bipartite completion of {lean}`G`
+with bipartition $`(L, R)`: {lean}`G'` is a {lean}`k`-regular multigraph with finitely many edges,
+and along {name}`Sum.inl` it has the actual vertices, actual edges, links and sides of {lean}`G`.
+The vertices and edges in the range of {name}`Sum.inr` are additional; an additional edge may join
+two original vertices. -/
 structure IsRegularCompletion (L R : Finset V(G)) (k : ℕ) (G' : Graph (α ⊕ ℕ) (β ⊕ ℕ))
     (L' R' : Finset V(G')) : Prop where
   isBipartition : G'.IsBipartition L' R'
@@ -148,13 +156,13 @@ theorem isLink_inl_iff {e : β} {u w : α ⊕ ℕ} :
   exacts [⟨x, y, hxy, rfl, rfl⟩, ⟨y, x, hxy.symm, rfl, rfl⟩]
 
 /-- An original edge is incident with an original vertex in the completion exactly when it is in
-`G`. -/
+{lean}`G`. -/
 theorem inc_inl_inl_iff {e : β} {x : α} : G'.Inc (.inl e) (.inl x) ↔ G.Inc e x := by
   refine ⟨fun ⟨_, h⟩ ↦ ?_, fun ⟨y, h⟩ ↦ ⟨.inl y, (hC.isLink_inl_inl_iff e x y).2 h⟩⟩
   obtain ⟨x', y, h, hx, -⟩ := hC.isLink_inl_iff.1 h
   exact ⟨y, Sum.inl_injective hx ▸ h⟩
 
-/-- The original edges at an original vertex of the completion are the edges of `G` at that
+/-- The original edges at an original vertex of the completion are the edges of {lean}`G` at that
 vertex. -/
 theorem image_inl_incidenceSet (x : α) :
     Sum.inl '' G.incidenceSet x = G'.incidenceSet (.inl x) ∩ Set.range Sum.inl := by
@@ -165,7 +173,7 @@ theorem image_inl_incidenceSet (x : α) :
   · rintro ⟨he, e, rfl⟩
     exact ⟨e, hC.inc_inl_inl_iff.1 he, rfl⟩
 
-/-- The original edges of the completion are the images of the edges of `G`. -/
+/-- The original edges of the completion are the images of the edges of {lean}`G`. -/
 theorem edgeSet_restrict_induce :
     E((G'.restrict (Set.range Sum.inl)).induce (Sum.inl '' V(G))) = Sum.inl '' E(G) := by
   ext e
@@ -180,7 +188,7 @@ theorem edgeSet_restrict_induce :
       ⟨y, h.right_mem, rfl⟩⟩
 
 /-- Deleting the additional edges and then the additional vertices of a regular completion
-recovers `G`: the isomorphism acts by `Sum.inl` on vertices and edges. -/
+recovers {lean}`G`: the isomorphism acts by {name}`Sum.inl` on vertices and edges. -/
 noncomputable def isoRestrict :
     G.Iso ((G'.restrict (Set.range Sum.inl)).induce (Sum.inl '' V(G))) where
   vertexEquiv := (Equiv.Set.image Sum.inl V(G) Sum.inl_injective).trans
@@ -192,13 +200,13 @@ noncomputable def isoRestrict :
       restrict_isLink, Set.mem_range, exists_apply_eq_apply, true_and, hC.isLink_inl_inl_iff]
     exact and_iff_left ⟨Set.mem_image_of_mem _ x.property, Set.mem_image_of_mem _ y.property⟩
 
-/-- The isomorphism `isoRestrict` sends a vertex `x` to `Sum.inl x`. -/
+/-- The isomorphism {name}`isoRestrict` sends a vertex {lean}`x` to {lean}`Sum.inl x`. -/
 @[simp]
 theorem coe_isoRestrict_vertexEquiv (x : V(G)) :
     (hC.isoRestrict.vertexEquiv x : α ⊕ ℕ) = .inl x :=
   (rfl)
 
-/-- The isomorphism `isoRestrict` sends an edge `e` to `Sum.inl e`. -/
+/-- The isomorphism {name}`isoRestrict` sends an edge {lean}`e` to {lean}`Sum.inl e`. -/
 @[simp]
 theorem coe_isoRestrict_edgeEquiv (e : E(G)) : (hC.isoRestrict.edgeEquiv e : β ⊕ ℕ) = .inl e :=
   (rfl)
@@ -208,12 +216,13 @@ theorem restrict_induce_le : (G'.restrict (Set.range Sum.inl)).induce (Sum.inl '
   (induce_le (by rintro _ ⟨x, hx, rfl⟩; exact (hC.inl_mem_vertexSet_iff x).2 hx)).trans
     restrict_le
 
-/-- The restriction to `G` of a proper edge-colouring of a regular completion: the colour of an
-edge `e` of `G` is that of `Sum.inl e`. -/
+/-- The restriction to {lean}`G` of a proper edge-colouring of a regular completion: the colour of
+an edge $`e` of {lean}`G` is that of {forward_lean}`Sum.inl e`. -/
 noncomputable def restrictEdgeColoring {C : Type w} (c : G'.EdgeColoring C) : G.EdgeColoring C :=
   (c.ofLE hC.restrict_induce_le).comp hC.isoRestrict.lineGraph.toHom
 
-/-- The restricted edge-colouring gives an edge `e` of `G` the colour of `Sum.inl e`. -/
+/-- The restricted edge-colouring gives an edge {lean}`e` of {lean}`G` the colour of
+{lean}`Sum.inl e`. -/
 @[simp]
 theorem restrictEdgeColoring_apply {C : Type w} (c : G'.EdgeColoring C) (e : E(G)) :
     hC.restrictEdgeColoring c e = c ⟨.inl e, (hC.inl_mem_edgeSet_iff e).2 e.property⟩ := by
@@ -225,8 +234,9 @@ end IsRegularCompletion
 
 section Construction
 
-/-- The multigraph on `α ⊕ ℕ` with edges `β ⊕ ℕ` consisting of a copy of `G` along `Sum.inl`,
-the extra vertices `X`, and for each `i : Fin n` an edge `Sum.inr i` with ends `ends i`. -/
+/-- The multigraph on $`\alpha \oplus \mathbb{N}` with edges $`\beta \oplus \mathbb{N}` consisting
+of a copy of {lean}`G` along {name}`Sum.inl`, the extra vertices {lean}`X`, and for each $`i` in
+{lean}`Fin n` an edge {forward_lean}`Sum.inr i` with ends $`\operatorname{ends}(i)`. -/
 private def extend (G : Graph α β) (X : Set (α ⊕ ℕ)) {n : ℕ} (ends : Fin n → Sym2 (α ⊕ ℕ)) :
     Graph (α ⊕ ℕ) (β ⊕ ℕ) where
   vertexSet := Sum.inl '' V(G) ∪ X ∪ {z | ∃ i, z ∈ ends i}
@@ -299,8 +309,8 @@ private theorem extend_inc_inr {i : ℕ} {z : α ⊕ ℕ} :
   simp only [Inc, extend_isLink_inr, Sym2.mem_iff_exists]
   exact ⟨fun ⟨w, hi, h⟩ ↦ ⟨hi, w, h.symm⟩, fun ⟨hi, w, h⟩ ↦ ⟨w, hi, h.symm⟩⟩
 
-/-- The edges at a vertex of `extend G X ends` are the edges of `G` at it, if it is original,
-together with the new edges having it as an end. -/
+/-- The edges at a vertex of {lean}`extend G X ends` are the edges of {lean}`G` at it, if it is
+original, together with the new edges having it as an end. -/
 private theorem encard_incidenceSet_extend [DecidableEq α] (z : α ⊕ ℕ) :
     ((extend G X ends).incidenceSet z).encard =
       {e | ∃ x, G.Inc e x ∧ z = .inl x}.encard + #{i | z ∈ ends i} := by
@@ -327,15 +337,16 @@ private theorem encard_incidenceSet_extend [DecidableEq α] (z : α ⊕ ℕ) :
   rintro _ ⟨_, -, rfl⟩ ⟨_, -, h⟩
   exact Sum.inr_ne_inl h
 
-/-- The number of vertices added to the side `S` to bring it up to the size of `T`. -/
+/-- The number of vertices added to the side {lean}`S` to bring it up to the size of {lean}`T`. -/
 private def padding (S T : Finset V(G)) : ℕ := max #S #T - #S
 
-/-- The vertices of one side of the completion: the vertices of `S`, followed by `pad` new
-vertices `Sum.inr (2 * i + p)`. -/
+/-- The vertices of one side of the completion: the vertices of {lean}`S`, followed by {lean}`pad`
+new vertices {forward_lean}`Sum.inr (2 * i + p)`. -/
 private def sideVertex (S : Finset V(G)) (pad p : ℕ) : S ⊕ Fin pad → α ⊕ ℕ :=
   Sum.elim (fun x ↦ .inl x.val.val) fun i ↦ .inr (2 * i + p)
 
-/-- The degree in `G` of a vertex of one side of the completion; new vertices have degree zero. -/
+/-- The degree in {lean}`G` of a vertex of one side of the completion; new vertices have degree
+zero. -/
 private noncomputable def sideDegree (S : Finset V(G)) (pad : ℕ) : S ⊕ Fin pad → ℕ :=
   Sum.elim (fun x ↦ G.incidenceCount x.val.val) 0
 
@@ -372,8 +383,8 @@ private theorem sideVertex_ne (hLR : Disjoint L R) {pl pr : ℕ} (v : L ⊕ Fin 
       have := Sum.inr_injective h
       omega
 
-/-- The original edges at a vertex of one side form the incidence set of that vertex in `G`, or
-are absent at a new vertex. -/
+/-- The original edges at a vertex of one side form the incidence set of that vertex in {lean}`G`,
+or are absent at a new vertex. -/
 private theorem encard_inc_sideVertex [Finite E(G)] (S : Finset V(G)) (pad p : ℕ)
     (v : S ⊕ Fin pad) :
     {e | ∃ x, G.Inc e x ∧ sideVertex S pad p v = .inl x}.encard = sideDegree S pad v := by
@@ -385,7 +396,7 @@ private theorem encard_inc_sideVertex [Finite E(G)] (S : Finset V(G)) (pad p : �
   | inr i => simp [sideVertex, sideDegree]
 
 /-- Together, the degree deficits of the vertices of a padded side and the degrees of its original
-vertices fill `k` slots at each vertex. -/
+vertices fill {lean}`k` slots at each vertex. -/
 private theorem sum_sub_sideDegree_add (S : Finset V(G)) (pad : ℕ)
     (hk : ∀ x ∈ S, G.incidenceCount x.val ≤ k) :
     ∑ v, (k - sideDegree S pad v) + ∑ x ∈ S, G.incidenceCount x.val = k * (#S + pad) := by
@@ -399,8 +410,9 @@ private theorem sum_sub_sideDegree_add (S : Finset V(G)) (pad : ℕ)
 
 variable {pl pr : ℕ} (fl : Fin n → L ⊕ Fin pl) (fr : Fin n → R ⊕ Fin pr)
 
-/-- The completion: `G`, the padding vertices of both sides, and for each `i : Fin n` an edge
-joining the vertex `fl i` of the left side to the vertex `fr i` of the right side. -/
+/-- The completion: {lean}`G`, the padding vertices of both sides, and for each $`i` in
+{lean}`Fin n` an edge joining the vertex $`\operatorname{fl}(i)` of the left side to the vertex
+$`\operatorname{fr}(i)` of the right side. -/
 private def stubGraph : Graph (α ⊕ ℕ) (β ⊕ ℕ) :=
   extend G (Set.range (sideVertex L pl 0 ∘ Sum.inr) ∪ Set.range (sideVertex R pr 1 ∘ Sum.inr))
     fun i ↦ s(sideVertex L pl 0 (fl i), sideVertex R pr 1 (fr i))
@@ -503,8 +515,8 @@ private theorem exists_sideVertex_eq_inl_iff {S : Finset V(G)} {pad p : ℕ} {x 
   simp only [sideVertex_eq_inl_iff]
   exact ⟨fun ⟨_, _, hS, _⟩ ↦ hS, fun hS ↦ ⟨_, hx, hS, rfl⟩⟩
 
-/-- `stubGraph` is a `k`-regular completion as soon as each vertex `v` of either side is the end
-of exactly `k - sideDegree v` new edges. -/
+/-- {name}`stubGraph` is a {lean}`k`-regular completion as soon as each vertex $`v` of either side
+is the end of exactly $`k - \operatorname{sideDegree}(v)` new edges. -/
 private theorem isRegularCompletion_stubGraph [Finite E(G)] [DecidableEq α]
     (h : G.IsBipartition L R) (hk : ∀ x ∈ V(G), G.incidenceCount x ≤ k)
     (hfl : ∀ v, #{i | fl i = v} = k - sideDegree L pl v)
@@ -543,8 +555,8 @@ private theorem isRegularCompletion_stubGraph [Finite E(G)] [DecidableEq α]
 
 end Construction
 
-/-- **Regular bipartite completion.** A bipartite multigraph with finitely many edges whose
-degrees are at most `k` is the subgraph of a finite `k`-regular bipartite multigraph on its
+/-- *Regular bipartite completion.* A bipartite multigraph with finitely many edges whose degrees
+are at most {lean}`k` is the subgraph of a finite {lean}`k`-regular bipartite multigraph on its
 original vertices and edges, with sides extending its own. -/
 theorem IsBipartition.exists_isRegularCompletion [Finite E(G)] (h : G.IsBipartition L R)
     (hk : ∀ x ∈ V(G), G.incidenceCount x ≤ k) :

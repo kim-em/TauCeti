@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 public import TauCeti.Data.Finset.Inversions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossings of a perfect matching of a linear order
 
-Draw the points of a finite linear order on a line and each arc `{x, f x}` of a perfect matching
-`f` as a half circle above it. Two arcs `{x, f x}` and `{y, f y}` cross exactly when their
-endpoints interleave, `x < y < f x < f y` after naming them suitably, so the number of crossing
-pairs of arcs is the number of pairs `(x, y)` with `x < y < f x < f y`. The parity of this number
-is the sign attached to a perfect matching in the Pfaffian of a matrix.
+Draw the points of a finite linear order on a line and each arc $`\{x, f(x)\}` of a perfect matching
+$`f` as a half circle above it. Two arcs $`\{x, f(x)\}` and $`\{y, f(y)\}` cross exactly when their
+endpoints interleave, $`x < y < f(x) < f(y)` after naming them suitably, so the number of crossing
+pairs of arcs is the number of pairs $`(x, y)` with $`x < y < f(x) < f(y)`. The parity of this
+number is the sign attached to a perfect matching in the Pfaffian of a matrix.
 
 This file defines that count, shows that it is invariant under relabelling along an order
 isomorphism, and computes how it changes when the arc at the least point is removed: the arc
-`{a, b}` with `a` least is crossed by exactly the arcs joining a point strictly between `a` and
-`b` to a point beyond `b`, and modulo `2` there are as many of these as points strictly between
-`a` and `b`. This is the combinatorial step behind the expansion of a Pfaffian along its first
+$`\{a, b\}` with $`a` least is crossed by exactly the arcs joining a point strictly between $`a` and
+$`b` to a point beyond $`b`, and modulo $`2` there are as many of these as points strictly between
+$`a` and $`b`. This is the combinatorial step behind the expansion of a Pfaffian along its first
 row.
 
 ## Main definitions
 
-* `Equiv.Perm.matchingCrossings f`: the number of pairs `(x, y)` with `x < y < f x < f y`.
+* {forward}`Equiv.Perm.matchingCrossings` of $`f`: the number of pairs $`(x, y)` with
+  $`x < y < f(x) < f(y)`.
 
 ## Main results
 
-* `Equiv.Perm.matchingCrossings_permCongr`: relabelling along an order isomorphism preserves the
-  count.
-* `TauCeti.PerfectMatching.matchingCrossings_eq_add_restrict`: removing the arc at the least
-  point subtracts the number of arcs crossing it.
-* `TauCeti.PerfectMatching.even_matchingCrossings_iff`: modulo `2`, the arc `{a, b}` at the least
-  point `a` contributes the number of points strictly between `a` and `b`.
-* `TauCeti.PerfectMatching.card_filter_univ_inversions_eq_matchingCrossings`: a distinguished subset
-  of the inversions of distinct arc labels counts crossings.
-* `TauCeti.PerfectMatching.even_card_univ_inversions_iff_even_matchingCrossings`: the inversion
-  count of distinct arc labels has the same parity as the crossing count.
+* {forward}`Equiv.Perm.matchingCrossings_permCongr`: relabelling along an order isomorphism
+  preserves the count.
+* {forward}`TauCeti.PerfectMatching.matchingCrossings_eq_add_restrict`: removing the arc at the
+  least point subtracts the number of arcs crossing it.
+* {forward}`TauCeti.PerfectMatching.even_matchingCrossings_iff`: modulo $`2`, the arc $`\{a, b\}` at
+  the least point $`a` contributes the number of points strictly between $`a` and $`b`.
+* {forward}`TauCeti.PerfectMatching.card_filter_univ_inversions_eq_matchingCrossings`: a
+  distinguished subset of the inversions of distinct arc labels counts crossings.
+* {forward}`TauCeti.PerfectMatching.even_card_univ_inversions_iff_even_matchingCrossings`: the
+  inversion count of distinct arc labels has the same parity as the crossing count.
 
 ## References
 
-* H. E. Haber, *Notes on antisymmetric matrices and the pfaffian*, §2, where the sign of a term of
+* H. E. Haber, _Notes on antisymmetric matrices and the pfaffian_, §2, where the sign of a term of
   the Pfaffian is read off from the crossings of the corresponding matching.
 -/
 
@@ -55,13 +59,14 @@ namespace Equiv.Perm
 
 variable {α β : Type*} [Fintype α] [LinearOrder α] [Fintype β] [LinearOrder β]
 
-/-- The number of pairs `(x, y)` with `x < y < f x < f y`. For a perfect matching `f`, drawn as
-arcs above a line in the order of `α`, this is the number of pairs of arcs that cross. -/
+/-- The number of pairs $`(x, y)` with $`x < y < f(x) < f(y)`. For a perfect matching {lean}`f`,
+drawn as arcs above a line in the order of {lean}`α`, this is the number of pairs of arcs that
+cross. -/
 def matchingCrossings (f : Equiv.Perm α) : ℕ :=
   #{p : α × α | p.1 < p.2 ∧ p.2 < f p.1 ∧ f p.1 < f p.2}
 
-/-- The number of crossings is the cardinality of the set of pairs `(x, y)` with
-`x < y < f x < f y`. -/
+/-- The number of crossings is the cardinality of the set of pairs $`(x, y)` with
+$`x < y < f(x) < f(y)`. -/
 theorem matchingCrossings_def (f : Equiv.Perm α) :
     f.matchingCrossings = #{p : α × α | p.1 < p.2 ∧ p.2 < f p.1 ∧ f p.1 < f p.2} := (rfl)
 
@@ -86,10 +91,10 @@ namespace TauCeti.PerfectMatching
 
 variable {α : Type*} [Fintype α] [LinearOrder α]
 
-/-- **Removing the arc at the least point.** If `a` is the least point and `D` joins it to `b`,
-the crossings of `D` are those of the matching induced on the complement of `{a, b}`, together
-with one for each arc crossing `{a, b}`, that is each arc from a point strictly between `a` and
-`b` to a point beyond `b`. -/
+/-- *Removing the arc at the least point.* If {lean}`a` is the least point and {lean}`D` joins it to
+{lean}`b`, the crossings of {lean}`D` are those of the matching induced on the complement of
+$`\{a, b\}`, together with one for each arc crossing $`\{a, b\}`, that is each arc from a point
+strictly between {lean}`a` and {lean}`b` to a point beyond {lean}`b`. -/
 theorem matchingCrossings_eq_add_restrict (D : PerfectMatching α) {a b : α} (ha : IsBot a)
     (hab : D.val a = b) :
     D.val.matchingCrossings =
@@ -138,10 +143,10 @@ theorem matchingCrossings_eq_add_restrict (D : PerfectMatching α) {a b : α} (h
       simp only [mem_filter, mem_univ, true_and, restrict_apply_coe, ← Subtype.coe_lt_coe]
       exact ⟨hxy, hy, hyy⟩
 
-/-- **The parity of the crossings at the least point.** If `a` is the least point and `D` joins
-it to `b`, then modulo `2` the crossings of `D` are those of the matching induced on the
-complement of `{a, b}` plus the number of points strictly between `a` and `b`: those points
-joined to each other come in pairs, and the others are joined beyond `b`. -/
+/-- *The parity of the crossings at the least point.* If {lean}`a` is the least point and {lean}`D`
+joins it to {lean}`b`, then modulo $`2` the crossings of {lean}`D` are those of the matching induced
+on the complement of $`\{a, b\}` plus the number of points strictly between {lean}`a` and {lean}`b`:
+those points joined to each other come in pairs, and the others are joined beyond {lean}`b`. -/
 theorem even_matchingCrossings_iff (D : PerfectMatching α) {a b : α} (ha : IsBot a)
     (hab : D.val a = b) :
     Even D.val.matchingCrossings ↔
@@ -160,9 +165,9 @@ theorem even_matchingCrossings_iff (D : PerfectMatching α) {a b : α} (ha : IsB
   simp only [Nat.even_add, heven, iff_true]
   simp only [and_assoc]
 
-/-- Each crossing of `D` contributes exactly one inversion of the arc labels `r`
-whose endpoints `x < y` satisfy `y < D.val x` and whose partners lie on opposite sides
-of the interval from `x` to `D.val x`. -/
+/-- Each crossing of {lean}`D` contributes exactly one inversion of the arc labels {lean}`r`
+whose endpoints $`x < y` satisfy $`y < D(x)` and whose partners lie on opposite sides
+of the interval from $`x` to $`D(x)`. -/
 theorem card_filter_univ_inversions_eq_matchingCrossings (D : PerfectMatching α) {ι : Type*}
     [LinearOrder ι] (r : α → ι) (hr : ∀ x, r (D.val x) = r x)
     (hi : ∀ x y, r x = r y → x = y ∨ D.val x = y) :

@@ -9,73 +9,91 @@ public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Coupling
 public import TauCeti.Combinatorics.DenseGraphLimits.Graphon.Pullback
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut distance of two graphons
 
-The **cut distance** of two graphons is
+The *cut distance* of two graphons is
 
-`δ□(U, W) = inf { ‖overlayDiff U W π‖□ | π a coupling of the two carriers }`,
+$`\delta_\square(U, W) = \inf \{ \|\operatorname{overlayDiff}(U, W, \pi)\|_\square \mid \pi \text{ a coupling of the two carriers} \}`,
 
 the infimum, over couplings of the two carriers, of the cut norm of the overlaid difference. This
 file defines it and develops the part of its theory that does not need the triangle inequality.
 
-**Coupling-primary, and cross-carrier by construction.** `U` and `W` live on *different*
-probability spaces, and nothing here asks them to be standard Borel or atomless — a coupling
-always exists (`isCoupling_prod`), so the infimum is over a nonempty set of nonnegative reals and
-is a genuine infimum rather than a junk value. The classical map form takes an infimum over
-measure-preserving maps from the unit interval to the two carriers. It agrees with this definition
-over standard Borel carriers; the equivalence is proved in
-`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic`.
+*Coupling-primary, and cross-carrier by construction.* $`U` and $`W` live on _different_ probability
+spaces, and nothing here asks them to be standard Borel or atomless — a coupling always exists
+({name (full := TauCeti.isCoupling_prod)}`isCoupling_prod`), so the infimum is over a nonempty set
+of nonnegative reals and is a genuine infimum rather than a junk value. The classical map form takes
+an infimum over measure-preserving maps from the unit interval to the two carriers. It agrees with
+this definition over standard Borel carriers; the equivalence is proved in
+{module -checked}`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic`.
 
-**The triangle inequality is not proved here.** On arbitrary carriers it is Janson's Lemma 6.5,
+*The triangle inequality is not proved here.* On arbitrary carriers it is Janson's Lemma 6.5,
 whose proof reduces the gluing of two couplings to the finite case by step-graphon approximation.
-Everything below — nonnegativity, the `[0, 1]` range, symmetry, reflexivity, and the common-carrier
+Everything below — nonnegativity, the $`[0, 1]` range, symmetry, reflexivity, and the common-carrier
 upper bound — is independent of it.
 
-**Symmetry is a swap of couplings, not a rearrangement.** `cutDist_comm` holds on arbitrary
-carriers because `Prod.swap` turns a coupling of `μ₁, μ₂` into one of `μ₂, μ₁` and negates the
-overlaid difference, and the cut norm is even and drops along a pushforward
-(`cutNorm_le_cutNorm_comap`). No common carrier and no measurable-isomorphism hypothesis appears.
+*Symmetry is a swap of couplings, not a rearrangement.*
+{forward (full := TauCeti.DenseGraphLimits.cutDist_comm)}`cutDist_comm` holds on arbitrary carriers
+because {name}`Prod.swap` turns a coupling of $`\mu_1, \mu_2` into one of $`\mu_2, \mu_1` and
+negates the overlaid difference, and the cut norm is even and drops along a pushforward
+({name (full := TauCeti.DenseGraphLimits.cutNorm_le_cutNorm_comap)}`cutNorm_le_cutNorm_comap`). No
+common carrier and no measurable-isomorphism hypothesis appears.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.cutDist` — the infimum of the overlaid cut norms over couplings of the
-  two carriers.
+* {forward}`TauCeti.DenseGraphLimits.cutDist` — the infimum of the overlaid cut norms over couplings
+  of the two carriers.
 
 ## Main results
 
-* `cutDist_def` spells out the defining infimum; `cutDist_le` and `le_cutDist` are its introduction
-  and elimination rules, and `exists_isCoupling_cutNorm_lt` produces a coupling beating any strict
-  upper bound;
-* `cutDist_nonneg` and `cutDist_le_one` are the range;
-* `cutDist_comm` is symmetry;
-* `cutNorm_overlayDiff_map_prodMk` computes the overlaid cut norm of a coupling induced by two
-  measure-preserving maps, and `cutDist_le_cutNorm_sub_of_measurePreserving` bounds the cut
-  distance by that value; `cutDist_le_cutNorm_sub` is its identity case, and `cutDist_self`
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_def)}`cutDist_def` spells out the defining
+  infimum; {forward (full := TauCeti.DenseGraphLimits.cutDist_le)}`cutDist_le` and
+  {forward (full := TauCeti.DenseGraphLimits.le_cutDist)}`le_cutDist` are its introduction and
+  elimination rules, and
+  {forward (full := TauCeti.DenseGraphLimits.exists_isCoupling_cutNorm_lt)}`exists_isCoupling_cutNorm_lt`
+  produces a coupling beating any strict upper bound;
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_nonneg)}`cutDist_nonneg` and
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_le_one)}`cutDist_le_one` are the range;
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_comm)}`cutDist_comm` is symmetry;
+* {forward (full := TauCeti.DenseGraphLimits.cutNorm_overlayDiff_map_prodMk)}`cutNorm_overlayDiff_map_prodMk`
+  computes the overlaid cut norm of a coupling induced by two measure-preserving maps, and
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_le_cutNorm_sub_of_measurePreserving)}`cutDist_le_cutNorm_sub_of_measurePreserving`
+  bounds the cut distance by that value;
+  {forward (full := TauCeti.DenseGraphLimits.cutDist_le_cutNorm_sub)}`cutDist_le_cutNorm_sub` is its
+  identity case, and {forward (full := TauCeti.DenseGraphLimits.cutDist_self)}`cutDist_self`
   follows;
-* `cutDist_le_cutDist_comap_right` compares the cut distance with its value against a
-  measure-preserving pullback of the right-hand graphon;
-* `cutNorm_overlayDiff_diagonalCoupling` computes the value the diagonal coupling contributes to
-  that infimum: it is exactly the same-carrier cut norm of the difference.
+* {forward (full := TauCeti.DenseGraphLimits.cutDist_le_cutDist_comap_right)}`cutDist_le_cutDist_comap_right`
+  compares the cut distance with its value against a measure-preserving pullback of the right-hand
+  graphon;
+* {forward (full := TauCeti.DenseGraphLimits.cutNorm_overlayDiff_diagonalCoupling)}`cutNorm_overlayDiff_diagonalCoupling`
+  computes the value the diagonal coupling contributes to that infimum: it is exactly the
+  same-carrier cut norm of the difference.
 
 ## Implementation
 
-The private implementation set `couplingCutNorms` is named rather than inlined because both `csInf`
-rules need it: `cutDist_le` needs the set to be bounded below and `le_cutDist` needs it to be
+The private implementation set {forward}`TauCeti.DenseGraphLimits.couplingCutNorms` is named rather
+than inlined because both {name}`csInf_le` and {name}`le_csInf` need it:
+{forward (full := TauCeti.DenseGraphLimits.cutDist_le)}`cutDist_le` needs the set to be bounded
+below and {forward (full := TauCeti.DenseGraphLimits.le_cutDist)}`le_cutDist` needs it to be
 nonempty, and those two facts are stated about it once instead of being unfolded at each use. The
-definition carries the `IsFiniteMeasure` evidence supplied by a coupling explicitly, in the `@`
-form, because an existentially quantified witness cannot supply an instance by unification. Since
-`IsFiniteMeasure` is a `Prop` class, that instance is interchangeable with any other by proof
-irrelevance, and callers holding `[IsProbabilityMeasure π]` may use the lemmas below with the
-ordinary `cutNorm π` on the nose.
+definition carries the {name (full := MeasureTheory.IsFiniteMeasure)}`IsFiniteMeasure` evidence
+supplied by a coupling explicitly, in the {kw (of := Lean.Parser.Term.explicit)}`@` form,
+because an existentially quantified witness cannot supply an instance by unification. Since
+{name (full := MeasureTheory.IsFiniteMeasure)}`IsFiniteMeasure` is a {lean}`Prop` class, that
+instance is interchangeable with any other by proof irrelevance, and callers holding
+{name (full := MeasureTheory.IsProbabilityMeasure)}`IsProbabilityMeasure` instances for π may use
+the lemmas below with the ordinary $`\operatorname{cutNorm}(\pi)` on the nose.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), §6 — the coupling definition of the cut distance, and Lemma 6.5 for the triangle
   inequality on arbitrary carriers.
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §8.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §8.2.
 -/
 
 public section
@@ -91,11 +109,12 @@ namespace DenseGraphLimits
 variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
 variable {μ₁ : Measure Ω₁} {μ₂ : Measure Ω₂} [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂]
 
-/-- The set of cut norms of the overlaid difference of `U` and `W`, one for each coupling of their
-two carriers. The cut distance is its infimum.
+/-- The set of cut norms of the overlaid difference of {lean}`U` and {lean}`W`, one for each
+coupling of their two carriers. The cut distance is its infimum.
 
-Nonempty by `couplingCutNorms_nonempty` and bounded below by `0` through
-`nonneg_of_mem_couplingCutNorms`, which is what makes that infimum meaningful in `ℝ`. -/
+Nonempty by {forward}`TauCeti.DenseGraphLimits.couplingCutNorms_nonempty` and bounded below by $`0`
+through {forward}`TauCeti.DenseGraphLimits.nonneg_of_mem_couplingCutNorms`, which is what makes that
+infimum meaningful in $`\mathbb{R}`. -/
 private def couplingCutNorms (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : Set ℝ :=
   {r | ∃ (π : Measure (Ω₁ × Ω₂)) (hπ : IsCoupling π μ₁ μ₂),
     @cutNorm _ _ π hπ.isFiniteMeasure (overlayDiff U W π) = r}
@@ -112,12 +131,12 @@ private theorem nonneg_of_mem_couplingCutNorms {U : Graphon Ω₁ μ₁} {W : Gr
   have := hπ.isProbabilityMeasure
   exact cutNorm_nonneg π _
 
-/-- The set of overlaid cut norms is bounded below by `0`. -/
+/-- The set of overlaid cut norms is bounded below by $`0`. -/
 private theorem bddBelow_couplingCutNorms (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     BddBelow (couplingCutNorms U W) :=
   ⟨0, fun _ hr => nonneg_of_mem_couplingCutNorms hr⟩
 
-/-- The **cut distance** of two graphons: the infimum, over couplings of their carriers, of the cut
+/-- The *cut distance* of two graphons: the infimum, over couplings of their carriers, of the cut
 norm of the overlaid difference.
 
 The two graphons may live on different probability spaces, and no standard Borel or atomless
@@ -125,7 +144,7 @@ hypothesis is imposed on either. -/
 def cutDist (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : ℝ := sInf (couplingCutNorms U W)
 
 /-- The defining infimum of the cut distance, expressed without the private set of coupling cut
-norms. For inequalities, use `cutDist_le` and `le_cutDist`. -/
+norms. For inequalities, use {forward}`cutDist_le` and {forward}`le_cutDist`. -/
 theorem cutDist_def (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     cutDist U W = sInf {r | ∃ (π : Measure (Ω₁ × Ω₂)) (hπ : IsCoupling π μ₁ μ₂),
       @cutNorm _ _ π hπ.isFiniteMeasure (overlayDiff U W π) = r} := by
@@ -162,19 +181,19 @@ theorem exists_isCoupling_cutNorm_lt (U : Graphon Ω₁ μ₁) (W : Graphon Ω�
 theorem cutDist_nonneg (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : 0 ≤ cutDist U W :=
   le_cutDist U W fun π hπ => @cutNorm_nonneg _ _ π hπ.isFiniteMeasure _
 
-/-- The cut distance of two graphons is at most `1`: the independent coupling already realises a
-value at most `1`, since the overlaid difference is `[-1, 1]`-valued and the carrier is a
+/-- The cut distance of two graphons is at most $`1`: the independent coupling already realises a
+value at most $`1`, since the overlaid difference is $`[-1, 1]`-valued and the carrier is a
 probability space. -/
 theorem cutDist_le_one (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : cutDist U W ≤ 1 := by
   refine (cutDist_le U W (isCoupling_prod μ₁ μ₂)).trans ?_
   exact cutNorm_le_of_forall_abs_le _ _ (abs_overlayDiff_apply_le_one U W (μ₁.prod μ₂))
 
 /-- Swapping the two graphons can only decrease the cut distance; applying it twice therefore
-proves `cutDist_comm`.
+proves {forward}`cutDist_comm`.
 
-Given a coupling `ρ` of `μ₂` and `μ₁`, its pushforward along `Prod.swap` couples `μ₁` and `μ₂`,
-and `overlayDiff_swap` identifies the overlaid difference along it, up to sign and pullback, with
-the one along `ρ`. -/
+Given a coupling $`\rho` of {lean}`μ₂` and {lean}`μ₁`, its pushforward along {name}`Prod.swap`
+couples {lean}`μ₁` and {lean}`μ₂`, and {name}`overlayDiff_swap` identifies the overlaid difference
+along it, up to sign and pullback, with the one along $`\rho`. -/
 private theorem cutDist_le_cutDist_swap (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) :
     cutDist U W ≤ cutDist W U := by
   refine le_cutDist W U fun ρ hρ => ?_
@@ -188,8 +207,8 @@ private theorem cutDist_le_cutDist_swap (U : Graphon Ω₁ μ₁) (W : Graphon �
 
 /-- The cut distance is symmetric.
 
-This holds on arbitrary probability carriers: a coupling of `μ₁` and `μ₂` swaps to one of `μ₂` and
-`μ₁`, so the two infima range over matching sets of values. -/
+This holds on arbitrary probability carriers: a coupling of {lean}`μ₁` and {lean}`μ₂` swaps to one
+of {lean}`μ₂` and {lean}`μ₁`, so the two infima range over matching sets of values. -/
 theorem cutDist_comm (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) : cutDist U W = cutDist W U :=
   le_antisymm (cutDist_le_cutDist_swap U W) (cutDist_le_cutDist_swap W U)
 
@@ -197,9 +216,9 @@ section CommonCarrier
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **A measure induced by two maps gives the cut norm of the difference of the two pullbacks.**
-Pulling the overlaid difference back along `x ↦ (f x, g x)` gives the difference of the pullbacks.
-Invariance under this measure-preserving map then identifies the two cut norms. -/
+/-- *A measure induced by two maps gives the cut norm of the difference of the two pullbacks.*
+Pulling the overlaid difference back along $`x \mapsto (f x, g x)` gives the difference of the
+pullbacks. Invariance under this measure-preserving map then identifies the two cut norms. -/
 theorem cutNorm_overlayDiff_map_prodMk [IsFiniteMeasure μ]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂)
     {f : Ω → Ω₁} {g : Ω → Ω₂} (hf : Measurable f)
@@ -210,17 +229,17 @@ theorem cutNorm_overlayDiff_map_prodMk [IsFiniteMeasure μ]
         (U.toSymmKernel.comap f hf μ - W.toSymmKernel.comap g hg μ) := by
   rw [← cutNorm_comap hπ, comap_overlayDiff_prodMk]
 
-/-- **A common carrier bounds the cut distance.** If `f` and `g` are measure preserving from a
-common finite-measure space onto the two carriers, then the cut distance is at most the ordinary cut
-norm of the difference of the two pullbacks.
+/-- *A common carrier bounds the cut distance.* If {lean}`f` and {lean}`g` are measure preserving
+from a common finite-measure space onto the two carriers, then the cut distance is at most the
+ordinary cut norm of the difference of the two pullbacks.
 
 This is the inequality that makes the measure-preserving-map picture an upper bound for the
-coupling-primary one: the graph of `(f, g)` pushes `μ` forward to a coupling
-(`isCoupling_map_prodMk_of_measurePreserving`), and the overlaid difference along it pulls back to
-the plain difference of the pullback kernels. Restricting the common carrier to the unit interval
-still gives the same infimum over standard Borel carriers, as proved by
-`cutDist_eq_cutDistPullback` in
-`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic`. -/
+coupling-primary one: the graph of $`(f, g)` pushes {lean}`μ` forward to a coupling
+({name}`isCoupling_map_prodMk_of_measurePreserving`), and the overlaid difference along it pulls
+back to the plain difference of the pullback kernels. Restricting the common carrier to the unit
+interval still gives the same infimum over standard Borel carriers, as proved by
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic")}`TauCeti.DenseGraphLimits.cutDist_eq_cutDistPullback`
+in {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Pullback.Basic`. -/
 theorem cutDist_le_cutNorm_sub_of_measurePreserving [IsFiniteMeasure μ]
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂)
     {f : Ω → Ω₁} {g : Ω → Ω₂} (hf : MeasurePreserving f μ μ₁) (hg : MeasurePreserving g μ μ₂) :
@@ -232,13 +251,13 @@ theorem cutDist_le_cutNorm_sub_of_measurePreserving [IsFiniteMeasure μ]
     (cutNorm_overlayDiff_map_prodMk U W hf.measurable hg.measurable
       ⟨hf.measurable.prodMk hg.measurable, rfl⟩)
 
-/-- **Reading the right-hand graphon along a measure-preserving map does not decrease the cut
-distance:** if `f : Ω₂' → Ω₂` is measure preserving, then
-`cutDist U W ≤ cutDist U (W.comap f hf.measurable μ₂')`.
+/-- *Reading the right-hand graphon along a measure-preserving map does not decrease the cut
+distance:* if $`f : \Omega_2' \to \Omega_2` is measure preserving, then
+{lean}`cutDist U W ≤ cutDist U (W.comap f hf.measurable μ₂')`.
 
 The two sides are in fact equal; the reverse inequality needs the triangle inequality and is
-`TauCeti.DenseGraphLimits.cutDist_comap_right` in
-`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle`. -/
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle")}`TauCeti.DenseGraphLimits.cutDist_comap_right`
+in {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.CutMetric.Triangle`. -/
 theorem cutDist_le_cutDist_comap_right
     {Ω₂' : Type*} [MeasurableSpace Ω₂'] {μ₂' : Measure Ω₂'} [IsProbabilityMeasure μ₂']
     (U : Graphon Ω₁ μ₁) (W : Graphon Ω₂ μ₂) {f : Ω₂' → Ω₂}
@@ -262,9 +281,9 @@ theorem cutDist_le_cutDist_comap_right
 
 variable [IsProbabilityMeasure μ]
 
-/-- **The cut distance of two graphons on one carrier is at most the cut norm of their
-difference.** It is the identity case of `cutDist_le_cutNorm_sub_of_measurePreserving`, realised by
-the diagonal coupling.
+/-- *The cut distance of two graphons on one carrier is at most the cut norm of their difference.*
+It is the identity case of {name}`cutDist_le_cutNorm_sub_of_measurePreserving`, realised by the
+diagonal coupling.
 
 The reverse inequality is false: two graphons that differ by a measure-preserving rearrangement of
 the carrier are at cut distance zero while their difference can have cut norm bounded away from
@@ -275,8 +294,8 @@ theorem cutDist_le_cutNorm_sub (U W : Graphon Ω μ) :
     (MeasurePreserving.id μ)
   rwa [SymmKernel.comap_id, SymmKernel.comap_id] at this
 
-/-- **The diagonal coupling realises the same-carrier cut norm.** Of all the couplings the cut
-distance takes an infimum over, the diagonal one contributes exactly `‖U - W‖□`. -/
+/-- *The diagonal coupling realises the same-carrier cut norm.* Of all the couplings the cut
+distance takes an infimum over, the diagonal one contributes exactly $`\|U - W\|_\square`. -/
 @[simp]
 theorem cutNorm_overlayDiff_diagonalCoupling (U W : Graphon Ω μ) :
     cutNorm μ.diagonalCoupling

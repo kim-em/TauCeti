@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Combinatorics.DepthFirstForest.Basic
 public import TauCeti.Combinatorics.Quiver.StronglyConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth-first forests and strongly connected components
 
-This file applies depth-first forests (`TauCeti.IsDFSForest`) to a quiver, with an arc from `a`
-to `b` when there is an arrow `a ⟶ b`. Each strongly connected component is the set of
-descendants, inside the component, of its vertex discovered first. The vertex discovered first
-finishes last in its component, and these largest finishing times decrease strictly along the
+This file applies depth-first forests ({name}`TauCeti.IsDFSForest`) to a quiver, with an arc from
+$`a` to $`b` when there is an arrow $`a \longrightarrow b`. Each strongly connected component is the
+set of descendants, inside the component, of its vertex discovered first. The vertex discovered
+first finishes last in its component, and these largest finishing times decrease strictly along the
 reachability order of the components.
 
 ## Main statements
 
-* `TauCeti.IsDFSForest.exists_mk_eq_forall_isAncestor`: every strongly connected component has
-  a vertex that is an ancestor of all its vertices.
-* `TauCeti.IsDFSForest.existsUnique_mk_eq_forall_parent_mk_ne`: every strongly connected
+* {forward}`TauCeti.IsDFSForest.exists_mk_eq_forall_isAncestor`: every strongly connected component
+  has a vertex that is an ancestor of all its vertices.
+* {forward}`TauCeti.IsDFSForest.existsUnique_mk_eq_forall_parent_mk_ne`: every strongly connected
   component contains exactly one vertex with no parent in the component.
-* `TauCeti.IsDFSForest.forall_parent_mk_ne_iff_forall_pre_le`: a vertex has no parent in its
-  component exactly when it is discovered first in its component.
-* `TauCeti.IsDFSForest.exists_forall_post_lt`: if the component of `u` is strictly below that of
-  `v`, some vertex of the component of `u` finishes after every vertex of the component of `v`.
+* {forward}`TauCeti.IsDFSForest.forall_parent_mk_ne_iff_forall_pre_le`: a vertex has no parent in
+  its component exactly when it is discovered first in its component.
+* {forward}`TauCeti.IsDFSForest.exists_forall_post_lt`: if the component of $`u` is strictly below
+  that of $`v`, some vertex of the component of $`u` finishes after every vertex of the component of
+  $`v`.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, first edition (2019), Chapter 6, "Depth-First Search": §6.6,
+* Jeff Erickson, _Algorithms_, first edition (2019), Chapter 6, "Depth-First Search": §6.6,
   Lemma 6.2 and the root of a component, and Lemma 6.3 (p. 240): the vertex that finishes last
   overall lies in a source component, a component with no other component below it. This is a
-  consequence of `TauCeti.IsDFSForest.exists_forall_post_lt`.
+  consequence of {forward}`TauCeti.IsDFSForest.exists_forall_post_lt`.
 -/
 
 public section
@@ -61,8 +65,8 @@ private theorem exists_mk_eq_forall_pre_le (pre : V → ℕ) (C : StronglyConnec
     (fun w ↦ StronglyConnectedComponent.mk w = C) pre (StronglyConnectedComponent.mk_surjective C)
   exact ⟨x, hmin.prop, fun w hw ↦ hmin.le (hw.trans hmin.prop)⟩
 
-/-- If `u` is discovered first in its strongly connected component, then every vertex `v` whose
-component lies above that of `u` finishes no later than `u`. -/
+/-- If {lean}`u` is discovered first in its strongly connected component, then every vertex
+{lean}`v` whose component lies above that of {lean}`u` finishes no later than {lean}`u`. -/
 theorem post_le_post_of_mk_ge
     (h : IsDFSForest (fun a b : V ↦ Nonempty (a ⟶ b)) pre post parent)
     (hu : ∀ w, StronglyConnectedComponent.mk w = StronglyConnectedComponent.mk u → pre u ≤ pre w)
@@ -85,8 +89,8 @@ theorem post_le_post_of_mk_ge
       exact absurd (hu c hmk) hcu.not_ge
     · exact hcu'.trans (h.pre_lt_post u).le
 
-/-- If `u` is discovered first in its strongly connected component, then `u` is an ancestor of
-every vertex of that component. -/
+/-- If {lean}`u` is discovered first in its strongly connected component, then {lean}`u` is an
+ancestor of every vertex of that component. -/
 theorem isAncestor_of_mk_eq
     (h : IsDFSForest (fun a b : V ↦ Nonempty (a ⟶ b)) pre post parent)
     (hu : ∀ w, StronglyConnectedComponent.mk w = StronglyConnectedComponent.mk u → pre u ≤ pre w)
@@ -125,7 +129,7 @@ theorem existsUnique_mk_eq_forall_parent_mk_ne
 
 /-- A vertex has no parent in its own strongly connected component exactly when it is discovered
 first in that component. Then it is an ancestor of every vertex of the component, by
-`TauCeti.IsDFSForest.isAncestor_of_mk_eq`. -/
+{name}`TauCeti.IsDFSForest.isAncestor_of_mk_eq`. -/
 theorem forall_parent_mk_ne_iff_forall_pre_le
     (h : IsDFSForest (fun a b : V ↦ Nonempty (a ⟶ b)) pre post parent) :
     (∀ u, parent v = some u → StronglyConnectedComponent.mk u ≠ StronglyConnectedComponent.mk v) ↔
@@ -136,8 +140,9 @@ theorem forall_parent_mk_ne_iff_forall_pre_le
     ⟨hx, fun u hu huv ↦ (h.pre_lt_pre_of_parent_eq_some hu).not_ge (hxC u (huv.trans hx.symm))⟩
   exact hxC
 
-/-- If the strongly connected component of `u` lies strictly below that of `v`, then some vertex
-of the component of `u` finishes after every vertex of the component of `v`. -/
+/-- If the strongly connected component of {lean}`u` lies strictly below that of {lean}`v`, then
+some vertex of the component of {lean}`u` finishes after every vertex of the component of {lean}`v`.
+-/
 theorem exists_forall_post_lt
     (h : IsDFSForest (fun a b : V ↦ Nonempty (a ⟶ b)) pre post parent)
     (huv : StronglyConnectedComponent.mk u < StronglyConnectedComponent.mk v) :

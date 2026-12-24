@@ -10,13 +10,16 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Incidence boundaries and cycle modules of Serre graphs
 
-For any chosen set of darts, the signed incidence boundary sends a dart from `u` to `v` to
-`δ_v - δ_u`. Its integral kernel is the lattice of finite integral cycles. The same construction
-over `ZMod 2` gives the binary cycle space; its boundary sends an edge to the sum of its endpoints.
-A loop has zero boundary over either ring, while parallel edges remain separate coordinates.
+For any chosen set of darts, the signed incidence boundary sends a dart from $`u` to $`v` to
+$`\delta_v - \delta_u`. Its integral kernel is the lattice of finite integral cycles. The same
+construction over {lean}`ZMod 2` gives the binary cycle space; its boundary sends an edge to the sum
+of its endpoints. A loop has zero boundary over either ring, while parallel edges remain separate
+coordinates.
 
 The edge coordinates are the actual chosen darts. In particular, an orientation chooses one dart
 from each reversal pair, but the construction also works for an arbitrary subset of darts. These
@@ -29,8 +32,8 @@ isomorphisms carrying one chosen dart set onto the other.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §2.2 (cellular incidence boundaries).
-* R. Diestel, *Graph Theory*, §1.9 (binary cycle spaces).
+* A. Hatcher, _Algebraic Topology_, §2.2 (cellular incidence boundaries).
+* R. Diestel, _Graph Theory_, §1.9 (binary cycle spaces).
 -/
 
 public section
@@ -68,7 +71,7 @@ variable {Γ O}
 /-- The integral cycle lattice is the kernel of the integral incidence boundary. -/
 theorem cycleLattice_def : Γ.cycleLattice O = (Γ.incidenceBoundary O ℤ).ker := (rfl)
 
-/-- The binary cycle space is the kernel of incidence over `ZMod 2`. -/
+/-- The binary cycle space is the kernel of incidence over {lean}`ZMod 2`. -/
 theorem modTwoCycleSpace_def :
     Γ.modTwoCycleSpace O = (Γ.incidenceBoundary O (ZMod 2)).ker := (rfl)
 
@@ -215,8 +218,9 @@ theorem Hom.map_ker_incidenceBoundary_le {Δ : SerreGraph} (f : Γ.Hom Δ)
   rw [LinearMap.mem_ker, Finsupp.lmapDomain_apply,
     f.incidenceBoundary_mapDomain hO R, LinearMap.mem_ker.mp hc, Finsupp.mapDomain_zero]
 
-/-- If the vertex map is injective and every chosen target dart has a preimage, every target
-cycle is a pushforward. In particular this applies to graph isomorphisms carrying `O` onto `O'`. -/
+/-- If the vertex map is injective and every chosen target dart has a preimage, every target cycle
+is a pushforward. In particular this applies to graph isomorphisms carrying {lean}`O` onto
+{lean}`O'`. -/
 theorem Hom.map_ker_incidenceBoundary_eq {Δ : SerreGraph} (f : Γ.Hom Δ)
     {O' : Set Δ.E} (hO : Set.MapsTo f.mapE O O') (R : Type*) [Ring R]
     (hV : Function.Injective f.mapV)

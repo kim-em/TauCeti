@@ -7,68 +7,78 @@ module
 
 public import Mathlib.Algebra.BigOperators.Field
 public import TauCeti.Combinatorics.Graph.Orientation.Harmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing the edges of a metric multigraph
 
-Fix a multigraph `G` with chosen endpoint maps `tail` and `head` on its actual edges. Given a
-number `k e` of new vertices for every actual edge `e`, the graph `Graph.subdivide tail head k`
-replaces `e` by a chain of `k e + 1` consecutive edges from `tail e` to `head e`: its vertices are
-the old vertices `Sum.inl v` and the new vertices `Sum.inr (e, j)` for `1 ≤ j ≤ k e`, and its
-edges are the pairs `(e, i)` with `i ≤ k e`, the `i`-th piece of `e`. The pieces come with the
-orientation `Graph.subdivideOrientation`, from node `i` to node `i + 1` of the chain. When the
-endpoint maps come from an orientation of `G`, this is the subdivision of `G`; the incidence of
-`G` is otherwise not used, in line with the cochain API of
-`TauCeti.Combinatorics.Graph.HarmonicCochain`.
+Fix a multigraph $`G` with chosen endpoint maps $`\operatorname{tail}` and $`\operatorname{head}` on
+its actual edges. Given a number $`k(e)` of new vertices for every actual edge $`e`, the graph
+{forward}`Graph.subdivide` of $`\operatorname{tail}`, $`\operatorname{head}` and $`k` replaces $`e`
+by a chain of $`k(e) + 1` consecutive edges from $`\operatorname{tail}(e)` to
+$`\operatorname{head}(e)`: its vertices are the old vertices {forward_lean}`Sum.inl v` and the new
+vertices {forward_lean}`Sum.inr (e, j)` for $`1 \le j \le k e`, and its edges are the pairs
+$`(e, i)` with $`i \le k e`, the $`i`-th piece of $`e`. The pieces come with the orientation
+{forward}`Graph.subdivideOrientation`, from node $`i` to node $`i + 1` of the chain. When the
+endpoint maps come from an orientation of $`G`, this is the subdivision of $`G`; the incidence of
+$`G` is otherwise not used, in line with the cochain API of
+{module}`TauCeti.Combinatorics.Graph.HarmonicCochain`.
 
-Keep the metric fixed: if the edge `e` of length `ℓ e` is cut into pieces of rational lengths
-`piece e i` with `∑ i, piece e i = ℓ e`, a jump `c e` on `e` is spread over the pieces
-proportionally to their lengths, `c (e, i) = (piece e i / ℓ e) * c e` (`Graph.subdivideExtend`),
-and a cochain on the pieces is restricted back by adding its values along each chain
-(`Graph.subdivideRestrict`). Over a field of characteristic zero, restriction undoes extension,
-extension preserves the current `c / ℓ` on every piece, and the two maps are adjoint for the
-length-weighted edge pairings. Both maps preserve exact cochains, and a cochain on the pieces
-summing to zero along every chain is exact, so restriction identifies the cochains modulo exact
-cochains. For nonzero piece lengths, a harmonic cochain on the pieces has constant current along
-every chain, and an extended cochain is harmonic exactly when the original one is, so extension and
-restriction identify the harmonic cochains of the two graphs. For positive lengths they commute
-with harmonic projection, so the harmonic representative of a cohomology class does not depend on
-the subdivision. Cutting an edge into `m` equal pieces gives the jump `c e / m` on every piece,
-not `c e`.
+Keep the metric fixed: if the edge $`e` of length $`\mathcal{l} e` is cut into pieces of rational
+lengths $`\operatorname{piece}(e, i)` with $`\sum_i \operatorname{piece}(e, i) = \mathcal{l}(e)`, a
+jump $`c(e)` on $`e` is spread over the pieces proportionally to their lengths,
+$`c(e, i) = (\operatorname{piece}(e, i) / \mathcal{l}(e)) \cdot c(e)`
+({forward}`Graph.subdivideExtend`), and a cochain on the pieces is restricted back by adding its
+values along each chain ({forward}`Graph.subdivideRestrict`). Over a field of characteristic zero,
+restriction undoes extension, extension preserves the current $`c / \mathcal{l}` on every piece, and
+the two maps are adjoint for the length-weighted edge pairings. Both maps preserve exact cochains,
+and a cochain on the pieces summing to zero along every chain is exact, so restriction identifies
+the cochains modulo exact cochains. For nonzero piece lengths, a harmonic cochain on the pieces has
+constant current along every chain, and an extended cochain is harmonic exactly when the original
+one is, so extension and restriction identify the harmonic cochains of the two graphs. For positive
+lengths they commute with harmonic projection, so the harmonic representative of a cohomology class
+does not depend on the subdivision. Cutting an edge into $`m` equal pieces gives the jump
+$`c(e) / m` on every piece, not $`c(e)`.
 
 ## Main definitions
 
-* `Graph.subdivide`: the graph obtained by subdividing every edge into a chain.
-* `Graph.subdivideOrientation`: the orientation of the pieces along their chains.
-* `Graph.subdivideLength`: the metric on the pieces.
-* `Graph.subdivideExtend`: proportional extension of cochains to the pieces.
-* `Graph.subdivideRestrict`: restriction of cochains by summing along the chains.
-* `Graph.subdividePotential`: the potential obtained by linear interpolation along the chains.
-* `Graph.subdivideHarmonicEquiv`: the identification of harmonic cochains.
-* `Graph.subdivideCohomologyEquiv`: the identification of cochains modulo exact cochains.
+* {forward}`Graph.subdivide`: the graph obtained by subdividing every edge into a chain.
+* {forward}`Graph.subdivideOrientation`: the orientation of the pieces along their chains.
+* {forward}`Graph.subdivideLength`: the metric on the pieces.
+* {forward}`Graph.subdivideExtend`: proportional extension of cochains to the pieces.
+* {forward}`Graph.subdivideRestrict`: restriction of cochains by summing along the chains.
+* {forward}`Graph.subdividePotential`: the potential obtained by linear interpolation along the
+  chains.
+* {forward}`Graph.subdivideHarmonicEquiv`: the identification of harmonic cochains.
+* {forward}`Graph.subdivideCohomologyEquiv`: the identification of cochains modulo exact cochains.
 
 ## Main results
 
-* `Graph.subdivideRestrict_subdivideExtend`: restriction undoes extension.
-* `Graph.subdivideExtend_edgeDifferential`, `Graph.subdivideRestrict_edgeDifferential`: both maps
-  send exact cochains to exact cochains.
-* `Graph.mem_exactCochains_of_subdivideRestrict_eq_zero`: a cochain whose sum along every chain
-  vanishes is exact.
-* `Graph.edgeDivergence_subdivideExtend_subdivideVertex`,
-  `Graph.edgeDivergence_subdivideExtend_subdivideInterior`: the divergence of an extended cochain
-  is the old divergence at old vertices and vanishes at the new vertices.
-* `Graph.subdivideExtend_subdivideRestrict_of_mem_harmonicCochains`: a harmonic cochain on the
-  pieces has constant current along each chain, so it is extended from its restriction.
-* `Graph.edgePairing_subdivideExtend`, `Graph.edgePairing_subdivideExtend_subdivideExtend`:
-  extension is adjoint to restriction and preserves the edge pairing.
-* `Graph.harmonicProjectionOnto_subdivideExtend`, `Graph.harmonicProjectionOnto_subdivideRestrict`:
-  extension and restriction commute with harmonic projection.
+* {forward}`Graph.subdivideRestrict_subdivideExtend`: restriction undoes extension.
+* {forward}`Graph.subdivideExtend_edgeDifferential`,
+  {forward}`Graph.subdivideRestrict_edgeDifferential`: both maps send exact cochains to exact
+  cochains.
+* {forward}`Graph.mem_exactCochains_of_subdivideRestrict_eq_zero`: a cochain whose sum along every
+  chain vanishes is exact.
+* {forward}`Graph.edgeDivergence_subdivideExtend_subdivideVertex`,
+  {forward}`Graph.edgeDivergence_subdivideExtend_subdivideInterior`: the divergence of an extended
+  cochain is the old divergence at old vertices and vanishes at the new vertices.
+* {forward}`Graph.subdivideExtend_subdivideRestrict_of_mem_harmonicCochains`: a harmonic cochain on
+  the pieces has constant current along each chain, so it is extended from its restriction.
+* {forward}`Graph.edgePairing_subdivideExtend`,
+  {forward}`Graph.edgePairing_subdivideExtend_subdivideExtend`: extension is adjoint to restriction
+  and preserves the edge pairing.
+* {forward}`Graph.harmonicProjectionOnto_subdivideExtend`,
+  {forward}`Graph.harmonicProjectionOnto_subdivideRestrict`: extension and restriction commute with
+  harmonic projection.
 
 ## References
 
-* A. Besser and S. L. Zerbes, *Vologodsky integration on curves with semi-stable reduction*,
+* A. Besser and S. L. Zerbes, _Vologodsky integration on curves with semi-stable reduction_,
   arXiv:1711.06950, Corollary 1.2 and the subdivision argument preceding it.
-* A. Besser, *p-adic heights and Vologodsky integration*, arXiv:1711.06957, Proposition 4.12(3).
+* A. Besser, _p-adic heights and Vologodsky integration_, arXiv:1711.06957, Proposition 4.12(3).
 -/
 
 public section
@@ -85,8 +95,9 @@ section Construction
 
 variable (tail head : G.edgeSet → G.vertexSet) (k : G.edgeSet → ℕ)
 
-/-- The nodes of the chain replacing the edge `e`: node `0` is the tail of `e`, node `k e + 1` its
-head, and node `j` with `1 ≤ j ≤ k e` is the new vertex `Sum.inr (e, j)`. -/
+/-- The nodes of the chain replacing the edge {lean}`e`: node $`0` is the tail of {lean}`e`, node
+{lean}`k e + 1` its head, and node {lean}`j` with $`1 \le j \le k e` is the new vertex
+{lean}`Sum.inr (e, j)`. -/
 def subdivideNode (e : G.edgeSet) (j : ℕ) : V ⊕ (G.edgeSet × ℕ) :=
   if j = 0 then .inl (tail e) else if j = k e + 1 then .inl (head e) else .inr (e, j)
 
@@ -128,9 +139,11 @@ theorem subdivideNode_mem (e : G.edgeSet) {j : ℕ} (hj : j ≤ k e + 1) :
   · exact .inl ⟨_, (head e).property, rfl⟩
   · exact .inr ⟨(e, j), ⟨by dsimp only; omega, by dsimp only; omega⟩, rfl⟩
 
-/-- The graph obtained from the endpoint maps `tail` and `head` by replacing every actual edge
-`e` with a chain of `k e + 1` edges `(e, 0), …, (e, k e)` through `k e` new vertices
-`Sum.inr (e, 1), …, Sum.inr (e, k e)`. Parallel edges and loops are subdivided separately. -/
+/-- The graph obtained from the endpoint maps {lean}`tail` and {lean}`head` by replacing every
+actual edge $`e` with a chain of $`k(e) + 1` edges $`(e, 0), \ldots, (e, k e)` through $`k(e)` new
+vertices $`\operatorname{Sum.inr}(e, 1), \ldots, \operatorname{Sum.inr}(e, k(e))`. Parallel edges
+and loops are subdivided separately.
+-/
 def subdivide : Graph (V ⊕ (G.edgeSet × ℕ)) (G.edgeSet × ℕ) where
   vertexSet := Sum.inl '' G.vertexSet ∪ Sum.inr '' {p | 1 ≤ p.2 ∧ p.2 ≤ k p.1}
   IsLink a x y := a.2 ≤ k a.1 ∧
@@ -167,9 +180,9 @@ theorem subdivide_isLink (a : G.edgeSet × ℕ) (x y : V ⊕ (G.edgeSet × ℕ))
         x = subdivideNode tail head k a.1 (a.2 + 1) ∧ y = subdivideNode tail head k a.1 a.2) :=
   (Iff.rfl)
 
-/-- The orientation of the subdivided graph along its chains: the piece `(e, i)` points from
-node `i` to node `i + 1` of the chain of `e`, so that each chain runs from `tail e` to
-`head e`. -/
+/-- The orientation of the subdivided graph along its chains: the piece $`(e, i)` points from node
+$`i` to node $`i + 1` of the chain of $`e`, so that each chain runs from $`\operatorname{tail}(e)`
+to $`\operatorname{head}(e)`. -/
 def subdivideOrientation : (subdivide tail head k).Orientation where
   tail a := ⟨subdivideNode tail head k a.val.1 a.val.2,
     subdivideNode_mem tail head k _ (Nat.le_succ_of_le (subdivide_edgeSet_snd_le _ _ _ a))⟩
@@ -202,7 +215,8 @@ theorem coe_subdivideVertex (v : G.vertexSet) :
 theorem subdivideVertex_injective : Function.Injective (subdivideVertex tail head k) :=
   fun _ _ h ↦ Subtype.ext (Sum.inl_injective (congrArg Subtype.val h))
 
-/-- The new vertex `Sum.inr (e, i + 1)` of the chain of `e`, for `i < k e`. -/
+/-- The new vertex {forward_lean}`Sum.inr (e, i + 1)` of the chain of {lean}`e`, for
+{lean}`i < k e`. -/
 def subdivideInterior (e : G.edgeSet) (i : Fin (k e)) : (subdivide tail head k).vertexSet :=
   ⟨.inr (e, i + 1), .inr ⟨(e, i + 1), ⟨by dsimp only; omega, by dsimp only; omega⟩, rfl⟩⟩
 
@@ -238,8 +252,9 @@ theorem subdivideVertex_ne_subdivideInterior (v : G.vertexSet) (e : G.edgeSet) (
   intro h
   simpa using congrArg Subtype.val h
 
-/-- The vertex at the node `j` of the chain of `e` is its tail for `j = 0`, its head for
-`j = k e + 1`, and the new vertex `subdivideInterior e i` for `j = i + 1` with `i < k e`. -/
+/-- The vertex at the node {lean}`j` of the chain of {lean}`e` is its tail for $`j = 0`, its head
+for {lean}`j = k e + 1`, and the new vertex {forward_lean}`subdivideInterior e i` for $`j = i + 1`
+with $`i < k(e)`. -/
 theorem coe_eq_subdivideNode_iff (x : (subdivide tail head k).vertexSet) (e : G.edgeSet)
     (j : ℕ) :
     (x : V ⊕ (G.edgeSet × ℕ)) = subdivideNode tail head k e j ↔
@@ -297,7 +312,7 @@ theorem subdivideVertexEquiv_subdivideInterior (e : G.edgeSet) (i : Fin (k e)) :
     subdivideVertexEquiv tail head k (subdivideInterior tail head k e i) = .inr ⟨e, i⟩ := by
   rw [← Equiv.eq_symm_apply, subdivideVertexEquiv_symm_inr]
 
-/-- The `i`-th piece of the chain replacing the edge `e`. -/
+/-- The {lean}`i`-th piece of the chain replacing the edge {lean}`e`. -/
 def subdivideEdge (e : G.edgeSet) (i : Fin (k e + 1)) : (subdivide tail head k).edgeSet :=
   ⟨(e, i), Nat.lt_succ_iff.1 i.isLt⟩
 
@@ -356,8 +371,8 @@ theorem sum_subdivide_edgeSet [Fintype G.edgeSet] {M : Type*} [AddCommMonoid M]
   rw [← (subdivideEdgeEquiv tail head k).symm.sum_comp, Fintype.sum_sigma]
   simp only [subdivideEdgeEquiv_symm_apply]
 
-/-- The tail of a piece is an old vertex `v` exactly when it is the first piece of an edge with
-tail `v`. -/
+/-- The tail of a piece is an old vertex {lean}`v` exactly when it is the first piece of an edge
+with tail {lean}`v`. -/
 theorem subdivideOrientation_tail_eq_subdivideVertex_iff (a : (subdivide tail head k).edgeSet)
     (v : G.vertexSet) :
     (subdivideOrientation tail head k).tail a = subdivideVertex tail head k v ↔
@@ -371,8 +386,8 @@ theorem subdivideOrientation_tail_eq_subdivideVertex_iff (a : (subdivide tail he
     · omega
   · exact .inl
 
-/-- The head of a piece is an old vertex `v` exactly when it is the last piece of an edge with
-head `v`. -/
+/-- The head of a piece is an old vertex {lean}`v` exactly when it is the last piece of an edge with
+head {lean}`v`. -/
 theorem subdivideOrientation_head_eq_subdivideVertex_iff (a : (subdivide tail head k).edgeSet)
     (v : G.vertexSet) :
     (subdivideOrientation tail head k).head a = subdivideVertex tail head k v ↔
@@ -386,7 +401,8 @@ theorem subdivideOrientation_head_eq_subdivideVertex_iff (a : (subdivide tail he
   · rintro ⟨h, h'⟩
     exact .inr ⟨by omega, h'⟩
 
-/-- The only piece leaving the new vertex `Sum.inr (e, i + 1)` is the piece `i + 1` of `e`. -/
+/-- The only piece leaving the new vertex {forward_lean}`Sum.inr (e, i + 1)` is the piece $`i + 1`
+of {lean}`e`. -/
 theorem subdivideOrientation_tail_eq_subdivideInterior_iff (a : (subdivide tail head k).edgeSet)
     (e : G.edgeSet) (i : Fin (k e)) :
     (subdivideOrientation tail head k).tail a = subdivideInterior tail head k e i ↔
@@ -401,7 +417,8 @@ theorem subdivideOrientation_tail_eq_subdivideInterior_iff (a : (subdivide tail 
   · rintro ⟨rfl, rfl⟩
     exact ⟨by omega, by omega, rfl, rfl⟩
 
-/-- The only piece entering the new vertex `Sum.inr (e, i + 1)` is the piece `i` of `e`. -/
+/-- The only piece entering the new vertex {forward_lean}`Sum.inr (e, i + 1)` is the piece {lean}`i`
+of {lean}`e`. -/
 theorem subdivideOrientation_head_eq_subdivideInterior_iff (a : (subdivide tail head k).edgeSet)
     (e : G.edgeSet) (i : Fin (k e)) :
     (subdivideOrientation tail head k).head a = subdivideInterior tail head k e i ↔
@@ -416,7 +433,7 @@ theorem subdivideOrientation_head_eq_subdivideInterior_iff (a : (subdivide tail 
   · rintro ⟨rfl, rfl⟩
     exact ⟨by omega, by omega, rfl, rfl⟩
 
-/-- The lengths of the pieces: the piece `(e, i)` has length `piece e i`. -/
+/-- The lengths of the pieces: the piece $`(e, i)` has length $`\operatorname{piece}(e, i)`. -/
 def subdivideLength (piece : G.edgeSet → ℕ → ℚ) : (subdivide tail head k).edgeSet → ℚ :=
   fun a ↦ piece a.val.1 a.val.2
 
@@ -446,8 +463,9 @@ section Cochains
 variable (K : Type*) [Field K] (R : Type*) (tail head : G.edgeSet → G.vertexSet) (k : G.edgeSet → ℕ)
   (length : G.edgeSet → ℚ) (piece : G.edgeSet → ℕ → ℚ)
 
-/-- Extension of a cochain to the pieces, keeping the metric: the jump `c e` is spread over the
-pieces of `e` proportionally to their lengths, `c (e, i) = (piece e i / ℓ e) * c e`. -/
+/-- Extension of a cochain to the pieces, keeping the metric: the jump $`c(e)` is spread over the
+pieces of $`e` proportionally to their lengths,
+$`c(e, i) = (\operatorname{piece}(e, i) / \mathcal{l}(e)) \cdot c(e)`. -/
 noncomputable def subdivideExtend :
     (G.edgeSet → K) →ₗ[K] ((subdivide tail head k).edgeSet → K) where
   toFun c a := ((piece a.val.1 a.val.2 / length a.val.1 : ℚ) : K) * c a.val.1
@@ -483,7 +501,7 @@ theorem subdivideRestrict_apply [Semiring R]
     subdivideRestrict R tail head k c e = ∑ i, c (subdivideEdge tail head k e i) :=
   (rfl)
 
-/-- Restriction as a sum over the indices `0, …, k e` of the pieces of `e`. -/
+/-- Restriction as a sum over the indices $`0, \ldots, k e` of the pieces of {lean}`e`. -/
 theorem subdivideRestrict_apply_eq_sum_range [Semiring R]
     (c : (subdivide tail head k).edgeSet → R) (e : G.edgeSet) :
     subdivideRestrict R tail head k c e = ∑ i ∈ range (k e + 1),
@@ -492,7 +510,7 @@ theorem subdivideRestrict_apply_eq_sum_range [Semiring R]
 
 variable [CharZero K]
 
-/-- Cutting every edge into `k e + 1` equal pieces divides every jump by `k e + 1`. -/
+/-- Cutting every edge into $`k(e) + 1` equal pieces divides every jump by $`k(e) + 1`. -/
 theorem subdivideExtend_apply_of_eq_div (c : G.edgeSet → K) (a : (subdivide tail head k).edgeSet)
     (hℓ : length a.val.1 ≠ 0) :
     subdivideExtend K tail head k length (fun e _ ↦ length e / (k e + 1)) c a =
@@ -510,7 +528,8 @@ theorem subdivideRestrict_subdivideExtend
   simp only [subdivideRestrict_apply, subdivideExtend_apply, coe_subdivideEdge, ← Finset.sum_mul]
   rw [← Rat.cast_sum, ← Finset.sum_div, hsum, div_self (hℓ e), Rat.cast_one, one_mul]
 
-/-- An extended cochain carries the original current `c e / ℓ e` on every piece of `e`. -/
+/-- An extended cochain carries the original current $`c e / \mathcal{l} e` on every piece of $`e`.
+-/
 theorem subdivideExtend_apply_div (hpiece : ∀ e (i : Fin (k e + 1)), piece e i ≠ 0)
     (c : G.edgeSet → K) (a : (subdivide tail head k).edgeSet) :
     subdivideExtend K tail head k length piece c a /
@@ -524,9 +543,10 @@ theorem subdivideExtend_apply_div (hpiece : ∀ e (i : Fin (k e + 1)), piece e i
 /-! ### Exactness -/
 
 open Classical in
-/-- The potential on the subdivided graph obtained by interpolating a potential `f` linearly in
-the length along each chain: the node of the chain of `e` at distance `s` from its tail gets
-`f (tail e) - (s / ℓ e) * (f (tail e) - f (head e))`. -/
+/-- The potential on the subdivided graph obtained by interpolating a potential {lean}`f` linearly
+in the length along each chain: the node of the chain of $`e` at distance $`s` from its tail gets
+$`f(\operatorname{tail}(e)) - (s / \mathcal{l}(e)) \cdot (f(\operatorname{tail}(e)) - f(\operatorname{head}(e)))`.
+-/
 noncomputable def subdividePotential (f : G.vertexSet → K) :
     (subdivide tail head k).vertexSet → K
   | ⟨.inl v, _⟩ => if hv : v ∈ G.vertexSet then f ⟨v, hv⟩ else 0
@@ -549,7 +569,7 @@ theorem subdividePotential_subdivideInterior (f : G.vertexSet → K) (e : G.edge
   simp [subdividePotential, subdivideInterior]
 
 omit [CharZero K] in
-/-- The interpolated potential at the node `j` of the chain of `e`. -/
+/-- The interpolated potential at the node {lean}`j` of the chain of {lean}`e`. -/
 theorem subdividePotential_eq (hsum : ∀ e, ∑ i : Fin (k e + 1), piece e i = length e)
     (hℓ : ∀ e, length e ≠ 0) (f : G.vertexSet → K) (e : G.edgeSet) {j : ℕ}
     (x : (subdivide tail head k).vertexSet) (hx : (x : V ⊕ (G.edgeSet × ℕ)) =
@@ -563,7 +583,7 @@ theorem subdividePotential_eq (hsum : ∀ e, ∑ i : Fin (k e + 1), piece e i = 
     simp
   · simp
 
-/-- Extension sends the differential of `f` to the differential of its interpolation. -/
+/-- Extension sends the differential of {lean}`f` to the differential of its interpolation. -/
 theorem subdivideExtend_edgeDifferential
     (hsum : ∀ e, ∑ i : Fin (k e + 1), piece e i = length e) (hℓ : ∀ e, length e ≠ 0)
     (f : G.vertexSet → K) :
@@ -710,8 +730,8 @@ theorem subdivideCohomologyEquiv_symm_mk
 variable [Fintype G.edgeSet]
 
 omit [CharZero K] in
-/-- The divergence of a cochain on the pieces at an old vertex `v` sees only the first pieces of
-the edges leaving `v` and the last pieces of the edges entering `v`. -/
+/-- The divergence of a cochain on the pieces at an old vertex {lean}`v` sees only the first pieces
+of the edges leaving {lean}`v` and the last pieces of the edges entering {lean}`v`. -/
 theorem edgeDivergence_subdivide_subdivideVertex [DecidableEq G.vertexSet]
     (c : (subdivide tail head k).edgeSet → K) (v : G.vertexSet) :
     edgeDivergence K (subdivideOrientation tail head k).tail
@@ -734,8 +754,8 @@ theorem edgeDivergence_subdivide_subdivideVertex [DecidableEq G.vertexSet]
     simp
 
 omit [CharZero K] in
-/-- The divergence of a cochain on the pieces at the new vertex `Sum.inr (e, i + 1)` is the
-current on the next piece minus the current on the previous one. -/
+/-- The divergence of a cochain on the pieces at the new vertex {forward_lean}`Sum.inr (e, i + 1)`
+is the current on the next piece minus the current on the previous one. -/
 theorem edgeDivergence_subdivide_subdivideInterior (c : (subdivide tail head k).edgeSet → K)
     (e : G.edgeSet) (i : Fin (k e)) :
     edgeDivergence K (subdivideOrientation tail head k).tail

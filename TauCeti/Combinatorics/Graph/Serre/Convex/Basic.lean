@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Tree
 
+set_option doc.verso true
+
 /-!
 # Convex sets of vertices
 
@@ -21,11 +23,11 @@ a path.
 In a tree, a union of convex sets with a common vertex is convex, and a dart between two convex
 sets with a common vertex has both endpoints in one of them: subtrees through a common vertex
 glue to a subtree, without creating new edges. Here the edges of the subgraph on a set of vertices
-are its induced darts, `SerreGraph.inducedDarts`.
+are its induced darts, {name (full := TauCeti.SerreGraph.inducedDarts)}`SerreGraph.inducedDarts`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.1.
 -/
 
 public section
@@ -62,8 +64,9 @@ theorem IsConvex.tgt_mem {S : Set Γ.V} (hS : Γ.IsConvex S) {a b : Γ.V} (ha : 
     simpa only [Path.darts_reverse, List.mem_map, List.mem_reverse] using ⟨e, he, rfl⟩
   simpa only [src_rev] using hS.src_mem hb ha hp' he'
 
-/-- A reduced path ending at a vertex `b` of a convex set `C`, whose last dart starts outside `C`,
-can be continued by any reduced path from `b` to a vertex of `C` without backtracking. -/
+/-- A reduced path ending at a vertex {lean}`b` of a convex set {lean}`C`, whose last dart starts
+outside {lean}`C`, can be continued by any reduced path from {lean}`b` to a vertex of {lean}`C`
+without backtracking. -/
 theorem IsConvex.isReduced_comp {C : Set Γ.V} (hC : Γ.IsConvex C) {a b c : Γ.V}
     (hb : b ∈ C) (hc : c ∈ C) {p : Γ.Path a b} (hp : Path.IsReduced Γ p)
     (hpC : ∀ e ∈ (Path.darts Γ p).getLast?, Γ.src e ∉ C) {q : Γ.Path b c}
@@ -75,8 +78,8 @@ theorem IsConvex.isReduced_comp {C : Set Γ.V} (hC : Γ.IsConvex C) {a b c : Γ.
   rw [hfe, tgt_rev] at hfC
   exact hpC e he hfC
 
-/-- Two reduced paths from a vertex outside a convex set `C` to vertices of `C` start with the same
-dart. -/
+/-- Two reduced paths from a vertex outside a convex set {lean}`C` to vertices of {lean}`C` start
+with the same dart. -/
 theorem IsConvex.head?_darts_eq {C : Set Γ.V} (hC : Γ.IsConvex C) {v m x : Γ.V} (hv : v ∉ C)
     (hm : m ∈ C) (hx : x ∈ C) {p : Γ.Path v m} {q : Γ.Path v x} (hp : Path.IsReduced Γ p)
     (hq : Path.IsReduced Γ q) : (Path.darts Γ p).head? = (Path.darts Γ q).head? := by

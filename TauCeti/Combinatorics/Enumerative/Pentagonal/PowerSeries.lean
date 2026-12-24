@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal pentagonal series
@@ -15,9 +18,9 @@ by coefficient ring maps.
 
 ## Main results
 
-* `PowerSeries.map_pentagonalSeries`: coefficient ring maps preserve the pentagonal series.
-* `PowerSeries.constantCoeff_pentagonalSeries`: the constant coefficient is one.
-* `PowerSeries.coeff_one_pentagonalSeries`: the linear coefficient is minus one.
+* {forward}`PowerSeries.map_pentagonalSeries`: coefficient ring maps preserve the pentagonal series.
+* {forward}`PowerSeries.constantCoeff_pentagonalSeries`: the constant coefficient is one.
+* {forward}`PowerSeries.coeff_one_pentagonalSeries`: the linear coefficient is minus one.
 -/
 
 public section

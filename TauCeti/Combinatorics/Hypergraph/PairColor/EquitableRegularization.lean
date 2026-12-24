@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Combinatorics.Hypergraph.PairColor.SeededRegularization
 import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An equitable regularity lemma for pair-color systems
 
-Let `S` be a pair-color system with a finite palette on a finite vertex type `V`. For `ε > 0` and
-`l ≤ |V|`, there is an equipartition of the vertices into at least `l` and at most
-`equitablePairColorRegularityBound ε l` parts such that the ordered pairs `(A, B)` of distinct
-parts that are not `ε`-regular for `S` cover at most `ε |V|²` ordered pairs of vertices
-(`TauCeti.PairColorSystem.exists_equipartition_sum_irregularPairs_le`). The bound depends only on
-`ε` and `l`. Regularity is coordinatewise, `TauCeti.PairColorSystem.IsRegularPair`, and colors
-need not be symmetric. This is the equitable form of
-`TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`, in the shape of Mathlib's
-`szemeredi_regularity`. A regular lower skeleton over cells of equal size is what the
-counting lemmas for colored three-graphs need, since equal cells make the repeated-cell
-placements negligible.
+Let $`S` be a pair-color system with a finite palette on a finite vertex type $`V`. For
+$`\varepsilon > 0` and $`l \le |V|`, there is an equipartition of the vertices into at least $`l`
+and at most {forward_lean (ns := TauCeti.PairColorSystem)}`equitablePairColorRegularityBound ε l`
+parts such that the ordered pairs $`(A, B)` of distinct parts that are not $`\varepsilon`-regular
+for $`S` cover at most $`\varepsilon |V|^2` ordered pairs of vertices
+({forward}`TauCeti.PairColorSystem.exists_equipartition_sum_irregularPairs_le`). The bound depends
+only on $`\varepsilon` and $`l`. Regularity is coordinatewise,
+{name}`TauCeti.PairColorSystem.IsRegularPair`, and colors need not be symmetric. This is the
+equitable form of {name}`TauCeti.PairColorSystem.exists_refinement_sum_irregularPairs_le`, in the
+shape of Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma")}`szemeredi_regularity`. A
+regular lower skeleton over cells of equal size is what the counting lemmas for colored three-graphs
+need, since equal cells make the repeated-cell placements negligible.
 
-The result follows from seed-preserving equitable regularity by choosing an initial
-equipartition into `max l 1` parts. The empty host uses the singleton partition as its seed.
+The result follows from seed-preserving equitable regularity by choosing an initial equipartition
+into {forward_lean}`max l 1` parts. The empty host uses the singleton partition as its seed.
 Refinement can only increase the number of parts.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.exists_equipartition_sum_irregularPairs_le`: the equitable regularity
-  lemma.
+* {forward}`TauCeti.PairColorSystem.exists_equipartition_sum_irregularPairs_le`: the equitable
+  regularity lemma.
 
 ## References
 
-* E. Szemerédi, *Regular partitions of graphs* (1978).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* E. Szemerédi, _Regular partitions of graphs_ (1978).
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), where equitable vertex partitions with regular pair
   partitions underlie the regularity lemma for three-uniform hypergraphs.
-* Y. Dillies and B. Mehta, *Formalising Szemerédi's Regularity Lemma in Lean*, ITP 2022: the
-  statement shape and the use of `Finpartition.equitabilise` follow Mathlib's
-  `szemeredi_regularity`.
+* Y. Dillies and B. Mehta, _Formalising Szemerédi's Regularity Lemma in Lean_, ITP 2022: the
+  statement shape and the use of {name}`Finpartition.equitabilise` follow Mathlib's
+  {name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma")}`szemeredi_regularity`.
 -/
 
 public section
@@ -51,10 +56,11 @@ namespace TauCeti.PairColorSystem
 
 variable {κ V : Type*} [Fintype V] [DecidableEq V] (S : PairColorSystem κ V)
 
-/-- **Equitable regularity lemma for pair-color systems.** For `ε > 0` and `l ≤ |V|`, there is an
-equipartition of the vertices into at least `l` and at most `equitablePairColorRegularityBound ε l`
-parts such that the ordered pairs `(A, B)` of distinct parts that are not `ε`-regular for `S`
-cover at most `ε |V|²` ordered pairs of vertices. The bound depends only on `ε` and `l`. -/
+/-- *Equitable regularity lemma for pair-color systems.* For $`\varepsilon > 0` and $`l \le |V|`,
+there is an equipartition of the vertices into at least {lean}`l` and at most
+{lean}`equitablePairColorRegularityBound ε l` parts such that the ordered pairs $`(A, B)` of
+distinct parts that are not {lean}`ε`-regular for {lean}`S` cover at most $`\varepsilon |V|^2`
+ordered pairs of vertices. The bound depends only on {lean}`ε` and {lean}`l`. -/
 theorem exists_equipartition_sum_irregularPairs_le [Finite κ] {ε : ℝ} (hε : 0 < ε) {l : ℕ}
     (hl : l ≤ Fintype.card V) :
     ∃ P : Finpartition (univ : Finset V), P.IsEquipartition ∧ l ≤ #P.parts ∧

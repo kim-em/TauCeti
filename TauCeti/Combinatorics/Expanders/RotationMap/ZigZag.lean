@@ -10,54 +10,62 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.Combinatorics.Expanders.RotationMap.Spectral
 
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zig-zag product of rotation maps
 
-Let `R : V × P → V × P` be a rotation map whose ports `P` are the vertices of a second rotation
-map `S : P × Q → P × Q`. The zig-zag product `TauCeti.zigZag R S` is a rotation map on the
-vertices `V × P`, one cloud `{v} × P` for each vertex `v` of `R`, with ports `Q × Q`. Along the
-port `(i, j)` it takes a step of `S` inside the cloud along `i`, the step of `R` between clouds
-determined by the current position in the cloud, and a second step of `S` inside the new cloud
-along `j`; the two arrival ports inside the clouds are returned in reverse order. It is
-involutive when `R` and `S` are (`TauCeti.zigZag_involutive`).
+Let $`R : V \times P \to V \times P` be a rotation map whose ports $`P` are the vertices of a second
+rotation map $`S : P \times Q \to P \times Q`. The zig-zag product
+{forward_lean}`TauCeti.zigZag R S` is a rotation map on the vertices $`V \times P`, one cloud
+$`\{v\} \times P` for each vertex $`v` of $`R`, with ports $`Q \times Q`. Along the port $`(i, j)`
+it takes a step of $`S` inside the cloud along $`i`, the step of $`R` between clouds determined by
+the current position in the cloud, and a second step of $`S` inside the new cloud along $`j`; the
+two arrival ports inside the clouds are returned in reverse order. It is involutive when $`R` and
+$`S` are ({forward}`TauCeti.zigZag_involutive`).
 
-Its normalized adjacency matrix factors as `B A B`, where `B = 1 ⊗ₖ normAdj S` acts by
-`normAdj S` inside each cloud (`TauCeti.one_kronecker_normAdj_mulVec`) and `A` is the permutation
-matrix of `R` on `V × P` (`Equiv.Perm.normAdj_zigZag`). This factorization is the starting point
-of the Reingold–Vadhan–Wigderson analysis of the spectral parameter of the product.
+Its normalized adjacency matrix factors as $`B A B`, where
+$`B = 1 \otimes_k \operatorname{normAdj}(S)` acts by $`\operatorname{normAdj}(S)` inside each cloud
+({forward}`TauCeti.one_kronecker_normAdj_mulVec`) and $`A` is the permutation matrix of $`R` on
+$`V \times P` ({forward}`Equiv.Perm.normAdj_zigZag`). This factorization is the starting point of
+the Reingold–Vadhan–Wigderson analysis of the spectral parameter of the product.
 
-The function `TauCeti.zigZagBound`,
-`f(a, b) = (1 - b²) a / 2 + √((1 - b²)² a² + 4 b²) / 2`, is the bound of the zig-zag theorem
-for the spectral parameter of `zigZag R S` in terms of `a = λ(R)` and `b = λ(S)`. We record that
-it is the larger root of `x² = (1 - b²) a x + b²` (`TauCeti.zigZagBound_sq` and
-`TauCeti.le_zigZagBound_of_sq_le`), its monotonicity in both variables, its values on the
-boundary of the unit square, and the two simpler bounds `f(a, b) ≤ a + b` and
-`f(a, b) ≤ 1 - (1 - b²)(1 - a)/2`.
+The function {forward}`TauCeti.zigZagBound`,
+$`f(a, b) = (1 - b^2) a / 2 + \sqrt{(1 - b^2)^2 a^2 + 4 b^2} / 2`, is the bound of the zig-zag
+theorem for the spectral parameter of {forward_lean (ns := TauCeti)}`zigZag R S` in terms of
+$`a = \lambda(R)` and $`b = \lambda(S)`. We record that it is the larger root of
+$`x^2 = (1 - b^2) a x + b^2` ({forward}`TauCeti.zigZagBound_sq` and
+{forward}`TauCeti.le_zigZagBound_of_sq_le`), its monotonicity in both variables, its values on the
+boundary of the unit square, and the two simpler bounds $`f(a, b) \le a + b` and
+$`f(a, b) \le 1 - (1 - b^2)(1 - a)/2`.
 
-The zig-zag theorem `TauCeti.secondEigenvalue_zigZag_le` states that for involutive `R` and `S`
-the spectral parameter of `zigZag R S` is at most `f(λ(R), λ(S))`. With the bounds on `f` it
-gives `λ(zigZag R S) ≤ λ(R) + λ(S)` (`TauCeti.secondEigenvalue_zigZag_le_add`),
-`λ(zigZag R S) ≤ 1 - (1 - λ(S)²)(1 - λ(R))/2` (`TauCeti.secondEigenvalue_zigZag_le_one_sub`),
-and hence that the product of two graphs with `λ < 1` has `λ < 1`
-(`TauCeti.secondEigenvalue_zigZag_lt_one`).
+The zig-zag theorem {forward}`TauCeti.secondEigenvalue_zigZag_le` states that for involutive $`R`
+and $`S` the spectral parameter of {forward_lean (ns := TauCeti)}`zigZag R S` is at most
+$`f(\lambda(R), \lambda(S))`. With the bounds on $`f` it gives
+$`\lambda(\operatorname{zigZag}(R, S)) \le \lambda(R) + \lambda(S)`
+({forward}`TauCeti.secondEigenvalue_zigZag_le_add`),
+$`\lambda(\operatorname{zigZag}(R, S)) \le 1 - (1 - \lambda(S)^2)(1 - \lambda(R))/2`
+({forward}`TauCeti.secondEigenvalue_zigZag_le_one_sub`), and hence that the product of two graphs
+with $`\lambda < 1` has $`\lambda < 1` ({forward}`TauCeti.secondEigenvalue_zigZag_lt_one`).
 
 ## Implementation notes
 
-The proof of the zig-zag theorem follows Reingold–Vadhan–Wigderson, §4. For `α` of coordinate
-sum zero, the quadratic form of `B A B` at `α` is that of the involution `R` at
-`y = B α = u + z`, where `u` is the average of `α` over each cloud, on which `R` acts through
-`normAdj R`, and `z` is `B` applied to the remainder, which `B` shrinks by `λ(S)`. Instead of
-their optimization over angles, two Cauchy–Schwarz inequalities for the eigenspace projections
-`x ↦ x ± x ∘ R` are combined with explicit weights, which reduces the bound to the quadratic
-equation satisfied by `f`.
+The proof of the zig-zag theorem follows Reingold–Vadhan–Wigderson, §4. For $`\alpha` of coordinate
+sum zero, the quadratic form of $`B A B` at $`\alpha` is that of the involution $`R` at
+$`y = B \alpha = u + z`, where $`u` is the average of $`\alpha` over each cloud, on which $`R` acts
+through $`\operatorname{normAdj}(R)`, and $`z` is $`B` applied to the remainder, which $`B` shrinks
+by $`\lambda(S)`. Instead of their optimization over angles, two Cauchy–Schwarz inequalities for the
+eigenspace projections $`x \mapsto x \pm x \circ R` are combined with explicit weights, which
+reduces the bound to the quadratic equation satisfied by $`f`.
 
 ## References
 
 * O. Reingold, S. Vadhan and A. Wigderson, *Entropy waves, the zig-zag graph product, and new
   constant-degree expanders*, Annals of Mathematics 155 (2002), Definition 3.1, §4.1 and
   Theorem 4.3. [arXiv:math/0406038](https://arxiv.org/abs/math/0406038)
-* S. Hoory, N. Linial and A. Wigderson, *Expander graphs and their applications*, Bulletin of the
+* S. Hoory, N. Linial and A. Wigderson, _Expander graphs and their applications_, Bulletin of the
   American Mathematical Society 43 (2006), Definition 9.3 and Theorem 9.1.
 -/
 
@@ -69,10 +77,11 @@ namespace TauCeti
 
 variable {V P Q : Type*}
 
-/-- The zig-zag product of `R` (vertices `V`, ports `P`) and `S` (vertices `P`, ports `Q`).
-From `(v, k)` along the port `(i, j)`: step from `k` along `i` by `S` to `k'` with arrival
-port `i'`, move by `R` from `(v, k')` to `(w, ℓ')`, then step from `ℓ'` along `j` by `S` to `ℓ`
-with arrival port `j'`; the result is `((w, ℓ), (j', i'))`. -/
+/-- The zig-zag product of {lean}`R` (vertices {lean}`V`, ports {lean}`P`) and {lean}`S` (vertices
+{lean}`P`, ports {lean}`Q`). From $`(v, k)` along the port $`(i, j)`: step from $`k` along $`i` by
+{lean}`S` to $`k'` with arrival port $`i'`, move by {lean}`R` from $`(v, k')` to
+$`(w, \mathcal{l}')`, then step from $`\mathcal{l}'` along $`j` by {lean}`S` to $`\mathcal{l}` with
+arrival port $`j'`; the result is $`((w, \mathcal{l}), (j', i'))`. -/
 def zigZag (R : V × P → V × P) (S : P × Q → P × Q) :
     (V × P) × (Q × Q) → (V × P) × (Q × Q) :=
   fun x ↦
@@ -81,8 +90,9 @@ def zigZag (R : V × P → V × P) (S : P × Q → P × Q) :
     let c := S (b.2, x.2.2)
     ((b.1, c.1), (c.2, a.2))
 
-/-- The zig-zag product takes a step of `S` along `i`, a step of `R`, and a step of `S`
-along `j`, and returns the arrival ports of the two steps of `S` in reverse order. -/
+/-- The zig-zag product takes a step of {lean}`S` along {lean}`i`, a step of {lean}`R`, and a step
+of {lean}`S` along {lean}`j`, and returns the arrival ports of the two steps of {lean}`S` in reverse
+order. -/
 @[simp] theorem zigZag_apply (R : V × P → V × P) (S : P × Q → P × Q) (v : V) (k : P)
     (i j : Q) :
     zigZag R S ((v, k), (i, j)) =
@@ -99,25 +109,25 @@ theorem zigZag_involutive {R : V × P → V × P} {S : P × Q → P × Q}
   rintro ⟨⟨v, k⟩, i, j⟩
   simp only [zigZag_apply, Prod.mk.eta, hR _, hS _]
 
-/-- The function `f(a, b) = (1 - b²) a / 2 + √((1 - b²)² a² + 4 b²) / 2` of the zig-zag
-theorem, which bounds the spectral parameter of `zigZag R S` in terms of `a = λ(R)` and
-`b = λ(S)`. -/
+/-- The function $`f(a, b) = (1 - b^2) a / 2 + \sqrt{(1 - b^2)^2 a^2 + 4 b^2} / 2` of the zig-zag
+theorem, which bounds the spectral parameter of {forward_lean}`zigZag R S` in terms of
+$`a = \lambda(R)` and $`b = \lambda(S)`. -/
 noncomputable def zigZagBound (a b : ℝ) : ℝ :=
   (1 - b ^ 2) * a / 2 + √((1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2) / 2
 
-/-- The defining formula of `zigZagBound`. -/
+/-- The defining formula of {name}`zigZagBound`. -/
 theorem zigZagBound_def (a b : ℝ) :
     zigZagBound a b = (1 - b ^ 2) * a / 2 + √((1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2) / 2 := (rfl)
 
-/-- The value `zigZagBound a b` is a root of `x² = (1 - b²) a x + b²`. -/
+/-- The value {lean}`zigZagBound a b` is a root of $`x^2 = (1 - b^2) a x + b^2`. -/
 theorem zigZagBound_sq (a b : ℝ) :
     zigZagBound a b ^ 2 = (1 - b ^ 2) * a * zigZagBound a b + b ^ 2 := by
   have h := Real.sq_sqrt (by positivity : 0 ≤ (1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2)
   rw [zigZagBound_def]
   linear_combination h / 4
 
-/-- Every real `x` with `x² ≤ (1 - b²) a x + b²` is at most `zigZagBound a b`, which is the
-larger root of the corresponding quadratic equation. -/
+/-- Every real {lean}`x` with $`x^2 \le (1 - b^2) a x + b^2` is at most {lean}`zigZagBound a b`,
+which is the larger root of the corresponding quadratic equation. -/
 theorem le_zigZagBound_of_sq_le {a b x : ℝ} (h : x ^ 2 ≤ (1 - b ^ 2) * a * x + b ^ 2) :
     x ≤ zigZagBound a b := by
   have hsq : (2 * x - (1 - b ^ 2) * a) ^ 2 ≤ (1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2 := by
@@ -126,14 +136,14 @@ theorem le_zigZagBound_of_sq_le {a b x : ℝ} (h : x ^ 2 ≤ (1 - b ^ 2) * a * x
   rw [zigZagBound_def]
   linarith
 
-/-- The value `zigZagBound a b` is nonnegative for all real `a` and `b`. -/
+/-- The value {lean}`zigZagBound a b` is nonnegative for all real {lean}`a` and {lean}`b`. -/
 theorem zigZagBound_nonneg (a b : ℝ) : 0 ≤ zigZagBound a b := by
   have h : |(1 - b ^ 2) * a| ≤ √((1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2) :=
     Real.abs_le_sqrt (by nlinarith [sq_nonneg b])
   rw [zigZagBound_def]
   linarith [neg_abs_le ((1 - b ^ 2) * a)]
 
-/-- For `|b| ≤ 1`, the value `zigZagBound a b` is monotone in `a`. -/
+/-- For $`|b| \le 1`, the value {lean}`zigZagBound a b` is monotone in {lean}`a`. -/
 theorem zigZagBound_monotone_left {b : ℝ} (hb : |b| ≤ 1) : Monotone fun a ↦ zigZagBound a b := by
   intro a a' haa'
   have hc : 0 ≤ 1 - b ^ 2 := sub_nonneg.mpr (sq_le_one_iff_abs_le_one b |>.mpr hb)
@@ -144,7 +154,8 @@ theorem zigZagBound_monotone_left {b : ℝ} (hb : |b| ≤ 1) : Monotone fun a �
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left haa' hc) hf
   linarith
 
-/-- For `|a| ≤ 1`, `zigZagBound a b ≤ 1 - (1 - b²)(1 - a)/2`; no condition on `b` is needed. -/
+/-- For $`|a| \le 1`, $`\operatorname{zigZagBound}(a, b) \le 1 - (1 - b^2)(1 - a)/2`; no condition
+on {lean}`b` is needed. -/
 theorem zigZagBound_le_one_sub {a : ℝ} (b : ℝ) (ha : |a| ≤ 1) :
     zigZagBound a b ≤ 1 - (1 - b ^ 2) * (1 - a) / 2 := by
   have ha2 : a ^ 2 ≤ 1 := sq_le_one_iff_abs_le_one a |>.mpr ha
@@ -154,14 +165,14 @@ theorem zigZagBound_le_one_sub {a : ℝ} (b : ℝ) (ha : |a| ≤ 1) :
   rw [zigZagBound_def]
   linarith
 
-/-- For `|a| ≤ 1` and `|b| ≤ 1`, `zigZagBound a b ≤ 1`. -/
+/-- For $`|a| \le 1` and $`|b| \le 1`, {lean}`zigZagBound a b ≤ 1`. -/
 theorem zigZagBound_le_one {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) : zigZagBound a b ≤ 1 := by
   have hc : 0 ≤ 1 - b ^ 2 := sub_nonneg.mpr (sq_le_one_iff_abs_le_one b |>.mpr hb)
   have h1a : 0 ≤ 1 - a := sub_nonneg.mpr (abs_le.mp ha).2
   have := zigZagBound_le_one_sub b ha
   nlinarith [mul_nonneg hc h1a]
 
-/-- For `|a| ≤ 1`, the value `zigZagBound a b` is monotone in `b` on `[0, 1]`. -/
+/-- For $`|a| \le 1`, the value {lean}`zigZagBound a b` is monotone in {lean}`b` on $`[0, 1]`. -/
 theorem zigZagBound_monotoneOn_right {a : ℝ} (ha : |a| ≤ 1) :
     MonotoneOn (zigZagBound a) (Set.Icc 0 1) := by
   rintro b ⟨hb0, hb1⟩ b' - hbb'
@@ -174,7 +185,7 @@ theorem zigZagBound_monotoneOn_right {a : ℝ} (ha : |a| ≤ 1) :
   rw [zigZagBound_sq]
   nlinarith [mul_nonneg (sub_nonneg.mpr hsq) (sub_nonneg.mpr hax)]
 
-/-- For nonnegative `a` and `b`, `zigZagBound a b ≤ a + b`. -/
+/-- For nonnegative {lean}`a` and {lean}`b`, {lean}`zigZagBound a b ≤ a + b`. -/
 theorem zigZagBound_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : zigZagBound a b ≤ a + b := by
   have h : √((1 - b ^ 2) ^ 2 * a ^ 2 + 4 * b ^ 2) ≤ (1 + b ^ 2) * a + 2 * b := by
     rw [Real.sqrt_le_left (by positivity)]
@@ -183,12 +194,12 @@ theorem zigZagBound_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : zigZagBou
   rw [zigZagBound_def]
   linarith
 
-/-- For `b = 0` and `a ≥ 0`, the bound is `a`. -/
+/-- For $`b = 0` and $`a \ge 0`, the bound is {lean}`a`. -/
 @[simp] theorem zigZagBound_zero_right {a : ℝ} (ha : 0 ≤ a) : zigZagBound a 0 = a := by
   rw [zigZagBound_def]
   simp [Real.sqrt_sq ha]
 
-/-- For `a = 0`, the bound is `|b|`. -/
+/-- For $`a = 0`, the bound is $`|b|`. -/
 @[simp] theorem zigZagBound_zero_left (b : ℝ) : zigZagBound 0 b = |b| := by
   have h : √(4 * b ^ 2) = 2 * |b| := by
     rw [show (4 : ℝ) * b ^ 2 = (2 * |b|) ^ 2 by rw [mul_pow, sq_abs]; norm_num,
@@ -196,7 +207,7 @@ theorem zigZagBound_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : zigZagBou
   rw [zigZagBound_def]
   simp [h]
 
-/-- For `a = 1`, the bound is `1`. -/
+/-- For $`a = 1`, the bound is $`1`. -/
 @[simp] theorem zigZagBound_one_left (b : ℝ) : zigZagBound 1 b = 1 := by
   have h : √((1 - b ^ 2) ^ 2 * 1 ^ 2 + 4 * b ^ 2) = 1 + b ^ 2 := by
     rw [show (1 - b ^ 2) ^ 2 * 1 ^ 2 + 4 * b ^ 2 = (1 + b ^ 2) ^ 2 by ring,
@@ -204,7 +215,7 @@ theorem zigZagBound_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : zigZagBou
   rw [zigZagBound_def, h]
   ring
 
-/-- For `b = 1`, the bound is `1`. -/
+/-- For $`b = 1`, the bound is $`1`. -/
 @[simp] theorem zigZagBound_one_right (a : ℝ) : zigZagBound a 1 = 1 := by
   have h : √((1 - 1 ^ 2) ^ 2 * a ^ 2 + 4 * 1 ^ 2) = 2 := by
     rw [show (1 - 1 ^ 2 : ℝ) ^ 2 * a ^ 2 + 4 * 1 ^ 2 = 2 ^ 2 by ring,
@@ -212,8 +223,9 @@ theorem zigZagBound_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : zigZagBou
   rw [zigZagBound_def, h]
   ring
 
-/-- The matrix `1 ⊗ₖ normAdj S` acts by `normAdj S` inside each cloud `{v} × P`: it averages
-a function over the `S`-neighbours of the position in the cloud. -/
+/-- The matrix {lean}`(1 : Matrix V V ℝ) ⊗ₖ normAdj S` acts by {lean}`normAdj S` inside each cloud
+$`\{v\} \times P`: it averages a function over the {lean}`S`-neighbours of the position in the
+cloud. -/
 theorem one_kronecker_normAdj_mulVec [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P]
     [Fintype Q] (S : P × Q → P × Q) (h : V × P → ℝ) :
     ((1 : Matrix V V ℝ) ⊗ₖ normAdj S) *ᵥ h =
@@ -226,7 +238,8 @@ theorem one_kronecker_normAdj_mulVec [Fintype V] [DecidableEq V] [Fintype P] [De
   simp only [Matrix.kroneckerMap_apply, Matrix.one_apply_eq, one_mul, normAdj_apply,
     div_eq_inv_mul, mul_assoc, ← Finset.mul_sum, hS]
 
-/-- On the cloud `{v} × P`, the matrix `1 ⊗ₖ normAdj S` acts as `normAdj S`. -/
+/-- On the cloud $`\{v\} \times P`, the matrix {lean}`(1 : Matrix V V ℝ) ⊗ₖ normAdj S` acts as
+{lean}`normAdj S`. -/
 theorem one_kronecker_normAdj_mulVec_apply [Fintype V] [DecidableEq V] [Fintype P]
     [DecidableEq P] [Fintype Q] (S : P × Q → P × Q) (h : V × P → ℝ) (v : V) (k : P) :
     (((1 : Matrix V V ℝ) ⊗ₖ normAdj S) *ᵥ h) (v, k) = (normAdj S *ᵥ fun k' ↦ h (v, k')) k := by
@@ -239,10 +252,11 @@ namespace Equiv.Perm
 
 variable {V P Q : Type*} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] [Fintype Q]
 
-/-- The normalized adjacency matrix of the zig-zag product of a permutation `R` of `V × P`
-with any `S : P × Q → P × Q` is `B A B`, where `B = 1 ⊗ₖ normAdj S` acts by `normAdj S`
-inside each cloud `{v} × P` and `A` is the permutation matrix of `R`
-(Reingold–Vadhan–Wigderson, §4.1). Neither involutivity nor nonempty ports is needed. -/
+/-- The normalized adjacency matrix of the zig-zag product of a permutation {lean}`R` of
+$`V \times P` with any $`S : P \times Q \to P \times Q` is $`B A B`, where
+$`B = 1 \otimes_k \operatorname{normAdj}(S)` acts by $`\operatorname{normAdj}(S)` inside each cloud
+$`\{v\} \times P` and $`A` is the permutation matrix of {lean}`R` (Reingold–Vadhan–Wigderson, §4.1).
+Neither involutivity nor nonempty ports is needed. -/
 theorem normAdj_zigZag (R : Equiv.Perm (V × P)) (S : P × Q → P × Q) :
     TauCeti.normAdj (TauCeti.zigZag R S) =
       ((1 : Matrix V V ℝ) ⊗ₖ TauCeti.normAdj S) * R.permMatrix ℝ *
@@ -261,8 +275,8 @@ end Equiv.Perm
 
 namespace TauCeti
 
-/-- The case `b > 0` of `add_two_mul_add_le_zigZagBound`, where the constraint `p ≤ 1` is not
-needed. -/
+/-- The case $`b > 0` of {forward}`TauCeti.add_two_mul_add_le_zigZagBound`, where the constraint
+$`p \le 1` is not needed. -/
 private theorem add_two_mul_add_le_zigZagBound_of_pos {p u z w t a b : ℝ} (ha : 0 ≤ a)
     (ha1 : a ≤ 1) (hb0 : 0 < b) (hb1 : b ≤ 1) (hu : u ≤ a * p) (hpu : 0 ≤ p + u)
     (hpu' : 0 ≤ p - u) (hzw : 0 ≤ z + w) (hzw' : 0 ≤ z - w) (hz : z ≤ b ^ 2 * (1 - p))
@@ -314,10 +328,11 @@ private theorem add_two_mul_add_le_zigZagBound_of_pos {p u z w t a b : ℝ} (ha 
   have hz' := mul_le_mul_of_nonneg_left hz (by positivity : 0 ≤ ν₁ + ν₂)
   linear_combination e₁ + e₂ + hu' + hz' - 2 * t * hθ - w * hν₁ + (1 - p) * hν₂ + p * hμ
 
-/-- The scalar core of the zig-zag theorem. For orthogonal vectors `x`, `y` and an isometric
-involution `σ`, the numbers `p = ‖x‖²`, `u = ⟨x, σx⟩`, `z = ‖y‖²`, `w = ⟨y, σy⟩` and
-`t = ⟨x, σy⟩` satisfy the hypotheses below when `|⟨x, σx⟩| ≤ a ‖x‖²` and
-`‖y‖² ≤ b² (1 - ‖x‖²)`; the conclusion bounds `⟨x + y, σ(x + y)⟩ = u + 2t + w`. -/
+/-- The scalar core of the zig-zag theorem. For orthogonal vectors $`x`, $`y` and an isometric
+involution $`\sigma`, the numbers $`p = \|x\|^2`, $`u = \langle x, \sigma x\rangle`, $`z = \|y\|^2`,
+$`w = \langle y, \sigma y\rangle` and $`t = \langle x, \sigma y\rangle` satisfy the hypotheses below
+when $`|\langle x, \sigma x\rangle| \le a \|x\|^2` and $`\|y\|^2 \le b^2 (1 - \|x\|^2)`; the
+conclusion bounds $`\langle x + y, \sigma(x + y)\rangle = u + 2t + w`. -/
 private theorem add_two_mul_add_le_zigZagBound {p u z w t a b : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1)
     (hb : 0 ≤ b) (hb1 : b ≤ 1) (hp1 : p ≤ 1) (hu : u ≤ a * p)
     (hpu : 0 ≤ p + u) (hpu' : 0 ≤ p - u) (hzw : 0 ≤ z + w) (hzw' : 0 ≤ z - w)
@@ -332,9 +347,10 @@ private theorem add_two_mul_add_le_zigZagBound {p u z w t a b : ℝ} (ha : 0 ≤
     nlinarith
   exact add_two_mul_add_le_zigZagBound_of_pos ha ha1 hb0 hb1 hu hpu hpu' hzw hzw' hz h₁ h₂
 
-/-- The abstract zig-zag estimate (Reingold–Vadhan–Wigderson, §4.2): for an involution `σ` and
-orthogonal `u`, `z` with `|⟨u, σu⟩| ≤ a ‖u‖²`, `‖u‖² ≤ 1` and `‖z‖² ≤ b² (1 - ‖u‖²)`, the
-quadratic form of `σ` at `u + z` is at most `zigZagBound a b` in absolute value. -/
+/-- The abstract zig-zag estimate (Reingold–Vadhan–Wigderson, §4.2): for an involution {lean}`σ` and
+orthogonal {lean}`u`, {lean}`z` with $`|\langle u, \sigma u\rangle| \le a \|u\|^2`, $`\|u\|^2 \le 1`
+and $`\|z\|^2 \le b^2 (1 - \|u\|^2)`, the quadratic form of {lean}`σ` at $`u + z` is at most
+{lean}`zigZagBound a b` in absolute value. -/
 private theorem abs_dotProduct_comp_le_zigZagBound {X : Type*} [Fintype X] {σ : X → X}
     (hσ : Function.Involutive σ) {u z : X → ℝ} {a b : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1)
     (hb : 0 ≤ b) (hb1 : b ≤ 1) (huz : u ⬝ᵥ z = 0) (hu : |u ⬝ᵥ (u ∘ σ)| ≤ a * (u ⬝ᵥ u))
@@ -388,7 +404,7 @@ private theorem abs_dotProduct_comp_le_zigZagBound {X : Type*} [Fintype X] {σ :
 variable {V P Q : Type*} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] [Fintype Q]
 
 /-- The quadratic form of the zig-zag product of two involutions is the quadratic form of the
-permutation `R` at `y = (1 ⊗ₖ normAdj S) *ᵥ α`. -/
+permutation {lean}`R` at $`y =` {lean}`((1 : Matrix V V ℝ) ⊗ₖ normAdj S) *ᵥ α`. -/
 private theorem dotProduct_normAdj_zigZag_mulVec {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) (α : V × P → ℝ) :
     α ⬝ᵥ (normAdj (zigZag R S) *ᵥ α) =
@@ -402,8 +418,8 @@ private theorem dotProduct_normAdj_zigZag_mulVec {R : V × P → V × P} {S : P 
     ← Matrix.mulVec_transpose, hB, Matrix.permMatrix_mulVec, Function.Involutive.coe_toPerm]
 
 omit [DecidableEq P] in
-/-- On a function constant on the clouds `{v} × P` with values `γ v` of sum zero, the quadratic
-form of `R` is bounded by `secondEigenvalue R`. -/
+/-- On a function constant on the clouds $`\{v\} \times P` with values $`\gamma v` of sum zero, the
+quadratic form of {lean}`R` is bounded by {lean}`secondEigenvalue R`. -/
 private theorem abs_dotProduct_comp_fst_comp_le [Nonempty P] (R : V × P → V × P) {γ : V → ℝ}
     (hγ : ∑ v, γ v = 0) :
     |(fun x ↦ γ x.1) ⬝ᵥ ((fun x ↦ γ x.1) ∘ R)| ≤
@@ -422,9 +438,10 @@ private theorem abs_dotProduct_comp_fst_comp_le [Nonempty P] (R : V × P → V �
   exact mul_le_mul_of_nonneg_left
     (abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul R hγ) hP.le
 
-/-- The cloud decomposition of Reingold–Vadhan–Wigderson: for `α` of sum zero,
-`(1 ⊗ₖ normAdj S) *ᵥ α = u + z`, where `u` is the cloud average of `α` and `z` is
-`(1 ⊗ₖ normAdj S)` applied to the remainder, which has sum zero on every cloud. -/
+/-- The cloud decomposition of Reingold–Vadhan–Wigderson: for {lean}`α` of sum zero,
+$`(1 \otimes_k \operatorname{normAdj}(S))\, \alpha = u + z`, where $`u` is the cloud average of
+{lean}`α` and $`z` is {lean}`(1 : Matrix V V ℝ) ⊗ₖ normAdj S` applied to the remainder, which has
+sum zero on every cloud. -/
 private theorem exists_zigZag_decomposition [Nonempty P] [Nonempty Q] (R : V × P → V × P)
     {S : P × Q → P × Q} (hS : Function.Involutive S) {α : V × P → ℝ} (hα : ∑ x, α x = 0) :
     ∃ u z : V × P → ℝ, ((1 : Matrix V V ℝ) ⊗ₖ normAdj S) *ᵥ α = u + z ∧ u ⬝ᵥ z = 0 ∧
@@ -472,10 +489,10 @@ private theorem exists_zigZag_decomposition [Nonempty P] [Nonempty Q] (R : V × 
   · rw [hαα]
     simpa using dotProduct_self_star_nonneg r
 
-/-- **The zig-zag theorem** (Reingold–Vadhan–Wigderson, Theorem 4.3): for involutive rotation
-maps `R` and `S`, the spectral parameter of `zigZag R S` is at most
-`zigZagBound (secondEigenvalue R) (secondEigenvalue S)`. No nonemptiness is needed: with no
-ports in `P` or `Q` the product has no vertices or no ports. -/
+/-- *The zig-zag theorem* (Reingold–Vadhan–Wigderson, Theorem 4.3): for involutive rotation
+maps {lean}`R` and {lean}`S`, the spectral parameter of {lean}`zigZag R S` is at most
+{lean}`zigZagBound (secondEigenvalue R) (secondEigenvalue S)`. No nonemptiness is needed: with no
+ports in {lean}`P` or {lean}`Q` the product has no vertices or no ports. -/
 theorem secondEigenvalue_zigZag_le {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) :
     secondEigenvalue (zigZag R S) ≤ zigZagBound (secondEigenvalue R) (secondEigenvalue S) := by
@@ -493,16 +510,18 @@ theorem secondEigenvalue_zigZag_le {R : V × P → V × P} {S : P × Q → P × 
     (hz.trans (by gcongr)) (hu1.trans hαα)
 
 
-/-- The zig-zag theorem in the additive form: `λ(zigZag R S) ≤ λ(R) + λ(S)` for involutive `R`
-and `S` (Hoory–Linial–Wigderson, Theorem 9.1 (2)). -/
+/-- The zig-zag theorem in the additive form:
+$`\lambda(\operatorname{zigZag}(R, S)) \le \lambda(R) + \lambda(S)` for involutive {lean}`R` and
+{lean}`S` (Hoory–Linial–Wigderson, Theorem 9.1 (2)). -/
 theorem secondEigenvalue_zigZag_le_add {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) :
     secondEigenvalue (zigZag R S) ≤ secondEigenvalue R + secondEigenvalue S :=
   (secondEigenvalue_zigZag_le hR hS).trans
     (zigZagBound_le_add (secondEigenvalue_nonneg R) (secondEigenvalue_nonneg S))
 
-/-- The zig-zag theorem in the form `λ(zigZag R S) ≤ 1 - (1 - λ(S)²) (1 - λ(R)) / 2` for
-involutive `R` and `S` (Hoory–Linial–Wigderson, Theorem 9.1 (3)). -/
+/-- The zig-zag theorem in the form
+$`\lambda(\operatorname{zigZag}(R, S)) \le 1 - (1 - \lambda(S)^2) (1 - \lambda(R)) / 2` for
+involutive {lean}`R` and {lean}`S` (Hoory–Linial–Wigderson, Theorem 9.1 (3)). -/
 theorem secondEigenvalue_zigZag_le_one_sub {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) :
     secondEigenvalue (zigZag R S) ≤
@@ -510,8 +529,8 @@ theorem secondEigenvalue_zigZag_le_one_sub {R : V × P → V × P} {S : P × Q �
   (secondEigenvalue_zigZag_le hR hS).trans (zigZagBound_le_one_sub _
     (abs_le.2 ⟨by linarith [secondEigenvalue_nonneg R], secondEigenvalue_le_one hR⟩))
 
-/-- The zig-zag product of two involutive rotation maps with spectral parameters below `1` has
-spectral parameter below `1` (Hoory–Linial–Wigderson, Theorem 9.1 (1)). -/
+/-- The zig-zag product of two involutive rotation maps with spectral parameters below $`1` has
+spectral parameter below $`1` (Hoory–Linial–Wigderson, Theorem 9.1 (1)). -/
 theorem secondEigenvalue_zigZag_lt_one {R : V × P → V × P} {S : P × Q → P × Q}
     (hR : Function.Involutive R) (hS : Function.Involutive S) (ha : secondEigenvalue R < 1)
     (hb : secondEigenvalue S < 1) : secondEigenvalue (zigZag R S) < 1 := by

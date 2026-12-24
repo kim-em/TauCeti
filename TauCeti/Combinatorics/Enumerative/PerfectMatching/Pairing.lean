@@ -8,20 +8,23 @@ module
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 public import TauCeti.Order.Partition.Finpartition
 public import TauCeti.Order.Partition.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect matchings and pair partitions
 
 A fixed-point-free involution and a partition into two-element blocks encode the same
-matching. `TauCeti.PerfectMatching.pairingEquiv` converts between these encodings on any
-finite type. Its forward map is the orbit partition, with block `{a, D.val a}` at `a`;
+matching. {forward}`TauCeti.PerfectMatching.pairingEquiv` converts between these encodings on any
+finite type. Its forward map is the orbit partition, with block $`\{a, D(a)\}` at $`a`;
 its inverse sends a point to the unique other point of its block.
-`TauCeti.PerfectMatching.toFinpartition_congr` describes how this orbit partition
+{forward}`TauCeti.PerfectMatching.toFinpartition_congr` describes how this orbit partition
 pulls back along the inverse of a relabelling equivalence.
 
 The conversion and its characteristic block formulas require no order on the underlying
 finite type. Noncrossing compatibility is developed in
-`TauCeti/Combinatorics/NoncrossingPartition/PerfectMatching.lean`.
+{module -checked}`TauCeti.Combinatorics.NoncrossingPartition.PerfectMatching`.
 -/
 
 public section
@@ -95,7 +98,7 @@ theorem toFinpartition_eq_ofSetoid (D : PerfectMatching α)
   simp only [mem_part_toFinpartition, Finpartition.mem_part_ofSetoid_iff_rel]
   exact (D.prop.involutive.sameCycle_iff a b).symm
 
-/-- The block through `a` is the pair consisting of `a` and its partner. -/
+/-- The block through {lean}`a` is the pair consisting of {lean}`a` and its partner. -/
 @[simp]
 theorem part_toFinpartition (D : PerfectMatching α) (a : α) :
     D.toFinpartition.part a = {a, D.val a} := by
@@ -108,7 +111,8 @@ theorem part_toFinpartition (D : PerfectMatching α) (a : α) :
   · exact Or.inl h.symm
   · exact Or.inr ((D.apply_eq_comm).mp h.symm).symm
 
-/-- Relabelling a perfect matching by `e` pulls its pair partition back along `e.symm`. -/
+/-- Relabelling a perfect matching by {lean}`e` pulls its pair partition back along {lean}`e.symm`.
+-/
 theorem toFinpartition_congr {β : Type*} [Fintype β] [DecidableEq β]
     (e : α ≃ β) (D : PerfectMatching α) :
     (congr e D).toFinpartition =

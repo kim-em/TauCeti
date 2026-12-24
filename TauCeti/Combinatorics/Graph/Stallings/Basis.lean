@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 public import TauCeti.GroupTheory.GraphOfGroups.Rank
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning-tree bases of folded labelled graphs
@@ -17,12 +20,12 @@ accepted subgroup. A spanning tree and an orientation therefore give a free basi
 subgroup, indexed by the positive non-tree darts. The basis word for a dart follows the tree
 from the chosen vertex to its source, crosses the dart, and returns along the tree.
 
-`StallingsGraph.basisEquiv` gives the explicit isomorphism from the free group on these
-darts to the accepted subgroup. Its inverse reads an accepted element along the graph and
-multiplies the signed coordinates of the darts crossed: a positive non-tree dart contributes
-its generator, its reverse the inverse generator, and a tree dart nothing. The construction
-does not require finiteness or the core condition: any folded graph with a spanning tree has
-this basis.
+{forward (full := TauCeti.StallingsGraph.basisEquiv)}`StallingsGraph.basisEquiv` gives the explicit
+isomorphism from the free group on these darts to the accepted subgroup. Its inverse reads an
+accepted element along the graph and multiplies the signed coordinates of the darts crossed: a
+positive non-tree dart contributes its generator, its reverse the inverse generator, and a tree dart
+nothing. The construction does not require finiteness or the core condition: any folded graph with a
+spanning tree has this basis.
 
 Consequently the accepted subgroup is finitely generated exactly when there are finitely many
 positive non-tree darts, its rank is then their number, and it is trivial exactly when there
@@ -32,9 +35,9 @@ an integer the rank is the number of positive darts minus the number of vertices
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   §6, Lemma 6.1 and Corollary 6.8; §8, Lemma 8.2.
-* A. Hatcher, *Algebraic Topology*, §1.A, Proposition 1A.2.
+* A. Hatcher, _Algebraic Topology_, §1.A, Proposition 1A.2.
 -/
 
 public section
@@ -110,9 +113,9 @@ def pathGroupEquivSubgroup (hS : S.IsFolded) (a : S.graph.V) :
 
 variable (T : S.graph.SpanningTree) (a : S.graph.V) {O : Set S.graph.E}
 
-/-- The group word read by the tree loop at `a` through a dart. When the graph is folded,
+/-- The group word read by the tree loop at {lean}`a` through a dart. When the graph is folded,
 these words restricted to one dart from each reversal pair outside the tree form a free
-basis of the accepted subgroup (see `freeGroupBasis`). -/
+basis of the accepted subgroup (see {forward}`freeGroupBasis`). -/
 def treeLoopWord (e : S.graph.E) : FreeGroup α :=
   S.read (((T.path a (S.graph.src e)).cons (S.graph.dart e)).comp
     (T.path (S.graph.tgt e) a))
@@ -241,7 +244,7 @@ theorem rank_subgroup_add_card (hS : S.IsFolded) (hO : S.graph.IsOrientation O)
   rw [← Group.rank_congr (S.pathGroupEquivSubgroup hS a), hO.rank_pathGroup_add_card h a]
 
 /-- As an integer, the rank of the subgroup accepted by a connected folded graph with finitely
-many vertices, when finitely generated, is the number of positive darts of any orientation `O`
+many vertices, when finitely generated, is the number of positive darts of any orientation {lean}`O`
 minus the number of vertices plus one. -/
 theorem rank_subgroup_eq_card_sub_card_add_one (hS : S.IsFolded) (hO : S.graph.IsOrientation O)
     (h : S.graph.Connected) [Finite S.graph.V] [Group.FG (S.subgroup a)] :

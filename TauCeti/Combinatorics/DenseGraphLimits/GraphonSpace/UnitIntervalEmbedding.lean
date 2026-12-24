@@ -9,55 +9,66 @@ public import TauCeti.Combinatorics.DenseGraphLimits.CutMetric.UnitIntervalModel
 public import TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.Basic
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 import TauCeti.Topology.EMetricSpace.SeparationQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every graphon space embeds isometrically in the unit-interval graphon space
 
 Every graphon on an arbitrary probability carrier is at cut distance zero from a graphon on
-`(I, volume)` (`exists_graphon_unitInterval_cutDist_eq_zero`, Janson, Theorem 7.1). This file
-fixes such a unit-interval representative for each strict graphon and descends the assignment to
-the cut-distance quotients: the resulting map `toGraphonSpaceI : GraphonSpace Ω μ → GraphonSpaceI`
-is an isometry, and it is the identity on `GraphonSpaceI` itself.
+$`(I, \operatorname{volume})`
+({name (full := TauCeti.DenseGraphLimits.exists_graphon_unitInterval_cutDist_eq_zero)}`exists_graphon_unitInterval_cutDist_eq_zero`,
+Janson, Theorem 7.1). This file fixes such a unit-interval representative for each strict graphon
+and descends the assignment to the cut-distance quotients: the resulting map
+{forward}`TauCeti.DenseGraphLimits.toGraphonSpaceI`, from the graphon space
+{name (full := TauCeti.DenseGraphLimits.GraphonSpace)}`GraphonSpace` over $`(\Omega, \mu)` to
+{forward_lean (ns := TauCeti.DenseGraphLimits.Graphon)}`GraphonSpaceI`, is an isometry, and it
+is the identity on
+{forward_lean (ns := TauCeti.DenseGraphLimits.Graphon)}`GraphonSpaceI` itself.
 
 The embedding is the bridge from the canonical carrier back to arbitrary fixed carriers: every
 fixed-carrier graphon space is isometric to a subspace of the canonical one, so the metric
-properties of `GraphonSpaceI` that pass to subspaces -- total boundedness in the first place --
-hold on every fixed-carrier graphon space. The embedding also preserves homomorphism densities;
-see `homDensityOnSpace_toGraphonSpaceI` in `GraphonSpace/HomDensity.lean`.
+properties of {forward_lean (ns := TauCeti.DenseGraphLimits.Graphon)}`GraphonSpaceI` that pass to
+subspaces -- total boundedness in the first place -- hold on every fixed-carrier graphon space. The
+embedding also preserves homomorphism densities; see
+{name (scope := "TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.HomDensity")}`TauCeti.DenseGraphLimits.Graphon.homDensityOnSpace_toGraphonSpaceI`
+in {module -checked}`TauCeti.Combinatorics.DenseGraphLimits.GraphonSpace.HomDensity`.
 
 Over an atomless standard Borel carrier the embedding is onto: such a carrier maps
-measure-preservingly onto `(I, volume)`
-(`MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton`), so every graphon, on any
+measure-preservingly onto $`(I, \operatorname{volume})`
+({name}`MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton`), so every graphon, on any
 carrier, is at cut distance zero from a graphon on it. The graphon space over such a carrier is then
-isometric to the unit-interval graphon space, and every metric property of `GraphonSpaceI` --
-compactness in the first place -- transfers to it.
+isometric to the unit-interval graphon space, and every metric property of
+{forward_lean (ns := TauCeti.DenseGraphLimits.Graphon)}`GraphonSpaceI` -- compactness in the first
+place -- transfers to it.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.Graphon.unitIntervalRepr` -- a unit-interval graphon at cut distance
-  zero from a given graphon on an arbitrary probability carrier;
-* `TauCeti.DenseGraphLimits.toGraphonSpaceI` -- the induced map on graphon spaces;
-* `TauCeti.DenseGraphLimits.isometryEquivGraphonSpaceI` -- over an atomless standard Borel
+* {forward}`TauCeti.DenseGraphLimits.Graphon.unitIntervalRepr` -- a unit-interval graphon at cut
+  distance zero from a given graphon on an arbitrary probability carrier;
+* {forward}`TauCeti.DenseGraphLimits.toGraphonSpaceI` -- the induced map on graphon spaces;
+* {forward}`TauCeti.DenseGraphLimits.isometryEquivGraphonSpaceI` -- over an atomless standard Borel
   carrier, the induced map as an isometry equivalence.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.Graphon.cutDist_unitIntervalRepr_left` and
-  `TauCeti.DenseGraphLimits.Graphon.cutDist_unitIntervalRepr_right` -- the representative has the
-  same cut distance to every graphon as the original;
-* `TauCeti.DenseGraphLimits.Graphon.isometry_unitIntervalRepr` -- taking representatives is an
-  isometry of strict graphons;
-* `TauCeti.DenseGraphLimits.isometry_toGraphonSpaceI` -- the induced map is an isometry;
-* `TauCeti.DenseGraphLimits.toGraphonSpaceI_eq_self` -- on the unit-interval graphon space the
-  induced map is the identity;
-* `TauCeti.DenseGraphLimits.exists_graphon_cutDist_eq_zero` -- every graphon is at cut distance
-  zero from a graphon on a given atomless standard Borel carrier;
-* `TauCeti.DenseGraphLimits.toGraphonSpaceI_surjective` -- over an atomless standard Borel
+* {forward}`TauCeti.DenseGraphLimits.Graphon.cutDist_unitIntervalRepr_left` and
+  {forward}`TauCeti.DenseGraphLimits.Graphon.cutDist_unitIntervalRepr_right` -- the representative
+  has the same cut distance to every graphon as the original;
+* {forward}`TauCeti.DenseGraphLimits.Graphon.isometry_unitIntervalRepr` -- taking representatives is
+  an isometry of strict graphons;
+* {forward}`TauCeti.DenseGraphLimits.isometry_toGraphonSpaceI` -- the induced map is an isometry;
+* {forward}`TauCeti.DenseGraphLimits.toGraphonSpaceI_eq_self` -- on the unit-interval graphon space
+  the induced map is the identity;
+* {forward}`TauCeti.DenseGraphLimits.exists_graphon_cutDist_eq_zero` -- every graphon is at cut
+  distance zero from a graphon on a given atomless standard Borel carrier;
+* {forward}`TauCeti.DenseGraphLimits.toGraphonSpaceI_surjective` -- over an atomless standard Borel
   carrier the induced map is onto.
 
 ## References
 
-* S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*, NYJM Monographs 4
+* S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_, NYJM Monographs 4
   (2013), Theorem 7.1 and Theorem A.7.
 -/
 
@@ -78,11 +89,11 @@ variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {μ : Measu
 
 namespace Graphon
 
-/-- A graphon on the unit interval at cut distance zero from `W`, for `W` on an arbitrary
-probability carrier.
+/-- A graphon on the unit interval at cut distance zero from {lean}`W`, for {lean}`W` on an
+arbitrary probability carrier.
 
-The representative is an arbitrary choice; `cutDist_unitIntervalRepr_left` and
-`cutDist_unitIntervalRepr_right` show that no cut distance depends on it. -/
+The representative is an arbitrary choice; {forward}`cutDist_unitIntervalRepr_left` and
+{forward}`cutDist_unitIntervalRepr_right` show that no cut distance depends on it. -/
 def unitIntervalRepr (W : Graphon Ω μ) : Graphon I (volume : Measure I) :=
   (exists_graphon_unitInterval_cutDist_eq_zero W).choose
 
@@ -114,9 +125,9 @@ end Graphon
 
 /-- The map from the graphon space over an arbitrary probability carrier to the unit-interval
 graphon space, sending the class of a graphon to the class of its unit-interval representative:
-the descent of the isometry `Graphon.unitIntervalRepr` to the cut-distance quotients.
+the descent of the isometry {name}`Graphon.unitIntervalRepr` to the cut-distance quotients.
 
-It is an isometry (`isometry_toGraphonSpaceI`). -/
+It is an isometry ({forward}`isometry_toGraphonSpaceI`). -/
 def toGraphonSpaceI : GraphonSpace Ω μ → GraphonSpaceI :=
   SeparationQuotient.map Graphon.unitIntervalRepr
 
@@ -127,7 +138,7 @@ theorem toGraphonSpaceI_mk (W : Graphon Ω μ) :
     toGraphonSpaceI (SeparationQuotient.mk W) = SeparationQuotient.mk W.unitIntervalRepr :=
   SeparationQuotient.map_mk Graphon.isometry_unitIntervalRepr.uniformContinuous W
 
-/-- **Every graphon space embeds isometrically in the unit-interval graphon space.** -/
+/-- *Every graphon space embeds isometrically in the unit-interval graphon space.* -/
 theorem isometry_toGraphonSpaceI : Isometry (toGraphonSpaceI (μ := μ)) :=
   Graphon.isometry_unitIntervalRepr.separationQuotient_map
 
@@ -142,12 +153,13 @@ section Atomless
 variable [StandardBorelSpace Ω] [NullSingletonClass μ]
 
 variable (μ) in
-/-- **Every graphon is represented on every atomless standard Borel carrier**: a graphon on an
-arbitrary probability carrier is at cut distance zero from a graphon on `(Ω, μ)` whenever `Ω` is
-standard Borel and `μ` has no atoms.
+/-- *Every graphon is represented on every atomless standard Borel carrier*: a graphon on an
+arbitrary probability carrier is at cut distance zero from a graphon on $`(\Omega, \mu)` whenever
+{lean}`Ω` is standard Borel and {lean}`μ` has no atoms.
 
-This generalizes `exists_graphon_unitInterval_cutDist_eq_zero`, which represents every graphon on
-the particular atomless carrier `(I, volume)`, to every atomless standard Borel carrier. -/
+This generalizes {name}`exists_graphon_unitInterval_cutDist_eq_zero`, which represents every graphon
+on the particular atomless carrier $`(I, \operatorname{volume})`, to every atomless standard Borel
+carrier. -/
 theorem exists_graphon_cutDist_eq_zero (V : Graphon Ω' μ') :
     ∃ W : Graphon Ω μ, cutDist V W = 0 := by
   obtain ⟨f, hf⟩ := Measure.exists_measurePreserving_of_nullSingleton μ (volume : Measure I)
@@ -161,21 +173,21 @@ theorem toGraphonSpaceI_surjective : Function.Surjective (toGraphonSpaceI (μ :=
   obtain ⟨W, hW⟩ := exists_graphon_cutDist_eq_zero μ V
   exact ⟨SeparationQuotient.mk W, by simpa using (cutDist_comm W V).trans hW⟩
 
-/-- **The graphon space over an atomless standard Borel carrier is isometric to the unit-interval
-graphon space**, through the embedding `toGraphonSpaceI`. -/
+/-- *The graphon space over an atomless standard Borel carrier is isometric to the unit-interval
+graphon space*, through the embedding {name}`toGraphonSpaceI`. -/
 def isometryEquivGraphonSpaceI : GraphonSpace Ω μ ≃ᵢ GraphonSpaceI where
   toEquiv := .ofBijective toGraphonSpaceI
     ⟨isometry_toGraphonSpaceI.injective, toGraphonSpaceI_surjective⟩
   isometry_toFun := isometry_toGraphonSpaceI
 
-/-- The isometry equivalence acts as the embedding `toGraphonSpaceI`. -/
+/-- The isometry equivalence acts as the embedding {name}`toGraphonSpaceI`. -/
 @[simp]
 theorem coe_isometryEquivGraphonSpaceI :
     ⇑(isometryEquivGraphonSpaceI (μ := μ)) = toGraphonSpaceI :=
   (rfl)
 
-/-- The inverse isometry sends the class of a unit-interval graphon `V` to the class of any graphon
-on `(Ω, μ)` at cut distance zero from `V`. -/
+/-- The inverse isometry sends the class of a unit-interval graphon {lean}`V` to the class of any
+graphon on $`(\Omega, \mu)` at cut distance zero from {lean}`V`. -/
 @[simp]
 theorem isometryEquivGraphonSpaceI_symm_mk_eq_mk_iff (V : Graphon I (volume : Measure I))
     (W : Graphon Ω μ) :

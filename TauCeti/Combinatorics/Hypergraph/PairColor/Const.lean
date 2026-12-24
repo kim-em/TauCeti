@@ -8,44 +8,53 @@ module
 public import TauCeti.Combinatorics.Hypergraph.PairColor.Regular
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant pair coloring
 
-`PairColorSystem.const c` gives every ordered distinct pair the color `c`, with the identity as
-palette reversal. It is the lower skeleton coloring of the coarsest triadic complexes, which have
-a single pair color.
+{forward_lean (ns := TauCeti.PairColorSystem)}`PairColorSystem.const c` gives every ordered distinct
+pair the color $`c`, with the identity as palette reversal. It is the lower skeleton coloring of the
+coarsest triadic complexes, which have a single pair color.
 
-Its density in `c` is one on every pair of sets that contains an ordered distinct pair, and zero
+Its density in $`c` is one on every pair of sets that contains an ordered distinct pair, and zero
 otherwise; every other color has density zero. Consequently the regularity of the constant
 coloring is decided by the singleton tests alone:
 
-* a pair of disjoint sets is `ε`-regular for every `ε > 0`
-  (`PairColorSystem.isRegularPair_const_of_disjoint`);
-* for `ε ≥ 0`, a set paired with itself is `ε`-regular exactly when it has at most one
-  element or more than `1 / ε` elements (`PairColorSystem.isRegularPair_const_self_iff`). A set
-  `A` with `2 ≤ #A ≤ 1 / ε` fails at the tests `{v}` and `{v}` for `v ∈ A`, which contain no
-  distinct pair and so have density zero, against density one on `(A, A)`.
+* a pair of disjoint sets is $`\varepsilon`-regular for every $`\varepsilon > 0`
+  ({forward (full := TauCeti.PairColorSystem.isRegularPair_const_of_disjoint)}`PairColorSystem.isRegularPair_const_of_disjoint`);
+* for $`\varepsilon \ge 0`, a set paired with itself is $`\varepsilon`-regular exactly when it has
+  at most one element or more than $`1 / \varepsilon` elements
+  ({forward (full := TauCeti.PairColorSystem.isRegularPair_const_self_iff)}`PairColorSystem.isRegularPair_const_self_iff`).
+  A set $`A` with $`2 \le \#A \le 1 / \varepsilon` fails at the tests $`\{v\}` and $`\{v\}` for
+  $`v \in A`, which contain no distinct pair and so have density zero, against density one on
+  $`(A, A)`.
 
-So a lower skeleton with the constant coloring is `ε`-pair-color regular exactly when each of its
-cells has at most one element or more than `1 / ε` elements
-(`PairSkeleton3.isPairColorRegular_const_iff`), while a test of the pairs of distinct cells alone
-would accept every partition. Because pair densities are taken among ordered distinct pairs, the
-diagonal tests matter even for a coloring this simple.
+So a lower skeleton with the constant coloring is $`\varepsilon`-pair-color regular exactly when
+each of its cells has at most one element or more than $`1 / \varepsilon` elements
+({forward (full := TauCeti.PairSkeleton3.isPairColorRegular_const_iff)}`PairSkeleton3.isPairColorRegular_const_iff`),
+while a test of the pairs of distinct cells alone would accept every partition. Because pair
+densities are taken among ordered distinct pairs, the diagonal tests matter even for a coloring this
+simple.
 
 ## Main definitions
 
-* `TauCeti.PairColorSystem.const`: the coloring of all ordered distinct pairs by one color.
+* {forward}`TauCeti.PairColorSystem.const`: the coloring of all ordered distinct pairs by one color.
 
 ## Main results
 
-* `TauCeti.PairColorSystem.pairColorDensity_const_self`: the density of the constant color is one
-  on every pair of sets containing an ordered distinct pair.
-* `TauCeti.PairColorSystem.pairColorDensity_const_of_ne`: every other color has density zero.
-* `TauCeti.PairColorSystem.isRegularPair_const_of_disjoint`: disjoint sets form regular pairs.
-* `TauCeti.PairColorSystem.isRegularPair_const_self_iff`: the diagonal regularity criterion.
-* `TauCeti.PairSkeleton3.isPairColorRegular_const_iff`: the regularity criterion for a lower
-  skeleton with the constant coloring.
+* {forward}`TauCeti.PairColorSystem.pairColorDensity_const_self`: the density of the constant color
+  is one on every pair of sets containing an ordered distinct pair.
+* {forward}`TauCeti.PairColorSystem.pairColorDensity_const_of_ne`: every other color has density
+  zero.
+* {forward}`TauCeti.PairColorSystem.isRegularPair_const_of_disjoint`: disjoint sets form regular
+  pairs.
+* {forward}`TauCeti.PairColorSystem.isRegularPair_const_self_iff`: the diagonal regularity
+  criterion.
+* {forward}`TauCeti.PairSkeleton3.isPairColorRegular_const_iff`: the regularity criterion for a
+  lower skeleton with the constant coloring.
 -/
 
 public section
@@ -58,8 +67,8 @@ variable {κ V : Type*}
 
 namespace PairColorSystem
 
-/-- The constant pair coloring: every ordered distinct pair of `V` has the color `c`, and palette
-reversal is the identity. -/
+/-- The constant pair coloring: every ordered distinct pair of {lean}`V` has the color {lean}`c`,
+and palette reversal is the identity. -/
 def const (c : κ) : PairColorSystem κ V where
   color _ := c
   rev := id
@@ -76,7 +85,7 @@ theorem const_color (c : κ) (p : {p : V × V // p.1 ≠ p.2}) : (const c).color
 theorem const_rev (c c' : κ) : (const c : PairColorSystem κ V).rev c' = c' :=
   (rfl)
 
-/-- The total color of the constant coloring is `c` off the diagonal. -/
+/-- The total color of the constant coloring is {lean}`c` off the diagonal. -/
 @[simp]
 theorem colorOfPair_const_eq_some_iff (u v : V) : (const c).colorOfPair u v = some c' ↔
     u ≠ v ∧ c = c' := by
@@ -109,8 +118,9 @@ private theorem pairColorDensity_const_eq [DecidableEq V] {s' t' : Finset V}
   · rw [hc, pairColorDensity_const_self h, pairColorDensity_const_self h']
   · rw [pairColorDensity_const_of_ne hc, pairColorDensity_const_of_ne hc]
 
-/-- **Regularity between disjoint sets.** In the constant coloring, two disjoint sets form an
-`ε`-regular pair for every `ε > 0`: every test of positive size sees one color with density one. -/
+/-- *Regularity between disjoint sets.* In the constant coloring, two disjoint sets form an
+{lean}`ε`-regular pair for every $`\varepsilon > 0`: every test of positive size sees one color with
+density one. -/
 theorem isRegularPair_const_of_disjoint (hε : 0 < ε) (hst : Disjoint s t)
     (c : κ) : (const c).IsRegularPair ε s t := by
   classical
@@ -131,10 +141,11 @@ theorem isRegularPair_const_of_disjoint (hε : 0 < ε) (hst : Disjoint s t)
     abs_zero]
   exact hε.le
 
-/-- **Regularity of a set with itself.** For `ε ≥ 0`, a set `A` paired with itself is `ε`-regular
-in the constant coloring exactly when it has at most one element or more than `1 / ε` elements.
-Otherwise the tests `{v}` and `{v}` for `v ∈ A` are large enough, contain no ordered distinct pair,
-and so have density zero against density one on `(A, A)`. -/
+/-- *Regularity of a set with itself.* For $`\varepsilon \ge 0`, a set {lean}`A` paired with itself
+is {lean}`ε`-regular in the constant coloring exactly when it has at most one element or more than
+$`1 / \varepsilon` elements. Otherwise the tests $`\{v\}` and $`\{v\}` for $`v \in A` are large
+enough, contain no ordered distinct pair, and so have density zero against density one on $`(A, A)`.
+-/
 theorem isRegularPair_const_self_iff {A : Finset V} (hε : 0 ≤ ε) (c : κ) :
     (const c).IsRegularPair ε A A ↔ #A ≤ 1 ∨ 1 < ε * #A := by
   classical
@@ -178,9 +189,9 @@ namespace PairSkeleton3
 
 variable [Fintype V] [DecidableEq V] {ε : ℝ}
 
-/-- **Regularity of a lower skeleton with the constant coloring.** For `ε > 0`, the lower skeleton
-with vertex cells `P` and the constant coloring is `ε`-pair-color regular exactly when every cell
-has at most one element or more than `1 / ε` elements. -/
+/-- *Regularity of a lower skeleton with the constant coloring.* For $`\varepsilon > 0`, the lower
+skeleton with vertex cells {lean}`P` and the constant coloring is {lean}`ε`-pair-color regular
+exactly when every cell has at most one element or more than $`1 / \varepsilon` elements. -/
 theorem isPairColorRegular_const_iff (P : Finpartition (univ : Finset V)) (c : κ) (hε : 0 < ε) :
     (⟨P, .const c⟩ : PairSkeleton3 κ V).IsPairColorRegular ε ↔
       ∀ A ∈ P.parts, #A ≤ 1 ∨ 1 < ε * #A := by

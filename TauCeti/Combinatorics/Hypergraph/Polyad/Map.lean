@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Basic
 import TauCeti.Data.Fintype.Card.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping the cells and colors of polyads
@@ -16,9 +19,10 @@ injective, so is the induced map of polyads. This construction does not assert t
 are preserved: moving vertices between matched cells changes supports even when the pair
 coloring is unchanged.
 
-The `map_ofTriple` identity identifies the triples whose polyad data are preserved. It is
-used to charge support changes during vertex-partition rebalancing to the moved vertices.
-Coarse parents of polyads specialize the same construction to the refinement-parent map.
+The {forward (full := TauCeti.Polyad3.map_ofTriple)}`map_ofTriple` identity identifies the triples
+whose polyad data are preserved. It is used to charge support changes during vertex-partition
+rebalancing to the moved vertices. Coarse parents of polyads specialize the same construction to the
+refinement-parent map.
 -/
 
 public section
@@ -111,8 +115,8 @@ theorem map_ofTriple (f : S.vertexPart.parts → T.vertexPart.parts) (g : κ →
   · simpa using hcolors (coordPair x 0 2 (by decide))
   · simpa using hcolors (coordPair x 1 2 (by decide))
 
-/-- If vertices outside `B` stay in their matched cells and pair colors map to the new colors,
-at most `3 |B| |V|²` triples change their polyad data under the matching. -/
+/-- If vertices outside {lean}`B` stay in their matched cells and pair colors map to the new colors,
+at most $`3 |B| |V|^2` triples change their polyad data under the matching. -/
 theorem card_ofTriple_ne_map_le [DecidableEq κ']
     (f : S.vertexPart.parts → T.vertexPart.parts) (g : κ → κ')
     (hcolors : ∀ p, g (S.pairColors.color p) = T.pairColors.color p) (B : Finset V)

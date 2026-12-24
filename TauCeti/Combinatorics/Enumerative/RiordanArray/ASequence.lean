@@ -9,42 +9,48 @@ public import TauCeti.Combinatorics.Enumerative.RiordanArray.Group
 import TauCeti.RingTheory.PowerSeries.Lagrange.Burmann
 import TauCeti.RingTheory.PowerSeries.Lagrange.Solution
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `A`- and `Z`-sequences of a Riordan array
+# The $`A`- and $`Z`-sequences of a Riordan array
 
-Every entry of the matrix of an element `(d, h)` of the Riordan group outside column `0` is the same
-linear combination of entries of the previous row, `d_{n+1,k+1} = ∑ⱼ aⱼ d_{n,k+j}`. The
-coefficients form the *`A`-sequence*, whose generating function `A` is determined by `h = t A(h)`.
-Rogers' theorem says that an `A`-sequence characterizes the matrices of the Riordan group among the
-lower triangular matrices whose diagonal entries are units. Every matrix whose diagonal entries are
-units has exactly one *`Z`-sequence*, which gives column `0` by `d_{n+1,0} = ∑ⱼ zⱼ d_{n,j}`; for an
-element of the Riordan group its generating function `Z` satisfies `d (1 - t Z(h)) = d(0)`.
+Every entry of the matrix of an element $`(d, h)` of the Riordan group outside column $`0` is the
+same linear combination of entries of the previous row, $`d_{n+1,k+1} = \sum_j a_j d_{n,k+j}`. The
+coefficients form the _$`A`-sequence_, whose generating function $`A` is determined by
+$`h = t A(h)`. Rogers' theorem says that an $`A`-sequence characterizes the matrices of the Riordan
+group among the lower triangular matrices whose diagonal entries are units. Every matrix whose
+diagonal entries are units has exactly one _$`Z`-sequence_, which gives column $`0` by
+$`d_{n+1,0} = \sum_j z_j d_{n,j}`; for an element of the Riordan group its generating function $`Z`
+satisfies $`d (1 - t Z(h)) = d(0)`.
 
 ## Main definitions
 
-* `TauCeti.RiordanGroup.aSeries`: the generating function `A = t / r` of the `A`-sequence of
-  `(d, h)`, where `r` is the compositional inverse of `h`.
+* {forward}`TauCeti.RiordanGroup.aSeries`: the generating function $`A = t / r` of the $`A`-sequence
+  of $`(d, h)`, where $`r` is the compositional inverse of $`h`.
 
 ## Main results
 
-* `TauCeti.riordanArray_succ_succ`: the recurrence `d_{n+1,k+1} = ∑_{j ≤ n} aⱼ d_{n,k+j}` when
-  `h = t A(h)`.
-* `TauCeti.RiordanGroup.h_eq_X_mul_subst_aSeries`, `TauCeti.RiordanGroup.eq_aSeries_of_h_eq`: the
-  series `A` is the unique solution of `h = t A(h)`.
-* `TauCeti.RiordanGroup.aSeries_mul_h_inv`: `A r = t`.
-* `TauCeti.exists_toMatrix_eq_iff_exists_aSequence`: Rogers' theorem.
-* `TauCeti.existsUnique_zSequence`: existence and uniqueness of the `Z`-sequence.
-* `TauCeti.RiordanGroup.d_mul_one_sub_X_mul_subst`: `d (1 - t Z(h)) = d(0)`.
+* {forward}`TauCeti.riordanArray_succ_succ`: the recurrence
+  $`d_{n+1,k+1} = \sum_{j \le n} a_j d_{n,k+j}` when $`h = t A(h)`.
+* {forward}`TauCeti.RiordanGroup.h_eq_X_mul_subst_aSeries`,
+  {forward}`TauCeti.RiordanGroup.eq_aSeries_of_h_eq`: the series $`A` is the unique solution of
+  $`h = t A(h)`.
+* {forward}`TauCeti.RiordanGroup.aSeries_mul_h_inv`: $`A r = t`.
+* {forward}`TauCeti.exists_toMatrix_eq_iff_exists_aSequence`: Rogers' theorem.
+* {forward}`TauCeti.existsUnique_zSequence`: existence and uniqueness of the $`Z`-sequence.
+* {forward}`TauCeti.RiordanGroup.d_mul_one_sub_X_mul_subst`: $`d (1 - t Z(h)) = d(0)`.
 
 ## References
 
 * L. Shapiro, R. Sprugnoli, P. Barry, G.-S. Cheon, T.-X. He, D. Merlini, W. Wang,
-  *The Riordan Group and Applications*, Springer, 2022, Section 4.1: Theorem 4.1, (4.1.2),
+  _The Riordan Group and Applications_, Springer, 2022, Section 4.1: Theorem 4.1, (4.1.2),
   Theorem 4.3, Theorem 4.4 and Theorem 4.5.
 
-The recurrence, Rogers' theorem and the identity for `Z` are adapted from B. Braams, `lean-COMB`
-(<https://github.com/bjbraams/lean-COMB>), file `COMB/RiordanArray/ASequence.lean`.
+The recurrence, Rogers' theorem and the identity for $`Z` are adapted from B. Braams,
+[bjbraams/lean-COMB](https://github.com/bjbraams/lean-COMB)
+({url}`https://github.com/bjbraams/lean-COMB`), file COMB/RiordanArray/ASequence.lean.
 -/
 
 public section
@@ -55,9 +61,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **The `A`-sequence recurrence** (Shapiro et al., Theorem 4.1): if `h = t A(h)`, which forces
-`h(0) = 0`, then the Riordan array `(d, h)` satisfies `d_{n+1,k+1} = ∑_{j ≤ n} aⱼ d_{n,k+j}`, where
-`A = ∑ aⱼ tʲ`. -/
+/-- *The {lean}`A`-sequence recurrence* (Shapiro et al., Theorem 4.1): if $`h = t A(h)`, which
+forces $`h(0) = 0`, then the Riordan array $`(d, h)` satisfies
+$`d_{n+1,k+1} = \sum_{j \le n} a_j d_{n,k+j}`, where $`A = \sum_j a_j t^j`. -/
 theorem riordanArray_succ_succ (d A : R⟦X⟧) {h : R⟦X⟧} (hA : h = X * A.subst h) (n k : ℕ) :
     riordanArray d h (n + 1) (k + 1) =
       ∑ j ∈ range (n + 1), coeff j A * riordanArray d h n (k + j) := by
@@ -71,25 +77,25 @@ theorem riordanArray_succ_succ (d A : R⟦X⟧) {h : R⟦X⟧} (hA : h = X * A.s
 
 namespace RiordanGroup
 
-/-- The generating function `A = t / r` of the `A`-sequence of `(d, h)`, where `r` is the
-compositional inverse of `h`. It is defined as `(h / t)(r)`; see
-`TauCeti.RiordanGroup.aSeries_mul_h_inv` for `A r = t`. -/
+/-- The generating function $`A = t / r` of the $`A`-sequence of $`(d, h)`, where $`r` is the
+compositional inverse of {name}`h`. It is defined as $`(h / t)(r)`; see
+{forward}`TauCeti.RiordanGroup.aSeries_mul_h_inv` for $`A r = t`. -/
 noncomputable def aSeries (x : RiordanGroup R) : R⟦X⟧ :=
   (PowerSeries.mk fun n ↦ coeff (n + 1) x.h).subst x⁻¹.h
 
-/-- The series `A` is `(h / t)(r)`, where `r` is the compositional inverse of `h`. -/
+/-- The series $`A` is $`(h / t)(r)`, where $`r` is the compositional inverse of {name}`h`. -/
 theorem aSeries_def (x : RiordanGroup R) :
     x.aSeries = (PowerSeries.mk fun n ↦ coeff (n + 1) x.h).subst x⁻¹.h :=
   (rfl)
 
-/-- The series `A` satisfies `h = t A(h)` (Shapiro et al., (4.1.2)). -/
+/-- The series $`A` satisfies $`h = t A(h)` (Shapiro et al., (4.1.2)). -/
 theorem h_eq_X_mul_subst_aSeries (x : RiordanGroup R) : x.h = X * x.aSeries.subst x.h := by
   rw [aSeries_def, subst_comp_subst_apply x⁻¹.hasSubst_h x.hasSubst_h,
     h_inv_subst_h, X_subst, h_def]
   exact x.right.unop.toPowerSeries_eq_X_mul
 
-/-- The series `A` is `t / r`, where `r` is the compositional inverse of `h` (Shapiro et al.,
-Theorem 4.3), in the form `A r = t`. -/
+/-- The series $`A` is $`t / r`, where $`r` is the compositional inverse of {name}`h` (Shapiro et
+al., Theorem 4.3), in the form $`A r = t`. -/
 theorem aSeries_mul_h_inv (x : RiordanGroup R) : x.aSeries * x⁻¹.h = X := by
   rw [← x.h_subst_h_inv]
   conv_rhs =>
@@ -97,13 +103,13 @@ theorem aSeries_mul_h_inv (x : RiordanGroup R) : x.aSeries * x⁻¹.h = X := by
       subst_mul x⁻¹.hasSubst_h, subst_X x⁻¹.hasSubst_h, mul_comm]
   rw [aSeries_def]
 
-/-- The constant coefficient of `A` is the linear coefficient of `h`. -/
+/-- The constant coefficient of $`A` is the linear coefficient of {name}`h`. -/
 @[simp]
 theorem constantCoeff_aSeries (x : RiordanGroup R) : constantCoeff x.aSeries = coeff 1 x.h := by
   rw [aSeries_def, constantCoeff_subst_of_constantCoeff_zero' x⁻¹.constantCoeff_h,
     Algebra.algebraMap_self_apply, constantCoeff_mk]
 
-/-- The equation `h = t A(h)` determines `A`. -/
+/-- The equation $`h = t A(h)` determines {lean}`A`. -/
 theorem eq_aSeries_of_h_eq (x : RiordanGroup R) {A : R⟦X⟧} (hA : x.h = X * A.subst x.h) :
     A = x.aSeries := by
   have hG : A.subst x.h = x.aSeries.subst x.h :=
@@ -111,7 +117,7 @@ theorem eq_aSeries_of_h_eq (x : RiordanGroup R) {A : R⟦X⟧} (hA : x.h = X * A
   have key := congrArg (PowerSeries.subst x⁻¹.h) hG
   simpa only [subst_comp_subst_apply x.hasSubst_h x⁻¹.hasSubst_h, h_subst_h_inv, X_subst] using key
 
-/-- The matrix of an element satisfies the recurrence of its `A`-sequence (Shapiro et al.,
+/-- The matrix of an element satisfies the recurrence of its $`A`-sequence (Shapiro et al.,
 Theorem 4.1). -/
 theorem toMatrix_succ_succ (x : RiordanGroup R) (n k : ℕ) :
     x.toMatrix (n + 1) (k + 1) =
@@ -121,9 +127,9 @@ theorem toMatrix_succ_succ (x : RiordanGroup R) (n k : ℕ) :
 
 end RiordanGroup
 
-/-- **Rogers' theorem** (Shapiro et al., Theorem 4.1): a lower triangular matrix whose diagonal
+/-- *Rogers' theorem* (Shapiro et al., Theorem 4.1): a lower triangular matrix whose diagonal
 entries are units is the matrix of an element of the Riordan group if and only if it has an
-`A`-sequence. -/
+$`A`-sequence. -/
 theorem exists_toMatrix_eq_iff_exists_aSequence (M : Matrix ℕ ℕ R)
     (hM : ∀ n k, n < k → M n k = 0) (hdiag : ∀ n, IsUnit (M n n)) :
     (∃ x : RiordanGroup R, x.toMatrix = M) ↔
@@ -156,9 +162,9 @@ theorem exists_toMatrix_eq_iff_exists_aSequence (M : Matrix ℕ ℕ R)
       rw [RiordanGroup.toMatrix_def, riordanArray_succ_succ _ _ hx, ha]
       exact sum_congr rfl fun j _ ↦ by rw [coeff_mk, ← RiordanGroup.toMatrix_def, ih]
 
-/-- **The `Z`-sequence** (Shapiro et al., Theorem 4.4): a matrix whose diagonal entries are units
-has exactly one sequence `z` with `M_{n+1,0} = ∑_{j ≤ n} zⱼ M_{n,j}` for all `n`. The ring need not
-be commutative and the matrix need not be lower triangular. -/
+/-- *The $`Z`-sequence* (Shapiro et al., Theorem 4.4): a matrix whose diagonal entries are units has
+exactly one sequence $`z` with $`M_{n+1,0} = \sum_{j \le n} z_j M_{n,j}` for all $`n`. The ring need
+not be commutative and the matrix need not be lower triangular. -/
 theorem existsUnique_zSequence {S : Type*} [Ring S] (M : Matrix ℕ ℕ S)
     (hdiag : ∀ n, IsUnit (M n n)) :
     ∃! z : ℕ → S, ∀ n, M (n + 1) 0 = ∑ j ∈ range (n + 1), z j * M n j := by
@@ -178,8 +184,8 @@ theorem existsUnique_zSequence {S : Type*} [Ring S] (M : Matrix ℕ ℕ S)
       rw [hz n, hw n, sum_range_succ, hsum, add_sub_cancel_left, mul_assoc, IsUnit.mul_val_inv,
         mul_one]
 
-/-- The generating function `Z` of the `Z`-sequence of an element `(d, h)` of the Riordan group
-satisfies `d (1 - t Z(h)) = d(0)` (Shapiro et al., Theorem 4.5). -/
+/-- The generating function $`Z` of the $`Z`-sequence of an element $`(d, h)` of the Riordan group
+satisfies $`d (1 - t Z(h)) = d(0)` (Shapiro et al., Theorem 4.5). -/
 theorem RiordanGroup.d_mul_one_sub_X_mul_subst (x : RiordanGroup R) (z : ℕ → R)
     (hz : ∀ n, x.toMatrix (n + 1) 0 = ∑ j ∈ range (n + 1), z j * x.toMatrix n j) :
     x.d * (1 - X * (PowerSeries.mk z).subst x.h) = C (constantCoeff x.d) := by

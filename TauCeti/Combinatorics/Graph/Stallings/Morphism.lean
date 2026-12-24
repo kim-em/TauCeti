@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 
+set_option doc.verso true
+
 /-!
 # Morphisms into folded labelled graphs
 
@@ -18,7 +20,7 @@ graphs also preserve reduced paths; this lets them restrict to based cores.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 4, Lemma 4.2.
 -/
 

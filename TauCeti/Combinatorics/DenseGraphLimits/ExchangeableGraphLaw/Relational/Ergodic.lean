@@ -9,45 +9,48 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.ArrayL
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Relational.Dissociated
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infinite.Sampling
 import TauCeti.Dynamics.Ergodic.Action.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic exchangeable graph laws as ergodic relational laws
 
-The finitely supported permutations of `ℕ` act on configurations over `ℕ` by relabelling, and an
-exchangeable law on configurations over `ℕ` is invariant under this action. An exchangeable law on
-infinite graphs is dissociated exactly when the action is ergodic on its relational law, the law of
-its encoding as configurations of the language of graphs.
+The finitely supported permutations of $`\mathbb{N}` act on configurations over $`\mathbb{N}` by
+relabelling, and an exchangeable law on configurations over $`\mathbb{N}` is invariant under this
+action. An exchangeable law on infinite graphs is dissociated exactly when the action is ergodic on
+its relational law, the law of its encoding as configurations of the language of graphs.
 
-A configuration of the language of graphs is the same as its array of truth values on the
-adjacency atoms (`TauCeti.RelationalConfiguration.adjArrayEquiv`), and relabelling a configuration
+A configuration of the language of graphs is the same as its array of truth values on the adjacency
+atoms ({name}`TauCeti.RelationalConfiguration.adjArrayEquiv`), and relabelling a configuration
 relabels both axes of its array. Ergodicity therefore transfers along this equivariant measurable
 equivalence to the array law, where dissociation is ergodicity of the diagonal finitary action
-(`isDissociated_iff_ergodicSMul`).
+({name (full := TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul)}`isDissociated_iff_ergodicSMul`).
 
 Read through the generic correspondence between consistent finite marginals and invariant laws on
-`ℕ`, this says that an exchangeable relational law of the language of graphs concentrated on simple
-graphs is dissociated exactly when the finitary action is ergodic on its extension to `ℕ`. In
-particular the relational law of the joint sampling law of any graphon, on any probability carrier,
-is ergodic.
+$`\mathbb{N}`, this says that an exchangeable relational law of the language of graphs concentrated
+on simple graphs is dissociated exactly when the finitary action is ergodic on its extension to
+$`\mathbb{N}`. In particular the relational law of the joint sampling law of any graphon, on any
+probability carrier, is ergodic.
 
 ## Main results
 
-* `TauCeti.RelationalConfiguration.adjArrayEquiv_finitaryPerm_smul` — the array of a
+* {forward}`TauCeti.RelationalConfiguration.adjArrayEquiv_finitaryPerm_smul` — the array of a
   relabelled configuration is the relabelled array;
-* `TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul_toRelationalLaw` — an exchangeable law
-  on infinite graphs is dissociated exactly when the finitary action is ergodic on its relational
-  law;
-* `TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul_exchangeableRelationalLawEquivInfinite`
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul_toRelationalLaw` — an
+  exchangeable law on infinite graphs is dissociated exactly when the finitary action is ergodic on
+  its relational law;
+* {forward}`TauCeti.DenseGraphLimits.isDissociated_iff_ergodicSMul_exchangeableRelationalLawEquivInfinite`
   — an exchangeable relational law of the language of graphs concentrated on simple graphs is
-  dissociated exactly when the finitary action is ergodic on its extension to `ℕ`;
-* `TauCeti.DenseGraphLimits.ergodicSMul_map_toRelationalConfiguration_infiniteSampleLaw` — the
-  relational law of the joint sampling law of a graphon is ergodic.
+  dissociated exactly when the finitary action is ergodic on its extension to $`\mathbb{N}`;
+* {forward}`TauCeti.DenseGraphLimits.ergodicSMul_map_toRelationalConfiguration_infiniteSampleLaw` —
+  the relational law of the joint sampling law of a graphon is ergodic.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -61,7 +64,7 @@ namespace TauCeti
 namespace RelationalConfiguration
 
 /-- Relabelling a configuration of the language of graphs relabels both axes of its array: the
-measurable equivalence `adjArrayEquiv` is equivariant for the finitary actions. -/
+measurable equivalence {name}`adjArrayEquiv` is equivariant for the finitary actions. -/
 @[simp]
 theorem adjArrayEquiv_finitaryPerm_smul (g : FinitaryPerm)
     (c : RelationalConfiguration Language.graph ℕ) :
@@ -73,8 +76,8 @@ end RelationalConfiguration
 
 namespace DenseGraphLimits
 
-/-- **Dissociation is ergodicity of the relational law**: an exchangeable law on infinite graphs
-is dissociated exactly when the finitely supported permutations of `ℕ` act ergodically on its
+/-- *Dissociation is ergodicity of the relational law*: an exchangeable law on infinite graphs is
+dissociated exactly when the finitely supported permutations of $`\mathbb{N}` act ergodically on its
 encoding as a law on configurations of the language of graphs. -/
 theorem isDissociated_iff_ergodicSMul_toRelationalLaw (L : InfiniteExchangeableGraphLaw) :
     (exchangeableGraphLawEquivInfinite.symm L).IsDissociated ↔
@@ -92,10 +95,10 @@ theorem isDissociated_iff_ergodicSMul_toRelationalLaw (L : InfiniteExchangeableG
   rw [isDissociated_iff_ergodicSMul, harray,
     adjArrayEquiv.measurableEmbedding.ergodicSMul_map_iff adjArrayEquiv_finitaryPerm_smul]
 
-/-- **Dissociated relational laws of graphs are the ergodic ones.** An exchangeable relational law
-of the language of graphs whose marginals are concentrated on simple graphs is dissociated exactly
-when the finitely supported permutations of `ℕ` act ergodically on its extension to a law on
-configurations over `ℕ`. -/
+/-- *Dissociated relational laws of graphs are the ergodic ones.* An exchangeable relational law of
+the language of graphs whose marginals are concentrated on simple graphs is dissociated exactly when
+the finitely supported permutations of $`\mathbb{N}` act ergodically on its extension to a law on
+configurations over $`\mathbb{N}`. -/
 theorem isDissociated_iff_ergodicSMul_exchangeableRelationalLawEquivInfinite
     {ν : ExchangeableRelationalLaw Language.graph} (hν : ∀ n, ∀ᵐ c ∂ν.law n, IsSimpleGraph c) :
     ν.IsDissociated ↔ ErgodicSMul FinitaryPerm (RelationalConfiguration Language.graph ℕ)
@@ -110,9 +113,9 @@ theorem isDissociated_iff_ergodicSMul_exchangeableRelationalLawEquivInfinite
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- **Graphon samples are ergodic**: the finitely supported permutations of `ℕ` act ergodically on
-the joint sampling law of a graphon, on any probability carrier, encoded as a law on configurations
-of the language of graphs. -/
+/-- *Graphon samples are ergodic*: the finitely supported permutations of $`\mathbb{N}` act
+ergodically on the joint sampling law of a graphon, on any probability carrier, encoded as a law on
+configurations of the language of graphs. -/
 theorem ergodicSMul_map_toRelationalConfiguration_infiniteSampleLaw (W : Graphon Ω μ) :
     ErgodicSMul FinitaryPerm (RelationalConfiguration Language.graph ℕ)
       ((infiniteSampleLaw W).map SimpleGraph.toRelationalConfiguration) := by

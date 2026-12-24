@@ -7,67 +7,79 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.AddEdge
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stallings folds of Serre graphs
 
-Let `e₁` and `e₂` be two darts of a Serre graph `Γ` issuing from the same vertex and lying on
-distinct geometric edges, that is with `e₁` different from `e₂` and from the reverse of `e₂`. The
-Stallings fold identifies `e₂` with `e₁`, the reverse of `e₂` with the reverse of `e₁`, and the
-terminal vertex of `e₂` with the terminal vertex of `e₁`. Two constructions cover the two possible
-shapes.
+Let $`e_1` and $`e_2` be two darts of a Serre graph $`\Gamma` issuing from the same vertex and lying
+on distinct geometric edges, that is with $`e_1` different from $`e_2` and from the reverse of
+$`e_2`. The Stallings fold identifies $`e_2` with $`e_1`, the reverse of $`e_2` with the reverse of
+$`e_1`, and the terminal vertex of $`e_2` with the terminal vertex of $`e_1`. Two constructions
+cover the two possible shapes.
 
-* When the two darts have the same terminal vertex, the fold is the graph `Γ.deleteEdge e₂`
-  without the geometric edge of `e₂`. It has the vertices of `Γ` and one geometric edge fewer
-  (`SerreGraph.card_deleteEdge_geomEdge_add_one`).
-* When the terminal vertices are distinct, the fold `SerreGraph.fold` has the darts of
-  `Γ.deleteEdge e₂` and the vertices of `Γ` other than `t(e₂)`, every dart at `t(e₂)` being
-  attached to `t(e₁)`. Here `e₁` and `e₂` automatically lie on distinct geometric edges. The fold
-  has one vertex and one geometric edge fewer.
+* When the two darts have the same terminal vertex, the fold is the graph
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).deleteEdge e₂` without the geometric edge of
+  $`e_2`. It has the vertices of $`\Gamma` and one geometric edge fewer
+  ({name (full := TauCeti.SerreGraph.card_deleteEdge_geomEdge_add_one)}`SerreGraph.card_deleteEdge_geomEdge_add_one`).
+* When the terminal vertices are distinct, the fold
+  {forward (full := TauCeti.SerreGraph.fold)}`SerreGraph.fold` has the darts of
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).deleteEdge e₂` and the vertices of $`\Gamma` other
+  than $`t(e_2)`, every dart at $`t(e_2)` being attached to $`t(e_1)`. Here $`e_1` and $`e_2`
+  automatically lie on distinct geometric edges. The fold has one vertex and one geometric edge
+  fewer.
 
-In both cases the folding map `Γ → Γ'` sends `e₂` to `e₁`, the reverse of `e₂` to the reverse of
-`e₁`, and is the identity on the other darts; it is surjective on vertices, so a fold of a
-connected graph is connected. A morphism from `Γ` identifying `e₁` with `e₂` factors uniquely
-through the folding map.
+In both cases the folding map $`\Gamma \to \Gamma'` sends $`e_2` to $`e_1`, the reverse of $`e_2` to
+the reverse of $`e_1`, and is the identity on the other darts; it is surjective on vertices, so a
+fold of a connected graph is connected. A morphism from $`\Gamma` identifying $`e_1` with $`e_2`
+factors uniquely through the folding map.
 
-When `e₂` is a loop and `e₁` is its reverse, there is no folding map, since deleting the geometric
-edge of `e₂` deletes `e₁` too. Deleting that geometric edge still keeps a connected graph
-connected.
+When $`e_2` is a loop and $`e_1` is its reverse, there is no folding map, since deleting the
+geometric edge of $`e_2` deletes $`e_1` too. Deleting that geometric edge still keeps a connected
+graph connected.
 
 The folded graph is built by deletion rather than as a quotient (compare the fold of a labelled
-graph, `TauCeti.StallingsGraph.foldAt`): its darts are those of `Γ` other than `e₂^{±1}`, its
-vertices are those of `Γ` (other than `t(e₂)` for `SerreGraph.fold`), and the folding map
-restricts to the identity on them.
+graph,
+{name (scope := "TauCeti.Combinatorics.Graph.Stallings.Fold.Basic")}`TauCeti.StallingsGraph.foldAt`):
+its darts are those of $`\Gamma` other than $`e_2^{\pm1}`, its vertices are those of $`\Gamma`
+(other than $`t(e_2)` for {forward (full := TauCeti.SerreGraph.fold)}`SerreGraph.fold`), and the
+folding map restricts to the identity on them.
 
 ## Main definitions
 
-* `TauCeti.SerreGraph.foldE`: the dart map of a fold.
-* `TauCeti.SerreGraph.deleteEdgeHom`: the folding map onto `Γ.deleteEdge e₂` for parallel darts on
-  distinct geometric edges.
-* `TauCeti.SerreGraph.foldV`: the vertex map of a fold of two darts with distinct terminal
+* {forward}`TauCeti.SerreGraph.foldE`: the dart map of a fold.
+* {forward}`TauCeti.SerreGraph.deleteEdgeHom`: the folding map onto
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).deleteEdge e₂` for parallel darts on distinct
+  geometric edges.
+* {forward}`TauCeti.SerreGraph.foldV`: the vertex map of a fold of two darts with distinct terminal
   vertices.
-* `TauCeti.SerreGraph.fold`: the fold of two darts with distinct terminal vertices.
-* `TauCeti.SerreGraph.foldGeomEdgeEquiv`: the geometric edges of the fold are those of `Γ` other
-  than the edge of `e₂`.
-* `TauCeti.SerreGraph.foldHom`: the folding map onto `Γ.fold e₁ e₂ h`.
-* `TauCeti.SerreGraph.foldLift`: the morphism out of the fold induced by a morphism out of `Γ`
-  identifying `e₁` with `e₂`.
+* {forward}`TauCeti.SerreGraph.fold`: the fold of two darts with distinct terminal vertices.
+* {forward}`TauCeti.SerreGraph.foldGeomEdgeEquiv`: the geometric edges of the fold are those of
+  $`\Gamma` other than the edge of $`e_2`.
+* {forward}`TauCeti.SerreGraph.foldHom`: the folding map onto
+  {forward_lean (ns := TauCeti)}`(Γ : SerreGraph).fold e₁ e₂ h`.
+* {forward}`TauCeti.SerreGraph.foldLift`: the morphism out of the fold induced by a morphism out of
+  $`\Gamma` identifying $`e_1` with $`e_2`.
 
 ## Main results
 
-* `TauCeti.SerreGraph.comp_restrictInclusion_comp_deleteEdgeHom`,
-  `TauCeti.SerreGraph.deleteEdgeHom_ext`, `TauCeti.SerreGraph.foldLift_comp_foldHom`,
-  `TauCeti.SerreGraph.foldHom_ext`: the universal property of the folding maps.
-* `TauCeti.SerreGraph.Connected.deleteEdge_of_ne_of_src_eq_of_tgt_eq`,
-  `TauCeti.SerreGraph.Connected.fold`: folding two darts with the same initial vertex keeps a
-  connected graph connected. The first also covers a loop `e₂` with `e₁` its reverse.
-* `TauCeti.SerreGraph.card_fold_V_add_one`, `TauCeti.SerreGraph.card_fold_geomEdge_add_one`: a fold
-  of two darts with distinct terminal vertices removes one vertex and one geometric edge.
+* {forward}`TauCeti.SerreGraph.comp_restrictInclusion_comp_deleteEdgeHom`,
+  {forward}`TauCeti.SerreGraph.deleteEdgeHom_ext`,
+  {forward}`TauCeti.SerreGraph.foldLift_comp_foldHom`, {forward}`TauCeti.SerreGraph.foldHom_ext`:
+  the universal property of the folding maps.
+* {forward}`TauCeti.SerreGraph.Connected.deleteEdge_of_ne_of_src_eq_of_tgt_eq`,
+  {forward}`TauCeti.SerreGraph.Connected.fold`: folding two darts with the same initial vertex keeps
+  a connected graph connected. The first also covers a loop $`e_2` with $`e_1` its reverse.
+* {forward}`TauCeti.SerreGraph.card_fold_V_add_one`,
+  {forward}`TauCeti.SerreGraph.card_fold_geomEdge_add_one`: a fold of two darts with distinct
+  terminal vertices removes one vertex and one geometric edge.
 
 ## References
 
-* J. R. Stallings, *Topology of finite graphs*, Invent. Math. 71 (1983), §3.
-* I. Kapovich, R. Weidmann, A. Myasnikov, *Foldings, graphs of groups and the membership problem*,
+* J. R. Stallings, _Topology of finite graphs_, Invent. Math. 71 (1983), §3.
+* I. Kapovich, R. Weidmann, A. Myasnikov, _Foldings, graphs of groups and the membership problem_,
   Internat. J. Algebra Comput. 15 (2005), §4.2.
 -/
 
@@ -85,9 +97,9 @@ variable (Γ : SerreGraph.{u, v})
 
 variable {Γ} in
 open scoped Classical in
-/-- The dart map of a fold of two darts `e₁` and `e₂` on distinct geometric edges: it sends `e₂` to
-`e₁`, the reverse of `e₂` to the reverse of `e₁`, and every other dart to itself. Its values are
-the darts of `Γ.deleteEdge e₂`. -/
+/-- The dart map of a fold of two darts {lean}`e₁` and {lean}`e₂` on distinct geometric edges: it
+sends {lean}`e₂` to {lean}`e₁`, the reverse of {lean}`e₂` to the reverse of {lean}`e₁`, and every
+other dart to itself. Its values are the darts of {lean}`Γ.deleteEdge e₂`. -/
 noncomputable def foldE {e₁ e₂ : Γ.E} (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂) (f : Γ.E) :
     (Γ.deleteEdge e₂).E :=
   if hf : Γ.toGeomEdge f = Γ.toGeomEdge e₂ then
@@ -98,38 +110,39 @@ section foldE
 
 variable {Γ} {e₁ e₂ : Γ.E} (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂)
 
-/-- The dart map of a fold fixes every dart off the geometric edge of `e₂`. -/
+/-- The dart map of a fold fixes every dart off the geometric edge of {lean}`e₂`. -/
 @[simp] theorem foldE_of_ne {f : Γ.E} (hf : Γ.toGeomEdge f ≠ Γ.toGeomEdge e₂) :
     foldE h f = ⟨f, hf⟩ := by
   simp [foldE, hf]
 
 -- Not `@[simp]`: `simp [h]` proves the evaluations at `e₁` and `t(e₁)` by the `_of_ne` lemmas.
-/-- The dart map of a fold fixes `e₁`. -/
+/-- The dart map of a fold fixes {lean}`e₁`. -/
 theorem foldE_left : foldE h e₁ = ⟨e₁, h⟩ :=
   foldE_of_ne h h
 
-/-- The dart map of a fold sends `e₂` to `e₁`. -/
+/-- The dart map of a fold sends {lean}`e₂` to {lean}`e₁`. -/
 @[simp] theorem foldE_right : foldE h e₂ = ⟨e₁, h⟩ := by
   simp [foldE]
 
-/-- The dart map of a fold fixes every dart of `Γ.deleteEdge e₂`. -/
+/-- The dart map of a fold fixes every dart of {lean}`Γ.deleteEdge e₂`. -/
 @[simp] theorem foldE_val (f : (Γ.deleteEdge e₂).E) : foldE h f.val = f :=
   foldE_of_ne h f.property
 
-/-- The dart map of a fold commutes with reversal; in particular it sends the reverse of `e₂` to
-the reverse of `e₁`. -/
+/-- The dart map of a fold commutes with reversal; in particular it sends the reverse of {lean}`e₂`
+to the reverse of {lean}`e₁`. -/
 @[simp] theorem foldE_rev (f : Γ.E) : foldE h (Γ.rev f) = (Γ.deleteEdge e₂).rev (foldE h f) := by
   by_cases hf : Γ.toGeomEdge f = Γ.toGeomEdge e₂
   · obtain rfl | rfl := Γ.toGeomEdge_eq_toGeomEdge_iff.1 hf.symm <;>
       simp [foldE, Γ.rev_ne]
   · simp [hf]
 
-/-- The dart map of a fold is surjective: every dart of `Γ.deleteEdge e₂` is its own image. -/
+/-- The dart map of a fold is surjective: every dart of {lean}`Γ.deleteEdge e₂` is its own image. -/
 theorem foldE_surjective : Function.Surjective (foldE h) :=
   fun f => ⟨f.val, foldE_val h f⟩
 
-/-- The darts sent to `g` by the dart map of a fold: `g` itself, together with `e₂` if `g` is
-`e₁`, and with the reverse of `e₂` if `g` is the reverse of `e₁`. -/
+/-- The darts sent to {lean}`g` by the dart map of a fold: {lean}`g` itself, together with
+{lean}`e₂` if {lean}`g` is {lean}`e₁`, and with the reverse of {lean}`e₂` if {lean}`g` is the
+reverse of {lean}`e₁`. -/
 theorem foldE_eq_iff {f : Γ.E} {g : (Γ.deleteEdge e₂).E} :
     foldE h f = g ↔ f = g.val ∨ f = e₂ ∧ g.val = e₁ ∨ f = Γ.rev e₂ ∧ g.val = Γ.rev e₁ := by
   obtain ⟨g, hg⟩ := g
@@ -143,8 +156,8 @@ theorem foldE_eq_iff {f : Γ.E} {g : (Γ.deleteEdge e₂).E} :
 end foldE
 
 variable {Γ} in
-/-- A function on darts taking the same value at `e₁` and at `e₂`, and at their reverses, takes the
-same value at a dart and at its image under the dart map of the fold. -/
+/-- A function on darts taking the same value at {lean}`e₁` and at {lean}`e₂`, and at their
+reverses, takes the same value at a dart and at its image under the dart map of the fold. -/
 theorem apply_foldE_val {β : Sort*} (k : Γ.E → β) {e₁ e₂ : Γ.E}
     (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂) (hk : k e₁ = k e₂)
     (hk_rev : k (Γ.rev e₁) = k (Γ.rev e₂)) (f : Γ.E) : k (foldE h f).val = k f := by
@@ -153,17 +166,17 @@ theorem apply_foldE_val {β : Sort*} (k : Γ.E → β) {e₁ e₂ : Γ.E}
   · simp [hf]
 
 variable {Γ} in
-/-- A morphism identifying `e₁` with `e₂` takes the same value at a dart and at its image under the
-dart map of the fold. -/
+/-- A morphism identifying {lean}`e₁` with {lean}`e₂` takes the same value at a dart and at its
+image under the dart map of the fold. -/
 theorem Hom.mapE_foldE_val {Δ : SerreGraph.{w, x}} (g : Γ.Hom Δ) {e₁ e₂ : Γ.E}
     (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂) (hg : g.mapE e₁ = g.mapE e₂) (f : Γ.E) :
     g.mapE (foldE h f).val = g.mapE f :=
   apply_foldE_val g.mapE h hg (by simp [hg]) f
 
 variable {Γ} in
-/-- The folding map of two parallel darts `e₁` and `e₂` on distinct geometric edges: it sends `e₂`
-to `e₁`, the reverse of `e₂` to the reverse of `e₁`, and is the identity on the vertices and on the
-other darts. -/
+/-- The folding map of two parallel darts {lean}`e₁` and {lean}`e₂` on distinct geometric edges: it
+sends {lean}`e₂` to {lean}`e₁`, the reverse of {lean}`e₂` to the reverse of {lean}`e₁`, and is the
+identity on the vertices and on the other darts. -/
 noncomputable def deleteEdgeHom {e₁ e₂ : Γ.E} (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂)
     (hsrc : Γ.src e₁ = Γ.src e₂) (htgt : Γ.tgt e₁ = Γ.tgt e₂) : Γ.Hom (Γ.deleteEdge e₂) where
   mapV := id
@@ -183,39 +196,40 @@ variable {Γ} {e₁ e₂ : Γ.E} (h : Γ.toGeomEdge e₁ ≠ Γ.toGeomEdge e₂)
 @[simp] theorem deleteEdgeHom_mapV (a : Γ.V) : (deleteEdgeHom h hsrc htgt).mapV a = a :=
   (rfl)
 
-/-- The dart map of the folding map of two parallel darts is the dart map `foldE` of the fold. -/
+/-- The dart map of the folding map of two parallel darts is the dart map {name}`foldE` of the fold.
+-/
 theorem deleteEdgeHom_mapE (f : Γ.E) : (deleteEdgeHom h hsrc htgt).mapE f = foldE h f :=
   (rfl)
 
-/-- The folding map of two parallel darts fixes every dart off the geometric edge of `e₂`. -/
+/-- The folding map of two parallel darts fixes every dart off the geometric edge of {lean}`e₂`. -/
 @[simp] theorem deleteEdgeHom_mapE_of_ne {f : Γ.E} (hf : Γ.toGeomEdge f ≠ Γ.toGeomEdge e₂) :
     (deleteEdgeHom h hsrc htgt).mapE f = ⟨f, hf⟩ :=
   foldE_of_ne h hf
 
-/-- The folding map of two parallel darts fixes `e₁`. -/
+/-- The folding map of two parallel darts fixes {lean}`e₁`. -/
 theorem deleteEdgeHom_mapE_left : (deleteEdgeHom h hsrc htgt).mapE e₁ = ⟨e₁, h⟩ :=
   foldE_left h
 
-/-- The folding map of two parallel darts sends `e₂` to `e₁`. -/
+/-- The folding map of two parallel darts sends {lean}`e₂` to {lean}`e₁`. -/
 @[simp] theorem deleteEdgeHom_mapE_right : (deleteEdgeHom h hsrc htgt).mapE e₂ = ⟨e₁, h⟩ :=
   foldE_right h
 
-/-- The folding map of two parallel darts fixes every dart of `Γ.deleteEdge e₂`. -/
+/-- The folding map of two parallel darts fixes every dart of {lean}`Γ.deleteEdge e₂`. -/
 @[simp] theorem deleteEdgeHom_mapE_val (f : (Γ.deleteEdge e₂).E) :
     (deleteEdgeHom h hsrc htgt).mapE f.val = f :=
   foldE_val h f
 
-/-- The folding map of two parallel darts preserves the source of a dart, seen in `Γ`. -/
+/-- The folding map of two parallel darts preserves the source of a dart, seen in {lean}`Γ`. -/
 @[simp] theorem src_deleteEdgeHom_mapE_val (f : Γ.E) :
     Γ.src ((deleteEdgeHom h hsrc htgt).mapE f).val = Γ.src f :=
   (deleteEdgeHom h hsrc htgt).map_src f
 
-/-- The folding map of two parallel darts preserves the target of a dart, seen in `Γ`. -/
+/-- The folding map of two parallel darts preserves the target of a dart, seen in {lean}`Γ`. -/
 @[simp] theorem tgt_deleteEdgeHom_mapE_val (f : Γ.E) :
     Γ.tgt ((deleteEdgeHom h hsrc htgt).mapE f).val = Γ.tgt f :=
   Hom.map_tgt _ (deleteEdgeHom h hsrc htgt) f
 
-/-- The folding map of two parallel darts identifies `e₁` with `e₂`. -/
+/-- The folding map of two parallel darts identifies {lean}`e₁` with {lean}`e₂`. -/
 theorem deleteEdgeHom_mapE_left_eq_right :
     (deleteEdgeHom h hsrc htgt).mapE e₁ = (deleteEdgeHom h hsrc htgt).mapE e₂ :=
   (deleteEdgeHom_mapE_left h hsrc htgt).trans (deleteEdgeHom_mapE_right h hsrc htgt).symm
@@ -224,27 +238,27 @@ theorem deleteEdgeHom_mapE_left_eq_right :
 theorem deleteEdgeHom_mapE_surjective : Function.Surjective (deleteEdgeHom h hsrc htgt).mapE :=
   foldE_surjective h
 
-/-- The darts sent to `g` by the folding map of two parallel darts. -/
+/-- The darts sent to {lean}`g` by the folding map of two parallel darts. -/
 theorem deleteEdgeHom_mapE_eq_iff {f : Γ.E} {g : (Γ.deleteEdge e₂).E} :
     (deleteEdgeHom h hsrc htgt).mapE f = g ↔
       f = g.val ∨ f = e₂ ∧ g.val = e₁ ∨ f = Γ.rev e₂ ∧ g.val = Γ.rev e₁ :=
   foldE_eq_iff h
 
-/-- The folding map of two parallel darts is a retraction of the inclusion of `Γ.deleteEdge e₂`
-into `Γ`. -/
+/-- The folding map of two parallel darts is a retraction of the inclusion of
+{lean}`Γ.deleteEdge e₂` into {lean}`Γ`. -/
 @[simp] theorem deleteEdgeHom_comp_restrictInclusion :
     (deleteEdgeHom h hsrc htgt).comp (Γ.restrictInclusion _ _) = Hom.id _ :=
   Hom.ext _ (by ext; simp) (by ext; simp)
 
-/-- A morphism from `Γ` identifying `e₁` with `e₂` factors through the folding map of two parallel
-darts, by its restriction to `Γ.deleteEdge e₂`. -/
+/-- A morphism from {lean}`Γ` identifying {lean}`e₁` with {lean}`e₂` factors through the folding map
+of two parallel darts, by its restriction to {lean}`Γ.deleteEdge e₂`. -/
 theorem comp_restrictInclusion_comp_deleteEdgeHom {Δ : SerreGraph.{w, x}} (g : Γ.Hom Δ)
     (hg : g.mapE e₁ = g.mapE e₂) :
     (g.comp (Γ.restrictInclusion _ _)).comp (deleteEdgeHom h hsrc htgt) = g :=
   Hom.ext _ (by ext; simp) (by ext; simp [deleteEdgeHom_mapE, g.mapE_foldE_val h hg])
 
-/-- Two morphisms out of `Γ.deleteEdge e₂` agreeing after the folding map of two parallel darts are
-equal. -/
+/-- Two morphisms out of {lean}`Γ.deleteEdge e₂` agreeing after the folding map of two parallel
+darts are equal. -/
 theorem deleteEdgeHom_ext {Δ : SerreGraph.{w, x}} {g₁ g₂ : (Γ.deleteEdge e₂).Hom Δ}
     (hg : g₁.comp (deleteEdgeHom h hsrc htgt) = g₂.comp (deleteEdgeHom h hsrc htgt)) :
     g₁ = g₂ :=
@@ -281,8 +295,8 @@ theorem Connected.deleteEdge_of_ne_of_src_eq_of_tgt_eq (hΓ : Γ.Connected) {e�
 /-! ### Folding two darts with distinct terminal vertices -/
 
 open scoped Classical in
-/-- The vertex map of the fold of `e₁` and `e₂`: the terminal vertex of `e₂` is sent to the terminal
-vertex of `e₁`, and every other vertex to itself. -/
+/-- The vertex map of the fold of {lean}`e₁` and {lean}`e₂`: the terminal vertex of {lean}`e₂` is
+sent to the terminal vertex of {lean}`e₁`, and every other vertex to itself. -/
 noncomputable def foldV (e₁ e₂ : Γ.E) (h : Γ.tgt e₁ ≠ Γ.tgt e₂) (a : Γ.V) :
     {a : Γ.V // a ≠ Γ.tgt e₂} :=
   if ha : a = Γ.tgt e₂ then ⟨Γ.tgt e₁, h⟩ else ⟨a, ha⟩
@@ -291,15 +305,15 @@ section foldV
 
 variable (e₁ e₂ : Γ.E) (h : Γ.tgt e₁ ≠ Γ.tgt e₂)
 
-/-- The vertex map of a fold fixes every vertex other than `t(e₂)`. -/
+/-- The vertex map of a fold fixes every vertex other than $`t(e_2)`. -/
 @[simp] theorem foldV_of_ne {a : Γ.V} (ha : a ≠ Γ.tgt e₂) : Γ.foldV e₁ e₂ h a = ⟨a, ha⟩ := by
   simp [foldV, ha]
 
-/-- The vertex map of a fold fixes `t(e₁)`. -/
+/-- The vertex map of a fold fixes $`t(e_1)`. -/
 theorem foldV_tgt_left : Γ.foldV e₁ e₂ h (Γ.tgt e₁) = ⟨Γ.tgt e₁, h⟩ :=
   Γ.foldV_of_ne e₁ e₂ h h
 
-/-- The vertex map of a fold sends `t(e₂)` to `t(e₁)`. -/
+/-- The vertex map of a fold sends $`t(e_2)` to $`t(e_1)`. -/
 @[simp] theorem foldV_tgt_right : Γ.foldV e₁ e₂ h (Γ.tgt e₂) = ⟨Γ.tgt e₁, h⟩ := by
   simp [foldV]
 
@@ -307,12 +321,12 @@ theorem foldV_tgt_left : Γ.foldV e₁ e₂ h (Γ.tgt e₁) = ⟨Γ.tgt e₁, h�
 @[simp] theorem foldV_val (a : {a : Γ.V // a ≠ Γ.tgt e₂}) : Γ.foldV e₁ e₂ h a.val = a :=
   Γ.foldV_of_ne e₁ e₂ h a.property
 
-/-- The vertex map of a fold is surjective: every vertex other than `t(e₂)` is its own image. -/
+/-- The vertex map of a fold is surjective: every vertex other than $`t(e_2)` is its own image. -/
 theorem foldV_surjective : Function.Surjective (Γ.foldV e₁ e₂ h) :=
   fun a => ⟨a.val, Γ.foldV_val e₁ e₂ h a⟩
 
-/-- The vertices sent to `b` by the vertex map of a fold: `b` itself, together with `t(e₂)` if `b`
-is `t(e₁)`. -/
+/-- The vertices sent to {lean}`b` by the vertex map of a fold: {lean}`b` itself, together with
+$`t(e_2)` if {lean}`b` is $`t(e_1)`. -/
 theorem foldV_eq_iff {a : Γ.V} {b : {a : Γ.V // a ≠ Γ.tgt e₂}} :
     Γ.foldV e₁ e₂ h a = b ↔ a = b.val ∨ a = Γ.tgt e₂ ∧ b.val = Γ.tgt e₁ := by
   obtain ⟨b, hb⟩ := b
@@ -324,8 +338,8 @@ theorem foldV_eq_iff {a : Γ.V} {b : {a : Γ.V // a ≠ Γ.tgt e₂}} :
 end foldV
 
 variable {Γ} in
-/-- A function on vertices taking the same value at `t(e₁)` and at `t(e₂)` takes the same value at a
-vertex and at its image under the vertex map of the fold. -/
+/-- A function on vertices taking the same value at $`t(e_1)` and at $`t(e_2)` takes the same value
+at a vertex and at its image under the vertex map of the fold. -/
 theorem apply_foldV_val {β : Sort*} (k : Γ.V → β) {e₁ e₂ : Γ.E} (h : Γ.tgt e₁ ≠ Γ.tgt e₂)
     (hk : k (Γ.tgt e₁) = k (Γ.tgt e₂)) (a : Γ.V) : k (Γ.foldV e₁ e₂ h a).val = k a := by
   by_cases ha : a = Γ.tgt e₂
@@ -335,9 +349,9 @@ theorem apply_foldV_val {β : Sort*} (k : Γ.V → β) {e₁ e₂ : Γ.E} (h : �
 
 -- Unfolding at instance transparency lets `simp` accept a vertex `⟨a, ha⟩` or a dart `⟨f, hf⟩` of
 -- the fold, while `SerreGraph.toQuiver` still applies to its vertices.
-/-- The fold of two darts `e₁`, `e₂` with distinct terminal vertices: the graph obtained from
-`Γ.deleteEdge e₂` by deleting the vertex `t(e₂)`, every dart of `Γ` at `t(e₂)` being attached to
-`t(e₁)`. -/
+/-- The fold of two darts {lean}`e₁`, {lean}`e₂` with distinct terminal vertices: the graph obtained
+from {lean}`Γ.deleteEdge e₂` by deleting the vertex $`t(e_2)`, every dart of {lean}`Γ` at $`t(e_2)`
+being attached to $`t(e_1)`. -/
 @[expose, instance_reducible] noncomputable def fold (e₁ e₂ : Γ.E) (h : Γ.tgt e₁ ≠ Γ.tgt e₂) :
     SerreGraph.{u, v} where
   V := {a : Γ.V // a ≠ Γ.tgt e₂}
@@ -352,17 +366,17 @@ section fold
 variable (e₁ e₂ : Γ.E) (h : Γ.tgt e₁ ≠ Γ.tgt e₂)
 
 -- `low`: on the image of a dart under a morphism, `Hom.map_src` and `Hom.map_tgt` come first.
-/-- The source of a dart of the fold is the image of its source in `Γ`. -/
+/-- The source of a dart of the fold is the image of its source in {lean}`Γ`. -/
 @[simp low] theorem fold_src (f : (Γ.fold e₁ e₂ h).E) :
     (Γ.fold e₁ e₂ h).src f = Γ.foldV e₁ e₂ h (Γ.src f.val) :=
   rfl
 
-/-- Reversal in the fold is reversal in `Γ`. -/
+/-- Reversal in the fold is reversal in {lean}`Γ`. -/
 @[simp] theorem fold_rev_val (f : (Γ.fold e₁ e₂ h).E) : ((Γ.fold e₁ e₂ h).rev f).val = Γ.rev f.val
     :=
   rfl
 
-/-- The target of a dart of the fold is the image of its target in `Γ`. -/
+/-- The target of a dart of the fold is the image of its target in {lean}`Γ`. -/
 @[simp low] theorem fold_tgt (f : (Γ.fold e₁ e₂ h).E) :
     (Γ.fold e₁ e₂ h).tgt f = Γ.foldV e₁ e₂ h (Γ.tgt f.val) :=
   rfl
@@ -375,19 +389,19 @@ instance [Finite Γ.V] : Finite (Γ.fold e₁ e₂ h).V :=
 instance [Finite Γ.E] : Finite (Γ.fold e₁ e₂ h).E :=
   inferInstanceAs (Finite (Γ.deleteEdge e₂).E)
 
-/-- A fold has a vertex, the terminal vertex of `e₁`. -/
+/-- A fold has a vertex, the terminal vertex of {lean}`e₁`. -/
 instance : Nonempty (Γ.fold e₁ e₂ h).V :=
   ⟨Γ.foldV e₁ e₂ h (Γ.tgt e₁)⟩
 
-/-- Equality of vertices of a fold is decidable when it is in `Γ`. -/
+/-- Equality of vertices of a fold is decidable when it is in {lean}`Γ`. -/
 instance [DecidableEq Γ.V] : DecidableEq (Γ.fold e₁ e₂ h).V :=
   inferInstanceAs (DecidableEq {a : Γ.V // a ≠ Γ.tgt e₂})
 
-/-- Equality of darts of a fold is decidable when it is in `Γ`. -/
+/-- Equality of darts of a fold is decidable when it is in {lean}`Γ`. -/
 instance [DecidableEq Γ.E] : DecidableEq (Γ.fold e₁ e₂ h).E :=
   inferInstanceAs (DecidableEq (Γ.deleteEdge e₂).E)
 
-/-- The geometric edges of the fold are those of `Γ` other than the edge of `e₂`. -/
+/-- The geometric edges of the fold are those of {lean}`Γ` other than the edge of {lean}`e₂`. -/
 noncomputable def foldGeomEdgeEquiv :
     (Γ.fold e₁ e₂ h).GeomEdge ≃ {q : Γ.GeomEdge // q ≠ Γ.toGeomEdge e₂} :=
   (GeomEdge.congr (Γ.fold e₁ e₂ h) (Δ := Γ.deleteEdge e₂) (.refl _) fun _ => rfl).trans
@@ -407,9 +421,9 @@ instance [Finite Γ.GeomEdge] : Finite (Γ.fold e₁ e₂ h).GeomEdge :=
 end fold
 
 variable {Γ} in
-/-- The folding map of two darts `e₁`, `e₂` with the same initial vertex and distinct terminal
-vertices: it sends `e₂` to `e₁`, the reverse of `e₂` to the reverse of `e₁`, the vertex `t(e₂)` to
-`t(e₁)`, and is the identity elsewhere. -/
+/-- The folding map of two darts {lean}`e₁`, {lean}`e₂` with the same initial vertex and distinct
+terminal vertices: it sends {lean}`e₂` to {lean}`e₁`, the reverse of {lean}`e₂` to the reverse of
+{lean}`e₁`, the vertex $`t(e_2)` to $`t(e_1)`, and is the identity elsewhere. -/
 noncomputable def foldHom {e₁ e₂ : Γ.E} (h : Γ.tgt e₁ ≠ Γ.tgt e₂) (hsrc : Γ.src e₁ = Γ.src e₂) :
     Γ.Hom (Γ.fold e₁ e₂ h) where
   mapV := Γ.foldV e₁ e₂ h
@@ -424,39 +438,39 @@ section foldHom
 
 variable {Γ} {e₁ e₂ : Γ.E} (h : Γ.tgt e₁ ≠ Γ.tgt e₂) (hsrc : Γ.src e₁ = Γ.src e₂)
 
-/-- The vertex map of the folding map is the vertex map `foldV` of the fold. -/
+/-- The vertex map of the folding map is the vertex map {name}`foldV` of the fold. -/
 @[simp] theorem foldHom_mapV (a : Γ.V) : (foldHom h hsrc).mapV a = Γ.foldV e₁ e₂ h a :=
   (rfl)
 
-/-- The dart map of the folding map is the dart map `foldE` of the fold. -/
+/-- The dart map of the folding map is the dart map {name}`foldE` of the fold. -/
 theorem foldHom_mapE (f : Γ.E) : (foldHom h hsrc).mapE f =
     foldE (Γ.toGeomEdge_ne_toGeomEdge_of_src_eq_of_tgt_ne hsrc h) f :=
   (rfl)
 
-/-- The folding map fixes every dart off the geometric edge of `e₂`. -/
+/-- The folding map fixes every dart off the geometric edge of {lean}`e₂`. -/
 @[simp] theorem foldHom_mapE_of_ne {f : Γ.E} (hf : Γ.toGeomEdge f ≠ Γ.toGeomEdge e₂) :
     (foldHom h hsrc).mapE f = ⟨f, hf⟩ :=
   foldE_of_ne _ hf
 
-/-- The folding map fixes `e₁`. -/
+/-- The folding map fixes {lean}`e₁`. -/
 @[simp] theorem foldHom_mapE_left :
     (foldHom h hsrc).mapE e₁ = ⟨e₁, Γ.toGeomEdge_ne_toGeomEdge_of_src_eq_of_tgt_ne hsrc h⟩ :=
   foldE_left _
 
-/-- The folding map sends `e₂` to `e₁`. -/
+/-- The folding map sends {lean}`e₂` to {lean}`e₁`. -/
 @[simp] theorem foldHom_mapE_right :
     (foldHom h hsrc).mapE e₂ = ⟨e₁, Γ.toGeomEdge_ne_toGeomEdge_of_src_eq_of_tgt_ne hsrc h⟩ :=
   foldE_right _
 
-/-- The folding map fixes every dart of `Γ.deleteEdge e₂`. -/
+/-- The folding map fixes every dart of {lean}`Γ.deleteEdge e₂`. -/
 @[simp] theorem foldHom_mapE_val (f : (Γ.fold e₁ e₂ h).E) : (foldHom h hsrc).mapE f.val = f :=
   foldE_val _ f
 
-/-- The folding map identifies `e₁` with `e₂`. -/
+/-- The folding map identifies {lean}`e₁` with {lean}`e₂`. -/
 theorem foldHom_mapE_left_eq_right : (foldHom h hsrc).mapE e₁ = (foldHom h hsrc).mapE e₂ :=
   (foldHom_mapE_left h hsrc).trans (foldHom_mapE_right h hsrc).symm
 
-/-- The folding map identifies `t(e₁)` with `t(e₂)`. -/
+/-- The folding map identifies $`t(e_1)` with $`t(e_2)`. -/
 theorem foldHom_mapV_tgt_left_eq_right :
     (foldHom h hsrc).mapV (Γ.tgt e₁) = (foldHom h hsrc).mapV (Γ.tgt e₂) :=
   (Γ.foldV_tgt_left e₁ e₂ h).trans (Γ.foldV_tgt_right e₁ e₂ h).symm
@@ -469,7 +483,7 @@ theorem foldHom_mapV_surjective : Function.Surjective (foldHom h hsrc).mapV :=
 theorem foldHom_mapE_surjective : Function.Surjective (foldHom h hsrc).mapE :=
   foldE_surjective _
 
-/-- The darts sent to `g` by the folding map. -/
+/-- The darts sent to {lean}`g` by the folding map. -/
 theorem foldHom_mapE_eq_iff {f : Γ.E} {g : (Γ.fold e₁ e₂ h).E} :
     (foldHom h hsrc).mapE f = g ↔ f = g.val ∨ f = e₂ ∧ g.val = e₁ ∨ f = Γ.rev e₂ ∧ g.val = Γ.rev e₁
         :=
@@ -478,10 +492,11 @@ theorem foldHom_mapE_eq_iff {f : Γ.E} {g : (Γ.fold e₁ e₂ h).E} :
 end foldHom
 
 variable {Γ} in
-/-- The morphism out of the fold induced by a morphism `g` from `Γ` identifying `e₁` with `e₂`: it
-sends a vertex or a dart of the fold to the image under `g` of the same vertex or dart of `Γ`. The
-body is exposed, so that the image of a vertex or a dart of the fold unfolds to the image of the
-same vertex or dart of `Γ`, as for the type map of a fold of an `𝔸`-graph. -/
+/-- The morphism out of the fold induced by a morphism {lean}`g` from {lean}`Γ` identifying
+{lean}`e₁` with {lean}`e₂`: it sends a vertex or a dart of the fold to the image under {lean}`g` of
+the same vertex or dart of {lean}`Γ`. The body is exposed, so that the image of a vertex or a dart
+of the fold unfolds to the image of the same vertex or dart of {lean}`Γ`, as for the type map of a
+fold of an $`\mathbb{A}`-graph. -/
 @[expose] def foldLift {e₁ e₂ : Γ.E} (h : Γ.tgt e₁ ≠ Γ.tgt e₂) {Δ : SerreGraph.{w, x}} (g : Γ.Hom Δ)
     (hg : g.mapE e₁ = g.mapE e₂) : (Γ.fold e₁ e₂ h).Hom Δ where
   mapV a := g.mapV a.val
@@ -495,7 +510,7 @@ section foldLift
 variable {Γ} {e₁ e₂ : Γ.E} (h : Γ.tgt e₁ ≠ Γ.tgt e₂) {Δ : SerreGraph.{w, x}} (g : Γ.Hom Δ)
   (hg : g.mapE e₁ = g.mapE e₂)
 
-/-- The induced morphism sends a vertex of the fold to the image of the same vertex of `Γ`. -/
+/-- The induced morphism sends a vertex of the fold to the image of the same vertex of {lean}`Γ`. -/
 @[simp] theorem foldLift_mapV (a : (Γ.fold e₁ e₂ h).V) : (foldLift h g hg).mapV a = g.mapV a.val :=
   (rfl)
 
@@ -507,7 +522,7 @@ of that vertex. -/
     (foldLift h g hg).mapV (Γ.foldV e₁ e₂ h a) = g.mapV a :=
   apply_foldV_val g.mapV h (g.mapV_tgt_eq_of_mapE_eq hg) a
 
-/-- The induced morphism sends a dart of the fold to the image of the same dart of `Γ`. -/
+/-- The induced morphism sends a dart of the fold to the image of the same dart of {lean}`Γ`. -/
 @[simp] theorem foldLift_mapE (f : (Γ.fold e₁ e₂ h).E) : (foldLift h g hg).mapE f = g.mapE f.val :=
   (rfl)
 
@@ -519,7 +534,8 @@ dart. -/
     (foldLift h g hg).mapE ((foldHom h hsrc).mapE f) = g.mapE f :=
   g.mapE_foldE_val _ hg f
 
-/-- A morphism from `Γ` identifying `e₁` with `e₂` factors through the folding map. -/
+/-- A morphism from {lean}`Γ` identifying {lean}`e₁` with {lean}`e₂` factors through the folding
+map. -/
 @[simp] theorem foldLift_comp_foldHom (hsrc : Γ.src e₁ = Γ.src e₂) :
     (foldLift h g hg).comp (foldHom h hsrc) = g :=
   Hom.ext _ (funext fun a => by simp) (funext fun f => by simp)
@@ -533,7 +549,7 @@ theorem foldHom_ext {Γ : SerreGraph.{u, v}} {e₁ e₂ : Γ.E} {h : Γ.tgt e₁
   (Hom.cancel_right (foldHom_mapV_surjective h hsrc) (foldHom_mapE_surjective h hsrc)).1 hg
 
 /-- The morphism induced on the fold is the unique morphism whose composite with the folding map is
-`g`. -/
+{lean}`g`. -/
 theorem foldLift_unique {Γ : SerreGraph.{u, v}} {e₁ e₂ : Γ.E} {h : Γ.tgt e₁ ≠ Γ.tgt e₂}
     (hsrc : Γ.src e₁ = Γ.src e₂) {Δ : SerreGraph.{w, x}} {g : Γ.Hom Δ} (hg : g.mapE e₁ = g.mapE e₂)
     {k : (Γ.fold e₁ e₂ h).Hom Δ} (hk : k.comp (foldHom h hsrc) = g) : k = foldLift h g hg :=

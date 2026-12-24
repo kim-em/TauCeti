@@ -8,52 +8,56 @@ module
 public import TauCeti.Combinatorics.ElectricalNetwork.EffectiveResistance
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.MatrixTree
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning trees and effective resistance
 
 The Laplacian of an electrical network is the weighted Laplacian of its graph, weighted by the
 conductances of the edges; loops enter neither side. So the rooted-forest theorem applies to it:
-the principal minor of the Laplacian off a set `R` of vertices is the total conductance weight of
-the spanning forests of the network rooted at `R`, the weight of a forest being the product of the
+the principal minor of the Laplacian off a set $`R` of vertices is the total conductance weight of
+the spanning forests of the network rooted at $`R`, the weight of a forest being the product of the
 conductances of its edges. Deleting the row and the column of one vertex, the determinant of the
 grounded Laplacian is the total weight of the spanning trees.
 
-**Kirchhoff's formula** follows by Cramer's rule. The effective resistance `R(a ↔ z)` is the
-diagonal entry at `a` of the inverse of the grounded Laplacian at `z`, the principal minor at `a`
-of the grounded Laplacian divided by its determinant. For `a ≠ z`, that minor is the weight of the
-forests rooted at `{a, z}`, the spanning forests with two trees, one containing `a` and the other
-`z`. Hence
+*Kirchhoff's formula* follows by Cramer's rule. The effective resistance $`R(a \leftrightarrow z)`
+is the diagonal entry at $`a` of the inverse of the grounded Laplacian at $`z`, the principal minor
+at $`a` of the grounded Laplacian divided by its determinant. For $`a \ne z`, that minor is the
+weight of the forests rooted at $`\{a, z\}`, the spanning forests with two trees, one containing
+$`a` and the other $`z`. Hence
 
-`R(a ↔ z) = (∑_{F rooted at {a, z}} ∏_{e ∈ F} c e) / ∑_T ∏_{e ∈ T} c e`.
+$`R(a \leftrightarrow z) = \left(\sum_{F \text{ rooted at } \{a, z\}} \prod_{e \in F} c(e)\right) / \sum_T \prod_{e \in T} c(e)`.
 
 On a disconnected network both sides vanish: there is no spanning tree, and the effective
-resistance takes its junk value `0`; so no connectivity is assumed.
+resistance takes its junk value $`0`; so no connectivity is assumed.
 
-Deleting an edge `s(a, z)` from the spanning trees through it gives the forests rooted at
-`{a, z}`. So a spanning tree drawn with probability proportional to its weight contains `s(a, z)`
-with probability `c(a, z) R(a ↔ z)`. This holds for all `a`, `z`: for `a = z`, for nonadjacent
-vertices and on a disconnected network both sides are `0`.
+Deleting an edge $`s(a, z)` from the spanning trees through it gives the forests rooted at
+$`\{a, z\}`. So a spanning tree drawn with probability proportional to its weight contains
+$`s(a, z)` with probability $`c(a, z) R(a \leftrightarrow z)`. This holds for all $`a`, $`z`: for
+$`a = z`, for nonadjacent vertices and on a disconnected network both sides are $`0`.
 
 ## Main results
 
-* `TauCeti.ElectricalNetwork.laplacian_eq_laplacian_weightMatrix`: the Laplacian of a network is
-  the weighted Laplacian of its graph with the edge conductances as weights.
-* `TauCeti.ElectricalNetwork.det_submatrix_laplacian`: the rooted-forest theorem for a network.
-* `TauCeti.ElectricalNetwork.det_groundedLaplacian`: the determinant of the grounded Laplacian is
-  the total weight of the spanning trees.
-* `TauCeti.ElectricalNetwork.effResistance_eq_sum_rootedForests_div`: **Kirchhoff's formula** for
-  the effective resistance.
-* `TauCeti.ElectricalNetwork.sum_prod_edgeCond_mem_div`: the edge probabilities of a random
+* {forward}`TauCeti.ElectricalNetwork.laplacian_eq_laplacian_weightMatrix`: the Laplacian of a
+  network is the weighted Laplacian of its graph with the edge conductances as weights.
+* {forward}`TauCeti.ElectricalNetwork.det_submatrix_laplacian`: the rooted-forest theorem for a
+  network.
+* {forward}`TauCeti.ElectricalNetwork.det_groundedLaplacian`: the determinant of the grounded
+  Laplacian is the total weight of the spanning trees.
+* {forward}`TauCeti.ElectricalNetwork.effResistance_eq_sum_rootedForests_div`: *Kirchhoff's formula*
+  for the effective resistance.
+* {forward}`TauCeti.ElectricalNetwork.sum_prod_edgeCond_mem_div`: the edge probabilities of a random
   spanning tree drawn with probability proportional to its weight.
 
 ## References
 
 * G. Kirchhoff, *Ueber die Auflösung der Gleichungen, auf welche man bei der Untersuchung der
   linearen Vertheilung galvanischer Ströme geführt wird*, Ann. Phys. Chem. 72 (1847), 497–508.
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer, 2014, (10.3), with Theorem 4.7.
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, author manuscript, 2025, Theorem 13.5.1.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer, 2014, (10.3), with Theorem 4.7.
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, author manuscript, 2025, Theorem 13.5.1.
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   Chapter 4, on Kirchhoff's effective resistance formula and uniform spanning trees.
 -/
 
@@ -66,7 +70,7 @@ namespace TauCeti.ElectricalNetwork
 variable {V : Type*} [DecidableEq V] (N : ElectricalNetwork V) [DecidableRel N.graph.Adj]
 
 /-- The entries of the weight matrix of the graph of a network, weighted by the edge
-conductances: the conductance off the diagonal, and `0` on it. -/
+conductances: the conductance off the diagonal, and $`0` on it. -/
 private theorem weightMatrix_graph_edgeCond_apply (x y : V) :
     N.graph.weightMatrix N.edgeCond x y = if x = y then 0 else N.cond x y := by
   by_cases hxy : x = y
@@ -78,7 +82,7 @@ private theorem weightMatrix_graph_edgeCond_apply (x y : V) :
 
 variable [Fintype V]
 
-/-- **Networks as weighted graphs.** The Laplacian of a network is the weighted Laplacian of its
+/-- *Networks as weighted graphs.* The Laplacian of a network is the weighted Laplacian of its
 graph, with the conductances of the edges as weights. A loop contributes to neither side. -/
 theorem laplacian_eq_laplacian_weightMatrix :
     N.laplacian = WeightedGraph.laplacian (N.graph.weightMatrix N.edgeCond) := by
@@ -89,16 +93,16 @@ theorem laplacian_eq_laplacian_weightMatrix :
     simp [weightMatrix_graph_edgeCond_apply, sum_ite, ← ne_eq, filter_ne, sum_erase_eq_sub]
   · simp [hxy, weightMatrix_graph_edgeCond_apply]
 
-/-- **The rooted-forest theorem for a network.** The principal minor of the Laplacian of a network
-on the vertices off `R` is the total weight `∑_F ∏_{e ∈ F} c e` of the spanning forests of the
-network rooted at `R`, the weight of an edge being its conductance. -/
+/-- *The rooted-forest theorem for a network.* The principal minor of the Laplacian of a network on
+the vertices off {lean}`R` is the total weight $`\sum_F \prod_{e \in F} c e` of the spanning forests
+of the network rooted at {lean}`R`, the weight of an edge being its conductance. -/
 theorem det_submatrix_laplacian (R : Finset V) :
     (N.laplacian.submatrix (fun x : {x // x ∉ R} => x.val) fun x => x.val).det =
       ∑ F ∈ N.graph.rootedForests R, ∏ e ∈ F, N.edgeCond e := by
   rw [laplacian_eq_laplacian_weightMatrix, det_submatrix_laplacian_weightMatrix]
 
-/-- **The matrix-tree theorem for a network.** The determinant of the grounded Laplacian at any
-vertex is the total weight `∑_T ∏_{e ∈ T} c e` of the spanning trees of the network. -/
+/-- *The matrix-tree theorem for a network.* The determinant of the grounded Laplacian at any
+vertex is the total weight $`\sum_T \prod_{e \in T} c e` of the spanning trees of the network. -/
 theorem det_groundedLaplacian (z : V) :
     (N.groundedLaplacian z).det = ∑ T ∈ N.graph.spanningTrees, ∏ e ∈ T, N.edgeCond e := by
   rw [← rootedForests_singleton z, ← det_submatrix_laplacian,
@@ -108,8 +112,8 @@ theorem det_groundedLaplacian (z : V) :
   ext x y
   simp [groundedLaplacian_apply]
 
-/-- The principal minor at `a` of the grounded Laplacian at `z ≠ a` is the total weight of the
-spanning forests rooted at `{a, z}`. -/
+/-- The principal minor at {lean}`a` of the grounded Laplacian at $`z \ne a` is the total weight of
+the spanning forests rooted at $`\{a, z\}`. -/
 private theorem det_submatrix_groundedLaplacian {a z : V} (h : a ≠ z) :
     ((N.groundedLaplacian z).submatrix (fun x : {x // x ≠ (⟨a, h⟩ : {x // x ≠ z})} => x.val)
         fun x => x.val).det =
@@ -123,11 +127,11 @@ private theorem det_submatrix_groundedLaplacian {a z : V} (h : a ≠ z) :
   ext x y
   simp [e, groundedLaplacian_apply]
 
-/-- **Kirchhoff's formula.** For distinct vertices `a` and `z`, the effective resistance
-`R(a ↔ z)` is the total weight of the spanning forests rooted at `{a, z}`, those with two trees
-separating `a` from `z`, divided by the total weight of the spanning trees, the weight of a forest
-being the product of the conductances of its edges. On a disconnected network both sides are
-`0`. -/
+/-- *Kirchhoff's formula.* For distinct vertices {lean}`a` and {lean}`z`, the effective resistance
+$`R(a \leftrightarrow z)` is the total weight of the spanning forests rooted at $`\{a, z\}`, those
+with two trees separating {lean}`a` from {lean}`z`, divided by the total weight of the spanning
+trees, the weight of a forest being the product of the conductances of its edges. On a disconnected
+network both sides are $`0`. -/
 theorem effResistance_eq_sum_rootedForests_div {a z : V} (h : a ≠ z) :
     N.effResistance a z =
       (∑ F ∈ N.graph.rootedForests {a, z}, ∏ e ∈ F, N.edgeCond e) /
@@ -137,10 +141,10 @@ theorem effResistance_eq_sum_rootedForests_div {a z : V} (h : a ≠ z) :
     Ring.inverse_eq_inv, adjugate_apply_self_eq_det_submatrix, det_groundedLaplacian,
     det_submatrix_groundedLaplacian, inv_mul_eq_div]
 
-/-- **Edge probabilities of a random spanning tree.** A spanning tree drawn with probability
+/-- *Edge probabilities of a random spanning tree.* A spanning tree drawn with probability
 proportional to its weight, the product of the conductances of its edges, contains the pair
-`s(a, z)` with probability `c(a, z) R(a ↔ z)`. For `a = z`, for nonadjacent `a` and `z`, and on a
-disconnected network both sides are `0`. -/
+$`s(a, z)` with probability $`c(a, z) R(a \leftrightarrow z)`. For $`a = z`, for nonadjacent
+{lean}`a` and {lean}`z`, and on a disconnected network both sides are $`0`. -/
 theorem sum_prod_edgeCond_mem_div (a z : V) :
     (∑ T ∈ N.graph.spanningTrees with s(a, z) ∈ T, ∏ e ∈ T, N.edgeCond e) /
         ∑ T ∈ N.graph.spanningTrees, ∏ e ∈ T, N.edgeCond e =

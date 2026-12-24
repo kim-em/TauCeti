@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import Mathlib.Combinatorics.Quiver.Symmetric
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs with edge reversal
@@ -17,36 +20,41 @@ still has two distinct directions, and parallel edges remain distinct. The quive
 a Serre graph keeps those directed edge identities, so its paths can be used for reduced paths,
 graph groups, and labelled-graph arguments.
 
-The geometric edges of a Serre graph are the reversal pairs `{e, rev e}`; data attached to an
-unoriented edge, such as the edge groups of a graph of groups, is indexed by them, and
-`GeomEdge.out` chooses a dart representing each of them. An orientation chooses one dart above
-each geometric edge; orientations pull back along morphisms of Serre graphs.
+The geometric edges of a Serre graph are the reversal pairs $`\{e, \operatorname{rev}(e)\}`; data
+attached to an unoriented edge, such as the edge groups of a graph of groups, is indexed by them,
+and {forward (full := TauCeti.SerreGraph.GeomEdge.out)}`GeomEdge.out` chooses a dart representing
+each of them. An orientation chooses one dart above each geometric edge; orientations pull back
+along morphisms of Serre graphs.
 
-For a reversal-closed set `S` of darts, the subgraph `Γ.restrict S hS` keeps every vertex of `Γ`
-and the darts in `S`. More generally, a set `A` of vertices together with a reversal-closed set
-`D` of darts starting in `A` forms the subgraph `Γ.subgraph A D hsrc hrev`. For a set `C` of
-vertices, `Γ.inducedDarts C` is the set of darts with both endpoints in `C`: the darts of the
-subgraph `Γ.induce C` induced on `C`.
+For a reversal-closed set $`S` of darts, the subgraph {forward}`TauCeti.SerreGraph.restrict` applied
+to $`\Gamma`, $`S` and $`hS` (Γ, S, hS) keeps every vertex of $`\Gamma` and the darts in $`S`. More
+generally, a set $`A` of vertices together with a reversal-closed set $`D` of darts starting in $`A`
+forms the subgraph {forward}`TauCeti.SerreGraph.subgraph` applied to $`\Gamma`, $`A`, $`D`, $`hsrc`
+and $`hrev` (Γ, A, D, hsrc, hrev). For a set $`C` of vertices,
+{forward}`TauCeti.SerreGraph.inducedDarts` applied to $`\Gamma` and $`C` (Γ, C) is the set of darts
+with both endpoints in $`C`: the darts of the subgraph {forward}`TauCeti.SerreGraph.induce` applied
+to $`\Gamma` and $`C` (Γ, C) induced on $`C`.
 
 A map of vertices that joins the two ends of every dart by a path joins the two ends of every path
-(`SerreGraph.nonempty_path_of_path`).
+({forward (full := TauCeti.SerreGraph.nonempty_path_of_path)}`SerreGraph.nonempty_path_of_path`).
 
-In a graph all of whose darts are loops, such as the graph `noEdge V` with the vertices `V` and no
-edges, a path never leaves its starting vertex. Such a graph is preconnected exactly when it has
-at most one vertex, and connected exactly when it has exactly one: the empty graph is
-preconnected but not connected, and two isolated vertices are not even preconnected.
+In a graph all of whose darts are loops, such as the graph {forward}`TauCeti.SerreGraph.noEdge` on
+the vertex type $`V` (V) with the vertices {forward (full := TauCeti.SerreGraph.V)}`V` and no edges,
+a path never leaves its starting vertex. Such a graph is preconnected exactly when it has at most
+one vertex, and connected exactly when it has exactly one: the empty graph is preconnected but not
+connected, and two isolated vertices are not even preconnected.
 
 A morphism to a preconnected graph is surjective as soon as its source is nonempty and every dart
 issuing from a vertex of its image is the image of a dart
-(`SerreGraph.Hom.mapV_surjective_of_preconnected`,
-`SerreGraph.Hom.mapE_surjective_of_preconnected`).
+({forward (full := TauCeti.SerreGraph.Hom.mapV_surjective_of_preconnected)}`SerreGraph.Hom.mapV_surjective_of_preconnected`,
+{forward (full := TauCeti.SerreGraph.Hom.mapE_surjective_of_preconnected)}`SerreGraph.Hom.mapE_surjective_of_preconnected`).
 
 The simple-graph construction takes its edge set from Mathlib's darts. It provides the familiar
 loopless example while retaining the reversal structure used for general graphs.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1.
+* J.-P. Serre, _Trees_, Chapter I, §2.1.
 -/
 
 public section
@@ -76,7 +84,7 @@ namespace SerreGraph
 variable (Γ : SerreGraph.{u, v})
 
 /-- Terminal vertex of a dart. The body is exposed so that families indexed by vertices, such as
-the vertex groups of a graph of groups, can be evaluated at `Γ.tgt e` without a cast. -/
+the vertex groups of a graph of groups, can be evaluated at {lean}`Γ.tgt e` without a cast. -/
 @[expose] def tgt (e : Γ.E) : Γ.V := Γ.src (Γ.rev e)
 
 /-- A dart ends where its reverse starts. -/
@@ -93,7 +101,8 @@ theorem rev_involutive : Function.Involutive Γ.rev := Γ.rev_rev
 
 theorem rev_injective : Function.Injective Γ.rev := Γ.rev_involutive.injective
 
-/-- The geometric edges of a Serre graph: the pairs `{e, rev e}` of mutually reverse darts. -/
+/-- The geometric edges of a Serre graph: the pairs $`\{e, \operatorname{rev}(e)\}` of mutually
+reverse darts. -/
 def GeomEdge : Type v := Quot fun e f : Γ.E => f = Γ.rev e
 
 /-- The geometric edge underlying a dart. -/
@@ -206,7 +215,7 @@ theorem GeomEdge.out_injective : Function.Injective (GeomEdge.out Γ) :=
     GeomEdge.out Γ x = GeomEdge.out Γ y ↔ x = y :=
   (GeomEdge.out_injective Γ).eq_iff
 
-/-- The dart representing the geometric edge of a dart `e` is `e` or its reverse. -/
+/-- The dart representing the geometric edge of a dart {lean}`e` is {lean}`e` or its reverse. -/
 theorem GeomEdge.out_toGeomEdge_eq_or_eq_rev (e : Γ.E) :
     GeomEdge.out Γ (Γ.toGeomEdge e) = e ∨ GeomEdge.out Γ (Γ.toGeomEdge e) = Γ.rev e :=
   Γ.toGeomEdge_eq_toGeomEdge_iff.mp (Γ.toGeomEdge_out _).symm
@@ -304,20 +313,20 @@ def dart (e : Γ.E) : Quiver.Hom (Γ.src e) (Γ.tgt e) :=
 theorem dart_def (e : Γ.E) : Γ.dart e = ⟨e, rfl, rfl⟩ :=
   (rfl)
 
-/-- If the dart of `e : a ⟶ b` is the reverse of the dart of `f : c ⟶ d`, then `e` starts where
-`f` ends. -/
+/-- If the dart of $`e : a \longrightarrow b` is the reverse of the dart of
+$`f : c \longrightarrow d`, then {lean}`e` starts where {lean}`f` ends. -/
 theorem src_eq_tgt_of_val_eq_rev {a b c d : Γ.V} {e : Quiver.Hom a b} {f : Quiver.Hom c d}
     (h : e.val = Γ.rev f.val) : a = d := by
   rw [← e.property.1, h, src_rev, f.property.2]
 
-/-- If the dart of `e : a ⟶ b` is the reverse of the dart of `f : c ⟶ d`, then `e` ends where
-`f` starts. -/
+/-- If the dart of $`e : a \longrightarrow b` is the reverse of the dart of
+$`f : c \longrightarrow d`, then {lean}`e` ends where {lean}`f` starts. -/
 theorem tgt_eq_src_of_val_eq_rev {a b c d : Γ.V} {e : Quiver.Hom a b} {f : Quiver.Hom c d}
     (h : e.val = Γ.rev f.val) : b = c := by
   rw [← e.property.2, h, tgt_rev, f.property.1]
 
-/-- An arrow `e : b ⟶ a` whose dart is the reverse of the dart of `f : a ⟶ b` is the reverse
-of `f`. -/
+/-- An arrow $`e : b \longrightarrow a` whose dart is the reverse of the dart of
+$`f : a \longrightarrow b` is the reverse of {lean}`f`. -/
 theorem eq_reverse_of_val_eq_rev {a b : Γ.V} {e : Quiver.Hom b a} {f : Quiver.Hom a b}
     (h : e.val = Γ.rev f.val) : e = Quiver.reverse f :=
   Subtype.ext (h.trans (Γ.reverse_val f).symm)
@@ -450,8 +459,9 @@ theorem Hom.isOrientation_preimage {Γ : SerreGraph.{u, v}} {Δ : SerreGraph.{w,
     (f : Γ.Hom Δ) {O' : Set Δ.E} (hO' : Δ.IsOrientation O') : Γ.IsOrientation (f.mapE ⁻¹' O') :=
   (isOrientation_iff Γ _).2 fun e => by simpa using (isOrientation_iff Δ O').1 hO' (f.mapE e)
 
-/-- A morphism carrying an orientation `O` of the source into an orientation `O'` of the target
-sends a dart into `O'` exactly when the dart lies in `O`: so `O` is the preimage of `O'`. -/
+/-- A morphism carrying an orientation {lean}`O` of the source into an orientation {lean}`O'` of the
+target sends a dart into {lean}`O'` exactly when the dart lies in {lean}`O`: so {lean}`O` is the
+preimage of {lean}`O'`. -/
 theorem Hom.mapE_mem_iff {Γ : SerreGraph.{u, v}} {Δ : SerreGraph.{w, x}} (f : Γ.Hom Δ)
     {O : Set Γ.E} {O' : Set Δ.E} (hO : Γ.IsOrientation O) (hO' : Δ.IsOrientation O')
     (hf : Set.MapsTo f.mapE O O') (e : Γ.E) : f.mapE e ∈ O' ↔ e ∈ O := by
@@ -584,8 +594,9 @@ section Restrict
 
 variable (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S)
 
-/-- The subgraph of `Γ` with all vertices of `Γ` and the darts of a reversal-closed set `S`. The
-vertex type reduces to that of `Γ`, so vertices of `Γ` are vertices of the subgraph. -/
+/-- The subgraph of {lean}`Γ` with all vertices of {lean}`Γ` and the darts of a reversal-closed set
+{lean}`S`. The vertex type reduces to that of {lean}`Γ`, so vertices of {lean}`Γ` are vertices of
+the subgraph. -/
 abbrev restrict : SerreGraph.{u, v} where
   V := Γ.V
   E := S
@@ -623,8 +634,9 @@ section Subgraph
 variable (A : Set Γ.V) (D : Set Γ.E) (hsrc : ∀ e ∈ D, Γ.src e ∈ A)
   (hrev : ∀ e ∈ D, Γ.rev e ∈ D)
 
-/-- The subgraph of `Γ` on a set `A` of vertices and a reversal-closed set `D` of darts starting
-in `A`. Its carriers compute to these subtypes so that paths can be lifted through them. -/
+/-- The subgraph of {lean}`Γ` on a set {lean}`A` of vertices and a reversal-closed set {lean}`D` of
+darts starting in {lean}`A`. Its carriers compute to these subtypes so that paths can be lifted
+through them. -/
 @[expose] def subgraph : SerreGraph.{u, v} where
   V := A
   E := D
@@ -645,9 +657,9 @@ in `A`. Its carriers compute to these subtypes so that paths can be lifted throu
 instance [Finite A] : Finite (Γ.subgraph A D hsrc hrev).V := inferInstanceAs (Finite A)
 instance [Finite D] : Finite (Γ.subgraph A D hsrc hrev).E := inferInstanceAs (Finite D)
 
-/-- Inclusion of a subgraph into the ambient graph. Its vertex map computes to `Subtype.val`, so
-that a path of the subgraph mapped by the inclusion has the ambient endpoints and can be compared
-with paths of `Γ`. -/
+/-- Inclusion of a subgraph into the ambient graph. Its vertex map computes to {name}`Subtype.val`,
+so that a path of the subgraph mapped by the inclusion has the ambient endpoints and can be compared
+with paths of {lean}`Γ`. -/
 @[expose] def subgraphInclusion : (Γ.subgraph A D hsrc hrev).Hom Γ where
   mapV := Subtype.val
   mapE := Subtype.val
@@ -702,7 +714,7 @@ end InducedDarts
 section Induce
 
 /-- The subgraph induced on a set of vertices: its vertices are those of the set and its darts
-are the darts of `Γ` with both endpoints in the set. -/
+are the darts of {lean}`Γ` with both endpoints in the set. -/
 abbrev induce (C : Set Γ.V) : SerreGraph.{u, v} :=
   Γ.subgraph C (Γ.inducedDarts C) (fun _ he => (mem_inducedDarts_iff.1 he).1)
     fun _ => rev_mem_inducedDarts_iff.2
@@ -732,9 +744,9 @@ end Induce
 @[simp] theorem rose_tgt (α : Type w) (e : α × Bool) :
     (rose α).tgt e = PUnit.unit := rfl
 
-/-- The Serre graph with vertex type `V` and no edges. The definition unfolds at instance
-transparency, so that an element of `V` is accepted as a vertex of `noEdge V` by rewriting and
-simplification. -/
+/-- The Serre graph with vertex type {name}`V` and no edges. The definition unfolds at instance
+transparency, so that an element of {name}`V` is accepted as a vertex of {lean}`noEdge V` by
+rewriting and simplification. -/
 @[expose, instance_reducible] def noEdge (V : Type u) : SerreGraph.{u, v} where
   V := V
   E := PEmpty
@@ -756,10 +768,10 @@ instance : Fintype (noEdge.{u, v} V).E := inferInstanceAs (Fintype PEmpty)
 /-- A graph without edges on finitely many vertices is finite. -/
 instance [Finite V] : Finite (noEdge.{u, v} V).V := inferInstanceAs (Finite V)
 
-/-- The vertices of a graph without edges, enumerated as the elements of `V`. -/
+/-- The vertices of a graph without edges, enumerated as the elements of {name}`V`. -/
 instance [Fintype V] : Fintype (noEdge.{u, v} V).V := inferInstanceAs (Fintype V)
 
-/-- The vertices of a graph without edges have the decidable equality of `V`. -/
+/-- The vertices of a graph without edges have the decidable equality of {name}`V`. -/
 instance [DecidableEq V] : DecidableEq (noEdge.{u, v} V).V := inferInstanceAs (DecidableEq V)
 
 /-- The graph without edges on an empty type has no vertex. -/
@@ -768,7 +780,7 @@ instance [IsEmpty V] : IsEmpty (noEdge.{u, v} V).V := inferInstanceAs (IsEmpty V
 /-- The graph without edges on a nonempty type has a vertex. -/
 instance [Nonempty V] : Nonempty (noEdge.{u, v} V).V := inferInstanceAs (Nonempty V)
 
-/-- A vertex of a graph without edges, the default element of `V`. -/
+/-- A vertex of a graph without edges, the default element of {name}`V`. -/
 instance [Inhabited V] : Inhabited (noEdge.{u, v} V).V := inferInstanceAs (Inhabited V)
 
 /-- The graph without edges on a subsingleton has at most one vertex. -/
@@ -853,8 +865,8 @@ theorem rose_isOrientation (α : Type w) :
   change (b = true) ↔ ¬(!b = true)
   cases b <;> decide
 
-/-- The segment: two vertices joined by a single pair of darts. The dart `b` runs from the
-vertex `b` to the vertex `!b`. -/
+/-- The segment: two vertices joined by a single pair of darts. The dart $`b` runs from the
+vertex $`b` to the vertex {forward_lean}`!b`. -/
 @[expose] def segment : SerreGraph.{0, 0} where
   V := Bool
   E := Bool
@@ -893,16 +905,17 @@ instance (v : segment.V) : Unique {e : segment.E // segment.src e = v} where
   default := ⟨v, segment_src v⟩
   uniq e := Subtype.ext ((segment_src e.val).symm.trans e.property)
 
-/-- The dart of the segment leaving the vertex `b`, the dart with the same Boolean label, as an
-arrow from `b` to the other vertex. Its source is `b` itself, rather than `segment.src b` as for
-`SerreGraph.dart`, so that it extends paths ending at `b` without a cast. -/
+/-- The dart of the segment leaving the vertex {lean}`b`, the dart with the same Boolean label, as
+an arrow from {lean}`b` to the other vertex. Its source is {lean}`b` itself, rather than
+{lean}`segment.src b` as for {name}`SerreGraph.dart`, so that it extends paths ending at {lean}`b`
+without a cast. -/
 def segmentArrow (b : segment.V) : b ⟶ segment.tgt b :=
   ⟨b, rfl, rfl⟩
 
 theorem segmentArrow_val (b : segment.V) : (segmentArrow b).val = b :=
   (rfl)
 
-/-- A vertex of the segment other than `b` is the target of the dart leaving `b`. -/
+/-- A vertex of the segment other than {lean}`b` is the target of the dart leaving {lean}`b`. -/
 theorem segment_tgt_eq_of_ne {b v : segment.V} (h : b ≠ v) : segment.tgt b = v := by
   cases b <;> cases v <;> first | rfl | exact absurd rfl h
 

@@ -8,21 +8,24 @@ module
 public import TauCeti.Combinatorics.Expanders.Bipartite.Basic
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Eigenvalues
 import TauCeti.Analysis.Matrix.Eigenvalues.HermitianDilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple bipartite graphs and the second singular value
 
-Let `G` be a simple graph on `U ⊕ V` with no edge inside `U` and none inside `V`, whose adjacency
-between a left vertex `u` and a right vertex `v` is the entry `B u v` of the biadjacency matrix
-`B = biadjMatrix R` of a bipartite multigraph `R : V × P → U × P`. Then the adjacency matrix of
-`G` is the block matrix `[[0, B], [Bᵀ, 0]]`, whose sorted spectrum consists of the singular values
-of `B`, zeros, and the negated singular values. With at least two left vertices, the second
-largest adjacency eigenvalue is therefore the second singular value
-(`TauCeti.secondSingularValue_eq_adjEigenvalues`).
+Let $`G` be a simple graph on $`U \oplus V` with no edge inside $`U` and none inside $`V`, whose
+adjacency between a left vertex $`u` and a right vertex $`v` is the entry $`B(u, v)` of the
+biadjacency matrix $`B = \operatorname{biadjMatrix}(R)` of a bipartite multigraph
+$`R : V \times P \to U \times P`. Then the adjacency matrix of $`G` is the block matrix
+$`[[0, B], [B^T, 0]]`, whose sorted spectrum consists of the singular values of $`B`, zeros, and the
+negated singular values. With at least two left vertices, the second largest adjacency eigenvalue is
+therefore the second singular value ({forward}`TauCeti.secondSingularValue_eq_adjEigenvalues`).
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press, 2023,
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press, 2023,
   Remark 3.1.23, p. 100.
 -/
 
@@ -34,9 +37,10 @@ namespace TauCeti
 
 variable {U V P : Type*} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V] [Fintype P]
 
-/-- For a simple graph on `U ⊕ V` with no edge inside `U` or inside `V`, whose edges between the
-two sides are counted by `biadjMatrix R`, and with at least two left vertices, the second singular
-value of `R` is the second largest adjacency eigenvalue of the graph. -/
+/-- For a simple graph on $`U \oplus V` with no edge inside {lean}`U` or inside {lean}`V`, whose
+edges between the two sides are counted by {lean}`biadjMatrix R`, and with at least two left
+vertices, the second singular value of {lean}`R` is the second largest adjacency eigenvalue of the
+graph. -/
 theorem secondSingularValue_eq_adjEigenvalues (G : SimpleGraph (U ⊕ V)) [DecidableRel G.Adj]
     (R : V × P → U × P) (hU : ∀ a b, ¬ G.Adj (Sum.inl a) (Sum.inl b))
     (hV : ∀ a b, ¬ G.Adj (Sum.inr a) (Sum.inr b))

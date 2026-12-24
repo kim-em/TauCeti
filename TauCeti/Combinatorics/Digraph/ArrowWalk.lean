@@ -10,48 +10,57 @@ public import Mathlib.Combinatorics.Digraph.Orientation
 public import TauCeti.Combinatorics.Digraph.Basic
 public import TauCeti.Combinatorics.Network.Walk
 public import TauCeti.Combinatorics.Quiver.Reachable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Digraphs as arrow families
 
-The *adjacency arrow family* `Digraph.AdjHom D` of a digraph `D` has a single arrow from `v` to
-`w` exactly when `D.Adj v w`; loops are retained, and at most one arrow runs from any vertex to
-any other. Directed walks along it (`TauCeti.ArrowWalk`) are the objects on which the network
-theory runs, including the directed forms of Menger's theorem, so this family is how statements
-about arrow families specialize to digraphs.
+The _adjacency arrow family_ {forward_lean}`Digraph.AdjHom D` of a digraph $`D` has a single arrow
+from $`v` to $`w` exactly when {forward_lean (ns := Digraph)}`(D : Digraph V).Adj v w`; loops are
+retained, and at most one arrow runs from any vertex to any other. Directed walks along it
+({name}`TauCeti.ArrowWalk`) are the objects on which the network theory runs, including the directed
+forms of Menger's theorem, so this family is how statements about arrow families specialize to
+digraphs.
 
 This file identifies the notions of the arrow-family theory with their digraph counterparts. The
-arrows are the ordered pairs of adjacent vertices, and a walk is determined by its vertex
-sequence, which can be any list of vertices in which consecutive vertices are adjacent. Directed
-reachability along the family is the reflexive transitive closure of `D.Adj`. Deleting a set `X`
-of vertices corresponds to avoiding it: reachability in the digraph induced on the complement of
-`X` is reachability along the family through walks visiting no vertex of `X`. Deleting the arrows
-of a digraph `E` corresponds to avoiding the arrows joining pairs adjacent in `E`: reachability in
-`D \ E` is reachability along the family without those arrows. Finally, the zigzags of arrows,
-which define the weakly connected components, are the walks of the simple graph
-`D.toSimpleGraphInclusive` obtained by forgetting orientations.
+arrows are the ordered pairs of adjacent vertices, and a walk is determined by its vertex sequence,
+which can be any list of vertices in which consecutive vertices are adjacent. Directed reachability
+along the family is the reflexive transitive closure of
+{forward_lean (ns := Digraph)}`(D : Digraph V).Adj`. Deleting a set $`X` of vertices corresponds to
+avoiding it: reachability in the digraph induced on the complement of $`X` is reachability along the
+family through walks visiting no vertex of $`X`. Deleting the arrows of a digraph $`E` corresponds
+to avoiding the arrows joining pairs adjacent in $`E`: reachability in
+{forward_lean (ns := Digraph)}`(D : Digraph V) \ E` is reachability along the family without those
+arrows. Finally, the zigzags of arrows, which define the weakly connected components, are the walks
+of the simple graph {name}`Digraph.toSimpleGraphInclusive` of $`D` obtained by forgetting
+orientations.
 
 ## Main definitions
 
-* `Digraph.AdjHom D`: the adjacency arrow family of `D`.
-* `Digraph.toNetwork`: `D` viewed as a `Unit`-capacitated `Network Unit V` with arrow family
-  `D.AdjHom`.
-* `Digraph.sigmaAdjHomEquiv`: the arrows of the family are the ordered pairs of adjacent vertices.
-* `Digraph.arrowWalkEquiv`: the walks from `s` to `t` are the lists of vertices from `s` to `t` in
-  which consecutive vertices are adjacent.
+* {forward_lean}`Digraph.AdjHom D`: the adjacency arrow family of $`D`.
+* {forward}`Digraph.toNetwork`: $`D` viewed as a {name}`Unit`-capacitated
+  {forward_lean (ns := TauCeti)}`Network Unit V` with arrow family {forward}`Digraph.AdjHom` of
+  $`D`.
+* {forward}`Digraph.sigmaAdjHomEquiv`: the arrows of the family are the ordered pairs of adjacent
+  vertices.
+* {forward}`Digraph.arrowWalkEquiv`: the walks from $`s` to $`t` are the lists of vertices from $`s`
+  to $`t` in which consecutive vertices are adjacent.
 
 ## Main results
 
-* `Digraph.nonempty_arrowWalk_iff_reflTransGen`: reachability along the adjacency arrow family is
-  the reflexive transitive closure of `D.Adj`.
-* `Digraph.isStronglyConnected_iff`: the family is strongly connected exactly when every vertex
-  reaches every other vertex along `D.Adj`.
-* `Digraph.reflTransGen_induce_compl_iff`: reachability after deleting a set `X` of vertices is
-  reachability along the family avoiding `X`.
-* `Digraph.reflTransGen_sdiff_iff`: reachability after deleting the arrows of a digraph `E` is
-  reachability along the family without the arrows joining pairs adjacent in `E`.
-* `Digraph.weaklyConnectedComponent_mk_eq_mk_iff`: two vertices lie in the same weakly connected
-  component of the family exactly when they are reachable in `D.toSimpleGraphInclusive`.
+* {forward}`Digraph.nonempty_arrowWalk_iff_reflTransGen`: reachability along the adjacency arrow
+  family is the reflexive transitive closure of {forward_lean (ns := Digraph)}`(D : Digraph V).Adj`.
+* {forward}`Digraph.isStronglyConnected_iff`: the family is strongly connected exactly when every
+  vertex reaches every other vertex along {forward_lean (ns := Digraph)}`(D : Digraph V).Adj`.
+* {forward}`Digraph.reflTransGen_induce_compl_iff`: reachability after deleting a set $`X` of
+  vertices is reachability along the family avoiding $`X`.
+* {forward}`Digraph.reflTransGen_sdiff_iff`: reachability after deleting the arrows of a digraph
+  $`E` is reachability along the family without the arrows joining pairs adjacent in $`E`.
+* {forward}`Digraph.weaklyConnectedComponent_mk_eq_mk_iff`: two vertices lie in the same weakly
+  connected component of the family exactly when they are reachable in
+  {name}`Digraph.toSimpleGraphInclusive` of $`D`.
 -/
 
 public section
@@ -64,27 +73,30 @@ namespace Digraph
 
 variable {V : Type u} (D : Digraph V)
 
-/-- The adjacency arrow family of a digraph: a single arrow from `v` to `w` exactly when
-`D.Adj v w`. -/
+/-- The adjacency arrow family of a digraph: a single arrow from {lean}`v` to {lean}`w` exactly when
+{lean}`D.Adj v w`. -/
 abbrev AdjHom (v w : V) : Type :=
   PLift (D.Adj v w)
 
-/-- A digraph viewed as a `Unit`-capacitated directed network whose arrow family is `D.AdjHom`.
+/-- A digraph viewed as a {name}`Unit`-capacitated directed network whose arrow family is
+{lean}`D.AdjHom`.
 
-This definition is exposed and reducible so that its arrow family reduces to `D.AdjHom`, inheriting
-`Network.ofCapacity`'s projection lemmas as well as the `Subsingleton` and `Finite` instances on
-`D.AdjHom`. -/
+This definition is exposed and reducible so that its arrow family reduces to {lean}`D.AdjHom`,
+inheriting {name}`Network.ofCapacity`'s projection lemmas as well as the {name}`Subsingleton` and
+{name}`Finite` instances on {lean}`D.AdjHom`. -/
 @[expose, reducible]
 def toNetwork : Network Unit V :=
   Network.ofCapacity D.AdjHom (fun _ _ _ ↦ ()) fun _ ↦ le_rfl
 
 variable {D} {s t v w : V}
 
-/-- Some arrow of the adjacency arrow family runs from `v` to `w` exactly when `D.Adj v w`. -/
+/-- Some arrow of the adjacency arrow family runs from {lean}`v` to {lean}`w` exactly when
+{lean}`D.Adj v w`. -/
 theorem nonempty_adjHom_iff : Nonempty (D.AdjHom v w) ↔ D.Adj v w := by
   simp
 
-/-- No arrow of the adjacency arrow family runs from `v` to `w` exactly when `¬D.Adj v w`. -/
+/-- No arrow of the adjacency arrow family runs from {lean}`v` to {lean}`w` exactly when
+{lean}`¬D.Adj v w`. -/
 theorem isEmpty_adjHom_iff : IsEmpty (D.AdjHom v w) ↔ ¬D.Adj v w := by
   simp
 
@@ -114,9 +126,9 @@ theorem isChain_vertices (p : ArrowWalk D.AdjHom s t) : p.vertices.IsChain D.Adj
   simpa using @Quiver.Path.isChain_vertices V ⟨D.AdjHom⟩ _ _ p
 
 variable (D) in
-/-- The walks along the adjacency arrow family from `s` to `t` are the lists of vertices starting
-at `s` and ending at `t` in which consecutive vertices are adjacent, through their vertex
-sequences. -/
+/-- The walks along the adjacency arrow family from {lean}`s` to {lean}`t` are the lists of vertices
+starting at {lean}`s` and ending at {lean}`t` in which consecutive vertices are adjacent, through
+their vertex sequences. -/
 noncomputable def arrowWalkEquiv (s t : V) :
     ArrowWalk D.AdjHom s t ≃
       {l : List V // l.IsChain D.Adj ∧ l.head? = some s ∧ l.getLast? = some t} :=
@@ -155,9 +167,9 @@ theorem isStronglyConnected_iff :
 
 /-! ### Deleting vertices -/
 
-/-- Two vertices of a set `S` are related by the reflexive transitive closure of adjacency in the
-digraph induced on `S` exactly when some walk along the adjacency arrow family of `D` joins them
-through vertices of `S`. -/
+/-- Two vertices of a set {lean}`S` are related by the reflexive transitive closure of adjacency in
+the digraph induced on {lean}`S` exactly when some walk along the adjacency arrow family of
+{lean}`D` joins them through vertices of {lean}`S`. -/
 theorem reflTransGen_induce_iff {S : Set V} {s t : S} :
     ReflTransGen (D.induce S).Adj s t ↔
       ∃ p : ArrowWalk D.AdjHom s t, ∀ v ∈ p.vertices, v ∈ S := by
@@ -185,8 +197,8 @@ theorem reflTransGen_induce_iff {S : Set V} {s t : S} :
       exact (ih (hp' _ (@Quiver.Path.end_mem_vertices V ⟨D.AdjHom⟩ _ _ p)) hp').tail
         (induce_adj.2 e.down)
 
-/-- Reachability after deleting a set `X` of vertices, in the digraph induced on its complement,
-is reachability along the adjacency arrow family through walks avoiding `X`. -/
+/-- Reachability after deleting a set {lean}`X` of vertices, in the digraph induced on its
+complement, is reachability along the adjacency arrow family through walks avoiding {lean}`X`. -/
 theorem reflTransGen_induce_compl_iff {X : Set V} {s t : ↥Xᶜ} :
     ReflTransGen (D.induce Xᶜ).Adj s t ↔ ReachableAvoiding D.AdjHom X s t := by
   simp only [reflTransGen_induce_iff, reachableAvoiding_def, Set.mem_compl_iff]
@@ -195,7 +207,7 @@ theorem reflTransGen_induce_compl_iff {X : Set V} {s t : ↥Xᶜ} :
 
 variable (D) in
 /-- Delete a set of arrows from a digraph.  Each arrow retains its ordered endpoints and the
-adjacency proof witnessing that it belongs to `D`. -/
+adjacency proof witnessing that it belongs to {lean}`D`. -/
 def deleteArrows (F : Set (Σ v w, D.AdjHom v w)) : Digraph V :=
   D \ { Adj := fun v w ↦ ∃ e : D.AdjHom v w, ⟨v, w, e⟩ ∈ F }
 
@@ -234,8 +246,8 @@ theorem deleteArrows_anti {F F' : Set (Σ v w, D.AdjHom v w)} (hFF' : F ⊆ F') 
   obtain ⟨e, he⟩ := h
   exact ⟨e, fun hf ↦ he (hFF' hf)⟩
 
-/-- Reachability after deleting the arrows of a digraph `E` is reachability along the adjacency
-arrow family of `D` without the arrows joining pairs adjacent in `E`. -/
+/-- Reachability after deleting the arrows of a digraph {lean}`E` is reachability along the
+adjacency arrow family of {lean}`D` without the arrows joining pairs adjacent in {lean}`E`. -/
 theorem reflTransGen_sdiff_iff {E : Digraph V} :
     ReflTransGen (D \ E).Adj s t ↔
       ReachableWithout (Q := D.AdjHom) {a | E.Adj a.1 a.2.1} s t := by
@@ -248,8 +260,8 @@ theorem reflTransGen_sdiff_iff {E : Digraph V} :
 
 /-! ### Weak connectivity -/
 
-/-- The simple graph underlying the adjacency arrow family is the simple graph obtained from `D`
-by forgetting orientations. -/
+/-- The simple graph underlying the adjacency arrow family is the simple graph obtained from
+{lean}`D` by forgetting orientations. -/
 @[simp]
 theorem underlyingGraph_adjHom :
     @TauCeti.Quiver.underlyingGraph V ⟨D.AdjHom⟩ = D.toSimpleGraphInclusive := by
@@ -266,7 +278,7 @@ theorem isStronglyConnected_symmetrify_adjHom_iff :
     underlyingGraph_adjHom]
 
 /-- Two vertices lie in the same weakly connected component of the adjacency arrow family exactly
-when they are reachable in the simple graph obtained from `D` by forgetting orientations. -/
+when they are reachable in the simple graph obtained from {lean}`D` by forgetting orientations. -/
 theorem weaklyConnectedComponent_mk_eq_mk_iff :
     @Quiver.WeaklyConnectedComponent.mk V ⟨D.AdjHom⟩ v =
         @Quiver.WeaklyConnectedComponent.mk V ⟨D.AdjHom⟩ w ↔

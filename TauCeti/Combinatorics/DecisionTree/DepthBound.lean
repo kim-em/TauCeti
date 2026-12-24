@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.DecisionTree.Nisan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decision-tree complexity from certificates and block sensitivity
 
-Let `f : (Fin n → Bool) → Bool` be a Boolean function and `b : Bool`. This file proves that the
-decision-tree complexity is at most the `b`-certificate complexity times the block sensitivity,
-`D(f) ≤ C^(b)(f) · bs(f)`, and derives `D(f) ≤ s(f) · bs(f)² ≤ bs(f)³` and
-`D(f) ≤ C^(0)(f) · C^(1)(f)`. So decision-tree complexity, certificate complexity, sensitivity and
-block sensitivity are polynomially related, up to the question of bounding `bs(f)` by `s(f)`.
+Let {forward_lean}`(f : (Fin n → Bool) → Bool)` be a Boolean function and
+{forward_lean}`(b : Bool)`. This file proves that the decision-tree complexity is at most the
+$`b`-certificate complexity times the block sensitivity, $`D(f) \le C^b(f) \cdot bs(f)`, and derives
+$`D(f) \le s(f) \cdot bs(f)^2 \le bs(f)^3` and $`D(f) \le C^0(f) \cdot C^1(f)`. So decision-tree
+complexity, certificate complexity, sensitivity and block sensitivity are polynomially related, up
+to the question of bounding $`\operatorname{bs}(f)` by $`s(f)`.
 
-The tree behind the bound queries the variables of a certificate `S` at an input `x` with
-`f x = b`. If the answers agree with `x`, the value is `b`. If they do not, the function left by
-the answers has, at each input `y` where its value is not `b`, block sensitivity smaller than
-that of `f` at the input agreeing with the answers on `S` and with `y` elsewhere: the variables of
-`S` where the answers differ from `x` form one more sensitive block for `f`, disjoint from the
-sensitive blocks of the restriction, which may be taken outside `S`. Fixing variables does not
-raise `C^(b)`, so induction on the largest block sensitivity at an input where the value is not
-`b` gives the bound.
+The tree behind the bound queries the variables of a certificate $`S` at an input $`x` with
+$`f(x) = b`. If the answers agree with $`x`, the value is $`b`. If they do not, the function left by
+the answers has, at each input $`y` where its value is not $`b`, block sensitivity smaller than that
+of $`f` at the input agreeing with the answers on $`S` and with $`y` elsewhere: the variables of
+$`S` where the answers differ from $`x` form one more sensitive block for $`f`, disjoint from the
+sensitive blocks of the restriction, which may be taken outside $`S`. Fixing variables does not
+raise $`C^b`, so induction on the largest block sensitivity at an input where the value is not $`b`
+gives the bound.
 
 ## Main results
 
-* `TauCeti.blockSensitivityAt_piecewise_lt`: fixing the variables of a certificate at `x` to
-  values on which `f` differs from `f x` lowers the block sensitivity.
-* `TauCeti.decisionTreeDepth_le_certComplexityOn_mul_of_forall_blockSensitivityAt_le`: `D(f)` is
-  at most `C^(b)(f)` times any bound on the block sensitivity at the inputs where `f` does not
-  take the value `b`.
-* `TauCeti.decisionTreeDepth_le_certComplexityOn_mul_blockSensitivity`:
-  `D(f) ≤ C^(b)(f) · bs(f)`.
-* `TauCeti.decisionTreeDepth_le_sensitivity_mul_blockSensitivity_sq`: `D(f) ≤ s(f) · bs(f)²`.
-* `TauCeti.decisionTreeDepth_le_blockSensitivity_pow_three`: `D(f) ≤ bs(f)³`.
-* `TauCeti.decisionTreeDepth_le_certComplexityOn_mul`: `D(f) ≤ C^(0)(f) · C^(1)(f)`.
+* {forward}`TauCeti.blockSensitivityAt_piecewise_lt`: fixing the variables of a certificate at $`x`
+  to values on which $`f` differs from $`f(x)` lowers the block sensitivity.
+* {forward}`TauCeti.decisionTreeDepth_le_certComplexityOn_mul_of_forall_blockSensitivityAt_le`:
+  $`D(f)` is at most $`C^b(f)` times any bound on the block sensitivity at the inputs where $`f`
+  does not take the value $`b`.
+* {forward}`TauCeti.decisionTreeDepth_le_certComplexityOn_mul_blockSensitivity`:
+  $`D(f) \le C^b(f) \cdot bs(f)`.
+* {forward}`TauCeti.decisionTreeDepth_le_sensitivity_mul_blockSensitivity_sq`:
+  $`D(f) \le s(f) \cdot bs(f)^2`.
+* {forward}`TauCeti.decisionTreeDepth_le_blockSensitivity_pow_three`: $`D(f) \le bs(f)^3`.
+* {forward}`TauCeti.decisionTreeDepth_le_certComplexityOn_mul`: $`D(f) \le C^0(f) \cdot C^1(f)`.
 
 ## References
 
@@ -54,10 +59,10 @@ namespace TauCeti
 
 variable {n : ℕ} {f : (Fin n → Bool) → Bool}
 
-/-- Let `S` be a certificate for `f` at `x`, and let `y'` be the input `S.piecewise a y`, which
-agrees with `a` on `S` and with `y` elsewhere. If `f y' ≠ f x`, then the function obtained from
-`f` by fixing the variables of `S` to the values of `a` has smaller block sensitivity at `y` than
-`f` has at `y'`. -/
+/-- Let {lean}`S` be a certificate for {lean}`f` at {lean}`x`, and let $`y'` be the input
+{lean}`S.piecewise a y`, which agrees with {lean}`a` on {lean}`S` and with {lean}`y` elsewhere. If
+$`f y' \ne f x`, then the function obtained from {lean}`f` by fixing the variables of {lean}`S` to
+the values of {lean}`a` has smaller block sensitivity at {lean}`y` than {lean}`f` has at $`y'`. -/
 theorem blockSensitivityAt_piecewise_lt {x a y : Fin n → Bool} {S : Finset (Fin n)}
     (hS : IsCertificate f x S) (hy : f (S.piecewise a y) ≠ f x) :
     blockSensitivityAt (fun z => f (S.piecewise a z)) y <
@@ -92,8 +97,8 @@ theorem blockSensitivityAt_piecewise_lt {x a y : Fin n → Bool} {S : Finset (Fi
   · simp only [mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
     exact fun B _ => disjoint_sdiff.mono_left (filter_subset _ _)
 
-/-- The decision-tree complexity is at most `C^(b)(f)` times `k` when the block sensitivity of
-`f` is at most `k` at every input where `f` does not take the value `b`. -/
+/-- The decision-tree complexity is at most $`C^b(f)` times {lean}`k` when the block sensitivity of
+{lean}`f` is at most {lean}`k` at every input where {lean}`f` does not take the value {lean}`b`. -/
 theorem decisionTreeDepth_le_certComplexityOn_mul_of_forall_blockSensitivityAt_le {b : Bool}
     {k : ℕ} (hk : ∀ y, f y ≠ b → blockSensitivityAt f y ≤ k) :
     decisionTreeDepth f ≤ certComplexityOn f b * k := by
@@ -123,9 +128,9 @@ theorem decisionTreeDepth_le_certComplexityOn_mul_of_forall_blockSensitivityAt_l
       cases b <;> simpa using h x
 
 variable (f) in
-/-- **Depth from certificates and block sensitivity.** For each value `b`, the decision-tree
-complexity is at most the `b`-certificate complexity times the block sensitivity:
-`D(f) ≤ C^(b)(f) · bs(f)`. -/
+/-- *Depth from certificates and block sensitivity.* For each value {lean}`b`, the decision-tree
+complexity is at most the {lean}`b`-certificate complexity times the block sensitivity:
+$`D(f) \le C^b(f) \cdot bs(f)`. -/
 theorem decisionTreeDepth_le_certComplexityOn_mul_blockSensitivity (b : Bool) :
     decisionTreeDepth f ≤ certComplexityOn f b * blockSensitivity f :=
   decisionTreeDepth_le_certComplexityOn_mul_of_forall_blockSensitivityAt_le fun y _ =>
@@ -133,7 +138,7 @@ theorem decisionTreeDepth_le_certComplexityOn_mul_blockSensitivity (b : Bool) :
 
 variable (f) in
 /-- The decision-tree complexity is at most sensitivity times the square of block sensitivity:
-`D(f) ≤ s(f) · bs(f)²`. -/
+$`D(f) \le s(f) \cdot bs(f)^2`. -/
 theorem decisionTreeDepth_le_sensitivity_mul_blockSensitivity_sq :
     decisionTreeDepth f ≤ sensitivity f * blockSensitivity f ^ 2 := by
   refine (decisionTreeDepth_le_certComplexityOn_mul_blockSensitivity f true).trans ?_
@@ -142,7 +147,7 @@ theorem decisionTreeDepth_le_sensitivity_mul_blockSensitivity_sq :
     (certComplexity_le_sensitivity_mul_blockSensitivity f))
 
 variable (f) in
-/-- The decision-tree complexity is at most the cube of block sensitivity: `D(f) ≤ bs(f)³`. -/
+/-- The decision-tree complexity is at most the cube of block sensitivity: $`D(f) \le bs(f)^3`. -/
 theorem decisionTreeDepth_le_blockSensitivity_pow_three :
     decisionTreeDepth f ≤ blockSensitivity f ^ 3 := by
   refine (decisionTreeDepth_le_sensitivity_mul_blockSensitivity_sq f).trans ?_
@@ -151,7 +156,7 @@ theorem decisionTreeDepth_le_blockSensitivity_pow_three :
 
 variable (f) in
 /-- The decision-tree complexity is at most the product of the certificate complexities on the
-two values: `D(f) ≤ C^(0)(f) · C^(1)(f)`. -/
+two values: $`D(f) \le C^0(f) \cdot C^1(f)`. -/
 theorem decisionTreeDepth_le_certComplexityOn_mul :
     decisionTreeDepth f ≤ certComplexityOn f false * certComplexityOn f true := by
   -- `bs(f) ≤ C(f)`, which is the larger of `C^(0)(f)` and `C^(1)(f)`.

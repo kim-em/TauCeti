@@ -8,39 +8,43 @@ module
 public import TauCeti.Combinatorics.ElectricalNetwork.Flow
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Sym.Sym2.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nash-Williams inequality
 
-A cutset between `a` and `z` is a finite set of unordered pairs of vertices that contains an edge
-of every walk from `a` to `z` in the graph of the network. A unit flow from `a` to `z` carries a
-total current of at least `1` across every cutset: the vertices that `a` reaches without the pairs
-of the cutset contain `a` and not `z`, and only pairs of the cutset leave this set with nonzero
+A cutset between $`a` and $`z` is a finite set of unordered pairs of vertices that contains an edge
+of every walk from $`a` to $`z` in the graph of the network. A unit flow from $`a` to $`z` carries a
+total current of at least $`1` across every cutset: the vertices that $`a` reaches without the pairs
+of the cutset contain $`a` and not $`z`, and only pairs of the cutset leave this set with nonzero
 flow. Over ordered pairs, where each pair of the cutset appears in both orientations, this reads
-`2 ≤ ∑ x, ∑ y with s(x, y) ∈ Π, |θ x y|`.
+$`2 \le \sum_{x} \sum_{y,\ \{x, y\} \in \Pi} |\theta(x, y)|`.
 
-By the Cauchy-Schwarz inequality the energy of the flow across a cutset `Π` is then at least
-`(∑ e ∈ Π, c e)⁻¹`. For pairwise disjoint cutsets these energies add up to at most the energy of
-the flow. Applied to the unit current, whose energy is the effective resistance, this gives the
-**Nash-Williams inequality** `∑ k, (∑ e ∈ Π k, c e)⁻¹ ≤ R(a ↔ z)`.
+By the Cauchy-Schwarz inequality the energy of the flow across a cutset $`\Pi` is then at least
+$`\left(\sum_{e \in \Pi} c(e)\right)^{-1}`. For pairwise disjoint cutsets these energies add up to
+at most the energy of the flow. Applied to the unit current, whose energy is the effective
+resistance, this gives the *Nash-Williams inequality*
+$`\sum_{k} \left(\sum_{e \in \Pi_k} c(e)\right)^{-1} \le R(a \leftrightarrow z)`.
 
 ## Main statements
 
-* `TauCeti.ElectricalNetwork.exists_mem_edges_of_cond_pos_start`,
-  `TauCeti.ElectricalNetwork.exists_mem_edges_of_cond_pos_end`: the edges of positive conductance
-  at either terminal form a cutset.
-* `TauCeti.ElectricalNetwork.IsUnitFlow.two_le_sum_sum_abs`: the cut estimate.
-* `TauCeti.ElectricalNetwork.IsUnitFlow.inv_sum_edgeCond_le`: the energy of a unit flow across a
-  cutset is at least the inverse of its total conductance.
-* `TauCeti.ElectricalNetwork.IsUnitFlow.sum_inv_le_flowEnergy`: the Nash-Williams inequality for
-  an arbitrary unit flow.
-* `TauCeti.ElectricalNetwork.sum_inv_le_effResistance`: **the Nash-Williams inequality**.
+* {forward}`TauCeti.ElectricalNetwork.exists_mem_edges_of_cond_pos_start`,
+  {forward}`TauCeti.ElectricalNetwork.exists_mem_edges_of_cond_pos_end`: the edges of positive
+  conductance at either terminal form a cutset.
+* {forward}`TauCeti.ElectricalNetwork.IsUnitFlow.two_le_sum_sum_abs`: the cut estimate.
+* {forward}`TauCeti.ElectricalNetwork.IsUnitFlow.inv_sum_edgeCond_le`: the energy of a unit flow
+  across a cutset is at least the inverse of its total conductance.
+* {forward}`TauCeti.ElectricalNetwork.IsUnitFlow.sum_inv_le_flowEnergy`: the Nash-Williams
+  inequality for an arbitrary unit flow.
+* {forward}`TauCeti.ElectricalNetwork.sum_inv_le_effResistance`: *the Nash-Williams inequality*.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Lemma 9.15 and Proposition 9.16.
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.5, the Nash-Williams Inequality (2.13).
 -/
 
@@ -54,9 +58,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {N : ElectricalNetwork V} {a z 
   {θ : V → V → ℝ} {cut : Finset (Sym2 V)}
 
 omit [Fintype V] [DecidableEq V] in
-/-- The edges of positive conductance at the start form a cutset: a walk from `a` to `z ≠ a`
-contains an edge of every set of unordered pairs that contains each edge of positive conductance
-at `a`. -/
+/-- The edges of positive conductance at the start form a cutset: a walk from {lean}`a` to
+$`z \ne a` contains an edge of every set of unordered pairs that contains each edge of positive
+conductance at {lean}`a`. -/
 theorem exists_mem_edges_of_cond_pos_start (h : a ≠ z)
     (hcut : ∀ y, 0 < N.cond a y → s(a, y) ∈ cut) (p : N.graph.Walk a z) :
     ∃ e ∈ p.edges, e ∈ cut :=
@@ -64,19 +68,19 @@ theorem exists_mem_edges_of_cond_pos_start (h : a ≠ z)
   ⟨_, p.mk_start_snd_mem_edges hp, hcut _ (N.cond_pos_of_adj (p.adj_snd hp))⟩
 
 omit [Fintype V] [DecidableEq V] in
-/-- The edges of positive conductance at the end form a cutset: a walk from `a` to `z ≠ a`
+/-- The edges of positive conductance at the end form a cutset: a walk from {lean}`a` to $`z \ne a`
 contains an edge of every set of unordered pairs that contains each edge of positive conductance
-at `z`. -/
+at {lean}`z`. -/
 theorem exists_mem_edges_of_cond_pos_end (h : a ≠ z)
     (hcut : ∀ y, 0 < N.cond y z → s(y, z) ∈ cut) (p : N.graph.Walk a z) :
     ∃ e ∈ p.edges, e ∈ cut :=
   have hp := p.not_nil_of_ne h
   ⟨_, p.mk_penultimate_end_mem_edges hp, hcut _ (N.cond_pos_of_adj (p.adj_penultimate hp))⟩
 
-/-- **The cut estimate**: a unit flow from `a` to `z` carries a total current of at least `1`
-across every set of unordered pairs that contains an edge of every walk from `a` to `z`. The sum
-runs over ordered pairs, so each pair of the set appears in both orientations and the bound
-is `2`. -/
+/-- *The cut estimate*: a unit flow from {lean}`a` to {lean}`z` carries a total current of at least
+$`1` across every set of unordered pairs that contains an edge of every walk from {lean}`a` to
+{lean}`z`. The sum runs over ordered pairs, so each pair of the set appears in both orientations and
+the bound is $`2`. -/
 theorem IsUnitFlow.two_le_sum_sum_abs (hθ : N.IsUnitFlow a z θ)
     (hcut : ∀ p : N.graph.Walk a z, ∃ e ∈ p.edges, e ∈ cut) :
     2 ≤ ∑ x, ∑ y with s(x, y) ∈ cut, |θ x y| := by
@@ -138,8 +142,9 @@ private theorem sum_cond_le_two_mul_sum_edgeCond (N : ElectricalNetwork V)
           rw [hfib, Sym2.ncard_mk_fiber]
           split_ifs <;> norm_num
 
-/-- The energy that a unit flow from `a` to `z` carries across a set of unordered pairs meeting
-every walk from `a` to `z` is at least the inverse of the total conductance of the set. -/
+/-- The energy that a unit flow from {lean}`a` to {lean}`z` carries across a set of unordered pairs
+meeting every walk from {lean}`a` to {lean}`z` is at least the inverse of the total conductance of
+the set. -/
 theorem IsUnitFlow.inv_sum_edgeCond_le (hθ : N.IsUnitFlow a z θ)
     (hcut : ∀ p : N.graph.Walk a z, ∃ e ∈ p.edges, e ∈ cut) :
     (∑ e ∈ cut, N.edgeCond e)⁻¹ ≤ (∑ x, ∑ y with s(x, y) ∈ cut, θ x y ^ 2 / N.cond x y) / 2 := by
@@ -173,10 +178,10 @@ theorem IsUnitFlow.inv_sum_edgeCond_le (hθ : N.IsUnitFlow a z θ)
   linarith
 
 omit [DecidableEq V] in
-/-- **The Nash-Williams inequality** for an arbitrary unit flow: if the sets `cuts k` of
-unordered pairs are pairwise disjoint and each contains an edge of every walk from `a` to `z`,
-then the sum of the inverses of their total conductances is at most the energy of every unit
-flow from `a` to `z`. -/
+/-- *The Nash-Williams inequality* for an arbitrary unit flow: if the sets $`\operatorname{cuts}(k)`
+of unordered pairs are pairwise disjoint and each contains an edge of every walk from {lean}`a` to
+{lean}`z`, then the sum of the inverses of their total conductances is at most the energy of every
+unit flow from {lean}`a` to {lean}`z`. -/
 theorem IsUnitFlow.sum_inv_le_flowEnergy (hθ : N.IsUnitFlow a z θ) {ι : Type*} [Fintype ι]
     (cuts : ι → Finset (Sym2 V)) (hdisj : Pairwise (Disjoint on cuts))
     (hcut : ∀ k (p : N.graph.Walk a z), ∃ e ∈ p.edges, e ∈ cuts k) :
@@ -200,10 +205,11 @@ theorem IsUnitFlow.sum_inv_le_flowEnergy (hθ : N.IsUnitFlow a z θ) {ι : Type*
   · simp only [not_exists] at h
     simp [h, hterm]
 
-/-- **The Nash-Williams inequality**: on a preconnected network, if the sets `cuts k` of
-unordered pairs are pairwise disjoint and each contains an edge of every walk from `a` to `z`,
-then the sum of the inverses of their total conductances is at most `R(a ↔ z)`. For `a = z` the
-empty walk has no edge, so the family of sets is empty. -/
+/-- *The Nash-Williams inequality*: on a preconnected network, if the sets $`\operatorname{cuts}(k)`
+of unordered pairs are pairwise disjoint and each contains an edge of every walk from {lean}`a` to
+{lean}`z`, then the sum of the inverses of their total conductances is at most
+$`R(a \leftrightarrow z)`. For $`a = z` the empty walk has no edge, so the family of sets is empty.
+-/
 theorem sum_inv_le_effResistance (hN : N.graph.Preconnected) {ι : Type*} [Fintype ι]
     (cuts : ι → Finset (Sym2 V)) (hdisj : Pairwise (Disjoint on cuts))
     (hcut : ∀ k (p : N.graph.Walk a z), ∃ e ∈ p.edges, e ∈ cuts k) :

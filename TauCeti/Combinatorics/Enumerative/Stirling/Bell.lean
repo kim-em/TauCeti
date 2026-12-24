@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Enumerative.Bell
 public import TauCeti.Combinatorics.Enumerative.Stirling.Binomial
 
+set_option doc.verso true
+
 /-!
 # Bell numbers as row sums of Stirling numbers
 
@@ -16,7 +18,7 @@ gives the recurrence for the Bell numbers.
 
 ## References
 
-* L. Comtet, *Advanced Combinatorics*, §5.4, [4a], p. 210.
+* L. Comtet, _Advanced Combinatorics_, §5.4, \[4a\], p. 210.
 -/
 
 public section
@@ -25,7 +27,7 @@ open Finset
 
 namespace Nat
 
-/-- The `n`-th Bell number is the sum of the second-kind Stirling numbers in row `n`. -/
+/-- The {lean}`n`-th Bell number is the sum of the second-kind Stirling numbers in row {lean}`n`. -/
 theorem bell_eq_sum_stirlingSecond (n : ℕ) :
     Nat.bell n = ∑ k ∈ range (n + 1), stirlingSecond n k := by
   induction n using Nat.strong_induction_on with

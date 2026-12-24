@@ -12,17 +12,19 @@ public import TauCeti.Probability.Distributions.Geometric.Basic
 import TauCeti.MeasureTheory.Constructions.BorelSpace.ENat
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 
+set_option doc.verso true
+
 /-!
 # The diagonal Green function of an electrical network
 
-Start the walk at `a` and stop it when it first reaches a different vertex `z`. Each visit
-to `a`, including time zero, gives the walk a fresh chance to escape to `z` before returning.
-On a connected network the number of visits has the geometric law on the positive integers
-with parameter `escapeProb {a} {z} a`. Its expectation, the diagonal Green function, is the
-weight of `a` times the effective resistance between the vertices. A loop at `a` is a one-step
-return.
+Start the walk at $`a` and stop it when it first reaches a different vertex $`z`. Each visit to
+$`a`, including time zero, gives the walk a fresh chance to escape to $`z` before returning. On a
+connected network the number of visits has the geometric law on the positive integers with parameter
+{name}`TauCeti.ElectricalNetwork.escapeProb` from $`\{a\}` to $`\{z\}` evaluated at $`a`. Its
+expectation, the diagonal Green function, is the weight of $`a` times the effective resistance
+between the vertices. A loop at $`a` is a one-step return.
 
-See Levin and Peres, *Markov chains and mixing times*, second edition, §9.4,
+See Levin and Peres, _Markov chains and mixing times_, second edition, §9.4,
 Lemma 9.6 and equation (9.17).
 -/
 
@@ -51,7 +53,7 @@ theorem isPositiveRecurrent_walk (N : ElectricalNetwork V) (a : V) :
         N.walk_apply_of_weight_eq_zero h.symm]
     exact hi.isPositiveRecurrent_of_apply_singleton_pos (by simp)
 
-/-- For distinct vertices, the probability of returning to `a` before reaching `z` is
+/-- For distinct vertices, the probability of returning to {lean}`a` before reaching {lean}`z` is
 one minus the escape probability, even when the network is disconnected. -/
 theorem markovChainLaw_dirac_hittingAfter_one_lt_hittingAfter_eq_one_sub_escapeProb (ha : a ≠ z) :
     markovChainLaw (Measure.dirac a) N.walk
@@ -73,9 +75,9 @@ theorem markovChainLaw_dirac_hittingAfter_one_lt_hittingAfter_eq_one_sub_escapeP
   simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, not_lt]
   exact ⟨le_of_lt, fun h => h.lt_of_ne hne⟩
 
-/-- **Geometric tail of visits before hitting a vertex.** For `a ≠ z`, the probability that
-the walk started at `a` visits `a` more than `k` times before reaching `z`, counting time zero,
-is `(1 - escapeProb {a} {z} a) ^ k`. -/
+/-- *Geometric tail of visits before hitting a vertex.* For $`a \ne z`, the probability that the
+walk started at {lean}`a` visits {lean}`a` more than {lean}`k` times before reaching {lean}`z`,
+counting time zero, is {lean}`(1 - N.escapeProb {a} {z} a) ^ k`. -/
 theorem markovChainLaw_walk_setOf_lt_encard_before_hittingAfter (ha : a ≠ z)
     (k : ℕ) :
     markovChainLaw (Measure.dirac a) N.walk {x | (k : ℕ∞) <
@@ -87,10 +89,10 @@ theorem markovChainLaw_walk_setOf_lt_encard_before_hittingAfter (ha : a ≠ z)
       (Set.mem_singleton_iff.not.mpr ha), one_mul,
     markovChainLaw_dirac_hittingAfter_one_lt_hittingAfter_eq_one_sub_escapeProb ha]
 
-/-- **Law of the visit count.** For `a ≠ z` and positive escape probability, the count has
-Mathlib's geometric law shifted up by one, since the initial visit counts. On a
-preconnected network positivity follows from `escapeProb_eq`, `weight_pos_of_preconnected`
-and `effResistance_pos`. -/
+/-- *Law of the visit count.* For $`a \ne z` and positive escape probability, the count has
+Mathlib's geometric law shifted up by one, since the initial visit counts. On a preconnected network
+positivity follows from {name}`escapeProb_eq`, {name}`weight_pos_of_preconnected` and
+{name}`effResistance_pos`. -/
 theorem hasLaw_encard_before_hittingAfter (ha : a ≠ z) (hp : 0 < N.escapeProb {a} {z} a) :
     HasLaw (fun x : ℕ → V =>
       {n : ℕ | (n : WithTop ℕ) < Function.hittingAfter x {z} 0 ∧ x n = a}.encard)
@@ -111,8 +113,9 @@ theorem hasLaw_encard_before_hittingAfter (ha : a ≠ z) (hp : 0 < N.escapeProb 
     rw [Measure.map_apply hm measurableSet_Ioi, geometricMeasure_map_cast_succ_Ioi hp']
     exact congrArg (1 - ·) (markovChainLaw_walk_setOf_lt_encard_before_hittingAfter ha k (N := N))
 
-/-- **Diagonal Green function.** If `N.graph.Preconnected`, the expected number of visits to `a`
-before first reaching `z` is `c(a) R(a ↔ z)`. Time zero counts exactly when `a ≠ z`. -/
+/-- *Diagonal Green function.* If {lean}`N.graph.Preconnected`, the expected number of visits to
+{lean}`a` before first reaching {lean}`z` is $`c(a) R(a \leftrightarrow z)`. Time zero counts
+exactly when $`a \ne z`. -/
 theorem lintegral_encard_before_hittingAfter [DecidableEq V] (hN : N.graph.Preconnected)
     (a z : V) :
     ∫⁻ x, ({n : ℕ | (n : WithTop ℕ) < Function.hittingAfter x {z} 0 ∧ x n = a}.encard : ℝ≥0∞)

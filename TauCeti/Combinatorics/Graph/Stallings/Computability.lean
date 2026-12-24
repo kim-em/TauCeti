@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 public import TauCeti.GroupTheory.FreeGroup.Computability
 
+set_option doc.verso true
+
 /-!
 # Primitive-recursive membership in finite Stallings graphs
 
@@ -20,7 +22,7 @@ label paths even when they represent accepted group elements.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   J. Algebra 248 (2002), 608–668, Section 7, Proposition 7.2.
 -/
 
@@ -128,7 +130,7 @@ end DartTable
 
 variable {α : Type*} (S : StallingsGraph α)
 
-/-- A table records exactly the darts of `S` under the chosen vertex numbering. Vertex numbers
+/-- A table records exactly the darts of {lean}`S` under the chosen vertex numbering. Vertex numbers
 outside the image of the numbering have no incident darts in this table. -/
 def IsDartTable (number : S.graph.V → ℕ) (t : DartTable α) : Prop :=
   ∀ n x m, (n, x, m) ∈ t ↔ ∃ e : S.graph.E,

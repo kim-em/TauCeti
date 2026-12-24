@@ -11,34 +11,40 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.PowChar
 import TauCeti.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gosper-summable sequences
 
-A sequence `t : ℕ → K` is *Gosper-summable* if `t = Δz` for a hypergeometric term `z`, that is,
-`z(k + 1) - z(k) = t(k)` for every `k` (Petkovšek–Wilf–Zeilberger, *A = B*, (5.1.3), p. 76).
-Then the partial sums of `t` have the closed form `∑_{k<n} t(k) = z(n) - z(0)`
-(Mathlib's `Finset.sum_range_sub`). Gosper's algorithm decides whether a hypergeometric term is
-Gosper-summable and, if so, finds `z`.
+A sequence $`t : \mathbb{N} \to K` is _Gosper-summable_ if $`t = \Delta z` for a hypergeometric term
+$`z`, that is, $`z(k + 1) - z(k) = t(k)` for every $`k` (Petkovšek–Wilf–Zeilberger, _A = B_,
+(5.1.3), p. 76). Then the partial sums of $`t` have the closed form $`\sum_{k<n} t(k) = z(n) - z(0)`
+(Mathlib's {name}`Finset.sum_range_sub`). Gosper's algorithm decides whether a hypergeometric term
+is Gosper-summable and, if so, finds $`z`.
 
 This file gives the basic theory that the algorithm rests on:
 
-* `IsGosperSummable`, with the eventual form `isGosperSummable_iff_eventually`: the telescoping
-  equation `z(k + 1) - z(k) = t(k)` may be required for large `k` only, so Gosper-summability
-  depends only on the values of `t` at large `k` (`IsGosperSummable.congr_eventually`);
-* `IsGosperSummable.isHypergeometricTerm`: a Gosper-summable sequence is a hypergeometric term,
-  since forward differences of hypergeometric terms are hypergeometric;
-* `IsHypergeometricTerm.exists_eval_mul_eq_eval_mul`: a hypergeometric antidifference `z` of a
-  sequence `t` with infinitely many nonzero values is a rational multiple of `t`:
-  `v(k) z(k) = u(k) t(k)` for every `k`, with `v ≠ 0` (Petkovšek–Wilf–Zeilberger, (5.2.1),
-  p. 77). This is the first step of Gosper's algorithm: it reduces the search for `z` to
-  the search for a rational function `u / v`.
+* {forward (full := TauCeti.IsGosperSummable)}`IsGosperSummable`, with the eventual form
+  {forward (full := TauCeti.isGosperSummable_iff_eventually)}`isGosperSummable_iff_eventually`: the
+  telescoping equation $`z(k + 1) - z(k) = t(k)` may be required for large $`k` only, so
+  Gosper-summability depends only on the values of $`t` at large $`k`
+  ({forward (full := TauCeti.IsGosperSummable.congr_eventually)}`IsGosperSummable.congr_eventually`);
+* {forward (full := TauCeti.IsGosperSummable.isHypergeometricTerm)}`IsGosperSummable.isHypergeometricTerm`:
+  a Gosper-summable sequence is a hypergeometric term, since forward differences of hypergeometric
+  terms are hypergeometric;
+* {forward (full := TauCeti.IsHypergeometricTerm.exists_eval_mul_eq_eval_mul)}`IsHypergeometricTerm.exists_eval_mul_eq_eval_mul`:
+  a hypergeometric antidifference $`z` of a sequence $`t` with infinitely many nonzero values is a
+  rational multiple of $`t`: $`v(k) z(k) = u(k) t(k)` for every $`k`, with $`v \ne 0`
+  (Petkovšek–Wilf–Zeilberger, (5.2.1), p. 77). This is the first step of Gosper's algorithm: it
+  reduces the search for $`z` to the search for a rational function $`u / v`.
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, Section 5.1–5.2,
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, Section 5.1–5.2,
   pp. 75–79.
-* M. Kauers, P. Paule, *The Concrete Tetrahedron*, Springer, 2011, Section 5.4, p. 99.
+* M. Kauers, P. Paule, _The Concrete Tetrahedron_, Springer, 2011, Section 5.4, p. 99.
 -/
 
 public section
@@ -50,19 +56,19 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {s t : ℕ → K}
 
-/-- A sequence `t : ℕ → K` is *Gosper-summable* if `t = Δz`, that is, `z(k + 1) - z(k) = t(k)` for
-every `k : ℕ`, for some hypergeometric term `z` (Petkovšek–Wilf–Zeilberger, *A = B*, (5.1.3),
-p. 76). Then `∑_{k<n} t(k) = z(n) - z(0)`. -/
+/-- A sequence $`t : \mathbb{N} \to K` is _Gosper-summable_ if $`t = \Delta z`, that is,
+$`z(k + 1) - z(k) = t(k)` for every $`k : \mathbb{N}`, for some hypergeometric term $`z`
+(Petkovšek–Wilf–Zeilberger, _A = B_, (5.1.3), p. 76). Then $`\sum_{k<n} t(k) = z(n) - z(0)`. -/
 def IsGosperSummable (t : ℕ → K) : Prop :=
   ∃ z : ℕ → K, IsHypergeometricTerm z ∧ Δ_[1] z = t
 
-/-- Unfolding `IsGosperSummable`. -/
+/-- Unfolding {name}`IsGosperSummable`. -/
 theorem isGosperSummable_iff :
     IsGosperSummable t ↔ ∃ z : ℕ → K, IsHypergeometricTerm z ∧ Δ_[1] z = t :=
   Iff.rfl
 
-/-- The telescoping equation `z(k + 1) - z(k) = t(k)` of a Gosper-summable sequence may be
-required for large `k` only. -/
+/-- The telescoping equation $`z(k + 1) - z(k) = t(k)` of a Gosper-summable sequence may be
+required for large $`k` only. -/
 theorem isGosperSummable_iff_eventually :
     IsGosperSummable t ↔
       ∃ z : ℕ → K, IsHypergeometricTerm z ∧ ∀ᶠ k : ℕ in atTop, z (k + 1) - z k = t k := by
@@ -87,7 +93,7 @@ theorem IsGosperSummable.congr_eventually (ht : IsGosperSummable t)
   obtain ⟨z, hz, rfl⟩ := ht
   exact isGosperSummable_iff_eventually.2 ⟨z, hz, hst.mono fun k hk ↦ by simp [hk, fwdDiff]⟩
 
-/-- An eventually zero sequence is Gosper-summable, with the antidifference `z = 0`. -/
+/-- An eventually zero sequence is Gosper-summable, with the antidifference $`z = 0`. -/
 theorem isGosperSummable_of_eventually_eq_zero (ht : ∀ᶠ k : ℕ in atTop, t k = 0) :
     IsGosperSummable t :=
   isGosperSummable_iff_eventually.2 ⟨0, isHypergeometricTerm_of_eventually_eq_zero
@@ -99,11 +105,12 @@ theorem IsGosperSummable.isHypergeometricTerm (ht : IsGosperSummable t) :
   obtain ⟨z, hz, rfl⟩ := ht
   exact hz.fwdDiff 1
 
-/-- A hypergeometric antidifference `z` of a sequence `t` with infinitely many nonzero values is a
-rational multiple of `t`: there are polynomials `u` and `v ≠ 0` with `v(k) z(k) = u(k) t(k)` for
-every `k` (Petkovšek–Wilf–Zeilberger, *A = B*, (5.2.1), p. 77). In characteristic zero, if
-`p(k) z(k + 1) = q(k) z(k)`, one may take `u = p` and `v = q - p`; in prime characteristic `ℓ`
-the polynomial `v = X ^ ℓ - X` vanishes at every natural number, and `u = 0`. -/
+/-- A hypergeometric antidifference {lean}`z` of a sequence {lean}`t` with infinitely many nonzero
+values is a rational multiple of {lean}`t`: there are polynomials $`u` and $`v \ne 0` with
+$`v(k) z(k) = u(k) t(k)` for every $`k` (Petkovšek–Wilf–Zeilberger, _A = B_, (5.2.1), p. 77). In
+characteristic zero, if $`p(k) z(k + 1) = q(k) z(k)`, one may take $`u = p` and $`v = q - p`; in
+prime characteristic $`\mathcal{l}` the polynomial $`v = X^{\mathcal{l}} - X` vanishes at every
+natural number, and $`u = 0`. -/
 theorem IsHypergeometricTerm.exists_eval_mul_eq_eval_mul {z : ℕ → K}
     (hz : IsHypergeometricTerm z) (hzt : Δ_[1] z = t) (ht : ∃ᶠ k : ℕ in atTop, t k ≠ 0) :
     ∃ u v : K[X], v ≠ 0 ∧ ∀ k : ℕ, v.eval (k : K) * z k = u.eval (k : K) * t k := by

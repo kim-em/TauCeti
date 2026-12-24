@@ -9,36 +9,40 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Combinatorics.Discrepancy.Basic
 import TauCeti.Probability.Distributions.Uniform.Finite.Hoeffding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The random colouring bound for the discrepancy of a matrix
 
-If a real matrix `A` has `m` rows, each of squared Euclidean norm at most `s`, then its
-discrepancy is at most `√(2 s log (2m))`. For the incidence matrix of `m` sets on `n` points this
-reads `√(2 n log (2m))`.
+If a real matrix $`A` has $`m` rows, each of squared Euclidean norm at most $`s`, then its
+discrepancy is at most $`\sqrt{2 s \log(2m)}`. For the incidence matrix of $`m` sets on $`n` points
+this reads $`\sqrt{2 n \log(2m)}`.
 
 ## Main results
 
-* `Matrix.discrepancy_le_sqrt`: the random colouring bound
-  `discrepancy A ≤ √(2 s log (2m))`.
+* {forward}`Matrix.discrepancy_le_sqrt`: the random colouring bound
+  $`\operatorname{discrepancy}(A) \le \sqrt{2 s \log(2m)}`.
 
 ## Implementation notes
 
-The proof is the probabilistic method with the uniform distribution on the `2 ^ |V|` colourings
-`x : V → ℤˣ`, written as a count. For a row `a` the summands `a j * x j` are independent, centred
-and bounded by `|a j|`, so by Hoeffding's inequality in the counting form
-`TauCeti.Probability.ncard_setOf_sum_sub_mean_ge_le_card_mul_exp`, fewer than
-`2 ^ (|V| + 1) exp (-τ² / (2 s))` colourings put the row sum outside `[-τ, τ]`
-(`TauCeti.Probability.card_filter_lt_abs_sum_mul_units_lt`). The inequality is strict because the
-row sum takes finitely many values, so the least value of `|∑ j, a j * x j|` above `τ` is some
-`τ' > τ`. At `τ = √(2 s log (2m))` this is fewer than `2 ^ |V| / m` colourings
-per row, so by the union bound some colouring keeps every row sum within `[-τ, τ]`.
+The proof is the probabilistic method with the uniform distribution on the $`2^{|V|}` colourings
+$`x : V \to \mathbb{Z}^x`, written as a count. For a row $`a` the summands $`a(j) \cdot x(j)` are
+independent, centred and bounded by $`|a(j)|`, so by Hoeffding's inequality in the counting form
+{name}`TauCeti.Probability.ncard_setOf_sum_sub_mean_ge_le_card_mul_exp`, fewer than
+$`2^{|V| + 1} \exp (-\tau^2 / (2 s))` colourings put the row sum outside $`[-\tau, \tau]`
+({name}`TauCeti.Probability.card_filter_lt_abs_sum_mul_units_lt`). The inequality is strict because
+the row sum takes finitely many values, so the least value of $`\left|\sum_j a(j) \cdot x(j)\right|`
+above $`\tau` is some $`\tau' > \tau`. At $`\tau = \sqrt{2 s \log(2m)}` this is fewer than
+$`2^{|V|} / m` colourings per row, so by the union bound some colouring keeps every row sum within
+$`[-\tau, \tau]`.
 
 ## References
 
-* N. Bansal and A. Nikolov, *Discrepancy Theory: An Algorithmic and Geometric Perspective*,
+* N. Bansal and A. Nikolov, _Discrepancy Theory: An Algorithmic and Geometric Perspective_,
   arXiv:2608.00140v1 (2026), §1.1.
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer.
   Statist. Assoc. 58 (1963), 13–30.
 -/
 
@@ -50,8 +54,9 @@ namespace Matrix
 
 variable {ι V : Type*} [Fintype ι] [Fintype V]
 
-/-- **The random colouring bound.** If every row of a real matrix `A` with `m` rows has squared
-Euclidean norm at most `s`, then the discrepancy of `A` is at most `√(2 s log (2m))`. -/
+/-- *The random colouring bound.* If every row of a real matrix {lean}`A` with $`m` rows has squared
+Euclidean norm at most {lean}`s`, then the discrepancy of {lean}`A` is at most
+$`\sqrt{2 s \log(2m)}`. -/
 theorem discrepancy_le_sqrt (A : Matrix ι V ℝ) (s : ℝ) (hs : ∀ i, ∑ j, A i j ^ 2 ≤ s) :
     A.discrepancy ≤ √(2 * s * log (2 * Fintype.card ι)) := by
   classical

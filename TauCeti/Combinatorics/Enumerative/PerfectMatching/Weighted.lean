@@ -9,19 +9,22 @@ public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Weighted sums over perfect matchings
 
-The edges of a perfect matching are unordered pairs, each counted once. A product of edge
-weights therefore needs neither an ordering of the vertices nor a choice of representatives.
-Removing one edge factors this product into its weight and the product for the remaining
-matching. Summing by the partner of a distinguished vertex gives the corresponding recurrence
-for the sum of weighted matchings. The decomposition reuses `PerfectMatching.partnerEquiv`,
-which groups matchings by the partner and the matching on the remaining vertices.
+The edges of a perfect matching are unordered pairs, each counted once. A product of edge weights
+therefore needs neither an ordering of the vertices nor a choice of representatives. Removing one
+edge factors this product into its weight and the product for the remaining matching. Summing by the
+partner of a distinguished vertex gives the corresponding recurrence for the sum of weighted
+matchings. The decomposition reuses
+{name (full := TauCeti.PerfectMatching.partnerEquiv)}`PerfectMatching.partnerEquiv`, which groups
+matchings by the partner and the matching on the remaining vertices.
 
 This recurrence is the combinatorial step in Wick's formula: an edge carries the covariance
 of its two positions, and contracting one position removes it together with its partner.
-`Sym2.lift` turns a symmetric covariance function into the unordered-pair weights used here.
+{name}`Sym2.lift` turns a symmetric covariance function into the unordered-pair weights used here.
 -/
 
 public section
@@ -66,8 +69,8 @@ theorem eq_mk_of_mem_edgeFinset (D : PerfectMatching α) {e : Sym2 α} (he : e �
   · rfl
   · rw [D.apply_apply, Sym2.eq_swap]
 
-/-- Composing a permutation `σ` with the transposition of the two vertices of one edge of a
-perfect matching of `S` does not change `σ` on the vertices of any other edge. -/
+/-- Composing a permutation {lean}`σ` with the transposition of the two vertices of one edge of a
+perfect matching of {lean}`S` does not change {lean}`σ` on the vertices of any other edge. -/
 theorem mul_swap_apply_of_mem_edgeFinset {ι : Type*} [DecidableEq ι] {S : Finset ι}
     (M : PerfectMatching S) (σ : Equiv.Perm ι) {a : S} {e : Sym2 S} (he : e ∈ M.edgeFinset)
     (hne : e ≠ s(a, M.val a)) {d : S} (hd : d ∈ e) :

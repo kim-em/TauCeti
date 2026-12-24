@@ -8,16 +8,19 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.CommonCycle
 
+set_option doc.verso true
+
 /-!
 # Common cycles in vertex-connected multigraphs
 
 Vertex connectivity of a multigraph is the vertex connectivity of its simplification. This file
 therefore transfers the common-cycle characterizations of two-vertex-connectivity to multigraphs.
-The cycles live in `G.toSimpleGraph`: loops and parallel edge identities do not affect vertex
-connectivity, and a multigraph cycle using two parallel edges need not project to a simple cycle.
+The cycles live in {name}`Graph.toSimpleGraph` of $`G`: loops and parallel edge identities do not
+affect vertex connectivity, and a multigraph cycle using two parallel edges need not project to a
+simple cycle.
 
 The results are the multigraph forms of the common-cycle characterizations in R. Diestel,
-*Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1.
+_Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1.
 -/
 
 public section

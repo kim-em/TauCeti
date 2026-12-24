@@ -9,35 +9,41 @@ public import TauCeti.Combinatorics.Graph.Connectivity.Ear.OfSimpleGraph
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open ear decompositions of `Graph.ofSimpleGraph`
+# Open ear decompositions of {name}`Graph.ofSimpleGraph`
 
-This file transports Whitney's open ear characterization of `2`-vertex-connectivity from the
-simple-graph API (`SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition`,
-`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`, and
-`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial` in
-`TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open`) to the multigraph `Graph.ofSimpleGraph H`
-via the equivalence `SimpleGraph.earDecompositionTopEquivOfSimpleGraph`.
+This file transports Whitney's open ear characterization of $`2`-vertex-connectivity from the
+simple-graph API ({name}`SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition`,
+{name}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`, and
+{name}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial` in
+{module}`TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open`) to the multigraph
+{forward_lean}`Graph.ofSimpleGraph H` via the equivalence
+{name}`SimpleGraph.earDecompositionTopEquivOfSimpleGraph`.
 
-Under `[Finite H.edgeSet]` alone—without separate `[Finite α]` or `[Nonempty α]` hypotheses—every
-open-ear witness of `⊤ : H.Subgraph` transports across `earDecompositionTopEquivOfSimpleGraph` to
-an open ear decomposition of `Graph.ofSimpleGraph H` preserving its initial graph.
+Under an instance {forward_lean}`Finite H.edgeSet` alone—without separate {forward_lean}`[Finite α]`
+or {forward_lean}`[Nonempty α]` hypotheses—every open-ear witness of
+{forward_lean}`(⊤ : SimpleGraph.Subgraph H)` transports across
+{forward_lean (ns := SimpleGraph.IsVertexConnected)}`earDecompositionTopEquivOfSimpleGraph` to an
+open ear decomposition of {forward_lean}`Graph.ofSimpleGraph H` preserving its initial graph.
 
 ## Main declarations
 
-* `SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_initial_eq`:
-  Whitney's theorem with prescribed initial cycle on `Graph.ofSimpleGraph H`.
-* `SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_mem_edgeSet_initial`:
-  prescribed-edge open ear decomposition on `Graph.ofSimpleGraph H`.
-* `SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition_ofSimpleGraph`: Whitney's
-  open ear characterization on `Graph.ofSimpleGraph H`.
+* {forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_initial_eq`:
+  Whitney's theorem with prescribed initial cycle on {forward_lean}`Graph.ofSimpleGraph H`.
+* {forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_mem_edgeSet_initial`:
+  prescribed-edge open ear decomposition on {forward_lean}`Graph.ofSimpleGraph H`.
+* {forward}`SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition_ofSimpleGraph`:
+  Whitney's open ear characterization on {forward_lean}`Graph.ofSimpleGraph H`.
 
 ## References
 
-* H. Whitney, *Congruent graphs and the connectivity of graphs*, Amer. J. Math. 54 (1932),
+* H. Whitney, _Congruent graphs and the connectivity of graphs_, Amer. J. Math. 54 (1932),
   150--168.
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 3.1.
 -/
 
@@ -51,10 +57,11 @@ namespace SimpleGraph
 
 variable {α : Type u}
 
-/-- **Whitney's theorem with prescribed initial cycle on `Graph.ofSimpleGraph H`.** For any cycle
-`c` in `Graph.ofSimpleGraph H` where `H` is a `2`-vertex-connected simple graph with finitely many
-edges, there is an open ear decomposition of `Graph.ofSimpleGraph H` whose initial graph is
-`(Graph.ofSimpleGraph H).walkGraph c`. Neither `[Finite α]` nor `[Nonempty α]` is required. -/
+/-- *Whitney's theorem with prescribed initial cycle on {lean}`Graph.ofSimpleGraph H`.* For any
+cycle {lean}`c` in {lean}`Graph.ofSimpleGraph H` where {lean}`H` is a $`2`-vertex-connected simple
+graph with finitely many edges, there is an open ear decomposition of {lean}`Graph.ofSimpleGraph H`
+whose initial graph is {lean}`(Graph.ofSimpleGraph H).walkGraph c`. Neither {lean}`[Finite α]` nor
+{lean}`[Nonempty α]` is required. -/
 theorem IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_initial_eq
     {H : SimpleGraph α} [Finite H.edgeSet] (hH : H.IsVertexConnected 2)
     {u : α} (c : (Graph.ofSimpleGraph H).Walk u u) (hc : c.IsCycle) :
@@ -69,10 +76,10 @@ theorem IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_initial_e
       EarDecomposition.initial_toGraph, hinit, Walk.toGraph_toSubgraph,
       Graph.Walk.toGraph_toSimpleGraph]
 
-/-- **Prescribed-edge open ear decomposition on `Graph.ofSimpleGraph H`.** Every edge of a
-`2`-vertex-connected simple graph `H` with finitely many edges belongs to the initial cycle of some
-open ear decomposition of `Graph.ofSimpleGraph H`. Neither `[Finite α]` nor `[Nonempty α]` is
-required. -/
+/-- *Prescribed-edge open ear decomposition on {lean}`Graph.ofSimpleGraph H`.* Every edge of a
+$`2`-vertex-connected simple graph {lean}`H` with finitely many edges belongs to the initial cycle
+of some open ear decomposition of {lean}`Graph.ofSimpleGraph H`. Neither {lean}`[Finite α]` nor
+{lean}`[Nonempty α]` is required. -/
 theorem IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_mem_edgeSet_initial
     {H : SimpleGraph α} [Finite H.edgeSet] (hH : H.IsVertexConnected 2)
     {e : Sym2 α} (he : e ∈ E(Graph.ofSimpleGraph H)) :
@@ -86,9 +93,9 @@ theorem IsVertexConnected.exists_isOpen_earDecomposition_ofSimpleGraph_mem_edgeS
       EarDecomposition.initial_toGraph, Subgraph.edgeSet_toGraph]
     exact hmem
 
-/-- **Whitney's open ear characterization on `Graph.ofSimpleGraph H`.** A simple graph with finitely
-many edges is `2`-vertex-connected if and only if `Graph.ofSimpleGraph H` admits an open ear
-decomposition. Neither `[Finite α]` nor `[Nonempty α]` is required. -/
+/-- *Whitney's open ear characterization on {lean}`Graph.ofSimpleGraph H`.* A simple graph with
+finitely many edges is $`2`-vertex-connected if and only if {lean}`Graph.ofSimpleGraph H` admits an
+open ear decomposition. Neither {lean}`[Finite α]` nor {lean}`[Nonempty α]` is required. -/
 theorem isVertexConnected_two_iff_exists_isOpen_earDecomposition_ofSimpleGraph
     (H : SimpleGraph α) [Finite H.edgeSet] :
     H.IsVertexConnected 2 ↔

@@ -9,22 +9,28 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Combinatorics.Derangements.Finite
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Nat.Cast.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The proportion of derangements
 
-The proportion `numDerangements n / n!` of derangements among the permutations of `n` points is
-the partial sum `∑ k ≤ n, (-1) ^ k / k!` of the exponential series at `-1`. By Mathlib's
-alternating series bound `alternating_series_error_bound` it differs from `exp (-1)` by at most
-`1 / (n + 1)!`. Mathlib's `numDerangements_tendsto_inv_e` gives the limit; the proof of
-`numDerangements_div_factorial_eq_sum` is the first step of its proof (by Henry Swanson and
-Patrick Massot).
+The proportion $`\operatorname{numDerangements}(n) / n!` of derangements among the permutations of
+$`n` points is the partial sum $`\sum_{k \le n} (-1)^k / k!` of the exponential series at $`-1`. By
+Mathlib's alternating series bound {name}`alternating_series_error_bound` it differs from
+$`\exp (-1)` by at most $`1 / (n + 1)!`. Mathlib's
+{name (scope := "Mathlib.Combinatorics.Derangements.Exponential")}`numDerangements_tendsto_inv_e`
+gives the limit; the proof of
+{forward (full := TauCeti.numDerangements_div_factorial_eq_sum)}`numDerangements_div_factorial_eq_sum`
+is the first step of its proof (by Henry Swanson and Patrick Massot).
 
 ## Main statements
 
-* `numDerangements_div_factorial_eq_sum`: `numDerangements n / n! = ∑ k ≤ n, (-1) ^ k / k!`.
-* `abs_numDerangements_div_factorial_sub_exp_le`:
-  `|numDerangements n / n! - exp (-1)| ≤ 1 / (n + 1)!`.
+* {forward (full := TauCeti.numDerangements_div_factorial_eq_sum)}`numDerangements_div_factorial_eq_sum`:
+  $`\operatorname{numDerangements}(n) / n! = \sum_{k \le n} (-1)^k / k!`.
+* {forward (full := TauCeti.abs_numDerangements_div_factorial_sub_exp_le)}`abs_numDerangements_div_factorial_sub_exp_le`:
+  $`\left|\operatorname{numDerangements}(n) / n! - \exp(-1)\right| \le 1 / (n + 1)!`.
 -/
 
 public section
@@ -35,8 +41,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The proportion of derangements among the permutations of `n` points is the partial sum of
-the exponential series at `-1` up to the term of degree `n`. -/
+/-- The proportion of derangements among the permutations of {lean}`n` points is the partial sum of
+the exponential series at $`-1` up to the term of degree {lean}`n`. -/
 theorem numDerangements_div_factorial_eq_sum (n : ℕ) :
     (numDerangements n : ℝ) / n ! = ∑ k ∈ range (n + 1), (-1 : ℝ) ^ k / k ! := by
   rw [← Int.cast_natCast, numDerangements_sum]
@@ -48,8 +54,8 @@ theorem numDerangements_div_factorial_eq_sum (n : ℕ) :
   push_cast [Nat.factorial_dvd_factorial h_le]
   field
 
-/-- The proportion of derangements among the permutations of `n` points differs from `exp (-1)`
-by at most `1 / (n + 1)!`. -/
+/-- The proportion of derangements among the permutations of {lean}`n` points differs from
+{lean}`exp (-1)` by at most $`1 / (n + 1)!`. -/
 theorem abs_numDerangements_div_factorial_sub_exp_le (n : ℕ) :
     |(numDerangements n : ℝ) / (n ! : ℝ) - Real.exp (-1)| ≤ 1 / (n + 1)! := by
   have hfa : Antitone fun i : ℕ ↦ 1 / (i ! : ℝ) := fun i j hij =>

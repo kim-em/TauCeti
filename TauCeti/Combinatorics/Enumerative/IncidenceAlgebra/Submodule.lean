@@ -14,41 +14,48 @@ import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.Submodule.CardFinrank
 import TauCeti.Order.Interval.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the lattice of subspaces
 
-Let `K` be a field with `q` elements. In the lattice of subspaces of a `K`-vector space, an
-interval `[W, W']` with `W' / W` of dimension `m` has Möbius value
-`μ(W, W') = (-1) ^ m * q ^ (m choose 2)`; this is the `q`-analogue of the Möbius function
-`(-1) ^ m` of a boolean algebra.
+Let $`K` be a field with $`q` elements. In the lattice of subspaces of a $`K`-vector space, an
+interval $`[W, W']` with $`W' / W` of dimension $`m` has Möbius value
+$`\mu(W, W') = (-1)^m q^{\binom{m}{2}}`; this is the $`q`-analogue of the Möbius function
+$`(-1)^m` of a boolean algebra.
 
-The interval `[W, W']` is order-isomorphic to the lattice of subspaces of `W' / W`
-(`Submodule.iccOrderIsoQuotientOfMapEq`), so it suffices to compute `μ(0, V)` in `Submodule K V`
-for `V` of dimension `m`. The lattice of subspaces is modular, so the coatom recurrence
-`IncidenceAlgebra.mu_eq_neg_sum_filter_covBy` applies with the atom `K ∙ v` for a nonzero `v`:
-`μ(0, V)` is minus the sum of `μ(0, t)` over the hyperplanes `t` missing `v`. Each such `t` has
-dimension `m - 1`, and `[0, t]` is the lattice of subspaces of `t` (`Submodule.mapIic`, giving
-`Submodule.mu_bot_eq_mu_bot_top`), which gives an induction on `m`. The hyperplanes missing `v`
-are exactly the complements of the line `K ∙ v`, and there are `q ^ (m - 1)` of them
-(`Submodule.natCard_isCompl`).
+The interval $`[W, W']` is order-isomorphic to the lattice of subspaces of $`W' / W`
+({name}`Submodule.iccOrderIsoQuotientOfMapEq`), so it suffices to compute $`\mu(0, V)` in the
+lattice {name}`Submodule` of subspaces of $`V` over $`K` for $`V` of dimension $`m`. The lattice of
+subspaces is modular, so the coatom recurrence {name}`IncidenceAlgebra.mu_eq_neg_sum_filter_covBy`
+applies with the atom $`K \cdot v` for a nonzero $`v`: $`\mu(0, V)` is minus the sum of $`\mu(0, t)`
+over the hyperplanes $`t` missing $`v`. Each such $`t` has dimension $`m - 1`, and $`[0, t]` is the
+lattice of subspaces of $`t` ({name}`Submodule.mapIic`, giving
+{forward}`Submodule.mu_bot_eq_mu_bot_top`), which gives an induction on $`m`. The hyperplanes
+missing $`v` are exactly the complements of the line $`K \cdot v`, and there are $`q^{m - 1}` of
+them ({name}`Submodule.natCard_isCompl`).
 
 The statements only ask for a locally finite order on the lattice in question. Such an order
 forces the dimension to be finite, and over an infinite field it exists only in dimension at most
-`1`, where the formula holds with `q = Nat.card K = 0`.
+$`1`, where the formula holds with $`q = 0`, where $`q` is {name}`Nat.card` of $`K`.
 
 ## Main results
 
-* `Submodule.mu_bot_eq_mu_bot_top`: `μ(0, t)` in `Submodule R M` is `μ(0, t)` in `Submodule R t`.
-* `Submodule.mu_bot_top`: `μ(0, V) = (-1) ^ m * q ^ (m choose 2)` for `V` of dimension `m`.
-* `TauCeti.mu_Icc_submodule`: in the interval `[W, W']`, with `m` the dimension of `W' / W`,
-  `μ(W, W') = (-1) ^ m * q ^ (m choose 2)`.
+* {forward}`Submodule.mu_bot_eq_mu_bot_top`: $`\mu(0, t)` in the lattice {name}`Submodule` of
+  $`R`-submodules of $`M` is $`\mu(0, t)` in the lattice {name}`Submodule` of $`R`-submodules of
+  $`t`.
+* {forward}`Submodule.mu_bot_top`: $`\mu(0, V) = (-1)^m q^{\binom{m}{2}}` for $`V` of dimension
+  $`m`.
+* {forward}`TauCeti.mu_Icc_submodule`: in the interval $`[W, W']`, with $`m` the dimension of
+  $`W' / W`, $`\mu(W, W') = (-1)^m q^{\binom{m}{2}}`.
 
 ## References
 
-* [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
+* \[EC1\] R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University
   Press, 2012, Example 3.10.2.
-* G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
+* G.-C. Rota, _On the foundations of combinatorial theory I. Theory of Möbius functions_,
   Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368.
 -/
 
@@ -63,9 +70,9 @@ section Semiring
 variable {𝕜 R M : Type*} [AddCommGroup 𝕜] [One 𝕜] [Semiring R] [AddCommMonoid M] [Module R M]
   [LocallyFiniteOrder (Submodule R M)] [DecidableEq (Submodule R M)]
 
-/-- The interval `[0, t]` of the lattice of submodules of `M` is the lattice of submodules of `t`,
-so the Möbius value `μ(0, t)` computed in `Submodule R M` is the Möbius value `μ(0, t)` computed
-in `Submodule R t`. -/
+/-- The interval $`[0, t]` of the lattice of submodules of {lean}`M` is the lattice of submodules of
+{lean}`t`, so the Möbius value $`\mu(0, t)` computed in {lean}`Submodule R M` is the Möbius value
+$`\mu(0, t)` computed in {lean}`Submodule R t`. -/
 theorem mu_bot_eq_mu_bot_top (t : Submodule R M) [LocallyFiniteOrder (Submodule R t)]
     [DecidableEq (Submodule R t)] : mu 𝕜 (⊥ : Submodule R M) t = mu 𝕜 (⊥ : Submodule R t) ⊤ :=
   (OrderIso.mu_eq_mu_of_Icc (𝕜 := 𝕜) ((Set.orderIsoOfEq _ _ Set.Icc_bot_top).trans
@@ -75,9 +82,10 @@ end Semiring
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The Möbius function of the lattice of subspaces of a vector space `V` of finite dimension `m`
-over a field with `q` elements: `μ(0, V) = (-1) ^ m * q ^ (m choose 2)`. A locally finite order on
-`Submodule K V` exists only when `V` is finite-dimensional, so no such hypothesis is needed. -/
+/-- The Möbius function of the lattice of subspaces of a vector space {lean}`V` of finite dimension
+$`m` over a field with $`q` elements: $`\mu(0, V) = (-1)^m q^{\binom{m}{2}}`. A locally finite
+order on {lean}`Submodule K V` exists only when {lean}`V` is finite-dimensional, so no such
+hypothesis is needed. -/
 theorem mu_bot_top {𝕜 : Type*} [Ring 𝕜] [LocallyFiniteOrder (Submodule K V)]
     [DecidableEq (Submodule K V)] :
     mu 𝕜 (⊥ : Submodule K V) ⊤ =
@@ -133,9 +141,9 @@ end Submodule
 
 namespace TauCeti
 
-/-- The Möbius function of an interval `[W, W']` of subspaces, with `W' / W` of finite dimension
-`m` over a field with `q` elements: `μ(W, W') = (-1) ^ m * q ^ (m choose 2)`. The interval is a
-poset in its own right; a locally finite order on it exists only when `W' / W` is
+/-- The Möbius function of an interval $`[W, W']` of subspaces, with $`W' / W` of finite dimension
+$`m` over a field with $`q` elements: $`\mu(W, W') = (-1)^m q^{\binom{m}{2}}`. The interval is a
+poset in its own right; a locally finite order on it exists only when $`W' / W` is
 finite-dimensional, so no such hypothesis is needed. -/
 theorem mu_Icc_submodule {K V 𝕜 : Type*} [Field K] [AddCommGroup V] [Module K V] [Ring 𝕜]
     {W W' : Submodule K V} (h : W ≤ W')

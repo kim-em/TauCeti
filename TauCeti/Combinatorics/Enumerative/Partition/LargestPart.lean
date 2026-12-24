@@ -8,39 +8,44 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Glaisher
 import TauCeti.Combinatorics.Enumerative.Partition.Basic
 import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions with large parts, counted by their largest part
 
-Fix `u ≥ 0`. The partitions of `m` all of whose parts exceed `u` are counted by the partitions
-`ν` of the numbers `i` with `i + u j = m`, where `j` is the largest part of `ν`:
+Fix $`u \ge 0`. The partitions of $`m` all of whose parts exceed $`u` are counted by the partitions
+$`\nu` of the numbers $`i` with $`i + u j = m`, where $`j` is the largest part of $`\nu`:
 
-`#{μ ⊢ m : every part of μ is larger than u}`
-`  = ∑_{i + u j = m} #{ν ⊢ i : the largest part of ν is j}`.
+$`\#\{\mu \vdash m : \text{every part of } \mu \text{ is larger than } u\}`
+$`= \sum_{i + u j = m} \#\{\nu \vdash i : \text{the largest part of } \nu \text{ is } j\}`.
 
-Lowering every part of `μ` by `u` gives a partition of `m - u j` into `j` parts, where `j` is the
-number of parts of `μ`, and conjugation exchanges the number of parts with the largest part.
+Lowering every part of $`\mu` by $`u` gives a partition of $`m - u j` into $`j` parts, where $`j` is
+the number of parts of $`\mu`, and conjugation exchanges the number of parts with the largest part.
 Equivalently, as formal power series,
 
-`∏_{j ≥ u + 1} (1 - X ^ j)⁻¹ = ∑_{n ≥ 0} f_n(X) X ^ (u n)`, where
-`f_n(X) = ∑_N #{ν ⊢ N : the largest part of ν is n} X ^ N`.
+$`\prod_{j \ge u + 1} (1 - X^j)^{-1} = \sum_{n \ge 0} f_n(X) X^{u n}`, where
+$`f_n(X) = \sum_N \#\{\nu \vdash N : \text{the largest part of } \nu \text{ is } n\} X^N`.
 
-By Hall's identity, the value of `f_n` at `p⁻¹` is the sum `∑_{λ ⊢ n} 1 / |Aut A_λ|` over the
-finite abelian `p`-groups `A_λ` of order `p ^ n`; the identity then turns the weighted sum
-`∑_A 1 / (|A| ^ u |Aut A|)` over all finite abelian `p`-groups into the product
-`∏_{j ≥ u + 1} (1 - p ^ (-j))⁻¹` of the Cohen–Lenstra mass formula.
+By Hall's identity, the value of $`f_n` at $`p^{-1}` is the sum
+$`\sum_{\lambda \vdash n} 1 / |\operatorname{Aut} A_\lambda|` over the finite abelian $`p`-groups
+$`A_\lambda` of order $`p^n`; the identity then turns the weighted sum
+$`\sum_A 1 / (|A|^u |\operatorname{Aut} A|)` over all finite abelian $`p`-groups into the product
+$`\prod_{j \ge u + 1} (1 - p^{-j})^{-1}` of the Cohen–Lenstra mass formula.
 
-The largest part of a partition is `ν.parts.sup`, which is `0` for the empty partition of `0`.
+The largest part of a partition is {lean}`fun {n : ℕ} (ν : n.Partition) ↦ ν.parts.sup`, which is
+$`0` for the empty partition of $`0`.
 
 ## Main results
 
-* `Nat.Partition.card_filter_forall_lt_card_parts_eq_card_filter_card_parts_eq`: lowering every
-  part by `u` identifies the partitions of `n + u j` into `j` parts larger than `u` with the
-  partitions of `n` into `j` parts.
-* `Nat.Partition.card_restricted_lt_eq_sum_card_filter_sup_eq`: the count of partitions of `m`
-  with every part larger than `u`, as a sum over the largest part.
-* `Nat.Partition.hasSum_powerSeriesMk_card_restricted_lt` and
-  `Nat.Partition.tprod_eq_tsum_powerSeriesMk_card_filter_sup_eq_mul_X_pow`: the
+* {forward}`Nat.Partition.card_filter_forall_lt_card_parts_eq_card_filter_card_parts_eq`: lowering
+  every part by $`u` identifies the partitions of $`n + u j` into $`j` parts larger than $`u` with
+  the partitions of $`n` into $`j` parts.
+* {forward}`Nat.Partition.card_restricted_lt_eq_sum_card_filter_sup_eq`: the count of partitions of
+  $`m` with every part larger than $`u`, as a sum over the largest part.
+* {forward}`Nat.Partition.hasSum_powerSeriesMk_card_restricted_lt` and
+  {forward}`Nat.Partition.tprod_eq_tsum_powerSeriesMk_card_filter_sup_eq_mul_X_pow`: the
   generating-function form.
 
 ## References
@@ -55,7 +60,7 @@ open Finset PowerSeries
 
 namespace Nat.Partition
 
-/-- No partition of `n` has a largest part greater than `n`. -/
+/-- No partition of {lean}`n` has a largest part greater than {lean}`n`. -/
 theorem card_filter_sup_eq_eq_zero {n j : ℕ} (h : n < j) :
     #{ν : n.Partition | ν.parts.sup = j} = 0 := by
   rw [Finset.card_eq_zero, filter_eq_empty_iff]
@@ -63,8 +68,8 @@ theorem card_filter_sup_eq_eq_zero {n j : ℕ} (h : n < j) :
   have : ν.parts.sup ≤ n := Multiset.sup_le.2 fun _ hi ↦ ν.le_of_mem_parts hi
   omega
 
-/-- **Lowering every part by `u`** identifies the partitions of `n + u j` into `j` parts, all larger
-than `u`, with the partitions of `n` into `j` parts. -/
+/-- *Lowering every part by {lean}`u`* identifies the partitions of $`n + u j` into {lean}`j` parts,
+all larger than {lean}`u`, with the partitions of {lean}`n` into {lean}`j` parts. -/
 theorem card_filter_forall_lt_card_parts_eq_card_filter_card_parts_eq (u n j : ℕ) :
     #{μ : (n + u * j).Partition | (∀ a ∈ μ.parts, u < a) ∧ Multiset.card μ.parts = j} =
       #{ν : n.Partition | Multiset.card ν.parts = j} := by
@@ -74,18 +79,18 @@ theorem card_filter_forall_lt_card_parts_eq_card_filter_card_parts_eq (u n j : �
   · exact and_comm
   · exact (and_iff_left fun _ ↦ ν.parts_pos).symm
 
-/-- The parts of a partition into `j` parts, all larger than `u`, sum to at least `(u + 1) j`, so
-no partition of `m < (u + 1) j` has this shape. -/
+/-- The parts of a partition into {lean}`j` parts, all larger than {lean}`u`, sum to at least
+$`(u + 1) j`, so no partition of $`m < (u + 1) j` has this shape. -/
 theorem card_filter_forall_lt_card_parts_eq_eq_zero {u m j : ℕ} (h : m < (u + 1) * j) :
     #{μ : m.Partition | (∀ a ∈ μ.parts, u < a) ∧ Multiset.card μ.parts = j} = 0 := by
   rw [Finset.card_eq_zero, filter_eq_empty_iff]
   rintro μ - ⟨hu, rfl⟩
   exact lt_irrefl _ (h.trans_le (μ.add_one_mul_card_parts_le hu))
 
-/-- **Partitions with large parts by largest part.** The partitions of `m` with every part larger
-than `u` are counted by the partitions of `m - u j` with largest part `j`, summed over `j`. In the
-sum only the pairs `(m - u j, j)` with `u j ≤ m` contribute: for `u j > m` the index `j` is
-positive, and no partition of `0` has a positive largest part. -/
+/-- *Partitions with large parts by largest part.* The partitions of {lean}`m` with every part
+larger than {lean}`u` are counted by the partitions of $`m - u j` with largest part $`j`, summed
+over $`j`. In the sum only the pairs $`(m - u j, j)` with $`u j \le m` contribute: for $`u j > m`
+the index $`j` is positive, and no partition of $`0` has a positive largest part. -/
 theorem card_restricted_lt_eq_sum_card_filter_sup_eq (u m : ℕ) :
     #(restricted m (u < ·)) =
       ∑ j ∈ range (m + 1), #{ν : (m - u * j).Partition | ν.parts.sup = j} := by
@@ -106,9 +111,9 @@ open PowerSeries.WithPiTopology
 
 variable (R : Type*) [TopologicalSpace R]
 
-/-- **Generating function of partitions with large parts by largest part.** The generating
-function of the partitions with every part larger than `u` is
-`∑_{n ≥ 0} f_n(X) X ^ (u n)`, where `f_n(X) = ∑_N #{ν ⊢ N : the largest part of ν is n} X ^ N`. -/
+/-- *Generating function of partitions with large parts by largest part.* The generating function of
+the partitions with every part larger than {lean}`u` is $`\sum_{n \ge 0} f_n(X) X^{u n}`, where
+$`f_n(X) = \sum_N \#\{\nu \vdash N : \text{the largest part of } \nu \text{ is } n\} X^N`. -/
 theorem hasSum_powerSeriesMk_card_restricted_lt [Semiring R] (u : ℕ) :
     HasSum
       (fun n ↦ PowerSeries.mk (fun N ↦ (#{ν : N.Partition | ν.parts.sup = n} : R)) * X ^ (u * n))
@@ -130,11 +135,11 @@ theorem hasSum_powerSeriesMk_card_restricted_lt [Semiring R] (u : ℕ) :
     · rw [card_filter_sup_eq_eq_zero (by omega), Nat.cast_zero]
     · rfl
 
-/-- **Partitions with large parts by largest part**, as an identity of formal power series:
-`∏_{j ≥ u + 1} (1 - X ^ j)⁻¹ = ∑_{n ≥ 0} f_n(X) X ^ (u n)`, with
-`f_n(X) = ∑_N #{ν ⊢ N : the largest part of ν is n} X ^ N`. The inverse `(1 - X ^ j)⁻¹` is
-written as the geometric series `∑_k X ^ (j k)`, as in
-`Nat.Partition.powerSeriesMk_card_restricted_eq_tprod`. -/
+/-- *Partitions with large parts by largest part*, as an identity of formal power series:
+$`\prod_{j \ge u + 1} (1 - X^j)^{-1} = \sum_{n \ge 0} f_n(X) X^{u n}`, with
+$`f_n(X) = \sum_N \#\{\nu \vdash N : \text{the largest part of } \nu \text{ is } n\} X^N`. The
+inverse $`(1 - X^j)^{-1}` is written as the geometric series $`\sum_k X^{j k}`, as in
+{name}`Nat.Partition.powerSeriesMk_card_restricted_eq_tprod`. -/
 theorem tprod_eq_tsum_powerSeriesMk_card_filter_sup_eq_mul_X_pow [CommSemiring R] [T2Space R]
     [IsTopologicalSemiring R] (u : ℕ) :
     ∏' i, (if u < i + 1 then ∑' k, (X : R⟦X⟧) ^ ((i + 1) * k) else 1) =

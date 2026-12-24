@@ -10,59 +10,68 @@ public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.Finset.Slice
 public import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite uniform hypergraphs
 
-An `r`-uniform hypergraph on a vertex type `V` is a finite set of unordered edges, each an
-`r`-element finset of vertices. This finite representation carries the counting and density API.
-Mathlib's set-based `Hypergraph` has neither uniformity nor finiteness, and `toHypergraph` relates
-the two carriers.
+An $`r`-uniform hypergraph on a vertex type $`V` is a finite set of unordered edges, each an
+$`r`-element finset of vertices. This finite representation carries the counting and density API.
+Mathlib's set-based {name}`Hypergraph` has neither uniformity nor finiteness, and
+{forward (full := TauCeti.UniformHypergraph.toHypergraph)}`toHypergraph` relates the two carriers.
 
-The edge density of an `r`-uniform hypergraph on a finite vertex type is its number of edges over
-`(card V).choose r`, the number of possible edges, as a rational number. When `card V < r` there
-are no possible edges, the denominator is `0`, and the density is `0`. When `r = 0` the only
-possible edge is the empty set, which is an edge of the complete hypergraph even on an empty
-vertex type.
+The edge density of an $`r`-uniform hypergraph on a finite vertex type is its number of edges over
+$`\binom{\operatorname{card} V}{r}`, the number of possible edges, as a rational number. When
+$`\operatorname{card} V < r` there are no possible edges, the denominator is $`0`, and the density
+is $`0`. When $`r = 0` the only possible edge is the empty set, which is an edge of the complete
+hypergraph even on an empty vertex type.
 
 ## Main definitions
 
-* `TauCeti.UniformHypergraph r V`: a finite set of `r`-element edges.
-* `TauCeti.UniformHypergraph.toHypergraph`: the corresponding Mathlib `Hypergraph`, with the whole
-  vertex type as its vertex set.
-* `TauCeti.UniformHypergraph.empty` and `TauCeti.UniformHypergraph.complete`.
-* `TauCeti.UniformHypergraph.map`: the image along a vertex embedding, which relabels the vertices
-  along an equivalence.
-* `TauCeti.UniformHypergraph.edgeDensity`: the rational edge density.
-* `TauCeti.UniformHypergraph.blockDensity`: the rational density of the edges inside a finite
-  block of vertices.
-* `TauCeti.UniformHypergraph.IsHom`: a vertex map sending every edge onto an edge.
-* `SimpleGraph.toUniformHypergraph`: the edges of a simple graph as a `2`-uniform hypergraph.
+* {forward_lean}`TauCeti.UniformHypergraph r V`: a finite set of $`r`-element edges.
+* {forward}`TauCeti.UniformHypergraph.toHypergraph`: the corresponding Mathlib {name}`Hypergraph`,
+  with the whole vertex type as its vertex set.
+* {forward}`TauCeti.UniformHypergraph.empty` and {forward}`TauCeti.UniformHypergraph.complete`.
+* {forward}`TauCeti.UniformHypergraph.map`: the image along a vertex embedding, which relabels the
+  vertices along an equivalence.
+* {forward}`TauCeti.UniformHypergraph.edgeDensity`: the rational edge density.
+* {forward}`TauCeti.UniformHypergraph.blockDensity`: the rational density of the edges inside a
+  finite block of vertices.
+* {forward}`TauCeti.UniformHypergraph.IsHom`: a vertex map sending every edge onto an edge.
+* {forward}`SimpleGraph.toUniformHypergraph`: the edges of a simple graph as a $`2`-uniform
+  hypergraph.
 
 ## Main results
 
-* `TauCeti.UniformHypergraph.toHypergraph_vertexSet` and
-  `TauCeti.UniformHypergraph.toHypergraph_edgeSet`: the two carriers agree.
-* `TauCeti.UniformHypergraph.edgeDensity_nonneg` and `TauCeti.UniformHypergraph.edgeDensity_le_one`.
-* `TauCeti.UniformHypergraph.edgeDensity_empty` and
-  `TauCeti.UniformHypergraph.edgeDensity_complete`.
-* `TauCeti.UniformHypergraph.blockDensity_nonneg`, `TauCeti.UniformHypergraph.blockDensity_le_one`
-  and `TauCeti.UniformHypergraph.blockDensity_univ`: block densities lie in `[0, 1]` and agree
+* {forward}`TauCeti.UniformHypergraph.toHypergraph_vertexSet` and
+  {forward}`TauCeti.UniformHypergraph.toHypergraph_edgeSet`: the two carriers agree.
+* {forward}`TauCeti.UniformHypergraph.edgeDensity_nonneg` and
+  {forward}`TauCeti.UniformHypergraph.edgeDensity_le_one`.
+* {forward}`TauCeti.UniformHypergraph.edgeDensity_empty` and
+  {forward}`TauCeti.UniformHypergraph.edgeDensity_complete`.
+* {forward}`TauCeti.UniformHypergraph.blockDensity_nonneg`,
+  {forward}`TauCeti.UniformHypergraph.blockDensity_le_one` and
+  {forward}`TauCeti.UniformHypergraph.blockDensity_univ`: block densities lie in $`[0, 1]` and agree
   with the edge density on the whole vertex type.
-* `TauCeti.UniformHypergraph.IsHom.injOn`: homomorphisms are injective on edges.
-* `TauCeti.UniformHypergraph.isHom_map_left_iff` and
-  `TauCeti.UniformHypergraph.isHom_map_right_iff`: homomorphisms out of and into images along
-  embeddings.
-* `SimpleGraph.isHom_toUniformHypergraph_iff`: hypergraph homomorphisms between simple graphs are
-  the adjacency-preserving maps.
+* {forward}`TauCeti.UniformHypergraph.IsHom.injOn`: homomorphisms are injective on edges.
+* {forward}`TauCeti.UniformHypergraph.isHom_map_left_iff` and
+  {forward}`TauCeti.UniformHypergraph.isHom_map_right_iff`: homomorphisms out of and into images
+  along embeddings.
+* {forward}`SimpleGraph.isHom_toUniformHypergraph_iff`: hypergraph homomorphisms between simple
+  graphs are the adjacency-preserving maps.
 
 ## References
 
-* Adapted from `RegularityLemmata/Hypergraph/Uniform.lean` in `cameronfreer/regularity-lemmata` at
-  commit `315ef979f55f31cc43cd791302519d9a34cc2dc0`. Divergences from that source: the edge density
-  is rational rather than real, the edge-cardinality field is `edge_card`, the complete hypergraph
-  needs no decidable equality on vertices, and the bridge to `Hypergraph` states its edge set as
-  the coerced edges.
+* Adapted from
+  [RegularityLemmata/Hypergraph/Uniform.lean](https://github.com/cameronfreer/regularity-lemmata/blob/315ef979f55f31cc43cd791302519d9a34cc2dc0/RegularityLemmata/Hypergraph/Uniform.lean)
+  in [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata) at commit
+  315ef979f55f31cc43cd791302519d9a34cc2dc0. Divergences from that source: the edge density is
+  rational rather than real, the edge-cardinality field is
+  {forward (full := TauCeti.UniformHypergraph.edge_card)}`edge_card`, the complete hypergraph needs
+  no decidable equality on vertices, and the bridge to {name}`Hypergraph` states its edge set as the
+  coerced edges.
 -/
 
 public section
@@ -71,26 +80,28 @@ open Finset
 
 namespace TauCeti
 
-/-- An **`r`-uniform hypergraph** on `V`: a finite set of unordered edges, each an `r`-element
-finset of vertices. It is determined by its edges (`UniformHypergraph.ext`). -/
+/-- An *{lean}`r`-uniform hypergraph* on {lean}`V`: a finite set of unordered edges, each an
+{lean}`r`-element finset of vertices. It is determined by its edges
+({forward}`UniformHypergraph.ext`). -/
 @[ext]
 structure UniformHypergraph (r : ℕ) (V : Type*) where
   /-- The edges. -/
   edges : Finset (Finset V)
-  /-- Every edge has exactly `r` vertices. -/
+  /-- Every edge has exactly {lean}`r` vertices. -/
   edge_card : ∀ e ∈ edges, e.card = r
 
 namespace UniformHypergraph
 
 variable {r : ℕ} {V : Type*}
 
-/-- The edges form an `r`-sized family of finsets, so Mathlib's `Set.Sized` API applies to them. -/
+/-- The edges form an {lean}`r`-sized family of finsets, so Mathlib's {name}`Set.Sized` API applies
+to them. -/
 theorem sized_edges (H : UniformHypergraph r V) : (H.edges : Set (Finset V)).Sized r :=
   fun e he => H.edge_card e he
 
 /-! ### Mathlib's set-based carrier -/
 
-/-- The corresponding Mathlib `Hypergraph`: the whole vertex type as vertex set, and the edges
+/-- The corresponding Mathlib {name}`Hypergraph`: the whole vertex type as vertex set, and the edges
 coerced to sets. -/
 def toHypergraph (H : UniformHypergraph r V) : Hypergraph V where
   vertexSet := Set.univ
@@ -114,7 +125,7 @@ theorem coe_mem_toHypergraph_edgeSet {H : UniformHypergraph r V} {e : Finset V} 
 
 /-! ### Empty and complete hypergraphs -/
 
-/-- The **empty** `r`-uniform hypergraph, with no edges. -/
+/-- The *empty* {lean}`r`-uniform hypergraph, with no edges. -/
 def empty (r : ℕ) (V : Type*) : UniformHypergraph r V :=
   ⟨∅, fun _ he => absurd he (Finset.notMem_empty _)⟩
 
@@ -122,12 +133,12 @@ def empty (r : ℕ) (V : Type*) : UniformHypergraph r V :=
 @[simp]
 theorem edges_empty : (empty r V).edges = ∅ := (rfl)
 
-/-- The **complete** `r`-uniform hypergraph on a finite vertex type: every `r`-element finset is an
-edge. -/
+/-- The *complete* {lean}`r`-uniform hypergraph on a finite vertex type: every {lean}`r`-element
+finset is an edge. -/
 def complete (r : ℕ) (V : Type*) [Fintype V] : UniformHypergraph r V :=
   ⟨univ.powersetCard r, fun _ he => Set.sized_powersetCard univ r he⟩
 
-/-- The edges of the complete hypergraph are exactly the `r`-element finsets. -/
+/-- The edges of the complete hypergraph are exactly the {lean}`r`-element finsets. -/
 @[simp]
 theorem mem_edges_complete [Fintype V] {e : Finset V} :
     e ∈ (complete r V).edges ↔ e.card = r := by
@@ -138,12 +149,12 @@ theorem edges_subset_powersetCard [Fintype V] (H : UniformHypergraph r V) :
     H.edges ⊆ univ.powersetCard r :=
   H.sized_edges.subset_powersetCard_univ
 
-/-- An `r`-uniform hypergraph has at most `(card V).choose r` edges. -/
+/-- An {lean}`r`-uniform hypergraph has at most {forward_lean}`(card V).choose r` edges. -/
 theorem card_edges_le [Fintype V] (H : UniformHypergraph r V) :
     #H.edges ≤ (Fintype.card V).choose r :=
   H.sized_edges.card_le
 
-/-- The complete hypergraph has `(card V).choose r` edges. -/
+/-- The complete hypergraph has {forward_lean}`(card V).choose r` edges. -/
 theorem card_edges_complete [Fintype V] :
     #(complete r V).edges = (Fintype.card V).choose r := by
   rw [complete, Finset.card_powersetCard, Finset.card_univ]
@@ -154,8 +165,8 @@ section Map
 
 variable {W X : Type*}
 
-/-- The **image** of `H` under a vertex embedding `f : V ↪ W`: its edges are the images of the
-edges of `H`. Along an equivalence this relabels the vertices of `H`. -/
+/-- The *image* of {lean}`H` under a vertex embedding $`f : V \hookrightarrow W`: its edges are the
+images of the edges of {lean}`H`. Along an equivalence this relabels the vertices of {lean}`H`. -/
 def map (f : V ↪ W) (H : UniformHypergraph r V) : UniformHypergraph r W where
   edges := H.edges.map (mapEmbedding f).toEmbedding
   edge_card e he := by
@@ -178,8 +189,8 @@ theorem map_mem_map_edges {f : V ↪ W} {H : UniformHypergraph r V} {e : Finset 
     e.map f ∈ (H.map f).edges ↔ e ∈ H.edges := by
   simp [edges_map]
 
-/-- A finset is an edge of the relabelling along an equivalence `σ` exactly when its relabelling
-back along `σ.symm` is an edge. -/
+/-- A finset is an edge of the relabelling along an equivalence {lean}`σ` exactly when its
+relabelling back along {lean}`σ.symm` is an edge. -/
 @[simp 1100]
 theorem mem_map_toEmbedding_edges {σ : V ≃ W} {H : UniformHypergraph r V} {e : Finset W} :
     e ∈ (H.map σ.toEmbedding).edges ↔ e.map σ.symm.toEmbedding ∈ H.edges := by
@@ -234,8 +245,9 @@ end Map
 
 /-! ### Edge density -/
 
-/-- The **edge density** of an `r`-uniform hypergraph on a finite vertex type: its number of edges
-over the number `(card V).choose r` of possible edges. It is `0` when `card V < r`. -/
+/-- The *edge density* of an {lean}`r`-uniform hypergraph on a finite vertex type: its number of
+edges over the number {forward_lean}`(card V).choose r` of possible edges. It is $`0` when
+$`\operatorname{card} V < r`. -/
 def edgeDensity [Fintype V] (H : UniformHypergraph r V) : ℚ :=
   (#H.edges : ℚ) / ((Fintype.card V).choose r : ℚ)
 
@@ -248,22 +260,23 @@ theorem edgeDensity_nonneg [Fintype V] (H : UniformHypergraph r V) : 0 ≤ H.edg
   rw [edgeDensity_def]
   positivity
 
-/-- The edge density is at most `1`. -/
+/-- The edge density is at most $`1`. -/
 theorem edgeDensity_le_one [Fintype V] (H : UniformHypergraph r V) : H.edgeDensity ≤ 1 := by
   rw [edgeDensity_def]
   exact div_le_one_of_le₀ (by exact_mod_cast H.card_edges_le) (by positivity)
 
-/-- The empty hypergraph has density `0`. -/
+/-- The empty hypergraph has density $`0`. -/
 @[simp]
 theorem edgeDensity_empty [Fintype V] : (empty r V).edgeDensity = 0 := by
   simp [edgeDensity]
 
-/-- The complete hypergraph has density `1` when there are possible edges, `r ≤ card V`. -/
+/-- The complete hypergraph has density $`1` when there are possible edges,
+$`r \le \operatorname{card} V`. -/
 theorem edgeDensity_complete [Fintype V] (hr : r ≤ Fintype.card V) :
     (complete r V).edgeDensity = 1 := by
   simp [edgeDensity_def, card_edges_complete, (Nat.choose_pos hr).ne']
 
-/-- With no possible edges, `card V < r`, every density is `0`. -/
+/-- With no possible edges, $`\operatorname{card} V < r`, every density is $`0`. -/
 theorem edgeDensity_eq_zero_of_card_lt [Fintype V] (H : UniformHypergraph r V)
     (hr : Fintype.card V < r) : H.edgeDensity = 0 := by
   simp [edgeDensity, Nat.choose_eq_zero_of_lt hr]
@@ -274,9 +287,9 @@ section BlockDensity
 
 variable [DecidableEq V]
 
-/-- The **block density** of an `r`-uniform hypergraph in a finite block `s` of vertices: the
-number of edges inside `s` over the number `(#s).choose r` of possible edges inside `s`. It is
-`0` when `#s < r`. -/
+/-- The *block density* of an {lean}`r`-uniform hypergraph in a finite block {lean}`s` of vertices:
+the number of edges inside {lean}`s` over the number {lean}`(#s).choose r` of possible edges inside
+{lean}`s`. It is $`0` when {lean}`#s < r`. -/
 def blockDensity (H : UniformHypergraph r V) (s : Finset V) : ℚ :=
   (#(H.edges.filter (· ⊆ s)) : ℚ) / ((#s).choose r : ℚ)
 
@@ -285,12 +298,12 @@ inside it. -/
 theorem blockDensity_def (H : UniformHypergraph r V) (s : Finset V) :
     H.blockDensity s = (#(H.edges.filter (· ⊆ s)) : ℚ) / ((#s).choose r : ℚ) := (rfl)
 
-/-- The edges inside a block are `r`-element subsets of the block. -/
+/-- The edges inside a block are {lean}`r`-element subsets of the block. -/
 theorem filter_edges_subset_powersetCard (H : UniformHypergraph r V) (s : Finset V) :
     H.edges.filter (· ⊆ s) ⊆ s.powersetCard r := fun e he =>
   Finset.mem_powersetCard.2 ⟨(Finset.mem_filter.1 he).2, H.edge_card e (Finset.mem_filter.1 he).1⟩
 
-/-- A block `s` contains at most `(#s).choose r` edges. -/
+/-- A block {lean}`s` contains at most {lean}`(#s).choose r` edges. -/
 theorem card_filter_edges_le (H : UniformHypergraph r V) (s : Finset V) :
     #(H.edges.filter (· ⊆ s)) ≤ (#s).choose r :=
   (Finset.card_le_card (H.filter_edges_subset_powersetCard s)).trans_eq
@@ -301,23 +314,24 @@ theorem blockDensity_nonneg (H : UniformHypergraph r V) (s : Finset V) : 0 ≤ H
   rw [blockDensity_def]
   positivity
 
-/-- The block density is at most `1`. -/
+/-- The block density is at most $`1`. -/
 theorem blockDensity_le_one (H : UniformHypergraph r V) (s : Finset V) : H.blockDensity s ≤ 1 := by
   rw [blockDensity_def]
   exact div_le_one_of_le₀ (by exact_mod_cast H.card_filter_edges_le s) (by positivity)
 
-/-- In a block with fewer than `r` vertices there are no possible edges, and the block density is
-`0`. -/
+/-- In a block with fewer than {lean}`r` vertices there are no possible edges, and the block density
+is $`0`. -/
 theorem blockDensity_eq_zero_of_card_lt (H : UniformHypergraph r V) {s : Finset V}
     (hs : #s < r) : H.blockDensity s = 0 := by
   simp [blockDensity_def, Nat.choose_eq_zero_of_lt hs]
 
-/-- The empty hypergraph has block density `0` in every block. -/
+/-- The empty hypergraph has block density $`0` in every block. -/
 @[simp]
 theorem blockDensity_empty (s : Finset V) : (empty r V).blockDensity s = 0 := by
   simp [blockDensity_def]
 
-/-- The complete hypergraph has block density `1` in every block with at least `r` vertices. -/
+/-- The complete hypergraph has block density $`1` in every block with at least {lean}`r` vertices.
+-/
 theorem blockDensity_complete [Fintype V] {s : Finset V} (hs : r ≤ #s) :
     (complete r V).blockDensity s = 1 := by
   have hfilter : (complete r V).edges.filter (· ⊆ s) = s.powersetCard r := by
@@ -340,9 +354,10 @@ section IsHom
 
 variable {U W : Type*} [DecidableEq V]
 
-/-- A vertex map `f : U → V` is a **homomorphism** from `F` to `H` when the image of every edge of
-`F` is an edge of `H`. An edge of `F` and its image both have `r` vertices, so `f` is injective
-on every edge of `F` (`IsHom.injOn`). -/
+/-- A vertex map $`f : U \to V` is a *homomorphism* from {lean}`F` to {lean}`H` when the image of
+every edge of {lean}`F` is an edge of {lean}`H`. An edge of {lean}`F` and its image both have
+{lean}`r` vertices, so {lean}`f` is injective on every edge of {lean}`F` ({forward}`IsHom.injOn`).
+-/
 def IsHom (F : UniformHypergraph r U) (H : UniformHypergraph r V) (f : U → V) : Prop :=
   ∀ e ∈ F.edges, e.image f ∈ H.edges
 
@@ -359,16 +374,16 @@ theorem IsHom.image_mem (h : F.IsHom H f) {e : Finset U} (he : e ∈ F.edges) :
     e.image f ∈ H.edges :=
   h e he
 
-/-- A homomorphism is injective on every edge: the image of an edge has `r` vertices, as many as
-the edge itself. -/
+/-- A homomorphism is injective on every edge: the image of an edge has {lean}`r` vertices, as many
+as the edge itself. -/
 theorem IsHom.injOn (h : F.IsHom H f) {e : Finset U} (he : e ∈ F.edges) : Set.InjOn f e := by
   rw [← card_image_iff, H.edge_card _ (h e he), F.edge_card e he]
 
-/-- A homomorphism into `H` is a homomorphism into every hypergraph with more edges. -/
+/-- A homomorphism into {lean}`H` is a homomorphism into every hypergraph with more edges. -/
 theorem IsHom.mono_right (h : F.IsHom H f) (hH : H.edges ⊆ H'.edges) : F.IsHom H' f :=
   fun e he ↦ hH (h e he)
 
-/-- A homomorphism from `F` is a homomorphism from every hypergraph with fewer edges. -/
+/-- A homomorphism from {lean}`F` is a homomorphism from every hypergraph with fewer edges. -/
 theorem IsHom.mono_left (h : F.IsHom H f) (hF : F'.edges ⊆ F.edges) : F'.IsHom H f :=
   fun e he ↦ h e (hF he)
 
@@ -383,23 +398,23 @@ theorem IsHom.comp [DecidableEq W] {G : UniformHypergraph r W} {g : V → W} (hg
     rw [← image_image]
     exact hg _ (hf e he)
 
-/-- A vertex map is a homomorphism out of the image of `F` along an embedding `g` exactly when its
-composite with `g` is a homomorphism out of `F`. -/
+/-- A vertex map is a homomorphism out of the image of {lean}`F` along an embedding {lean}`g`
+exactly when its composite with {lean}`g` is a homomorphism out of {lean}`F`. -/
 @[simp]
 theorem isHom_map_left_iff {U' : Type*} {g : U ↪ U'} {f : U' → V} :
     (F.map g).IsHom H f ↔ F.IsHom H (f ∘ g) := by
   classical
   simp [isHom_iff, mem_map_edges, map_eq_image, image_image]
 
-/-- Composing with an embedding `g` makes a vertex map a homomorphism into the image of `H` along
-`g` exactly when it is a homomorphism into `H`. -/
+/-- Composing with an embedding {lean}`g` makes a vertex map a homomorphism into the image of
+{lean}`H` along {lean}`g` exactly when it is a homomorphism into {lean}`H`. -/
 @[simp]
 theorem isHom_map_right_iff [DecidableEq W] {g : V ↪ W} :
     F.IsHom (H.map g) (g ∘ f) ↔ F.IsHom H f := by
   simp only [isHom_iff, ← image_image, ← map_eq_image, map_mem_map_edges]
 
-/-- A vertex map is a homomorphism into the relabelling of `H` along an equivalence `e` exactly when
-its composite with `e.symm` is a homomorphism into `H`. -/
+/-- A vertex map is a homomorphism into the relabelling of {lean}`H` along an equivalence {lean}`e`
+exactly when its composite with {lean}`e.symm` is a homomorphism into {lean}`H`. -/
 theorem isHom_map_toEmbedding_right_iff [DecidableEq W] {e : V ≃ W} {f : U → W} :
     F.IsHom (H.map e.toEmbedding) f ↔ F.IsHom H (e.symm ∘ f) := by
   have hf : ⇑e.toEmbedding ∘ (e.symm ∘ f) = f := by
@@ -430,8 +445,8 @@ theorem isHom_complete_right_of_injective [Fintype V] (hf : Function.Injective f
     F.IsHom (complete r V) f :=
   isHom_complete_right_iff.2 fun _ _ ↦ hf.injOn
 
-/-- A homomorphism out of a single edge, the complete `r`-uniform hypergraph on `r` vertices, is
-injective. -/
+/-- A homomorphism out of a single edge, the complete {lean}`r`-uniform hypergraph on {lean}`r`
+vertices, is injective. -/
 theorem injective_of_isHom_complete [Fintype U] (hU : Fintype.card U = r)
     (h : (complete r U).IsHom H f) : Function.Injective f := by
   rw [← Set.injOn_univ, ← coe_univ]
@@ -441,27 +456,27 @@ end IsHom
 
 end UniformHypergraph
 
-/-! ### Simple graphs as `2`-uniform hypergraphs -/
+/-! ### Simple graphs as $`2`-uniform hypergraphs -/
 
 section SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The edges of a simple graph on a finite vertex type as a `2`-uniform hypergraph: the
-`2`-cliques `G.cliqueFinset 2` of `G`. -/
+/-- The edges of a simple graph on a finite vertex type as a $`2`-uniform hypergraph: the
+$`2`-cliques {lean}`G.cliqueFinset 2` of {lean}`G`. -/
 def _root_.SimpleGraph.toUniformHypergraph : UniformHypergraph 2 V where
   edges := G.cliqueFinset 2
   edge_card _ he := (G.mem_cliqueFinset_iff.1 he).card_eq
 
 variable {G}
 
-/-- The edges of `G.toUniformHypergraph` are the `2`-cliques of `G`. -/
+/-- The edges of {lean}`G.toUniformHypergraph` are the $`2`-cliques of {lean}`G`. -/
 theorem _root_.SimpleGraph.mem_toUniformHypergraph_edges {e : Finset V} :
     e ∈ G.toUniformHypergraph.edges ↔ G.IsNClique 2 e :=
   G.mem_cliqueFinset_iff
 
-/-- A pair `{u, v}` is an edge of `G.toUniformHypergraph` exactly when `u` and `v` are adjacent
-in `G`. -/
+/-- A pair {lean}`({u, v} : Finset V)` is an edge of {lean}`G.toUniformHypergraph` exactly when
+{lean}`u` and {lean}`v` are adjacent in {lean}`G`. -/
 @[simp]
 theorem _root_.SimpleGraph.insert_mem_toUniformHypergraph_edges {u v : V} :
     {u, v} ∈ G.toUniformHypergraph.edges ↔ G.Adj u v := by
@@ -471,7 +486,7 @@ theorem _root_.SimpleGraph.insert_mem_toUniformHypergraph_edges {u v : V} :
 
 variable {U : Type*} [Fintype U] [DecidableEq U] {F : SimpleGraph U} [DecidableRel F.Adj]
 
-/-- A vertex map is a homomorphism between the `2`-uniform hypergraphs of two simple graphs
+/-- A vertex map is a homomorphism between the $`2`-uniform hypergraphs of two simple graphs
 exactly when it maps adjacent vertices to adjacent vertices. -/
 theorem _root_.SimpleGraph.isHom_toUniformHypergraph_iff {f : U → V} :
     F.toUniformHypergraph.IsHom G.toUniformHypergraph f ↔

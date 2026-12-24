@@ -7,10 +7,12 @@ module
 
 import TauCeti.Combinatorics.Hypergraph.Colored.Counting
 
+set_option doc.verso true
+
 /-!
 # Small induced colored-copy counts
 
-Use `true` for an edge and `false` for a nonedge. A three-vertex edge has six labeled
+Use {name}`true` for an edge and {name}`false` for a nonedge. A three-vertex edge has six labeled
 copies in itself, while a nonedge triple has no copies in the complete three-graph. The empty
 vertex pattern has one copy even in an empty host, and oversized patterns have none.
 -/

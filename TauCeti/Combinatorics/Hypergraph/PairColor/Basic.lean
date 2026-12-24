@@ -12,24 +12,34 @@ public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent colors on ordered distinct pairs
 
-A `PairColorSystem` colors ordered pairs of distinct vertices. Its palette carries an
-involution describing how colors change when the vertices are exchanged. This permits both
-symmetric colors and genuinely oriented colors in the lower skeleton of a hypergraph complex.
+A {forward (full := TauCeti.PairColorSystem)}`PairColorSystem` colors ordered pairs of distinct
+vertices. Its palette carries an involution describing how colors change when the vertices are
+exchanged. This permits both symmetric colors and genuinely oriented colors in the lower skeleton of
+a hypergraph complex.
 
-`PairColorSystem.colorOfPair` extends the coloring to all vertex pairs with values in `Option`:
-only diagonal pairs have color `none`, so `PairColorSystem.card_color_ne_eq_card_colorOfPair_ne`
-identifies ordered distinct-pair edits with `colorOfPair` edits across `V × V`.
-`PairColorSystem.ofRaw` makes any directed coloring
+{forward (full := TauCeti.PairColorSystem.colorOfPair)}`PairColorSystem.colorOfPair` extends the
+coloring to all vertex pairs with values in {name}`Option`: only diagonal pairs have color
+{name}`none`, so
+{forward (full := TauCeti.PairColorSystem.card_color_ne_eq_card_colorOfPair_ne)}`PairColorSystem.card_color_ne_eq_card_colorOfPair_ne`
+identifies ordered distinct-pair edits with
+{forward (full := TauCeti.PairColorSystem.colorOfPair)}`colorOfPair` edits across $`V \times V`.
+{forward (full := TauCeti.PairColorSystem.ofRaw)}`PairColorSystem.ofRaw` makes any directed coloring
 coherent by recording its colors in both orientations, using the product palette.
-`PairColorSystem.relabel` renames the palette along an equivalence.
-`PairColorSystem.split` refines a coloring by a symmetric labelling of the unordered pairs.
-`PairColorSystem.comap` restricts a coloring along a vertex embedding, preserving the palette.
-`coordPair` extracts the ordered distinct pair of two coordinates of an injective tuple, and
-`card_filter_coordPair_mem_le` counts the injective triples with a coordinate pair in a given set.
+{forward (full := TauCeti.PairColorSystem.relabel)}`PairColorSystem.relabel` renames the palette
+along an equivalence. {forward (full := TauCeti.PairColorSystem.split)}`PairColorSystem.split`
+refines a coloring by a symmetric labelling of the unordered pairs.
+{forward (full := TauCeti.PairColorSystem.comap)}`PairColorSystem.comap` restricts a coloring along
+a vertex embedding, preserving the palette. {forward (full := TauCeti.coordPair)}`coordPair`
+extracts the ordered distinct pair of two coordinates of an injective tuple, and
+{forward (full := TauCeti.card_filter_coordPair_mem_le)}`card_filter_coordPair_mem_le` counts the
+injective triples with a coordinate pair in a given set.
 -/
 
 public section
@@ -63,7 +73,7 @@ theorem ext {S T : PairColorSystem κ V} (hcolor : ∀ p, S.color p = T.color p)
 theorem rev_rev (S : PairColorSystem κ V) (c : κ) : S.rev (S.rev c) = c :=
   S.rev_involutive c
 
-/-- The total pair color, with `none` exactly on the diagonal. -/
+/-- The total pair color, with {name}`none` exactly on the diagonal. -/
 noncomputable def colorOfPair (S : PairColorSystem κ V) (u v : V) : Option κ := by
   classical
   exact if h : u ≠ v then some (S.color ⟨(u, v), h⟩) else none
@@ -101,9 +111,11 @@ theorem colorOfPair_swap_eq_some_iff (S : PairColorSystem κ V) (u v : V) (c : �
   simp only [S.rev_involutive.injective.eq_iff, exists_eq_right]
 
 open Classical Finset in
-/-- Ordered distinct pairs whose color in `T` differs from the `f`-mapped color in `S` are in
-bijection with all vertex pairs `(u, v)` whose `colorOfPair` in `T` differs from
-`(S.colorOfPair u v).map f`, since diagonal pairs have `colorOfPair = none` on both sides. -/
+/-- Ordered distinct pairs whose color in {lean}`T` differs from the {lean}`f`-mapped color in
+{lean}`S` are in bijection with all vertex pairs $`(u, v)` whose {name}`colorOfPair` in {lean}`T`
+differs from {name}`Option.map` {lean}`f` applied to the {name}`colorOfPair` of $`(u, v)` in
+{lean}`S`, since diagonal pairs have {name}`colorOfPair` equal to {name (full := Option.none)}`none`
+on both sides. -/
 theorem card_color_ne_eq_card_colorOfPair_ne [Fintype V] [DecidableEq V] {κ' : Type*}
     (S : PairColorSystem κ V) (T : PairColorSystem κ' V) (f : κ → κ') :
     #{p : {p : V × V // p.1 ≠ p.2} | T.color p ≠ f (S.color p)} =
@@ -120,7 +132,7 @@ theorem card_color_ne_eq_card_colorOfPair_ne [Fintype V] [DecidableEq V] {κ' : 
     simpa [colorOfPair_of_ne _ hne] using hp
 
 /-- Make a directed coloring coherent by retaining the colors in both orientations.
-The palette is `κ × κ`, and reversal exchanges the coordinates. -/
+The palette is $`\kappa \times \kappa`, and reversal exchanges the coordinates. -/
 def ofRaw (color : {p : V × V // p.1 ≠ p.2} → κ) : PairColorSystem (κ × κ) V where
   color p := (color p, color ⟨p.val.swap, p.property.symm⟩)
   rev := Prod.swap
@@ -160,8 +172,8 @@ theorem colorOfPair_relabel {κ' : Type*} (S : PairColorSystem κ V) (e : κ ≃
 variable {ι : Type*}
 
 /-- Split a coherent pair coloring by a symmetric labelling of the unordered vertex pairs: the
-color of an ordered distinct pair `(u, v)` becomes its original color together with the label
-of `s(u, v)`. Reversal reverses the original color and keeps the label. -/
+color of an ordered distinct pair $`(u, v)` becomes its original color together with the label
+of $`s(u, v)`. Reversal reverses the original color and keeps the label. -/
 def split (S : PairColorSystem κ V) (f : Sym2 V → ι) : PairColorSystem (κ × ι) V where
   color p := (S.color p, f s(p.val.1, p.val.2))
   rev c := (S.rev c.1, c.2)
@@ -226,7 +238,8 @@ def coordPair {ι V : Type*} (x : {x : ι → V // Function.Injective x}) (i j :
     (hij : i ≠ j) : {p : V × V // p.1 ≠ p.2} :=
   ⟨(x.val i, x.val j), fun h ↦ hij (x.property h)⟩
 
-/-- The underlying pair of `coordPair x i j hij` consists of the `i`th and `j`th coordinates. -/
+/-- The underlying pair of {lean}`coordPair x i j hij` consists of the {lean}`i`th and {lean}`j`th
+coordinates. -/
 @[simp]
 theorem coe_coordPair {ι V : Type*} (x : {x : ι → V // Function.Injective x}) (i j : ι)
     (hij : i ≠ j) : (coordPair x i j hij : V × V) = (x.val i, x.val j) := (rfl)
@@ -239,8 +252,9 @@ theorem PairColorSystem.color_coordPair_eq_iff {ι κ V : Type*} (C : PairColorS
   rfl
 
 open Finset in
-/-- The injective triples whose coordinate pair on the roles `i` and `j` lies in `E` are at most
-`|E| |V|` many: such a triple is determined by that pair and its third coordinate `k`. -/
+/-- The injective triples whose coordinate pair on the roles {lean}`i` and {lean}`j` lies in
+{lean}`E` are at most $`|E| |V|` many: such a triple is determined by that pair and its third
+coordinate {lean}`k`. -/
 theorem card_filter_coordPair_mem_le {V : Type*} [Fintype V] [DecidableEq V]
     (E : Finset {p : V × V // p.1 ≠ p.2}) {i j k : Fin 3} (hij : i ≠ j)
     (hl : ∀ l : Fin 3, l = i ∨ l = j ∨ l = k) :

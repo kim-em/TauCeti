@@ -8,24 +8,28 @@ module
 public import TauCeti.Combinatorics.BooleanFunction.Degree
 public import TauCeti.Combinatorics.DecisionTree.Basic
 import Mathlib.Algebra.MvPolynomial.CommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree is at most the decision-tree complexity
 
-The degree `deg(f)` of a Boolean function `f` on `n` variables is the least total degree of a
-real polynomial that agrees with `f` on the cube `{0, 1}ⁿ`, and the decision-tree complexity
-`D(f)` is the least depth of a decision tree that computes `f`. This file proves `deg(f) ≤ D(f)`.
+The degree $`\deg(f)` of a Boolean function $`f` on $`n` variables is the least total degree of a
+real polynomial that agrees with $`f` on the cube $`\{0, 1\}^n`, and the decision-tree complexity
+$`D(f)` is the least depth of a decision tree that computes $`f`. This file proves
+$`\deg(f) \le D(f)`.
 
-A decision tree yields a representing polynomial level by level: a leaf with output `b` is
-represented by the constant `1` or `0`, and a node that queries the variable `i` by
-`(1 - X i) * p₀ + X i * p₁`, where `p₀` and `p₁` represent its two subtrees. Each level raises
-the total degree by at most one.
+A decision tree yields a representing polynomial level by level: a leaf with output $`b` is
+represented by the constant $`1` or $`0`, and a node that queries the variable $`i` by
+$`(1 - X(i)) \cdot p_0 + X(i) \cdot p_1`, where $`p_0` and $`p_1` represent its two subtrees. Each
+level raises the total degree by at most one.
 
 ## Main results
 
-* `TauCeti.DecisionTree.exactDegree_eval_le_depth`: the function computed by a decision tree has
-  degree at most the depth of the tree.
-* `TauCeti.exactDegree_le_decisionTreeDepth`: `deg(f) ≤ D(f)`.
+* {forward}`TauCeti.DecisionTree.exactDegree_eval_le_depth`: the function computed by a decision
+  tree has degree at most the depth of the tree.
+* {forward}`TauCeti.exactDegree_le_decisionTreeDepth`: $`\deg(f) \le D(f)`.
 
 ## References
 
@@ -70,8 +74,8 @@ theorem exactDegree_eval_le_depth (T : DecisionTree n) : exactDegree T.eval ≤ 
 
 end DecisionTree
 
-/-- **The degree is at most the depth.** The degree of a Boolean function is at most its
-decision-tree complexity: `deg(f) ≤ D(f)`. -/
+/-- *The degree is at most the depth.* The degree of a Boolean function is at most its
+decision-tree complexity: $`\deg(f) \le D(f)`. -/
 theorem exactDegree_le_decisionTreeDepth (f : (Fin n → Bool) → Bool) :
     exactDegree f ≤ decisionTreeDepth f := by
   obtain ⟨T, rfl, hT⟩ := DecisionTree.exists_eval_eq_and_depth_eq_decisionTreeDepth f

@@ -10,48 +10,60 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Defs
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable laws on infinite graphs
 
-An exchangeable random graph on the labels `ℕ` is a probability law on `SimpleGraph ℕ` that is
-invariant under relabelling along every permutation of `ℕ`. Its windows — the laws of the
-restrictions to the labels `Fin k` — form an `ExchangeableGraphLaw`: restricting along an
-injection `Fin k ↪ Fin l` is, on the infinite graph, relabelling by a permutation of `ℕ` extending
-the injection, followed by taking the smaller window. Conversely every `ExchangeableGraphLaw` is
-the family of windows of exactly one such law, so the two presentations of an exchangeable random
-graph agree (`exchangeableGraphLawEquivInfinite`).
+An exchangeable random graph on the labels $`\mathbb{N}` is a probability law on
+{lean}`SimpleGraph ℕ` that is invariant under relabelling along every permutation of $`\mathbb{N}`.
+Its windows — the laws of the restrictions to the labels {forward_lean}`Fin k` — form an
+{forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`ExchangeableGraphLaw`:
+restricting along an injection {forward_lean}`Fin k ↪ Fin l` is, on the infinite graph, relabelling
+by a permutation of $`\mathbb{N}` extending the injection, followed by taking the smaller window.
+Conversely every
+{forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`ExchangeableGraphLaw`
+is the family of windows of exactly one such law, so the two presentations of an exchangeable random
+graph agree
+({forward (full := TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite)}`exchangeableGraphLawEquivInfinite`).
 
-Uniqueness holds because a finite measure on `SimpleGraph ℕ` is determined by its windows
-(`SimpleGraph.measure_ext_of_map_restrictFin`). Existence is Kolmogorov's extension theorem:
-reading an infinite graph through its Boolean edge coordinates `graphCoordEquiv`, the level-`n`
-marginals prescribe a projective family of laws on the finitely many coordinates below any bound,
-and a projective limit on the countable product of the coordinates exists. The extension is
-exchangeable because each window of a relabelled extension is a restriction of a larger window
+Uniqueness holds because a finite measure on {lean}`SimpleGraph ℕ` is determined by its windows
+({name}`SimpleGraph.measure_ext_of_map_restrictFin`). Existence is Kolmogorov's extension theorem:
+reading an infinite graph through its Boolean edge coordinates
+{forward_lean (ns := TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw)}`graphCoordEquiv`, the
+level-$`n` marginals prescribe a projective family of laws on the finitely many coordinates below
+any bound, and a projective limit on the countable product of the coordinates exists. The extension
+is exchangeable because each window of a relabelled extension is a restriction of a larger window
 along an injection, which the consistency of the marginals controls.
 
 ## Main definitions
 
-* `TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw` — a relabelling-invariant probability law
-  on the graphs on `ℕ`;
-* `TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite` — consistent finite marginals are
-  the same thing as an exchangeable law on infinite graphs.
+* {forward}`TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw` — a relabelling-invariant
+  probability law on the graphs on $`\mathbb{N}`;
+* {forward}`TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite` — consistent finite
+  marginals are the same thing as an exchangeable law on infinite graphs.
 
 ## Main results
 
-* `TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite_law_map_restrictFin` — the windows of
-  the infinite law attached to an exchangeable graph law are its marginals;
-* `TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite_symm_law` — conversely the marginals
-  attached to an infinite law are its windows.
+* {forward}`TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite_law_map_restrictFin` — the
+  windows of the infinite law attached to an exchangeable graph law are its marginals;
+* {forward}`TauCeti.DenseGraphLimits.exchangeableGraphLawEquivInfinite_symm_law` — conversely the
+  marginals attached to an infinite law are its windows.
 
 ## References
 
-* P. Diaconis, S. Janson, *Graph limits and exchangeable random graphs*, Rend. Mat. Appl. (7) 28
+* P. Diaconis, S. Janson, _Graph limits and exchangeable random graphs_, Rend. Mat. Appl. (7) 28
   (2008), 33--61, Section 5.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/InfiniteLaw.lean` and
-  `Graphon/InfiniteExchangeability.lean`, a prior formalization of the same equivalence between
-  consistent marginals and exchangeable laws on infinite graphs.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/InfiniteLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/InfiniteLaw.lean)
+  and
+  [Graphon/InfiniteExchangeability.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/InfiniteExchangeability.lean),
+  a prior formalization of the same equivalence between consistent marginals and exchangeable laws
+  on infinite graphs.
 -/
 
 public section
@@ -64,7 +76,8 @@ namespace TauCeti
 
 namespace DenseGraphLimits
 
-/-- A window of a graph on `Fin n` embedded in `ℕ` is a restriction along the inclusion. -/
+/-- A window of a graph on {lean}`Fin n` embedded in $`\mathbb{N}` is a restriction along the
+inclusion. -/
 private theorem restrictFin_map_valEmbedding {m n : ℕ} (H : SimpleGraph (Fin n)) (h : m ≤ n) :
     (H.map Fin.valEmbedding).restrictFin m = H.comap (Fin.castLEEmb h) := by
   ext a b
@@ -72,15 +85,16 @@ private theorem restrictFin_map_valEmbedding {m n : ℕ} (H : SimpleGraph (Fin n
     ← SimpleGraph.map_adj_apply (f := Fin.valEmbedding)]
   simp
 
-/-- The graph on `Fin n` embedded in `ℕ` has that graph as its window below `n`. -/
+/-- The graph on {lean}`Fin n` embedded in $`\mathbb{N}` has that graph as its window below
+{lean}`n`. -/
 private theorem restrictFin_map_valEmbedding_self {n : ℕ} (H : SimpleGraph (Fin n)) :
     (H.map Fin.valEmbedding).restrictFin n = H := by
   rw [restrictFin_map_valEmbedding H le_rfl]
   ext a b
   simp
 
-/-- Two graphs on `ℕ` have the same window below `n` exactly when their edge coordinates agree
-below `n`. -/
+/-- Two graphs on $`\mathbb{N}` have the same window below {lean}`n` exactly when their edge
+coordinates agree below {lean}`n`. -/
 private theorem restrictFin_eq_restrictFin_iff {n : ℕ} {G G' : SimpleGraph ℕ} :
     G.restrictFin n = G'.restrictFin n ↔
       ∀ e ∈ edgeWindow n, graphCoordEquiv G e = graphCoordEquiv G' e := by
@@ -102,8 +116,8 @@ private theorem restrictFin_eq_restrictFin_iff {n : ℕ} {G G' : SimpleGraph ℕ
   rwa [Bool.eq_iff_iff, SimpleGraph.graphCoordEquiv_apply,
     SimpleGraph.graphCoordEquiv_apply] at this
 
-/-- Restricting a graph on `Fin n` to a smaller window does not change its edge coordinates below
-the smaller bound. -/
+/-- Restricting a graph on {lean}`Fin n` to a smaller window does not change its edge coordinates
+below the smaller bound. -/
 private theorem windowCoord_comap_castLEEmb {m n : ℕ} (h : m ≤ n) (H : SimpleGraph (Fin n))
     {e : EdgeIndex} (he : e ∈ edgeWindow m) :
     windowCoord (H.comap (Fin.castLEEmb h)) e = windowCoord H e := by
@@ -116,12 +130,12 @@ namespace ExchangeableGraphLaw
 
 variable (L : ExchangeableGraphLaw)
 
-/-- The law of the edge coordinates in `J` of the level-`n` sample. -/
+/-- The law of the edge coordinates in {lean}`J` of the level-{lean}`n` sample. -/
 private def coordLaw (n : ℕ) (J : Finset EdgeIndex) : Measure (∀ _ : J, Bool) :=
   (L.law n).map fun H => J.restrict (windowCoord H)
 
-/-- The law of the coordinates in `J` does not depend on the level, as long as the level bounds
-the endpoints of `J`. -/
+/-- The law of the coordinates in {lean}`J` does not depend on the level, as long as the level
+bounds the endpoints of {lean}`J`. -/
 private theorem coordLaw_eq_of_le {J : Finset EdgeIndex} {m n : ℕ} (hJ : J ⊆ edgeWindow m)
     (h : m ≤ n) : L.coordLaw n J = L.coordLaw m J := by
   rw [coordLaw, coordLaw, ← L.consistent (Fin.castLEEmb h),
@@ -153,13 +167,14 @@ private theorem isProjectiveMeasureFamily_coordFamily :
   -- Restricting the coordinates in `I` to `J` is restricting to `J` (`restrict₂_comp_restrict`).
   rfl
 
-/-- **Kolmogorov extension** of the coordinate laws prescribed by the marginals. -/
+/-- *Kolmogorov extension* of the coordinate laws prescribed by the marginals. -/
 private theorem exists_isProjectiveLimit_coordFamily :
     ∃ μ : Measure (EdgeIndex → Bool), IsProbabilityMeasure μ ∧ IsProjectiveLimit μ L.coordFamily :=
   TauCeti.Measure.exists_isProjectiveLimit (X := fun _ : EdgeIndex => Bool)
     L.coordFamily L.isProjectiveMeasureFamily_coordFamily
 
-/-- The law of the edge coordinates of the extension: the projective limit of `coordFamily`. -/
+/-- The law of the edge coordinates of the extension: the projective limit of {name}`coordFamily`.
+-/
 private def coordLimit : Measure (EdgeIndex → Bool) :=
   L.exists_isProjectiveLimit_coordFamily.choose
 
@@ -236,8 +251,8 @@ end ExchangeableGraphLaw
 
 /-! ### Exchangeable laws on infinite graphs -/
 
-/-- An **exchangeable law on infinite graphs**: a probability law on the graphs on `ℕ` invariant
-under relabelling along every permutation of `ℕ`. -/
+/-- An *exchangeable law on infinite graphs*: a probability law on the graphs on $`\mathbb{N}`
+invariant under relabelling along every permutation of $`\mathbb{N}`. -/
 structure InfiniteExchangeableGraphLaw where
   /-- The law on infinite graphs. -/
   law : Measure (SimpleGraph ℕ)
@@ -262,8 +277,8 @@ theorem ext {L L' : InfiniteExchangeableGraphLaw} (h : L.law = L'.law) : L = L' 
   congr
 
 /-- The windows of an exchangeable law on infinite graphs are consistent along every injection of
-labels: an injection `Fin k ↪ Fin l` is the restriction of a permutation of `ℕ`, under which the
-law is invariant. -/
+labels: an injection {lean}`Fin k ↪ Fin l` is the restriction of a permutation of $`\mathbb{N}`,
+under which the law is invariant. -/
 private theorem map_restrictFin_map_comap (L : InfiniteExchangeableGraphLaw) {k l : ℕ}
     (f : Fin k ↪ Fin l) :
     (L.law.map (·.restrictFin l)).map (SimpleGraph.comap ⇑f) = L.law.map (·.restrictFin k) := by
@@ -280,9 +295,9 @@ private theorem map_restrictFin_map_comap (L : InfiniteExchangeableGraphLaw) {k 
 
 end InfiniteExchangeableGraphLaw
 
-/-- **Consistent finite marginals are an exchangeable law on infinite graphs.** An exchangeable
-graph law extends to a unique relabelling-invariant law on the graphs on `ℕ` whose windows are its
-marginals; conversely the windows of such a law are consistent marginals. -/
+/-- *Consistent finite marginals are an exchangeable law on infinite graphs.* An exchangeable graph
+law extends to a unique relabelling-invariant law on the graphs on $`\mathbb{N}` whose windows are
+its marginals; conversely the windows of such a law are consistent marginals. -/
 def exchangeableGraphLawEquivInfinite : ExchangeableGraphLaw ≃ InfiniteExchangeableGraphLaw where
   toFun L := ⟨L.extensionLaw, inferInstance, L.extensionLaw_map_comap⟩
   invFun L :=
@@ -294,8 +309,8 @@ def exchangeableGraphLawEquivInfinite : ExchangeableGraphLaw ≃ InfiniteExchang
     SimpleGraph.measure_ext_of_map_restrictFin fun n =>
       ExchangeableGraphLaw.extensionLaw_map_restrictFin _ n
 
-/-- **The windows of the extension are the marginals.** The level-`k` window of the infinite law
-attached to an exchangeable graph law is its level-`k` marginal. -/
+/-- *The windows of the extension are the marginals.* The level-{lean}`k` window of the infinite law
+attached to an exchangeable graph law is its level-{lean}`k` marginal. -/
 @[simp]
 theorem exchangeableGraphLawEquivInfinite_law_map_restrictFin (L : ExchangeableGraphLaw) (k : ℕ) :
     (exchangeableGraphLawEquivInfinite L).law.map (·.restrictFin k) = L.law k :=
@@ -307,7 +322,7 @@ theorem exchangeableGraphLawEquivInfinite_symm_law (L : InfiniteExchangeableGrap
     (exchangeableGraphLawEquivInfinite.symm L).law k = L.law.map (·.restrictFin k) :=
   (rfl)
 
-/-- **A window read along an embedding of labels has the law of the window of its length.** -/
+/-- *A window read along an embedding of labels has the law of the window of its length.* -/
 theorem InfiniteExchangeableGraphLaw.map_comap_restrictFin (L : InfiniteExchangeableGraphLaw)
     {k l : ℕ} (f : Fin l ↪ Fin k) :
     L.law.map (fun G : SimpleGraph ℕ => SimpleGraph.comap ⇑f (G.restrictFin k))

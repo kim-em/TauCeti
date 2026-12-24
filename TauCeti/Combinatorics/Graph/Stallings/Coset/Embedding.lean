@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Coset.Basic
 public import TauCeti.Combinatorics.Graph.Stallings.Morphism
 
+set_option doc.verso true
+
 /-!
 # Embedding folded labelled graphs in coset graphs
 
@@ -17,12 +19,12 @@ is its own accepted subgroup, this morphism is injective on both vertices and da
 Thus a connected folded graph can be viewed as a subgraph of its coset graph, the comparison
 used to identify folded cores with subgroup graphs.
 
-The vertex reached by a path reading `g` maps to the left coset of `g⁻¹`. This inverse is
+The vertex reached by a path reading $`g` maps to the left coset of $`g^{-1}`. This inverse is
 required by the inverse-left-action convention for paths in the coset graph.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Sections 4–5, especially Theorem 5.1.
 -/
 

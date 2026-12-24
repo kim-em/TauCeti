@@ -12,57 +12,64 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top regularity over a coarse polyad from nearly equal fine densities
 
-Let the lower skeleton `T` refine `S`: its vertex cells refine those of `S`, and its pair colors
-determine those of `S` through a map `f`. Every polyad `Q` over `T` then lies in its coarse
-parent `Q.coarsen hV f` over `S`, and the fine supports with a given parent partition the support
-of that parent.
+Let the lower skeleton $`T` refine $`S`: its vertex cells refine those of $`S`, and its pair colors
+determine those of $`S` through a map $`f`. Every polyad $`Q` over $`T` then lies in its coarse
+parent $`\operatorname{coarsen}(Q, hV, f)` over $`S`, and the fine supports with a given parent
+partition the support of that parent.
 
-Fix a coarse polyad `P`, a top color `c`, and a union `U` of at most `r` subpolyads of `P`. Its
-intersection with each fine child `Q` is a union of at most `r` subpolyads of `Q`, so on the
-children over which `H` is `(η, r)`-top-regular the count of `c` on `U ∩ Q` is within `η |Q|` of
-the count predicted by the density of `c` over `Q`. Replacing these fine densities by the coarse
-one costs the support-weighted deviation `∑ Q, |Q| |d(c | Q) - d(c | P)|`, and the irregular
-children cost their support. If these two costs together are at most `θ |P|` for every color and
-`η + θ ≤ δ²`, then `H` is `(δ, r)`-top-regular over `P`.
+Fix a coarse polyad $`P`, a top color $`c`, and a union $`U` of at most $`r` subpolyads of $`P`. Its
+intersection with each fine child $`Q` is a union of at most $`r` subpolyads of $`Q`, so on the
+children over which $`H` is $`(\eta, r)`-top-regular the count of $`c` on $`U \cap Q` is within
+$`\eta |Q|` of the count predicted by the density of $`c` over $`Q`. Replacing these fine densities
+by the coarse one costs the support-weighted deviation $`\sum_Q |Q| \, |d(c \mid Q) - d(c \mid P)|`,
+and the irregular children cost their support. If these two costs together are at most $`\theta |P|`
+for every color and $`\eta + \theta \le \delta^2`, then $`H` is $`(\delta, r)`-top-regular over
+$`P`.
 
-More generally, for any assignment `π : Polyad3 T → Polyad3 S` of coarse parents, triples in the
-set `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}` account for all discrepancies
-between `P.support` and the fine supports `Q.support` with `π Q = P`, and the fine densities may be
-compared against any reference target `a : κ → ℝ` (such as the coarse densities of another coloring
+More generally, for any assignment $`\pi : \operatorname{Polyad3}(T) \to \operatorname{Polyad3}(S)`
+of coarse parents, triples in the set `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`
+account for all discrepancies between $`\operatorname{support}(P)` and the fine supports
+$`\operatorname{support}(Q)` with $`\pi Q = P`, and the fine densities may be compared against any
+reference target $`a : \kappa \to \mathbb{R}` (such as the coarse densities of another coloring
 before recoloring) at the cost of doubling the fine-deviation and moved-triple terms.
 
-When `T` refines `S`, the support-weighted deviations over all coarse polyads are controlled by the
-polyad energy gap: if `H.polyadEnergy T - H.polyadEnergy S ≤ g`, each color has total deviation at
-most `√g |V| (|V| - 1) (|V| - 2)`, and the sum over all colors in `κ` is at most
-`√(|κ| g) |V| (|V| - 1) (|V| - 2)`. The slicing lemma
-(`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_pairSupport_subset`) passes top regularity in
-the other direction, from a coarse polyad to its large fine children.
+When $`T` refines $`S`, the support-weighted deviations over all coarse polyads are controlled by
+the polyad energy gap: if
+$`\operatorname{polyadEnergy}(H, T) - \operatorname{polyadEnergy}(H, S) \le g`, each color has total
+deviation at most $`\sqrt{g} |V| (|V| - 1) (|V| - 2)`, and the sum over all colors in $`\kappa` is
+at most $`\sqrt{|\kappa| g} |V| (|V| - 1) (|V| - 2)`. The slicing lemma
+({name}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_pairSupport_subset`) passes top regularity
+in the other direction, from a coarse polyad to its large fine children.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le` and
-  `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_le`: top regularity over a coarse
-  polyad from top regularity over most of its fine children with nearly equal densities.
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_abs_relativeDensity_sub_le` and
-  `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_abs_relativeDensity_sub_le`:
-  variants comparing fine densities against an arbitrary reference target `a : κ → ℝ`, with doubled
-  deviation and moved-triple coefficients.
-* `TauCeti.Colored3Graph.sum_card_support_mul_abs_relativeDensity_coarsen_le_of_color_eq` and
-  `TauCeti.Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq`:
-  single-color and palette-summed support-weighted deviation bounds from the polyad energy gap
-  under exact pair-color refinement.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le` and
+  {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_le`: top regularity over a
+  coarse polyad from top regularity over most of its fine children with nearly equal densities.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_abs_relativeDensity_sub_le` and
+  {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_abs_relativeDensity_sub_le`:
+  variants comparing fine densities against an arbitrary reference target
+  $`a : \kappa \to \mathbb{R}`, with doubled deviation and moved-triple coefficients.
+* {forward}`TauCeti.Colored3Graph.sum_card_support_mul_abs_relativeDensity_coarsen_le_of_color_eq`
+  and
+  {forward}`TauCeti.Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq`:
+  single-color and palette-summed support-weighted deviation bounds from the polyad energy gap under
+  exact pair-color refinement.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), the strong regularity lemma.
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006), the
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006), the
   energy-gap stopping argument.
 -/
 
@@ -78,10 +85,10 @@ variable {κ κ₂ κ₂' V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ
   {H : Colored3Graph κ V} {S : PairSkeleton3 κ₂ V} {T : PairSkeleton3 κ₂' V} {η δ θ : ℝ} {r : ℕ}
 
 open Classical in
-/-- On a single fine polyad `Q`, the count-scaled deviation from a constant `a` of the density of
-a color on the part of a union of subpolyads lying in `Q` is at most `η |Q|`, plus `|Q|` if `H`
-is not `(η, r)`-top-regular over `Q`, plus `|Q|` times the deviation of the density over `Q`
-from `a`. -/
+/-- On a single fine polyad {lean}`Q`, the count-scaled deviation from a constant {lean}`a` of the
+density of a color on the part of a union of subpolyads lying in {lean}`Q` is at most $`\eta |Q|`,
+plus $`|Q|` if {lean}`H` is not $`(\eta, r)`-top-regular over {lean}`Q`, plus $`|Q|` times the
+deviation of the density over {lean}`Q` from {lean}`a`. -/
 private theorem abs_relDensityOn_inter_sub_mul_card_le (hη : 0 ≤ η) {P : Polyad3 S}
     (U : Fin r → Subpolyad3 P) (Q : Polyad3 T) (c : κ) (a : ℝ) :
     |((H.relDensityOn c (unionSupport U ∩ Q.support) : ℝ) - a) *
@@ -114,8 +121,8 @@ private theorem abs_relDensityOn_inter_sub_mul_card_le (hη : 0 ≤ η) {P : Pol
         exact mul_le_mul_of_nonneg_right hWQ (abs_nonneg _))
 
 open Classical in
-/-- Bound the count-scaled deviation on `unionSupport U` against a reference constant `a ∈ [0, 1]`
-across the fibers of `π`, when `0 ≤ η ≤ 1`. -/
+/-- Bound the count-scaled deviation on {lean}`unionSupport U` against a reference constant
+$`a \in [0, 1]` across the fibers of {lean}`π`, when $`0 \le \eta \le 1`. -/
 private theorem abs_relDensityOn_unionSupport_sub_ref_mul_card_le [Fintype κ₂']
     (H : Colored3Graph κ V) (π : Polyad3 T → Polyad3 S) {P : Polyad3 S} (hη₀ : 0 ≤ η) (hη₁ : η ≤ 1)
     (U : Fin r → Subpolyad3 P) (c : κ) {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) :
@@ -148,8 +155,8 @@ private theorem abs_relDensityOn_unionSupport_sub_ref_mul_card_le [Fintype κ₂
     ha₁
   linarith
 
-/-- Derive `η ≤ 1` when a nonnegative charge is bounded by `θ * #P.support` for a nonempty
-polyad `P`, with `0 < δ < 1` and `η + θ ≤ δ ^ 2`. -/
+/-- Derive $`\eta \le 1` when a nonnegative charge is bounded by {lean}`θ * #P.support` for a
+nonempty polyad {lean}`P`, with $`0 < \delta < 1` and $`\eta + \theta \le \delta^2`. -/
 private theorem le_one_of_nonneg_le_mul_card_support {P : Polyad3 S} (hPpos : P.support.Nonempty)
     (hδ : 0 < δ) (hδ₁ : δ < 1) (hηθ : η + θ ≤ δ ^ 2) {q : ℝ} (hq₀ : 0 ≤ q)
     (hq : q ≤ θ * #P.support) : η ≤ 1 := by
@@ -157,12 +164,12 @@ private theorem le_one_of_nonneg_le_mul_card_support {P : Polyad3 S} (hPpos : P.
   nlinarith
 
 open Classical in
-/-- **Top regularity over a coarse polyad along a polyad map.** Let `π : Polyad3 T → Polyad3 S`
+/-- *Top regularity over a coarse polyad along a polyad map.* Let {lean}`π : Polyad3 T → Polyad3 S`
 assign coarse parents, and let `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Suppose
-that for every top color `c`, the irregular fine children `π Q = P`, the support-weighted density
-deviations from `H.relativeDensity c P`, and the moved triples in those children and in `P.support`
-together cost at most `θ |P|`. If `0 ≤ η`, `0 < δ`, and `η + θ ≤ δ²`, then `H` is
-`(δ, r)`-top-regular over `P`. -/
+that for every top color {lean}`c`, the irregular fine children $`\pi Q = P`, the support-weighted
+density deviations from {lean}`H.relativeDensity c P`, and the moved triples in those children and
+in {lean}`P.support` together cost at most $`\theta |P|`. If $`0 \le \eta`, $`0 < \delta`, and
+$`\eta + \theta \le \delta^2`, then {lean}`H` is $`(\delta, r)`-top-regular over {lean}`P`. -/
 theorem isTopRegularOverPolyad_of_sum_polyadMap_le [Fintype κ₂']
     (π : Polyad3 T → Polyad3 S) {P : Polyad3 S}
     (hη : 0 ≤ η) (hδ : 0 < δ) (hηθ : η + θ ≤ δ ^ 2)
@@ -186,11 +193,12 @@ theorem isTopRegularOverPolyad_of_sum_polyadMap_le [Fintype κ₂']
   linarith [hP c]
 
 open Classical in
-/-- **Top regularity over a coarse polyad from a reference target.** Variant of
-`Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le` in which the fine densities over
-`π Q = P` are compared against an arbitrary target `a : κ → ℝ` rather than `H.relativeDensity · P`:
-comparing both `unionSupport U` and `H.relativeDensity c P` to `a c` doubles (`2 *`) the
-coefficients on the fine-density deviation and moved-triple terms. -/
+/-- *Top regularity over a coarse polyad from a reference target.* Variant of
+{name}`Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le` in which the fine densities over
+$`\pi Q = P` are compared against an arbitrary target $`a : \kappa \to \mathbb{R}` rather than
+{lean}`(H.relativeDensity · P)`: comparing both $`\operatorname{unionSupport}(U)` and
+{lean}`H.relativeDensity c P` to {lean}`a c` doubles ($`2 \cdot`) the coefficients on the
+fine-density deviation and moved-triple terms. -/
 theorem isTopRegularOverPolyad_of_sum_abs_relativeDensity_sub_le [Fintype κ₂']
     (π : Polyad3 T → Polyad3 S) {P : Polyad3 S} {a : κ → ℝ}
     (hη : 0 ≤ η) (hδ : 0 < δ) (hηθ : η + θ ≤ δ ^ 2)
@@ -230,11 +238,13 @@ theorem isTopRegularOverPolyad_of_sum_abs_relativeDensity_sub_le [Fintype κ₂'
   linarith [hP c]
 
 open Classical in
-/-- **Top regularity over a coarse polyad.** Let the skeleton `T` refine `S` along the color map
-`f`, and let `P` be a polyad over `S`. Suppose that for every top color `c`, the fine children
-`Q` of `P` over which `H` is not `(η, r)`-top-regular, together with the support-weighted
-deviation `∑ Q, |Q| |d(c | Q) - d(c | P)|` of the fine densities of `c` from the coarse one,
-cost at most `θ |P|`. If `η + θ ≤ δ²`, then `H` is `(δ, r)`-top-regular over `P`. -/
+/-- *Top regularity over a coarse polyad.* Let the skeleton {lean}`T` refine {lean}`S` along the
+color map {lean}`f`, and let {lean}`P` be a polyad over {lean}`S`. Suppose that for every top color
+{lean}`c`, the fine children {lean}`Q` of {lean}`P` over which {lean}`H` is not
+$`(\eta, r)`-top-regular, together with the support-weighted deviation
+$`\sum_Q |Q| \, |d(c \mid Q) - d(c \mid P)|` of the fine densities of {lean}`c` from the coarse one,
+cost at most $`\theta |P|`. If $`\eta + \theta \le \delta^2`, then {lean}`H` is
+$`(\delta, r)`-top-regular over {lean}`P`. -/
 theorem isTopRegularOverPolyad_of_sum_coarsen_le [Fintype κ₂']
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p)) {P : Polyad3 S}
@@ -253,10 +263,12 @@ theorem isTopRegularOverPolyad_of_sum_coarsen_le [Fintype κ₂']
   convert hP c
 
 open Classical in
-/-- **Top regularity over a coarse polyad from a reference target under exact refinement.** Let `T`
-refine `S` along `f`, and let `a : κ → ℝ` be a reference target. If for every color `c` the
-irregular fine children of `P` plus twice the support-weighted deviation of the fine densities of
-`c` from `a c` cost at most `θ |P|`, and `η + θ ≤ δ²`, then `H` is `(δ, r)`-top-regular over `P`. -/
+/-- *Top regularity over a coarse polyad from a reference target under exact refinement.* Let
+{lean}`T` refine {lean}`S` along {lean}`f`, and let $`a : \kappa \to \mathbb{R}` be a reference
+target. If for every color {lean}`c` the irregular fine children of {lean}`P` plus twice the
+support-weighted deviation of the fine densities of {lean}`c` from {lean}`a c` cost at most
+$`\theta |P|`, and $`\eta + \theta \le \delta^2`, then {lean}`H` is $`(\delta, r)`-top-regular over
+{lean}`P`. -/
 theorem isTopRegularOverPolyad_of_sum_coarsen_abs_relativeDensity_sub_le [Fintype κ₂']
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p)) {P : Polyad3 S} {a : κ → ℝ}
@@ -275,9 +287,9 @@ theorem isTopRegularOverPolyad_of_sum_coarsen_abs_relativeDensity_sub_le [Fintyp
   convert hP c
 
 open Classical in
-/-- The support-weighted deviation of the fine densities of a color from the coarse ones is at
-most `√g` times the number of injective triples when `T` refines `S` with exact pair-color
-agreement along `f` and the polyad energy gap is at most `g`. -/
+/-- The support-weighted deviation of the fine densities of a color from the coarse ones is at most
+$`\sqrt{g}` times the number of injective triples when {lean}`T` refines {lean}`S` with exact
+pair-color agreement along {lean}`f` and the polyad energy gap is at most {lean}`g`. -/
 theorem sum_card_support_mul_abs_relativeDensity_coarsen_le_of_color_eq [Fintype κ] [Fintype κ₂']
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p)) {g : ℝ}
@@ -295,8 +307,9 @@ theorem sum_card_support_mul_abs_relativeDensity_coarsen_le_of_color_eq [Fintype
 
 open Classical in
 /-- The support-weighted total-variation deviation of the fine color densities from the coarse ones,
-summed over all colors in `κ`, is at most `√(|κ| g)` times the number of injective triples when `T`
-refines `S` with exact pair-color agreement along `f` and the polyad energy gap is at most `g`. -/
+summed over all colors in {lean}`κ`, is at most $`\sqrt{|\kappa| g}` times the number of injective
+triples when {lean}`T` refines {lean}`S` with exact pair-color agreement along {lean}`f` and the
+polyad energy gap is at most {lean}`g`. -/
 theorem sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq [Fintype κ]
     [Fintype κ₂'] (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂)
     (hf : ∀ p, S.pairColors.color p = f (T.pairColors.color p)) {g : ℝ}

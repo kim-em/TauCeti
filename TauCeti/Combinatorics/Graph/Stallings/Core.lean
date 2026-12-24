@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Graph.Serre.Core
 public import TauCeti.Combinatorics.Graph.Stallings.Morphism
 
+set_option doc.verso true
+
 /-!
 # Based cores preserve accepted subgroups
 
@@ -19,7 +21,7 @@ morphism out of a folded graph restricts to a morphism of based cores.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 3, Definition 3.5 and Lemma 3.7.
 -/
 

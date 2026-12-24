@@ -9,25 +9,27 @@ public import Mathlib.Combinatorics.Hall.Finite
 
 import Mathlib.Data.Finset.Sum
 
+set_option doc.verso true
+
 /-!
 # Deficiency form of Hall's theorem
 
-For a finite family `t : ι → Finset α`, its Hall deficiency is the largest value of
-`|S| - |⋃ i ∈ S, t i|`.  This file proves that the deficiency is exactly the number of indices
-left unmatched by a largest partial system of distinct representatives.
+For a finite family {forward_lean}`(t : ι → Finset α)`, its Hall deficiency is the largest value of
+$`|S| - |\bigcup i \in S, t i|`. This file proves that the deficiency is exactly the number of
+indices left unmatched by a largest partial system of distinct representatives.
 
 The attaining result keeps the partial choice function defined only on its selected finite set
-of indices.  This permits the empty partial choice even when `α` is empty.  It also supplies a
-set `S` witnessing the cardinality identity
+of indices.  This permits the empty partial choice even when $`\alpha` is empty.  It also supplies a
+set $`S` witnessing the cardinality identity
 
-`|D| + |S| = |ι| + |⋃ i ∈ S, t i|`,
+$`|D| + |S| = |\iota| + |\bigcup i \in S, t i|`,
 
-while the reverse inequality holds for every partial injective choice on `D` and every `S`.
+while the reverse inequality holds for every partial injective choice on $`D` and every $`S`.
 The proof applies Mathlib's finite Hall theorem after adjoining a common set of dummy choices,
 one for each unit of deficiency.
 
 This is the finite-family form of the classical deficiency theorem; see R. Diestel,
-*Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 2.1.
+_Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 2.1.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem hallDeficiency_def (t : ι → Finset α) :
   classical
   rfl
 
-/-- The Hall deficiency is at most `k` exactly when every subfamily has at most `k` more
+/-- The Hall deficiency is at most {lean}`k` exactly when every subfamily has at most {lean}`k` more
 indices than available choices. -/
 theorem hallDeficiency_le_iff (t : ι → Finset α) (k : ℕ) :
     hallDeficiency t ≤ k ↔ ∀ S : Finset ι, #S ≤ #(S.biUnion t) + k := by
@@ -85,7 +87,7 @@ theorem hallDeficiency_le_card (t : ι → Finset α) :
   exact (Nat.sub_le _ _).trans (by simpa using card_le_card (mem_powerset.mp hS))
 
 /-- The cardinality inequality for a partial system of distinct representatives: its selected
-domain and any test set `S` have total size at most `|ι| + |⋃ i ∈ S, t i|`. -/
+domain and any test set {lean}`S` have total size at most $`|\iota| + |\bigcup i \in S, t i|`. -/
 theorem card_add_card_le_card_add_card_biUnion_of_partialInjective
     (t : ι → Finset α) (D S : Finset ι) (f : D → α) (hf : Injective f)
     (hft : ∀ i : D, f i ∈ t i) :
@@ -121,7 +123,7 @@ theorem card_add_card_le_card_add_card_biUnion_of_partialInjective
   omega
 
 /-- A finite family has a partial injective choice and a set attaining equality in the
-deficiency bound.  The choice function is defined only on the selected set `D`. -/
+deficiency bound.  The choice function is defined only on the selected set $`D`. -/
 theorem exists_partialInjective_card_add_card_eq_card_add_card_biUnion
     (t : ι → Finset α) :
     ∃ (D S : Finset ι) (f : D → α), Injective f ∧ (∀ i : D, f i ∈ t i) ∧
@@ -202,7 +204,8 @@ theorem exists_partialInjective_card_add_card_eq_card_add_card_biUnion
     · have hcard : #D = Fintype.card ι - d := by omega
       simpa only [d] using hcard
 
-/-- A partial injective choice can select at most `|ι| - hallDeficiency t` indices. -/
+/-- A partial injective choice can select at most {lean}`Fintype.card ι - hallDeficiency t` indices.
+-/
 theorem card_le_card_sub_hallDeficiency_of_partialInjective
     (t : ι → Finset α) (D : Finset ι) (f : D → α) (hf : Injective f)
     (hft : ∀ i : D, f i ∈ t i) :
@@ -219,7 +222,7 @@ theorem card_le_card_sub_hallDeficiency_of_partialInjective
     simpa only [d] using hcard
 
 /-- There is a largest partial system of distinct representatives, and its domain has cardinality
-`|ι| - hallDeficiency t`. -/
+{lean}`Fintype.card ι - hallDeficiency t`. -/
 theorem exists_partialInjective_card_eq_card_sub_hallDeficiency (t : ι → Finset α) :
     ∃ (D : Finset ι) (f : D → α), Injective f ∧ (∀ i : D, f i ∈ t i) ∧
       #D = Fintype.card ι - hallDeficiency t := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Graph.Stallings.Folded
 
+set_option doc.verso true
+
 /-!
 # Folding a pair of equally labelled darts
 
@@ -284,7 +286,7 @@ theorem foldHom_ext {T : StallingsGraph α}
     simpa only [Hom.comp_graphHom, SerreGraph.Hom.comp_mapE,
       Function.comp_apply] using congrArg (fun m : S.Hom T => m.graphHom.mapE d) hkk
 
-/-- The lift is the unique morphism whose composite with the quotient map is `g`. -/
+/-- The lift is the unique morphism whose composite with the quotient map is {lean}`g`. -/
 theorem foldLift_unique {T : StallingsGraph α} (g : S.Hom T)
     (h : g.graphHom.mapE f₁ = g.graphHom.mapE f₂)
     (k : (S.foldAt f₁ f₂ hsrc hlabel).Hom T)
